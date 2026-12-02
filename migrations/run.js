@@ -32,6 +32,7 @@ const TALENT_MIGRATIONS = Object.freeze([
 const NSCT_MIGRATIONS = Object.freeze([
   '0011_nsct_schema.sql',
   '0012_nsct_use_main_auth.sql',
+  '0013_nsct_paid_tier.sql',
 ]);
 
 function pendingFiles() {

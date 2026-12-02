@@ -2,6 +2,7 @@
 
 const express = require('express');
 const db = require('../db');
+const { checkAccess, userAccessSummary } = require('./access');
 
 module.exports = function createNsctRouter({ currentUser, authRequired, adminRequired }) {
   const router = express.Router();
@@ -22,6 +23,22 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
     try { return currentUser(req); } catch { return null; }
   }
 
+  const errorReportLimits = new Map();
+  function rateLimitErrorReports(req, res, next) {
+    const key = req.nsctUser.id;
+    const now = Date.now();
+    const window = 60 * 60 * 1000;
+    const max = 10;
+    const times = errorReportLimits.get(key) || [];
+    const recent = times.filter(t => t > now - window);
+    if (recent.length >= max) {
+      return res.status(429).json({ error: 'Too many reports. Please try again later.' });
+    }
+    recent.push(now);
+    errorReportLimits.set(key, recent);
+    next();
+  }
+
   // ---------- AUTH (uses main LMS session) ----------
 
   router.get('/auth/me', nsctAuth, async (req, res) => {
@@ -32,6 +49,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
         [u.id]
       );
       const profile = rows[0] || null;
+      const access = await userAccessSummary(u.id);
       res.json({
         user: {
           id: u.id,
@@ -41,6 +59,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
           has_profile: !!profile,
           ...(profile || {}),
         },
+        access,
       });
     } catch (err) {
       res.status(500).json({ error: 'Something went wrong.' });
@@ -68,6 +87,19 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
     }
   });
 
+  // ---------- PRODUCTS ----------
+
+  router.get('/products', async (req, res) => {
+    try {
+      const { rows } = await db.query(
+        'SELECT slug, name, description, price_pkr, features, sort_order FROM nsct_products WHERE active = true ORDER BY sort_order'
+      );
+      res.json({ products: rows });
+    } catch (err) {
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
+
   // ---------- COURSES ----------
 
   router.get('/courses', async (req, res) => {
@@ -77,26 +109,40 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
 
       const user = optionalUser(req);
       let practiceProgress = {};
+      let access = null;
       if (user) {
         const { rows } = await db.query(`
-          SELECT q.course_id, COUNT(*) as done, SUM(CASE WHEN pa.is_correct THEN 1 ELSE 0 END) as correct
+          SELECT q.course_id, q.set_type, COUNT(*) as done, SUM(CASE WHEN pa.is_correct THEN 1 ELSE 0 END) as correct
           FROM nsct_practice_answers pa
           JOIN nsct_questions q ON q.id = pa.question_id
           WHERE pa.user_id = $1 AND pa.id IN (
             SELECT DISTINCT ON (question_id) id FROM nsct_practice_answers
             WHERE user_id = $1 ORDER BY question_id, answered_at DESC
           )
-          GROUP BY q.course_id
+          GROUP BY q.course_id, q.set_type
         `, [user.id]);
-        rows.forEach(r => { practiceProgress[r.course_id] = { done: +r.done, correct: +r.correct }; });
+        rows.forEach(r => {
+          const key = `${r.course_id}:${r.set_type}`;
+          practiceProgress[key] = { done: +r.done, correct: +r.correct };
+        });
+        access = await userAccessSummary(user.id);
       }
+
+      const { rows: bankCounts } = await db.query(
+        "SELECT course_id, COUNT(*) as count FROM nsct_questions WHERE set_type = 'bank' AND status = 'approved' GROUP BY course_id"
+      );
+      const bankCountMap = {};
+      bankCounts.forEach(r => { bankCountMap[r.course_id] = +r.count; });
 
       res.json({
         courses: courses.map(c => ({
           ...c,
           topics: topics.filter(t => t.course_id === c.id),
-          practice: practiceProgress[c.id] || { done: 0, correct: 0 },
+          practice_sample: practiceProgress[`${c.id}:sample`] || { done: 0, correct: 0 },
+          practice_bank: practiceProgress[`${c.id}:bank`] || { done: 0, correct: 0 },
+          bank_count: bankCountMap[c.id] || 0,
         })),
+        access,
       });
     } catch (err) {
       console.error('NSCT courses error:', err);
@@ -138,7 +184,10 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
 
       res.json({
         course,
-        topics,
+        topics: topics.map(t => ({
+          ...t,
+          notes_md: t.is_free ? t.notes_md : null,
+        })),
         questions: questions.map(q => ({
           ...q,
           answered: answered[q.id] || null,
@@ -150,7 +199,76 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
     }
   });
 
-  // ---------- PRACTICE ----------
+  // ---------- PAID COURSE CONTENT ----------
+
+  router.get('/courses/:code/bank', nsctAuth, async (req, res) => {
+    try {
+      const code = req.params.code.toUpperCase();
+      const { rows: courses } = await db.query('SELECT id, code, name FROM nsct_courses WHERE code = $1', [code]);
+      if (!courses.length) return res.status(404).json({ error: 'Course not found.' });
+      const course = courses[0];
+
+      const allowed = await checkAccess(req.nsctUser.id, code, 'bank_questions');
+      if (!allowed) {
+        return res.status(403).json({ error: 'Upgrade your plan to access the full question bank.', locked: true });
+      }
+
+      const { rows: questions } = await db.query(`
+        SELECT q.id, q.code, q.topic_id, q.level, q.difficulty, q.stem, q.code_snippet, q.code_lang,
+               q.option_a, q.option_b, q.option_c, q.option_d, t.title as topic_name
+        FROM nsct_questions q
+        LEFT JOIN nsct_topics t ON t.id = q.topic_id
+        WHERE q.course_id = $1 AND q.set_type = 'bank' AND q.status = 'approved'
+        ORDER BY q.code
+      `, [course.id]);
+
+      let answered = {};
+      const { rows: ans } = await db.query(`
+        SELECT DISTINCT ON (question_id) question_id, chosen, is_correct
+        FROM nsct_practice_answers
+        WHERE user_id = $1
+        ORDER BY question_id, answered_at DESC
+      `, [req.nsctUser.id]);
+      ans.forEach(r => { answered[r.question_id] = r; });
+
+      res.json({
+        course,
+        questions: questions.map(q => ({
+          ...q,
+          answered: answered[q.id] || null,
+        })),
+      });
+    } catch (err) {
+      console.error('NSCT bank error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
+
+  router.get('/courses/:code/notes', nsctAuth, async (req, res) => {
+    try {
+      const code = req.params.code.toUpperCase();
+      const { rows: courses } = await db.query('SELECT id, code, name FROM nsct_courses WHERE code = $1', [code]);
+      if (!courses.length) return res.status(404).json({ error: 'Course not found.' });
+      const course = courses[0];
+
+      const allowed = await checkAccess(req.nsctUser.id, code, 'paid_notes');
+      if (!allowed) {
+        return res.status(403).json({ error: 'Upgrade your plan to access full course notes.', locked: true });
+      }
+
+      const { rows: topics } = await db.query(
+        'SELECT id, title, is_free, notes_md, sort_order FROM nsct_topics WHERE course_id = $1 AND notes_md IS NOT NULL ORDER BY sort_order',
+        [course.id]
+      );
+
+      res.json({ course, topics });
+    } catch (err) {
+      console.error('NSCT notes error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
+
+  // ---------- PRACTICE (sample + bank) ----------
 
   router.post('/practice/:questionId', nsctAuth, async (req, res) => {
     try {
@@ -162,12 +280,23 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
       const letter = chosen.toUpperCase();
 
       const { rows } = await db.query(
-        'SELECT answer, explanation, why_a, why_b, why_c, why_d FROM nsct_questions WHERE id = $1 AND set_type = $2',
-        [qid, 'sample']
+        `SELECT q.answer, q.explanation, q.why_a, q.why_b, q.why_c, q.why_d, q.set_type, q.course_id, c.code as course_code
+         FROM nsct_questions q
+         JOIN nsct_courses c ON c.id = q.course_id
+         WHERE q.id = $1 AND q.set_type IN ('sample', 'bank') AND q.status = 'approved'`,
+        [qid]
       );
       if (!rows.length) return res.status(404).json({ error: 'Question not found.' });
 
       const q = rows[0];
+
+      if (q.set_type === 'bank') {
+        const allowed = await checkAccess(req.nsctUser.id, q.course_code, 'bank_questions');
+        if (!allowed) {
+          return res.status(403).json({ error: 'Upgrade your plan to practice bank questions.', locked: true });
+        }
+      }
+
       const isCorrect = letter === q.answer;
 
       await db.query(
@@ -175,7 +304,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
         [req.nsctUser.id, qid, letter, isCorrect]
       );
 
-      trackEvent(req.nsctUser.id, 'practice_answer', { question_id: qid, correct: isCorrect });
+      trackEvent(req.nsctUser.id, 'practice_answer', { question_id: qid, correct: isCorrect, set_type: q.set_type });
 
       res.json({
         correct: isCorrect,
@@ -185,6 +314,34 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
       });
     } catch (err) {
       console.error('NSCT practice error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
+
+  // ---------- ERROR REPORTS ----------
+
+  router.post('/questions/:id/report', nsctAuth, rateLimitErrorReports, async (req, res) => {
+    try {
+      const qid = parseInt(req.params.id);
+      const { text } = req.body || {};
+      if (!text || text.trim().length < 10) {
+        return res.status(400).json({ error: 'Please describe the error in at least 10 characters.' });
+      }
+      if (text.length > 2000) {
+        return res.status(400).json({ error: 'Report text is too long (max 2000 characters).' });
+      }
+
+      const { rows } = await db.query('SELECT id FROM nsct_questions WHERE id = $1', [qid]);
+      if (!rows.length) return res.status(404).json({ error: 'Question not found.' });
+
+      await db.query(
+        'INSERT INTO nsct_error_reports (user_id, question_id, report_text) VALUES ($1, $2, $3)',
+        [req.nsctUser.id, qid, text.trim()]
+      );
+
+      res.json({ ok: true });
+    } catch (err) {
+      console.error('NSCT error report save:', err);
       res.status(500).json({ error: 'Something went wrong.' });
     }
   });
@@ -566,6 +723,8 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
         return aScore - bScore;
       })[0];
 
+      const access = await userAccessSummary(userId);
+
       res.json({
         attempts: submittedAttempts,
         in_progress: attempts.find(a => !a.submitted_at) || null,
@@ -573,6 +732,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
         improvement,
         course_progress: courseProgress,
         recommended: weakest ? { code: weakest.code, name: weakest.name } : null,
+        access,
       });
     } catch (err) {
       console.error('NSCT dashboard error:', err);
@@ -616,7 +776,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
     res.json({ ok: true });
   });
 
-  // ---------- ADMIN ----------
+  // ---------- ADMIN (basic leads, now in admin-routes.js for full portal) ----------
 
   router.get('/admin/leads', nsctAuth, nsctAdmin, async (req, res) => {
     try {

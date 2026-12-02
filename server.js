@@ -5638,9 +5638,12 @@ app.get('/sitemap.xml', async (req, res) => {
   res.type('application/xml').send(xml);
 });
 app.use('/api/nsct', require('./nsct/routes')({ currentUser, authRequired, adminRequired }));
+app.use('/api/nsct/admin', require('./nsct/admin-routes')({ currentUser, authRequired, adminRequired }));
 app.get('/nsct', (req, res) => res.sendFile(path.join(__dirname, 'public', 'nsct-landing.html')));
 app.get('/nsct/app', (req, res) => res.sendFile(path.join(__dirname, 'public', 'nsct-app.html')));
 app.get('/nsct/app/*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'nsct-app.html')));
+app.get('/nsct/admin', (req, res) => res.sendFile(path.join(__dirname, 'public', 'nsct-admin.html')));
+app.get('/nsct/admin/*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'nsct-admin.html')));
 app.use('/uploads', authGate, express.static(UPLOAD_DIR));
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'landing.html')));

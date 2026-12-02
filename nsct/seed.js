@@ -2,9 +2,11 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const db = require('../db');
 
 const SPEC_PATH = path.join(__dirname, '..', 'docs', 'nsct', 'NSCT_Free_Tier_Build_Spec.md');
+const BANK_DIR = path.join(__dirname, '..', 'docs', 'nsct', 'bank');
 
 const COURSES = [
   { code: 'PF',  name: 'Programming Fundamentals', sort_order: 1 },
@@ -19,8 +21,13 @@ const COURSES = [
   { code: 'AOA', name: 'Analysis of Algorithms', sort_order: 10 },
 ];
 
-const COURSE_CODE_TO_NAME = {};
-COURSES.forEach(c => { COURSE_CODE_TO_NAME[c.code] = c.name; });
+const VALID_COURSE_CODES = new Set(COURSES.map(c => c.code));
+
+const QUESTION_ID_RE = /^####\s+((?:D|S|B|M[1-6]|D[A-Z]{2,}|PB)-[A-Z]+-\d+)\s*$/;
+
+function contentHash(text) {
+  return crypto.createHash('sha256').update(text, 'utf8').digest('hex');
+}
 
 function parseMeta(lines) {
   const meta = {};
@@ -31,9 +38,23 @@ function parseMeta(lines) {
   return meta;
 }
 
+function setTypeFromCode(code) {
+  if (code.startsWith('D-')) return 'diagnostic';
+  if (code.startsWith('S-')) return 'sample';
+  if (code.startsWith('B-')) return 'bank';
+  if (/^M[1-6]-/.test(code)) return 'mock';
+  return 'bank';
+}
+
+function courseCodeFromQuestion(code) {
+  const m = code.match(/^(?:D|S|B|M[1-6]|D[A-Z]{2,}|PB)-([A-Z]+)-/);
+  if (!m) throw new Error(`Cannot extract course code from question ${code}`);
+  return m[1];
+}
+
 function parseQuestion(block) {
   const lines = block.split('\n');
-  const headMatch = lines[0].match(/^####\s+((?:D|S)-[A-Z]+-\d+)\s*$/);
+  const headMatch = lines[0].match(QUESTION_ID_RE);
   if (!headMatch) return null;
   const code = headMatch[1];
 
@@ -89,10 +110,12 @@ function parseQuestion(block) {
     }
   }
 
+  const rawContent = [stem, codeSnippet || '', optA[1], optB[1], optC[1], optD[1], answer, explMatch[1], whyA, whyB, whyC, whyD].join('\n');
+
   return {
     code,
-    course_code: code.match(/^[DS]-([A-Z]+)-/)[1],
-    set_type: code.startsWith('D-') ? 'diagnostic' : 'sample',
+    course_code: courseCodeFromQuestion(code),
+    set_type: setTypeFromCode(code),
     topic: meta.topic || '',
     level: meta.level || '',
     ga: meta.ga || '',
@@ -111,6 +134,7 @@ function parseQuestion(block) {
     why_b: whyB,
     why_c: whyC,
     why_d: whyD,
+    content_hash: contentHash(rawContent),
   };
 }
 
@@ -157,10 +181,10 @@ function parseCourseSections(content) {
   return sections;
 }
 
-function parseAllQuestions(content) {
+function parseQuestions(content, pattern) {
   const questions = [];
   const seen = new Set();
-  const regex = /^####\s+((?:D|S)-[A-Z]+-\d+)\s*$/gm;
+  const regex = new RegExp(pattern.source, 'gm');
   let match;
   const positions = [];
   while ((match = regex.exec(content)) !== null) {
@@ -182,6 +206,98 @@ function parseAllQuestions(content) {
   return questions;
 }
 
+function parseBankFile(filepath) {
+  const content = fs.readFileSync(filepath, 'utf8');
+  const filename = path.basename(filepath);
+
+  const courseMatch = filename.match(/^NSCT_Course_([A-Z]+)_Full\.md$/);
+  if (!courseMatch) throw new Error(`Bank file "${filename}" does not match expected naming pattern NSCT_Course_<CODE>_Full.md`);
+  const courseCode = courseMatch[1];
+  if (!VALID_COURSE_CODES.has(courseCode)) throw new Error(`Bank file "${filename}": unknown course code ${courseCode}`);
+
+  const questions = parseQuestions(content, QUESTION_ID_RE);
+  const bankQs = questions.filter(q => q.set_type === 'bank');
+
+  if (bankQs.length !== 80) {
+    throw new Error(`Bank file "${filename}": expected 80 B- questions, found ${bankQs.length}`);
+  }
+
+  for (const q of bankQs) {
+    if (q.course_code !== courseCode) {
+      throw new Error(`Bank file "${filename}": question ${q.code} has course code ${q.course_code}, expected ${courseCode}`);
+    }
+  }
+
+  const paidTopics = [];
+  const notesStart = content.indexOf('### Full Notes');
+  const bankStart = content.indexOf('### Question Bank');
+  if (notesStart !== -1 && bankStart !== -1) {
+    const notesSection = content.substring(notesStart, bankStart);
+    const topicRegex = /^###\s+(?!Full Notes)(.+)$/gm;
+    let tm;
+    const topicPositions = [];
+    while ((tm = topicRegex.exec(notesSection)) !== null) {
+      topicPositions.push({ title: tm[1].trim(), index: tm.index });
+    }
+    for (let t = 0; t < topicPositions.length; t++) {
+      const tEnd = t + 1 < topicPositions.length ? topicPositions[t + 1].index : notesSection.length;
+      const body = notesSection.substring(topicPositions[t].index, tEnd);
+      const afterHeading = body.indexOf('\n') + 1;
+      const notesMd = body.substring(afterHeading).trim();
+      paidTopics.push({
+        title: topicPositions[t].title,
+        notes_md: notesMd,
+        content_hash: contentHash(notesMd),
+      });
+    }
+  }
+
+  return { courseCode, questions: bankQs, paidTopics };
+}
+
+function discoverBankFiles() {
+  if (!fs.existsSync(BANK_DIR)) return [];
+  return fs.readdirSync(BANK_DIR)
+    .filter(f => /^NSCT_Course_[A-Z]+_Full\.md$/.test(f))
+    .sort()
+    .map(f => path.join(BANK_DIR, f));
+}
+
+async function upsertQuestion(client, q, courseId, topicId) {
+  const { rows: existing } = await client.query(
+    'SELECT id, content_hash, version FROM nsct_questions WHERE code = $1',
+    [q.code]
+  );
+
+  if (existing.length && existing[0].content_hash === q.content_hash) {
+    return 'unchanged';
+  }
+
+  const newVersion = existing.length ? existing[0].version + 1 : 1;
+
+  await client.query(`
+    INSERT INTO nsct_questions
+      (code, course_id, topic_id, set_type, level, ga, competency, difficulty,
+       stem, code_snippet, code_lang, option_a, option_b, option_c, option_d,
+       answer, explanation, why_a, why_b, why_c, why_d, status, content_hash, version)
+    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,'approved',$22,$23)
+    ON CONFLICT (code) DO UPDATE SET
+      course_id=$2, topic_id=$3, set_type=$4, level=$5, ga=$6, competency=$7,
+      difficulty=$8, stem=$9, code_snippet=$10, code_lang=$11,
+      option_a=$12, option_b=$13, option_c=$14, option_d=$15,
+      answer=$16, explanation=$17, why_a=$18, why_b=$19, why_c=$20, why_d=$21,
+      status='approved', content_hash=$22, version=$23
+  `, [
+    q.code, courseId, topicId, q.set_type, q.level, q.ga, q.competency,
+    q.difficulty, q.stem, q.code_snippet, q.code_lang,
+    q.option_a, q.option_b, q.option_c, q.option_d,
+    q.answer, q.explanation, q.why_a, q.why_b, q.why_c, q.why_d,
+    q.content_hash, newVersion,
+  ]);
+
+  return existing.length ? 'updated' : 'inserted';
+}
+
 async function seed() {
   if (!db.enabled()) {
     console.error('DATABASE_URL is not set. Cannot seed NSCT content.');
@@ -195,10 +311,10 @@ async function seed() {
 
   const content = fs.readFileSync(SPEC_PATH, 'utf8');
   const courseSections = parseCourseSections(content);
-  const questions = parseAllQuestions(content);
+  const specQuestions = parseQuestions(content, /^####\s+((?:D|S)-[A-Z]+-\d+)\s*$/);
 
-  const diagQuestions = questions.filter(q => q.set_type === 'diagnostic');
-  const sampleQuestions = questions.filter(q => q.set_type === 'sample');
+  const diagQuestions = specQuestions.filter(q => q.set_type === 'diagnostic');
+  const sampleQuestions = specQuestions.filter(q => q.set_type === 'sample');
 
   if (diagQuestions.length !== 20) {
     console.error(`Expected 20 diagnostic questions, found ${diagQuestions.length}`);
@@ -217,10 +333,33 @@ async function seed() {
     }
   }
 
-  console.log(`Parsed ${diagQuestions.length} diagnostic + ${sampleQuestions.length} sample questions from ${courseSections.length} courses.`);
+  const bankFiles = discoverBankFiles();
+  const bankData = [];
+  for (const fp of bankFiles) {
+    bankData.push(parseBankFile(fp));
+  }
+
+  const allCodes = new Set();
+  for (const q of specQuestions) {
+    if (allCodes.has(q.code)) throw new Error(`Duplicate question ID across files: ${q.code}`);
+    allCodes.add(q.code);
+  }
+  for (const bd of bankData) {
+    for (const q of bd.questions) {
+      if (allCodes.has(q.code)) throw new Error(`Duplicate question ID across files: ${q.code}`);
+      allCodes.add(q.code);
+    }
+  }
+
+  console.log(`Parsed ${diagQuestions.length} diagnostic + ${sampleQuestions.length} sample questions from spec.`);
+  if (bankData.length) {
+    const totalBank = bankData.reduce((s, bd) => s + bd.questions.length, 0);
+    console.log(`Parsed ${totalBank} bank questions from ${bankData.length} course pack file(s).`);
+  }
+
+  const summary = {};
 
   await db.withTransaction(async (client) => {
-    // Upsert courses
     for (const c of COURSES) {
       await client.query(`
         INSERT INTO nsct_courses (code, name, section, programme, sort_order)
@@ -229,28 +368,28 @@ async function seed() {
       `, [c.code, c.name, c.sort_order]);
     }
 
-    // Get course IDs
     const { rows: courseRows } = await client.query('SELECT id, code FROM nsct_courses');
     const courseMap = {};
     courseRows.forEach(r => { courseMap[r.code] = r.id; });
 
-    // Upsert topics (free + locked)
     const topicMap = {};
     for (const sec of courseSections) {
       const courseId = courseMap[sec.code];
       if (!courseId) throw new Error(`Course ${sec.code} not in DB`);
 
-      // Free topic
+      const freeHash = contentHash(sec.notesMd || '');
       const { rows: [freeTopic] } = await client.query(`
-        INSERT INTO nsct_topics (course_id, title, sort_order, is_free, notes_md)
-        VALUES ($1, $2, 0, true, $3)
+        INSERT INTO nsct_topics (course_id, title, sort_order, is_free, notes_md, content_hash, version)
+        VALUES ($1, $2, 0, true, $3, $4, 1)
         ON CONFLICT ON CONSTRAINT nsct_topics_course_id_title_key DO UPDATE
-          SET notes_md = $3, is_free = true, sort_order = 0
+          SET notes_md = $3, is_free = true, sort_order = 0,
+              content_hash = $4,
+              version = CASE WHEN nsct_topics.content_hash IS DISTINCT FROM $4
+                        THEN nsct_topics.version + 1 ELSE nsct_topics.version END
         RETURNING id
-      `, [courseId, sec.freeTopic, sec.notesMd]);
+      `, [courseId, sec.freeTopic, sec.notesMd, freeHash]);
       topicMap[`${sec.code}:${sec.freeTopic}`] = freeTopic.id;
 
-      // Locked topics
       for (let j = 0; j < sec.lockedTopics.length; j++) {
         const { rows: [lt] } = await client.query(`
           INSERT INTO nsct_topics (course_id, title, sort_order, is_free)
@@ -263,35 +402,66 @@ async function seed() {
       }
     }
 
-    // Upsert questions
-    for (const q of questions) {
-      const courseId = courseMap[q.course_code];
-      if (!courseId) throw new Error(`Unknown course code in question ${q.code}: ${q.course_code}`);
+    for (const bd of bankData) {
+      const courseId = courseMap[bd.courseCode];
+      if (!courseId) throw new Error(`Course ${bd.courseCode} not in DB for bank file`);
 
-      const topicKey = `${q.course_code}:${q.topic}`;
-      const topicId = topicMap[topicKey] || null;
-
-      await client.query(`
-        INSERT INTO nsct_questions
-          (code, course_id, topic_id, set_type, level, ga, competency, difficulty,
-           stem, code_snippet, code_lang, option_a, option_b, option_c, option_d,
-           answer, explanation, why_a, why_b, why_c, why_d, status)
-        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,'approved')
-        ON CONFLICT (code) DO UPDATE SET
-          course_id=$2, topic_id=$3, set_type=$4, level=$5, ga=$6, competency=$7,
-          difficulty=$8, stem=$9, code_snippet=$10, code_lang=$11,
-          option_a=$12, option_b=$13, option_c=$14, option_d=$15,
-          answer=$16, explanation=$17, why_a=$18, why_b=$19, why_c=$20, why_d=$21,
-          status='approved'
-      `, [
-        q.code, courseId, topicId, q.set_type, q.level, q.ga, q.competency,
-        q.difficulty, q.stem, q.code_snippet, q.code_lang,
-        q.option_a, q.option_b, q.option_c, q.option_d,
-        q.answer, q.explanation, q.why_a, q.why_b, q.why_c, q.why_d,
-      ]);
+      let topicOffset = 50;
+      for (const pt of bd.paidTopics) {
+        const { rows: [row] } = await client.query(`
+          INSERT INTO nsct_topics (course_id, title, sort_order, is_free, notes_md, content_hash, version)
+          VALUES ($1, $2, $3, false, $4, $5, 1)
+          ON CONFLICT ON CONSTRAINT nsct_topics_course_id_title_key DO UPDATE
+            SET notes_md = $4, is_free = false, sort_order = $3,
+                content_hash = $5,
+                version = CASE WHEN nsct_topics.content_hash IS DISTINCT FROM $5
+                          THEN nsct_topics.version + 1 ELSE nsct_topics.version END
+          RETURNING id
+        `, [courseId, pt.title, topicOffset, pt.notes_md, pt.content_hash]);
+        topicMap[`${bd.courseCode}:${pt.title}`] = row.id;
+        topicOffset++;
+      }
     }
 
-    // Upsert diagnostic test
+    const seededCodes = new Set();
+
+    for (const q of specQuestions) {
+      const courseId = courseMap[q.course_code];
+      if (!courseId) throw new Error(`Unknown course code in question ${q.code}: ${q.course_code}`);
+      const topicId = topicMap[`${q.course_code}:${q.topic}`] || null;
+      const result = await upsertQuestion(client, q, courseId, topicId);
+      const key = `spec:${q.course_code}`;
+      if (!summary[key]) summary[key] = { source: 'spec', course: q.course_code, inserted: 0, updated: 0, unchanged: 0 };
+      summary[key][result]++;
+      seededCodes.add(q.code);
+    }
+
+    for (const bd of bankData) {
+      const courseId = courseMap[bd.courseCode];
+      const key = `bank:${bd.courseCode}`;
+      if (!summary[key]) summary[key] = { source: 'bank', course: bd.courseCode, inserted: 0, updated: 0, unchanged: 0, retired: 0 };
+
+      for (const q of bd.questions) {
+        const topicId = topicMap[`${q.course_code}:${q.topic}`] || null;
+        const result = await upsertQuestion(client, q, courseId, topicId);
+        summary[key][result]++;
+        seededCodes.add(q.code);
+      }
+
+      const { rows: dbBankQs } = await client.query(
+        "SELECT code FROM nsct_questions WHERE course_id = $1 AND set_type = 'bank' AND status != 'retired'",
+        [courseId]
+      );
+      let retired = 0;
+      for (const row of dbBankQs) {
+        if (!seededCodes.has(row.code)) {
+          await client.query("UPDATE nsct_questions SET status = 'retired' WHERE code = $1", [row.code]);
+          retired++;
+        }
+      }
+      summary[key].retired = retired;
+    }
+
     await client.query(`
       INSERT INTO nsct_tests (code, title, type, duration_minutes, max_attempts_free)
       VALUES ('NSCT-DIAG-01', 'NSCT Free Diagnostic', 'diagnostic', 30, 2)
@@ -300,7 +470,6 @@ async function seed() {
 
     const { rows: [test] } = await client.query("SELECT id FROM nsct_tests WHERE code = 'NSCT-DIAG-01'");
 
-    // Link diagnostic questions to test in order
     await client.query('DELETE FROM nsct_test_questions WHERE test_id = $1', [test.id]);
     for (let pos = 0; pos < diagQuestions.length; pos++) {
       const { rows: [qRow] } = await client.query('SELECT id FROM nsct_questions WHERE code = $1', [diagQuestions[pos].code]);
@@ -309,15 +478,25 @@ async function seed() {
         [test.id, qRow.id, pos + 1]
       );
     }
-
-    console.log('Seed complete.');
   });
+
+  console.log('\n--- Seed Summary ---');
+  for (const [, s] of Object.entries(summary).sort((a, b) => a[0].localeCompare(b[0]))) {
+    const parts = [`${s.source}/${s.course}: ${s.inserted} inserted, ${s.updated} updated, ${s.unchanged} unchanged`];
+    if (s.retired) parts.push(`${s.retired} retired`);
+    console.log(parts.join(', '));
+  }
+  console.log('Seed complete.');
 }
 
-seed().then(() => {
-  db.end();
-  process.exit(0);
-}).catch(err => {
-  console.error('Seed failed:', err.message || err);
-  db.end().finally(() => process.exit(1));
-});
+module.exports = { parseQuestion, parseCourseSections, parseQuestions, parseBankFile, discoverBankFiles, seed };
+
+if (require.main === module) {
+  seed().then(() => {
+    db.end();
+    process.exit(0);
+  }).catch(err => {
+    console.error('Seed failed:', err.message || err);
+    db.end().finally(() => process.exit(1));
+  });
+}

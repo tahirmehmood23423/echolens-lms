@@ -20,7 +20,7 @@ function post(path, body) { return api(path, { method: 'POST', body: JSON.string
 function track(event, meta) { fetch(API + '/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event, meta }) }).catch(() => {}); }
 
 // ---- ROUTER ----
-const VIEWS = ['loading', 'login', 'signup', 'diagnostic', 'test', 'results', 'lessons', 'lesson', 'practice', 'dashboard', 'admin'];
+const VIEWS = ['loading', 'login', 'signup', 'diagnostic', 'test', 'results', 'lessons', 'lesson', 'practice', 'bank', 'bank-practice', 'notes', 'dashboard', 'admin'];
 
 function showView(name) {
   VIEWS.forEach(v => {
@@ -44,6 +44,9 @@ function route() {
   if (view === 'lessons') return showLessons();
   if (view === 'lesson' && params[0]) return showLesson(params[0]);
   if (view === 'practice' && params[0]) return showPractice(params[0]);
+  if (view === 'bank' && params[0]) return showBank(params[0]);
+  if (view === 'bank-practice' && params[0]) return showBankPractice(params[0]);
+  if (view === 'notes' && params[0]) return showNotes(params[0]);
   if (view === 'dashboard') return showDashboard();
   if (view === 'admin') return showAdmin();
   showDiagnosticIntro();
@@ -432,15 +435,20 @@ async function showLessons() {
     grid.innerHTML = '';
     data.courses.forEach(c => {
       const free = c.topics.find(t => t.is_free);
-      const pct = c.practice.done > 0 ? Math.round((c.practice.done / 20) * 100) : 0;
+      const samplePractice = c.practice_sample || c.practice || { done: 0, correct: 0 };
+      const bankPractice = c.practice_bank || { done: 0, correct: 0 };
+      const pct = samplePractice.done > 0 ? Math.round((samplePractice.done / 20) * 100) : 0;
       const card = document.createElement('div');
       card.className = 'card course-card';
       card.innerHTML = '<h3>' + esc(c.name) + '</h3>'
         + (free ? '<p class="topic">' + esc(free.title) + '</p>' : '')
-        + '<p class="progress">20 practice questions'
-        + (c.practice.done > 0 ? ' &middot; ' + c.practice.done + ' done, ' + c.practice.correct + ' correct' : '')
+        + '<p class="progress">20 sample questions'
+        + (samplePractice.done > 0 ? ' &middot; ' + samplePractice.done + ' done, ' + samplePractice.correct + ' correct' : '')
         + '</p>'
-        + '<div class="progress-bar"><div class="progress-bar-fill" style="width:' + pct + '%"></div></div>';
+        + '<div class="progress-bar"><div class="progress-bar-fill" style="width:' + pct + '%"></div></div>'
+        + (c.bank_count ? '<p class="progress" style="margin-top:6px;">' + c.bank_count + ' bank questions'
+          + (bankPractice.done > 0 ? ' &middot; ' + bankPractice.done + ' done' : '')
+          + '</p>' : '');
       card.onclick = () => { location.hash = '#lesson/' + c.code; };
       grid.appendChild(card);
     });
@@ -481,6 +489,14 @@ async function showLesson(code) {
     const correct = data.questions.filter(q => q.answered && q.answered.is_correct).length;
     if (done > 0) {
       html += '<p style="color:var(--gray-500); margin-bottom:16px;">' + done + ' of 20 done, ' + correct + ' correct</p>';
+    }
+
+    // Bank questions and paid notes (if user has access)
+    if (currentUser) {
+      html += '<div style="display:flex; flex-wrap:wrap; gap:8px; margin:16px 0;">';
+      html += '<a href="#bank/' + code + '" class="btn btn-teal btn-sm">Question Bank</a>';
+      html += '<a href="#notes/' + code + '" class="btn btn-secondary btn-sm">Full Notes</a>';
+      html += '</div>';
     }
 
     // Locked topics
@@ -585,6 +601,7 @@ function renderPracticeQuestion() {
     html += '</div>';
   }
 
+  html += renderReportButton(q.id);
   html += '</div>';
 
   // Nav
@@ -792,6 +809,284 @@ async function showAdmin() {
   } catch (ex) {
     area.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
   }
+}
+
+// ---- BANK QUESTIONS LIST ----
+async function showBank(code) {
+  showView('bank');
+  const area = document.getElementById('bankArea') || createViewArea('bank');
+  area.innerHTML = '<p class="text-center">Loading...</p>';
+  if (!currentUser) { window.location.href = '/login'; return; }
+
+  try {
+    const data = await api('/courses/' + code + '/bank');
+    const course = data.course;
+    let html = '<a href="#lesson/' + code + '" style="font-size:0.85rem;">&larr; ' + esc(course.name) + '</a>';
+    html += '<h2 style="color:var(--navy); margin:12px 0 4px;">Question Bank: ' + esc(course.name) + '</h2>';
+    html += '<p style="color:var(--gray-500); margin-bottom:16px;">' + data.questions.length + ' bank questions</p>';
+    html += '<a href="#bank-practice/' + code + '" class="btn btn-primary mb-16">Start Bank Practice</a>';
+
+    if (data.progress) {
+      html += '<p style="color:var(--gray-500); margin-bottom:16px;">' + data.progress.done + ' done, ' + data.progress.correct + ' correct</p>';
+    }
+
+    html += '<div class="card mb-24"><h3 style="color:var(--navy); margin-bottom:12px;">Questions</h3>';
+    html += '<table style="width:100%; font-size:0.85rem; border-collapse:collapse;">';
+    html += '<tr style="text-align:left; border-bottom:2px solid var(--gray-200);"><th style="padding:6px;">Code</th><th>Topic</th><th>Difficulty</th></tr>';
+    data.questions.forEach(q => {
+      html += '<tr style="border-bottom:1px solid var(--gray-100);">';
+      html += '<td style="padding:6px;">' + esc(q.code) + '</td>';
+      html += '<td>' + esc(q.topic_name || '') + '</td>';
+      html += '<td>' + esc(q.difficulty || '') + '</td>';
+      html += '</tr>';
+    });
+    html += '</table></div>';
+    area.innerHTML = html;
+  } catch (ex) {
+    if (ex.message.includes('Upgrade')) {
+      area.innerHTML = '<div class="card text-center" style="padding:40px;">'
+        + '<p style="font-size:1.1rem; color:var(--navy); margin-bottom:12px;">Bank questions require a paid plan</p>'
+        + '<p style="color:var(--gray-500); margin-bottom:16px;">' + esc(ex.message) + '</p>'
+        + '<a href="/nsct#pricing" class="btn btn-primary">View Plans</a>'
+        + '</div>';
+    } else {
+      area.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
+    }
+  }
+}
+
+// ---- BANK PRACTICE ----
+let bankPracticeState = null;
+
+async function showBankPractice(code) {
+  showView('bank-practice');
+  const area = document.getElementById('bankPracticeArea') || createViewArea('bank-practice');
+  area.innerHTML = '<p class="text-center">Loading...</p>';
+  if (!currentUser) { window.location.href = '/login'; return; }
+
+  try {
+    const data = await api('/courses/' + code + '/bank');
+    bankPracticeState = {
+      code,
+      course: data.course,
+      questions: data.questions,
+      current: 0,
+      revealed: {},
+    };
+    renderBankPracticeQuestion();
+  } catch (ex) {
+    if (ex.message.includes('Upgrade')) {
+      area.innerHTML = '<div class="card text-center" style="padding:40px;">'
+        + '<p style="font-size:1.1rem; color:var(--navy); margin-bottom:12px;">Bank questions require a paid plan</p>'
+        + '<a href="/nsct#pricing" class="btn btn-primary">View Plans</a></div>';
+    } else {
+      area.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
+    }
+  }
+}
+
+function renderBankPracticeQuestion() {
+  const area = document.getElementById('bankPracticeArea') || createViewArea('bank-practice');
+  const ps = bankPracticeState;
+  if (!ps || !ps.questions.length) {
+    area.innerHTML = '<div class="empty-state"><p>No bank questions available for this course.</p></div>';
+    return;
+  }
+  const q = ps.questions[ps.current];
+  const qNum = ps.current + 1;
+
+  let html = '<a href="#bank/' + ps.code + '" style="font-size:0.85rem;">&larr; ' + esc(ps.course.name) + ' Bank</a>';
+  html += '<div class="flex-between mt-16 mb-16">';
+  html += '<span class="question-meta">' + esc(q.topic_name || '') + ' &middot; Q' + qNum + ' of ' + ps.questions.length + '</span>';
+  html += '</div>';
+
+  html += '<div class="card question-card">';
+  html += '<div class="question-stem">' + esc(q.stem) + '</div>';
+  if (q.code_snippet) html += renderCode(q.code_snippet, q.code_lang);
+
+  const revealed = ps.revealed[q.id];
+
+  html += '<ul class="option-list">';
+  ['A', 'B', 'C', 'D'].forEach((letter, i) => {
+    const text = [q.option_a, q.option_b, q.option_c, q.option_d][i];
+    let cls = '';
+    if (revealed) {
+      if (letter === revealed.answer) cls = 'correct';
+      else if (letter === revealed.chosen && !revealed.correct) cls = 'wrong';
+    }
+    const clickable = !revealed;
+    html += '<li class="option-item ' + cls + '" ' + (clickable ? 'onclick="bankPracticeAnswer(\'' + letter + '\')"' : 'style="cursor:default;"') + '>';
+    html += '<span class="option-letter">' + letter + '</span>';
+    html += '<span>' + esc(text) + '</span>';
+    html += '</li>';
+  });
+  html += '</ul>';
+
+  if (revealed) {
+    html += '<div style="margin-top:12px; padding:12px; border-radius:8px; font-size:0.9rem;'
+      + (revealed.correct ? ' background:var(--green-50);' : ' background:var(--red-50);') + '">';
+    html += '<strong>' + (revealed.correct ? 'Correct!' : 'Incorrect.') + ' Answer: ' + esc(revealed.answer) + '</strong>';
+    html += '<p style="margin:8px 0;">' + esc(revealed.explanation) + '</p>';
+    if (revealed.why) {
+      ['A', 'B', 'C', 'D'].forEach(l => {
+        if (l !== revealed.answer && revealed.why[l]) {
+          html += '<p style="margin:2px 0;"><strong>' + l + '.</strong> ' + esc(revealed.why[l]) + '</p>';
+        }
+      });
+    }
+    html += '</div>';
+  }
+
+  html += renderReportButton(q.id);
+  html += '</div>';
+
+  html += '<div class="flex-between mt-16">';
+  html += '<button class="btn btn-secondary" ' + (ps.current === 0 ? 'disabled' : '') + ' onclick="bankPracticePrev()">Previous</button>';
+  if (ps.current < ps.questions.length - 1) {
+    html += '<button class="btn btn-primary" onclick="bankPracticeNext()">Next</button>';
+  } else {
+    html += '<button class="btn btn-primary" onclick="showBankPracticeSummary()">See Summary</button>';
+  }
+  html += '</div>';
+
+  area.innerHTML = html;
+}
+
+async function bankPracticeAnswer(letter) {
+  const q = bankPracticeState.questions[bankPracticeState.current];
+  if (bankPracticeState.revealed[q.id]) return;
+  try {
+    const data = await post('/practice/' + q.id, { chosen: letter });
+    bankPracticeState.revealed[q.id] = { chosen: letter, ...data };
+    q.answered = { chosen: letter, is_correct: data.correct };
+    renderBankPracticeQuestion();
+  } catch (ex) {
+    alert(ex.message);
+  }
+}
+
+function bankPracticeNext() {
+  if (bankPracticeState.current < bankPracticeState.questions.length - 1) {
+    bankPracticeState.current++;
+    renderBankPracticeQuestion();
+  }
+}
+
+function bankPracticePrev() {
+  if (bankPracticeState.current > 0) {
+    bankPracticeState.current--;
+    renderBankPracticeQuestion();
+  }
+}
+
+function showBankPracticeSummary() {
+  const area = document.getElementById('bankPracticeArea') || createViewArea('bank-practice');
+  const ps = bankPracticeState;
+  const answered = ps.questions.filter(q => ps.revealed[q.id] || q.answered);
+  const correct = answered.filter(q => (ps.revealed[q.id] && ps.revealed[q.id].correct) || (q.answered && q.answered.is_correct));
+
+  let html = '<div class="card text-center">';
+  html += '<h2 style="color:var(--navy); margin-bottom:8px;">Bank Practice Complete</h2>';
+  html += '<div class="score-big" style="color:var(--teal);">' + correct.length + ' / ' + answered.length + '</div>';
+  html += '<p style="color:var(--gray-500); margin:12px 0;">Score: ' + (answered.length ? Math.round((correct.length / answered.length) * 100) : 0) + '%</p>';
+  html += '<div class="flex-gap" style="justify-content:center; margin-top:16px;">';
+  html += '<a href="#bank/' + ps.code + '" class="btn btn-secondary">Back to Bank</a>';
+  html += '<a href="#lessons" class="btn btn-teal">All Courses</a>';
+  html += '</div></div>';
+  area.innerHTML = html;
+}
+
+// ---- PAID NOTES ----
+async function showNotes(code) {
+  showView('notes');
+  const area = document.getElementById('notesArea') || createViewArea('notes');
+  area.innerHTML = '<p class="text-center">Loading...</p>';
+  if (!currentUser) { window.location.href = '/login'; return; }
+
+  try {
+    const data = await api('/courses/' + code + '/notes');
+    const course = data.course;
+    let html = '<a href="#lesson/' + code + '" style="font-size:0.85rem;">&larr; ' + esc(course.name) + '</a>';
+    html += '<h2 style="color:var(--navy); margin:12px 0 16px;">Full Notes: ' + esc(course.name) + '</h2>';
+
+    data.topics.forEach(t => {
+      html += '<div class="card mb-16">';
+      html += '<h3 style="color:var(--teal); margin-bottom:12px;">' + esc(t.title) + '</h3>';
+      html += '<div class="notes-content">' + renderMarkdown(t.notes_md) + '</div>';
+      html += '</div>';
+    });
+
+    if (!data.topics.length) {
+      html += '<div class="empty-state"><p>No notes available for this course yet.</p></div>';
+    }
+
+    area.innerHTML = html;
+  } catch (ex) {
+    if (ex.message.includes('Upgrade')) {
+      area.innerHTML = '<div class="card text-center" style="padding:40px;">'
+        + '<p style="font-size:1.1rem; color:var(--navy); margin-bottom:12px;">Full notes require a paid plan</p>'
+        + '<p style="color:var(--gray-500); margin-bottom:16px;">' + esc(ex.message) + '</p>'
+        + '<a href="/nsct#pricing" class="btn btn-primary">View Plans</a></div>';
+    } else {
+      area.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
+    }
+  }
+}
+
+// ---- ERROR REPORT ----
+function renderReportButton(questionId) {
+  return '<div style="margin-top:12px; text-align:right;">'
+    + '<button class="btn btn-sm btn-ghost" style="font-size:0.8rem; color:var(--gray-500);" onclick="showReportForm(' + questionId + ')">Report an error</button>'
+    + '</div>';
+}
+
+function showReportForm(questionId) {
+  const existing = document.getElementById('reportForm-' + questionId);
+  if (existing) { existing.remove(); return; }
+
+  const container = document.createElement('div');
+  container.id = 'reportForm-' + questionId;
+  container.innerHTML = '<div class="card" style="margin-top:8px; padding:12px;">'
+    + '<textarea id="reportText-' + questionId + '" placeholder="Describe the error (at least 10 characters)..." style="width:100%; min-height:60px; padding:8px; border:1px solid var(--gray-300); border-radius:6px; font-size:0.85rem; resize:vertical; margin-bottom:8px;"></textarea>'
+    + '<div style="display:flex; gap:8px; justify-content:flex-end;">'
+    + '<button class="btn btn-sm btn-ghost" onclick="document.getElementById(\'reportForm-' + questionId + '\').remove()">Cancel</button>'
+    + '<button class="btn btn-sm btn-primary" onclick="submitReport(' + questionId + ')">Submit Report</button>'
+    + '</div></div>';
+
+  event.target.closest('.card, .question-card').appendChild(container);
+}
+
+async function submitReport(questionId) {
+  const textEl = document.getElementById('reportText-' + questionId);
+  if (!textEl) return;
+  const text = textEl.value.trim();
+  if (text.length < 10) { alert('Please describe the error in at least 10 characters.'); return; }
+  try {
+    await post('/questions/' + questionId + '/report', { text });
+    const form = document.getElementById('reportForm-' + questionId);
+    if (form) form.innerHTML = '<p style="color:var(--green-500); font-size:0.85rem; padding:8px;">Report submitted. Thank you.</p>';
+  } catch (ex) {
+    alert(ex.message);
+  }
+}
+
+function createViewArea(name) {
+  let view = document.getElementById('view-' + name);
+  if (!view) {
+    view = document.createElement('div');
+    view.id = 'view-' + name;
+    view.className = 'container';
+    document.querySelector('.nsct-main') || document.body;
+    const main = document.querySelector('.nsct-main') || document.querySelector('main') || document.body;
+    main.appendChild(view);
+  }
+  let area = document.getElementById(name + 'Area');
+  if (!area) {
+    area = document.createElement('div');
+    area.id = name + 'Area';
+    view.appendChild(area);
+  }
+  return area;
 }
 
 // ---- HELPERS ----

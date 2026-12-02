@@ -303,9 +303,10 @@ async function submitDiagnostic() {
       flagged: !!testState.flags[q.id],
       time_spent: 0,
     }));
-    const data = await post('/diagnostic/' + testState.attemptId + '/submit', { answers });
+    const aid = testState.attemptId;
+    await post('/diagnostic/' + aid + '/submit', { answers });
     testState = null;
-    location.hash = '#results/' + data.attempt_id || '';
+    location.hash = '#results/' + aid;
   } catch (ex) {
     alert('Submit failed: ' + ex.message);
   }

@@ -1,257 +1,256 @@
 'use strict';
 
 const express = require('express');
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
-const crypto = require('crypto');
 const db = require('../db');
 
-const router = express.Router();
+module.exports = function createNsctRouter({ currentUser, authRequired, adminRequired }) {
+  const router = express.Router();
 
-const JWT_SECRET = process.env.JWT_SECRET || 'echolens-dev-secret-change-in-production';
-const NSCT_COOKIE = 'nsct_token';
-const isProd = process.env.NODE_ENV === 'production' && process.env.RENDER === 'true';
+  function nsctAuth(req, res, next) {
+    const u = currentUser(req);
+    if (!u) return res.status(401).json({ error: 'Please sign in to continue.' });
+    req.nsctUser = u;
+    next();
+  }
 
-function signToken(user) {
-  return jwt.sign({ id: user.id, role: user.role, scope: 'nsct' }, JWT_SECRET, { expiresIn: '7d' });
-}
+  function nsctAdmin(req, res, next) {
+    if (req.nsctUser.role !== 'admin') return res.status(403).json({ error: 'Admin access only.' });
+    next();
+  }
 
-function setNsctCookie(res, token) {
-  res.cookie(NSCT_COOKIE, token, { httpOnly: true, sameSite: 'lax', secure: isProd, maxAge: 7 * 24 * 60 * 60 * 1000 });
-}
+  function optionalUser(req) {
+    try { return currentUser(req); } catch { return null; }
+  }
 
-function currentNsctUser(req) {
-  const t = req.cookies[NSCT_COOKIE];
-  if (!t) return null;
-  try {
-    const payload = jwt.verify(t, JWT_SECRET);
-    if (payload.scope !== 'nsct') return null;
-    return payload;
-  } catch { return null; }
-}
+  // ---------- AUTH (uses main LMS session) ----------
 
-function nsctAuth(req, res, next) {
-  const user = currentNsctUser(req);
-  if (!user) return res.status(401).json({ error: 'Please sign in to continue.' });
-  req.nsctUser = user;
-  next();
-}
-
-function nsctAdmin(req, res, next) {
-  if (req.nsctUser.role !== 'admin') return res.status(403).json({ error: 'Admin access only.' });
-  next();
-}
-
-// ---------- AUTH ----------
-
-router.post('/auth/register', async (req, res) => {
-  try {
-    const { full_name, email, password, whatsapp, university, programme, semester, city, consent } = req.body || {};
-    if (!full_name || !email || !password || !whatsapp || !university || !programme || !semester) {
-      return res.status(400).json({ error: 'All required fields must be filled.' });
+  router.get('/auth/me', nsctAuth, async (req, res) => {
+    try {
+      const u = req.nsctUser;
+      const { rows } = await db.query(
+        'SELECT whatsapp, university, programme, semester, city, created_at FROM nsct_profiles WHERE user_id = $1',
+        [u.id]
+      );
+      const profile = rows[0] || null;
+      res.json({
+        user: {
+          id: u.id,
+          full_name: u.name,
+          email: u.email,
+          role: u.role,
+          has_profile: !!profile,
+          ...(profile || {}),
+        },
+      });
+    } catch (err) {
+      res.status(500).json({ error: 'Something went wrong.' });
     }
-    if (password.length < 8) return res.status(400).json({ error: 'Password must be at least 8 characters.' });
+  });
 
-    const existing = await db.query('SELECT id FROM nsct_users WHERE email = $1', [email.toLowerCase().trim()]);
-    if (existing.rows.length) return res.status(409).json({ error: 'An account with this email already exists.' });
-
-    const hash = await bcrypt.hash(password, 10);
-    const { rows: [user] } = await db.query(`
-      INSERT INTO nsct_users (full_name, email, password_hash, whatsapp, university, programme, semester, city, consent)
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-      RETURNING id, full_name, email, role
-    `, [full_name.trim(), email.toLowerCase().trim(), hash, whatsapp.trim(), university.trim(), programme, semester, city || null, consent === true]);
-
-    const token = signToken(user);
-    setNsctCookie(res, token);
-    trackEvent(user.id, 'signup_complete');
-    res.json({ ok: true, user: { id: user.id, full_name: user.full_name, email: user.email, role: user.role } });
-  } catch (err) {
-    console.error('NSCT register error:', err);
-    res.status(500).json({ error: 'Something went wrong. Please try again.' });
-  }
-});
-
-router.post('/auth/login', async (req, res) => {
-  try {
-    const { email, password } = req.body || {};
-    if (!email || !password) return res.status(400).json({ error: 'Email and password are required.' });
-
-    const { rows } = await db.query('SELECT * FROM nsct_users WHERE email = $1', [email.toLowerCase().trim()]);
-    if (!rows.length) return res.status(401).json({ error: 'Invalid email or password.' });
-
-    const user = rows[0];
-    const match = await bcrypt.compare(password, user.password_hash);
-    if (!match) return res.status(401).json({ error: 'Invalid email or password.' });
-
-    const token = signToken(user);
-    setNsctCookie(res, token);
-    res.json({ ok: true, user: { id: user.id, full_name: user.full_name, email: user.email, role: user.role } });
-  } catch (err) {
-    console.error('NSCT login error:', err);
-    res.status(500).json({ error: 'Something went wrong. Please try again.' });
-  }
-});
-
-router.post('/auth/logout', (req, res) => {
-  res.clearCookie(NSCT_COOKIE);
-  res.json({ ok: true });
-});
-
-router.get('/auth/me', nsctAuth, async (req, res) => {
-  try {
-    const { rows } = await db.query(
-      'SELECT id, full_name, email, university, programme, semester, role, created_at FROM nsct_users WHERE id = $1',
-      [req.nsctUser.id]
-    );
-    if (!rows.length) return res.status(404).json({ error: 'User not found.' });
-    res.json({ user: rows[0] });
-  } catch (err) {
-    res.status(500).json({ error: 'Something went wrong.' });
-  }
-});
-
-// ---------- COURSES ----------
-
-router.get('/courses', async (req, res) => {
-  try {
-    const { rows: courses } = await db.query('SELECT id, code, name, sort_order FROM nsct_courses ORDER BY sort_order');
-    const { rows: topics } = await db.query('SELECT id, course_id, title, is_free, sort_order FROM nsct_topics ORDER BY sort_order');
-
-    const user = currentNsctUser(req);
-    let practiceProgress = {};
-    if (user) {
-      const { rows } = await db.query(`
-        SELECT q.course_id, COUNT(*) as done, SUM(CASE WHEN pa.is_correct THEN 1 ELSE 0 END) as correct
-        FROM nsct_practice_answers pa
-        JOIN nsct_questions q ON q.id = pa.question_id
-        WHERE pa.user_id = $1 AND pa.id IN (
-          SELECT DISTINCT ON (question_id) id FROM nsct_practice_answers
-          WHERE user_id = $1 ORDER BY question_id, answered_at DESC
-        )
-        GROUP BY q.course_id
-      `, [user.id]);
-      rows.forEach(r => { practiceProgress[r.course_id] = { done: +r.done, correct: +r.correct }; });
+  router.post('/profile', nsctAuth, async (req, res) => {
+    try {
+      const { whatsapp, university, programme, semester, city, consent } = req.body || {};
+      await db.query(`
+        INSERT INTO nsct_profiles (user_id, whatsapp, university, programme, semester, city, consent)
+        VALUES ($1, $2, $3, $4, $5, $6, $7)
+        ON CONFLICT (user_id) DO UPDATE SET
+          whatsapp = COALESCE(EXCLUDED.whatsapp, nsct_profiles.whatsapp),
+          university = COALESCE(EXCLUDED.university, nsct_profiles.university),
+          programme = COALESCE(EXCLUDED.programme, nsct_profiles.programme),
+          semester = COALESCE(EXCLUDED.semester, nsct_profiles.semester),
+          city = COALESCE(EXCLUDED.city, nsct_profiles.city),
+          consent = COALESCE(EXCLUDED.consent, nsct_profiles.consent)
+      `, [req.nsctUser.id, whatsapp || null, university || null, programme || null, semester || null, city || null, consent === true]);
+      res.json({ ok: true });
+    } catch (err) {
+      console.error('NSCT profile save error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
     }
+  });
 
-    res.json({
-      courses: courses.map(c => ({
-        ...c,
-        topics: topics.filter(t => t.course_id === c.id),
-        practice: practiceProgress[c.id] || { done: 0, correct: 0 },
-      })),
-    });
-  } catch (err) {
-    console.error('NSCT courses error:', err);
-    res.status(500).json({ error: 'Something went wrong.' });
-  }
-});
+  // ---------- COURSES ----------
 
-router.get('/courses/:code/sample', async (req, res) => {
-  try {
-    const { rows: courses } = await db.query('SELECT id, code, name FROM nsct_courses WHERE code = $1', [req.params.code.toUpperCase()]);
-    if (!courses.length) return res.status(404).json({ error: 'Course not found.' });
-    const course = courses[0];
+  router.get('/courses', async (req, res) => {
+    try {
+      const { rows: courses } = await db.query('SELECT id, code, name, sort_order FROM nsct_courses ORDER BY sort_order');
+      const { rows: topics } = await db.query('SELECT id, course_id, title, is_free, sort_order FROM nsct_topics ORDER BY sort_order');
 
-    const { rows: topics } = await db.query(
-      'SELECT id, title, is_free, notes_md, sort_order FROM nsct_topics WHERE course_id = $1 ORDER BY sort_order',
-      [course.id]
-    );
+      const user = optionalUser(req);
+      let practiceProgress = {};
+      if (user) {
+        const { rows } = await db.query(`
+          SELECT q.course_id, COUNT(*) as done, SUM(CASE WHEN pa.is_correct THEN 1 ELSE 0 END) as correct
+          FROM nsct_practice_answers pa
+          JOIN nsct_questions q ON q.id = pa.question_id
+          WHERE pa.user_id = $1 AND pa.id IN (
+            SELECT DISTINCT ON (question_id) id FROM nsct_practice_answers
+            WHERE user_id = $1 ORDER BY question_id, answered_at DESC
+          )
+          GROUP BY q.course_id
+        `, [user.id]);
+        rows.forEach(r => { practiceProgress[r.course_id] = { done: +r.done, correct: +r.correct }; });
+      }
 
-    const { rows: questions } = await db.query(`
-      SELECT q.id, q.code, q.topic_id, q.level, q.stem, q.code_snippet, q.code_lang,
-             q.option_a, q.option_b, q.option_c, q.option_d, t.title as topic_name
-      FROM nsct_questions q
-      LEFT JOIN nsct_topics t ON t.id = q.topic_id
-      WHERE q.course_id = $1 AND q.set_type = 'sample'
-      ORDER BY q.code
-    `, [course.id]);
-
-    const user = currentNsctUser(req);
-    let answered = {};
-    if (user) {
-      const { rows } = await db.query(`
-        SELECT DISTINCT ON (question_id) question_id, chosen, is_correct
-        FROM nsct_practice_answers
-        WHERE user_id = $1
-        ORDER BY question_id, answered_at DESC
-      `, [user.id]);
-      rows.forEach(r => { answered[r.question_id] = r; });
+      res.json({
+        courses: courses.map(c => ({
+          ...c,
+          topics: topics.filter(t => t.course_id === c.id),
+          practice: practiceProgress[c.id] || { done: 0, correct: 0 },
+        })),
+      });
+    } catch (err) {
+      console.error('NSCT courses error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
     }
+  });
 
-    res.json({
-      course,
-      topics,
-      questions: questions.map(q => ({
-        ...q,
-        answered: answered[q.id] || null,
-      })),
-    });
-  } catch (err) {
-    console.error('NSCT sample error:', err);
-    res.status(500).json({ error: 'Something went wrong.' });
-  }
-});
+  router.get('/courses/:code/sample', async (req, res) => {
+    try {
+      const { rows: courses } = await db.query('SELECT id, code, name FROM nsct_courses WHERE code = $1', [req.params.code.toUpperCase()]);
+      if (!courses.length) return res.status(404).json({ error: 'Course not found.' });
+      const course = courses[0];
 
-// ---------- PRACTICE ----------
+      const { rows: topics } = await db.query(
+        'SELECT id, title, is_free, notes_md, sort_order FROM nsct_topics WHERE course_id = $1 ORDER BY sort_order',
+        [course.id]
+      );
 
-router.post('/practice/:questionId', nsctAuth, async (req, res) => {
-  try {
-    const qid = parseInt(req.params.questionId);
-    const { chosen } = req.body || {};
-    if (!chosen || !['A', 'B', 'C', 'D'].includes(chosen.toUpperCase())) {
-      return res.status(400).json({ error: 'Pick an option A, B, C or D.' });
+      const { rows: questions } = await db.query(`
+        SELECT q.id, q.code, q.topic_id, q.level, q.stem, q.code_snippet, q.code_lang,
+               q.option_a, q.option_b, q.option_c, q.option_d, t.title as topic_name
+        FROM nsct_questions q
+        LEFT JOIN nsct_topics t ON t.id = q.topic_id
+        WHERE q.course_id = $1 AND q.set_type = 'sample'
+        ORDER BY q.code
+      `, [course.id]);
+
+      const user = optionalUser(req);
+      let answered = {};
+      if (user) {
+        const { rows } = await db.query(`
+          SELECT DISTINCT ON (question_id) question_id, chosen, is_correct
+          FROM nsct_practice_answers
+          WHERE user_id = $1
+          ORDER BY question_id, answered_at DESC
+        `, [user.id]);
+        rows.forEach(r => { answered[r.question_id] = r; });
+      }
+
+      res.json({
+        course,
+        topics,
+        questions: questions.map(q => ({
+          ...q,
+          answered: answered[q.id] || null,
+        })),
+      });
+    } catch (err) {
+      console.error('NSCT sample error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
     }
-    const letter = chosen.toUpperCase();
+  });
 
-    const { rows } = await db.query(
-      'SELECT answer, explanation, why_a, why_b, why_c, why_d FROM nsct_questions WHERE id = $1 AND set_type = $2',
-      [qid, 'sample']
-    );
-    if (!rows.length) return res.status(404).json({ error: 'Question not found.' });
+  // ---------- PRACTICE ----------
 
-    const q = rows[0];
-    const isCorrect = letter === q.answer;
+  router.post('/practice/:questionId', nsctAuth, async (req, res) => {
+    try {
+      const qid = parseInt(req.params.questionId);
+      const { chosen } = req.body || {};
+      if (!chosen || !['A', 'B', 'C', 'D'].includes(chosen.toUpperCase())) {
+        return res.status(400).json({ error: 'Pick an option A, B, C or D.' });
+      }
+      const letter = chosen.toUpperCase();
 
-    await db.query(
-      'INSERT INTO nsct_practice_answers (user_id, question_id, chosen, is_correct) VALUES ($1, $2, $3, $4)',
-      [req.nsctUser.id, qid, letter, isCorrect]
-    );
+      const { rows } = await db.query(
+        'SELECT answer, explanation, why_a, why_b, why_c, why_d FROM nsct_questions WHERE id = $1 AND set_type = $2',
+        [qid, 'sample']
+      );
+      if (!rows.length) return res.status(404).json({ error: 'Question not found.' });
 
-    trackEvent(req.nsctUser.id, 'practice_answer', { question_id: qid, correct: isCorrect });
+      const q = rows[0];
+      const isCorrect = letter === q.answer;
 
-    res.json({
-      correct: isCorrect,
-      answer: q.answer,
-      explanation: q.explanation,
-      why: { A: q.why_a, B: q.why_b, C: q.why_c, D: q.why_d },
-    });
-  } catch (err) {
-    console.error('NSCT practice error:', err);
-    res.status(500).json({ error: 'Something went wrong.' });
-  }
-});
+      await db.query(
+        'INSERT INTO nsct_practice_answers (user_id, question_id, chosen, is_correct) VALUES ($1, $2, $3, $4)',
+        [req.nsctUser.id, qid, letter, isCorrect]
+      );
 
-// ---------- DIAGNOSTIC ----------
+      trackEvent(req.nsctUser.id, 'practice_answer', { question_id: qid, correct: isCorrect });
 
-router.post('/diagnostic/start', nsctAuth, async (req, res) => {
-  try {
-    const userId = req.nsctUser.id;
-    const { rows: [test] } = await db.query("SELECT id, duration_minutes, max_attempts_free FROM nsct_tests WHERE code = 'NSCT-DIAG-01'");
-    if (!test) return res.status(500).json({ error: 'Diagnostic test not configured.' });
-
-    const { rows: existing } = await db.query(
-      'SELECT id, submitted_at, started_at, option_orders FROM nsct_attempts WHERE user_id = $1 AND test_id = $2 ORDER BY started_at',
-      [userId, test.id]
-    );
-
-    const submitted = existing.filter(a => a.submitted_at);
-    if (submitted.length >= test.max_attempts_free) {
-      return res.status(403).json({ error: 'You have used all your free diagnostic attempts.' });
+      res.json({
+        correct: isCorrect,
+        answer: q.answer,
+        explanation: q.explanation,
+        why: { A: q.why_a, B: q.why_b, C: q.why_c, D: q.why_d },
+      });
+    } catch (err) {
+      console.error('NSCT practice error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
     }
+  });
 
-    const inProgress = existing.find(a => !a.submitted_at);
-    if (inProgress) {
+  // ---------- DIAGNOSTIC ----------
+
+  router.post('/diagnostic/start', nsctAuth, async (req, res) => {
+    try {
+      const userId = req.nsctUser.id;
+      const { rows: [test] } = await db.query("SELECT id, duration_minutes, max_attempts_free FROM nsct_tests WHERE code = 'NSCT-DIAG-01'");
+      if (!test) return res.status(500).json({ error: 'Diagnostic test not configured.' });
+
+      const { rows: existing } = await db.query(
+        'SELECT id, submitted_at, started_at, option_orders FROM nsct_attempts WHERE user_id = $1 AND test_id = $2 ORDER BY started_at',
+        [userId, test.id]
+      );
+
+      const submitted = existing.filter(a => a.submitted_at);
+      if (submitted.length >= test.max_attempts_free) {
+        return res.status(403).json({ error: 'You have used all your free diagnostic attempts.' });
+      }
+
+      const inProgress = existing.find(a => !a.submitted_at);
+      if (inProgress) {
+        const { rows: questions } = await db.query(`
+          SELECT q.id, q.code, q.stem, q.code_snippet, q.code_lang,
+                 q.option_a, q.option_b, q.option_c, q.option_d,
+                 tq.position, t.title as topic_name, q.course_id
+          FROM nsct_test_questions tq
+          JOIN nsct_questions q ON q.id = tq.question_id
+          LEFT JOIN nsct_topics t ON t.id = q.topic_id
+          WHERE tq.test_id = $1
+          ORDER BY tq.position
+        `, [test.id]);
+
+        const { rows: saved } = await db.query(
+          'SELECT question_id, chosen, flagged FROM nsct_attempt_answers WHERE attempt_id = $1',
+          [inProgress.id]
+        );
+        const savedMap = {};
+        saved.forEach(s => { savedMap[s.question_id] = s; });
+
+        const { rows: courseRows } = await db.query('SELECT id, code, name FROM nsct_courses');
+        const courseMap = {};
+        courseRows.forEach(c => { courseMap[c.id] = c; });
+
+        const optionOrders = inProgress.option_orders || {};
+
+        return res.json({
+          attempt_id: inProgress.id,
+          attempt_number: existing.indexOf(inProgress) + 1,
+          duration_minutes: test.duration_minutes,
+          started_at: inProgress.started_at,
+          questions: questions.map(q => ({
+            id: q.id, code: q.code, position: q.position, stem: q.stem,
+            code_snippet: q.code_snippet, code_lang: q.code_lang,
+            course: courseMap[q.course_id] ? courseMap[q.course_id].name : '',
+            course_code: courseMap[q.course_id] ? courseMap[q.course_id].code : '',
+            topic: q.topic_name,
+            options: shuffleOptions(q, optionOrders),
+            saved: savedMap[q.id] || null,
+          })),
+        });
+      }
+
+      const optionOrders = {};
       const { rows: questions } = await db.query(`
         SELECT q.id, q.code, q.stem, q.code_snippet, q.code_lang,
                q.option_a, q.option_b, q.option_c, q.option_d,
@@ -263,24 +262,29 @@ router.post('/diagnostic/start', nsctAuth, async (req, res) => {
         ORDER BY tq.position
       `, [test.id]);
 
-      const { rows: saved } = await db.query(
-        'SELECT question_id, chosen, flagged FROM nsct_attempt_answers WHERE attempt_id = $1',
-        [inProgress.id]
-      );
-      const savedMap = {};
-      saved.forEach(s => { savedMap[s.question_id] = s; });
+      questions.forEach(q => {
+        const letters = ['A', 'B', 'C', 'D'];
+        const shuffled = [...letters].sort(() => Math.random() - 0.5);
+        optionOrders[String(q.id)] = shuffled;
+      });
+
+      const { rows: [attempt] } = await db.query(`
+        INSERT INTO nsct_attempts (user_id, test_id, total, option_orders)
+        VALUES ($1, $2, $3, $4)
+        RETURNING id, started_at
+      `, [userId, test.id, questions.length, JSON.stringify(optionOrders)]);
 
       const { rows: courseRows } = await db.query('SELECT id, code, name FROM nsct_courses');
       const courseMap = {};
       courseRows.forEach(c => { courseMap[c.id] = c; });
 
-      const optionOrders = inProgress.option_orders || {};
+      trackEvent(userId, 'diagnostic_start', { attempt_id: attempt.id, attempt_number: submitted.length + 1 });
 
-      return res.json({
-        attempt_id: inProgress.id,
-        attempt_number: existing.indexOf(inProgress) + 1,
+      res.json({
+        attempt_id: attempt.id,
+        attempt_number: submitted.length + 1,
         duration_minutes: test.duration_minutes,
-        started_at: inProgress.started_at,
+        started_at: attempt.started_at,
         questions: questions.map(q => ({
           id: q.id, code: q.code, position: q.position, stem: q.stem,
           code_snippet: q.code_snippet, code_lang: q.code_lang,
@@ -288,113 +292,35 @@ router.post('/diagnostic/start', nsctAuth, async (req, res) => {
           course_code: courseMap[q.course_id] ? courseMap[q.course_id].code : '',
           topic: q.topic_name,
           options: shuffleOptions(q, optionOrders),
-          saved: savedMap[q.id] || null,
+          saved: null,
         })),
       });
+    } catch (err) {
+      console.error('NSCT diagnostic start error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
     }
+  });
 
-    const optionOrders = {};
-    const { rows: questions } = await db.query(`
-      SELECT q.id, q.code, q.stem, q.code_snippet, q.code_lang,
-             q.option_a, q.option_b, q.option_c, q.option_d,
-             tq.position, t.title as topic_name, q.course_id
-      FROM nsct_test_questions tq
-      JOIN nsct_questions q ON q.id = tq.question_id
-      LEFT JOIN nsct_topics t ON t.id = q.topic_id
-      WHERE tq.test_id = $1
-      ORDER BY tq.position
-    `, [test.id]);
-
-    questions.forEach(q => {
-      const letters = ['A', 'B', 'C', 'D'];
-      const shuffled = [...letters].sort(() => Math.random() - 0.5);
-      optionOrders[String(q.id)] = shuffled;
-    });
-
-    const { rows: [attempt] } = await db.query(`
-      INSERT INTO nsct_attempts (user_id, test_id, total, option_orders)
-      VALUES ($1, $2, $3, $4)
-      RETURNING id, started_at
-    `, [userId, test.id, questions.length, JSON.stringify(optionOrders)]);
-
-    const { rows: courseRows } = await db.query('SELECT id, code, name FROM nsct_courses');
-    const courseMap = {};
-    courseRows.forEach(c => { courseMap[c.id] = c; });
-
-    trackEvent(userId, 'diagnostic_start', { attempt_id: attempt.id, attempt_number: submitted.length + 1 });
-
-    res.json({
-      attempt_id: attempt.id,
-      attempt_number: submitted.length + 1,
-      duration_minutes: test.duration_minutes,
-      started_at: attempt.started_at,
-      questions: questions.map(q => ({
-        id: q.id, code: q.code, position: q.position, stem: q.stem,
-        code_snippet: q.code_snippet, code_lang: q.code_lang,
-        course: courseMap[q.course_id] ? courseMap[q.course_id].name : '',
-        course_code: courseMap[q.course_id] ? courseMap[q.course_id].code : '',
-        topic: q.topic_name,
-        options: shuffleOptions(q, optionOrders),
-        saved: null,
-      })),
-    });
-  } catch (err) {
-    console.error('NSCT diagnostic start error:', err);
-    res.status(500).json({ error: 'Something went wrong.' });
+  function shuffleOptions(q, optionOrders) {
+    const order = optionOrders[String(q.id)] || ['A', 'B', 'C', 'D'];
+    const map = { A: q.option_a, B: q.option_b, C: q.option_c, D: q.option_d };
+    return order.map(letter => ({ label: letter, text: map[letter] }));
   }
-});
 
-function shuffleOptions(q, optionOrders) {
-  const order = optionOrders[String(q.id)] || ['A', 'B', 'C', 'D'];
-  const map = { A: q.option_a, B: q.option_b, C: q.option_c, D: q.option_d };
-  return order.map(letter => ({ label: letter, text: map[letter] }));
-}
+  router.post('/diagnostic/:attemptId/save', nsctAuth, async (req, res) => {
+    try {
+      const attemptId = parseInt(req.params.attemptId);
+      const { answers } = req.body || {};
+      if (!Array.isArray(answers)) return res.status(400).json({ error: 'Answers array required.' });
 
-router.post('/diagnostic/:attemptId/save', nsctAuth, async (req, res) => {
-  try {
-    const attemptId = parseInt(req.params.attemptId);
-    const { answers } = req.body || {};
-    if (!Array.isArray(answers)) return res.status(400).json({ error: 'Answers array required.' });
+      const { rows: [attempt] } = await db.query(
+        'SELECT id, user_id, submitted_at FROM nsct_attempts WHERE id = $1',
+        [attemptId]
+      );
+      if (!attempt) return res.status(404).json({ error: 'Attempt not found.' });
+      if (attempt.user_id !== req.nsctUser.id) return res.status(403).json({ error: 'Not your attempt.' });
+      if (attempt.submitted_at) return res.status(400).json({ error: 'Already submitted.' });
 
-    const { rows: [attempt] } = await db.query(
-      'SELECT id, user_id, submitted_at FROM nsct_attempts WHERE id = $1',
-      [attemptId]
-    );
-    if (!attempt) return res.status(404).json({ error: 'Attempt not found.' });
-    if (attempt.user_id !== req.nsctUser.id) return res.status(403).json({ error: 'Not your attempt.' });
-    if (attempt.submitted_at) return res.status(400).json({ error: 'Already submitted.' });
-
-    for (const ans of answers) {
-      if (!ans.question_id) continue;
-      await db.query(`
-        INSERT INTO nsct_attempt_answers (attempt_id, question_id, chosen, flagged, time_spent_sec)
-        VALUES ($1, $2, $3, $4, $5)
-        ON CONFLICT (attempt_id, question_id) DO UPDATE SET
-          chosen = $3, flagged = $4, time_spent_sec = $5
-      `, [attemptId, ans.question_id, ans.chosen || null, ans.flagged || false, ans.time_spent || 0]);
-    }
-
-    res.json({ ok: true });
-  } catch (err) {
-    console.error('NSCT save error:', err);
-    res.status(500).json({ error: 'Something went wrong.' });
-  }
-});
-
-router.post('/diagnostic/:attemptId/submit', nsctAuth, async (req, res) => {
-  try {
-    const attemptId = parseInt(req.params.attemptId);
-    const { answers } = req.body || {};
-
-    const { rows: [attempt] } = await db.query(
-      'SELECT id, user_id, test_id, started_at, submitted_at, option_orders FROM nsct_attempts WHERE id = $1',
-      [attemptId]
-    );
-    if (!attempt) return res.status(404).json({ error: 'Attempt not found.' });
-    if (attempt.user_id !== req.nsctUser.id) return res.status(403).json({ error: 'Not your attempt.' });
-    if (attempt.submitted_at) return res.status(400).json({ error: 'Already submitted.' });
-
-    if (Array.isArray(answers)) {
       for (const ans of answers) {
         if (!ans.question_id) continue;
         await db.query(`
@@ -404,332 +330,362 @@ router.post('/diagnostic/:attemptId/submit', nsctAuth, async (req, res) => {
             chosen = $3, flagged = $4, time_spent_sec = $5
         `, [attemptId, ans.question_id, ans.chosen || null, ans.flagged || false, ans.time_spent || 0]);
       }
+
+      res.json({ ok: true });
+    } catch (err) {
+      console.error('NSCT save error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
     }
+  });
 
-    const { rows: testQs } = await db.query(`
-      SELECT q.id, q.answer, q.course_id, q.level
-      FROM nsct_test_questions tq
-      JOIN nsct_questions q ON q.id = tq.question_id
-      WHERE tq.test_id = $1
-    `, [attempt.test_id]);
+  router.post('/diagnostic/:attemptId/submit', nsctAuth, async (req, res) => {
+    try {
+      const attemptId = parseInt(req.params.attemptId);
+      const { answers } = req.body || {};
 
-    const { rows: savedAnswers } = await db.query(
-      'SELECT question_id, chosen FROM nsct_attempt_answers WHERE attempt_id = $1',
-      [attemptId]
-    );
-    const answerMap = {};
-    savedAnswers.forEach(a => { answerMap[a.question_id] = a.chosen; });
+      const { rows: [attempt] } = await db.query(
+        'SELECT id, user_id, test_id, started_at, submitted_at, option_orders FROM nsct_attempts WHERE id = $1',
+        [attemptId]
+      );
+      if (!attempt) return res.status(404).json({ error: 'Attempt not found.' });
+      if (attempt.user_id !== req.nsctUser.id) return res.status(403).json({ error: 'Not your attempt.' });
+      if (attempt.submitted_at) return res.status(400).json({ error: 'Already submitted.' });
 
-    let score = 0;
-    for (const q of testQs) {
-      const chosen = answerMap[q.id] || null;
-      const optionOrders = attempt.option_orders || {};
-      const order = optionOrders[String(q.id)];
-      let originalChosen = chosen;
-      if (chosen && order) {
-        const idx = ['A', 'B', 'C', 'D'].indexOf(chosen);
-        if (idx >= 0 && order[idx]) originalChosen = order[idx];
+      if (Array.isArray(answers)) {
+        for (const ans of answers) {
+          if (!ans.question_id) continue;
+          await db.query(`
+            INSERT INTO nsct_attempt_answers (attempt_id, question_id, chosen, flagged, time_spent_sec)
+            VALUES ($1, $2, $3, $4, $5)
+            ON CONFLICT (attempt_id, question_id) DO UPDATE SET
+              chosen = $3, flagged = $4, time_spent_sec = $5
+          `, [attemptId, ans.question_id, ans.chosen || null, ans.flagged || false, ans.time_spent || 0]);
+        }
       }
-      const correct = originalChosen === q.answer;
-      if (correct) score++;
+
+      const { rows: testQs } = await db.query(`
+        SELECT q.id, q.answer, q.course_id, q.level
+        FROM nsct_test_questions tq
+        JOIN nsct_questions q ON q.id = tq.question_id
+        WHERE tq.test_id = $1
+      `, [attempt.test_id]);
+
+      const { rows: savedAnswers } = await db.query(
+        'SELECT question_id, chosen FROM nsct_attempt_answers WHERE attempt_id = $1',
+        [attemptId]
+      );
+      const answerMap = {};
+      savedAnswers.forEach(a => { answerMap[a.question_id] = a.chosen; });
+
+      let score = 0;
+      for (const q of testQs) {
+        const chosen = answerMap[q.id] || null;
+        const optionOrders = attempt.option_orders || {};
+        const order = optionOrders[String(q.id)];
+        let originalChosen = chosen;
+        if (chosen && order) {
+          const idx = ['A', 'B', 'C', 'D'].indexOf(chosen);
+          if (idx >= 0 && order[idx]) originalChosen = order[idx];
+        }
+        const correct = originalChosen === q.answer;
+        if (correct) score++;
+
+        await db.query(`
+          UPDATE nsct_attempt_answers SET is_correct = $1
+          WHERE attempt_id = $2 AND question_id = $3
+        `, [correct, attemptId, q.id]);
+      }
+
+      const total = testQs.length;
+      const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+      let band;
+      if (pct >= 80) band = 'Strong';
+      else if (pct >= 60) band = 'On track';
+      else if (pct >= 40) band = 'Needs work';
+      else band = 'At risk';
+
+      const timeTaken = Math.round((Date.now() - new Date(attempt.started_at).getTime()) / 1000);
 
       await db.query(`
-        UPDATE nsct_attempt_answers SET is_correct = $1
-        WHERE attempt_id = $2 AND question_id = $3
-      `, [correct, attemptId, q.id]);
+        UPDATE nsct_attempts SET submitted_at = now(), time_taken_sec = $1, score = $2, total = $3, band = $4
+        WHERE id = $5
+      `, [timeTaken, score, total, band, attemptId]);
+
+      trackEvent(req.nsctUser.id, 'diagnostic_submit', { attempt_id: attemptId, score, total, band });
+
+      res.json({ ok: true, score, total, band, percentage: pct, time_taken_sec: timeTaken });
+    } catch (err) {
+      console.error('NSCT submit error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
     }
+  });
 
-    const total = testQs.length;
-    const pct = total > 0 ? Math.round((score / total) * 100) : 0;
-    let band;
-    if (pct >= 80) band = 'Strong';
-    else if (pct >= 60) band = 'On track';
-    else if (pct >= 40) band = 'Needs work';
-    else band = 'At risk';
+  router.get('/attempts/:attemptId/review', nsctAuth, async (req, res) => {
+    try {
+      const attemptId = parseInt(req.params.attemptId);
+      const { rows: [attempt] } = await db.query(
+        'SELECT * FROM nsct_attempts WHERE id = $1',
+        [attemptId]
+      );
+      if (!attempt) return res.status(404).json({ error: 'Attempt not found.' });
+      if (attempt.user_id !== req.nsctUser.id && req.nsctUser.role !== 'admin') {
+        return res.status(403).json({ error: 'Not your attempt.' });
+      }
+      if (!attempt.submitted_at) return res.status(400).json({ error: 'Not yet submitted.' });
 
-    const timeTaken = Math.round((Date.now() - new Date(attempt.started_at).getTime()) / 1000);
-
-    await db.query(`
-      UPDATE nsct_attempts SET submitted_at = now(), time_taken_sec = $1, score = $2, total = $3, band = $4
-      WHERE id = $5
-    `, [timeTaken, score, total, band, attemptId]);
-
-    trackEvent(req.nsctUser.id, 'diagnostic_submit', { attempt_id: attemptId, score, total, band });
-
-    res.json({ ok: true, score, total, band, percentage: pct, time_taken_sec: timeTaken });
-  } catch (err) {
-    console.error('NSCT submit error:', err);
-    res.status(500).json({ error: 'Something went wrong.' });
-  }
-});
-
-router.get('/attempts/:attemptId/review', nsctAuth, async (req, res) => {
-  try {
-    const attemptId = parseInt(req.params.attemptId);
-    const { rows: [attempt] } = await db.query(
-      'SELECT * FROM nsct_attempts WHERE id = $1',
-      [attemptId]
-    );
-    if (!attempt) return res.status(404).json({ error: 'Attempt not found.' });
-    if (attempt.user_id !== req.nsctUser.id && req.nsctUser.role !== 'admin') {
-      return res.status(403).json({ error: 'Not your attempt.' });
-    }
-    if (!attempt.submitted_at) return res.status(400).json({ error: 'Not yet submitted.' });
-
-    const { rows: answers } = await db.query(`
-      SELECT aa.question_id, aa.chosen, aa.is_correct, aa.flagged, aa.time_spent_sec,
-             q.code, q.stem, q.code_snippet, q.code_lang,
-             q.option_a, q.option_b, q.option_c, q.option_d,
-             q.answer, q.explanation, q.why_a, q.why_b, q.why_c, q.why_d,
-             q.course_id, q.level, q.topic_id,
-             c.code as course_code, c.name as course_name,
-             t.title as topic_name,
-             tq.position
-      FROM nsct_attempt_answers aa
-      JOIN nsct_questions q ON q.id = aa.question_id
-      JOIN nsct_courses c ON c.id = q.course_id
-      LEFT JOIN nsct_topics t ON t.id = q.topic_id
-      LEFT JOIN nsct_test_questions tq ON tq.question_id = q.id AND tq.test_id = $2
-      WHERE aa.attempt_id = $1
-      ORDER BY tq.position
-    `, [attemptId, attempt.test_id]);
-
-    const optionOrders = attempt.option_orders || {};
-    const byLevel = {};
-    const byCourse = {};
-
-    answers.forEach(a => {
-      if (!byLevel[a.level]) byLevel[a.level] = { total: 0, correct: 0 };
-      byLevel[a.level].total++;
-      if (a.is_correct) byLevel[a.level].correct++;
-
-      if (!byCourse[a.course_code]) byCourse[a.course_code] = { name: a.course_name, total: 0, correct: 0 };
-      byCourse[a.course_code].total++;
-      if (a.is_correct) byCourse[a.course_code].correct++;
-    });
-
-    const weakCourses = Object.entries(byCourse)
-      .sort((a, b) => (a[1].correct / a[1].total) - (b[1].correct / b[1].total))
-      .slice(0, 3)
-      .map(([code, data]) => ({ code, ...data }));
-
-    res.json({
-      attempt: {
-        id: attempt.id,
-        score: attempt.score,
-        total: attempt.total,
-        band: attempt.band,
-        percentage: attempt.total ? Math.round((attempt.score / attempt.total) * 100) : 0,
-        started_at: attempt.started_at,
-        submitted_at: attempt.submitted_at,
-        time_taken_sec: attempt.time_taken_sec,
-      },
-      by_course: byCourse,
-      by_level: byLevel,
-      weak_courses: weakCourses,
-      questions: answers.map(a => ({
-        id: a.question_id,
-        code: a.code,
-        position: a.position,
-        stem: a.stem,
-        code_snippet: a.code_snippet,
-        code_lang: a.code_lang,
-        course: a.course_name,
-        course_code: a.course_code,
-        topic: a.topic_name,
-        level: a.level,
-        options: shuffleOptionsReview(a, optionOrders),
-        chosen: a.chosen,
-        is_correct: a.is_correct,
-        flagged: a.flagged,
-        answer: a.answer,
-        explanation: a.explanation,
-        why: { A: a.why_a, B: a.why_b, C: a.why_c, D: a.why_d },
-      })),
-    });
-  } catch (err) {
-    console.error('NSCT review error:', err);
-    res.status(500).json({ error: 'Something went wrong.' });
-  }
-});
-
-function shuffleOptionsReview(q, optionOrders) {
-  const order = optionOrders[String(q.question_id)] || ['A', 'B', 'C', 'D'];
-  const map = { A: q.option_a, B: q.option_b, C: q.option_c, D: q.option_d };
-  return order.map(letter => ({ label: letter, text: map[letter] }));
-}
-
-// ---------- DASHBOARD ----------
-
-router.get('/me/dashboard', nsctAuth, async (req, res) => {
-  try {
-    const userId = req.nsctUser.id;
-
-    const { rows: attempts } = await db.query(`
-      SELECT id, started_at, submitted_at, score, total, band, time_taken_sec
-      FROM nsct_attempts WHERE user_id = $1
-      ORDER BY started_at
-    `, [userId]);
-
-    const submittedAttempts = attempts.filter(a => a.submitted_at);
-    const bestAttempt = submittedAttempts.reduce((best, a) => (!best || a.score > best.score) ? a : best, null);
-    let improvement = null;
-    if (submittedAttempts.length >= 2) {
-      improvement = submittedAttempts[submittedAttempts.length - 1].score - submittedAttempts[0].score;
-    }
-
-    const { rows: courseProgress } = await db.query(`
-      SELECT c.code, c.name,
-        COALESCE(diag.correct, 0) as diag_correct,
-        COALESCE(diag.total, 0) as diag_total,
-        COALESCE(prac.done, 0) as practice_done,
-        COALESCE(prac.correct, 0) as practice_correct
-      FROM nsct_courses c
-      LEFT JOIN LATERAL (
-        SELECT SUM(CASE WHEN aa.is_correct THEN 1 ELSE 0 END) as correct, COUNT(*) as total
+      const { rows: answers } = await db.query(`
+        SELECT aa.question_id, aa.chosen, aa.is_correct, aa.flagged, aa.time_spent_sec,
+               q.code, q.stem, q.code_snippet, q.code_lang,
+               q.option_a, q.option_b, q.option_c, q.option_d,
+               q.answer, q.explanation, q.why_a, q.why_b, q.why_c, q.why_d,
+               q.course_id, q.level, q.topic_id,
+               c.code as course_code, c.name as course_name,
+               t.title as topic_name,
+               tq.position
         FROM nsct_attempt_answers aa
         JOIN nsct_questions q ON q.id = aa.question_id
-        JOIN nsct_attempts a ON a.id = aa.attempt_id
-        WHERE a.user_id = $1 AND a.submitted_at IS NOT NULL AND q.course_id = c.id
-          AND a.id = (SELECT id FROM nsct_attempts WHERE user_id = $1 AND submitted_at IS NOT NULL ORDER BY score DESC LIMIT 1)
-      ) diag ON true
-      LEFT JOIN LATERAL (
-        SELECT COUNT(*) as done, SUM(CASE WHEN pa.is_correct THEN 1 ELSE 0 END) as correct
-        FROM nsct_practice_answers pa
-        JOIN nsct_questions q ON q.id = pa.question_id
-        WHERE pa.user_id = $1 AND q.course_id = c.id
-          AND pa.id IN (SELECT DISTINCT ON (question_id) id FROM nsct_practice_answers WHERE user_id = $1 ORDER BY question_id, answered_at DESC)
-      ) prac ON true
-      ORDER BY c.sort_order
-    `, [userId]);
+        JOIN nsct_courses c ON c.id = q.course_id
+        LEFT JOIN nsct_topics t ON t.id = q.topic_id
+        LEFT JOIN nsct_test_questions tq ON tq.question_id = q.id AND tq.test_id = $2
+        WHERE aa.attempt_id = $1
+        ORDER BY tq.position
+      `, [attemptId, attempt.test_id]);
 
-    const weakest = [...courseProgress].sort((a, b) => {
-      const aScore = (a.diag_total > 0 ? a.diag_correct / a.diag_total : 0);
-      const bScore = (b.diag_total > 0 ? b.diag_correct / b.diag_total : 0);
-      return aScore - bScore;
-    })[0];
+      const optionOrders = attempt.option_orders || {};
+      const byLevel = {};
+      const byCourse = {};
 
-    res.json({
-      attempts: submittedAttempts,
-      in_progress: attempts.find(a => !a.submitted_at) || null,
-      best: bestAttempt,
-      improvement,
-      course_progress: courseProgress,
-      recommended: weakest ? { code: weakest.code, name: weakest.name } : null,
-    });
-  } catch (err) {
-    console.error('NSCT dashboard error:', err);
-    res.status(500).json({ error: 'Something went wrong.' });
+      answers.forEach(a => {
+        if (!byLevel[a.level]) byLevel[a.level] = { total: 0, correct: 0 };
+        byLevel[a.level].total++;
+        if (a.is_correct) byLevel[a.level].correct++;
+
+        if (!byCourse[a.course_code]) byCourse[a.course_code] = { name: a.course_name, total: 0, correct: 0 };
+        byCourse[a.course_code].total++;
+        if (a.is_correct) byCourse[a.course_code].correct++;
+      });
+
+      const weakCourses = Object.entries(byCourse)
+        .sort((a, b) => (a[1].correct / a[1].total) - (b[1].correct / b[1].total))
+        .slice(0, 3)
+        .map(([code, data]) => ({ code, ...data }));
+
+      res.json({
+        attempt: {
+          id: attempt.id,
+          score: attempt.score,
+          total: attempt.total,
+          band: attempt.band,
+          percentage: attempt.total ? Math.round((attempt.score / attempt.total) * 100) : 0,
+          started_at: attempt.started_at,
+          submitted_at: attempt.submitted_at,
+          time_taken_sec: attempt.time_taken_sec,
+        },
+        by_course: byCourse,
+        by_level: byLevel,
+        weak_courses: weakCourses,
+        questions: answers.map(a => ({
+          id: a.question_id,
+          code: a.code,
+          position: a.position,
+          stem: a.stem,
+          code_snippet: a.code_snippet,
+          code_lang: a.code_lang,
+          course: a.course_name,
+          course_code: a.course_code,
+          topic: a.topic_name,
+          level: a.level,
+          options: shuffleOptionsReview(a, optionOrders),
+          chosen: a.chosen,
+          is_correct: a.is_correct,
+          flagged: a.flagged,
+          answer: a.answer,
+          explanation: a.explanation,
+          why: { A: a.why_a, B: a.why_b, C: a.why_c, D: a.why_d },
+        })),
+      });
+    } catch (err) {
+      console.error('NSCT review error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
+
+  function shuffleOptionsReview(q, optionOrders) {
+    const order = optionOrders[String(q.question_id)] || ['A', 'B', 'C', 'D'];
+    const map = { A: q.option_a, B: q.option_b, C: q.option_c, D: q.option_d };
+    return order.map(letter => ({ label: letter, text: map[letter] }));
   }
-});
 
-// ---------- WAITLIST ----------
+  // ---------- DASHBOARD ----------
 
-router.post('/waitlist', async (req, res) => {
-  try {
-    const { name, email, whatsapp, plan } = req.body || {};
-    if (!name || !email || !plan) return res.status(400).json({ error: 'Name, email and plan are required.' });
+  router.get('/me/dashboard', nsctAuth, async (req, res) => {
+    try {
+      const userId = req.nsctUser.id;
 
-    const user = currentNsctUser(req);
-    await db.query(
-      'INSERT INTO nsct_waitlist (user_id, name, email, whatsapp, plan) VALUES ($1, $2, $3, $4, $5)',
-      [user ? user.id : null, name.trim(), email.toLowerCase().trim(), whatsapp || null, plan]
-    );
-    trackEvent(user ? user.id : null, 'waitlist_join', { plan });
+      const { rows: attempts } = await db.query(`
+        SELECT id, started_at, submitted_at, score, total, band, time_taken_sec
+        FROM nsct_attempts WHERE user_id = $1
+        ORDER BY started_at
+      `, [userId]);
+
+      const submittedAttempts = attempts.filter(a => a.submitted_at);
+      const bestAttempt = submittedAttempts.reduce((best, a) => (!best || a.score > best.score) ? a : best, null);
+      let improvement = null;
+      if (submittedAttempts.length >= 2) {
+        improvement = submittedAttempts[submittedAttempts.length - 1].score - submittedAttempts[0].score;
+      }
+
+      const { rows: courseProgress } = await db.query(`
+        SELECT c.code, c.name,
+          COALESCE(diag.correct, 0) as diag_correct,
+          COALESCE(diag.total, 0) as diag_total,
+          COALESCE(prac.done, 0) as practice_done,
+          COALESCE(prac.correct, 0) as practice_correct
+        FROM nsct_courses c
+        LEFT JOIN LATERAL (
+          SELECT SUM(CASE WHEN aa.is_correct THEN 1 ELSE 0 END) as correct, COUNT(*) as total
+          FROM nsct_attempt_answers aa
+          JOIN nsct_questions q ON q.id = aa.question_id
+          JOIN nsct_attempts a ON a.id = aa.attempt_id
+          WHERE a.user_id = $1 AND a.submitted_at IS NOT NULL AND q.course_id = c.id
+            AND a.id = (SELECT id FROM nsct_attempts WHERE user_id = $1 AND submitted_at IS NOT NULL ORDER BY score DESC LIMIT 1)
+        ) diag ON true
+        LEFT JOIN LATERAL (
+          SELECT COUNT(*) as done, SUM(CASE WHEN pa.is_correct THEN 1 ELSE 0 END) as correct
+          FROM nsct_practice_answers pa
+          JOIN nsct_questions q ON q.id = pa.question_id
+          WHERE pa.user_id = $1 AND q.course_id = c.id
+            AND pa.id IN (SELECT DISTINCT ON (question_id) id FROM nsct_practice_answers WHERE user_id = $1 ORDER BY question_id, answered_at DESC)
+        ) prac ON true
+        ORDER BY c.sort_order
+      `, [userId]);
+
+      const weakest = [...courseProgress].sort((a, b) => {
+        const aScore = (a.diag_total > 0 ? a.diag_correct / a.diag_total : 0);
+        const bScore = (b.diag_total > 0 ? b.diag_correct / b.diag_total : 0);
+        return aScore - bScore;
+      })[0];
+
+      res.json({
+        attempts: submittedAttempts,
+        in_progress: attempts.find(a => !a.submitted_at) || null,
+        best: bestAttempt,
+        improvement,
+        course_progress: courseProgress,
+        recommended: weakest ? { code: weakest.code, name: weakest.name } : null,
+      });
+    } catch (err) {
+      console.error('NSCT dashboard error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
+
+  // ---------- WAITLIST ----------
+
+  router.post('/waitlist', async (req, res) => {
+    try {
+      const { name, email, whatsapp, plan } = req.body || {};
+      if (!name || !email || !plan) return res.status(400).json({ error: 'Name, email and plan are required.' });
+
+      const user = optionalUser(req);
+      await db.query(
+        'INSERT INTO nsct_waitlist (user_id, name, email, whatsapp, plan) VALUES ($1, $2, $3, $4, $5)',
+        [user ? user.id : null, name.trim(), email.toLowerCase().trim(), whatsapp || null, plan]
+      );
+      trackEvent(user ? user.id : null, 'waitlist_join', { plan });
+      res.json({ ok: true });
+    } catch (err) {
+      console.error('NSCT waitlist error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
+
+  // ---------- ANALYTICS ----------
+
+  function trackEvent(userId, event, meta) {
+    db.query(
+      'INSERT INTO nsct_analytics (user_id, event, meta) VALUES ($1, $2, $3)',
+      [userId, event, meta ? JSON.stringify(meta) : null]
+    ).catch(err => console.error('Analytics track error:', err.message));
+  }
+
+  router.post('/track', (req, res) => {
+    const user = optionalUser(req);
+    const { event, meta } = req.body || {};
+    if (event) trackEvent(user ? user.id : null, event, meta);
     res.json({ ok: true });
-  } catch (err) {
-    console.error('NSCT waitlist error:', err);
-    res.status(500).json({ error: 'Something went wrong.' });
-  }
-});
+  });
 
-// ---------- ANALYTICS ----------
+  // ---------- ADMIN ----------
 
-function trackEvent(userId, event, meta) {
-  db.query(
-    'INSERT INTO nsct_analytics (user_id, event, meta) VALUES ($1, $2, $3)',
-    [userId, event, meta ? JSON.stringify(meta) : null]
-  ).catch(err => console.error('Analytics track error:', err.message));
-}
+  router.get('/admin/leads', nsctAuth, nsctAdmin, async (req, res) => {
+    try {
+      const { rows } = await db.query(`
+        SELECT p.user_id as id, p.whatsapp, p.university, p.programme, p.semester, p.city, p.created_at,
+          (SELECT COUNT(*) FROM nsct_attempts a WHERE a.user_id = p.user_id AND a.submitted_at IS NOT NULL) as attempts,
+          (SELECT MAX(a.score) FROM nsct_attempts a WHERE a.user_id = p.user_id AND a.submitted_at IS NOT NULL) as best_score
+        FROM nsct_profiles p ORDER BY p.created_at DESC
+      `);
+      res.json({ leads: rows });
+    } catch (err) {
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
 
-router.post('/track', (req, res) => {
-  const user = currentNsctUser(req);
-  const { event, meta } = req.body || {};
-  if (event) trackEvent(user ? user.id : null, event, meta);
-  res.json({ ok: true });
-});
+  router.get('/admin/leads.csv', nsctAuth, nsctAdmin, async (req, res) => {
+    try {
+      const { rows } = await db.query(`
+        SELECT p.user_id, p.whatsapp, p.university, p.programme, p.semester, p.city, p.created_at,
+          (SELECT COUNT(*) FROM nsct_attempts a WHERE a.user_id = p.user_id AND a.submitted_at IS NOT NULL) as attempts,
+          (SELECT MAX(a.score) FROM nsct_attempts a WHERE a.user_id = p.user_id AND a.submitted_at IS NOT NULL) as best_score
+        FROM nsct_profiles p ORDER BY p.created_at DESC
+      `);
 
-// ---------- ADMIN ----------
+      const headers = ['User ID', 'WhatsApp', 'University', 'Programme', 'Semester', 'City', 'Signed Up', 'Attempts', 'Best Score'];
+      const csvLines = [headers.join(',')];
+      rows.forEach(r => {
+        csvLines.push([
+          r.user_id,
+          r.whatsapp || '', `"${(r.university || '').replace(/"/g, '""')}"`,
+          r.programme || '', r.semester || '', r.city || '',
+          r.created_at ? new Date(r.created_at).toISOString().split('T')[0] : '',
+          r.attempts || 0, r.best_score || '',
+        ].join(','));
+      });
 
-router.get('/admin/leads', nsctAuth, nsctAdmin, async (req, res) => {
-  try {
-    const { rows } = await db.query(`
-      SELECT u.id, u.full_name, u.email, u.whatsapp, u.university, u.programme, u.semester, u.city, u.created_at,
-        (SELECT COUNT(*) FROM nsct_attempts a WHERE a.user_id = u.id AND a.submitted_at IS NOT NULL) as attempts,
-        (SELECT MAX(a.score) FROM nsct_attempts a WHERE a.user_id = u.id AND a.submitted_at IS NOT NULL) as best_score
-      FROM nsct_users u ORDER BY u.created_at DESC
-    `);
-    res.json({ leads: rows });
-  } catch (err) {
-    res.status(500).json({ error: 'Something went wrong.' });
-  }
-});
+      res.setHeader('Content-Type', 'text/csv');
+      res.setHeader('Content-Disposition', 'attachment; filename="nsct-leads.csv"');
+      res.send(csvLines.join('\n'));
+    } catch (err) {
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
 
-router.get('/admin/leads.csv', nsctAuth, nsctAdmin, async (req, res) => {
-  try {
-    const { rows } = await db.query(`
-      SELECT u.full_name, u.email, u.whatsapp, u.university, u.programme, u.semester, u.city, u.created_at,
-        (SELECT COUNT(*) FROM nsct_attempts a WHERE a.user_id = u.id AND a.submitted_at IS NOT NULL) as attempts,
-        (SELECT MAX(a.score) FROM nsct_attempts a WHERE a.user_id = u.id AND a.submitted_at IS NOT NULL) as best_score
-      FROM nsct_users u ORDER BY u.created_at DESC
-    `);
+  router.get('/admin/attempts', nsctAuth, nsctAdmin, async (req, res) => {
+    try {
+      const { rows } = await db.query(`
+        SELECT a.id, a.started_at, a.submitted_at, a.score, a.total, a.band, a.user_id
+        FROM nsct_attempts a
+        WHERE a.submitted_at IS NOT NULL
+        ORDER BY a.submitted_at DESC
+        LIMIT 200
+      `);
+      res.json({ attempts: rows });
+    } catch (err) {
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
 
-    const headers = ['Full Name', 'Email', 'WhatsApp', 'University', 'Programme', 'Semester', 'City', 'Signed Up', 'Attempts', 'Best Score'];
-    const csvLines = [headers.join(',')];
-    rows.forEach(r => {
-      csvLines.push([
-        `"${(r.full_name || '').replace(/"/g, '""')}"`,
-        r.email, r.whatsapp || '', `"${(r.university || '').replace(/"/g, '""')}"`,
-        r.programme, r.semester, r.city || '',
-        r.created_at ? new Date(r.created_at).toISOString().split('T')[0] : '',
-        r.attempts || 0, r.best_score || '',
-      ].join(','));
-    });
+  router.get('/admin/analytics', nsctAuth, nsctAdmin, async (req, res) => {
+    try {
+      const { rows } = await db.query(`
+        SELECT event, COUNT(*) as count FROM nsct_analytics GROUP BY event ORDER BY count DESC
+      `);
+      res.json({ events: rows });
+    } catch (err) {
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
 
-    res.setHeader('Content-Type', 'text/csv');
-    res.setHeader('Content-Disposition', 'attachment; filename="nsct-leads.csv"');
-    res.send(csvLines.join('\n'));
-  } catch (err) {
-    res.status(500).json({ error: 'Something went wrong.' });
-  }
-});
-
-router.get('/admin/attempts', nsctAuth, nsctAdmin, async (req, res) => {
-  try {
-    const { rows } = await db.query(`
-      SELECT a.id, a.started_at, a.submitted_at, a.score, a.total, a.band,
-             u.full_name, u.email, u.university
-      FROM nsct_attempts a
-      JOIN nsct_users u ON u.id = a.user_id
-      WHERE a.submitted_at IS NOT NULL
-      ORDER BY a.submitted_at DESC
-      LIMIT 200
-    `);
-    res.json({ attempts: rows });
-  } catch (err) {
-    res.status(500).json({ error: 'Something went wrong.' });
-  }
-});
-
-router.get('/admin/analytics', nsctAuth, nsctAdmin, async (req, res) => {
-  try {
-    const { rows } = await db.query(`
-      SELECT event, COUNT(*) as count FROM nsct_analytics GROUP BY event ORDER BY count DESC
-    `);
-    res.json({ events: rows });
-  } catch (err) {
-    res.status(500).json({ error: 'Something went wrong.' });
-  }
-});
-
-module.exports = router;
+  return router;
+};

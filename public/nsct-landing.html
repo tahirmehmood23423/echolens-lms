@@ -16,7 +16,7 @@
     <div class="nsct-nav-links" id="navLinks">
       <a href="/nsct/app#lessons">Sample Lessons</a>
       <a href="#pricing">Pricing</a>
-      <a href="/nsct/app#login" id="navLogin">Sign In</a>
+      <a href="/login" id="navLogin">Sign In</a>
       <a href="/nsct/app#diagnostic" class="btn-primary" id="navCta">Take Free Diagnostic</a>
     </div>
   </div>
@@ -68,8 +68,8 @@
     <div class="features-grid" style="max-width: 800px; margin: 0 auto;">
       <div class="card feature-card">
         <div class="feature-icon" style="color:var(--teal)">1</div>
-        <h3>Sign up in 1 minute</h3>
-        <p>Name, email, university. That is it.</p>
+        <h3>Sign in with your EchoLens account</h3>
+        <p>Same credentials you already use. No separate registration.</p>
       </div>
       <div class="card feature-card">
         <div class="feature-icon" style="color:var(--teal)">2</div>
@@ -261,8 +261,8 @@ COURSES_INFO.forEach(c => {
 fetch('/api/nsct/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: 'landing_view' }) }).catch(() => {});
 
 // Check auth
-fetch('/api/nsct/auth/me').then(r => r.ok ? r.json() : null).then(data => {
-  if (data && data.user) {
+fetch('/api/auth/me').then(r => r.ok ? r.json() : null).then(data => {
+  if (data && data.id) {
     document.getElementById('navLogin').textContent = 'Dashboard';
     document.getElementById('navLogin').href = '/nsct/app#dashboard';
   }

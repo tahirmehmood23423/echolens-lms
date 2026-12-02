@@ -54,8 +54,16 @@ window.addEventListener('hashchange', route);
 // ---- INIT ----
 (async function init() {
   try {
-    const data = await api('/auth/me');
-    currentUser = data.user;
+    const r = await fetch('/api/auth/me');
+    if (r.ok) {
+      const mainUser = await r.json();
+      try {
+        const nsctData = await api('/auth/me');
+        currentUser = nsctData.user;
+      } catch {
+        currentUser = { id: mainUser.id, full_name: mainUser.name, email: mainUser.email, role: mainUser.role };
+      }
+    } else { currentUser = null; }
   } catch { currentUser = null; }
   updateNav();
   route();
@@ -84,63 +92,21 @@ function updateNav() {
 }
 
 async function logout() {
-  await post('/auth/logout').catch(() => {});
+  await fetch('/api/auth/logout', { method: 'POST' }).catch(() => {});
   currentUser = null;
   updateNav();
-  location.hash = '#login';
+  window.location.href = '/login';
 }
 
-// ---- LOGIN ----
+// ---- LOGIN / SIGNUP ----
+// Redirect to the main LMS login page. After signing in there the
+// session cookie is shared, so NSCT picks the user up automatically.
 function showLogin() {
-  showView('login');
-  document.getElementById('loginError').classList.add('hidden');
-  document.getElementById('loginForm').onsubmit = async (e) => {
-    e.preventDefault();
-    const err = document.getElementById('loginError');
-    err.classList.add('hidden');
-    try {
-      const data = await post('/auth/login', {
-        email: document.getElementById('loginEmail').value,
-        password: document.getElementById('loginPass').value,
-      });
-      currentUser = data.user;
-      updateNav();
-      location.hash = '#dashboard';
-    } catch (ex) {
-      err.textContent = ex.message;
-      err.classList.remove('hidden');
-    }
-  };
+  window.location.href = '/login';
 }
 
-// ---- SIGNUP ----
 function showSignup() {
-  showView('signup');
-  document.getElementById('signupError').classList.add('hidden');
-  document.getElementById('signupForm').onsubmit = async (e) => {
-    e.preventDefault();
-    const err = document.getElementById('signupError');
-    err.classList.add('hidden');
-    try {
-      const data = await post('/auth/register', {
-        full_name: document.getElementById('regName').value,
-        email: document.getElementById('regEmail').value,
-        password: document.getElementById('regPass').value,
-        whatsapp: document.getElementById('regWhatsapp').value,
-        university: document.getElementById('regUniv').value,
-        programme: document.getElementById('regProg').value,
-        semester: document.getElementById('regSem').value,
-        city: document.getElementById('regCity').value,
-        consent: document.getElementById('regConsent').checked,
-      });
-      currentUser = data.user;
-      updateNav();
-      location.hash = '#diagnostic';
-    } catch (ex) {
-      err.textContent = ex.message;
-      err.classList.remove('hidden');
-    }
-  };
+  window.location.href = '/open#signup';
 }
 
 // ---- DIAGNOSTIC INTRO ----
@@ -154,8 +120,8 @@ function showDiagnosticIntro() {
   note.classList.add('hidden');
 
   if (!currentUser) {
-    btn.textContent = 'Sign Up to Start';
-    btn.onclick = () => { location.hash = '#signup'; };
+    btn.textContent = 'Sign In to Start';
+    btn.onclick = () => { window.location.href = '/login'; };
     return;
   }
   btn.textContent = 'Start Diagnostic';
@@ -163,7 +129,7 @@ function showDiagnosticIntro() {
 }
 
 async function startDiagnostic() {
-  if (!currentUser) { location.hash = '#signup'; return; }
+  if (!currentUser) { window.location.href = '/login'; return; }
   try {
     const data = await post('/diagnostic/start');
     testState = {
@@ -350,7 +316,7 @@ async function showResults(attemptId) {
   showView('results');
   const area = document.getElementById('resultsArea');
   area.innerHTML = '<p class="text-center">Loading results...</p>';
-  if (!currentUser) { location.hash = '#login'; return; }
+  if (!currentUser) { window.location.href = '/login'; return; }
 
   try {
     const data = await api('/attempts/' + attemptId + '/review');
@@ -575,7 +541,7 @@ function renderPracticeQuestion() {
     html += '<div class="card text-center" style="padding:40px;">';
     html += '<p style="font-size:1.1rem; color:var(--navy); margin-bottom:12px;">Sign up to continue practising</p>';
     html += '<p style="color:var(--gray-500); margin-bottom:16px;">Questions 1 to 3 are free to try. Create an account to access all 20.</p>';
-    html += '<a href="#signup" class="btn btn-primary">Sign Up Free</a>';
+    html += '<a href="/login" class="btn btn-primary">Sign In to Continue</a>';
     html += '</div>';
     area.innerHTML = html;
     return;
@@ -686,7 +652,7 @@ function showPracticeSummary() {
 
 // ---- DASHBOARD ----
 async function showDashboard() {
-  if (!currentUser) { location.hash = '#login'; return; }
+  if (!currentUser) { window.location.href = '/login'; return; }
   showView('dashboard');
   const area = document.getElementById('dashArea');
   area.innerHTML = '<p class="text-center">Loading...</p>';

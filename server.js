@@ -5637,6 +5637,10 @@ app.get('/sitemap.xml', async (req, res) => {
   const xml = profileUrls ? base.replace('</urlset>', profileUrls + '\n</urlset>') : base;
   res.type('application/xml').send(xml);
 });
+app.use('/api/nsct', require('./nsct/routes'));
+app.get('/nsct', (req, res) => res.sendFile(path.join(__dirname, 'public', 'nsct-landing.html')));
+app.get('/nsct/app', (req, res) => res.sendFile(path.join(__dirname, 'public', 'nsct-app.html')));
+app.get('/nsct/app/*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'nsct-app.html')));
 app.use('/uploads', authGate, express.static(UPLOAD_DIR));
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'landing.html')));

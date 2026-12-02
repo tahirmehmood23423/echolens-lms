@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EchoLens NSCT Prep</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/nsct.css">
+</head>
+<body>
+
+<!-- NAV (hidden during test) -->
+<nav class="nsct-nav" id="mainNav">
+  <div class="container">
+    <a href="/nsct" class="nsct-nav-brand">EchoLens NSCT Prep</a>
+    <div class="nsct-nav-links">
+      <a href="#lessons">Lessons</a>
+      <a href="#dashboard" id="navDash" class="hidden">Dashboard</a>
+      <button id="navLogout" class="hidden" onclick="logout()">Sign Out</button>
+      <a href="#login" id="navSignIn">Sign In</a>
+      <a href="#signup" class="btn-primary" id="navSignUp">Sign Up</a>
+    </div>
+  </div>
+</nav>
+
+<!-- VIEWS (toggled by hash router) -->
+<div id="view-loading" class="section text-center"><p>Loading...</p></div>
+
+<!-- LOGIN -->
+<div id="view-login" class="hidden">
+  <div class="section">
+    <div class="container" style="max-width:420px;">
+      <div class="card">
+        <h2 style="color:var(--navy); margin-bottom:16px;">Sign in to NSCT Prep</h2>
+        <div id="loginError" class="alert alert-error hidden"></div>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPass">Password</label>
+            <input type="password" id="loginPass" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block mt-16">Sign In</button>
+        </form>
+        <p style="text-align:center; margin-top:12px; font-size:0.9rem;">No account yet? <a href="#signup">Sign up</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIGNUP -->
+<div id="view-signup" class="hidden">
+  <div class="section">
+    <div class="container" style="max-width:520px;">
+      <div class="card">
+        <h2 style="color:var(--navy); margin-bottom:16px;">Create your free account</h2>
+        <div id="signupError" class="alert alert-error hidden"></div>
+        <form id="signupForm">
+          <div class="form-group">
+            <label for="regName">Full name</label>
+            <input type="text" id="regName" required>
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" required>
+          </div>
+          <div class="form-group">
+            <label for="regPass">Password (minimum 8 characters)</label>
+            <input type="password" id="regPass" minlength="8" required>
+          </div>
+          <div class="form-group">
+            <label for="regWhatsapp">WhatsApp number</label>
+            <input type="tel" id="regWhatsapp" placeholder="03XX-XXXXXXX" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regUniv">University</label>
+              <input type="text" id="regUniv" required list="univList">
+              <datalist id="univList">
+                <option value="FAST NUCES">
+                <option value="COMSATS University">
+                <option value="NUST">
+                <option value="LUMS">
+                <option value="UET Lahore">
+                <option value="UET Taxila">
+                <option value="PUCIT">
+                <option value="ITU Lahore">
+                <option value="Air University">
+                <option value="Bahria University">
+                <option value="GIKI">
+                <option value="IBA Karachi">
+                <option value="NED University">
+                <option value="UCP Lahore">
+                <option value="Riphah International">
+                <option value="University of Peshawar">
+                <option value="Quaid-i-Azam University">
+                <option value="University of Karachi">
+                <option value="University of the Punjab">
+                <option value="SZABIST">
+              </datalist>
+            </div>
+            <div class="form-group">
+              <label for="regProg">Degree programme</label>
+              <select id="regProg" required>
+                <option value="">Select</option>
+                <option>CS</option>
+                <option>SE</option>
+                <option>AI</option>
+                <option>DS</option>
+                <option>Cyber Security</option>
+                <option>IT</option>
+                <option>Computer Engineering</option>
+                <option>Information Systems</option>
+                <option>Bioinformatics</option>
+                <option>Multimedia and Gaming</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regSem">Current semester</label>
+              <select id="regSem" required>
+                <option value="">Select</option>
+                <option>6</option>
+                <option>7</option>
+                <option>8</option>
+                <option>Graduated</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="regCity">City (optional)</label>
+              <input type="text" id="regCity">
+            </div>
+          </div>
+          <div class="form-check mt-16">
+            <input type="checkbox" id="regConsent" required>
+            <label for="regConsent" style="font-size:0.85rem;">I agree to receive NSCT prep updates on WhatsApp and email</label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block mt-16">Create Account</button>
+        </form>
+        <p style="text-align:center; margin-top:12px; font-size:0.9rem;">Already have an account? <a href="#login">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DIAGNOSTIC -->
+<div id="view-diagnostic" class="hidden">
+  <div class="section text-center" id="diagIntro">
+    <div class="container" style="max-width:600px;">
+      <div class="card">
+        <h2 style="color:var(--navy); margin-bottom:12px;">NSCT Free Diagnostic</h2>
+        <p style="margin-bottom:8px;">20 MCQs across 10 Computing Core courses</p>
+        <p style="margin-bottom:8px;">30 minute timer (auto-submits at zero)</p>
+        <p style="margin-bottom:8px;">Answers checked on the server, with full review after submit</p>
+        <p style="margin-bottom:20px; color:var(--gray-500); font-size:0.85rem;">You have 2 free attempts</p>
+        <div id="diagAttemptsNote" class="alert alert-info hidden"></div>
+        <button class="btn btn-primary btn-lg" id="diagStartBtn" onclick="startDiagnostic()">Start Diagnostic</button>
+        <p id="diagUsed" class="hidden mt-16" style="color:var(--gray-500);">You have used all your free attempts. <a href="#dashboard">View your results</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TEST IN PROGRESS -->
+<div id="view-test" class="hidden">
+  <div class="test-header" id="testHeader">
+    <span id="testTitle">NSCT Diagnostic</span>
+    <span class="test-timer" id="testTimer">30:00</span>
+    <div class="flex-gap">
+      <button class="btn btn-sm btn-ghost" style="color:var(--white);" onclick="togglePalette()">Palette</button>
+      <button class="btn btn-sm" style="background:var(--bright-teal); color:var(--navy);" onclick="confirmSubmit()">Submit</button>
+    </div>
+  </div>
+  <div id="palettePanel" class="card hidden" style="position:sticky; top:48px; z-index:50; border-radius:0; padding:8px 16px;">
+    <div class="palette" id="palette"></div>
+    <div style="font-size:0.75rem; color:var(--gray-500); margin-top:4px; display:flex; gap:12px;">
+      <span><span style="display:inline-block;width:12px;height:12px;background:var(--teal);border-radius:3px;vertical-align:middle;"></span> Answered</span>
+      <span><span style="display:inline-block;width:12px;height:12px;border:2px solid var(--amber-500);border-radius:3px;vertical-align:middle;"></span> Flagged</span>
+      <span><span style="display:inline-block;width:12px;height:12px;border:2px solid var(--gray-300);border-radius:3px;vertical-align:middle;"></span> Unanswered</span>
+    </div>
+  </div>
+  <div class="test-body">
+    <div id="questionArea"></div>
+    <div class="flex-between mt-24">
+      <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">Previous</button>
+      <button class="btn btn-secondary" id="flagBtn" onclick="flagQuestion()">Flag</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUBMIT CONFIRM -->
+<div class="modal-overlay hidden" id="submitModal">
+  <div class="modal">
+    <h2>Submit your diagnostic?</h2>
+    <p id="submitSummary" style="margin-bottom:16px;"></p>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-primary" onclick="submitDiagnostic()">Yes, Submit</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('submitModal').classList.add('hidden')">Go Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="view-results" class="hidden">
+  <div class="section">
+    <div class="container" style="max-width:800px;" id="resultsArea"></div>
+  </div>
+</div>
+
+<!-- LESSONS -->
+<div id="view-lessons" class="hidden">
+  <div class="section">
+    <div class="container">
+      <h2 class="section-title">Sample Lessons</h2>
+      <p class="text-center mb-24" style="color:var(--gray-500);">One free topic per Computing Core course. Each includes notes and 20 practice questions.</p>
+      <div class="course-grid" id="lessonsGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SINGLE LESSON -->
+<div id="view-lesson" class="hidden">
+  <div class="section">
+    <div class="container" style="max-width:800px;" id="lessonArea"></div>
+  </div>
+</div>
+
+<!-- PRACTICE -->
+<div id="view-practice" class="hidden">
+  <div class="section">
+    <div class="container" style="max-width:700px;" id="practiceArea"></div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="view-dashboard" class="hidden">
+  <div class="section">
+    <div class="container" style="max-width:900px;" id="dashArea"></div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="view-admin" class="hidden">
+  <div class="section">
+    <div class="container" id="adminArea"></div>
+  </div>
+</div>
+
+<footer class="nsct-footer" id="mainFooter">
+  <div class="container">
+    <p>&copy; 2025 EchoLens Digital. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="/js/nsct-app.js"></script>
+</body>
+</html>

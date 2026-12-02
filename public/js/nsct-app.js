@@ -1,0 +1,898 @@
+'use strict';
+
+const API = '/api/nsct';
+let currentUser = null;
+let testState = null;
+let autoSaveInterval = null;
+
+// ---- API helpers ----
+async function api(path, opts = {}) {
+  const r = await fetch(API + path, {
+    headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+    ...opts,
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || 'Something went wrong.');
+  return data;
+}
+
+function post(path, body) { return api(path, { method: 'POST', body: JSON.stringify(body) }); }
+function track(event, meta) { fetch(API + '/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event, meta }) }).catch(() => {}); }
+
+// ---- ROUTER ----
+const VIEWS = ['loading', 'login', 'signup', 'diagnostic', 'test', 'results', 'lessons', 'lesson', 'practice', 'dashboard', 'admin'];
+
+function showView(name) {
+  VIEWS.forEach(v => {
+    const el = document.getElementById('view-' + v);
+    if (el) el.classList.toggle('hidden', v !== name);
+  });
+  const inTest = name === 'test';
+  document.getElementById('mainNav').classList.toggle('hidden', inTest);
+  document.getElementById('mainFooter').classList.toggle('hidden', inTest);
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  const hash = location.hash.slice(1) || 'diagnostic';
+  const [view, ...params] = hash.split('/');
+
+  if (view === 'login') return showLogin();
+  if (view === 'signup') return showSignup();
+  if (view === 'diagnostic') return showDiagnosticIntro();
+  if (view === 'results' && params[0]) return showResults(params[0]);
+  if (view === 'lessons') return showLessons();
+  if (view === 'lesson' && params[0]) return showLesson(params[0]);
+  if (view === 'practice' && params[0]) return showPractice(params[0]);
+  if (view === 'dashboard') return showDashboard();
+  if (view === 'admin') return showAdmin();
+  showDiagnosticIntro();
+}
+
+window.addEventListener('hashchange', route);
+
+// ---- INIT ----
+(async function init() {
+  try {
+    const data = await api('/auth/me');
+    currentUser = data.user;
+  } catch { currentUser = null; }
+  updateNav();
+  route();
+})();
+
+function updateNav() {
+  const dash = document.getElementById('navDash');
+  const signIn = document.getElementById('navSignIn');
+  const signUp = document.getElementById('navSignUp');
+  const logoutBtn = document.getElementById('navLogout');
+  if (currentUser) {
+    dash.classList.remove('hidden');
+    logoutBtn.classList.remove('hidden');
+    signIn.classList.add('hidden');
+    signUp.classList.add('hidden');
+    if (currentUser.role === 'admin') {
+      dash.textContent = 'Admin';
+      dash.href = '#admin';
+    }
+  } else {
+    dash.classList.add('hidden');
+    logoutBtn.classList.add('hidden');
+    signIn.classList.remove('hidden');
+    signUp.classList.remove('hidden');
+  }
+}
+
+async function logout() {
+  await post('/auth/logout').catch(() => {});
+  currentUser = null;
+  updateNav();
+  location.hash = '#login';
+}
+
+// ---- LOGIN ----
+function showLogin() {
+  showView('login');
+  document.getElementById('loginError').classList.add('hidden');
+  document.getElementById('loginForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const err = document.getElementById('loginError');
+    err.classList.add('hidden');
+    try {
+      const data = await post('/auth/login', {
+        email: document.getElementById('loginEmail').value,
+        password: document.getElementById('loginPass').value,
+      });
+      currentUser = data.user;
+      updateNav();
+      location.hash = '#dashboard';
+    } catch (ex) {
+      err.textContent = ex.message;
+      err.classList.remove('hidden');
+    }
+  };
+}
+
+// ---- SIGNUP ----
+function showSignup() {
+  showView('signup');
+  document.getElementById('signupError').classList.add('hidden');
+  document.getElementById('signupForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const err = document.getElementById('signupError');
+    err.classList.add('hidden');
+    try {
+      const data = await post('/auth/register', {
+        full_name: document.getElementById('regName').value,
+        email: document.getElementById('regEmail').value,
+        password: document.getElementById('regPass').value,
+        whatsapp: document.getElementById('regWhatsapp').value,
+        university: document.getElementById('regUniv').value,
+        programme: document.getElementById('regProg').value,
+        semester: document.getElementById('regSem').value,
+        city: document.getElementById('regCity').value,
+        consent: document.getElementById('regConsent').checked,
+      });
+      currentUser = data.user;
+      updateNav();
+      location.hash = '#diagnostic';
+    } catch (ex) {
+      err.textContent = ex.message;
+      err.classList.remove('hidden');
+    }
+  };
+}
+
+// ---- DIAGNOSTIC INTRO ----
+function showDiagnosticIntro() {
+  showView('diagnostic');
+  const btn = document.getElementById('diagStartBtn');
+  const used = document.getElementById('diagUsed');
+  const note = document.getElementById('diagAttemptsNote');
+  btn.classList.remove('hidden');
+  used.classList.add('hidden');
+  note.classList.add('hidden');
+
+  if (!currentUser) {
+    btn.textContent = 'Sign Up to Start';
+    btn.onclick = () => { location.hash = '#signup'; };
+    return;
+  }
+  btn.textContent = 'Start Diagnostic';
+  btn.onclick = startDiagnostic;
+}
+
+async function startDiagnostic() {
+  if (!currentUser) { location.hash = '#signup'; return; }
+  try {
+    const data = await post('/diagnostic/start');
+    testState = {
+      attemptId: data.attempt_id,
+      questions: data.questions,
+      current: 0,
+      answers: {},
+      flags: {},
+      startedAt: new Date(data.started_at),
+      duration: data.duration_minutes * 60,
+    };
+
+    data.questions.forEach(q => {
+      if (q.saved) {
+        if (q.saved.chosen) testState.answers[q.id] = q.saved.chosen;
+        if (q.saved.flagged) testState.flags[q.id] = true;
+      }
+    });
+
+    showView('test');
+    renderQuestion();
+    startTimer();
+    startAutoSave();
+    track('diagnostic_start', { attempt_id: data.attempt_id });
+  } catch (ex) {
+    if (ex.message.includes('all your free')) {
+      document.getElementById('diagStartBtn').classList.add('hidden');
+      document.getElementById('diagUsed').classList.remove('hidden');
+    } else {
+      alert(ex.message);
+    }
+  }
+}
+
+// ---- TEST TIMER ----
+let timerInterval = null;
+
+function startTimer() {
+  updateTimer();
+  timerInterval = setInterval(updateTimer, 1000);
+}
+
+function updateTimer() {
+  const elapsed = Math.floor((Date.now() - testState.startedAt.getTime()) / 1000);
+  const remaining = Math.max(0, testState.duration - elapsed);
+  const m = Math.floor(remaining / 60);
+  const s = remaining % 60;
+  const el = document.getElementById('testTimer');
+  el.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  el.className = 'test-timer' + (remaining <= 60 ? ' danger' : remaining <= 300 ? ' warning' : '');
+  if (remaining <= 0) {
+    clearInterval(timerInterval);
+    submitDiagnostic();
+  }
+}
+
+function startAutoSave() {
+  if (autoSaveInterval) clearInterval(autoSaveInterval);
+  autoSaveInterval = setInterval(() => {
+    const answers = testState.questions.map(q => ({
+      question_id: q.id,
+      chosen: testState.answers[q.id] || null,
+      flagged: !!testState.flags[q.id],
+      time_spent: 0,
+    }));
+    post('/diagnostic/' + testState.attemptId + '/save', { answers }).catch(() => {});
+  }, 15000);
+}
+
+// ---- QUESTION RENDERING ----
+function renderQuestion() {
+  const q = testState.questions[testState.current];
+  const area = document.getElementById('questionArea');
+  const chosen = testState.answers[q.id];
+
+  let html = '<div class="question-card">';
+  html += '<div class="question-meta">' + esc(q.course) + ' &middot; ' + esc(q.topic || '') + ' &middot; Q' + (testState.current + 1) + ' of ' + testState.questions.length + '</div>';
+  html += '<div class="question-stem">' + esc(q.stem) + '</div>';
+  if (q.code_snippet) {
+    html += renderCode(q.code_snippet, q.code_lang);
+  }
+  html += '<ul class="option-list">';
+  q.options.forEach((opt, i) => {
+    const letter = String.fromCharCode(65 + i);
+    const sel = chosen === letter ? ' selected' : '';
+    html += '<li class="option-item' + sel + '" onclick="pickOption(\'' + letter + '\')">';
+    html += '<span class="option-letter">' + letter + '</span>';
+    html += '<span>' + esc(opt.text) + '</span>';
+    html += '</li>';
+  });
+  html += '</ul></div>';
+  area.innerHTML = html;
+
+  document.getElementById('prevBtn').disabled = testState.current === 0;
+  document.getElementById('nextBtn').textContent = testState.current === testState.questions.length - 1 ? 'Next' : 'Next';
+
+  const flagBtn = document.getElementById('flagBtn');
+  flagBtn.textContent = testState.flags[q.id] ? 'Unflag' : 'Flag';
+
+  renderPalette();
+}
+
+function pickOption(letter) {
+  const q = testState.questions[testState.current];
+  testState.answers[q.id] = letter;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (testState.current < testState.questions.length - 1) {
+    testState.current++;
+    renderQuestion();
+  }
+}
+
+function prevQuestion() {
+  if (testState.current > 0) {
+    testState.current--;
+    renderQuestion();
+  }
+}
+
+function flagQuestion() {
+  const q = testState.questions[testState.current];
+  testState.flags[q.id] = !testState.flags[q.id];
+  renderQuestion();
+}
+
+function goToQuestion(idx) {
+  testState.current = idx;
+  renderQuestion();
+}
+
+function togglePalette() {
+  document.getElementById('palettePanel').classList.toggle('hidden');
+}
+
+function renderPalette() {
+  const pal = document.getElementById('palette');
+  pal.innerHTML = testState.questions.map((q, i) => {
+    let cls = 'palette-btn';
+    if (testState.answers[q.id]) cls += ' answered';
+    if (testState.flags[q.id]) cls += ' flagged';
+    if (i === testState.current) cls += ' current';
+    return '<button class="' + cls + '" onclick="goToQuestion(' + i + ')">' + (i + 1) + '</button>';
+  }).join('');
+}
+
+function confirmSubmit() {
+  const total = testState.questions.length;
+  const answered = Object.keys(testState.answers).length;
+  const flagged = Object.values(testState.flags).filter(Boolean).length;
+  const unanswered = total - answered;
+  let msg = 'You have answered ' + answered + ' of ' + total + ' questions.';
+  if (unanswered > 0) msg += ' ' + unanswered + ' unanswered.';
+  if (flagged > 0) msg += ' ' + flagged + ' flagged for review.';
+  if (unanswered > 0 || flagged > 0) msg += ' Submit anyway?';
+  document.getElementById('submitSummary').textContent = msg;
+  document.getElementById('submitModal').classList.remove('hidden');
+}
+
+async function submitDiagnostic() {
+  document.getElementById('submitModal').classList.add('hidden');
+  if (timerInterval) clearInterval(timerInterval);
+  if (autoSaveInterval) clearInterval(autoSaveInterval);
+
+  try {
+    const answers = testState.questions.map(q => ({
+      question_id: q.id,
+      chosen: testState.answers[q.id] || null,
+      flagged: !!testState.flags[q.id],
+      time_spent: 0,
+    }));
+    const data = await post('/diagnostic/' + testState.attemptId + '/submit', { answers });
+    testState = null;
+    location.hash = '#results/' + data.attempt_id || '';
+  } catch (ex) {
+    alert('Submit failed: ' + ex.message);
+  }
+}
+
+// ---- RESULTS ----
+async function showResults(attemptId) {
+  showView('results');
+  const area = document.getElementById('resultsArea');
+  area.innerHTML = '<p class="text-center">Loading results...</p>';
+  if (!currentUser) { location.hash = '#login'; return; }
+
+  try {
+    const data = await api('/attempts/' + attemptId + '/review');
+    const a = data.attempt;
+    let html = '';
+
+    // Score hero
+    const bandClass = a.band.toLowerCase().replace(/\s/g, '-');
+    html += '<div class="score-hero">';
+    html += '<div class="score-big">' + a.score + ' / ' + a.total + '</div>';
+    html += '<div class="score-pct">' + a.percentage + '%</div>';
+    html += '<div class="band-badge band-' + bandClass + '">' + esc(a.band) + '</div>';
+    html += '</div>';
+
+    // Score by course
+    html += '<div class="card mb-24"><h3 style="color:var(--navy); margin-bottom:12px;">Score by Course</h3><div class="bar-chart">';
+    Object.entries(data.by_course).forEach(([code, d]) => {
+      const pct = d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0;
+      html += '<div class="bar-row">';
+      html += '<span class="bar-label">' + esc(code) + '</span>';
+      html += '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>';
+      html += '<span class="bar-value">' + d.correct + '/' + d.total + '</span>';
+      html += '</div>';
+    });
+    html += '</div></div>';
+
+    // Score by level
+    html += '<div class="card mb-24"><h3 style="color:var(--navy); margin-bottom:12px;">Score by Thinking Level</h3><div class="bar-chart">';
+    ['Understand', 'Apply', 'Analyze', 'Evaluate'].forEach(level => {
+      const d = data.by_level[level] || { total: 0, correct: 0 };
+      const pct = d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0;
+      html += '<div class="bar-row">';
+      html += '<span class="bar-label">' + level + '</span>';
+      html += '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>';
+      html += '<span class="bar-value">' + d.correct + '/' + d.total + '</span>';
+      html += '</div>';
+    });
+    html += '</div></div>';
+
+    // Weak courses
+    if (data.weak_courses.length) {
+      html += '<div class="card mb-24"><h3 style="color:var(--navy); margin-bottom:12px;">Your 3 Weakest Courses</h3>';
+      data.weak_courses.forEach(wc => {
+        html += '<div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--gray-200);">';
+        html += '<span>' + esc(wc.name) + ' (' + wc.correct + '/' + wc.total + ')</span>';
+        html += '<a href="#lesson/' + esc(wc.code) + '" class="btn btn-sm btn-teal">Open Sample Lesson</a>';
+        html += '</div>';
+      });
+      html += '</div>';
+    }
+
+    // Answer review
+    html += '<div class="card mb-24"><h3 style="color:var(--navy); margin-bottom:16px;">Answer Review</h3>';
+    data.questions.forEach((q, i) => {
+      const cls = q.is_correct ? 'correct' : 'wrong';
+      html += '<div style="margin-bottom:24px; padding-bottom:24px; border-bottom:1px solid var(--gray-200);">';
+      html += '<div class="question-meta">Q' + (i + 1) + ' &middot; ' + esc(q.course) + ' &middot; ' + esc(q.topic || '') + ' &middot; ' + esc(q.level) + '</div>';
+      html += '<div class="question-stem" style="margin-bottom:12px;">' + esc(q.stem) + '</div>';
+      if (q.code_snippet) html += renderCode(q.code_snippet, q.code_lang);
+      html += '<ul class="option-list">';
+      q.options.forEach((opt, j) => {
+        const letter = String.fromCharCode(65 + j);
+        let optCls = '';
+        if (opt.label === q.answer) optCls = 'correct';
+        else if (letter === q.chosen && !q.is_correct) optCls = 'wrong';
+        const youPicked = letter === q.chosen ? ' (your answer)' : '';
+        html += '<li class="option-item ' + optCls + '" style="cursor:default;">';
+        html += '<span class="option-letter">' + letter + '</span>';
+        html += '<span>' + esc(opt.text) + youPicked + '</span>';
+        html += '</li>';
+      });
+      html += '</ul>';
+      html += '<div style="margin-top:12px; padding:12px; background:var(--gray-50); border-radius:8px; font-size:0.9rem;">';
+      html += '<strong>Correct answer: ' + esc(q.answer) + '</strong><br>';
+      html += '<p style="margin:8px 0;">' + esc(q.explanation) + '</p>';
+      if (q.why) {
+        html += '<p style="margin-top:8px; font-weight:600;">Why the other options are wrong:</p>';
+        ['A', 'B', 'C', 'D'].forEach(l => {
+          if (l !== q.answer && q.why[l]) {
+            html += '<p style="margin:2px 0;"><strong>' + l + '.</strong> ' + esc(q.why[l]) + '</p>';
+          }
+        });
+      }
+      html += '</div></div>';
+    });
+    html += '</div>';
+
+    // Share card
+    html += '<div class="share-card mb-24">';
+    html += '<div class="share-score">I scored ' + a.score + ' out of ' + a.total + '</div>';
+    html += '<div class="share-text">on the EchoLens NSCT Diagnostic</div>';
+    html += '<p style="font-size:0.8rem; opacity:0.7;">EchoLens NSCT Prep</p>';
+    html += '</div>';
+
+    // Pricing CTA
+    html += renderPricingBlock();
+
+    area.innerHTML = html;
+  } catch (ex) {
+    area.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
+  }
+}
+
+// ---- LESSONS LIST ----
+async function showLessons() {
+  showView('lessons');
+  const grid = document.getElementById('lessonsGrid');
+  grid.innerHTML = '<p class="text-center">Loading...</p>';
+
+  try {
+    const data = await api('/courses');
+    grid.innerHTML = '';
+    data.courses.forEach(c => {
+      const free = c.topics.find(t => t.is_free);
+      const pct = c.practice.done > 0 ? Math.round((c.practice.done / 20) * 100) : 0;
+      const card = document.createElement('div');
+      card.className = 'card course-card';
+      card.innerHTML = '<h3>' + esc(c.name) + '</h3>'
+        + (free ? '<p class="topic">' + esc(free.title) + '</p>' : '')
+        + '<p class="progress">20 practice questions'
+        + (c.practice.done > 0 ? ' &middot; ' + c.practice.done + ' done, ' + c.practice.correct + ' correct' : '')
+        + '</p>'
+        + '<div class="progress-bar"><div class="progress-bar-fill" style="width:' + pct + '%"></div></div>';
+      card.onclick = () => { location.hash = '#lesson/' + c.code; };
+      grid.appendChild(card);
+    });
+    track('sample_open');
+  } catch (ex) {
+    grid.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
+  }
+}
+
+// ---- SINGLE LESSON ----
+async function showLesson(code) {
+  showView('lesson');
+  const area = document.getElementById('lessonArea');
+  area.innerHTML = '<p class="text-center">Loading...</p>';
+
+  try {
+    const data = await api('/courses/' + code + '/sample');
+    const course = data.course;
+    const freeTopic = data.topics.find(t => t.is_free);
+    const lockedTopics = data.topics.filter(t => !t.is_free);
+
+    let html = '<a href="#lessons" style="font-size:0.85rem;">&larr; All courses</a>';
+    html += '<h2 style="color:var(--navy); margin:12px 0 4px;">' + esc(course.name) + '</h2>';
+
+    if (freeTopic && freeTopic.notes_md) {
+      html += '<h3 style="color:var(--teal); margin-bottom:16px;">' + esc(freeTopic.title) + '</h3>';
+      html += '<div class="card notes-content mb-24">' + renderMarkdown(freeTopic.notes_md) + '</div>';
+    }
+
+    // Practice questions
+    html += '<h3 style="color:var(--navy); margin-bottom:12px;">Practice Questions</h3>';
+    html += '<div class="flex-gap mb-16">';
+    html += '<a href="#practice/' + code + '" class="btn btn-primary">Start Practice (20 questions)</a>';
+    html += '</div>';
+
+    // Question summary
+    const done = data.questions.filter(q => q.answered).length;
+    const correct = data.questions.filter(q => q.answered && q.answered.is_correct).length;
+    if (done > 0) {
+      html += '<p style="color:var(--gray-500); margin-bottom:16px;">' + done + ' of 20 done, ' + correct + ' correct</p>';
+    }
+
+    // Locked topics
+    if (lockedTopics.length) {
+      html += '<h3 style="color:var(--navy); margin:24px 0 12px;">Other Topics in This Course</h3>';
+      lockedTopics.forEach(t => {
+        html += '<div class="card locked-card" style="margin-bottom:8px; padding:12px 16px;">';
+        html += '<span class="lock-icon">&#128274;</span> ' + esc(t.title);
+        html += '</div>';
+      });
+      html += '<div class="card mt-16" style="text-align:center; padding:20px; background: linear-gradient(135deg, rgba(2,128,144,0.05), rgba(22,194,178,0.05));">';
+      html += '<p style="margin-bottom:8px; font-weight:600; color:var(--navy);">Full practice bank available in the Complete Pack</p>';
+      html += '<button class="btn btn-primary btn-sm" onclick="location.hash=\'#pricing\'">View Plans</button>';
+      html += '</div>';
+    }
+
+    area.innerHTML = html;
+  } catch (ex) {
+    area.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
+  }
+}
+
+// ---- PRACTICE MODE ----
+let practiceState = null;
+
+async function showPractice(code) {
+  showView('practice');
+  const area = document.getElementById('practiceArea');
+  area.innerHTML = '<p class="text-center">Loading...</p>';
+
+  try {
+    const data = await api('/courses/' + code + '/sample');
+    practiceState = {
+      code,
+      course: data.course,
+      questions: data.questions,
+      current: 0,
+      revealed: {},
+    };
+    renderPracticeQuestion();
+  } catch (ex) {
+    area.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
+  }
+}
+
+function renderPracticeQuestion() {
+  const area = document.getElementById('practiceArea');
+  const ps = practiceState;
+  const q = ps.questions[ps.current];
+  const qNum = ps.current + 1;
+  const needsLogin = !currentUser && qNum > 3;
+
+  let html = '<a href="#lesson/' + ps.code + '" style="font-size:0.85rem;">&larr; ' + esc(ps.course.name) + '</a>';
+  html += '<div class="flex-between mt-16 mb-16">';
+  html += '<span class="question-meta">' + esc(q.topic_name || '') + ' &middot; Q' + qNum + ' of ' + ps.questions.length + '</span>';
+  html += '</div>';
+
+  if (needsLogin) {
+    html += '<div class="card text-center" style="padding:40px;">';
+    html += '<p style="font-size:1.1rem; color:var(--navy); margin-bottom:12px;">Sign up to continue practising</p>';
+    html += '<p style="color:var(--gray-500); margin-bottom:16px;">Questions 1 to 3 are free to try. Create an account to access all 20.</p>';
+    html += '<a href="#signup" class="btn btn-primary">Sign Up Free</a>';
+    html += '</div>';
+    area.innerHTML = html;
+    return;
+  }
+
+  html += '<div class="card question-card">';
+  html += '<div class="question-stem">' + esc(q.stem) + '</div>';
+  if (q.code_snippet) html += renderCode(q.code_snippet, q.code_lang);
+
+  const revealed = ps.revealed[q.id];
+
+  html += '<ul class="option-list">';
+  ['A', 'B', 'C', 'D'].forEach((letter, i) => {
+    const text = [q.option_a, q.option_b, q.option_c, q.option_d][i];
+    let cls = '';
+    if (revealed) {
+      if (letter === revealed.answer) cls = 'correct';
+      else if (letter === revealed.chosen && !revealed.correct) cls = 'wrong';
+    }
+    const clickable = !revealed;
+    html += '<li class="option-item ' + cls + '" ' + (clickable ? 'onclick="practiceAnswer(\'' + letter + '\')"' : 'style="cursor:default;"') + '>';
+    html += '<span class="option-letter">' + letter + '</span>';
+    html += '<span>' + esc(text) + '</span>';
+    html += '</li>';
+  });
+  html += '</ul>';
+
+  if (revealed) {
+    html += '<div style="margin-top:12px; padding:12px; border-radius:8px; font-size:0.9rem;'
+      + (revealed.correct ? ' background:var(--green-50);' : ' background:var(--red-50);') + '">';
+    html += '<strong>' + (revealed.correct ? 'Correct!' : 'Incorrect.') + ' Answer: ' + esc(revealed.answer) + '</strong>';
+    html += '<p style="margin:8px 0;">' + esc(revealed.explanation) + '</p>';
+    if (revealed.why) {
+      ['A', 'B', 'C', 'D'].forEach(l => {
+        if (l !== revealed.answer && revealed.why[l]) {
+          html += '<p style="margin:2px 0;"><strong>' + l + '.</strong> ' + esc(revealed.why[l]) + '</p>';
+        }
+      });
+    }
+    html += '</div>';
+  }
+
+  html += '</div>';
+
+  // Nav
+  html += '<div class="flex-between mt-16">';
+  html += '<button class="btn btn-secondary" ' + (ps.current === 0 ? 'disabled' : '') + ' onclick="practicePrev()">Previous</button>';
+  if (ps.current < ps.questions.length - 1) {
+    html += '<button class="btn btn-primary" onclick="practiceNext()">Next</button>';
+  } else {
+    html += '<button class="btn btn-primary" onclick="showPracticeSummary()">See Summary</button>';
+  }
+  html += '</div>';
+
+  // Answered status
+  if (q.answered && !revealed) {
+    ps.revealed[q.id] = { chosen: q.answered.chosen, correct: q.answered.is_correct, answer: '?', explanation: 'Previously answered.' };
+  }
+
+  area.innerHTML = html;
+}
+
+async function practiceAnswer(letter) {
+  const q = practiceState.questions[practiceState.current];
+  if (practiceState.revealed[q.id]) return;
+  try {
+    const data = await post('/practice/' + q.id, { chosen: letter });
+    practiceState.revealed[q.id] = { chosen: letter, ...data };
+    q.answered = { chosen: letter, is_correct: data.correct };
+    renderPracticeQuestion();
+  } catch (ex) {
+    alert(ex.message);
+  }
+}
+
+function practiceNext() {
+  if (practiceState.current < practiceState.questions.length - 1) {
+    practiceState.current++;
+    renderPracticeQuestion();
+  }
+}
+
+function practicePrev() {
+  if (practiceState.current > 0) {
+    practiceState.current--;
+    renderPracticeQuestion();
+  }
+}
+
+function showPracticeSummary() {
+  const area = document.getElementById('practiceArea');
+  const ps = practiceState;
+  const answered = ps.questions.filter(q => ps.revealed[q.id] || q.answered);
+  const correct = answered.filter(q => (ps.revealed[q.id] && ps.revealed[q.id].correct) || (q.answered && q.answered.is_correct));
+
+  let html = '<div class="card text-center">';
+  html += '<h2 style="color:var(--navy); margin-bottom:8px;">Practice Complete</h2>';
+  html += '<div class="score-big" style="color:var(--teal);">' + correct.length + ' / ' + ps.questions.length + '</div>';
+  html += '<p style="color:var(--gray-500); margin:12px 0;">Score: ' + Math.round((correct.length / ps.questions.length) * 100) + '%</p>';
+  html += '<div class="flex-gap" style="justify-content:center; margin-top:16px;">';
+  html += '<a href="#lesson/' + ps.code + '" class="btn btn-secondary">Back to Lesson</a>';
+  html += '<a href="#lessons" class="btn btn-teal">All Courses</a>';
+  html += '</div></div>';
+
+  html += renderPricingBlock();
+  area.innerHTML = html;
+}
+
+// ---- DASHBOARD ----
+async function showDashboard() {
+  if (!currentUser) { location.hash = '#login'; return; }
+  showView('dashboard');
+  const area = document.getElementById('dashArea');
+  area.innerHTML = '<p class="text-center">Loading...</p>';
+
+  try {
+    const data = await api('/me/dashboard');
+
+    let html = '<h2 style="color:var(--navy); margin-bottom:20px;">Your NSCT Dashboard</h2>';
+
+    // Stats
+    html += '<div class="stat-grid">';
+    html += '<div class="card stat-card"><div class="stat-value">' + (data.best ? data.best.score : '--') + '</div><div class="stat-label">Best Score</div></div>';
+    html += '<div class="card stat-card"><div class="stat-value">' + (data.best ? data.best.band : '--') + '</div><div class="stat-label">Band</div></div>';
+    html += '<div class="card stat-card"><div class="stat-value">' + data.attempts.length + '</div><div class="stat-label">Attempts</div></div>';
+    if (data.improvement !== null) {
+      html += '<div class="card stat-card"><div class="stat-value">' + (data.improvement >= 0 ? '+' : '') + data.improvement + '</div><div class="stat-label">Improvement</div></div>';
+    }
+    html += '</div>';
+
+    // In-progress attempt
+    if (data.in_progress) {
+      html += '<div class="alert alert-info mb-16">You have a diagnostic in progress. <a href="#" onclick="startDiagnostic(); return false;">Resume it</a></div>';
+    }
+
+    // Attempts
+    html += '<div class="card mb-24"><h3 style="color:var(--navy); margin-bottom:12px;">Diagnostic Attempts</h3>';
+    if (!data.attempts.length) {
+      html += '<p style="color:var(--gray-500);">No attempts yet. <a href="#diagnostic">Take the diagnostic</a></p>';
+    } else {
+      html += '<table style="width:100%; font-size:0.9rem; border-collapse:collapse;">';
+      html += '<tr style="text-align:left; border-bottom:2px solid var(--gray-200);"><th style="padding:8px;">Date</th><th>Score</th><th>Band</th><th></th></tr>';
+      data.attempts.forEach(a => {
+        html += '<tr style="border-bottom:1px solid var(--gray-100);">';
+        html += '<td style="padding:8px;">' + new Date(a.submitted_at).toLocaleDateString() + '</td>';
+        html += '<td>' + a.score + '/' + a.total + '</td>';
+        html += '<td>' + esc(a.band) + '</td>';
+        html += '<td><a href="#results/' + a.id + '" class="btn btn-sm btn-ghost">Review</a></td>';
+        html += '</tr>';
+      });
+      html += '</table>';
+    }
+    html += '</div>';
+
+    // Course progress
+    html += '<div class="card mb-24"><h3 style="color:var(--navy); margin-bottom:12px;">Course Progress</h3>';
+    html += '<div class="bar-chart">';
+    data.course_progress.forEach(c => {
+      const diagPct = c.diag_total > 0 ? Math.round((c.diag_correct / c.diag_total) * 100) : 0;
+      const pracPct = c.practice_done > 0 ? Math.round((c.practice_correct / c.practice_done) * 100) : 0;
+      html += '<div class="bar-row">';
+      html += '<span class="bar-label">' + esc(c.code) + '</span>';
+      html += '<div class="bar-track"><div class="bar-fill" style="width:' + Math.max(diagPct, pracPct) + '%"></div></div>';
+      html += '<span class="bar-value">' + c.practice_done + '/20</span>';
+      html += '</div>';
+    });
+    html += '</div></div>';
+
+    // Recommended
+    if (data.recommended) {
+      html += '<div class="card" style="text-align:center; padding:20px;">';
+      html += '<p style="font-weight:600; color:var(--navy); margin-bottom:8px;">Recommended next step</p>';
+      html += '<p style="color:var(--gray-500); margin-bottom:12px;">Your weakest area: ' + esc(data.recommended.name) + '</p>';
+      html += '<a href="#lesson/' + esc(data.recommended.code) + '" class="btn btn-teal">Open Sample Lesson</a>';
+      html += '</div>';
+    }
+
+    area.innerHTML = html;
+  } catch (ex) {
+    area.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
+  }
+}
+
+// ---- ADMIN ----
+async function showAdmin() {
+  if (!currentUser || currentUser.role !== 'admin') { location.hash = '#dashboard'; return; }
+  showView('admin');
+  const area = document.getElementById('adminArea');
+  area.innerHTML = '<p class="text-center">Loading...</p>';
+
+  try {
+    const [leadsData, attemptsData, analyticsData] = await Promise.all([
+      api('/admin/leads'),
+      api('/admin/attempts'),
+      api('/admin/analytics'),
+    ]);
+
+    let html = '<h2 style="color:var(--navy); margin-bottom:20px;">NSCT Admin</h2>';
+
+    // Analytics summary
+    html += '<div class="stat-grid mb-24">';
+    const findCount = (evt) => { const r = analyticsData.events.find(e => e.event === evt); return r ? r.count : 0; };
+    html += '<div class="card stat-card"><div class="stat-value">' + leadsData.leads.length + '</div><div class="stat-label">Total Signups</div></div>';
+    html += '<div class="card stat-card"><div class="stat-value">' + findCount('diagnostic_submit') + '</div><div class="stat-label">Diagnostics Done</div></div>';
+    html += '<div class="card stat-card"><div class="stat-value">' + findCount('waitlist_join') + '</div><div class="stat-label">Waitlist Joins</div></div>';
+    html += '<div class="card stat-card"><div class="stat-value">' + findCount('landing_view') + '</div><div class="stat-label">Landing Views</div></div>';
+    html += '</div>';
+
+    // Export
+    html += '<div class="mb-24"><a href="' + API + '/admin/leads.csv" class="btn btn-secondary" download>Export Leads as CSV</a></div>';
+
+    // Leads table
+    html += '<div class="card mb-24"><h3 style="color:var(--navy); margin-bottom:12px;">Signups (' + leadsData.leads.length + ')</h3>';
+    html += '<div style="overflow-x:auto;"><table style="width:100%; font-size:0.8rem; border-collapse:collapse; min-width:700px;">';
+    html += '<tr style="text-align:left; border-bottom:2px solid var(--gray-200);"><th style="padding:6px;">Name</th><th>Email</th><th>WhatsApp</th><th>University</th><th>Programme</th><th>Sem</th><th>Attempts</th><th>Best</th><th>Date</th></tr>';
+    leadsData.leads.forEach(l => {
+      html += '<tr style="border-bottom:1px solid var(--gray-100);">';
+      html += '<td style="padding:6px;">' + esc(l.full_name) + '</td>';
+      html += '<td>' + esc(l.email) + '</td>';
+      html += '<td>' + esc(l.whatsapp || '') + '</td>';
+      html += '<td>' + esc(l.university || '') + '</td>';
+      html += '<td>' + esc(l.programme || '') + '</td>';
+      html += '<td>' + esc(l.semester || '') + '</td>';
+      html += '<td>' + (l.attempts || 0) + '</td>';
+      html += '<td>' + (l.best_score !== null ? l.best_score : '--') + '</td>';
+      html += '<td>' + new Date(l.created_at).toLocaleDateString() + '</td>';
+      html += '</tr>';
+    });
+    html += '</table></div></div>';
+
+    // Recent attempts
+    html += '<div class="card"><h3 style="color:var(--navy); margin-bottom:12px;">Recent Attempts</h3>';
+    html += '<div style="overflow-x:auto;"><table style="width:100%; font-size:0.8rem; border-collapse:collapse;">';
+    html += '<tr style="text-align:left; border-bottom:2px solid var(--gray-200);"><th style="padding:6px;">Name</th><th>Email</th><th>Score</th><th>Band</th><th>Date</th></tr>';
+    attemptsData.attempts.forEach(a => {
+      html += '<tr style="border-bottom:1px solid var(--gray-100);">';
+      html += '<td style="padding:6px;">' + esc(a.full_name) + '</td>';
+      html += '<td>' + esc(a.email) + '</td>';
+      html += '<td>' + a.score + '/' + a.total + '</td>';
+      html += '<td>' + esc(a.band) + '</td>';
+      html += '<td>' + new Date(a.submitted_at).toLocaleDateString() + '</td>';
+      html += '</tr>';
+    });
+    html += '</table></div></div>';
+
+    area.innerHTML = html;
+  } catch (ex) {
+    area.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
+  }
+}
+
+// ---- HELPERS ----
+function esc(s) {
+  if (!s) return '';
+  const d = document.createElement('div');
+  d.textContent = String(s);
+  return d.innerHTML;
+}
+
+function renderCode(code, lang) {
+  const lines = code.split('\n');
+  let html = '<div class="code-block">';
+  lines.forEach(line => {
+    html += '<span class="line">' + esc(line) + '</span>';
+  });
+  html += '</div>';
+  return html;
+}
+
+function renderMarkdown(md) {
+  let html = md
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/^####\s+(.+)$/gm, '<h4>$1</h4>')
+    .replace(/^###\s+(.+)$/gm, '<h3>$1</h3>')
+    .replace(/^##\s+(.+)$/gm, '<h2>$1</h2>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>');
+
+  // Code blocks
+  html = html.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) => {
+    return '<pre><code>' + code.trim() + '</code></pre>';
+  });
+
+  // Tables
+  html = html.replace(/((?:^\|.+\|$\n?)+)/gm, (block) => {
+    const rows = block.trim().split('\n').filter(r => r.trim());
+    if (rows.length < 2) return block;
+    let table = '<table>';
+    rows.forEach((row, i) => {
+      if (row.match(/^\|[\s-|]+\|$/)) return;
+      const cells = row.split('|').filter((_, idx, arr) => idx > 0 && idx < arr.length - 1);
+      const tag = i === 0 ? 'th' : 'td';
+      table += '<tr>' + cells.map(c => '<' + tag + '>' + c.trim() + '</' + tag + '>').join('') + '</tr>';
+    });
+    table += '</table>';
+    return table;
+  });
+
+  // Lists
+  html = html.replace(/^- \[[ x]\]\s+(.+)$/gm, '<li style="list-style:none;">$1</li>');
+  html = html.replace(/^- (.+)$/gm, '<li>$1</li>');
+  html = html.replace(/((?:<li[^>]*>.*<\/li>\n?)+)/g, '<ul>$1</ul>');
+
+  // Paragraphs
+  html = html.replace(/\n\n+/g, '</p><p>');
+  html = '<p>' + html + '</p>';
+  html = html.replace(/<p>\s*(<h[234]|<pre|<table|<ul)/g, '$1');
+  html = html.replace(/(<\/h[234]>|<\/pre>|<\/table>|<\/ul>)\s*<\/p>/g, '$1');
+
+  return html;
+}
+
+function renderPricingBlock() {
+  let h = '<div class="card mt-24" style="text-align:center; padding:24px; background:linear-gradient(135deg, rgba(14,52,87,0.03), rgba(2,128,144,0.06));">';
+  h += '<h3 style="color:var(--navy); margin-bottom:8px;">Ready for the full NSCT prep?</h3>';
+  h += '<p style="color:var(--gray-500); margin-bottom:16px;">Complete practice banks, full mocks, and Part B grading.</p>';
+  h += '<a href="/nsct#pricing" class="btn btn-primary">View Plans</a>';
+  h += '</div>';
+  return h;
+}

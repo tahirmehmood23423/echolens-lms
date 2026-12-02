@@ -29,6 +29,11 @@ const TALENT_MIGRATIONS = Object.freeze([
   '0006_talent_admin_safety.sql',
 ]);
 
+const NSCT_MIGRATIONS = Object.freeze([
+  '0011_nsct_schema.sql',
+  '0012_nsct_use_main_auth.sql',
+]);
+
 function pendingFiles() {
   return fs.readdirSync(MIGRATIONS_DIR)
     .filter((f) => /^\d+.*\.sql$/i.test(f))
@@ -102,7 +107,11 @@ function runTalentMigrations(pool) {
   return runMigrations(pool, { only: TALENT_MIGRATIONS });
 }
 
-module.exports = { runMigrations, runTalentMigrations, pendingFiles, TALENT_MIGRATIONS };
+function runNsctMigrations(pool) {
+  return runMigrations(pool, { only: NSCT_MIGRATIONS });
+}
+
+module.exports = { runMigrations, runTalentMigrations, runNsctMigrations, pendingFiles, TALENT_MIGRATIONS, NSCT_MIGRATIONS };
 
 if (require.main === module) {
   (async () => {
@@ -112,7 +121,10 @@ if (require.main === module) {
       process.exit(1);
     }
     try {
-      const applied = await (process.argv.includes('--talent') ? runTalentMigrations : runMigrations)(db.getPool());
+      const runner = process.argv.includes('--talent') ? runTalentMigrations
+        : process.argv.includes('--nsct') ? runNsctMigrations
+        : runMigrations;
+      const applied = await runner(db.getPool());
       console.log(applied.length ? `[migrate] applied ${applied.length} migration(s): ${applied.join(', ')}` : '[migrate] up to date, nothing to apply');
       await db.end();
       process.exit(0);

@@ -365,7 +365,7 @@ async function loadTopics(el) {
         <thead><tr><th>Course</th><th>Topic</th><th>Free</th><th>Notes</th><th>v</th></tr></thead>
         <tbody>
           ${d.topics.map(t => `
-            <tr>
+            <tr style="cursor:pointer" onclick="showTopicDetail(${t.id})">
               <td>${esc(t.course_code)}</td>
               <td>${esc(t.title)}</td>
               <td>${t.is_free ? '<span class="badge badge-green">free</span>' : '<span class="badge badge-gray">paid</span>'}</td>
@@ -378,6 +378,40 @@ async function loadTopics(el) {
     `;
   } catch (err) {
     el.innerHTML = `<div class="empty-state"><p>${esc(err.message)}</p></div>`;
+  }
+}
+
+async function showTopicDetail(id) {
+  try {
+    const d = await api('/topics/' + id);
+    const t = d.topic;
+    showModal(`
+      <h2>${esc(t.course_code)} - ${esc(t.title)}</h2>
+      <p style="font-size:0.85rem; color:var(--gray-500); margin-bottom:12px;">v${t.version || 1} - exactly what a student sees in the lesson sidebar, so proofread it here before saving.</p>
+      <div class="form-group"><label>Title</label><input type="text" id="topicTitle" value="${esc(t.title)}"></div>
+      <div class="form-group"><label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="topicFree" style="width:auto;" ${t.is_free ? 'checked' : ''}> Free sample topic (visible to everyone, not just paid students)</label></div>
+      <div class="form-group"><label>Notes (Markdown)</label><textarea id="topicNotes" style="min-height:320px; font-family:monospace; font-size:0.85rem;">${esc(t.notes_md || '')}</textarea></div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-primary btn-sm" onclick="saveTopicNotes(${t.id})">Save</button>
+        <button class="btn btn-ghost btn-sm" onclick="hideModal()">Cancel</button>
+      </div>
+    `);
+  } catch (err) {
+    showModal(`<p>${esc(err.message)}</p><button class="btn btn-ghost btn-sm" onclick="hideModal()">Close</button>`);
+  }
+}
+
+async function saveTopicNotes(id) {
+  try {
+    await patch('/topics/' + id, {
+      title: document.getElementById('topicTitle').value,
+      is_free: document.getElementById('topicFree').checked,
+      notes_md: document.getElementById('topicNotes').value,
+    });
+    hideModal();
+    loadTopics(document.getElementById('pageContent'));
+  } catch (err) {
+    alert(err.message);
   }
 }
 

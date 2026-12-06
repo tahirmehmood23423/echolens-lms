@@ -276,6 +276,57 @@ module.exports = function createNsctAdminRouter({ currentUser, authRequired, adm
     }
   });
 
+  // Full topic incl. notes_md, so a teacher can proofread it exactly as a
+  // student would see it (list view above only shows metadata and a length).
+  router.get('/topics/:id', async (req, res) => {
+    try {
+      const { rows } = await db.query(`
+        SELECT t.*, c.code as course_code, c.name as course_name
+        FROM nsct_topics t
+        JOIN nsct_courses c ON c.id = t.course_id
+        WHERE t.id = $1
+      `, [parseInt(req.params.id, 10)]);
+      if (!rows.length) return res.status(404).json({ error: 'Topic not found.' });
+      res.json({ topic: rows[0] });
+    } catch (err) {
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
+
+  router.patch('/topics/:id', async (req, res) => {
+    try {
+      const id = parseInt(req.params.id, 10);
+      const { rows: existing } = await db.query('SELECT content_hash, version FROM nsct_topics WHERE id = $1', [id]);
+      if (!existing.length) return res.status(404).json({ error: 'Topic not found.' });
+
+      const b = req.body || {};
+      const updates = [];
+      const params = [];
+      let idx = 1;
+
+      if (b.notes_md !== undefined) {
+        const newHash = crypto.createHash('sha256').update(String(b.notes_md), 'utf8').digest('hex');
+        updates.push(`notes_md = $${idx++}`); params.push(b.notes_md);
+        if (newHash !== existing[0].content_hash) {
+          updates.push(`content_hash = $${idx++}`); params.push(newHash);
+          updates.push(`version = $${idx++}`); params.push((existing[0].version || 1) + 1);
+        }
+      }
+      if (b.is_free !== undefined) { updates.push(`is_free = $${idx++}`); params.push(!!b.is_free); }
+      if (b.title !== undefined && String(b.title).trim()) { updates.push(`title = $${idx++}`); params.push(String(b.title).trim()); }
+
+      if (!updates.length) return res.status(400).json({ error: 'Nothing to update.' });
+
+      params.push(id);
+      await db.query(`UPDATE nsct_topics SET ${updates.join(', ')} WHERE id = $${idx}`, params);
+      await auditLog(req, 'topic_update', 'topic', id, { fields: Object.keys(b) });
+      res.json({ ok: true });
+    } catch (err) {
+      console.error('NSCT admin topic update error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
+
   // ---------- ERROR REPORTS ----------
 
   router.get('/error-reports', async (req, res) => {

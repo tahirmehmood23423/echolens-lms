@@ -3436,9 +3436,10 @@ let FIN_TAB = 'verify';
 function finTab(tab) { FIN_TAB = tab; renderDeptFinance(); }
 async function renderDeptFinance() {
   const el = $('view-dept-finance');
-  const tabs = [['verify', 'Payment verification'], ['expenses', 'Expenses & balance sheet'], ['ambassador-reports', 'Ambassador reports']];
+  const tabs = [['verify', 'Payment verification'], ['nsct-verify', 'NSCT payment verification'], ['expenses', 'Expenses & balance sheet'], ['ambassador-reports', 'Ambassador reports']];
   el.innerHTML = deptHeaderHtml('Finance Portal') + deptTabBarHtml(tabs, FIN_TAB, 'finTab') + '<div id="finTabBody"><div class="empty">Loading&hellip;</div></div>';
   if (FIN_TAB === 'verify') renderFinRegistrations();
+  else if (FIN_TAB === 'nsct-verify') renderFinNsctRegistrations();
   else if (FIN_TAB === 'ambassador-reports') renderAmbassadorReportsPanel('finTabBody');
   else renderFinExpenses();
 }
@@ -3521,6 +3522,73 @@ async function finDeleteExpense(id) {
   try { await api(`/api/finance/expenses/${id}`, { method: 'DELETE' }); toast('Deleted.'); renderFinExpenses(); } catch (e) { toast(e.message, true); }
 }
 
+/* -------------------------------- Finance: NSCT Prep payment verification --------------------------------
+ * Separate record from the main LMS pipeline above - NSCT registrations,
+ * challans and entitlements live in their own Postgres tables. A single
+ * "Verify & confirm" both marks the challan paid and grants the entitlement
+ * (NSCT has no batch to pick, unlike main LMS courses). */
+async function renderFinNsctRegistrations() {
+  const box = $('finTabBody');
+  const d = await api('/api/nsct/finance/registrations');
+  box.innerHTML = nsctSearchBoxHtml('fin')
+    + `<div class="card" style="margin-bottom:12px"><div class="card-body"><span class="s" style="color:var(--muted)">Students appear here once the Admissions Office generates and mails their NSCT challan. Match the payment screenshot emailed to <strong>${esc(d.finance_email || 'finance@echolens.digital')}</strong> against the challan, then confirm - the student is enrolled immediately.</span></div></div>`
+    + (d.registrations.length ? d.registrations.map(finNsctRegRow).join('') : '<div class="empty">No NSCT challans generated yet - waiting on the Admissions Office.</div>');
+}
+function finNsctRegRow(r) {
+  const latest = r.challans && r.challans[0];
+  let action = `<span class="s" style="color:var(--muted)">Waiting on the Admissions Office</span>`;
+  if (r.payment_stage === 'challan_issued') {
+    action = `<span class="s" style="color:var(--muted)">Challan generated (net ${money(latest.net_fee)}) - not yet mailed to the student</span>
+      <a class="btn btn-ghost btn-sm" href="/nsct/challan?s=${encodeURIComponent(latest.serial)}" target="_blank" rel="noopener">View challan</a>`;
+  } else if (r.payment_stage === 'challan_sent') {
+    action = `<span class="s" style="color:var(--muted)">Net ${money(latest.net_fee)} &middot; due ${esc(latest.deadline || '-')}</span>
+      <a class="btn btn-ghost btn-sm" href="/nsct/challan?s=${encodeURIComponent(latest.serial)}" target="_blank" rel="noopener">View challan</a>
+      <button class="btn btn-primary btn-sm" onclick="finClearNsctPayment(${r.id})">Verify &amp; confirm payment</button>`;
+  } else if (r.payment_stage === 'enrolled') {
+    action = `<span class="s" style="color:var(--ok)">Payment confirmed &middot; Enrolled</span>`;
+  }
+  return `<div class="card" style="margin-bottom:10px"><div class="card-body" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div>
+      <div style="font-weight:700">${esc(r.name)} <span class="s" style="color:var(--muted);font-weight:400">&middot; ${esc(r.email)}</span></div>
+      <div class="s" style="color:var(--muted)">NSCT Prep &middot; ${esc(r.product_name)}${r.discount_code ? ` &middot; code ${esc(r.discount_code)}` : ''} &nbsp;${pipelineBadge(r.payment_stage)}</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${action}</div>
+  </div></div>`;
+}
+async function finClearNsctPayment(regId) {
+  if (!confirm('Confirm you have verified the payment screenshot and payment record against this challan?')) return;
+  try {
+    const out = await api(`/api/nsct/finance/registrations/${regId}/clear`, { method: 'POST' });
+    toast(out.credentials ? `Payment confirmed - account created (username ${out.credentials.username}).` : 'Payment confirmed - the student is enrolled.');
+    renderFinNsctRegistrations();
+  } catch (e) { toast(e.message, true); }
+}
+/* Shared challan search (challan number, student ID or email) for both the
+ * Admissions Office and Finance NSCT tabs. */
+function nsctSearchBoxHtml(scope) {
+  return `<div class="card" style="margin-bottom:12px"><div class="card-body">
+    <form onsubmit="nsctSearchRun(event,'${scope}')" style="display:flex;gap:8px;flex-wrap:wrap">
+      <input class="field" style="margin:0;flex:1;min-width:220px" id="nsctSearchQ_${scope}" placeholder="Search by challan number, student ID or email">
+      <button class="btn btn-primary btn-sm" type="submit">Search</button>
+    </form>
+    <div id="nsctSearchResults_${scope}"></div>
+  </div></div>`;
+}
+async function nsctSearchRun(e, scope) {
+  e.preventDefault();
+  const q = $(`nsctSearchQ_${scope}`).value.trim();
+  const box = $(`nsctSearchResults_${scope}`);
+  if (!q) { box.innerHTML = ''; return; }
+  box.innerHTML = '<p class="s" style="color:var(--muted);margin-top:10px">Searching&hellip;</p>';
+  try {
+    const d = await api(`/api/nsct/search?q=${encodeURIComponent(q)}`);
+    box.innerHTML = d.results.length ? `<div style="margin-top:10px;overflow-x:auto"><table class="tbl">
+      <tr><th>Challan</th><th>Student</th><th>Email</th><th>Student ID</th><th>Amount</th><th>Status</th></tr>
+      ${d.results.map((c) => `<tr><td class="s">${esc(c.serial)}</td><td>${esc(c.student_name)}</td><td class="s">${esc(c.student_email)}</td><td class="s">${esc(c.student_id || '-')}</td><td>${money(c.net_fee)}</td><td>${esc(c.status)}</td></tr>`).join('')}
+    </table></div>` : '<p class="s" style="color:var(--muted);margin-top:10px">No matches.</p>';
+  } catch (err) { box.innerHTML = `<p class="s" style="color:var(--danger);margin-top:10px">${esc(err.message)}</p>`; }
+}
+
 /* -------------------------------- Admissions Office portal --------------------------------
  * v18: formerly the Student Coordinator portal. Every registration lands
  * here; admissions generates the fee challan (ambassador 10% auto-applied,
@@ -3531,9 +3599,11 @@ let COORD_REGS = [];
 function coordTab(tab) { COORD_TAB = tab; renderDeptStudentCoordinator(); }
 async function renderDeptStudentCoordinator() {
   const el = $('view-dept-student-coordinator');
-  const tabs = [['registrations', 'Registrations & challans'], ['export', 'Download lists'], ['discounts', 'Discount categories'], ['bank', 'Bank details'], ['queries', 'Student queries'], ['instructors', 'Instructors'], ['ambassador-reports', 'Ambassador reports']];
+  const tabs = [['registrations', 'Registrations & challans'], ['nsct-registrations', 'NSCT registrations & challans'], ['nsct-codes', 'NSCT discount codes'], ['export', 'Download lists'], ['discounts', 'Discount categories'], ['bank', 'Bank details'], ['queries', 'Student queries'], ['instructors', 'Instructors'], ['ambassador-reports', 'Ambassador reports']];
   el.innerHTML = deptHeaderHtml('Admissions Office Portal') + deptTabBarHtml(tabs, COORD_TAB, 'coordTab') + '<div id="coordTabBody"><div class="empty">Loading&hellip;</div></div>';
   if (COORD_TAB === 'registrations') renderCoordRegistrations();
+  else if (COORD_TAB === 'nsct-registrations') renderCoordNsctRegistrations();
+  else if (COORD_TAB === 'nsct-codes') renderCoordNsctCodes();
   else if (COORD_TAB === 'export') renderCoordExport();
   else if (COORD_TAB === 'discounts') renderCoordDiscounts();
   else if (COORD_TAB === 'bank') renderCoordBank();
@@ -3775,6 +3845,123 @@ async function coordEnroll(regId) {
     renderCoordRegistrations();
   } catch (e) { toast(e.message, true); }
 }
+/* -------------------------------- Admissions: NSCT Prep registrations & challans --------------------------------
+ * Separate record from the main LMS registrations above - NSCT keeps its
+ * own Postgres tables (nsct_registrations/nsct_challans/nsct_discount_codes).
+ * A student's self-serve discount code (if any) is already attached at
+ * registration, so generating the challan here needs only a deadline. */
+let COORD_NSCT_REGS = [];
+async function renderCoordNsctRegistrations() {
+  const box = $('coordTabBody');
+  const d = await api('/api/nsct/admissions/registrations');
+  COORD_NSCT_REGS = d.registrations;
+  box.innerHTML = nsctSearchBoxHtml('coord')
+    + `<div class="card" style="margin-bottom:12px"><div class="card-body"><span class="s" style="color:var(--muted)">Every NSCT registration from the public registration page lands here. Generate the fee challan, review it, and mail it to the student - once Finance confirms the payment, the student is enrolled immediately (no batch to pick).</span></div></div>`
+    + (d.registrations.length ? d.registrations.map(coordNsctRegRow).join('') : '<div class="empty">No NSCT registrations yet.</div>');
+}
+function coordNsctRegRow(r) {
+  const latest = r.challans && r.challans[0];
+  const viewBtn = latest ? `<a class="btn btn-ghost btn-sm" href="/nsct/challan?s=${encodeURIComponent(latest.serial)}" target="_blank" rel="noopener">View challan</a>
+    <a class="btn btn-ghost btn-sm" href="/api/nsct/admissions/challans/${encodeURIComponent(latest.serial)}/pdf">Download PDF</a>` : '';
+  let action = `<button class="btn btn-primary btn-sm" onclick="coordOpenNsctChallanForm(${r.id})">Generate challan</button>`;
+  if (r.payment_stage === 'challan_issued') {
+    action = `<span class="s" style="color:var(--muted)">Net ${money(latest.net_fee)} &middot; due ${esc(latest.deadline || '-')}</span>
+      ${viewBtn}
+      <button class="btn btn-primary btn-sm" onclick="coordSendNsctChallan('${latest.serial}')">Send to student</button>`;
+  } else if (r.payment_stage === 'challan_sent') {
+    action = `<span class="s" style="color:var(--muted)">Mailed &middot; net ${money(latest.net_fee)} &middot; due ${esc(latest.deadline || '-')} &middot; awaiting Finance verification</span>
+      ${viewBtn}
+      <button class="btn btn-ghost btn-sm" onclick="coordSendNsctChallan('${latest.serial}')">Resend</button>`;
+  } else if (r.payment_stage === 'enrolled') {
+    action = `<span class="s" style="color:var(--ok)">Enrolled</span> ${viewBtn}`;
+  }
+  return `<div class="card" style="margin-bottom:10px"><div class="card-body" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div>
+      <div style="font-weight:700">${esc(r.name)} <span class="s" style="color:var(--muted);font-weight:400">&middot; ${esc(r.email)}${r.whatsapp ? ' &middot; ' + esc(r.whatsapp) : ''}</span></div>
+      <div class="s" style="color:var(--muted)">NSCT Prep &middot; ${esc(r.product_name)} &middot; ${money(r.price_pkr)}${r.discount_code ? ` &middot; code ${esc(r.discount_code)}` : ''} &nbsp;${pipelineBadge(r.payment_stage)}</div>
+      ${r.existing_user_id ? '<div class="s" style="margin-top:4px;color:var(--ok)">Already has an EchoLens account - will be linked, not duplicated.</div>' : ''}
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${action}</div>
+  </div></div>`;
+}
+function coordOpenNsctChallanForm(regId) {
+  const r = COORD_NSCT_REGS.find((x) => x.id === regId) || {};
+  openModal('Generate NSCT fee challan', `
+    <form id="f">
+      <div class="s" style="margin-bottom:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)">
+        <strong>${esc(r.name || '')}</strong> &middot; ${esc(r.product_name || '')}<br>
+        Plan fee: <strong>${money(r.price_pkr)}</strong>${r.discount_code ? `<br><span style="color:var(--ok);font-weight:600">Discount code ${esc(r.discount_code)} applies automatically.</span>` : ''}
+      </div>
+      <label class="field"><span>Payment deadline</span><input name="deadline" type="date" required></label>
+      <button class="btn btn-primary btn-block">Generate challan</button></form>`);
+  $('f').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; const btn = f.querySelector('button'); btn.disabled = true; modalMsg('');
+    try {
+      await api(`/api/nsct/admissions/registrations/${regId}/challan`, { method: 'POST', body: JSON.stringify({ deadline: f.deadline.value }) });
+      toast('Challan generated - review it, then send it to the student.'); closeModal(); renderCoordNsctRegistrations();
+    } catch (err) { modalMsg(err.message); btn.disabled = false; }
+  });
+}
+async function coordSendNsctChallan(serial) {
+  try {
+    await api(`/api/nsct/admissions/challans/${encodeURIComponent(serial)}/send`, { method: 'POST' });
+    toast('Challan emailed to the student.');
+    renderCoordNsctRegistrations();
+  } catch (e) { toast(e.message, true); }
+}
+/* -------------------------------- Admissions: NSCT self-serve discount codes -------------------------------- */
+let COORD_NSCT_CODES = [];
+async function renderCoordNsctCodes() {
+  const box = $('coordTabBody');
+  const d = await api('/api/nsct/admissions/discount-codes');
+  COORD_NSCT_CODES = d.codes;
+  box.innerHTML = `
+    <div class="card" style="margin-bottom:12px"><div class="card-body" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <span class="s" style="color:var(--muted)">Students enter one of these codes on the public NSCT registration page - a valid, active code applies its discount automatically and the challan reflects it when generated.</span>
+      <span style="flex:1"></span>
+      <button class="btn btn-primary btn-sm" onclick="coordAddNsctCode()">Add discount code</button>
+    </div></div>
+    <div class="card"><div class="card-body" style="padding:0;overflow-x:auto"><table class="tbl">
+      <tr><th>Code</th><th>Type</th><th>Value</th><th>Uses</th><th>Expires</th><th>Status</th><th></th></tr>
+      ${d.codes.map((c) => `<tr>
+        <td class="s">${esc(c.code)}</td><td>${c.type === 'flat' ? 'Flat' : 'Percent'}</td><td>${c.type === 'flat' ? money(c.value) : c.value + '%'}</td>
+        <td class="s">${c.used_count}${c.max_uses ? ' / ' + c.max_uses : ''}</td>
+        <td class="s">${c.expires_at ? esc(String(c.expires_at).slice(0, 10)) : '-'}</td>
+        <td>${c.active ? '<span class="s" style="color:var(--ok)">Active</span>' : '<span class="s" style="color:var(--muted)">Inactive</span>'}</td>
+        <td style="text-align:right;white-space:nowrap">
+          <button class="btn btn-ghost btn-sm" onclick="coordToggleNsctCode(${c.id},${!c.active})">${c.active ? 'Deactivate' : 'Activate'}</button>
+          <button class="btn btn-danger btn-sm" onclick="coordDeleteNsctCode(${c.id})">Delete</button>
+        </td></tr>`).join('') || '<tr><td colspan="7" class="empty">No discount codes yet.</td></tr>'}
+    </table></div></div>`;
+}
+function coordAddNsctCode() {
+  openModal('Add NSCT discount code', `
+    <form id="f">
+      <label class="field"><span>Code</span><input name="code" required placeholder="e.g. NSCT10" style="text-transform:uppercase"></label>
+      <label class="field"><span>Type</span><select name="type"><option value="percent">Percent off</option><option value="flat">Flat amount off</option></select></label>
+      <label class="field"><span>Value</span><input name="value" type="number" min="0" required placeholder="e.g. 10 for 10%, or 500 for Rs 500"></label>
+      <div class="form-grid">
+        <label class="field"><span>Max uses (optional)</span><input name="max_uses" type="number" min="1"></label>
+        <label class="field"><span>Expires on (optional)</span><input name="expires_at" type="date"></label>
+      </div>
+      <label class="field"><span>Note (optional)</span><input name="notes" placeholder="e.g. Shared with a university's student society"></label>
+      <button class="btn btn-primary btn-block">Add code</button></form>`);
+  $('f').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; const btn = f.querySelector('button'); btn.disabled = true; modalMsg('');
+    try {
+      await api('/api/nsct/admissions/discount-codes', { method: 'POST', body: JSON.stringify({ code: f.code.value, type: f.type.value, value: f.value.value, max_uses: f.max_uses.value || null, expires_at: f.expires_at.value || null, notes: f.notes.value }) });
+      toast('Discount code added.'); closeModal(); renderCoordNsctCodes();
+    } catch (err) { modalMsg(err.message); btn.disabled = false; }
+  });
+}
+async function coordToggleNsctCode(id, active) {
+  try { await api(`/api/nsct/admissions/discount-codes/${id}`, { method: 'PATCH', body: JSON.stringify({ active }) }); renderCoordNsctCodes(); } catch (e) { toast(e.message, true); }
+}
+async function coordDeleteNsctCode(id) {
+  if (!confirm('Delete this discount code?')) return;
+  try { await api(`/api/nsct/admissions/discount-codes/${id}`, { method: 'DELETE' }); toast('Deleted.'); renderCoordNsctCodes(); } catch (e) { toast(e.message, true); }
+}
+
 async function renderCoordDiscounts() {
   const box = $('coordTabBody');
   const d = await api('/api/admissions/discount-categories');

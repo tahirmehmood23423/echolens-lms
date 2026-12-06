@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - EchoLens NSCT Prep</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/nsct.css">
+  <style>
+    .register-wrap { max-width: 560px; margin: 0 auto; padding: 48px 20px 80px; }
+    .register-wrap .card { padding: 28px; }
+    .plan-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 500px) { .plan-pick { grid-template-columns: 1fr; } }
+    .plan-option { border: 2px solid var(--gray-200); border-radius: 10px; padding: 14px; cursor: pointer; }
+    .plan-option.selected { border-color: var(--teal); background: rgba(2,128,144,0.06); }
+    .plan-option h4 { margin: 0 0 4px; }
+    .plan-option .price { color: var(--teal); font-weight: 700; }
+    .success-box { text-align: center; padding: 40px 20px; }
+    .success-box .tick { font-size: 48px; }
+  </style>
+</head>
+<body>
+
+<nav class="nsct-nav">
+  <div class="container">
+    <a href="/nsct" class="nsct-nav-brand">EchoLens NSCT Prep</a>
+    <div class="nsct-nav-links" id="navLinks">
+      <a href="/nsct#pricing">Pricing</a>
+      <a href="/login">Sign In</a>
+    </div>
+  </div>
+</nav>
+
+<div class="register-wrap">
+  <div class="card">
+    <h2 style="margin-top:0">Register for NSCT Prep</h2>
+    <p style="color:var(--gray-500);margin-bottom:20px">Choose your plan below. Our Admissions Office will email you a fee challan - pay by bank deposit, send us the payment record, and Finance will confirm your access.</p>
+
+    <form id="regForm">
+      <div class="plan-pick" id="planPick">
+        <label class="plan-option" data-slug="complete_pack">
+          <input type="radio" name="product_slug" value="complete_pack" style="display:none">
+          <h4>Standard</h4>
+          <div class="price">PKR 2,499</div>
+          <p style="margin:6px 0 0;font-size:0.85rem;color:var(--gray-500)">All 10 core courses, domain papers, 6 mocks, 5 Part B gradings</p>
+        </label>
+        <label class="plan-option" data-slug="pro">
+          <input type="radio" name="product_slug" value="pro" style="display:none">
+          <h4>Premium</h4>
+          <div class="price">PKR 3,999</div>
+          <p style="margin:6px 0 0;font-size:0.85rem;color:var(--gray-500)">Standard plus unlimited Part B grading, live sessions, second sitting</p>
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label for="name">Full name</label>
+        <input id="name" name="name" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required>
+        </div>
+        <div class="form-group">
+          <label for="whatsapp">WhatsApp number</label>
+          <input id="whatsapp" name="whatsapp" required placeholder="03XX-XXXXXXX">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="city">City (optional)</label>
+          <input id="city" name="city">
+        </div>
+        <div class="form-group">
+          <label for="discount_code">Discount code (optional)</label>
+          <input id="discount_code" name="discount_code" placeholder="e.g. NSCT10">
+        </div>
+      </div>
+      <input type="text" name="company" style="position:absolute;left:-9999px" tabindex="-1" autocomplete="off">
+      <p class="form-error" id="formErr" style="display:none"></p>
+      <button class="btn btn-primary btn-block btn-lg" type="submit" id="submitBtn">Register</button>
+    </form>
+    <div class="success-box" id="successBox" style="display:none"></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const params = new URLSearchParams(location.search);
+const preselect = params.get('product') === 'pro' ? 'pro' : 'complete_pack';
+
+document.querySelectorAll('.plan-option').forEach((el) => {
+  if (el.dataset.slug === preselect) { el.classList.add('selected'); el.querySelector('input').checked = true; }
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.plan-option').forEach((o) => o.classList.remove('selected'));
+    el.classList.add('selected');
+    el.querySelector('input').checked = true;
+  });
+});
+
+document.getElementById('regForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const btn = document.getElementById('submitBtn');
+  const err = document.getElementById('formErr');
+  err.style.display = 'none';
+  btn.disabled = true;
+  try {
+    const res = await fetch('/api/nsct/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: f.name.value.trim(), email: f.email.value.trim(), whatsapp: f.whatsapp.value.trim(),
+        city: f.city.value.trim(), discount_code: f.discount_code.value.trim(),
+        product_slug: f.product_slug.value, company: f.company.value,
+      }),
+    });
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.error || 'Could not submit your registration.');
+    f.style.display = 'none';
+    const box = document.getElementById('successBox');
+    box.style.display = '';
+    box.innerHTML = '<div class="tick">&#10003;</div><h3>' + esc(d.message || 'Registration received.') + '</h3>'
+      + (d.reference ? '<p style="color:var(--gray-500)">Reference: ' + esc(d.reference) + '</p>' : '');
+  } catch (ex) {
+    err.textContent = ex.message;
+    err.style.display = '';
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

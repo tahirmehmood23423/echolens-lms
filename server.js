@@ -5639,7 +5639,29 @@ app.get('/sitemap.xml', async (req, res) => {
 });
 app.use('/api/nsct', require('./nsct/routes')({ currentUser, authRequired, adminRequired }));
 app.use('/api/nsct/admin', require('./nsct/admin-routes')({ currentUser, authRequired, adminRequired }));
+app.use('/api/nsct', require('./nsct/registration-routes')({
+  authRequired, admissionsOnly, financeOnly, currentUser, asyncRoute,
+  Users, Settings, mailer, isEmail, emailDomainExists, hi, limitLead,
+  APP_URL, ADMISSIONS_EMAIL, FINANCE_EMAIL,
+}));
+app.get('/api/verify-nsct-challan/:serial', asyncRoute(async (req, res) => {
+  const { rows } = await db.query('SELECT * FROM nsct_challans WHERE serial = $1', [req.params.serial]);
+  const c = rows[0];
+  if (!c) return res.status(404).json({ valid: false, error: 'No challan exists for this serial.' });
+  const dateStr = (d) => { if (!d) return null; const x = d instanceof Date ? d : new Date(d); return Number.isNaN(x.getTime()) ? null : x.toISOString().slice(0, 10); };
+  res.json({
+    valid: true,
+    challan: {
+      serial: c.serial, course_title: c.product_name, student_name: c.student_name, student_id: c.student_id,
+      gross_fee: c.gross_fee, fee_parts: c.fee_parts, discount_label: c.discount_label, discount_amount: c.discount_amount,
+      net_fee: c.net_fee, deadline: dateStr(c.deadline), bank: c.bank_snapshot, status: c.status, generated_at: dateStr(c.generated_at),
+    },
+    verify_url: `${APP_URL}/nsct/challan?s=${c.serial}`,
+  });
+}));
 app.get('/nsct', (req, res) => res.sendFile(path.join(__dirname, 'public', 'nsct-landing.html')));
+app.get('/nsct/register', (req, res) => res.sendFile(path.join(__dirname, 'public', 'nsct-register.html')));
+app.get('/nsct/challan', (req, res) => res.sendFile(path.join(__dirname, 'public', 'nsct-challan.html')));
 app.get('/nsct/app', (req, res) => res.sendFile(path.join(__dirname, 'public', 'nsct-app.html')));
 app.get('/nsct/app/*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'nsct-app.html')));
 app.get('/nsct/admin', (req, res) => res.sendFile(path.join(__dirname, 'public', 'nsct-admin.html')));

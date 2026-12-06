@@ -20,7 +20,7 @@ function post(path, body) { return api(path, { method: 'POST', body: JSON.string
 function track(event, meta) { fetch(API + '/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event, meta }) }).catch(() => {}); }
 
 // ---- ROUTER ----
-const VIEWS = ['loading', 'login', 'signup', 'diagnostic', 'test', 'results', 'study', 'dashboard', 'admin'];
+const VIEWS = ['loading', 'login', 'signup', 'diagnostic', 'test', 'results', 'study', 'leaderboard', 'discuss', 'dashboard', 'admin'];
 
 function showView(name) {
   VIEWS.forEach(v => {
@@ -47,6 +47,8 @@ function route() {
   if (view === 'bank' && params[0]) return showBank(params[0]);
   if (view === 'bank-practice' && params[0]) return showBankPractice(params[0]);
   if (view === 'notes' && params[0]) return showNotes(params[0]);
+  if (view === 'leaderboard') return showLeaderboard();
+  if (view === 'discuss' && params[0]) return showDiscuss(params[0]);
   if (view === 'dashboard') return showDashboard();
   if (view === 'admin') return showAdmin();
   showDiagnosticIntro();
@@ -74,11 +76,13 @@ window.addEventListener('hashchange', route);
 
 function updateNav() {
   const dash = document.getElementById('navDash');
+  const leaderboard = document.getElementById('navLeaderboard');
   const signIn = document.getElementById('navSignIn');
   const signUp = document.getElementById('navSignUp');
   const logoutBtn = document.getElementById('navLogout');
   if (currentUser) {
     dash.classList.remove('hidden');
+    leaderboard.classList.remove('hidden');
     logoutBtn.classList.remove('hidden');
     signIn.classList.add('hidden');
     signUp.classList.add('hidden');
@@ -88,6 +92,7 @@ function updateNav() {
     }
   } else {
     dash.classList.add('hidden');
+    leaderboard.classList.add('hidden');
     logoutBtn.classList.add('hidden');
     signIn.classList.remove('hidden');
     signUp.classList.remove('hidden');
@@ -447,6 +452,7 @@ async function renderStudySidebar(activeCode) {
           + (t.is_free ? ' onclick="location.hash=\'#lesson/' + esc(c.code) + '\'"' : '') + '>'
           + '<span>' + esc(t.title) + '</span>' + (t.is_free ? '' : '<span class="lock">&#128274;</span>')
           + '</div>').join('')
+        + '<div class="study-topic" onclick="location.hash=\'#discuss/' + esc(c.code) + '\'">&#128172; Discuss this course</div>'
         + '</div></div>';
     }).join('');
   } catch (ex) {
@@ -1187,4 +1193,101 @@ function renderPricingBlock() {
   h += '<a href="/nsct#pricing" class="btn btn-primary">View Plans</a>';
   h += '</div>';
   return h;
+}
+
+// ---- LEADERBOARD ----
+async function showLeaderboard() {
+  showView('leaderboard');
+  const box = document.getElementById('leaderboardArea');
+  box.innerHTML = '<p class="text-center">Loading leaderboard&hellip;</p>';
+  try {
+    const d = await api('/leaderboard');
+    const rows = d.leaderboard.map((b) => `<tr class="${currentUser && b.user_id === currentUser.id ? 'lb-me' : ''}">
+      <td>${b.rank}</td><td>${esc(b.name)}</td><td>${b.tests_taken}</td><td>${b.pct}%</td></tr>`).join('');
+    box.innerHTML = `
+      <div class="card">
+        <h2 style="color:var(--navy);margin-bottom:4px;">NSCT Leaderboard</h2>
+        <p style="color:var(--gray-500);margin-bottom:16px;">Ranked by average score across all submitted mock and diagnostic tests.</p>
+        ${d.me ? `<div class="alert alert-info" style="margin-bottom:16px;">Your rank: <strong>#${d.me.rank}</strong> &middot; ${d.me.pct}% average across ${d.me.tests_taken} test(s)</div>` : ''}
+        <div style="overflow-x:auto"><table class="lb-table">
+          <tr><th>Rank</th><th>Student</th><th>Tests</th><th>Average</th></tr>
+          ${rows || '<tr><td colspan="4" style="text-align:center;color:var(--gray-500);padding:20px;">No submitted tests yet.</td></tr>'}
+        </table></div>
+      </div>`;
+  } catch (ex) {
+    box.innerHTML = `<p class="text-center" style="color:var(--red-500)">${esc(ex.message)}</p>`;
+  }
+}
+
+// ---- DISCUSSION FORUM ----
+async function showDiscuss(code) {
+  showView('discuss');
+  await renderStudySidebar(code);
+  const box = document.getElementById('discussArea');
+  box.innerHTML = '<p class="text-center">Loading discussion&hellip;</p>';
+  try {
+    const courses = await getCoursesCached();
+    const course = courses.find((c) => c.code === code);
+    const d = await api('/discussions?course_code=' + encodeURIComponent(code));
+    box.innerHTML = `
+      <div class="card">
+        <h2 style="color:var(--navy);margin-bottom:4px;">${esc(course ? course.name : code)} - Discussion</h2>
+        <p style="color:var(--gray-500);margin-bottom:16px;">Ask a question or discuss a topic with other NSCT students.</p>
+        <form id="discussForm" style="margin-bottom:20px;">
+          <textarea id="discussBody" class="form-control" rows="3" placeholder="Ask a question or share something about ${esc(course ? course.name : code)}&hellip;" style="width:100%;padding:10px;border:1px solid var(--gray-300);border-radius:8px;font:inherit;"></textarea>
+          <button class="btn btn-primary mt-16" type="submit">Post</button>
+        </form>
+        <div id="discussPosts"></div>
+      </div>`;
+    renderDiscussPosts(d.posts, code);
+    document.getElementById('discussForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const body = document.getElementById('discussBody').value.trim();
+      if (!body) return;
+      try {
+        await post('/discussions', { course_code: code, body });
+        document.getElementById('discussBody').value = '';
+        const refreshed = await api('/discussions?course_code=' + encodeURIComponent(code));
+        renderDiscussPosts(refreshed.posts, code);
+      } catch (ex) { alert(ex.message); }
+    });
+  } catch (ex) {
+    box.innerHTML = `<p class="text-center" style="color:var(--red-500)">${esc(ex.message)}</p>`;
+  }
+}
+function renderDiscussPosts(posts, code) {
+  const el = document.getElementById('discussPosts');
+  if (!posts.length) { el.innerHTML = '<p style="color:var(--gray-500);text-align:center;padding:20px;">No posts yet - be the first to ask something.</p>'; return; }
+  el.innerHTML = posts.slice().reverse().map((p) => `
+    <div class="card" style="margin-bottom:10px;padding:14px 16px;" id="post-${p.id}">
+      <div style="display:flex;justify-content:space-between;gap:10px;">
+        <strong>${esc(p.user_name)}</strong>
+        <span style="font-size:0.75rem;color:var(--gray-500);">${new Date(p.created_at).toLocaleString()}${p.edited_at ? ' (edited)' : ''}</span>
+      </div>
+      <p id="post-body-${p.id}" style="margin:6px 0 0;white-space:pre-wrap;">${esc(p.body)}</p>
+      ${p.is_own ? `<div style="margin-top:8px;"><button class="btn btn-ghost btn-sm" onclick="editDiscussPost(${p.id})">Edit</button>
+        <button class="btn btn-ghost btn-sm" onclick="deleteDiscussPost(${p.id},'${esc(code)}')">Delete</button></div>` : ''}
+    </div>`).join('');
+}
+function editDiscussPost(id) {
+  const el = document.getElementById('post-body-' + id);
+  const current = el.textContent;
+  el.innerHTML = `<textarea id="edit-${id}" style="width:100%;padding:8px;border:1px solid var(--gray-300);border-radius:8px;font:inherit;" rows="3">${esc(current)}</textarea>
+    <button class="btn btn-primary btn-sm mt-16" onclick="saveDiscussPost(${id})">Save</button>`;
+}
+async function saveDiscussPost(id) {
+  const body = document.getElementById('edit-' + id).value.trim();
+  if (!body) return;
+  try {
+    await api(`/discussions/${id}`, { method: 'PATCH', body: JSON.stringify({ body }) });
+    document.getElementById('post-body-' + id).textContent = body;
+  } catch (ex) { alert(ex.message); }
+}
+async function deleteDiscussPost(id, code) {
+  if (!confirm('Delete this post?')) return;
+  try {
+    await api(`/discussions/${id}`, { method: 'DELETE' });
+    const refreshed = await api('/discussions?course_code=' + encodeURIComponent(code));
+    renderDiscussPosts(refreshed.posts, code);
+  } catch (ex) { alert(ex.message); }
 }

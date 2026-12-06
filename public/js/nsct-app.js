@@ -20,7 +20,7 @@ function post(path, body) { return api(path, { method: 'POST', body: JSON.string
 function track(event, meta) { fetch(API + '/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event, meta }) }).catch(() => {}); }
 
 // ---- ROUTER ----
-const VIEWS = ['loading', 'login', 'signup', 'diagnostic', 'test', 'results', 'lessons', 'lesson', 'practice', 'bank', 'bank-practice', 'notes', 'dashboard', 'admin'];
+const VIEWS = ['loading', 'login', 'signup', 'diagnostic', 'test', 'results', 'study', 'dashboard', 'admin'];
 
 function showView(name) {
   VIEWS.forEach(v => {
@@ -424,44 +424,89 @@ async function showResults(attemptId) {
   }
 }
 
+// ---- STUDY SIDEBAR (courses + subtopics, shared by lessons/practice/bank/notes) ----
+let coursesCache = null;
+
+async function getCoursesCached() {
+  if (!coursesCache) coursesCache = (await api('/courses')).courses;
+  return coursesCache;
+}
+
+async function renderStudySidebar(activeCode) {
+  const sidebar = document.getElementById('studySidebar');
+  try {
+    const courses = await getCoursesCached();
+    sidebar.innerHTML = courses.map(c => {
+      const isActive = c.code === activeCode;
+      return '<div class="study-course' + (isActive ? ' active open' : '') + '" data-code="' + esc(c.code) + '">'
+        + '<div class="study-course-head" onclick="toggleStudyCourse(\'' + esc(c.code) + '\')">'
+        + '<span>' + esc(c.name) + '</span><span class="study-course-caret">&#9656;</span>'
+        + '</div>'
+        + '<div class="study-topics">'
+        + c.topics.map(t => '<div class="study-topic' + (t.is_free ? ' free' : '') + '"'
+          + (t.is_free ? ' onclick="location.hash=\'#lesson/' + esc(c.code) + '\'"' : '') + '>'
+          + '<span>' + esc(t.title) + '</span>' + (t.is_free ? '' : '<span class="lock">&#128274;</span>')
+          + '</div>').join('')
+        + '</div></div>';
+    }).join('');
+  } catch (ex) {
+    sidebar.innerHTML = '<p class="study-loading">' + esc(ex.message) + '</p>';
+  }
+}
+
+// Clicking the course that's already open just expands/collapses its topic
+// list; clicking any other course navigates to its free sample lesson.
+function toggleStudyCourse(code) {
+  const el = document.querySelector('.study-course[data-code="' + code + '"]');
+  if (!el) return;
+  if (el.classList.contains('active')) el.classList.toggle('open');
+  else location.hash = '#lesson/' + code;
+}
+
 // ---- LESSONS LIST ----
 async function showLessons() {
-  showView('lessons');
-  const grid = document.getElementById('lessonsGrid');
-  grid.innerHTML = '<p class="text-center">Loading...</p>';
+  showView('study');
+  renderStudySidebar(null);
+  const area = document.getElementById('studyMain');
+  area.innerHTML = '<p class="text-center">Loading...</p>';
 
   try {
     const data = await api('/courses');
-    grid.innerHTML = '';
+    coursesCache = data.courses;
+    let html = '<h2 style="color:var(--navy); margin-bottom:8px;">Sample Lessons</h2>';
+    html += '<p class="mb-24" style="color:var(--gray-500);">One free topic per Computing Core course - pick one from the sidebar, or below. Each includes notes and 20 practice questions.</p>';
+    html += '<div class="course-grid">';
     data.courses.forEach(c => {
       const free = c.topics.find(t => t.is_free);
       const samplePractice = c.practice_sample || c.practice || { done: 0, correct: 0 };
       const bankPractice = c.practice_bank || { done: 0, correct: 0 };
       const pct = samplePractice.done > 0 ? Math.round((samplePractice.done / 20) * 100) : 0;
-      const card = document.createElement('div');
-      card.className = 'card course-card';
-      card.innerHTML = '<h3>' + esc(c.name) + '</h3>'
-        + (free ? '<p class="topic">' + esc(free.title) + '</p>' : '')
-        + '<p class="progress">20 sample questions'
+      html += '<div class="card course-card" onclick="location.hash=\'#lesson/' + esc(c.code) + '\'">';
+      html += '<h3>' + esc(c.name) + '</h3>';
+      if (free) html += '<p class="topic">' + esc(free.title) + '</p>';
+      html += '<p class="progress">20 sample questions'
         + (samplePractice.done > 0 ? ' &middot; ' + samplePractice.done + ' done, ' + samplePractice.correct + ' correct' : '')
-        + '</p>'
-        + '<div class="progress-bar"><div class="progress-bar-fill" style="width:' + pct + '%"></div></div>'
-        + (c.bank_count ? '<p class="progress" style="margin-top:6px;">' + c.bank_count + ' bank questions'
-          + (bankPractice.done > 0 ? ' &middot; ' + bankPractice.done + ' done' : '')
-          + '</p>' : '');
-      card.onclick = () => { location.hash = '#lesson/' + c.code; };
-      grid.appendChild(card);
+        + '</p>';
+      html += '<div class="progress-bar"><div class="progress-bar-fill" style="width:' + pct + '%"></div></div>';
+      if (c.bank_count) {
+        html += '<p class="progress" style="margin-top:6px;">' + c.bank_count + ' bank questions'
+          + (bankPractice.done > 0 ? ' &middot; ' + bankPractice.done + ' done' : '') + '</p>';
+      }
+      html += '</div>';
     });
+    html += '</div>';
+    area.innerHTML = html;
     track('sample_open');
   } catch (ex) {
-    grid.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
+    area.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
   }
 }
 
 // ---- SINGLE LESSON ----
 async function showLesson(code) {
-  showView('lesson');
-  const area = document.getElementById('lessonArea');
+  showView('study');
+  renderStudySidebar(code);
+  const area = document.getElementById('studyMain');
   area.innerHTML = '<p class="text-center">Loading...</p>';
 
   try {
@@ -523,8 +568,9 @@ async function showLesson(code) {
 let practiceState = null;
 
 async function showPractice(code) {
-  showView('practice');
-  const area = document.getElementById('practiceArea');
+  showView('study');
+  renderStudySidebar(code);
+  const area = document.getElementById('studyMain');
   area.innerHTML = '<p class="text-center">Loading...</p>';
 
   try {
@@ -543,7 +589,7 @@ async function showPractice(code) {
 }
 
 function renderPracticeQuestion() {
-  const area = document.getElementById('practiceArea');
+  const area = document.getElementById('studyMain');
   const ps = practiceState;
   const q = ps.questions[ps.current];
   const qNum = ps.current + 1;
@@ -650,7 +696,7 @@ function practicePrev() {
 }
 
 function showPracticeSummary() {
-  const area = document.getElementById('practiceArea');
+  const area = document.getElementById('studyMain');
   const ps = practiceState;
   const answered = ps.questions.filter(q => ps.revealed[q.id] || q.answered);
   const correct = answered.filter(q => (ps.revealed[q.id] && ps.revealed[q.id].correct) || (q.answered && q.answered.is_correct));
@@ -813,8 +859,9 @@ async function showAdmin() {
 
 // ---- BANK QUESTIONS LIST ----
 async function showBank(code) {
-  showView('bank');
-  const area = document.getElementById('bankArea') || createViewArea('bank');
+  showView('study');
+  renderStudySidebar(code);
+  const area = document.getElementById('studyMain');
   area.innerHTML = '<p class="text-center">Loading...</p>';
   if (!currentUser) { window.location.href = '/login'; return; }
 
@@ -859,8 +906,9 @@ async function showBank(code) {
 let bankPracticeState = null;
 
 async function showBankPractice(code) {
-  showView('bank-practice');
-  const area = document.getElementById('bankPracticeArea') || createViewArea('bank-practice');
+  showView('study');
+  renderStudySidebar(code);
+  const area = document.getElementById('studyMain');
   area.innerHTML = '<p class="text-center">Loading...</p>';
   if (!currentUser) { window.location.href = '/login'; return; }
 
@@ -886,7 +934,7 @@ async function showBankPractice(code) {
 }
 
 function renderBankPracticeQuestion() {
-  const area = document.getElementById('bankPracticeArea') || createViewArea('bank-practice');
+  const area = document.getElementById('studyMain');
   const ps = bankPracticeState;
   if (!ps || !ps.questions.length) {
     area.innerHTML = '<div class="empty-state"><p>No bank questions available for this course.</p></div>';
@@ -980,7 +1028,7 @@ function bankPracticePrev() {
 }
 
 function showBankPracticeSummary() {
-  const area = document.getElementById('bankPracticeArea') || createViewArea('bank-practice');
+  const area = document.getElementById('studyMain');
   const ps = bankPracticeState;
   const answered = ps.questions.filter(q => ps.revealed[q.id] || q.answered);
   const correct = answered.filter(q => (ps.revealed[q.id] && ps.revealed[q.id].correct) || (q.answered && q.answered.is_correct));
@@ -998,8 +1046,9 @@ function showBankPracticeSummary() {
 
 // ---- PAID NOTES ----
 async function showNotes(code) {
-  showView('notes');
-  const area = document.getElementById('notesArea') || createViewArea('notes');
+  showView('study');
+  renderStudySidebar(code);
+  const area = document.getElementById('studyMain');
   area.innerHTML = '<p class="text-center">Loading...</p>';
   if (!currentUser) { window.location.href = '/login'; return; }
 
@@ -1068,25 +1117,6 @@ async function submitReport(questionId) {
   } catch (ex) {
     alert(ex.message);
   }
-}
-
-function createViewArea(name) {
-  let view = document.getElementById('view-' + name);
-  if (!view) {
-    view = document.createElement('div');
-    view.id = 'view-' + name;
-    view.className = 'container';
-    document.querySelector('.nsct-main') || document.body;
-    const main = document.querySelector('.nsct-main') || document.querySelector('main') || document.body;
-    main.appendChild(view);
-  }
-  let area = document.getElementById(name + 'Area');
-  if (!area) {
-    area = document.createElement('div');
-    area.id = name + 'Area';
-    view.appendChild(area);
-  }
-  return area;
 }
 
 // ---- HELPERS ----

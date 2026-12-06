@@ -433,3 +433,74 @@ a:hover { text-decoration: underline; }
   .card { padding: 16px; }
   .modal { padding: 20px; }
 }
+
+/* ---- STUDY (sidebar of courses/subtopics + content and questions) ---- */
+.study-layout {
+  display: flex;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+  gap: 0;
+  min-height: 60vh;
+}
+.study-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--navy);
+  border-radius: 12px 0 0 12px;
+  padding: 10px 0;
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+.study-loading { color: rgba(255,255,255,0.6); font-size: 0.85rem; padding: 16px 20px; }
+.study-course-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.8);
+  border-left: 3px solid transparent;
+}
+.study-course-head:hover { background: rgba(255,255,255,0.08); color: var(--white); }
+.study-course.active > .study-course-head {
+  background: rgba(255,255,255,0.1);
+  color: var(--white);
+  border-left-color: var(--bright-teal);
+}
+.study-course-caret { font-size: 0.65rem; opacity: 0.6; transition: transform 0.15s; flex-shrink: 0; }
+.study-course.open .study-course-caret { transform: rotate(90deg); }
+.study-topics { display: none; padding-bottom: 6px; }
+.study-course.open .study-topics { display: block; }
+.study-topic {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 20px 7px 36px;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.3;
+}
+.study-topic.free { color: rgba(255,255,255,0.85); cursor: pointer; }
+.study-topic.free:hover { color: var(--bright-teal); }
+.study-topic .lock { font-size: 0.7rem; opacity: 0.7; flex-shrink: 0; }
+.study-main {
+  flex: 1;
+  min-width: 0;
+  background: var(--white);
+  padding: 28px;
+  border-radius: 0 12px 12px 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+@media (max-width: 860px) {
+  .study-layout { flex-direction: column; padding: 0 12px 32px; }
+  .study-sidebar { width: 100%; position: static; max-height: none; border-radius: 12px 12px 0 0; }
+  .study-main { border-radius: 0 0 12px 12px; padding: 18px; width: 100%; }
+}

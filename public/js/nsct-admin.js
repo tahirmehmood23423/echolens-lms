@@ -162,6 +162,7 @@ async function loadQuestions(el) {
     const d = await api('/questions?' + params);
     el.innerHTML = `
       <h1>Question Library</h1>
+      <button class="btn btn-primary btn-sm" style="margin-bottom:12px;" onclick="showCreateQuestion()">+ New Question</button>
       <div class="admin-toolbar">
         <select onchange="questionsState.course=this.value; questionsState.page=1; loadQuestions(document.getElementById('pageContent'))">
           <option value="">All Courses</option>
@@ -244,6 +245,101 @@ async function showQuestionDetail(id) {
     `);
   } catch (err) {
     showModal(`<p>${esc(err.message)}</p><button class="btn btn-ghost btn-sm" onclick="hideModal()">Close</button>`);
+  }
+}
+
+const NSCT_COURSES = ['PF','OOP','DB','DS','IS','AI','CN','SE','OS','AOA'];
+let topicsCache = null;
+
+function showCreateQuestion() {
+  showModal(`
+    <h2>New Question</h2>
+    <div class="form-group"><label>Course</label>
+      <select id="qCourse" onchange="loadTopicsForCourse()">${NSCT_COURSES.map(c => `<option value="${c}">${c}</option>`).join('')}</select>
+    </div>
+    <div class="form-group"><label>Set Type</label>
+      <select id="qSetType" onchange="document.getElementById('qMockNoGroup').style.display = this.value === 'mock' ? '' : 'none'">
+        <option value="bank">Bank</option>
+        <option value="diagnostic">Diagnostic</option>
+        <option value="sample">Sample</option>
+        <option value="mock">Mock</option>
+      </select>
+    </div>
+    <div class="form-group" id="qMockNoGroup" style="display:none"><label>Which mock (1-6)</label>
+      <select id="qMockNo">${[1,2,3,4,5,6].map((n) => `<option value="${n}">Mock ${n}</option>`).join('')}</select>
+    </div>
+    <div class="form-group"><label>Topic (optional)</label><select id="qTopic"><option value="">None</option></select></div>
+    <div class="form-group"><label>Level</label><input type="text" id="qLevel" placeholder="e.g. L2"></div>
+    <div class="form-group"><label>Graduate Attribute</label><input type="text" id="qGa"></div>
+    <div class="form-group"><label>Competency</label><input type="text" id="qCompetency"></div>
+    <div class="form-group"><label>Difficulty</label>
+      <select id="qDifficulty"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select>
+    </div>
+    <div class="form-group"><label>Question (stem)</label><textarea id="qStem"></textarea></div>
+    <div class="form-group"><label>Code snippet (optional)</label><textarea id="qSnippet"></textarea></div>
+    <div class="form-group"><label>Code language (optional)</label><input type="text" id="qLang" placeholder="e.g. c"></div>
+    <div class="form-group"><label>Option A</label><input type="text" id="qOptA"></div>
+    <div class="form-group"><label>Option B</label><input type="text" id="qOptB"></div>
+    <div class="form-group"><label>Option C</label><input type="text" id="qOptC"></div>
+    <div class="form-group"><label>Option D</label><input type="text" id="qOptD"></div>
+    <div class="form-group"><label>Correct Answer</label>
+      <select id="qAnswer"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+    </div>
+    <div class="form-group"><label>Explanation</label><textarea id="qExplanation"></textarea></div>
+    <div class="form-group"><label>Why A</label><textarea id="qWhyA"></textarea></div>
+    <div class="form-group"><label>Why B</label><textarea id="qWhyB"></textarea></div>
+    <div class="form-group"><label>Why C</label><textarea id="qWhyC"></textarea></div>
+    <div class="form-group"><label>Why D</label><textarea id="qWhyD"></textarea></div>
+    <p style="font-size:0.8rem; color:var(--gray-500); margin-bottom:12px;">Saved as a draft - review and approve it from the library once it's in.</p>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-primary btn-sm" onclick="submitQuestion()">Create</button>
+      <button class="btn btn-ghost btn-sm" onclick="hideModal()">Cancel</button>
+    </div>
+  `);
+  loadTopicsForCourse();
+}
+
+async function loadTopicsForCourse() {
+  const sel = document.getElementById('qTopic');
+  const course = document.getElementById('qCourse').value;
+  try {
+    if (!topicsCache) topicsCache = (await api('/topics')).topics;
+    const matches = topicsCache.filter((t) => t.course_code === course);
+    sel.innerHTML = '<option value="">None</option>' + matches.map((t) => `<option value="${t.id}">${esc(t.title)}</option>`).join('');
+  } catch (err) {
+    sel.innerHTML = '<option value="">None</option>';
+  }
+}
+
+async function submitQuestion() {
+  try {
+    await post('/questions', {
+      course: document.getElementById('qCourse').value,
+      set_type: document.getElementById('qSetType').value,
+      mock_no: document.getElementById('qSetType').value === 'mock' ? document.getElementById('qMockNo').value : null,
+      topic_id: document.getElementById('qTopic').value || null,
+      level: document.getElementById('qLevel').value,
+      ga: document.getElementById('qGa').value,
+      competency: document.getElementById('qCompetency').value,
+      difficulty: document.getElementById('qDifficulty').value,
+      stem: document.getElementById('qStem').value,
+      code_snippet: document.getElementById('qSnippet').value,
+      code_lang: document.getElementById('qLang').value,
+      option_a: document.getElementById('qOptA').value,
+      option_b: document.getElementById('qOptB').value,
+      option_c: document.getElementById('qOptC').value,
+      option_d: document.getElementById('qOptD').value,
+      answer: document.getElementById('qAnswer').value,
+      explanation: document.getElementById('qExplanation').value,
+      why_a: document.getElementById('qWhyA').value,
+      why_b: document.getElementById('qWhyB').value,
+      why_c: document.getElementById('qWhyC').value,
+      why_d: document.getElementById('qWhyD').value,
+    });
+    hideModal();
+    loadQuestions(document.getElementById('pageContent'));
+  } catch (err) {
+    alert(err.message);
   }
 }
 

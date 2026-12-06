@@ -1,6 +1,7 @@
 'use strict';
 
 const express = require('express');
+const crypto = require('crypto');
 const db = require('../db');
 
 module.exports = function createNsctAdminRouter({ currentUser, authRequired, adminRequired }) {
@@ -104,6 +105,77 @@ module.exports = function createNsctAdminRouter({ currentUser, authRequired, adm
       res.json({ questions: rows, total: +countQ.rows[0].total, page: Math.floor(offset / 50) + 1 });
     } catch (err) {
       console.error('NSCT admin questions error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
+
+  // Manually authored question (seeded content comes in through npm run migrate:nsct
+  // instead - this is the one path for anything added straight from the admin portal).
+  router.post('/questions', async (req, res) => {
+    try {
+      const b = req.body || {};
+      const required = ['course', 'set_type', 'level', 'ga', 'competency', 'difficulty', 'stem',
+        'option_a', 'option_b', 'option_c', 'option_d', 'answer', 'explanation', 'why_a', 'why_b', 'why_c', 'why_d'];
+      for (const key of required) {
+        if (!String(b[key] || '').trim()) return res.status(400).json({ error: `Missing ${key}.` });
+      }
+      if (!['diagnostic', 'sample', 'bank', 'mock'].includes(b.set_type)) return res.status(400).json({ error: 'Invalid set_type.' });
+      const answer = String(b.answer).toUpperCase();
+      if (!['A', 'B', 'C', 'D'].includes(answer)) return res.status(400).json({ error: 'Answer must be A, B, C or D.' });
+      // Mock questions are numbered by which of the 6 full mocks they belong
+      // to (M1-PF-01 .. M6-PF-01), unlike the other set types' flat prefix.
+      let mockNo = null;
+      if (b.set_type === 'mock') {
+        mockNo = parseInt(b.mock_no, 10);
+        if (!Number.isInteger(mockNo) || mockNo < 1 || mockNo > 6) return res.status(400).json({ error: 'Pick which mock (1-6) this question belongs to.' });
+      }
+
+      const courseCode = String(b.course).toUpperCase();
+      const { rows: courseRows } = await db.query('SELECT id FROM nsct_courses WHERE code = $1', [courseCode]);
+      if (!courseRows.length) return res.status(400).json({ error: 'Unknown course.' });
+      const courseId = courseRows[0].id;
+
+      let topicId = null;
+      if (b.topic_id) {
+        const { rows: topicRows } = await db.query('SELECT id FROM nsct_topics WHERE id = $1 AND course_id = $2', [parseInt(b.topic_id, 10), courseId]);
+        if (!topicRows.length) return res.status(400).json({ error: 'That topic does not belong to this course.' });
+        topicId = topicRows[0].id;
+      }
+
+      // Question codes follow the seeded convention, e.g. B-OS-021: next free
+      // number after whatever is already in this course+type.
+      const prefix = b.set_type === 'mock' ? `M${mockNo}` : { diagnostic: 'D', sample: 'S', bank: 'B' }[b.set_type];
+      const { rows: codeRows } = await db.query(
+        `SELECT code FROM nsct_questions WHERE code ~ $1 ORDER BY (regexp_replace(code, '\\D', '', 'g'))::int DESC LIMIT 1`,
+        [`^${prefix}-${courseCode}-\\d+$`]
+      );
+      let nextNum = 1;
+      if (codeRows.length) { const m = codeRows[0].code.match(/(\d+)$/); if (m) nextNum = parseInt(m[1], 10) + 1; }
+      const code = `${prefix}-${courseCode}-${String(nextNum).padStart(b.set_type === 'bank' ? 3 : 2, '0')}`;
+
+      const contentHash = crypto.createHash('sha256')
+        .update([b.stem, b.option_a, b.option_b, b.option_c, b.option_d, answer, b.explanation].join('|'), 'utf8')
+        .digest('hex');
+
+      const { rows } = await db.query(`
+        INSERT INTO nsct_questions
+          (code, course_id, topic_id, set_type, level, ga, competency, difficulty,
+           stem, code_snippet, code_lang, option_a, option_b, option_c, option_d,
+           answer, explanation, why_a, why_b, why_c, why_d, status, content_hash, version)
+        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,'draft',$22,1)
+        RETURNING id
+      `, [
+        code, courseId, topicId, b.set_type, b.level, b.ga, b.competency, b.difficulty,
+        String(b.stem).trim(), b.code_snippet || null, b.code_lang || null,
+        b.option_a, b.option_b, b.option_c, b.option_d,
+        answer, b.explanation, b.why_a, b.why_b, b.why_c, b.why_d,
+        contentHash,
+      ]);
+
+      await auditLog(req, 'question_create', 'question', rows[0].id, { code });
+      res.json({ ok: true, id: rows[0].id, code });
+    } catch (err) {
+      console.error('NSCT admin question create error:', err);
       res.status(500).json({ error: 'Something went wrong.' });
     }
   });

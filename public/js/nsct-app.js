@@ -602,37 +602,19 @@ async function renderStudySidebar(activeCode) {
   const sidebar = document.getElementById('studySidebar');
   try {
     const courses = await getCoursesCached();
-    sidebar.innerHTML = courses.map(c => {
+    let html = '';
+    courses.forEach(c => {
       const isActive = c.code === activeCode;
-      const paid = hasNotesAccess(c.code);
-      return '<div class="study-course' + (isActive ? ' active open' : '') + '" data-code="' + esc(c.code) + '">'
-        + '<div class="study-course-head" onclick="toggleStudyCourse(\'' + esc(c.code) + '\')">'
-        + '<span>' + esc(c.name) + '</span><span class="study-course-caret">&#9656;</span>'
-        + '</div>'
-        + '<div class="study-topics">'
-        + c.topics.map(t => {
-          const unlocked = t.is_free || paid;
-          const href = '#topic/' + esc(c.code) + '/' + t.id;
-          return '<div class="study-topic' + (unlocked ? ' free' : '') + '"'
-            + (unlocked ? ' onclick="location.hash=\'' + href + '\'"' : '') + '>'
-            + '<span>' + esc(t.title) + '</span>' + (unlocked ? '' : '<span class="lock">&#128274;</span>')
-            + '</div>';
-        }).join('')
-        + '<div class="study-topic" onclick="location.hash=\'#discuss/' + esc(c.code) + '\'">&#128172; Discuss this course</div>'
-        + '</div></div>';
-    }).join('');
+      const meta = courseMeta(c.code);
+      html += '<div class="study-course-row' + (isActive ? ' active' : '') + '" onclick="location.hash=\'#lesson/' + esc(c.code) + '\'">'
+        + '<span class="study-course-dot" style="background:' + meta.color + ';"></span>'
+        + '<span class="study-course-name">' + esc(c.name) + '</span>'
+        + '</div>';
+    });
+    sidebar.innerHTML = html;
   } catch (ex) {
     sidebar.innerHTML = '<p class="study-loading">' + esc(ex.message) + '</p>';
   }
-}
-
-// Clicking the course that's already open just expands/collapses its topic
-// list; clicking any other course navigates to its free sample lesson.
-function toggleStudyCourse(code) {
-  const el = document.querySelector('.study-course[data-code="' + code + '"]');
-  if (!el) return;
-  if (el.classList.contains('active')) el.classList.toggle('open');
-  else location.hash = '#lesson/' + code;
 }
 
 // ---- LESSONS LIST ----

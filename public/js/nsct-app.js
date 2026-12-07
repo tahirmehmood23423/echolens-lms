@@ -2,6 +2,39 @@
 
 const API = '/api/nsct';
 let currentUser = null;
+
+// ---- COURSE VISUAL METADATA ----
+const COURSE_META = {
+  OS:  { color: '#1D4ED8', bg: '#EFF6FF', label: 'Operating Systems',
+    icon: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>' },
+  CN:  { color: '#0891B2', bg: '#ECFEFF', label: 'Computer Networks',
+    icon: '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>' },
+  DB:  { color: '#2563EB', bg: '#EFF6FF', label: 'Database Systems',
+    icon: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>' },
+  DS:  { color: '#059669', bg: '#F0FDF4', label: 'Data Structures',
+    icon: '<path d="M12 2v20M2 12h20"/><path d="M12 2l4 4-4 4-4-4 4-4z"/><path d="M12 18l4 4-4-4-4 4 4-4z"/>' },
+  IS:  { color: '#DC2626', bg: '#FEF2F2', label: 'Information Security',
+    icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>' },
+  AI:  { color: '#7C3AED', bg: '#F5F3FF', label: 'Artificial Intelligence',
+    icon: '<path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>' },
+  PF:  { color: '#D97706', bg: '#FFFBEB', label: 'Programming Fundamentals',
+    icon: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>' },
+  OOP: { color: '#7C3AED', bg: '#F5F3FF', label: 'Object Oriented Programming',
+    icon: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/>' },
+  SE:  { color: '#475569', bg: '#F8FAFC', label: 'Software Engineering',
+    icon: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>' },
+  SP:  { color: '#475569', bg: '#F8FAFC', label: 'Software Project Management',
+    icon: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>' },
+  CO:  { color: '#1D4ED8', bg: '#EFF6FF', label: 'Computer Organisation',
+    icon: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>' },
+  AL:  { color: '#059669', bg: '#F0FDF4', label: 'Algorithms',
+    icon: '<path d="M12 2v20M2 12h20"/>' },
+  DL:  { color: '#D97706', bg: '#FFFBEB', label: 'Digital Logic & Design',
+    icon: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>' },
+};
+function courseMeta(code) {
+  return COURSE_META[code] || { color: '#0891B2', bg: '#ECFEFF', label: code, icon: '<circle cx="12" cy="12" r="10"/>' };
+}
 let testState = null;
 let autoSaveInterval = null;
 
@@ -586,52 +619,96 @@ async function showLesson(code) {
   try {
     const data = await api('/courses/' + code + '/sample');
     const course = data.course;
+    const meta = courseMeta(code);
     const freeTopic = data.topics.find(t => t.is_free);
     const lockedTopics = data.topics.filter(t => !t.is_free);
-
-    let html = '<a href="#lessons" style="font-size:0.85rem;">&larr; All courses</a>';
-    html += '<h2 style="color:var(--navy); margin:12px 0 4px;">' + esc(course.name) + '</h2>';
-
-    if (freeTopic && freeTopic.notes_md) {
-      html += '<h3 style="color:var(--teal); margin-bottom:16px;">' + esc(freeTopic.title) + '</h3>';
-      html += '<div class="card notes-content mb-24">' + renderMarkdown(freeTopic.notes_md) + '</div>';
-    }
-
-    // Practice questions
-    html += '<h3 style="color:var(--navy); margin-bottom:12px;">Practice Questions</h3>';
-    html += '<div class="flex-gap mb-16">';
-    html += '<a href="#practice/' + code + '" class="btn btn-primary">Start Practice (20 questions)</a>';
-    html += '</div>';
-
-    // Question summary
     const done = data.questions.filter(q => q.answered).length;
     const correct = data.questions.filter(q => q.answered && q.answered.is_correct).length;
-    if (done > 0) {
-      html += '<p style="color:var(--gray-500); margin-bottom:16px;">' + done + ' of 20 done, ' + correct + ' correct</p>';
+
+    let html = '<div class="lesson-layout">';
+
+    // ---- LEFT: lesson body ----
+    html += '<div class="lesson-body">';
+    html += '<a class="lesson-back" href="#lessons">'
+      + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>'
+      + ' All courses</a>';
+
+    // Hero banner
+    html += '<div class="lesson-hero" style="background:linear-gradient(135deg,' + meta.color + 'ee,' + meta.color + '99);">';
+    html += '<div class="lesson-hero-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + meta.icon + '</svg></div>';
+    html += '<div class="lesson-hero-text">';
+    html += '<div class="lesson-hero-label">Free Sample Lesson</div>';
+    html += '<h1 class="lesson-hero-title">' + esc(course.name) + '</h1>';
+    if (freeTopic) html += '<p class="lesson-hero-topic">' + esc(freeTopic.title) + '</p>';
+    html += '</div></div>';
+
+    if (freeTopic && freeTopic.notes_md) {
+      html += '<div class="lesson-notes-wrap">' + renderRichMarkdown(freeTopic.notes_md) + '</div>';
     }
 
-    // Bank questions and paid notes (if user has access)
+    // Practice CTA
+    html += '<div class="lesson-practice-cta">';
+    html += '<div class="lesson-practice-cta-left">';
+    html += '<div class="lesson-practice-title">Practice Questions</div>';
+    html += '<div class="lesson-practice-sub">20 sample questions for this topic</div>';
+    if (done > 0) html += '<div class="lesson-practice-score">' + done + ' attempted &middot; ' + correct + ' correct (' + Math.round(correct/done*100) + '%)</div>';
+    html += '</div>';
+    html += '<a href="#practice/' + code + '" class="btn btn-primary">Start Practice</a>';
+    html += '</div>';
+
     if (currentUser) {
-      html += '<div style="display:flex; flex-wrap:wrap; gap:8px; margin:16px 0;">';
+      html += '<div class="lesson-action-row">';
       html += '<a href="#bank/' + code + '" class="btn btn-teal btn-sm">Question Bank</a>';
       html += '<a href="#notes/' + code + '" class="btn btn-secondary btn-sm">Full Notes</a>';
       html += '</div>';
     }
 
-    // Locked topics
     if (lockedTopics.length) {
-      html += '<h3 style="color:var(--navy); margin:24px 0 12px;">Other Topics in This Course</h3>';
+      html += '<div class="locked-topics-section">';
+      html += '<h3 class="locked-topics-heading">More Topics in This Course</h3>';
       lockedTopics.forEach(t => {
-        html += '<div class="card locked-card" style="margin-bottom:8px; padding:12px 16px;">';
-        html += '<span class="lock-icon">&#128274;</span> ' + esc(t.title);
-        html += '</div>';
+        html += '<div class="locked-topic-card"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> ' + esc(t.title) + '</div>';
       });
-      html += '<div class="card mt-16" style="text-align:center; padding:20px; background: linear-gradient(135deg, rgba(2,128,144,0.05), rgba(22,194,178,0.05));">';
-      html += '<p style="margin-bottom:8px; font-weight:600; color:var(--navy);">Full practice bank available in the Complete Pack</p>';
-      html += '<button class="btn btn-primary btn-sm" onclick="location.hash=\'#pricing\'">View Plans</button>';
+      html += '<div class="upgrade-cta">';
+      html += '<p class="upgrade-cta-title">Unlock all ' + (data.topics.length) + ' topics &amp; full question bank</p>';
+      html += '<p class="upgrade-cta-sub">Available from the Standard plan</p>';
+      html += '<a href="/nsct#pricing" class="btn btn-primary btn-sm">View Plans</a>';
+      html += '</div>';
       html += '</div>';
     }
 
+    html += '</div>'; // .lesson-body
+
+    // ---- RIGHT: quick overview panel ----
+    html += '<aside class="lesson-aside">';
+    html += '<div class="quick-panel">';
+    html += '<div class="quick-panel-header" style="background:' + meta.color + ';">';
+    html += '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>';
+    html += '<span>Quick Overview</span></div>';
+    html += '<div class="quick-panel-body">';
+    html += '<div class="quick-panel-row"><span class="quick-label">Course</span><span class="quick-val">' + esc(course.name) + '</span></div>';
+    if (freeTopic) html += '<div class="quick-panel-row"><span class="quick-label">Free Topic</span><span class="quick-val">' + esc(freeTopic.title) + '</span></div>';
+    html += '<div class="quick-panel-row"><span class="quick-label">Questions</span><span class="quick-val">20 sample</span></div>';
+    if (done > 0) {
+      html += '<div class="quick-panel-row"><span class="quick-label">Your Score</span><span class="quick-val quick-score">' + correct + ' / ' + done + '</span></div>';
+    }
+    html += '<div class="quick-panel-row"><span class="quick-label">Total Topics</span><span class="quick-val">' + data.topics.length + '</span></div>';
+    html += '</div>';
+    if (data.topics.length > 1) {
+      html += '<div class="quick-panel-topics">';
+      html += '<div class="quick-topics-label">All Topics</div>';
+      data.topics.forEach(t => {
+        const icon = t.is_free
+          ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>'
+          : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+        html += '<div class="quick-topic-item' + (t.is_free ? ' free' : ' locked') + '">' + icon + ' ' + esc(t.title) + '</div>';
+      });
+      html += '</div>';
+    }
+    html += '</div>'; // .quick-panel
+    html += '</aside>';
+
+    html += '</div>'; // .lesson-layout
     area.innerHTML = html;
   } catch (ex) {
     area.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
@@ -1165,20 +1242,54 @@ async function showNotes(code) {
   try {
     const data = await api('/courses/' + code + '/notes');
     const course = data.course;
-    let html = '<a href="#lesson/' + code + '" style="font-size:0.85rem;">&larr; ' + esc(course.name) + '</a>';
-    html += '<h2 style="color:var(--navy); margin:12px 0 16px;">Full Notes: ' + esc(course.name) + '</h2>';
+    const meta = courseMeta(code);
 
-    data.topics.forEach(t => {
-      html += '<div class="card mb-16">';
-      html += '<h3 style="color:var(--teal); margin-bottom:12px;">' + esc(t.title) + '</h3>';
-      html += '<div class="notes-content">' + renderMarkdown(t.notes_md) + '</div>';
-      html += '</div>';
-    });
+    let html = '<div class="lesson-layout">';
+    html += '<div class="lesson-body">';
+    html += '<a class="lesson-back" href="#lesson/' + code + '">'
+      + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>'
+      + ' ' + esc(course.name) + ' overview</a>';
+
+    html += '<div class="lesson-hero" style="background:linear-gradient(135deg,' + meta.color + 'ee,' + meta.color + '99);">';
+    html += '<div class="lesson-hero-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + meta.icon + '</svg></div>';
+    html += '<div class="lesson-hero-text">';
+    html += '<div class="lesson-hero-label">Full Course Notes</div>';
+    html += '<h1 class="lesson-hero-title">' + esc(course.name) + '</h1>';
+    html += '<p class="lesson-hero-topic">' + data.topics.length + ' topic' + (data.topics.length !== 1 ? 's' : '') + '</p>';
+    html += '</div></div>';
 
     if (!data.topics.length) {
       html += '<div class="empty-state"><p>No notes available for this course yet.</p></div>';
     }
 
+    data.topics.forEach((t, idx) => {
+      html += '<div class="notes-topic-section">';
+      html += '<div class="notes-topic-header"><span class="notes-topic-num">' + (idx + 1) + '</span>' + esc(t.title) + '</div>';
+      html += '<div class="lesson-notes-wrap">' + renderRichMarkdown(t.notes_md) + '</div>';
+      html += '</div>';
+    });
+
+    html += '</div>'; // .lesson-body
+
+    // Right panel: table of contents
+    html += '<aside class="lesson-aside">';
+    html += '<div class="quick-panel">';
+    html += '<div class="quick-panel-header" style="background:' + meta.color + ';">';
+    html += '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h8"/></svg>';
+    html += '<span>Contents</span></div>';
+    html += '<div class="quick-panel-topics" style="padding:12px 0;">';
+    data.topics.forEach((t, idx) => {
+      html += '<div class="quick-topic-item free" style="cursor:pointer;" onclick="document.querySelectorAll(\'.notes-topic-section\')[' + idx + '].scrollIntoView({behavior:\'smooth\'})">'
+        + '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> '
+        + esc(t.title) + '</div>';
+    });
+    html += '</div>';
+    html += '<div style="padding:12px 16px; border-top:1px solid var(--gray-100);">';
+    html += '<a href="#practice/' + code + '" class="btn btn-primary" style="width:100%;justify-content:center;">Practice Questions</a>';
+    html += '</div>';
+    html += '</div></aside>';
+
+    html += '</div>'; // .lesson-layout
     area.innerHTML = html;
   } catch (ex) {
     if (ex.message.includes('Upgrade')) {
@@ -1247,48 +1358,97 @@ function renderCode(code, lang) {
   return html;
 }
 
-function renderMarkdown(md) {
-  let html = md
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/^####\s+(.+)$/gm, '<h4>$1</h4>')
-    .replace(/^###\s+(.+)$/gm, '<h3>$1</h3>')
-    .replace(/^##\s+(.+)$/gm, '<h2>$1</h2>')
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/`([^`]+)`/g, '<code>$1</code>');
+function renderRichMarkdown(md) {
+  if (!md) return '';
 
-  // Code blocks
-  html = html.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) => {
-    return '<pre><code>' + code.trim() + '</code></pre>';
+  // Extract fenced code blocks first (replace with placeholders to protect them)
+  const codeBlocks = [];
+  let safe = md.replace(/```(\w*)\n?([\s\S]*?)```/g, (_, lang, code) => {
+    const id = codeBlocks.length;
+    const langLabel = lang || 'code';
+    const escaped = code.trim().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const uid = 'cb' + id + '_' + Math.random().toString(36).slice(2, 6);
+    codeBlocks.push(
+      '<div class="rich-code-block">'
+      + '<div class="rich-code-header">'
+      + '<span class="rich-code-lang">' + esc(langLabel) + '</span>'
+      + '<button class="rich-code-copy" onclick="(function(b){var pre=b.closest(\'.rich-code-block\').querySelector(\'pre\');navigator.clipboard.writeText(pre.innerText).then(function(){b.textContent=\'Copied!\';setTimeout(function(){b.textContent=\'Copy\'},1500)});})(this)">Copy</button>'
+      + '</div>'
+      + '<pre id="' + uid + '"><code>' + escaped + '</code></pre>'
+      + '</div>'
+    );
+    return '\x00CODE' + id + '\x00';
   });
 
+  // HTML-escape non-code content
+  safe = safe.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  // Callout boxes: > **Label:** text  (must come before blockquote)
+  safe = safe.replace(/^&gt;\s*\*\*([^*]+)\*\*:?\s*(.*)$/gm, (_, label, text) => {
+    const lc = label.toLowerCase();
+    let type = 'info';
+    if (/tip|hint/.test(lc)) type = 'tip';
+    else if (/important|key/.test(lc)) type = 'important';
+    else if (/warn|caution|danger/.test(lc)) type = 'warning';
+    else if (/exam/.test(lc)) type = 'exam';
+    return '<div class="callout callout-' + type + '"><strong class="callout-label">' + esc(label) + ':</strong> ' + text + '</div>';
+  });
+
+  // Plain blockquote
+  safe = safe.replace(/^&gt;\s?(.+)$/gm, '<blockquote>$1</blockquote>');
+
+  // Headings
+  safe = safe
+    .replace(/^####\s+(.+)$/gm, '<h4>$1</h4>')
+    .replace(/^###\s+(.+)$/gm, '<h3>$1</h3>')
+    .replace(/^##\s+(.+)$/gm, '<h2>$1</h2>');
+
+  // Inline formatting
+  safe = safe
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+    .replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+
   // Tables
-  html = html.replace(/((?:^\|.+\|$\n?)+)/gm, (block) => {
+  safe = safe.replace(/((?:^\|.+\|$\n?)+)/gm, (block) => {
     const rows = block.trim().split('\n').filter(r => r.trim());
     if (rows.length < 2) return block;
-    let table = '<table>';
+    let table = '<div class="rich-table-wrap"><table class="rich-table">';
     rows.forEach((row, i) => {
-      if (row.match(/^\|[\s-|]+\|$/)) return;
+      if (row.match(/^\|[\s\-:|]+\|$/)) return;
       const cells = row.split('|').filter((_, idx, arr) => idx > 0 && idx < arr.length - 1);
       const tag = i === 0 ? 'th' : 'td';
       table += '<tr>' + cells.map(c => '<' + tag + '>' + c.trim() + '</' + tag + '>').join('') + '</tr>';
     });
-    table += '</table>';
+    table += '</table></div>';
     return table;
   });
 
-  // Lists
-  html = html.replace(/^- \[[ x]\]\s+(.+)$/gm, '<li style="list-style:none;">$1</li>');
-  html = html.replace(/^- (.+)$/gm, '<li>$1</li>');
-  html = html.replace(/((?:<li[^>]*>.*<\/li>\n?)+)/g, '<ul>$1</ul>');
+  // Numbered lists
+  safe = safe.replace(/^(\d+)\.\s+(.+)$/gm, '<li data-n="$1">$2</li>');
+  safe = safe.replace(/((?:<li data-n[^>]*>.*<\/li>\n?)+)/g, '<ol>$1</ol>');
+  safe = safe.replace(/ data-n="\d+"/g, '');
+
+  // Bullet lists
+  safe = safe.replace(/^[-*]\s+(.+)$/gm, '<li>$1</li>');
+  safe = safe.replace(/((?:<li>.*<\/li>\n?)+)/g, '<ul>$1</ul>');
+
+  // Horizontal rule
+  safe = safe.replace(/^---+$/gm, '<hr>');
 
   // Paragraphs
-  html = html.replace(/\n\n+/g, '</p><p>');
-  html = '<p>' + html + '</p>';
-  html = html.replace(/<p>\s*(<h[234]|<pre|<table|<ul)/g, '$1');
-  html = html.replace(/(<\/h[234]>|<\/pre>|<\/table>|<\/ul>)\s*<\/p>/g, '$1');
+  safe = safe.replace(/\n\n+/g, '</p><p>');
+  safe = '<p>' + safe + '</p>';
+  safe = safe.replace(/<p>\s*(<h[2-4]|<pre|<table|<ul|<ol|<div|<blockquote|<hr)/g, '$1');
+  safe = safe.replace(/(<\/h[2-4]>|<\/pre>|<\/table>|<\/ul>|<\/ol>|<\/div>|<\/blockquote>|<hr>)\s*<\/p>/g, '$1');
 
-  return html;
+  // Restore code blocks
+  safe = safe.replace(/\x00CODE(\d+)\x00/g, (_, i) => codeBlocks[i]);
+
+  return safe;
 }
+
+function renderMarkdown(md) { return renderRichMarkdown(md); }
 
 function renderPricingBlock() {
   let h = '<div class="card mt-24" style="text-align:center; padding:24px; background:linear-gradient(135deg, rgba(14,52,87,0.03), rgba(2,128,144,0.06));">';

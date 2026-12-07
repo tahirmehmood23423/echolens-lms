@@ -183,7 +183,11 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
       }
 
       let paidNotesAccess = false;
-      if (user) paidNotesAccess = await checkAccess(user.id, course.code, 'paid_notes');
+      if (user) {
+        // admins always see everything; others go through the entitlement check
+        paidNotesAccess = user.role === 'admin'
+          || await checkAccess(user.id, course.code, 'paid_notes');
+      }
 
       res.json({
         course,

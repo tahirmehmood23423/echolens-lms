@@ -454,7 +454,8 @@ async function seed() {
       );
       let retired = 0;
       for (const row of dbBankQs) {
-        if (!seededCodes.has(row.code)) {
+        // Skip EL-I-* codes: they are managed by import-os-bank.js, not this runner
+        if (!seededCodes.has(row.code) && !row.code.startsWith('EL-I-')) {
           await client.query("UPDATE nsct_questions SET status = 'retired' WHERE code = $1", [row.code]);
           retired++;
         }

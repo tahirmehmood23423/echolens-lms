@@ -204,11 +204,34 @@ a:hover { text-decoration: underline; }
 .test-timer { font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .test-timer.warning { color: #fbbf24; }
 .test-timer.danger { color: #f87171; }
-.test-body { max-width: 700px; margin: 0 auto; padding: 24px 16px; }
+.test-body { max-width: 760px; margin: 0 auto; padding: 28px 24px; }
 
-.question-card { margin-bottom: 24px; }
-.question-stem { font-size: 1rem; margin-bottom: 16px; line-height: 1.6; }
-.question-meta { font-size: 0.8rem; color: var(--gray-500); margin-bottom: 8px; }
+.question-card {
+  background: #fff;
+  border: 1.5px solid var(--gray-100, #e2e8f0);
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 4px rgba(15,23,42,0.06);
+}
+.question-stem { font-size: 1rem; margin-bottom: 16px; line-height: 1.65; color: var(--navy); font-weight: 500; }
+.question-meta {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.question-meta::before {
+  content: '';
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  flex-shrink: 0;
+}
 
 .code-block {
   background: #1e293b;
@@ -1803,4 +1826,150 @@ body.nsct-app {
   .course-entry-mcq-btn { width: 100%; text-align: center; }
   .topic-nav-row { flex-direction: column; }
   .dash-plan-card { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---- DIAGNOSTIC INTRO PAGE ---- */
+.diag-intro-wrap {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 36px 24px 48px;
+}
+
+/* Hero banner */
+.diag-hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(135deg, #1D4ED8 0%, #0891B2 100%);
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin-bottom: 28px;
+  color: #fff;
+}
+.diag-hero-icon {
+  background: rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 14px;
+  flex-shrink: 0;
+}
+.diag-hero-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: 4px;
+}
+.diag-hero-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0 0 6px;
+  line-height: 1.2;
+}
+.diag-hero-sub {
+  font-size: 0.9rem;
+  opacity: 0.85;
+  margin: 0;
+}
+
+/* Chips row */
+.diag-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.diag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.diag-chip svg { color: var(--teal); flex-shrink: 0; }
+
+/* Two-column info cards */
+.diag-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.diag-col-card {
+  background: #fff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px 22px;
+}
+.diag-col-heading {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+.diag-ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.diag-ul li {
+  font-size: 0.87rem;
+  color: var(--navy);
+  padding: 6px 0 6px 20px;
+  position: relative;
+  border-bottom: 1px solid #f1f5f9;
+  line-height: 1.4;
+}
+.diag-ul li:last-child { border-bottom: none; }
+.diag-ul li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+/* CTA box */
+.diag-cta-box {
+  background: #fff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 28px 32px;
+  text-align: center;
+}
+.diag-start-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  padding: 14px 36px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.diag-attempts-note {
+  font-size: 0.8rem;
+  color: var(--gray-500);
+  margin: 10px 0 0;
+}
+.diag-used-msg {
+  font-size: 0.88rem;
+  color: var(--gray-500);
+  margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .diag-hero { flex-direction: column; align-items: flex-start; padding: 22px; }
+  .diag-hero-title { font-size: 1.25rem; }
+  .diag-cols { grid-template-columns: 1fr; }
+  .diag-cta-box { padding: 20px; }
+  .diag-start-btn { width: 100%; justify-content: center; }
+  .diag-intro-wrap { padding: 20px 14px 36px; }
 }

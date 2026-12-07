@@ -3529,10 +3529,12 @@ async function finDeleteExpense(id) {
  * (NSCT has no batch to pick, unlike main LMS courses). */
 async function renderFinNsctRegistrations() {
   const box = $('finTabBody');
-  const d = await api('/api/nsct/finance/registrations');
-  box.innerHTML = nsctSearchBoxHtml('fin')
-    + `<div class="card" style="margin-bottom:12px"><div class="card-body"><span class="s" style="color:var(--muted)">Students appear here once the Admissions Office generates and mails their NSCT challan. Match the payment screenshot emailed to <strong>${esc(d.finance_email || 'finance@echolens.digital')}</strong> against the challan, then confirm - the student is enrolled immediately.</span></div></div>`
-    + (d.registrations.length ? d.registrations.map(finNsctRegRow).join('') : '<div class="empty">No NSCT challans generated yet - waiting on the Admissions Office.</div>');
+  try {
+    const d = await api('/api/nsct/finance/registrations');
+    box.innerHTML = nsctSearchBoxHtml('fin')
+      + `<div class="card" style="margin-bottom:12px"><div class="card-body"><span class="s" style="color:var(--muted)">Students appear here once the Admissions Office generates and mails their NSCT challan. Match the payment screenshot emailed to <strong>${esc(d.finance_email || 'finance@echolens.digital')}</strong> against the challan, then confirm - the student is enrolled immediately.</span></div></div>`
+      + (d.registrations.length ? d.registrations.map(finNsctRegRow).join('') : '<div class="empty">No NSCT challans generated yet - waiting on the Admissions Office.</div>');
+  } catch (e) { box.innerHTML = `<div class="empty" style="color:var(--danger)">Could not load NSCT registrations: ${esc(e.message)}</div>`; }
 }
 function finNsctRegRow(r) {
   const latest = r.challans && r.challans[0];
@@ -3853,11 +3855,13 @@ async function coordEnroll(regId) {
 let COORD_NSCT_REGS = [];
 async function renderCoordNsctRegistrations() {
   const box = $('coordTabBody');
-  const d = await api('/api/nsct/admissions/registrations');
-  COORD_NSCT_REGS = d.registrations;
-  box.innerHTML = nsctSearchBoxHtml('coord')
-    + `<div class="card" style="margin-bottom:12px"><div class="card-body"><span class="s" style="color:var(--muted)">Every NSCT registration from the public registration page lands here. Generate the fee challan, review it, and mail it to the student - once Finance confirms the payment, the student is enrolled immediately (no batch to pick).</span></div></div>`
-    + (d.registrations.length ? d.registrations.map(coordNsctRegRow).join('') : '<div class="empty">No NSCT registrations yet.</div>');
+  try {
+    const d = await api('/api/nsct/admissions/registrations');
+    COORD_NSCT_REGS = d.registrations;
+    box.innerHTML = nsctSearchBoxHtml('coord')
+      + `<div class="card" style="margin-bottom:12px"><div class="card-body"><span class="s" style="color:var(--muted)">Every NSCT registration from the public registration page lands here. Generate the fee challan, review it, and mail it to the student - once Finance confirms the payment, the student is enrolled immediately (no batch to pick).</span></div></div>`
+      + (d.registrations.length ? d.registrations.map(coordNsctRegRow).join('') : '<div class="empty">No NSCT registrations yet.</div>');
+  } catch (e) { box.innerHTML = `<div class="empty" style="color:var(--danger)">Could not load NSCT registrations: ${esc(e.message)}</div>`; }
 }
 function coordNsctRegRow(r) {
   const latest = r.challans && r.challans[0];
@@ -3913,7 +3917,8 @@ async function coordSendNsctChallan(serial) {
 let COORD_NSCT_CODES = [];
 async function renderCoordNsctCodes() {
   const box = $('coordTabBody');
-  const d = await api('/api/nsct/admissions/discount-codes');
+  let d;
+  try { d = await api('/api/nsct/admissions/discount-codes'); } catch (e) { box.innerHTML = `<div class="empty" style="color:var(--danger)">Could not load NSCT discount codes: ${esc(e.message)}</div>`; return; }
   COORD_NSCT_CODES = d.codes;
   box.innerHTML = `
     <div class="card" style="margin-bottom:12px"><div class="card-body" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">

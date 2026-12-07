@@ -41,6 +41,7 @@ let autoSaveInterval = null;
 // ---- API helpers ----
 async function api(path, opts = {}) {
   const r = await fetch(API + path, {
+    credentials: 'include',
     headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
     ...opts,
   });
@@ -50,7 +51,7 @@ async function api(path, opts = {}) {
 }
 
 function post(path, body) { return api(path, { method: 'POST', body: JSON.stringify(body) }); }
-function track(event, meta) { fetch(API + '/track', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event, meta }) }).catch(() => {}); }
+function track(event, meta) { fetch(API + '/track', { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event, meta }) }).catch(() => {}); }
 
 // ---- ROUTER ----
 const VIEWS = ['loading', 'login', 'signup', 'diagnostic', 'test', 'results', 'study', 'leaderboard', 'discuss', 'dashboard', 'admin'];
@@ -92,7 +93,7 @@ window.addEventListener('hashchange', route);
 // ---- INIT ----
 (async function init() {
   try {
-    const r = await fetch('/api/auth/me');
+    const r = await fetch('/api/auth/me', { credentials: 'include' });
     if (r.ok) {
       const mainUser = await r.json();
       try {
@@ -803,10 +804,22 @@ async function showTopic(code, topicId) {
     const nextTopic = topicIdx < data.topics.length - 1 ? data.topics[topicIdx + 1] : null;
 
     if (!topic.is_free && !paid) {
+      const isLoggedIn = !!currentUser;
       area.innerHTML = '<div class="card text-center" style="padding:40px;margin:24px;">'
-        + '<p style="font-size:1.1rem;color:var(--navy);margin-bottom:12px;">&#128274; This topic requires a paid plan</p>'
-        + '<p style="color:var(--gray-500);margin-bottom:16px;">Upgrade to access all ' + data.topics.length + ' topics.</p>'
-        + '<a href="/nsct#pricing" class="btn btn-primary">View Plans</a></div>';
+        + '<p style="font-size:1.5rem;margin-bottom:12px;">&#128274;</p>'
+        + '<p style="font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:8px;">This topic is for paid students</p>'
+        + (isLoggedIn
+          ? '<p style="color:var(--gray-500);margin-bottom:16px;">Your current account does not have an active plan for this content. If you have already paid, please allow a few minutes for your access to be activated, then refresh this page. Contact us if the issue persists.</p>'
+            + '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">'
+            + '<a href="/nsct#pricing" class="btn btn-primary">View Plans</a>'
+            + '<a href="#dashboard" class="btn btn-secondary">My Dashboard</a>'
+            + '</div>'
+          : '<p style="color:var(--gray-500);margin-bottom:16px;">Sign in to your paid account to access this topic.</p>'
+            + '<div style="display:flex;gap:10px;justify-content:center;">'
+            + '<a href="/login" class="btn btn-primary">Sign In</a>'
+            + '<a href="/nsct#pricing" class="btn btn-secondary">View Plans</a>'
+            + '</div>')
+        + '</div>';
       return;
     }
 

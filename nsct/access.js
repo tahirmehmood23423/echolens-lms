@@ -43,7 +43,8 @@ async function checkAccess(userId, courseCode, contentType) {
     }
 
     if (access === true) return true;
-    if (access === 'scoped' && ent.course_code === courseCode) return true;
+    // null course_code = no restriction was set at grant time → treat as all courses
+    if (access === 'scoped' && (!ent.course_code || ent.course_code === courseCode)) return true;
   }
 
   return false;
@@ -65,14 +66,22 @@ async function userAccessSummary(userId) {
 
     if (product.bank === true) {
       result.bank_courses = 'all';
-    } else if (product.bank === 'scoped' && ent.course_code && result.bank_courses !== 'all') {
-      result.bank_courses.push(ent.course_code);
+    } else if (product.bank === 'scoped') {
+      if (!ent.course_code) {
+        result.bank_courses = 'all';
+      } else if (result.bank_courses !== 'all') {
+        result.bank_courses.push(ent.course_code);
+      }
     }
 
     if (product.paid_notes === true) {
       result.notes_courses = 'all';
-    } else if (product.paid_notes === 'scoped' && ent.course_code && result.notes_courses !== 'all') {
-      result.notes_courses.push(ent.course_code);
+    } else if (product.paid_notes === 'scoped') {
+      if (!ent.course_code) {
+        result.notes_courses = 'all'; // no course restriction = full access
+      } else if (result.notes_courses !== 'all') {
+        result.notes_courses.push(ent.course_code);
+      }
     }
 
     if (product.mock) result.has_mocks = true;

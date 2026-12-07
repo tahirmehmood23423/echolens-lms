@@ -325,6 +325,10 @@ async function upsertQuestion(client, q, courseId) {
 
 async function seedToDb(allItems, papers) {
   const db = require('../db');
+  const { runNsctMigrations } = require('../migrations/run');
+
+  console.log('  Ensuring NSCT migrations are applied...');
+  await runNsctMigrations(db.getPool());
 
   const { rows: courseRows } = await db.query("SELECT id, code FROM nsct_courses WHERE code = 'OS'");
   if (!courseRows.length) throw new Error("OS course not in DB; run 'npm run seed' first");

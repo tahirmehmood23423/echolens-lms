@@ -614,11 +614,40 @@ async function submitGrant(userId) {
 
 // ---- ENTITLEMENTS ----
 
+async function bulkGrantEntitlements() {
+  const product_slug = document.getElementById('bulkGrantProduct').value;
+  const notes = document.getElementById('bulkGrantNotes').value.trim();
+  if (!product_slug) return alert('Select a product first.');
+  if (!confirm(`Grant ${product_slug} to ALL NSCT users who have no active entitlement yet?`)) return;
+  try {
+    const d = await post('/entitlements/bulk-grant', { product_slug, notes: notes || undefined });
+    alert(`Done — ${d.granted} entitlement(s) granted.`);
+    loadEntitlements(document.getElementById('pageContent'));
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
 async function loadEntitlements(el) {
   try {
     const d = await api('/entitlements');
     el.innerHTML = `
       <h1>Entitlements</h1>
+      <div class="card mb-16" style="padding:16px;">
+        <h3 style="margin:0 0 12px;">Bulk-Grant Access</h3>
+        <p style="color:var(--gray-500); font-size:0.85rem; margin-bottom:12px;">Grant a product to every NSCT user who has no active entitlement yet (e.g. students enrolled before the payment pipeline was set up).</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end;">
+          <select id="bulkGrantProduct" class="form-control" style="width:220px;">
+            <option value="">Select product…</option>
+            <option value="single_course">Single Course</option>
+            <option value="complete_pack">Complete Pack</option>
+            <option value="pro">Pro</option>
+            <option value="university_licence">University Licence</option>
+          </select>
+          <input type="text" id="bulkGrantNotes" class="form-control" placeholder="Notes (optional)" style="width:240px;">
+          <button class="btn btn-primary btn-sm" onclick="bulkGrantEntitlements()">Bulk Grant</button>
+        </div>
+      </div>
       <table class="admin-table">
         <thead><tr><th>ID</th><th>User</th><th>Product</th><th>Course</th><th>Granted</th><th>Expires</th><th>Notes</th><th>Actions</th></tr></thead>
         <tbody>

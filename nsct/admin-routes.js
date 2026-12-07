@@ -449,6 +449,39 @@ module.exports = function createNsctAdminRouter({ currentUser, authRequired, adm
     }
   });
 
+  router.post('/entitlements/bulk-grant', async (req, res) => {
+    try {
+      const { product_slug, notes } = req.body || {};
+      if (!product_slug) return res.status(400).json({ error: 'product_slug required.' });
+
+      // Grant to all nsct_profiles users who have no active entitlement yet
+      const { rows: users } = await db.query(`
+        SELECT p.user_id FROM nsct_profiles p
+        WHERE NOT EXISTS (
+          SELECT 1 FROM nsct_entitlements e
+          WHERE e.user_id = p.user_id
+            AND (e.expires_at IS NULL OR e.expires_at > now())
+        )
+      `);
+
+      let granted = 0;
+      for (const u of users) {
+        await db.query(`
+          INSERT INTO nsct_entitlements (user_id, product_slug, granted_by, notes)
+          VALUES ($1, $2, $3, $4)
+          ON CONFLICT ON CONSTRAINT nsct_entitlements_unique DO NOTHING
+        `, [u.user_id, product_slug, req.nsctUser.id, notes || `Bulk grant by admin`]);
+        granted++;
+      }
+
+      await auditLog(req, 'entitlement_bulk_grant', 'entitlement', null, { product_slug, granted });
+      res.json({ ok: true, granted });
+    } catch (err) {
+      console.error('Bulk grant error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
+
   // ---------- USERS ----------
 
   router.get('/users', async (req, res) => {

@@ -216,7 +216,8 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
       if (!courses.length) return res.status(404).json({ error: 'Course not found.' });
       const course = courses[0];
 
-      const allowed = await checkAccess(req.nsctUser.id, code, 'bank_questions');
+      const allowed = req.nsctUser.role === 'admin'
+        || await checkAccess(req.nsctUser.id, code, 'bank_questions');
       if (!allowed) {
         return res.status(403).json({ error: 'Upgrade your plan to access the full question bank.', locked: true });
       }
@@ -259,7 +260,8 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
       if (!courses.length) return res.status(404).json({ error: 'Course not found.' });
       const course = courses[0];
 
-      const allowed = await checkAccess(req.nsctUser.id, code, 'paid_notes');
+      const allowed = req.nsctUser.role === 'admin'
+        || await checkAccess(req.nsctUser.id, code, 'paid_notes');
       if (!allowed) {
         return res.status(403).json({ error: 'Upgrade your plan to access full course notes.', locked: true });
       }

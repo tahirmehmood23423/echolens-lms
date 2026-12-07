@@ -287,9 +287,32 @@ function updateTimer() {
   const remaining = Math.max(0, testState.duration - elapsed);
   const m = Math.floor(remaining / 60);
   const s = remaining % 60;
+  const timeStr = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  const cls = 'test-timer' + (remaining <= 60 ? ' danger' : remaining <= 300 ? ' warning' : '');
+
   const el = document.getElementById('testTimer');
-  el.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-  el.className = 'test-timer' + (remaining <= 60 ? ' danger' : remaining <= 300 ? ' warning' : '');
+  if (el) { el.textContent = timeStr; el.className = cls; }
+  const mob = document.getElementById('testTimerMobile');
+  if (mob) { mob.textContent = timeStr; mob.className = cls + ' test-timer-mobile'; }
+
+  // Update the progress bar fill
+  const fill = document.getElementById('testTimerFill');
+  if (fill) {
+    const pct = Math.round((remaining / testState.duration) * 100);
+    fill.style.width = pct + '%';
+    fill.className = 'test-sidebar-timer-fill' + (remaining <= 60 ? ' danger' : remaining <= 300 ? ' warning' : '');
+  }
+
+  // Update answered/flagged chips
+  const summary = document.getElementById('testProgressSummary');
+  if (summary && testState) {
+    const answered = Object.keys(testState.answers).length;
+    const flagged = Object.values(testState.flags).filter(Boolean).length;
+    summary.innerHTML =
+      '<span class="test-prog-chip answered-chip">' + answered + ' answered</span>' +
+      '<span class="test-prog-chip flagged-chip">' + flagged + ' flagged</span>';
+  }
+
   if (remaining <= 0) {
     clearInterval(timerInterval);
     submitDiagnostic();
@@ -379,13 +402,24 @@ function togglePalette() {
 
 function renderPalette() {
   const pal = document.getElementById('palette');
+  if (!pal) return;
   pal.innerHTML = testState.questions.map((q, i) => {
     let cls = 'palette-btn';
     if (testState.answers[q.id]) cls += ' answered';
     if (testState.flags[q.id]) cls += ' flagged';
     if (i === testState.current) cls += ' current';
-    return '<button class="' + cls + '" onclick="goToQuestion(' + i + ')">' + (i + 1) + '</button>';
+    return '<button class="' + cls + '" title="Q' + (i+1) + '" onclick="goToQuestion(' + i + ')">' + (i + 1) + '</button>';
   }).join('');
+
+  // Keep progress chips in sync
+  const summary = document.getElementById('testProgressSummary');
+  if (summary) {
+    const answered = Object.keys(testState.answers).length;
+    const flagged = Object.values(testState.flags).filter(Boolean).length;
+    summary.innerHTML =
+      '<span class="test-prog-chip answered-chip">' + answered + ' answered</span>' +
+      '<span class="test-prog-chip flagged-chip">' + flagged + ' flagged</span>';
+  }
 }
 
 function confirmSubmit() {

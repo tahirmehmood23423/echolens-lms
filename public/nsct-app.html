@@ -120,29 +120,70 @@
 
   <!-- TEST IN PROGRESS -->
   <div id="view-test" class="hidden">
+    <!-- Slim top bar: just title + mobile timer -->
     <div class="test-header" id="testHeader">
       <span id="testTitle">NSCT Diagnostic</span>
-      <span class="test-timer" id="testTimer">30:00</span>
-      <div class="flex-gap">
-        <button class="btn btn-sm btn-ghost" style="color:var(--white);" onclick="togglePalette()">Palette</button>
-        <button class="btn btn-sm" style="background:var(--bright-teal); color:var(--navy);" onclick="confirmSubmit()">Submit</button>
-      </div>
+      <span class="test-timer test-timer-mobile" id="testTimerMobile">30:00</span>
+      <button class="btn btn-sm" style="background:var(--bright-teal); color:var(--navy);" onclick="confirmSubmit()">Submit</button>
     </div>
-    <div id="palettePanel" class="card hidden" style="position:sticky; top:48px; z-index:50; border-radius:0; padding:8px 16px;">
-      <div class="palette" id="palette"></div>
-      <div style="font-size:0.75rem; color:var(--gray-500); margin-top:4px; display:flex; gap:12px;">
-        <span><span style="display:inline-block;width:12px;height:12px;background:var(--teal);border-radius:3px;vertical-align:middle;"></span> Answered</span>
-        <span><span style="display:inline-block;width:12px;height:12px;border:2px solid var(--amber-500);border-radius:3px;vertical-align:middle;"></span> Flagged</span>
-        <span><span style="display:inline-block;width:12px;height:12px;border:2px solid var(--gray-300);border-radius:3px;vertical-align:middle;"></span> Unanswered</span>
+
+    <!-- Two-column layout -->
+    <div class="test-layout">
+
+      <!-- Main: question + nav -->
+      <div class="test-main">
+        <div id="questionArea"></div>
+        <div class="test-nav-row">
+          <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+            Previous
+          </button>
+          <button class="btn btn-secondary test-flag-btn" id="flagBtn" onclick="flagQuestion()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+            Flag
+          </button>
+          <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">
+            Next
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
-    </div>
-    <div class="test-body">
-      <div id="questionArea"></div>
-      <div class="flex-between mt-24">
-        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">Previous</button>
-        <button class="btn btn-secondary" id="flagBtn" onclick="flagQuestion()">Flag</button>
-        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next</button>
-      </div>
+
+      <!-- Right sidebar: timer + palette -->
+      <aside class="test-sidebar">
+        <!-- Timer card -->
+        <div class="test-sidebar-timer">
+          <div class="test-sidebar-timer-label">Time Remaining</div>
+          <div class="test-timer" id="testTimer">30:00</div>
+          <div class="test-sidebar-timer-bar"><div class="test-sidebar-timer-fill" id="testTimerFill"></div></div>
+        </div>
+
+        <!-- Progress summary -->
+        <div class="test-sidebar-progress" id="testProgressSummary">
+          <span class="test-prog-chip answered-chip">0 answered</span>
+          <span class="test-prog-chip flagged-chip">0 flagged</span>
+        </div>
+
+        <!-- Question grid -->
+        <div class="test-sidebar-section">
+          <div class="test-sidebar-label">Questions</div>
+          <div class="palette" id="palette"></div>
+        </div>
+
+        <!-- Legend -->
+        <div class="test-sidebar-legend">
+          <div class="legend-item"><span class="legend-dot answered"></span>Answered</div>
+          <div class="legend-item"><span class="legend-dot flagged"></span>Flagged</div>
+          <div class="legend-item"><span class="legend-dot current"></span>Current</div>
+          <div class="legend-item"><span class="legend-dot unanswered"></span>Unanswered</div>
+        </div>
+
+        <!-- Submit -->
+        <button class="btn btn-primary test-sidebar-submit" onclick="confirmSubmit()">
+          Submit Test
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </aside>
     </div>
   </div>
 

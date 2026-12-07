@@ -22,7 +22,7 @@ const crypto = require('crypto');
 const db = require('../db');
 const { challanPdf } = require('../challan-pdf');
 
-const REGISTERABLE_PRODUCTS = ['complete_pack', 'pro'];
+const REGISTERABLE_PRODUCTS = ['mock_pass', 'single_course', 'complete_pack', 'pro'];
 
 module.exports = function createNsctRegistrationRouter({
   authRequired, admissionsOnly, financeOnly, currentUser, asyncRoute,
@@ -112,7 +112,7 @@ module.exports = function createNsctRegistrationRouter({
   router.post('/register', limitLead, asyncRoute(async (req, res) => {
     const b = req.body || {};
     if (b.company) return res.json({ ok: true }); // honeypot
-    if (!REGISTERABLE_PRODUCTS.includes(b.product_slug)) return res.status(400).json({ error: 'Choose Standard or Premium.' });
+    if (!REGISTERABLE_PRODUCTS.includes(b.product_slug)) return res.status(400).json({ error: 'Choose a valid plan to continue.' });
     if (!b.name || String(b.name).trim().length < 2) return res.status(400).json({ error: 'Enter your full name.' });
     if (!isEmail(b.email)) return res.status(400).json({ error: 'Enter a valid email address.' });
     if (!(await emailDomainExists(b.email))) return res.status(400).json({ error: 'That email domain does not receive mail - check the spelling.' });

@@ -12,6 +12,7 @@
     .register-wrap .card { padding: 28px; }
     .plan-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
     @media (max-width: 500px) { .plan-pick { grid-template-columns: 1fr; } }
+    .plan-option .plan-tag { font-size: 0.7rem; font-weight: 700; color: var(--teal); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
     .plan-option { border: 2px solid var(--gray-200); border-radius: 10px; padding: 14px; cursor: pointer; }
     .plan-option.selected { border-color: var(--teal); background: rgba(2,128,144,0.06); }
     .plan-option h4 { margin: 0 0 4px; }
@@ -24,7 +25,18 @@
 
 <nav class="nsct-nav">
   <div class="container">
-    <a href="/nsct" class="nsct-nav-brand">EchoLens NSCT Prep</a>
+    <a href="/nsct" class="nsct-nav-brand">
+      <svg class="brand-wave" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/>
+        <path d="M8.5 8.5a5 5 0 0 0 0 7"/>
+        <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+        <path d="M5 5a10 10 0 0 0 0 14"/>
+        <path d="M19 5a10 10 0 0 1 0 14"/>
+      </svg>
+      <span class="brand-name">ECHOLENS</span>
+      <span class="brand-sep">|</span>
+      <span class="brand-sub">NSCT Prep</span>
+    </a>
     <div class="nsct-nav-links" id="navLinks">
       <a href="/nsct#pricing">Pricing</a>
       <a href="/login">Sign In</a>
@@ -39,18 +51,48 @@
 
     <form id="regForm">
       <div class="plan-pick" id="planPick">
+        <label class="plan-option" data-slug="mock_pass">
+          <input type="radio" name="product_slug" value="mock_pass" style="display:none">
+          <div class="plan-tag">Mock Pass</div>
+          <h4 style="margin:0 0 2px">Rs 999</h4>
+          <p style="margin:4px 0 0;font-size:0.82rem;color:var(--gray-500)">6 full-length mocks with detailed reports</p>
+        </label>
+        <label class="plan-option" data-slug="single_course">
+          <input type="radio" name="product_slug" value="single_course" style="display:none">
+          <div class="plan-tag">Single Course</div>
+          <h4 style="margin:0 0 2px">Rs 399</h4>
+          <p style="margin:4px 0 0;font-size:0.82rem;color:var(--gray-500)">Full notes + question bank for one course</p>
+        </label>
         <label class="plan-option" data-slug="complete_pack">
           <input type="radio" name="product_slug" value="complete_pack" style="display:none">
-          <h4>Standard</h4>
-          <div class="price">PKR 2,499</div>
-          <p style="margin:6px 0 0;font-size:0.85rem;color:var(--gray-500)">All 10 core courses, domain papers, 6 mocks, 5 Part B gradings</p>
+          <div class="plan-tag">Standard</div>
+          <h4 style="margin:0 0 2px">Rs 2,499</h4>
+          <p style="margin:4px 0 0;font-size:0.82rem;color:var(--gray-500)">All 10 core courses, domain papers, 6 mocks, 5 Part B gradings</p>
         </label>
         <label class="plan-option" data-slug="pro">
           <input type="radio" name="product_slug" value="pro" style="display:none">
-          <h4>Premium</h4>
-          <div class="price">PKR 3,999</div>
-          <p style="margin:6px 0 0;font-size:0.85rem;color:var(--gray-500)">Standard plus unlimited Part B grading, live sessions, second sitting</p>
+          <div class="plan-tag">Premium</div>
+          <h4 style="margin:0 0 2px">Rs 3,999</h4>
+          <p style="margin:4px 0 0;font-size:0.82rem;color:var(--gray-500)">Standard + unlimited Part B, live sessions, second sitting</p>
         </label>
+      </div>
+
+      <!-- Course selector — only shown when single_course is selected -->
+      <div class="form-group" id="coursePickWrap" style="display:none">
+        <label for="course_pref">Which course? <span style="color:var(--gray-400);font-weight:400">(choose one)</span></label>
+        <select id="course_pref" name="course_pref">
+          <option value="">— select a course —</option>
+          <option value="OS">Operating Systems (EL-I-OS)</option>
+          <option value="CN">Computer Networks (EL-I-CN)</option>
+          <option value="DS">Data Structures (EL-I-DS)</option>
+          <option value="DB">Databases (EL-I-DB)</option>
+          <option value="IS">Information Security (EL-I-IS)</option>
+          <option value="SP">Software Project Management (EL-I-SP)</option>
+          <option value="OOP">Object-Oriented Programming (EL-I-OOP)</option>
+          <option value="AL">Algorithms (EL-I-AL)</option>
+          <option value="DL">Digital Logic &amp; Design (EL-I-DL)</option>
+          <option value="CO">Computer Organisation (EL-I-CO)</option>
+        </select>
       </div>
 
       <div class="form-group">
@@ -88,8 +130,14 @@
 <script>
 'use strict';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const VALID_SLUGS = ['mock_pass', 'single_course', 'complete_pack', 'pro'];
 const params = new URLSearchParams(location.search);
-const preselect = params.get('product') === 'pro' ? 'pro' : 'complete_pack';
+const preselect = VALID_SLUGS.includes(params.get('product')) ? params.get('product') : 'complete_pack';
+
+function updateCoursePicker(slug) {
+  const wrap = document.getElementById('coursePickWrap');
+  if (wrap) wrap.style.display = slug === 'single_course' ? '' : 'none';
+}
 
 document.querySelectorAll('.plan-option').forEach((el) => {
   if (el.dataset.slug === preselect) { el.classList.add('selected'); el.querySelector('input').checked = true; }
@@ -97,8 +145,10 @@ document.querySelectorAll('.plan-option').forEach((el) => {
     document.querySelectorAll('.plan-option').forEach((o) => o.classList.remove('selected'));
     el.classList.add('selected');
     el.querySelector('input').checked = true;
+    updateCoursePicker(el.dataset.slug);
   });
 });
+updateCoursePicker(preselect);
 
 document.getElementById('regForm').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -108,6 +158,8 @@ document.getElementById('regForm').addEventListener('submit', async (e) => {
   err.style.display = 'none';
   btn.disabled = true;
   try {
+    if (!f.product_slug.value) { err.textContent = 'Select a plan to continue.'; err.style.display = ''; btn.disabled = false; return; }
+    if (f.product_slug.value === 'single_course' && f.course_pref && !f.course_pref.value) { err.textContent = 'Select which course you would like.'; err.style.display = ''; btn.disabled = false; return; }
     const res = await fetch('/api/nsct/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -115,6 +167,8 @@ document.getElementById('regForm').addEventListener('submit', async (e) => {
         name: f.name.value.trim(), email: f.email.value.trim(), whatsapp: f.whatsapp.value.trim(),
         city: f.city.value.trim(), discount_code: f.discount_code.value.trim(),
         product_slug: f.product_slug.value, company: f.company.value,
+        note: f.product_slug.value === 'single_course' && f.course_pref && f.course_pref.value
+          ? 'Course preference: ' + f.course_pref.value : '',
       }),
     });
     const d = await res.json();

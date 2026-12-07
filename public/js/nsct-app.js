@@ -29,8 +29,7 @@ function showView(name) {
   });
   const inTest = name === 'test';
   document.getElementById('mainNav').classList.toggle('hidden', inTest);
-  document.getElementById('mainFooter').classList.toggle('hidden', inTest);
-  window.scrollTo(0, 0);
+  // footer is always hidden in the fixed-viewport app shell
 }
 
 function route() {
@@ -80,6 +79,7 @@ function updateNav() {
   const signIn = document.getElementById('navSignIn');
   const signUp = document.getElementById('navSignUp');
   const logoutBtn = document.getElementById('navLogout');
+  const avatar = document.getElementById('navAvatar');
   if (currentUser) {
     dash.classList.remove('hidden');
     leaderboard.classList.remove('hidden');
@@ -90,13 +90,81 @@ function updateNav() {
       dash.textContent = 'Admin';
       dash.href = '#admin';
     }
+    // User initials avatar
+    if (avatar) {
+      const name = currentUser.full_name || currentUser.email || '';
+      const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || '?';
+      avatar.textContent = initials;
+      avatar.classList.remove('hidden');
+    }
   } else {
     dash.classList.add('hidden');
     leaderboard.classList.add('hidden');
     logoutBtn.classList.add('hidden');
     signIn.classList.remove('hidden');
     signUp.classList.remove('hidden');
+    if (avatar) avatar.classList.add('hidden');
   }
+}
+
+// ---- DASHBOARD SIDEBAR ----
+function renderDashSidebar(sidebarId, activeId) {
+  const sb = document.getElementById(sidebarId);
+  if (!sb) return;
+
+  const isAdmin = currentUser && currentUser.role === 'admin';
+
+  const studentNav = [
+    { id: 'dashboard', label: 'Dashboard', href: '#dashboard',
+      svg: '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>' },
+    { id: 'lessons', label: 'Lessons', href: '#lessons',
+      svg: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
+    { id: 'diagnostic', label: 'Take Diagnostic', href: '#diagnostic',
+      svg: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>' },
+    { id: 'practice', label: 'Practice Quiz', href: '#lessons',
+      svg: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>' },
+    { id: 'leaderboard', label: 'Leaderboard', href: '#leaderboard',
+      svg: '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>' },
+    { id: 'performance', label: 'Performance', href: '#dashboard',
+      svg: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>' },
+  ];
+
+  const adminNav = [
+    { id: 'admin', label: 'Overview', href: '#admin',
+      svg: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>' },
+    { id: 'leads', label: 'Signups', href: '#admin',
+      svg: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>' },
+    { id: 'attempts', label: 'Attempts', href: '#admin',
+      svg: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>' },
+    { id: 'analytics', label: 'Analytics', href: '#admin',
+      svg: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>' },
+  ];
+
+  const items = isAdmin ? adminNav : studentNav;
+
+  sb.innerHTML =
+    '<div class="dash-brand">' + (isAdmin ? 'Admin Portal' : 'Student Portal') + '</div>' +
+    '<nav class="dash-nav">' +
+    items.map(item =>
+      '<a href="' + item.href + '" class="dash-nav-item' + (activeId === item.id ? ' active' : '') + '">' +
+      '<svg class="dash-nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + item.svg + '</svg>' +
+      '<span>' + item.label + '</span>' +
+      '</a>'
+    ).join('') +
+    '</nav>' +
+    '<div class="dash-footer-card">' +
+    '<div class="dash-trophy">&#127942;</div>' +
+    '<strong>Aim High!</strong>' +
+    '<p>Your hard work today leads to success tomorrow.</p>' +
+    '</div>' +
+    '<div class="dash-logo">' +
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:rgba(255,255,255,0.4)">' +
+    '<circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/>' +
+    '<path d="M8.5 8.5a5 5 0 0 0 0 7"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>' +
+    '<path d="M5 5a10 10 0 0 0 0 14"/><path d="M19 5a10 10 0 0 1 0 14"/>' +
+    '</svg>' +
+    '<span>ECHOLENS</span>' +
+    '</div>';
 }
 
 async function logout() {
@@ -600,10 +668,15 @@ function renderPracticeQuestion() {
   const q = ps.questions[ps.current];
   const qNum = ps.current + 1;
   const needsLogin = !currentUser && qNum > 3;
+  const pct = Math.round((qNum / ps.questions.length) * 100);
 
-  let html = '<a href="#lesson/' + ps.code + '" style="font-size:0.85rem;">&larr; ' + esc(ps.course.name) + '</a>';
-  html += '<div class="flex-between mt-16 mb-16">';
-  html += '<span class="question-meta">' + esc(q.topic_name || '') + ' &middot; Q' + qNum + ' of ' + ps.questions.length + '</span>';
+  let html = '<div class="practice-header">';
+  html += '<div class="practice-header-top">';
+  html += '<a href="#lesson/' + ps.code + '" class="practice-back">&larr; ' + esc(ps.course.name) + '</a>';
+  html += '<span class="practice-counter">Q ' + qNum + ' / ' + ps.questions.length + '</span>';
+  html += '</div>';
+  html += '<div class="practice-progress-bar"><div class="practice-progress-fill" style="width:' + pct + '%"></div></div>';
+  if (q.topic_name) html += '<div class="practice-topic">' + esc(q.topic_name) + '</div>';
   html += '</div>';
 
   if (needsLogin) {
@@ -724,50 +797,67 @@ function showPracticeSummary() {
 async function showDashboard() {
   if (!currentUser) { window.location.href = '/login'; return; }
   showView('dashboard');
+  renderDashSidebar('dashSidebar', 'dashboard');
   const area = document.getElementById('dashArea');
-  area.innerHTML = '<p class="text-center">Loading...</p>';
+  area.innerHTML = '<p class="text-center" style="padding:40px;">Loading...</p>';
 
   try {
     const data = await api('/me/dashboard');
 
-    let html = '<h2 style="color:var(--navy); margin-bottom:20px;">Your NSCT Dashboard</h2>';
+    let html = '<div class="dash-section">';
+    html += '<div class="dash-section-title">Overview</div>';
 
-    // Stats
-    html += '<div class="stat-grid">';
-    html += '<div class="card stat-card"><div class="stat-value">' + (data.best ? data.best.score : '--') + '</div><div class="stat-label">Best Score</div></div>';
-    html += '<div class="card stat-card"><div class="stat-value">' + (data.best ? data.best.band : '--') + '</div><div class="stat-label">Band</div></div>';
-    html += '<div class="card stat-card"><div class="stat-value">' + data.attempts.length + '</div><div class="stat-label">Attempts</div></div>';
+    // Stat cards with icons
+    html += '<div class="stat-grid-v2">';
+    html += '<div class="stat-card-v2">';
+    html += '<div class="stat-icon teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>';
+    html += '<div><div class="stat-v2-value">' + (data.best ? data.best.score : '--') + '</div><div class="stat-v2-label">Best Score</div></div>';
+    html += '</div>';
+    html += '<div class="stat-card-v2">';
+    html += '<div class="stat-icon amber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>';
+    html += '<div><div class="stat-v2-value">' + (data.best ? data.best.band : '--') + '</div><div class="stat-v2-label">Current Band</div></div>';
+    html += '</div>';
+    html += '<div class="stat-card-v2">';
+    html += '<div class="stat-icon purple"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>';
+    html += '<div><div class="stat-v2-value">' + data.attempts.length + '</div><div class="stat-v2-label">Attempts</div></div>';
+    html += '</div>';
     if (data.improvement !== null) {
-      html += '<div class="card stat-card"><div class="stat-value">' + (data.improvement >= 0 ? '+' : '') + data.improvement + '</div><div class="stat-label">Improvement</div></div>';
+      html += '<div class="stat-card-v2">';
+      html += '<div class="stat-icon teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>';
+      html += '<div><div class="stat-v2-value">' + (data.improvement >= 0 ? '+' : '') + data.improvement + '</div><div class="stat-v2-label">Improvement</div></div>';
+      html += '</div>';
     }
     html += '</div>';
+    html += '</div>';
 
-    // In-progress attempt
+    // In-progress alert
     if (data.in_progress) {
       html += '<div class="alert alert-info mb-16">You have a diagnostic in progress. <a href="#" onclick="startDiagnostic(); return false;">Resume it</a></div>';
     }
 
-    // Attempts
-    html += '<div class="card mb-24"><h3 style="color:var(--navy); margin-bottom:12px;">Diagnostic Attempts</h3>';
+    // Attempts table
+    html += '<div class="dash-section">';
+    html += '<div class="dash-section-title">Diagnostic Attempts</div>';
     if (!data.attempts.length) {
-      html += '<p style="color:var(--gray-500);">No attempts yet. <a href="#diagnostic">Take the diagnostic</a></p>';
+      html += '<p style="color:var(--gray-500); font-size:0.9rem;">No attempts yet. <a href="#diagnostic">Take the diagnostic</a></p>';
     } else {
-      html += '<table style="width:100%; font-size:0.9rem; border-collapse:collapse;">';
-      html += '<tr style="text-align:left; border-bottom:2px solid var(--gray-200);"><th style="padding:8px;">Date</th><th>Score</th><th>Band</th><th></th></tr>';
+      html += '<div class="nsct-table-wrap"><table class="nsct-table">';
+      html += '<thead><tr><th>Date</th><th>Score</th><th>Band</th><th></th></tr></thead><tbody>';
       data.attempts.forEach(a => {
-        html += '<tr style="border-bottom:1px solid var(--gray-100);">';
-        html += '<td style="padding:8px;">' + new Date(a.submitted_at).toLocaleDateString() + '</td>';
-        html += '<td>' + a.score + '/' + a.total + '</td>';
-        html += '<td>' + esc(a.band) + '</td>';
-        html += '<td><a href="#results/' + a.id + '" class="btn btn-sm btn-ghost">Review</a></td>';
+        html += '<tr>';
+        html += '<td>' + new Date(a.submitted_at).toLocaleDateString() + '</td>';
+        html += '<td><strong>' + a.score + '</strong>/' + a.total + '</td>';
+        html += '<td><span class="band-chip">' + esc(a.band) + '</span></td>';
+        html += '<td><a href="#results/' + a.id + '" class="review-btn">Review</a></td>';
         html += '</tr>';
       });
-      html += '</table>';
+      html += '</tbody></table></div>';
     }
     html += '</div>';
 
     // Course progress
-    html += '<div class="card mb-24"><h3 style="color:var(--navy); margin-bottom:12px;">Course Progress</h3>';
+    html += '<div class="dash-section">';
+    html += '<div class="dash-section-title">Course Progress</div>';
     html += '<div class="bar-chart">';
     data.course_progress.forEach(c => {
       const diagPct = c.diag_total > 0 ? Math.round((c.diag_correct / c.diag_total) * 100) : 0;
@@ -778,14 +868,19 @@ async function showDashboard() {
       html += '<span class="bar-value">' + c.practice_done + '/20</span>';
       html += '</div>';
     });
-    html += '</div></div>';
+    html += '</div>';
+    html += '</div>';
 
     // Recommended
     if (data.recommended) {
-      html += '<div class="card" style="text-align:center; padding:20px;">';
-      html += '<p style="font-weight:600; color:var(--navy); margin-bottom:8px;">Recommended next step</p>';
-      html += '<p style="color:var(--gray-500); margin-bottom:12px;">Your weakest area: ' + esc(data.recommended.name) + '</p>';
-      html += '<a href="#lesson/' + esc(data.recommended.code) + '" class="btn btn-teal">Open Sample Lesson</a>';
+      html += '<div class="dash-section">';
+      html += '<div class="dash-section-title">Recommended Next Step</div>';
+      html += '<div class="recommend-card">';
+      html += '<div class="recommend-icon">&#127919;</div>';
+      html += '<div><p style="font-weight:600; color:var(--navy); margin-bottom:4px;">Focus on ' + esc(data.recommended.name) + '</p>';
+      html += '<p style="color:var(--gray-500); font-size:0.85rem; margin-bottom:12px;">This is your weakest area based on diagnostic results.</p>';
+      html += '<a href="#lesson/' + esc(data.recommended.code) + '" class="btn btn-teal btn-sm">Open Sample Lesson</a></div>';
+      html += '</div>';
       html += '</div>';
     }
 
@@ -799,8 +894,9 @@ async function showDashboard() {
 async function showAdmin() {
   if (!currentUser || currentUser.role !== 'admin') { location.hash = '#dashboard'; return; }
   showView('admin');
+  renderDashSidebar('adminSidebar', 'admin');
   const area = document.getElementById('adminArea');
-  area.innerHTML = '<p class="text-center">Loading...</p>';
+  area.innerHTML = '<p class="text-center" style="padding:40px;">Loading...</p>';
 
   try {
     const [leadsData, attemptsData, analyticsData] = await Promise.all([
@@ -809,27 +905,27 @@ async function showAdmin() {
       api('/admin/analytics'),
     ]);
 
-    let html = '<h2 style="color:var(--navy); margin-bottom:20px;">NSCT Admin</h2>';
-
-    // Analytics summary
-    html += '<div class="stat-grid mb-24">';
     const findCount = (evt) => { const r = analyticsData.events.find(e => e.event === evt); return r ? r.count : 0; };
-    html += '<div class="card stat-card"><div class="stat-value">' + leadsData.leads.length + '</div><div class="stat-label">Total Signups</div></div>';
-    html += '<div class="card stat-card"><div class="stat-value">' + findCount('diagnostic_submit') + '</div><div class="stat-label">Diagnostics Done</div></div>';
-    html += '<div class="card stat-card"><div class="stat-value">' + findCount('waitlist_join') + '</div><div class="stat-label">Waitlist Joins</div></div>';
-    html += '<div class="card stat-card"><div class="stat-value">' + findCount('landing_view') + '</div><div class="stat-label">Landing Views</div></div>';
+
+    let html = '<div class="dash-section">';
+    html += '<div class="dash-section-title">Overview</div>';
+    html += '<div class="stat-grid-v2">';
+    html += '<div class="stat-card-v2"><div class="stat-icon teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div><div class="stat-v2-value">' + leadsData.leads.length + '</div><div class="stat-v2-label">Total Signups</div></div></div>';
+    html += '<div class="stat-card-v2"><div class="stat-icon amber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg></div><div><div class="stat-v2-value">' + findCount('diagnostic_submit') + '</div><div class="stat-v2-label">Diagnostics Done</div></div></div>';
+    html += '<div class="stat-card-v2"><div class="stat-icon purple"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div><div><div class="stat-v2-value">' + findCount('waitlist_join') + '</div><div class="stat-v2-label">Waitlist Joins</div></div></div>';
+    html += '<div class="stat-card-v2"><div class="stat-icon teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div><div><div class="stat-v2-value">' + findCount('landing_view') + '</div><div class="stat-v2-label">Landing Views</div></div></div>';
+    html += '</div>';
+    html += '<div style="margin-top:12px;"><a href="' + API + '/admin/leads.csv" class="btn btn-secondary btn-sm" download>Export Leads CSV</a></div>';
     html += '</div>';
 
-    // Export
-    html += '<div class="mb-24"><a href="' + API + '/admin/leads.csv" class="btn btn-secondary" download>Export Leads as CSV</a></div>';
-
     // Leads table
-    html += '<div class="card mb-24"><h3 style="color:var(--navy); margin-bottom:12px;">Signups (' + leadsData.leads.length + ')</h3>';
-    html += '<div style="overflow-x:auto;"><table style="width:100%; font-size:0.8rem; border-collapse:collapse; min-width:700px;">';
-    html += '<tr style="text-align:left; border-bottom:2px solid var(--gray-200);"><th style="padding:6px;">Name</th><th>Email</th><th>WhatsApp</th><th>University</th><th>Programme</th><th>Sem</th><th>Attempts</th><th>Best</th><th>Date</th></tr>';
+    html += '<div class="dash-section">';
+    html += '<div class="dash-section-title">Signups (' + leadsData.leads.length + ')</div>';
+    html += '<div class="nsct-table-wrap"><table class="nsct-table" style="min-width:700px;">';
+    html += '<thead><tr><th>Name</th><th>Email</th><th>WhatsApp</th><th>University</th><th>Programme</th><th>Sem</th><th>Attempts</th><th>Best</th><th>Date</th></tr></thead><tbody>';
     leadsData.leads.forEach(l => {
-      html += '<tr style="border-bottom:1px solid var(--gray-100);">';
-      html += '<td style="padding:6px;">' + esc(l.full_name) + '</td>';
+      html += '<tr>';
+      html += '<td>' + esc(l.full_name) + '</td>';
       html += '<td>' + esc(l.email) + '</td>';
       html += '<td>' + esc(l.whatsapp || '') + '</td>';
       html += '<td>' + esc(l.university || '') + '</td>';
@@ -840,22 +936,25 @@ async function showAdmin() {
       html += '<td>' + new Date(l.created_at).toLocaleDateString() + '</td>';
       html += '</tr>';
     });
-    html += '</table></div></div>';
+    html += '</tbody></table></div>';
+    html += '</div>';
 
-    // Recent attempts
-    html += '<div class="card"><h3 style="color:var(--navy); margin-bottom:12px;">Recent Attempts</h3>';
-    html += '<div style="overflow-x:auto;"><table style="width:100%; font-size:0.8rem; border-collapse:collapse;">';
-    html += '<tr style="text-align:left; border-bottom:2px solid var(--gray-200);"><th style="padding:6px;">Name</th><th>Email</th><th>Score</th><th>Band</th><th>Date</th></tr>';
+    // Attempts table
+    html += '<div class="dash-section">';
+    html += '<div class="dash-section-title">Recent Attempts</div>';
+    html += '<div class="nsct-table-wrap"><table class="nsct-table">';
+    html += '<thead><tr><th>Name</th><th>Email</th><th>Score</th><th>Band</th><th>Date</th></tr></thead><tbody>';
     attemptsData.attempts.forEach(a => {
-      html += '<tr style="border-bottom:1px solid var(--gray-100);">';
-      html += '<td style="padding:6px;">' + esc(a.full_name) + '</td>';
+      html += '<tr>';
+      html += '<td>' + esc(a.full_name) + '</td>';
       html += '<td>' + esc(a.email) + '</td>';
-      html += '<td>' + a.score + '/' + a.total + '</td>';
-      html += '<td>' + esc(a.band) + '</td>';
+      html += '<td><strong>' + a.score + '</strong>/' + a.total + '</td>';
+      html += '<td><span class="band-chip">' + esc(a.band) + '</span></td>';
       html += '<td>' + new Date(a.submitted_at).toLocaleDateString() + '</td>';
       html += '</tr>';
     });
-    html += '</table></div></div>';
+    html += '</tbody></table></div>';
+    html += '</div>';
 
     area.innerHTML = html;
   } catch (ex) {
@@ -948,10 +1047,15 @@ function renderBankPracticeQuestion() {
   }
   const q = ps.questions[ps.current];
   const qNum = ps.current + 1;
+  const pct = Math.round((qNum / ps.questions.length) * 100);
 
-  let html = '<a href="#bank/' + ps.code + '" style="font-size:0.85rem;">&larr; ' + esc(ps.course.name) + ' Bank</a>';
-  html += '<div class="flex-between mt-16 mb-16">';
-  html += '<span class="question-meta">' + esc(q.topic_name || '') + ' &middot; Q' + qNum + ' of ' + ps.questions.length + '</span>';
+  let html = '<div class="practice-header">';
+  html += '<div class="practice-header-top">';
+  html += '<a href="#bank/' + ps.code + '" class="practice-back">&larr; ' + esc(ps.course.name) + ' Bank</a>';
+  html += '<span class="practice-counter">Q ' + qNum + ' / ' + ps.questions.length + '</span>';
+  html += '</div>';
+  html += '<div class="practice-progress-bar"><div class="practice-progress-fill" style="width:' + pct + '%"></div></div>';
+  if (q.topic_name) html += '<div class="practice-topic">' + esc(q.topic_name) + '</div>';
   html += '</div>';
 
   html += '<div class="card question-card">';

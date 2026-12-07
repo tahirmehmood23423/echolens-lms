@@ -7,12 +7,23 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/css/nsct.css">
 </head>
-<body>
+<body class="nsct-app">
 
 <!-- NAV (hidden during test) -->
 <nav class="nsct-nav" id="mainNav">
   <div class="container">
-    <a href="/nsct" class="nsct-nav-brand">EchoLens NSCT Prep</a>
+    <a href="/nsct" class="nsct-nav-brand">
+      <svg class="brand-wave" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/>
+        <path d="M8.5 8.5a5 5 0 0 0 0 7"/>
+        <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
+        <path d="M5 5a10 10 0 0 0 0 14"/>
+        <path d="M19 5a10 10 0 0 1 0 14"/>
+      </svg>
+      <span class="brand-name">ECHOLENS</span>
+      <span class="brand-sep">|</span>
+      <span class="brand-sub">NSCT Prep</span>
+    </a>
     <div class="nsct-nav-links">
       <a href="#lessons">Lessons</a>
       <a href="#leaderboard" id="navLeaderboard" class="hidden">Leaderboard</a>
@@ -20,117 +31,122 @@
       <button id="navLogout" class="hidden" onclick="logout()">Sign Out</button>
       <a href="/login" id="navSignIn">Sign In</a>
       <a href="/open#signup" class="btn-primary" id="navSignUp">Sign Up</a>
+      <div class="nav-avatar hidden" id="navAvatar"></div>
     </div>
   </div>
 </nav>
 
-<!-- VIEWS (toggled by hash router) -->
-<div id="view-loading" class="section text-center"><p>Loading...</p></div>
+<!-- VIEWS WRAPPER — fills remaining viewport height -->
+<div id="viewsWrap">
 
-<!-- DIAGNOSTIC -->
-<div id="view-diagnostic" class="hidden">
-  <div class="section text-center" id="diagIntro">
-    <div class="container" style="max-width:600px;">
-      <div class="card">
-        <h2 style="color:var(--navy); margin-bottom:12px;">NSCT Free Diagnostic</h2>
-        <p style="margin-bottom:8px;">20 MCQs across 10 Computing Core courses</p>
-        <p style="margin-bottom:8px;">30 minute timer (auto-submits at zero)</p>
-        <p style="margin-bottom:8px;">Answers checked on the server, with full review after submit</p>
-        <p style="margin-bottom:20px; color:var(--gray-500); font-size:0.85rem;">You have 2 free attempts</p>
-        <div id="diagAttemptsNote" class="alert alert-info hidden"></div>
-        <button class="btn btn-primary btn-lg" id="diagStartBtn" onclick="startDiagnostic()">Start Diagnostic</button>
-        <p id="diagUsed" class="hidden mt-16" style="color:var(--gray-500);">You have used all your free attempts. <a href="#dashboard">View your results</a></p>
+  <div id="view-loading"><p class="text-center" style="padding:48px;">Loading&hellip;</p></div>
+
+  <!-- DIAGNOSTIC INTRO -->
+  <div id="view-diagnostic" class="hidden">
+    <div style="padding:48px 16px; display:flex; align-items:center; justify-content:center; min-height:100%;">
+      <div style="max-width:600px; width:100%;">
+        <div class="card">
+          <h2 style="color:var(--navy); margin-bottom:12px;">NSCT Free Diagnostic</h2>
+          <p style="margin-bottom:8px;">20 MCQs across 10 Computing Core courses</p>
+          <p style="margin-bottom:8px;">30 minute timer (auto-submits at zero)</p>
+          <p style="margin-bottom:8px;">Answers checked on the server, with full review after submit</p>
+          <p style="margin-bottom:20px; color:var(--gray-500); font-size:0.85rem;">You have 2 free attempts</p>
+          <div id="diagAttemptsNote" class="alert alert-info hidden"></div>
+          <button class="btn btn-primary btn-lg" id="diagStartBtn" onclick="startDiagnostic()">Start Diagnostic</button>
+          <p id="diagUsed" class="hidden mt-16" style="color:var(--gray-500);">You have used all your free attempts. <a href="#dashboard">View your results</a></p>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<!-- TEST IN PROGRESS -->
-<div id="view-test" class="hidden">
-  <div class="test-header" id="testHeader">
-    <span id="testTitle">NSCT Diagnostic</span>
-    <span class="test-timer" id="testTimer">30:00</span>
-    <div class="flex-gap">
-      <button class="btn btn-sm btn-ghost" style="color:var(--white);" onclick="togglePalette()">Palette</button>
-      <button class="btn btn-sm" style="background:var(--bright-teal); color:var(--navy);" onclick="confirmSubmit()">Submit</button>
+  <!-- TEST IN PROGRESS -->
+  <div id="view-test" class="hidden">
+    <div class="test-header" id="testHeader">
+      <span id="testTitle">NSCT Diagnostic</span>
+      <span class="test-timer" id="testTimer">30:00</span>
+      <div class="flex-gap">
+        <button class="btn btn-sm btn-ghost" style="color:var(--white);" onclick="togglePalette()">Palette</button>
+        <button class="btn btn-sm" style="background:var(--bright-teal); color:var(--navy);" onclick="confirmSubmit()">Submit</button>
+      </div>
+    </div>
+    <div id="palettePanel" class="card hidden" style="position:sticky; top:48px; z-index:50; border-radius:0; padding:8px 16px;">
+      <div class="palette" id="palette"></div>
+      <div style="font-size:0.75rem; color:var(--gray-500); margin-top:4px; display:flex; gap:12px;">
+        <span><span style="display:inline-block;width:12px;height:12px;background:var(--teal);border-radius:3px;vertical-align:middle;"></span> Answered</span>
+        <span><span style="display:inline-block;width:12px;height:12px;border:2px solid var(--amber-500);border-radius:3px;vertical-align:middle;"></span> Flagged</span>
+        <span><span style="display:inline-block;width:12px;height:12px;border:2px solid var(--gray-300);border-radius:3px;vertical-align:middle;"></span> Unanswered</span>
+      </div>
+    </div>
+    <div class="test-body">
+      <div id="questionArea"></div>
+      <div class="flex-between mt-24">
+        <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">Previous</button>
+        <button class="btn btn-secondary" id="flagBtn" onclick="flagQuestion()">Flag</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next</button>
+      </div>
     </div>
   </div>
-  <div id="palettePanel" class="card hidden" style="position:sticky; top:48px; z-index:50; border-radius:0; padding:8px 16px;">
-    <div class="palette" id="palette"></div>
-    <div style="font-size:0.75rem; color:var(--gray-500); margin-top:4px; display:flex; gap:12px;">
-      <span><span style="display:inline-block;width:12px;height:12px;background:var(--teal);border-radius:3px;vertical-align:middle;"></span> Answered</span>
-      <span><span style="display:inline-block;width:12px;height:12px;border:2px solid var(--amber-500);border-radius:3px;vertical-align:middle;"></span> Flagged</span>
-      <span><span style="display:inline-block;width:12px;height:12px;border:2px solid var(--gray-300);border-radius:3px;vertical-align:middle;"></span> Unanswered</span>
+
+  <!-- SUBMIT CONFIRM -->
+  <div class="modal-overlay hidden" id="submitModal">
+    <div class="modal">
+      <h2>Submit your diagnostic?</h2>
+      <p id="submitSummary" style="margin-bottom:16px;"></p>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-primary" onclick="submitDiagnostic()">Yes, Submit</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('submitModal').classList.add('hidden')">Go Back</button>
+      </div>
     </div>
   </div>
-  <div class="test-body">
-    <div id="questionArea"></div>
-    <div class="flex-between mt-24">
-      <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()">Previous</button>
-      <button class="btn btn-secondary" id="flagBtn" onclick="flagQuestion()">Flag</button>
-      <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Next</button>
+
+  <!-- RESULTS -->
+  <div id="view-results" class="hidden">
+    <div style="padding:28px 16px;">
+      <div style="max-width:800px; margin:0 auto;" id="resultsArea"></div>
     </div>
   </div>
-</div>
 
-<!-- SUBMIT CONFIRM -->
-<div class="modal-overlay hidden" id="submitModal">
-  <div class="modal">
-    <h2>Submit your diagnostic?</h2>
-    <p id="submitSummary" style="margin-bottom:16px;"></p>
-    <div style="display:flex; gap:8px;">
-      <button class="btn btn-primary" onclick="submitDiagnostic()">Yes, Submit</button>
-      <button class="btn btn-ghost" onclick="document.getElementById('submitModal').classList.add('hidden')">Go Back</button>
-    </div>
-  </div>
-</div>
-
-<!-- RESULTS -->
-<div id="view-results" class="hidden">
-  <div class="section">
-    <div class="container" style="max-width:800px;" id="resultsArea"></div>
-  </div>
-</div>
-
-<!-- STUDY: sidebar (courses + subtopics) + content/questions, for lessons, practice, bank and notes alike -->
-<div id="view-study" class="hidden">
-  <div class="section" style="padding-top:28px;">
+  <!-- STUDY: sidebar + content -->
+  <div id="view-study" class="hidden">
     <div class="study-layout">
       <aside class="study-sidebar" id="studySidebar"><p class="study-loading">Loading courses&hellip;</p></aside>
       <div class="study-main" id="studyMain"></div>
     </div>
   </div>
-</div>
 
-<!-- LEADERBOARD -->
-<div id="view-leaderboard" class="hidden">
-  <div class="section">
-    <div class="container" style="max-width:700px;" id="leaderboardArea"></div>
+  <!-- LEADERBOARD -->
+  <div id="view-leaderboard" class="hidden">
+    <div style="padding:28px 16px;">
+      <div style="max-width:700px; margin:0 auto;" id="leaderboardArea"></div>
+    </div>
   </div>
-</div>
 
-<!-- DISCUSS -->
-<div id="view-discuss" class="hidden">
-  <div class="section">
-    <div class="container" style="max-width:800px;" id="discussArea"></div>
+  <!-- DISCUSS -->
+  <div id="view-discuss" class="hidden">
+    <div style="padding:28px 16px;">
+      <div style="max-width:800px; margin:0 auto;" id="discussArea"></div>
+    </div>
   </div>
-</div>
 
-<!-- DASHBOARD -->
-<div id="view-dashboard" class="hidden">
-  <div class="section">
-    <div class="container" style="max-width:900px;" id="dashArea"></div>
+  <!-- DASHBOARD: sidebar + main -->
+  <div id="view-dashboard" class="hidden">
+    <aside class="dash-sidebar" id="dashSidebar"></aside>
+    <div class="dash-main" id="dashMain">
+      <div id="dashArea"></div>
+    </div>
   </div>
-</div>
 
-<!-- ADMIN -->
-<div id="view-admin" class="hidden">
-  <div class="section">
-    <div class="container" id="adminArea"></div>
+  <!-- ADMIN: sidebar + main -->
+  <div id="view-admin" class="hidden">
+    <aside class="dash-sidebar" id="adminSidebar"></aside>
+    <div class="dash-main" id="adminMain">
+      <div id="adminArea"></div>
+    </div>
   </div>
-</div>
 
-<footer class="nsct-footer" id="mainFooter">
+</div><!-- /viewsWrap -->
+
+<footer class="nsct-footer hidden" id="mainFooter">
   <div class="container">
     <p>&copy; 2025 EchoLens Digital. All rights reserved.</p>
   </div>

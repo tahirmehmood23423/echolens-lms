@@ -124,9 +124,9 @@ module.exports = function createNsctRegistrationRouter({
     if (!product) return res.status(400).json({ error: 'That product is not available right now.' });
 
     const { rows: existingReg } = await db.query(
-      'SELECT id FROM nsct_registrations WHERE lower(email) = $1 AND product_slug = $2', [email, b.product_slug]
+      'SELECT id, challan_serial FROM nsct_registrations WHERE lower(email) = $1 AND product_slug = $2', [email, b.product_slug]
     );
-    if (existingReg.length) return res.json({ ok: true, existing: true, reference: `NSCT-R-${existingReg[0].id}`, message: 'A registration for this email and plan already exists. Our Admissions Office will email you the fee challan.' });
+    if (existingReg.length) return res.json({ ok: true, existing: true, reference: `NSCT-R-${existingReg[0].id}`, message: 'A registration for this email and plan already exists. Check your inbox for the fee challan.' });
 
     const { code: discountCode, error: discountError } = await findDiscountCode(b.discount_code);
     if (discountError) return res.status(400).json({ error: discountError });
@@ -143,13 +143,69 @@ module.exports = function createNsctRegistrationRouter({
     const r = rows[0];
     if (discountCode) await db.query('UPDATE nsct_discount_codes SET used_count = used_count + 1 WHERE id = $1', [discountCode.id]);
 
+    // ---- Auto-generate and email the challan immediately ----
+    let challanSent = false;
+    try {
+      const gross = product.price_pkr;
+      const discount = discountCode ? await applyDiscountCode(discountCode, gross) : { label: null, amount: 0 };
+      const net = Math.max(0, gross - discount.amount);
+      const studentId = existingUser && existingUser.reg_no ? existingUser.reg_no : 'NSCT-REG-' + String(r.id).padStart(5, '0');
+
+      // 14-day payment deadline
+      const deadlineDate = new Date();
+      deadlineDate.setDate(deadlineDate.getDate() + 14);
+      const deadline = deadlineDate.toISOString().slice(0, 10);
+
+      const ch = {
+        serial: await serial(), registration_id: r.id, product_slug: r.product_slug, product_name: product.name,
+        student_name: r.name, student_email: r.email, student_id: studentId,
+        gross_fee: gross, fee_parts: JSON.stringify(splitFee(gross)),
+        discount_code_id: discountCode ? discountCode.id : null, discount_label: discount.label,
+        discount_amount: discount.amount, net_fee: net,
+        deadline, bank_snapshot: JSON.stringify(Settings.bank()), generated_by: null,
+      };
+      const { rows: inserted } = await db.query(
+        `INSERT INTO nsct_challans (serial, registration_id, product_slug, product_name, student_name, student_email, student_id, gross_fee, fee_parts, discount_code_id, discount_label, discount_amount, net_fee, deadline, bank_snapshot, generated_by)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16) RETURNING *`,
+        [ch.serial, ch.registration_id, ch.product_slug, ch.product_name, ch.student_name, ch.student_email, ch.student_id,
+          ch.gross_fee, ch.fee_parts, ch.discount_code_id, ch.discount_label, ch.discount_amount, ch.net_fee,
+          ch.deadline, ch.bank_snapshot, ch.generated_by]
+      );
+      await db.query(`UPDATE nsct_registrations SET payment_stage = 'challan_issued', challan_serial = $1, updated_at = now() WHERE id = $2`, [ch.serial, r.id]);
+
+      const challanRow = { ...inserted[0], product_name: product.name, product_slug: r.product_slug };
+      const pdf = await challanPdf(challanView(challanRow), `${APP_URL}/nsct/challan?s=${ch.serial}`);
+      const delivery = await mailer.send({
+        to: r.email,
+        subject: `EchoLens NSCT Prep - fee challan for ${product.name}`,
+        text: `${hi(r.name)},\n\nThank you for registering for NSCT Prep (${product.name}).\n\nYour fee challan is attached. Amount payable: ${money(net)}. Deadline: ${deadline}.\n\nAfter paying, please email the transaction receipt to ${FINANCE_EMAIL} quoting challan ${ch.serial}.\n\nEchoLens Digital`,
+        attachments: [{ filename: `NSCT-Challan-${ch.serial}.pdf`, content: pdf, contentType: 'application/pdf' }],
+      });
+      if (delivery.sent) {
+        await db.query(`UPDATE nsct_challans SET sent_at = now() WHERE serial = $1`, [ch.serial]);
+        await db.query(`UPDATE nsct_registrations SET payment_stage = 'challan_sent', updated_at = now() WHERE id = $1`, [r.id]);
+        challanSent = true;
+      }
+    } catch (err) {
+      console.error('Auto-challan failed for registration', r.id, err.message);
+    }
+
     const admins = Users.all().filter((u) => u.role === 'admin' && u.email).map((u) => u.email);
     mailer.notify([ADMISSIONS_EMAIL, ...admins], `New NSCT registration - ${r.name}`,
-      `${r.name} registered for NSCT Prep (${product.name}).\nEmail: ${r.email}\nWhatsApp: ${r.whatsapp}${r.city ? `\nCity: ${r.city}` : ''}${discountCode ? `\n\nDiscount code applied: ${discountCode.code}` : ''}\n\nGenerate and send the fee challan from the Admissions Office portal (NSCT tab).`);
-    mailer.notify(r.email, 'EchoLens NSCT Prep - registration received',
-      `${hi(r.name)},\n\nWe have you down for the NSCT Prep ${product.name} plan. Our Admissions Office will email you the fee challan with payment details shortly.\n\nEchoLens Digital`);
+      `${r.name} registered for NSCT Prep (${product.name}).\nEmail: ${r.email}\nWhatsApp: ${r.whatsapp}${r.city ? `\nCity: ${r.city}` : ''}${discountCode ? `\nDiscount code applied: ${discountCode.code}` : ''}\n\n${challanSent ? 'The fee challan has been automatically generated and emailed to the student.' : 'Auto-challan delivery failed — please generate and send the challan manually from the Admissions portal (NSCT tab).'}`);
 
-    res.json({ ok: true, reference: `NSCT-R-${r.id}`, message: 'Registration saved. Check your email for the fee challan once it is issued.' });
+    if (!challanSent) {
+      mailer.notify(r.email, 'EchoLens NSCT Prep - registration received',
+        `${hi(r.name)},\n\nWe have you down for the NSCT Prep ${product.name} plan. Our Admissions Office will email you the fee challan with payment details shortly.\n\nEchoLens Digital`);
+    }
+
+    res.json({
+      ok: true,
+      reference: `NSCT-R-${r.id}`,
+      message: challanSent
+        ? 'Registration complete! Your fee challan has been emailed to you — check your inbox (and spam folder).'
+        : 'Registration saved. Our Admissions Office will email you the fee challan shortly.',
+    });
   }));
 
   /* ============================== ADMISSIONS: discount codes ============================== */

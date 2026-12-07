@@ -296,8 +296,20 @@ module.exports = function createNsctAdminRouter({ currentUser, authRequired, adm
   router.patch('/topics/:id', async (req, res) => {
     try {
       const id = parseInt(req.params.id, 10);
-      const { rows: existing } = await db.query('SELECT content_hash, version FROM nsct_topics WHERE id = $1', [id]);
-      if (!existing.length) return res.status(404).json({ error: 'Topic not found.' });
+
+      // Check the row exists; fetch versioning cols only if they're present
+      // (migration 0013 adds content_hash/version — handle gracefully if pending)
+      let existing;
+      try {
+        const { rows } = await db.query('SELECT content_hash, version FROM nsct_topics WHERE id = $1', [id]);
+        if (!rows.length) return res.status(404).json({ error: 'Topic not found.' });
+        existing = rows[0];
+      } catch (colErr) {
+        // content_hash/version columns don't exist yet — just check the row
+        const { rows } = await db.query('SELECT id FROM nsct_topics WHERE id = $1', [id]);
+        if (!rows.length) return res.status(404).json({ error: 'Topic not found.' });
+        existing = {};
+      }
 
       const b = req.body || {};
       const updates = [];
@@ -305,11 +317,14 @@ module.exports = function createNsctAdminRouter({ currentUser, authRequired, adm
       let idx = 1;
 
       if (b.notes_md !== undefined) {
-        const newHash = crypto.createHash('sha256').update(String(b.notes_md), 'utf8').digest('hex');
         updates.push(`notes_md = $${idx++}`); params.push(b.notes_md);
-        if (newHash !== existing[0].content_hash) {
-          updates.push(`content_hash = $${idx++}`); params.push(newHash);
-          updates.push(`version = $${idx++}`); params.push((existing[0].version || 1) + 1);
+        // Only update versioning cols if they exist in the DB
+        if (existing.content_hash !== undefined) {
+          const newHash = crypto.createHash('sha256').update(String(b.notes_md), 'utf8').digest('hex');
+          if (newHash !== existing.content_hash) {
+            updates.push(`content_hash = $${idx++}`); params.push(newHash);
+            updates.push(`version = $${idx++}`); params.push((existing.version || 1) + 1);
+          }
         }
       }
       if (b.is_free !== undefined) { updates.push(`is_free = $${idx++}`); params.push(!!b.is_free); }
@@ -323,7 +338,7 @@ module.exports = function createNsctAdminRouter({ currentUser, authRequired, adm
       res.json({ ok: true });
     } catch (err) {
       console.error('NSCT admin topic update error:', err);
-      res.status(500).json({ error: 'Something went wrong.' });
+      res.status(500).json({ error: 'Something went wrong: ' + err.message });
     }
   });
 

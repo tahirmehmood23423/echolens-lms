@@ -5,6 +5,7 @@ let currentUser = null;
 
 async function api(path, opts = {}) {
   const r = await fetch(API + path, {
+    credentials: 'include',
     headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
     ...opts,
   });

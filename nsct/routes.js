@@ -182,16 +182,20 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
         rows.forEach(r => { answered[r.question_id] = r; });
       }
 
+      let paidNotesAccess = false;
+      if (user) paidNotesAccess = await checkAccess(user.id, course.code, 'paid_notes');
+
       res.json({
         course,
         topics: topics.map(t => ({
           ...t,
-          notes_md: t.is_free ? t.notes_md : null,
+          notes_md: (t.is_free || paidNotesAccess) ? t.notes_md : null,
         })),
         questions: questions.map(q => ({
           ...q,
           answered: answered[q.id] || null,
         })),
+        paid_notes_access: paidNotesAccess,
       });
     } catch (err) {
       console.error('NSCT sample error:', err);

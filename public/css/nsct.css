@@ -1569,3 +1569,238 @@ body.nsct-app {
 @media (max-width: 540px) {
   .lesson-practice-cta { flex-direction: column; align-items: flex-start; }
 }
+
+/* ---- COURSE ENTRY PAGE ---- */
+.course-entry-mcq-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(135deg, #1D4ED8 0%, #0891B2 100%);
+  border-radius: 14px;
+  padding: 24px 28px;
+  margin: 20px 0;
+  color: #fff;
+}
+.course-entry-mcq-left { display: flex; align-items: center; gap: 16px; flex: 1; }
+.course-entry-mcq-icon {
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 12px;
+  flex-shrink: 0;
+}
+.course-entry-mcq-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+.course-entry-mcq-sub { font-size: 0.85rem; opacity: 0.85; }
+.course-entry-progress-bar {
+  height: 6px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.course-entry-progress-fill {
+  height: 100%;
+  background: #fff;
+  border-radius: 3px;
+  transition: width 0.4s;
+}
+.course-entry-mcq-btn {
+  flex-shrink: 0;
+  background: #fff !important;
+  color: #1D4ED8 !important;
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+/* Topic list on course entry page */
+.course-topics-section { margin: 20px 0; }
+.course-topics-heading {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  margin-bottom: 10px;
+}
+.course-topic-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  background: var(--gray-50, #f9fafb);
+  border: 1px solid var(--gray-100, #f1f5f9);
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.course-topic-row:hover { background: #eff6ff; border-color: #bfdbfe; }
+.course-topic-row.locked { cursor: default; opacity: 0.55; }
+.course-topic-row.locked:hover { background: var(--gray-50, #f9fafb); border-color: var(--gray-100, #f1f5f9); }
+.course-topic-row-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e0e7ff;
+  color: #3730a3;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.course-topic-row-info { flex: 1; }
+.course-topic-row-title { font-size: 0.9rem; font-weight: 600; color: var(--navy); }
+.course-topic-row-arrow { color: #94a3b8; flex-shrink: 0; }
+
+/* ---- TOPIC VIEW ---- */
+.topic-qs-section { margin: 24px 0; }
+.topic-qs-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--gray-100, #f1f5f9);
+}
+.topic-qs-score {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: #d1fae5;
+  color: #065f46;
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+.topic-q-card {
+  background: #fff;
+  border: 1px solid var(--gray-100, #f1f5f9);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.topic-q-stem { font-size: 0.9rem; color: var(--navy); margin-bottom: 12px; line-height: 1.5; }
+.topic-q-opts { display: flex; flex-direction: column; gap: 8px; }
+.topic-q-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--gray-100, #e2e8f0);
+  font-size: 0.85rem;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.topic-q-opt:hover { background: #f0f9ff; border-color: #93c5fd; }
+.topic-q-opt.correct { background: #d1fae5; border-color: #10b981; color: #065f46; cursor: default; }
+.topic-q-opt.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; cursor: default; }
+.topic-q-opt-letter {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gray-100, #e2e8f0);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.topic-q-opt.correct .topic-q-opt-letter { background: #10b981; color: #fff; }
+.topic-q-opt.wrong .topic-q-opt-letter { background: #ef4444; color: #fff; }
+.topic-q-feedback {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+.topic-q-feedback.correct { background: #d1fae5; color: #065f46; }
+.topic-q-feedback.wrong { background: #fee2e2; color: #991b1b; }
+
+/* Prev / Next navigation */
+.topic-nav-row {
+  display: flex;
+  gap: 12px;
+  margin: 28px 0 16px;
+}
+.topic-nav-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1.5px solid var(--gray-100, #e2e8f0);
+  text-decoration: none;
+  color: var(--navy);
+  transition: background .15s, border-color .15s;
+}
+.topic-nav-btn:hover { background: #f0f9ff; border-color: #93c5fd; text-decoration: none; }
+.topic-nav-btn.prev { justify-content: flex-start; }
+.topic-nav-btn.next { justify-content: flex-end; text-align: right; }
+.topic-nav-label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--gray-500); }
+.topic-nav-title { font-size: 0.85rem; font-weight: 600; }
+
+/* quick-topic-item current state */
+.quick-topic-item.current {
+  background: #eff6ff;
+  border-left: 3px solid #1D4ED8;
+  padding-left: 10px;
+  font-weight: 600;
+  color: #1D4ED8;
+}
+
+/* ---- DASHBOARD PLAN CARD ---- */
+.dash-plan-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #fff;
+  border: 1.5px solid var(--gray-100, #e2e8f0);
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+.dash-plan-left { display: flex; align-items: center; gap: 16px; flex: 1; }
+.dash-plan-icon {
+  font-size: 1.8rem;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eff6ff;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.dash-plan-name { font-size: 1rem; font-weight: 700; color: var(--navy); }
+.dash-plan-extra { font-size: 0.78rem; color: var(--gray-500); margin-top: 1px; }
+.dash-plan-desc { font-size: 0.82rem; color: var(--gray-500); margin-top: 4px; }
+.dash-plan-upgrade { flex-shrink: 0; }
+.dash-plan-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #d1fae5;
+  color: #065f46;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 860px) {
+  .course-entry-mcq-card { flex-direction: column; align-items: flex-start; }
+  .course-entry-mcq-btn { width: 100%; text-align: center; }
+  .topic-nav-row { flex-direction: column; }
+  .dash-plan-card { flex-direction: column; align-items: flex-start; }
+}

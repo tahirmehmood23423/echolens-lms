@@ -75,6 +75,7 @@ function route() {
   if (view === 'results' && params[0]) return showResults(params[0]);
   if (view === 'lessons') return showLessons();
   if (view === 'lesson' && params[0]) return showLesson(params[0]);
+  if (view === 'topic' && params[0] && params[1]) return showTopic(params[0], params[1]);
   if (view === 'practice' && params[0]) return showPractice(params[0]);
   if (view === 'bank' && params[0]) return showBank(params[0]);
   if (view === 'bank-practice' && params[0]) return showBankPractice(params[0]);
@@ -532,11 +533,35 @@ async function showResults(attemptId) {
 
 // ---- STUDY SIDEBAR (courses + subtopics, shared by lessons/practice/bank/notes) ----
 let coursesCache = null;
+let accessCache = null;
+const sampleDataCache = {}; // keyed by course code
 
 async function getCoursesCached() {
-  if (!coursesCache) coursesCache = (await api('/courses')).courses;
+  if (!coursesCache) {
+    const data = await api('/courses');
+    coursesCache = data.courses;
+    if (data.access) accessCache = data.access;
+  }
   return coursesCache;
 }
+
+function hasNotesAccess(courseCode) {
+  if (!accessCache) return false;
+  return accessCache.notes_courses === 'all'
+    || (Array.isArray(accessCache.notes_courses) && accessCache.notes_courses.includes(courseCode));
+}
+
+function hasBankAccess(courseCode) {
+  if (!accessCache) return false;
+  return accessCache.bank_courses === 'all'
+    || (Array.isArray(accessCache.bank_courses) && accessCache.bank_courses.includes(courseCode));
+}
+
+const PLAN_LABELS = {
+  mock_pass: 'Mock Pass', single_course: 'Single Course',
+  complete_pack: 'Standard', pro: 'Premium', university_licence: 'University Licence',
+};
+const PLAN_RANK = { free: 0, mock_pass: 1, single_course: 1, complete_pack: 2, pro: 3, university_licence: 4 };
 
 async function renderStudySidebar(activeCode) {
   const sidebar = document.getElementById('studySidebar');
@@ -544,15 +569,20 @@ async function renderStudySidebar(activeCode) {
     const courses = await getCoursesCached();
     sidebar.innerHTML = courses.map(c => {
       const isActive = c.code === activeCode;
+      const paid = hasNotesAccess(c.code);
       return '<div class="study-course' + (isActive ? ' active open' : '') + '" data-code="' + esc(c.code) + '">'
         + '<div class="study-course-head" onclick="toggleStudyCourse(\'' + esc(c.code) + '\')">'
         + '<span>' + esc(c.name) + '</span><span class="study-course-caret">&#9656;</span>'
         + '</div>'
         + '<div class="study-topics">'
-        + c.topics.map(t => '<div class="study-topic' + (t.is_free ? ' free' : '') + '"'
-          + (t.is_free ? ' onclick="location.hash=\'#lesson/' + esc(c.code) + '\'"' : '') + '>'
-          + '<span>' + esc(t.title) + '</span>' + (t.is_free ? '' : '<span class="lock">&#128274;</span>')
-          + '</div>').join('')
+        + c.topics.map(t => {
+          const unlocked = t.is_free || paid;
+          const href = '#topic/' + esc(c.code) + '/' + t.id;
+          return '<div class="study-topic' + (unlocked ? ' free' : '') + '"'
+            + (unlocked ? ' onclick="location.hash=\'' + href + '\'"' : '') + '>'
+            + '<span>' + esc(t.title) + '</span>' + (unlocked ? '' : '<span class="lock">&#128274;</span>')
+            + '</div>';
+        }).join('')
         + '<div class="study-topic" onclick="location.hash=\'#discuss/' + esc(c.code) + '\'">&#128172; Discuss this course</div>'
         + '</div></div>';
     }).join('');
@@ -609,7 +639,7 @@ async function showLessons() {
   }
 }
 
-// ---- SINGLE LESSON ----
+// ---- COURSE ENTRY PAGE (shows 20-MCQ CTA + topic list) ----
 async function showLesson(code) {
   showView('study');
   renderStudySidebar(code);
@@ -618,100 +648,271 @@ async function showLesson(code) {
 
   try {
     const data = await api('/courses/' + code + '/sample');
+    sampleDataCache[code] = data;
     const course = data.course;
     const meta = courseMeta(code);
-    const freeTopic = data.topics.find(t => t.is_free);
-    const lockedTopics = data.topics.filter(t => !t.is_free);
+    const paid = data.paid_notes_access || false;
     const done = data.questions.filter(q => q.answered).length;
     const correct = data.questions.filter(q => q.answered && q.answered.is_correct).length;
+    const pct = data.questions.length ? Math.round(done / data.questions.length * 100) : 0;
 
     let html = '<div class="lesson-layout">';
-
-    // ---- LEFT: lesson body ----
     html += '<div class="lesson-body">';
-    html += '<a class="lesson-back" href="#lessons">'
-      + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>'
-      + ' All courses</a>';
+    html += '<a class="lesson-back" href="#lessons"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg> All courses</a>';
 
     // Hero banner
     html += '<div class="lesson-hero" style="background:linear-gradient(135deg,' + meta.color + 'ee,' + meta.color + '99);">';
     html += '<div class="lesson-hero-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + meta.icon + '</svg></div>';
-    html += '<div class="lesson-hero-text">';
-    html += '<div class="lesson-hero-label">Free Sample Lesson</div>';
+    html += '<div class="lesson-hero-text"><div class="lesson-hero-label">' + (paid ? 'Full Course' : 'Free Sample') + '</div>';
     html += '<h1 class="lesson-hero-title">' + esc(course.name) + '</h1>';
-    if (freeTopic) html += '<p class="lesson-hero-topic">' + esc(freeTopic.title) + '</p>';
-    html += '</div></div>';
+    html += '<p class="lesson-hero-topic">' + data.topics.length + ' topics · 20 sample questions</p></div></div>';
 
-    if (freeTopic && freeTopic.notes_md) {
-      html += '<div class="lesson-notes-wrap">' + renderRichMarkdown(freeTopic.notes_md) + '</div>';
+    // ---- BIG 20-MCQ CTA (the main entry point) ----
+    html += '<div class="course-entry-mcq-card">';
+    html += '<div class="course-entry-mcq-left">';
+    html += '<div class="course-entry-mcq-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>';
+    html += '<div>';
+    html += '<div class="course-entry-mcq-title">Start with the 20 Sample Questions</div>';
+    html += '<div class="course-entry-mcq-sub">Test your baseline knowledge before diving into topics. ' + (done > 0 ? done + ' of 20 attempted · ' + correct + ' correct.' : 'No attempts yet.') + '</div>';
+    if (done > 0) {
+      html += '<div class="course-entry-progress-bar"><div class="course-entry-progress-fill" style="width:' + pct + '%"></div></div>';
     }
-
-    // Practice CTA
-    html += '<div class="lesson-practice-cta">';
-    html += '<div class="lesson-practice-cta-left">';
-    html += '<div class="lesson-practice-title">Practice Questions</div>';
-    html += '<div class="lesson-practice-sub">20 sample questions for this topic</div>';
-    if (done > 0) html += '<div class="lesson-practice-score">' + done + ' attempted &middot; ' + correct + ' correct (' + Math.round(correct/done*100) + '%)</div>';
+    html += '</div></div>';
+    html += '<a href="#practice/' + code + '" class="btn btn-primary course-entry-mcq-btn">'
+      + (done > 0 ? 'Retake Questions' : 'Attempt Now') + '</a>';
     html += '</div>';
-    html += '<a href="#practice/' + code + '" class="btn btn-primary">Start Practice</a>';
+
+    // ---- Topic list ----
+    html += '<div class="course-topics-section">';
+    html += '<div class="course-topics-heading">Course Topics</div>';
+    data.topics.forEach((t, idx) => {
+      const unlocked = t.is_free || paid;
+      const href = '#topic/' + esc(code) + '/' + t.id;
+      html += '<div class="course-topic-row' + (unlocked ? '' : ' locked') + '"'
+        + (unlocked ? ' onclick="location.hash=\'' + href + '\'"' : '') + '>';
+      html += '<div class="course-topic-row-num">' + (idx + 1) + '</div>';
+      html += '<div class="course-topic-row-info"><div class="course-topic-row-title">' + esc(t.title) + '</div></div>';
+      if (unlocked) {
+        html += '<svg class="course-topic-row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+      } else {
+        html += '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+      }
+      html += '</div>';
+    });
+    if (!paid) {
+      html += '<div class="upgrade-cta" style="margin-top:14px;">';
+      html += '<p class="upgrade-cta-title">Unlock all ' + data.topics.length + ' topics &amp; full question bank</p>';
+      html += '<p class="upgrade-cta-sub">Available from the Standard plan</p>';
+      html += '<a href="/nsct#pricing" class="btn btn-primary btn-sm">View Plans</a>';
+      html += '</div>';
+    }
     html += '</div>';
 
     if (currentUser) {
       html += '<div class="lesson-action-row">';
       html += '<a href="#bank/' + code + '" class="btn btn-teal btn-sm">Question Bank</a>';
-      html += '<a href="#notes/' + code + '" class="btn btn-secondary btn-sm">Full Notes</a>';
-      html += '</div>';
-    }
-
-    if (lockedTopics.length) {
-      html += '<div class="locked-topics-section">';
-      html += '<h3 class="locked-topics-heading">More Topics in This Course</h3>';
-      lockedTopics.forEach(t => {
-        html += '<div class="locked-topic-card"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> ' + esc(t.title) + '</div>';
-      });
-      html += '<div class="upgrade-cta">';
-      html += '<p class="upgrade-cta-title">Unlock all ' + (data.topics.length) + ' topics &amp; full question bank</p>';
-      html += '<p class="upgrade-cta-sub">Available from the Standard plan</p>';
-      html += '<a href="/nsct#pricing" class="btn btn-primary btn-sm">View Plans</a>';
-      html += '</div>';
+      if (paid) html += '<a href="#notes/' + code + '" class="btn btn-secondary btn-sm">Full Notes</a>';
       html += '</div>';
     }
 
     html += '</div>'; // .lesson-body
 
-    // ---- RIGHT: quick overview panel ----
-    html += '<aside class="lesson-aside">';
-    html += '<div class="quick-panel">';
-    html += '<div class="quick-panel-header" style="background:' + meta.color + ';">';
-    html += '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>';
-    html += '<span>Quick Overview</span></div>';
+    // Right panel
+    html += '<aside class="lesson-aside"><div class="quick-panel">';
+    html += '<div class="quick-panel-header" style="background:' + meta.color + ';">'
+      + '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Course Overview</span></div>';
     html += '<div class="quick-panel-body">';
-    html += '<div class="quick-panel-row"><span class="quick-label">Course</span><span class="quick-val">' + esc(course.name) + '</span></div>';
-    if (freeTopic) html += '<div class="quick-panel-row"><span class="quick-label">Free Topic</span><span class="quick-val">' + esc(freeTopic.title) + '</span></div>';
-    html += '<div class="quick-panel-row"><span class="quick-label">Questions</span><span class="quick-val">20 sample</span></div>';
-    if (done > 0) {
-      html += '<div class="quick-panel-row"><span class="quick-label">Your Score</span><span class="quick-val quick-score">' + correct + ' / ' + done + '</span></div>';
-    }
-    html += '<div class="quick-panel-row"><span class="quick-label">Total Topics</span><span class="quick-val">' + data.topics.length + '</span></div>';
+    html += '<div class="quick-panel-row"><span class="quick-label">Topics</span><span class="quick-val">' + data.topics.length + '</span></div>';
+    html += '<div class="quick-panel-row"><span class="quick-label">Sample MCQs</span><span class="quick-val">20</span></div>';
+    if (done > 0) html += '<div class="quick-panel-row"><span class="quick-label">Your Score</span><span class="quick-val quick-score">' + correct + ' / ' + done + '</span></div>';
+    html += '<div class="quick-panel-row"><span class="quick-label">Access</span><span class="quick-val">' + (paid ? '✓ Full' : 'Free topic') + '</span></div>';
     html += '</div>';
-    if (data.topics.length > 1) {
-      html += '<div class="quick-panel-topics">';
-      html += '<div class="quick-topics-label">All Topics</div>';
-      data.topics.forEach(t => {
-        const icon = t.is_free
-          ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>'
-          : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
-        html += '<div class="quick-topic-item' + (t.is_free ? ' free' : ' locked') + '">' + icon + ' ' + esc(t.title) + '</div>';
-      });
-      html += '</div>';
-    }
-    html += '</div>'; // .quick-panel
-    html += '</aside>';
-
+    html += '<div class="quick-panel-topics"><div class="quick-topics-label">Topics</div>';
+    data.topics.forEach((t, idx) => {
+      const unlocked = t.is_free || paid;
+      html += '<div class="quick-topic-item' + (unlocked ? ' free' : ' locked') + '" style="' + (unlocked ? 'cursor:pointer;' : '') + '"'
+        + (unlocked ? ' onclick="location.hash=\'#topic/' + esc(code) + '/' + t.id + '\'"' : '') + '>'
+        + (unlocked ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>'
+                    : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>')
+        + ' ' + esc(t.title) + '</div>';
+    });
+    html += '</div></div></aside>';
     html += '</div>'; // .lesson-layout
     area.innerHTML = html;
   } catch (ex) {
     area.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
+  }
+}
+
+// ---- SINGLE TOPIC VIEW (notes + topic questions + prev/next) ----
+async function showTopic(code, topicId) {
+  showView('study');
+  renderStudySidebar(code);
+  const area = document.getElementById('studyMain');
+  area.innerHTML = '<p class="text-center">Loading...</p>';
+  topicId = Number(topicId);
+
+  try {
+    // Use cache if available, otherwise fetch
+    if (!sampleDataCache[code]) {
+      sampleDataCache[code] = await api('/courses/' + code + '/sample');
+    }
+    const data = sampleDataCache[code];
+    const course = data.course;
+    const meta = courseMeta(code);
+    const paid = data.paid_notes_access || false;
+
+    const topicIdx = data.topics.findIndex(t => t.id === topicId);
+    if (topicIdx === -1) { area.innerHTML = '<div class="alert alert-error">Topic not found.</div>'; return; }
+    const topic = data.topics[topicIdx];
+    const prevTopic = topicIdx > 0 ? data.topics[topicIdx - 1] : null;
+    const nextTopic = topicIdx < data.topics.length - 1 ? data.topics[topicIdx + 1] : null;
+
+    if (!topic.is_free && !paid) {
+      area.innerHTML = '<div class="card text-center" style="padding:40px;margin:24px;">'
+        + '<p style="font-size:1.1rem;color:var(--navy);margin-bottom:12px;">&#128274; This topic requires a paid plan</p>'
+        + '<p style="color:var(--gray-500);margin-bottom:16px;">Upgrade to access all ' + data.topics.length + ' topics.</p>'
+        + '<a href="/nsct#pricing" class="btn btn-primary">View Plans</a></div>';
+      return;
+    }
+
+    // Questions for this specific topic
+    const topicQs = data.questions.filter(q => q.topic_id === topicId);
+    const done = topicQs.filter(q => q.answered).length;
+    const correct = topicQs.filter(q => q.answered && q.answered.is_correct).length;
+
+    let html = '<div class="lesson-layout">';
+    html += '<div class="lesson-body">';
+    html += '<a class="lesson-back" href="#lesson/' + esc(code) + '"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg> ' + esc(course.name) + '</a>';
+
+    // Topic hero
+    html += '<div class="lesson-hero" style="background:linear-gradient(135deg,' + meta.color + 'ee,' + meta.color + '99);">';
+    html += '<div class="lesson-hero-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + meta.icon + '</svg></div>';
+    html += '<div class="lesson-hero-text"><div class="lesson-hero-label">Topic ' + (topicIdx + 1) + ' of ' + data.topics.length + '</div>';
+    html += '<h1 class="lesson-hero-title">' + esc(topic.title) + '</h1>';
+    html += '<p class="lesson-hero-topic">' + esc(course.name) + '</p></div></div>';
+
+    // Notes
+    if (topic.notes_md) {
+      html += '<div class="lesson-notes-wrap">' + renderRichMarkdown(topic.notes_md) + '</div>';
+    } else {
+      html += '<div class="card" style="padding:24px;text-align:center;color:var(--gray-500);">Notes for this topic are coming soon.</div>';
+    }
+
+    // Topic practice questions (inline)
+    if (topicQs.length > 0) {
+      html += '<div class="topic-qs-section">';
+      html += '<div class="topic-qs-header"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg> Practice Questions (' + topicQs.length + ')';
+      if (done > 0) html += ' <span class="topic-qs-score">' + correct + '/' + done + ' correct</span>';
+      html += '</div>';
+      topicQs.forEach((q, qi) => {
+        html += '<div class="topic-q-card" id="tq-' + q.id + '">';
+        html += '<div class="topic-q-stem"><strong>Q' + (qi + 1) + '.</strong> ' + esc(q.stem) + '</div>';
+        if (q.code_snippet) {
+          html += '<pre style="background:#0f172a;color:#e2e8f0;border-radius:8px;padding:12px;font-size:0.82rem;overflow-x:auto;margin:8px 0;"><code>' + esc(q.code_snippet) + '</code></pre>';
+        }
+        const opts = ['A', 'B', 'C', 'D'];
+        html += '<div class="topic-q-opts">';
+        opts.forEach(l => {
+          const val = q['option_' + l.toLowerCase()];
+          if (!val) return;
+          let cls = 'topic-q-opt';
+          if (q.answered) {
+            if (l === q.answered.chosen) cls += q.answered.is_correct ? ' correct' : ' wrong';
+          }
+          const click = q.answered ? '' : ' onclick="topicAnswer(' + q.id + ',\'' + l + '\',this)"';
+          html += '<div class="' + cls + '"' + click + '><span class="topic-q-opt-letter">' + l + '</span>' + esc(val) + '</div>';
+        });
+        html += '</div>';
+        if (q.answered) {
+          html += '<div class="topic-q-feedback ' + (q.answered.is_correct ? 'correct' : 'wrong') + '">'
+            + (q.answered.is_correct ? '✓ Correct' : '✗ Incorrect — correct answer: ' + (q.answer || '?')) + '</div>';
+        }
+        html += '</div>';
+      });
+      html += '</div>';
+    } else if (currentUser) {
+      html += '<div class="lesson-practice-cta" style="margin:16px 0;">';
+      html += '<div class="lesson-practice-cta-left"><div class="lesson-practice-title">Sample Practice</div>';
+      html += '<div class="lesson-practice-sub">Take the full 20-question sample test for this course</div></div>';
+      html += '<a href="#practice/' + esc(code) + '" class="btn btn-primary">Start Practice</a>';
+      html += '</div>';
+    }
+
+    // Prev / Next navigation
+    html += '<div class="topic-nav-row">';
+    if (prevTopic) {
+      html += '<a class="topic-nav-btn prev" href="#topic/' + esc(code) + '/' + prevTopic.id + '">'
+        + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>'
+        + '<span><div class="topic-nav-label">Previous</div><div class="topic-nav-title">' + esc(prevTopic.title) + '</div></span></a>';
+    } else { html += '<div></div>'; }
+    if (nextTopic) {
+      const nextUnlocked = nextTopic.is_free || paid;
+      if (nextUnlocked) {
+        html += '<a class="topic-nav-btn next" href="#topic/' + esc(code) + '/' + nextTopic.id + '">'
+          + '<span><div class="topic-nav-label">Next</div><div class="topic-nav-title">' + esc(nextTopic.title) + '</div></span>'
+          + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>';
+      } else {
+        html += '<div class="topic-nav-btn next locked" style="opacity:0.5;cursor:default;">'
+          + '<span><div class="topic-nav-label">Next (locked)</div><div class="topic-nav-title">' + esc(nextTopic.title) + '</div></span>'
+          + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>';
+      }
+    } else {
+      html += '<a class="topic-nav-btn next" href="#lesson/' + esc(code) + '">'
+        + '<span><div class="topic-nav-label">Done!</div><div class="topic-nav-title">Back to ' + esc(course.name) + '</div></span>'
+        + '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>';
+    }
+    html += '</div>';
+    html += '</div>'; // .lesson-body
+
+    // Right panel
+    html += '<aside class="lesson-aside"><div class="quick-panel">';
+    html += '<div class="quick-panel-header" style="background:' + meta.color + ';">'
+      + '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h8"/></svg><span>All Topics</span></div>';
+    html += '<div class="quick-panel-topics" style="padding:10px 0;">';
+    data.topics.forEach((t, idx) => {
+      const unlocked = t.is_free || paid;
+      const isCurrent = t.id === topicId;
+      html += '<div class="quick-topic-item' + (unlocked ? ' free' : ' locked') + (isCurrent ? ' current' : '') + '"'
+        + (unlocked ? ' style="cursor:pointer;" onclick="location.hash=\'#topic/' + esc(code) + '/' + t.id + '\'"' : '')
+        + '><span style="display:inline-block;width:16px;font-size:0.7rem;font-weight:700;color:var(--gray-400);">' + (idx + 1) + '</span> ' + esc(t.title) + '</div>';
+    });
+    html += '</div>';
+    if (topicQs.length > 0) {
+      html += '<div style="padding:12px 16px;border-top:1px solid var(--gray-100);">';
+      html += '<div style="font-size:0.75rem;color:var(--gray-500);margin-bottom:6px;">Questions this topic</div>';
+      html += '<div style="font-size:1.1rem;font-weight:700;color:var(--navy);">' + topicQs.length + ' MCQs</div>';
+      if (done > 0) html += '<div style="font-size:0.8rem;color:var(--teal);">' + correct + '/' + done + ' correct</div>';
+      html += '</div>';
+    }
+    html += '</div></aside>';
+    html += '</div>'; // .lesson-layout
+    area.innerHTML = html;
+  } catch (ex) {
+    area.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
+  }
+}
+
+async function topicAnswer(questionId, letter, el) {
+  try {
+    const data = await post('/practice/' + questionId, { chosen: letter });
+    // Update all options in this card
+    const card = el.closest('.topic-q-card');
+    card.querySelectorAll('.topic-q-opt').forEach(o => {
+      o.onclick = null;
+      const l = o.querySelector('.topic-q-opt-letter').textContent;
+      if (l === letter) o.classList.add(data.correct ? 'correct' : 'wrong');
+    });
+    // Add feedback
+    const fb = document.createElement('div');
+    fb.className = 'topic-q-feedback ' + (data.correct ? 'correct' : 'wrong');
+    fb.textContent = data.correct ? '✓ Correct!' : '✗ Incorrect — correct answer: ' + data.answer;
+    card.appendChild(fb);
+    // Update cache
+    const qInCache = Object.values(sampleDataCache).flatMap(d => d.questions || []).find(q => q.id === questionId);
+    if (qInCache) qInCache.answered = { chosen: letter, is_correct: data.correct };
+  } catch (ex) {
+    alert(ex.message);
   }
 }
 
@@ -906,6 +1107,35 @@ async function showDashboard() {
     }
     html += '</div>';
     html += '</div>';
+
+    // ---- My Plan card ----
+    if (data.access) {
+      const products = (data.access.products || []).filter(p => p !== 'free');
+      const topPlan = products.reduce((best, p) => (PLAN_RANK[p] || 0) > (PLAN_RANK[best] || 0) ? p : best, products[0] || 'free');
+      const isPaid = products.length > 0;
+      const isTopTier = topPlan === 'pro' || topPlan === 'university_licence';
+
+      html += '<div class="dash-section">';
+      html += '<div class="dash-section-title">My Plan</div>';
+      html += '<div class="dash-plan-card">';
+      html += '<div class="dash-plan-left">';
+      html += '<div class="dash-plan-icon">' + (isPaid ? '&#9733;' : '&#127381;') + '</div>';
+      html += '<div>';
+      html += '<div class="dash-plan-name">' + (isPaid ? (PLAN_LABELS[topPlan] || topPlan) : 'Free') + '</div>';
+      if (products.length > 1) {
+        html += '<div class="dash-plan-extra">+ ' + products.slice(1).map(p => PLAN_LABELS[p] || p).join(', ') + '</div>';
+      }
+      html += '<div class="dash-plan-desc">' + (isPaid ? 'Full access to your enrolled courses &amp; features.' : 'Access to free sample topics only.') + '</div>';
+      html += '</div></div>';
+      if (!isTopTier) {
+        const nextPlan = !isPaid ? 'complete_pack' : (topPlan === 'mock_pass' || topPlan === 'single_course') ? 'complete_pack' : 'pro';
+        html += '<a href="/nsct#pricing" class="btn btn-primary dash-plan-upgrade">Upgrade to ' + (PLAN_LABELS[nextPlan] || 'Pro') + '</a>';
+      } else {
+        html += '<span class="dash-plan-badge">&#10003; Top Plan</span>';
+      }
+      html += '</div>';
+      html += '</div>';
+    }
 
     // In-progress alert
     if (data.in_progress) {

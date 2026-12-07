@@ -800,24 +800,56 @@ body.nsct-app {
   overflow: hidden !important;
 }
 
-/* Study: also row but already has .study-layout */
+/* Study: sidebar flush-left + scrollable main */
 #view-study {
   flex-direction: column !important;
   overflow: hidden !important;
 }
 #view-study .study-layout {
+  /* Kill the original centered layout */
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-items: stretch !important;
+  min-height: 0 !important;
+  /* Flex row that fills remaining height */
   flex: 1;
-  min-height: 0;
   display: flex;
   overflow: hidden;
 }
 #view-study .study-sidebar {
+  /* Reset the sticky positioning — parent overflow handles containment */
+  position: static !important;
+  top: auto !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  width: 260px;
+  flex-shrink: 0;
   overflow-y: auto;
 }
 #view-study .study-main {
   flex: 1;
+  min-width: 0;
   min-height: 0;
   overflow-y: auto;
+  border-radius: 0 !important;
+}
+
+/* Study mobile: stack sidebar above main inside the fixed-height view */
+@media (max-width: 860px) {
+  #view-study .study-layout {
+    flex-direction: column;
+    padding: 0 !important;
+  }
+  #view-study .study-sidebar {
+    width: 100% !important;
+    border-radius: 0 !important;
+    max-height: 200px !important;
+  }
+  #view-study .study-main {
+    border-radius: 0 !important;
+    padding: 16px !important;
+  }
 }
 
 /* test/results/leaderboard/discuss/diagnostic scroll normally */

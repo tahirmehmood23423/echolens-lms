@@ -354,6 +354,58 @@ async function upsertQuestion(client, q, courseId, subtopicTopicMap) {
   return existing.length ? 'updated' : 'inserted';
 }
 
+// Seed rich notes from NSCT_Operating_Systems_Study_Guide.md into nsct_topics.
+// The guide has chapters "# 1. Deadlocks" … "# 11. Protection and Virtual Machines"
+// which match the DB topic titles (case-insensitive after stripping the number prefix).
+async function seedOsStudyGuide(db, courseId, topics) {
+  const guidePath = path.join(PROJECT_ROOT, 'docs', 'nsct', 'NSCT_Operating_Systems_Study_Guide.md');
+  if (!require('fs').existsSync(guidePath)) {
+    console.log('  Study guide not found at ' + guidePath + ' – skipping.');
+    return;
+  }
+
+  const content = require('fs').readFileSync(guidePath, 'utf8');
+  // Split into chapters at level-1 numbered headings: "# N. Title"
+  const chapterRegex = /^# (\d+)\.\s+(.+)$/gm;
+  const positions = [];
+  let m;
+  while ((m = chapterRegex.exec(content)) !== null) {
+    positions.push({ num: parseInt(m[1]), title: m[2].trim(), index: m.index });
+  }
+
+  let seeded = 0, skipped = 0;
+  for (let i = 0; i < positions.length; i++) {
+    const { title, index } = positions[i];
+    const end = i + 1 < positions.length ? positions[i + 1].index : content.length;
+    const notesMd = content.substring(index, end).trim();
+
+    // Match to DB topic by case-insensitive title comparison
+    const titleLc = title.toLowerCase();
+    const topic = topics.find(t => t.title.toLowerCase() === titleLc)
+      || topics.find(t => t.title.toLowerCase().includes(titleLc.split(' ')[0])
+                       && titleLc.includes(t.title.toLowerCase().split(' ')[0]));
+
+    if (!topic) {
+      console.log(`  Study guide chapter "${title}": no matching DB topic – skipped`);
+      skipped++;
+      continue;
+    }
+
+    const h = require('crypto').createHash('sha256').update(notesMd, 'utf8').digest('hex');
+    await db.query(`
+      UPDATE nsct_topics
+      SET notes_md = $1,
+          content_hash = $2,
+          version = CASE WHEN content_hash IS DISTINCT FROM $2 THEN version + 1 ELSE version END
+      WHERE id = $3
+    `, [notesMd, h, topic.id]);
+
+    console.log(`  Study guide → "${topic.title}" (${notesMd.length} chars)`);
+    seeded++;
+  }
+  console.log(`  Study guide: ${seeded} topics updated, ${skipped} skipped`);
+}
+
 // Map notes sections from NSCT_Course_OS_Full.md to DB topics and UPDATE notes_md
 async function seedTopicNotes(db, courseId, topics) {
   const { parseBankFile } = require('./seed');
@@ -469,8 +521,12 @@ async function seedToDb(allItems, papers) {
     }
   });
 
-  // Seed topic notes from NSCT_Course_OS_Full.md outside the transaction
-  console.log('\nSeeding topic notes...');
+  // Seed rich topic notes from the study guide (overrides older notes if content changed)
+  console.log('\nSeeding topic notes from study guide...');
+  await seedOsStudyGuide(db, courseId, topics);
+
+  // Fallback: seed from NSCT_Course_OS_Full.md for any topics the study guide missed
+  console.log('\nSeeding topic notes from full course file (fallback)...');
   await seedTopicNotes(db, courseId, topics);
 
   return stats;

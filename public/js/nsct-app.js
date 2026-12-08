@@ -570,6 +570,7 @@ async function showResults(attemptId) {
 let coursesCache = null;
 let accessCache = null;
 const sampleDataCache = {}; // keyed by course code
+const bankDataCache = {};   // keyed by course code
 
 async function getCoursesCached() {
   if (!coursesCache) {
@@ -805,16 +806,29 @@ async function showTopic(code, topicId) {
       return;
     }
 
-    // Questions for this topic: exact topic match first, then fall back to
-    // untagged questions (topic_id = null) so questions added without a topic
-    // assignment still appear somewhere rather than nowhere.
-    let topicQs = data.questions.filter(q => q.topic_id === topicId);
-    if (topicQs.length === 0) {
-      const untagged = data.questions.filter(q => q.topic_id == null);
-      // distribute untagged questions evenly across topics by index
-      const topicCount = data.topics.length || 1;
-      topicQs = untagged.filter((_, i) => i % topicCount === topicIdx);
+    // For paid users, also load bank questions and filter to this topic
+    let bankQs = [];
+    if (paid) {
+      try {
+        if (!bankDataCache[code]) {
+          bankDataCache[code] = await api('/courses/' + code + '/bank');
+        }
+        bankQs = (bankDataCache[code].questions || []).filter(q => q.topic_id === topicId);
+      } catch (_) { /* bank not accessible */ }
     }
+
+    // Sample questions for this topic (fallback: distribute untagged evenly)
+    let sampleQs = data.questions.filter(q => q.topic_id === topicId);
+    if (sampleQs.length === 0 && bankQs.length === 0) {
+      const untagged = data.questions.filter(q => q.topic_id == null);
+      const topicCount = data.topics.length || 1;
+      sampleQs = untagged.filter((_, i) => i % topicCount === topicIdx);
+    }
+
+    // Merge: bank questions first (they're the main practice set), then any sample Qs
+    // not already covered by bank
+    const bankIds = new Set(bankQs.map(q => q.id));
+    const topicQs = [...bankQs, ...sampleQs.filter(q => !bankIds.has(q.id))];
     const done = topicQs.filter(q => q.answered).length;
     const correct = topicQs.filter(q => q.answered && q.answered.is_correct).length;
 

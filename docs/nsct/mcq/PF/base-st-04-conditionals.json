@@ -1,0 +1,764 @@
+{
+ "course": "PF",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cnd-01",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print for marks = 72?",
+   "code": "if marks >= 80:\n    print(\"A\")\nelif marks >= 65:\n    print(\"B\")\nelif marks >= 50:\n    print(\"C\")\nelse:\n    print(\"F\")",
+   "lang": "python",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "F"
+   },
+   "answer": "B",
+   "explanation": "The conditions are checked in order. 72 >= 80 is false, 72 >= 65 is true, so \"B\" is printed and the rest are skipped.",
+   "why": {
+    "A": "72 is below 80.",
+    "B": "Correct: the first true condition is marks >= 65.",
+    "C": "The elif for B is reached first, so C is never checked.",
+    "D": "F is only reached if all earlier tests fail."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-02",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A grading function gives every student with 80 or more a \"C\". Why?",
+   "code": "if marks >= 50:\n    grade = \"C\"\nelif marks >= 65:\n    grade = \"B\"\nelif marks >= 80:\n    grade = \"A\"",
+   "lang": "python",
+   "options": {
+    "A": "The else branch is wrong",
+    "B": "The tests are in the wrong order; marks >= 50 catches every high mark first",
+    "C": "elif cannot be used with >=",
+    "D": "80 should be written as 80.0"
+   },
+   "answer": "B",
+   "explanation": "In an if/elif chain only the first true branch runs. Any mark of 80 or more is also >= 50, so it matches the first test and never reaches the A branch.",
+   "why": {
+    "A": "else only runs when every test fails.",
+    "B": "Correct: put the most restrictive test first.",
+    "C": "elif works with any comparison.",
+    "D": "int and float comparison is not the issue."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print for x = 5?",
+   "code": "int x = 5;\nif (x < 10)\n    cout << \"small\";\n    cout << \" big\";",
+   "lang": "cpp",
+   "options": {
+    "A": "small",
+    "B": "big",
+    "C": "small big",
+    "D": "Nothing"
+   },
+   "answer": "C",
+   "explanation": "Without braces, only the first statement belongs to the if. cout << \" big\" always runs, and x < 10 makes the first one print too. The output is \"small big\".",
+   "why": {
+    "A": "The second statement is outside the if, so it also prints.",
+    "B": "The first statement is inside the if, and the condition is true.",
+    "C": "Correct: indentation does not create a block in C++.",
+    "D": "The condition is true, so \"small\" prints."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-04",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this C++ code print for a = 5 and b = 0?",
+   "code": "if (a > 0)\n    if (b > 0)\n        cout << \"X\";\nelse\n    cout << \"Y\";",
+   "lang": "cpp",
+   "options": {
+    "A": "X",
+    "B": "Y",
+    "C": "Nothing",
+    "D": "XY"
+   },
+   "answer": "B",
+   "explanation": "An else pairs with the nearest unmatched if (the \"dangling else\"). The else belongs to if (b > 0). a > 0 is true, b > 0 is false, so Y is printed.",
+   "why": {
+    "A": "X needs b > 0.",
+    "B": "Correct: the else binds to the inner if.",
+    "C": "The outer condition is true, so the inner if/else runs.",
+    "D": "Only one branch of an if/else runs."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ switch print when day = 2?",
+   "code": "switch (day) {\n    case 1: cout << \"Mon\"; break;\n    case 2: cout << \"Tue\";\n    case 3: cout << \"Wed\";\n    default: cout << \"Other\";\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "Tue",
+    "B": "TueWed",
+    "C": "TueWedOther",
+    "D": "Other"
+   },
+   "answer": "C",
+   "explanation": "There is no break after case 2 or case 3, so execution falls through into the following cases until the end of the switch.",
+   "why": {
+    "A": "Without break, execution continues into the next case.",
+    "B": "The default label is also reached by fall-through.",
+    "C": "Correct: case 2, then 3, then default all run.",
+    "D": "default is not the only output."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What is the effect of break inside a switch case in C, C++ or Java?",
+   "options": {
+    "A": "It ends the program",
+    "B": "It leaves the switch so the next cases do not run",
+    "C": "It skips to the default case",
+    "D": "It restarts the switch"
+   },
+   "answer": "B",
+   "explanation": "break exits the switch statement immediately, preventing fall-through into the following cases.",
+   "why": {
+    "A": "break only leaves the switch, not the program.",
+    "B": "Correct: execution continues after the switch.",
+    "C": "break skips default as well.",
+    "D": "Nothing repeats the switch."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A shop gives free delivery if the order is at least Rs 2,000 or the customer is a member. Which condition is right?",
+   "options": {
+    "A": "total >= 2000 and is_member",
+    "B": "total >= 2000 or is_member",
+    "C": "total > 2000 or is_member",
+    "D": "not (total >= 2000) or is_member"
+   },
+   "answer": "B",
+   "explanation": "Either reason alone is enough, so the two tests are joined with or, and \"at least\" means >=.",
+   "why": {
+    "A": "and would require both conditions.",
+    "B": "Correct: either condition qualifies.",
+    "C": "> 2000 wrongly excludes an order of exactly 2,000.",
+    "D": "not(...) gives free delivery to small orders."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which expression is True exactly when year is a leap year in the Gregorian calendar?",
+   "options": {
+    "A": "year % 4 == 0",
+    "B": "year % 4 == 0 and year % 100 != 0 or year % 400 == 0",
+    "C": "year % 400 == 0",
+    "D": "year % 100 != 0"
+   },
+   "answer": "B",
+   "explanation": "A year is a leap year if it is divisible by 4 but not by 100, or if it is divisible by 400. So 2000 is a leap year and 1900 is not.",
+   "why": {
+    "A": "This wrongly counts 1900 as a leap year.",
+    "B": "Correct: this is the full Gregorian rule.",
+    "C": "This misses ordinary leap years such as 2024.",
+    "D": "This counts 2023 as a leap year."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Java code print?",
+   "code": "int n = 17;\nif (n % 2 == 0) System.out.println(\"even\");\nelse System.out.println(\"odd\");",
+   "lang": "java",
+   "options": {
+    "A": "even",
+    "B": "odd",
+    "C": "Nothing",
+    "D": "It does not compile"
+   },
+   "answer": "B",
+   "explanation": "17 % 2 is 1, so the condition n % 2 == 0 is false and the else branch prints \"odd\".",
+   "why": {
+    "A": "17 is not divisible by 2.",
+    "B": "Correct: the remainder is 1.",
+    "C": "One of the two branches always runs.",
+    "D": "The code is valid Java."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "This Java check for odd numbers fails for negative odd numbers such as -3. Why?",
+   "code": "boolean isOdd(int n) {\n    return n % 2 == 1;\n}",
+   "lang": "java",
+   "options": {
+    "A": "Negative numbers cannot be odd",
+    "B": "-3 % 2 is -1 in Java, not 1",
+    "C": "% does not work on negative numbers",
+    "D": "The method should return int"
+   },
+   "answer": "B",
+   "explanation": "In Java the remainder takes the sign of the dividend, so -3 % 2 = -1. Testing n % 2 != 0 works for both signs.",
+   "why": {
+    "A": "-3 is odd.",
+    "B": "Correct: the remainder is -1, so == 1 fails.",
+    "C": "% works on negatives but keeps the dividend's sign.",
+    "D": "The return type is not the problem."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "age = 25\nprint(\"adult\" if age >= 18 else \"minor\")",
+   "lang": "python",
+   "options": {
+    "A": "adult",
+    "B": "minor",
+    "C": "senior",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "The conditional expression picks \"adult\" because 25 >= 18 is true.",
+   "why": {
+    "A": "Correct: the condition is true.",
+    "B": "\"minor\" is chosen only when age < 18.",
+    "C": "There is no \"senior\" option.",
+    "D": "A conditional expression always gives one of its two values."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-12",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which of these values is treated as False in a Python if statement?",
+   "options": {
+    "A": "\"0\"",
+    "B": "[0]",
+    "C": "0.0",
+    "D": "\" \""
+   },
+   "answer": "C",
+   "explanation": "Zero numbers, empty containers, empty strings and None are falsy. 0.0 is zero, so it is falsy.",
+   "why": {
+    "A": "\"0\" is a non-empty string, so it is truthy.",
+    "B": "[0] is a list with one element, so it is truthy.",
+    "C": "Correct: 0.0 is a numeric zero.",
+    "D": "A string with a space is not empty."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-13",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "This Python code should print \"match\" when the user types 5, but it never does. Why?",
+   "code": "n = input()\nif n == 5:\n    print(\"match\")",
+   "lang": "python",
+   "options": {
+    "A": "5 should be in quotes on the left",
+    "B": "input() returns a string, and \"5\" == 5 is False",
+    "C": "== cannot compare user input",
+    "D": "The if needs parentheses"
+   },
+   "answer": "B",
+   "explanation": "input() returns text. Comparing the string \"5\" with the integer 5 is always False in Python. Convert first: int(input()).",
+   "why": {
+    "A": "The variable must be converted, not the literal moved.",
+    "B": "Correct: a str never equals an int.",
+    "C": "== works, but the types differ.",
+    "D": "Parentheses are optional in Python if statements."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int i = 3;\nif (i == 3) cout << \"A\";\nelse if (i > 1) cout << \"B\";",
+   "lang": "cpp",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "AB",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "i == 3 is true, so A prints. Because it is an else if, the second test is skipped even though i > 1 is also true.",
+   "why": {
+    "A": "Correct: the first true branch runs, and the else if is skipped.",
+    "B": "B is skipped because the first branch already ran.",
+    "C": "Only one branch of an if/else-if chain runs.",
+    "D": "The first condition is true."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int i = 3;\nif (i == 3) cout << \"A\";\nif (i > 1) cout << \"B\";",
+   "lang": "cpp",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "AB",
+    "D": "Nothing"
+   },
+   "answer": "C",
+   "explanation": "These are two independent if statements, so both conditions are checked. Both are true, so both letters print.",
+   "why": {
+    "A": "The second if is separate, so it is also checked.",
+    "B": "The first if is also true.",
+    "C": "Correct: two separate ifs both run.",
+    "D": "Both conditions are true."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-16",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "An admissions portal sets a fee from 12 programme codes using a long chain of if/else statements, and new programmes are added every year. Which design is easiest to maintain?",
+   "options": {
+    "A": "Add one more else if for each new programme",
+    "B": "A lookup table (map from programme code to fee)",
+    "C": "Nest the ifs more deeply",
+    "D": "Use a separate function per programme"
+   },
+   "answer": "B",
+   "explanation": "A map keeps the data separate from the logic. Adding a programme means adding one entry, without touching control flow.",
+   "why": {
+    "A": "The chain keeps growing and is easy to get wrong.",
+    "B": "Correct: data-driven lookup scales cleanly.",
+    "C": "Deeper nesting makes the code harder to read.",
+    "D": "Twelve near-identical functions duplicate code."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Java code print?",
+   "code": "String s = null;\nSystem.out.println(s != null && s.length() > 0);",
+   "lang": "java",
+   "options": {
+    "A": "true",
+    "B": "false",
+    "C": "It throws a NullPointerException",
+    "D": "It does not compile"
+   },
+   "answer": "B",
+   "explanation": "&& short-circuits: s != null is false, so s.length() is never called, and the whole expression is false.",
+   "why": {
+    "A": "The first operand is false, so && is false.",
+    "B": "Correct: short-circuiting avoids the null access.",
+    "C": "length() is never called, so there is no exception.",
+    "D": "The code is valid Java."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-18",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "This Java code throws a NullPointerException when s is null. Why?",
+   "code": "if (s != null & s.length() > 0) {\n    System.out.println(s);\n}",
+   "lang": "java",
+   "options": {
+    "A": "null strings cannot be compared",
+    "B": "The single & evaluates both sides, so s.length() runs on null",
+    "C": "s.length() is not a method",
+    "D": "The condition needs parentheses"
+   },
+   "answer": "B",
+   "explanation": "Single & on booleans is a non-short-circuit AND: both operands are always evaluated. Use && so the second test is skipped.",
+   "why": {
+    "A": "You can compare with null using != .",
+    "B": "Correct: & does not short-circuit.",
+    "C": "length() is a String method.",
+    "D": "Parentheses are already present."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print for temp = 30?",
+   "code": "if temp > 25:\n    print(\"Hot\")\nelif temp > 15:\n    print(\"Mild\")\nelse:\n    print(\"Cold\")",
+   "lang": "python",
+   "options": {
+    "A": "Cold",
+    "B": "Mild",
+    "C": "Hot",
+    "D": "Mild Hot"
+   },
+   "answer": "C",
+   "explanation": "30 > 25 is true, so \"Hot\" is printed. The chain stops at the first true condition.",
+   "why": {
+    "A": "30 is not below 15.",
+    "B": "The first test checked is temp > 25, which is true.",
+    "C": "Correct: 30 is above 25.",
+    "D": "Only one branch of if/elif/else runs."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A function returns \"valid\" for ages 18 to 60 inclusive. Which pair of tests best checks the upper boundary?",
+   "options": {
+    "A": "50 and 70",
+    "B": "60 and 61",
+    "C": "59 and 100",
+    "D": "18 and 60"
+   },
+   "answer": "B",
+   "explanation": "Testing exactly at the boundary (60) and just past it (61) catches a > versus >= mistake at the top of the range.",
+   "why": {
+    "A": "Both values are far from 60.",
+    "B": "Correct: on the boundary and just outside it.",
+    "C": "59 is inside, and 100 is far outside.",
+    "D": "These test both ends, but not just outside the upper end."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-21",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is the value of not (a and b) when a = True and b = False, in Python?",
+   "options": {
+    "A": "True",
+    "B": "False",
+    "C": "None",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "a and b is False because b is False, and not False is True. This matches De Morgan: not (a and b) == (not a) or (not b).",
+   "why": {
+    "A": "Correct: the inner and is False.",
+    "B": "The negation of False is True.",
+    "C": "not always returns a bool.",
+    "D": "The expression is valid."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-22",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which expression is equivalent to !(x > 5 && y < 3) in C?",
+   "options": {
+    "A": "x > 5 || y < 3",
+    "B": "x <= 5 || y >= 3",
+    "C": "x <= 5 && y >= 3",
+    "D": "x < 5 || y > 3"
+   },
+   "answer": "B",
+   "explanation": "De Morgan's law: !(P && Q) = !P || !Q. !(x > 5) is x <= 5, and !(y < 3) is y >= 3.",
+   "why": {
+    "A": "This only drops the !.",
+    "B": "Correct: negate each part and change && to ||.",
+    "C": "The && must become ||.",
+    "D": "The negation of > is <=, not <."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-23",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "int score = 75, bonus;\nif (score >= 90) bonus = 30;\nelse if (score >= 70) bonus = 20;\nelse if (score >= 50) bonus = 10;\nelse bonus = 0;\nSystem.out.println(bonus);",
+   "lang": "java",
+   "options": {
+    "A": "10",
+    "B": "20",
+    "C": "30",
+    "D": "0"
+   },
+   "answer": "B",
+   "explanation": "score is 75: the first test (>= 90) fails, the second (>= 70) passes, so bonus = 20.",
+   "why": {
+    "A": "10 is for scores from 50 to 69.",
+    "B": "Correct: 75 falls in the >= 70 band.",
+    "C": "30 needs 90 or more.",
+    "D": "0 needs a score below 50."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-24",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is wrong with this C++ check for \"x is between 1 and 10\"?",
+   "code": "if (x > 1 && x < 10) { /* in range */ }",
+   "lang": "cpp",
+   "options": {
+    "A": "It should use || instead of &&",
+    "B": "x > 1 should be x >= 1 to include 1, if 1 is allowed",
+    "C": "&& cannot join two comparisons",
+    "D": "Nothing; it includes 1 and 10"
+   },
+   "answer": "B",
+   "explanation": "x > 1 && x < 10 excludes both ends. If the range is meant to be inclusive, the tests must be x >= 1 && x <= 10.",
+   "why": {
+    "A": "|| would accept every number.",
+    "B": "Correct: strict comparisons exclude the end points.",
+    "C": "&& joins comparisons correctly.",
+    "D": "Neither 1 nor 10 passes this test."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python code print?",
+   "code": "x, y, z = 1, 9, 2\nif x > 5 or y > 5 and z > 5:\n    print(\"A\")\nelse:\n    print(\"B\")",
+   "lang": "python",
+   "options": {
+    "A": "B",
+    "B": "A",
+    "C": "AB",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "and binds tighter than or, so the test is x > 5 or (y > 5 and z > 5). x > 5 is False, y > 5 is True, z > 5 is False, so the and part is False and the whole test is False. The else prints B.",
+   "why": {
+    "A": "Correct: both parts of the or are False.",
+    "B": "The condition is False, so A is not printed.",
+    "C": "Only one branch runs.",
+    "D": "The else branch runs."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-26",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "In Java, which type can a classic switch statement NOT switch on?",
+   "options": {
+    "A": "int",
+    "B": "String",
+    "C": "char",
+    "D": "double"
+   },
+   "answer": "D",
+   "explanation": "switch works with int-like types, char, String and enums, but not with floating-point types such as double.",
+   "why": {
+    "A": "int is the classic switch type.",
+    "B": "Strings have been allowed since Java 7.",
+    "C": "char is allowed.",
+    "D": "Correct: floating-point values cannot be switch labels."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-27",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "n = 0\nif n > 0:\n    print(\"positive\")\nelif n < 0:\n    print(\"negative\")\nelse:\n    print(\"zero\")",
+   "lang": "python",
+   "options": {
+    "A": "positive",
+    "B": "zero",
+    "C": "negative",
+    "D": "Nothing"
+   },
+   "answer": "B",
+   "explanation": "n is 0, so neither n > 0 nor n < 0 is true, and the else branch prints \"zero\".",
+   "why": {
+    "A": "0 is not greater than 0.",
+    "B": "Correct: neither strict comparison holds for 0.",
+    "C": "0 is not less than 0.",
+    "D": "The else branch runs."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-28",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A discount function has four levels of nested if statements and is hard to follow. Which change improves readability without changing behaviour?",
+   "options": {
+    "A": "Use early returns (guard clauses) for the special cases",
+    "B": "Put the whole function on one line",
+    "C": "Rename the variables to single letters",
+    "D": "Remove the else branches without other changes"
+   },
+   "answer": "A",
+   "explanation": "Guard clauses handle the special cases first and return, so the main logic is not buried inside nested blocks.",
+   "why": {
+    "A": "Correct: early returns flatten nesting.",
+    "B": "One long line is harder to read.",
+    "C": "Short names make code less clear.",
+    "D": "Removing else branches can change behaviour."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-29",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C code print?",
+   "code": "int flag = -1;\nif (flag) printf(\"yes\");\nelse printf(\"no\");",
+   "lang": "c",
+   "options": {
+    "A": "yes",
+    "B": "no",
+    "C": "yesno",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "In C, any non-zero value is true. -1 is non-zero, so the if branch runs.",
+   "why": {
+    "A": "Correct: -1 counts as true.",
+    "B": "Only 0 counts as false.",
+    "C": "Only one branch of an if/else runs.",
+    "D": "The if branch runs."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cnd-30",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "This Python code raises a ZeroDivisionError for count = 0. Which version avoids it?",
+   "options": {
+    "A": "if total / count > 50 and count > 0:",
+    "B": "if count > 0 and total / count > 50:",
+    "C": "if (total / count > 50) or count == 0:",
+    "D": "if total / count > 50:"
+   },
+   "answer": "B",
+   "explanation": "Python's and short-circuits from left to right. Putting count > 0 first means the division only runs when count is positive.",
+   "why": {
+    "A": "The division runs before the zero check.",
+    "B": "Correct: the guard comes first.",
+    "C": "The division is still evaluated first.",
+    "D": "This is the original failing code."
+   },
+   "topic": "Conditionals"
+  }
+ ]
+}

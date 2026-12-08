@@ -1,0 +1,770 @@
+{
+ "course": "PF",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "dto-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "On a typical 64-bit system, how many bytes does a C++ int use?",
+   "options": {
+    "A": "2",
+    "B": "4",
+    "C": "8",
+    "D": "16"
+   },
+   "answer": "B",
+   "explanation": "The HEC standard assumptions state int = 4 bytes (32 bits) on a typical 64-bit system.",
+   "why": {
+    "A": "2 bytes is a short on most systems.",
+    "B": "Correct: int is 4 bytes.",
+    "C": "8 bytes is the size of a double, a pointer or a long long.",
+    "D": "No standard integer type is 16 bytes here."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A program stores 1,000,000 double values in an array. About how much memory do they need? (1 MB = 10^6 bytes)",
+   "options": {
+    "A": "1 MB",
+    "B": "4 MB",
+    "C": "8 MB",
+    "D": "64 MB"
+   },
+   "answer": "C",
+   "explanation": "Each double is 8 bytes, so 1,000,000 x 8 = 8,000,000 bytes = 8 MB.",
+   "why": {
+    "A": "That assumes 1 byte per value.",
+    "B": "That uses the size of an int or float.",
+    "C": "Correct: 8 bytes x 10^6 = 8 MB.",
+    "D": "That confuses bits with bytes."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-03",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What is the largest value a signed 32-bit int can hold?",
+   "options": {
+    "A": "2^32",
+    "B": "2^31 - 1",
+    "C": "2^31",
+    "D": "2^32 - 1"
+   },
+   "answer": "B",
+   "explanation": "One bit is used for the sign, leaving 31 bits for magnitude: the range is -2^31 to 2^31 - 1 (2,147,483,647).",
+   "why": {
+    "A": "2^32 needs 33 bits.",
+    "B": "Correct: 2,147,483,647.",
+    "C": "2^31 is one too many; the positive range stops one below it.",
+    "D": "2^32 - 1 is the maximum of an unsigned 32-bit int."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int x = 3;\nint y = x++;\ny = y + x;\ncout << y;",
+   "lang": "cpp",
+   "options": {
+    "A": "7",
+    "B": "8",
+    "C": "6",
+    "D": "9"
+   },
+   "answer": "A",
+   "explanation": "x++ returns the old value (3) and then increments x to 4. So y = 3 + 4 = 7.",
+   "why": {
+    "A": "Correct: 3 (post-increment) + 4 (new x).",
+    "B": "That would need both values to be 4.",
+    "C": "That uses the old value twice.",
+    "D": "That would need both values to be 4.5."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this C++ code print?",
+   "code": "int a = 5;\nint b = ++a;\ncout << a << \" \" << b;",
+   "lang": "cpp",
+   "options": {
+    "A": "5 5",
+    "B": "6 5",
+    "C": "6 6",
+    "D": "5 6"
+   },
+   "answer": "C",
+   "explanation": "++a increments a to 6 first and then returns 6, so both b and a are 6.",
+   "why": {
+    "A": "Pre-increment changes a before the value is used.",
+    "B": "b gets the new value, not the old one.",
+    "C": "Correct: pre-increment returns the updated value.",
+    "D": "a is incremented, so it cannot stay 5."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "x = 5\nprint(1 < x < 10)",
+   "lang": "python",
+   "options": {
+    "A": "True",
+    "B": "False",
+    "C": "An error",
+    "D": "1"
+   },
+   "answer": "A",
+   "explanation": "Python allows chained comparisons: 1 < x < 10 means 1 < x and x < 10. With x = 5 both are true.",
+   "why": {
+    "A": "Correct: the chained comparison is true.",
+    "B": "Both parts of the chain are true.",
+    "C": "Chained comparisons are valid Python.",
+    "D": "Comparisons return a bool, not 1."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "In C++, what does this code print, and why?",
+   "code": "int x = 5;\ncout << (1 < x < 10);",
+   "lang": "cpp",
+   "options": {
+    "A": "1, because 5 is between 1 and 10",
+    "B": "1, because (1 < x) is 1 and 1 < 10 is true",
+    "C": "0, because x is not between 1 and 10",
+    "D": "It does not compile"
+   },
+   "answer": "B",
+   "explanation": "C++ evaluates left to right: (1 < x) gives 1 (true), and 1 < 10 is true, so it prints 1. Try x = 50: it still prints 1, which shows this is not a range check.",
+   "why": {
+    "A": "The output is right, but the reason is wrong; C++ does not chain comparisons.",
+    "B": "Correct: the first comparison becomes 0 or 1 before the second one.",
+    "C": "x = 5 is in range, and the expression is true anyway.",
+    "D": "Comparing a bool with an int compiles in C++."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "System.out.println(2 + 3 * 4);",
+   "lang": "java",
+   "options": {
+    "A": "14",
+    "B": "20",
+    "C": "11",
+    "D": "26"
+   },
+   "answer": "A",
+   "explanation": "* binds tighter than +, so 2 + 3 * 4 = 2 + 12 = 14.",
+   "why": {
+    "A": "Correct: multiplication first, then addition.",
+    "B": "20 is (2 + 3) * 4.",
+    "C": "11 adds 2 + 3 + 4 + 2.",
+    "D": "26 has no basis in the expression."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print(2 ** 3 ** 2)",
+   "lang": "python",
+   "options": {
+    "A": "64",
+    "B": "512",
+    "C": "4096",
+    "D": "16"
+   },
+   "answer": "B",
+   "explanation": "** is right-associative: 2 ** 3 ** 2 means 2 ** (3 ** 2) = 2 ** 9 = 512.",
+   "why": {
+    "A": "64 is (2 ** 3) ** 2, the left-to-right reading.",
+    "B": "Correct: exponentiation groups from the right.",
+    "C": "4096 is 2 ** 12.",
+    "D": "16 is 2 ** 4."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-10",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this C code print?",
+   "code": "printf(\"%d\", !0);",
+   "lang": "c",
+   "options": {
+    "A": "1",
+    "B": "0",
+    "C": "2",
+    "D": "-1"
+   },
+   "answer": "A",
+   "explanation": "Any non-zero value is true in C, and the ! operator turns 0 into 1 and non-zero into 0. !0 is 1.",
+   "why": {
+    "A": "Correct: logical NOT of 0 (false) is 1 (true).",
+    "B": "!0 is true, which C prints as 1.",
+    "C": "Logical operators only give 0 or 1.",
+    "D": "Logical NOT never gives -1."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int x = 0;\ncout << (x != 0 && 10 / x > 1);",
+   "lang": "cpp",
+   "options": {
+    "A": "1",
+    "B": "0",
+    "C": "5",
+    "D": "It crashes"
+   },
+   "answer": "B",
+   "explanation": "&& short-circuits: x != 0 is false, so 10 / x is never evaluated and no division by zero happens. The result is false (0).",
+   "why": {
+    "A": "The left side is false, so the whole && is false.",
+    "B": "Correct: short-circuit evaluation skips the division.",
+    "C": "&& returns a bool, not one of its operands.",
+    "D": "The division never runs, so there is no crash."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "System.out.println(6 & 3);",
+   "lang": "java",
+   "options": {
+    "A": "6",
+    "B": "7",
+    "C": "3",
+    "D": "2"
+   },
+   "answer": "D",
+   "explanation": "& is bitwise AND: 6 is 110 and 3 is 011, so 110 & 011 = 010 = 2.",
+   "why": {
+    "A": "6 is one of the inputs, unchanged.",
+    "B": "7 is 6 | 3 (bitwise OR).",
+    "C": "3 is the other input.",
+    "D": "Correct: only the middle bit is set in both."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "cout << (10 << 2);",
+   "lang": "cpp",
+   "options": {
+    "A": "20",
+    "B": "10",
+    "C": "40",
+    "D": "5"
+   },
+   "answer": "C",
+   "explanation": "Shifting left by 2 multiplies by 2^2 = 4: 10 << 2 = 40.",
+   "why": {
+    "A": "That would be a shift by 1.",
+    "B": "That is no shift at all.",
+    "C": "Correct: 10 x 4 = 40.",
+    "D": "That is a right shift by 1."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Java code print?",
+   "code": "System.out.println(5 ^ 3);",
+   "lang": "java",
+   "options": {
+    "A": "6",
+    "B": "5",
+    "C": "4",
+    "D": "7"
+   },
+   "answer": "A",
+   "explanation": "^ is bitwise XOR: 5 is 101 and 3 is 011, so 101 ^ 011 = 110 = 6. It is not exponentiation.",
+   "why": {
+    "A": "Correct: XOR keeps the bits that differ.",
+    "B": "5 is the first operand.",
+    "C": "4 is 5 & ~3 (bits set in 5 but not in 3); ^ also keeps the bit set only in 3.",
+    "D": "7 is 5 | 3."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-15",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A student writes the check below and it always prints \"Pass\", even for marks = 30. Why?",
+   "code": "int marks = 30;\nif (marks = 50) cout << \"Pass\";\nelse cout << \"Fail\";",
+   "lang": "cpp",
+   "options": {
+    "A": "50 is too high a pass mark",
+    "B": "= assigns 50 to marks, and a non-zero value is true",
+    "C": "if cannot compare ints",
+    "D": "The braces are missing"
+   },
+   "answer": "B",
+   "explanation": "marks = 50 is an assignment, not a comparison. Its value is 50, which is non-zero and therefore true. The comparison operator is ==.",
+   "why": {
+    "A": "The pass mark is irrelevant; the condition is always true.",
+    "B": "Correct: use == (or >= 50) to compare.",
+    "C": "if works with any expression convertible to bool.",
+    "D": "A single statement does not need braces."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-16",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print?",
+   "code": "print(type(3 > 2))",
+   "lang": "python",
+   "options": {
+    "A": "<class 'str'>",
+    "B": "<class 'int'>",
+    "C": "<class 'float'>",
+    "D": "<class 'bool'>"
+   },
+   "answer": "D",
+   "explanation": "Comparison operators return bool values: 3 > 2 is True, whose type is bool.",
+   "why": {
+    "A": "Nothing here is a string.",
+    "B": "The operands are ints, but the result of > is a bool.",
+    "C": "No division or float is involved.",
+    "D": "Correct: comparisons produce bool."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print(True + True)",
+   "lang": "python",
+   "options": {
+    "A": "2",
+    "B": "True",
+    "C": "False",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "In Python, True behaves like 1 in arithmetic, so True + True = 2.",
+   "why": {
+    "A": "Correct: bool is a subclass of int, and True == 1.",
+    "B": "Arithmetic on bools gives an int, not a bool.",
+    "C": "The sum is 2, which is not False.",
+    "D": "True counts as 1, not 0."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-18",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print(0 or [])",
+   "lang": "python",
+   "options": {
+    "A": "[] 0",
+    "B": "None",
+    "C": "[]",
+    "D": "0"
+   },
+   "answer": "C",
+   "explanation": "or returns the first truthy operand, or the last operand if none is truthy. 0 is falsy, so 0 or [] returns [].",
+   "why": {
+    "A": "or returns a single value, not both.",
+    "B": "None is not one of the operands.",
+    "C": "Correct: both are falsy, so the last one is returned.",
+    "D": "0 is falsy, so or moves on to the next operand."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this C++ code print?",
+   "code": "int x = 10;\nx += 5;\nx += x / 3;\ncout << x;",
+   "lang": "cpp",
+   "options": {
+    "A": "15",
+    "B": "20",
+    "C": "5",
+    "D": "10"
+   },
+   "answer": "B",
+   "explanation": "x += 5 makes x 15. Then x / 3 is 5, and x += 5 makes x 20.",
+   "why": {
+    "A": "15 is x after the first statement only.",
+    "B": "Correct: 15 + 15 / 3 = 15 + 5 = 20.",
+    "C": "5 is the amount added in the first step.",
+    "D": "10 is the starting value."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-20",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "Which Java type should hold a student's CGPA such as 3.47?",
+   "options": {
+    "A": "int",
+    "B": "boolean",
+    "C": "double",
+    "D": "char"
+   },
+   "answer": "C",
+   "explanation": "A CGPA has a fractional part, so it needs a floating-point type such as double.",
+   "why": {
+    "A": "An int would drop the .47.",
+    "B": "boolean only holds true or false.",
+    "C": "Correct: double holds decimal values.",
+    "D": "char holds one character."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-21",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A mobile wallet stores balances. Totals sometimes show values like 1049.9999999. Which way of storing money is best?",
+   "options": {
+    "A": "float rupees",
+    "B": "double rupees",
+    "C": "A long count of paisa (1 rupee = 100 paisa)",
+    "D": "A String like \"1050.00\""
+   },
+   "answer": "C",
+   "explanation": "Binary floating-point cannot represent most decimal fractions exactly. Storing whole paisa as integers keeps every amount exact; it is formatted as rupees only for display.",
+   "why": {
+    "A": "float has even less precision than double.",
+    "B": "double still has binary rounding errors.",
+    "C": "Correct: integer minor units keep money exact.",
+    "D": "Strings cannot be added safely and must be converted for every calculation."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-22",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int* p = nullptr;\ncout << sizeof(p);",
+   "lang": "cpp",
+   "options": {
+    "A": "8",
+    "B": "4",
+    "C": "2",
+    "D": "1"
+   },
+   "answer": "A",
+   "explanation": "On a typical 64-bit system, a pointer is 8 bytes regardless of the type it points to.",
+   "why": {
+    "A": "Correct: pointers are 8 bytes on 64-bit systems.",
+    "B": "4 bytes is the size of the int it points to, not the pointer.",
+    "C": "2 bytes is too small for any address on a 64-bit system.",
+    "D": "1 byte is the size of a char."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-23",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int b = 5;\nint a = ++b;\ncout << a << \" \" << a % 4;",
+   "lang": "cpp",
+   "options": {
+    "A": "5 2",
+    "B": "5 3",
+    "C": "6 2",
+    "D": "6 3"
+   },
+   "answer": "C",
+   "explanation": "++b increments b to 6 and returns the new value, so a = 6. Then 6 % 4 = 2, so it prints 6 2.",
+   "why": {
+    "A": "a is 6, not 5, because ++b updates b before assigning.",
+    "B": "6 % 4 is 2, not 3.",
+    "C": "Correct: a = 6 and 6 % 4 = 2.",
+    "D": "6 % 4 is 2."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-24",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Java code print?",
+   "code": "int a = 3, b = 2;\nSystem.out.println(!(a > b));",
+   "lang": "java",
+   "options": {
+    "A": "true",
+    "B": "false",
+    "C": "1",
+    "D": "It does not compile"
+   },
+   "answer": "B",
+   "explanation": "!(a > b) with a = 3 and b = 2: a > b is true, and ! makes it false.",
+   "why": {
+    "A": "a > b is true, so its negation is false.",
+    "B": "Correct: NOT true is false.",
+    "C": "Java prints booleans as true/false, not 1/0.",
+    "D": "! on a boolean is valid Java."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-25",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "In C, what does this code print on a typical system where char is signed?",
+   "code": "char c = 127;\nc = c + 1;\nprintf(\"%d\", c);",
+   "lang": "c",
+   "options": {
+    "A": "128",
+    "B": "-128",
+    "C": "127",
+    "D": "0"
+   },
+   "answer": "B",
+   "explanation": "A signed char holds -128 to 127. Adding 1 to 127 wraps to -128 when stored back in the char (the conversion is implementation-defined but wraps on typical systems).",
+   "why": {
+    "A": "128 is outside the signed char range.",
+    "B": "Correct: 127 + 1 wraps to -128.",
+    "C": "The value changes after the increment.",
+    "D": "Nothing resets it to 0."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-26",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print((7 // 2) * (7 % 2))",
+   "lang": "python",
+   "options": {
+    "A": "3.0",
+    "B": "3",
+    "C": "3.5",
+    "D": "4"
+   },
+   "answer": "B",
+   "explanation": "7 // 2 is 3 and 7 % 2 is 1. 3 * 1 = 3, an int, so it prints 3.",
+   "why": {
+    "A": "No float is involved, so there is no .0.",
+    "B": "Correct: 3 * 1 = 3.",
+    "C": "3.5 would need true division.",
+    "D": "4 would need ceiling division."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-27",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In Java, what is the value of 10 == 10.0?",
+   "options": {
+    "A": "true",
+    "B": "false",
+    "C": "A compile error",
+    "D": "A ClassCastException"
+   },
+   "answer": "A",
+   "explanation": "The int 10 is promoted to the double 10.0 before comparison, and 10.0 == 10.0 is true.",
+   "why": {
+    "A": "Correct: numeric promotion makes both doubles.",
+    "B": "After promotion the values are equal.",
+    "C": "Comparing int with double is allowed.",
+    "D": "No objects are involved, so no cast exception."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-28",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int x = 7;\nint r = (x > 10) ? 1 : 3;\ncout << r;",
+   "lang": "cpp",
+   "options": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "0"
+   },
+   "answer": "C",
+   "explanation": "The ternary operator picks the second value when the condition is false: x > 10 is false for x = 7, so it returns 3.",
+   "why": {
+    "A": "1 would need the condition to be true.",
+    "B": "2 is not one of the two choices.",
+    "C": "Correct: false selects the value after the colon.",
+    "D": "The result is one of the two given values."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-29",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A sensor app stores temperature readings once a second for a year as double values. About how much storage do the readings need? (A year has about 31.5 million seconds; 1 MB = 10^6 bytes.)",
+   "options": {
+    "A": "About 31.5 MB",
+    "B": "About 252 MB",
+    "C": "About 2.5 GB",
+    "D": "About 126 MB"
+   },
+   "answer": "B",
+   "explanation": "31.5 x 10^6 readings x 8 bytes = 252 x 10^6 bytes = 252 MB.",
+   "why": {
+    "A": "That assumes 1 byte per reading.",
+    "B": "Correct: 8 bytes per double.",
+    "C": "That is 10 times too large.",
+    "D": "That uses 4-byte values."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "dto-30",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A program counts page views for a popular site and stores the count in an int. After a few months the count turns negative. What is the best fix?",
+   "options": {
+    "A": "Reset the counter every month",
+    "B": "Use a 64-bit integer type such as long long or long",
+    "C": "Store the count in a float",
+    "D": "Use an unsigned 16-bit integer"
+   },
+   "answer": "B",
+   "explanation": "The count passed the int maximum (about 2.1 billion) and wrapped. A 64-bit integer goes up to about 9.2 x 10^18, which is enough, and it stays exact.",
+   "why": {
+    "A": "Resetting hides the problem and loses data.",
+    "B": "Correct: a wider integer type removes the overflow.",
+    "C": "A float loses precision for large counts.",
+    "D": "An unsigned 16-bit integer overflows at 65,535."
+   },
+   "topic": "Data types and operators"
+  }
+ ]
+}

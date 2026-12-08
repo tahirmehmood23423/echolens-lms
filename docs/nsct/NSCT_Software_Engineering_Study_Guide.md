@@ -794,7 +794,7 @@ McCall's older model groups factors into product **operation**, product **revisi
 - **Function points (FP):** size from the user's view (inputs, outputs, inquiries, internal files, external interfaces), adjusted by complexity. Language independent.
 
 ### Complexity and design
-- **Cyclomatic complexity** (*Test Levels, White Box Testing and Test Strategies*).
+- **Cyclomatic complexity** (*Test levels and strategies*).
 - **CK (Chidamber & Kemerer) object oriented metrics:** WMC (weighted methods per class), **DIT** (depth of inheritance tree), **NOC** (number of children), **CBO** (coupling between objects), **RFC** (response for a class), **LCOM** (lack of cohesion in methods).
 - Higher CBO and LCOM are **worse**.
 

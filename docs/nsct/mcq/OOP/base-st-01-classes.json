@@ -1,0 +1,756 @@
+{
+ "course": "OOP",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cls-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What is the relationship between a class and an object?",
+   "options": {
+    "A": "A class is a blueprint, and an object is an instance created from it",
+    "B": "An object is a blueprint, and a class is an instance",
+    "C": "They are two names for the same thing",
+    "D": "A class is a variable and an object is a function"
+   },
+   "answer": "A",
+   "explanation": "A class defines the attributes and methods; each object is one concrete instance with its own attribute values.",
+   "why": {
+    "A": "Correct: class = blueprint, object = instance.",
+    "B": "The roles are reversed.",
+    "C": "They are different concepts.",
+    "D": "Classes and objects are not variables and functions."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print?",
+   "code": "class Student:\n    def __init__(self, name):\n        self.name = name\n\ns = Student(\"Ali\")\nprint(s.name)",
+   "lang": "python",
+   "options": {
+    "A": "Ali",
+    "B": "name",
+    "C": "None",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "The constructor stores the argument in self.name, and the attribute is read back.",
+   "why": {
+    "A": "Correct: the attribute holds \"Ali\".",
+    "B": "The attribute value is printed, not its name.",
+    "C": "__init__ set the attribute.",
+    "D": "The code is valid."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class C:\n    def __init__(self):\n        self.count = 1\n\na, b = C(), C()\nb.count += 1\nprint(a.count, b.count)",
+   "lang": "python",
+   "options": {
+    "A": "1 2",
+    "B": "2 2",
+    "C": "1 1",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "Each object has its own count attribute, so changing b does not affect a.",
+   "why": {
+    "A": "Correct: separate instance attributes.",
+    "B": "a is not changed.",
+    "C": "b was incremented.",
+    "D": "The code is valid."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-04",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "In a Python method, what does self refer to?",
+   "options": {
+    "A": "The object the method was called on",
+    "B": "The class itself",
+    "C": "The module",
+    "D": "The previous object created"
+   },
+   "answer": "A",
+   "explanation": "obj.method() passes obj as self automatically.",
+   "why": {
+    "A": "Correct: the calling instance.",
+    "B": "That is cls in a classmethod.",
+    "C": "self is an object, not a module.",
+    "D": "Python does not track the previous object."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-05",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this Python code raise a TypeError?",
+   "code": "class A:\n    def greet():\n        print(\"hi\")\n\nA().greet()",
+   "lang": "python",
+   "options": {
+    "A": "The method has no self parameter, but Python passes the object as the first argument",
+    "B": "Methods cannot print",
+    "C": "The class has no constructor",
+    "D": "greet must be called on the class"
+   },
+   "answer": "A",
+   "explanation": "obj.greet() is greet(obj), so a method without parameters gets one argument too many.",
+   "why": {
+    "A": "Correct: self is missing.",
+    "B": "Methods can print.",
+    "C": "A constructor is optional.",
+    "D": "Calling on an instance is normal."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "class Box {\npublic:\n    int w;\n    int get() { return w; }\n};\nint main() {\n    Box b;\n    b.w = 5;\n    cout << b.get();\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "5",
+    "B": "0",
+    "C": "Garbage",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The member function sets and returns the object's own field.",
+   "why": {
+    "A": "Correct: w is set to 5.",
+    "B": "w was assigned 5.",
+    "C": "w was assigned before reading.",
+    "D": "The code is valid C++."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In C++, what is the default access level of members declared in a class and in a struct?",
+   "options": {
+    "A": "class: private; struct: public",
+    "B": "class: public; struct: private",
+    "C": "Both private",
+    "D": "Both public"
+   },
+   "answer": "A",
+   "explanation": "This default is the only real difference between class and struct in C++.",
+   "why": {
+    "A": "Correct: class is private, struct is public.",
+    "B": "The defaults are the other way round.",
+    "C": "struct members are public by default.",
+    "D": "class members are private by default."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "Point a = new Point(1, 2);\nPoint b = new Point(1, 2);\nPoint c = a;\nSystem.out.println((a == c) + \" \" + (a == b));",
+   "lang": "java",
+   "options": {
+    "A": "true false",
+    "B": "false true",
+    "C": "true true",
+    "D": "false false"
+   },
+   "answer": "A",
+   "explanation": "a and c refer to the same object; b is a separate object with equal fields, and == compares references.",
+   "why": {
+    "A": "Correct: identity, not field equality.",
+    "B": "a == c is true.",
+    "C": "b is a different object.",
+    "D": "c is the same object as a."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Java class overrides equals. Which other method must it also override so the objects work correctly in a HashSet?",
+   "options": {
+    "A": "hashCode",
+    "B": "toString",
+    "C": "finalize",
+    "D": "clone"
+   },
+   "answer": "A",
+   "explanation": "Equal objects must have equal hash codes, or a HashSet may store duplicates and fail lookups.",
+   "why": {
+    "A": "Correct: equals and hashCode go together.",
+    "B": "toString is for display.",
+    "C": "finalize is deprecated and unrelated.",
+    "D": "clone is unrelated to hashing."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Point:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def __str__(self):\n        return f\"Point({self.x}, {self.y})\"\n\nprint(Point(1, 2))",
+   "lang": "python",
+   "options": {
+    "A": "Point(1, 2)",
+    "B": "<__main__.Point object at ...>",
+    "C": "1 2",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "print uses __str__ when the class defines it.",
+   "why": {
+    "A": "Correct: __str__ controls printing.",
+    "B": "That is the default without __str__.",
+    "C": "__str__ returns the formatted text.",
+    "D": "__str__ returns a string."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-11",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python code print?",
+   "code": "class Bag:\n    items = []\n\na, b = Bag(), Bag()\na.items.append(1)\nprint(a.items, b.items)",
+   "lang": "python",
+   "options": {
+    "A": "[1] [1]",
+    "B": "[1] []",
+    "C": "[] [1]",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "items is a class attribute, shared by every instance. Appending through a changes the one shared list. Create the list in __init__ instead.",
+   "why": {
+    "A": "Correct: both objects share one list.",
+    "B": "The list is shared, not per object.",
+    "C": "a appended to the shared list.",
+    "D": "The code is valid."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A C++ class has an int (4 bytes), a double (8 bytes) and a char (1 byte), in that order. With typical 8-byte alignment, what is sizeof the class?",
+   "options": {
+    "A": "24",
+    "B": "13",
+    "C": "16",
+    "D": "32"
+   },
+   "answer": "A",
+   "explanation": "The int is padded to 8 so the double is aligned, the double takes 8, the char takes 1 and the end is padded to a multiple of 8: 8 + 8 + 8 = 24.",
+   "why": {
+    "A": "Correct: padding added for alignment.",
+    "B": "That ignores padding.",
+    "C": "That would need the fields reordered with double first, then int and char.",
+    "D": "That is too much padding."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-13",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Student class has 40 fields covering personal data, fees, hostel and grades. Which change best improves the design?",
+   "options": {
+    "A": "Split it into smaller classes such as FeeAccount, HostelAllocation and Transcript, each with its own job",
+    "B": "Make all fields public",
+    "C": "Move every field into a global dictionary",
+    "D": "Add more comments"
+   },
+   "answer": "A",
+   "explanation": "Smaller classes with one responsibility each are easier to understand, test and change.",
+   "why": {
+    "A": "Correct: single responsibility.",
+    "B": "That removes encapsulation.",
+    "C": "Globals make things worse.",
+    "D": "Comments do not fix the structure."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Item { int qty; String name; }\nItem i = new Item();\nSystem.out.println(i.qty + \" \" + i.name);",
+   "lang": "java",
+   "options": {
+    "A": "0 null",
+    "B": "null 0",
+    "C": "0 0",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "Java fields get default values: 0 for int and null for object references.",
+   "why": {
+    "A": "Correct: default field values.",
+    "B": "The order is reversed.",
+    "C": "A String field defaults to null.",
+    "D": "Fields can be read before assignment."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-15",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Acc {\n    int x = 5;\n    int add(int x) { return this.x + x; }\n}\nSystem.out.println(new Acc().add(3));",
+   "lang": "java",
+   "options": {
+    "A": "8",
+    "B": "5",
+    "C": "3",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "this.x refers to the field. The method adds the argument to the field and returns the result.",
+   "why": {
+    "A": "Correct: 5 + 3.",
+    "B": "The argument is added.",
+    "C": "The field is used too.",
+    "D": "The code is valid."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-16",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the main reason methods and data are bundled together in a class?",
+   "options": {
+    "A": "So the code that maintains an object's rules lives next to the data it protects",
+    "B": "To make the program run faster",
+    "C": "Because functions cannot exist outside classes in any language",
+    "D": "To use less memory"
+   },
+   "answer": "A",
+   "explanation": "Bundling lets the class keep its data valid through its own methods.",
+   "why": {
+    "A": "Correct: cohesion and encapsulation.",
+    "B": "It is about structure, not speed.",
+    "C": "Many languages allow free functions.",
+    "D": "Memory use is not the goal."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Wallet:\n    def __init__(self):\n        self.bal = 0\n    def add(self):\n        self.bal += 1\n        return self\n\nw = Wallet()\nw.add().add().add()\nprint(w.bal)",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "2",
+    "C": "1",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "Each call adds one to the balance of the same object.",
+   "why": {
+    "A": "Correct: three deposits of 1.",
+    "B": "Three calls are made.",
+    "C": "The method is called more than once.",
+    "D": "The value starts at 0 and grows."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-18",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Why does add return self in the Wallet class above?",
+   "options": {
+    "A": "So calls can be chained, as in w.add().add()",
+    "B": "To delete the object",
+    "C": "Because every method must return self",
+    "D": "To copy the object"
+   },
+   "answer": "A",
+   "explanation": "Returning the object allows method chaining, a fluent interface style.",
+   "why": {
+    "A": "Correct: enables chaining.",
+    "B": "It returns the object, not deletes it.",
+    "C": "Methods may return anything.",
+    "D": "No copy is made."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "class Counter { public: int v = 0; };\nCounter cs[3];\ncout << sizeof(cs) / sizeof(cs[0]);",
+   "lang": "cpp",
+   "options": {
+    "A": "3",
+    "B": "1",
+    "C": "0",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The array holds three Counter objects, and each was default-constructed.",
+   "why": {
+    "A": "Correct: three objects.",
+    "B": "Each element is an object.",
+    "C": "The array is not empty.",
+    "D": "Arrays of class objects are valid."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-20",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "An online shop has carts, products and customers. Which is the best choice of classes?",
+   "options": {
+    "A": "Cart, Product and Customer, with a Cart holding product items",
+    "B": "A single Shop class with every field",
+    "C": "One class per product, such as RedShirt and BlueShirt",
+    "D": "No classes; only global lists"
+   },
+   "answer": "A",
+   "explanation": "Classes should model the main nouns of the problem; products differ by data, not by class.",
+   "why": {
+    "A": "Correct: one class per concept.",
+    "B": "A god class is hard to maintain.",
+    "C": "Colour is data, not a new type.",
+    "D": "Globals lose structure."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Dog:\n    pass\n\nd = Dog()\nprint(isinstance(d, Dog))",
+   "lang": "python",
+   "options": {
+    "A": "True",
+    "B": "False",
+    "C": "An error",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "isinstance checks whether the object was created from the class (or a subclass).",
+   "why": {
+    "A": "Correct: d is a Dog.",
+    "B": "d is an instance of Dog.",
+    "C": "isinstance is a built-in.",
+    "D": "It returns a bool."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-22",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A Java method is declared as public void setAge(int age) { age = age; }. Why does it not change the field?",
+   "options": {
+    "A": "The parameter shadows the field, so the assignment sets the parameter to itself; use this.age = age",
+    "B": "int fields cannot be set",
+    "C": "setters must return a value",
+    "D": "The method is public"
+   },
+   "answer": "A",
+   "explanation": "Inside the method, age refers to the parameter. this.age refers to the field.",
+   "why": {
+    "A": "Correct: shadowing.",
+    "B": "int fields can be set.",
+    "C": "Setters often return void.",
+    "D": "Public does not matter here."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-23",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which UML class diagram compartment holds a class's methods?",
+   "options": {
+    "A": "The third (bottom) compartment",
+    "B": "The top compartment",
+    "C": "The middle compartment",
+    "D": "Methods are not shown in UML"
+   },
+   "answer": "A",
+   "explanation": "The top compartment has the name, the middle holds the attributes and the bottom holds the operations.",
+   "why": {
+    "A": "Correct: operations go at the bottom.",
+    "B": "The top is the class name.",
+    "C": "The middle holds attributes.",
+    "D": "UML shows operations."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In a UML class diagram, what does - balance: double mean?",
+   "options": {
+    "A": "A private attribute named balance of type double",
+    "B": "A public attribute",
+    "C": "A method that returns double",
+    "D": "A deleted attribute"
+   },
+   "answer": "A",
+   "explanation": "- is private, + is public, # is protected.",
+   "why": {
+    "A": "Correct: - means private.",
+    "B": "+ marks public.",
+    "C": "Methods have parentheses.",
+    "D": "- marks visibility, not deletion."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-25",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python code print?",
+   "code": "class K:\n    n = 1\n\na, b = K(), K()\na.n = 2\nprint(a.n, b.n)",
+   "lang": "python",
+   "options": {
+    "A": "2 1",
+    "B": "1 1",
+    "C": "2 2",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "Assigning through an instance creates an instance attribute that hides the class attribute for that object only.",
+   "why": {
+    "A": "Correct: a has its own n; b still sees the class n.",
+    "B": "a.n was set to 2.",
+    "C": "b reads the class attribute 1.",
+    "D": "The code is valid."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-26",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "class S {\n    int a = 7;\npublic:\n    int area() const { return a; }\n};\nint main() {\n    const S s;\n    cout << s.area();\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "7",
+    "B": "0",
+    "C": "It does not compile",
+    "D": "Garbage"
+   },
+   "answer": "A",
+   "explanation": "A const member function can read members. area is called on a const object, which is allowed because area is const.",
+   "why": {
+    "A": "Correct: 7 is returned.",
+    "B": "The member was initialised to 7.",
+    "C": "const objects can call const member functions.",
+    "D": "The value was initialised."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-27",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this C++ code not compile?",
+   "code": "class S {\n    int a = 7;\npublic:\n    int area() { return a; }\n};\nint main() {\n    const S s;\n    cout << s.area();\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "area is not marked const, so it cannot be called on a const object",
+    "B": "const objects cannot exist",
+    "C": "a must be public",
+    "D": "return types must be void"
+   },
+   "answer": "A",
+   "explanation": "Mark member functions that do not modify the object as const so they work with const objects and references.",
+   "why": {
+    "A": "Correct: const correctness.",
+    "B": "const objects are valid.",
+    "C": "Access is not the problem.",
+    "D": "Return type is not the problem."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-28",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Why are objects with no hidden global dependencies easier to unit test?",
+   "options": {
+    "A": "Each test can create the object with the inputs it needs and check its behaviour in isolation",
+    "B": "They run with no CPU",
+    "C": "They never fail",
+    "D": "They do not need constructors"
+   },
+   "answer": "A",
+   "explanation": "Explicit dependencies can be replaced by test doubles, so each test controls everything the object uses.",
+   "why": {
+    "A": "Correct: isolation.",
+    "B": "All code uses the CPU.",
+    "C": "They can still have bugs.",
+    "D": "They still have constructors."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-29",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A Java program creates 2 million small objects of 32 bytes each. About how much heap do they need?",
+   "options": {
+    "A": "64 MB",
+    "B": "6.4 MB",
+    "C": "640 MB",
+    "D": "32 MB"
+   },
+   "answer": "A",
+   "explanation": "2 x 10^6 x 32 bytes = 64 x 10^6 bytes, about 64 MB.",
+   "why": {
+    "A": "Correct: 64 million bytes.",
+    "B": "That is 10 times too small.",
+    "C": "That is 10 times too large.",
+    "D": "That forgets the factor of 2."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cls-30",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A team writes a Rectangle class. Which method belongs in it?",
+   "options": {
+    "A": "area(), which returns width x height",
+    "B": "printInvoice()",
+    "C": "connectToDatabase()",
+    "D": "sendEmail()"
+   },
+   "answer": "A",
+   "explanation": "Methods should use the class's own data and fit its purpose.",
+   "why": {
+    "A": "Correct: area uses Rectangle's own data.",
+    "B": "Invoices are unrelated to rectangles.",
+    "C": "Database code belongs elsewhere.",
+    "D": "Email belongs elsewhere."
+   },
+   "topic": "Classes and objects"
+  }
+ ]
+}

@@ -468,6 +468,37 @@ async function seedTopicNotes(db, courseId, topics) {
   console.log(`  Notes: ${seeded} topics updated, ${skipped} sections skipped`);
 }
 
+// Canonical CN topic list (matches NSCT_Free_Tier_Build_Spec.md).
+// Create these rows if they don't exist so import:cn is self-contained
+// even when seed:nsct hasn't been run yet.
+const CN_CANONICAL_TOPICS = [
+  { title: 'IP Addressing and Subnetting',      is_free: true,  sort_order: 0  },
+  { title: 'Network models and layers',          is_free: false, sort_order: 1  },
+  { title: 'Physical and data link layers',      is_free: false, sort_order: 2  },
+  { title: 'Switching and LANs',                 is_free: false, sort_order: 3  },
+  { title: 'Wireless networks',                  is_free: false, sort_order: 4  },
+  { title: 'IPv4 and IPv6',                      is_free: false, sort_order: 5  },
+  { title: 'Routing protocols',                  is_free: false, sort_order: 6  },
+  { title: 'TCP and UDP',                        is_free: false, sort_order: 7  },
+  { title: 'Flow and congestion control',        is_free: false, sort_order: 8  },
+  { title: 'Application layer protocols',        is_free: false, sort_order: 9  },
+  { title: 'Performance calculations',           is_free: false, sort_order: 10 },
+];
+
+async function ensureCnTopics(db, courseId) {
+  let created = 0;
+  for (const t of CN_CANONICAL_TOPICS) {
+    const { rows } = await db.query(`
+      INSERT INTO nsct_topics (course_id, title, sort_order, is_free)
+      VALUES ($1, $2, $3, $4)
+      ON CONFLICT ON CONSTRAINT nsct_topics_course_id_title_key DO NOTHING
+      RETURNING id
+    `, [courseId, t.title, t.sort_order, t.is_free]);
+    if (rows.length) created++;
+  }
+  if (created) console.log(`  Created ${created} missing CN topic rows`);
+}
+
 async function seedToDb(allItems, papers) {
   const db = require('../db');
 
@@ -478,6 +509,9 @@ async function seedToDb(allItems, papers) {
   const { rows: courseRows } = await db.query("SELECT id, code FROM nsct_courses WHERE code = 'CN'");
   if (!courseRows.length) throw new Error("CN course not in DB; insert it first");
   const courseId = courseRows[0].id;
+
+  // Create canonical CN topics if they don't exist yet (idempotent)
+  await ensureCnTopics(db, courseId);
 
   const { rows: topics } = await db.query(
     'SELECT id, title FROM nsct_topics WHERE course_id = $1',

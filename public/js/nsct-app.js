@@ -1704,7 +1704,6 @@ function normaliseNotesMd(md) {
 
 function renderRichMarkdown(md) {
   if (!md) return '';
-  md = normaliseNotesMd(md);
 
   // Extract fenced code blocks first (replace with placeholders to protect them)
   const codeBlocks = [];
@@ -1724,6 +1723,9 @@ function renderRichMarkdown(md) {
     );
     return '\x00CODE' + id + '\x00';
   });
+
+  // Normalise headings only outside code blocks (Python comments start with "# ")
+  safe = normaliseNotesMd(safe);
 
   // HTML-escape non-code content
   safe = safe.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

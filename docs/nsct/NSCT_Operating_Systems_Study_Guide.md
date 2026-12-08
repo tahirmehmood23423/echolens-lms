@@ -646,7 +646,21 @@ Like multilevel queue, but processes **can move between queues**. Uses too much 
 - RT = First CPU − AT
 - CPU utilisation = (busy time / total time) × 100
 
-## 5.10 Quick Revision Box
+## 5.10 Thread Scheduling
+
+On systems that support threads, the OS schedules **kernel level threads**, not processes. User level threads are mapped onto kernel threads by the thread library.
+
+- **Contention scope:**
+  - **Process Contention Scope (PCS):** the thread library schedules user threads onto available LWPs/kernel threads **within one process** (many to one and many to many models). Priorities are set by the programmer.
+  - **System Contention Scope (SCS):** the kernel decides which kernel thread runs on a CPU, competing with **all threads in the system**. One to one systems (Windows, Linux) use **only SCS**.
+- **Pthreads** lets you request a scope: `pthread_attr_setscope(&attr, PTHREAD_SCOPE_SYSTEM)` or `PTHREAD_SCOPE_PROCESS` (Linux and macOS allow only SYSTEM).
+- **Lightweight process (LWP):** a virtual processor between user threads and kernel threads in the many to many model.
+- **Linux** schedules threads and processes the same way ("tasks") with the Completely Fair Scheduler (CFS), which gives each task CPU time in proportion to its weight using a red black tree ordered by virtual run time.
+- **Multicore issues:** processor affinity, load balancing, and **memory stall** (a core waits for memory; **hardware multithreading / hyper threading** lets a core switch to another thread during the stall).
+
+**Exam tip:** "competition among threads of the same process" → **PCS**; "competition among all threads in the system" → **SCS**.
+
+## 5.11 Quick Revision Box
 - SJF/SRTF = minimum average waiting time.
 - RR = fair, depends on quantum.
 - Priority → starvation → fix by aging.

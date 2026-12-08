@@ -97,7 +97,19 @@ for (i = n; i > 0; i = i / 2)
 ```
 Work = n + n/2 + n/4 + … ≈ 2n → **Θ(n)**, not n log n. (A favourite trap.)
 
-## 1.6 Exam Tips
+## 1.6 The Role of Algorithms in Computing
+
+An **algorithm** is a finite sequence of well defined steps that takes an **input** and produces an **output** for every valid instance of a problem.
+
+**Properties:** input, output, **definiteness** (each step is unambiguous), **finiteness** (stops after a finite number of steps), **effectiveness** (each step is basic enough to be carried out), and **correctness**.
+
+**Why algorithms matter more than hardware:** sorting 10 million numbers with insertion sort (≈ 2n² steps) on a computer doing 10¹⁰ steps per second takes about **5.5 hours**; merge sort (≈ 50 n log₂ n steps) on a computer **1,000 times slower** takes about **20 minutes**. A better algorithm beats faster hardware as n grows.
+
+**Where algorithms run your day:** Google Maps (shortest paths), WhatsApp end to end encryption (number theory), Daraz search and recommendations (hashing, sorting, ranking), Netflix and YouTube streaming (compression), NADRA fingerprint matching (string and pattern matching), bank fraud checks (graph and learning algorithms).
+
+**Correctness:** proved using **loop invariants** (true before the loop, kept by each iteration, gives the answer at termination) or induction for recursion.
+
+## 1.7 Exam Tips
 - O is an upper bound, Ω a lower bound, Θ both.
 - Worst case of linear search: O(n); best case: Ω(1).
 - Halving or doubling in a loop → **log n**.

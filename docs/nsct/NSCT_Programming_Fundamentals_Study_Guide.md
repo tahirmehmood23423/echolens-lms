@@ -319,7 +319,51 @@ How does the work grow as input size **n** grows?
 - **Object-oriented:** objects with data + methods (C++, Java).
 - **Functional, Event-driven**, etc.
 
-## 2.10 Quick Revision Box
+## 2.10 How a Computer Runs Your Program: Von Neumann Architecture, Compiler and Linker
+
+### Von Neumann architecture (the stored program idea)
+Almost every computer follows the **Von Neumann** design: **program instructions and data are stored together in the same memory**, and the CPU fetches them one at a time.
+
+| Part | Job | Analogy (a dhaba kitchen) |
+|---|---|---|
+| **CPU: Control Unit (CU)** | Fetches the next instruction, decodes it, directs the other parts | Head cook reading the recipe card |
+| **CPU: ALU** | Arithmetic (+, −, ×, ÷) and logic (AND, OR, comparisons) | Assistant who chops and mixes |
+| **Registers** | Tiny, very fast storage inside the CPU (PC, IR, accumulator) | Ingredients in the cook's hands |
+| **Main memory (RAM)** | Holds the running program and its data; volatile | The counter where all bowls sit |
+| **Input / Output devices** | Keyboard, screen, disk, network | Customers' orders in, plates out |
+| **Bus** | Wires carrying addresses, data and control signals | The waiter walking between them |
+
+**Fetch → Decode → Execute cycle**
+1. **Fetch:** read the instruction at the address in the **Program Counter (PC)** into the Instruction Register; PC moves to the next instruction.
+2. **Decode:** the CU works out what the instruction means.
+3. **Execute:** the ALU or memory does the work; results go to a register or memory.
+
+- **Von Neumann bottleneck:** instructions and data share one bus, so the CPU often waits for memory. Caches reduce this.
+- **Harvard architecture** keeps separate memories for instructions and data (common in microcontrollers).
+
+### From source code to a running program
+```
+source.cpp ──(preprocessor)──► expanded code ──(compiler)──► source.o (object code)
+                                                                   │
+                                     library .o / .lib ───────────►(linker)──► program.exe ──(loader)──► RAM
+```
+| Tool | What it does | Typical error it reports |
+|---|---|---|
+| **Preprocessor** | Handles `#include`, `#define`, removes comments | Missing header file |
+| **Compiler** | Translates the whole source file into machine (object) code; checks syntax and types | Syntax error, type mismatch, undeclared variable |
+| **Assembler** | Turns assembly into object code (often inside the compiler) | |
+| **Linker** | Joins object files and libraries into one executable; resolves calls to functions defined elsewhere | **"undefined reference to `foo`"** (declared but never defined) |
+| **Loader** | Copies the executable into memory and starts it | |
+
+- **Compiler vs interpreter:** a compiler translates the whole program first, then it runs fast (C, C++). An interpreter translates and runs line by line (Python, classic BASIC). Java compiles to **bytecode** that the JVM interprets or JIT compiles.
+- **Compile time errors** are found by the compiler; **link time errors** by the linker; **run time errors** (division by zero, bad memory access) appear while running; **logical errors** give wrong output silently.
+
+**Exam tips**
+- "Instructions and data in the same memory" → **Von Neumann**.
+- "undefined reference" → **linker** error, not compiler.
+- The **PC** holds the address of the **next** instruction.
+
+## 2.11 Quick Revision Box
 - Algorithm = finite, clear, ordered steps. IPO model.
 - Pseudocode, flowchart (oval, parallelogram, rectangle, diamond), trace table.
 - Three structures: sequence, selection, iteration.

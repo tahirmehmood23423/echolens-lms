@@ -18,10 +18,11 @@ Last updated: 2026-12-08 (by Claude, while the owner was asleep).
 | Practice-test engine + review fixes | PR #5 | Merged into v8-test |
 | Domain-course seeding fix | PR #6 | Merged |
 | PF: 11 subtopics x 30 + 150 mock = 480 MCQs | PR #7 | Merged into v8-test |
-| OOP: subtopics written so far (see below) | branch `nsct-mcq-oop` | In progress |
+| OOP: 11 subtopics x 30 = 330 MCQs | PR #8 | Merged into v8-test |
+| Robust MCQ seeding + admin MCQ/test counts | PR #8 | Merged into v8-test |
 
 ## In progress
-- OOP: done Classes and objects, Constructors and destructors, Encapsulation and access modifiers, Inheritance, Polymorphism and Virtual Functions. Left: Static members, Overloading, Composition and aggregation, Abstract classes and interfaces, Templates and generics, Exception handling, then the 150-question mock pool.
+- OOP: course-mock pool (150 MCQs) on branch `nsct-mcq-oop2`.
 
 ## Left for Standard
 1. Core courses: OOP (finish), DB, DS, IS, AI, CN, SE, OS, AOA. OS, CN, AOA, DS and DB have legacy bank questions (pool `base`) that already build some tests; new files are needed to fill each subtopic to 30 and each course to 150 mock questions.
@@ -29,6 +30,8 @@ Last updated: 2026-12-08 (by Claude, while the owner was asleep).
 3. The `standard_full` pool: 15 per course.
 
 Rough size: about 20,900 MCQs for Standard in total. About 810 are written so far.
+
+If MCQs do not show on the live site, open the admin dashboard: the Course Content card shows the MCQs and tests per course and the last import result. "Re-run content import" re-runs every seeder.
 
 ## Left for Premium (not started, by the owner's choice)
 - Pools `premium` (course mocks 4-10 and subtopic tests 4-10, all hard) and `premium_full` (full mocks 4-10).

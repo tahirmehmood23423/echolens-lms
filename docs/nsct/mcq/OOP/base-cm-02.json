@@ -1,0 +1,764 @@
+{
+ "course": "OOP",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-031",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Stu { String name; }\nStu s1 = new Stu();\ns1.name = \"Ali\";\nStu s2 = s1;\ns2.name = \"Sara\";\nSystem.out.println(s1.name + \" \" + s2.name);",
+   "lang": "java",
+   "options": {
+    "A": "Ali Ali",
+    "B": "Ali Sara",
+    "C": "Sara Sara",
+    "D": "It does not compile"
+   },
+   "answer": "C",
+   "explanation": "s2 = s1 copies the reference, so both names refer to one object, and setting the name through s2 changes it for s1 too.",
+   "why": {
+    "A": "The object was changed after the copy.",
+    "B": "There is only one object.",
+    "C": "Correct: one shared object.",
+    "D": "The code is valid."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cm-032",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct Stu { string name; };\nint main() {\n    Stu s1{\"Ali\"};\n    Stu s2 = s1;\n    s2.name = \"Sara\";\n    cout << s1.name << \" \" << s2.name;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "Ali Sara",
+    "B": "Sara Sara",
+    "C": "Ali Ali",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "In C++, assigning one object to another copies it, so s1 and s2 are separate objects.",
+   "why": {
+    "A": "Correct: value semantics copy the object.",
+    "B": "s1 is not changed.",
+    "C": "s2 was changed.",
+    "D": "The code is valid."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cm-033",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A C++ class holds a raw pointer to a heap array and defines a destructor, a copy constructor and nothing else. What goes wrong with a = b; for two existing objects?",
+   "options": {
+    "A": "The default copy assignment copies the pointer, so both delete the same array and a's old array leaks",
+    "B": "Nothing; the copy constructor handles it",
+    "C": "It does not compile",
+    "D": "a is moved"
+   },
+   "answer": "A",
+   "explanation": "Assignment uses operator=, not the copy constructor; the rule of three needs all three.",
+   "why": {
+    "A": "Correct: shallow assignment.",
+    "B": "Assignment is a different function.",
+    "C": "The default operator= exists.",
+    "D": "No move happens."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "cm-034",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Q:\n    def __init__(self, *items): self.items = list(items)\n    def __len__(self): return len(self.items)\n\nprint(len(Q(\"a\", \"b\", \"c\")))",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "0",
+    "C": "An error",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "__init__ fills the list from the argument, and __len__ reports its size.",
+   "why": {
+    "A": "Correct: three items.",
+    "B": "The constructor added items.",
+    "C": "The code is valid.",
+    "D": "len returns an int."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "cm-035",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which line, if added to main, fails to compile?",
+   "code": "class Account {\n    int balance = 0;\npublic:\n    void deposit(int x) { if (x > 0) balance += x; }\n    int get() const { return balance; }\n};\nint main() { Account a; /* line added here */ }",
+   "lang": "cpp",
+   "options": {
+    "A": "a.balance = 5;",
+    "B": "a.deposit(5);",
+    "C": "cout << a.get();",
+    "D": "Account b;"
+   },
+   "answer": "A",
+   "explanation": "balance is private; the other lines use the public interface.",
+   "why": {
+    "A": "Correct: private member access.",
+    "B": "deposit is public.",
+    "C": "get is public.",
+    "D": "The default constructor is available."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "cm-036",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Java class exposes setStatus(String s) and any string is accepted. Bugs come from typos like \"aproved\". What is the best fix?",
+   "options": {
+    "A": "Use an enum Status { PENDING, APPROVED, REJECTED } as the parameter type",
+    "B": "Add more comments",
+    "C": "Lower-case all input",
+    "D": "Make the field public"
+   },
+   "answer": "A",
+   "explanation": "An enum makes invalid states impossible at compile time.",
+   "why": {
+    "A": "Correct: type-safe states.",
+    "B": "Comments do not stop typos.",
+    "C": "\"aproved\" is still wrong in lower case.",
+    "D": "That removes all control."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "cm-037",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct L {\n    static int alive;\n    L() { alive++; }\n    ~L() { alive--; }\n};\nint L::alive = 0;\nint main() {\n    L a, b;\n    { L c; }\n    cout << L::alive;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "2",
+    "B": "1",
+    "C": "0",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The static member counts live objects: two are created and the temporary in the block is destroyed, decrementing the count.",
+   "why": {
+    "A": "Correct: three created, one destroyed.",
+    "B": "The block object was destroyed.",
+    "C": "Two objects remain.",
+    "D": "The code is valid."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "cm-038",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "Two threads each create 1,000 L objects (from the code above) at the same time. Why might alive end up wrong?",
+   "options": {
+    "A": "alive++ and alive-- are not atomic, so concurrent updates can be lost; use std::atomic<int>",
+    "B": "Static members are copied per thread",
+    "C": "Destructors do not run in threads",
+    "D": "The class needs a virtual destructor"
+   },
+   "answer": "A",
+   "explanation": "Shared static counters need atomics or locks.",
+   "why": {
+    "A": "Correct: data race.",
+    "B": "Static members are shared, not copied.",
+    "C": "Destructors run normally.",
+    "D": "Virtual destructors are unrelated."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "cm-039",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct P {\n    int x, y;\n    bool operator==(const P& o) const { return x == o.x && y == o.y; }\n};\nint main() {\n    cout << boolalpha << (P{1, 2} == P{1, 2}) << \" \" << (P{1, 2} == P{2, 1});\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "true false",
+    "B": "false true",
+    "C": "true true",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "operator== compares fields; the first pair matches and the second does not.",
+   "why": {
+    "A": "Correct: field-by-field equality.",
+    "B": "The first pair is equal.",
+    "C": "The second pair differs.",
+    "D": "The operator is defined."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "cm-040",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Matrix class overloads * for matrix multiplication. What should a * b do when the sizes do not match?",
+   "options": {
+    "A": "Throw an exception (or fail clearly), because the operation is undefined",
+    "B": "Return a zero matrix silently",
+    "C": "Return a",
+    "D": "Multiply only the overlapping part"
+   },
+   "answer": "A",
+   "explanation": "Operators should keep their mathematical meaning and fail loudly on invalid input.",
+   "why": {
+    "A": "Correct: fail clearly.",
+    "B": "Silent zeros hide bugs.",
+    "C": "Returning an operand is wrong.",
+    "D": "That invents a meaning."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "cm-041",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Engine:\n    def start(self): return \"Engine\"\nclass Car:\n    def __init__(self): self.e = Engine()\n    def start(self): return self.e.start() + \" on\"\n\nprint(Car().start())",
+   "lang": "python",
+   "options": {
+    "A": "Engine on",
+    "B": "None",
+    "C": "An error",
+    "D": "on"
+   },
+   "answer": "A",
+   "explanation": "Car delegates start to its Engine, then adds its own text.",
+   "why": {
+    "A": "Correct: delegation.",
+    "B": "A string is returned.",
+    "C": "The code is valid.",
+    "D": "The prefix comes from Engine."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cm-042",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A Duck class needs different quack and fly behaviours for rubber, wooden and real ducks. Inheritance gives a class explosion. What design fixes it?",
+   "options": {
+    "A": "Compose Duck with QuackBehaviour and FlyBehaviour objects that can be chosen per duck (Strategy pattern)",
+    "B": "A subclass for each combination of behaviours",
+    "C": "Copy the methods into each duck class",
+    "D": "Use static flags in Duck"
+   },
+   "answer": "A",
+   "explanation": "Separate the varying parts into components and combine them.",
+   "why": {
+    "A": "Correct: composition of behaviours.",
+    "B": "Combinations multiply quickly.",
+    "C": "Copies duplicate code.",
+    "D": "Flags lead to conditionals everywhere."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cm-043",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct Base { int v = 5; int get() const { return v; } };\nstruct Der : Base {};\nint main() { Der d; cout << d.get(); }",
+   "lang": "cpp",
+   "options": {
+    "A": "5",
+    "B": "It does not compile",
+    "C": "0",
+    "D": "Garbage"
+   },
+   "answer": "A",
+   "explanation": "Derived inherits the public member function get from Base.",
+   "why": {
+    "A": "Correct: inherited method.",
+    "B": "The code is valid.",
+    "C": "v is 5, not 0.",
+    "D": "v is initialised to 5."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "cm-044",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Java code print?",
+   "code": "class Parent {\n    Parent() { System.out.println(name()); }\n    String name() { return \"Parent\"; }\n}\nclass Child extends Parent { String name() { return \"Child\"; } }\nnew Child();",
+   "lang": "java",
+   "options": {
+    "A": "Child",
+    "B": "Parent",
+    "C": "It does not compile",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "The parent constructor calls an overridden method, which dispatches to Child even before Child's constructor body runs.",
+   "why": {
+    "A": "Correct: dynamic dispatch during construction in Java.",
+    "B": "Java dispatches to the override.",
+    "C": "The code is valid.",
+    "D": "A string literal is returned."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "cm-045",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "The same pattern written in C++ (a base constructor calling a virtual function overridden in the derived class) prints what?",
+   "options": {
+    "A": "The base class version",
+    "B": "The derived class version",
+    "C": "Nothing; it does not compile",
+    "D": "A crash always"
+   },
+   "answer": "A",
+   "explanation": "In C++, during base construction the object's dynamic type is still the base, unlike Java.",
+   "why": {
+    "A": "Correct: no dispatch to the derived class during construction.",
+    "B": "That is the Java behaviour.",
+    "C": "It compiles.",
+    "D": "It is well defined (unless pure virtual)."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "cm-046",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class R:\n    def __init__(self, w, h): self.w, self.h = w, h\n    def area(self): return self.w * self.h\nclass Sq(R):\n    def __init__(self, s): super().__init__(s, s)\n\nshapes = [R(4, 2), Sq(3)]\nprint(sum(s.area() for s in shapes) + 1)",
+   "lang": "python",
+   "options": {
+    "A": "18",
+    "B": "An error",
+    "C": "None",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "sum works over any objects with an area method; the loop calls each one.",
+   "why": {
+    "A": "Correct: 4 x 2 + 10.",
+    "B": "The code is valid.",
+    "C": "Values are returned.",
+    "D": "The areas are not zero."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "cm-047",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which statement about Java abstract classes and interfaces is true?",
+   "options": {
+    "A": "An abstract class can have constructors and instance fields; an interface cannot have instance fields",
+    "B": "Interfaces can have constructors",
+    "C": "Abstract classes cannot have concrete methods",
+    "D": "A class can extend several abstract classes"
+   },
+   "answer": "A",
+   "explanation": "That is the key structural difference.",
+   "why": {
+    "A": "Correct: state and constructors only in abstract classes.",
+    "B": "Interfaces have no constructors.",
+    "C": "Abstract classes can have concrete methods.",
+    "D": "Java allows one superclass."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "cm-048",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "interface Notifier { String send(String m); }\nclass Sms implements Notifier { public String send(String m) { return \"SMS:\" + m; } }\nclass Mail implements Notifier { public String send(String m) { return \"EMAIL:\" + m; } }\nStringBuilder sb = new StringBuilder();\nfor (Notifier n : List.of(new Sms(), new Mail())) sb.append(n.send(\"hi\")).append(\" \");\nSystem.out.println(sb.toString().trim());",
+   "lang": "java",
+   "options": {
+    "A": "SMS:hi EMAIL:hi",
+    "B": "hi hi",
+    "C": "It does not compile",
+    "D": "null null"
+   },
+   "answer": "A",
+   "explanation": "Both classes implement Notifier, and the loop calls send on each.",
+   "why": {
+    "A": "Correct: each implementation formats differently.",
+    "B": "Each adds its own prefix.",
+    "C": "The code is valid.",
+    "D": "Strings are returned."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "cm-049",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "template <typename T>\nT add(T a, T b) { return a + b; }\nint main() { cout << add(1, 2) << \" \" << add(string(\"a\"), string(\"b\")); }",
+   "lang": "cpp",
+   "options": {
+    "A": "3 ab",
+    "B": "3 3",
+    "C": "It does not compile",
+    "D": "ab 3"
+   },
+   "answer": "A",
+   "explanation": "The function template add works for int and for std::string (operator+ concatenates).",
+   "why": {
+    "A": "Correct: int sum and string concatenation.",
+    "B": "The second call joins strings.",
+    "C": "Both types support +.",
+    "D": "The order follows the calls."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "cm-050",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Why is std::vector<int> usually faster to iterate than a Java ArrayList<Integer> of the same values?",
+   "options": {
+    "A": "The C++ vector stores the ints themselves contiguously; the Java list stores references to boxed Integer objects scattered on the heap",
+    "B": "Java cannot loop",
+    "C": "C++ compilers skip the loop",
+    "D": "ArrayList sorts its elements"
+   },
+   "answer": "A",
+   "explanation": "Contiguous primitive storage is cache-friendly; boxed objects need pointer chasing.",
+   "why": {
+    "A": "Correct: layout and boxing.",
+    "B": "Java loops fine.",
+    "C": "The loop runs.",
+    "D": "ArrayList does not sort."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "cm-051",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "try { throw std::invalid_argument(\"too low\"); }\ncatch (const std::exception& e) { cout << \"caught: \" << e.what(); }",
+   "lang": "cpp",
+   "options": {
+    "A": "caught: too low",
+    "B": "too low",
+    "C": "Nothing",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "std::invalid_argument derives from std::exception, so the handler catches it by reference and prints what().",
+   "why": {
+    "A": "Correct: base-class handler catches it.",
+    "B": "The handler adds its prefix.",
+    "C": "The handler prints.",
+    "D": "The code is valid."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "cm-052",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A method validates input and throws IllegalArgumentException for a negative amount. Which test best checks it in JUnit 5?",
+   "options": {
+    "A": "assertThrows(IllegalArgumentException.class, () -> acc.withdraw(-5));",
+    "B": "Call withdraw(-5) and expect a return value of 0",
+    "C": "Wrap the call in try/catch and do nothing in catch",
+    "D": "Skip the test for negative values"
+   },
+   "answer": "A",
+   "explanation": "The test passes only if exactly that exception is thrown.",
+   "why": {
+    "A": "Correct: assert the exception.",
+    "B": "The method throws, so it returns nothing.",
+    "C": "That passes even when nothing is thrown.",
+    "D": "Negative values are the case to test."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "cm-053",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Cart:\n    def __init__(self): self.items = []\n\nc1, c2 = Cart(), Cart()\nc1.items += [1, 2]\nc2.items.append(3)\nprint(c1.items, c2.items)",
+   "lang": "python",
+   "options": {
+    "A": "[1, 2] [3]",
+    "B": "[1, 2, 3] [1, 2, 3]",
+    "C": "[1, 2] [1, 2, 3]",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "Each Cart gets its own list in __init__, so the carts are independent.",
+   "why": {
+    "A": "Correct: separate instance lists.",
+    "B": "Lists are per instance here.",
+    "C": "c2 has only its own item.",
+    "D": "The code is valid."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cm-054",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class K {\n    int a, b, step = 0;\n    { a = ++step; }\n    K() { b = ++step; }\n}\nK k = new K();\nSystem.out.println(k.a + \" \" + k.b);",
+   "lang": "java",
+   "options": {
+    "A": "1 2",
+    "B": "2 1",
+    "C": "0 0",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "An instance initialiser block runs before the constructor body in Java.",
+   "why": {
+    "A": "Correct: initialiser block first.",
+    "B": "The block runs before the constructor.",
+    "C": "Both set values.",
+    "D": "Initialiser blocks are valid."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "cm-055",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does super do in a Java or Python method?",
+   "options": {
+    "A": "It refers to the parent class's version of a method or constructor",
+    "B": "It creates a new parent object",
+    "C": "It makes a method static",
+    "D": "It calls the subclass's method"
+   },
+   "answer": "A",
+   "explanation": "It lets an override extend, rather than replace, the parent behaviour.",
+   "why": {
+    "A": "Correct: access to the parent implementation.",
+    "B": "No new object is created.",
+    "C": "It is unrelated to static.",
+    "D": "It calls the parent."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "cm-056",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Delivery { double fee() { return 10; } }\nclass Express extends Delivery { double fee() { return super.fee() + 5; } }\nDelivery d = new Express();\nSystem.out.println(d.fee());",
+   "lang": "java",
+   "options": {
+    "A": "15.0",
+    "B": "10.0",
+    "C": "It does not compile",
+    "D": "5.0"
+   },
+   "answer": "A",
+   "explanation": "The overridden fee() in Express adds 5 to the base fee.",
+   "why": {
+    "A": "Correct: 10 + 5.",
+    "B": "The override adds 5.",
+    "C": "The code is valid.",
+    "D": "The base fee is 10."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "cm-057",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In UML, a Department has a hollow diamond to Teacher with multiplicity 1..*. What does this say?",
+   "options": {
+    "A": "A department aggregates one or more teachers, who can exist without it",
+    "B": "A department is a teacher",
+    "C": "Each teacher owns exactly one department",
+    "D": "A department has no teachers"
+   },
+   "answer": "A",
+   "explanation": "Hollow diamond = aggregation; 1..* = at least one.",
+   "why": {
+    "A": "Correct: aggregation, one or more.",
+    "B": "Diamonds are not inheritance.",
+    "C": "The diamond is at Department, the whole.",
+    "D": "1..* means at least one."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cm-058",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Bag {\n    private final List<String> items = new ArrayList<>(List.of(\"a\", \"b\"));\n    List<String> items() { return Collections.unmodifiableList(items); }\n}\nnew Bag().items().add(\"c\");",
+   "lang": "java",
+   "options": {
+    "A": "[a, b]",
+    "B": "It does not compile",
+    "C": "An UnsupportedOperationException",
+    "D": "[]"
+   },
+   "answer": "C",
+   "explanation": "The getter returns an unmodifiable view, so add fails at run time and the internal list stays protected.",
+   "why": {
+    "A": "add fails before printing.",
+    "B": "The code compiles.",
+    "C": "Correct: the view rejects changes.",
+    "D": "The list has two items."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "cm-059",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Cfg:\n    level = 1\n    @classmethod\n    def set(cls, v): cls.level = v\n\na, b = Cfg(), Cfg()\nCfg.set(2)\nprint(a.level, b.level)",
+   "lang": "python",
+   "options": {
+    "A": "2 2",
+    "B": "2 1",
+    "C": "1 1",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "The class method updates the class attribute, which every instance reads.",
+   "why": {
+    "A": "Correct: shared class state.",
+    "B": "Both read the class attribute.",
+    "C": "It was updated to 2.",
+    "D": "The code is valid."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "cm-060",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python function return?",
+   "code": "def f():\n    try:\n        return \"try\"\n    finally:\n        return \"finally\"",
+   "lang": "python",
+   "options": {
+    "A": "finally",
+    "B": "try",
+    "C": "None",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "A return in finally overrides the return from try. Avoid returning from finally.",
+   "why": {
+    "A": "Correct: finally wins.",
+    "B": "It is overridden.",
+    "C": "A value is returned.",
+    "D": "No error escapes."
+   },
+   "topic": "Exception handling"
+  }
+ ]
+}

@@ -1,0 +1,764 @@
+{
+ "course": "OOP",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-001",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class N:\n    def __init__(self): self.n = 1\n\na, b = N(), N()\nc = a\na.n += 1\nprint(c.n, b.n)",
+   "lang": "python",
+   "options": {
+    "A": "2 1",
+    "B": "1 1",
+    "C": "2 2",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "a and c are the same object, so a.n += 1 is seen through c. b is a separate object.",
+   "why": {
+    "A": "Correct: a and c share one object.",
+    "B": "The shared object was incremented.",
+    "C": "b is a different object.",
+    "D": "The code is valid."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cm-002",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A university system needs to model students who enroll in courses taught by teachers. Which set of classes and links is the best start?",
+   "options": {
+    "A": "Student, Course and Teacher classes, with an Enrollment linking Student and Course and a Course referring to its Teacher",
+    "B": "One University class with lists of names",
+    "C": "Student extends Course extends Teacher",
+    "D": "A single Person class with a role string and all fields"
+   },
+   "answer": "A",
+   "explanation": "Model the main concepts as classes and the relationships as links between them.",
+   "why": {
+    "A": "Correct: concepts as classes, links as associations.",
+    "B": "Plain name lists lose structure.",
+    "C": "None of these is-a relations hold.",
+    "D": "One class with a role flag mixes responsibilities."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cm-003",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct T {\n    char c;\n    T(char x) : c(x) { cout << (char)(c - 32); }\n    ~T() { cout << c; }\n};\nint main() { T a('a'); T b('b'); }",
+   "lang": "cpp",
+   "options": {
+    "A": "ABba",
+    "B": "ABab",
+    "C": "BAab",
+    "D": "AbBa"
+   },
+   "answer": "A",
+   "explanation": "a is built, then b; on leaving main, b is destroyed first, then a.",
+   "why": {
+    "A": "Correct: reverse order of destruction.",
+    "B": "Destruction is reversed.",
+    "C": "a is built first.",
+    "D": "Both are built before either is destroyed."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "cm-004",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A Java class has a constructor that opens a database connection and a method close(). A caller forgets to call close() in 1 out of 100 requests. What is the best fix?",
+   "options": {
+    "A": "Implement AutoCloseable and use try-with-resources at the call sites",
+    "B": "Call close() in finalize()",
+    "C": "Open a new connection for every method",
+    "D": "Make the connection static"
+   },
+   "answer": "A",
+   "explanation": "Deterministic cleanup beats relying on garbage collection timing.",
+   "why": {
+    "A": "Correct: automatic, exception-safe close.",
+    "B": "finalize is unreliable and deprecated.",
+    "C": "That multiplies connections.",
+    "D": "A shared static connection causes other problems."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "cm-005",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A Java class stores a user's role in a public field. Any code can set user.role = \"admin\". Which change best protects it?",
+   "options": {
+    "A": "Make role private, remove the setter, and change roles only through an audited method that checks permissions",
+    "B": "Rename the field",
+    "C": "Add a comment saying not to change it",
+    "D": "Make it static"
+   },
+   "answer": "A",
+   "explanation": "Encapsulation lets the class enforce who can change sensitive state.",
+   "why": {
+    "A": "Correct: controlled, checked change.",
+    "B": "Renaming does not protect it.",
+    "C": "Comments do not enforce anything.",
+    "D": "static makes it shared by all users."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "cm-006",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class T:\n    def __init__(self): self._k = 0\n    @property\n    def k(self): return self._k\n    @k.setter\n    def k(self, v):\n        if v >= 0: self._k = v\n\nt = T()\nt.k = -10\nprint(t.k)",
+   "lang": "python",
+   "options": {
+    "A": "0",
+    "B": "-10",
+    "C": "An error",
+    "D": "10"
+   },
+   "answer": "A",
+   "explanation": "The property setter rejects negative values and keeps the old value.",
+   "why": {
+    "A": "Correct: the invalid value is refused.",
+    "B": "The setter blocks negatives.",
+    "C": "The setter does not raise here.",
+    "D": "10 was never stored."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "cm-007",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Box { static int count; Box() { count++; } }\nBox a = new Box(); new Box(); new Box();\nSystem.out.println(a.count + \" \" + Box.count);",
+   "lang": "java",
+   "options": {
+    "A": "3 3",
+    "B": "1 3",
+    "C": "3 1",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "count is static, so reading it through any reference or the class gives the same value.",
+   "why": {
+    "A": "Correct: one shared counter.",
+    "B": "It is shared, not per object.",
+    "C": "It is shared, not per object.",
+    "D": "The code is valid."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "cm-008",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A class reads settings through a static Config.get(\"x\") call everywhere. A test needs different settings. What is the cleanest change?",
+   "options": {
+    "A": "Pass a Config object into the class through its constructor, so tests can pass their own",
+    "B": "Edit the real settings file before each test",
+    "C": "Make Config.get return random values",
+    "D": "Delete the tests"
+   },
+   "answer": "A",
+   "explanation": "Injected dependencies are easy to replace in tests.",
+   "why": {
+    "A": "Correct: dependency injection.",
+    "B": "Editing shared files breaks other tests.",
+    "C": "Random values make tests useless.",
+    "D": "Tests are needed."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "cm-009",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "void f(int) { cout << \"i \"; }\nvoid f(double) { cout << \"d \"; }\nvoid f(char) { cout << \"c\"; }\nint main() { f(1); f(1.0); f('1'); }",
+   "lang": "cpp",
+   "options": {
+    "A": "i d c",
+    "B": "i i i",
+    "C": "d d d",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "Each argument type matches its own overload exactly.",
+   "why": {
+    "A": "Correct: exact matches.",
+    "B": "Each call has a different type.",
+    "C": "Each call has a different type.",
+    "D": "Overloading is valid."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "cm-010",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class S:\n    def __init__(self, r): self.r = r\n    def __eq__(self, o): return self.r == o.r\n\na, b = S(7), S(7)\nprint(a == b, a is b)",
+   "lang": "python",
+   "options": {
+    "A": "True False",
+    "B": "True True",
+    "C": "False False",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "__eq__ compares by roll number, so the two students are equal, but they are still different objects.",
+   "why": {
+    "A": "Correct: equal but not identical.",
+    "B": "is checks identity.",
+    "C": "__eq__ makes them equal.",
+    "D": "The code is valid."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "cm-011",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "An Order has OrderLines that make no sense without the order, and refers to a Customer who exists on their own. Which relationships are these?",
+   "options": {
+    "A": "Order to OrderLine is composition; Order to Customer is association or aggregation",
+    "B": "Both are composition",
+    "C": "Both are inheritance",
+    "D": "Order to OrderLine is inheritance"
+   },
+   "answer": "A",
+   "explanation": "Lifetime ownership decides composition; independent objects are linked more loosely.",
+   "why": {
+    "A": "Correct: owned lines, referenced customer.",
+    "B": "Customers outlive orders.",
+    "C": "Neither is an is-a relation.",
+    "D": "A line is not an order."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cm-012",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Player {}\nclass Team {\n    private final List<Player> players = new ArrayList<>();\n    void add(Player p) { players.add(p); }\n    int size() { return players.size(); }\n}\nTeam t = new Team();\nt.add(new Player()); t.add(new Player());\nSystem.out.println(t.size());",
+   "lang": "java",
+   "options": {
+    "A": "2",
+    "B": "0",
+    "C": "It does not compile",
+    "D": "A NullPointerException"
+   },
+   "answer": "A",
+   "explanation": "The Team holds a list of Player objects; two are added.",
+   "why": {
+    "A": "Correct: two players.",
+    "B": "Players were added.",
+    "C": "The code is valid.",
+    "D": "The list was created."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cm-013",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Employee:\n    def role(self): return \"Employee\"\n    def salary(self): return 50000\nclass Manager(Employee):\n    def role(self): return \"Manager\"\n    def salary(self): return 90000\n\nm = Manager()\nprint(m.role(), m.salary())",
+   "lang": "python",
+   "options": {
+    "A": "Manager 90000",
+    "B": "Employee 50000",
+    "C": "Manager 50000",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "Manager overrides both role and salary.",
+   "why": {
+    "A": "Correct: both overrides run.",
+    "B": "The overrides replace the parent versions.",
+    "C": "salary is overridden too.",
+    "D": "The code is valid."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "cm-014",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Java code print?",
+   "code": "class A {\n    String hello() { return \"A\"; }\n    String greet() { return hello(); }\n}\nclass B extends A { String hello() { return \"B\"; } }\nSystem.out.println(new B().greet());",
+   "lang": "java",
+   "options": {
+    "A": "B",
+    "B": "A",
+    "C": "It does not compile",
+    "D": "AB"
+   },
+   "answer": "A",
+   "explanation": "The overridden hello runs because the object is a B, even though the call is made inside A's method.",
+   "why": {
+    "A": "Correct: dynamic dispatch inside the parent.",
+    "B": "The object is a B.",
+    "C": "The code is valid.",
+    "D": "Only one hello runs."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "cm-015",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct Shape { virtual char tag() { return '?'; } virtual ~Shape() = default; };\nstruct Circle : Shape { char tag() override { return 'C'; } };\nstruct Square : Shape { char tag() override { return 'S'; } };\nint main() {\n    Shape* s[] = { new Circle, new Square };\n    for (Shape* p : s) cout << p->tag();\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "CS",
+    "B": "SS",
+    "C": "CC",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "Each element is called through a Shape pointer, and the virtual function dispatches to the real class.",
+   "why": {
+    "A": "Correct: dynamic dispatch per object.",
+    "B": "The overrides are used.",
+    "C": "The second object is a Square.",
+    "D": "The code is valid."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "cm-016",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A report printer uses if (doc instanceof Invoice) ... else if (doc instanceof Receipt) ... in 12 places. What is the best refactoring?",
+   "options": {
+    "A": "Give the document types a common render() method and call doc.render()",
+    "B": "Add a 13th instanceof branch for each new type",
+    "C": "Use one big switch on a type string",
+    "D": "Copy the code into each document class without a common type"
+   },
+   "answer": "A",
+   "explanation": "Replace conditionals with polymorphism so new types do not require edits in 12 places.",
+   "why": {
+    "A": "Correct: polymorphic method.",
+    "B": "The chains keep growing.",
+    "C": "A switch has the same problem.",
+    "D": "Without a common type, callers cannot treat them alike."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "cm-017",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "abstract class Shape {\n    abstract double area();\n    String describe() { return \"\" + area(); }\n}\nclass Rect extends Shape { double area() { return 2 * 4; } }\nSystem.out.println(new Rect().describe());",
+   "lang": "java",
+   "options": {
+    "A": "8.0",
+    "B": "0.0",
+    "C": "It does not compile",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "The abstract class supplies describe(), which calls the subclass's area().",
+   "why": {
+    "A": "Correct: 2 x 4.",
+    "B": "The override returns 8.",
+    "C": "The code is valid.",
+    "D": "A number is printed."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "cm-018",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Why might a team choose an interface over an abstract class for \"Exportable\" (to PDF, CSV and so on)?",
+   "options": {
+    "A": "Classes that already extend something else can still implement it, and exporting shares no state",
+    "B": "Interfaces run faster",
+    "C": "Abstract classes cannot have methods",
+    "D": "Interfaces can be instantiated"
+   },
+   "answer": "A",
+   "explanation": "Capabilities that cut across unrelated classes fit interfaces.",
+   "why": {
+    "A": "Correct: cross-cutting capability with no shared state.",
+    "B": "Speed is not the reason.",
+    "C": "Abstract classes can have methods.",
+    "D": "Neither can be instantiated."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "cm-019",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "Map<Integer, String> m = new HashMap<>();\nm.put(1, \"Ali\");\nm.put(2, \"Sara\");\nSystem.out.println(m.get(2));",
+   "lang": "java",
+   "options": {
+    "A": "Sara",
+    "B": "Ali",
+    "C": "It does not compile",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "The map stores roll number to name; get(2) returns \"Sara\".",
+   "why": {
+    "A": "Correct: key 2 maps to Sara.",
+    "B": "Ali is key 1.",
+    "C": "The code is valid.",
+    "D": "Key 2 exists."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "cm-020",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "template <typename T>\nT avg(T a, T b) { return (a + b) / 2; }\nint main() { cout << avg(2, 4) << \" \" << avg(2.0, 3.0); }",
+   "lang": "cpp",
+   "options": {
+    "A": "3 2.5",
+    "B": "3 2",
+    "C": "It does not compile",
+    "D": "2.5 3"
+   },
+   "answer": "A",
+   "explanation": "avg is instantiated separately for int (integer division) and double.",
+   "why": {
+    "A": "Correct: int and double instantiations.",
+    "B": "The double version keeps the fraction.",
+    "C": "The template is valid.",
+    "D": "The order follows the calls."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "cm-021",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "try:\n    n = int(\"x\")\n    print(\"A\", end=\" \")\nexcept ValueError:\n    print(\"B\", end=\" \")\nelse:\n    print(\"C\", end=\" \")\nfinally:\n    print(\"D\")",
+   "lang": "python",
+   "options": {
+    "A": "B D",
+    "B": "A B D",
+    "C": "B C D",
+    "D": "A D"
+   },
+   "answer": "A",
+   "explanation": "The int() call fails, so A is skipped, B runs in except, and D runs in finally; else is skipped.",
+   "why": {
+    "A": "Correct: except and finally.",
+    "B": "A is skipped after the error.",
+    "C": "else runs only without an error.",
+    "D": "A is skipped and B runs."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "cm-022",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "An API returns HTTP 500 with \"NullPointerException at UserService.java:42\" to users. What should it do instead?",
+   "options": {
+    "A": "Log the full error on the server and return a generic error message with a reference id",
+    "B": "Return the full stack trace so users can report it",
+    "C": "Return 200 with an empty body",
+    "D": "Retry forever"
+   },
+   "answer": "A",
+   "explanation": "Do not leak internals to clients; keep the detail in server logs.",
+   "why": {
+    "A": "Correct: generic message plus server-side log.",
+    "B": "Stack traces leak internals.",
+    "C": "Hiding the error confuses clients.",
+    "D": "Infinite retries are harmful."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "cm-023",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this C++ code print?",
+   "code": "struct Base { virtual string name() { return \"Base\"; } };\nstruct Derived : Base { string name() override { return \"Derived\"; } };\nint main() { Derived d; Base b = d; cout << b.name(); }",
+   "lang": "cpp",
+   "options": {
+    "A": "Base",
+    "B": "Derived",
+    "C": "It does not compile",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "The Derived object is copied into a Base by value (slicing), so Base::name runs.",
+   "why": {
+    "A": "Correct: object slicing.",
+    "B": "The copy is only a Base.",
+    "C": "The code is valid.",
+    "D": "Something is printed."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "cm-024",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A Java class has three int fields (4 bytes each) and a typical 12-byte object header, padded to 8 bytes. About how much memory do 1 million objects use?",
+   "options": {
+    "A": "About 24 MB",
+    "B": "About 12 MB",
+    "C": "About 4 MB",
+    "D": "About 240 MB"
+   },
+   "answer": "A",
+   "explanation": "12 + 12 = 24 bytes per object (already a multiple of 8), so about 24 MB.",
+   "why": {
+    "A": "Correct: 24 bytes each.",
+    "B": "That ignores the header or the fields.",
+    "C": "That is far too small.",
+    "D": "That is 10 times too large."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cm-025",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A Bird base class has fly(). Penguin extends Bird and throws an exception in fly(). What principle is broken, and what is a better model?",
+   "options": {
+    "A": "Liskov substitution; split into Bird and a FlyingBird type (or a Flyer interface) that only flying birds implement",
+    "B": "Encapsulation; make fly private",
+    "C": "Single responsibility; move fly to a utility class",
+    "D": "Nothing is broken"
+   },
+   "answer": "A",
+   "explanation": "Callers of Bird.fly() must not be surprised by an exception.",
+   "why": {
+    "A": "Correct: substitution breaks; model the capability separately.",
+    "B": "Hiding fly does not fix the model.",
+    "C": "That is not the core problem.",
+    "D": "Callers break on penguins."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "cm-026",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class User {\n    String name; int age;\n    User() { this(\"Guest\", 0); }\n    User(String n, int a) { name = n; age = a; }\n}\nUser u = new User();\nSystem.out.println(u.name + \" \" + u.age);",
+   "lang": "java",
+   "options": {
+    "A": "Guest 0",
+    "B": "null 0",
+    "C": "It does not compile",
+    "D": "Guest null"
+   },
+   "answer": "A",
+   "explanation": "The no-argument constructor chains to the two-argument one with defaults.",
+   "why": {
+    "A": "Correct: defaults through this(...).",
+    "B": "The chained constructor set the name.",
+    "C": "Constructor chaining is valid.",
+    "D": "age is an int."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "cm-027",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "static void f(long x) { System.out.println(\"long\"); }\nstatic void f(Integer x) { System.out.println(\"Integer\"); }\nf(5);",
+   "lang": "java",
+   "options": {
+    "A": "long",
+    "B": "int",
+    "C": "Integer",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "Java prefers widening a primitive (int to long) over boxing (int to Integer).",
+   "why": {
+    "A": "Correct: widening beats boxing.",
+    "B": "There is no int overload.",
+    "C": "Boxing is tried only after widening.",
+    "D": "The code is valid."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "cm-028",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which statement about encapsulation and inheritance is correct?",
+   "options": {
+    "A": "protected members are visible to subclasses, which couples them to the parent's internals",
+    "B": "private members are visible to subclasses",
+    "C": "Encapsulation forbids inheritance",
+    "D": "Public fields are best for subclasses"
+   },
+   "answer": "A",
+   "explanation": "Prefer private fields with protected or public methods to limit coupling.",
+   "why": {
+    "A": "Correct: protected creates coupling.",
+    "B": "private is not visible to subclasses.",
+    "C": "They work together.",
+    "D": "Public fields remove control."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "cm-029",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "from abc import ABC, abstractmethod\nclass Animal(ABC):\n    @abstractmethod\n    def sound(self): ...\nclass Dog(Animal):\n    def sound(self): return \"woof\"\n\nprint(Dog().sound())",
+   "lang": "python",
+   "options": {
+    "A": "woof",
+    "B": "An error",
+    "C": "None",
+    "D": "animal"
+   },
+   "answer": "A",
+   "explanation": "Dog implements the abstract method, so it can be created.",
+   "why": {
+    "A": "Correct: the implementation runs.",
+    "B": "Dog is concrete.",
+    "C": "A string is returned.",
+    "D": "The abstract version has no body to run."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "cm-030",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "static void risky() {\n    try { throw new IllegalStateException(); }\n    catch (IllegalStateException e) { System.out.print(\"A \"); }\n}\nrisky();\nSystem.out.println(\"B\");",
+   "lang": "java",
+   "options": {
+    "A": "A B",
+    "B": "A",
+    "C": "B",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The exception is caught inside the method, so the method returns normally and B is printed after it.",
+   "why": {
+    "A": "Correct: handled inside, then continues.",
+    "B": "B is printed after the call.",
+    "C": "A is printed in the handler.",
+    "D": "The code is valid."
+   },
+   "topic": "Exception handling"
+  }
+ ]
+}

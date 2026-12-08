@@ -5850,6 +5850,18 @@ if (looksLikeProductionDeploy && !db.enabled()) {
     gradingWorker.start();
     admissionsReminders.start();
     freeCourseReminders.start();
+
+    // Auto-seed NSCT content on every deploy (content_hash dedup makes re-runs instant)
+    if (process.env.DATABASE_URL) {
+      (async () => {
+        try {
+          await require('./nsct/import-os-bank').autoSeed();
+          await require('./nsct/import-cn-bank').autoSeed();
+        } catch (e) {
+          console.error('NSCT auto-seed error (non-fatal):', e.message);
+        }
+      })();
+    }
   }
   const listener = app.listen(PORT, demo.enabled ? '127.0.0.1' : undefined, () => {
     if (demo.enabled) {

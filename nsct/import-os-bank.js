@@ -775,7 +775,26 @@ async function main() {
   }
 }
 
-main().catch(err => {
-  console.error('Fatal:', err.message || err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch(err => {
+    console.error('Fatal:', err.message || err);
+    process.exit(1);
+  });
+}
+
+// Called from server.js on startup: seeds DB from the pre-built JSON files.
+// No process.exit, no file writes — safe to call inside a running server.
+async function autoSeed() {
+  const db = require('../db');
+  if (!db.enabled()) return;
+  const bankPath   = path.join(OS_BANK_DIR, 'os_bank.json');
+  const papersPath = path.join(OS_BANK_DIR, 'os_papers.json');
+  if (!fs.existsSync(bankPath)) { console.log('OS autoSeed: os_bank.json missing, skipping.'); return; }
+  const allItems = JSON.parse(fs.readFileSync(bankPath, 'utf8')).questions || [];
+  const papers   = fs.existsSync(papersPath) ? JSON.parse(fs.readFileSync(papersPath, 'utf8')).papers || [] : [];
+  console.log(`\n[NSCT] Auto-seeding OS: ${allItems.length} items, ${papers.length} papers...`);
+  await seedToDb(allItems, papers);
+  console.log('[NSCT] OS auto-seed complete.');
+}
+
+module.exports = { runImport: main, autoSeed };

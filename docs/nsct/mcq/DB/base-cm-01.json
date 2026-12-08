@@ -1,0 +1,846 @@
+{
+ "course": "DB",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-001",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A library has books(id, title) and loans(book_id, member). Which query returns every title with the number of times it was loaned, including titles never loaned?",
+   "options": {
+    "A": "SELECT b.title, COUNT(l.member) FROM books b LEFT JOIN loans l ON l.book_id = b.id GROUP BY b.id, b.title;",
+    "B": "SELECT b.title, COUNT(*) FROM books b INNER JOIN loans l ON l.book_id = b.id GROUP BY b.title;",
+    "C": "SELECT title, COUNT(member) FROM books;",
+    "D": "SELECT b.title FROM books b, loans l GROUP BY b.title;"
+   },
+   "answer": "A",
+   "explanation": "LEFT JOIN keeps unloaned books and COUNT(l.member) counts zero for them.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "The inner join drops unloaned titles.",
+    "C": "Non-grouped column with aggregate.",
+    "D": "The comma join is a Cartesian product."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "cm-002",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Sales(region, amount) has 3 rows: (N,10), (N,20), (S,30). What does SELECT region, SUM(amount) FROM sales GROUP BY region HAVING SUM(amount) > 25 return?",
+   "options": {
+    "A": "(N,30) and (S,30)",
+    "B": "Only (S,30)",
+    "C": "(N,10), (N,20), (S,30)",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "N sums to 30 and S to 30; both exceed 25.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "N also sums to 30.",
+    "C": "HAVING works on groups, not rows.",
+    "D": "Both groups pass."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "cm-003",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Teams(id) has 6 rows and Players(team_id) has 40 rows, each player in one team. How many rows does Teams INNER JOIN Players ON id = team_id return?",
+   "options": {
+    "A": "40",
+    "B": "6",
+    "C": "46",
+    "D": "240"
+   },
+   "answer": "A",
+   "explanation": "Each player matches exactly one team, so every player row survives once.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That counts teams, not matches.",
+    "C": "Joins do not add row counts.",
+    "D": "That is the Cartesian product."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "cm-004",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "SELECT d.name, COUNT(*) FROM dept d LEFT JOIN emp e ON e.dept_id = d.id GROUP BY d.name; A department with no employees shows 1. Why?",
+   "options": {
+    "A": "COUNT(*) counts the single NULL-extended row; COUNT(e.id) would give 0",
+    "B": "LEFT JOIN adds a fake employee",
+    "C": "The department table has a duplicate",
+    "D": "GROUP BY adds 1"
+   },
+   "answer": "A",
+   "explanation": "Count a column from the right-hand table to ignore unmatched rows.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "No data is invented; the row is the outer-join row.",
+    "C": "Duplicates are not involved.",
+    "D": "GROUP BY adds nothing."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "cm-005",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "Which level of the ANSI three-schema architecture covers files, pages and storage structures?",
+   "options": {
+    "A": "Internal schema",
+    "B": "External schema",
+    "C": "Conceptual schema",
+    "D": "Application schema"
+   },
+   "answer": "A",
+   "explanation": "The internal level covers files, indexes and storage.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "External schemas are user views.",
+    "C": "Conceptual describes the whole logical structure.",
+    "D": "Not one of the three levels."
+   },
+   "topic": "Database concepts and architecture"
+  },
+  {
+   "id": "cm-006",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A change in disk layout does not require rewriting application queries. Which property is this?",
+   "options": {
+    "A": "Physical data independence",
+    "B": "Logical data independence",
+    "C": "Atomicity",
+    "D": "Referential integrity"
+   },
+   "answer": "A",
+   "explanation": "Physical independence separates the internal level from the conceptual level.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Logical independence is about the conceptual schema.",
+    "C": "Atomicity is a transaction property.",
+    "D": "Integrity concerns foreign keys."
+   },
+   "topic": "Database concepts and architecture"
+  },
+  {
+   "id": "cm-007",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which language statement is DDL rather than DML?",
+   "options": {
+    "A": "ALTER TABLE student ADD email TEXT;",
+    "B": "UPDATE student SET cgpa = 3;",
+    "C": "DELETE FROM student;",
+    "D": "SELECT * FROM student;"
+   },
+   "answer": "A",
+   "explanation": "DDL defines or changes structure; DML works on rows.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "UPDATE is DML.",
+    "C": "DELETE is DML.",
+    "D": "SELECT is a query (DQL)."
+   },
+   "topic": "Database concepts and architecture"
+  },
+  {
+   "id": "cm-008",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which component of a DBMS decides how to execute a SQL query efficiently?",
+   "options": {
+    "A": "Query optimiser",
+    "B": "Buffer manager",
+    "C": "Lock manager",
+    "D": "Log writer"
+   },
+   "answer": "A",
+   "explanation": "It compares plans using statistics and cost estimates.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "The buffer manager caches pages.",
+    "C": "Lock manager handles concurrency.",
+    "D": "The log writer handles recovery."
+   },
+   "topic": "Database concepts and architecture"
+  },
+  {
+   "id": "cm-009",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A table orders has a foreign key customer_id referencing customers(id) with ON DELETE CASCADE. What happens when customer 7 is deleted?",
+   "options": {
+    "A": "All orders of customer 7 are deleted too",
+    "B": "The deletion is blocked",
+    "C": "customer_id becomes 0",
+    "D": "Nothing changes in orders"
+   },
+   "answer": "A",
+   "explanation": "CASCADE propagates the delete to referencing rows.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That would be RESTRICT.",
+    "C": "No default value is set.",
+    "D": "Orders would be orphaned without the rule."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "cm-010",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which row can legally be inserted into Student(roll_no PRIMARY KEY, email UNIQUE) when (1,'a@x.com') exists?",
+   "options": {
+    "A": "(2, NULL)",
+    "B": "(1, 'b@x.com')",
+    "C": "(2, 'a@x.com')",
+    "D": "(NULL, 'c@x.com')"
+   },
+   "answer": "A",
+   "explanation": "A primary key cannot repeat or be NULL; UNIQUE columns usually allow NULL.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Duplicate primary key.",
+    "C": "Duplicate unique email.",
+    "D": "NULL is not allowed in a primary key."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "cm-011",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "How many candidate keys can a relation have, and how many primary keys?",
+   "options": {
+    "A": "Several candidate keys, exactly one primary key",
+    "B": "Exactly one of each",
+    "C": "Several primary keys",
+    "D": "No candidate keys"
+   },
+   "answer": "A",
+   "explanation": "The primary key is the candidate key chosen to identify rows.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "There can be many candidates.",
+    "C": "A table has only one primary key.",
+    "D": "Every relation has at least one candidate key."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "cm-012",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which constraint makes sure cgpa is never above 4.0?",
+   "options": {
+    "A": "CHECK (cgpa <= 4.0)",
+    "B": "UNIQUE (cgpa)",
+    "C": "FOREIGN KEY (cgpa)",
+    "D": "PRIMARY KEY (cgpa)"
+   },
+   "answer": "A",
+   "explanation": "CHECK constraints validate each row.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "UNIQUE forbids duplicates.",
+    "C": "Foreign keys reference other tables.",
+    "D": "Primary keys identify rows."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "cm-013",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "R has 10 rows and S has 4 rows. How many rows does R × S have, and how many columns if R has 3 and S has 2?",
+   "options": {
+    "A": "40 rows and 5 columns",
+    "B": "14 rows and 5 columns",
+    "C": "40 rows and 6 columns",
+    "D": "14 rows and 6 columns"
+   },
+   "answer": "A",
+   "explanation": "Rows multiply and columns add.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Rows multiply, not add.",
+    "C": "Columns add, not multiply.",
+    "D": "Both are wrong."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "cm-014",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which expression lists names of students who took no course, assuming Student(id, name) and Enrolled(id)?",
+   "options": {
+    "A": "π name (Student ⋈ (π id (Student) − π id (Enrolled)))",
+    "B": "π name (Student ∩ Enrolled)",
+    "C": "π name (Enrolled)",
+    "D": "σ name (Student × Enrolled)"
+   },
+   "answer": "A",
+   "explanation": "Set difference removes enrolled ids, then join to get names.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Intersection finds students who did enrol.",
+    "C": "Enrolled has no names.",
+    "D": "σ needs a condition."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "cm-015",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which pair of relations is union-compatible?",
+   "options": {
+    "A": "R(a INT, b TEXT) and S(x INT, y TEXT)",
+    "B": "R(a INT, b TEXT) and S(x TEXT, y INT)",
+    "C": "R(a INT) and S(x INT, y INT)",
+    "D": "R(a INT, b INT, c INT) and S(x INT)"
+   },
+   "answer": "A",
+   "explanation": "Same number of attributes with matching domains in order.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Domains are in a different order.",
+    "C": "Different arity.",
+    "D": "Different arity."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "cm-016",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "Relational division R ÷ S is used to answer which kind of question?",
+   "options": {
+    "A": "Which students took ALL courses in a given set?",
+    "B": "Which students took at least one course?",
+    "C": "Which students took no course?",
+    "D": "How many courses did each take?"
+   },
+   "answer": "A",
+   "explanation": "Division finds values related to every value in the divisor.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is a simple join.",
+    "C": "That is a difference.",
+    "D": "That needs aggregation."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "cm-017",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A hospital: each doctor treats many patients and each patient sees many doctors, with visit dates. How is it stored?",
+   "options": {
+    "A": "A Visit table with doctor_id, patient_id and date",
+    "B": "A doctor_id column in Patient only",
+    "C": "A patient list in Doctor",
+    "D": "One table with all columns repeated"
+   },
+   "answer": "A",
+   "explanation": "Many-to-many with its own attribute becomes a junction table.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That allows one doctor per patient.",
+    "C": "Lists break atomicity.",
+    "D": "Repetition causes anomalies."
+   },
+   "topic": "ER modelling"
+  },
+  {
+   "id": "cm-018",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "In a 1:1 relationship between Person and Passport, where may the foreign key sit?",
+   "options": {
+    "A": "In either table, usually on the side with total participation",
+    "B": "Only in Person",
+    "C": "Nowhere, they must be merged always",
+    "D": "In a third table always"
+   },
+   "answer": "A",
+   "explanation": "The foreign key can be placed on either side.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "It is not restricted to one table.",
+    "C": "Merging is optional.",
+    "D": "No third table is required."
+   },
+   "topic": "ER modelling"
+  },
+  {
+   "id": "cm-019",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "Employee reports to another Employee. What is this relationship called and how is it stored?",
+   "options": {
+    "A": "A recursive (unary) relationship, stored as a foreign key manager_id referencing the same table",
+    "B": "A ternary relationship in three tables",
+    "C": "A weak entity",
+    "D": "A multivalued attribute"
+   },
+   "answer": "A",
+   "explanation": "One entity set relates to itself.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "It involves one entity set.",
+    "C": "Weak entities depend on owners.",
+    "D": "It is not an attribute."
+   },
+   "topic": "ER modelling"
+  },
+  {
+   "id": "cm-020",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which ER feature represents \"a Manager is a kind of Employee\"?",
+   "options": {
+    "A": "Specialisation (ISA) hierarchy",
+    "B": "A weak entity",
+    "C": "A derived attribute",
+    "D": "A composite key"
+   },
+   "answer": "A",
+   "explanation": "Subclass entities inherit attributes from a superclass.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Weak entities depend on an owner for identity.",
+    "C": "Derived attributes are computed.",
+    "D": "Composite keys have several parts."
+   },
+   "topic": "ER modelling"
+  },
+  {
+   "id": "cm-021",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "R(P, Q, R) with P → Q and Q → R. Which of these is a candidate key?",
+   "options": {
+    "A": "P",
+    "B": "Q",
+    "C": "R",
+    "D": "QR"
+   },
+   "answer": "A",
+   "explanation": "P⁺ = {P, Q, R}, so P determines every attribute.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Q⁺ = {Q, R} lacks P.",
+    "C": "R determines only itself.",
+    "D": "QR lacks P."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "cm-022",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "F = {A → B, C → D}, relation R(A, B, C, D, E). What is the candidate key?",
+   "options": {
+    "A": "ACE",
+    "B": "AC",
+    "C": "ABCD",
+    "D": "E"
+   },
+   "answer": "A",
+   "explanation": "A, C and E never appear on a right side, so all are in the key; ACE⁺ covers everything.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "AC lacks E.",
+    "C": "ABCD lacks E.",
+    "D": "E alone is not enough."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "cm-023",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Rows (1, x), (2, x), (3, y) are in R(A, B). Which FD is violated?",
+   "options": {
+    "A": "B → A",
+    "B": "A → B",
+    "C": "Both",
+    "D": "Neither"
+   },
+   "answer": "A",
+   "explanation": "x appears with 1 and 2, so B does not determine A.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Each A has one B, so A → B holds.",
+    "C": "A → B is not violated.",
+    "D": "B → A is violated."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "cm-024",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Result(student_id, course, instructor, room) with course → instructor, and key (student_id, course). Which problem exists?",
+   "options": {
+    "A": "Partial dependency: instructor depends only on course",
+    "B": "Transitive dependency of room",
+    "C": "A multivalued attribute",
+    "D": "No problem"
+   },
+   "answer": "A",
+   "explanation": "This violates 2NF because the dependency is on part of the key.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "No FD is given for room.",
+    "C": "Values are atomic.",
+    "D": "A partial dependency does exist here."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "cm-025",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "Sales(order_id, product, price, qty) where product → price and key is (order_id, product). What is the best decomposition?",
+   "options": {
+    "A": "Product(product, price) and OrderLine(order_id, product, qty)",
+    "B": "Price(price, qty) and Order(order_id)",
+    "C": "One table with price repeated",
+    "D": "Split qty into its own table only"
+   },
+   "answer": "A",
+   "explanation": "Removing the partial dependency removes the repeated price.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That loses the product link.",
+    "C": "Repetition remains.",
+    "D": "Price still depends on part of the key."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "cm-026",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A data warehouse fact table repeats the customer city in every row on purpose. Why?",
+   "options": {
+    "A": "Denormalisation speeds up read-heavy analytics at the cost of redundancy",
+    "B": "The designer forgot normal forms",
+    "C": "It is required by SQL",
+    "D": "It reduces storage"
+   },
+   "answer": "A",
+   "explanation": "Warehouse designs trade normalisation for fewer joins.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "It is a deliberate choice.",
+    "C": "SQL does not require it.",
+    "D": "Redundancy increases storage."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "cm-027",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which query lists employees paid more than Ali?",
+   "options": {
+    "A": "SELECT name FROM emp WHERE salary > (SELECT salary FROM emp WHERE name = 'Ali');",
+    "B": "SELECT name FROM emp WHERE salary > 'Ali';",
+    "C": "SELECT name FROM emp HAVING salary > Ali;",
+    "D": "SELECT name, salary FROM emp ORDER BY Ali;"
+   },
+   "answer": "A",
+   "explanation": "A scalar subquery supplies Ali's salary (assuming one Ali).",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Compares a number with a string.",
+    "C": "Invalid HAVING.",
+    "D": "Invalid ORDER BY."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "cm-028",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "SELECT name FROM s WHERE id NOT IN (SELECT sid FROM e); Table e contains one row with sid NULL. What happens?",
+   "options": {
+    "A": "No rows are returned",
+    "B": "All students are returned",
+    "C": "Only students with NULL ids",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "NOT IN with a NULL gives UNKNOWN for every comparison.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "No row evaluates to TRUE.",
+    "C": "NULL does not match ids.",
+    "D": "The query is valid."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "cm-029",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which query finds departments that have at least one employee earning above 100000?",
+   "options": {
+    "A": "SELECT name FROM dept d WHERE EXISTS (SELECT 1 FROM emp e WHERE e.dept_id = d.id AND e.salary > 100000);",
+    "B": "SELECT name FROM dept WHERE salary > 100000;",
+    "C": "SELECT name FROM dept WHERE NOT EXISTS (SELECT 1 FROM emp);",
+    "D": "SELECT dept_id FROM emp WHERE salary;"
+   },
+   "answer": "A",
+   "explanation": "A correlated EXISTS tests for one qualifying row.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "dept has no salary column.",
+    "C": "That tests for an empty emp table.",
+    "D": "Invalid condition."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "cm-030",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "T1 transfers 100 from A to B. A crash happens after the debit and before the credit. After recovery, A has its original balance. Which property made this happen?",
+   "options": {
+    "A": "Atomicity",
+    "B": "Durability",
+    "C": "Isolation",
+    "D": "Consistency of the schema only"
+   },
+   "answer": "A",
+   "explanation": "The incomplete transaction was undone.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Durability preserves committed work.",
+    "C": "Isolation concerns concurrency.",
+    "D": "Atomicity, not schema checks, is the cause."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "cm-031",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "T1 reads x twice; between the reads T2 updates x and commits. T1 sees two different values. At which level is this still allowed?",
+   "options": {
+    "A": "READ COMMITTED",
+    "B": "REPEATABLE READ",
+    "C": "SERIALIZABLE",
+    "D": "None of the standard levels"
+   },
+   "answer": "A",
+   "explanation": "READ COMMITTED prevents dirty reads only.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "It is prevented there.",
+    "C": "It is prevented there.",
+    "D": "READ COMMITTED allows it."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "cm-032",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "Which is the best way to avoid two buyers taking the last ticket?",
+   "options": {
+    "A": "SELECT ... FOR UPDATE on the ticket row inside one transaction",
+    "B": "Check in the browser first",
+    "C": "Run two queries without a transaction",
+    "D": "Disable locks"
+   },
+   "answer": "A",
+   "explanation": "The lock makes the second buyer wait and see the updated count.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Browsers cannot guard the database.",
+    "C": "Two steps can interleave.",
+    "D": "Locks are what protect it."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "cm-033",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Which index best speeds up WHERE dept = 'CS' AND year = 2024 ORDER BY cgpa DESC?",
+   "options": {
+    "A": "Composite index on (dept, year, cgpa)",
+    "B": "Separate indexes on cgpa only",
+    "C": "No index",
+    "D": "Index on name"
+   },
+   "answer": "A",
+   "explanation": "Equality columns first, then the sort column.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Does not serve the filters.",
+    "C": "A full scan and sort is needed.",
+    "D": "name is not used."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "cm-034",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A table has an index on status, where 98% of rows are 'done'. Why is the index useless for status = 'done'?",
+   "options": {
+    "A": "The value is not selective: most rows match, so a scan is cheaper",
+    "B": "Indexes cannot hold strings",
+    "C": "The index is corrupted",
+    "D": "status is a keyword"
+   },
+   "answer": "A",
+   "explanation": "Reading most of the table via an index is slower than a scan.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Strings are fine.",
+    "C": "Nothing indicates corruption.",
+    "D": "Names do not matter."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "cm-035",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A mistaken UPDATE ruined data at 11:15. The nightly full backup and the WAL archive exist. What is the recovery plan?",
+   "options": {
+    "A": "Restore the full backup and replay the WAL up to 11:14",
+    "B": "Restore the full backup only",
+    "C": "Rebuild indexes",
+    "D": "Run VACUUM"
+   },
+   "answer": "A",
+   "explanation": "Point-in-time recovery stops just before the error.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That loses the day's legitimate work.",
+    "C": "Indexes do not hold the old data.",
+    "D": "VACUUM does not restore data."
+   },
+   "topic": "Backup and recovery"
+  }
+ ]
+}

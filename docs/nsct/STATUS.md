@@ -15,13 +15,13 @@ Last updated: 2026-12-08 (by Claude, while the owner was asleep).
 ## Done
 | Item | Where | State |
 | --- | --- | --- |
-| Practice-test engine + review fixes | PR #5 (`nsct-mock-engine`) | Waiting for merge approval |
+| Practice-test engine + review fixes | PR #5 | Merged into v8-test |
 | Domain-course seeding fix | PR #6 | Merged |
-| PF: 11 subtopics x 30 + 150 mock = 480 MCQs | PR #7 (`nsct-mcq-pf`) | Waiting for merge approval |
+| PF: 11 subtopics x 30 + 150 mock = 480 MCQs | PR #7 | Merged into v8-test |
 | OOP: subtopics written so far (see below) | branch `nsct-mcq-oop` | In progress |
 
 ## In progress
-- OOP: done Classes and objects, Constructors and destructors, Encapsulation and access modifiers. Left: Polymorphism and Virtual Functions, Static members, Overloading, Composition and aggregation, Inheritance, Abstract classes and interfaces, Templates and generics, Exception handling, then the 150-question mock pool.
+- OOP: done Classes and objects, Constructors and destructors, Encapsulation and access modifiers, Inheritance, Polymorphism and Virtual Functions. Left: Static members, Overloading, Composition and aggregation, Abstract classes and interfaces, Templates and generics, Exception handling, then the 150-question mock pool.
 
 ## Left for Standard
 1. Core courses: OOP (finish), DB, DS, IS, AI, CN, SE, OS, AOA. OS, CN, AOA, DS and DB have legacy bank questions (pool `base`) that already build some tests; new files are needed to fill each subtopic to 30 and each course to 150 mock questions.
@@ -40,4 +40,4 @@ Rough size: about 20,900 MCQs for Standard in total. About 810 are written so fa
 ## Judgement calls made
 - The "options must be different" check is now case-sensitive, so string-output answers like `Hello` and `hello` can both be options.
 - PR #5 review: legacy Single Course entitlements with no course still mean full access, so existing buyers are not locked out. The other review findings are fixed or answered on the PR.
-- Merging into `v8-test` was blocked by the safety system while the owner slept, so the PRs are open and waiting for a one-tap approval in the project thread.
+- The owner approved merging finished courses into `v8-test` as they complete (2026-12-08).

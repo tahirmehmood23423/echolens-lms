@@ -20,11 +20,30 @@ async function userEntitlements(userId) {
   return rows;
 }
 
+async function isEnrolled(userId) {
+  try {
+    const { rows } = await db.query(
+      `SELECT 1 FROM nsct_registrations
+       WHERE enrolled_user_id = $1 AND payment_stage = 'enrolled' LIMIT 1`,
+      [userId]
+    );
+    return rows.length > 0;
+  } catch {
+    return false;
+  }
+}
+
 async function checkAccess(userId, courseCode, contentType) {
   if (contentType === 'diagnostic' || contentType === 'sample_topics' || contentType === 'sample_questions') {
     return true;
   }
 
+  // Anyone with payment_stage = 'enrolled' in registrations gets full paid access
+  if (contentType === 'bank_questions' || contentType === 'paid_notes' || contentType === 'mock_test') {
+    if (await isEnrolled(userId)) return true;
+  }
+
+  // Fall back to entitlement-based access (manual grants, university batches, etc.)
   const entitlements = await userEntitlements(userId);
   if (!entitlements.length) return false;
 
@@ -43,7 +62,6 @@ async function checkAccess(userId, courseCode, contentType) {
     }
 
     if (access === true) return true;
-    // null course_code = no restriction was set at grant time → treat as all courses
     if (access === 'scoped' && (!ent.course_code || ent.course_code === courseCode)) return true;
   }
 
@@ -51,14 +69,18 @@ async function checkAccess(userId, courseCode, contentType) {
 }
 
 async function userAccessSummary(userId) {
+  const enrolled = await isEnrolled(userId);
   const entitlements = await userEntitlements(userId);
+
   const result = {
-    has_paid: entitlements.length > 0,
+    has_paid: enrolled || entitlements.length > 0,
     products: entitlements.map(e => e.product_slug),
-    bank_courses: [],
-    notes_courses: [],
-    has_mocks: false,
+    bank_courses: enrolled ? 'all' : [],
+    notes_courses: enrolled ? 'all' : [],
+    has_mocks: enrolled,
   };
+
+  if (enrolled) return result;
 
   for (const ent of entitlements) {
     const product = PRODUCTS[ent.product_slug];
@@ -78,7 +100,7 @@ async function userAccessSummary(userId) {
       result.notes_courses = 'all';
     } else if (product.paid_notes === 'scoped') {
       if (!ent.course_code) {
-        result.notes_courses = 'all'; // no course restriction = full access
+        result.notes_courses = 'all';
       } else if (result.notes_courses !== 'all') {
         result.notes_courses.push(ent.course_code);
       }

@@ -19,17 +19,18 @@ Last updated: 2026-12-08 (by Claude, while the owner was asleep).
 | Domain-course seeding fix | PR #6 | Merged |
 | PF: 11 subtopics x 30 + 150 mock = 480 MCQs | PR #7 | Merged into v8-test |
 | OOP: 11 subtopics x 30 = 330 MCQs | PR #8 | Merged into v8-test |
+| OOP: course-mock pool, 150 MCQs | PR #9 | Merged into v8-test |
 | Robust MCQ seeding + admin MCQ/test counts | PR #8 | Merged into v8-test |
 
 ## In progress
-- OOP: course-mock pool (150 MCQs) on branch `nsct-mcq-oop2`.
+- Next: DB (12 subtopics). The legacy DB bank has 80 questions already in the base pool.
 
 ## Left for Standard
-1. Core courses: OOP (finish), DB, DS, IS, AI, CN, SE, OS, AOA. OS, CN, AOA, DS and DB have legacy bank questions (pool `base`) that already build some tests; new files are needed to fill each subtopic to 30 and each course to 150 mock questions.
+1. Core courses: DB, DS, IS, AI, CN, SE, OS, AOA. OS, CN, AOA, DS and DB have legacy bank questions (pool `base`) that already build some tests; new files are needed to fill each subtopic to 30 and each course to 150 mock questions.
 2. The 29 domain courses, in this order: AI, CS, SE, DS, CY, BI, ISY, MG, IT, CE. These have notes only and no MCQs yet.
 3. The `standard_full` pool: 15 per course.
 
-Rough size: about 20,900 MCQs for Standard in total. About 810 are written so far.
+Rough size: about 20,900 MCQs for Standard in total. About 960 are written so far (PF and OOP are complete).
 
 If MCQs do not show on the live site, open the admin dashboard: the Course Content card shows the MCQs and tests per course and the last import result. "Re-run content import" re-runs every seeder.
 

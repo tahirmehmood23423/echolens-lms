@@ -5857,6 +5857,7 @@ if (looksLikeProductionDeploy && !db.enabled()) {
         try {
           await require('./nsct/import-os-bank').autoSeed();
           await require('./nsct/import-cn-bank').autoSeed();
+          await require('./nsct/import-pf-notes').autoSeed();
         } catch (e) {
           console.error('NSCT auto-seed error (non-fatal):', e.message);
         }

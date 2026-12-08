@@ -61,38 +61,32 @@
           <input type="radio" name="product_slug" value="single_course" style="display:none">
           <div class="plan-tag">Single Course</div>
           <h4 style="margin:0 0 2px">Rs 399</h4>
-          <p style="margin:4px 0 0;font-size:0.82rem;color:var(--gray-500)">Full notes + question bank for one course</p>
+          <p style="margin:4px 0 0;font-size:0.82rem;color:var(--gray-500)">One course: full notes, 3 course mocks and 3 tests per subtopic</p>
+        </label>
+        <label class="plan-option hidden" data-slug="bundle_5" id="bundlePlan" style="display:none">
+          <input type="radio" name="product_slug" value="bundle_5" style="display:none">
+          <div class="plan-tag">Bundle of 5</div>
+          <h4 style="margin:0 0 2px" id="bundlePrice"></h4>
+          <p style="margin:4px 0 0;font-size:0.82rem;color:var(--gray-500)">Any 5 courses: full notes, course mocks and subtopic tests</p>
         </label>
         <label class="plan-option" data-slug="complete_pack">
           <input type="radio" name="product_slug" value="complete_pack" style="display:none">
           <div class="plan-tag">Standard</div>
           <h4 style="margin:0 0 2px">Rs 2,499</h4>
-          <p style="margin:4px 0 0;font-size:0.82rem;color:var(--gray-500)">All 10 core courses, domain papers, 6 mocks, 5 Part B gradings</p>
+          <p style="margin:4px 0 0;font-size:0.82rem;color:var(--gray-500)">All courses and their tests, 3 full NSCT mocks, 5 Part B gradings</p>
         </label>
         <label class="plan-option" data-slug="pro">
           <input type="radio" name="product_slug" value="pro" style="display:none">
           <div class="plan-tag">Premium</div>
           <h4 style="margin:0 0 2px">Rs 3,999</h4>
-          <p style="margin:4px 0 0;font-size:0.82rem;color:var(--gray-500)">Standard + unlimited Part B, live sessions, second sitting</p>
+          <p style="margin:4px 0 0;font-size:0.82rem;color:var(--gray-500)">Standard + hard extras: 10 full mocks, 10 course mocks, 10 tests per subtopic; unlimited Part B, live sessions</p>
         </label>
       </div>
 
-      <!-- Course selector — only shown when single_course is selected -->
+      <!-- Course picker: shown for Single Course (pick 1) and Bundle of 5 (pick 5) -->
       <div class="form-group" id="coursePickWrap" style="display:none">
-        <label for="course_pref">Which course? <span style="color:var(--gray-400);font-weight:400">(choose one)</span></label>
-        <select id="course_pref" name="course_pref">
-          <option value="">— select a course —</option>
-          <option value="OS">Operating Systems (EL-I-OS)</option>
-          <option value="CN">Computer Networks (EL-I-CN)</option>
-          <option value="DS">Data Structures (EL-I-DS)</option>
-          <option value="DB">Databases (EL-I-DB)</option>
-          <option value="IS">Information Security (EL-I-IS)</option>
-          <option value="SP">Software Project Management (EL-I-SP)</option>
-          <option value="OOP">Object-Oriented Programming (EL-I-OOP)</option>
-          <option value="AL">Algorithms (EL-I-AL)</option>
-          <option value="DL">Digital Logic &amp; Design (EL-I-DL)</option>
-          <option value="CO">Computer Organisation (EL-I-CO)</option>
-        </select>
+        <label id="coursePickLabel">Which course?</label>
+        <div id="coursePick" style="max-height:260px;overflow:auto;border:1px solid var(--gray-200);border-radius:8px;padding:8px 12px;font-size:0.88rem"></div>
       </div>
 
       <div class="form-group">
@@ -130,13 +124,59 @@
 <script>
 'use strict';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const VALID_SLUGS = ['mock_pass', 'single_course', 'complete_pack', 'pro'];
+const VALID_SLUGS = ['mock_pass', 'single_course', 'bundle_5', 'complete_pack', 'pro'];
+const PICK_COUNT = { single_course: 1, bundle_5: 5 };
+const PROGRAMME_NAMES = { AI: 'BS Artificial Intelligence', CS: 'BS Computer Science', SE: 'BS Software Engineering', DS: 'BS Data Science', CY: 'BS Cyber Security', BI: 'BS Bioinformatics', ISY: 'BS Information Systems', MG: 'BS Multimedia & Gaming', IT: 'BS Information Technology', CE: 'BS Computer Engineering' };
 const params = new URLSearchParams(location.search);
 const preselect = VALID_SLUGS.includes(params.get('product')) ? params.get('product') : 'complete_pack';
 
 function updateCoursePicker(slug) {
   const wrap = document.getElementById('coursePickWrap');
-  if (wrap) wrap.style.display = slug === 'single_course' ? '' : 'none';
+  const n = PICK_COUNT[slug];
+  wrap.style.display = n ? '' : 'none';
+  if (!n) return;
+  document.getElementById('coursePickLabel').textContent = n === 1 ? 'Which course? (choose 1)' : 'Which courses? (choose ' + n + ')';
+  document.querySelectorAll('#coursePick input').forEach((i) => { i.type = n === 1 ? 'radio' : 'checkbox'; });
+}
+
+function pickedCourses() {
+  return [...document.querySelectorAll('#coursePick input:checked')].map((i) => i.value);
+}
+
+async function loadCourses() {
+  try {
+    const d = await (await fetch('/api/nsct/courses')).json();
+    const groups = new Map([['Computing Core', []]]);
+    d.courses.forEach((c) => {
+      if (c.section !== 'II') return groups.get('Computing Core').push(c);
+      String(c.programme).split(',').slice(0, 1).forEach((p) => {
+        const g = PROGRAMME_NAMES[p] || p;
+        if (!groups.has(g)) groups.set(g, []);
+        groups.get(g).push({ ...c, shared: String(c.programme).includes(',') ? ' (also ' + String(c.programme).split(',').slice(1).join(', ') + ')' : '' });
+      });
+    });
+    let html = '';
+    groups.forEach((list, name) => {
+      html += '<div style="font-weight:700;margin:8px 0 4px">' + esc(name) + '</div>';
+      list.forEach((c) => {
+        html += '<label style="display:flex;align-items:center;gap:8px;margin:3px 0;font-weight:400;cursor:pointer"><input type="checkbox" name="course_pick" value="' + esc(c.code) + '" style="width:auto;margin:0;flex:none"> <span>' + esc(c.name) + esc(c.shared || '') + '</span></label>';
+      });
+    });
+    document.getElementById('coursePick').innerHTML = html;
+    const sel = document.querySelector('.plan-option.selected');
+    if (sel) updateCoursePicker(sel.dataset.slug);
+  } catch { /* the form still works for full packages */ }
+}
+
+async function loadBundle() {
+  try {
+    const d = await (await fetch('/api/nsct/products')).json();
+    const b = d.products.find((p) => p.slug === 'bundle_5');
+    if (!b) return;
+    document.getElementById('bundlePrice').textContent = 'Rs ' + Number(b.price_pkr).toLocaleString('en-PK');
+    const el = document.getElementById('bundlePlan');
+    el.style.display = ''; el.classList.remove('hidden');
+  } catch { /* bundle stays hidden */ }
 }
 
 document.querySelectorAll('.plan-option').forEach((el) => {
@@ -149,6 +189,8 @@ document.querySelectorAll('.plan-option').forEach((el) => {
   });
 });
 updateCoursePicker(preselect);
+loadCourses();
+loadBundle();
 
 document.getElementById('regForm').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -159,7 +201,9 @@ document.getElementById('regForm').addEventListener('submit', async (e) => {
   btn.disabled = true;
   try {
     if (!f.product_slug.value) { err.textContent = 'Select a plan to continue.'; err.style.display = ''; btn.disabled = false; return; }
-    if (f.product_slug.value === 'single_course' && f.course_pref && !f.course_pref.value) { err.textContent = 'Select which course you would like.'; err.style.display = ''; btn.disabled = false; return; }
+    const need = PICK_COUNT[f.product_slug.value];
+    const courses = need ? pickedCourses() : [];
+    if (need && courses.length !== need) { err.textContent = need === 1 ? 'Select which course you would like.' : 'Select exactly ' + need + ' courses (' + courses.length + ' selected).'; err.style.display = ''; btn.disabled = false; return; }
     const res = await fetch('/api/nsct/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -167,8 +211,7 @@ document.getElementById('regForm').addEventListener('submit', async (e) => {
         name: f.name.value.trim(), email: f.email.value.trim(), whatsapp: f.whatsapp.value.trim(),
         city: f.city.value.trim(), discount_code: f.discount_code.value.trim(),
         product_slug: f.product_slug.value, company: f.company.value,
-        note: f.product_slug.value === 'single_course' && f.course_pref && f.course_pref.value
-          ? 'Course preference: ' + f.course_pref.value : '',
+        course_codes: courses,
       }),
     });
     const d = await res.json();

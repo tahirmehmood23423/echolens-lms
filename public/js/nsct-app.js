@@ -84,6 +84,7 @@ function route() {
   if (view === 'leaderboard') return showLeaderboard();
   if (view === 'discuss' && params[0]) return showDiscuss(params[0]);
   if (view === 'dashboard') return showDashboard();
+  if (view === 'mocks') return showFullMocks(params[0]);
   if (view === 'admin') return showAdmin();
   showDiagnosticIntro();
 }
@@ -156,6 +157,8 @@ function renderDashSidebar(sidebarId, activeId) {
       svg: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>' },
     { id: 'diagnostic', label: 'Take Diagnostic', href: '#diagnostic',
       svg: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>' },
+    { id: 'mocks', label: 'Full NSCT Mocks', href: '#mocks',
+      svg: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>' },
     { id: 'practice', label: 'Practice Quiz', href: '#lessons',
       svg: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>' },
     { id: 'leaderboard', label: 'Leaderboard', href: '#leaderboard',
@@ -243,6 +246,33 @@ async function startDiagnostic() {
   if (!currentUser) { window.location.href = '/login'; return; }
   try {
     const data = await post('/diagnostic/start');
+    beginAttempt(data);
+    track('diagnostic_start', { attempt_id: data.attempt_id });
+  } catch (ex) {
+    if (ex.message.includes('all your free')) {
+      document.getElementById('diagStartBtn').classList.add('hidden');
+      document.getElementById('diagUsed').classList.remove('hidden');
+    } else {
+      alert(ex.message);
+    }
+  }
+}
+
+// Start or resume any practice test (course mock, subtopic test, full NSCT mock).
+async function startTest(testCode) {
+  if (!currentUser) { window.location.href = '/login'; return; }
+  try {
+    const data = await post('/tests/' + encodeURIComponent(testCode) + '/start');
+    beginAttempt(data);
+  } catch (ex) {
+    alert(ex.message);
+  }
+}
+
+function beginAttempt(data) {
+  {
+    const title = document.getElementById('testTitle');
+    if (title) title.textContent = data.test && data.test.title ? data.test.title : 'NSCT Diagnostic';
     testState = {
       attemptId: data.attempt_id,
       questions: data.questions,
@@ -264,14 +294,6 @@ async function startDiagnostic() {
     renderQuestion();
     startTimer();
     startAutoSave();
-    track('diagnostic_start', { attempt_id: data.attempt_id });
-  } catch (ex) {
-    if (ex.message.includes('all your free')) {
-      document.getElementById('diagStartBtn').classList.add('hidden');
-      document.getElementById('diagUsed').classList.remove('hidden');
-    } else {
-      alert(ex.message);
-    }
   }
 }
 
@@ -329,7 +351,7 @@ function startAutoSave() {
       flagged: !!testState.flags[q.id],
       time_spent: 0,
     }));
-    post('/diagnostic/' + testState.attemptId + '/save', { answers }).catch(() => {});
+    post('/attempts/' + testState.attemptId + '/save', { answers }).catch(() => {});
   }, 15000);
 }
 
@@ -449,7 +471,7 @@ async function submitDiagnostic() {
       time_spent: 0,
     }));
     const aid = testState.attemptId;
-    await post('/diagnostic/' + aid + '/submit', { answers });
+    await post('/attempts/' + aid + '/submit', { answers });
     testState = null;
     location.hash = '#results/' + aid;
   } catch (ex) {
@@ -477,9 +499,15 @@ async function showResults(attemptId) {
     html += '<div class="band-badge band-' + bandClass + '">' + esc(a.band) + '</div>';
     html += '</div>';
 
-    // Score by course
-    html += '<div class="card mb-24"><h3 style="color:var(--navy); margin-bottom:12px;">Score by Course</h3><div class="bar-chart">';
-    Object.entries(data.by_course).forEach(([code, d]) => {
+    const isDiag = !data.test || data.test.code === 'NSCT-DIAG-01';
+    const testName = isDiag ? 'NSCT Diagnostic' : data.test.title;
+    if (!isDiag) html = '<h2 style="color:var(--navy); margin-bottom:12px;">' + esc(testName) + '</h2>' + html;
+
+    // Score by course (full mocks, diagnostic) or by subtopic (course tests)
+    const singleCourse = Object.keys(data.by_course).length === 1;
+    const breakdown = singleCourse && data.by_topic ? data.by_topic : data.by_course;
+    html += '<div class="card mb-24"><h3 style="color:var(--navy); margin-bottom:12px;">Score by ' + (singleCourse ? 'Topic' : 'Course') + '</h3><div class="bar-chart">';
+    Object.entries(breakdown).forEach(([code, d]) => {
       const pct = d.total > 0 ? Math.round((d.correct / d.total) * 100) : 0;
       html += '<div class="bar-row">';
       html += '<span class="bar-label">' + esc(code) + '</span>';
@@ -503,7 +531,7 @@ async function showResults(attemptId) {
     html += '</div></div>';
 
     // Weak courses
-    if (data.weak_courses.length) {
+    if (data.weak_courses.length && !singleCourse) {
       html += '<div class="card mb-24"><h3 style="color:var(--navy); margin-bottom:12px;">Your 3 Weakest Courses</h3>';
       data.weak_courses.forEach(wc => {
         html += '<div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--gray-200);">';
@@ -526,7 +554,7 @@ async function showResults(attemptId) {
       q.options.forEach((opt, j) => {
         const letter = String.fromCharCode(65 + j);
         let optCls = '';
-        if (opt.label === q.answer) optCls = 'correct';
+        if (letter === (q.answer_display || q.answer)) optCls = 'correct';
         else if (letter === q.chosen && !q.is_correct) optCls = 'wrong';
         const youPicked = letter === q.chosen ? ' (your answer)' : '';
         html += '<li class="option-item ' + optCls + '" style="cursor:default;">';
@@ -536,13 +564,18 @@ async function showResults(attemptId) {
       });
       html += '</ul>';
       html += '<div style="margin-top:12px; padding:12px; background:var(--gray-50); border-radius:8px; font-size:0.9rem;">';
-      html += '<strong>Correct answer: ' + esc(q.answer) + '</strong><br>';
+      const key = q.answer_display || q.answer;
+      const why = q.why_display || q.why;
+      html += '<strong>Correct answer: ' + esc(key) + '</strong><br>';
       html += '<p style="margin:8px 0;">' + esc(q.explanation) + '</p>';
-      if (q.why) {
+      if (q.chosen && !q.is_correct && why && why[q.chosen]) {
+        html += '<p style="margin:8px 0; padding:8px 10px; border-left:3px solid #dc2626; background:#fef2f2;"><strong>Why your answer (' + esc(q.chosen) + ') is wrong:</strong> ' + esc(why[q.chosen]) + '</p>';
+      }
+      if (why) {
         html += '<p style="margin-top:8px; font-weight:600;">Why the other options are wrong:</p>';
         ['A', 'B', 'C', 'D'].forEach(l => {
-          if (l !== q.answer && q.why[l]) {
-            html += '<p style="margin:2px 0;"><strong>' + l + '.</strong> ' + esc(q.why[l]) + '</p>';
+          if (l !== key && l !== q.chosen && why[l]) {
+            html += '<p style="margin:2px 0;"><strong>' + l + '.</strong> ' + esc(why[l]) + '</p>';
           }
         });
       }
@@ -553,13 +586,104 @@ async function showResults(attemptId) {
     // Share card
     html += '<div class="share-card mb-24">';
     html += '<div class="share-score">I scored ' + a.score + ' out of ' + a.total + '</div>';
-    html += '<div class="share-text">on the EchoLens NSCT Diagnostic</div>';
+    html += '<div class="share-text">on the EchoLens ' + esc(testName) + '</div>';
     html += '<p style="font-size:0.8rem; opacity:0.7;">EchoLens NSCT Prep</p>';
     html += '</div>';
 
-    // Pricing CTA
-    html += renderPricingBlock();
+    // Pricing CTA (diagnostic only); course tests link back to their course
+    if (isDiag) html += renderPricingBlock();
+    else if (data.test.kind === 'full_mock') html += '<p><a class="btn btn-teal" href="#mocks">Back to full mocks</a></p>';
+    else html += '<p><a class="btn btn-teal" href="#lesson/' + esc(Object.keys(data.by_course)[0] || '') + '">Back to the course</a></p>';
 
+    area.innerHTML = html;
+  } catch (ex) {
+    area.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
+  }
+}
+
+// ---- PRACTICE TESTS: course mocks, subtopic tests (course page) and full NSCT mocks ----
+const LOCK_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+
+function testButton(t, label) {
+  if (t.locked) {
+    return '<a class="test-chip locked" href="/nsct#pricing" title="' + (t.tier === 'premium' ? 'Premium' : 'Unlock with a package') + '">' + LOCK_SVG + ' ' + esc(label) + '</a>';
+  }
+  const state = t.in_progress ? ' in-progress' : t.attempts ? ' done' : '';
+  const score = t.attempts && t.best != null ? ' · ' + t.best + '/' + t.question_count : '';
+  let html = '<button class="test-chip' + state + (t.tier === 'premium' ? ' premium' : '') + '" onclick="startTest(\'' + esc(t.code) + '\')" title="'
+    + (t.in_progress ? 'Resume' : t.attempts ? 'Retake' : 'Start') + ' · ' + t.question_count + ' MCQs · ' + t.duration_minutes + ' min">'
+    + esc(label) + score + '</button>';
+  if (t.last_attempt_id) html += '<a class="test-review-link" href="#results/' + t.last_attempt_id + '">review</a>';
+  return html;
+}
+
+async function loadCourseTests(code) {
+  const box = document.getElementById('courseTests');
+  if (!box) return;
+  try {
+    const data = await api('/courses/' + code + '/tests');
+    if (!data.tests.length) return;
+    const mocks = data.tests.filter(t => t.kind === 'course_mock');
+    const subtopic = data.tests.filter(t => t.kind === 'subtopic_test');
+    let html = '<div class="course-tests-section">';
+    html += '<div class="course-topics-heading">Practice Tests</div>';
+    html += '<p class="course-tests-note">Every answer comes with an explanation and the reason each wrong option is wrong. No question repeats across your package.</p>';
+    if (mocks.length) {
+      html += '<div class="course-tests-group"><div class="course-tests-label">Course mocks · 50 MCQs · 100 min</div><div class="test-chip-row">';
+      mocks.forEach(t => { html += testButton(t, 'Mock ' + t.seq + (t.tier === 'premium' ? ' ★' : '')); });
+      html += '</div></div>';
+    }
+    if (subtopic.length) {
+      const byTopic = new Map();
+      subtopic.forEach(t => {
+        if (!byTopic.has(t.topic_id)) byTopic.set(t.topic_id, { title: t.topic_title, sort: t.topic_sort, tests: [] });
+        byTopic.get(t.topic_id).tests.push(t);
+      });
+      html += '<div class="course-tests-group"><div class="course-tests-label">Subtopic tests · 10 MCQs · 20 min</div>';
+      [...byTopic.values()].sort((a, b) => a.sort - b.sort).forEach(g => {
+        html += '<div class="subtopic-test-row"><div class="subtopic-test-title">' + esc(g.title) + '</div><div class="test-chip-row">';
+        g.tests.sort((a, b) => a.seq - b.seq).forEach(t => { html += testButton(t, 'Test ' + t.seq + (t.tier === 'premium' ? ' ★' : '')); });
+        html += '</div></div>';
+      });
+      html += '</div>';
+    }
+    if (data.tests.some(t => t.tier === 'premium')) html += '<p class="course-tests-note">★ Premium tests use hard questions.</p>';
+    html += '</div>';
+    box.innerHTML = html;
+  } catch (ex) {
+    box.innerHTML = '';
+  }
+}
+
+async function showFullMocks(programme) {
+  showView('study');
+  renderStudySidebar(null);
+  const area = document.getElementById('studyMain');
+  area.innerHTML = '<p class="text-center">Loading...</p>';
+  if (!currentUser) { window.location.href = '/login'; return; }
+  try {
+    const data = await api('/full-mocks' + (programme ? '?programme=' + encodeURIComponent(programme) : ''));
+    let html = '<div class="lesson-body" style="max-width:820px">';
+    html += '<h1 style="color:var(--navy); margin-bottom:6px;">Full NSCT Mock Exams</h1>';
+    html += '<p style="color:var(--gray-500); margin-bottom:16px;">Each mock follows the HEC paper: about 60 MCQs in 2 hours. 45 come from the 10 Computing Core courses (Section I) and 15 from your programme\'s 3 domain courses (Section II).</p>';
+    if (!data.programmes.length) {
+      html += '<div class="alert alert-info">Full mocks are being prepared and will appear here soon.</div></div>';
+      area.innerHTML = html;
+      return;
+    }
+    html += '<label style="font-weight:600; margin-right:8px;">Programme</label><select onchange="location.hash=\'#mocks/\' + this.value" style="margin-bottom:16px;">';
+    data.programmes.forEach(p => {
+      html += '<option value="' + esc(p) + '"' + (p === data.programme ? ' selected' : '') + '>' + esc(PROGRAMME_NAMES[p] || p) + '</option>';
+    });
+    html += '</select>';
+    html += '<div class="test-chip-row" style="flex-direction:column; align-items:stretch;">';
+    data.tests.forEach(t => {
+      html += '<div class="full-mock-row"><div><strong>' + esc(t.title) + '</strong>' + (t.tier === 'premium' ? ' <span class="premium-badge">Premium · hard</span>' : '')
+        + '<div style="color:var(--gray-500); font-size:0.85rem;">' + t.question_count + ' MCQs · ' + t.duration_minutes + ' min'
+        + (t.attempts ? ' · best ' + t.best + '/' + t.question_count : '') + '</div></div>'
+        + '<div>' + testButton(t, t.locked ? 'Locked' : t.in_progress ? 'Resume' : t.attempts ? 'Retake' : 'Start') + '</div></div>';
+    });
+    html += '</div></div>';
     area.innerHTML = html;
   } catch (ex) {
     area.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
@@ -630,7 +754,8 @@ async function renderStudySidebar(activeCode) {
   const sidebar = document.getElementById('studySidebar');
   try {
     const courses = await getCoursesCached();
-    let html = '';
+    let html = '<div class="study-course-row study-mocks-link' + (activeCode === null && location.hash.startsWith('#mocks') ? ' active' : '') + '" onclick="location.hash=\'#mocks\'">'
+      + '<span class="study-course-dot" style="background:var(--teal);"></span><span class="study-course-name">Full NSCT Mocks</span></div>';
     const groups = groupCourses(courses);
     groups.forEach(g => {
     if (groups.length > 1) html += '<div class="study-group-label">' + esc(g.label) + '</div>';
@@ -767,6 +892,8 @@ async function showLesson(code) {
     }
     html += '</div>';
 
+    if (currentUser) html += '<div id="courseTests"></div>';
+
     if (currentUser) {
       html += '<div class="lesson-action-row">';
       html += '<a href="#bank/' + code + '" class="btn btn-teal btn-sm">Question Bank</a>';
@@ -798,6 +925,7 @@ async function showLesson(code) {
     html += '</div></div></aside>';
     html += '</div>'; // .lesson-layout
     area.innerHTML = html;
+    if (currentUser) loadCourseTests(code);
   } catch (ex) {
     area.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
   }

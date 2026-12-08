@@ -22,7 +22,9 @@ const crypto = require('crypto');
 const db = require('../db');
 const { challanPdf } = require('../challan-pdf');
 
-const REGISTERABLE_PRODUCTS = ['mock_pass', 'single_course', 'complete_pack', 'pro'];
+const REGISTERABLE_PRODUCTS = ['mock_pass', 'single_course', 'bundle_5', 'complete_pack', 'pro'];
+// Packages scoped to courses the buyer picks, and how many they pick.
+const COURSE_PICKS = { single_course: 1, bundle_5: 5 };
 
 module.exports = function createNsctRegistrationRouter({
   authRequired, admissionsOnly, financeOnly, currentUser, asyncRoute,
@@ -118,6 +120,16 @@ module.exports = function createNsctRegistrationRouter({
     if (!(await emailDomainExists(b.email))) return res.status(400).json({ error: 'That email domain does not receive mail - check the spelling.' });
     if (!b.whatsapp || String(b.whatsapp).replace(/\D/g, '').length < 10) return res.status(400).json({ error: 'Enter your WhatsApp number (e.g. 03XX-XXXXXXX).' });
 
+    let courseCodes = null;
+    if (COURSE_PICKS[b.product_slug]) {
+      const need = COURSE_PICKS[b.product_slug];
+      const picked = [...new Set((Array.isArray(b.course_codes) ? b.course_codes : []).map((c) => String(c).toUpperCase()))];
+      if (picked.length !== need) return res.status(400).json({ error: need === 1 ? 'Select which course you would like.' : `Select exactly ${need} courses.` });
+      const { rows: valid } = await db.query('SELECT code FROM nsct_courses WHERE code = ANY($1)', [picked]);
+      if (valid.length !== need) return res.status(400).json({ error: 'One of the selected courses was not found.' });
+      courseCodes = picked;
+    }
+
     const email = String(b.email).trim().toLowerCase();
     const { rows: productRows } = await db.query('SELECT slug, name, price_pkr FROM nsct_products WHERE slug = $1 AND active', [b.product_slug]);
     const product = productRows[0];
@@ -135,10 +147,10 @@ module.exports = function createNsctRegistrationRouter({
     const receiptToken = crypto.randomBytes(32).toString('hex');
 
     const { rows } = await db.query(
-      `INSERT INTO nsct_registrations (name, email, whatsapp, city, product_slug, discount_code_id, existing_user_id, note, receipt_token)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *`,
+      `INSERT INTO nsct_registrations (name, email, whatsapp, city, product_slug, discount_code_id, existing_user_id, note, receipt_token, course_codes)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *`,
       [String(b.name).trim().slice(0, 120), email, String(b.whatsapp).trim().slice(0, 40), b.city ? String(b.city).trim().slice(0, 80) : null,
-        product.slug, discountCode ? discountCode.id : null, existingUser ? existingUser.id : null, b.note ? String(b.note).trim().slice(0, 600) : null, receiptToken]
+        product.slug, discountCode ? discountCode.id : null, existingUser ? existingUser.id : null, b.note ? String(b.note).trim().slice(0, 600) : null, receiptToken, courseCodes]
     );
     const r = rows[0];
     if (discountCode) await db.query('UPDATE nsct_discount_codes SET used_count = used_count + 1 WHERE id = $1', [discountCode.id]);
@@ -373,11 +385,15 @@ module.exports = function createNsctRegistrationRouter({
       password = reset.password;
     }
 
-    await db.query(
-      `INSERT INTO nsct_entitlements (user_id, product_slug, granted_by, notes) VALUES ($1,$2,$3,$4)
-       ON CONFLICT (user_id, product_slug, course_code) DO NOTHING`,
-      [u.id, r.product_slug, req.user.id, `NSCT registration #${r.id}, challan ${c.serial}`]
-    );
+    // Course-scoped packages get one entitlement per picked course.
+    const grantCodes = COURSE_PICKS[r.product_slug] && r.course_codes && r.course_codes.length ? r.course_codes : [null];
+    for (const code of grantCodes) {
+      await db.query(
+        `INSERT INTO nsct_entitlements (user_id, product_slug, course_code, granted_by, notes) VALUES ($1,$2,$3,$4,$5)
+         ON CONFLICT (user_id, product_slug, course_code) DO NOTHING`,
+        [u.id, r.product_slug, code, req.user.id, `NSCT registration #${r.id}, challan ${c.serial}`]
+      );
+    }
     await db.query(
       `UPDATE nsct_registrations SET payment_stage = 'enrolled', cleared_by = $1, cleared_at = now(), enrolled_user_id = $2, enrolled_by = $1, enrolled_at = now(), updated_at = now() WHERE id = $3`,
       [req.user.id, u.id, r.id]

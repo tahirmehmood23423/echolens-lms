@@ -24,11 +24,15 @@ const SORT_BASE = 100; // domain courses list after the 10 core courses
 
 function availableCourses() {
   const out = [];
+  const byCode = new Map();
   PROGRAMMES.forEach((p, pi) => p.courses.forEach((c, ci) => {
     const file = path.join(DOMAIN_DIR, c.file);
-    if (fs.existsSync(file)) {
-      out.push({ ...c, programme: p.code, programmeName: p.name, file, sort_order: SORT_BASE + pi * 10 + ci });
-    }
+    if (!fs.existsSync(file)) return;
+    const seen = byCode.get(c.code);
+    if (seen) { seen.programme += ',' + p.code; return; } // shared course
+    const entry = { ...c, programme: p.code, file, sort_order: SORT_BASE + pi * 10 + ci };
+    byCode.set(c.code, entry);
+    out.push(entry);
   }));
   return out;
 }

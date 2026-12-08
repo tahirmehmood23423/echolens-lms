@@ -584,12 +584,17 @@ function groupCourses(courses) {
   const byProg = {};
   courses.forEach(c => {
     if (c.section !== 'II') { groups[0].courses.push(c); return; }
-    const k = c.programme || 'OTHER';
-    if (!byProg[k]) {
-      byProg[k] = { key: k, label: PROGRAMME_NAMES[k] || k, sub: 'Domain Core · Section II', courses: [] };
-      groups.push(byProg[k]);
-    }
-    byProg[k].courses.push(c);
+    // A course shared by programmes has programme like 'CS,CE' and is listed under each.
+    (c.programme || 'OTHER').split(',').forEach(k => {
+      if (!byProg[k]) {
+        byProg[k] = { key: k, label: PROGRAMME_NAMES[k] || k, sub: 'Domain Core · Section II', courses: [] };
+      }
+      byProg[k].courses.push(c);
+    });
+  });
+  // Programme order follows PROGRAMME_NAMES (the HEC appendix order used by the seeder).
+  Object.keys(PROGRAMME_NAMES).concat(Object.keys(byProg)).forEach(k => {
+    if (byProg[k] && !groups.includes(byProg[k])) groups.push(byProg[k]);
   });
   return groups.filter(g => g.courses.length);
 }

@@ -1,0 +1,726 @@
+{
+ "course": "DB",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ra-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "Which relational algebra operation selects rows that satisfy a condition?",
+   "options": {
+    "A": "Selection (σ)",
+    "B": "Projection (π)",
+    "C": "Union (∪)",
+    "D": "Cartesian product (×)"
+   },
+   "answer": "A",
+   "explanation": "σ cgpa>3 (Student) keeps the rows with cgpa above 3.",
+   "why": {
+    "A": "Correct: σ filters rows.",
+    "B": "π picks columns.",
+    "C": "∪ combines relations.",
+    "D": "× pairs every row."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "Which operation keeps only some columns?",
+   "options": {
+    "A": "Projection (π)",
+    "B": "Selection (σ)",
+    "C": "Join (⋈)",
+    "D": "Difference (−)"
+   },
+   "answer": "A",
+   "explanation": "π name (Student) returns only names, removing duplicates.",
+   "why": {
+    "A": "Correct: π picks columns.",
+    "B": "σ picks rows.",
+    "C": "⋈ combines tables.",
+    "D": "− subtracts rows."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which SQL matches π name (σ city='Lahore' (Student))?",
+   "options": {
+    "A": "SELECT DISTINCT name FROM Student WHERE city = 'Lahore';",
+    "B": "SELECT * FROM Student;",
+    "C": "SELECT city FROM Student WHERE name = 'Lahore';",
+    "D": "DELETE FROM Student WHERE city = 'Lahore';"
+   },
+   "answer": "A",
+   "explanation": "σ becomes WHERE and π becomes the SELECT list; DISTINCT matches set semantics.",
+   "why": {
+    "A": "Correct: filter then project.",
+    "B": "No filter or projection.",
+    "C": "Wrong columns and condition.",
+    "D": "That deletes rows."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "R has 4 rows and S has 5 rows. How many rows does R × S have?",
+   "options": {
+    "A": "20",
+    "B": "9",
+    "C": "4",
+    "D": "5"
+   },
+   "answer": "A",
+   "explanation": "The Cartesian product pairs every row of R with every row of S.",
+   "why": {
+    "A": "Correct: 4 x 5.",
+    "B": "That is a sum.",
+    "C": "That is only R.",
+    "D": "That is only S."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a natural join?",
+   "options": {
+    "A": "A join that matches rows on all attributes with the same name and keeps one copy of them",
+    "B": "A Cartesian product with no condition",
+    "C": "A union of two tables",
+    "D": "A join on primary keys only"
+   },
+   "answer": "A",
+   "explanation": "Student ⋈ Enrollment matches on the shared student_id.",
+   "why": {
+    "A": "Correct: equi-join on common names.",
+    "B": "A product has no condition.",
+    "C": "Union stacks rows.",
+    "D": "It uses common names, not just PKs."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What must be true for R ∪ S to be valid?",
+   "options": {
+    "A": "R and S must be union-compatible: same number of attributes with matching domains",
+    "B": "They must have the same number of rows",
+    "C": "They must share a primary key",
+    "D": "They must be joined first"
+   },
+   "answer": "A",
+   "explanation": "The same applies to intersection and difference.",
+   "why": {
+    "A": "Correct: union compatibility.",
+    "B": "Row counts can differ.",
+    "C": "Keys are irrelevant.",
+    "D": "No join is needed."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "R = {1, 2, 3} and S = {2, 3, 4} (single-column relations). What is R − S?",
+   "options": {
+    "A": "{1}",
+    "B": "{4}",
+    "C": "{2, 3}",
+    "D": "{1, 4}"
+   },
+   "answer": "A",
+   "explanation": "Difference keeps rows in R that are not in S.",
+   "why": {
+    "A": "Correct: only 1 is not in S.",
+    "B": "That is S − R.",
+    "C": "That is R ∩ S.",
+    "D": "That is the symmetric difference."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Using the same R and S, what is R ∩ S?",
+   "options": {
+    "A": "{2, 3}",
+    "B": "{1, 2, 3, 4}",
+    "C": "{1}",
+    "D": "{}"
+   },
+   "answer": "A",
+   "explanation": "Intersection keeps rows in both.",
+   "why": {
+    "A": "Correct: common rows.",
+    "B": "That is the union.",
+    "C": "That is R − S.",
+    "D": "They share rows."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "How can intersection be written using only difference?",
+   "options": {
+    "A": "R ∩ S = R − (R − S)",
+    "B": "R ∩ S = R ∪ S",
+    "C": "R ∩ S = R × S",
+    "D": "R ∩ S = S − S"
+   },
+   "answer": "A",
+   "explanation": "Removing from R what is not in S leaves what is in both.",
+   "why": {
+    "A": "Correct: R minus (R minus S).",
+    "B": "That is union.",
+    "C": "That is a product.",
+    "D": "That is empty."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-10",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does the rename operator ρ do?",
+   "options": {
+    "A": "Gives a relation or its attributes new names, for example to join a table with itself",
+    "B": "Removes duplicates",
+    "C": "Sorts rows",
+    "D": "Deletes a relation"
+   },
+   "answer": "A",
+   "explanation": "Self-joins need two names for the same table.",
+   "why": {
+    "A": "Correct: renaming.",
+    "B": "Projection removes duplicates.",
+    "C": "Algebra has no sorting.",
+    "D": "It deletes nothing."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-11",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which query finds students enrolled in every course?",
+   "options": {
+    "A": "Division: Enrollment(student_id, course_code) ÷ Course(course_code)",
+    "B": "Union of Student and Course",
+    "C": "Selection on Course",
+    "D": "Projection of Student"
+   },
+   "answer": "A",
+   "explanation": "Division answers \"for all\" questions.",
+   "why": {
+    "A": "Correct: division.",
+    "B": "Union stacks rows.",
+    "C": "That filters courses only.",
+    "D": "That lists students only."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Enrollment ⋈ Course matches on course_code. If Enrollment has 1,000 rows and every course_code exists in Course exactly once, how many rows does the join produce?",
+   "options": {
+    "A": "1,000",
+    "B": "1,000 x number of courses",
+    "C": "Number of courses",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "Each enrollment matches exactly one course.",
+   "why": {
+    "A": "Correct: one match per enrollment.",
+    "B": "That is the product, not the join.",
+    "C": "Each enrollment produces a row.",
+    "D": "Every row matches."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-13",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a theta join?",
+   "options": {
+    "A": "A join with any comparison condition, such as R.a < S.b",
+    "B": "A join that ignores conditions",
+    "C": "A join on the first column only",
+    "D": "A natural join without duplicates"
+   },
+   "answer": "A",
+   "explanation": "An equi-join is a theta join using =.",
+   "why": {
+    "A": "Correct: general condition.",
+    "B": "That is a product.",
+    "C": "Columns are chosen by the condition.",
+    "D": "Natural join is a special case."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-14",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Why does a query optimiser push selections (σ) down below joins?",
+   "options": {
+    "A": "Filtering early makes the inputs to the join smaller, so the join is cheaper",
+    "B": "Selections must come last",
+    "C": "It removes the need for indexes",
+    "D": "It changes the result"
+   },
+   "answer": "A",
+   "explanation": "The result is the same; the cost drops.",
+   "why": {
+    "A": "Correct: smaller intermediate results.",
+    "B": "Order is flexible when equivalent.",
+    "C": "Indexes still help.",
+    "D": "The result is identical."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which relational algebra expression lists names of students in programme BSCS?",
+   "options": {
+    "A": "π name (σ programme='BSCS' (Student))",
+    "B": "σ name (π programme='BSCS' (Student))",
+    "C": "Student × BSCS",
+    "D": "π programme (Student)"
+   },
+   "answer": "A",
+   "explanation": "Select the rows first, then project the column.",
+   "why": {
+    "A": "Correct: σ then π.",
+    "B": "σ and π are mixed up.",
+    "C": "BSCS is not a relation.",
+    "D": "That lists programmes."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-16",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Does relational algebra remove duplicate rows?",
+   "options": {
+    "A": "Yes, results are sets; SQL keeps duplicates unless DISTINCT is used",
+    "B": "No, never",
+    "C": "Only for joins",
+    "D": "Only for union in SQL"
+   },
+   "answer": "A",
+   "explanation": "SQL works with bags (multisets) by default.",
+   "why": {
+    "A": "Correct: sets in algebra, bags in SQL.",
+    "B": "Algebra uses sets.",
+    "C": "All operations produce sets.",
+    "D": "SQL UNION removes duplicates too."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does SELECT * FROM A, B (with no WHERE) compute?",
+   "options": {
+    "A": "The Cartesian product of A and B",
+    "B": "A natural join",
+    "C": "A union",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "Listing tables in FROM with no join condition pairs every row.",
+   "why": {
+    "A": "Correct: product.",
+    "B": "No condition is given.",
+    "C": "Union needs UNION.",
+    "D": "It returns rows."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-18",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A join between Student (5,000 rows) and Enrollment (40,000 rows) accidentally omits the join condition. How many rows come back?",
+   "options": {
+    "A": "200,000,000",
+    "B": "45,000",
+    "C": "40,000",
+    "D": "5,000"
+   },
+   "answer": "A",
+   "explanation": "5,000 x 40,000 = 2 x 10^8 rows: a classic slow-query bug.",
+   "why": {
+    "A": "Correct: Cartesian explosion.",
+    "B": "That is a sum.",
+    "C": "That is one table.",
+    "D": "That is one table."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-19",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does a left outer join keep that an inner join drops?",
+   "options": {
+    "A": "Rows from the left relation with no match, padded with NULLs",
+    "B": "Rows from the right relation with no match",
+    "C": "Duplicate rows only",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "Students with no enrollment still appear with NULL course columns.",
+   "why": {
+    "A": "Correct: unmatched left rows.",
+    "B": "That is a right outer join.",
+    "C": "It is about matches.",
+    "D": "It keeps extra rows."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which set operation lists courses offered in Fall but not in Spring?",
+   "options": {
+    "A": "π code (Fall) − π code (Spring)",
+    "B": "π code (Fall) ∪ π code (Spring)",
+    "C": "π code (Fall) ∩ π code (Spring)",
+    "D": "Fall × Spring"
+   },
+   "answer": "A",
+   "explanation": "Difference removes those also offered in Spring.",
+   "why": {
+    "A": "Correct: difference.",
+    "B": "Union lists both.",
+    "C": "Intersection lists both terms.",
+    "D": "A product pairs rows."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-21",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which set of operations is complete (all others can be expressed with them)?",
+   "options": {
+    "A": "σ, π, ∪, −, × and ρ",
+    "B": "σ and π only",
+    "C": "⋈ only",
+    "D": "∩ and ÷ only"
+   },
+   "answer": "A",
+   "explanation": "Join, intersection and division can be derived from these.",
+   "why": {
+    "A": "Correct: the basic six.",
+    "B": "Not enough to combine relations.",
+    "C": "Join alone cannot do difference.",
+    "D": "These are derived operations."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-22",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does σ cgpa>3.5 ∧ programme='BSSE' (Student) return?",
+   "options": {
+    "A": "BSSE students with CGPA above 3.5",
+    "B": "All BSSE students",
+    "C": "All students above 3.5 in any programme",
+    "D": "Students in BSSE or above 3.5"
+   },
+   "answer": "A",
+   "explanation": "∧ means both conditions must hold.",
+   "why": {
+    "A": "Correct: both conditions.",
+    "B": "The CGPA filter also applies.",
+    "C": "The programme filter also applies.",
+    "D": "That would be ∨."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-23",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Is σ a (σ b (R)) the same as σ a∧b (R)?",
+   "options": {
+    "A": "Yes, cascading selections equal one selection with both conditions",
+    "B": "No, the results differ",
+    "C": "Only if a and b are on keys",
+    "D": "Only for empty R"
+   },
+   "answer": "A",
+   "explanation": "Optimisers use this equivalence to reorder filters.",
+   "why": {
+    "A": "Correct: selections cascade.",
+    "B": "They are equivalent.",
+    "C": "Keys are irrelevant.",
+    "D": "It always holds."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "In SQL, which keyword expresses relational difference in standard SQL?",
+   "options": {
+    "A": "EXCEPT",
+    "B": "MINUS JOIN",
+    "C": "DIFF",
+    "D": "REMOVE"
+   },
+   "answer": "A",
+   "explanation": "Oracle uses MINUS; the standard and PostgreSQL use EXCEPT.",
+   "why": {
+    "A": "Correct: EXCEPT.",
+    "B": "Not a keyword.",
+    "C": "Not a keyword.",
+    "D": "Not a keyword."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-25",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is relational calculus?",
+   "options": {
+    "A": "A declarative way to describe the result (what), while algebra describes the steps (how)",
+    "B": "A way to compute statistics",
+    "C": "A sorting algorithm",
+    "D": "A storage format"
+   },
+   "answer": "A",
+   "explanation": "SQL is largely based on tuple relational calculus.",
+   "why": {
+    "A": "Correct: declarative counterpart.",
+    "B": "It is not statistics.",
+    "C": "It is not sorting.",
+    "D": "It is not storage."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-26",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Student has 6 attributes. How many attributes does π id, name (Student) have?",
+   "options": {
+    "A": "2",
+    "B": "6",
+    "C": "8",
+    "D": "4"
+   },
+   "answer": "A",
+   "explanation": "Projection keeps only the listed attributes.",
+   "why": {
+    "A": "Correct: two listed.",
+    "B": "Projection drops the rest.",
+    "C": "No attributes are added.",
+    "D": "Only two are listed."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-27",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "R(A, B) has 10 rows and S(B, C) has 8 rows. Every B value in S is unique. What is the largest possible size of R ⋈ S?",
+   "options": {
+    "A": "10",
+    "B": "80",
+    "C": "8",
+    "D": "18"
+   },
+   "answer": "A",
+   "explanation": "Each R row can match at most one S row (B is unique in S), so the join has at most 10 rows.",
+   "why": {
+    "A": "Correct: bounded by R.",
+    "B": "That is the product.",
+    "C": "R rows can share B values.",
+    "D": "That is a sum."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-28",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does a semi-join R ⋉ S return?",
+   "options": {
+    "A": "The rows of R that have at least one match in S, with only R's attributes",
+    "B": "All rows of S",
+    "C": "The product",
+    "D": "Rows of R with no match"
+   },
+   "answer": "A",
+   "explanation": "It is like WHERE EXISTS in SQL.",
+   "why": {
+    "A": "Correct: matching R rows only.",
+    "B": "It returns R rows.",
+    "C": "No pairing happens.",
+    "D": "That is the anti-join."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-29",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which SQL query is the anti-join \"students with no enrollment\"?",
+   "options": {
+    "A": "SELECT * FROM Student s WHERE NOT EXISTS (SELECT 1 FROM Enrollment e WHERE e.student_id = s.id);",
+    "B": "SELECT * FROM Student JOIN Enrollment;",
+    "C": "SELECT * FROM Enrollment;",
+    "D": "SELECT DISTINCT student_id FROM Enrollment;"
+   },
+   "answer": "A",
+   "explanation": "NOT EXISTS keeps rows with no match.",
+   "why": {
+    "A": "Correct: anti-join.",
+    "B": "That pairs rows.",
+    "C": "That lists enrollments.",
+    "D": "That lists enrolled students."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "ra-30",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Two plans give the same result: join first then filter, or filter first then join. Why might the optimiser pick filter first?",
+   "options": {
+    "A": "The filter cuts rows early, so the join processes far fewer rows",
+    "B": "Joins cannot follow filters",
+    "C": "Filtering later is always faster",
+    "D": "The plans give different results"
+   },
+   "answer": "A",
+   "explanation": "Equivalent plans can differ hugely in cost.",
+   "why": {
+    "A": "Correct: smaller join input.",
+    "B": "Any order is allowed when equivalent.",
+    "C": "It is usually slower.",
+    "D": "The results are equal."
+   },
+   "topic": "Relational algebra"
+  }
+ ]
+}

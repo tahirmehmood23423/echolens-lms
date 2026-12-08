@@ -503,7 +503,7 @@ async function seedToDb(allItems, papers) {
   const db = require('../db');
 
   // Ensure migrations 0013/0014 are applied before touching content_hash/version columns
-  const { runNsctMigrations } = require('./migrations');
+  const { runNsctMigrations } = require('../migrations/run');
   await runNsctMigrations(db.getPool());
 
   const { rows: courseRows } = await db.query("SELECT id, code FROM nsct_courses WHERE code = 'CN'");

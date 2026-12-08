@@ -1,0 +1,748 @@
+{
+ "course": "PF",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "dyn-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "Where does memory allocated with new in C++ come from?",
+   "options": {
+    "A": "The stack",
+    "B": "The heap (free store)",
+    "C": "The CPU registers",
+    "D": "The code segment"
+   },
+   "answer": "B",
+   "explanation": "new allocates on the heap. That memory lives until delete is called, unlike stack memory, which is freed when the function returns.",
+   "why": {
+    "A": "Stack memory is for locals and is freed automatically.",
+    "B": "Correct: new uses the heap.",
+    "C": "Registers are not allocated by new.",
+    "D": "The code segment holds instructions."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "Which statement correctly frees memory allocated with int* a = new int[10];?",
+   "options": {
+    "A": "delete a;",
+    "B": "delete[] a;",
+    "C": "free(a);",
+    "D": "a = nullptr;"
+   },
+   "answer": "B",
+   "explanation": "Memory from new[] must be released with delete[]. Mixing forms is undefined behaviour.",
+   "why": {
+    "A": "delete without [] is for a single object.",
+    "B": "Correct: new[] pairs with delete[].",
+    "C": "free pairs with malloc, not new.",
+    "D": "That only loses the address and leaks the memory."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-03",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What is a memory leak?",
+   "options": {
+    "A": "Reading memory that was never written",
+    "B": "Heap memory that is no longer reachable but was never freed",
+    "C": "A stack overflow caused by recursion",
+    "D": "Writing past the end of an array"
+   },
+   "answer": "B",
+   "explanation": "When the last pointer to a heap block is lost before the block is freed, the program can never free it. Long-running programs that leak keep growing.",
+   "why": {
+    "A": "That is an uninitialised read.",
+    "B": "Correct: unreachable but still allocated.",
+    "C": "That is a stack overflow.",
+    "D": "That is a buffer overflow."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-04",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is the problem in this C++ loop?",
+   "code": "for (int i = 0; i < 1000; i++) {\n    int* p = new int(i);\n    cout << *p;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "Each iteration allocates a new int and never frees it, so 1000 ints are leaked",
+    "B": "The loop never ends",
+    "C": "new int(i) does not compile",
+    "D": "The ints are freed twice"
+   },
+   "answer": "A",
+   "explanation": "p is overwritten each time, so the previous block becomes unreachable. Free it inside the loop or avoid new entirely.",
+   "why": {
+    "A": "Correct: 1000 allocations, no delete.",
+    "B": "The loop runs 1000 times.",
+    "C": "new int(i) is valid.",
+    "D": "Nothing is freed even once."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-05",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is wrong with this C++ code?",
+   "code": "int* p = new int(5);\ndelete p;\ncout << *p;",
+   "lang": "cpp",
+   "options": {
+    "A": "p is used after the memory was deleted (use after free)",
+    "B": "delete must be written delete[]",
+    "C": "new int(5) gives 0",
+    "D": "Nothing; it prints 5"
+   },
+   "answer": "A",
+   "explanation": "After delete, p is a dangling pointer. Reading *p is undefined behaviour: it may print 5, garbage, or crash.",
+   "why": {
+    "A": "Correct: the memory was already freed.",
+    "B": "A single object uses plain delete.",
+    "C": "new int(5) initialises the int to 5.",
+    "D": "It may happen to print 5, but the behaviour is undefined."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the bug in this C++ code?",
+   "code": "int* p = new int(1);\nint* q = p;\ndelete p;\ndelete q;",
+   "lang": "cpp",
+   "options": {
+    "A": "The same memory is deleted twice (double free), which is undefined behaviour",
+    "B": "q does not point to the same memory as p",
+    "C": "delete cannot be called on q",
+    "D": "Nothing is wrong"
+   },
+   "answer": "A",
+   "explanation": "p and q hold the same address. Deleting it twice corrupts the heap and can be exploited. Set the pointer to nullptr after delete, or use a smart pointer.",
+   "why": {
+    "A": "Correct: double free.",
+    "B": "q = p copies the address.",
+    "C": "delete works on any pointer from new.",
+    "D": "Deleting twice is a serious bug."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In C++, what does new do when it cannot get enough memory?",
+   "options": {
+    "A": "It returns nullptr",
+    "B": "It throws std::bad_alloc",
+    "C": "It returns a pointer to the stack",
+    "D": "It waits until memory is free"
+   },
+   "answer": "B",
+   "explanation": "Plain new throws std::bad_alloc on failure. Only new (std::nothrow) returns nullptr. C's malloc returns NULL.",
+   "why": {
+    "A": "Only the nothrow form returns nullptr.",
+    "B": "Correct: the default new throws.",
+    "C": "new never gives stack memory.",
+    "D": "new does not wait."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A program runs new int[250000] on a system where int is 4 bytes. About how much heap memory does it request?",
+   "options": {
+    "A": "250 KB",
+    "B": "1 MB",
+    "C": "4 MB",
+    "D": "250 MB"
+   },
+   "answer": "B",
+   "explanation": "250,000 x 4 bytes = 1,000,000 bytes, which is about 1 MB.",
+   "why": {
+    "A": "That forgets the 4 bytes per int.",
+    "B": "Correct: 10^6 bytes.",
+    "C": "That is 4 times too large.",
+    "D": "That is 250 times too large."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A server leaks 2 KB on every request and handles 500 requests per second. About how much memory does it leak in one hour?",
+   "options": {
+    "A": "3.6 MB",
+    "B": "36 MB",
+    "C": "3.6 GB",
+    "D": "360 GB"
+   },
+   "answer": "C",
+   "explanation": "2 KB x 500 x 3600 = 3,600,000 KB = 3.6 GB.",
+   "why": {
+    "A": "That is 1000 times too small.",
+    "B": "That is 100 times too small.",
+    "C": "Correct: 3.6 million KB is 3.6 GB.",
+    "D": "That is 100 times too large."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In C, how many bytes does this call request on a system where int is 4 bytes?",
+   "code": "int* a = (int*) malloc(10 * sizeof(int));",
+   "lang": "cpp",
+   "options": {
+    "A": "10",
+    "B": "14",
+    "C": "40",
+    "D": "4"
+   },
+   "answer": "C",
+   "explanation": "malloc takes a byte count, so 10 * sizeof(int) = 40 bytes.",
+   "why": {
+    "A": "malloc counts bytes, not ints.",
+    "B": "Sizes multiply, not add.",
+    "C": "Correct: 10 x 4 = 40.",
+    "D": "That is only one int."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-11",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A program allocated with malloc. Which function must release the memory?",
+   "options": {
+    "A": "delete",
+    "B": "delete[]",
+    "C": "free",
+    "D": "release"
+   },
+   "answer": "C",
+   "explanation": "malloc, calloc and realloc pair with free. new pairs with delete and new[] with delete[].",
+   "why": {
+    "A": "delete pairs with new.",
+    "B": "delete[] pairs with new[].",
+    "C": "Correct: malloc pairs with free.",
+    "D": "There is no standard release function."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-12",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is the difference between malloc and calloc in C?",
+   "options": {
+    "A": "calloc zero-initialises the memory, malloc does not",
+    "B": "malloc zero-initialises the memory, calloc does not",
+    "C": "calloc allocates on the stack",
+    "D": "There is no difference"
+   },
+   "answer": "A",
+   "explanation": "calloc(n, size) allocates n x size bytes and sets them all to zero. malloc leaves the contents undefined.",
+   "why": {
+    "A": "Correct: calloc clears the memory.",
+    "B": "It is the other way round.",
+    "C": "Both allocate on the heap.",
+    "D": "They differ in initialisation and arguments."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-13",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Why is this use of realloc risky?",
+   "code": "p = realloc(p, 2 * n * sizeof(int));",
+   "lang": "cpp",
+   "options": {
+    "A": "If realloc fails it returns NULL, and assigning that to p loses the only pointer to the old block (a leak)",
+    "B": "realloc always moves the block",
+    "C": "realloc frees p before copying",
+    "D": "realloc cannot grow memory"
+   },
+   "answer": "A",
+   "explanation": "Store the result in a temporary pointer first, check it for NULL, and only then assign it to p.",
+   "why": {
+    "A": "Correct: on failure the old block is leaked.",
+    "B": "realloc may grow the block in place.",
+    "C": "realloc copies before freeing the old block.",
+    "D": "realloc is used to grow or shrink."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int* a = new int[3]{1, 2, 3};\ncout << a[0] << \" \" << a[1] << \" \" << a[2];\ndelete[] a;",
+   "lang": "cpp",
+   "options": {
+    "A": "0 0 0",
+    "B": "1 2 3",
+    "C": "Garbage values",
+    "D": "It does not compile"
+   },
+   "answer": "B",
+   "explanation": "new int[3]{1, 2, 3} allocates three ints and initialises them from the list.",
+   "why": {
+    "A": "The list initialises the elements.",
+    "B": "Correct: the values come from the initialiser list.",
+    "C": "The initialiser list sets every element.",
+    "D": "This syntax is valid since C++11."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-15",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A C++ function needs an array whose size n is only known at run time. Which choice is best in modern C++?",
+   "options": {
+    "A": "int a[n]; on the stack",
+    "B": "std::vector<int> a(n);",
+    "C": "int* a = (int*) malloc(n); with no free",
+    "D": "A global array of size 10"
+   },
+   "answer": "B",
+   "explanation": "std::vector allocates on the heap, knows its size, and frees itself automatically. Variable-length arrays are not standard C++.",
+   "why": {
+    "A": "Variable-length arrays are not standard C++ and can overflow the stack.",
+    "B": "Correct: safe, sized and freed automatically.",
+    "C": "That requests n bytes, not n ints, and leaks.",
+    "D": "A fixed size may be too small."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-16",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does std::unique_ptr guarantee?",
+   "options": {
+    "A": "The object can be shared by many owners",
+    "B": "There is exactly one owner, and the object is deleted when that owner goes out of scope",
+    "C": "The object lives forever",
+    "D": "The object is stored on the stack"
+   },
+   "answer": "B",
+   "explanation": "unique_ptr cannot be copied, only moved, so ownership is never shared. Its destructor deletes the object.",
+   "why": {
+    "A": "That is shared_ptr.",
+    "B": "Correct: single ownership with automatic delete.",
+    "C": "It is freed at end of scope.",
+    "D": "The pointed-to object is on the heap."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "auto a = std::make_shared<int>(5);\nauto b = a;\ncout << a.use_count();",
+   "lang": "cpp",
+   "options": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "0"
+   },
+   "answer": "B",
+   "explanation": "a and b share ownership of one object, so the reference count is 2.",
+   "why": {
+    "A": "There are two shared_ptr owners.",
+    "B": "Correct: a and b both own it.",
+    "C": "Only two owners exist.",
+    "D": "The object is still alive."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-18",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "Two objects hold std::shared_ptr references to each other. What happens when all other references to them are dropped?",
+   "options": {
+    "A": "Both are freed at once",
+    "B": "Neither is freed, because each keeps the other's count above zero (a reference cycle leak)",
+    "C": "The program crashes",
+    "D": "Only the first one created is freed"
+   },
+   "answer": "B",
+   "explanation": "shared_ptr uses reference counting, which cannot reclaim cycles. Make one side a std::weak_ptr.",
+   "why": {
+    "A": "Each count stays at 1.",
+    "B": "Correct: a cycle keeps both alive.",
+    "C": "Nothing crashes; the memory just leaks.",
+    "D": "Neither count reaches zero."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-19",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "How does Java reclaim heap objects that are no longer used?",
+   "options": {
+    "A": "The programmer calls delete",
+    "B": "A garbage collector frees objects that are no longer reachable",
+    "C": "Objects are freed when the method that created them returns",
+    "D": "Java never frees memory"
+   },
+   "answer": "B",
+   "explanation": "The JVM's garbage collector finds objects that no live reference reaches and frees them. Java has no delete.",
+   "why": {
+    "A": "Java has no delete operator.",
+    "B": "Correct: reachability-based garbage collection.",
+    "C": "Objects can outlive the method that made them.",
+    "D": "The garbage collector frees memory."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-20",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Can a Java program still have a memory leak even with garbage collection?",
+   "options": {
+    "A": "No, garbage collection makes leaks impossible",
+    "B": "Yes, if it keeps references to objects it no longer needs, such as in an ever-growing static list",
+    "C": "Only if it uses arrays",
+    "D": "Only if it calls System.gc()"
+   },
+   "answer": "B",
+   "explanation": "The collector only frees unreachable objects. Objects still referenced by a cache or static collection stay alive forever.",
+   "why": {
+    "A": "Reachable but unused objects are never collected.",
+    "B": "Correct: unwanted references keep objects alive.",
+    "C": "Any collection type can cause it.",
+    "D": "Calling gc does not create leaks."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In this C++ class, what does the destructor do?",
+   "code": "class Buffer {\n    int* data;\npublic:\n    Buffer(int n) { data = new int[n]; }\n    ~Buffer() { delete[] data; }\n};",
+   "lang": "cpp",
+   "options": {
+    "A": "Nothing useful",
+    "B": "It frees the array the constructor allocated, so each Buffer cleans up after itself",
+    "C": "It allocates the array",
+    "D": "It copies the array"
+   },
+   "answer": "B",
+   "explanation": "This is RAII: acquire the resource in the constructor and release it in the destructor.",
+   "why": {
+    "A": "It releases the memory.",
+    "B": "Correct: delete[] matches the new[] in the constructor.",
+    "C": "The constructor allocates.",
+    "D": "Nothing is copied."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-22",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "The Buffer class above has no copy constructor. What goes wrong with Buffer b2 = b1;?",
+   "options": {
+    "A": "b2 gets its own new array",
+    "B": "Both objects hold the same pointer, so the array is deleted twice when they are destroyed",
+    "C": "It does not compile",
+    "D": "b1 becomes empty"
+   },
+   "answer": "B",
+   "explanation": "The default copy is shallow: it copies the pointer, not the array. Both destructors then delete the same block. Follow the rule of three, or use std::vector.",
+   "why": {
+    "A": "The default copy does not allocate.",
+    "B": "Correct: a shallow copy leads to a double delete.",
+    "C": "The default copy constructor is generated.",
+    "D": "Copying does not change b1."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-23",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Why can very deep recursion crash while a large heap allocation of the same size succeeds?",
+   "options": {
+    "A": "The heap is always faster",
+    "B": "The stack is usually small (often 1 to 8 MB), while the heap can grow much larger",
+    "C": "Recursion uses the heap",
+    "D": "Heap memory is never limited"
+   },
+   "answer": "B",
+   "explanation": "Each thread gets a fixed-size stack. The heap is limited by the process's address space and available memory.",
+   "why": {
+    "A": "Speed is not the issue.",
+    "B": "Correct: stack space is much smaller.",
+    "C": "Recursion uses stack frames.",
+    "D": "The heap is limited too, just far less tightly."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A std::vector doubles its capacity whenever it is full, starting from capacity 1. How many reallocations happen while pushing 1000 elements?",
+   "options": {
+    "A": "10",
+    "B": "100",
+    "C": "500",
+    "D": "1000"
+   },
+   "answer": "A",
+   "explanation": "Capacity goes 1, 2, 4, ..., 1024. Growing from 1 to 1024 takes 10 doublings, so about 10 reallocations. That is why push_back is amortised O(1).",
+   "why": {
+    "A": "Correct: 2^10 = 1024 covers 1000 elements.",
+    "B": "Doubling grows far faster than that.",
+    "C": "Doubling does not reallocate on every other push.",
+    "D": "That would be growth by one each time."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-25",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is the problem with this C++ code?",
+   "code": "int* a = new int[5];\ndelete a;",
+   "lang": "cpp",
+   "options": {
+    "A": "delete is used on memory from new[], which should use delete[]",
+    "B": "The array is too small",
+    "C": "new[] cannot hold ints",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "Using delete instead of delete[] on an array is undefined behaviour. For class types, only one destructor would run.",
+   "why": {
+    "A": "Correct: the forms must match.",
+    "B": "The size is fine.",
+    "C": "new[] can allocate ints.",
+    "D": "The mismatch is undefined behaviour."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-26",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A singly linked list node is struct Node { int val; Node* next; };. Which code correctly frees the whole list starting at head?",
+   "options": {
+    "A": "delete head;",
+    "B": "while (head) { Node* t = head->next; delete head; head = t; }",
+    "C": "while (head) { delete head; head = head->next; }",
+    "D": "head = nullptr;"
+   },
+   "answer": "B",
+   "explanation": "Save the next pointer before deleting the current node, then move on.",
+   "why": {
+    "A": "That frees only the first node.",
+    "B": "Correct: next is saved before the delete.",
+    "C": "head->next is read after head was freed.",
+    "D": "That leaks every node."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-27",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "Which tool or practice best catches use-after-free and buffer overflows while testing a C++ program?",
+   "options": {
+    "A": "Compile with AddressSanitizer (-fsanitize=address) and run the tests",
+    "B": "Add more comments",
+    "C": "Turn off compiler warnings",
+    "D": "Use larger stack sizes"
+   },
+   "answer": "A",
+   "explanation": "AddressSanitizer instruments memory accesses and reports out-of-bounds, use-after-free and double free errors at the exact line.",
+   "why": {
+    "A": "Correct: ASan detects these errors at run time.",
+    "B": "Comments do not find bugs.",
+    "C": "Warnings help find bugs.",
+    "D": "Stack size does not catch heap misuse."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-28",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int* make() { return new int(10); }\nint main() {\n    int* p = make();\n    cout << *p;\n    delete p;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "5",
+    "B": "10",
+    "C": "It does not compile",
+    "D": "Garbage"
+   },
+   "answer": "B",
+   "explanation": "The function allocates an int on the heap and returns its address, which stays valid after the function returns. The caller must delete it.",
+   "why": {
+    "A": "The value stored is 10.",
+    "B": "Correct: heap memory outlives the function.",
+    "C": "The code is valid.",
+    "D": "The heap object is still alive."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-29",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What is heap fragmentation?",
+   "options": {
+    "A": "Free memory split into many small gaps, so a large allocation can fail even though enough total memory is free",
+    "B": "The stack and heap overlapping",
+    "C": "A program using too many threads",
+    "D": "Memory that was never allocated"
+   },
+   "answer": "A",
+   "explanation": "Many allocations and frees of different sizes leave scattered holes. Pools and arenas reduce fragmentation.",
+   "why": {
+    "A": "Correct: enough total, but not contiguous.",
+    "B": "That is a stack-heap collision.",
+    "C": "Threads are a different issue.",
+    "D": "Fragmentation concerns freed gaps."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "dyn-30",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What happens to the heap object in this C++ code?",
+   "code": "{\n    auto p = std::make_unique<int>(3);\n    auto q = std::move(p);\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "It is leaked",
+    "B": "It is deleted automatically, exactly once, at the end of the block",
+    "C": "It is deleted twice",
+    "D": "It is copied into q"
+   },
+   "answer": "B",
+   "explanation": "unique_ptr deletes its object in its destructor. std::move hands ownership to q, and q is destroyed at the end of the block, so the object is freed exactly once.",
+   "why": {
+    "A": "The unique_ptr frees it.",
+    "B": "Correct: ownership moved to q, which frees it at scope end.",
+    "C": "Only q owns it after the move, so only one delete.",
+    "D": "The pointer is moved, not the object copied."
+   },
+   "topic": "Dynamic memory"
+  }
+ ]
+}

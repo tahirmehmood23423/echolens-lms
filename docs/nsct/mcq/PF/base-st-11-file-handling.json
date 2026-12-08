@@ -1,0 +1,758 @@
+{
+ "course": "PF",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "fil-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "In Python, what does open(\"data.txt\", \"w\") do if data.txt already exists?",
+   "options": {
+    "A": "It appends to the end of the file",
+    "B": "It empties the file and writes from the start",
+    "C": "It raises an error",
+    "D": "It opens the file read-only"
+   },
+   "answer": "B",
+   "explanation": "Mode \"w\" truncates an existing file to zero length. Use \"a\" to append, or \"x\" to fail if the file exists.",
+   "why": {
+    "A": "That is mode \"a\".",
+    "B": "Correct: \"w\" truncates.",
+    "C": "That is mode \"x\".",
+    "D": "That is mode \"r\"."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "Which Python mode opens a file to add text at the end without deleting what is there?",
+   "options": {
+    "A": "\"r\"",
+    "B": "\"w\"",
+    "C": "\"a\"",
+    "D": "\"x\""
+   },
+   "answer": "C",
+   "explanation": "Mode \"a\" (append) puts every write at the end of the file and creates the file if it does not exist.",
+   "why": {
+    "A": "\"r\" is read-only.",
+    "B": "\"w\" empties the file first.",
+    "C": "Correct: append mode.",
+    "D": "\"x\" creates a new file only."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What happens when this Python code runs and notes.txt does not exist?",
+   "code": "f = open(\"notes.txt\")\nprint(f.read())",
+   "lang": "python",
+   "options": {
+    "A": "It creates an empty file",
+    "B": "It raises FileNotFoundError",
+    "C": "It returns an empty string",
+    "D": "It prints None"
+   },
+   "answer": "B",
+   "explanation": "Mode \"r\" (the default) requires the file to exist.",
+   "why": {
+    "A": "Read mode never creates files.",
+    "B": "Correct: reading a missing file fails.",
+    "C": "The error is raised before read runs.",
+    "D": "Nothing is printed."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-04",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the main benefit of with open(...) as f: in Python?",
+   "options": {
+    "A": "It makes reading faster",
+    "B": "The file is closed automatically when the block ends, even if an exception is raised",
+    "C": "It opens the file in binary mode",
+    "D": "It locks the file for other programs"
+   },
+   "answer": "B",
+   "explanation": "The with statement calls f.close() on exit, so the file handle is not leaked on errors.",
+   "why": {
+    "A": "Speed is not changed.",
+    "B": "Correct: automatic, exception-safe close.",
+    "C": "Mode is set by the second argument.",
+    "D": "It does not lock the file."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "data.txt contains three lines: one, two, three. What does this Python code print?",
+   "code": "n = 0\nwith open(\"data.txt\") as f:\n    for line in f:\n        n += 1\nprint(n)",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "1",
+    "C": "13",
+    "D": "11"
+   },
+   "answer": "A",
+   "explanation": "Iterating over a file yields one line at a time, so the loop counts 3 lines.",
+   "why": {
+    "A": "Correct: one iteration per line.",
+    "B": "The loop sees every line.",
+    "C": "That counts characters, not lines.",
+    "D": "That is not the line count."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "data.txt contains the line hello followed by a newline. What does this Python code print?",
+   "code": "with open(\"data.txt\") as f:\n    line = f.readline()\nprint(len(line))",
+   "lang": "python",
+   "options": {
+    "A": "6",
+    "B": "5",
+    "C": "1",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "readline keeps the trailing newline, so \"hello\\n\" has 6 characters. Use .strip() to remove it.",
+   "why": {
+    "A": "Correct: 5 letters plus the newline.",
+    "B": "That forgets the \\n.",
+    "C": "That is the number of lines.",
+    "D": "The line is not empty."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is in out.txt after this Python code runs?",
+   "code": "with open(\"out.txt\", \"w\") as f:\n    f.write(\"a\")\n    f.write(\"b\")",
+   "lang": "python",
+   "options": {
+    "A": "ab",
+    "B": "a\\nb (two lines)",
+    "C": "b",
+    "D": "a"
+   },
+   "answer": "A",
+   "explanation": "write does not add a newline on its own, so the two strings run together.",
+   "why": {
+    "A": "Correct: write adds no newline.",
+    "B": "Newlines must be written explicitly.",
+    "C": "\"w\" was opened once, so both writes stay.",
+    "D": "Both writes go into the file."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "log.txt contains x. This program runs twice. What is in log.txt afterwards?",
+   "code": "with open(\"log.txt\", \"a\") as f:\n    f.write(\"y\")",
+   "lang": "python",
+   "options": {
+    "A": "x",
+    "B": "xyy",
+    "C": "xy",
+    "D": "yy"
+   },
+   "answer": "B",
+   "explanation": "Append mode adds y at the end each time, so two runs add two y characters after x.",
+   "why": {
+    "A": "The appends are kept.",
+    "B": "Correct: each run appends one y.",
+    "C": "The program ran twice.",
+    "D": "Append mode never deletes x."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "scores.txt has one integer per line: 4, 6 and 10. What does this Python code print?",
+   "code": "with open(\"scores.txt\") as f:\n    print(sum(int(line) for line in f))",
+   "lang": "python",
+   "options": {
+    "A": "20",
+    "B": "4610",
+    "C": "An error",
+    "D": "3"
+   },
+   "answer": "A",
+   "explanation": "int() converts each line to a number (it ignores the trailing newline), and sum adds them.",
+   "why": {
+    "A": "Correct: 4 + 6 + 10.",
+    "B": "int converts the text first, so no concatenation happens.",
+    "C": "int accepts surrounding whitespace.",
+    "D": "That is the number of lines."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "Which C++ class is used to read from a text file?",
+   "options": {
+    "A": "std::ofstream",
+    "B": "std::ifstream",
+    "C": "std::cout",
+    "D": "std::string"
+   },
+   "answer": "B",
+   "explanation": "ifstream is the input file stream. ofstream writes and fstream does both.",
+   "why": {
+    "A": "ofstream is for writing.",
+    "B": "Correct: input file stream.",
+    "C": "cout writes to the console.",
+    "D": "string holds text, not files."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "nums.txt contains 3 5 7. What does this C++ code print?",
+   "code": "ifstream in(\"nums.txt\");\nint x, sum = 0;\nwhile (in >> x)\n    sum += x;\ncout << sum;",
+   "lang": "cpp",
+   "options": {
+    "A": "15",
+    "B": "357",
+    "C": "3",
+    "D": "7"
+   },
+   "answer": "A",
+   "explanation": "in >> x reads whitespace-separated ints until the stream fails at end of file, adding each one.",
+   "why": {
+    "A": "Correct: 3 + 5 + 7.",
+    "B": "The values are added, not joined.",
+    "C": "The loop reads all three.",
+    "D": "The loop does not keep only the last value."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-12",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "nums.txt contains 3 5 7 with a newline at the end. Why does this C++ loop add 7 twice?",
+   "code": "ifstream in(\"nums.txt\");\nint x, sum = 0;\nwhile (!in.eof()) {\n    in >> x;\n    sum += x;\n}\ncout << sum;",
+   "lang": "cpp",
+   "options": {
+    "A": "eof() becomes true only after a read fails, so the loop runs once more and reuses the old x",
+    "B": "The file has 7 in it twice",
+    "C": ">> reads lines, not numbers",
+    "D": "sum is not initialised"
+   },
+   "answer": "A",
+   "explanation": "After reading 7, eof() is still false. The next >> fails, leaves x as 7, and the body adds it again. Test the read itself: while (in >> x).",
+   "why": {
+    "A": "Correct: checking eof() before the read is the classic bug.",
+    "B": "The file holds 7 once.",
+    "C": ">> reads whitespace-separated values.",
+    "D": "sum starts at 0."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code do if data.txt cannot be opened?",
+   "code": "ifstream in(\"data.txt\");\nif (!in) {\n    cout << \"Cannot open\";\n    return 1;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "It throws an exception",
+    "B": "It prints Cannot open",
+    "C": "It creates data.txt",
+    "D": "It crashes"
+   },
+   "answer": "B",
+   "explanation": "An ifstream that fails to open evaluates to false, and by default it does not throw.",
+   "why": {
+    "A": "Streams do not throw unless exceptions() is set.",
+    "B": "Correct: the failed stream tests as false.",
+    "C": "ifstream never creates files.",
+    "D": "The check avoids reading a bad stream."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-14",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does getline(in, line) do in C++?",
+   "options": {
+    "A": "Reads one whitespace-separated word",
+    "B": "Reads a whole line, including spaces, and drops the newline",
+    "C": "Reads the whole file",
+    "D": "Reads one character"
+   },
+   "answer": "B",
+   "explanation": "getline reads up to the newline character, removes it, and stores the rest in the string.",
+   "why": {
+    "A": "That is in >> word.",
+    "B": "Correct: one full line without the \\n.",
+    "C": "Reading the whole file needs a loop.",
+    "D": "That is in.get()."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-15",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A user types 25 then presses Enter, then types Ali Khan and presses Enter. Why is name empty after this C++ code?",
+   "code": "int age;\nstring name;\ncin >> age;\ngetline(cin, name);",
+   "lang": "cpp",
+   "options": {
+    "A": ">> leaves the newline in the buffer, and getline reads that empty line",
+    "B": "getline cannot read spaces",
+    "C": "age is a string",
+    "D": "cin cannot read numbers"
+   },
+   "answer": "A",
+   "explanation": "After cin >> age, the \\n is still waiting. getline stops at it at once. Call cin.ignore() before getline.",
+   "why": {
+    "A": "Correct: the leftover newline ends getline immediately.",
+    "B": "getline reads spaces fine.",
+    "C": "age is an int.",
+    "D": "cin reads numbers with >>."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-16",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is the difference between text mode and binary mode when opening a file?",
+   "options": {
+    "A": "Binary mode compresses the file",
+    "B": "Text mode may translate line endings and encodings, binary mode reads and writes the exact bytes",
+    "C": "Text mode is only for reading",
+    "D": "Binary mode only works with images"
+   },
+   "answer": "B",
+   "explanation": "In text mode the library may convert \\r\\n to \\n (on Windows) and decode characters. Binary mode does no translation, which is needed for images, archives and other non-text data.",
+   "why": {
+    "A": "Neither mode compresses.",
+    "B": "Correct: binary means exact bytes.",
+    "C": "Text mode can write too.",
+    "D": "Binary mode works with any data."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print if the file holds the text hi?",
+   "code": "with open(\"t.txt\", \"rb\") as f:\n    print(f.read())",
+   "lang": "python",
+   "options": {
+    "A": "b'hi'",
+    "B": "hi",
+    "C": "2",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "Opening with \"rb\" returns bytes, and printing a bytes object shows the b prefix.",
+   "why": {
+    "A": "Correct: binary mode returns bytes.",
+    "B": "That is what text mode returns.",
+    "C": "read returns the content, not its length.",
+    "D": "Reading in binary mode is valid."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-18",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A CSV file has a header row name,marks and then the rows Ali,80 and Sara,90. What does this Python code print?",
+   "code": "import csv\nwith open(\"m.csv\") as f:\n    print(sum(int(r[\"marks\"]) for r in csv.DictReader(f)))",
+   "lang": "python",
+   "options": {
+    "A": "170",
+    "B": "80",
+    "C": "An error, because the header is not a number",
+    "D": "90"
+   },
+   "answer": "A",
+   "explanation": "csv.DictReader uses the header as keys and skips it as data, so only the two marks are summed.",
+   "why": {
+    "A": "Correct: 80 + 90.",
+    "B": "Both rows are read.",
+    "C": "DictReader treats the first row as the header.",
+    "D": "Both rows are added."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-19",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this simple CSV parsing go wrong on the row \"Khan, Ali\",80?",
+   "code": "fields = line.strip().split(\",\")",
+   "lang": "python",
+   "options": {
+    "A": "split(\",\") also splits inside the quoted name, giving three fields instead of two",
+    "B": "split cannot handle numbers",
+    "C": "The row has no commas",
+    "D": "strip removes the quotes"
+   },
+   "answer": "A",
+   "explanation": "A naive split ignores CSV quoting rules. Use the csv module, which handles quoted fields and embedded commas.",
+   "why": {
+    "A": "Correct: the comma inside quotes is treated as a separator.",
+    "B": "split works on any text.",
+    "C": "The row has two commas.",
+    "D": "strip only removes whitespace by default."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A log file grows by 50 MB per day. About how much space does it need for 90 days of logs?",
+   "options": {
+    "A": "450 MB",
+    "B": "4.5 GB",
+    "C": "45 GB",
+    "D": "4.5 TB"
+   },
+   "answer": "B",
+   "explanation": "50 MB x 90 = 4,500 MB, which is about 4.5 GB.",
+   "why": {
+    "A": "That is 10 times too small.",
+    "B": "Correct: 4,500 MB.",
+    "C": "That is 10 times too large.",
+    "D": "That is 1000 times too large."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-21",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A program must process a 20 GB log file on a machine with 8 GB of RAM. Which approach works?",
+   "options": {
+    "A": "f.read() the whole file into one string",
+    "B": "Read and process the file one line (or one block) at a time",
+    "C": "Load the file into a list with readlines()",
+    "D": "Copy the file to a USB drive first"
+   },
+   "answer": "B",
+   "explanation": "Streaming the file uses a small, fixed amount of memory no matter how big the file is.",
+   "why": {
+    "A": "The whole file does not fit in memory.",
+    "B": "Correct: memory stays constant.",
+    "C": "readlines also loads everything.",
+    "D": "Copying does not reduce memory use."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-22",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Why does writing to a file often not appear on disk immediately?",
+   "options": {
+    "A": "Files are read-only until closed",
+    "B": "Writes go to an in-memory buffer first and are flushed to disk later, on flush(), close() or when the buffer fills",
+    "C": "The OS ignores small writes",
+    "D": "Disks only accept data once a day"
+   },
+   "answer": "B",
+   "explanation": "Buffering groups many small writes into fewer, larger disk writes. Call flush() when data must be on disk now.",
+   "why": {
+    "A": "Files opened for writing are writable.",
+    "B": "Correct: buffered I/O.",
+    "C": "Small writes are kept in the buffer, not ignored.",
+    "D": "Disks accept writes constantly."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-23",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "A web app opens open(\"/uploads/\" + filename) with a filename from the user. What is the risk?",
+   "options": {
+    "A": "A filename such as ../../etc/passwd lets the user read files outside the uploads folder (path traversal)",
+    "B": "The file may be too small",
+    "C": "Python cannot open user files",
+    "D": "Filenames cannot contain dots"
+   },
+   "answer": "A",
+   "explanation": "Never build paths from raw input. Normalise the path and check that it is still inside the allowed folder, or map uploads to generated names.",
+   "why": {
+    "A": "Correct: path traversal.",
+    "B": "Size is not the issue.",
+    "C": "Python can open any path the process may access.",
+    "D": "Dots are valid in filenames; \"..\" is the danger."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does f.seek(0) do on an open file?",
+   "options": {
+    "A": "Deletes the file",
+    "B": "Moves the read or write position back to the start of the file",
+    "C": "Closes the file",
+    "D": "Reads zero bytes"
+   },
+   "answer": "B",
+   "explanation": "seek(offset) moves the file position. seek(0) lets you read the file again from the beginning.",
+   "why": {
+    "A": "seek does not delete.",
+    "B": "Correct: rewind to byte 0.",
+    "C": "close() closes the file.",
+    "D": "read(0) reads zero bytes."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A file holds the text abcdef. What does this Python code print?",
+   "code": "with open(\"t.txt\") as f:\n    f.read(2)\n    print(f.read(2))",
+   "lang": "python",
+   "options": {
+    "A": "cd",
+    "B": "ab",
+    "C": "ef",
+    "D": "abcd"
+   },
+   "answer": "A",
+   "explanation": "read(2) reads ab and moves the position to 2. The next read(2) reads cd.",
+   "why": {
+    "A": "Correct: the second read continues where the first stopped.",
+    "B": "That is the first read.",
+    "C": "That would be a third read.",
+    "D": "Each read takes only 2 characters."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-26",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A program saves user settings by overwriting settings.json. How should it avoid a corrupt file if it crashes mid-write?",
+   "options": {
+    "A": "Write to a temporary file, then rename it over settings.json",
+    "B": "Write the file twice",
+    "C": "Use append mode",
+    "D": "Write very quickly"
+   },
+   "answer": "A",
+   "explanation": "A rename within the same file system is atomic, so readers see either the old file or the complete new one, never half of it.",
+   "why": {
+    "A": "Correct: write-then-rename is atomic.",
+    "B": "A crash can still interrupt either write.",
+    "C": "Appending would add a second copy to the file.",
+    "D": "Speed does not prevent crashes."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-27",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A Java program opens a FileReader but an exception is thrown before close() is called. What is the best fix?",
+   "options": {
+    "A": "Catch Exception and ignore it",
+    "B": "Use try-with-resources so the reader is closed automatically",
+    "C": "Call System.exit()",
+    "D": "Make the reader static"
+   },
+   "answer": "B",
+   "explanation": "try (FileReader r = new FileReader(path)) { ... } closes r whether the block ends normally or with an exception.",
+   "why": {
+    "A": "Ignoring the error still leaks the file handle.",
+    "B": "Correct: automatic resource management.",
+    "C": "Exiting is not error handling.",
+    "D": "static does not close anything."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-28",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print if missing.txt does not exist?",
+   "code": "try:\n    open(\"missing.txt\")\nexcept FileNotFoundError:\n    print(\"not found\")",
+   "lang": "python",
+   "options": {
+    "A": "not found",
+    "B": "None",
+    "C": "An unhandled FileNotFoundError",
+    "D": "An empty line"
+   },
+   "answer": "A",
+   "explanation": "The except block catches the FileNotFoundError and prints the message.",
+   "why": {
+    "A": "Correct: the exception is handled.",
+    "B": "print is called with a message.",
+    "C": "The except clause handles it.",
+    "D": "A message is printed."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-29",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Why is reading a file sequentially usually faster than reading the same bytes at random offsets on a hard disk?",
+   "options": {
+    "A": "Random reads need a seek and rotational delay for each read, sequential reads stream data without moving the head much",
+    "B": "Sequential reads skip data",
+    "C": "Random reads are compressed",
+    "D": "Hard disks cannot read randomly"
+   },
+   "answer": "A",
+   "explanation": "On a spinning disk each seek costs milliseconds. Sequential access pays that cost once and then reads at full transfer speed.",
+   "why": {
+    "A": "Correct: seek and rotation dominate random access.",
+    "B": "Sequential reads read every byte.",
+    "C": "Compression is unrelated.",
+    "D": "Disks can read anywhere, just more slowly."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "fil-30",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "words.txt contains the line the cat the dog. What does this Python code print?",
+   "code": "counts = {}\nwith open(\"words.txt\") as f:\n    for w in f.read().split():\n        counts[w] = counts.get(w, 0) + 1\nprint(counts[\"the\"])",
+   "lang": "python",
+   "options": {
+    "A": "2",
+    "B": "4",
+    "C": "3",
+    "D": "1"
+   },
+   "answer": "A",
+   "explanation": "The dictionary counts each word: the appears 2 times.",
+   "why": {
+    "A": "Correct: \"the\" appears twice.",
+    "B": "That is the total number of words.",
+    "C": "That is the number of distinct words.",
+    "D": "\"the\" appears more than once."
+   },
+   "topic": "File handling"
+  }
+ ]
+}

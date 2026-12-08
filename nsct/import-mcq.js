@@ -92,7 +92,7 @@ function validate(files, topicsByCourse) {
         if (!opts[l] || !String(opts[l]).trim()) err(id, `option ${l} is empty`);
         else if (BANNED_OPTIONS.test(String(opts[l]).trim())) err(id, `option ${l} uses "all/none of the above"`);
       });
-      if (new Set(LETTERS.map((l) => String(opts[l] || '').toLowerCase().replace(/\s+/g, ' ').trim())).size < 4) err(id, 'options must be different');
+      if (new Set(LETTERS.map((l) => String(opts[l] || '').replace(/\s+/g, ' ').trim())).size < 4) err(id, 'options must be different');
       if (!LETTERS.includes(q.answer)) err(id, 'answer must be A, B, C or D');
       if (!q.explanation || String(q.explanation).trim().length < 20) err(id, 'explanation is missing or too short');
       const why = q.why || {};

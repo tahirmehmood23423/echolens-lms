@@ -1,0 +1,758 @@
+{
+ "course": "OOP",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "inh-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which relationship does inheritance model?",
+   "options": {
+    "A": "\"is-a\", as in a Car is a Vehicle",
+    "B": "\"has-a\", as in a Car has an Engine",
+    "C": "\"uses-a\", as in a Driver uses a Car",
+    "D": "\"creates-a\", as in a Factory creates a Car"
+   },
+   "answer": "A",
+   "explanation": "A subclass is a more specific kind of its parent class.",
+   "why": {
+    "A": "Correct: is-a.",
+    "B": "That is composition.",
+    "C": "That is a dependency.",
+    "D": "That is a factory relationship."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print?",
+   "code": "class Animal:\n    def speak(self):\n        return \"Some sound\"\n\nclass Dog(Animal):\n    pass\n\nprint(Dog().speak())",
+   "lang": "python",
+   "options": {
+    "A": "Some sound",
+    "B": "Woof",
+    "C": "An error",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "Dog does not define speak, so it inherits Animal's version.",
+   "why": {
+    "A": "Correct: the inherited method runs.",
+    "B": "Dog has no speak method of its own.",
+    "C": "Inheritance makes the method available.",
+    "D": "The method returns a string."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Java code print?",
+   "code": "class Animal { String speak() { return \"Some sound\"; } }\nclass Dog extends Animal { String speak() { return \"Woof\"; } }\nSystem.out.println(new Dog().speak());",
+   "lang": "java",
+   "options": {
+    "A": "Woof",
+    "B": "Some sound",
+    "C": "It does not compile",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "Dog overrides speak, so the subclass version runs.",
+   "why": {
+    "A": "Correct: the override is used.",
+    "B": "The override replaces the parent version.",
+    "C": "Overriding is valid.",
+    "D": "A string is returned."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Animal:\n    def speak(self):\n        return \"Some sound\"\n\nclass Dog(Animal):\n    def speak(self):\n        return super().speak() + \" and Woof\"\n\nprint(Dog().speak())",
+   "lang": "python",
+   "options": {
+    "A": "Some sound and Woof",
+    "B": "Woof",
+    "C": "Some sound",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "super().speak() calls the parent version, and the child adds to it.",
+   "why": {
+    "A": "Correct: parent result plus the child's text.",
+    "B": "The parent result is included.",
+    "C": "The child adds its own text.",
+    "D": "super() is valid here."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-05",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this Java code not compile?",
+   "code": "class A {}\nclass B {}\nclass C extends A, B {}",
+   "lang": "java",
+   "options": {
+    "A": "Java does not allow a class to extend two classes",
+    "B": "B must be abstract",
+    "C": "A must be final",
+    "D": "C has no constructor"
+   },
+   "answer": "A",
+   "explanation": "Java has single inheritance for classes. A class can implement many interfaces instead.",
+   "why": {
+    "A": "Correct: one superclass only.",
+    "B": "Abstractness is not the problem.",
+    "C": "final would stop any extension.",
+    "D": "A default constructor exists."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "C++ allows class D : public B, public C. What problem can arise if B and C both inherit from A?",
+   "options": {
+    "A": "D can contain two copies of A (the diamond problem); virtual inheritance fixes it",
+    "B": "D cannot be created",
+    "C": "B and C become abstract",
+    "D": "A becomes private"
+   },
+   "answer": "A",
+   "explanation": "Without virtual inheritance, D has two A sub-objects and calls to A's members are ambiguous.",
+   "why": {
+    "A": "Correct: duplicated base sub-object.",
+    "B": "D can be created.",
+    "C": "Nothing becomes abstract.",
+    "D": "Access is unchanged."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class A:\n    def hello(self): return \"A\"\nclass B(A):\n    def hello(self): return \"B\"\nclass C(A):\n    def hello(self): return \"C\"\nclass D(B, C):\n    pass\n\nprint(D().hello())",
+   "lang": "python",
+   "options": {
+    "A": "B",
+    "B": "A",
+    "C": "C",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "Python searches the method resolution order (MRO): D, B, C, A. B defines hello first.",
+   "why": {
+    "A": "Correct: B comes first in the MRO.",
+    "B": "A comes last in the MRO.",
+    "C": "C comes after B.",
+    "D": "Multiple inheritance is valid in Python."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In C++, what access do public members of Base have inside Derived when Derived inherits with class Derived : private Base?",
+   "options": {
+    "A": "They become private members of Derived",
+    "B": "They stay public",
+    "C": "They become protected",
+    "D": "They are removed"
+   },
+   "answer": "A",
+   "explanation": "Private inheritance makes everything inherited private in the derived class. It models \"implemented in terms of\", not \"is-a\".",
+   "why": {
+    "A": "Correct: inherited as private.",
+    "B": "Only public inheritance keeps them public.",
+    "C": "That is protected inheritance.",
+    "D": "Members are not removed."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Animal {}\nclass Dog extends Animal {}\nDog d = new Dog();\nSystem.out.println((d instanceof Dog) + \" \" + (d instanceof Animal));",
+   "lang": "java",
+   "options": {
+    "A": "true true",
+    "B": "true false",
+    "C": "false true",
+    "D": "false false"
+   },
+   "answer": "A",
+   "explanation": "A Dog object is an instance of both Dog and Animal.",
+   "why": {
+    "A": "Correct: is-a holds for both.",
+    "B": "Dog is also an Animal.",
+    "C": "d is a Dog.",
+    "D": "Both checks are true."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Animal {}\nclass Dog extends Animal { String fetch() { return \"Woof\"; } }\nAnimal a = new Dog();\nSystem.out.println(a.fetch());",
+   "lang": "java",
+   "options": {
+    "A": "It does not compile",
+    "B": "Woof",
+    "C": "Some sound",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "The variable type is Animal, and Animal has no fetch method, so the call does not compile. A cast is needed.",
+   "why": {
+    "A": "Correct: methods are checked against the declared type.",
+    "B": "The call is rejected at compile time.",
+    "C": "Animal has no fetch.",
+    "D": "The code does not run."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-11",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What happens when this Java code runs?",
+   "code": "class Animal {}\nclass Dog extends Animal {}\nclass Cat extends Animal {}\nAnimal a = new Cat();\nDog d = (Dog) a;",
+   "lang": "java",
+   "options": {
+    "A": "ClassCastException, because the object is a Cat, not a Dog",
+    "B": "It prints Woof",
+    "C": "It does not compile",
+    "D": "It prints null"
+   },
+   "answer": "A",
+   "explanation": "A downcast compiles because Animal could be a Dog, but at run time the object is checked.",
+   "why": {
+    "A": "Correct: the run-time type is Cat.",
+    "B": "The cast fails first.",
+    "C": "The cast compiles.",
+    "D": "An exception is thrown."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-12",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does the Liskov substitution principle require?",
+   "options": {
+    "A": "Objects of a subclass must be usable wherever the parent class is expected, without breaking the program",
+    "B": "Subclasses must have more fields",
+    "C": "Subclasses must override every method",
+    "D": "Parent classes must be abstract"
+   },
+   "answer": "A",
+   "explanation": "A subclass must keep the parent's promises about behaviour.",
+   "why": {
+    "A": "Correct: safe substitution.",
+    "B": "Field counts are irrelevant.",
+    "C": "Overriding is optional.",
+    "D": "Parents can be concrete."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-13",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "Square inherits from Rectangle, and setWidth on a Square also changes its height. Code that sets width 5 and height 4 on a Rectangle then expects area 20. What is wrong?",
+   "options": {
+    "A": "Square breaks the Liskov principle, because it changes behaviour callers rely on",
+    "B": "Nothing; squares are rectangles",
+    "C": "Rectangle should inherit from Square",
+    "D": "The area formula is wrong"
+   },
+   "answer": "A",
+   "explanation": "Mathematically a square is a rectangle, but a mutable Square cannot honour Rectangle's setters independently.",
+   "why": {
+    "A": "Correct: substitution breaks the caller.",
+    "B": "The caller gets 16, not 20.",
+    "C": "That would break other things.",
+    "D": "The formula is right."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct Base { void show() { cout << \"B\"; } };\nstruct Der : Base { void show() { cout << \"D\"; } };\nint main() {\n    Base* p = new Der();\n    p->show();\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "B",
+    "B": "D",
+    "C": "It does not compile",
+    "D": "BD"
+   },
+   "answer": "A",
+   "explanation": "show is not virtual, so the call uses the static type of the pointer, Base.",
+   "why": {
+    "A": "Correct: static binding without virtual.",
+    "B": "That needs a virtual function.",
+    "C": "The code is valid.",
+    "D": "Only one function is called."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Animal { int x = 10; }\nclass Dog extends Animal { int x = 20; }\nAnimal a = new Dog();\nSystem.out.println(a.x + \" \" + ((Dog) a).x);",
+   "lang": "java",
+   "options": {
+    "A": "10 20",
+    "B": "20 20",
+    "C": "10 10",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "Fields are not polymorphic in Java. a.x uses the declared type Animal; the cast reads Dog's field.",
+   "why": {
+    "A": "Correct: fields use the declared type.",
+    "B": "a.x reads Animal's field.",
+    "C": "The cast reads Dog's field.",
+    "D": "Field hiding is legal."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-16",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does the final keyword do on a Java class?",
+   "options": {
+    "A": "It prevents the class from being subclassed",
+    "B": "It makes all fields constant",
+    "C": "It makes the class abstract",
+    "D": "It makes all methods static"
+   },
+   "answer": "A",
+   "explanation": "final classes such as String cannot be extended.",
+   "why": {
+    "A": "Correct: no subclasses.",
+    "B": "Fields are not changed.",
+    "C": "final and abstract are opposites.",
+    "D": "Methods are unaffected."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-17",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this Java code not compile?",
+   "code": "class A { private void secret() {} }\nclass B extends A {\n    void run() { super.secret(); }\n}",
+   "lang": "java",
+   "options": {
+    "A": "A private method is not visible in the subclass, so super.secret() cannot be called",
+    "B": "super cannot call methods",
+    "C": "B must be final",
+    "D": "secret must return int"
+   },
+   "answer": "A",
+   "explanation": "Private members are not inherited for access. Use protected if subclasses need it.",
+   "why": {
+    "A": "Correct: private is not accessible.",
+    "B": "super can call visible methods.",
+    "C": "final is unrelated.",
+    "D": "The return type is fine."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-18",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Three classes Teacher, Student and Staff each repeat name, cnic and phone fields with the same methods. What is the best refactoring?",
+   "options": {
+    "A": "Move the shared fields and methods into a Person base class that the three classes extend",
+    "B": "Copy the fields into a fourth class too",
+    "C": "Merge all three into one class with a type string",
+    "D": "Delete the duplicated methods"
+   },
+   "answer": "A",
+   "explanation": "Inheritance removes duplication when the subclasses really are kinds of Person.",
+   "why": {
+    "A": "Correct: pull up the common parts.",
+    "B": "More copies make it worse.",
+    "C": "A type string loses the differences.",
+    "D": "The behaviour is needed."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Animal: pass\nclass Dog(Animal): pass\nprint(issubclass(Dog, Animal))",
+   "lang": "python",
+   "options": {
+    "A": "True",
+    "B": "False",
+    "C": "An error",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "issubclass checks the class hierarchy.",
+   "why": {
+    "A": "Correct: Dog derives from Animal.",
+    "B": "Dog is a subclass.",
+    "C": "The call is valid.",
+    "D": "It returns a bool."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-20",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A Java subclass overrides a method and declares it with weaker access, such as private instead of public. What happens?",
+   "options": {
+    "A": "It does not compile, because an override cannot reduce visibility",
+    "B": "It works and hides the method",
+    "C": "The parent method becomes private",
+    "D": "It compiles with a warning only"
+   },
+   "answer": "A",
+   "explanation": "Reducing visibility would break code that calls the method through the parent type.",
+   "why": {
+    "A": "Correct: visibility cannot shrink.",
+    "B": "The compiler rejects it.",
+    "C": "The parent is unaffected.",
+    "D": "It is an error, not a warning."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct Base { Base(int n) { cout << \"Base(\" << n << \") \"; } };\nstruct Derived : Base { Derived() : Base(5) { cout << \"Derived\"; } };\nint main() { Derived d; }",
+   "lang": "cpp",
+   "options": {
+    "A": "Base(5) Derived",
+    "B": "Derived Base(5)",
+    "C": "Derived",
+    "D": "Base(5)"
+   },
+   "answer": "A",
+   "explanation": "The initialiser list passes 5 to Base's constructor, which runs first.",
+   "why": {
+    "A": "Correct: base first, with the given argument.",
+    "B": "The base constructor runs first.",
+    "C": "The base constructor also runs.",
+    "D": "The derived body also runs."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-22",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does @Override do in Java?",
+   "options": {
+    "A": "It asks the compiler to check that the method really overrides a parent method",
+    "B": "It makes the method run faster",
+    "C": "It makes the method final",
+    "D": "It is required for every method"
+   },
+   "answer": "A",
+   "explanation": "A typo in the name or parameters becomes a compile error instead of a silent new method.",
+   "why": {
+    "A": "Correct: compile-time check.",
+    "B": "Speed is unaffected.",
+    "C": "It does not make a method final.",
+    "D": "It is optional."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-23",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A Java subclass declares void print(int x) while the parent has void print(long x). What happens on obj.print(5L) through a parent reference?",
+   "options": {
+    "A": "The parent method runs, because print(int) overloads rather than overrides print(long)",
+    "B": "The child method runs",
+    "C": "It does not compile",
+    "D": "A ClassCastException is thrown"
+   },
+   "answer": "A",
+   "explanation": "Different parameter types make a new overload. @Override would have caught the mistake.",
+   "why": {
+    "A": "Correct: no override happened.",
+    "B": "The child method has a different signature.",
+    "C": "The call is valid.",
+    "D": "No cast happens."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-24",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "When is composition usually better than inheritance?",
+   "options": {
+    "A": "When a class only needs to use another class's behaviour and is not a kind of it",
+    "B": "When the subclass truly is a specialised parent",
+    "C": "When you want polymorphism through a common base",
+    "D": "Never"
+   },
+   "answer": "A",
+   "explanation": "\"Favour composition over inheritance\": it is more flexible and avoids fragile hierarchies.",
+   "why": {
+    "A": "Correct: has-a or uses-a, not is-a.",
+    "B": "That is the case for inheritance.",
+    "C": "That also suits inheritance or interfaces.",
+    "D": "Composition is often preferred."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class A:\n    def level(self): return 1\nclass B(A):\n    def level(self): return super().level() + 1\nclass C(B):\n    def level(self): return super().level() + 1\n\nprint(C().level())",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "2",
+    "C": "1",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "Each level adds one: C().level() returns 1 + 1 + 1.",
+   "why": {
+    "A": "Correct: three levels each add 1.",
+    "B": "Every level adds 1.",
+    "C": "More than one level contributes.",
+    "D": "super() calls chain correctly."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-26",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A deep inheritance tree has seven levels, and a change in the top class breaks many subclasses. What is this called?",
+   "options": {
+    "A": "The fragile base class problem",
+    "B": "The diamond problem",
+    "C": "Encapsulation",
+    "D": "Late binding"
+   },
+   "answer": "A",
+   "explanation": "Subclasses depend on base-class internals, so small base changes ripple down.",
+   "why": {
+    "A": "Correct: fragile base class.",
+    "B": "The diamond involves duplicate bases.",
+    "C": "Encapsulation is a protection, not a problem.",
+    "D": "Late binding is dynamic dispatch."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-27",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class P { P() { System.out.print(\"P \"); } }\nclass C extends P { C() { System.out.print(\"C\"); } }\nnew C();",
+   "lang": "java",
+   "options": {
+    "A": "P C",
+    "B": "C P",
+    "C": "C",
+    "D": "P"
+   },
+   "answer": "A",
+   "explanation": "The child constructor implicitly calls super() first.",
+   "why": {
+    "A": "Correct: parent first.",
+    "B": "The parent runs before the child body.",
+    "C": "The parent runs too.",
+    "D": "The child body runs too."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-28",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A Java constructor in the parent calls an overridden method. What does this code print?",
+   "code": "class P {\n    P() { show(); }\n    void show() {}\n}\nclass C extends P {\n    int n = 5;\n    void show() { System.out.println(n); }\n}\nnew C();",
+   "lang": "java",
+   "options": {
+    "A": "0",
+    "B": "5",
+    "C": "It does not compile",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "The parent constructor runs before the child's fields are initialised, so the overridden method sees n = 0. Avoid calling overridable methods in constructors.",
+   "why": {
+    "A": "Correct: the child field is still 0.",
+    "B": "n is set only after the parent constructor.",
+    "C": "The code compiles.",
+    "D": "n is an int, not a reference."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-29",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In UML, how is inheritance drawn?",
+   "options": {
+    "A": "A solid line with a hollow triangle pointing to the parent class",
+    "B": "A dashed line with an open arrow",
+    "C": "A line with a filled diamond",
+    "D": "A line with a hollow diamond"
+   },
+   "answer": "A",
+   "explanation": "The triangle points from the subclass to the superclass.",
+   "why": {
+    "A": "Correct: generalisation arrow.",
+    "B": "That is a dependency.",
+    "C": "That is composition.",
+    "D": "That is aggregation."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "inh-30",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A payment system has CardPayment, WalletPayment and BankTransfer, which all need pay(amount). What is a sound design?",
+   "options": {
+    "A": "A common Payment base type with pay(amount), implemented by each class",
+    "B": "One class with an if for each payment type",
+    "C": "Copy pay into each class without a common type",
+    "D": "Make pay a global function with a type flag"
+   },
+   "answer": "A",
+   "explanation": "A common type lets the checkout code call pay without knowing the concrete class, and new methods are added as new classes.",
+   "why": {
+    "A": "Correct: one interface, many implementations.",
+    "B": "Every new type changes the if chain.",
+    "C": "Without a common type, callers cannot treat them alike.",
+    "D": "Type flags spread conditionals everywhere."
+   },
+   "topic": "Inheritance"
+  }
+ ]
+}

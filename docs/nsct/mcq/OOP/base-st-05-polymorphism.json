@@ -1,0 +1,754 @@
+{
+ "course": "OOP",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "pol-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What is run-time polymorphism?",
+   "options": {
+    "A": "A call through a base-class reference runs the method of the object's actual class",
+    "B": "Two functions with the same name and different parameters",
+    "C": "Converting one type to another",
+    "D": "Creating many objects of one class"
+   },
+   "answer": "A",
+   "explanation": "The method is chosen at run time from the object's real type (dynamic dispatch).",
+   "why": {
+    "A": "Correct: dynamic dispatch.",
+    "B": "That is overloading, resolved at compile time.",
+    "C": "That is type conversion.",
+    "D": "That is instantiation."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this C++ code print?",
+   "code": "struct Base { virtual void show() { cout << \"B\"; } };\nstruct Der : Base { void show() override { cout << \"D\"; } };\nint main() {\n    Base* p = new Der();\n    p->show();\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "D",
+    "B": "B",
+    "C": "BD",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "show is virtual, so the call goes to the Der version through the base pointer.",
+   "why": {
+    "A": "Correct: virtual dispatch.",
+    "B": "That happens without virtual.",
+    "C": "Only one function runs.",
+    "D": "The code is valid."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "abstract class Shape { abstract String draw(); }\nclass Circle extends Shape { String draw() { return \"Circle\"; } }\nclass Square extends Shape { String draw() { return \"Square\"; } }\nShape[] s = { new Circle(), new Square() };\nSystem.out.println(s[0].draw() + \" \" + s[1].draw());",
+   "lang": "java",
+   "options": {
+    "A": "Circle Square",
+    "B": "Shape Shape",
+    "C": "Circle Circle",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "Java instance methods are virtual by default, so each object runs its own draw.",
+   "why": {
+    "A": "Correct: each object's own method.",
+    "B": "Overrides are used.",
+    "C": "The second object is a Square.",
+    "D": "The code is valid."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-04",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this C++ code print?",
+   "code": "struct Base { virtual void show() { cout << \"B\"; } };\nstruct Der : Base { void show() override { cout << \"D\"; } };\nvoid call(Base b) { b.show(); }\nint main() { Der d; call(d); }",
+   "lang": "cpp",
+   "options": {
+    "A": "B",
+    "B": "D",
+    "C": "BD",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "Passing by value slices the Der object down to a Base copy, so the Base version runs even though show is virtual.",
+   "why": {
+    "A": "Correct: object slicing.",
+    "B": "Slicing removes the Der part.",
+    "C": "Only one call is made.",
+    "D": "The code is valid."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Changing call to take const Base& b in the code above, what is printed?",
+   "options": {
+    "A": "D",
+    "B": "B",
+    "C": "BD",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "A reference keeps the full object, so virtual dispatch reaches Der::show. show must also be const for this to compile, assume it is.",
+   "why": {
+    "A": "Correct: no slicing with a reference.",
+    "B": "The reference refers to the Der object.",
+    "C": "Only one call is made.",
+    "D": "Assuming show is const, it compiles."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "How do C++ compilers usually implement virtual functions?",
+   "options": {
+    "A": "Each object holds a hidden pointer to a per-class table of function addresses (a vtable)",
+    "B": "Every call searches the class hierarchy by name",
+    "C": "The compiler copies each function into every object",
+    "D": "Virtual functions are interpreted"
+   },
+   "answer": "A",
+   "explanation": "A virtual call loads the vtable pointer and then the function address: a small fixed cost.",
+   "why": {
+    "A": "Correct: vptr plus vtable.",
+    "B": "No name search happens at run time.",
+    "C": "Functions are not copied per object.",
+    "D": "They are compiled."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "On a 64-bit system, a C++ class has one int member and one virtual function. What is a typical sizeof?",
+   "options": {
+    "A": "16",
+    "B": "4",
+    "C": "8",
+    "D": "12"
+   },
+   "answer": "A",
+   "explanation": "The hidden vtable pointer takes 8 bytes, the int takes 4 and padding brings it to 16.",
+   "why": {
+    "A": "Correct: 8 + 4 + 4 padding.",
+    "B": "That ignores the vtable pointer.",
+    "C": "That ignores the int.",
+    "D": "Alignment rounds 12 up to 16."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this C++ code fail to compile?",
+   "code": "struct Base { virtual void show(int) {} };\nstruct Der : Base { void show(double) override {} };",
+   "lang": "cpp",
+   "options": {
+    "A": "The override keyword finds no matching virtual function, because the parameter types differ",
+    "B": "override is not a C++ keyword",
+    "C": "Der must be abstract",
+    "D": "show cannot take parameters"
+   },
+   "answer": "A",
+   "explanation": "override turns a signature mismatch into a compile error instead of a silent new function.",
+   "why": {
+    "A": "Correct: no base function with show(double).",
+    "B": "override exists since C++11.",
+    "C": "Der is not abstract.",
+    "D": "Parameters are allowed."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Duck:\n    def speak(self): return \"quack\"\nclass Robot:\n    def speak(self): return \"beep\"\n\nprint(\" \".join(x.speak() for x in [Duck(), Robot()]))",
+   "lang": "python",
+   "options": {
+    "A": "quack beep",
+    "B": "quack quack",
+    "C": "An error",
+    "D": "None None"
+   },
+   "answer": "A",
+   "explanation": "Python uses duck typing: any object with a speak method works, without a shared base class.",
+   "why": {
+    "A": "Correct: each object's own method.",
+    "B": "Robot has its own speak.",
+    "C": "No base class is needed.",
+    "D": "Each method returns text."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-10",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A checkout function has if type == \"card\" ... elif type == \"wallet\" ... for 8 payment types. How does polymorphism improve it?",
+   "options": {
+    "A": "Each payment class implements pay(), and checkout calls p.pay() without checking the type",
+    "B": "Add more elif branches",
+    "C": "Use a bigger switch statement",
+    "D": "Store the type in a global"
+   },
+   "answer": "A",
+   "explanation": "Replacing the conditional with polymorphism means a new payment type is a new class, not an edit to checkout.",
+   "why": {
+    "A": "Correct: open for extension, closed for modification.",
+    "B": "The chain keeps growing.",
+    "C": "A switch has the same problem.",
+    "D": "Globals make it worse."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-11",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which SOLID principle does adding new behaviour through new subclasses, without editing existing code, follow?",
+   "options": {
+    "A": "Open/closed principle",
+    "B": "Single responsibility principle",
+    "C": "Interface segregation principle",
+    "D": "Dependency inversion principle"
+   },
+   "answer": "A",
+   "explanation": "Software should be open for extension and closed for modification.",
+   "why": {
+    "A": "Correct: open/closed.",
+    "B": "That is about one reason to change.",
+    "C": "That is about small interfaces.",
+    "D": "That is about depending on abstractions."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "abstract class Shape { abstract double area(); }\nclass Rect extends Shape {\n    double w = 4, h = 5;\n    double area() { return w * h; }\n}\nList<Shape> l = List.of(new Rect());\nSystem.out.println(l.get(0).area());",
+   "lang": "java",
+   "options": {
+    "A": "20.0",
+    "B": "0.0",
+    "C": "It does not compile",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "The list holds Shape references; area() dispatches to Rect, 4 x 5.",
+   "why": {
+    "A": "Correct: Rect.area runs.",
+    "B": "The override returns 20.",
+    "C": "The code is valid.",
+    "D": "A double is printed."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-13",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this C++ code print?",
+   "code": "struct Base {\n    Base() { name(); }\n    virtual void name() { cout << \"B\"; }\n};\nstruct Der : Base { void name() override { cout << \"D\"; } };\nint main() { Der d; }",
+   "lang": "cpp",
+   "options": {
+    "A": "B",
+    "B": "D",
+    "C": "BD",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "During Base's constructor, the object is still a Base, so a virtual call from the constructor runs Base::name.",
+   "why": {
+    "A": "Correct: no dispatch to the derived class during base construction.",
+    "B": "Der is not constructed yet.",
+    "C": "Only one call is made.",
+    "D": "The code is valid."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-14",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is a pure virtual function in C++?",
+   "options": {
+    "A": "A virtual function declared with = 0 that has no required body, making the class abstract",
+    "B": "A virtual function that cannot be overridden",
+    "C": "A static function",
+    "D": "A function with no parameters"
+   },
+   "answer": "A",
+   "explanation": "A class with a pure virtual function cannot be instantiated; derived classes must override it.",
+   "why": {
+    "A": "Correct: = 0 makes it pure.",
+    "B": "That is a final function.",
+    "C": "Static functions are not virtual.",
+    "D": "Parameters are unrelated."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-15",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this C++ code not compile?",
+   "code": "struct Shape { virtual double area() = 0; };\nint main() { Shape s; }",
+   "lang": "cpp",
+   "options": {
+    "A": "Shape has a pure virtual function, so it is abstract and cannot be instantiated",
+    "B": "area must return int",
+    "C": "Shape needs a constructor",
+    "D": "Pure virtual functions are not allowed"
+   },
+   "answer": "A",
+   "explanation": "Create a concrete subclass that implements area instead.",
+   "why": {
+    "A": "Correct: abstract classes cannot be created.",
+    "B": "Return type is fine.",
+    "C": "A constructor is not the issue.",
+    "D": "They are allowed."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-16",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Money:\n    def __init__(self, v): self.v = v\n    def __add__(self, o): return Money(self.v + o.v)\n\nprint((Money(3) + Money(4)).v)",
+   "lang": "python",
+   "options": {
+    "A": "7",
+    "B": "6",
+    "C": "An error",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "__add__ lets the + operator work on Money objects.",
+   "why": {
+    "A": "Correct: 3 + 4.",
+    "B": "The values are added.",
+    "C": "__add__ is defined.",
+    "D": "__add__ returns a Money."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-17",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which is compile-time (static) polymorphism?",
+   "options": {
+    "A": "Function overloading and C++ templates",
+    "B": "Virtual functions called through a base pointer",
+    "C": "Java methods overridden in subclasses",
+    "D": "Python duck typing"
+   },
+   "answer": "A",
+   "explanation": "The compiler picks the overload or instantiates the template before the program runs.",
+   "why": {
+    "A": "Correct: resolved at compile time.",
+    "B": "That is run-time.",
+    "C": "That is run-time.",
+    "D": "That is run-time."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-18",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Animal { public String toString() { return \"Animal\"; } }\nclass Dog extends Animal { public String toString() { return \"Dog\"; } }\nAnimal a = new Dog();\nSystem.out.println(a);",
+   "lang": "java",
+   "options": {
+    "A": "Dog",
+    "B": "Animal",
+    "C": "It does not compile",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "toString is overridden, and println calls it on the object.",
+   "why": {
+    "A": "Correct: the override runs.",
+    "B": "The override replaces Object.toString.",
+    "C": "The code is valid.",
+    "D": "A string is printed."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-19",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A Java static method with the same signature exists in Parent and Child. What does Parent p = new Child(); p.info(); call?",
+   "options": {
+    "A": "Parent.info, because static methods are hidden, not overridden",
+    "B": "Child.info",
+    "C": "It does not compile",
+    "D": "Both"
+   },
+   "answer": "A",
+   "explanation": "Static methods are resolved by the declared type at compile time.",
+   "why": {
+    "A": "Correct: method hiding.",
+    "B": "Static methods are not dynamically dispatched.",
+    "C": "It compiles, usually with a warning.",
+    "D": "Only one runs."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-20",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "How does polymorphism help unit testing of a ReportService that sends email through a Mailer?",
+   "options": {
+    "A": "Pass a FakeMailer that implements the same interface, so tests run without sending email",
+    "B": "Send real emails in every test",
+    "C": "Comment out the mail code during tests",
+    "D": "Make Mailer a global"
+   },
+   "answer": "A",
+   "explanation": "Depending on an interface lets tests substitute a test double.",
+   "why": {
+    "A": "Correct: inject a fake.",
+    "B": "Real emails are slow and unsafe.",
+    "C": "Editing code for tests is fragile.",
+    "D": "Globals are hard to replace."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int add(int a, int b) { return a + b; }\ndouble add(double a, double b) { return a + b + 0.5; }\nint main() { cout << add(3, 5); }",
+   "lang": "cpp",
+   "options": {
+    "A": "8",
+    "B": "3",
+    "C": "It does not compile",
+    "D": "5"
+   },
+   "answer": "A",
+   "explanation": "The overloaded function for two ints is chosen at compile time.",
+   "why": {
+    "A": "Correct: add(int, int) returns 3 + 5.",
+    "B": "That is one argument.",
+    "C": "Overloads are valid.",
+    "D": "That is the second argument."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-22",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Why can calls to non-virtual functions be faster than virtual calls in a tight C++ loop?",
+   "options": {
+    "A": "The compiler knows the target and can inline the call",
+    "B": "Virtual calls allocate memory",
+    "C": "Virtual calls use the network",
+    "D": "Non-virtual functions run on the GPU"
+   },
+   "answer": "A",
+   "explanation": "A virtual call is indirect and usually not inlined, though the extra cost is small.",
+   "why": {
+    "A": "Correct: inlining.",
+    "B": "No allocation happens.",
+    "C": "No network is involved.",
+    "D": "No GPU is involved."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-23",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Shape:\n    def name(self): return \"shape\"\n    def area(self): return 0\nclass Circle(Shape):\n    def name(self): return \"circle\"\n    def area(self): return 3.14\n\nc = Circle()\nprint(c.name(), c.area())",
+   "lang": "python",
+   "options": {
+    "A": "circle 3.14",
+    "B": "shape 0",
+    "C": "An error",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "The child overrides both methods; the parent's versions are not used.",
+   "why": {
+    "A": "Correct: overrides are used.",
+    "B": "The child methods replace them.",
+    "C": "The code is valid.",
+    "D": "Values are returned."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-24",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "In Java, which methods cannot be overridden?",
+   "options": {
+    "A": "final, static and private methods",
+    "B": "public methods",
+    "C": "abstract methods",
+    "D": "methods that return void"
+   },
+   "answer": "A",
+   "explanation": "final forbids overriding; static methods are hidden; private methods are not inherited.",
+   "why": {
+    "A": "Correct: those three.",
+    "B": "Public methods can be overridden.",
+    "C": "Abstract methods must be overridden.",
+    "D": "Return type does not matter."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-25",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A C++ base class has virtual void f(int = 1) and the derived class has void f(int = 2) override. What does p->f() print with Base* p = new Der, if each prints its argument?",
+   "options": {
+    "A": "1",
+    "B": "2",
+    "C": "It does not compile",
+    "D": "12"
+   },
+   "answer": "A",
+   "explanation": "The body is chosen at run time (Der::f), but default arguments come from the static type (Base), so 1 is passed.",
+   "why": {
+    "A": "Correct: Der::f runs with Base's default.",
+    "B": "Default arguments are bound statically.",
+    "C": "It compiles.",
+    "D": "Only one call happens."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-26",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "abstract class A { abstract int legs(); }\nclass Bird extends A { int legs() { return 2; } }\nclass Snail extends A { int legs() { return 1; } }\nint t = 0;\nfor (A a : new A[]{ new Bird(), new Snail() }) t += a.legs();\nSystem.out.println(t);",
+   "lang": "java",
+   "options": {
+    "A": "3",
+    "B": "0",
+    "C": "It does not compile",
+    "D": "1"
+   },
+   "answer": "A",
+   "explanation": "Each element's legs() dispatches to its own class: Bird returns 2 and Snail returns 1, so the total is 3.",
+   "why": {
+    "A": "Correct: 2 + 1.",
+    "B": "Both calls return values above 0.",
+    "C": "The code is valid.",
+    "D": "Both elements are counted."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-27",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the main benefit of programming to an interface (or abstract type) instead of a concrete class?",
+   "options": {
+    "A": "The calling code works with any implementation, so implementations can be swapped",
+    "B": "The code runs faster",
+    "C": "Fewer classes are needed",
+    "D": "Interfaces store data more efficiently"
+   },
+   "answer": "A",
+   "explanation": "The caller depends only on the promised behaviour.",
+   "why": {
+    "A": "Correct: loose coupling.",
+    "B": "Speed is not the goal.",
+    "C": "Often more types exist, not fewer.",
+    "D": "Interfaces do not store data."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-28",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A C++ class hierarchy is used through base pointers and objects are deleted with delete basePtr. What must the base class have?",
+   "options": {
+    "A": "A virtual destructor",
+    "B": "A static destructor",
+    "C": "A private destructor",
+    "D": "No destructor"
+   },
+   "answer": "A",
+   "explanation": "Without it, only the base destructor runs and derived resources leak.",
+   "why": {
+    "A": "Correct: virtual destructor.",
+    "B": "Destructors cannot be static.",
+    "C": "A private destructor blocks delete.",
+    "D": "The default one is not virtual."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-29",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class S:\n    def __init__(self, i): self.i = i\n    def __eq__(self, o): return self.i == o.i\n\nprint(S(7) == S(7))",
+   "lang": "python",
+   "options": {
+    "A": "True",
+    "B": "False",
+    "C": "An error",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "__eq__ decides what == means for these objects; here equal ids mean equal.",
+   "why": {
+    "A": "Correct: the ids match.",
+    "B": "__eq__ compares ids.",
+    "C": "The method is defined.",
+    "D": "== returns a bool."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "pol-30",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A game has 30 enemy types that differ only in speed, health and sprite. Which design is best?",
+   "options": {
+    "A": "One Enemy class configured with data for each type",
+    "B": "30 subclasses, each overriding getters",
+    "C": "One class with 30 if branches",
+    "D": "30 copies of the same class"
+   },
+   "answer": "A",
+   "explanation": "Use subclasses for different behaviour, and data for different values.",
+   "why": {
+    "A": "Correct: data, not new types.",
+    "B": "Subclasses for values only add clutter.",
+    "C": "Conditionals are hard to maintain.",
+    "D": "Copies duplicate code."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  }
+ ]
+}

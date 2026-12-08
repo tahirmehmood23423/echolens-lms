@@ -366,6 +366,11 @@ module.exports = function createNsctRegistrationRouter({
       if (!(await emailDomainExists(r.email))) return res.status(400).json({ error: 'That email domain does not receive mail - check with the student before confirming.' });
       const created = Users.create({ name: r.name, role: 'free', email: r.email });
       u = created.user; password = created.password; freshAccount = true;
+    } else {
+      // Existing account: generate a fresh temporary password so the student
+      // always receives working login credentials in the confirmation email.
+      const reset = Users.resetPassword(u.id);
+      password = reset.password;
     }
 
     await db.query(
@@ -378,14 +383,12 @@ module.exports = function createNsctRegistrationRouter({
       [req.user.id, u.id, r.id]
     );
 
-    if (freshAccount) {
-      mailer.notify(r.email, 'Welcome to EchoLens NSCT Prep - payment confirmed, your account is ready',
-        `${hi(u.name)},\n\nYour payment has been verified and you now have full access to NSCT Prep (${r.product_name}).\n\nUsername: ${u.username}\nEmail: ${u.email}\nPassword: ${password}\n\nSign in at ${APP_URL}/nsct/app with your email and this password, and change it from your profile after your first login.`);
-    } else {
-      mailer.notify(r.email, `Payment confirmed - NSCT Prep ${r.product_name} unlocked`,
-        `${hi(u.name)},\n\nYour payment has been verified. Your NSCT Prep account (username ${u.username}) now has full ${r.product_name} access - sign in at ${APP_URL}/nsct/app to get started.`);
-    }
-    res.json({ ok: true, credentials: freshAccount ? { username: u.username, password } : null });
+    const emailSubject = freshAccount
+      ? 'Welcome to EchoLens NSCT Prep - payment confirmed, your account is ready'
+      : `Payment confirmed - NSCT Prep ${r.product_name} unlocked`;
+    const emailBody = `${hi(u.name)},\n\nYour payment has been verified and you now have full access to NSCT Prep (${r.product_name}).\n\nHere are your login credentials:\n\n  Username : ${u.username}\n  Email    : ${u.email}\n  Password : ${password}\n\nSign in at ${APP_URL}/nsct/app using your email (or username) and the password above.\nWe recommend changing your password from your profile after your first login.\n\nEchoLens Digital`;
+    mailer.notify(r.email, emailSubject, emailBody);
+    res.json({ ok: true, credentials: { username: u.username, password } });
   }));
 
   /* ============================== SEARCH: by challan no, student id or email ============================== */

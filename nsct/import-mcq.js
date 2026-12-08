@@ -42,6 +42,15 @@ const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').tr
 const compKey = (s) => norm(s).replace(/\bai ml\b|\bai and ml\b/, 'ai ml').replace(/synchronization/, 'synchronisation');
 const COMP_BY_KEY = new Map(COMPETENCIES.map((c) => [compKey(c), c]));
 
+// One of the 24 orders of A-D, picked by a hash of the question code.
+function shuffleOrder(code) {
+  let n = parseInt(crypto.createHash('sha256').update(String(code)).digest('hex').slice(0, 8), 16) % 24;
+  const pool = [...LETTERS];
+  const out = [];
+  for (let k = 4; k >= 1; k--) { const f = [1, 1, 2, 6][k - 1]; out.push(pool.splice(Math.floor(n / f), 1)[0]); n %= f; }
+  return out;
+}
+
 function readFiles(dir = MCQ_DIR) {
   if (!fs.existsSync(dir)) return [];
   const out = [];
@@ -102,12 +111,18 @@ function validate(files, topicsByCourse) {
       if (stems.has(key)) err(id, `same question as ${stems.get(key)}`);
       stems.set(key, `${file} [${id}]`);
       if (errors.length > before) return; // a bad question is never imported
+      // Authors usually write the right answer first, so the stored option order
+      // is a fixed shuffle chosen by the question code: stable across imports,
+      // but the correct letter is spread evenly over A to D.
+      const order = shuffleOrder(code);
+      const o = order.map((l) => opts[l]);
+      const w = order.map((l) => why[l]);
       questions.push({
         code, course: data.course, pool: data.pool, topic_id: topicId, slot: q.slot || null,
         level: q.level, ga: q.ga, competency, difficulty: q.difficulty,
         stem: String(q.stem).trim(), code_snippet: q.code || null, code_lang: q.code ? (q.lang || null) : null,
-        option_a: opts.A, option_b: opts.B, option_c: opts.C, option_d: opts.D, answer: q.answer,
-        explanation: String(q.explanation).trim(), why_a: why.A, why_b: why.B, why_c: why.C, why_d: why.D,
+        option_a: o[0], option_b: o[1], option_c: o[2], option_d: o[3], answer: LETTERS[order.indexOf(q.answer)],
+        explanation: String(q.explanation).trim(), why_a: w[0], why_b: w[1], why_c: w[2], why_d: w[3],
       });
     });
   });

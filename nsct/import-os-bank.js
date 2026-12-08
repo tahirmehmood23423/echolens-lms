@@ -354,6 +354,64 @@ async function upsertQuestion(client, q, courseId, subtopicTopicMap) {
   return existing.length ? 'updated' : 'inserted';
 }
 
+// Map notes sections from NSCT_Course_OS_Full.md to DB topics and UPDATE notes_md
+async function seedTopicNotes(db, courseId, topics) {
+  const { parseBankFile } = require('./seed');
+  const { paidTopics } = parseBankFile(path.join(BANK_DIR, 'NSCT_Course_OS_Full.md'));
+
+  if (!paidTopics || !paidTopics.length) {
+    console.log('  No notes sections found in NSCT_Course_OS_Full.md – skipping.');
+    return;
+  }
+
+  // Keyword sets to match each notes section title against a DB topic title
+  // The markdown section titles are like "1. What an Operating System Does"
+  // The DB topic titles were created manually (e.g. "OS basics and system calls")
+  const SECTION_KEYWORDS = [
+    ['os', 'system'],           // 1. What an Operating System Does  → OS basics / system calls
+    ['process'],                // 2. Processes                       → Processes and states
+    ['thread'],                 // 3. Threads                         → Threads
+    ['cpu', 'scheduling'],      // 4. CPU Scheduling                  → CPU scheduling
+    ['synch', 'semaphore'],     // 5. Synchronisation                 → Synchronisation and semaphores
+    ['deadlock'],               // 6. Deadlock                        → Deadlocks
+    ['memory management'],      // 7. Memory Management               → Memory management and paging
+    ['virtual memory'],         // 8. Virtual Memory                  → Virtual memory and page replacement
+    ['file system', 'disk'],    // 9. File Systems and Disk Scheduling → File systems / Disk scheduling
+    ['protection', 'security'], // 10. Protection, Security and VMs   → Protection and virtual machines
+  ];
+
+  let seeded = 0, skipped = 0;
+  for (let i = 0; i < paidTopics.length; i++) {
+    const section = paidTopics[i];
+    const keywords = SECTION_KEYWORDS[i] || [section.title.replace(/^\d+\.\s*/, '').toLowerCase()];
+
+    // Find best-matching topic
+    const topic = topics.find(t =>
+      keywords.every(kw => t.title.toLowerCase().includes(kw))
+    ) || topics.find(t =>
+      keywords.some(kw => t.title.toLowerCase().includes(kw))
+    );
+
+    if (!topic) {
+      console.log(`  Notes section "${section.title}": no matching topic found – skipped`);
+      skipped++;
+      continue;
+    }
+
+    await db.query(`
+      UPDATE nsct_topics
+      SET notes_md = $1,
+          content_hash = $2,
+          version = CASE WHEN content_hash IS DISTINCT FROM $2 THEN version + 1 ELSE version END
+      WHERE id = $3
+    `, [section.notes_md, section.content_hash, topic.id]);
+
+    console.log(`  Notes → topic "${topic.title}" (${section.notes_md.length} chars)`);
+    seeded++;
+  }
+  console.log(`  Notes: ${seeded} topics updated, ${skipped} sections skipped`);
+}
+
 async function seedToDb(allItems, papers) {
   const db = require('../db');
   const { runNsctMigrations } = require('../migrations/run');
@@ -410,6 +468,10 @@ async function seedToDb(allItems, papers) {
       process.stdout.write(`  ${paper.code}: ${paper.questions.length} questions\n`);
     }
   });
+
+  // Seed topic notes from NSCT_Course_OS_Full.md outside the transaction
+  console.log('\nSeeding topic notes...');
+  await seedTopicNotes(db, courseId, topics);
 
   return stats;
 }

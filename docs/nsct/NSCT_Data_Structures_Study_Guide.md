@@ -313,7 +313,71 @@ Return `prev` = **3 → 2 → 1**.
 | Cache locality | Excellent | Poor |
 | Size | Fixed / resize needed | Grows freely |
 
-## 3.7 Quick Revision Box
+## 3.7 Sorted Linked Lists
+
+A **sorted linked list** keeps its nodes in ascending (or descending) order at all times.
+
+**Insert in order** (O(n)): walk until the next node's value is larger, then link the new node in.
+```cpp
+void insertSorted(Node*& head, int x) {
+    Node* n = new Node{x, nullptr};
+    if (!head || x < head->data) { n->next = head; head = n; return; }   // new smallest
+    Node* cur = head;
+    while (cur->next && cur->next->data < x) cur = cur->next;
+    n->next = cur->next;
+    cur->next = n;
+}
+```
+- **Search** can stop early once values exceed the key, but it is still **O(n)**: **binary search does not work** on a linked list (no O(1) access to the middle).
+- **Merge two sorted lists** in O(n + m): repeatedly take the smaller head (this is the merge step of merge sort on lists).
+- Removing duplicates is easy: equal values are adjacent.
+- Uses: priority queue with cheap removal of the minimum (O(1)) but O(n) insert; maintaining a small ordered list such as a top 10 leaderboard.
+
+| Operation | Unsorted list | Sorted list | Sorted array |
+|---|---|---|---|
+| Insert | O(1) at head | O(n) | O(n) (shift) |
+| Search | O(n) | O(n) (early exit) | **O(log n)** |
+| Find min | O(n) | **O(1)** | O(1) |
+
+## 3.8 Memory Management and Garbage Collection
+
+Every data structure lives in memory, and memory must be **allocated** and later **freed**.
+
+### Where data lives
+| Region | Holds | Managed by | Lifetime |
+|---|---|---|---|
+| **Stack** | Local variables, function call frames | Automatic (push/pop on call/return) | Until the function returns |
+| **Heap (free store)** | Nodes created with `new` / `malloc` (linked lists, trees) | Programmer (C/C++) or garbage collector (Java, Python, C#) | Until freed or collected |
+| Static / global | Globals, `static` variables | Compiler | Whole program |
+
+### Manual memory management (C/C++)
+- `new` / `delete`, `new[]` / `delete[]`, `malloc` / `free`.
+- **Memory leak:** heap memory that is no longer reachable but never freed (e.g. deleting a linked list by setting `head = nullptr` without deleting nodes).
+- **Dangling pointer:** a pointer still used after its memory was freed.
+- **Double free:** freeing the same block twice.
+- **Fragmentation:** free memory split into small gaps so a large request fails even though total free space is enough.
+- Allocation strategies for free blocks: **first fit**, **best fit**, **worst fit**; free blocks are often kept in a **free list** (a linked list of available blocks).
+- Modern C++: **RAII** and smart pointers (`unique_ptr`, `shared_ptr`) free memory automatically when the owner goes out of scope.
+
+### Garbage collection (automatic)
+The runtime finds objects that are **unreachable** from the program's **roots** (stack variables, globals, registers) and reclaims them.
+
+| Technique | How | Strength | Weakness |
+|---|---|---|---|
+| **Reference counting** | Each object counts references to it; freed when count hits 0 | Immediate, simple | **Cannot free cycles** (A → B → A); count updates cost time |
+| **Mark and sweep** | Mark everything reachable from roots (graph traversal: DFS/BFS), then sweep away unmarked objects | Handles cycles | Pauses the program; leaves fragmentation |
+| **Mark and compact** | Mark, then slide live objects together | No fragmentation | Must update pointers |
+| **Copying (semi space)** | Copy live objects to a fresh half of the heap | Fast allocation, no fragmentation | Uses half the memory |
+| **Generational** | Most objects die young: collect the young generation often, the old one rarely | Fast in practice (Java, .NET, Python's cycle collector) | More complex |
+
+**Example:** in Java, after `head = null;` every node of the linked list becomes unreachable, and the garbage collector frees them. In C++ the same line **leaks** every node.
+
+**Exam tips**
+- Reference counting fails on **cyclic** structures (e.g. a doubly linked list or a graph with cycles).
+- Mark and sweep is essentially a **graph traversal** from the roots.
+- `delete` on a pointer to an array allocated with `new[]` must be `delete[]`.
+
+## 3.9 Quick Revision Box
 
 - Array: contiguous, **O(1) access**, O(n) insert/delete in the middle.
 - Linked list: nodes + pointers, **O(1) insert at head**, O(n) access.
@@ -531,7 +595,7 @@ cout << d.front() << d.back();        // 22
 | --- | --- |
 | **Queue** | **BFS**, CPU/job scheduling (round robin), printer queues, buffering (keyboard, streaming), call centres |
 | **Deque** | **Sliding window maximum**, palindrome checking, undo with limited history, work-stealing schedulers |
-| **Priority queue** | Dijkstra, event simulation (see Topic 10) |
+| **Priority queue** | Dijkstra, event simulation (see *Heaps and Priority Queues*) |
 
 ## 5.6 Stack ↔ Queue Conversions
 
@@ -704,7 +768,7 @@ You can **repeatedly swap neighbours** (bubble), **pick the smallest and place i
 | **Insertion** | **O(n)** | O(n²) | O(n²) | O(1) | Yes | Great for small/nearly sorted data |
 | **Merge** | O(n log n) | O(n log n) | O(n log n) | **O(n)** | Yes | Divide and conquer |
 | **Quick** | O(n log n) | O(n log n) | **O(n²)** | O(log n) stack | **No** | Fastest in practice |
-| **Heap** | O(n log n) | O(n log n) | O(n log n) | O(1) | **No** | See Topic 10 |
+| **Heap** | O(n log n) | O(n log n) | O(n log n) | O(1) | **No** | See *Heaps and Priority Queues* |
 | **Counting** | O(n + k) | O(n + k) | O(n + k) | O(k) | Yes | **Non-comparison**; k = value range |
 
 ## 7.4 Traces on `{5, 1, 4, 2, 8}`
@@ -773,7 +837,42 @@ Pivot **70 is now in its final position (index 4)**. Recursively sort the left p
 - **Integers in a small range:** counting sort.
 - C++ `sort()` = **introsort** (quick + heap + insertion), **O(n log n)**; `stable_sort()` = stable (merge-based).
 
-## 7.6 Quick Revision Box
+## 7.6 Shell, Radix and Bucket Sort
+
+### Shell sort (diminishing increment sort)
+Insertion sort is fast on nearly sorted data but slow when items are far from home, because they move one step at a time. **Shell sort** first insertion sorts elements that are a **gap** apart, then shrinks the gap until it is 1.
+- Common gap sequence: n/2, n/4, …, 1 (Shell's original). Better sequences (Knuth: 1, 4, 13, 40, …) give about **O(n^1.5)** or better.
+- In place (O(1) extra), **not stable**. Worst case with n/2 gaps: O(n²).
+
+**Trace** on `{9, 8, 3, 7, 5, 6, 4, 1}` (n = 8):
+- gap 4: compare pairs (9,5), (8,6), (3,4), (7,1) → `{5, 6, 3, 1, 9, 8, 4, 7}`
+- gap 2: insertion sort positions 0,2,4,6 and 1,3,5,7 → `{3, 1, 4, 6, 5, 7, 9, 8}`
+- gap 1: ordinary insertion sort on nearly sorted data → `{1, 3, 4, 5, 6, 7, 8, 9}`
+
+### Radix sort (non comparison)
+Sort integers **digit by digit**, from the **least significant digit (LSD)** to the most, using a **stable** sort (usually counting sort) for each digit.
+- Time **O(d · (n + k))**: d digits, base k (10 for decimal). Space O(n + k). **Stable.**
+- Beats O(n log n) when d is small (e.g. sorting 1 million 6 digit roll numbers).
+
+**Trace** on `{170, 45, 75, 90, 802, 24, 2, 66}`:
+- by units: 170, 90, 802, 2, 24, 45, 75, 66
+- by tens: 802, 2, 24, 45, 66, 170, 75, 90
+- by hundreds: 2, 24, 45, 66, 75, 90, 170, 802 ✓
+
+### Bucket sort
+Spread n values into **k buckets** by range, sort each bucket (insertion sort), then join the buckets in order.
+- Best for values **uniformly distributed** over a known range, e.g. real numbers in [0, 1).
+- Average **O(n + k)**; worst **O(n²)** when everything lands in one bucket.
+
+**Example:** `{0.42, 0.32, 0.23, 0.52, 0.25, 0.47}` with 5 buckets of width 0.2 → [0.0–0.2): –, [0.2–0.4): 0.23, 0.25, 0.32, [0.4–0.6): 0.42, 0.47, 0.52 → joined: 0.23, 0.25, 0.32, 0.42, 0.47, 0.52.
+
+| Sort | Time | Space | Stable | Needs |
+|---|---|---|---|---|
+| Shell | ~O(n^1.5) (gap dependent), worst O(n²) | O(1) | No | Comparisons only |
+| Radix | O(d(n + k)) | O(n + k) | Yes | Integer / fixed length keys |
+| Bucket | O(n + k) avg, O(n²) worst | O(n + k) | Yes (if bucket sort is stable) | Uniform distribution |
+
+## 7.7 Quick Revision Box
 
 - **O(n²):** bubble, selection, insertion. **O(n log n):** merge, quick (average), heap.
 - **Stable:** bubble, insertion, merge, counting. **Not stable:** selection, quick, heap.
@@ -995,7 +1094,7 @@ Inserting **50, 30, 70, 20, 40, 60, 80** in this order builds exactly the tree a
 | Min / max | O(log n) | O(n) |
 | Inorder traversal | O(n) | O(n) |
 
-All costs are **O(h)** where h is the tree's **height**. Inserting **already sorted** keys (1, 2, 3, 4, 5) creates a right-skewed tree = a linked list with **O(n)** height. This is why **balanced trees** exist (Topic 11).
+All costs are **O(h)** where h is the tree's **height**. Inserting **already sorted** keys (1, 2, 3, 4, 5) creates a right-skewed tree = a linked list with **O(n)** height. This is why **balanced trees** exist (*Balanced Trees*).
 
 **Counting shapes:** the number of different BSTs with n keys is the **Catalan number** Cₙ = (2n)! / ((n+1)! n!). For n = 3 it is **5**.
 

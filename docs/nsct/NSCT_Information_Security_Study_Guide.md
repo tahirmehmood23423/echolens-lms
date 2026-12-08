@@ -1000,7 +1000,41 @@ Cannot stop insider threats, encrypted malicious traffic (without inspection), t
 - Roles: **Data owner**, **data custodian**, **data user**, **CISO**.
 - **Data classification:** Public, Internal, Confidential, Restricted/Secret.
 
-## 11.11 Practice MCQs
+## 11.11 Security Policy Formation and Enforcement
+
+A **security policy** is a formal, management approved statement of **what** must be protected, **who** is responsible and **what is allowed**. It answers "what", while standards and procedures answer "how".
+
+### Types of policy (NIST SP 800-12 view)
+| Type | Scope | Example |
+|---|---|---|
+| **Enterprise (program) policy** | Whole organisation; sets direction and responsibilities | "Information security is the duty of every employee; the CISO owns the programme." |
+| **Issue specific policy** | One topic | Acceptable Use, Email, BYOD, Password, Remote Work |
+| **System specific policy** | One system | "Only the finance team may approve payments in the ERP; changes need two approvals." |
+
+### Formation: the policy life cycle
+1. **Identify needs:** assets, legal and regulatory requirements (e.g. PECA 2016, SBP rules for banks), risk assessment results.
+2. **Draft** with stakeholders (IT, legal, HR, business owners).
+3. **Review and approve** by senior management (policy needs authority to be enforceable).
+4. **Communicate and train:** publish, awareness sessions, signed acknowledgement.
+5. **Implement:** standards, procedures, technical controls.
+6. **Monitor and enforce:** audits, logs, compliance checks.
+7. **Review periodically** (e.g. yearly) or after incidents and changes.
+
+A good policy is **clear, concise, realistic, enforceable, owned (has a named owner), and technology neutral** (it says "strong authentication", the standard says "MFA with authenticator app").
+
+### Enforcement
+- **Technical enforcement:** access control lists, Group Policy, password rules in Active Directory, firewalls, DLP (data loss prevention) tools, MDM for phones.
+- **Administrative enforcement:** audits, separation of duties, mandatory vacations, job rotation, background checks, **disciplinary action** written into HR policy.
+- **Monitoring and accountability:** logging, SIEM alerts, periodic access reviews.
+- **Exceptions process:** documented, time limited, risk accepted by a named manager.
+- **Formal policy models** enforce rules mathematically: **Bell LaPadula** (confidentiality: no read up, no write down), **Biba** (integrity: no read down, no write up), **Clark Wilson** (integrity via well formed transactions and separation of duties), **Chinese Wall** (conflict of interest).
+
+**Exam tips**
+- Policy = **what and why** (mandatory, high level); Standard = specific mandatory requirement; Procedure = step by step; Guideline = recommended.
+- A policy without management approval and consequences **cannot be enforced**.
+- "Employees must sign before using company laptops" → **Acceptable Use Policy**.
+
+## 11.12 Practice MCQs
 1. ALE is calculated as:
  a) SLE × ARO b) AV × EF c) AV + EF d) ARO ÷ SLE
 2. Buying cyber insurance is an example of risk:

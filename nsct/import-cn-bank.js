@@ -465,6 +465,7 @@ async function seedTopicNotes(db, courseId, topics) {
 
   // Accumulate notes per topic (append sections that share the same topic)
   const topicNotesMap = new Map(); // topic.id → accumulated notes_md
+  let skipped = 0;
   for (let i = 0; i < paidTopics.length; i++) {
     const section = paidTopics[i];
     const kw = SECTION_TO_TOPIC_KW[i];
@@ -591,14 +592,14 @@ async function seedToDb(allItems, papers) {
     }
   });
 
-  // Seed rich topic notes from the study guide (overrides older notes if content changed)
-  console.log('\nSeeding topic notes from CN study guide...');
-  await seedCnStudyGuide(db, courseId, topics);
-
-  // Fallback: seed from NSCT_Course_CN_Full.md for any topics the guide missed
-  console.log('\nSeeding topic notes from full course file (fallback)...');
+  // Base layer first: seed from NSCT_Course_CN_Full.md so every topic has notes
+  console.log('\nSeeding topic notes from full course file (base layer)...');
   await seedTopicNotes(db, courseId, topics);
 
+
+  // Seed rich topic notes from the study guide last, so the fuller guide notes win wherever a chapter matches a topic
+  console.log('\nSeeding topic notes from CN study guide...');
+  await seedCnStudyGuide(db, courseId, topics);
   return stats;
 }
 

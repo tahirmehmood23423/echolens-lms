@@ -7,8 +7,8 @@
  *
  * Each guide chapter (`# N. Title`) is mapped explicitly to an existing locked
  * topic title (from the free tier spec). Chapters with no mapped topic are
- * stored as extra locked topics under their own title (sort_order 100+), so no
- * content is lost. The free sample topic is never touched.
+ * stored as extra locked topics under their own title, so no content is lost.
+ * Every topic's sort_order follows the guide's chapter order. The free sample topic is never touched.
  *
  * Run:
  *   npm run import:ai   |   npm run import:se   |   npm run import:aoa
@@ -128,10 +128,11 @@ async function seedGuide(db, code) {
         UPDATE nsct_topics
            SET notes_md     = $1,
                content_hash = $2,
+               sort_order   = $4,
                version = CASE WHEN content_hash IS DISTINCT FROM $2
                              THEN version + 1 ELSE version END
          WHERE id = $3
-      `, [ch.notesMd, h, existing.id]);
+      `, [ch.notesMd, h, existing.id, ch.num]);
       updated++;
     } else {
       if (!ch.extra) {
@@ -141,10 +142,10 @@ async function seedGuide(db, code) {
         INSERT INTO nsct_topics (course_id, title, sort_order, is_free, notes_md, content_hash, version)
         VALUES ($1, $2, $3, false, $4, $5, 1)
         ON CONFLICT ON CONSTRAINT nsct_topics_course_id_title_key DO UPDATE
-          SET notes_md = $4, is_free = false, content_hash = $5,
+          SET notes_md = $4, is_free = false, content_hash = $5, sort_order = $3,
               version = CASE WHEN nsct_topics.content_hash IS DISTINCT FROM $5
                         THEN nsct_topics.version + 1 ELSE nsct_topics.version END
-      `, [courseId, ch.title, 100 + ch.num, ch.notesMd, h]);
+      `, [courseId, ch.title, ch.num, ch.notesMd, h]);
       added++;
     }
   }

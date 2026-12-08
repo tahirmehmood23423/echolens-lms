@@ -209,7 +209,79 @@ c.add().add().add();
 cout << c.get();           // 3
 ```
 
-## 2.6 Quick Revision Box
+## 2.6 Object Oriented Design: History, Advantages and Identifying Classes
+
+### From procedures to objects (history)
+| Era | Idea | Example languages |
+|---|---|---|
+| 1950s to 60s | Unstructured code with `goto` | Early FORTRAN, assembly |
+| 1970s | **Procedural / structured** programming: functions that act on shared data | C, Pascal |
+| 1967 | First OO ideas: classes, objects, inheritance | **Simula 67** |
+| 1970s to 80s | Pure object orientation: "everything is an object" | **Smalltalk** |
+| 1985 onward | OO added to C | **C++** (Bjarne Stroustrup) |
+| 1995 onward | OO with garbage collection, platform independence | **Java**, C#, Python |
+
+**Why move to OO?** In large procedural programs, many functions change the same global data, so one change can break code far away. OO bundles data with the functions that are allowed to change it.
+
+### Advantages of object oriented design
+- **Modularity:** each class is a self contained unit.
+- **Encapsulation / information hiding:** internal details can change without breaking users of the class.
+- **Reusability:** use existing classes through composition or inheritance.
+- **Extensibility:** add new subclasses without changing existing code (polymorphism).
+- **Maintainability:** bugs are usually local to one class.
+- **Natural modelling:** software objects mirror real things (Student, Course, Account).
+- Costs: more up front design, can be slower or heavier for very small programs.
+
+### Identifying classes and their relationships (from a problem statement)
+**Noun / verb analysis:**
+1. Underline the **nouns** → candidate **classes** or **attributes**.
+2. Underline the **verbs** → candidate **methods** (behaviour) or **relationships**.
+3. Remove duplicates, vague words ("system", "information") and nouns that are just simple values (they become attributes).
+
+**Example:** "A **university** offers many **courses**. A **student** **enrolls** in courses. Each course **has** one **teacher** and a **title**. A **department** **contains** teachers."
+- Classes: University, Course, Student, Teacher, Department. `title` is an attribute of Course.
+- Behaviour: `Student::enroll(Course&)`.
+
+**Choosing the relationship**
+
+| Phrase in the problem | Relationship | C++ shape |
+|---|---|---|
+| "**is a** kind of" (a Car is a Vehicle) | **Inheritance** | `class Car : public Vehicle` |
+| "**has a / is made of**", part cannot live alone (a House has Rooms) | **Composition** | member object `Room rooms[5];` |
+| "**has a**", part can live alone (a Department has Teachers) | **Aggregation** | pointer/reference to an object created elsewhere |
+| "**uses / works with**" (a Student enrolls in a Course) | **Association** | pointer or reference, both live independently |
+| "uses temporarily" (a Printer prints a Report) | **Dependency** | parameter of a method |
+
+**Exam tip:** prefer **composition over inheritance** unless there is a true "is a" relationship.
+
+## 2.7 Const vs Non-const Member Functions
+
+A `const` member function **promises not to change the object**. Write `const` after the parameter list.
+```cpp
+class Account {
+    double balance;
+public:
+    double getBalance() const { return balance; }      // read only
+    void deposit(double amt)  { balance += amt; }       // changes the object
+    // void bad() const { balance = 0; }               // ERROR: cannot modify in a const function
+};
+```
+**Rules**
+- A **const object** (or a const reference / pointer to one) can call **only const member functions**.
+  ```cpp
+  const Account a;
+  a.getBalance();   // OK
+  a.deposit(100);   // ERROR: deposit is non-const
+  ```
+- A non-const object can call both.
+- Inside a const function, `this` has type `const Account*`.
+- You can **overload** on const: `int& at(int i);` and `const int& at(int i) const;` (the STL does this for `operator[]`).
+- `mutable` members may still be changed inside a const function (e.g. a cache or a counter).
+- Pass large objects as `const T&`: no copy and no accidental change.
+
+**Exam tip:** a compile error "passing const X as this argument discards qualifiers" means a const object called a non-const function.
+
+## 2.8 Quick Revision Box
 
 - Class = blueprint (type); object = instance (memory).
 - `class` default **private**, `struct` default **public**.
@@ -589,7 +661,42 @@ int main() {
 | Binary `a + b` | `a.operator+(b)` (1 parameter) | `operator+(a, b)` (2 parameters) |
 | Unary `-a` | `a.operator-()` (0 parameters) | `operator-(a)` (1 parameter) |
 
-## 6.4 Quick Revision Box
+## 6.4 Object Streams and Object Serialization
+
+**Serialization** means converting an object into a sequence of bytes or text so it can be **saved to a file or sent over a network**. **Deserialization** rebuilds the object from that data.
+
+**Analogy:** packing a charpai flat into a box to send by courier (serialize) and assembling it again at the other end (deserialize).
+
+### C++ streams
+- `ofstream` writes to a file, `ifstream` reads, `fstream` does both. `cout`/`cin` are streams to the console.
+- Overload `<<` and `>>` as **friend** functions so your objects work with any stream:
+```cpp
+class Student {
+    std::string name; int roll;
+public:
+    friend std::ostream& operator<<(std::ostream& out, const Student& s) {
+        return out << s.roll << ' ' << s.name << '\n';      // serialize as text
+    }
+    friend std::istream& operator>>(std::istream& in, Student& s) {
+        return in >> s.roll >> s.name;                       // deserialize
+    }
+};
+std::ofstream f("students.txt");  f << stu;     // save
+std::ifstream g("students.txt");  g >> stu2;    // load
+```
+- **Text** format is readable and portable. **Binary** format (`write`/`read` with `ios::binary`) is compact and fast, but it is **unsafe for objects that contain pointers** (e.g. `std::string`, `vector`): it would save the address, not the data. Save the contents field by field instead.
+
+### In other languages
+- **Java:** a class implements the marker interface `Serializable`; `ObjectOutputStream.writeObject()` and `ObjectInputStream.readObject()`; fields marked **`transient`** are not saved.
+- **Python:** `pickle` (Python only; never unpickle untrusted data), `json` (portable).
+- Common portable formats: **JSON, XML, Protocol Buffers**.
+
+**Exam tips**
+- Saving an object's state to a file → **serialization**.
+- A Java field that must not be saved (e.g. a password) → `transient`.
+- Writing an object with a pointer member in raw binary saves only the **address**, so loading it later is broken.
+
+## 6.5 Quick Revision Box
 
 - Same name, **different parameter list** (count, type, order); return type does not count.
 - Overloading is resolved at **compile time** (static polymorphism).
@@ -787,7 +894,7 @@ d.x = 5;                              // no ambiguity
 - Constructors/destructors/assignment are **not inherited**; pass arguments with `Derived(...) : Base(...)`.
 - `protected` is visible to derived classes; `private` is not.
 - Diamond problem → `virtual` inheritance.
-- To be safe with base pointers, make base destructors `virtual` (see Topic 1).
+- To be safe with base pointers, make base destructors `virtual` (see *Polymorphism and Virtual Functions*).
 
 ---
 
@@ -956,7 +1063,43 @@ void Stack<T>::push(T x) { data[++top] = x; }
 | STL | `vector<T>`, `list<T>`, `map<K,V>`, `stack<T>`, `sort()` are all templates |
 | **Java generics** | Use **type erasure** (one compiled class, no primitives such as `List<int>`). C++ templates create a **separate** class per type. |
 
-## 10.6 Quick Revision Box
+## 10.6 The Standard Template Library (STL)
+
+The STL is a library of **generic** (template based) containers and algorithms. Three parts work together:
+
+| Part | Role | Examples |
+|---|---|---|
+| **Containers** | Store data | `vector`, `list`, `deque`, `stack`, `queue`, `priority_queue`, `set`, `map`, `unordered_map` |
+| **Iterators** | Generalised pointers that walk a container | `begin()`, `end()`, `++it`, `*it` |
+| **Algorithms** | Functions that work on any range of iterators | `sort`, `find`, `count`, `reverse`, `max_element`, `binary_search` |
+
+| Container | Inside | Access | Insert/erase | Ordered? |
+|---|---|---|---|---|
+| `vector` | Dynamic array | O(1) by index | O(1) amortised at end, O(n) in middle | Insertion order |
+| `list` | Doubly linked list | O(n) | O(1) anywhere (with iterator) | Insertion order |
+| `deque` | Blocks of arrays | O(1) | O(1) at both ends | Insertion order |
+| `set` / `map` | Balanced BST (red black) | O(log n) | O(log n) | **Sorted by key**, unique keys |
+| `unordered_map` | Hash table | O(1) average | O(1) average | Not ordered |
+| `stack`, `queue` | Adapters over `deque` | top/front only | O(1) | |
+| `priority_queue` | Binary **max heap** | top O(1) | O(log n) | Largest first |
+
+```cpp
+#include <vector>
+#include <algorithm>
+#include <map>
+std::vector<int> v = {5, 2, 9, 1};
+std::sort(v.begin(), v.end());              // 1 2 5 9
+auto it = std::find(v.begin(), v.end(), 9); // iterator to 9
+std::map<std::string, int> marks;
+marks["Ali"] = 82;                          // inserts or updates
+for (const auto& [name, m] : marks) std::cout << name << " " << m << "\n";
+```
+- Iterators can be **invalidated**: after `push_back` causes a `vector` to grow, old iterators and pointers into it are no longer safe.
+- STL algorithms are **generic**: `sort` works on `vector<int>`, `vector<string>`, or any type with `operator<`.
+
+**Exam tips:** sorted unique keys → `set`/`map`; fastest lookup without order → `unordered_map`; "give me the largest each time" → `priority_queue`.
+
+## 10.7 Quick Revision Box
 
 - `template <typename T>` before a function or class creates a generic blueprint.
 - Function templates **deduce** `T`; class templates need `Stack<int>`.

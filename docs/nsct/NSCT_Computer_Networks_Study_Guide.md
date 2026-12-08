@@ -284,7 +284,7 @@ At the receiver, each layer strips its own header and passes the rest upward.
 | Modem | 1 | Converts digital ↔ analog |
 | Access point | 1–2 | Connects Wi-Fi devices to wired LAN |
 
-## 2.8 Switching Techniques (Overview, details in Topic 4)
+## 2.8 Switching Techniques (Overview, details in Switching and LANs)
 - **Circuit switching:** a dedicated path is reserved for the whole conversation (old telephone).
 - **Packet switching:** data is cut into packets, each routed independently (the Internet).
 
@@ -439,7 +439,7 @@ Flow control stops a fast sender from drowning a slow receiver. Error control us
 
 ### Stop-and-Wait
 Sender sends **one frame**, waits for ACK, then sends the next. If no ACK arrives before a **timeout**, it resends.
-- Simple, but wastes bandwidth on long links (poor utilisation: see Topic 11).
+- Simple, but wastes bandwidth on long links (poor utilisation: see *Performance Calculations*).
 - *Analogy: reading one SMS and waiting for the reply before sending the next one.*
 
 ### Sliding Window Protocols
@@ -476,7 +476,7 @@ When many nodes share one channel, we need rules to avoid collisions. (Analogy: 
 3. On collision: send a short **jam signal**, stop, then wait a random time using **binary exponential backoff** (after the *n*-th collision pick a random number in 0 … 2ⁿ − 1 slot times).
 - **Key rule:** frame transmission time ≥ 2 × propagation delay, so the sender is still transmitting when the collision signal returns. → **minimum frame size = 2 × Tp × Bandwidth.** (Ethernet 10 Mbps: min frame 64 bytes, slot time 51.2 µs.)
 
-**CSMA/CA (Collision Avoidance)**: used by **Wi-Fi** (see Topic 5).
+**CSMA/CA (Collision Avoidance)**: used by **Wi-Fi** (see *Wireless Networks*).
 
 ### Controlled Access
 - **Polling:** a master asks each station in turn.
@@ -1512,12 +1512,12 @@ With window size **N** frames:
 (G = average number of frame transmissions attempted per frame time.)
 Example: Slotted ALOHA, G = 1 on a 1 Mbps channel → throughput = 0.368 Mbps.
 
-## 11.10 Channel Capacity Formulas (Recap from Topic 3)
+## 11.10 Channel Capacity Formulas (Recap from Physical and Data Link Layers)
 - **Nyquist:** max bit rate = 2·B·log₂(L).
 - **Shannon:** C = B·log₂(1 + SNR); SNR(dB) = 10·log₁₀(SNR).
 - Example: B = 1 MHz, SNR = 63 → C = 10⁶ × log₂(64) = **6 Mbps**; to achieve it, with Nyquist: 6×10⁶ = 2×10⁶×log₂(L) → log₂ L = 3 → **L = 8 levels**.
 
-## 11.11 Subnet and Address Calculations (Recap from Topic 1)
+## 11.11 Subnet and Address Calculations (Recap from IP Addressing and Subnetting)
 - Usable hosts = 2ʰ − 2; subnets = 2ᵇ.
 - Network = IP AND mask; broadcast = network + (block size − 1).
 

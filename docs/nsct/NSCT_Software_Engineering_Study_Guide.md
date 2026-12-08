@@ -91,7 +91,59 @@ Test plans are written early, while the matching phase is done. Used in safety c
 | Need early releases, changing requirements | Incremental / Agile |
 | Fast releases many times a day | DevOps with CI/CD |
 
-## 1.9 Exam Tips
+## 1.9 Nature of Software, Professional Practice and Process Structure
+
+### The nature of software
+- Software is **developed (engineered), not manufactured**: cost is in design and development, not in copying.
+- Software **does not wear out**, but it **deteriorates** because of changes: each change can introduce defects (the idealised failure curve is flat; the actual curve has spikes after every change).
+- Most software is still **custom built**, though reuse and components are growing.
+- **Software = programs + documentation + configuration data** (and the knowledge needed to operate it).
+
+**Application domains:** system software, application software, engineering/scientific, embedded, product line, web and mobile apps, AI software, and **legacy** software.
+
+**Generic vs customised products:** a generic product (MS Office, a mobile game) is specified by the developer; a customised product (a university's admission portal) is specified by the customer.
+
+### Professional software development and ethics
+Software engineering is "an engineering discipline concerned with **all aspects of software production**, from specification to maintenance" (Sommerville). Good software is **maintainable, dependable and secure, efficient, and acceptable** to its users.
+
+**ACM/IEEE Software Engineering Code of Ethics: 8 principles**
+1. **Public:** act consistently with the public interest.
+2. **Client and employer:** act in their best interests, consistent with the public interest.
+3. **Product:** meet the highest professional standards.
+4. **Judgement:** maintain integrity and independence.
+5. **Management:** promote an ethical approach to managing software.
+6. **Profession:** advance its integrity and reputation.
+7. **Colleagues:** be fair to and supportive of colleagues.
+8. **Self:** keep learning and practise ethically.
+
+**Professional responsibility issues:** confidentiality, competence (do not accept work outside your ability), intellectual property rights (licences, copyright, patents), and computer misuse (e.g. Pakistan's PECA 2016).
+
+### Software engineering practice (Polya's problem solving, applied)
+1. **Understand the problem** (communication, analysis).
+2. **Plan a solution** (modelling, design).
+3. **Carry out the plan** (code generation).
+4. **Examine the result** (testing, quality assurance).
+
+**Hooker's general principles** include: the reason it all exists is to provide value to users; keep it simple; maintain the vision; what you produce, others will consume; be open to the future; plan ahead for reuse; and think.
+
+### Software process structure
+A **generic process framework** has five **framework activities**:
+1. **Communication** with stakeholders.
+2. **Planning** (the project plan: tasks, risks, resources, schedule).
+3. **Modelling** (requirements analysis and design).
+4. **Construction** (code and test).
+5. **Deployment** (deliver, support, get feedback).
+
+**Umbrella activities** run across the whole project: project tracking and control, **risk management**, software quality assurance, technical reviews, measurement, **software configuration management**, reusability management, and work product preparation.
+
+**Process flow** describes how the activities are ordered: **linear** (waterfall), **iterative** (repeat activities), **evolutionary** (each cycle produces a more complete version), **parallel** (activities overlap).
+
+**Exam tips**
+- "Software doesn't wear out but deteriorates" → changes introduce side effects.
+- Risk management and SCM are **umbrella** activities, not framework activities.
+- The **first** principle of the ACM/IEEE code is **Public**.
+
+## 1.10 Exam Tips
 - "Risk analysis in every iteration" → **Spiral**.
 - "Testing level for every development phase" → **V model**.
 - "Customer unsure what they want" → **Prototyping**.
@@ -356,7 +408,45 @@ Example: Student → LoginPage: enterCredentials() → AuthService: verify() →
 ## 4.8 Model Driven Engineering
 Models are the main artefacts; code can be generated from them (MDA: platform independent model → platform specific model → code).
 
-## 4.9 Exam Tips
+## 4.9 Context, Interaction, Structural and Behavioural Models
+
+Sommerville groups system models into four **perspectives**:
+
+| Perspective | Question it answers | Typical UML / models |
+|---|---|---|
+| **External (context)** | Where are the system's boundaries? What other systems does it talk to? | **Context diagram**, activity diagram of the business process |
+| **Interaction** | How do users and systems interact with this system, and how do its components interact? | **Use case** diagrams, **sequence** diagrams |
+| **Structural** | How is the system or its data organised? | **Class** diagrams, generalisation, aggregation, component diagrams |
+| **Behavioural** | How does the system respond to events and data? | **Activity** diagrams (data driven), **state machine** diagrams (event driven) |
+
+### Context models
+- Show the system as **one box** surrounded by **external systems and actors**, with the data that flows between them.
+- Deciding the **system boundary** is a political as well as technical decision (what will we build, what stays manual or in another system).
+- Example: a university **Fee Management System** exchanges data with the Student Portal, the Bank (payment confirmation), the Exam System (fee clearance) and the Accounts System.
+
+### Interaction models
+- **Use case modelling:** each use case is a discrete task involving an external actor.
+- **Sequence diagrams:** the order of messages between objects for one use case scenario.
+
+### Structural models
+- **Class diagrams** with associations, multiplicities, **generalisation** (inheritance) and **aggregation**.
+- At the start they show **domain (analysis) classes**; later, design and implementation classes.
+
+### Behavioural models
+- **Data driven** models: the system processes incoming data (e.g. a payroll run). Use **activity diagrams** or **data flow diagrams**.
+- **Event driven** models: the system reacts to events (e.g. a microwave oven, an ATM, a traffic light). Use **state machine diagrams**.
+
+### Model driven engineering (MDE / MDA)
+Models, not programs, are the main outputs; code is **generated** from them.
+- **CIM** (computation independent model) → **PIM** (platform independent model) → **PSM** (platform specific model) → code.
+- Benefits: higher abstraction, easier to retarget platforms. Costs: tool support, models for complex logic are hard; less common in agile teams.
+
+**Exam tips**
+- "Shows the system boundary and external systems" → **context model**.
+- "Reacts to events such as button presses" → **state machine (event driven behavioural model)**.
+- PIM → PSM → code is **MDA**.
+
+## 4.10 Exam Tips
 - Filled diamond = **composition** (part dies with whole). Hollow diamond = **aggregation**.
 - Hollow triangle = **inheritance**.
 - "Order of messages over time" → **sequence diagram**.
@@ -704,7 +794,7 @@ McCall's older model groups factors into product **operation**, product **revisi
 - **Function points (FP):** size from the user's view (inputs, outputs, inquiries, internal files, external interfaces), adjusted by complexity. Language independent.
 
 ### Complexity and design
-- **Cyclomatic complexity** (topic 8).
+- **Cyclomatic complexity** (*Test levels and strategies*).
 - **CK (Chidamber & Kemerer) object oriented metrics:** WMC (weighted methods per class), **DIT** (depth of inheritance tree), **NOC** (number of children), **CBO** (coupling between objects), **RFC** (response for a class), **LCOM** (lack of cohesion in methods).
 - Higher CBO and LCOM are **worse**.
 

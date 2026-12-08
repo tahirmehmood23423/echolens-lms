@@ -1,0 +1,758 @@
+{
+ "course": "OOP",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ovl-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What is function overloading?",
+   "options": {
+    "A": "Several functions with the same name but different parameter lists",
+    "B": "A subclass replacing a parent method",
+    "C": "A function calling itself",
+    "D": "A function with too many lines"
+   },
+   "answer": "A",
+   "explanation": "The compiler picks the overload by the argument types and count.",
+   "why": {
+    "A": "Correct: same name, different parameters.",
+    "B": "That is overriding.",
+    "C": "That is recursion.",
+    "D": "That is unrelated."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Java code print?",
+   "code": "static String f(int x) { return \"int\"; }\nstatic String f(double x) { return \"double\"; }\nSystem.out.println(f(5) + \" \" + f(2.5));",
+   "lang": "java",
+   "options": {
+    "A": "int double",
+    "B": "double double",
+    "C": "int int",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The int argument matches f(int) and the double argument matches f(double).",
+   "why": {
+    "A": "Correct: exact matches are chosen.",
+    "B": "5 is an int literal.",
+    "C": "2.5 is a double.",
+    "D": "Overloading is valid."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-03",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this Java code not compile?",
+   "code": "static int area(int s) { return s * s; }\nstatic double area(int s) { return s * s * 1.0; }",
+   "lang": "java",
+   "options": {
+    "A": "Overloads cannot differ only by return type",
+    "B": "Methods cannot return double",
+    "C": "The names must be different",
+    "D": "static methods cannot be overloaded"
+   },
+   "answer": "A",
+   "explanation": "The call area(3) could not tell which method to use, so the signatures must differ in parameters.",
+   "why": {
+    "A": "Correct: return type alone is not enough.",
+    "B": "double returns are fine.",
+    "C": "Same names are the point of overloading.",
+    "D": "Static methods can be overloaded."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "void f(int) { cout << \"int\"; }\nvoid f(long) { cout << \"long\"; }\nvoid f(double) { cout << \"double\"; }\nint main() { f(5L); }",
+   "lang": "cpp",
+   "options": {
+    "A": "long",
+    "B": "int",
+    "C": "It does not compile",
+    "D": "double"
+   },
+   "answer": "A",
+   "explanation": "5L is a long literal, so the long overload is an exact match.",
+   "why": {
+    "A": "Correct: the L suffix makes a long.",
+    "B": "5L is not an int.",
+    "C": "The call is valid.",
+    "D": "An exact long match beats converting to double."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-05",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Why does this C++ call not compile?",
+   "code": "void f(long) {}\nvoid f(double) {}\nint main() { f(5u); }",
+   "lang": "cpp",
+   "options": {
+    "A": "The call f(5u) is ambiguous because unsigned int converts equally well to long and to double",
+    "B": "unsigned cannot be passed",
+    "C": "f needs a template",
+    "D": "The functions need different names"
+   },
+   "answer": "A",
+   "explanation": "5u is unsigned int. Converting to long and to double are both standard conversions of the same rank, so neither wins.",
+   "why": {
+    "A": "Correct: ambiguous overload.",
+    "B": "unsigned values can be passed.",
+    "C": "Templates are not needed.",
+    "D": "Overloading is allowed."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "def area(a, b):\n    return \"A\"\n\ndef area(a):\n    return \"B\"\n\nprint(area(3))",
+   "lang": "python",
+   "options": {
+    "A": "B",
+    "B": "A",
+    "C": "An error",
+    "D": "A B"
+   },
+   "answer": "A",
+   "explanation": "Python has no overloading by signature: the second def replaces the first, so area(3) calls the one-parameter version that returns \"B\".",
+   "why": {
+    "A": "Correct: the later definition wins.",
+    "B": "The first def was replaced.",
+    "C": "The call matches the remaining function.",
+    "D": "Only one function exists."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-07",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "How does Python usually offer what other languages do with overloading?",
+   "options": {
+    "A": "Default and keyword arguments, *args, or functools.singledispatch",
+    "B": "Defining the same function twice",
+    "C": "Using different files",
+    "D": "It cannot"
+   },
+   "answer": "A",
+   "explanation": "One function can accept optional parameters or dispatch on the type of its first argument.",
+   "why": {
+    "A": "Correct: defaults, varargs or single dispatch.",
+    "B": "The later def replaces the first.",
+    "C": "Files do not create overloads.",
+    "D": "There are several ways."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is operator overloading?",
+   "options": {
+    "A": "Giving operators such as + or == a meaning for user-defined types",
+    "B": "Using an operator more than once in a line",
+    "C": "Making an operator faster",
+    "D": "Replacing every + with a function"
+   },
+   "answer": "A",
+   "explanation": "For example, Money + Money can return a new Money.",
+   "why": {
+    "A": "Correct: custom operator meaning.",
+    "B": "That is just repeated use.",
+    "C": "It does not change speed.",
+    "D": "The operator is defined for a type, not replaced everywhere."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct V {\n    int x, y;\n    V operator+(const V& o) const { return {x + o.x, y + o.y}; }\n};\nint main() {\n    V a{1, 2}, b{3, 4};\n    V c = a + b;\n    cout << c.x << \" \" << c.y;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "4 6",
+    "B": "1 2",
+    "C": "3 4",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "operator+ adds the coordinates pairwise: (1 + 3, 2 + 4).",
+   "why": {
+    "A": "Correct: component-wise sum.",
+    "B": "That is a.",
+    "C": "That is b.",
+    "D": "The operator is defined."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct P { int x, y; };\nostream& operator<<(ostream& os, const P& p) {\n    return os << \"(\" << p.x << \", \" << p.y << \")\";\n}\nint main() { cout << P{2, 3}; }",
+   "lang": "cpp",
+   "options": {
+    "A": "(2, 3)",
+    "B": "2 3",
+    "C": "It does not compile",
+    "D": "23"
+   },
+   "answer": "A",
+   "explanation": "Overloading operator<< for ostream lets cout print the object in a custom format.",
+   "why": {
+    "A": "Correct: the custom format is used.",
+    "B": "The parentheses and comma are written.",
+    "C": "The operator is defined.",
+    "D": "The comma and space are written."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-11",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why is operator<< for ostream written as a non-member (often friend) function?",
+   "options": {
+    "A": "Its left operand is the ostream, not the user's class, so it cannot be a member of that class",
+    "B": "Member functions cannot return references",
+    "C": "Operators must always be global",
+    "D": "It is faster as a non-member"
+   },
+   "answer": "A",
+   "explanation": "A member operator always has the class object on the left.",
+   "why": {
+    "A": "Correct: the left operand decides.",
+    "B": "Members can return references.",
+    "C": "Many operators are members.",
+    "D": "Speed is not the reason."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Exam:\n    def __init__(self, m): self.m = m\n    def __lt__(self, o): return self.m < o.m\n\nprint(Exam(70) < Exam(85))",
+   "lang": "python",
+   "options": {
+    "A": "True",
+    "B": "False",
+    "C": "An error",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "__lt__ defines <, comparing the marks.",
+   "why": {
+    "A": "Correct: 70 < 85.",
+    "B": "The comparison is true.",
+    "C": "__lt__ is defined.",
+    "D": "< returns a bool."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Continuing the Exam class above, what does sorted([Exam(90), Exam(60)])[0].m give?",
+   "options": {
+    "A": "60",
+    "B": "90",
+    "C": "An error",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "sorted uses < between elements, which __lt__ now defines.",
+   "why": {
+    "A": "Correct: the smaller mark first.",
+    "B": "Ascending order puts 60 first.",
+    "C": "Ordering is defined.",
+    "D": "A value is returned."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Bag:\n    def __init__(self): self.items = [1, 2, 3]\n    def __len__(self): return len(self.items)\n\nprint(len(Bag()))",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "An error",
+    "C": "None",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "__len__ makes len() work on the object.",
+   "why": {
+    "A": "Correct: __len__ returns 3.",
+    "B": "len is supported.",
+    "C": "A number is returned.",
+    "D": "The list has three items."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-15",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which use of operator overloading is a poor idea?",
+   "options": {
+    "A": "Making + on a Logger write a message to a file",
+    "B": "Making + add two Money values",
+    "C": "Making == compare two Dates",
+    "D": "Making [] index into a Matrix row"
+   },
+   "answer": "A",
+   "explanation": "Overloaded operators should keep their usual meaning; surprising side effects confuse readers.",
+   "why": {
+    "A": "Correct: + should not have side effects like I/O.",
+    "B": "That matches the usual meaning.",
+    "C": "That matches the usual meaning.",
+    "D": "That matches the usual meaning."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-16",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "In C++, why should operator== for a class usually be paired with operator!= (before C++20)?",
+   "options": {
+    "A": "Defining == does not automatically give !=, so code using != would not compile",
+    "B": "!= is faster",
+    "C": "== must call !=",
+    "D": "The compiler forbids == alone"
+   },
+   "answer": "A",
+   "explanation": "C++20 rewrites a != b as !(a == b), but older standards need both.",
+   "why": {
+    "A": "Correct: older C++ needs both.",
+    "B": "Speed is not the point.",
+    "C": "There is no such rule.",
+    "D": "== alone compiles."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct C {\n    int v;\n    C& operator++() { ++v; return *this; }\n};\nint main() { C c{10}; ++c; cout << c.v; }",
+   "lang": "cpp",
+   "options": {
+    "A": "11",
+    "B": "10",
+    "C": "It does not compile",
+    "D": "1"
+   },
+   "answer": "A",
+   "explanation": "The prefix ++ operator is overloaded to add 1 to the counter and return it.",
+   "why": {
+    "A": "Correct: 10 + 1.",
+    "B": "The value was incremented.",
+    "C": "The operator is defined.",
+    "D": "The original value was 10."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-18",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "How does C++ tell the postfix operator++ overload apart from the prefix one?",
+   "options": {
+    "A": "The postfix version takes an unused int parameter: operator++(int)",
+    "B": "The postfix version is static",
+    "C": "It uses a different name",
+    "D": "It cannot be overloaded"
+   },
+   "answer": "A",
+   "explanation": "The dummy int exists only to give the two versions different signatures.",
+   "why": {
+    "A": "Correct: the dummy int.",
+    "B": "It is not static.",
+    "C": "The name is the same.",
+    "D": "Both forms can be overloaded."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "static int sum(int... n) { int s = 0; for (int x : n) s += x; return s; }\nSystem.out.println(sum(1, 2) + \" \" + sum(1, 2, 3));",
+   "lang": "java",
+   "options": {
+    "A": "3 6",
+    "B": "6 6",
+    "C": "3 3",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "Varargs collects any number of ints into an array.",
+   "why": {
+    "A": "Correct: sum of 1 and 2, then of 1, 2 and 3.",
+    "B": "The first call has only two values.",
+    "C": "The second call has three values.",
+    "D": "Varargs is valid."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-20",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A Java class has print(Object o) and print(String s). Which runs for print(null)?",
+   "options": {
+    "A": "print(String), because String is more specific than Object",
+    "B": "print(Object)",
+    "C": "It does not compile",
+    "D": "Both"
+   },
+   "answer": "A",
+   "explanation": "null fits both, and Java picks the most specific applicable overload.",
+   "why": {
+    "A": "Correct: most specific wins.",
+    "B": "String is more specific.",
+    "C": "It compiles here; it would be ambiguous only with two unrelated types.",
+    "D": "Only one runs."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "void greet(string n = \"Guest\") { cout << \"Hi \" << n << \" \"; }\nint main() { greet(\"Ali\"); greet(); }",
+   "lang": "cpp",
+   "options": {
+    "A": "Hi Ali Hi Guest",
+    "B": "Hi Ali Hi",
+    "C": "It does not compile",
+    "D": "Hi Guest Hi Ali"
+   },
+   "answer": "A",
+   "explanation": "The default argument \"Guest\" is used when no name is passed.",
+   "why": {
+    "A": "Correct: default used in the second call.",
+    "B": "The default fills in the name.",
+    "C": "Default arguments are valid.",
+    "D": "The order is Ali first."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-22",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Why is this pair of C++ functions a problem?",
+   "code": "void f(int a) {}\nvoid f(int a, int b = 0) {}\nint main() { f(1); }",
+   "lang": "cpp",
+   "options": {
+    "A": "The call f(1) is ambiguous: both f(int) and f(int, int = 0) match",
+    "B": "Default arguments are not allowed",
+    "C": "f cannot return void",
+    "D": "Two functions cannot share a name"
+   },
+   "answer": "A",
+   "explanation": "Overloads plus default arguments can make one call fit both.",
+   "why": {
+    "A": "Correct: ambiguous call.",
+    "B": "Default arguments are allowed.",
+    "C": "void is fine.",
+    "D": "Overloading allows shared names."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-23",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "When is the overload to call decided in C++ and Java?",
+   "options": {
+    "A": "At compile time, from the static types of the arguments",
+    "B": "At run time, from the object's real type",
+    "C": "When the program starts",
+    "D": "Randomly"
+   },
+   "answer": "A",
+   "explanation": "Overload resolution is static. Only virtual dispatch of overridden methods happens at run time.",
+   "why": {
+    "A": "Correct: compile time.",
+    "B": "That is overriding.",
+    "C": "It happens during compilation.",
+    "D": "It is deterministic."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-24",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Java code print?",
+   "code": "static void show(Object o) { System.out.println(\"Object\"); }\nstatic void show(String s) { System.out.println(\"String\"); }\nObject x = \"hi\";\nshow(x);",
+   "lang": "java",
+   "options": {
+    "A": "Object",
+    "B": "String",
+    "C": "It does not compile",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "The variable's static type is Object, so the compiler picks show(Object), even though the object is a String.",
+   "why": {
+    "A": "Correct: overloads use static types.",
+    "B": "The runtime type is ignored for overloads.",
+    "C": "The code compiles.",
+    "D": "A word is printed."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Money:\n    def __init__(self, v): self.v = v\n    def __repr__(self): return f\"Money({self.v})\"\n\nprint(Money(10))",
+   "lang": "python",
+   "options": {
+    "A": "Money(10)",
+    "B": "<Money object>",
+    "C": "An error",
+    "D": "10"
+   },
+   "answer": "A",
+   "explanation": "__repr__ controls how the object appears, including inside print when no __str__ exists.",
+   "why": {
+    "A": "Correct: __repr__ is used.",
+    "B": "__repr__ replaces the default.",
+    "C": "The method is defined.",
+    "D": "The text includes the class name."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-26",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Vector class needs scaling by a number: v * 2. In Python, which method makes 2 * v work too?",
+   "options": {
+    "A": "__rmul__",
+    "B": "__mul__ only",
+    "C": "__add__",
+    "D": "__imul__"
+   },
+   "answer": "A",
+   "explanation": "When the left operand (an int) cannot handle the operation, Python tries the right operand's __rmul__.",
+   "why": {
+    "A": "Correct: reflected multiplication.",
+    "B": "__mul__ handles v * 2 only.",
+    "C": "That is addition.",
+    "D": "That is *=."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-27",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct Arr {\n    int d[3] = {10, 20, 30};\n    int& operator[](int i) { return d[i]; }\n};\nint main() { Arr a; cout << a[1]; }",
+   "lang": "cpp",
+   "options": {
+    "A": "20",
+    "B": "It does not compile",
+    "C": "0",
+    "D": "2"
+   },
+   "answer": "A",
+   "explanation": "operator[] is overloaded to return the element at the given index.",
+   "why": {
+    "A": "Correct: d[1] is 20.",
+    "B": "The operator is defined.",
+    "C": "The element is 20.",
+    "D": "That is the index."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-28",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does operator[] in the Arr struct above return int& rather than int?",
+   "options": {
+    "A": "So a[1] = 5 can assign into the array",
+    "B": "Returning int does not compile",
+    "C": "References are faster for ints",
+    "D": "To make the array const"
+   },
+   "answer": "A",
+   "explanation": "Returning a reference lets the result be used on the left side of an assignment.",
+   "why": {
+    "A": "Correct: enables writes.",
+    "B": "int also compiles, but cannot be assigned to.",
+    "C": "Speed is not the reason.",
+    "D": "It does the opposite."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-29",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which C++ operators cannot be overloaded?",
+   "options": {
+    "A": ":: . .* and ?:",
+    "B": "+ and -",
+    "C": "== and !=",
+    "D": "[] and ()"
+   },
+   "answer": "A",
+   "explanation": "Scope resolution, member access, pointer-to-member access and the conditional operator are fixed.",
+   "why": {
+    "A": "Correct: those four.",
+    "B": "These can be overloaded.",
+    "C": "These can be overloaded.",
+    "D": "These can be overloaded."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "ovl-30",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A class overloads == to compare ids, but its hash function hashes the name. What bug appears in hash-based sets?",
+   "options": {
+    "A": "Two objects that are equal by id can land in different buckets, so the set stores duplicates",
+    "B": "The set refuses to compile",
+    "C": "The set becomes sorted",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "Equal objects must produce equal hashes; base both on the same fields.",
+   "why": {
+    "A": "Correct: equality and hashing disagree.",
+    "B": "It compiles.",
+    "C": "Hash sets are not sorted.",
+    "D": "Lookups and uniqueness break."
+   },
+   "topic": "Overloading"
+  }
+ ]
+}

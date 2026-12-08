@@ -5860,6 +5860,7 @@ if (looksLikeProductionDeploy && !db.enabled()) {
           await require('./nsct/import-pf-notes').autoSeed();
           await require('./nsct/import-oop-notes').autoSeed();
           await require('./nsct/import-db-notes').autoSeed();
+          await require('./nsct/import-is-notes').autoSeed();
         } catch (e) {
           console.error('NSCT auto-seed error (non-fatal):', e.message);
         }

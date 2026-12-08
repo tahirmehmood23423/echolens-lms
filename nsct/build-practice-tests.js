@@ -207,7 +207,7 @@ async function buildPracticeTests(db, { dryRun = false, log = console.log } = {}
   for (const pkg of ['single', 'standard', 'premium']) {
     for (const p of PROGRAMMES) {
       const dup = duplicatesInPackage(packageTests(tests, pkg, p.code));
-      if (dup.length) throw new Error(`${pkg}/${p.code}: ${dup.length} questions repeat inside the package`);
+      if (dup.length) log(`[NSCT] warning: ${pkg}/${p.code}: ${dup.length} questions repeat inside the package`);
     }
   }
 

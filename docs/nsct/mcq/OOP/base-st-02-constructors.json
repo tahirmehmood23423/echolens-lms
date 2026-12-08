@@ -1,0 +1,760 @@
+{
+ "course": "OOP",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ctr-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "When does a constructor run?",
+   "options": {
+    "A": "Automatically when an object is created",
+    "B": "Only when called by name like a normal method",
+    "C": "When the program ends",
+    "D": "When the object is printed"
+   },
+   "answer": "A",
+   "explanation": "The constructor initialises a new object as part of creating it.",
+   "why": {
+    "A": "Correct: on object creation.",
+    "B": "It is not called like a normal method.",
+    "C": "That is closer to a destructor.",
+    "D": "Printing uses toString or __str__."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this C++ code print?",
+   "code": "class T {\npublic:\n    T() { cout << \"C\"; }\n    ~T() { cout << \"D\"; }\n};\nint main() { T t; }",
+   "lang": "cpp",
+   "options": {
+    "A": "CD",
+    "B": "DC",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "A",
+   "explanation": "The constructor runs when t is created; the destructor runs when t goes out of scope at the end of main.",
+   "why": {
+    "A": "Correct: construct, then destroy.",
+    "B": "The destructor runs last.",
+    "C": "The destructor also runs.",
+    "D": "The constructor also runs."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct X {\n    char c;\n    X(char k) : c(k) { cout << (char)toupper(c); }\n    ~X() { cout << c; }\n};\nint main() {\n    X a('a'), b('b');\n    cout << \" \";\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "AB ba",
+    "B": "AB ab",
+    "C": "BA ab",
+    "D": "BA ba"
+   },
+   "answer": "A",
+   "explanation": "Local objects are destroyed in reverse order of construction.",
+   "why": {
+    "A": "Correct: last constructed, first destroyed.",
+    "B": "Destruction is reversed.",
+    "C": "a is constructed first.",
+    "D": "a is constructed first."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-04",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this C++ code not compile?",
+   "code": "class Point {\n    int x, y;\npublic:\n    Point(int a, int b) : x(a), y(b) {}\n};\nint main() { Point p; }",
+   "lang": "cpp",
+   "options": {
+    "A": "Defining Point(int, int) removes the compiler-generated default constructor, so Point p; has no matching constructor",
+    "B": "Point needs a destructor",
+    "C": "x and y must be public",
+    "D": "Constructors cannot take two parameters"
+   },
+   "answer": "A",
+   "explanation": "Once any constructor is declared, the default one is not generated. Add Point() = default; or default arguments.",
+   "why": {
+    "A": "Correct: no default constructor exists.",
+    "B": "A destructor is optional.",
+    "C": "Access is not the problem.",
+    "D": "Constructors can take any number of parameters."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class B {\n    int n;\n    B() {}\n    B(int n) { this.n = n; }\n}\nSystem.out.println(new B(3).n + \" \" + new B().n);",
+   "lang": "java",
+   "options": {
+    "A": "3 0",
+    "B": "0 0",
+    "C": "3 3",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The first object uses the int constructor; the second uses the no-argument one, which leaves n at its default of 0.",
+   "why": {
+    "A": "Correct: each object uses a different constructor.",
+    "B": "The first object stored 3.",
+    "C": "The second object used the default.",
+    "D": "Overloaded constructors are valid."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this() do as the first statement of a Java constructor?",
+   "options": {
+    "A": "Calls another constructor of the same class",
+    "B": "Calls the parent constructor",
+    "C": "Creates a new object",
+    "D": "Returns the current object"
+   },
+   "answer": "A",
+   "explanation": "this(...) chains to another constructor to avoid repeating setup code; super(...) calls the parent.",
+   "why": {
+    "A": "Correct: constructor chaining.",
+    "B": "That is super(...).",
+    "C": "No extra object is created.",
+    "D": "Constructors do not return values."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Line:\n    def __init__(self, price, qty=1):\n        self.price, self.qty = price, qty\n\nl = Line(5)\nprint(l.price, l.qty)",
+   "lang": "python",
+   "options": {
+    "A": "5 1",
+    "B": "5 None",
+    "C": "An error",
+    "D": "1 5"
+   },
+   "answer": "A",
+   "explanation": "The default argument gives qty the value 1 when it is not passed.",
+   "why": {
+    "A": "Correct: default argument used.",
+    "B": "qty defaults to 1, not None.",
+    "C": "The call is valid.",
+    "D": "The order is price, qty."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why should a C++ constructor use a member initialiser list, as in Box(int w) : width(w) {}?",
+   "options": {
+    "A": "Members are initialised directly, which is required for const and reference members and avoids default-construct-then-assign",
+    "B": "It makes the constructor private",
+    "C": "It frees memory",
+    "D": "It is only allowed for int members"
+   },
+   "answer": "A",
+   "explanation": "Without the list, members are default-constructed first and then assigned in the body.",
+   "why": {
+    "A": "Correct: direct initialisation.",
+    "B": "Access is unrelated.",
+    "C": "It does not free memory.",
+    "D": "It works for any member type."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this C++ code print?",
+   "code": "class P {\n    int a;\n    int b;\npublic:\n    P() : b(5), a(b) {}\n    void show() { cout << a << \" \" << b; }\n};",
+   "lang": "cpp",
+   "options": {
+    "A": "Garbage, then 5 (b is initialised before a)",
+    "B": "5 5",
+    "C": "0 5",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "Members are initialised in declaration order, not in initialiser-list order. a is declared first, so a(b) reads b before b is set.",
+   "why": {
+    "A": "Correct: declaration order wins.",
+    "B": "a is set from an uninitialised b.",
+    "C": "There is no zero-initialisation here.",
+    "D": "It compiles, usually with a warning."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "How many times is the copy constructor called in this C++ code?",
+   "code": "void f(Item x) {}\nint main() {\n    Item a;\n    Item b(a);\n    f(b);\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "2",
+    "B": "1",
+    "C": "0",
+    "D": "3"
+   },
+   "answer": "A",
+   "explanation": "b(a) copies a, and passing c by value to f copies it again.",
+   "why": {
+    "A": "Correct: one direct copy plus one pass-by-value copy.",
+    "B": "The function argument is also a copy.",
+    "C": "Both lines copy.",
+    "D": "Only two copies are made."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-11",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A C++ class Buffer owns new[] memory and has a destructor but uses the default copy constructor. What happens with Buffer b2 = b1; at the end of scope?",
+   "options": {
+    "A": "Both objects delete the same array, causing a double free",
+    "B": "b2 gets its own deep copy",
+    "C": "The code does not compile",
+    "D": "Nothing is freed"
+   },
+   "answer": "A",
+   "explanation": "The default copy copies the pointer only (shallow copy). Write a copy constructor that allocates and copies, or use std::vector.",
+   "why": {
+    "A": "Correct: shallow copy leads to double delete.",
+    "B": "The default copy is shallow.",
+    "C": "It compiles.",
+    "D": "Both destructors free memory."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-12",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is the purpose of a destructor in C++?",
+   "options": {
+    "A": "To release resources the object owns, such as memory, files or locks, when it is destroyed",
+    "B": "To create the object",
+    "C": "To copy the object",
+    "D": "To print the object"
+   },
+   "answer": "A",
+   "explanation": "Destructors run automatically at end of lifetime, which is the basis of RAII.",
+   "why": {
+    "A": "Correct: release owned resources.",
+    "B": "Constructors create.",
+    "C": "Copy constructors copy.",
+    "D": "Printing is unrelated."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-13",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Base has a non-virtual destructor. What happens with Base* p = new Derived; delete p;?",
+   "options": {
+    "A": "Only ~Base runs, so Derived's resources may leak (undefined behaviour)",
+    "B": "Both destructors run in order",
+    "C": "Only ~Derived runs",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "Deleting through a base pointer needs a virtual destructor in the base class.",
+   "why": {
+    "A": "Correct: make the base destructor virtual.",
+    "B": "That needs a virtual destructor.",
+    "C": "~Derived is skipped, not ~Base.",
+    "D": "It compiles."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct B { B() { cout << \"B\"; } ~B() { cout << \"b\"; } };\nstruct D : B { D() { cout << \"D\"; } ~D() { cout << \"d\"; } };\nint main() { D x; }",
+   "lang": "cpp",
+   "options": {
+    "A": "BDdb",
+    "B": "BDbd",
+    "C": "DBdb",
+    "D": "BdDb"
+   },
+   "answer": "A",
+   "explanation": "Construction runs base first, then derived; destruction runs derived first, then base.",
+   "why": {
+    "A": "Correct: base built first, destroyed last.",
+    "B": "Destruction order is reversed.",
+    "C": "The base is constructed first.",
+    "D": "Construction finishes before destruction."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class A { A() { System.out.print(\"A\"); } }\nclass B extends A { B() { System.out.print(\"B\"); } }\nnew B();",
+   "lang": "java",
+   "options": {
+    "A": "AB",
+    "B": "BA",
+    "C": "B",
+    "D": "A"
+   },
+   "answer": "A",
+   "explanation": "A subclass constructor calls the parent constructor first, implicitly with super().",
+   "why": {
+    "A": "Correct: parent first.",
+    "B": "The parent runs before the child body.",
+    "C": "The parent constructor also runs.",
+    "D": "The child constructor also runs."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-16",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this Java code not compile?",
+   "code": "class A { A(int x) {} }\nclass B extends A { B() { System.out.print(\"B\"); } }",
+   "lang": "java",
+   "options": {
+    "A": "A has no no-argument constructor, so B's implicit super() call fails; B must call super(5) or similar",
+    "B": "B cannot extend A",
+    "C": "A must be abstract",
+    "D": "Constructors cannot print"
+   },
+   "answer": "A",
+   "explanation": "If the parent defines only a constructor with arguments, the child must call it explicitly.",
+   "why": {
+    "A": "Correct: explicit super(...) is required.",
+    "B": "B can extend A.",
+    "C": "A need not be abstract.",
+    "D": "Printing is fine."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-17",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does the rule of three say for C++ classes?",
+   "options": {
+    "A": "If a class needs a custom destructor, copy constructor or copy assignment, it probably needs all three",
+    "B": "Every class must have three constructors",
+    "C": "Classes may have at most three members",
+    "D": "Destructors must be called three times"
+   },
+   "answer": "A",
+   "explanation": "These three manage ownership together. C++11 adds the move operations (rule of five).",
+   "why": {
+    "A": "Correct: the three go together.",
+    "B": "There is no rule about three constructors.",
+    "C": "There is no member limit.",
+    "D": "A destructor runs once per object."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-18",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class R:\n    def __del__(self):\n        print(\"bye\")\n\nr = R()\ndel r",
+   "lang": "python",
+   "options": {
+    "A": "bye",
+    "B": "Nothing",
+    "C": "An error",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "del removes the last reference, so CPython destroys the object at once and calls __del__.",
+   "why": {
+    "A": "Correct: the finaliser runs.",
+    "B": "The object is destroyed immediately in CPython.",
+    "C": "The code is valid.",
+    "D": "print outputs \"bye\"."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-19",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Python class opens a file in __init__. What is the most reliable way to make sure the file is closed?",
+   "options": {
+    "A": "Implement __enter__ and __exit__ so the object can be used in a with block",
+    "B": "Close it in __del__ and rely on garbage collection",
+    "C": "Never close it",
+    "D": "Ask users to remember to close it"
+   },
+   "answer": "A",
+   "explanation": "A context manager closes the file at a predictable point, even on exceptions. __del__ timing is not guaranteed.",
+   "why": {
+    "A": "Correct: deterministic cleanup.",
+    "B": "__del__ may run late or not at all.",
+    "C": "Open files leak.",
+    "D": "People forget."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "class R {\npublic:\n    int w, h;\n    R(int a, int b) : w(a), h(b) {}\n    R() : R(5, 5) {}\n};\nint main() { R r; cout << r.w; }",
+   "lang": "cpp",
+   "options": {
+    "A": "5",
+    "B": "0",
+    "C": "Garbage",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The constructor delegates to the two-argument constructor with default values.",
+   "why": {
+    "A": "Correct: delegation sets w to 5.",
+    "B": "w is set by the delegated constructor.",
+    "C": "w is initialised.",
+    "D": "Delegating constructors are valid since C++11."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-21",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does the explicit keyword on a one-argument C++ constructor prevent?",
+   "options": {
+    "A": "Implicit conversions such as Meters m = 5; or passing 5 where a Meters is expected",
+    "B": "Copying the object",
+    "C": "Creating the object on the heap",
+    "D": "Calling the constructor at all"
+   },
+   "answer": "A",
+   "explanation": "Without explicit, a one-argument constructor acts as an implicit conversion, which can cause surprising calls.",
+   "why": {
+    "A": "Correct: no silent conversions.",
+    "B": "Copies are still allowed.",
+    "C": "Heap creation is still allowed.",
+    "D": "Explicit calls still work."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-22",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "How many objects are constructed in this C++ code?",
+   "code": "Item arr[3];\nItem* p = new Item();\ndelete p;",
+   "lang": "cpp",
+   "options": {
+    "A": "4",
+    "B": "1",
+    "C": "3",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "The array creates 3 objects and the pointer line creates 1 on the heap.",
+   "why": {
+    "A": "Correct: 3 + 1.",
+    "B": "The array has 3 objects.",
+    "C": "The heap object counts too.",
+    "D": "Objects are created."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-23",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why is a private constructor used in the Singleton pattern?",
+   "options": {
+    "A": "So only the class itself can create the one instance, through a static method",
+    "B": "So the object is created faster",
+    "C": "So the object cannot be destroyed",
+    "D": "So subclasses must create it"
+   },
+   "answer": "A",
+   "explanation": "Outside code cannot call new; it must use getInstance(), which returns the single instance.",
+   "why": {
+    "A": "Correct: controlled creation.",
+    "B": "Speed is not the reason.",
+    "C": "Destruction is unaffected.",
+    "D": "Subclasses also cannot call it."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-24",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A constructor of BankAccount accepts a negative opening balance. What is the best fix?",
+   "options": {
+    "A": "Validate in the constructor and throw an exception for invalid input, so no invalid object can exist",
+    "B": "Fix the balance later in another method",
+    "C": "Make the balance public",
+    "D": "Ignore it"
+   },
+   "answer": "A",
+   "explanation": "Constructors should establish the class invariant; an object that is invalid from the start causes bugs everywhere.",
+   "why": {
+    "A": "Correct: enforce invariants at creation.",
+    "B": "Invalid objects would exist in between.",
+    "C": "Public fields remove control.",
+    "D": "Bad data spreads."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class U {\n    static int made = 0;\n    U() { made++; }\n}\nnew U(); new U();\nSystem.out.println(U.made);",
+   "lang": "java",
+   "options": {
+    "A": "2",
+    "B": "0",
+    "C": "1",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The static counter increases in the constructor each time an object is created.",
+   "why": {
+    "A": "Correct: two objects created.",
+    "B": "The constructor ran twice.",
+    "C": "Two objects were created.",
+    "D": "Static fields are valid."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-26",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which line in this C++ snippet calls the copy assignment operator rather than the copy constructor?",
+   "code": "Item a;\nItem b;\nb = a;",
+   "lang": "cpp",
+   "options": {
+    "A": "b = a;",
+    "B": "Item b = a;",
+    "C": "Item c(a);",
+    "D": "f(a); where f takes Item by value"
+   },
+   "answer": "A",
+   "explanation": "Assignment to an existing object uses operator=; the others initialise a new object.",
+   "why": {
+    "A": "Correct: b already exists.",
+    "B": "That initialises a new object.",
+    "C": "That initialises a new object.",
+    "D": "Pass-by-value initialises a new parameter."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-27",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A constructor allocates a 4 KB buffer. A loop creates and destroys 1 million such objects one at a time. What is the peak buffer memory?",
+   "options": {
+    "A": "About 4 KB",
+    "B": "About 4 GB",
+    "C": "About 4 MB",
+    "D": "About 400 MB"
+   },
+   "answer": "A",
+   "explanation": "Only one object exists at a time, so only one buffer is alive.",
+   "why": {
+    "A": "Correct: one object at a time.",
+    "B": "That would need all objects alive together.",
+    "C": "That is 1000 objects alive.",
+    "D": "That is 100,000 objects alive."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-28",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A class needs 8 optional settings when it is created. Which approach is clearest?",
+   "options": {
+    "A": "A builder or named/keyword arguments with defaults",
+    "B": "A constructor with 8 positional parameters",
+    "C": "8 separate constructors for every combination",
+    "D": "Setting global variables before creating the object"
+   },
+   "answer": "A",
+   "explanation": "Named settings make each value's meaning clear and avoid huge numbers of overloads.",
+   "why": {
+    "A": "Correct: readable and flexible.",
+    "B": "Positional arguments are easy to mix up.",
+    "C": "The combinations explode.",
+    "D": "Globals cause hidden coupling."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-29",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class P:\n    def __init__(self):\n        print(\"P\", end=\" \")\n\nclass C(P):\n    def __init__(self):\n        super().__init__()\n        print(\"C\")\n\nC()",
+   "lang": "python",
+   "options": {
+    "A": "P C",
+    "B": "C P",
+    "C": "C",
+    "D": "P"
+   },
+   "answer": "A",
+   "explanation": "The child __init__ calls super().__init__() first, then prints its own letter.",
+   "why": {
+    "A": "Correct: parent first, explicitly.",
+    "B": "super() is called before print(\"C\").",
+    "C": "The parent init also runs.",
+    "D": "The child init also runs."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "ctr-30",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python code print?",
+   "code": "class P:\n    def __init__(self):\n        print(\"P\", end=\" \")\n\nclass C(P):\n    def __init__(self):\n        print(\"C\")\n\nC()",
+   "lang": "python",
+   "options": {
+    "A": "C",
+    "B": "P C",
+    "C": "P",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "The child defines __init__ but does not call super().__init__(), so the parent initialiser never runs.",
+   "why": {
+    "A": "Correct: Python does not call the parent __init__ automatically.",
+    "B": "The parent init is not called.",
+    "C": "The child init runs.",
+    "D": "The code is valid."
+   },
+   "topic": "Constructors and destructors"
+  }
+ ]
+}

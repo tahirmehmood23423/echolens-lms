@@ -1,0 +1,752 @@
+{
+ "course": "OOP",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "tpl-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What problem do C++ templates and Java generics solve?",
+   "options": {
+    "A": "Writing one class or function that works with many types while keeping type checking",
+    "B": "Making programs run on many computers",
+    "C": "Hiding private data",
+    "D": "Handling exceptions"
+   },
+   "answer": "A",
+   "explanation": "For example, one Stack<T> works for ints, strings or students.",
+   "why": {
+    "A": "Correct: type-safe reuse.",
+    "B": "That is portability.",
+    "C": "That is encapsulation.",
+    "D": "That is exception handling."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this C++ code print?",
+   "code": "template <typename T>\nT biggest(T a, T b) { return a > b ? a : b; }\nint main() { cout << biggest(3, 7) << \" \" << biggest('a', 'b'); }",
+   "lang": "cpp",
+   "options": {
+    "A": "7 b",
+    "B": "3 a",
+    "C": "It does not compile",
+    "D": "7 a"
+   },
+   "answer": "A",
+   "explanation": "The template is instantiated once for int and once for char, returning the larger value each time.",
+   "why": {
+    "A": "Correct: max of each pair.",
+    "B": "The larger values are returned.",
+    "C": "The calls deduce T.",
+    "D": "b is larger than a."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-03",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this C++ call not compile?",
+   "code": "template <typename T>\nT biggest(T a, T b) { return a > b ? a : b; }\nint main() { biggest(3, 7.5); }",
+   "lang": "cpp",
+   "options": {
+    "A": "T cannot be deduced as both int and double from biggest(3, 7.5)",
+    "B": "Templates cannot return T",
+    "C": "double cannot be compared",
+    "D": "biggest must be a class"
+   },
+   "answer": "A",
+   "explanation": "Fix it with biggest<double>(3, 7.5) or two template parameters.",
+   "why": {
+    "A": "Correct: conflicting deductions for T.",
+    "B": "Returning T is fine.",
+    "C": "doubles compare fine.",
+    "D": "Function templates are valid."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "List<String> names = new ArrayList<>();\nnames.add(\"Ali\");\nnames.add(\"Sara\");\nSystem.out.println(names.size());",
+   "lang": "java",
+   "options": {
+    "A": "2",
+    "B": "It does not compile",
+    "C": "0",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "ArrayList<String> holds strings; two are added.",
+   "why": {
+    "A": "Correct: size 2.",
+    "B": "The code is valid.",
+    "C": "Two items were added.",
+    "D": "size returns an int."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-05",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this Java code not compile?",
+   "code": "List<String> names = new ArrayList<>();\nnames.add(5);",
+   "lang": "java",
+   "options": {
+    "A": "An Integer cannot be added to a List<String>",
+    "B": "Lists cannot hold numbers",
+    "C": "add takes two arguments",
+    "D": "The list must be final"
+   },
+   "answer": "A",
+   "explanation": "Generics catch the type error at compile time instead of at run time.",
+   "why": {
+    "A": "Correct: compile-time type check.",
+    "B": "A List<Integer> can.",
+    "C": "add takes one here.",
+    "D": "final is unrelated."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why can a Java List not be declared as List<int>?",
+   "options": {
+    "A": "Generics work only with reference types, so List<Integer> is used, with autoboxing",
+    "B": "int is too small",
+    "C": "Lists cannot hold numbers",
+    "D": "It needs a size first"
+   },
+   "answer": "A",
+   "explanation": "Primitives are boxed into Integer objects automatically.",
+   "why": {
+    "A": "Correct: use the wrapper type.",
+    "B": "Size is not the reason.",
+    "C": "List<Integer> holds numbers.",
+    "D": "No size is needed."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "template <typename T>\nclass Box {\n    T v;\npublic:\n    Box(T x) : v(x) {}\n    T get() const { return v; }\n};\nint main() { Box<int> b(3); cout << b.get(); }",
+   "lang": "cpp",
+   "options": {
+    "A": "3",
+    "B": "It does not compile",
+    "C": "0",
+    "D": "1"
+   },
+   "answer": "A",
+   "explanation": "The class template Box<T> stores and returns a value of any type; here T is int.",
+   "why": {
+    "A": "Correct: the stored value.",
+    "B": "The template is valid.",
+    "C": "3 was stored.",
+    "D": "3 was stored."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "How are C++ templates usually compiled?",
+   "options": {
+    "A": "The compiler generates a separate version of the code for each type used (instantiation)",
+    "B": "One shared version handles all types at run time",
+    "C": "They are interpreted",
+    "D": "They are compiled only once for void*"
+   },
+   "answer": "A",
+   "explanation": "This gives fast, type-specific code at the cost of larger binaries and compile times.",
+   "why": {
+    "A": "Correct: one instantiation per type.",
+    "B": "That is closer to Java erasure.",
+    "C": "They are compiled.",
+    "D": "That is not how templates work."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is type erasure in Java generics?",
+   "options": {
+    "A": "Generic type information is removed after compilation, so List<String> and List<Integer> are the same class at run time",
+    "B": "Types are deleted from the source code",
+    "C": "Generics are converted to C++ templates",
+    "D": "Variables lose their values"
+   },
+   "answer": "A",
+   "explanation": "The compiler checks types, then erases them; casts are inserted as needed.",
+   "why": {
+    "A": "Correct: one runtime class.",
+    "B": "Source code keeps the types.",
+    "C": "Java does not use C++ templates.",
+    "D": "Values are unaffected."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Because of type erasure, which Java statement does not compile?",
+   "options": {
+    "A": "if (x instanceof List<String>) { }",
+    "B": "List<String> a = new ArrayList<>();",
+    "C": "Map<String, Integer> m = new HashMap<>();",
+    "D": "List<?> any = new ArrayList<String>();"
+   },
+   "answer": "A",
+   "explanation": "The run time cannot tell List<String> from List<Integer>, so this instanceof check is not allowed.",
+   "why": {
+    "A": "Correct: no runtime generic type check.",
+    "B": "That is valid.",
+    "C": "That is valid.",
+    "D": "Wildcards are valid."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "static <T> T same(T x) { return x; }\nSystem.out.println(same(5));",
+   "lang": "java",
+   "options": {
+    "A": "5",
+    "B": "It does not compile",
+    "C": "null",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "A generic method infers T from its argument.",
+   "why": {
+    "A": "Correct: the same value is returned.",
+    "B": "Generic methods are valid.",
+    "C": "The value is returned.",
+    "D": "5 is returned."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-12",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does the bound in <T extends Comparable<T>> allow inside a generic Java method?",
+   "options": {
+    "A": "Calling compareTo on values of type T",
+    "B": "Creating new T objects",
+    "C": "Using primitive types",
+    "D": "Storing T in a static field"
+   },
+   "answer": "A",
+   "explanation": "Bounds let generic code call the bound type's methods.",
+   "why": {
+    "A": "Correct: compareTo is guaranteed.",
+    "B": "new T() is still not allowed.",
+    "C": "Primitives are still not allowed.",
+    "D": "Static T fields are not allowed."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "static <T extends Comparable<T>> T max(T a, T b) { return a.compareTo(b) > 0 ? a : b; }\nSystem.out.println(max(\"apple\", \"pear\"));",
+   "lang": "java",
+   "options": {
+    "A": "pear",
+    "B": "apple",
+    "C": "It does not compile",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "The bounded generic method returns the larger value by compareTo; \"pear\" > \"apple\".",
+   "why": {
+    "A": "Correct: p comes after a.",
+    "B": "\"pear\" is larger.",
+    "C": "The bound makes compareTo available.",
+    "D": "A string is returned."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-14",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Is a List<Dog> a subtype of List<Animal> in Java, when Dog extends Animal?",
+   "options": {
+    "A": "No; generics are invariant, so use List<? extends Animal> to read Animals from it",
+    "B": "Yes, always",
+    "C": "Only if Animal is abstract",
+    "D": "Only for arrays of generics"
+   },
+   "answer": "A",
+   "explanation": "If it were allowed, someone could add a Cat to a list of Dogs.",
+   "why": {
+    "A": "Correct: invariance, with wildcards for flexibility.",
+    "B": "That would break type safety.",
+    "C": "Abstractness is irrelevant.",
+    "D": "This is about generic types."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "def first_two(xs: list[int]) -> list[int]:\n    return xs[:2]\n\nprint(first_two([1, 2, 3]))",
+   "lang": "python",
+   "options": {
+    "A": "[1, 2]",
+    "B": "An error",
+    "C": "None",
+    "D": "[2, 1]"
+   },
+   "answer": "A",
+   "explanation": "Type hints such as list[int] are not enforced at run time; they document intent and help tools like mypy.",
+   "why": {
+    "A": "Correct: the list is printed.",
+    "B": "Hints are not enforced.",
+    "C": "The list is printed.",
+    "D": "The order is unchanged."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-16",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A project has IntStack, StringStack and StudentStack with identical logic. What is the best fix?",
+   "options": {
+    "A": "One generic Stack<T>",
+    "B": "Keep the three and add DoubleStack",
+    "C": "Use Stack<Object> and cast everywhere",
+    "D": "Merge them into one class with three arrays"
+   },
+   "answer": "A",
+   "explanation": "Generics remove the duplication while keeping type safety.",
+   "why": {
+    "A": "Correct: one type-safe generic class.",
+    "B": "More copies make it worse.",
+    "C": "Casts lose compile-time checking.",
+    "D": "That is awkward and wasteful."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "template <typename C>\nint total(const C& c) { int s = 0; for (int x : c) s += x; return s; }\nint main() { vector<int> v{1, 2, 3}; cout << total(v); }",
+   "lang": "cpp",
+   "options": {
+    "A": "6",
+    "B": "It does not compile",
+    "C": "3",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "The function template works with any container that has begin and end; it sums the vector.",
+   "why": {
+    "A": "Correct: 1 + 2 + 3.",
+    "B": "The template is valid.",
+    "C": "That is the count.",
+    "D": "The values are summed."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-18",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is template specialisation in C++?",
+   "options": {
+    "A": "A separate implementation of a template for one particular type",
+    "B": "Calling a template with any type",
+    "C": "Making a template virtual",
+    "D": "A template with no parameters"
+   },
+   "answer": "A",
+   "explanation": "For example, template<> class Box<bool> can store bits compactly.",
+   "why": {
+    "A": "Correct: custom version for one type.",
+    "B": "That is ordinary instantiation.",
+    "C": "Templates cannot be virtual functions.",
+    "D": "That is not specialisation."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "template <typename T> struct Box { const char* kind() { return \"generic\"; } };\ntemplate <> struct Box<bool> { const char* kind() { return \"bool\"; } };\nint main() { cout << Box<int>().kind() << \" \" << Box<bool>().kind(); }",
+   "lang": "cpp",
+   "options": {
+    "A": "generic bool",
+    "B": "generic generic",
+    "C": "bool bool",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The full specialisation for bool is chosen for Box<bool>.",
+   "why": {
+    "A": "Correct: specialisation for bool only.",
+    "B": "bool uses the specialisation.",
+    "C": "int uses the generic version.",
+    "D": "Specialisation is valid."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-20",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Why are C++ template definitions usually placed in header files?",
+   "options": {
+    "A": "The compiler needs the full definition at the point where each type is instantiated",
+    "B": "Headers are faster to compile",
+    "C": "Templates cannot be in .cpp files at all",
+    "D": "The linker requires it"
+   },
+   "answer": "A",
+   "explanation": "Each translation unit that uses Box<int> must see the code to generate it.",
+   "why": {
+    "A": "Correct: instantiation needs the definition.",
+    "B": "Headers often slow compilation.",
+    "C": "They can, with explicit instantiation.",
+    "D": "The linker would not find uninstantiated code."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Pair<K, V> {\n    K k; V v;\n    Pair(K k, V v) { this.k = k; this.v = v; }\n}\nPair<String, Integer> p = new Pair<>(\"Ali\", 21);\nSystem.out.println(p.k + \" \" + p.v);",
+   "lang": "java",
+   "options": {
+    "A": "Ali 21",
+    "B": "It does not compile",
+    "C": "null null",
+    "D": "21 Ali"
+   },
+   "answer": "A",
+   "explanation": "A generic Pair<K, V> stores two values of different types.",
+   "why": {
+    "A": "Correct: key then value.",
+    "B": "The class is valid.",
+    "C": "Both values were set.",
+    "D": "The order is first, second."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-22",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does the diamond operator <> in new ArrayList<>() do in Java?",
+   "options": {
+    "A": "It lets the compiler infer the type arguments from the declared type",
+    "B": "It creates a raw list without types",
+    "C": "It makes the list immutable",
+    "D": "It sets the size"
+   },
+   "answer": "A",
+   "explanation": "List<String> a = new ArrayList<>(); infers String.",
+   "why": {
+    "A": "Correct: type inference.",
+    "B": "It is not a raw type.",
+    "C": "The list is mutable.",
+    "D": "No size is set."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-23",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A legacy Java method uses a raw List and adds an Integer, then other code reads it as List<String>. When does the error appear?",
+   "options": {
+    "A": "At run time, as a ClassCastException when the element is read as a String",
+    "B": "At compile time in the reading code",
+    "C": "Never",
+    "D": "When the list is created"
+   },
+   "answer": "A",
+   "explanation": "Raw types bypass compile-time checks; the inserted cast fails later. Avoid raw types.",
+   "why": {
+    "A": "Correct: heap pollution shows up late.",
+    "B": "The reading code compiles.",
+    "C": "The cast fails.",
+    "D": "Creation is fine."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-24",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What is a cost of heavy C++ template use?",
+   "options": {
+    "A": "Larger executables and longer compile times, because code is generated per type",
+    "B": "Slower run time for every call",
+    "C": "No type checking",
+    "D": "They cannot be debugged at all"
+   },
+   "answer": "A",
+   "explanation": "Run-time speed is usually excellent; build size and time grow.",
+   "why": {
+    "A": "Correct: code bloat and build time.",
+    "B": "Templates usually run fast.",
+    "C": "Templates are type-checked.",
+    "D": "They can be debugged."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "from typing import Generic, TypeVar\nT = TypeVar(\"T\")\n\nclass Bag(Generic[T]):\n    def __init__(self): self.items: list[T] = []\n    def add(self, x: T): self.items.append(x)\n\nb: Bag[str] = Bag()\nfor s in [\"a\", \"b\", \"c\"]: b.add(s)\nprint(len(b.items))",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "An error",
+    "C": "None",
+    "D": "6"
+   },
+   "answer": "A",
+   "explanation": "The generic container class works with any element type; here it holds three strings.",
+   "why": {
+    "A": "Correct: three items.",
+    "B": "The code is valid.",
+    "C": "len returns an int.",
+    "D": "There are three items."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-26",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A team uses List<Object> to store students and casts on every read. What is the main risk?",
+   "options": {
+    "A": "Wrong types slip in and fail only at run time; List<Student> would catch them at compile time",
+    "B": "Lists of Object are slower",
+    "C": "Object cannot be stored in lists",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "Generics move type errors to compile time.",
+   "why": {
+    "A": "Correct: late, hidden type errors.",
+    "B": "Speed is not the main risk.",
+    "C": "They can be stored.",
+    "D": "The casts are a real risk."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-27",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "template <int N>\nstruct Buf { int size() const { return N; } };\nint main() { Buf<5> b; cout << b.size(); }",
+   "lang": "cpp",
+   "options": {
+    "A": "5",
+    "B": "It does not compile",
+    "C": "0",
+    "D": "10"
+   },
+   "answer": "A",
+   "explanation": "A non-type template parameter fixes the array size at compile time.",
+   "why": {
+    "A": "Correct: N is 5.",
+    "B": "Non-type parameters are valid.",
+    "C": "N is 5, not 0.",
+    "D": "N is 5, not 10."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-28",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does the C++ code biggest(Student a, Student b) using a > b inside a template fail to compile?",
+   "options": {
+    "A": "Student has no operator>, so the template body is invalid for that type",
+    "B": "Templates cannot take classes",
+    "C": "Students must be pointers",
+    "D": "The template needs a virtual function"
+   },
+   "answer": "A",
+   "explanation": "A template places requirements on its types; C++20 concepts state them explicitly.",
+   "why": {
+    "A": "Correct: the type lacks the operation used.",
+    "B": "Templates accept classes.",
+    "C": "Pointers are not required.",
+    "D": "Virtual functions are unrelated."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-29",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In Java, what does List<?> mean?",
+   "options": {
+    "A": "A list of some unknown type; you can read elements as Object but cannot add (except null)",
+    "B": "A list of any type that you can add anything to",
+    "C": "A raw list",
+    "D": "A list of Strings"
+   },
+   "answer": "A",
+   "explanation": "The unbounded wildcard is for code that only reads or uses Object methods.",
+   "why": {
+    "A": "Correct: unknown element type.",
+    "B": "Adding is not allowed.",
+    "C": "It is not raw; it is checked.",
+    "D": "It is not specific to String."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "tpl-30",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A Java program stores 10 million ints in an ArrayList<Integer>. Why does it use much more memory than an int[] of the same size?",
+   "options": {
+    "A": "Each element is a boxed Integer object with header overhead, plus a reference in the list",
+    "B": "ArrayList stores each int twice",
+    "C": "Integers are 64-bit",
+    "D": "int[] is compressed"
+   },
+   "answer": "A",
+   "explanation": "An int[] uses 4 bytes per value; boxed Integers often use 16 bytes each plus a 4 to 8 byte reference.",
+   "why": {
+    "A": "Correct: boxing overhead.",
+    "B": "Values are stored once.",
+    "C": "Integer holds a 32-bit int.",
+    "D": "Arrays are not compressed."
+   },
+   "topic": "Templates and generics"
+  }
+ ]
+}

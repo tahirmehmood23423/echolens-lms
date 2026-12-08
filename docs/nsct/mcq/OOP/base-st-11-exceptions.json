@@ -1,0 +1,756 @@
+{
+ "course": "OOP",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "exc-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What is the main purpose of exceptions?",
+   "options": {
+    "A": "To report errors in a way that separates error handling from normal code",
+    "B": "To make programs faster",
+    "C": "To replace all if statements",
+    "D": "To hide bugs"
+   },
+   "answer": "A",
+   "explanation": "A function throws when it cannot do its job, and a caller that can handle it catches it.",
+   "why": {
+    "A": "Correct: structured error reporting.",
+    "B": "Exceptions add a little cost.",
+    "C": "Normal checks still use if.",
+    "D": "They should expose, not hide, problems."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print?",
+   "code": "try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print(\"cannot divide\")",
+   "lang": "python",
+   "options": {
+    "A": "cannot divide",
+    "B": "inf",
+    "C": "0",
+    "D": "An unhandled ZeroDivisionError"
+   },
+   "answer": "A",
+   "explanation": "The except clause catches the ZeroDivisionError.",
+   "why": {
+    "A": "Correct: the handler runs.",
+    "B": "Python raises, not infinity.",
+    "C": "No value is printed from the division.",
+    "D": "It is handled."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "try:\n    print(\"A\", end=\" \")\nexcept Exception:\n    print(\"B\", end=\" \")\nfinally:\n    print(\"C\")",
+   "lang": "python",
+   "options": {
+    "A": "A C",
+    "B": "A B C",
+    "C": "A",
+    "D": "B C"
+   },
+   "answer": "A",
+   "explanation": "No exception occurs, so except is skipped; finally always runs.",
+   "why": {
+    "A": "Correct: try body, then finally.",
+    "B": "except runs only on an error.",
+    "C": "finally always runs.",
+    "D": "The try body runs first."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "try {\n    System.out.print(\"1 \");\n    int x = 5 / 0;\n    System.out.print(\"2 \");\n} catch (ArithmeticException e) {\n} finally {\n    System.out.print(\"3\");\n}",
+   "lang": "java",
+   "options": {
+    "A": "1 3",
+    "B": "1 2 3",
+    "C": "1 2",
+    "D": "3"
+   },
+   "answer": "A",
+   "explanation": "1 is printed, then the division throws and skips the rest of the try block. The empty catch handles it, and finally prints 3.",
+   "why": {
+    "A": "Correct: 2 is skipped.",
+    "B": "The line printing 2 never runs.",
+    "C": "finally always runs.",
+    "D": "1 is printed before the exception."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-05",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java method return?",
+   "code": "static int f() {\n    try { return 1; }\n    finally { return 2; }\n}",
+   "lang": "java",
+   "options": {
+    "A": "2",
+    "B": "1",
+    "C": "It does not compile",
+    "D": "An exception"
+   },
+   "answer": "A",
+   "explanation": "A return in finally overrides the return in try. This is why returning from finally is discouraged.",
+   "why": {
+    "A": "Correct: finally's return wins.",
+    "B": "The try value is replaced.",
+    "C": "It compiles, usually with a warning.",
+    "D": "No exception is thrown."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is the difference between checked and unchecked exceptions in Java?",
+   "options": {
+    "A": "Checked exceptions must be caught or declared with throws; unchecked ones (RuntimeException subclasses) need not be",
+    "B": "Checked exceptions are faster",
+    "C": "Unchecked exceptions cannot be caught",
+    "D": "There is no difference"
+   },
+   "answer": "A",
+   "explanation": "For example, IOException is checked; NullPointerException is unchecked.",
+   "why": {
+    "A": "Correct: compiler-enforced handling.",
+    "B": "Speed is not the difference.",
+    "C": "They can be caught.",
+    "D": "The compiler treats them differently."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this Java method not compile?",
+   "code": "static void load() {\n    FileReader r = new FileReader(\"data.txt\");\n    r.read();\n}",
+   "lang": "java",
+   "options": {
+    "A": "FileReader can throw the checked IOException (FileNotFoundException), which is neither caught nor declared",
+    "B": "FileReader does not exist",
+    "C": "Methods cannot open files",
+    "D": "read returns void"
+   },
+   "answer": "A",
+   "explanation": "Add throws IOException or wrap the code in try-catch.",
+   "why": {
+    "A": "Correct: unhandled checked exception.",
+    "B": "FileReader exists.",
+    "C": "Methods can open files.",
+    "D": "read returns an int."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "try {\n    throw 42;\n} catch (int e) {\n    cout << \"caught \" << e;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "caught 42",
+    "B": "42",
+    "C": "Nothing",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The thrown int is caught by the matching catch (int) handler.",
+   "why": {
+    "A": "Correct: the int handler runs.",
+    "B": "The handler adds its text.",
+    "C": "The handler prints.",
+    "D": "Throwing ints is legal C++."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "In what order should catch blocks for FileNotFoundException and IOException appear in Java?",
+   "options": {
+    "A": "FileNotFoundException first, because it is a subclass of IOException",
+    "B": "IOException first",
+    "C": "Any order",
+    "D": "They cannot both be caught"
+   },
+   "answer": "A",
+   "explanation": "A catch for the parent placed first would make the child's catch unreachable, which is a compile error.",
+   "why": {
+    "A": "Correct: specific before general.",
+    "B": "The child block would be unreachable.",
+    "C": "Order matters.",
+    "D": "Both can be caught."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "try:\n    raise ValueError(\"bad\")\nexcept ValueError as e:\n    print(\"value error:\", e)",
+   "lang": "python",
+   "options": {
+    "A": "value error: bad",
+    "B": "bad",
+    "C": "An unhandled ValueError",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "raise creates the exception; except ValueError as e binds it and str(e) is the message.",
+   "why": {
+    "A": "Correct: the message is printed with the prefix.",
+    "B": "The prefix is also printed.",
+    "C": "It is handled.",
+    "D": "A message is printed."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "try:\n    x = 1\nexcept Exception:\n    print(\"fail\")\nelse:\n    print(\"ok\", end=\" \")\nfinally:\n    print(\"done\")",
+   "lang": "python",
+   "options": {
+    "A": "ok done",
+    "B": "ok",
+    "C": "done",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "else runs only when the try block raises nothing; finally runs always.",
+   "why": {
+    "A": "Correct: else then finally.",
+    "B": "finally also runs.",
+    "C": "else also runs.",
+    "D": "No error occurs."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-12",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A login function wraps everything in try: ... except: pass. What is the main problem?",
+   "options": {
+    "A": "Every error, including bugs and attacks, is silently ignored, so failures are hidden",
+    "B": "It makes the code slower",
+    "C": "It does not compile",
+    "D": "It logs too much"
+   },
+   "answer": "A",
+   "explanation": "Catch specific exceptions, handle or log them, and let unexpected ones surface.",
+   "why": {
+    "A": "Correct: swallowing errors hides problems.",
+    "B": "Speed is not the issue.",
+    "C": "It is valid Python.",
+    "D": "It logs nothing."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class LowBalance extends Exception {\n    LowBalance(int b) { super(\"Low balance: \" + b); }\n}\ntry { throw new LowBalance(300); }\ncatch (LowBalance e) { System.out.println(e.getMessage()); }",
+   "lang": "java",
+   "options": {
+    "A": "Low balance: 300",
+    "B": "300",
+    "C": "It does not compile",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "A custom exception carries a message that the catch block prints.",
+   "why": {
+    "A": "Correct: the custom message.",
+    "B": "The message includes the text.",
+    "C": "Custom exceptions are valid.",
+    "D": "A message is set."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-14",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "In C++, why should exceptions be caught by reference, as catch (const std::exception& e)?",
+   "options": {
+    "A": "Catching by value slices derived exceptions and copies them; a reference keeps the full object and its what() message",
+    "B": "References are required by the compiler",
+    "C": "By-value catch does not compile",
+    "D": "It makes throw faster"
+   },
+   "answer": "A",
+   "explanation": "With a reference, e.what() calls the derived class's override.",
+   "why": {
+    "A": "Correct: avoids slicing.",
+    "B": "By-value is legal.",
+    "C": "It compiles.",
+    "D": "Speed is not the reason."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "vector<int> v{1, 2};\ntry { cout << v.at(5); }\ncatch (const std::out_of_range&) { cout << \"bad index\"; }",
+   "lang": "cpp",
+   "options": {
+    "A": "bad index",
+    "B": "It does not compile",
+    "C": "Nothing",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "vector::at checks bounds and throws std::out_of_range, which derives from std::exception.",
+   "why": {
+    "A": "Correct: the handler prints.",
+    "B": "The code is valid.",
+    "C": "The handler prints.",
+    "D": "No element is printed."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-16",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does v[5] do on the same two-element vector, compared with v.at(5)?",
+   "options": {
+    "A": "v[5] does no bounds check and is undefined behaviour; at(5) throws",
+    "B": "Both throw",
+    "C": "v[5] returns 0",
+    "D": "v[5] does not compile"
+   },
+   "answer": "A",
+   "explanation": "operator[] is unchecked for speed.",
+   "why": {
+    "A": "Correct: unchecked versus checked.",
+    "B": "Only at checks.",
+    "C": "No zero is guaranteed.",
+    "D": "It compiles."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-17",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is \"stack unwinding\" in C++?",
+   "options": {
+    "A": "When an exception propagates, local objects in each exited scope are destroyed, running their destructors",
+    "B": "Popping a stack data structure",
+    "C": "Reversing a call",
+    "D": "Freeing all heap memory"
+   },
+   "answer": "A",
+   "explanation": "This is why RAII objects release resources even when an exception is thrown.",
+   "why": {
+    "A": "Correct: destructors run on the way out.",
+    "B": "It is not about the Stack class.",
+    "C": "Calls are exited, not reversed.",
+    "D": "Only objects owned by scopes are cleaned up."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-18",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct File { File() { cout << \"F\"; } ~File() { cout << \"e\"; } };\nvoid f() { File x; throw 1; }\nint main() { try { f(); } catch (int) {} }",
+   "lang": "cpp",
+   "options": {
+    "A": "Fe",
+    "B": "F",
+    "C": "eF",
+    "D": "e"
+   },
+   "answer": "A",
+   "explanation": "The constructor prints F. When the exception leaves f, stack unwinding destroys x and prints e. The empty catch prints nothing.",
+   "why": {
+    "A": "Correct: constructed, then destroyed during unwinding.",
+    "B": "The destructor also runs.",
+    "C": "Construction comes first.",
+    "D": "The constructor also runs."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-19",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A function searches for a student by roll number, and \"not found\" is common and expected. Which design is usually better?",
+   "options": {
+    "A": "Return an empty Optional (or None) for not found, and keep exceptions for real errors",
+    "B": "Throw an exception every time",
+    "C": "Return -1 cast to a Student",
+    "D": "Crash the program"
+   },
+   "answer": "A",
+   "explanation": "Exceptions suit unexpected failures; expected outcomes belong in the return type.",
+   "why": {
+    "A": "Correct: expected outcomes in the return value.",
+    "B": "Exceptions for normal flow are slow and noisy.",
+    "C": "That breaks type safety.",
+    "D": "Crashing is never right here."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "try:\n    d = {}\n    d[\"x\"]\nexcept LookupError:\n    print(\"caught\")",
+   "lang": "python",
+   "options": {
+    "A": "caught",
+    "B": "An unhandled KeyError",
+    "C": "None",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "Indexing a missing key raises KeyError, which except LookupError catches because KeyError is a subclass of it.",
+   "why": {
+    "A": "Correct: the parent class catches it.",
+    "B": "It is handled.",
+    "C": "The handler prints.",
+    "D": "No value is printed."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-21",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "try:\n    try:\n        1 / 0\n    except ZeroDivisionError:\n        print(\"inner\", end=\" \")\n        raise\nexcept ZeroDivisionError:\n    print(\"outer\")",
+   "lang": "python",
+   "options": {
+    "A": "inner outer",
+    "B": "inner",
+    "C": "outer",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "The inner handler re-raises with a bare raise, so the outer handler also runs.",
+   "why": {
+    "A": "Correct: re-raise passes it up.",
+    "B": "raise sends it outward.",
+    "C": "The inner handler runs first.",
+    "D": "It is handled by the outer block."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-22",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does Java's try-with-resources do?",
+   "options": {
+    "A": "It closes any AutoCloseable resource declared in the try header automatically, even when an exception occurs",
+    "B": "It retries the block",
+    "C": "It catches every exception",
+    "D": "It runs the block in a new thread"
+   },
+   "answer": "A",
+   "explanation": "It replaces error-prone finally { r.close(); } code.",
+   "why": {
+    "A": "Correct: automatic close.",
+    "B": "No retry happens.",
+    "C": "It does not catch by itself.",
+    "D": "No new thread is created."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-23",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A web app shows the full exception stack trace to users on error pages. What is the risk?",
+   "options": {
+    "A": "It leaks internal details (paths, SQL, library versions) that help attackers",
+    "B": "It slows the page",
+    "C": "Users cannot read stack traces",
+    "D": "There is no risk"
+   },
+   "answer": "A",
+   "explanation": "Show a generic message to users and log the details on the server.",
+   "why": {
+    "A": "Correct: information disclosure.",
+    "B": "Speed is not the risk.",
+    "C": "Attackers can read them.",
+    "D": "It is a known weakness."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "String s = null;\ntry { System.out.println(s.length()); }\ncatch (NullPointerException e) { System.out.println(\"NPE\"); }",
+   "lang": "java",
+   "options": {
+    "A": "NPE",
+    "B": "null",
+    "C": "It does not compile",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "Calling a method on a null reference throws NullPointerException, which is caught.",
+   "why": {
+    "A": "Correct: the handler prints NPE.",
+    "B": "No value is printed before the throw.",
+    "C": "The code is valid.",
+    "D": "No number is printed."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-25",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What happens if a C++ destructor throws while the stack is already unwinding from another exception?",
+   "options": {
+    "A": "std::terminate is called and the program ends",
+    "B": "Both exceptions are caught together",
+    "C": "The second exception is ignored",
+    "D": "The first exception is replaced"
+   },
+   "answer": "A",
+   "explanation": "Destructors should not throw; since C++11 they are noexcept by default.",
+   "why": {
+    "A": "Correct: terminate.",
+    "B": "Two active exceptions are not allowed.",
+    "C": "It is not ignored.",
+    "D": "The program terminates instead."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-26",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does noexcept on a C++ function promise?",
+   "options": {
+    "A": "The function will not throw; if it does, std::terminate is called",
+    "B": "It catches all exceptions inside",
+    "C": "It runs faster in every case",
+    "D": "It cannot be called from other functions"
+   },
+   "answer": "A",
+   "explanation": "It also lets containers like vector move elements safely during growth.",
+   "why": {
+    "A": "Correct: no-throw promise.",
+    "B": "It does not catch anything.",
+    "C": "Speed gains are only in some cases.",
+    "D": "It can be called normally."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-27",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "How should a unit test check that withdraw(-5) raises ValueError in Python?",
+   "options": {
+    "A": "with pytest.raises(ValueError): account.withdraw(-5)",
+    "B": "Call it and check the return value is None",
+    "C": "Wrap it in try/except and pass",
+    "D": "Comment the line out"
+   },
+   "answer": "A",
+   "explanation": "The test passes only if exactly that exception is raised.",
+   "why": {
+    "A": "Correct: assert the exception.",
+    "B": "The function raises; it does not return.",
+    "C": "That would pass even if nothing is raised.",
+    "D": "Then nothing is tested."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-28",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "try:\n    n = int(\"3\")\nexcept ValueError:\n    n = 0\nprint(n)",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "An error",
+    "C": "None",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "int(\"3\") succeeds, so the except clause is skipped and the value is printed.",
+   "why": {
+    "A": "Correct: conversion succeeds.",
+    "B": "No exception is raised.",
+    "C": "A value is printed.",
+    "D": "The value is 3."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-29",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In the code above, what would be printed if the text were \"three\"?",
+   "options": {
+    "A": "0",
+    "B": "three",
+    "C": "3",
+    "D": "An unhandled ValueError"
+   },
+   "answer": "A",
+   "explanation": "int(\"three\") raises ValueError, so n is set to 0 in the handler.",
+   "why": {
+    "A": "Correct: the handler sets 0.",
+    "B": "int cannot parse words.",
+    "C": "The text is not \"3\".",
+    "D": "It is handled."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "exc-30",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A data layer catches SQLException and rethrows it as a custom DataAccessException with the original as its cause. Why?",
+   "options": {
+    "A": "Callers depend on a stable, layer-specific exception, while the cause keeps the original details for debugging",
+    "B": "To hide the error completely",
+    "C": "Because SQLException cannot be thrown",
+    "D": "To make the code shorter"
+   },
+   "answer": "A",
+   "explanation": "Exception translation keeps layers independent without losing information.",
+   "why": {
+    "A": "Correct: abstraction plus a preserved cause.",
+    "B": "The cause keeps the details.",
+    "C": "It can be thrown.",
+    "D": "It adds code."
+   },
+   "topic": "Exception handling"
+  }
+ ]
+}

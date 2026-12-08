@@ -1,0 +1,748 @@
+{
+ "course": "OOP",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "abs-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What is an abstract class?",
+   "options": {
+    "A": "A class that cannot be instantiated and may declare methods that subclasses must implement",
+    "B": "A class with only static methods",
+    "C": "A class with no fields",
+    "D": "A class that cannot be inherited"
+   },
+   "answer": "A",
+   "explanation": "Abstract classes define a common base with some behaviour left to subclasses.",
+   "why": {
+    "A": "Correct: no instances; subclasses complete it.",
+    "B": "Static methods are unrelated.",
+    "C": "Abstract classes can have fields.",
+    "D": "That describes a final class."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-02",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "Why does this Java code not compile?",
+   "code": "abstract class Shape { abstract double area(); }\nShape s = new Shape();",
+   "lang": "java",
+   "options": {
+    "A": "Shape is abstract and cannot be instantiated with new",
+    "B": "area must have a body",
+    "C": "Shape needs a constructor",
+    "D": "Abstract classes cannot have methods"
+   },
+   "answer": "A",
+   "explanation": "Only concrete subclasses can be created.",
+   "why": {
+    "A": "Correct: no new on an abstract class.",
+    "B": "Abstract methods have no body.",
+    "C": "A default constructor exists.",
+    "D": "They can have methods."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-03",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "How does a Java interface differ from an abstract class?",
+   "options": {
+    "A": "A class can implement many interfaces but extend only one class; interfaces hold no instance fields",
+    "B": "Interfaces can be instantiated",
+    "C": "Abstract classes cannot have abstract methods",
+    "D": "Interfaces must have constructors"
+   },
+   "answer": "A",
+   "explanation": "Interfaces describe capabilities; abstract classes share state and code.",
+   "why": {
+    "A": "Correct: multiple interfaces, no instance state.",
+    "B": "Neither can be instantiated.",
+    "C": "Abstract classes can have abstract methods.",
+    "D": "Interfaces have no constructors."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "interface Payable { String pay(int amt); }\nclass Card implements Payable {\n    public String pay(int amt) { return \"Paid \" + amt; }\n}\nPayable p = new Card();\nSystem.out.println(p.pay(500));",
+   "lang": "java",
+   "options": {
+    "A": "Paid 500",
+    "B": "null",
+    "C": "It does not compile",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "Card implements the Payable interface and its pay method runs.",
+   "why": {
+    "A": "Correct: the implementation runs.",
+    "B": "A string is returned.",
+    "C": "The code is valid.",
+    "D": "Text is printed."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-05",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this Java code not compile?",
+   "code": "interface Payable { String pay(int amt); }\nclass Card implements Payable { }",
+   "lang": "java",
+   "options": {
+    "A": "Card does not implement pay, so it must be declared abstract or implement the method",
+    "B": "Interfaces cannot be implemented",
+    "C": "Card needs a field",
+    "D": "pay must be static"
+   },
+   "answer": "A",
+   "explanation": "A concrete class must implement every abstract method it inherits.",
+   "why": {
+    "A": "Correct: missing implementation.",
+    "B": "Classes implement interfaces.",
+    "C": "Fields are not required.",
+    "D": "Interface methods are instance methods here."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "interface Greeter {\n    String name();\n    default String greet() { return \"Hello, \" + name(); }\n}\nclass Ali implements Greeter { public String name() { return \"Ali\"; } }\nSystem.out.println(new Ali().greet());",
+   "lang": "java",
+   "options": {
+    "A": "Hello, Ali",
+    "B": "null",
+    "C": "It does not compile",
+    "D": "Hello"
+   },
+   "answer": "A",
+   "explanation": "Since Java 8, an interface can have a default method with a body, inherited by implementers.",
+   "why": {
+    "A": "Correct: the default method runs.",
+    "B": "A string is returned.",
+    "C": "Default methods are valid.",
+    "D": "The name is included."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What happens when this Python code runs?",
+   "code": "from abc import ABC, abstractmethod\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self): ...\n\nShape()",
+   "lang": "python",
+   "options": {
+    "A": "TypeError: cannot instantiate abstract class Shape",
+    "B": "It prints 0",
+    "C": "It creates a Shape",
+    "D": "It prints None"
+   },
+   "answer": "A",
+   "explanation": "abc.ABC with @abstractmethod blocks instantiation until a subclass implements the method.",
+   "why": {
+    "A": "Correct: abstract methods block instantiation.",
+    "B": "area never runs.",
+    "C": "Instantiation fails.",
+    "D": "Instantiation fails."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "from abc import ABC, abstractmethod\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self): ...\n\nclass Rect(Shape):\n    def __init__(self, w, h): self.w, self.h = w, h\n    def area(self): return self.w * self.h\n\nprint(Rect(3, 4).area())",
+   "lang": "python",
+   "options": {
+    "A": "12",
+    "B": "An error",
+    "C": "None",
+    "D": "7"
+   },
+   "answer": "A",
+   "explanation": "Rect implements area, so it can be instantiated.",
+   "why": {
+    "A": "Correct: 3 x 4.",
+    "B": "Rect is concrete.",
+    "C": "area returns a value.",
+    "D": "That is 3 + 4."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "How is an interface usually written in C++?",
+   "options": {
+    "A": "A class with only pure virtual functions and a virtual destructor",
+    "B": "A class marked interface",
+    "C": "A struct with static functions",
+    "D": "A template"
+   },
+   "answer": "A",
+   "explanation": "C++ has no interface keyword; an abstract class with only pure virtual functions plays that role.",
+   "why": {
+    "A": "Correct: pure virtual functions only.",
+    "B": "C++ has no such keyword.",
+    "C": "Static functions are not overridable.",
+    "D": "Templates are compile-time."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Can an abstract class have a constructor?",
+   "options": {
+    "A": "Yes; it runs when a concrete subclass is created, to set up shared fields",
+    "B": "No, never",
+    "C": "Only in Python",
+    "D": "Only if it has no abstract methods"
+   },
+   "answer": "A",
+   "explanation": "The constructor initialises the base part of each subclass object.",
+   "why": {
+    "A": "Correct: called via subclass construction.",
+    "B": "Abstract classes commonly have constructors.",
+    "C": "Java and C++ allow it too.",
+    "D": "It can still have abstract methods."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-11",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Several unrelated classes (Document, Image, Invoice) must all be printable. Which design fits best?",
+   "options": {
+    "A": "A Printable interface implemented by each class",
+    "B": "A common Printable base class with shared fields",
+    "C": "Making Image extend Document",
+    "D": "A global print function with type checks"
+   },
+   "answer": "A",
+   "explanation": "The classes share a capability, not an identity or state, so an interface fits.",
+   "why": {
+    "A": "Correct: shared capability.",
+    "B": "They share no state, and single inheritance would be used up.",
+    "C": "An Image is not a Document.",
+    "D": "Type checks grow with each class."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-12",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Several kinds of BankAccount share balance, owner and deposit(), but compute interest differently. Which design fits best?",
+   "options": {
+    "A": "An abstract Account class with the shared fields and an abstract interest() method",
+    "B": "An interface with no fields",
+    "C": "Copying the fields into each class",
+    "D": "One class with an if per account type"
+   },
+   "answer": "A",
+   "explanation": "Abstract classes suit shared state plus behaviour left to subclasses.",
+   "why": {
+    "A": "Correct: shared state plus an abstract hook.",
+    "B": "Interfaces cannot hold the shared fields.",
+    "C": "Copies duplicate code.",
+    "D": "Conditionals grow with each type."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-13",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which SOLID principle says clients should not be forced to depend on methods they do not use?",
+   "options": {
+    "A": "Interface segregation principle",
+    "B": "Single responsibility principle",
+    "C": "Open/closed principle",
+    "D": "Liskov substitution principle"
+   },
+   "answer": "A",
+   "explanation": "Prefer several small, focused interfaces over one large one.",
+   "why": {
+    "A": "Correct: ISP.",
+    "B": "SRP is about reasons to change.",
+    "C": "OCP is about extension.",
+    "D": "LSP is about substitution."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-14",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "An interface Machine has print(), scan() and fax(). A simple printer class must implement all three and throws errors for scan and fax. What is the fix?",
+   "options": {
+    "A": "Split it into Printer, Scanner and Fax interfaces",
+    "B": "Leave the methods empty",
+    "C": "Make the printer extend a scanner",
+    "D": "Remove print()"
+   },
+   "answer": "A",
+   "explanation": "Small interfaces let each class implement only what it supports.",
+   "why": {
+    "A": "Correct: segregate the interface.",
+    "B": "Empty methods hide broken behaviour.",
+    "C": "A printer is not a scanner.",
+    "D": "print is needed."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-15",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does the dependency inversion principle say?",
+   "options": {
+    "A": "High-level code should depend on abstractions, not on concrete low-level classes",
+    "B": "Low-level classes should call high-level ones",
+    "C": "Dependencies should be global",
+    "D": "Classes should never depend on each other"
+   },
+   "answer": "A",
+   "explanation": "For example, OrderService depends on a PaymentGateway interface, not on a specific bank's class.",
+   "why": {
+    "A": "Correct: depend on abstractions.",
+    "B": "That is not the principle.",
+    "C": "Globals hide dependencies.",
+    "D": "Some dependencies are needed."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-16",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "interface Payable {}\nclass Card implements Payable {}\nSystem.out.println(new Card() instanceof Payable);",
+   "lang": "java",
+   "options": {
+    "A": "true",
+    "B": "false",
+    "C": "It does not compile",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "A Card object is an instance of the interface it implements.",
+   "why": {
+    "A": "Correct: Card is a Payable.",
+    "B": "instanceof works with interfaces.",
+    "C": "The code is valid.",
+    "D": "A boolean is printed."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-17",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A Java class implements two interfaces that both declare a default method hello() with different bodies. What must the class do?",
+   "options": {
+    "A": "Override hello() itself, otherwise the code does not compile",
+    "B": "Nothing; the first interface wins",
+    "C": "Nothing; the second interface wins",
+    "D": "Make hello static"
+   },
+   "answer": "A",
+   "explanation": "The conflict must be resolved explicitly, for example by calling A.super.hello().",
+   "why": {
+    "A": "Correct: resolve the conflict by overriding.",
+    "B": "Java does not pick one silently.",
+    "C": "Java does not pick one silently.",
+    "D": "static does not resolve it."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-18",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "interface Op { int apply(int a, int b); }\nOp mul = (a, b) -> a * b;\nSystem.out.println(mul.apply(2, 3));",
+   "lang": "java",
+   "options": {
+    "A": "6",
+    "B": "It does not compile",
+    "C": "0",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "A lambda can implement a functional interface (one abstract method).",
+   "why": {
+    "A": "Correct: 2 x 3.",
+    "B": "Lambdas implement functional interfaces.",
+    "C": "The lambda multiplies.",
+    "D": "An int is printed."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-19",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In UML, how is \"class implements interface\" drawn?",
+   "options": {
+    "A": "A dashed line with a hollow triangle pointing to the interface",
+    "B": "A solid line with a hollow triangle",
+    "C": "A filled diamond",
+    "D": "A plain solid line"
+   },
+   "answer": "A",
+   "explanation": "Dashed generalisation is realisation.",
+   "why": {
+    "A": "Correct: realisation.",
+    "B": "That is inheritance.",
+    "C": "That is composition.",
+    "D": "That is association."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-20",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Can a Java abstract class have no abstract methods at all?",
+   "options": {
+    "A": "Yes; declaring it abstract just stops it from being instantiated",
+    "B": "No, it must have at least one",
+    "C": "Only if it is final",
+    "D": "Only if it has a main method"
+   },
+   "answer": "A",
+   "explanation": "This is used for base classes that only make sense through subclasses.",
+   "why": {
+    "A": "Correct: abstract without abstract methods is legal.",
+    "B": "Java allows it.",
+    "C": "abstract and final conflict.",
+    "D": "main is unrelated."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct Shape {\n    virtual string name() const = 0;\n    virtual ~Shape() = default;\n};\nstruct Circle : Shape { string name() const override { return \"Circle\"; } };\nint main() { Circle c; const Shape& s = c; cout << s.name(); }",
+   "lang": "cpp",
+   "options": {
+    "A": "Circle",
+    "B": "It does not compile",
+    "C": "Shape",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "Circle implements the pure virtual name(), so it can be created and called through a Shape reference.",
+   "why": {
+    "A": "Correct: the override runs.",
+    "B": "The code is valid.",
+    "C": "Shape::name has no body to call.",
+    "D": "A name is printed."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-22",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A C++ class Square derives from Shape above but does not override name(). What happens on Square sq;?",
+   "options": {
+    "A": "It does not compile, because Square is still abstract",
+    "B": "It prints nothing",
+    "C": "It uses Circle's name",
+    "D": "It compiles and crashes at run time"
+   },
+   "answer": "A",
+   "explanation": "A class stays abstract until every pure virtual function is overridden.",
+   "why": {
+    "A": "Correct: Square is abstract.",
+    "B": "It never runs.",
+    "C": "Siblings do not share overrides.",
+    "D": "The compiler rejects it."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-23",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A ReportService depends on a Database interface. How does this help with testing?",
+   "options": {
+    "A": "Tests pass an in-memory fake Database that implements the interface",
+    "B": "Interfaces make tests unnecessary",
+    "C": "Tests must use the production database",
+    "D": "Interfaces only help performance"
+   },
+   "answer": "A",
+   "explanation": "The interface lets tests replace slow or unsafe dependencies.",
+   "why": {
+    "A": "Correct: substitutable dependency.",
+    "B": "Tests are still needed.",
+    "C": "The real database is slow and risky in tests.",
+    "D": "The main benefit is decoupling."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "from abc import ABC\nclass Shape(ABC): pass\nclass Rect(Shape): pass\nprint(isinstance(Rect(), Shape))",
+   "lang": "python",
+   "options": {
+    "A": "True",
+    "B": "False",
+    "C": "An error",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "Rect is registered as a subclass of Shape through inheritance, so isinstance is True.",
+   "why": {
+    "A": "Correct: Rect is a Shape.",
+    "B": "Rect inherits from Shape.",
+    "C": "The code is valid.",
+    "D": "isinstance returns a bool."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-25",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the Template Method pattern?",
+   "options": {
+    "A": "A base class defines the steps of an algorithm and leaves some steps abstract for subclasses to fill in",
+    "B": "A C++ template",
+    "C": "A class that copies methods",
+    "D": "A pattern for creating objects"
+   },
+   "answer": "A",
+   "explanation": "For example, a base Report.generate() calls header(), body() and footer(), and subclasses supply body().",
+   "why": {
+    "A": "Correct: fixed skeleton, variable steps.",
+    "B": "It is unrelated to C++ templates.",
+    "C": "Nothing is copied.",
+    "D": "That is a creational pattern."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-26",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "abstract class Report {\n    final String run() { return \"[H]\" + body() + \"[F]\"; }\n    abstract String body();\n}\nclass Sales extends Report { String body() { return \"[Sales]\"; } }\nSystem.out.println(new Sales().run());",
+   "lang": "java",
+   "options": {
+    "A": "[H][Sales][F]",
+    "B": "[Sales]",
+    "C": "It does not compile",
+    "D": "[H][F]"
+   },
+   "answer": "A",
+   "explanation": "The final run() method calls the fixed steps and the subclass's body().",
+   "why": {
+    "A": "Correct: header, body, footer.",
+    "B": "Header and footer also run.",
+    "C": "The code is valid.",
+    "D": "The body runs too."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-27",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why is run() in the Report class above marked final?",
+   "options": {
+    "A": "So subclasses cannot change the order of the steps, only the body",
+    "B": "To make it run faster",
+    "C": "Because abstract classes require it",
+    "D": "So it cannot be called"
+   },
+   "answer": "A",
+   "explanation": "The skeleton stays fixed; only the hook methods vary.",
+   "why": {
+    "A": "Correct: protects the algorithm skeleton.",
+    "B": "Speed is not the reason.",
+    "C": "It is optional.",
+    "D": "final methods can be called."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-28",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which of these can a Java interface contain?",
+   "options": {
+    "A": "Constants (public static final), abstract methods, default and static methods",
+    "B": "Instance fields with state",
+    "C": "Constructors",
+    "D": "Protected instance variables"
+   },
+   "answer": "A",
+   "explanation": "Interfaces have no per-object state.",
+   "why": {
+    "A": "Correct: those member kinds.",
+    "B": "Interfaces have no instance fields.",
+    "C": "Interfaces have no constructors.",
+    "D": "Interfaces have no instance variables."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-29",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A team adds a new abstract method to a widely used interface. What breaks, and what is the safer option?",
+   "options": {
+    "A": "Every existing implementation stops compiling; a default method with a body avoids this",
+    "B": "Nothing breaks",
+    "C": "Only the interface stops compiling",
+    "D": "Callers stop compiling but implementations are fine"
+   },
+   "answer": "A",
+   "explanation": "Default methods were added to Java so interfaces can grow without breaking implementers.",
+   "why": {
+    "A": "Correct: default methods allow evolution.",
+    "B": "Implementers must now implement it.",
+    "C": "The interface compiles fine.",
+    "D": "Implementations are what break."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "abs-30",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A notification service sends SMS today and must add email and WhatsApp next term. Which design best prepares for this?",
+   "options": {
+    "A": "A Notifier interface with SmsNotifier now, and new implementations added later",
+    "B": "Hard-code SMS calls everywhere",
+    "C": "One function with a channel string and if statements",
+    "D": "A subclass of String for each channel"
+   },
+   "answer": "A",
+   "explanation": "New channels become new classes without changing the code that sends notifications.",
+   "why": {
+    "A": "Correct: program to an interface.",
+    "B": "Every call site would change.",
+    "C": "Conditionals spread with each channel.",
+    "D": "That makes no sense as a model."
+   },
+   "topic": "Abstract classes and interfaces"
+  }
+ ]
+}

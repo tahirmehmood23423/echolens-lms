@@ -1,0 +1,746 @@
+{
+ "course": "OOP",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "enc-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What is encapsulation?",
+   "options": {
+    "A": "Hiding an object's internal data and allowing access only through its methods",
+    "B": "Creating many objects from one class",
+    "C": "Inheriting from a parent class",
+    "D": "Converting objects to text"
+   },
+   "answer": "A",
+   "explanation": "Encapsulation protects the object's state so it can only change in valid ways.",
+   "why": {
+    "A": "Correct: data hiding behind an interface.",
+    "B": "That is instantiation.",
+    "C": "That is inheritance.",
+    "D": "That is serialisation or formatting."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-02",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "Why does this C++ code not compile?",
+   "code": "class Account {\n    int balance = 0;\n};\nint main() {\n    Account a;\n    cout << a.balance;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "balance is private, so main cannot access it",
+    "B": "balance must be a double",
+    "C": "Account needs a constructor",
+    "D": "cout cannot print ints"
+   },
+   "answer": "A",
+   "explanation": "Private members can only be used inside the class (and by friends).",
+   "why": {
+    "A": "Correct: private access from outside.",
+    "B": "The type is not the problem.",
+    "C": "A constructor is optional.",
+    "D": "cout prints ints."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-03",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In Java, which access modifier makes a member visible to its own class, its package and its subclasses?",
+   "options": {
+    "A": "protected",
+    "B": "private",
+    "C": "public",
+    "D": "No modifier (package-private)"
+   },
+   "answer": "A",
+   "explanation": "protected adds subclass access to package access.",
+   "why": {
+    "A": "Correct: package plus subclasses.",
+    "B": "private is class only.",
+    "C": "public is everyone.",
+    "D": "Package-private excludes subclasses in other packages."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-04",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In Java, what access does a member with no modifier have?",
+   "options": {
+    "A": "Visible only inside the same package",
+    "B": "Visible everywhere",
+    "C": "Visible only in the class",
+    "D": "Visible only to subclasses"
+   },
+   "answer": "A",
+   "explanation": "The default is package-private.",
+   "why": {
+    "A": "Correct: package-private.",
+    "B": "That is public.",
+    "C": "That is private.",
+    "D": "No modifier means package access, not subclass access."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Acc {\n    private int bal = 100;\n    void setBal(int b) { if (b >= 0) bal = b; }\n    int getBal() { return bal; }\n}\nAcc a = new Acc();\na.setBal(-50);\nSystem.out.println(a.getBal());",
+   "lang": "java",
+   "options": {
+    "A": "100",
+    "B": "-50",
+    "C": "0",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The setter rejects negative values, so the balance stays at 100.",
+   "why": {
+    "A": "Correct: the invalid value is refused.",
+    "B": "The setter checks the value.",
+    "C": "The balance was 100.",
+    "D": "The code is valid."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-06",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Temperature class stores Kelvin and must never go below 0. Why is a private field with a validating setter better than a public field?",
+   "options": {
+    "A": "The class can reject invalid values, so every Temperature object stays valid",
+    "B": "Public fields are slower",
+    "C": "Private fields use less memory",
+    "D": "Setters are required by the compiler"
+   },
+   "answer": "A",
+   "explanation": "Encapsulation lets the class protect its invariant in one place.",
+   "why": {
+    "A": "Correct: the class guards its own rules.",
+    "B": "Speed is about the same.",
+    "C": "Memory is the same.",
+    "D": "The compiler does not require setters."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class A:\n    def __init__(self):\n        self._v = 5\n\nprint(A()._v)",
+   "lang": "python",
+   "options": {
+    "A": "5",
+    "B": "An AttributeError",
+    "C": "None",
+    "D": "_v"
+   },
+   "answer": "A",
+   "explanation": "A single underscore is only a naming convention; Python does not block access.",
+   "why": {
+    "A": "Correct: _v is accessible.",
+    "B": "Single underscore does not hide it.",
+    "C": "The attribute was set.",
+    "D": "The value is printed, not the name."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What happens when this Python code runs?",
+   "code": "class A:\n    def __init__(self):\n        self.__v = 5\n\nprint(A().__v)",
+   "lang": "python",
+   "options": {
+    "A": "AttributeError, because __v is name-mangled to _A__v",
+    "B": "It prints 5",
+    "C": "It prints None",
+    "D": "It prints __v"
+   },
+   "answer": "A",
+   "explanation": "Two leading underscores trigger name mangling, so outside code must use _A__v. It is not true privacy.",
+   "why": {
+    "A": "Correct: the name is mangled.",
+    "B": "The name __v does not exist outside.",
+    "C": "No attribute named __v is found.",
+    "D": "The value would be printed if found."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class T:\n    def __init__(self, c100):\n        self._c100 = c100\n    @property\n    def celsius(self):\n        return self._c100 / 100\n\nprint(T(5000).celsius)",
+   "lang": "python",
+   "options": {
+    "A": "50.0",
+    "B": "An error",
+    "C": "None",
+    "D": "5000"
+   },
+   "answer": "A",
+   "explanation": "@property makes celsius look like an attribute while running a method to compute it.",
+   "why": {
+    "A": "Correct: the property computes the value.",
+    "B": "Properties are accessed without parentheses.",
+    "C": "The method returns a value.",
+    "D": "The value is divided by 100."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A Python class defines a celsius property with a getter only. What happens on t.celsius = 10?",
+   "options": {
+    "A": "AttributeError, because the property has no setter",
+    "B": "The value is stored",
+    "C": "The getter runs",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "A read-only property refuses assignment unless a @celsius.setter is defined.",
+   "why": {
+    "A": "Correct: no setter defined.",
+    "B": "There is no setter to store it.",
+    "C": "Assignment calls the setter, not the getter.",
+    "D": "An error is raised."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-11",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "A Java class returns its internal list directly from getItems(). What is the risk?",
+   "options": {
+    "A": "Callers can modify the list and break the class's rules; return an unmodifiable view or a copy",
+    "B": "The list becomes slower",
+    "C": "Lists cannot be returned",
+    "D": "Nothing; getters are always safe"
+   },
+   "answer": "A",
+   "explanation": "Returning a mutable internal object leaks the encapsulation. Use Collections.unmodifiableList or a defensive copy.",
+   "why": {
+    "A": "Correct: the internals escape.",
+    "B": "Speed is not the issue.",
+    "C": "Methods can return lists.",
+    "D": "Getters can leak mutable state."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "class Box {\n    int w = 3;\n    friend int width(const Box& b);\n};\nint width(const Box& b) { return b.w; }\nint main() { cout << width(Box()); }",
+   "lang": "cpp",
+   "options": {
+    "A": "3",
+    "B": "It does not compile",
+    "C": "0",
+    "D": "Garbage"
+   },
+   "answer": "A",
+   "explanation": "A friend function can access private members of the class that declares it a friend.",
+   "why": {
+    "A": "Correct: friend access is allowed.",
+    "B": "Friend functions may read private members.",
+    "C": "The member is set to 3.",
+    "D": "The member is initialised."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-13",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does \"information hiding\" let a team do?",
+   "options": {
+    "A": "Change a class's internal implementation without breaking the code that uses it",
+    "B": "Hide bugs from testers",
+    "C": "Make all methods private",
+    "D": "Encrypt the source code"
+   },
+   "answer": "A",
+   "explanation": "As long as the public interface stays the same, the internals can change freely.",
+   "why": {
+    "A": "Correct: stable interface, changeable internals.",
+    "B": "It is not about hiding bugs.",
+    "C": "Public methods are the interface.",
+    "D": "It is not encryption."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-14",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Date class stores day, month and year in public fields. Other code writes d.month = 13. What design change prevents this?",
+   "options": {
+    "A": "Make the fields private and set them through a constructor or methods that validate them",
+    "B": "Add a comment warning about month values",
+    "C": "Rename month to m",
+    "D": "Use a global date variable"
+   },
+   "answer": "A",
+   "explanation": "Validation at the only entry points keeps every Date valid.",
+   "why": {
+    "A": "Correct: encapsulate and validate.",
+    "B": "Comments do not enforce anything.",
+    "C": "Renaming does not validate.",
+    "D": "Globals are worse."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Secret { private int code = 5; }\nclass Main {\n    public static void main(String[] a) {\n        Secret s = new Secret();\n        System.out.println(s.code);\n    }\n}",
+   "lang": "java",
+   "options": {
+    "A": "It does not compile",
+    "B": "5",
+    "C": "0",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "The field is private to Secret, so Main cannot read s.code directly.",
+   "why": {
+    "A": "Correct: private is class-only.",
+    "B": "Access is denied at compile time.",
+    "C": "The code does not run.",
+    "D": "The code does not run."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-16",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which statement about getters and setters is the best guideline?",
+   "options": {
+    "A": "Add them only where outside code really needs the data, and put rules in them; do not expose every field automatically",
+    "B": "Every private field must have a public getter and setter",
+    "C": "Getters and setters should never be used",
+    "D": "Setters should never validate"
+   },
+   "answer": "A",
+   "explanation": "Automatic getters and setters for every field are almost the same as public fields.",
+   "why": {
+    "A": "Correct: expose behaviour, not every field.",
+    "B": "That defeats encapsulation.",
+    "C": "They are useful when needed.",
+    "D": "Validation is a main reason for setters."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Acc:\n    def __init__(self):\n        self._bal = 100\n    def deposit(self, x):\n        if x > 0:\n            self._bal += x\n    def balance(self):\n        return self._bal\n\na = Acc()\na.deposit(100)\na.deposit(-30)\nprint(a.balance())",
+   "lang": "python",
+   "options": {
+    "A": "200",
+    "B": "100",
+    "C": "An error",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "The deposit method changes the private-by-convention balance, which is then read through the getter method.",
+   "why": {
+    "A": "Correct: 100 + 100.",
+    "B": "The deposit was applied.",
+    "C": "The code is valid.",
+    "D": "The method returns the value."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-18",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In C++, can a member function of class A access the private members of another object of class A?",
+   "options": {
+    "A": "Yes, access control is per class, not per object",
+    "B": "No, only its own object's members",
+    "C": "Only if the other object is const",
+    "D": "Only through a friend"
+   },
+   "answer": "A",
+   "explanation": "Private means private to the class, so any A method can read any A object's private data.",
+   "why": {
+    "A": "Correct: per-class access.",
+    "B": "Access is not per object.",
+    "C": "const does not matter.",
+    "D": "No friend declaration is needed."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-19",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which C++ access level lets derived classes use a member while hiding it from other code?",
+   "options": {
+    "A": "protected",
+    "B": "private",
+    "C": "public",
+    "D": "friend"
+   },
+   "answer": "A",
+   "explanation": "protected members are visible to the class and its derived classes.",
+   "why": {
+    "A": "Correct: subclass access only.",
+    "B": "Derived classes cannot use private members.",
+    "C": "public is visible to all.",
+    "D": "friend grants access to named functions or classes."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-20",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A class keeps its counter private and exposes only increment() and value(). How does this help debugging?",
+   "options": {
+    "A": "Every change to the counter goes through increment, so one breakpoint there catches all changes",
+    "B": "It makes the counter faster",
+    "C": "It hides the counter from the debugger",
+    "D": "It stops all bugs"
+   },
+   "answer": "A",
+   "explanation": "A single entry point for changes makes state changes easy to trace.",
+   "why": {
+    "A": "Correct: one place to watch.",
+    "B": "Speed is unaffected.",
+    "C": "Debuggers still show private data.",
+    "D": "It narrows, not removes, bugs."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "class C {\n    int v = 0;\npublic:\n    void set(int x) { v = x; }\n    int get() const { return v; }\n};\nint main() { C c; c.set(10); cout << c.get(); }",
+   "lang": "cpp",
+   "options": {
+    "A": "10",
+    "B": "0",
+    "C": "It does not compile",
+    "D": "Garbage"
+   },
+   "answer": "A",
+   "explanation": "The public method sets the private field, and the getter reads it.",
+   "why": {
+    "A": "Correct: access through public methods.",
+    "B": "The value was set to 10.",
+    "C": "Methods inside the class may use private fields.",
+    "D": "The field was assigned."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-22",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A User class stores a password hash. Which interface is safest?",
+   "options": {
+    "A": "A method checkPassword(typed) that returns true or false, with no getter for the hash",
+    "B": "A public getPasswordHash() method",
+    "C": "A public passwordHash field",
+    "D": "A setter that accepts any hash string from callers"
+   },
+   "answer": "A",
+   "explanation": "Expose the behaviour that is needed (checking), not the secret data.",
+   "why": {
+    "A": "Correct: minimal, behaviour-only interface.",
+    "B": "Exposing the hash helps attackers.",
+    "C": "A public field is worse.",
+    "D": "Any caller could replace the hash."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-23",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is an immutable object?",
+   "options": {
+    "A": "An object whose state cannot change after it is created",
+    "B": "An object that cannot be created",
+    "C": "An object stored in read-only memory only",
+    "D": "An object with no methods"
+   },
+   "answer": "A",
+   "explanation": "Immutable objects, such as Java Strings, are simpler to share between threads and to reason about.",
+   "why": {
+    "A": "Correct: fixed state after construction.",
+    "B": "It can be created.",
+    "C": "Immutability is a design property.",
+    "D": "It can have methods."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which Java declaration makes a Point immutable?",
+   "options": {
+    "A": "final class Point { private final int x, y; Point(int x, int y) { this.x = x; this.y = y; } }",
+    "B": "class Point { public int x, y; }",
+    "C": "class Point { private int x, y; void setX(int v) { x = v; } }",
+    "D": "class Point { static int x, y; }"
+   },
+   "answer": "A",
+   "explanation": "final fields set once in the constructor, no setters, and a final class that cannot be subclassed to add mutation.",
+   "why": {
+    "A": "Correct: final fields and no setters.",
+    "B": "Public fields can be changed.",
+    "C": "The setter changes state.",
+    "D": "Static fields are shared and changeable."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-25",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "from collections import namedtuple\nP = namedtuple(\"P\", \"x y\")\np = P(1, 2)\nprint(tuple(p))",
+   "lang": "python",
+   "options": {
+    "A": "(1, 2)",
+    "B": "An error",
+    "C": "[1, 2]",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "namedtuple instances are immutable but can be read and printed as tuples.",
+   "why": {
+    "A": "Correct: the tuple values.",
+    "B": "Reading is allowed.",
+    "C": "It is a tuple, not a list.",
+    "D": "It has values."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-26",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Continuing the code above, what happens on p.x = 5?",
+   "options": {
+    "A": "AttributeError, because namedtuple fields cannot be reassigned",
+    "B": "x becomes 5",
+    "C": "A new tuple is created",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "Use p._replace(x=5) to get a new tuple with a changed value.",
+   "why": {
+    "A": "Correct: immutable fields.",
+    "B": "Fields cannot be set.",
+    "C": "Assignment does not create a copy.",
+    "D": "An error is raised."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-27",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A class Stack exposes push, pop and isEmpty. Its storage changes from an array to a linked list. What must change in the code that uses Stack?",
+   "options": {
+    "A": "Nothing, as long as the public methods behave the same",
+    "B": "Every call to push",
+    "C": "All variable names",
+    "D": "The whole program"
+   },
+   "answer": "A",
+   "explanation": "That is the payoff of encapsulation: clients depend on the interface only.",
+   "why": {
+    "A": "Correct: the interface is unchanged.",
+    "B": "push is called the same way.",
+    "C": "Names are unaffected.",
+    "D": "Only Stack changes."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-28",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which principle says a class should expose as little as possible?",
+   "options": {
+    "A": "The principle of least privilege / minimal interface",
+    "B": "Don't repeat yourself",
+    "C": "The Liskov substitution principle",
+    "D": "YAGNI"
+   },
+   "answer": "A",
+   "explanation": "A smaller public surface means fewer ways to misuse the class and fewer things to keep stable.",
+   "why": {
+    "A": "Correct: minimal exposure.",
+    "B": "DRY is about duplication.",
+    "C": "LSP is about subtypes.",
+    "D": "YAGNI is about unneeded features."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-29",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A C++ class has a private std::vector<int> data and a public method std::vector<int>& getData(). What is the problem?",
+   "options": {
+    "A": "It returns a non-const reference, so callers can modify the private vector directly",
+    "B": "It copies the vector every time",
+    "C": "It does not compile",
+    "D": "Vectors cannot be private"
+   },
+   "answer": "A",
+   "explanation": "Return const std::vector<int>& for read-only access, or provide specific methods.",
+   "why": {
+    "A": "Correct: the reference bypasses encapsulation.",
+    "B": "No copy is made; that is part of the problem.",
+    "C": "It compiles.",
+    "D": "Private vectors are fine."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "enc-30",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A getter in a hot loop is called 100 million times. In C++, does wrapping a field in a small inline getter usually slow the program down?",
+   "options": {
+    "A": "No, the compiler normally inlines it, so it costs the same as reading the field",
+    "B": "Yes, every call costs about 1 ms",
+    "C": "Yes, getters always allocate memory",
+    "D": "Getters cannot be used in loops"
+   },
+   "answer": "A",
+   "explanation": "Small member functions defined in the class are inlined by optimising compilers.",
+   "why": {
+    "A": "Correct: inlining removes the call.",
+    "B": "That vastly overstates the cost.",
+    "C": "Getters do not allocate.",
+    "D": "They can be called anywhere."
+   },
+   "topic": "Encapsulation and access modifiers"
+  }
+ ]
+}

@@ -1,0 +1,758 @@
+{
+ "course": "OOP",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "sta-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What is a static field in Java or C++?",
+   "options": {
+    "A": "A field shared by all objects of the class, with one copy per class",
+    "B": "A field that cannot change",
+    "C": "A field stored on the stack",
+    "D": "A field each object gets its own copy of"
+   },
+   "answer": "A",
+   "explanation": "Static members belong to the class, not to any single object.",
+   "why": {
+    "A": "Correct: one copy for the class.",
+    "B": "That is final or const.",
+    "C": "Storage location is not what static means here.",
+    "D": "That is an instance field."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Java code print?",
+   "code": "class Visitor {\n    static int count = 0;\n    Visitor() { count++; }\n}\nnew Visitor(); new Visitor(); new Visitor();\nSystem.out.println(Visitor.count);",
+   "lang": "java",
+   "options": {
+    "A": "3",
+    "B": "1",
+    "C": "0",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "All three objects increment the same static counter.",
+   "why": {
+    "A": "Correct: one shared counter.",
+    "B": "Every object increments it.",
+    "C": "It starts at 0 and grows.",
+    "D": "The code is valid."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-03",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this Java code not compile?",
+   "code": "class App {\n    String name = \"NSCT\";\n    public static void main(String[] a) {\n        System.out.println(name);\n    }\n}",
+   "lang": "java",
+   "options": {
+    "A": "A static method cannot use the instance field name without an object",
+    "B": "Static methods cannot print",
+    "C": "name must be static final",
+    "D": "main must not be static"
+   },
+   "answer": "A",
+   "explanation": "Static methods have no this. Create an object or make the field static.",
+   "why": {
+    "A": "Correct: no this in a static context.",
+    "B": "Static methods can print.",
+    "C": "final is unrelated.",
+    "D": "main must be static."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Counter:\n    total = 0\n    def __init__(self):\n        Counter.total += 1\n\na, b = Counter(), Counter()\nprint(a.total, b.total)",
+   "lang": "python",
+   "options": {
+    "A": "2 2",
+    "B": "1 1",
+    "C": "1 2",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "total is a class attribute; Counter.total += 1 changes it for the class, and both reads see 2.",
+   "why": {
+    "A": "Correct: the class attribute is shared.",
+    "B": "It was incremented twice.",
+    "C": "Both reads happen after both increments.",
+    "D": "The code is valid."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "class Node {\npublic:\n    static int made;\n    Node() { made++; }\n};\nint Node::made = 0;\nint main() { Node a, b; cout << Node::made; }",
+   "lang": "cpp",
+   "options": {
+    "A": "2",
+    "B": "0",
+    "C": "1",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The static member is defined once outside the class and shared by both objects.",
+   "why": {
+    "A": "Correct: two objects incremented it.",
+    "B": "It was incremented.",
+    "C": "Two objects were created.",
+    "D": "The out-of-class definition makes it valid."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "In C++ before C++17, what error does a class get if it declares static int made; but never defines int Node::made = 0; outside the class?",
+   "options": {
+    "A": "A linker error: undefined reference to Node::made",
+    "B": "A compile error in the class",
+    "C": "A run-time crash",
+    "D": "No error; it is zero"
+   },
+   "answer": "A",
+   "explanation": "The declaration inside the class does not allocate storage. C++17 allows inline static int made = 0; instead.",
+   "why": {
+    "A": "Correct: no storage was defined.",
+    "B": "The declaration compiles.",
+    "C": "The program never links.",
+    "D": "Storage is still needed."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "When should a method be static?",
+   "options": {
+    "A": "When it does not need any object's state, such as Math.max(a, b)",
+    "B": "When it changes an object's fields",
+    "C": "When it must be overridden",
+    "D": "Always, for speed"
+   },
+   "answer": "A",
+   "explanation": "Static methods are utilities that work only with their parameters or class-wide data.",
+   "why": {
+    "A": "Correct: no instance state needed.",
+    "B": "That needs an instance.",
+    "C": "Static methods are not overridden.",
+    "D": "Overusing static hurts design."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Util:\n    @staticmethod\n    def double(x):\n        return 2 * x\n\nprint(Util.double(5))",
+   "lang": "python",
+   "options": {
+    "A": "10",
+    "B": "An error",
+    "C": "None",
+    "D": "5"
+   },
+   "answer": "A",
+   "explanation": "@staticmethod needs no self and can be called on the class.",
+   "why": {
+    "A": "Correct: 2 x 5.",
+    "B": "Calling on the class is valid.",
+    "C": "The method returns a value.",
+    "D": "The value is doubled."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Student:\n    country = \"Pakistan\"\n    @classmethod\n    def where(cls):\n        return cls.country\n\nprint(Student.where())",
+   "lang": "python",
+   "options": {
+    "A": "Pakistan",
+    "B": "An error",
+    "C": "None",
+    "D": "cls"
+   },
+   "answer": "A",
+   "explanation": "A @classmethod receives the class as cls and can read class attributes.",
+   "why": {
+    "A": "Correct: cls.country is read.",
+    "B": "The call is valid.",
+    "C": "The method returns a value.",
+    "D": "cls is the class, not text."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-10",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Python Date class needs a way to build an object from the text \"2027-03-15\". What is the idiomatic choice?",
+   "options": {
+    "A": "A @classmethod from_string(cls, s) that parses and returns cls(...)",
+    "B": "A global function that edits an existing object",
+    "C": "A @staticmethod that prints the date",
+    "D": "Parsing in every caller"
+   },
+   "answer": "A",
+   "explanation": "Alternative constructors as class methods also work for subclasses, because they use cls.",
+   "why": {
+    "A": "Correct: factory class method.",
+    "B": "Global functions lose the link to the class.",
+    "C": "Printing does not build an object.",
+    "D": "Repeating the parsing duplicates code."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-11",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "A web server increments a static counter in a request handler that runs on many threads. What can go wrong?",
+   "options": {
+    "A": "Lost updates, because count++ is a read-modify-write that is not atomic",
+    "B": "Nothing; static fields are thread-safe",
+    "C": "The counter is copied per thread",
+    "D": "The program will not compile"
+   },
+   "answer": "A",
+   "explanation": "Use an atomic type (AtomicInteger, std::atomic) or a lock.",
+   "why": {
+    "A": "Correct: a race condition.",
+    "B": "Static gives sharing, not safety.",
+    "C": "Static fields are shared, which is the problem.",
+    "D": "It compiles."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int nextId() { static int id = 0; return ++id; }\nint main() { cout << nextId() << \" \" << nextId() << \" \" << nextId(); }",
+   "lang": "cpp",
+   "options": {
+    "A": "1 2 3",
+    "B": "1 1 1",
+    "C": "0 1 2",
+    "D": "3 3 3"
+   },
+   "answer": "A",
+   "explanation": "A static local variable is initialised once and keeps its value between calls.",
+   "why": {
+    "A": "Correct: it persists across calls.",
+    "B": "It is not reset each call.",
+    "C": "The increment happens before return.",
+    "D": "Each call returns a new value."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-13",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "When does a Java static initialiser block run?",
+   "options": {
+    "A": "Once, when the class is first loaded and initialised",
+    "B": "Every time an object is created",
+    "C": "When main ends",
+    "D": "Never automatically"
+   },
+   "answer": "A",
+   "explanation": "static { ... } blocks prepare class-wide data such as lookup tables.",
+   "why": {
+    "A": "Correct: once per class load.",
+    "B": "Instance initialisers run per object.",
+    "C": "It runs at class initialisation.",
+    "D": "The JVM runs it."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "public class App {\n    static { System.out.print(\"S \"); }\n    public static void main(String[] a) { System.out.print(\"M\"); }\n}",
+   "lang": "java",
+   "options": {
+    "A": "S M",
+    "B": "M S",
+    "C": "M",
+    "D": "S"
+   },
+   "answer": "A",
+   "explanation": "The class is initialised before main runs, so the static block prints first.",
+   "why": {
+    "A": "Correct: static block, then main.",
+    "B": "The static block runs before main.",
+    "C": "The static block also prints.",
+    "D": "main also prints."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-15",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Code calls Database.getConnection(), a static method, all over the project. Why does this make unit testing hard?",
+   "options": {
+    "A": "Static calls are hard-wired, so tests cannot easily replace the database with a fake",
+    "B": "Static methods cannot be called in tests",
+    "C": "Static methods are slow",
+    "D": "Static methods cannot return objects"
+   },
+   "answer": "A",
+   "explanation": "Passing a dependency in (dependency injection) lets a test supply a fake.",
+   "why": {
+    "A": "Correct: hidden, fixed dependency.",
+    "B": "Tests can call them.",
+    "C": "Speed is not the issue.",
+    "D": "They can return objects."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-16",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Cfg { static int level; }\nCfg a = new Cfg(), b = new Cfg();\na.level = 5;\nSystem.out.println(a.level + \" \" + b.level);",
+   "lang": "java",
+   "options": {
+    "A": "5 5",
+    "B": "5 0",
+    "C": "0 5",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "Both references see the same static field.",
+   "why": {
+    "A": "Correct: one shared field.",
+    "B": "The field is shared.",
+    "C": "It was set to 5.",
+    "D": "Accessing a static field through an instance compiles, with a warning."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-17",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is a Singleton?",
+   "options": {
+    "A": "A class that allows only one instance, reached through a static accessor",
+    "B": "A class with one method",
+    "C": "A class with one field",
+    "D": "A class used once in main"
+   },
+   "answer": "A",
+   "explanation": "The constructor is private and a static method returns the single instance.",
+   "why": {
+    "A": "Correct: one instance by design.",
+    "B": "Method count is unrelated.",
+    "C": "Field count is unrelated.",
+    "D": "Usage count is unrelated."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-18",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "Two threads call this lazy Singleton getInstance at the same time for the first time. What can happen?",
+   "code": "static Config instance;\nstatic Config getInstance() {\n    if (instance == null) instance = new Config();\n    return instance;\n}",
+   "lang": "java",
+   "options": {
+    "A": "Both may see instance as null and create two objects",
+    "B": "Nothing; it is always safe",
+    "C": "The program deadlocks",
+    "D": "It throws an exception"
+   },
+   "answer": "A",
+   "explanation": "Make it thread-safe with synchronized, double-checked locking with volatile, or eager initialisation.",
+   "why": {
+    "A": "Correct: check-then-act race.",
+    "B": "The null check is not atomic.",
+    "C": "There are no locks to deadlock on.",
+    "D": "No exception is thrown."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Reg:\n    names = []\n    def add(self, n): self.names.append(n)\n\na, b = Reg(), Reg()\na.add(1)\nprint(a.names, b.names)",
+   "lang": "python",
+   "options": {
+    "A": "[1] [1]",
+    "B": "[1] []",
+    "C": "An error",
+    "D": "[] [1]"
+   },
+   "answer": "A",
+   "explanation": "The list is a class attribute shared by all instances, so append through one is seen by the other.",
+   "why": {
+    "A": "Correct: shared mutable class attribute.",
+    "B": "Both refer to the same list.",
+    "C": "The code is valid.",
+    "D": "a appended, not b."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-20",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Can a static method in Java call a non-static method of the same class directly, by name only?",
+   "options": {
+    "A": "No, it needs an object reference to call it on",
+    "B": "Yes, always",
+    "C": "Only if the method is private",
+    "D": "Only in main"
+   },
+   "answer": "A",
+   "explanation": "Instance methods need an instance; static code has none.",
+   "why": {
+    "A": "Correct: an object is required.",
+    "B": "There is no implicit object.",
+    "C": "Access level does not matter.",
+    "D": "main is static too."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A class has a static lookup table of 1,000,000 ints (4 bytes each), and the program creates 500 objects of the class. How much memory does the table use?",
+   "options": {
+    "A": "About 4 MB",
+    "B": "About 2 GB",
+    "C": "About 500 MB",
+    "D": "About 4 KB"
+   },
+   "answer": "A",
+   "explanation": "Static data exists once per class, not once per object.",
+   "why": {
+    "A": "Correct: one copy only.",
+    "B": "That multiplies by 500 objects.",
+    "C": "That is still per-object thinking.",
+    "D": "That ignores the million entries."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-22",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does a static nested class in Java not have that an inner (non-static) class has?",
+   "options": {
+    "A": "An implicit reference to an instance of the outer class",
+    "B": "Methods",
+    "C": "Fields",
+    "D": "A constructor"
+   },
+   "answer": "A",
+   "explanation": "Inner classes hold a hidden reference to the outer object; static nested classes do not, which avoids accidental leaks.",
+   "why": {
+    "A": "Correct: no outer instance link.",
+    "B": "Both can have methods.",
+    "C": "Both can have fields.",
+    "D": "Both can have constructors."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-23",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct Conf {\n    static int port() { return 7; }\n};\nint main() { cout << Conf::port(); }",
+   "lang": "cpp",
+   "options": {
+    "A": "7",
+    "B": "It does not compile",
+    "C": "0",
+    "D": "Garbage"
+   },
+   "answer": "A",
+   "explanation": "A static member function is called with the class name and can use static data.",
+   "why": {
+    "A": "Correct: the static function returns 7.",
+    "B": "Static member functions are called with ::.",
+    "C": "The value is 7.",
+    "D": "The member is initialised."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-24",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this C++ static member function not compile?",
+   "code": "struct Box {\n    int size = 3;\n    static int get() { return size; }\n};",
+   "lang": "cpp",
+   "options": {
+    "A": "It uses the non-static member size, and static functions have no this pointer",
+    "B": "static functions cannot return int",
+    "C": "size must be public",
+    "D": "The class needs a destructor"
+   },
+   "answer": "A",
+   "explanation": "Pass an object in, or make the data static.",
+   "why": {
+    "A": "Correct: no object to read size from.",
+    "B": "Return type is fine.",
+    "C": "Access is not the issue.",
+    "D": "A destructor is unrelated."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-25",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Java project has a class Constants with public static final fields such as MAX_LOGIN_TRIES = 5. Is this reasonable?",
+   "options": {
+    "A": "Yes for true constants, though values that vary by deployment belong in configuration",
+    "B": "No, static final fields are not allowed",
+    "C": "No, constants must be instance fields",
+    "D": "Yes, and all settings including passwords should go there"
+   },
+   "answer": "A",
+   "explanation": "Fixed rules suit constants; secrets and environment-specific values do not belong in code.",
+   "why": {
+    "A": "Correct: constants yes, config no.",
+    "B": "They are allowed.",
+    "C": "Constants are naturally class-level.",
+    "D": "Secrets must never be hard-coded."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-26",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "System.out.println(Math.max(100, 200));",
+   "lang": "java",
+   "options": {
+    "A": "200",
+    "B": "100",
+    "C": "It does not compile",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "Math.max is a static method called on the class.",
+   "why": {
+    "A": "Correct: the larger value.",
+    "B": "100 is smaller.",
+    "C": "The call is valid.",
+    "D": "Neither value is 0."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-27",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python code print?",
+   "code": "class K:\n    n = 0\n    def bump(self): self.n += 1\n\na = K()\na.bump()\nprint(a.n, K.n)",
+   "lang": "python",
+   "options": {
+    "A": "1 0",
+    "B": "0 0",
+    "C": "1 1",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "self.n += 1 reads the class value 0 and writes a new instance attribute 1 on a, leaving the class attribute at 0.",
+   "why": {
+    "A": "Correct: an instance attribute shadows the class one.",
+    "B": "a.n became 1.",
+    "C": "The class attribute stayed 0.",
+    "D": "The code is valid."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-28",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Why are mutable static variables often called \"global state in disguise\"?",
+   "options": {
+    "A": "Any code anywhere can change them, which makes behaviour hard to follow and test",
+    "B": "They are stored in a global file",
+    "C": "They are slower than locals",
+    "D": "They cannot be private"
+   },
+   "answer": "A",
+   "explanation": "Hidden shared state couples distant parts of the program.",
+   "why": {
+    "A": "Correct: hidden coupling.",
+    "B": "They live in memory, not a file.",
+    "C": "Speed is not the point.",
+    "D": "They can be private."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-29",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Ticket {\n    static int next = 1;\n    final int id;\n    Ticket() { id = next++; }\n}\nTicket a = new Ticket(), b = new Ticket();\nSystem.out.println(a.id + \" \" + b.id);",
+   "lang": "java",
+   "options": {
+    "A": "1 2",
+    "B": "1 1",
+    "C": "2 2",
+    "D": "0 1"
+   },
+   "answer": "A",
+   "explanation": "Each object gets id from the static counter, which then increases.",
+   "why": {
+    "A": "Correct: ids 1 and 2.",
+    "B": "The counter increases.",
+    "C": "The first object got 1.",
+    "D": "The counter starts at 1 here."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sta-30",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "In the Ticket class above, tickets are created from many threads. What is the simplest safe fix for unique ids?",
+   "options": {
+    "A": "Use a static AtomicInteger and call getAndIncrement()",
+    "B": "Make id a static field",
+    "C": "Remove final from id",
+    "D": "Use a double instead of an int"
+   },
+   "answer": "A",
+   "explanation": "The atomic operation hands out each value exactly once.",
+   "why": {
+    "A": "Correct: atomic counter.",
+    "B": "Then all tickets share one id.",
+    "C": "final is not the issue.",
+    "D": "The type is not the issue."
+   },
+   "topic": "Static members"
+  }
+ ]
+}

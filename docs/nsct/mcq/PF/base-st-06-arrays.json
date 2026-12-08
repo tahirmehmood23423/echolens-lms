@@ -1,0 +1,772 @@
+{
+ "course": "PF",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "arr-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "In C++, int marks[5]; is declared. What is the index of the last element?",
+   "options": {
+    "A": "5",
+    "B": "4",
+    "C": "6",
+    "D": "1"
+   },
+   "answer": "B",
+   "explanation": "Arrays are indexed from 0, so a 5-element array uses indices 0 to 4.",
+   "why": {
+    "A": "Index 5 is one past the end.",
+    "B": "Correct: n - 1 = 4.",
+    "C": "6 is further out of range.",
+    "D": "1 is the second element."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-02",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What happens when this C++ code runs?",
+   "code": "int a[3] = {1, 2, 3};\ncout << a[3];",
+   "lang": "cpp",
+   "options": {
+    "A": "It prints 0",
+    "B": "It throws an ArrayIndexOutOfBounds exception",
+    "C": "It is undefined behaviour: it may print garbage or crash",
+    "D": "It does not compile"
+   },
+   "answer": "C",
+   "explanation": "C++ does not check array bounds. Reading a[3] on a 3-element array is undefined behaviour: it may read leftover memory or crash.",
+   "why": {
+    "A": "Nothing guarantees a 0.",
+    "B": "C++ has no such exception; Java does.",
+    "C": "Correct: out-of-bounds access is not checked in C++.",
+    "D": "The compiler accepts the index."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What happens when this Java code runs?",
+   "code": "int[] a = {1, 2, 3};\nSystem.out.println(a[3]);",
+   "lang": "java",
+   "options": {
+    "A": "It prints 0",
+    "B": "It throws ArrayIndexOutOfBoundsException",
+    "C": "It prints a random value",
+    "D": "It does not compile"
+   },
+   "answer": "B",
+   "explanation": "Java checks every array access at run time. Index 3 is outside 0..2, so it throws an exception.",
+   "why": {
+    "A": "Java does not return a default for bad indices.",
+    "B": "Correct: bounds are checked at run time.",
+    "C": "Java never reads memory outside an array.",
+    "D": "The index is only checked when the code runs."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print?",
+   "code": "a = [10, 20, 30, 40, 50]\nprint(a[-1])",
+   "lang": "python",
+   "options": {
+    "A": "50",
+    "B": "10",
+    "C": "40",
+    "D": "An IndexError"
+   },
+   "answer": "A",
+   "explanation": "Negative indices count from the end: a[-1] is the last element, 50.",
+   "why": {
+    "A": "Correct: -1 is the last element.",
+    "B": "10 is a[0].",
+    "C": "40 is a[-2].",
+    "D": "Negative indices are valid in Python."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "a = [10, 20, 30, 40, 50]\nprint(a[1:3])",
+   "lang": "python",
+   "options": {
+    "A": "[20, 30]",
+    "B": "[20, 30, 40]",
+    "C": "[10, 20, 30]",
+    "D": "[30, 40]"
+   },
+   "answer": "A",
+   "explanation": "Slicing a[1:3] takes indices 1 and 2: the stop index is excluded.",
+   "why": {
+    "A": "Correct: indices 1 and 2.",
+    "B": "The stop index 3 is excluded.",
+    "C": "The slice starts at index 1.",
+    "D": "The slice starts at index 1, not 2."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "a = [10, 20, 30, 40, 50]\nprint(a[::-1])",
+   "lang": "python",
+   "options": {
+    "A": "[50, 40, 30, 20, 10]",
+    "B": "[10, 20, 30, 40, 50]",
+    "C": "[50]",
+    "D": "[10, 30, 50]"
+   },
+   "answer": "A",
+   "explanation": "A step of -1 walks the list backwards, giving a reversed copy.",
+   "why": {
+    "A": "Correct: [::-1] reverses.",
+    "B": "The step is -1, so the order is reversed.",
+    "C": "The slice covers the whole list.",
+    "D": "That would be a step of 2."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python code print?",
+   "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+   "lang": "python",
+   "options": {
+    "A": "[1, 2, 3]",
+    "B": "[1, 2, 3, 4]",
+    "C": "[4]",
+    "D": "An error"
+   },
+   "answer": "B",
+   "explanation": "b = a does not copy the list; both names refer to the same list object. Appending through b changes the list that a refers to.",
+   "why": {
+    "A": "a and b are the same object.",
+    "B": "Correct: both names share one list.",
+    "C": "append adds to the end; it does not replace.",
+    "D": "The code is valid."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which line makes b an independent copy of the list a in Python?",
+   "options": {
+    "A": "b = a",
+    "B": "b = a[:]",
+    "C": "b == a",
+    "D": "b = [a]"
+   },
+   "answer": "B",
+   "explanation": "a[:] slices the whole list into a new list (a shallow copy). list(a) and a.copy() also work.",
+   "why": {
+    "A": "This makes b another name for the same list.",
+    "B": "Correct: slicing creates a new list.",
+    "C": "== compares; it does not assign.",
+    "D": "This creates a list containing a, not a copy of it."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python code print?",
+   "code": "grid = [[0] * 2] * 3\ngrid[0][0] = 1\nprint(grid)",
+   "lang": "python",
+   "options": {
+    "A": "[[0, 0], [0, 0], [0, 0]]",
+    "B": "[[1, 0], [1, 0], [1, 0]]",
+    "C": "[[1, 0], [0, 0], [0, 0]]",
+    "D": "An error"
+   },
+   "answer": "B",
+   "explanation": "[[0] * 2] * 3 repeats the same inner list three times. Changing grid[0][0] changes that one shared list, which appears in every row.",
+   "why": {
+    "A": "The assignment changes the shared inner list.",
+    "B": "Correct: all three rows are the same object.",
+    "C": "That would need three separate inner lists, e.g. [[0] * 2 for _ in range(3)].",
+    "D": "The code is valid."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "int grid[3][4] is stored in row-major order in C++. grid[0][0] is at address 1000 and an int is 4 bytes. What is the address of grid[2][1]?",
+   "options": {
+    "A": "1036",
+    "B": "1024",
+    "C": "1012",
+    "D": "1040"
+   },
+   "answer": "A",
+   "explanation": "Row-major offset = (row x columns + col) x size = (2 x 4 + 1) x 4 = 36, so the address is 1036.",
+   "why": {
+    "A": "Correct: 1000 + 9 x 4.",
+    "B": "1024 is the address of grid[1][2].",
+    "C": "1012 is grid[0][3].",
+    "D": "1040 is grid[2][2]."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Java code print?",
+   "code": "int[] scores = new int[5];\nSystem.out.println(scores[2]);",
+   "lang": "java",
+   "options": {
+    "A": "0",
+    "B": "null",
+    "C": "An error",
+    "D": "Random value"
+   },
+   "answer": "A",
+   "explanation": "Java initialises the elements of a new int array to 0.",
+   "why": {
+    "A": "Correct: numeric arrays start filled with zeros.",
+    "B": "null is the default for object arrays, not int arrays.",
+    "C": "Reading a valid index is fine.",
+    "D": "Java never leaves array values uninitialised."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-12",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A C++ function computes the average of an array but returns a strange value on every run. What is the likely bug?",
+   "code": "double avg(int a[], int n) {\n    int sum;\n    for (int i = 0; i < n; i++) sum += a[i];\n    return (double) sum / n;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "The loop starts at 0",
+    "B": "sum is never initialised, so it starts with garbage",
+    "C": "The array is passed by pointer",
+    "D": "n should be a double"
+   },
+   "answer": "B",
+   "explanation": "A local int in C++ is not initialised automatically. sum must start at 0, otherwise it starts with whatever was in that memory.",
+   "why": {
+    "A": "Starting at 0 is correct for arrays.",
+    "B": "Correct: initialise local variables before use.",
+    "C": "Passing an array decays to a pointer, which is fine.",
+    "D": "The integer count is fine; the sum is the problem."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "a = [1, 2, 3]\na.append([4, 5])\nprint(len(a))",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "4",
+    "C": "[4, 5]",
+    "D": "5"
+   },
+   "answer": "B",
+   "explanation": "append adds one element. Appending the list [4, 5] adds it as a single element, so the length becomes 4.",
+   "why": {
+    "A": "The list grows by one.",
+    "B": "Correct: [1, 2, 3, [4, 5]] has 4 elements.",
+    "C": "len returns a number.",
+    "D": "extend would add two elements, giving 5."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "a = [1, 2, 3]\na.extend([4, 5])\nprint(a)",
+   "lang": "python",
+   "options": {
+    "A": "[1, 2, 3, 4, 5]",
+    "B": "[1, 2, 3, [4, 5]]",
+    "C": "[4, 5, 1, 2, 3]",
+    "D": "5"
+   },
+   "answer": "A",
+   "explanation": "extend adds each element of the iterable, so 4 and 5 are added individually.",
+   "why": {
+    "A": "Correct: extend adds the items one by one.",
+    "B": "That is what append would do.",
+    "C": "extend adds to the end.",
+    "D": "print shows the list, not its length."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-15",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Inserting a value at the front of a Python list (or array) of n elements takes about how long?",
+   "options": {
+    "A": "Constant time, O(1)",
+    "B": "Time proportional to n, O(n)",
+    "C": "O(log n)",
+    "D": "O(n^2)"
+   },
+   "answer": "B",
+   "explanation": "Every existing element must shift one position to the right to make room at index 0.",
+   "why": {
+    "A": "Only appending at the end is (amortised) constant time.",
+    "B": "Correct: all n elements move.",
+    "C": "No halving is involved.",
+    "D": "A single insertion moves each element only once."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-16",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A queue of print jobs needs fast adding at the back and removing from the front. In Python, which is best?",
+   "options": {
+    "A": "A list, using pop(0)",
+    "B": "collections.deque, using append and popleft",
+    "C": "A string",
+    "D": "A dict keyed by position"
+   },
+   "answer": "B",
+   "explanation": "A deque supports O(1) appends and pops at both ends. list.pop(0) shifts every remaining element, costing O(n).",
+   "why": {
+    "A": "pop(0) is O(n) on a list.",
+    "B": "Correct: deque is built for both-end operations.",
+    "C": "Strings are immutable and cannot act as a queue.",
+    "D": "A dict needs extra bookkeeping to track the front."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int a[] = {5, 6, 7};\ncout << sizeof(a) / sizeof(a[0]);",
+   "lang": "cpp",
+   "options": {
+    "A": "3",
+    "B": "12",
+    "C": "4",
+    "D": "8"
+   },
+   "answer": "A",
+   "explanation": "sizeof(a) is 12 bytes (3 ints x 4 bytes), and sizeof(a[0]) is 4, so the expression gives the element count 3.",
+   "why": {
+    "A": "Correct: 12 / 4 = 3 elements.",
+    "B": "12 is the size in bytes, before dividing.",
+    "C": "4 is the size of one element.",
+    "D": "8 would be the size of a pointer."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-18",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "This C++ function always reports a length of 2 for any array of ints. Why?",
+   "code": "int length(int a[]) {\n    return sizeof(a) / sizeof(a[0]);\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "sizeof is broken for arrays",
+    "B": "Inside the function a is a pointer, so sizeof(a) is the pointer size (8)",
+    "C": "The array is empty",
+    "D": "sizeof(a[0]) is 0"
+   },
+   "answer": "B",
+   "explanation": "An array parameter decays to a pointer. sizeof(a) gives 8 (a pointer) and sizeof(a[0]) gives 4, so 8 / 4 = 2 for any array. Pass the length separately.",
+   "why": {
+    "A": "sizeof works, but it measures the pointer here.",
+    "B": "Correct: array parameters are pointers.",
+    "C": "The array has elements.",
+    "D": "sizeof(int) is 4."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "a = [1, 3, 5, 3, 7]\nprint(a.count(3))",
+   "lang": "python",
+   "options": {
+    "A": "2",
+    "B": "3",
+    "C": "1",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "count returns how many times the value appears: 3 appears twice.",
+   "why": {
+    "A": "Correct: two 3s in the list.",
+    "B": "3 is the value, not the count.",
+    "C": "There are two occurrences.",
+    "D": "3 does appear."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "a = [1, 3, 5, 3, 7]\nprint(a.index(3))",
+   "lang": "python",
+   "options": {
+    "A": "1",
+    "B": "3",
+    "C": "2",
+    "D": "A ValueError"
+   },
+   "answer": "A",
+   "explanation": "index returns the position of the first match: 3 first appears at index 1.",
+   "why": {
+    "A": "Correct: the first 3 is at index 1.",
+    "B": "Index 3 holds the second 3.",
+    "C": "Index 2 holds 5.",
+    "D": "3 is in the list, so no error."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "int[] a = {3, 1, 2};\nArrays.sort(a);\nSystem.out.println(Arrays.toString(a));",
+   "lang": "java",
+   "options": {
+    "A": "[3, 1, 2]",
+    "B": "[1, 2, 3]",
+    "C": "3",
+    "D": "A compile error"
+   },
+   "answer": "B",
+   "explanation": "Arrays.sort sorts the array in place in ascending order, and Arrays.toString formats it.",
+   "why": {
+    "A": "The array is sorted before printing.",
+    "B": "Correct: ascending order.",
+    "C": "toString prints the whole array.",
+    "D": "The code is valid with java.util.Arrays imported."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-22",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "int[] a = {1, 2};\nint[] b = {1, 2};\nSystem.out.println(a == b);",
+   "lang": "java",
+   "options": {
+    "A": "true",
+    "B": "false",
+    "C": "A compile error",
+    "D": "An exception"
+   },
+   "answer": "B",
+   "explanation": "== on arrays compares references (whether both variables point to the same array object). These are two different arrays, so it is false. Use Arrays.equals to compare contents.",
+   "why": {
+    "A": "The contents are equal, but == does not compare contents.",
+    "B": "Correct: two separate array objects.",
+    "C": "Comparing references is allowed.",
+    "D": "Nothing throws here."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-23",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print(sum([1, 2, 3, 4, 5]))",
+   "lang": "python",
+   "options": {
+    "A": "15",
+    "B": "[1, 2, 3, 4, 5]",
+    "C": "5",
+    "D": "3"
+   },
+   "answer": "A",
+   "explanation": "sum adds all the elements: 1 + 2 + 3 + 4 + 5 = 15.",
+   "why": {
+    "A": "Correct: the total of the elements.",
+    "B": "sum returns a number.",
+    "C": "5 is the length or the largest element.",
+    "D": "3 is the middle element."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python code print?",
+   "code": "a = [3, 1, 2]\nb = a.sort()\nprint(b)",
+   "lang": "python",
+   "options": {
+    "A": "[3, 1, 2]",
+    "B": "[1, 2, 3]",
+    "C": "None",
+    "D": "An error"
+   },
+   "answer": "C",
+   "explanation": "list.sort() sorts in place and returns None. Assigning its result to b makes b None. Use sorted(a) to get a new sorted list.",
+   "why": {
+    "A": "The list is sorted, but b does not hold it.",
+    "B": "a is sorted, but b is None.",
+    "C": "Correct: sort() returns None.",
+    "D": "The code is valid."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int a[] = {1, 2, 3, 4, 5};\nint sum = 0;\nfor (int x : a) sum += x;\ncout << sum;",
+   "lang": "cpp",
+   "options": {
+    "A": "15",
+    "B": "10",
+    "C": "5",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "The range-based for loop visits each element: 1 + 2 + 3 + 4 + 5 = 15.",
+   "why": {
+    "A": "Correct: the sum of all five elements.",
+    "B": "10 misses the last element.",
+    "C": "5 is only the last element.",
+    "D": "The loop runs, so sum changes."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-26",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "This C++ loop is meant to double every element, but the array is unchanged afterwards. Why?",
+   "code": "int a[] = {1, 2, 3};\nfor (int x : a) x = x * 2;",
+   "lang": "cpp",
+   "options": {
+    "A": "Range-based loops cannot read arrays",
+    "B": "x is a copy of each element; it should be int& x",
+    "C": "The loop needs an index",
+    "D": "x * 2 should be x + x"
+   },
+   "answer": "B",
+   "explanation": "for (int x : a) copies each element into x. Changing x does not change the array. A reference, int& x, modifies the elements themselves.",
+   "why": {
+    "A": "Range-based loops can read and modify arrays.",
+    "B": "Correct: use a reference to modify elements.",
+    "C": "A reference makes an index unnecessary.",
+    "D": "Both expressions double the value."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-27",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "An attendance app must look up a student by roll number 10,000 times a day in a list of 5,000 students. Which data structure gives the fastest lookups?",
+   "options": {
+    "A": "An unsorted list searched from the start",
+    "B": "A dictionary (hash map) keyed by roll number",
+    "C": "A list sorted by name",
+    "D": "A linked list"
+   },
+   "answer": "B",
+   "explanation": "A hash map finds a key in about constant time on average, instead of scanning up to 5,000 entries for each lookup.",
+   "why": {
+    "A": "Each lookup may scan the whole list.",
+    "B": "Correct: average O(1) lookup by key.",
+    "C": "Sorting by name does not help find a roll number.",
+    "D": "Linked lists also need a full scan."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-28",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print(3 in [1, 2, 3])",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "2",
+    "C": "[2, 3]",
+    "D": "True"
+   },
+   "answer": "D",
+   "explanation": "in tests membership: 3 is an element of the list, so it prints True.",
+   "why": {
+    "A": "in returns a bool, not the value.",
+    "B": "in returns a bool, not an index.",
+    "C": "in returns a single bool.",
+    "D": "Correct: 3 is in the list."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-29",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A 2D array holds the marks of 500 students in 8 subjects as 4-byte ints. How much memory does it use?",
+   "options": {
+    "A": "4,000 bytes",
+    "B": "16,000 bytes",
+    "C": "32,000 bytes",
+    "D": "2,000 bytes"
+   },
+   "answer": "B",
+   "explanation": "500 x 8 = 4,000 elements, and 4,000 x 4 bytes = 16,000 bytes.",
+   "why": {
+    "A": "That is the number of elements, not bytes.",
+    "B": "Correct: 4,000 x 4 bytes.",
+    "C": "That uses 8-byte values.",
+    "D": "That uses 0.5 bytes per value."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "arr-30",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "nums = [1, 2, 3, 4, 5]\nprint([x for x in nums if x % 2 == 1])",
+   "lang": "python",
+   "options": {
+    "A": "[2, 4]",
+    "B": "[1, 3, 5]",
+    "C": "[1, 2, 3, 4, 5]",
+    "D": "[2, 4, 6]"
+   },
+   "answer": "B",
+   "explanation": "The comprehension keeps x only when x % 2 == 1, that is, the odd values.",
+   "why": {
+    "A": "Those are the even values.",
+    "B": "Correct: the odd values are kept.",
+    "C": "The filter removes the even values.",
+    "D": "6 is not in the list."
+   },
+   "topic": "Lists and arrays"
+  }
+ ]
+}

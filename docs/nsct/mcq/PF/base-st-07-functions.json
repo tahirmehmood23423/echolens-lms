@@ -1,0 +1,772 @@
+{
+ "course": "PF",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "fun-01",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this C++ code print?",
+   "code": "void inc(int x) { x++; }\nint main() {\n    int a = 5;\n    inc(a);\n    cout << a;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "5",
+    "B": "6",
+    "C": "0",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "x is passed by value, so the function changes its own copy. The caller's a stays 5.",
+   "why": {
+    "A": "Correct: pass-by-value copies the argument.",
+    "B": "The increment changes only the copy.",
+    "C": "a is never set to 0.",
+    "D": "The code is valid C++."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this C++ code print?",
+   "code": "void inc(int& x) { x++; }\nint main() {\n    int a = 5;\n    inc(a);\n    cout << a;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "5",
+    "B": "6",
+    "C": "0",
+    "D": "It does not compile"
+   },
+   "answer": "B",
+   "explanation": "x is a reference to a, so x++ increments a itself.",
+   "why": {
+    "A": "A reference parameter changes the original.",
+    "B": "Correct: int& binds to the caller's variable.",
+    "C": "a is incremented, not reset.",
+    "D": "References as parameters are valid C++."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "def add(items):\n    items.append(3)\n\nnums = [1, 2]\nadd(nums)\nprint(nums)",
+   "lang": "python",
+   "options": {
+    "A": "[1, 2]",
+    "B": "[1, 2, 3]",
+    "C": "[3]",
+    "D": "None"
+   },
+   "answer": "B",
+   "explanation": "The function receives a reference to the same list object, and append changes that object, so the caller sees the change.",
+   "why": {
+    "A": "The list is changed in place.",
+    "B": "Correct: mutating a passed list affects the caller.",
+    "C": "append adds to the existing list.",
+    "D": "print shows the list, not the function's return value."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-04",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "def reset(items):\n    items = [9]\n\nnums = [1, 2]\nreset(nums)\nprint(nums)",
+   "lang": "python",
+   "options": {
+    "A": "[1, 2]",
+    "B": "[9]",
+    "C": "[1, 2, 9]",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "Assigning items = [9] only rebinds the local name to a new list. The caller's list object is not changed.",
+   "why": {
+    "A": "Correct: rebinding a parameter does not affect the caller.",
+    "B": "The new list is local to the function.",
+    "C": "Nothing is appended.",
+    "D": "nums still refers to the original list."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python function return for f(3)?",
+   "code": "def f(n):\n    if n == 0:\n        return 0\n    return n + f(n - 1)",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "6",
+    "C": "9",
+    "D": "27"
+   },
+   "answer": "B",
+   "explanation": "f(3) = 3 + f(2) = 3 + 2 + f(1) = 3 + 2 + 1 + f(0) = 6.",
+   "why": {
+    "A": "That is only the first term.",
+    "B": "Correct: 3 + 2 + 1 + 0.",
+    "C": "That would be 3 x 3.",
+    "D": "That would be 3 cubed."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What happens when this Python function is called with f(3)?",
+   "code": "def f(n):\n    return n + f(n - 1)",
+   "lang": "python",
+   "options": {
+    "A": "It returns 6",
+    "B": "It returns 0",
+    "C": "It recurses until a RecursionError (stack overflow)",
+    "D": "It returns None"
+   },
+   "answer": "C",
+   "explanation": "There is no base case, so the function keeps calling itself with smaller and smaller n. Python stops it with a RecursionError when the call stack limit is reached.",
+   "why": {
+    "A": "A base case is needed to stop at 0.",
+    "B": "Nothing returns 0.",
+    "C": "Correct: unbounded recursion overflows the stack.",
+    "D": "The function never returns at all."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What is stored in a function's stack frame?",
+   "options": {
+    "A": "The program's source code",
+    "B": "Its parameters, local variables and return address",
+    "C": "All global variables",
+    "D": "Objects created with new"
+   },
+   "answer": "B",
+   "explanation": "Each call pushes a frame holding the parameters, locals and the address to return to. It is popped when the function returns.",
+   "why": {
+    "A": "Source code is not stored at run time.",
+    "B": "Correct: per-call data lives in the frame.",
+    "C": "Globals live in a separate data area.",
+    "D": "new allocates on the heap."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A recursive function calls itself 10,000 levels deep, and each frame uses 100 bytes. About how much stack does it use at its deepest point?",
+   "options": {
+    "A": "10 KB",
+    "B": "100 KB",
+    "C": "1 MB",
+    "D": "100 MB"
+   },
+   "answer": "C",
+   "explanation": "10,000 frames x 100 bytes = 1,000,000 bytes = 1 MB (with 1 MB = 10^6 bytes).",
+   "why": {
+    "A": "That is 100 times too small.",
+    "B": "That is 10 times too small.",
+    "C": "Correct: 10^4 x 100 = 10^6 bytes.",
+    "D": "That is 100 times too large."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "x = 5\ndef f():\n    x = 10\n    print(x)\nf()",
+   "lang": "python",
+   "options": {
+    "A": "10",
+    "B": "5",
+    "C": "15",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "Inside f, x = 10 creates a new local variable. print(x) inside f prints the local 10.",
+   "why": {
+    "A": "Correct: the local x is printed.",
+    "B": "5 is the global x, which is shadowed inside f.",
+    "C": "No addition happens.",
+    "D": "Assigning creates a local variable; that is valid."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does the last line print?",
+   "code": "x = 5\ndef f():\n    x = 10\nf()\nprint(x)",
+   "lang": "python",
+   "options": {
+    "A": "10",
+    "B": "5",
+    "C": "15",
+    "D": "An error"
+   },
+   "answer": "B",
+   "explanation": "The assignment inside f created a local x. The global x is still 5.",
+   "why": {
+    "A": "The local x disappeared when f returned.",
+    "B": "Correct: the global was never changed.",
+    "C": "No addition happens.",
+    "D": "Reading the global is valid."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-11",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Why does this Python code raise UnboundLocalError?",
+   "code": "count = 0\ndef f():\n    count += 1\nf()",
+   "lang": "python",
+   "options": {
+    "A": "count is not defined anywhere",
+    "B": "count += 1 makes count local to f, and it is read before any local value is set",
+    "C": "Functions cannot use globals",
+    "D": "+= is not allowed in functions"
+   },
+   "answer": "B",
+   "explanation": "Any assignment to a name inside a function makes it local for the whole function. count += 1 reads the local count before it has a value. Use global count, or better, pass and return the value.",
+   "why": {
+    "A": "count is defined globally.",
+    "B": "Correct: the assignment makes count local.",
+    "C": "Functions can read globals freely.",
+    "D": "+= works on local variables."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "def add(x, items=[]):\n    items.append(x)\n    return items\n\nprint(add(1), end=\" \")\nprint(add(2))",
+   "lang": "python",
+   "options": {
+    "A": "[1] [2]",
+    "B": "[1] [1, 2]",
+    "C": "[1, 2] [1, 2]",
+    "D": "An error"
+   },
+   "answer": "B",
+   "explanation": "The default list is created once, when the function is defined, and shared by every call. The second call appends to the same list. Use items=None and create a new list inside.",
+   "why": {
+    "A": "Each call does not get a fresh list.",
+    "B": "Correct: the default list persists between calls.",
+    "C": "The first print happens before 2 is added.",
+    "D": "The code is valid."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int max(int a, int b) { return a > b ? a : b; }\ndouble max(double a, double b) { return a > b ? a : b; }\nint main() { cout << max(3, 2); }",
+   "lang": "cpp",
+   "options": {
+    "A": "3",
+    "B": "3.5",
+    "C": "4",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "The call max(3, 2) matches the int version, and the int version returns 3. Overloading picks the function by argument types.",
+   "why": {
+    "A": "Correct: int arguments select the int overload.",
+    "B": "The double version is not called for ints.",
+    "C": "Neither function returns 4.",
+    "D": "Overloading with different parameter types is valid."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-14",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which of these can NOT be used alone to overload a function in C++?",
+   "options": {
+    "A": "A different number of parameters",
+    "B": "Different parameter types",
+    "C": "A different return type only",
+    "D": "A different order of parameter types"
+   },
+   "answer": "C",
+   "explanation": "The compiler chooses an overload from the arguments in the call. Two functions that differ only in return type are ambiguous and are not allowed.",
+   "why": {
+    "A": "A different parameter count is valid overloading.",
+    "B": "Different types are valid overloading.",
+    "C": "Correct: return type alone is not enough.",
+    "D": "A different order of types is a different signature."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "def add(a, b):\n    result = a + b\n\nprint(add(2, 3))",
+   "lang": "python",
+   "options": {
+    "A": "None",
+    "B": "5",
+    "C": "0",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "The function prints nothing and has no return statement, so it returns None, which is then printed.",
+   "why": {
+    "A": "Correct: a function without return gives None.",
+    "B": "5 is computed but never returned.",
+    "C": "Nothing returns 0.",
+    "D": "Calling the function is valid."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-16",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "def show(a, b):\n    print(a, b)\n\nshow(b=3, a=7)",
+   "lang": "python",
+   "options": {
+    "A": "3 7",
+    "B": "7 3",
+    "C": "10",
+    "D": "An error"
+   },
+   "answer": "B",
+   "explanation": "Keyword arguments match by name, so a = 7 and b = 3 no matter what order they are written in.",
+   "why": {
+    "A": "Keyword arguments ignore position.",
+    "B": "Correct: matched by name.",
+    "C": "The function prints two values.",
+    "D": "Keyword arguments are valid."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "def area(x, rate=1.6):\n    return x * rate\n\nprint(int(area(5)))",
+   "lang": "python",
+   "options": {
+    "A": "5",
+    "B": "8",
+    "C": "13",
+    "D": "An error"
+   },
+   "answer": "B",
+   "explanation": "rate has a default of 1.6, so area(5) returns 5 x 1.6 = 8.0, and int() gives 8.",
+   "why": {
+    "A": "The default rate multiplies the value.",
+    "B": "Correct: 5 x 1.6 = 8.",
+    "C": "No addition happens.",
+    "D": "Missing arguments with defaults are fine."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-18",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python function return for fib(5), with fib(0) = 0 and fib(1) = 1?",
+   "code": "def fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "5",
+    "C": "8",
+    "D": "13"
+   },
+   "answer": "B",
+   "explanation": "The sequence is 0, 1, 1, 2, 3, 5, so fib(5) = 5.",
+   "why": {
+    "A": "3 is fib(4).",
+    "B": "Correct: fib(5) = 5.",
+    "C": "8 is fib(6).",
+    "D": "13 is fib(7)."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-19",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "The recursive fib above is very slow for n = 40. Why?",
+   "options": {
+    "A": "Python cannot do recursion",
+    "B": "It recomputes the same values again and again, so the calls grow exponentially",
+    "C": "Integers become too large",
+    "D": "The base case is wrong"
+   },
+   "answer": "B",
+   "explanation": "fib(n) calls fib(n-1) and fib(n-2), which repeat each other's work. The number of calls grows roughly like 1.6^n. Memoisation or a loop makes it linear.",
+   "why": {
+    "A": "Python supports recursion.",
+    "B": "Correct: overlapping subproblems are recomputed.",
+    "C": "fib(40) is only about 10^8, which fits easily.",
+    "D": "The base case is correct."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-20",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A 300-line function computes fees, prints a receipt and saves to the database. What is the best first refactoring?",
+   "options": {
+    "A": "Rename it to doEverything",
+    "B": "Split it into smaller functions, each with one job",
+    "C": "Add more comments",
+    "D": "Make all variables global"
+   },
+   "answer": "B",
+   "explanation": "Small functions with one responsibility each are easier to test, reuse and change.",
+   "why": {
+    "A": "A new name does not fix the design.",
+    "B": "Correct: one function, one job.",
+    "C": "Comments do not reduce complexity.",
+    "D": "Globals make code harder to reason about."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "static int sign(int n) {\n    if (n > 0) return 1;\n}\npublic static void main(String[] a) {\n    System.out.println(sign(5));\n}",
+   "lang": "java",
+   "options": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "It does not compile"
+   },
+   "answer": "D",
+   "explanation": "A Java method with a non-void return type must return a value on every path. When n <= 0 nothing is returned, so the compiler rejects it.",
+   "why": {
+    "A": "The code never runs, because it does not compile.",
+    "B": "The code never runs, because it does not compile.",
+    "C": "The code never runs, because it does not compile.",
+    "D": "Correct: \"missing return statement\"."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-22",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "void swap2(int& a, int& b) { int t = a; a = b; b = t; }\nint main() {\n    int x = 1, y = 2;\n    swap2(x, y);\n    cout << x << \" \" << y;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "1 2",
+    "B": "2 1",
+    "C": "1 1",
+    "D": "2 2"
+   },
+   "answer": "B",
+   "explanation": "Both parameters are references, so the function swaps the caller's variables.",
+   "why": {
+    "A": "The swap affects the originals.",
+    "B": "Correct: references swap the real variables.",
+    "C": "Both values change.",
+    "D": "Both values change."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-23",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this C++ code print?",
+   "code": "void swap2(int a, int b) { int t = a; a = b; b = t; }\nint main() {\n    int x = 1, y = 2;\n    swap2(x, y);\n    cout << x << \" \" << y;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "1 2",
+    "B": "2 1",
+    "C": "1 1",
+    "D": "2 2"
+   },
+   "answer": "A",
+   "explanation": "The parameters are passed by value, so the function swaps its own copies. x and y are unchanged.",
+   "why": {
+    "A": "Correct: copies are swapped, not the originals.",
+    "B": "That would need references or pointers.",
+    "C": "Neither value is overwritten.",
+    "D": "Neither value is overwritten."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int next() {\n    static int count = 0;\n    return ++count;\n}\nint main() { cout << next() << \" \" << next() << \" \" << next(); }",
+   "lang": "cpp",
+   "options": {
+    "A": "1 2 3",
+    "B": "3 3 3",
+    "C": "1 1 1",
+    "D": "0 1 2"
+   },
+   "answer": "A",
+   "explanation": "A static local variable keeps its value between calls. It is initialised once to 0 and incremented on every call.",
+   "why": {
+    "A": "Correct: count persists across calls.",
+    "B": "Each call returns a different value.",
+    "C": "static keeps the value between calls, so it grows.",
+    "D": "The first call returns 1, because it increments first."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-25",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A C++ function returns a pointer to a local array, and the caller sometimes reads garbage. Why?",
+   "code": "int* makeScores() {\n    int s[3] = {70, 80, 90};\n    return s;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "Arrays cannot be returned",
+    "B": "The local array is destroyed when the function returns, so the pointer dangles",
+    "C": "The pointer is too small",
+    "D": "The caller must use a reference"
+   },
+   "answer": "B",
+   "explanation": "Local variables live in the function's stack frame, which is released on return. A pointer to them is left dangling. Return a std::vector or allocate the array in the caller.",
+   "why": {
+    "A": "The pointer is returned, but what it points to is gone.",
+    "B": "Correct: the stack frame no longer exists.",
+    "C": "Pointer size is not the issue.",
+    "D": "A reference to a local would dangle in the same way."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-26",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "Which statement about a function prototype (declaration) in C++ is true?",
+   "options": {
+    "A": "It contains the full body of the function",
+    "B": "It tells the compiler the name, return type and parameters before the function is used",
+    "C": "It runs the function early",
+    "D": "It is required for every variable"
+   },
+   "answer": "B",
+   "explanation": "A prototype such as int add(int, int); lets code call the function before its definition appears.",
+   "why": {
+    "A": "The body is in the definition.",
+    "B": "Correct: it declares the signature.",
+    "C": "Declaring a function does not run it.",
+    "D": "Prototypes are for functions, not variables."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-27",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "def total(*args):\n    return sum(args)\n\nprint(total(1, 2, 3))",
+   "lang": "python",
+   "options": {
+    "A": "6",
+    "B": "(1, 2, 3)",
+    "C": "[1, 2, 3]",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "*args collects any number of positional arguments into a tuple, and sum adds them: 1 + 2 + 3 = 6.",
+   "why": {
+    "A": "Correct: the sum of the arguments.",
+    "B": "The function returns the sum, not the tuple.",
+    "C": "args is a tuple, and the sum is returned anyway.",
+    "D": "Variable arguments are valid."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-28",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "def bounds(nums):\n    return min(nums), max(nums)\n\nlo, hi = bounds([5, 3, 7])\nprint(lo, hi)",
+   "lang": "python",
+   "options": {
+    "A": "(3, 7)",
+    "B": "3 7",
+    "C": "10",
+    "D": "[3, 7]"
+   },
+   "answer": "B",
+   "explanation": "The function returns a tuple, which is unpacked into lo and hi. print then shows the two values separated by a space.",
+   "why": {
+    "A": "The tuple is unpacked, so no brackets are printed.",
+    "B": "Correct: two values unpacked and printed.",
+    "C": "The values are not added.",
+    "D": "The function returns a tuple, not a list."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-29",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Trace the calls. What does this Python code print?",
+   "code": "def show(n):\n    if n == 0:\n        return\n    show(n - 1)\n    print(n, end=\" \")\n\nshow(3)",
+   "lang": "python",
+   "options": {
+    "A": "1 2 3",
+    "B": "3 2 1",
+    "C": "1",
+    "D": "3"
+   },
+   "answer": "A",
+   "explanation": "show(3) calls show(2), which calls show(1), which calls show(0) and returns. Each call prints after its recursive call returns, so the prints come out 1, 2, 3.",
+   "why": {
+    "A": "Correct: printing happens while the calls unwind.",
+    "B": "That order would need the print before the recursive call.",
+    "C": "All three calls print.",
+    "D": "All three calls print."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "fun-30",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA5",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "An AI assistant writes a recursive function to sum a list of 1 million numbers in Python. What is the main risk?",
+   "options": {
+    "A": "Recursion gives a wrong sum",
+    "B": "It exceeds Python's recursion limit (about 1,000 by default) and crashes",
+    "C": "Recursion uses no memory",
+    "D": "Python cannot add large numbers"
+   },
+   "answer": "B",
+   "explanation": "Each recursive call adds a stack frame. Python's default limit is about 1,000 frames, so a million-deep recursion raises RecursionError. A loop or sum() is the right tool.",
+   "why": {
+    "A": "The logic can be right, but it cannot run that deep.",
+    "B": "Correct: the recursion depth is far too large.",
+    "C": "Every call uses stack memory.",
+    "D": "Python integers can be arbitrarily large."
+   },
+   "topic": "Functions and the call stack"
+  }
+ ]
+}

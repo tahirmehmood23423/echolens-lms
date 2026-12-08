@@ -1,0 +1,760 @@
+{
+ "course": "OOP",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-061",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which of these is the best example of an object's state?",
+   "options": {
+    "A": "The current balance of one bank account",
+    "B": "The class name BankAccount",
+    "C": "The deposit() method's code",
+    "D": "The file BankAccount.java"
+   },
+   "answer": "A",
+   "explanation": "State is the data values a particular object holds at a moment.",
+   "why": {
+    "A": "Correct: data held by one object.",
+    "B": "A name describes the class.",
+    "C": "Code is behaviour.",
+    "D": "A file is source code."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cm-062",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "class Clicker {\n    int n = 0;\npublic:\n    void click() { ++n; }\n    int count() const { return n; }\n};\nint main() { Clicker c; c.click(); c.click(); cout << c.count(); }",
+   "lang": "cpp",
+   "options": {
+    "A": "2",
+    "B": "1",
+    "C": "0",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "Methods called on the object change its own counter.",
+   "why": {
+    "A": "Correct: two increments.",
+    "B": "It was incremented twice.",
+    "C": "It started at 0 and changed.",
+    "D": "The code is valid."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cm-063",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this Python code raise TypeError?",
+   "code": "class Book:\n    def __init__(self, title, price):\n        self.title, self.price = title, price\n\nBook(\"OOP\")",
+   "lang": "python",
+   "options": {
+    "A": "The constructor needs two arguments and only one was passed",
+    "B": "Classes cannot have __init__",
+    "C": "name must be first",
+    "D": "self must be passed explicitly"
+   },
+   "answer": "A",
+   "explanation": "Python fills self automatically, but every other parameter without a default must be given.",
+   "why": {
+    "A": "Correct: missing argument.",
+    "B": "__init__ is the constructor.",
+    "C": "Order is not the issue.",
+    "D": "self is passed automatically."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "cm-064",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct X {\n    X() {}\n    X(const X&) { cout << \"copy\"; }\n    X(X&&) { cout << \"move\"; }\n};\nint main() { X a; X b = a; }",
+   "lang": "cpp",
+   "options": {
+    "A": "copy",
+    "B": "nothing",
+    "C": "move",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "Initialising b from the existing named object a uses the copy constructor.",
+   "why": {
+    "A": "Correct: copy construction.",
+    "B": "The copy constructor prints.",
+    "C": "a is an lvalue, so it is not moved.",
+    "D": "The code is valid."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "cm-065",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Changing the last line of the code above to X b = std::move(a); prints what?",
+   "options": {
+    "A": "move",
+    "B": "copy",
+    "C": "nothing",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "std::move turns a into an rvalue, so the move constructor is chosen.",
+   "why": {
+    "A": "Correct: move construction.",
+    "B": "The move constructor is preferred for rvalues.",
+    "C": "The move constructor prints.",
+    "D": "The code is valid."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "cm-066",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which access level should most fields of a well-designed class have?",
+   "options": {
+    "A": "private",
+    "B": "public",
+    "C": "protected",
+    "D": "package-private for everything"
+   },
+   "answer": "A",
+   "explanation": "Start private and expose behaviour through methods.",
+   "why": {
+    "A": "Correct: hide data by default.",
+    "B": "Public fields lose control.",
+    "C": "protected couples subclasses to internals.",
+    "D": "Package access is wider than needed."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "cm-067",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Box:\n    def __init__(self): self.__v = 5\n\nprint(Box()._Box__v)",
+   "lang": "python",
+   "options": {
+    "A": "5",
+    "B": "An error",
+    "C": "None",
+    "D": "_Box__v"
+   },
+   "answer": "A",
+   "explanation": "Name mangling turns __v into _Box__v, which can still be reached from outside. It is not real privacy.",
+   "why": {
+    "A": "Correct: the mangled name is accessible.",
+    "B": "The mangled name exists.",
+    "C": "The value was set.",
+    "D": "The value is printed, not the name."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "cm-068",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class MathUtil { static int cube(int x) { return x * x * x; } }\nSystem.out.println(MathUtil.cube(2));",
+   "lang": "java",
+   "options": {
+    "A": "8",
+    "B": "It does not compile",
+    "C": "0",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "A static utility method is called on the class name.",
+   "why": {
+    "A": "Correct: 2 cubed.",
+    "B": "Static methods are called on the class.",
+    "C": "The method returns 8.",
+    "D": "An int is printed."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "cm-069",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which is a reasonable use of a static member?",
+   "options": {
+    "A": "A constant such as MAX_COURSES = 6 shared by all Student objects",
+    "B": "Each student's own CGPA",
+    "C": "The current user of a web request",
+    "D": "A student's list of enrolled courses"
+   },
+   "answer": "A",
+   "explanation": "Static fits data that truly belongs to the class as a whole.",
+   "why": {
+    "A": "Correct: class-wide constant.",
+    "B": "CGPA differs per student.",
+    "C": "Per-request data must not be shared.",
+    "D": "Enrollments differ per student."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "cm-070",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "static String hi(String n) { return \"Hello \" + n; }\nstatic String hi(String n, int a) { return hi(n) + \", age \" + a; }\nSystem.out.println(hi(\"Ali\", 20));",
+   "lang": "java",
+   "options": {
+    "A": "Hello Ali, age 20",
+    "B": "Hello Ali",
+    "C": "It does not compile",
+    "D": "Hello, age 20"
+   },
+   "answer": "A",
+   "explanation": "The two-argument overload is selected for two arguments.",
+   "why": {
+    "A": "Correct: the two-parameter overload.",
+    "B": "Two arguments were passed.",
+    "C": "Overloads are valid.",
+    "D": "The name is included."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "cm-071",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Vec:\n    def __init__(self, x, y): self.x, self.y = x, y\n    def __add__(self, o): return Vec(self.x + o.x, self.y + o.y)\n    def __repr__(self): return f\"Vec({self.x}, {self.y})\"\n\nprint(Vec(1, 2) + Vec(3, 4))",
+   "lang": "python",
+   "options": {
+    "A": "Vec(4, 6)",
+    "B": "<object>",
+    "C": "An error",
+    "D": "Vec(1, 2)"
+   },
+   "answer": "A",
+   "explanation": "__add__ and __repr__ together make v1 + v2 print nicely.",
+   "why": {
+    "A": "Correct: component-wise sum and custom repr.",
+    "B": "__repr__ is defined.",
+    "C": "The code is valid.",
+    "D": "That is only v1."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "cm-072",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Library has Books. When the library closes, the books are moved to another library. Which relationship fits best?",
+   "options": {
+    "A": "Aggregation",
+    "B": "Composition",
+    "C": "Inheritance",
+    "D": "Realisation"
+   },
+   "answer": "A",
+   "explanation": "The books outlive the library and can move between owners.",
+   "why": {
+    "A": "Correct: independent parts.",
+    "B": "Their lifetimes are not tied together.",
+    "C": "A Library is not a Book.",
+    "D": "No interface is involved."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cm-073",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Teacher {}\nclass Course { Teacher t; Course(Teacher t) { this.t = t; } }\nTeacher ali = new Teacher();\nCourse a = new Course(ali), b = new Course(ali);\nSystem.out.println(a.t == b.t);",
+   "lang": "java",
+   "options": {
+    "A": "true",
+    "B": "false",
+    "C": "It does not compile",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "Both courses hold a reference to the same Teacher object.",
+   "why": {
+    "A": "Correct: shared reference (aggregation).",
+    "B": "The same object is stored twice.",
+    "C": "The code is valid.",
+    "D": "A boolean is printed."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cm-074",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class A:\n    def __init__(self): print(\"A\", end=\" \")\nclass B(A):\n    def __init__(self):\n        super().__init__()\n        print(\"B\")\n\nB()",
+   "lang": "python",
+   "options": {
+    "A": "A B",
+    "B": "B A",
+    "C": "B",
+    "D": "A"
+   },
+   "answer": "A",
+   "explanation": "B.__init__ calls the parent initialiser first, then prints B.",
+   "why": {
+    "A": "Correct: parent first.",
+    "B": "super().__init__ comes before print(\"B\").",
+    "C": "The parent also prints.",
+    "D": "B also prints."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "cm-075",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which pair is a sound use of inheritance?",
+   "options": {
+    "A": "SavingsAccount extends BankAccount",
+    "B": "Car extends Engine",
+    "C": "Stack extends ArrayList",
+    "D": "Employee extends Database"
+   },
+   "answer": "A",
+   "explanation": "A savings account is a kind of bank account; the others are has-a or uses-a.",
+   "why": {
+    "A": "Correct: true is-a.",
+    "B": "A car has an engine.",
+    "C": "A stack uses a list but should not expose list methods.",
+    "D": "An employee uses a database."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "cm-076",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct Animal { virtual string speak() const { return \"Animal\"; } virtual ~Animal() = default; };\nstruct Dog : Animal { string speak() const override { return \"Dog\"; } };\nstruct Cat : Animal { string speak() const override { return \"Cat\"; } };\nint main() {\n    vector<unique_ptr<Animal>> z;\n    z.push_back(make_unique<Dog>());\n    z.push_back(make_unique<Cat>());\n    cout << z[0]->speak() << \" \" << z[1]->speak();\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "Dog Cat",
+    "B": "Animal Animal",
+    "C": "Dog Dog",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The vector holds unique_ptr<Animal>; the virtual speak dispatches per object.",
+   "why": {
+    "A": "Correct: dynamic dispatch.",
+    "B": "speak is virtual.",
+    "C": "The second is a Cat.",
+    "D": "The code is valid."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "cm-077",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A program makes 100 million virtual calls in a loop, and each costs about 2 ns more than a direct call. About how much extra time is that?",
+   "options": {
+    "A": "About 0.2 seconds",
+    "B": "About 2 seconds",
+    "C": "About 20 seconds",
+    "D": "About 2 milliseconds"
+   },
+   "answer": "A",
+   "explanation": "10^8 x 2 x 10^-9 s = 0.2 s.",
+   "why": {
+    "A": "Correct: 0.2 seconds.",
+    "B": "That is 10 times too much.",
+    "C": "That is 100 times too much.",
+    "D": "That is 100 times too little."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "cm-078",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this Java code not compile?",
+   "code": "interface Named { String name(); }\nclass Item implements Named { String name() { return \"pen\"; } }",
+   "lang": "java",
+   "options": {
+    "A": "Interface methods are public, so the implementing method cannot be package-private",
+    "B": "Interfaces cannot have methods",
+    "C": "The class must be abstract",
+    "D": "String cannot be returned"
+   },
+   "answer": "A",
+   "explanation": "The implementation must be declared public.",
+   "why": {
+    "A": "Correct: reduced visibility.",
+    "B": "Interfaces declare methods.",
+    "C": "Implementing the method makes the class concrete.",
+    "D": "String returns are fine."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "cm-079",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A sorting function must work for students, products and dates. What is the best way to let each type define its order?",
+   "options": {
+    "A": "Require a Comparable-style interface (compareTo) or accept a comparator function",
+    "B": "Write a separate sort for each type",
+    "C": "Convert everything to strings first",
+    "D": "Sort only by memory address"
+   },
+   "answer": "A",
+   "explanation": "A common ordering interface lets one sort serve every type.",
+   "why": {
+    "A": "Correct: one algorithm, pluggable ordering.",
+    "B": "That duplicates code.",
+    "C": "String order is often wrong for numbers and dates.",
+    "D": "Addresses have no meaning for users."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "cm-080",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "List<String> n = new ArrayList<>(List.of(\"Zain\", \"Ali\", \"Sara\"));\nCollections.sort(n);\nSystem.out.println(n);",
+   "lang": "java",
+   "options": {
+    "A": "[Ali, Sara, Zain]",
+    "B": "[Zain, Ali, Sara]",
+    "C": "It does not compile",
+    "D": "[]"
+   },
+   "answer": "A",
+   "explanation": "Collections.sort sorts the strings using their natural (alphabetical) order.",
+   "why": {
+    "A": "Correct: alphabetical order.",
+    "B": "The list was sorted.",
+    "C": "The code is valid.",
+    "D": "The list has three names."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "cm-081",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A generic Java method is static <T> T first(List<T> xs). What does first(List.of(3, 1)) return, and what is T?",
+   "options": {
+    "A": "3, with T inferred as Integer",
+    "B": "1, with T as int",
+    "C": "It does not compile",
+    "D": "3, with T as Object"
+   },
+   "answer": "A",
+   "explanation": "Type inference picks Integer from the list's element type.",
+   "why": {
+    "A": "Correct: first element, T = Integer.",
+    "B": "Generics cannot use int.",
+    "C": "The code is valid.",
+    "D": "Inference is more specific than Object."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "cm-082",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "try { Integer.parseInt(\"x\"); }\ncatch (NumberFormatException e) { System.out.print(\"caught \"); }\nfinally { System.out.print(\"finally\"); }",
+   "lang": "java",
+   "options": {
+    "A": "caught finally",
+    "B": "caught",
+    "C": "finally",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The catch handles the exception and finally runs after it.",
+   "why": {
+    "A": "Correct: both blocks run.",
+    "B": "finally also runs.",
+    "C": "catch also runs.",
+    "D": "The code is valid."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "cm-083",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What happens when this Python code runs?",
+   "code": "try:\n    total = \"1\" + 2\nexcept ValueError:\n    print(\"bad\")",
+   "lang": "python",
+   "options": {
+    "A": "An unhandled TypeError, because the except clause catches only ValueError",
+    "B": "It prints \"bad\"",
+    "C": "It prints 3",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "Adding a str and an int raises TypeError, which does not match ValueError.",
+   "why": {
+    "A": "Correct: the type of exception does not match.",
+    "B": "The handler does not match.",
+    "C": "No value is computed.",
+    "D": "The error is raised."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "cm-084",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A function opens a file, a network socket and a lock. What is the safest way in C++ to release all three on every path?",
+   "options": {
+    "A": "Hold each in an RAII object whose destructor releases it",
+    "B": "Release them in a catch(...) block only",
+    "C": "Release them at the end of the function only",
+    "D": "Ask the caller to release them"
+   },
+   "answer": "A",
+   "explanation": "Destructors run on normal return and during stack unwinding.",
+   "why": {
+    "A": "Correct: RAII.",
+    "B": "Normal returns would leak.",
+    "C": "Exceptions would skip the end.",
+    "D": "That spreads responsibility and fails easily."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "cm-085",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A C++ program stores 1 million Point objects (two doubles each) in a std::vector. About how much memory do the points take?",
+   "options": {
+    "A": "About 16 MB",
+    "B": "About 8 MB",
+    "C": "About 1 MB",
+    "D": "About 160 MB"
+   },
+   "answer": "A",
+   "explanation": "Each Point is 2 x 8 = 16 bytes, so 16 x 10^6 bytes.",
+   "why": {
+    "A": "Correct: 16 bytes each.",
+    "B": "That counts one double.",
+    "C": "That is far too small.",
+    "D": "That is 10 times too large."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cm-086",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Pen {}\nSystem.out.println(new Pen() instanceof Object);",
+   "lang": "java",
+   "options": {
+    "A": "true",
+    "B": "false",
+    "C": "It does not compile",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "Every class extends Object, so any object is an instance of Object.",
+   "why": {
+    "A": "Correct: Object is the root.",
+    "B": "Every class derives from Object.",
+    "C": "The code is valid.",
+    "D": "A boolean is printed."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "cm-087",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which statement best describes late (dynamic) binding?",
+   "options": {
+    "A": "The method body to run is chosen at run time from the object's actual type",
+    "B": "The method body is chosen at compile time",
+    "C": "Variables are created late",
+    "D": "Methods are compiled when first called"
+   },
+   "answer": "A",
+   "explanation": "Virtual or overridden methods are late bound.",
+   "why": {
+    "A": "Correct: run-time choice.",
+    "B": "That is early binding.",
+    "C": "It is about methods, not variables.",
+    "D": "That is JIT compilation."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "cm-088",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct Wheel { Wheel() { cout << \"W \"; } ~Wheel() { cout << \"w \"; } };\nstruct Engine { Engine() { cout << \"E \"; } ~Engine() { cout << \"e \"; } };\nstruct Car { Wheel w; Engine e; };\nint main() { Car c; }",
+   "lang": "cpp",
+   "options": {
+    "A": "W E e w",
+    "B": "W E w e",
+    "C": "E W e w",
+    "D": "E W w e"
+   },
+   "answer": "A",
+   "explanation": "Members are built in declaration order (Wheel, then Engine) and destroyed in reverse.",
+   "why": {
+    "A": "Correct: declaration order in, reverse out.",
+    "B": "Destruction is reversed.",
+    "C": "w is declared first.",
+    "D": "Both orders are wrong here."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cm-089",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A class stores an API key in a field and has toString() that prints every field. What is the risk?",
+   "options": {
+    "A": "Logging the object leaks the API key; exclude secrets from toString",
+    "B": "toString becomes slow",
+    "C": "The key becomes public in the class",
+    "D": "There is no risk"
+   },
+   "answer": "A",
+   "explanation": "Secrets often leak through logs and debug output.",
+   "why": {
+    "A": "Correct: secrets in logs.",
+    "B": "Speed is not the issue.",
+    "C": "The field may still be private; the output leaks it.",
+    "D": "It is a common leak."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "cm-090",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct S { static int v; };\nint S::v = 1;\nint main() { S a, b; a.v = 3; cout << b.v; }",
+   "lang": "cpp",
+   "options": {
+    "A": "3",
+    "B": "1",
+    "C": "0",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "A static data member is shared, so setting it through one object is visible through another.",
+   "why": {
+    "A": "Correct: one shared value.",
+    "B": "The value was set to 3.",
+    "C": "The value was set.",
+    "D": "The code is valid."
+   },
+   "topic": "Static members"
+  }
+ ]
+}

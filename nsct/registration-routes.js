@@ -387,17 +387,21 @@ module.exports = function createNsctRegistrationRouter({
 
     // Course-scoped packages get one entitlement per picked course.
     const grantCodes = COURSE_PICKS[r.product_slug] && r.course_codes && r.course_codes.length ? r.course_codes : [null];
-    for (const code of grantCodes) {
-      await db.query(
-        `INSERT INTO nsct_entitlements (user_id, product_slug, course_code, granted_by, notes) VALUES ($1,$2,$3,$4,$5)
-         ON CONFLICT (user_id, product_slug, course_code) DO NOTHING`,
-        [u.id, r.product_slug, code, req.user.id, `NSCT registration #${r.id}, challan ${c.serial}`]
+    // All entitlements and the enrolled state are written in one transaction,
+    // so a failure part-way never leaves a bundle half granted.
+    await db.withTransaction(async (client) => {
+      for (const code of grantCodes) {
+        await client.query(
+          `INSERT INTO nsct_entitlements (user_id, product_slug, course_code, granted_by, notes) VALUES ($1,$2,$3,$4,$5)
+           ON CONFLICT (user_id, product_slug, course_code) DO NOTHING`,
+          [u.id, r.product_slug, code, req.user.id, `NSCT registration #${r.id}, challan ${c.serial}`]
+        );
+      }
+      await client.query(
+        `UPDATE nsct_registrations SET payment_stage = 'enrolled', cleared_by = $1, cleared_at = now(), enrolled_user_id = $2, enrolled_by = $1, enrolled_at = now(), updated_at = now() WHERE id = $3`,
+        [req.user.id, u.id, r.id]
       );
-    }
-    await db.query(
-      `UPDATE nsct_registrations SET payment_stage = 'enrolled', cleared_by = $1, cleared_at = now(), enrolled_user_id = $2, enrolled_by = $1, enrolled_at = now(), updated_at = now() WHERE id = $3`,
-      [req.user.id, u.id, r.id]
-    );
+    });
 
     const emailSubject = freshAccount
       ? 'Welcome to EchoLens NSCT Prep - payment confirmed, your account is ready'

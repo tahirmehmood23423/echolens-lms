@@ -25,6 +25,7 @@ const STEPS = [
 ];
 
 let running = null;
+let lastRun = null; // { at, steps } of the most recent run, shown on the admin dashboard
 
 async function runAll({ log = console.log } = {}) {
   if (running) return running; // a second call joins the run in progress
@@ -40,6 +41,7 @@ async function runAll({ log = console.log } = {}) {
         results.push({ step: name, ok: false, error: e.message, ms: Date.now() - started });
       }
     }
+    lastRun = { at: new Date().toISOString(), steps: results };
     return results;
   })();
   try { return await running; } finally { running = null; }
@@ -52,7 +54,20 @@ async function contentStatus(db) {
     GROUP BY c.id ORDER BY c.section, c.sort_order`);
   const { rows: [migr] } = await db.query(
     "SELECT string_agg(filename, ', ' ORDER BY filename) AS applied FROM schema_migrations WHERE filename LIKE '%nsct%'").catch(() => ({ rows: [{}] }));
+  // Practice MCQs imported from docs/nsct/mcq and the tests built from them.
+  const { rows: practice } = await db.query(`
+    SELECT c.code,
+      (SELECT COUNT(*)::int FROM nsct_questions q WHERE q.course_id = c.id AND q.pool IS NOT NULL AND q.status = 'approved') AS mcqs,
+      (SELECT COUNT(*)::int FROM nsct_tests t WHERE t.course_id = c.id AND t.kind IS NOT NULL AND t.tier <> 'retired') AS tests
+    FROM nsct_courses c ORDER BY c.section, c.sort_order`).catch(() => ({ rows: [] }));
+  let fileMcqs = null;
+  try {
+    fileMcqs = require('./import-mcq').readFiles().reduce((n, f) => n + (Array.isArray(f.data.questions) ? f.data.questions.length : 0), 0);
+  } catch { /* unreadable files are reported by the import step */ }
   return {
+    practice: practice.filter((r) => r.mcqs || r.tests),
+    file_mcqs: fileMcqs,
+    last_run: lastRun,
     core_courses: courses.filter((c) => c.section === 'I').length,
     domain_courses: courses.filter((c) => c.section === 'II').length,
     courses,

@@ -73,6 +73,7 @@ function validate(files, topicsByCourse) {
     if (!Array.isArray(data.questions)) return err(null, 'questions must be an array');
     data.questions.forEach((q) => {
       const id = q.id;
+      const before = errors.length;
       if (!id || !/^[a-z0-9-]+$/i.test(id)) return err(id, 'id must be letters, digits and dashes');
       const code = `${data.course}-${data.pool}-${id}`.toUpperCase();
       if (codes.has(code)) err(id, 'duplicate id');
@@ -100,6 +101,7 @@ function validate(files, topicsByCourse) {
       const key = data.course + '|' + norm(q.stem) + '|' + String(q.code || '').replace(/\s+/g, ' ').trim();
       if (stems.has(key)) err(id, `same question as ${stems.get(key)}`);
       stems.set(key, `${file} [${id}]`);
+      if (errors.length > before) return; // a bad question is never imported
       questions.push({
         code, course: data.course, pool: data.pool, topic_id: topicId, slot: q.slot || null,
         level: q.level, ga: q.ga, competency, difficulty: q.difficulty,
@@ -119,12 +121,17 @@ async function loadTopics(db) {
   return map;
 }
 
-async function importMcqs(db, { check = false, log = console.log } = {}) {
+// strict (CLI and --check): any problem stops the import.
+// Not strict (server start / admin re-import): the problem questions are
+// skipped and logged, and every valid question is still imported, so one bad
+// question or a renamed topic never hides a whole course.
+async function importMcqs(db, { check = false, strict = true, log = console.log } = {}) {
   const files = readFiles();
   const { questions, errors } = validate(files, await loadTopics(db));
   if (errors.length) {
     errors.slice(0, 50).forEach((e) => log('  ' + e));
-    throw new Error(`${errors.length} problems in docs/nsct/mcq; nothing imported`);
+    if (strict || check) throw new Error(`${errors.length} problems in docs/nsct/mcq; nothing imported`);
+    log(`[NSCT] ${errors.length} MCQ problems skipped; importing the ${questions.length} valid questions`);
   }
   log(`MCQ files valid: ${files.length} files, ${questions.length} questions`);
   if (check) return { questions };
@@ -153,9 +160,17 @@ async function importMcqs(db, { check = false, log = console.log } = {}) {
   const { rowCount: retired } = await db.query(
     `UPDATE nsct_questions SET status = 'retired'
      WHERE code ~ '^[A-Z0-9]+-(BASE|STANDARD_FULL|PREMIUM|PREMIUM_FULL)-' AND status <> 'retired' AND NOT (code = ANY($1))`,
-    [questions.map((q) => q.code)]);
+    [errors.length ? [...questions.map((q) => q.code), ...skippedCodes(files)] : questions.map((q) => q.code)]);
   log(`MCQs: ${written} new or changed, ${questions.length - written} unchanged, ${retired} retired`);
   return { questions };
+}
+
+// Codes of every question in the files, valid or not (so skipped ones are not retired).
+function skippedCodes(files) {
+  const out = [];
+  files.forEach(({ data }) => (Array.isArray(data.questions) ? data.questions : [])
+    .forEach((q) => q && q.id && out.push(`${data.course}-${data.pool}-${q.id}`.toUpperCase())));
+  return out;
 }
 
 /** Boot-time hook: import the MCQ files, then rebuild the tests. Throws only with throwOnError. */
@@ -163,7 +178,7 @@ async function autoSeed({ throwOnError = false } = {}) {
   const db = require('../db');
   if (!db.enabled()) return;
   try {
-    await importMcqs(db);
+    await importMcqs(db, { strict: false });
     await require('./build-practice-tests').buildPracticeTests(db);
   } catch (e) {
     console.error('NSCT practice tests seed:', e.message);

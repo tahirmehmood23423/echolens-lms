@@ -155,7 +155,20 @@ async function loadDashboard(el) {
 
 function renderContentStatus(st) {
   const el = document.getElementById('contentStatus');
-  if (el) el.textContent = `${st.core_courses} core courses and ${st.domain_courses} domain courses are in the database (expected 10 and 29).`;
+  if (!el) return;
+  const practice = st.practice || [];
+  const imported = practice.reduce((n, r) => n + r.mcqs, 0);
+  const tests = practice.reduce((n, r) => n + r.tests, 0);
+  let html = `${st.core_courses} core courses and ${st.domain_courses} domain courses are in the database (expected 10 and 29).<br>`
+    + `Practice MCQs: ${imported} in the database` + (st.file_mcqs != null ? ` (${st.file_mcqs} in the deployed files)` : '')
+    + `, ${tests} practice tests built.`;
+  if (practice.length) html += '<br>' + practice.map(r => `${esc(r.code)}: ${r.mcqs} MCQs, ${r.tests} tests`).join(' · ');
+  if (st.last_run) {
+    const failed = st.last_run.steps.filter(s => !s.ok);
+    html += `<br>Last import ${esc(new Date(st.last_run.at).toLocaleString())}: `
+      + (failed.length ? failed.map(s => `<span style="color:#dc2626">${esc(s.step)} failed: ${esc(s.error)}</span>`).join('; ') : 'all steps OK.');
+  }
+  el.innerHTML = html;
 }
 
 async function loadContentStatus() {

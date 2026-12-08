@@ -1,0 +1,760 @@
+{
+ "course": "OOP",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-091",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Id {\n    int v; Id(int v) { this.v = v; }\n    @Override public boolean equals(Object o) { return o instanceof Id && ((Id) o).v == v; }\n    @Override public int hashCode() { return v; }\n}\nId a = new Id(1), b = new Id(1);\nSystem.out.println((a == b) + \" \" + a.equals(b));",
+   "lang": "java",
+   "options": {
+    "A": "false true",
+    "B": "true true",
+    "C": "false false",
+    "D": "true false"
+   },
+   "answer": "A",
+   "explanation": "== compares references (two different objects); equals is overridden to compare ids.",
+   "why": {
+    "A": "Correct: different objects, equal ids.",
+    "B": "The objects are different.",
+    "C": "equals is overridden.",
+    "D": "The two results are reversed."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cm-092",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the main sign that a class should be split?",
+   "options": {
+    "A": "It has several unrelated reasons to change, such as pricing rules and PDF layout in the same class",
+    "B": "It has more than three methods",
+    "C": "It has private fields",
+    "D": "It is used by other classes"
+   },
+   "answer": "A",
+   "explanation": "The single responsibility principle: one reason to change per class.",
+   "why": {
+    "A": "Correct: multiple responsibilities.",
+    "B": "Method count alone is not the test.",
+    "C": "Private fields are good.",
+    "D": "Being used is normal."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cm-093",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "class Rect {\n    int w, h;\npublic:\n    Rect(int a, int b) : w(a), h(b) {}\n    void show() const { cout << w << \" \" << h; }\n};\nint main() { Rect(10, 20).show(); }",
+   "lang": "cpp",
+   "options": {
+    "A": "10 20",
+    "B": "0 0",
+    "C": "It does not compile",
+    "D": "10 0"
+   },
+   "answer": "A",
+   "explanation": "The constructor uses an initialiser list to set both members.",
+   "why": {
+    "A": "Correct: both members initialised.",
+    "B": "The list sets them.",
+    "C": "The code is valid.",
+    "D": "h is set to 20."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "cm-094",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A C++ class has a const int id member. Why must it be set in the initialiser list rather than in the constructor body?",
+   "options": {
+    "A": "const members must be initialised when they are created; assignment in the body is too late",
+    "B": "The body cannot see members",
+    "C": "const members are static",
+    "D": "The initialiser list is faster for every type"
+   },
+   "answer": "A",
+   "explanation": "The same applies to reference members.",
+   "why": {
+    "A": "Correct: const needs initialisation, not assignment.",
+    "B": "The body can see members.",
+    "C": "const is not static.",
+    "D": "Speed is not the main reason here."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "cm-095",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Acc {\n    private int bal = 0;\n    void withdraw(int x) { if (x <= bal) bal -= x; }\n    int bal() { return bal; }\n}\nAcc a = new Acc();\na.withdraw(100);\nSystem.out.println(a.bal());",
+   "lang": "java",
+   "options": {
+    "A": "0",
+    "B": "-100",
+    "C": "It does not compile",
+    "D": "100"
+   },
+   "answer": "A",
+   "explanation": "withdraw refuses amounts above the balance, so the balance stays 0.",
+   "why": {
+    "A": "Correct: the rule protects the balance.",
+    "B": "The withdrawal is refused.",
+    "C": "The code is valid.",
+    "D": "No deposit was made."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "cm-096",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which design keeps a Rectangle's width and height always positive?",
+   "options": {
+    "A": "Private fields, validated in the constructor and in every method that changes them",
+    "B": "Public fields with a comment",
+    "C": "Protected fields",
+    "D": "Static fields"
+   },
+   "answer": "A",
+   "explanation": "Every entry point that changes state must check the rule.",
+   "why": {
+    "A": "Correct: validate at every entry point.",
+    "B": "Comments are not enforcement.",
+    "C": "Subclasses could still break it.",
+    "D": "Static would share one size for all."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "cm-097",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Ticket:\n    next_id = 1\n    def __init__(self):\n        self.id = Ticket.next_id\n        Ticket.next_id += 1\n\nts = [Ticket() for _ in range(3)]\nprint(*[t.id for t in ts])",
+   "lang": "python",
+   "options": {
+    "A": "1 2 3",
+    "B": "1 1 1",
+    "C": "0 1 2",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "The class attribute next_id is shared and incremented for each new object.",
+   "why": {
+    "A": "Correct: ids 1, 2, 3.",
+    "B": "It is incremented each time.",
+    "C": "The first id is 1.",
+    "D": "The code is valid."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "cm-098",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int sum(int a, int b) { return a + b; }\ndouble sum(double a, double b) { return a + b; }\nint main() { cout << sum(5.0, 2.5); }",
+   "lang": "cpp",
+   "options": {
+    "A": "7.5",
+    "B": "7",
+    "C": "It does not compile",
+    "D": "2.5"
+   },
+   "answer": "A",
+   "explanation": "The double overload is chosen because the arguments are doubles.",
+   "why": {
+    "A": "Correct: double version.",
+    "B": "The int version is not chosen.",
+    "C": "The overloads are valid.",
+    "D": "The values are added."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "cm-099",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A class has 6 overloads of save() that differ only in which optional fields are given. What is a cleaner design?",
+   "options": {
+    "A": "One save() that takes a small options object (or a builder)",
+    "B": "Add a 7th overload",
+    "C": "Rename them save1 to save6",
+    "D": "Make them all static"
+   },
+   "answer": "A",
+   "explanation": "A parameter object scales better than many overloads.",
+   "why": {
+    "A": "Correct: parameter object.",
+    "B": "More overloads make it worse.",
+    "C": "Numbered names are unclear.",
+    "D": "static does not reduce overloads."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "cm-100",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Course:\n    def __init__(self, students): self.students = students\n\nroster = [\"Ali\", \"Sara\", \"Zain\"]\nprint(len(Course(roster).students))",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "An error",
+    "C": "None",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "The Course aggregates students passed in from outside, and len counts them.",
+   "why": {
+    "A": "Correct: three students.",
+    "B": "The code is valid.",
+    "C": "len returns a number.",
+    "D": "Students were added."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cm-101",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Continuing the code above, what happens if roster.append(\"Hina\") runs after the Course is created?",
+   "options": {
+    "A": "The course also sees 4 students, because it holds a reference to the same list",
+    "B": "The course still has 3",
+    "C": "An error is raised",
+    "D": "The roster is copied automatically"
+   },
+   "answer": "A",
+   "explanation": "Aggregating a mutable object shares it. Copy it (list(students)) if independence is needed.",
+   "why": {
+    "A": "Correct: shared list.",
+    "B": "The list is the same object.",
+    "C": "The code is valid.",
+    "D": "No copy was made."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cm-102",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct B { void f() { cout << \"B::f \"; } virtual void g() { cout << \"B::g\"; } };\nstruct D : B { void f() { cout << \"D::f \"; } void g() override { cout << \"D::g\"; } };\nint main() { B* p = new D; p->f(); p->g(); }",
+   "lang": "cpp",
+   "options": {
+    "A": "B::f D::g",
+    "B": "D::f D::g",
+    "C": "B::f B::g",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "f is non-virtual, so the static type (B) decides; g is virtual, so the dynamic type (D) decides.",
+   "why": {
+    "A": "Correct: static f, dynamic g.",
+    "B": "f is not virtual.",
+    "C": "g is virtual.",
+    "D": "The code is valid."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "cm-103",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is method overriding?",
+   "options": {
+    "A": "A subclass provides its own version of a method with the same signature as in the parent",
+    "B": "Two methods with the same name and different parameters in one class",
+    "C": "Calling a method twice",
+    "D": "Hiding a field"
+   },
+   "answer": "A",
+   "explanation": "Overriding enables run-time polymorphism; overloading is resolved at compile time.",
+   "why": {
+    "A": "Correct: same signature, new body.",
+    "B": "That is overloading.",
+    "C": "That is repetition.",
+    "D": "That is field hiding."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "cm-104",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "abstract class Emp { abstract double pay(); }\nclass Hourly extends Emp { double pay() { return 15.0; } }\nclass Salaried extends Emp { double pay() { return 20.0; } }\nfor (Emp e : new Emp[]{ new Hourly(), new Salaried() }) System.out.print(e.pay() + \" \");",
+   "lang": "java",
+   "options": {
+    "A": "15.0 20.0",
+    "B": "10.0 10.0",
+    "C": "It does not compile",
+    "D": "15.0 10.0"
+   },
+   "answer": "A",
+   "explanation": "Each Employee subtype overrides pay(); the loop dispatches per object.",
+   "why": {
+    "A": "Correct: each override runs.",
+    "B": "The overrides are used.",
+    "C": "The code is valid.",
+    "D": "The second override returns 20."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "cm-105",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Shape hierarchy adds a new operation, exportSvg(), that every shape must support. What is the cost with plain polymorphism?",
+   "options": {
+    "A": "Every shape class must be edited to add the method",
+    "B": "Only the base class changes",
+    "C": "Nothing changes",
+    "D": "Only callers change"
+   },
+   "answer": "A",
+   "explanation": "Polymorphism makes new types cheap and new operations expensive; the Visitor pattern trades this the other way.",
+   "why": {
+    "A": "Correct: each subclass gains a method.",
+    "B": "Subclasses must implement it.",
+    "C": "Something must change.",
+    "D": "The classes change too."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "cm-106",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct IShape { virtual int area() const = 0; virtual ~IShape() = default; };\nstruct Rect : IShape {\n    int w = 3, h = 4;\n    int area() const override { return w * h; }\n};\nint main() { Rect r; const IShape& s = r; cout << s.area(); }",
+   "lang": "cpp",
+   "options": {
+    "A": "12",
+    "B": "It does not compile",
+    "C": "0",
+    "D": "7"
+   },
+   "answer": "A",
+   "explanation": "Rect implements the pure virtual area(), so it can be created and used through the interface.",
+   "why": {
+    "A": "Correct: 3 x 4.",
+    "B": "The class is concrete.",
+    "C": "area returns 12.",
+    "D": "That is 3 + 4."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "cm-107",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Can a Java interface have a static method?",
+   "options": {
+    "A": "Yes, since Java 8; it is called on the interface name, not on instances",
+    "B": "No, never",
+    "C": "Only if it is abstract",
+    "D": "Only in abstract classes"
+   },
+   "answer": "A",
+   "explanation": "For example, Comparator.naturalOrder() is a static interface method.",
+   "why": {
+    "A": "Correct: static interface methods exist.",
+    "B": "Java 8 added them.",
+    "C": "Static methods have bodies.",
+    "D": "Interfaces support them too."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "cm-108",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "from typing import TypeVar\nT = TypeVar(\"T\")\ndef in_order(xs: list[T]) -> list[T]:\n    return sorted(xs)\n\nprint(in_order([3, 1, 2]))",
+   "lang": "python",
+   "options": {
+    "A": "[1, 2, 3]",
+    "B": "[3, 2, 1]",
+    "C": "An error",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "sorted works on any comparable items; the type hint is documentation only.",
+   "why": {
+    "A": "Correct: ascending order.",
+    "B": "sorted is ascending by default.",
+    "C": "The code is valid.",
+    "D": "sorted returns a list."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "cm-109",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A team writes a generic Cache<K, V>. What should K provide so the cache can use a hash map?",
+   "options": {
+    "A": "Consistent equality and hashing (equals/hashCode or __eq__/__hash__)",
+    "B": "A toString method",
+    "C": "A public constructor",
+    "D": "A static counter"
+   },
+   "answer": "A",
+   "explanation": "Hash-based lookup needs keys whose equality and hash agree.",
+   "why": {
+    "A": "Correct: equality plus hashing.",
+    "B": "Printing is irrelevant.",
+    "C": "Construction is irrelevant.",
+    "D": "Counters are irrelevant."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "cm-110",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "try { throw new java.io.FileNotFoundException(); }\ncatch (java.io.FileNotFoundException e) { System.out.print(\"B\"); }\ncatch (java.io.IOException e) { System.out.print(\"A\"); }",
+   "lang": "java",
+   "options": {
+    "A": "B",
+    "B": "A",
+    "C": "AB",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "FileNotFoundException is caught by its own handler, which comes first.",
+   "why": {
+    "A": "Correct: the more specific handler.",
+    "B": "Only the first matching handler runs.",
+    "C": "Only one handler runs.",
+    "D": "The order is valid."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "cm-111",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "try:\n    n = int(\" 7 \")\n    print(\"converted:\", n)\nexcept ValueError:\n    print(\"bad\")",
+   "lang": "python",
+   "options": {
+    "A": "converted: 7",
+    "B": "An error",
+    "C": "7",
+    "D": "converted: None"
+   },
+   "answer": "A",
+   "explanation": "int(\" 7 \") ignores surrounding spaces, so no exception is raised.",
+   "why": {
+    "A": "Correct: the conversion succeeds.",
+    "B": "int accepts surrounding spaces.",
+    "C": "The prefix is printed.",
+    "D": "A number is converted."
+   },
+   "topic": "Exception handling"
+  },
+  {
+   "id": "cm-112",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Res:\n    def __enter__(self):\n        print(\"open\", end=\" \")\n        return self\n    def __exit__(self, *a):\n        print(\"close\")\n\nwith Res():\n    pass",
+   "lang": "python",
+   "options": {
+    "A": "open close",
+    "B": "open",
+    "C": "close",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "A with block calls __enter__ at the start and __exit__ at the end.",
+   "why": {
+    "A": "Correct: enter then exit.",
+    "B": "__exit__ also runs.",
+    "C": "__enter__ runs first.",
+    "D": "Both methods print."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "cm-113",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A class depends on the current date through datetime.now() inside its methods. Why is it hard to test, and what fixes it?",
+   "options": {
+    "A": "Results change with the real date; pass a clock or date into the class so tests can fix it",
+    "B": "datetime cannot be imported in tests",
+    "C": "Dates are too large",
+    "D": "It is not hard to test"
+   },
+   "answer": "A",
+   "explanation": "Hidden time dependencies make tests flaky.",
+   "why": {
+    "A": "Correct: inject the clock.",
+    "B": "It can be imported.",
+    "C": "Size is not the issue.",
+    "D": "The result varies by day."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "cm-114",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class A:\n    def show(self): print(\"A\")\nclass B(A): pass\nclass C(B):\n    def show(self):\n        print(\"C\", end=\" \")\n        super().show()\n\nC().show()",
+   "lang": "python",
+   "options": {
+    "A": "C A",
+    "B": "A C",
+    "C": "C",
+    "D": "A"
+   },
+   "answer": "A",
+   "explanation": "C.show prints C, then calls super().show(), which reaches A because B does not define show.",
+   "why": {
+    "A": "Correct: C, then the inherited A version.",
+    "B": "C prints first.",
+    "C": "super() also runs.",
+    "D": "C's own print runs first."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "cm-115",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class A:\n    def __len__(self): return 1\nclass B:\n    def __len__(self): return 2\n\nprint(len(A()) + len(B()))",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "An error",
+    "C": "None",
+    "D": "2"
+   },
+   "answer": "A",
+   "explanation": "len works on any object with __len__; both classes provide it.",
+   "why": {
+    "A": "Correct: 1 + 2.",
+    "B": "Both support len.",
+    "C": "A number is printed.",
+    "D": "Both lengths are added."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "cm-116",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which design principle is summarised as \"favour composition over inheritance\"?",
+   "options": {
+    "A": "Build behaviour by combining objects rather than by deep class hierarchies",
+    "B": "Never use inheritance",
+    "C": "Always use multiple inheritance",
+    "D": "Put everything in one class"
+   },
+   "answer": "A",
+   "explanation": "Composition is more flexible and less coupled.",
+   "why": {
+    "A": "Correct: prefer combining objects.",
+    "B": "Inheritance is still used for true is-a.",
+    "C": "That is not the principle.",
+    "D": "That is a god class."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cm-117",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "class Safe {\n    int code = 5;\n    friend class Auditor;\n};\nstruct Auditor { int peek(const Safe& s) { return s.code; } };\nint main() { Safe s; cout << Auditor().peek(s); }",
+   "lang": "cpp",
+   "options": {
+    "A": "5",
+    "B": "It does not compile",
+    "C": "0",
+    "D": "Garbage"
+   },
+   "answer": "A",
+   "explanation": "A friend class can read the private member.",
+   "why": {
+    "A": "Correct: friend access.",
+    "B": "Friend classes may access private members.",
+    "C": "The value is 5.",
+    "D": "The member is initialised."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "cm-118",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does a static method not take part in polymorphism?",
+   "options": {
+    "A": "It is bound to the class at compile time and has no object to dispatch on",
+    "B": "It runs too fast",
+    "C": "It cannot have parameters",
+    "D": "It is always private"
+   },
+   "answer": "A",
+   "explanation": "Dynamic dispatch needs an object's run-time type.",
+   "why": {
+    "A": "Correct: no object, no dispatch.",
+    "B": "Speed is unrelated.",
+    "C": "It can have parameters.",
+    "D": "It can be public."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "cm-119",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "template <typename T>\nstruct Pair { T a, b; bool same() const { return a == b; } };\nint main() { cout << Pair<int>{2, 2}.same() << \" \" << Pair<string>{\"x\", \"y\"}.same(); }",
+   "lang": "cpp",
+   "options": {
+    "A": "1 0",
+    "B": "0 1",
+    "C": "1 1",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The class template Pair compares its two members of type T.",
+   "why": {
+    "A": "Correct: equal then unequal.",
+    "B": "The first pair is equal.",
+    "C": "The second pair differs.",
+    "D": "The template is valid."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "cm-120",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A library function cannot parse a date. Which is the best behaviour?",
+   "options": {
+    "A": "Throw a specific exception (such as DateParseError) with the bad input in the message",
+    "B": "Return today's date",
+    "C": "Print an error and return null silently",
+    "D": "Exit the program"
+   },
+   "answer": "A",
+   "explanation": "Callers can decide how to handle a specific, informative error.",
+   "why": {
+    "A": "Correct: specific, informative exception.",
+    "B": "That hides the error with wrong data.",
+    "C": "Silent nulls cause later crashes.",
+    "D": "Libraries should not exit the program."
+   },
+   "topic": "Exception handling"
+  }
+ ]
+}

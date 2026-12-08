@@ -1,0 +1,726 @@
+{
+ "course": "DB",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ix-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "What is the main purpose of a database index?",
+   "options": {
+    "A": "To speed up lookups by avoiding a full table scan",
+    "B": "To store backups",
+    "C": "To enforce user passwords",
+    "D": "To compress the table"
+   },
+   "answer": "A",
+   "explanation": "Like a book index, it points to rows by key.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Backups are separate.",
+    "C": "Passwords are security.",
+    "D": "Compression is different."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What data structure do most relational indexes use?",
+   "options": {
+    "A": "B+ tree",
+    "B": "Linked list",
+    "C": "Stack",
+    "D": "Queue"
+   },
+   "answer": "A",
+   "explanation": "Balanced, ordered and shallow, so lookups take few disk reads.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Lists require linear scans.",
+    "C": "Stacks are not searchable.",
+    "D": "Queues are not searchable."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-03",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Roughly how does lookup cost in a B+ tree grow with n rows?",
+   "options": {
+    "A": "O(log n)",
+    "B": "O(n)",
+    "C": "O(n²)",
+    "D": "O(1) always"
+   },
+   "answer": "A",
+   "explanation": "The tree is shallow; a few levels cover millions of rows.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is a full scan.",
+    "C": "That is far worse.",
+    "D": "Hash lookups are O(1) on average, B+ trees are logarithmic."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which statement creates an index on student(name)?",
+   "options": {
+    "A": "CREATE INDEX idx_student_name ON student(name);",
+    "B": "ADD INDEX student.name;",
+    "C": "INDEX student(name);",
+    "D": "MAKE INDEX name FROM student;"
+   },
+   "answer": "A",
+   "explanation": "Standard CREATE INDEX syntax.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Not valid SQL.",
+    "C": "Missing CREATE.",
+    "D": "Not valid SQL."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is the difference between a clustered and a non-clustered index?",
+   "options": {
+    "A": "A clustered index defines the physical order of the table rows; a non-clustered index is a separate structure pointing to rows",
+    "B": "Clustered is always faster for all queries",
+    "C": "Non-clustered holds no keys",
+    "D": "They are identical"
+   },
+   "answer": "A",
+   "explanation": "A table has at most one clustered index.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "It depends on the query.",
+    "C": "It holds keys and pointers.",
+    "D": "They differ in storage."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which index is created automatically with a PRIMARY KEY or UNIQUE constraint?",
+   "options": {
+    "A": "A unique index",
+    "B": "A full-text index",
+    "C": "A hash index on every column",
+    "D": "No index"
+   },
+   "answer": "A",
+   "explanation": "The index enforces uniqueness efficiently.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Full-text must be requested.",
+    "C": "Not on every column.",
+    "D": "An index is created."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Which query benefits most from an index on student(roll_no)?",
+   "options": {
+    "A": "SELECT * FROM student WHERE roll_no = 5012;",
+    "B": "SELECT COUNT(*) FROM student;",
+    "C": "SELECT * FROM student WHERE roll_no + 0 > -1;",
+    "D": "SELECT * FROM student;"
+   },
+   "answer": "A",
+   "explanation": "An equality lookup on the indexed column uses the index.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Counting all rows does not need a key lookup.",
+    "C": "The expression hides the column from the index.",
+    "D": "Reading everything needs a scan."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "An index exists on email. Why can WHERE LOWER(email) = 'a@x.com' ignore it?",
+   "options": {
+    "A": "The index stores the original values, not LOWER(email), so the function prevents using it",
+    "B": "Indexes only work with numbers",
+    "C": "LOWER is not allowed",
+    "D": "Indexes only work with primary keys"
+   },
+   "answer": "A",
+   "explanation": "Create an expression index on LOWER(email).",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Indexes work on text too.",
+    "C": "LOWER is valid.",
+    "D": "Any column can be indexed."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "Why does WHERE name LIKE '%khan' usually not use an ordinary B-tree index on name?",
+   "options": {
+    "A": "A leading wildcard means the order of the index cannot narrow the search",
+    "B": "LIKE is invalid",
+    "C": "Names cannot be indexed",
+    "D": "B-trees only support numbers"
+   },
+   "answer": "A",
+   "explanation": "LIKE 'khan%' can use the index.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "LIKE is valid.",
+    "C": "Names can be indexed.",
+    "D": "B-trees support text."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-10",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What is a composite (multi-column) index on (dept, cgpa)?",
+   "options": {
+    "A": "An index ordered by dept, then cgpa within each dept",
+    "B": "Two separate indexes",
+    "C": "An index on cgpa then dept",
+    "D": "A hash of both"
+   },
+   "answer": "A",
+   "explanation": "Column order matters.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "It is one structure.",
+    "C": "The order is dept first.",
+    "D": "It is ordered, not hashed."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "With an index on (dept, cgpa), which filter can use it effectively?",
+   "options": {
+    "A": "WHERE dept = 'CS' AND cgpa > 3",
+    "B": "WHERE cgpa > 3 only",
+    "C": "WHERE cgpa = 3.5 only",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "The leftmost column is needed (leftmost-prefix rule).",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "cgpa alone skips the leading column.",
+    "C": "Same problem.",
+    "D": "The first one works."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-12",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What is the main cost of adding many indexes to a table?",
+   "options": {
+    "A": "Slower INSERT, UPDATE and DELETE and more storage",
+    "B": "Slower SELECT always",
+    "C": "Lost data",
+    "D": "Broken foreign keys"
+   },
+   "answer": "A",
+   "explanation": "Each write must update every index.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Reads usually get faster.",
+    "C": "Data is not lost.",
+    "D": "Foreign keys are unaffected."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-13",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Which column is the best index candidate?",
+   "options": {
+    "A": "A column used often in WHERE or JOIN with many distinct values",
+    "B": "A column that is rarely queried",
+    "C": "A boolean column in a huge table with 50/50 values",
+    "D": "A column with one value for all rows"
+   },
+   "answer": "A",
+   "explanation": "High selectivity gives the most benefit.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "No query benefits.",
+    "C": "Low selectivity makes the index weak.",
+    "D": "No selectivity at all."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-14",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What is a covering index?",
+   "options": {
+    "A": "An index that contains all columns a query needs, so the table need not be read",
+    "B": "An index on every column",
+    "C": "An index on a view",
+    "D": "A backup index"
+   },
+   "answer": "A",
+   "explanation": "Also called an index-only scan.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That would be wasteful.",
+    "C": "Views are a different topic.",
+    "D": "Backups are separate."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-15",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What does EXPLAIN show?",
+   "options": {
+    "A": "The query plan the optimiser chose, such as index scan or sequential scan",
+    "B": "The table's rows",
+    "C": "Backup history",
+    "D": "User privileges"
+   },
+   "answer": "A",
+   "explanation": "Use it to check whether an index is used.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is SELECT.",
+    "C": "Not backup information.",
+    "D": "Privileges are elsewhere."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-16",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What is a sequential (full table) scan?",
+   "options": {
+    "A": "Reading every row of the table to find matches",
+    "B": "Reading only the index",
+    "C": "Reading the log",
+    "D": "Reading one row"
+   },
+   "answer": "A",
+   "explanation": "Fine for small tables or when most rows match.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is an index scan.",
+    "C": "The log is for recovery.",
+    "D": "That is a point lookup."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-17",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "When is a hash index suited?",
+   "options": {
+    "A": "Equality lookups, not range queries",
+    "B": "Range queries",
+    "C": "Sorting",
+    "D": "Prefix searches"
+   },
+   "answer": "A",
+   "explanation": "Hashing has no order.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Hash order is lost.",
+    "C": "Sorting needs order.",
+    "D": "Prefix needs order."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-18",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Which query cannot use a hash index but can use a B+ tree index on score?",
+   "options": {
+    "A": "WHERE score BETWEEN 60 AND 80",
+    "B": "WHERE score = 70",
+    "C": "WHERE score = 85",
+    "D": "WHERE score = 50"
+   },
+   "answer": "A",
+   "explanation": "Ranges need ordered keys.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Equality works for hash.",
+    "C": "Equality works for hash.",
+    "D": "Equality works for hash."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A table has 1,000,000 rows and a B+ tree with fan-out about 100. Roughly how many levels does it have?",
+   "options": {
+    "A": "About 3",
+    "B": "About 1,000",
+    "C": "About 100,000",
+    "D": "About 1"
+   },
+   "answer": "A",
+   "explanation": "100³ = 1,000,000, so three levels.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "The tree is far shallower.",
+    "C": "That would be a list.",
+    "D": "One node cannot hold 10⁶ keys."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-20",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A query joining orders to customers on customer_id is slow. orders.customer_id has no index. What helps?",
+   "options": {
+    "A": "Create an index on orders(customer_id)",
+    "B": "Drop the primary key",
+    "C": "Add more rows",
+    "D": "Disable the join"
+   },
+   "answer": "A",
+   "explanation": "Foreign keys are often not indexed automatically.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "The key is needed.",
+    "C": "More rows are worse.",
+    "D": "The join is the requirement."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-21",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What does a UNIQUE index guarantee?",
+   "options": {
+    "A": "No two rows have the same indexed value (NULL rules vary by DBMS)",
+    "B": "Faster inserts",
+    "C": "Sorted output always",
+    "D": "Encrypted data"
+   },
+   "answer": "A",
+   "explanation": "It is how UNIQUE constraints are enforced.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Inserts become slower.",
+    "C": "Sorting is not guaranteed.",
+    "D": "It does not encrypt."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-22",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "What is a partial (filtered) index?",
+   "options": {
+    "A": "An index built only on rows meeting a condition, such as WHERE active",
+    "B": "An index on half the columns",
+    "C": "An index that is partly built",
+    "D": "A temporary index"
+   },
+   "answer": "A",
+   "explanation": "Smaller and cheaper for common filters.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Columns are not halved.",
+    "C": "It is complete.",
+    "D": "It is permanent."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-23",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "Index statistics are stale after a big bulk load, and the optimiser picks poor plans. What is the usual fix?",
+   "options": {
+    "A": "Update statistics (ANALYZE) so the optimiser has accurate row counts",
+    "B": "Delete the indexes",
+    "C": "Restart the computer",
+    "D": "Rename the table"
+   },
+   "answer": "A",
+   "explanation": "Plans depend on statistics.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Indexes are not the problem.",
+    "C": "Restarts do not refresh stats.",
+    "D": "Names are irrelevant."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-24",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Which index type is designed for text search over documents?",
+   "options": {
+    "A": "Full-text (inverted) index",
+    "B": "B+ tree on the whole text",
+    "C": "Bitmap on text",
+    "D": "Hash on text"
+   },
+   "answer": "A",
+   "explanation": "It maps words to documents.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "B-trees on long text are poor for word search.",
+    "C": "Bitmaps suit low-cardinality columns.",
+    "D": "Hash only does equality."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-25",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "When does a bitmap index work well?",
+   "options": {
+    "A": "Low-cardinality columns such as gender or status in read-heavy analytics",
+    "B": "Unique IDs",
+    "C": "Highly updated OLTP tables",
+    "D": "Long text"
+   },
+   "answer": "A",
+   "explanation": "Few distinct values compress well.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "IDs have many values.",
+    "C": "Updates are costly.",
+    "D": "Text is high-cardinality."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-26",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A query ORDER BY cgpa DESC LIMIT 10 runs fast with an index on cgpa. Why?",
+   "options": {
+    "A": "The index is already ordered, so the top 10 are read directly without sorting the table",
+    "B": "LIMIT is free",
+    "C": "DESC is cheap",
+    "D": "Indexes store the whole table"
+   },
+   "answer": "A",
+   "explanation": "Index order avoids the sort.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "LIMIT alone still needs ordering.",
+    "C": "DESC is not the reason.",
+    "D": "It stores keys and pointers."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-27",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which is a bad reason to add an index?",
+   "options": {
+    "A": "\"More indexes always make everything faster\"",
+    "B": "A frequent slow WHERE filter",
+    "C": "A join column with no index",
+    "D": "A uniqueness requirement"
+   },
+   "answer": "A",
+   "explanation": "Every index costs writes and space.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is a good reason.",
+    "C": "That is a good reason.",
+    "D": "That is a good reason."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-28",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What is index selectivity?",
+   "options": {
+    "A": "The fraction of rows a given value matches; lower means more selective and better for indexing",
+    "B": "The number of indexes",
+    "C": "The key length",
+    "D": "The disk speed"
+   },
+   "answer": "A",
+   "explanation": "A unique ID is highly selective.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Count is unrelated.",
+    "C": "Length is unrelated.",
+    "D": "Disk speed is hardware."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-29",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which command removes an index?",
+   "options": {
+    "A": "DROP INDEX idx_student_name;",
+    "B": "DELETE INDEX idx_student_name;",
+    "C": "REMOVE idx_student_name;",
+    "D": "TRUNCATE INDEX idx_student_name;"
+   },
+   "answer": "A",
+   "explanation": "DROP removes the structure; the table data stays.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "DELETE is for rows.",
+    "C": "Not valid SQL.",
+    "D": "TRUNCATE is for tables."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "ix-30",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "Querying a 10-row table, the optimiser ignores an available index. Is that a bug?",
+   "options": {
+    "A": "No: scanning 10 rows is cheaper than the index lookup",
+    "B": "Yes, indexes must always be used",
+    "C": "Yes, the index is corrupt",
+    "D": "No, because indexes cannot be used on small tables"
+   },
+   "answer": "A",
+   "explanation": "The cost-based optimiser picks the cheapest plan.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Optimisers compare costs.",
+    "C": "Nothing suggests corruption.",
+    "D": "Small tables can use indexes; it is just not worth it."
+   },
+   "topic": "Indexes"
+  }
+ ]
+}

@@ -5863,6 +5863,7 @@ if (looksLikeProductionDeploy && !db.enabled()) {
           await require('./nsct/import-is-notes').autoSeed();
           await require('./nsct/import-ds-notes').autoSeed();
           await require('./nsct/import-guide-notes').autoSeed();
+          await require('./nsct/import-domain-courses').autoSeed();
         } catch (e) {
           console.error('NSCT auto-seed error (non-fatal):', e.message);
         }

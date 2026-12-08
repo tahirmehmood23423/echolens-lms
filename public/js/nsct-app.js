@@ -573,6 +573,27 @@ const sampleDataCache = {}; // keyed by course code
 const bankDataCache = {};   // keyed by course code
 let _topicBankSets = null;  // { code, course, sets: [[q,...], ...] }
 
+// ---- Course categories: Computing Core (Section I) then one group per BS programme (Section II) ----
+const PROGRAMME_NAMES = {
+  AI: 'BS Artificial Intelligence', CS: 'BS Computer Science', SE: 'BS Software Engineering',
+  DS: 'BS Data Science', CY: 'BS Cyber Security', BI: 'BS Bioinformatics', ISY: 'BS Information Systems',
+  MG: 'BS Multimedia & Gaming', IT: 'BS Information Technology', CE: 'BS Computer Engineering',
+};
+function groupCourses(courses) {
+  const groups = [{ key: 'core', label: 'Computing Core', sub: 'Section I · all programmes', courses: [] }];
+  const byProg = {};
+  courses.forEach(c => {
+    if (c.section !== 'II') { groups[0].courses.push(c); return; }
+    const k = c.programme || 'OTHER';
+    if (!byProg[k]) {
+      byProg[k] = { key: k, label: PROGRAMME_NAMES[k] || k, sub: 'Domain Core · Section II', courses: [] };
+      groups.push(byProg[k]);
+    }
+    byProg[k].courses.push(c);
+  });
+  return groups.filter(g => g.courses.length);
+}
+
 async function getCoursesCached() {
   if (!coursesCache) {
     const data = await api('/courses');
@@ -605,13 +626,17 @@ async function renderStudySidebar(activeCode) {
   try {
     const courses = await getCoursesCached();
     let html = '';
-    courses.forEach(c => {
+    const groups = groupCourses(courses);
+    groups.forEach(g => {
+    if (groups.length > 1) html += '<div class="study-group-label">' + esc(g.label) + '</div>';
+    g.courses.forEach(c => {
       const isActive = c.code === activeCode;
       const meta = courseMeta(c.code);
       html += '<div class="study-course-row' + (isActive ? ' active' : '') + '" onclick="location.hash=\'#lesson/' + esc(c.code) + '\'">'
         + '<span class="study-course-dot" style="background:' + meta.color + ';"></span>'
         + '<span class="study-course-name">' + esc(c.name) + '</span>'
         + '</div>';
+    });
     });
     sidebar.innerHTML = html;
   } catch (ex) {
@@ -630,9 +655,11 @@ async function showLessons() {
     const data = await api('/courses');
     coursesCache = data.courses;
     let html = '<h2 style="color:var(--navy); margin-bottom:8px;">Sample Lessons</h2>';
-    html += '<p class="mb-24" style="color:var(--gray-500);">One free topic per Computing Core course - pick one from the sidebar, or below. Each includes notes and 20 practice questions.</p>';
+    html += '<p class="mb-24" style="color:var(--gray-500);">One free topic per course. Computing Core courses are common to every programme; Domain Core courses are grouped by your BS programme.</p>';
+    groupCourses(data.courses).forEach(g => {
+    html += '<h3 class="course-group-title">' + esc(g.label) + ' <span class="course-group-sub">' + esc(g.sub) + '</span></h3>';
     html += '<div class="course-grid">';
-    data.courses.forEach(c => {
+    g.courses.forEach(c => {
       const free = c.topics.find(t => t.is_free);
       const samplePractice = c.practice_sample || c.practice || { done: 0, correct: 0 };
       const bankPractice = c.practice_bank || { done: 0, correct: 0 };
@@ -640,10 +667,14 @@ async function showLessons() {
       html += '<div class="card course-card" onclick="location.hash=\'#lesson/' + esc(c.code) + '\'">';
       html += '<h3>' + esc(c.name) + '</h3>';
       if (free) html += '<p class="topic">' + esc(free.title) + '</p>';
-      html += '<p class="progress">20 sample questions'
-        + (samplePractice.done > 0 ? ' &middot; ' + samplePractice.done + ' done, ' + samplePractice.correct + ' correct' : '')
-        + '</p>';
-      html += '<div class="progress-bar"><div class="progress-bar-fill" style="width:' + pct + '%"></div></div>';
+      if (c.section === 'II') {
+        html += '<p class="progress">' + c.topics.length + ' topics</p>';
+      } else {
+        html += '<p class="progress">20 sample questions'
+          + (samplePractice.done > 0 ? ' &middot; ' + samplePractice.done + ' done, ' + samplePractice.correct + ' correct' : '')
+          + '</p>';
+        html += '<div class="progress-bar"><div class="progress-bar-fill" style="width:' + pct + '%"></div></div>';
+      }
       if (c.bank_count) {
         html += '<p class="progress" style="margin-top:6px;">' + c.bank_count + ' bank questions'
           + (bankPractice.done > 0 ? ' &middot; ' + bankPractice.done + ' done' : '') + '</p>';
@@ -651,6 +682,7 @@ async function showLessons() {
       html += '</div>';
     });
     html += '</div>';
+    });
     area.innerHTML = html;
     track('sample_open');
   } catch (ex) {
@@ -684,15 +716,17 @@ async function showLesson(code) {
     html += '<div class="lesson-hero-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + meta.icon + '</svg></div>';
     html += '<div class="lesson-hero-text"><div class="lesson-hero-label">' + (paid ? 'Full Course' : 'Free Sample') + '</div>';
     html += '<h1 class="lesson-hero-title">' + esc(course.name) + '</h1>';
-    html += '<p class="lesson-hero-topic">' + data.topics.length + ' topics · 20 sample questions</p></div></div>';
+    const nq = data.questions.length;
+    html += '<p class="lesson-hero-topic">' + data.topics.length + ' topics' + (nq ? ' · ' + nq + ' sample questions' : '') + '</p></div></div>';
 
-    // ---- BIG 20-MCQ CTA (the main entry point) ----
+    // ---- BIG sample-MCQ CTA (the main entry point, only when the course has sample questions) ----
+    if (nq) {
     html += '<div class="course-entry-mcq-card">';
     html += '<div class="course-entry-mcq-left">';
     html += '<div class="course-entry-mcq-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>';
     html += '<div>';
-    html += '<div class="course-entry-mcq-title">Start with the 20 Sample Questions</div>';
-    html += '<div class="course-entry-mcq-sub">Test your baseline knowledge before diving into topics. ' + (done > 0 ? done + ' of 20 attempted · ' + correct + ' correct.' : 'No attempts yet.') + '</div>';
+    html += '<div class="course-entry-mcq-title">Start with the ' + nq + ' Sample Questions</div>';
+    html += '<div class="course-entry-mcq-sub">Test your baseline knowledge before diving into topics. ' + (done > 0 ? done + ' of ' + nq + ' attempted · ' + correct + ' correct.' : 'No attempts yet.') + '</div>';
     if (done > 0) {
       html += '<div class="course-entry-progress-bar"><div class="course-entry-progress-fill" style="width:' + pct + '%"></div></div>';
     }
@@ -700,6 +734,7 @@ async function showLesson(code) {
     html += '<a href="#practice/' + code + '" class="btn btn-primary course-entry-mcq-btn">'
       + (done > 0 ? 'Retake Questions' : 'Attempt Now') + '</a>';
     html += '</div>';
+    }
 
     // ---- Topic list ----
     html += '<div class="course-topics-section">';
@@ -742,7 +777,7 @@ async function showLesson(code) {
       + '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Course Overview</span></div>';
     html += '<div class="quick-panel-body">';
     html += '<div class="quick-panel-row"><span class="quick-label">Topics</span><span class="quick-val">' + data.topics.length + '</span></div>';
-    html += '<div class="quick-panel-row"><span class="quick-label">Sample MCQs</span><span class="quick-val">20</span></div>';
+    if (nq) html += '<div class="quick-panel-row"><span class="quick-label">Sample MCQs</span><span class="quick-val">' + nq + '</span></div>';
     if (done > 0) html += '<div class="quick-panel-row"><span class="quick-label">Your Score</span><span class="quick-val quick-score">' + correct + ' / ' + done + '</span></div>';
     html += '<div class="quick-panel-row"><span class="quick-label">Access</span><span class="quick-val">' + (paid ? '✓ Full' : 'Free topic') + '</span></div>';
     html += '</div>';

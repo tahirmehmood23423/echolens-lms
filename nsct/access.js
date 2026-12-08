@@ -6,6 +6,7 @@ const PRODUCTS = {
   free:              { bank: false, paid_notes: false, mock: false },
   mock_pass:         { bank: false, paid_notes: false, mock: true },
   single_course:     { bank: 'scoped', paid_notes: 'scoped', mock: false },
+  bundle_5:          { bank: 'scoped', paid_notes: 'scoped', mock: false },
   complete_pack:     { bank: true, paid_notes: true, mock: true },
   pro:               { bank: true, paid_notes: true, mock: true },
   university_licence:{ bank: true, paid_notes: true, mock: true },
@@ -18,6 +19,18 @@ async function userEntitlements(userId) {
     [userId]
   );
   return rows;
+}
+
+// True when the user has any entitlement row, including expired or revoked
+// ones. The enrolled-registration fallback is only for legacy users with no
+// rows at all, so an expired entitlement never turns back into access.
+async function hasAnyEntitlementRow(userId) {
+  try {
+    const { rows } = await db.query('SELECT 1 FROM nsct_entitlements WHERE user_id = $1 LIMIT 1', [userId]);
+    return rows.length > 0;
+  } catch {
+    return false;
+  }
 }
 
 async function isEnrolled(userId) {
@@ -38,14 +51,16 @@ async function checkAccess(userId, courseCode, contentType) {
     return true;
   }
 
-  // Anyone with payment_stage = 'enrolled' in registrations gets full paid access
-  if (contentType === 'bank_questions' || contentType === 'paid_notes' || contentType === 'mock_test') {
-    if (await isEnrolled(userId)) return true;
-  }
-
-  // Fall back to entitlement-based access (manual grants, university batches, etc.)
+  // Entitlements decide access (enrollment writes them, scoped to the picked
+  // courses for Single Course and Bundle of 5). An enrolled registration with
+  // no entitlement rows (older enrollments) keeps full paid access.
   const entitlements = await userEntitlements(userId);
-  if (!entitlements.length) return false;
+  if (!entitlements.length) {
+    if (contentType === 'bank_questions' || contentType === 'paid_notes' || contentType === 'mock_test') {
+      return !(await hasAnyEntitlementRow(userId)) && isEnrolled(userId);
+    }
+    return false;
+  }
 
   for (const ent of entitlements) {
     const product = PRODUCTS[ent.product_slug];
@@ -69,8 +84,8 @@ async function checkAccess(userId, courseCode, contentType) {
 }
 
 async function userAccessSummary(userId) {
-  const enrolled = await isEnrolled(userId);
   const entitlements = await userEntitlements(userId);
+  const enrolled = !entitlements.length && !(await hasAnyEntitlementRow(userId)) && await isEnrolled(userId);
 
   const result = {
     has_paid: enrolled || entitlements.length > 0,
@@ -112,4 +127,54 @@ async function userAccessSummary(userId) {
   return result;
 }
 
-module.exports = { checkAccess, userEntitlements, userAccessSummary, PRODUCTS };
+// Practice tests by package (see migrations/0015_nsct_practice_tests.sql):
+//   courses  - course mocks and subtopic tests of the base tier ('all' or scoped to course_code)
+//   standard - the 3 full NSCT mocks
+//   premium  - every premium-tier test
+const TEST_TIERS = {
+  single_course:      { courses: 'scoped' },
+  bundle_5:           { courses: 'scoped' },
+  mock_pass:          { standard: true },
+  complete_pack:      { courses: 'all', standard: true },
+  university_licence: { courses: 'all', standard: true },
+  pro:                { courses: 'all', standard: true, premium: true },
+};
+
+function mergeTestTier(acc, slug, courseCode) {
+  const t = TEST_TIERS[slug];
+  if (!t) return;
+  if (t.courses === 'all' || (t.courses === 'scoped' && !courseCode)) acc.courses = 'all';
+  else if (t.courses === 'scoped' && acc.courses !== 'all' && !acc.courses.includes(courseCode)) acc.courses.push(courseCode);
+  if (t.standard) acc.standard = true;
+  if (t.premium) acc.premium = true;
+}
+
+async function testAccess(user) {
+  const acc = { courses: [], standard: false, premium: false };
+  if (!user) return acc;
+  if (user.role === 'admin') return { courses: 'all', standard: true, premium: true };
+  const entitlements = await userEntitlements(user.id);
+  entitlements.forEach((e) => mergeTestTier(acc, e.product_slug, e.course_code));
+  if (!entitlements.length && !(await hasAnyEntitlementRow(user.id))) {
+    // Enrolled through a registration whose entitlement row is missing:
+    // fall back to the registered package and its chosen courses.
+    try {
+      const { rows } = await db.query(
+        `SELECT product_slug, course_codes FROM nsct_registrations
+         WHERE enrolled_user_id = $1 AND payment_stage = 'enrolled'`, [user.id]);
+      rows.forEach((r) => {
+        const codes = r.course_codes && r.course_codes.length ? r.course_codes : [null];
+        codes.forEach((c) => mergeTestTier(acc, r.product_slug, c));
+      });
+    } catch { /* registrations table not migrated */ }
+  }
+  return acc;
+}
+
+function canTakeTest(acc, test) {
+  if (test.tier === 'premium') return !!acc.premium;
+  if (test.kind === 'full_mock') return !!acc.standard;
+  return acc.courses === 'all' || acc.courses.includes(test.course_code);
+}
+
+module.exports = { checkAccess, userEntitlements, userAccessSummary, testAccess, canTakeTest, PRODUCTS, TEST_TIERS };

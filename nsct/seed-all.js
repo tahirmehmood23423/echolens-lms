@@ -21,6 +21,7 @@ const STEPS = [
   ['DS notes', () => require('./import-ds-notes').autoSeed()],
   ['Guide notes (AI, SE, AOA, OS, CN)', () => require('./import-guide-notes').autoSeed()],
   ['Domain courses', () => require('./import-domain-courses').autoSeed()],
+  ['Practice MCQs and tests', () => require('./import-mcq').autoSeed({ throwOnError: true })],
 ];
 
 let running = null;

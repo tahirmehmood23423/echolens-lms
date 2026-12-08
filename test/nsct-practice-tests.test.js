@@ -1,0 +1,118 @@
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert');
+const { planAllTests, packageTests, duplicatesInPackage } = require('../nsct/build-practice-tests');
+const { validate } = require('../nsct/import-mcq');
+const { PROGRAMMES } = require('../nsct/domain-courses');
+
+// Synthetic catalogue: 10 core courses + every domain course, 2 topics each.
+function catalogue({ perPool }) {
+  let qid = 0;
+  const core = ['PF', 'OOP', 'DB', 'DS', 'IS', 'AI', 'CN', 'SE', 'OS', 'AOA'].map((code, i) => ({ code, section: 'I', sort_order: i }));
+  const domain = [];
+  PROGRAMMES.forEach((p) => p.courses.forEach((c) => { if (!domain.some((d) => d.code === c.code)) domain.push({ code: c.code, section: 'II', sort_order: 100 + domain.length }); }));
+  return [...core, ...domain].map((c, ci) => {
+    const topics = [1, 2].map((n) => ({ id: ci * 10 + n, title: `${c.code} topic ${n}`, sort_order: n }));
+    const questions = [];
+    Object.entries(perPool).forEach(([pool, make]) => make(c, topics).forEach((q) => questions.push({ id: ++qid, code: `${c.code}-${pool}-${String(qid).padStart(6, '0')}`, pool, ...q })));
+    return { ...c, id: ci + 1, name: c.code, topics, questions };
+  });
+}
+
+const fill = (n, topics, slot) => Array.from({ length: n }, (_, i) => ({ topic_id: topics[i % topics.length].id, slot }));
+const perTopic = (n, topics, slot) => topics.flatMap((t) => Array.from({ length: n }, () => ({ topic_id: t.id, slot })));
+
+const FULL = {
+  base: (c, t) => [...perTopic(30, t, 'subtopic'), ...fill(150, t, 'mock')],
+  standard_full: (c, t) => fill(c.section === 'I' ? 15 : 15, t),
+  premium: (c, t) => [...perTopic(70, t, 'subtopic'), ...fill(350, t, 'mock')],
+  premium_full: (c, t) => fill(35, t),
+};
+
+test('a fully written catalogue builds every test at the right size', () => {
+  const courses = catalogue({ perPool: FULL });
+  const { tests, report } = planAllTests(courses);
+  assert.deepStrictEqual(report, []);
+  const n = (kind, tier) => tests.filter((t) => t.kind === kind && t.tier === tier).length;
+  assert.strictEqual(n('course_mock', 'base'), courses.length * 3);
+  assert.strictEqual(n('subtopic_test', 'base'), courses.length * 2 * 3);
+  assert.strictEqual(n('course_mock', 'premium'), courses.length * 7);
+  assert.strictEqual(n('subtopic_test', 'premium'), courses.length * 2 * 7);
+  assert.strictEqual(n('full_mock', 'standard'), PROGRAMMES.length * 3);
+  assert.strictEqual(n('full_mock', 'premium'), PROGRAMMES.length * 7);
+  tests.forEach((t) => {
+    const size = { course_mock: 50, subtopic_test: 10, full_mock: 60 }[t.kind];
+    assert.strictEqual(t.question_ids.length, size, t.code);
+  });
+});
+
+test('no question repeats inside any package, for every programme', () => {
+  const { tests } = planAllTests(catalogue({ perPool: FULL }));
+  ['single', 'standard', 'premium'].forEach((pkg) => PROGRAMMES.forEach((p) => {
+    assert.deepStrictEqual(duplicatesInPackage(packageTests(tests, pkg, p.code)), [], `${pkg}/${p.code}`);
+  }));
+});
+
+test('subtopic tests only use their own topic; full mocks are 45 core + 15 domain', () => {
+  const courses = catalogue({ perPool: FULL });
+  const topicOf = new Map(courses.flatMap((c) => c.questions.map((q) => [q.id, q.topic_id])));
+  const courseOf = new Map(courses.flatMap((c) => c.questions.map((q) => [q.id, c])));
+  const { tests } = planAllTests(courses);
+  tests.filter((t) => t.kind === 'subtopic_test').forEach((t) => t.question_ids.forEach((id) => assert.strictEqual(topicOf.get(id), t.topic_id)));
+  tests.filter((t) => t.kind === 'full_mock').forEach((t) => {
+    const core = t.question_ids.filter((id) => courseOf.get(id).section === 'I').length;
+    assert.strictEqual(core, 45, t.code);
+    const prog = PROGRAMMES.find((p) => p.code === t.programme);
+    t.question_ids.filter((id) => courseOf.get(id).section === 'II')
+      .forEach((id) => assert.ok(prog.courses.some((c) => c.code === courseOf.get(id).code), t.code));
+  });
+});
+
+test('partly written courses build only complete tests and report the gaps', () => {
+  const courses = catalogue({ perPool: { base: (c, t) => (c.code === 'OS' ? perTopic(25, t) : []) } });
+  const { tests, report } = planAllTests(courses);
+  // 25 per topic: 2 complete subtopic tests per topic, the 5 left over are too few for a course mock.
+  assert.strictEqual(tests.filter((t) => t.kind === 'subtopic_test').length, 4);
+  assert.strictEqual(tests.filter((t) => t.kind === 'course_mock').length, 0);
+  assert.ok(report.some((r) => r.startsWith('OS base subtopic')));
+  assert.ok(report.some((r) => r.startsWith('OS base course mock')));
+});
+
+const goodQ = (over = {}) => ({
+  id: 'q-1', topic: 'Scheduling', level: 'Apply', ga: 'GA2', competency: 'Concurrency and synchronization', difficulty: 'medium',
+  stem: 'Three jobs arrive at time 0 with bursts 5, 3 and 1 ms. What is the average waiting time under SJF?',
+  options: { A: '1.67 ms', B: '3.00 ms', C: '4.33 ms', D: '2.33 ms' }, answer: 'A',
+  explanation: 'SJF runs 1, 3, 5: waits are 0, 1 and 4, so the average is 5/3 = 1.67 ms.',
+  why: { A: 'Correct: waits 0, 1, 4 average 1.67 ms.', B: 'This is FCFS-like ordering by arrival.', C: 'Uses the longest job first.', D: 'Adds a burst to each wait.' },
+  ...over,
+});
+const topics = new Map([['OS', new Map([['scheduling', 7]])]]);
+
+test('the MCQ validator accepts a well-formed question and normalises its tags', () => {
+  const { questions, errors } = validate([{ file: 'os.json', data: { course: 'OS', pool: 'base', questions: [goodQ()] } }], topics);
+  assert.deepStrictEqual(errors, []);
+  assert.strictEqual(questions[0].competency, 'concurrency and synchronisation');
+  assert.strictEqual(questions[0].topic_id, 7);
+  assert.strictEqual(questions[0].code, 'OS-BASE-Q-1');
+});
+
+test('the MCQ validator rejects missing why-texts, bad tags, easy premium items and repeats', () => {
+  const bad = [
+    goodQ({ id: 'a', why: { A: 'Correct because of SJF order.', B: 'x', C: 'Uses the longest job first.', D: 'Adds a burst to each wait.' } }),
+    goodQ({ id: 'b', level: 'Remember' }),
+    goodQ({ id: 'c', topic: 'Nope', stem: 'A different stem that is long enough to pass the length check.' }),
+    goodQ({ id: 'd', options: { A: 'All of the above', B: '3', C: '4', D: '5' }, stem: 'Yet another distinct stem for the banned option test.' }),
+  ];
+  const { errors } = validate([
+    { file: 'os.json', data: { course: 'OS', pool: 'base', questions: bad } },
+    { file: 'os-p.json', data: { course: 'OS', pool: 'premium', questions: [goodQ({ id: 'e', stem: 'A premium stem that is long and distinct from all others.' })] } },
+  ], topics);
+  const has = (frag) => assert.ok(errors.some((e) => e.includes(frag)), frag + '\n' + errors.join('\n'));
+  has('[a]: why.B');
+  has('[b]: level');
+  has('[c]: topic');
+  has('[d]: option A uses');
+  has('[b]: same question as');
+  has('[e]: premium questions must be hard');
+});

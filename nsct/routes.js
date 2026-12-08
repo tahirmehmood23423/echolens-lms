@@ -2,7 +2,7 @@
 
 const express = require('express');
 const db = require('../db');
-const { checkAccess, userAccessSummary } = require('./access');
+const { checkAccess, userAccessSummary, testAccess, canTakeTest } = require('./access');
 
 module.exports = function createNsctRouter({ currentUser, authRequired, adminRequired }) {
   const router = express.Router();
@@ -356,9 +356,97 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
 
   router.post('/diagnostic/start', nsctAuth, async (req, res) => {
     try {
-      const userId = req.nsctUser.id;
-      const { rows: [test] } = await db.query("SELECT id, duration_minutes, max_attempts_free FROM nsct_tests WHERE code = 'NSCT-DIAG-01'");
+      const { rows: [test] } = await db.query("SELECT id, code, title, duration_minutes, max_attempts_free FROM nsct_tests WHERE code = 'NSCT-DIAG-01'");
       if (!test) return res.status(500).json({ error: 'Diagnostic test not configured.' });
+      await startAttempt(req, res, test, 'You have used all your free diagnostic attempts.');
+    } catch (err) {
+      console.error('NSCT diagnostic start error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
+
+  // ---------- PRACTICE TESTS (course mocks, subtopic tests, full NSCT mocks) ----------
+
+  async function testsWithStatus(userId, where, params) {
+    const { rows } = await db.query(`
+      SELECT t.id, t.code, t.title, t.kind, t.tier, t.seq, t.programme, t.topic_id, t.duration_minutes,
+             c.code AS course_code, tp.title AS topic_title, tp.sort_order AS topic_sort,
+             (SELECT COUNT(*) FROM nsct_test_questions tq WHERE tq.test_id = t.id)::int AS question_count
+      FROM nsct_tests t
+      LEFT JOIN nsct_courses c ON c.id = t.course_id
+      LEFT JOIN nsct_topics tp ON tp.id = t.topic_id
+      WHERE t.kind IS NOT NULL AND t.tier <> 'retired' AND ${where}
+      ORDER BY t.tier = 'premium', t.kind, tp.sort_order NULLS FIRST, t.seq`, params);
+    const { rows: attempts } = await db.query(`
+      SELECT test_id, COUNT(*) FILTER (WHERE submitted_at IS NOT NULL)::int AS done,
+             MAX(score) FILTER (WHERE submitted_at IS NOT NULL) AS best,
+             MAX(id) FILTER (WHERE submitted_at IS NOT NULL) AS last_attempt_id,
+             MAX(id) FILTER (WHERE submitted_at IS NULL) AS open_attempt_id
+      FROM nsct_attempts WHERE user_id = $1 GROUP BY test_id`, [userId]);
+    const byTest = new Map(attempts.map((a) => [a.test_id, a]));
+    return rows.map((t) => {
+      const a = byTest.get(t.id) || {};
+      return { ...t, attempts: a.done || 0, best: a.best ?? null, last_attempt_id: a.last_attempt_id || null, in_progress: !!a.open_attempt_id };
+    });
+  }
+
+  router.get('/courses/:code/tests', nsctAuth, async (req, res) => {
+    try {
+      const acc = await testAccess(req.nsctUser);
+      const tests = await testsWithStatus(req.nsctUser.id, 'c.code = $1', [req.params.code]);
+      res.json({
+        access: acc,
+        tests: tests.map((t) => ({ ...t, locked: !canTakeTest(acc, t) })),
+      });
+    } catch (err) {
+      console.error('NSCT course tests error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
+
+  router.get('/full-mocks', nsctAuth, async (req, res) => {
+    try {
+      const acc = await testAccess(req.nsctUser);
+      let programme = String(req.query.programme || '').toUpperCase();
+      if (!programme) {
+        const { rows } = await db.query('SELECT programme FROM nsct_profiles WHERE user_id = $1', [req.nsctUser.id]).catch(() => ({ rows: [] }));
+        programme = rows[0] && rows[0].programme ? String(rows[0].programme).toUpperCase() : '';
+      }
+      const tests = await testsWithStatus(req.nsctUser.id, "t.kind = 'full_mock'", []);
+      const programmes = [...new Set(tests.map((t) => t.programme))].sort();
+      if (!programmes.includes(programme)) programme = programmes.includes('CS') ? 'CS' : (programmes[0] || '');
+      res.json({
+        access: acc,
+        programme,
+        programmes,
+        tests: tests.filter((t) => t.programme === programme).map((t) => ({ ...t, locked: !canTakeTest(acc, t) })),
+      });
+    } catch (err) {
+      console.error('NSCT full mocks error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
+
+  router.post('/tests/:code/start', nsctAuth, async (req, res) => {
+    try {
+      const { rows: [test] } = await db.query(`
+        SELECT t.id, t.code, t.title, t.kind, t.tier, t.duration_minutes, t.max_attempts_free, c.code AS course_code
+        FROM nsct_tests t LEFT JOIN nsct_courses c ON c.id = t.course_id
+        WHERE t.code = $1 AND t.kind IS NOT NULL AND t.tier <> 'retired'`, [req.params.code]);
+      if (!test) return res.status(404).json({ error: 'Test not found.' });
+      const acc = await testAccess(req.nsctUser);
+      if (!canTakeTest(acc, test)) return res.status(403).json({ error: 'This test is part of a package you have not unlocked yet.', locked: true });
+      await startAttempt(req, res, test, null);
+    } catch (err) {
+      console.error('NSCT test start error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
+
+  // Starts (or resumes) an attempt at any test. limitMessage: null = unlimited attempts.
+  async function startAttempt(req, res, test, limitMessage) {
+    {
+      const userId = req.nsctUser.id;
 
       const { rows: existing } = await db.query(
         'SELECT id, submitted_at, started_at, option_orders FROM nsct_attempts WHERE user_id = $1 AND test_id = $2 ORDER BY started_at',
@@ -366,8 +454,8 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
       );
 
       const submitted = existing.filter(a => a.submitted_at);
-      if (submitted.length >= test.max_attempts_free) {
-        return res.status(403).json({ error: 'You have used all your free diagnostic attempts.' });
+      if (limitMessage && submitted.length >= test.max_attempts_free) {
+        return res.status(403).json({ error: limitMessage });
       }
 
       const inProgress = existing.find(a => !a.submitted_at);
@@ -397,6 +485,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
         const optionOrders = inProgress.option_orders || {};
 
         return res.json({
+          test: { code: test.code, title: test.title },
           attempt_id: inProgress.id,
           attempt_number: existing.indexOf(inProgress) + 1,
           duration_minutes: test.duration_minutes,
@@ -441,9 +530,10 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
       const courseMap = {};
       courseRows.forEach(c => { courseMap[c.id] = c; });
 
-      trackEvent(userId, 'diagnostic_start', { attempt_id: attempt.id, attempt_number: submitted.length + 1 });
+      trackEvent(userId, test.code === 'NSCT-DIAG-01' ? 'diagnostic_start' : 'test_start', { attempt_id: attempt.id, test: test.code, attempt_number: submitted.length + 1 });
 
       res.json({
+        test: { code: test.code, title: test.title },
         attempt_id: attempt.id,
         attempt_number: submitted.length + 1,
         duration_minutes: test.duration_minutes,
@@ -458,11 +548,28 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
           saved: null,
         })),
       });
-    } catch (err) {
-      console.error('NSCT diagnostic start error:', err);
-      res.status(500).json({ error: 'Something went wrong.' });
     }
-  });
+  }
+
+  // Saves answers for an unsubmitted attempt. Only questions that belong to the
+  // attempt's own test are accepted, so no other test's content can be pulled
+  // into a review, and nothing is written once the attempt is submitted.
+  async function saveAnswers(attemptId, answers) {
+    for (const ans of answers) {
+      const qid = parseInt(ans && ans.question_id);
+      if (!qid) continue;
+      const chosen = ['A', 'B', 'C', 'D'].includes(ans.chosen) ? ans.chosen : null;
+      await db.query(`
+        INSERT INTO nsct_attempt_answers (attempt_id, question_id, chosen, flagged, time_spent_sec)
+        SELECT a.id, $2, $3, $4, $5
+        FROM nsct_attempts a
+        JOIN nsct_test_questions tq ON tq.test_id = a.test_id AND tq.question_id = $2
+        WHERE a.id = $1 AND a.submitted_at IS NULL
+        ON CONFLICT (attempt_id, question_id) DO UPDATE SET
+          chosen = EXCLUDED.chosen, flagged = EXCLUDED.flagged, time_spent_sec = EXCLUDED.time_spent_sec
+      `, [attemptId, qid, chosen, !!ans.flagged, parseInt(ans.time_spent) || 0]);
+    }
+  }
 
   function shuffleOptions(q, optionOrders) {
     const order = optionOrders[String(q.id)] || ['A', 'B', 'C', 'D'];
@@ -470,7 +577,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
     return order.map(letter => ({ label: letter, text: map[letter] }));
   }
 
-  router.post('/diagnostic/:attemptId/save', nsctAuth, async (req, res) => {
+  router.post(['/diagnostic/:attemptId/save', '/attempts/:attemptId/save'], nsctAuth, async (req, res) => {
     try {
       const attemptId = parseInt(req.params.attemptId);
       const { answers } = req.body || {};
@@ -484,15 +591,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
       if (attempt.user_id !== req.nsctUser.id) return res.status(403).json({ error: 'Not your attempt.' });
       if (attempt.submitted_at) return res.status(400).json({ error: 'Already submitted.' });
 
-      for (const ans of answers) {
-        if (!ans.question_id) continue;
-        await db.query(`
-          INSERT INTO nsct_attempt_answers (attempt_id, question_id, chosen, flagged, time_spent_sec)
-          VALUES ($1, $2, $3, $4, $5)
-          ON CONFLICT (attempt_id, question_id) DO UPDATE SET
-            chosen = $3, flagged = $4, time_spent_sec = $5
-        `, [attemptId, ans.question_id, ans.chosen || null, ans.flagged || false, ans.time_spent || 0]);
-      }
+      await saveAnswers(attemptId, answers);
 
       res.json({ ok: true });
     } catch (err) {
@@ -501,7 +600,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
     }
   });
 
-  router.post('/diagnostic/:attemptId/submit', nsctAuth, async (req, res) => {
+  router.post(['/diagnostic/:attemptId/submit', '/attempts/:attemptId/submit'], nsctAuth, async (req, res) => {
     try {
       const attemptId = parseInt(req.params.attemptId);
       const { answers } = req.body || {};
@@ -514,17 +613,13 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
       if (attempt.user_id !== req.nsctUser.id) return res.status(403).json({ error: 'Not your attempt.' });
       if (attempt.submitted_at) return res.status(400).json({ error: 'Already submitted.' });
 
-      if (Array.isArray(answers)) {
-        for (const ans of answers) {
-          if (!ans.question_id) continue;
-          await db.query(`
-            INSERT INTO nsct_attempt_answers (attempt_id, question_id, chosen, flagged, time_spent_sec)
-            VALUES ($1, $2, $3, $4, $5)
-            ON CONFLICT (attempt_id, question_id) DO UPDATE SET
-              chosen = $3, flagged = $4, time_spent_sec = $5
-          `, [attemptId, ans.question_id, ans.chosen || null, ans.flagged || false, ans.time_spent || 0]);
-        }
-      }
+      if (Array.isArray(answers)) await saveAnswers(attemptId, answers);
+
+      // Claim the submission atomically, so a late autosave or a second submit
+      // cannot change answers after scoring.
+      const { rowCount: claimed } = await db.query(
+        'UPDATE nsct_attempts SET submitted_at = now() WHERE id = $1 AND submitted_at IS NULL', [attemptId]);
+      if (!claimed) return res.status(400).json({ error: 'Already submitted.' });
 
       const { rows: testQs } = await db.query(`
         SELECT q.id, q.answer, q.course_id, q.level
@@ -570,11 +665,13 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
       const timeTaken = Math.round((Date.now() - new Date(attempt.started_at).getTime()) / 1000);
 
       await db.query(`
-        UPDATE nsct_attempts SET submitted_at = now(), time_taken_sec = $1, score = $2, total = $3, band = $4
+        UPDATE nsct_attempts SET time_taken_sec = $1, score = $2, total = $3, band = $4
         WHERE id = $5
       `, [timeTaken, score, total, band, attemptId]);
 
-      trackEvent(req.nsctUser.id, 'diagnostic_submit', { attempt_id: attemptId, score, total, band });
+      const { rows: [tRow] } = await db.query('SELECT code FROM nsct_tests WHERE id = $1', [attempt.test_id]);
+      const isDiag = !tRow || tRow.code === 'NSCT-DIAG-01';
+      trackEvent(req.nsctUser.id, isDiag ? 'diagnostic_submit' : 'test_submit', { attempt_id: attemptId, test: tRow && tRow.code, score, total, band });
 
       res.json({ ok: true, score, total, band, percentage: pct, time_taken_sec: timeTaken });
     } catch (err) {
@@ -609,7 +706,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
         JOIN nsct_questions q ON q.id = aa.question_id
         JOIN nsct_courses c ON c.id = q.course_id
         LEFT JOIN nsct_topics t ON t.id = q.topic_id
-        LEFT JOIN nsct_test_questions tq ON tq.question_id = q.id AND tq.test_id = $2
+        JOIN nsct_test_questions tq ON tq.question_id = q.id AND tq.test_id = $2
         WHERE aa.attempt_id = $1
         ORDER BY tq.position
       `, [attemptId, attempt.test_id]);
@@ -633,7 +730,18 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
         .slice(0, 3)
         .map(([code, data]) => ({ code, ...data }));
 
+      const { rows: [testRow] } = await db.query('SELECT code, title, kind, tier FROM nsct_tests WHERE id = $1', [attempt.test_id]);
+      const byTopic = {};
+      answers.forEach(a => {
+        const k = a.topic_name || 'General';
+        if (!byTopic[k]) byTopic[k] = { course: a.course_code, total: 0, correct: 0 };
+        byTopic[k].total++;
+        if (a.is_correct) byTopic[k].correct++;
+      });
+
       res.json({
+        test: testRow || null,
+        by_topic: byTopic,
         attempt: {
           id: attempt.id,
           score: attempt.score,
@@ -665,6 +773,8 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
           answer: a.answer,
           explanation: a.explanation,
           why: { A: a.why_a, B: a.why_b, C: a.why_c, D: a.why_d },
+          // Same facts in the letters the student saw (options were shuffled).
+          ...displayLetters(a, optionOrders),
         })),
       });
     } catch (err) {
@@ -672,6 +782,15 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
       res.status(500).json({ error: 'Something went wrong.' });
     }
   });
+
+  function displayLetters(a, optionOrders) {
+    const order = optionOrders[String(a.question_id)] || ['A', 'B', 'C', 'D'];
+    const why = { A: a.why_a, B: a.why_b, C: a.why_c, D: a.why_d };
+    const shown = ['A', 'B', 'C', 'D'];
+    const whyShown = {};
+    order.forEach((orig, i) => { whyShown[shown[i]] = why[orig]; });
+    return { answer_display: shown[order.indexOf(a.answer)], why_display: whyShown };
+  }
 
   function shuffleOptionsReview(q, optionOrders) {
     const order = optionOrders[String(q.question_id)] || ['A', 'B', 'C', 'D'];
@@ -687,7 +806,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
 
       const { rows: attempts } = await db.query(`
         SELECT id, started_at, submitted_at, score, total, band, time_taken_sec
-        FROM nsct_attempts WHERE user_id = $1
+        FROM nsct_attempts WHERE user_id = $1 AND test_id = (SELECT id FROM nsct_tests WHERE code = 'NSCT-DIAG-01')
         ORDER BY started_at
       `, [userId]);
 
@@ -711,7 +830,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
           JOIN nsct_questions q ON q.id = aa.question_id
           JOIN nsct_attempts a ON a.id = aa.attempt_id
           WHERE a.user_id = $1 AND a.submitted_at IS NOT NULL AND q.course_id = c.id
-            AND a.id = (SELECT id FROM nsct_attempts WHERE user_id = $1 AND submitted_at IS NOT NULL ORDER BY score DESC LIMIT 1)
+            AND a.id = (SELECT id FROM nsct_attempts WHERE user_id = $1 AND submitted_at IS NOT NULL AND test_id = (SELECT id FROM nsct_tests WHERE code = 'NSCT-DIAG-01') ORDER BY score DESC LIMIT 1)
         ) diag ON true
         LEFT JOIN LATERAL (
           SELECT COUNT(*) as done, SUM(CASE WHEN pa.is_correct THEN 1 ELSE 0 END) as correct

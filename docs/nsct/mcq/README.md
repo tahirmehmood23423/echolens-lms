@@ -5,7 +5,7 @@ One folder per course code (`OS/`, `ML/`, ...), one or more JSON files per pool.
 | Pool | Feeds | Per course |
 | --- | --- | --- |
 | `base` | 3 course mocks (50 MCQs) + 3 tests per subtopic (10 MCQs) | 150 with `"slot": "mock"` + 30 per subtopic with `"slot": "subtopic"` |
-| `standard_full` | Standard's 3 full NSCT mocks | 14 or 15 |
+| `standard_full` | Standard's 3 full NSCT mocks | 15 (some core courses use only 13 or 14, but write 15 so every rotation fits) |
 | `premium` | Premium's course mocks 4-10 and subtopic tests 4-10 (hard only) | 350 mock + 70 per subtopic |
 | `premium_full` | Premium's full NSCT mocks 4-10 (hard only) | 32 to 35 |
 

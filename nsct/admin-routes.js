@@ -500,7 +500,7 @@ module.exports = function createNsctAdminRouter({ currentUser, authRequired, adm
       // 2. Re-grant enrolled students from nsct_registrations who lost their entitlement
       //    (enrolled before migration 0013 was applied). Uses each student's own product_slug.
       const { rows: regUsers } = await db.query(`
-        SELECT DISTINCT r.enrolled_user_id, r.product_slug
+        SELECT DISTINCT r.enrolled_user_id, r.product_slug, r.course_codes
         FROM nsct_registrations r
         WHERE r.payment_stage = 'enrolled'
           AND r.enrolled_user_id IS NOT NULL
@@ -511,11 +511,15 @@ module.exports = function createNsctAdminRouter({ currentUser, authRequired, adm
           )
       `).catch(() => ({ rows: [] })); // table may not exist on older schemas
       for (const r of regUsers) {
-        await db.query(`
-          INSERT INTO nsct_entitlements (user_id, product_slug, granted_by, notes)
-          VALUES ($1, $2, $3, $4)
-          ON CONFLICT ON CONSTRAINT nsct_entitlements_unique DO NOTHING
-        `, [r.enrolled_user_id, r.product_slug, req.nsctUser.id, 'Re-granted from registration record']);
+        // Course-scoped packages are re-granted per picked course, never unscoped.
+        const codes = r.course_codes && r.course_codes.length ? r.course_codes : [null];
+        for (const code of codes) {
+          await db.query(`
+            INSERT INTO nsct_entitlements (user_id, product_slug, course_code, granted_by, notes)
+            VALUES ($1, $2, $3, $4, $5)
+            ON CONFLICT ON CONSTRAINT nsct_entitlements_unique DO NOTHING
+          `, [r.enrolled_user_id, r.product_slug, code, req.nsctUser.id, 'Re-granted from registration record']);
+        }
         granted++;
       }
 

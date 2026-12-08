@@ -190,7 +190,7 @@ async function loadCourses(db) {
   const { rows: topics } = await db.query('SELECT id, course_id, title, sort_order FROM nsct_topics');
   const { rows: questions } = await db.query(
     `SELECT id, code, course_id, topic_id, pool, slot FROM nsct_questions
-     WHERE pool IS NOT NULL AND status <> 'draft'`);
+     WHERE pool IS NOT NULL AND status NOT IN ('draft', 'retired')`);
   return courses.map((c) => ({
     ...c,
     topics: topics.filter((t) => t.course_id === c.id),
@@ -228,10 +228,13 @@ async function buildPracticeTests(db, { dryRun = false, log = console.log } = {}
         [t.code, t.title, t.kind, t.duration_minutes, t.kind, t.tier,
           t.course_code ? courseId.get(t.course_code) : null, t.topic_id || null, t.programme || null, t.seq]);
       if (currentIds.get(t.code) === t.question_ids.join(',')) continue;
-      await db.query('DELETE FROM nsct_test_questions WHERE test_id = $1', [row.id]);
-      await db.query(
-        `INSERT INTO nsct_test_questions (test_id, question_id, position)
-         SELECT $1, q, p FROM unnest($2::int[]) WITH ORDINALITY AS u(q, p)`, [row.id, t.question_ids]);
+      // Swap the question links in one transaction so a test is never left empty.
+      await db.withTransaction(async (client) => {
+        await client.query('DELETE FROM nsct_test_questions WHERE test_id = $1', [row.id]);
+        await client.query(
+          `INSERT INTO nsct_test_questions (test_id, question_id, position)
+           SELECT $1, q, p FROM unnest($2::int[]) WITH ORDINALITY AS u(q, p)`, [row.id, t.question_ids]);
+      });
     }
     // Built tests no longer in the plan: drop when unattempted, otherwise hide.
     const codes = tests.map((t) => t.code);

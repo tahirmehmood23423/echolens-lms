@@ -551,6 +551,26 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
     }
   }
 
+  // Saves answers for an unsubmitted attempt. Only questions that belong to the
+  // attempt's own test are accepted, so no other test's content can be pulled
+  // into a review, and nothing is written once the attempt is submitted.
+  async function saveAnswers(attemptId, answers) {
+    for (const ans of answers) {
+      const qid = parseInt(ans && ans.question_id);
+      if (!qid) continue;
+      const chosen = ['A', 'B', 'C', 'D'].includes(ans.chosen) ? ans.chosen : null;
+      await db.query(`
+        INSERT INTO nsct_attempt_answers (attempt_id, question_id, chosen, flagged, time_spent_sec)
+        SELECT a.id, $2, $3, $4, $5
+        FROM nsct_attempts a
+        JOIN nsct_test_questions tq ON tq.test_id = a.test_id AND tq.question_id = $2
+        WHERE a.id = $1 AND a.submitted_at IS NULL
+        ON CONFLICT (attempt_id, question_id) DO UPDATE SET
+          chosen = EXCLUDED.chosen, flagged = EXCLUDED.flagged, time_spent_sec = EXCLUDED.time_spent_sec
+      `, [attemptId, qid, chosen, !!ans.flagged, parseInt(ans.time_spent) || 0]);
+    }
+  }
+
   function shuffleOptions(q, optionOrders) {
     const order = optionOrders[String(q.id)] || ['A', 'B', 'C', 'D'];
     const map = { A: q.option_a, B: q.option_b, C: q.option_c, D: q.option_d };
@@ -571,15 +591,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
       if (attempt.user_id !== req.nsctUser.id) return res.status(403).json({ error: 'Not your attempt.' });
       if (attempt.submitted_at) return res.status(400).json({ error: 'Already submitted.' });
 
-      for (const ans of answers) {
-        if (!ans.question_id) continue;
-        await db.query(`
-          INSERT INTO nsct_attempt_answers (attempt_id, question_id, chosen, flagged, time_spent_sec)
-          VALUES ($1, $2, $3, $4, $5)
-          ON CONFLICT (attempt_id, question_id) DO UPDATE SET
-            chosen = $3, flagged = $4, time_spent_sec = $5
-        `, [attemptId, ans.question_id, ans.chosen || null, ans.flagged || false, ans.time_spent || 0]);
-      }
+      await saveAnswers(attemptId, answers);
 
       res.json({ ok: true });
     } catch (err) {
@@ -601,17 +613,13 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
       if (attempt.user_id !== req.nsctUser.id) return res.status(403).json({ error: 'Not your attempt.' });
       if (attempt.submitted_at) return res.status(400).json({ error: 'Already submitted.' });
 
-      if (Array.isArray(answers)) {
-        for (const ans of answers) {
-          if (!ans.question_id) continue;
-          await db.query(`
-            INSERT INTO nsct_attempt_answers (attempt_id, question_id, chosen, flagged, time_spent_sec)
-            VALUES ($1, $2, $3, $4, $5)
-            ON CONFLICT (attempt_id, question_id) DO UPDATE SET
-              chosen = $3, flagged = $4, time_spent_sec = $5
-          `, [attemptId, ans.question_id, ans.chosen || null, ans.flagged || false, ans.time_spent || 0]);
-        }
-      }
+      if (Array.isArray(answers)) await saveAnswers(attemptId, answers);
+
+      // Claim the submission atomically, so a late autosave or a second submit
+      // cannot change answers after scoring.
+      const { rowCount: claimed } = await db.query(
+        'UPDATE nsct_attempts SET submitted_at = now() WHERE id = $1 AND submitted_at IS NULL', [attemptId]);
+      if (!claimed) return res.status(400).json({ error: 'Already submitted.' });
 
       const { rows: testQs } = await db.query(`
         SELECT q.id, q.answer, q.course_id, q.level
@@ -657,7 +665,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
       const timeTaken = Math.round((Date.now() - new Date(attempt.started_at).getTime()) / 1000);
 
       await db.query(`
-        UPDATE nsct_attempts SET submitted_at = now(), time_taken_sec = $1, score = $2, total = $3, band = $4
+        UPDATE nsct_attempts SET time_taken_sec = $1, score = $2, total = $3, band = $4
         WHERE id = $5
       `, [timeTaken, score, total, band, attemptId]);
 
@@ -698,7 +706,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
         JOIN nsct_questions q ON q.id = aa.question_id
         JOIN nsct_courses c ON c.id = q.course_id
         LEFT JOIN nsct_topics t ON t.id = q.topic_id
-        LEFT JOIN nsct_test_questions tq ON tq.question_id = q.id AND tq.test_id = $2
+        JOIN nsct_test_questions tq ON tq.question_id = q.id AND tq.test_id = $2
         WHERE aa.attempt_id = $1
         ORDER BY tq.position
       `, [attemptId, attempt.test_id]);

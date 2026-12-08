@@ -1,0 +1,726 @@
+{
+ "course": "DB",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "fd-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "What does the functional dependency X → Y mean in a relation R?",
+   "options": {
+    "A": "Any two rows that agree on X must also agree on Y",
+    "B": "Every value of Y appears in X",
+    "C": "X and Y are both keys",
+    "D": "Y is computed from X by a formula"
+   },
+   "answer": "A",
+   "explanation": "An FD is a constraint on legal instances: equal X values force equal Y values.",
+   "why": {
+    "A": "Correct: same X implies same Y.",
+    "B": "FDs say nothing about values appearing in other columns.",
+    "C": "Neither side needs to be a key.",
+    "D": "FDs are constraints, not formulas."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "In Student(roll_no, name, dept), each roll number belongs to one student. Which FD holds?",
+   "options": {
+    "A": "roll_no → name",
+    "B": "name → roll_no",
+    "C": "dept → roll_no",
+    "D": "dept → name"
+   },
+   "answer": "A",
+   "explanation": "One roll number gives exactly one name.",
+   "why": {
+    "A": "Correct: roll_no determines name.",
+    "B": "Two students can share a name.",
+    "C": "A department has many roll numbers.",
+    "D": "A department has many students' names."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-03",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "What is a trivial functional dependency?",
+   "options": {
+    "A": "X → Y where Y is a subset of X",
+    "B": "X → Y where X is a key",
+    "C": "X → Y where Y is empty of nulls",
+    "D": "X → Y that holds in only one row"
+   },
+   "answer": "A",
+   "explanation": "For example, {roll_no, name} → name always holds.",
+   "why": {
+    "A": "Correct: right side inside the left side.",
+    "B": "Keys give non-trivial FDs.",
+    "C": "Nulls are unrelated to triviality.",
+    "D": "FDs hold over all legal instances."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-04",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which of Armstrong's axioms states that if X → Y and Y → Z then X → Z?",
+   "options": {
+    "A": "Transitivity",
+    "B": "Reflexivity",
+    "C": "Augmentation",
+    "D": "Decomposition"
+   },
+   "answer": "A",
+   "explanation": "Transitivity chains dependencies.",
+   "why": {
+    "A": "Correct: transitivity.",
+    "B": "Reflexivity gives trivial FDs.",
+    "C": "Augmentation adds the same attributes to both sides.",
+    "D": "Decomposition splits the right side."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Augmentation says: if X → Y, then for any Z ...",
+   "options": {
+    "A": "XZ → YZ",
+    "B": "X → YZ",
+    "C": "Z → Y",
+    "D": "XY → Z"
+   },
+   "answer": "A",
+   "explanation": "Adding the same attributes to both sides keeps the FD valid.",
+   "why": {
+    "A": "Correct: add Z to both sides.",
+    "B": "Z is not determined by X in general.",
+    "C": "Z alone need not determine Y.",
+    "D": "Nothing links XY to an arbitrary Z."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "R(A, B, C, D) with A → B and B → C. What is the closure A⁺?",
+   "options": {
+    "A": "{A, B, C}",
+    "B": "{A, B}",
+    "C": "{A, B, C, D}",
+    "D": "{A}"
+   },
+   "answer": "A",
+   "explanation": "Start with A, add B by A → B, then C by B → C. Nothing gives D.",
+   "why": {
+    "A": "Correct: {A, B, C}.",
+    "B": "B → C also applies.",
+    "C": "No FD yields D.",
+    "D": "A → B adds B at least."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "R(A, B, C, D) with A → B, B → C, C → D. Which is a candidate key?",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "answer": "A",
+   "explanation": "A⁺ = {A, B, C, D}, so A alone determines all attributes.",
+   "why": {
+    "A": "Correct: A determines everything.",
+    "B": "B⁺ = {B, C, D}, missing A.",
+    "C": "C⁺ = {C, D} only.",
+    "D": "D determines only itself."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "R(A, B, C) with AB → C and C → A. Which set lists all candidate keys?",
+   "options": {
+    "A": "AB and BC",
+    "B": "AB only",
+    "C": "C only",
+    "D": "ABC only"
+   },
+   "answer": "A",
+   "explanation": "B never appears on a right side, so it is in every key. AB⁺ and BC⁺ both cover all attributes.",
+   "why": {
+    "A": "Correct: AB and BC.",
+    "B": "BC⁺ = {B, C, A} too.",
+    "C": "C⁺ = {C, A} lacks B.",
+    "D": "ABC is a superkey, not minimal."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is the difference between a superkey and a candidate key?",
+   "options": {
+    "A": "A candidate key is a minimal superkey: no attribute can be removed",
+    "B": "A superkey has exactly one attribute",
+    "C": "A candidate key may contain duplicates",
+    "D": "They are always the same"
+   },
+   "answer": "A",
+   "explanation": "{roll_no, name} is a superkey; {roll_no} is the candidate key.",
+   "why": {
+    "A": "Correct: minimality.",
+    "B": "Superkeys can have many attributes.",
+    "C": "Keys never allow duplicates.",
+    "D": "A superkey can have extra attributes."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Given A → BC, which FD follows by decomposition?",
+   "options": {
+    "A": "A → B",
+    "B": "B → A",
+    "C": "BC → A",
+    "D": "B → C"
+   },
+   "answer": "A",
+   "explanation": "Decomposition: X → YZ gives X → Y and X → Z.",
+   "why": {
+    "A": "Correct: split the right side.",
+    "B": "Reversing an FD is not valid.",
+    "C": "The right side does not determine the left.",
+    "D": "Nothing relates B and C."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Given A → B and A → C, which FD follows by the union rule?",
+   "options": {
+    "A": "A → BC",
+    "B": "B → C",
+    "C": "BC → A",
+    "D": "C → B"
+   },
+   "answer": "A",
+   "explanation": "Union combines right sides with the same left side.",
+   "why": {
+    "A": "Correct: A → BC.",
+    "B": "B and C are not linked.",
+    "C": "Left and right cannot be swapped.",
+    "D": "No FD between C and B is given."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-12",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A table instance has rows (x, 1), (x, 1), (y, 2). What can you conclude about the FD A → B?",
+   "options": {
+    "A": "The instance does not violate it, but one instance cannot prove it holds in general",
+    "B": "It definitely holds for the schema",
+    "C": "It is violated",
+    "D": "B → A is violated"
+   },
+   "answer": "A",
+   "explanation": "FDs come from the meaning of the data; an instance can only disprove them.",
+   "why": {
+    "A": "Correct: consistent, not proven.",
+    "B": "Future rows could break it.",
+    "C": "Equal A values have equal B values here.",
+    "D": "Different B values have different A values here."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-13",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A table instance has rows (x, 1) and (x, 2) in columns (A, B). What does this show?",
+   "options": {
+    "A": "A → B does not hold",
+    "B": "A → B holds",
+    "C": "B → A does not hold",
+    "D": "A is a key"
+   },
+   "answer": "A",
+   "explanation": "The same A value maps to two B values.",
+   "why": {
+    "A": "Correct: counterexample.",
+    "B": "The rows break it.",
+    "C": "Each B value has one A value, so B → A is not broken.",
+    "D": "A repeats, so it is not a key."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-14",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a partial dependency?",
+   "options": {
+    "A": "A non-key attribute depends on part of a composite candidate key",
+    "B": "A dependency that holds for some rows only",
+    "C": "A dependency between two keys",
+    "D": "A transitive dependency"
+   },
+   "answer": "A",
+   "explanation": "Partial dependencies violate 2NF.",
+   "why": {
+    "A": "Correct: depends on part of the key.",
+    "B": "FDs hold for all rows.",
+    "C": "Key-to-key links are not partial dependencies.",
+    "D": "Transitive goes through a non-key."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Enrollment(student_id, course_code, student_name, grade), key (student_id, course_code). Which dependency is partial?",
+   "options": {
+    "A": "student_id → student_name",
+    "B": "(student_id, course_code) → grade",
+    "C": "course_code → course_code",
+    "D": "grade → grade"
+   },
+   "answer": "A",
+   "explanation": "student_name depends only on part of the key.",
+   "why": {
+    "A": "Correct: part of the key determines a non-key.",
+    "B": "This needs the whole key.",
+    "C": "That is trivial.",
+    "D": "That is trivial."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-16",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a transitive dependency?",
+   "options": {
+    "A": "Key → non-key X and X → non-key Y, so Y depends on the key through X",
+    "B": "A dependency on part of a key",
+    "C": "A trivial dependency",
+    "D": "A dependency between two tables"
+   },
+   "answer": "A",
+   "explanation": "Transitive dependencies violate 3NF.",
+   "why": {
+    "A": "Correct: through another non-key attribute.",
+    "B": "That is partial.",
+    "C": "Trivial means right side within left.",
+    "D": "FDs are within one relation."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Employee(emp_id, dept_id, dept_name) with emp_id → dept_id and dept_id → dept_name. Which dependency is transitive?",
+   "options": {
+    "A": "emp_id → dept_name",
+    "B": "emp_id → dept_id",
+    "C": "dept_id → dept_name",
+    "D": "emp_id → emp_id"
+   },
+   "answer": "A",
+   "explanation": "dept_name depends on emp_id only via dept_id.",
+   "why": {
+    "A": "Correct: via dept_id.",
+    "B": "This is direct.",
+    "C": "This is the link, not the transitive result.",
+    "D": "That is trivial."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-18",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "R(A, B, C, D, E) with A → B, BC → D, D → E. What is (AC)⁺?",
+   "options": {
+    "A": "{A, B, C, D, E}",
+    "B": "{A, B, C}",
+    "C": "{A, C, D}",
+    "D": "{A, B, C, D}"
+   },
+   "answer": "A",
+   "explanation": "AC gives B; BC gives D; D gives E.",
+   "why": {
+    "A": "Correct: all five.",
+    "B": "BC → D applies next.",
+    "C": "B comes from A.",
+    "D": "D → E also applies."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "R(A, B, C, D) with A → B, C → D. What is the only candidate key?",
+   "options": {
+    "A": "AC",
+    "B": "A",
+    "C": "C",
+    "D": "AB"
+   },
+   "answer": "A",
+   "explanation": "A and C never appear on a right side, so both are in every key; AC⁺ covers all.",
+   "why": {
+    "A": "Correct: AC.",
+    "B": "A⁺ = {A, B} only.",
+    "C": "C⁺ = {C, D} only.",
+    "D": "AB⁺ = {A, B}."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-20",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a minimal (canonical) cover of a set of FDs?",
+   "options": {
+    "A": "An equivalent set with single right sides, no extraneous attributes and no redundant FDs",
+    "B": "The set of all FDs implied by the given ones",
+    "C": "The list of candidate keys",
+    "D": "The FDs that involve the primary key only"
+   },
+   "answer": "A",
+   "explanation": "It is used in 3NF synthesis.",
+   "why": {
+    "A": "Correct: smallest equivalent form.",
+    "B": "That is the closure F⁺.",
+    "C": "Keys are derived, not the cover.",
+    "D": "It includes all needed FDs."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "F = {A → B, B → C, A → C}. Which FD is redundant?",
+   "options": {
+    "A": "A → C",
+    "B": "A → B",
+    "C": "B → C",
+    "D": "None is redundant"
+   },
+   "answer": "A",
+   "explanation": "A → C follows from A → B and B → C by transitivity.",
+   "why": {
+    "A": "Correct: implied by the others.",
+    "B": "Nothing else gives B from A.",
+    "C": "Nothing else gives C from B.",
+    "D": "A → C can be removed."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-22",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "F = {AB → C, A → C}. Which attribute is extraneous in AB → C?",
+   "options": {
+    "A": "B",
+    "B": "A",
+    "C": "C",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "A alone determines C, so B is not needed on the left.",
+   "why": {
+    "A": "Correct: B is extraneous.",
+    "B": "B alone does not determine C.",
+    "C": "C is the right side.",
+    "D": "B can be dropped."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-23",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Two FD sets F and G are equivalent when ...",
+   "options": {
+    "A": "every FD in F follows from G and every FD in G follows from F",
+    "B": "they have the same number of FDs",
+    "C": "they mention the same attributes",
+    "D": "they share at least one FD"
+   },
+   "answer": "A",
+   "explanation": "Equivalent sets have the same closure.",
+   "why": {
+    "A": "Correct: same closure.",
+    "B": "Counts can differ.",
+    "C": "Attributes alone say nothing.",
+    "D": "One shared FD is not enough."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "In Course(code, title, credit_hours, instructor), each course has one title and one credit count but several instructors. Which FD does NOT hold?",
+   "options": {
+    "A": "code → instructor",
+    "B": "code → title",
+    "C": "code → credit_hours",
+    "D": "code → code"
+   },
+   "answer": "A",
+   "explanation": "Several instructors per course break code → instructor.",
+   "why": {
+    "A": "Correct: it fails.",
+    "B": "Each course has one title.",
+    "C": "Each course has one credit count.",
+    "D": "Trivial FDs always hold."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-25",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Why are functional dependencies important in schema design?",
+   "options": {
+    "A": "They show where redundancy and update anomalies come from, guiding normalisation",
+    "B": "They speed up every query",
+    "C": "They replace foreign keys",
+    "D": "They decide the storage engine"
+   },
+   "answer": "A",
+   "explanation": "FDs drive normal forms and decompositions.",
+   "why": {
+    "A": "Correct: guide normalisation.",
+    "B": "FDs are logical, not about speed.",
+    "C": "Foreign keys are inter-table constraints.",
+    "D": "Storage engines are physical choices."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-26",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "R(A, B, C) with A → B and B → A. Which statement is true?",
+   "options": {
+    "A": "AC and BC are both candidate keys",
+    "B": "Only AC is a candidate key",
+    "C": "Only C is a candidate key",
+    "D": "AB is a candidate key"
+   },
+   "answer": "A",
+   "explanation": "C is never determined, so it is in every key; with A or B it reaches all.",
+   "why": {
+    "A": "Correct: two keys.",
+    "B": "BC works as well.",
+    "C": "C⁺ = {C} only.",
+    "D": "AB⁺ = {A, B}, missing C."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-27",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is an attribute closure X⁺ used for?",
+   "options": {
+    "A": "Testing whether X is a superkey and whether an FD X → Y is implied",
+    "B": "Listing all tables",
+    "C": "Counting rows",
+    "D": "Choosing an index type"
+   },
+   "answer": "A",
+   "explanation": "If X⁺ contains all attributes, X is a superkey.",
+   "why": {
+    "A": "Correct: key test and implication test.",
+    "B": "Closure is about attributes, not tables.",
+    "C": "It does not count rows.",
+    "D": "It is a logical tool."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-28",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "F = {A → B, B → C}. Is A → C implied, and how can you check?",
+   "options": {
+    "A": "Yes: compute A⁺ = {A, B, C}, which contains C",
+    "B": "No: A → C is not listed",
+    "C": "Only if C → A",
+    "D": "Only if B is a key"
+   },
+   "answer": "A",
+   "explanation": "Implication is tested with closure.",
+   "why": {
+    "A": "Correct: closure contains C.",
+    "B": "Implied FDs need not be listed.",
+    "C": "Reverse FDs are unrelated.",
+    "D": "Key status does not matter."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-29",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Result(roll_no, semester, sgpa): a student has one SGPA per semester. Which FD holds?",
+   "options": {
+    "A": "(roll_no, semester) → sgpa",
+    "B": "roll_no → sgpa",
+    "C": "semester → sgpa",
+    "D": "sgpa → roll_no"
+   },
+   "answer": "A",
+   "explanation": "SGPA needs both student and semester.",
+   "why": {
+    "A": "Correct: the pair determines it.",
+    "B": "A student has many SGPAs.",
+    "C": "A semester has many students.",
+    "D": "Many students can share an SGPA."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "fd-30",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A designer claims city → postal_code in Address(street, city, postal_code). Why is this usually wrong?",
+   "options": {
+    "A": "A city has many postal codes, so one city maps to several codes",
+    "B": "Postal codes are numbers",
+    "C": "City is not a key",
+    "D": "FDs cannot involve text"
+   },
+   "answer": "A",
+   "explanation": "The reverse (postal_code → city) is the one that usually holds.",
+   "why": {
+    "A": "Correct: one city, many codes.",
+    "B": "Type does not matter.",
+    "C": "FD left sides need not be keys.",
+    "D": "FDs work on any type."
+   },
+   "topic": "Functional dependencies"
+  }
+ ]
+}

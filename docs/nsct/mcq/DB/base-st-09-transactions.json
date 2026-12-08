@@ -1,0 +1,726 @@
+{
+ "course": "DB",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "tx-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "What does ACID stand for?",
+   "options": {
+    "A": "Atomicity, Consistency, Isolation, Durability",
+    "B": "Accuracy, Control, Integrity, Delivery",
+    "C": "Access, Commit, Index, Data",
+    "D": "Atomicity, Concurrency, Indexing, Deadlock"
+   },
+   "answer": "A",
+   "explanation": "These are the four guarantees of a transaction.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Not database terms.",
+    "C": "Not the ACID properties.",
+    "D": "Mixes unrelated concepts."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "What does atomicity guarantee?",
+   "options": {
+    "A": "A transaction either completes fully or has no effect",
+    "B": "Transactions run one at a time",
+    "C": "Data is encrypted",
+    "D": "Data is backed up"
+   },
+   "answer": "A",
+   "explanation": "All or nothing: partial effects are never left behind.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is serial execution.",
+    "C": "Encryption is security.",
+    "D": "Backups are separate."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A bank transfer debits account A, then the system crashes before crediting B. Atomicity ensures ...",
+   "options": {
+    "A": "The debit is rolled back",
+    "B": "The debit stays",
+    "C": "B gets the money anyway",
+    "D": "Both accounts are deleted"
+   },
+   "answer": "A",
+   "explanation": "Recovery undoes the partial transaction.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That would lose money.",
+    "C": "The credit never ran.",
+    "D": "Nothing is deleted."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-04",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does consistency mean in ACID?",
+   "options": {
+    "A": "A transaction moves the database from one valid state to another, respecting constraints",
+    "B": "All users see the same screen",
+    "C": "Data is replicated to every server",
+    "D": "Transactions are numbered"
+   },
+   "answer": "A",
+   "explanation": "Constraints such as keys and checks hold after commit.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is about the UI.",
+    "C": "That is replication.",
+    "D": "Numbering is unrelated."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does isolation mean?",
+   "options": {
+    "A": "Concurrent transactions do not see each other's partial changes",
+    "B": "Each transaction has its own database",
+    "C": "Transactions run on separate disks",
+    "D": "Users cannot log in twice"
+   },
+   "answer": "A",
+   "explanation": "The effect is as if they ran in some serial order.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "The database is shared.",
+    "C": "Disks are physical.",
+    "D": "Logins are separate."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does durability guarantee?",
+   "options": {
+    "A": "Once committed, changes survive crashes",
+    "B": "Transactions are fast",
+    "C": "Rows never get deleted",
+    "D": "Locks last forever"
+   },
+   "answer": "A",
+   "explanation": "Implemented with write-ahead logging.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Speed is not guaranteed.",
+    "C": "Deletes are allowed.",
+    "D": "Locks are released."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "Which statements end a transaction?",
+   "options": {
+    "A": "COMMIT and ROLLBACK",
+    "B": "SELECT and INSERT",
+    "C": "GRANT and REVOKE",
+    "D": "BEGIN and START"
+   },
+   "answer": "A",
+   "explanation": "COMMIT saves, ROLLBACK undoes.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Those are queries and updates.",
+    "C": "Those change privileges.",
+    "D": "Those start transactions."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is a dirty read?",
+   "options": {
+    "A": "Reading data written by another transaction that has not committed",
+    "B": "Reading a deleted row",
+    "C": "Reading from a damaged disk",
+    "D": "Reading an index"
+   },
+   "answer": "A",
+   "explanation": "If that transaction rolls back, the reader saw data that never existed.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is not the definition.",
+    "C": "Disk errors are hardware.",
+    "D": "Indexes are normal."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is a non-repeatable read?",
+   "options": {
+    "A": "Reading the same row twice in a transaction and getting different values because another transaction committed a change",
+    "B": "Reading an uncommitted row",
+    "C": "Reading rows that appear later",
+    "D": "Failing to read"
+   },
+   "answer": "A",
+   "explanation": "The row was updated between the two reads.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is a dirty read.",
+    "C": "That is a phantom.",
+    "D": "Reads succeed."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-10",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is a phantom read?",
+   "options": {
+    "A": "A repeated query returns new rows inserted by another committed transaction",
+    "B": "A query returns deleted rows",
+    "C": "A query returns uncommitted rows",
+    "D": "A query returns no rows"
+   },
+   "answer": "A",
+   "explanation": "The set of rows changed, not an existing row.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is not it.",
+    "C": "That is a dirty read.",
+    "D": "Empty results are normal."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "Which isolation level prevents dirty reads but allows non-repeatable reads?",
+   "options": {
+    "A": "READ COMMITTED",
+    "B": "READ UNCOMMITTED",
+    "C": "REPEATABLE READ",
+    "D": "SERIALIZABLE"
+   },
+   "answer": "A",
+   "explanation": "It sees only committed data, but each statement may see new commits.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "It allows dirty reads.",
+    "C": "It prevents non-repeatable reads.",
+    "D": "It prevents all anomalies."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "Which isolation level allows all three anomalies: dirty, non-repeatable and phantom reads?",
+   "options": {
+    "A": "READ UNCOMMITTED",
+    "B": "READ COMMITTED",
+    "C": "REPEATABLE READ",
+    "D": "SERIALIZABLE"
+   },
+   "answer": "A",
+   "explanation": "It is the weakest standard level.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "It prevents dirty reads.",
+    "C": "It prevents dirty and non-repeatable reads.",
+    "D": "It prevents all of them."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-13",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "Which isolation level prevents all anomalies?",
+   "options": {
+    "A": "SERIALIZABLE",
+    "B": "READ COMMITTED",
+    "C": "READ UNCOMMITTED",
+    "D": "AUTOCOMMIT"
+   },
+   "answer": "A",
+   "explanation": "It makes concurrent execution equivalent to a serial one, at a cost in concurrency.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "It allows non-repeatable reads.",
+    "C": "It allows dirty reads.",
+    "D": "That is a commit mode, not an isolation level."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-14",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is a lost update?",
+   "options": {
+    "A": "Two transactions read the same value and both write, so one write overwrites the other",
+    "B": "A row is deleted by mistake",
+    "C": "A log record is missing",
+    "D": "An index is not updated"
+   },
+   "answer": "A",
+   "explanation": "Locks or versioning prevent it.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is accidental deletion.",
+    "C": "That is a logging failure.",
+    "D": "That is an index issue."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "T1 reads balance 100 and writes 150; T2 read 100 earlier and writes 120 afterwards. What is the final balance and what happened?",
+   "options": {
+    "A": "120; T1's update was lost",
+    "B": "150; T2's update was lost",
+    "C": "270; both updates applied",
+    "D": "100; nothing happened"
+   },
+   "answer": "A",
+   "explanation": "T2 overwrote T1 based on a stale read.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "T2 wrote last.",
+    "C": "Writes overwrite, they do not add.",
+    "D": "Both writes ran."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-16",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is a shared (S) lock?",
+   "options": {
+    "A": "A lock allowing many readers but no writers",
+    "B": "A lock that blocks all access",
+    "C": "A lock held by the OS",
+    "D": "A lock on the whole database"
+   },
+   "answer": "A",
+   "explanation": "Several transactions can hold S locks on the same item.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is an exclusive lock.",
+    "C": "OS locks are different.",
+    "D": "Lock granularity is separate."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-17",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What does an exclusive (X) lock allow?",
+   "options": {
+    "A": "Only the holder may read and write the item",
+    "B": "Everyone may read",
+    "C": "Everyone may write",
+    "D": "No one, including the holder"
+   },
+   "answer": "A",
+   "explanation": "No other transaction can lock the item meanwhile.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Readers are blocked too.",
+    "C": "Writers are blocked.",
+    "D": "The holder can access it."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-18",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What does two-phase locking (2PL) require?",
+   "options": {
+    "A": "A transaction acquires all locks before releasing any (growing then shrinking phase)",
+    "B": "Locks are taken in alphabetical order",
+    "C": "Each transaction takes only one lock",
+    "D": "Locks are released after each statement"
+   },
+   "answer": "A",
+   "explanation": "2PL guarantees conflict-serialisable schedules.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Lock order is not the rule.",
+    "C": "Many locks are allowed.",
+    "D": "That would break 2PL."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-19",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is a deadlock in a database?",
+   "options": {
+    "A": "Two or more transactions wait for locks held by each other, so none can proceed",
+    "B": "A transaction runs too long",
+    "C": "A table is locked by a backup",
+    "D": "A transaction fails a constraint"
+   },
+   "answer": "A",
+   "explanation": "The DBMS detects the cycle and aborts a victim.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Slowness is not deadlock.",
+    "C": "That is a long lock.",
+    "D": "That is a rollback reason."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "T1 holds a lock on row X and wants Y; T2 holds a lock on Y and wants X. What does the DBMS do?",
+   "options": {
+    "A": "Detects the cycle and rolls back one transaction (the victim)",
+    "B": "Lets both wait forever",
+    "C": "Commits both",
+    "D": "Deletes the rows"
+   },
+   "answer": "A",
+   "explanation": "The aborted transaction can be retried.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "The DBMS breaks it.",
+    "C": "Neither can commit yet.",
+    "D": "Nothing is deleted."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-21",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "How can an application reduce deadlocks?",
+   "options": {
+    "A": "Access rows in a consistent order and keep transactions short",
+    "B": "Use longer transactions",
+    "C": "Lock the whole database",
+    "D": "Disable commits"
+   },
+   "answer": "A",
+   "explanation": "A consistent order breaks wait cycles.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Long transactions hold locks longer.",
+    "C": "That kills concurrency.",
+    "D": "Without commits locks stay."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-22",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "What is MVCC (multi-version concurrency control)?",
+   "options": {
+    "A": "Readers see a snapshot of older row versions, so they do not block writers",
+    "B": "Using multiple servers",
+    "C": "Multiple copies of the schema",
+    "D": "Multiple indexes per table"
+   },
+   "answer": "A",
+   "explanation": "PostgreSQL and many engines use it.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is replication.",
+    "C": "Schemas are not versioned that way.",
+    "D": "Indexes are separate."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-23",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is a savepoint?",
+   "options": {
+    "A": "A marker inside a transaction to which you can roll back without ending the transaction",
+    "B": "A backup file",
+    "C": "A commit",
+    "D": "An index"
+   },
+   "answer": "A",
+   "explanation": "SAVEPOINT s1; ... ROLLBACK TO s1;",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Backups are separate.",
+    "C": "Commit ends the transaction.",
+    "D": "Indexes are different."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What happens to this transaction? BEGIN; INSERT row 1; INSERT row 2 (fails on a constraint); COMMIT; in a strict engine.",
+   "options": {
+    "A": "The transaction is aborted; the COMMIT acts as a ROLLBACK and neither row is saved",
+    "B": "Row 1 is saved, row 2 is not",
+    "C": "Both are saved",
+    "D": "Only row 2 is saved"
+   },
+   "answer": "A",
+   "explanation": "In PostgreSQL a failed statement aborts the whole transaction block.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "The block is aborted, not partially saved.",
+    "C": "The failure prevents the commit.",
+    "D": "Nothing is saved."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-25",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is write-ahead logging (WAL)?",
+   "options": {
+    "A": "Log records are written to disk before the changed data pages",
+    "B": "Data is written before the log",
+    "C": "Logs are written once a day",
+    "D": "Logs replace the database"
+   },
+   "answer": "A",
+   "explanation": "It enables durability and recovery.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is the reverse.",
+    "C": "Logging is continuous.",
+    "D": "The log supplements data."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-26",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is a schedule that is conflict-serialisable?",
+   "options": {
+    "A": "One that can be turned into a serial schedule by swapping non-conflicting operations",
+    "B": "One with no writes",
+    "C": "One that uses only one transaction",
+    "D": "One that never commits"
+   },
+   "answer": "A",
+   "explanation": "Checked with a precedence graph.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Writes are allowed.",
+    "C": "Many transactions may be involved.",
+    "D": "Commits are required."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-27",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "A precedence graph has edges T1 → T2 and T2 → T1. What does it mean?",
+   "options": {
+    "A": "The schedule is not conflict-serialisable",
+    "B": "The schedule is serial",
+    "C": "The schedule is deadlock-free and serialisable",
+    "D": "There are no conflicts"
+   },
+   "answer": "A",
+   "explanation": "A cycle means no equivalent serial order.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Serial schedules have no cycle.",
+    "C": "A cycle breaks serialisability.",
+    "D": "Edges mean conflicts."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-28",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "In PostgreSQL, which statement locks selected rows so that another transaction cannot update them until you commit?",
+   "options": {
+    "A": "SELECT ... FOR UPDATE",
+    "B": "SELECT ... FOR READ",
+    "C": "SELECT ... LOCK TABLE",
+    "D": "SELECT ... WITH NOLOCK"
+   },
+   "answer": "A",
+   "explanation": "It takes row-level exclusive locks.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "FOR READ is not valid.",
+    "C": "LOCK TABLE is its own statement.",
+    "D": "NOLOCK is SQL Server."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-29",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "An online shop sells the last item to two customers at once. Which approach prevents overselling?",
+   "options": {
+    "A": "Update with a condition in one transaction: UPDATE stock SET qty = qty - 1 WHERE id = 5 AND qty > 0 and check rows affected",
+    "B": "Read qty in the app and then write qty - 1",
+    "C": "Cache qty in the browser",
+    "D": "Ignore it"
+   },
+   "answer": "A",
+   "explanation": "The check and the update happen atomically.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Read then write can lose updates.",
+    "C": "Browsers do not guard the database.",
+    "D": "Overselling is a real error."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "tx-30",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Two sessions run BEGIN; UPDATE t SET v = v + 1 WHERE id = 1; at the same time without committing. What does the second session experience?",
+   "options": {
+    "A": "It waits until the first commits or rolls back",
+    "B": "Both succeed with v + 2 at once",
+    "C": "It fails immediately with a syntax error",
+    "D": "It reads a dirty value"
+   },
+   "answer": "A",
+   "explanation": "The row is exclusively locked by the first update.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "The second must wait.",
+    "C": "The syntax is valid.",
+    "D": "Updates wait, they do not read dirty data."
+   },
+   "topic": "Transactions and concurrency"
+  }
+ ]
+}

@@ -1,0 +1,726 @@
+{
+ "course": "DB",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "br-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "Why do databases need backups?",
+   "options": {
+    "A": "To restore data after hardware failure, user error or corruption",
+    "B": "To make queries faster",
+    "C": "To enforce constraints",
+    "D": "To compress tables"
+   },
+   "answer": "A",
+   "explanation": "A backup is a separate copy that survives the loss of the original.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Backups do not speed queries.",
+    "C": "Constraints are a schema matter.",
+    "D": "Compression is a storage feature."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a full backup?",
+   "options": {
+    "A": "A complete copy of all the data at a point in time",
+    "B": "Only changes since the last backup",
+    "C": "Only the log",
+    "D": "Only the schema"
+   },
+   "answer": "A",
+   "explanation": "It is the base for the other backup types.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is incremental or differential.",
+    "C": "That is a log backup.",
+    "D": "The schema is only part of it."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-03",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is an incremental backup?",
+   "options": {
+    "A": "A copy of only the data changed since the previous backup of any type",
+    "B": "All data again",
+    "C": "A copy of the schema",
+    "D": "A mirror on another server"
+   },
+   "answer": "A",
+   "explanation": "Small and fast, but restoring needs the chain.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is a full backup.",
+    "C": "Schemas are not changes.",
+    "D": "Mirroring is replication."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-04",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a differential backup?",
+   "options": {
+    "A": "A copy of everything changed since the last full backup",
+    "B": "A copy of only the last hour",
+    "C": "A full copy of everything",
+    "D": "A copy of the log"
+   },
+   "answer": "A",
+   "explanation": "Restoring needs the full backup plus the latest differential.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "The window is since the full backup.",
+    "C": "That is a full backup.",
+    "D": "Logs are separate."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A full backup runs Sunday and incrementals run Monday to Wednesday. The disk fails Thursday morning. What is needed to restore?",
+   "options": {
+    "A": "Sunday full plus the Monday, Tuesday and Wednesday incrementals in order",
+    "B": "Only Wednesday's incremental",
+    "C": "Only Sunday's full",
+    "D": "Only Monday's incremental"
+   },
+   "answer": "A",
+   "explanation": "Every incremental in the chain is needed.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "It lacks the base and earlier changes.",
+    "C": "It misses Mon to Wed changes.",
+    "D": "It lacks the base and later changes."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "The same schedule uses differentials instead of incrementals. What is needed on Thursday?",
+   "options": {
+    "A": "Sunday full plus Wednesday's differential",
+    "B": "All three differentials",
+    "C": "Only the differential",
+    "D": "Only the full"
+   },
+   "answer": "A",
+   "explanation": "The latest differential holds all changes since the full.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Earlier differentials are superseded.",
+    "C": "It needs the base.",
+    "D": "It would miss changes after Sunday."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is point-in-time recovery (PITR)?",
+   "options": {
+    "A": "Restoring a backup and replaying the log up to a chosen moment",
+    "B": "Restoring only the newest backup",
+    "C": "Copying data to a new server",
+    "D": "Resetting passwords"
+   },
+   "answer": "A",
+   "explanation": "Useful to recover just before a mistaken DELETE.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That ignores the log replay.",
+    "C": "That is cloning.",
+    "D": "Passwords are not involved."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is the transaction log used for in recovery?",
+   "options": {
+    "A": "Redoing committed changes and undoing uncommitted ones after a crash",
+    "B": "Storing user passwords",
+    "C": "Storing indexes",
+    "D": "Caching queries"
+   },
+   "answer": "A",
+   "explanation": "Crash recovery replays or reverses logged changes.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Not credentials.",
+    "C": "Indexes are separate.",
+    "D": "Caching is different."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does a checkpoint do?",
+   "options": {
+    "A": "Writes modified buffer pages to disk and records this in the log, shortening recovery",
+    "B": "Deletes old logs",
+    "C": "Locks the database",
+    "D": "Takes a user backup"
+   },
+   "answer": "A",
+   "explanation": "Recovery starts from the last checkpoint.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Logs are archived, not deleted by a checkpoint.",
+    "C": "It does not lock everything.",
+    "D": "It is not a backup."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-10",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "During crash recovery, what happens to a transaction that had committed but whose data pages were not yet written?",
+   "options": {
+    "A": "It is redone from the log",
+    "B": "It is undone",
+    "C": "It is ignored",
+    "D": "It is duplicated"
+   },
+   "answer": "A",
+   "explanation": "Durability demands the commit is preserved.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Committed work must survive.",
+    "C": "That would lose data.",
+    "D": "It is not duplicated."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-11",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What happens to a transaction that was active and uncommitted at the crash?",
+   "options": {
+    "A": "It is undone (rolled back)",
+    "B": "It is committed",
+    "C": "It is redone",
+    "D": "It is paused for later"
+   },
+   "answer": "A",
+   "explanation": "Atomicity requires no partial effects.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "It never committed.",
+    "C": "Redo is for committed work.",
+    "D": "It is not resumed."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-12",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What are RPO and RTO?",
+   "options": {
+    "A": "RPO is the maximum acceptable data loss in time; RTO is the maximum acceptable time to restore service",
+    "B": "RPO is a protocol; RTO is a table",
+    "C": "Both are backup file types",
+    "D": "Both are index types"
+   },
+   "answer": "A",
+   "explanation": "They shape backup frequency and the recovery design.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Not protocol or table terms.",
+    "C": "They are targets.",
+    "D": "Not index types."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A bank can lose at most 5 minutes of data. What does that set?",
+   "options": {
+    "A": "An RPO of 5 minutes, so log shipping or replication must be at least that frequent",
+    "B": "An RTO of 5 minutes",
+    "C": "A nightly backup",
+    "D": "No requirement"
+   },
+   "answer": "A",
+   "explanation": "Nightly backups would lose up to a day.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "RTO concerns downtime, not data loss.",
+    "C": "Nightly is too infrequent.",
+    "D": "It is a clear requirement."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-14",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which backup plan best reduces data loss for a busy system?",
+   "options": {
+    "A": "A weekly full backup, daily incrementals, and continuous log archiving",
+    "B": "One yearly backup",
+    "C": "Backups stored on the same disk",
+    "D": "No backups, only RAID"
+   },
+   "answer": "A",
+   "explanation": "Frequent log archiving supports PITR.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Too infrequent.",
+    "C": "A disk failure takes both.",
+    "D": "RAID is not a backup against deletion."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-15",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Why is RAID not a replacement for backups?",
+   "options": {
+    "A": "It protects against disk failure but not against accidental deletion, corruption or site loss",
+    "B": "It is slower",
+    "C": "It uses tape",
+    "D": "It is too expensive"
+   },
+   "answer": "A",
+   "explanation": "Mistakes are mirrored instantly.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Speed is not the reason.",
+    "C": "RAID uses disks.",
+    "D": "Cost is not the reason."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-16",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is the 3-2-1 backup rule?",
+   "options": {
+    "A": "Three copies of data, on two kinds of media, with one copy off-site",
+    "B": "Three servers, two users, one admin",
+    "C": "Three backups a day for two weeks, one month",
+    "D": "One copy on three disks"
+   },
+   "answer": "A",
+   "explanation": "It limits the impact of site-wide failures.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Not about users.",
+    "C": "Not about schedules.",
+    "D": "The copies must be separate."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-17",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a logical backup?",
+   "options": {
+    "A": "An export of SQL statements or data (for example with pg_dump)",
+    "B": "A byte copy of the data files",
+    "C": "A mirror of the disk",
+    "D": "A snapshot of memory"
+   },
+   "answer": "A",
+   "explanation": "It is portable across versions but slower to restore.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is a physical backup.",
+    "C": "That is a disk mirror.",
+    "D": "Memory is not a backup."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-18",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a physical backup?",
+   "options": {
+    "A": "A copy of the database's actual data files, often faster to restore",
+    "B": "A printed report",
+    "C": "A list of SQL statements",
+    "D": "A schema export"
+   },
+   "answer": "A",
+   "explanation": "It must match the server version and platform closely.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Not paper.",
+    "C": "That is logical.",
+    "D": "Schemas alone are logical."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-19",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Why should you test restoring backups regularly?",
+   "options": {
+    "A": "A backup that cannot be restored is worthless, and problems are found only by trying",
+    "B": "Restoring improves the backup",
+    "C": "It makes backups smaller",
+    "D": "It is required by SQL"
+   },
+   "answer": "A",
+   "explanation": "Untested backups may be corrupt or incomplete.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Restoring does not change it.",
+    "C": "It has no effect on size.",
+    "D": "SQL does not require it."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-20",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is database replication?",
+   "options": {
+    "A": "Keeping copies of data on several servers synchronised",
+    "B": "Deleting old data",
+    "C": "Compressing tables",
+    "D": "Renaming tables"
+   },
+   "answer": "A",
+   "explanation": "It supports availability and read scaling.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is archiving.",
+    "C": "Not compression.",
+    "D": "Not renaming."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-21",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is the difference between synchronous and asynchronous replication?",
+   "options": {
+    "A": "Synchronous waits for the replica to confirm before committing; asynchronous does not wait and may lose recent commits on failover",
+    "B": "They are the same",
+    "C": "Asynchronous is always safer",
+    "D": "Synchronous never waits"
+   },
+   "answer": "A",
+   "explanation": "It trades latency for durability.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "They differ in waiting.",
+    "C": "Async can lose recent commits.",
+    "D": "Synchronous does wait."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-22",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is failover?",
+   "options": {
+    "A": "Automatically switching to a standby server when the primary fails",
+    "B": "Deleting a failed table",
+    "C": "Restarting a query",
+    "D": "Rebuilding indexes"
+   },
+   "answer": "A",
+   "explanation": "It reduces downtime.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Not deletion.",
+    "C": "Not about queries.",
+    "D": "Indexes are unrelated."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-23",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Someone ran DELETE FROM orders; with no WHERE at 14:03 and committed. The last full backup was last night and WAL is archived. How do you recover most data?",
+   "options": {
+    "A": "Restore the full backup and replay the WAL up to 14:02",
+    "B": "Restore the full backup only",
+    "C": "Run ROLLBACK",
+    "D": "Restart the server"
+   },
+   "answer": "A",
+   "explanation": "Point-in-time recovery.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That loses today's work.",
+    "C": "The transaction is committed; rollback is too late.",
+    "D": "Restarting does not undo it."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-24",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Why should backups be encrypted and access-controlled?",
+   "options": {
+    "A": "They contain all the data, so a stolen backup is a data breach",
+    "B": "Encryption speeds restores",
+    "C": "Backups are public data",
+    "D": "It is optional because backups are small"
+   },
+   "answer": "A",
+   "explanation": "Treat backups with the same security as the live database.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Encryption does not speed restores.",
+    "C": "They hold private data.",
+    "D": "Size is not the issue."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-25",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a hot backup?",
+   "options": {
+    "A": "A backup taken while the database is running and in use",
+    "B": "A backup taken after shutting the database down",
+    "C": "A backup stored in a warm place",
+    "D": "A backup of temporary tables"
+   },
+   "answer": "A",
+   "explanation": "It relies on the log for consistency.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is a cold backup.",
+    "C": "Temperature is a metaphor for availability.",
+    "D": "Temp tables are not the point."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-26",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a cold backup?",
+   "options": {
+    "A": "A backup taken while the database is shut down",
+    "B": "A backup stored in the cloud",
+    "C": "A backup of old data",
+    "D": "A backup that is compressed"
+   },
+   "answer": "A",
+   "explanation": "Consistent but needs downtime.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Location is unrelated.",
+    "C": "Age is unrelated.",
+    "D": "Compression is unrelated."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-27",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "A full backup takes 6 hours and a restore takes 8 hours. The business needs service back within 2 hours. What is the problem?",
+   "options": {
+    "A": "The RTO is not met; a standby replica or faster restore method is needed",
+    "B": "The RPO is not met",
+    "C": "There is no problem",
+    "D": "Backups are too small"
+   },
+   "answer": "A",
+   "explanation": "Restore time is the limiting factor.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "RPO concerns data loss.",
+    "C": "8 hours exceeds 2 hours.",
+    "D": "Size is not the issue."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-28",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is archive mode (log archiving)?",
+   "options": {
+    "A": "Completed log segments are copied to safe storage so they can be replayed later",
+    "B": "Old tables are deleted",
+    "C": "All data is exported nightly",
+    "D": "Indexes are archived"
+   },
+   "answer": "A",
+   "explanation": "It is what makes point-in-time recovery possible.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Not deletion.",
+    "C": "That is a logical backup.",
+    "D": "Indexes are not archived."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-29",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which is the safest place for backups?",
+   "options": {
+    "A": "A separate system or site, ideally off-site or in another region",
+    "B": "The same disk as the database",
+    "C": "The same server",
+    "D": "A shared folder open to everyone"
+   },
+   "answer": "A",
+   "explanation": "The backup must survive whatever destroys the primary.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "A disk failure loses both.",
+    "C": "A server loss loses both.",
+    "D": "It would be insecure."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "br-30",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does a snapshot backup do?",
+   "options": {
+    "A": "Captures the state of storage at an instant, usually quickly using copy-on-write",
+    "B": "Deletes old data",
+    "C": "Copies only the log",
+    "D": "Encrypts the database"
+   },
+   "answer": "A",
+   "explanation": "Fast, but should be crash-consistent or coordinated with the DBMS.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Not deletion.",
+    "C": "Logs are separate.",
+    "D": "Encryption is separate."
+   },
+   "topic": "Backup and recovery"
+  }
+ ]
+}

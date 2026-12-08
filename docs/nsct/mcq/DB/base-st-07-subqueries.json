@@ -1,0 +1,726 @@
+{
+ "course": "DB",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "sq-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "What is a subquery?",
+   "options": {
+    "A": "A SELECT statement nested inside another SQL statement",
+    "B": "A second database connection",
+    "C": "A stored index",
+    "D": "A backup copy of a table"
+   },
+   "answer": "A",
+   "explanation": "It can appear in WHERE, FROM, or SELECT.",
+   "why": {
+    "A": "Correct: a nested query.",
+    "B": "Connections are unrelated.",
+    "C": "Indexes are structures.",
+    "D": "Backups are copies."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "Which clause is a scalar subquery most often used in?",
+   "options": {
+    "A": "WHERE, compared with a single value",
+    "B": "CREATE TABLE",
+    "C": "COMMIT",
+    "D": "GRANT"
+   },
+   "answer": "A",
+   "explanation": "For example, WHERE cgpa > (SELECT AVG(cgpa) FROM student).",
+   "why": {
+    "A": "Correct: WHERE comparison.",
+    "B": "CREATE TABLE is DDL.",
+    "C": "COMMIT ends a transaction.",
+    "D": "GRANT sets permissions."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "Which query lists students with a CGPA above the average?",
+   "options": {
+    "A": "SELECT name FROM student WHERE cgpa > (SELECT AVG(cgpa) FROM student);",
+    "B": "SELECT name FROM student WHERE cgpa > AVG(cgpa);",
+    "C": "SELECT name FROM student GROUP BY cgpa > AVG(cgpa);",
+    "D": "SELECT AVG(cgpa) FROM student WHERE name;"
+   },
+   "answer": "A",
+   "explanation": "Aggregates cannot be used directly in WHERE, so a subquery supplies the value.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "Aggregates are not allowed directly in WHERE.",
+    "C": "GROUP BY needs columns, not that condition.",
+    "D": "It returns only the average."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-04",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What error occurs if a subquery used with = returns more than one row?",
+   "options": {
+    "A": "A runtime error: a single-row operator received multiple rows",
+    "B": "The first row is used silently",
+    "C": "All rows are averaged",
+    "D": "The query returns nothing"
+   },
+   "answer": "A",
+   "explanation": "Use IN, ANY, or ALL for multi-row subqueries.",
+   "why": {
+    "A": "Correct: it fails (in PostgreSQL and standard SQL).",
+    "B": "There is no silent first-row rule.",
+    "C": "No averaging is done.",
+    "D": "It raises an error rather than returning nothing."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which query finds students enrolled in at least one course?",
+   "options": {
+    "A": "SELECT name FROM student WHERE id IN (SELECT student_id FROM enrollment);",
+    "B": "SELECT name FROM student WHERE id = (SELECT student_id FROM enrollment);",
+    "C": "SELECT name FROM student WHERE id > ALL (SELECT student_id FROM enrollment);",
+    "D": "SELECT name FROM enrollment WHERE id IN student;"
+   },
+   "answer": "A",
+   "explanation": "IN tests membership in the subquery result.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "= fails with many rows.",
+    "C": "ALL means greater than every id.",
+    "D": "Invalid syntax."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does NOT IN return when the subquery result contains a NULL?",
+   "options": {
+    "A": "No rows, because the comparison becomes UNKNOWN",
+    "B": "All rows",
+    "C": "Only rows with NULL",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "x NOT IN (1, NULL) is never TRUE. Use NOT EXISTS or filter NULLs.",
+   "why": {
+    "A": "Correct: three-valued logic.",
+    "B": "No row evaluates to TRUE.",
+    "C": "NULL rows are not matched.",
+    "D": "No error is raised."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a correlated subquery?",
+   "options": {
+    "A": "A subquery that refers to a column of the outer query and is evaluated per outer row",
+    "B": "A subquery that runs once",
+    "C": "A subquery with no WHERE clause",
+    "D": "A subquery in a view"
+   },
+   "answer": "A",
+   "explanation": "The inner query depends on the current outer row.",
+   "why": {
+    "A": "Correct: depends on the outer row.",
+    "B": "That is uncorrelated.",
+    "C": "WHERE is not the point.",
+    "D": "Views are unrelated."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which query finds employees earning more than the average of their own department?",
+   "options": {
+    "A": "SELECT name FROM emp e WHERE salary > (SELECT AVG(salary) FROM emp WHERE dept_id = e.dept_id);",
+    "B": "SELECT name FROM emp WHERE salary > (SELECT AVG(salary) FROM emp);",
+    "C": "SELECT name FROM emp GROUP BY dept_id HAVING salary > AVG(salary);",
+    "D": "SELECT name FROM emp WHERE salary > AVG(salary);"
+   },
+   "answer": "A",
+   "explanation": "The inner query uses e.dept_id from the outer row.",
+   "why": {
+    "A": "Correct: correlated.",
+    "B": "That is the company-wide average.",
+    "C": "Non-grouped columns in HAVING are invalid.",
+    "D": "Aggregates are not allowed in WHERE."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does EXISTS return?",
+   "options": {
+    "A": "TRUE if the subquery returns at least one row",
+    "B": "The number of rows",
+    "C": "The first row",
+    "D": "TRUE only if the subquery returns exactly one row"
+   },
+   "answer": "A",
+   "explanation": "The selected columns do not matter.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "COUNT does that.",
+    "C": "EXISTS yields a boolean.",
+    "D": "One or more is enough."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which finds students with no enrollments?",
+   "options": {
+    "A": "SELECT name FROM student s WHERE NOT EXISTS (SELECT 1 FROM enrollment e WHERE e.student_id = s.id);",
+    "B": "SELECT name FROM student WHERE EXISTS (SELECT 1 FROM enrollment);",
+    "C": "SELECT name FROM student WHERE id NOT IN enrollment;",
+    "D": "SELECT name FROM student s WHERE EXISTS (SELECT 1 FROM enrollment e WHERE e.student_id <> s.id);"
+   },
+   "answer": "A",
+   "explanation": "NOT EXISTS is also safe with NULLs.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "Uncorrelated EXISTS is true for every student if the table has any row.",
+    "C": "Invalid syntax.",
+    "D": "That matches students when anyone else is enrolled."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-11",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does x > ALL (subquery) mean?",
+   "options": {
+    "A": "x is greater than every value the subquery returns",
+    "B": "x is greater than at least one value",
+    "C": "x is greater than the average",
+    "D": "x is in the subquery"
+   },
+   "answer": "A",
+   "explanation": "ALL requires the comparison to hold for each row.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "That is ANY.",
+    "C": "Averages need AVG.",
+    "D": "That is IN."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-12",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does x > ANY (subquery) mean?",
+   "options": {
+    "A": "x is greater than at least one value the subquery returns",
+    "B": "x is greater than all values",
+    "C": "x equals one value",
+    "D": "x is less than the minimum"
+   },
+   "answer": "A",
+   "explanation": "x > ANY is the same as x > MIN of the subquery.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "That is ALL.",
+    "C": "That is = ANY or IN.",
+    "D": "That is unrelated."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which finds the student with the highest CGPA without LIMIT?",
+   "options": {
+    "A": "SELECT name FROM student WHERE cgpa = (SELECT MAX(cgpa) FROM student);",
+    "B": "SELECT MAX(name) FROM student;",
+    "C": "SELECT name FROM student WHERE cgpa = MAX(cgpa);",
+    "D": "SELECT name FROM student ORDER BY cgpa;"
+   },
+   "answer": "A",
+   "explanation": "It also returns ties.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "MAX(name) is alphabetical.",
+    "C": "Aggregates are not allowed in WHERE.",
+    "D": "That only sorts ascending."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "How do you find the second-highest salary?",
+   "options": {
+    "A": "SELECT MAX(salary) FROM emp WHERE salary < (SELECT MAX(salary) FROM emp);",
+    "B": "SELECT MAX(salary) FROM emp;",
+    "C": "SELECT salary FROM emp WHERE salary = 2;",
+    "D": "SELECT MIN(salary) FROM emp;"
+   },
+   "answer": "A",
+   "explanation": "Exclude the maximum, then take the maximum of the rest.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "That is the highest.",
+    "C": "2 is a value, not a rank.",
+    "D": "That is the lowest."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-15",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a derived table?",
+   "options": {
+    "A": "A subquery in the FROM clause, which must be given an alias",
+    "B": "A table with computed columns on disk",
+    "C": "A temporary file",
+    "D": "A view that is stored"
+   },
+   "answer": "A",
+   "explanation": "For example, FROM (SELECT ...) AS t.",
+   "why": {
+    "A": "Correct: inline view with an alias.",
+    "B": "Stored computed columns are different.",
+    "C": "It is not a file.",
+    "D": "A view is stored as a definition; a derived table is inline."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-16",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which query shows each department with its average salary, for departments averaging above 50000, using a derived table?",
+   "options": {
+    "A": "SELECT * FROM (SELECT dept_id, AVG(salary) AS avg_sal FROM emp GROUP BY dept_id) t WHERE avg_sal > 50000;",
+    "B": "SELECT dept_id FROM emp WHERE AVG(salary) > 50000;",
+    "C": "SELECT dept_id, AVG(salary) FROM emp HAVING dept_id;",
+    "D": "SELECT * FROM emp t WHERE avg_sal > 50000;"
+   },
+   "answer": "A",
+   "explanation": "The inner query makes avg_sal available to the outer WHERE.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "Aggregates are not allowed in WHERE.",
+    "C": "HAVING needs a condition on a group.",
+    "D": "avg_sal does not exist in emp."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-17",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a common table expression (CTE)?",
+   "options": {
+    "A": "A named temporary result set defined with WITH, usable in the following statement",
+    "B": "A permanent table",
+    "C": "An index type",
+    "D": "A trigger"
+   },
+   "answer": "A",
+   "explanation": "WITH t AS (SELECT ...) SELECT * FROM t;",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "CTEs are not stored.",
+    "C": "Indexes are different.",
+    "D": "Triggers fire on events."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-18",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Why might an EXISTS query be preferred over IN on a large subquery result?",
+   "options": {
+    "A": "EXISTS can stop at the first match for each outer row, and it handles NULLs safely",
+    "B": "EXISTS always uses fewer columns",
+    "C": "IN is not valid SQL",
+    "D": "EXISTS ignores the outer query"
+   },
+   "answer": "A",
+   "explanation": "Optimisers often treat them similarly, but EXISTS semantics avoid NULL pitfalls.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "Column count is not the reason.",
+    "C": "IN is valid.",
+    "D": "It is correlated with the outer query."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which query lists courses that have no students enrolled?",
+   "options": {
+    "A": "SELECT code FROM course WHERE code NOT IN (SELECT course_code FROM enrollment WHERE course_code IS NOT NULL);",
+    "B": "SELECT code FROM course WHERE code IN (SELECT course_code FROM enrollment);",
+    "C": "SELECT code FROM enrollment;",
+    "D": "SELECT code FROM course WHERE code = NULL;"
+   },
+   "answer": "A",
+   "explanation": "Filtering NULLs makes NOT IN safe.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "That lists enrolled courses.",
+    "C": "That lists enrollments.",
+    "D": "= NULL never matches."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "Which statement deletes students who have no enrollments?",
+   "options": {
+    "A": "DELETE FROM student s WHERE NOT EXISTS (SELECT 1 FROM enrollment e WHERE e.student_id = s.id);",
+    "B": "DELETE student WHERE enrollment IS NULL;",
+    "C": "DELETE FROM student, enrollment;",
+    "D": "DELETE * FROM student WHERE id IN NULL;"
+   },
+   "answer": "A",
+   "explanation": "Subqueries work in DELETE and UPDATE too.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "Invalid syntax.",
+    "C": "That is not standard SQL.",
+    "D": "IN NULL is invalid."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which sets each student's status to 'top' when their CGPA exceeds the overall average?",
+   "options": {
+    "A": "UPDATE student SET status = 'top' WHERE cgpa > (SELECT AVG(cgpa) FROM student);",
+    "B": "UPDATE student SET status = 'top' WHERE cgpa > AVG(cgpa);",
+    "C": "UPDATE student SET status = AVG(cgpa);",
+    "D": "UPDATE status SET top = cgpa;"
+   },
+   "answer": "A",
+   "explanation": "Subquery in the WHERE clause of UPDATE.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "Aggregates are not allowed in WHERE.",
+    "C": "That assigns the average.",
+    "D": "Wrong object names."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-22",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which subquery placement returns one value per outer row in the SELECT list?",
+   "options": {
+    "A": "A scalar subquery in SELECT, such as (SELECT COUNT(*) FROM enrollment e WHERE e.student_id = s.id)",
+    "B": "A subquery in GROUP BY",
+    "C": "A subquery in CREATE",
+    "D": "A subquery in COMMIT"
+   },
+   "answer": "A",
+   "explanation": "It must return one row and one column.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "That is not the standard use.",
+    "C": "DDL does not apply.",
+    "D": "COMMIT takes no query."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-23",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "SELECT name FROM student WHERE id IN (SELECT id FROM enrollment); The enrollment table has no id column (it has student_id). What happens in standard SQL?",
+   "options": {
+    "A": "The inner id resolves to student.id from the outer query, so every student with any enrollment row matches",
+    "B": "A syntax error always",
+    "C": "It returns no rows",
+    "D": "It returns all enrollment ids"
+   },
+   "answer": "A",
+   "explanation": "Unqualified names fall back to the outer scope; always qualify columns.",
+   "why": {
+    "A": "Correct: a silent bug.",
+    "B": "Name resolution succeeds, no error.",
+    "C": "It returns rows whenever enrollment is non-empty.",
+    "D": "It does not return enrollment ids."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-24",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which comparison keyword accepts a subquery returning several rows with =?",
+   "options": {
+    "A": "= ANY, or equivalently IN",
+    "B": "= ONLY",
+    "C": "= EACH",
+    "D": "= MANY"
+   },
+   "answer": "A",
+   "explanation": "x = ANY (subquery) is the same as x IN (subquery).",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "ONLY is not SQL.",
+    "C": "EACH is not SQL.",
+    "D": "MANY is not SQL."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which query lists departments with more employees than the department with id 10?",
+   "options": {
+    "A": "SELECT dept_id FROM emp GROUP BY dept_id HAVING COUNT(*) > (SELECT COUNT(*) FROM emp WHERE dept_id = 10);",
+    "B": "SELECT dept_id FROM emp WHERE COUNT(*) > 10;",
+    "C": "SELECT dept_id FROM emp HAVING dept_id = 10;",
+    "D": "SELECT COUNT(dept_id) FROM emp;"
+   },
+   "answer": "A",
+   "explanation": "A subquery in HAVING compares group counts to a single value.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "COUNT is not allowed in WHERE.",
+    "C": "That compares ids.",
+    "D": "That counts rows only."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-26",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A correlated subquery in SELECT runs slowly over 1 million outer rows. What is a common fix?",
+   "options": {
+    "A": "Rewrite with a JOIN and GROUP BY (or a window function) so the data is scanned once",
+    "B": "Add more subqueries",
+    "C": "Disable indexes",
+    "D": "Use SELECT * everywhere"
+   },
+   "answer": "A",
+   "explanation": "A set-based form avoids per-row re-execution; also index the correlated column.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "More subqueries add more work.",
+    "C": "Indexes help.",
+    "D": "SELECT * does not help."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-27",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is the difference between a correlated and an uncorrelated subquery?",
+   "options": {
+    "A": "An uncorrelated subquery can be evaluated once; a correlated one depends on the outer row",
+    "B": "They are identical",
+    "C": "Uncorrelated ones need aliases",
+    "D": "Correlated ones cannot use WHERE"
+   },
+   "answer": "A",
+   "explanation": "Correlated subqueries are logically re-evaluated per row.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "They differ in dependency.",
+    "C": "Aliases are unrelated.",
+    "D": "WHERE is allowed."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-28",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which finds students whose CGPA is higher than every student in dept 'CS'?",
+   "options": {
+    "A": "SELECT name FROM student WHERE cgpa > ALL (SELECT cgpa FROM student WHERE dept = 'CS');",
+    "B": "SELECT name FROM student WHERE cgpa > ANY (SELECT cgpa FROM student WHERE dept = 'CS');",
+    "C": "SELECT name FROM student WHERE cgpa IN (SELECT cgpa FROM student);",
+    "D": "SELECT name FROM student WHERE dept = 'CS' AND cgpa;"
+   },
+   "answer": "A",
+   "explanation": "ALL compares against every row.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "ANY needs only one lower value.",
+    "C": "IN tests equality.",
+    "D": "Invalid condition."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-29",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "SELECT name FROM student WHERE cgpa > ALL (SELECT cgpa FROM student WHERE dept = 'XX'); no student has dept 'XX'. What does the query return?",
+   "options": {
+    "A": "Every student, since > ALL over an empty set is TRUE",
+    "B": "No rows",
+    "C": "An error",
+    "D": "Only students with NULL cgpa"
+   },
+   "answer": "A",
+   "explanation": "ALL over an empty set is vacuously true; ANY over an empty set is FALSE.",
+   "why": {
+    "A": "Correct: vacuous truth.",
+    "B": "That would be ANY.",
+    "C": "No error is raised.",
+    "D": "NULL cgpa gives UNKNOWN, not TRUE."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sq-30",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which query counts enrollments per student, including students with zero, using a scalar subquery?",
+   "options": {
+    "A": "SELECT name, (SELECT COUNT(*) FROM enrollment e WHERE e.student_id = s.id) AS n FROM student s;",
+    "B": "SELECT name, COUNT(*) FROM student;",
+    "C": "SELECT COUNT(*) FROM enrollment WHERE name;",
+    "D": "SELECT name FROM student WHERE n = 0;"
+   },
+   "answer": "A",
+   "explanation": "COUNT(*) returns 0, so zero-enrollment students are kept.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "Mixing name and COUNT needs GROUP BY.",
+    "C": "name is not in enrollment.",
+    "D": "n does not exist in student."
+   },
+   "topic": "Subqueries"
+  }
+ ]
+}

@@ -1,0 +1,726 @@
+{
+ "course": "DB",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "key-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "In the relational model, what is a relation?",
+   "options": {
+    "A": "A table: a set of tuples (rows) with the same attributes (columns)",
+    "B": "A link between two databases",
+    "C": "A foreign key only",
+    "D": "A query"
+   },
+   "answer": "A",
+   "explanation": "Each row is a tuple and each column an attribute with a domain.",
+   "why": {
+    "A": "Correct: a table.",
+    "B": "That is not the term.",
+    "C": "A foreign key is a constraint.",
+    "D": "A query produces a relation."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "What is the degree of a relation?",
+   "options": {
+    "A": "The number of attributes (columns)",
+    "B": "The number of rows",
+    "C": "The number of keys",
+    "D": "The number of tables"
+   },
+   "answer": "A",
+   "explanation": "Cardinality is the number of tuples.",
+   "why": {
+    "A": "Correct: columns.",
+    "B": "That is cardinality.",
+    "C": "Keys are not counted.",
+    "D": "Tables are not counted."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "A table student(id, name, cnic, email) has 900 rows. What are its degree and cardinality?",
+   "options": {
+    "A": "Degree 4, cardinality 900",
+    "B": "Degree 900, cardinality 4",
+    "C": "Degree 4, cardinality 4",
+    "D": "Degree 900, cardinality 900"
+   },
+   "answer": "A",
+   "explanation": "Four attributes, 900 tuples.",
+   "why": {
+    "A": "Correct: 4 columns, 900 rows.",
+    "B": "The two are swapped.",
+    "C": "Cardinality counts rows.",
+    "D": "Degree counts columns."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-04",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a superkey?",
+   "options": {
+    "A": "Any set of attributes that uniquely identifies each tuple",
+    "B": "The largest column",
+    "C": "A key made of every table",
+    "D": "A foreign key to itself"
+   },
+   "answer": "A",
+   "explanation": "A candidate key is a minimal superkey.",
+   "why": {
+    "A": "Correct: unique identification, not necessarily minimal.",
+    "B": "Size of a column is irrelevant.",
+    "C": "Keys belong to one relation.",
+    "D": "That is a self-reference."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What makes a candidate key different from a superkey?",
+   "options": {
+    "A": "A candidate key is minimal: removing any attribute breaks uniqueness",
+    "B": "A candidate key allows duplicates",
+    "C": "A candidate key must be numeric",
+    "D": "There is no difference"
+   },
+   "answer": "A",
+   "explanation": "{id} is a candidate key; {id, name} is a superkey but not minimal.",
+   "why": {
+    "A": "Correct: minimality.",
+    "B": "Keys never allow duplicates.",
+    "C": "Type does not matter.",
+    "D": "Minimality is the difference."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "In student(id, cnic, email, name), id, cnic and email are each unique. How many candidate keys are there, and which is a good primary key?",
+   "options": {
+    "A": "Three; id is a good primary key",
+    "B": "One; name",
+    "C": "Two; email and name",
+    "D": "Four; all columns"
+   },
+   "answer": "A",
+   "explanation": "Each unique attribute alone is a candidate key; a short, stable surrogate like id suits the primary key.",
+   "why": {
+    "A": "Correct: id, cnic and email.",
+    "B": "name is not unique.",
+    "C": "name is not unique.",
+    "D": "name is not a key."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does entity integrity require?",
+   "options": {
+    "A": "No part of a primary key may be NULL",
+    "B": "Every foreign key must be NULL",
+    "C": "All columns must be unique",
+    "D": "Tables must have indexes"
+   },
+   "answer": "A",
+   "explanation": "The primary key must identify every row, so it cannot be missing.",
+   "why": {
+    "A": "Correct: PK not null.",
+    "B": "Foreign keys may be null if allowed.",
+    "C": "Only keys must be unique.",
+    "D": "Indexes are optional."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does referential integrity require?",
+   "options": {
+    "A": "Every non-null foreign key value must match an existing primary key value in the referenced table",
+    "B": "Every table must reference another",
+    "C": "Primary keys must be text",
+    "D": "Foreign keys must be unique"
+   },
+   "answer": "A",
+   "explanation": "It prevents enrollments for students who do not exist.",
+   "why": {
+    "A": "Correct: no dangling references.",
+    "B": "Not every table needs a reference.",
+    "C": "Types are free.",
+    "D": "Foreign keys may repeat."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "enrollment(student_id) references student(id). What happens on INSERT INTO enrollment VALUES (999, 'CS101') when no student 999 exists?",
+   "options": {
+    "A": "The insert is rejected with a foreign key violation",
+    "B": "The student is created automatically",
+    "C": "The insert succeeds with a warning only",
+    "D": "The enrollment table is dropped"
+   },
+   "answer": "A",
+   "explanation": "The DBMS enforces referential integrity.",
+   "why": {
+    "A": "Correct: FK violation.",
+    "B": "Rows are not created automatically.",
+    "C": "It is an error, not a warning.",
+    "D": "Nothing is dropped."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A student row is deleted while enrollments still reference it. The FK is declared ON DELETE CASCADE. What happens?",
+   "options": {
+    "A": "The matching enrollment rows are deleted too",
+    "B": "The delete is rejected",
+    "C": "The enrollments keep the old id",
+    "D": "The FK is removed"
+   },
+   "answer": "A",
+   "explanation": "CASCADE propagates the delete; RESTRICT would reject it; SET NULL would null the column.",
+   "why": {
+    "A": "Correct: cascade.",
+    "B": "That is RESTRICT or NO ACTION.",
+    "C": "That would break integrity.",
+    "D": "Constraints are not removed."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which choice is the safest ON DELETE rule for invoices that reference customers, when invoices must never disappear?",
+   "options": {
+    "A": "ON DELETE RESTRICT",
+    "B": "ON DELETE CASCADE",
+    "C": "No foreign key",
+    "D": "ON DELETE SET DEFAULT with a random id"
+   },
+   "answer": "A",
+   "explanation": "RESTRICT blocks deleting a customer who still has invoices.",
+   "why": {
+    "A": "Correct: protects invoices.",
+    "B": "That deletes invoices.",
+    "C": "That allows orphans.",
+    "D": "That breaks the meaning."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-12",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a composite key?",
+   "options": {
+    "A": "A key made of two or more attributes, such as (student_id, course_code)",
+    "B": "A key that is also an index",
+    "C": "A key with text values",
+    "D": "A foreign key"
+   },
+   "answer": "A",
+   "explanation": "Enrollment tables often use composite keys.",
+   "why": {
+    "A": "Correct: multi-attribute key.",
+    "B": "Indexes are separate.",
+    "C": "Type is irrelevant.",
+    "D": "It can be primary or candidate."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-13",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A student may take a course more than once in different semesters. Which primary key fits enrollment?",
+   "options": {
+    "A": "(student_id, course_code, semester)",
+    "B": "(student_id)",
+    "C": "(course_code)",
+    "D": "(student_id, course_code)"
+   },
+   "answer": "A",
+   "explanation": "The semester distinguishes repeat attempts.",
+   "why": {
+    "A": "Correct: semester makes it unique.",
+    "B": "One student has many enrollments.",
+    "C": "A course has many students.",
+    "D": "Repeats would clash."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-14",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a surrogate key?",
+   "options": {
+    "A": "An artificial key with no business meaning, such as an auto-increment id",
+    "B": "A key taken from real data such as CNIC",
+    "C": "A key that is always NULL",
+    "D": "A key used only in views"
+   },
+   "answer": "A",
+   "explanation": "Surrogates stay stable even when business data changes.",
+   "why": {
+    "A": "Correct: artificial id.",
+    "B": "That is a natural key.",
+    "C": "Keys cannot be null.",
+    "D": "They are used in tables."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-15",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Why is a phone number a poor primary key for customers?",
+   "options": {
+    "A": "People change numbers and numbers get reassigned, so the key would change or clash",
+    "B": "Phone numbers are too short",
+    "C": "Numbers cannot be stored",
+    "D": "It is a perfect key"
+   },
+   "answer": "A",
+   "explanation": "Primary keys should be unique and stable.",
+   "why": {
+    "A": "Correct: unstable and reusable.",
+    "B": "Length is not the issue.",
+    "C": "They can be stored.",
+    "D": "It is risky."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-16",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a domain in the relational model?",
+   "options": {
+    "A": "The set of allowed values for an attribute",
+    "B": "The website of the database",
+    "C": "A group of tables",
+    "D": "A primary key"
+   },
+   "answer": "A",
+   "explanation": "For example, CGPA is a decimal from 0.00 to 4.00.",
+   "why": {
+    "A": "Correct: allowed values.",
+    "B": "Not a web domain.",
+    "C": "That is a schema.",
+    "D": "Keys are attributes."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which constraint enforces that cgpa is between 0 and 4?",
+   "options": {
+    "A": "CHECK (cgpa BETWEEN 0 AND 4)",
+    "B": "UNIQUE (cgpa)",
+    "C": "PRIMARY KEY (cgpa)",
+    "D": "FOREIGN KEY (cgpa)"
+   },
+   "answer": "A",
+   "explanation": "CHECK constraints restrict values to a domain.",
+   "why": {
+    "A": "Correct: CHECK.",
+    "B": "UNIQUE forbids repeats.",
+    "C": "CGPA is not a key.",
+    "D": "It references nothing."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-18",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Why does the order of rows not matter in a relation?",
+   "options": {
+    "A": "A relation is a set of tuples, and sets have no order",
+    "B": "Rows are always sorted",
+    "C": "The DBMS deletes order",
+    "D": "Only columns matter"
+   },
+   "answer": "A",
+   "explanation": "Use ORDER BY when order is needed in a result.",
+   "why": {
+    "A": "Correct: set semantics.",
+    "B": "No order is guaranteed.",
+    "C": "Order is just not defined.",
+    "D": "Rows matter too."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does a UNIQUE constraint on email allow that a PRIMARY KEY would not (in most DBMSs)?",
+   "options": {
+    "A": "NULL values",
+    "B": "Duplicate emails",
+    "C": "Two primary keys",
+    "D": "Text values"
+   },
+   "answer": "A",
+   "explanation": "UNIQUE columns may hold NULL; primary keys may not.",
+   "why": {
+    "A": "Correct: NULLs.",
+    "B": "Duplicates are blocked.",
+    "C": "A table has one PK.",
+    "D": "Both allow text."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-20",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "employee(id, manager_id) where manager_id references employee(id). What kind of relationship is this?",
+   "options": {
+    "A": "A recursive (self-referencing) relationship",
+    "B": "A many-to-many relationship",
+    "C": "A composite key",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "Each employee may point to another employee as manager.",
+   "why": {
+    "A": "Correct: self-reference.",
+    "B": "It is one-to-many.",
+    "C": "It is a single-column FK.",
+    "D": "It is valid."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "How is a many-to-many relationship between student and course stored in relational tables?",
+   "options": {
+    "A": "A third table enrollment(student_id, course_code) with foreign keys to both",
+    "B": "A list column in student",
+    "C": "A foreign key in each table to the other",
+    "D": "It cannot be stored"
+   },
+   "answer": "A",
+   "explanation": "A junction table turns many-to-many into two one-to-many links.",
+   "why": {
+    "A": "Correct: junction table.",
+    "B": "Lists break first normal form.",
+    "C": "That allows only one each.",
+    "D": "It is standard."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-22",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is NULL in SQL?",
+   "options": {
+    "A": "A marker for a missing or unknown value, not zero or empty text",
+    "B": "The number zero",
+    "C": "An empty string",
+    "D": "A deleted row"
+   },
+   "answer": "A",
+   "explanation": "Comparisons with NULL give UNKNOWN, so use IS NULL.",
+   "why": {
+    "A": "Correct: missing value.",
+    "B": "Zero is a value.",
+    "C": "Empty text is a value.",
+    "D": "Rows are not NULL."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-23",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does SELECT * FROM s WHERE email = NULL return?",
+   "options": {
+    "A": "No rows, because = NULL is never true; use IS NULL",
+    "B": "All rows with no email",
+    "C": "An error",
+    "D": "All rows"
+   },
+   "answer": "A",
+   "explanation": "NULL = NULL is UNKNOWN, not TRUE.",
+   "why": {
+    "A": "Correct: use IS NULL.",
+    "B": "= NULL matches nothing.",
+    "C": "It is valid SQL.",
+    "D": "The filter is never true."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-24",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A foreign key column is defined NOT NULL. What does that say about the relationship?",
+   "options": {
+    "A": "Participation is mandatory: every row must refer to an existing parent",
+    "B": "The relationship is optional",
+    "C": "The parent may be missing",
+    "D": "The column is a primary key"
+   },
+   "answer": "A",
+   "explanation": "Nullable FK = optional; NOT NULL FK = mandatory.",
+   "why": {
+    "A": "Correct: total participation.",
+    "B": "NOT NULL means mandatory.",
+    "C": "The parent must exist.",
+    "D": "It is just a required FK."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-25",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Who proposed the relational model?",
+   "options": {
+    "A": "E. F. Codd, in 1970",
+    "B": "Alan Turing",
+    "C": "Tim Berners-Lee",
+    "D": "Dennis Ritchie"
+   },
+   "answer": "A",
+   "explanation": "Codd's paper founded relational databases.",
+   "why": {
+    "A": "Correct: Codd.",
+    "B": "Turing worked on computation.",
+    "C": "He invented the web.",
+    "D": "He created C."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-26",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which column set is the best primary key for book_copy(isbn, copy_no, shelf), where a library holds several copies of each ISBN?",
+   "options": {
+    "A": "(isbn, copy_no)",
+    "B": "isbn",
+    "C": "shelf",
+    "D": "copy_no"
+   },
+   "answer": "A",
+   "explanation": "Copies share an ISBN, so the copy number is needed too.",
+   "why": {
+    "A": "Correct: composite key.",
+    "B": "Many copies share an ISBN.",
+    "C": "Many books share a shelf.",
+    "D": "Copy numbers repeat across books."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-27",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Why do primary keys usually get an index automatically?",
+   "options": {
+    "A": "The DBMS must check uniqueness on every insert and find rows by key quickly",
+    "B": "To save disk space",
+    "C": "To sort the table on screen",
+    "D": "Indexes are required by SQL syntax"
+   },
+   "answer": "A",
+   "explanation": "Without an index each uniqueness check would scan the table.",
+   "why": {
+    "A": "Correct: fast uniqueness checks and lookups.",
+    "B": "Indexes use extra space.",
+    "C": "Display order is separate.",
+    "D": "It is an implementation choice."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-28",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is an alternate key?",
+   "options": {
+    "A": "A candidate key that was not chosen as the primary key",
+    "B": "A foreign key",
+    "C": "A deleted key",
+    "D": "A key used for backups"
+   },
+   "answer": "A",
+   "explanation": "For example, cnic when id is the primary key.",
+   "why": {
+    "A": "Correct: unchosen candidate key.",
+    "B": "FKs reference other keys.",
+    "C": "Not a term.",
+    "D": "Not a term."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-29",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which statement adds a foreign key from enrollment.course_code to course.code?",
+   "options": {
+    "A": "ALTER TABLE enrollment ADD FOREIGN KEY (course_code) REFERENCES course(code);",
+    "B": "ALTER TABLE course ADD PRIMARY KEY (enrollment);",
+    "C": "CREATE INDEX course;",
+    "D": "DROP FOREIGN KEY course;"
+   },
+   "answer": "A",
+   "explanation": "The FK is declared on the referencing table.",
+   "why": {
+    "A": "Correct: FK on enrollment.",
+    "B": "That is backwards and invalid.",
+    "C": "That is incomplete.",
+    "D": "That removes a key."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "key-30",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A developer turns off foreign key checks to make bulk imports faster. What is the risk?",
+   "options": {
+    "A": "Orphan rows can enter, breaking integrity unless the data is validated before checks are turned back on",
+    "B": "Imports become slower",
+    "C": "Primary keys disappear",
+    "D": "No risk at all"
+   },
+   "answer": "A",
+   "explanation": "Re-enable and verify after the import.",
+   "why": {
+    "A": "Correct: orphans may slip in.",
+    "B": "They become faster.",
+    "C": "Primary keys are unaffected.",
+    "D": "Integrity can break."
+   },
+   "topic": "Relational model and keys"
+  }
+ ]
+}

@@ -1,0 +1,846 @@
+{
+ "course": "DB",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-101",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which query returns the average marks per course, only for courses with more than 20 results?",
+   "options": {
+    "A": "SELECT course, AVG(marks) FROM result GROUP BY course HAVING COUNT(*) > 20;",
+    "B": "SELECT course, AVG(marks) FROM result WHERE COUNT(*) > 20 GROUP BY course;",
+    "C": "SELECT course FROM result HAVING marks > 20;",
+    "D": "SELECT AVG(marks) FROM result GROUP BY 20;"
+   },
+   "answer": "A",
+   "explanation": "HAVING filters groups by an aggregate; here COUNT(*) is not the selected aggregate but is still allowed.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Aggregates are not allowed in WHERE.",
+    "C": "That compares marks, not counts.",
+    "D": "Invalid GROUP BY."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "cm-102",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Orders(id, total) and Items(order_id, price). The query SELECT SUM(o.total) FROM orders o JOIN items i ON i.order_id = o.id returns a number far above expectations. Why?",
+   "options": {
+    "A": "Each order total is counted once per item row",
+    "B": "SUM adds prices twice",
+    "C": "The join drops items",
+    "D": "total is NULL"
+   },
+   "answer": "A",
+   "explanation": "The one-to-many join repeats each order row for every item.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "SUM only sums what it is given.",
+    "C": "Inner joins keep matches.",
+    "D": "NULLs are ignored by SUM."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "cm-103",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which query lists each student once with their highest mark?",
+   "options": {
+    "A": "SELECT student_id, MAX(marks) FROM result GROUP BY student_id;",
+    "B": "SELECT student_id, marks FROM result;",
+    "C": "SELECT MAX(student_id, marks) FROM result;",
+    "D": "SELECT DISTINCT marks FROM result ORDER BY marks;"
+   },
+   "answer": "A",
+   "explanation": "Group by student and take the maximum in each group.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That lists every row.",
+    "C": "MAX takes one argument.",
+    "D": "That lists marks only."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "cm-104",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "SELECT a.x FROM a RIGHT JOIN b ON a.id = b.id WHERE a.id IS NULL; What does it return?",
+   "options": {
+    "A": "x values for rows of b with no match in a (x is NULL)",
+    "B": "All rows of a",
+    "C": "Rows of both tables",
+    "D": "Nothing ever"
+   },
+   "answer": "A",
+   "explanation": "It is the anti-join pattern from the right side.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "a rows are not kept.",
+    "C": "Only b-side unmatched rows pass.",
+    "D": "Unmatched b rows do appear."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "cm-105",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which statement about a DBMS is true compared with storing data in separate spreadsheets?",
+   "options": {
+    "A": "It controls redundancy, enforces integrity and supports concurrent users",
+    "B": "It never needs a schema",
+    "C": "It cannot recover from crashes",
+    "D": "It stores each user's data separately"
+   },
+   "answer": "A",
+   "explanation": "These are core advantages of a DBMS.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "A schema is central.",
+    "C": "Recovery is a core feature.",
+    "D": "Data is shared."
+   },
+   "topic": "Database concepts and architecture"
+  },
+  {
+   "id": "cm-106",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which statement is a DCL statement?",
+   "options": {
+    "A": "GRANT SELECT ON student TO ali;",
+    "B": "CREATE TABLE t(a INT);",
+    "C": "INSERT INTO t VALUES (1);",
+    "D": "COMMIT;"
+   },
+   "answer": "A",
+   "explanation": "DCL controls privileges; COMMIT is TCL.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "CREATE is DDL.",
+    "C": "INSERT is DML.",
+    "D": "COMMIT is TCL, not DCL."
+   },
+   "topic": "Database concepts and architecture"
+  },
+  {
+   "id": "cm-107",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a view?",
+   "options": {
+    "A": "A stored query that behaves like a virtual table",
+    "B": "A physical copy of a table",
+    "C": "An index",
+    "D": "A backup"
+   },
+   "answer": "A",
+   "explanation": "It stores the definition, not the data (unless materialised).",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is a materialised copy at most.",
+    "C": "Indexes are structures.",
+    "D": "Backups are copies."
+   },
+   "topic": "Database concepts and architecture"
+  },
+  {
+   "id": "cm-108",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "What advantage does a materialised view give over a normal view?",
+   "options": {
+    "A": "Query results are stored, so reads are fast but must be refreshed",
+    "B": "It always shows live data",
+    "C": "It uses no storage",
+    "D": "It cannot be indexed"
+   },
+   "answer": "A",
+   "explanation": "It trades freshness for speed.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "It may be stale.",
+    "C": "It stores rows.",
+    "D": "It can be indexed."
+   },
+   "topic": "Database concepts and architecture"
+  },
+  {
+   "id": "cm-109",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which statement correctly defines a foreign key?",
+   "options": {
+    "A": "ALTER TABLE enrol ADD FOREIGN KEY (sid) REFERENCES student(id);",
+    "B": "ALTER TABLE student ADD FOREIGN KEY (id);",
+    "C": "ADD KEY sid TO enrol;",
+    "D": "FOREIGN KEY enrol sid;"
+   },
+   "answer": "A",
+   "explanation": "A foreign key names the referenced table and column.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "It has no reference target.",
+    "C": "Not valid SQL.",
+    "D": "Not valid SQL."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "cm-110",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A foreign key column enrol.sid has NULL in one row. Is that allowed?",
+   "options": {
+    "A": "Yes, unless the column is declared NOT NULL",
+    "B": "Never",
+    "C": "Only for primary keys",
+    "D": "Only with CASCADE"
+   },
+   "answer": "A",
+   "explanation": "A NULL foreign key means no reference.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Nullable foreign keys are legal.",
+    "C": "Primary keys cannot be NULL.",
+    "D": "CASCADE is unrelated."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "cm-111",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is referential integrity?",
+   "options": {
+    "A": "Every non-NULL foreign key value matches an existing key in the referenced table",
+    "B": "Every column is indexed",
+    "C": "Every table has a primary key",
+    "D": "Every row is unique"
+   },
+   "answer": "A",
+   "explanation": "It stops orphan rows.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Indexes are unrelated.",
+    "C": "Keys are separate.",
+    "D": "Uniqueness is separate."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "cm-112",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "In design terms, what does it mean to use an auto-increment id instead of a business value such as a CNIC as the primary key?",
+   "options": {
+    "A": "A surrogate key: an artificial identifier with no business meaning",
+    "B": "A natural key from real data",
+    "C": "A composite key",
+    "D": "A foreign key"
+   },
+   "answer": "A",
+   "explanation": "It is stable and compact.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is a natural key.",
+    "C": "Composite keys have many columns.",
+    "D": "Foreign keys reference others."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "cm-113",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Student(id, name) has 20 rows and Course(code) has 5 rows. What is the cardinality of Student × Course?",
+   "options": {
+    "A": "100",
+    "B": "25",
+    "C": "20",
+    "D": "5"
+   },
+   "answer": "A",
+   "explanation": "A Cartesian product pairs each of the 20 rows with each of the 5 rows.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is 20 + 5.",
+    "C": "That is only Student.",
+    "D": "That is only Course."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "cm-114",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is the difference between theta join and natural join?",
+   "options": {
+    "A": "Theta join uses any comparison condition; natural join equates same-named attributes and keeps one copy",
+    "B": "They are the same",
+    "C": "Natural join uses < and >",
+    "D": "Theta join has no condition"
+   },
+   "answer": "A",
+   "explanation": "Theta join conditions can be <, >, =, etc.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "They differ in conditions.",
+    "C": "Natural join uses equality.",
+    "D": "Theta join has a condition."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "cm-115",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "What does σ dept='CS' (π name, dept (Student)) return?",
+   "options": {
+    "A": "Names of CS students, with the dept column",
+    "B": "All student names",
+    "C": "Only departments",
+    "D": "Nothing, wrong order"
+   },
+   "answer": "A",
+   "explanation": "Project first, then select among the projected columns.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "The selection filters.",
+    "C": "Both name and dept are in the output.",
+    "D": "The order is valid."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "cm-116",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Why does relational algebra remove duplicates from results while SQL does not by default?",
+   "options": {
+    "A": "Relations are sets in the formal model, while SQL tables are multisets",
+    "B": "Algebra is faster",
+    "C": "SQL cannot compare rows",
+    "D": "Duplicates are illegal in SQL"
+   },
+   "answer": "A",
+   "explanation": "SQL needs DISTINCT to get set behaviour.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Speed is not the reason.",
+    "C": "SQL can compare rows.",
+    "D": "SQL allows duplicates."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "cm-117",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A university: a Course may have several Sections, each Section belongs to one Course and is identified by (course, section number). How is Section modelled?",
+   "options": {
+    "A": "A weak entity depending on Course",
+    "B": "A strong entity with its own independent key",
+    "C": "An attribute of Course",
+    "D": "A derived attribute"
+   },
+   "answer": "A",
+   "explanation": "Its key includes the owner's key.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "It cannot be identified alone.",
+    "C": "It has many attributes.",
+    "D": "It is stored, not derived."
+   },
+   "topic": "ER modelling"
+  },
+  {
+   "id": "cm-118",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does a ternary relationship connect?",
+   "options": {
+    "A": "Three entity sets, such as Doctor, Patient and Medicine in one Prescription",
+    "B": "Two entity sets",
+    "C": "One entity set",
+    "D": "Three attributes"
+   },
+   "answer": "A",
+   "explanation": "It cannot always be split into binary relationships without losing meaning.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "That is binary.",
+    "C": "That is unary.",
+    "D": "Attributes are not entities."
+   },
+   "topic": "ER modelling"
+  },
+  {
+   "id": "cm-119",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "An ER design has Student with attribute \"advisor_name\" copied from Teacher. What is the flaw?",
+   "options": {
+    "A": "Redundancy: the name should come from the Teacher entity through a relationship",
+    "B": "There is no flaw",
+    "C": "Attributes cannot be text",
+    "D": "Teachers cannot advise"
+   },
+   "answer": "A",
+   "explanation": "Use a relationship and a foreign key.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Copying causes anomalies.",
+    "C": "Text is allowed.",
+    "D": "Teachers can advise students."
+   },
+   "topic": "ER modelling"
+  },
+  {
+   "id": "cm-120",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "In a UML class diagram or an ER diagram, what does \"0..*\" at one end of a line mean?",
+   "options": {
+    "A": "Zero or many",
+    "B": "Exactly zero",
+    "C": "Exactly one",
+    "D": "One or many"
+   },
+   "answer": "A",
+   "explanation": "The lower bound is zero, so participation is optional.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "It is not only zero.",
+    "C": "That would be 1.",
+    "D": "That would be 1..*."
+   },
+   "topic": "ER modelling"
+  },
+  {
+   "id": "cm-121",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "F = {A → B, B → C, C → A}. Which attribute sets are candidate keys of R(A, B, C)?",
+   "options": {
+    "A": "A, B and C each",
+    "B": "Only A",
+    "C": "Only ABC",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "Each attribute determines the other two.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "B and C also work.",
+    "C": "ABC is not minimal.",
+    "D": "Keys exist."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "cm-122",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which Armstrong axiom says that if Y ⊆ X then X → Y?",
+   "options": {
+    "A": "Reflexivity",
+    "B": "Transitivity",
+    "C": "Augmentation",
+    "D": "Union"
+   },
+   "answer": "A",
+   "explanation": "It produces the trivial dependencies.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Chains dependencies.",
+    "C": "Adds attributes.",
+    "D": "Combines right sides."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "cm-123",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "F = {AB → C, C → D, D → B}. What is (AB)⁺?",
+   "options": {
+    "A": "{A, B, C, D}",
+    "B": "{A, B}",
+    "C": "{A, B, C}",
+    "D": "{C, D}"
+   },
+   "answer": "A",
+   "explanation": "AB gives C, then D, and B is already there.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "AB → C adds C.",
+    "C": "C → D adds D.",
+    "D": "The set contains A and B."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "cm-124",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which design violates 1NF?",
+   "options": {
+    "A": "A column hobbies holding \"chess, cricket\"",
+    "B": "A table with a composite key",
+    "C": "A table with a foreign key",
+    "D": "A table with nullable columns"
+   },
+   "answer": "A",
+   "explanation": "Values must be atomic.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Composite keys are allowed.",
+    "C": "Foreign keys are allowed.",
+    "D": "Nulls are allowed."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "cm-125",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "R(emp, project, hours, project_manager) with project → project_manager, key (emp, project). What is the highest normal form?",
+   "options": {
+    "A": "1NF",
+    "B": "2NF",
+    "C": "3NF",
+    "D": "BCNF"
+   },
+   "answer": "A",
+   "explanation": "project_manager depends on part of the key.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "A partial dependency exists.",
+    "C": "A partial dependency exists.",
+    "D": "A partial dependency exists."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "cm-126",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "Which statement is true about BCNF and lossless decomposition?",
+   "options": {
+    "A": "Every relation can be decomposed into BCNF without losing information",
+    "B": "BCNF decomposition is always lossy",
+    "C": "BCNF keeps all dependencies",
+    "D": "BCNF removes the need for keys"
+   },
+   "answer": "A",
+   "explanation": "The cost may be lost dependency preservation.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "It is lossless.",
+    "C": "It can lose dependencies, not information.",
+    "D": "Keys are still needed."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "cm-127",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which query finds the employees whose salary equals the maximum salary?",
+   "options": {
+    "A": "SELECT name FROM emp WHERE salary = (SELECT MAX(salary) FROM emp);",
+    "B": "SELECT name FROM emp WHERE salary = MAX;",
+    "C": "SELECT MAX(name) FROM emp;",
+    "D": "SELECT name FROM emp ORDER BY MAX(salary);"
+   },
+   "answer": "A",
+   "explanation": "Ties for the highest salary are all included.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "MAX needs an argument.",
+    "C": "That is alphabetical.",
+    "D": "Invalid ORDER BY."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "cm-128",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "SELECT name FROM s WHERE cgpa = (SELECT cgpa FROM s WHERE dept = 'CS'); Several CS students exist. What happens?",
+   "options": {
+    "A": "A runtime error: the subquery returns more than one row",
+    "B": "The first match is used",
+    "C": "All CS students are listed",
+    "D": "The average is used"
+   },
+   "answer": "A",
+   "explanation": "Use IN for multiple rows.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "No such rule exists.",
+    "C": "The = operator needs a single value.",
+    "D": "No averaging occurs."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "cm-129",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which query finds courses with enrollment above the average enrollment per course?",
+   "options": {
+    "A": "SELECT course FROM enrol GROUP BY course HAVING COUNT(*) > (SELECT AVG(c) FROM (SELECT COUNT(*) AS c FROM enrol GROUP BY course) t);",
+    "B": "SELECT course FROM enrol WHERE COUNT(*) > AVG(*);",
+    "C": "SELECT course FROM enrol HAVING course > AVG;",
+    "D": "SELECT AVG(course) FROM enrol;"
+   },
+   "answer": "A",
+   "explanation": "A derived table computes counts per course first.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Aggregates are not allowed in WHERE.",
+    "C": "Invalid HAVING.",
+    "D": "That averages course ids."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "cm-130",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "Why does a long-running transaction hurt other users?",
+   "options": {
+    "A": "It holds locks (or old row versions) for a long time, delaying others",
+    "B": "It uses more colours",
+    "C": "It makes SQL invalid",
+    "D": "It disables indexes"
+   },
+   "answer": "A",
+   "explanation": "Keep transactions short.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Irrelevant.",
+    "C": "SQL stays valid.",
+    "D": "Indexes remain."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "cm-131",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "Which sequence leads to a deadlock?",
+   "options": {
+    "A": "T1 locks A then wants B; T2 locks B then wants A",
+    "B": "T1 locks A; T2 reads A",
+    "C": "T1 commits; T2 starts",
+    "D": "T1 and T2 both only read"
+   },
+   "answer": "A",
+   "explanation": "Each waits for the other, forming a cycle.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Shared reads can proceed.",
+    "C": "No waiting is involved.",
+    "D": "Readers do not block each other."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "cm-132",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What does autocommit mode do?",
+   "options": {
+    "A": "Each statement is committed as its own transaction",
+    "B": "All statements are held until logout",
+    "C": "Nothing is committed",
+    "D": "Locks are never taken"
+   },
+   "answer": "A",
+   "explanation": "Use BEGIN to group statements.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "It commits immediately.",
+    "C": "Changes are committed.",
+    "D": "Locks still apply."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "cm-133",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Which change most likely makes SELECT * FROM log WHERE user_id = 42 fast on a 50-million-row table?",
+   "options": {
+    "A": "CREATE INDEX on log(user_id)",
+    "B": "Add another column",
+    "C": "Run it twice",
+    "D": "Rename the table"
+   },
+   "answer": "A",
+   "explanation": "It avoids a full scan.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "Does not help lookup.",
+    "C": "No effect.",
+    "D": "No effect."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "cm-134",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "An index on (a, b) exists. Which filter cannot use it well?",
+   "options": {
+    "A": "WHERE b = 5",
+    "B": "WHERE a = 1",
+    "C": "WHERE a = 1 AND b = 5",
+    "D": "WHERE a > 3"
+   },
+   "answer": "A",
+   "explanation": "The leading column a is missing.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "a is the leading column.",
+    "C": "Both columns are used.",
+    "D": "A range on a uses it."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "cm-135",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Why are backups taken to a different location from the database server?",
+   "options": {
+    "A": "A fire, theft or disk failure that destroys the server would otherwise destroy the backup too",
+    "B": "It speeds up queries",
+    "C": "It makes data encrypted",
+    "D": "It is required by SQL"
+   },
+   "answer": "A",
+   "explanation": "Separate failure domains.",
+   "why": {
+    "A": "Correct: this is the right answer.",
+    "B": "No effect on speed.",
+    "C": "Encryption is separate.",
+    "D": "SQL does not say."
+   },
+   "topic": "Backup and recovery"
+  }
+ ]
+}

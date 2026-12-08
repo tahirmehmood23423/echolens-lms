@@ -104,7 +104,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
 
   router.get('/courses', async (req, res) => {
     try {
-      const { rows: courses } = await db.query('SELECT id, code, name, sort_order FROM nsct_courses ORDER BY sort_order');
+      const { rows: courses } = await db.query('SELECT id, code, name, section, programme, sort_order FROM nsct_courses ORDER BY sort_order');
       const { rows: topics } = await db.query('SELECT id, course_id, title, is_free, sort_order FROM nsct_topics ORDER BY sort_order');
 
       const user = optionalUser(req);

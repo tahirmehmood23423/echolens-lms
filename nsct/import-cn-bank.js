@@ -386,6 +386,38 @@ async function upsertQuestion(client, q, courseId, subtopicTopicMap) {
   return existing.length ? 'updated' : 'inserted';
 }
 
+// Seed rich topic notes from NSCT_Computer_Networks_Study_Guide.md
+async function seedCnStudyGuide(db, courseId, topics) {
+  const guidePath = path.join(PROJECT_ROOT, 'docs', 'nsct', 'NSCT_Computer_Networks_Study_Guide.md');
+  if (!fs.existsSync(guidePath)) { console.log('  CN study guide not found, skipping.'); return; }
+  const content = fs.readFileSync(guidePath, 'utf8');
+  const chapterRegex = /^# (\d+)\.\s+(.+)$/gm;
+  const positions = [];
+  let m;
+  while ((m = chapterRegex.exec(content)) !== null) {
+    positions.push({ num: parseInt(m[1]), title: m[2].trim(), index: m.index });
+  }
+  let seeded = 0, skipped = 0;
+  for (let i = 0; i < positions.length; i++) {
+    const { title, index } = positions[i];
+    const end = i + 1 < positions.length ? positions[i + 1].index : content.length;
+    const notesMd = content.substring(index, end).trim();
+    const tl = title.toLowerCase();
+    const topic = topics.find(t => t.title.toLowerCase() === tl)
+      || topics.find(t => t.title.toLowerCase().includes(tl.split(' ')[0])
+                       && tl.includes(t.title.toLowerCase().split(' ')[0]));
+    if (!topic) { skipped++; continue; }
+    const h = crypto.createHash('sha256').update(notesMd, 'utf8').digest('hex');
+    await db.query(`
+      UPDATE nsct_topics SET notes_md = $1, content_hash = $2,
+        version = CASE WHEN content_hash IS DISTINCT FROM $2 THEN version + 1 ELSE version END
+      WHERE id = $3
+    `, [notesMd, h, topic.id]);
+    seeded++;
+  }
+  console.log(`  Study guide: ${seeded} topics seeded, ${skipped} chapters skipped (no match)`);
+}
+
 // Map notes sections from NSCT_Course_CN_Full.md to DB topics and UPDATE notes_md
 async function seedTopicNotes(db, courseId, topics) {
   const { parseBankFile } = require('./seed');
@@ -559,8 +591,12 @@ async function seedToDb(allItems, papers) {
     }
   });
 
-  // Seed topic notes from NSCT_Course_CN_Full.md outside the transaction
-  console.log('\nSeeding topic notes...');
+  // Seed rich topic notes from the study guide (overrides older notes if content changed)
+  console.log('\nSeeding topic notes from CN study guide...');
+  await seedCnStudyGuide(db, courseId, topics);
+
+  // Fallback: seed from NSCT_Course_CN_Full.md for any topics the guide missed
+  console.log('\nSeeding topic notes from full course file (fallback)...');
   await seedTopicNotes(db, courseId, topics);
 
   return stats;

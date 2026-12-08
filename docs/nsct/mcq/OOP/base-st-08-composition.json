@@ -1,0 +1,742 @@
+{
+ "course": "OOP",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cmp-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which relationship does composition model?",
+   "options": {
+    "A": "\"has-a\", where the part cannot exist without the whole, as in a House and its Rooms",
+    "B": "\"is-a\", as in a Dog is an Animal",
+    "C": "A temporary use, such as a method parameter",
+    "D": "Two unrelated classes"
+   },
+   "answer": "A",
+   "explanation": "In composition the whole owns its parts and their lifetimes are tied together.",
+   "why": {
+    "A": "Correct: strong ownership.",
+    "B": "That is inheritance.",
+    "C": "That is a dependency.",
+    "D": "That is no relationship."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "How does aggregation differ from composition?",
+   "options": {
+    "A": "In aggregation the part can exist on its own, as a Teacher exists without a Department",
+    "B": "Aggregation is stronger ownership",
+    "C": "Aggregation means inheritance",
+    "D": "They are the same"
+   },
+   "answer": "A",
+   "explanation": "Aggregation is a weaker has-a: the whole refers to parts that live independently.",
+   "why": {
+    "A": "Correct: independent lifetimes.",
+    "B": "It is weaker, not stronger.",
+    "C": "Neither is inheritance.",
+    "D": "They differ in lifetime ownership."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Car object creates its own Engine in its constructor, and the Engine is destroyed with the Car. Which relationship is this?",
+   "options": {
+    "A": "Composition",
+    "B": "Aggregation",
+    "C": "Inheritance",
+    "D": "Association only"
+   },
+   "answer": "A",
+   "explanation": "The Car owns the Engine and controls its lifetime.",
+   "why": {
+    "A": "Correct: owned part.",
+    "B": "The Engine does not exist independently.",
+    "C": "A Car is not an Engine.",
+    "D": "It is stronger than plain association."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Playlist holds references to Song objects that also belong to other playlists. Deleting the playlist leaves the songs. Which relationship is this?",
+   "options": {
+    "A": "Aggregation",
+    "B": "Composition",
+    "C": "Inheritance",
+    "D": "Realisation"
+   },
+   "answer": "A",
+   "explanation": "The songs are shared and outlive the playlist.",
+   "why": {
+    "A": "Correct: shared, independent parts.",
+    "B": "The playlist does not own the songs' lifetimes.",
+    "C": "A Playlist is not a Song.",
+    "D": "No interface is implemented."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In a UML class diagram, what does a filled (black) diamond on the line near class A mean?",
+   "options": {
+    "A": "A is composed of the other class (composition)",
+    "B": "A inherits from the other class",
+    "C": "A depends on the other class temporarily",
+    "D": "A implements an interface"
+   },
+   "answer": "A",
+   "explanation": "Filled diamond = composition; hollow diamond = aggregation; the diamond sits at the whole.",
+   "why": {
+    "A": "Correct: composition, A is the whole.",
+    "B": "Inheritance uses a hollow triangle.",
+    "C": "Dependency uses a dashed arrow.",
+    "D": "Realisation uses a dashed line with a triangle."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct Engine { Engine() { cout << \"E \"; } ~Engine() { cout << \"e \"; } };\nstruct Car {\n    Engine eng;\n    Car() { cout << \"C \"; }\n    ~Car() { cout << \"c \"; }\n};\nint main() { Car c; }",
+   "lang": "cpp",
+   "options": {
+    "A": "E C c e",
+    "B": "C E e c",
+    "C": "E C e c",
+    "D": "C E c e"
+   },
+   "answer": "A",
+   "explanation": "Members are constructed before the owning object's constructor body, and destroyed after its destructor body.",
+   "why": {
+    "A": "Correct: member first in, last out.",
+    "B": "The member is built first.",
+    "C": "The destructor body runs before the member is destroyed.",
+    "D": "The member is built first."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Item:\n    def __init__(self, p): self.price = p\n\nclass Order:\n    def __init__(self): self.items = []\n    def add(self, i): self.items.append(i)\n    def total(self): return sum(i.price for i in self.items)\n\no = Order()\no.add(Item(500)); o.add(Item(1300))\nprint(o.total())",
+   "lang": "python",
+   "options": {
+    "A": "1800",
+    "B": "An error",
+    "C": "None",
+    "D": "3"
+   },
+   "answer": "A",
+   "explanation": "The Order holds Item objects and sums their prices.",
+   "why": {
+    "A": "Correct: 500 + 1300.",
+    "B": "The code is valid.",
+    "C": "total returns a value.",
+    "D": "That is not the total price."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-08",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Stack class needs a list to store items. Why is \"Stack has a list\" better than \"Stack extends list\"?",
+   "options": {
+    "A": "Extending list would expose insert, sort and other methods that break stack behaviour",
+    "B": "Extending is not allowed in Python",
+    "C": "Composition is always faster",
+    "D": "Lists cannot be stored in fields"
+   },
+   "answer": "A",
+   "explanation": "Composition exposes only push, pop and peek, keeping the stack's rules.",
+   "why": {
+    "A": "Correct: only stack operations are exposed.",
+    "B": "It is allowed but unwise.",
+    "C": "Speed is similar.",
+    "D": "Lists can be fields."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Robot class must be able to change between walking, flying and swimming movement at run time. Which design supports this?",
+   "options": {
+    "A": "Robot holds a Movement object (composition) that can be swapped",
+    "B": "Robot extends Walker, Flyer and Swimmer",
+    "C": "Robot has three subclasses fixed at creation",
+    "D": "Robot copies the movement code into itself"
+   },
+   "answer": "A",
+   "explanation": "A component can be replaced at run time; a superclass cannot. This is the Strategy pattern.",
+   "why": {
+    "A": "Correct: swap a component.",
+    "B": "Multiple inheritance fixes the behaviour at compile time.",
+    "C": "A subclass cannot change after creation.",
+    "D": "Copies cannot be swapped."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "class Engine { String start() { return \"Engine started\"; } }\nclass Car {\n    private final Engine engine = new Engine();\n    String start() { return engine.start(); }\n}\nSystem.out.println(new Car().start());",
+   "lang": "java",
+   "options": {
+    "A": "Engine started",
+    "B": "null",
+    "C": "It does not compile",
+    "D": "A NullPointerException"
+   },
+   "answer": "A",
+   "explanation": "The Car creates its Engine and delegates start() to it.",
+   "why": {
+    "A": "Correct: delegation to the component.",
+    "B": "The engine was created.",
+    "C": "The code is valid.",
+    "D": "engine is not null."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-11",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What happens when this Java code runs?",
+   "code": "class Engine { String start() { return \"Engine started\"; } }\nclass Car {\n    private Engine engine;\n    String start() { return engine.start(); }\n}\nSystem.out.println(new Car().start());",
+   "lang": "java",
+   "options": {
+    "A": "NullPointerException, because engine was never assigned",
+    "B": "It prints Engine started",
+    "C": "It does not compile",
+    "D": "It prints null"
+   },
+   "answer": "A",
+   "explanation": "The field is declared but not initialised, so it is null.",
+   "why": {
+    "A": "Correct: calling a method on null.",
+    "B": "No Engine exists.",
+    "C": "It compiles.",
+    "D": "A method call on null throws."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-12",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Why is passing an Engine into the Car constructor (dependency injection) better for testing than creating it inside Car?",
+   "options": {
+    "A": "A test can pass a fake Engine and check Car's behaviour in isolation",
+    "B": "It makes Car faster",
+    "C": "It removes the need for an Engine class",
+    "D": "It makes Car immutable"
+   },
+   "answer": "A",
+   "explanation": "Injected dependencies can be replaced in tests.",
+   "why": {
+    "A": "Correct: testability.",
+    "B": "Speed is unaffected.",
+    "C": "The Engine type is still needed.",
+    "D": "Immutability is a separate concern."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Teacher: pass\nclass Dept:\n    def __init__(self, t): self.t = t\n\nali = Teacher()\ncs, se = Dept(ali), Dept(ali)\nprint(cs.t is se.t)",
+   "lang": "python",
+   "options": {
+    "A": "True",
+    "B": "False",
+    "C": "An error",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "Both departments refer to the same Teacher object, an aggregation.",
+   "why": {
+    "A": "Correct: shared object.",
+    "B": "The same object is stored in both.",
+    "C": "The code is valid.",
+    "D": "is returns a bool."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-14",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "In C++, a University holds Department objects by value in a std::vector and a Department holds Teacher* pointers it does not own. What happens to the teachers when the University is destroyed?",
+   "options": {
+    "A": "The departments are destroyed, but the Teacher objects are not deleted by them",
+    "B": "All teachers are deleted automatically",
+    "C": "The program cannot compile",
+    "D": "The departments survive"
+   },
+   "answer": "A",
+   "explanation": "Value members are destroyed with their owner; raw non-owning pointers do not delete what they point to.",
+   "why": {
+    "A": "Correct: composition for departments, aggregation for teachers.",
+    "B": "Raw pointers do not delete.",
+    "C": "This is valid C++.",
+    "D": "Value members die with the owner."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-15",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In UML, what does a hollow (white) diamond mean?",
+   "options": {
+    "A": "Aggregation",
+    "B": "Composition",
+    "C": "Inheritance",
+    "D": "Dependency"
+   },
+   "answer": "A",
+   "explanation": "Hollow diamond at the whole marks a weaker has-a relation.",
+   "why": {
+    "A": "Correct: aggregation.",
+    "B": "Composition is filled.",
+    "C": "Inheritance uses a triangle.",
+    "D": "Dependency uses a dashed arrow."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-16",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "In a hospital system, a Patient has a MedicalRecord that is created with the patient and deleted with the patient. Which relationship fits?",
+   "options": {
+    "A": "Composition",
+    "B": "Aggregation",
+    "C": "Inheritance",
+    "D": "No relationship"
+   },
+   "answer": "A",
+   "explanation": "The record has no meaning without the patient and shares its lifetime.",
+   "why": {
+    "A": "Correct: owned part.",
+    "B": "The record is not shared or independent.",
+    "C": "A Patient is not a MedicalRecord.",
+    "D": "They are clearly related."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct Point { int x, y; };\nstruct Rect {\n    Point a, b;\n    int width() const { return b.x - a.x; }\n};\nint main() { Rect r{{1, 1}, {5, 3}}; cout << r.width(); }",
+   "lang": "cpp",
+   "options": {
+    "A": "4",
+    "B": "It does not compile",
+    "C": "0",
+    "D": "Garbage"
+   },
+   "answer": "A",
+   "explanation": "The Rectangle is composed of two Point members and computes its width from them.",
+   "why": {
+    "A": "Correct: 5 - 1.",
+    "B": "The code is valid.",
+    "C": "The points were set.",
+    "D": "The members were initialised."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-18",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is \"delegation\" in object design?",
+   "options": {
+    "A": "An object handles a request by passing it to a component it holds",
+    "B": "A subclass calling super",
+    "C": "A method calling itself",
+    "D": "A class with no methods"
+   },
+   "answer": "A",
+   "explanation": "Delegation gives reuse through composition rather than inheritance.",
+   "why": {
+    "A": "Correct: forwarding to a component.",
+    "B": "That is inheritance reuse.",
+    "C": "That is recursion.",
+    "D": "That is unrelated."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-19",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A Logger is inherited by 40 classes just to get a log() method. What is the main design problem?",
+   "options": {
+    "A": "Inheritance is used for code reuse, not for an is-a relationship; the classes should hold or receive a Logger",
+    "B": "There are too few classes",
+    "C": "Logger should be abstract",
+    "D": "log() should be static in every class"
+   },
+   "answer": "A",
+   "explanation": "A Payment is not a Logger. Composition avoids tying every class to the Logger hierarchy.",
+   "why": {
+    "A": "Correct: misuse of inheritance.",
+    "B": "The count is not the problem.",
+    "C": "Abstractness does not fix the coupling.",
+    "D": "Copies spread the problem."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "class Library:\n    def __init__(self): self.books = []\n    def add(self, b): self.books.append(b)\n\nlib = Library()\nlib.add(\"SICP\"); lib.add(\"CLRS\")\nprint(len(lib.books))",
+   "lang": "python",
+   "options": {
+    "A": "2",
+    "B": "0",
+    "C": "An error",
+    "D": "1"
+   },
+   "answer": "A",
+   "explanation": "The Library aggregates Book objects in a list; two are added.",
+   "why": {
+    "A": "Correct: two books.",
+    "B": "Books were added.",
+    "C": "The code is valid.",
+    "D": "Two were added."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-21",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A Python class Car creates self.engine = Engine() in __init__. Two Car objects are made. How many Engine objects exist?",
+   "options": {
+    "A": "2",
+    "B": "1",
+    "C": "0",
+    "D": "It depends on garbage collection"
+   },
+   "answer": "A",
+   "explanation": "Each Car runs __init__ and creates its own Engine.",
+   "why": {
+    "A": "Correct: one engine per car.",
+    "B": "The engine is created per instance, not per class.",
+    "C": "Engines were created.",
+    "D": "Both cars still hold references."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-22",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is an association in UML?",
+   "options": {
+    "A": "A general structural link between classes, such as Student enrolls in Course",
+    "B": "Only inheritance",
+    "C": "Only composition",
+    "D": "A method call that happens once"
+   },
+   "answer": "A",
+   "explanation": "Association is the general relation; aggregation and composition are special kinds of it.",
+   "why": {
+    "A": "Correct: general link.",
+    "B": "Inheritance is generalisation.",
+    "C": "Composition is a special case.",
+    "D": "A one-off call is a dependency."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-23",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A UML association between Student and Course is labelled * on both ends. What does it mean?",
+   "options": {
+    "A": "Many-to-many: a student takes many courses and a course has many students",
+    "B": "One-to-one",
+    "C": "One-to-many",
+    "D": "No relation"
+   },
+   "answer": "A",
+   "explanation": "* means zero or more.",
+   "why": {
+    "A": "Correct: many on both sides.",
+    "B": "That would be 1 and 1.",
+    "C": "One side would be 1.",
+    "D": "A line means a relation."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-24",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A many-to-many Student-Course relation must also store the grade. What is the cleanest design?",
+   "options": {
+    "A": "An Enrollment class linking one Student and one Course, holding the grade",
+    "B": "A grade field in Student",
+    "C": "A grade field in Course",
+    "D": "A global dictionary of grades"
+   },
+   "answer": "A",
+   "explanation": "An association class holds data that belongs to the pair, not to either side.",
+   "why": {
+    "A": "Correct: association class.",
+    "B": "A student has many grades, one per course.",
+    "C": "A course has many grades, one per student.",
+    "D": "Globals lose structure."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "struct Engine { int id = 1; };\nstruct Car { std::unique_ptr<Engine> e = std::make_unique<Engine>(); };\nint main() { Car c; cout << c.e->id; }",
+   "lang": "cpp",
+   "options": {
+    "A": "1",
+    "B": "2",
+    "C": "0",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The Car owns exactly one Engine through a unique_ptr member, and c.e->id reads that engine's id, 1.",
+   "why": {
+    "A": "Correct: the engine's id.",
+    "B": "Only one engine was made.",
+    "C": "The id is set to 1.",
+    "D": "The code is valid."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-26",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "In the Car above, why does Car c2 = c; fail to compile?",
+   "options": {
+    "A": "unique_ptr cannot be copied, so the Car with a unique_ptr member is move-only",
+    "B": "Car has no constructor",
+    "C": "Engine is private",
+    "D": "Structs cannot be copied"
+   },
+   "answer": "A",
+   "explanation": "Unique ownership means two Cars cannot share one Engine by copy. Use std::move or write a deep-copy constructor.",
+   "why": {
+    "A": "Correct: the member is move-only.",
+    "B": "A default constructor exists.",
+    "C": "Engine is public.",
+    "D": "Structs copy by default unless a member forbids it."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-27",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Computer has a CPU, RAM and a Keyboard that the user can unplug and use elsewhere. Which relationship fits the Keyboard?",
+   "options": {
+    "A": "Aggregation",
+    "B": "Composition",
+    "C": "Inheritance",
+    "D": "Realisation"
+   },
+   "answer": "A",
+   "explanation": "The keyboard exists independently of any one computer.",
+   "why": {
+    "A": "Correct: independent part.",
+    "B": "It is not destroyed with the computer.",
+    "C": "A Computer is not a Keyboard.",
+    "D": "No interface is involved."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-28",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A Java Order object holds a List<Item> with 10,000 items. Returning a defensive copy from getItems() on every call costs what?",
+   "options": {
+    "A": "O(n) time and memory per call, about 10,000 references copied",
+    "B": "Nothing extra",
+    "C": "O(1) always",
+    "D": "O(n^2)"
+   },
+   "answer": "A",
+   "explanation": "Copies protect encapsulation but cost linear time; an unmodifiable view is O(1).",
+   "why": {
+    "A": "Correct: linear copy.",
+    "B": "Copying is not free.",
+    "C": "Only a view is O(1).",
+    "D": "One copy is linear, not quadratic."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-29",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "The Law of Demeter suggests a.getB().getC().doThing() should be avoided. Why?",
+   "options": {
+    "A": "a's caller depends on the internal structure of B and C, so changes there break it",
+    "B": "Chains are slower",
+    "C": "It does not compile",
+    "D": "Methods cannot return objects"
+   },
+   "answer": "A",
+   "explanation": "Ask a to do the work (a.doThing()) instead of reaching through its parts.",
+   "why": {
+    "A": "Correct: reduces coupling.",
+    "B": "Speed is not the issue.",
+    "C": "It compiles.",
+    "D": "Methods can return objects."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "cmp-30",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Report needs both PDF and Excel output, and more formats later. Which design is most flexible?",
+   "options": {
+    "A": "Report holds a Formatter interface, with PdfFormatter and ExcelFormatter implementations",
+    "B": "PdfReport and ExcelReport subclasses for each report type",
+    "C": "One Report with an if for each format",
+    "D": "Copy-paste the report code per format"
+   },
+   "answer": "A",
+   "explanation": "Composition with an interface avoids a subclass for every report-format pair.",
+   "why": {
+    "A": "Correct: composition with a strategy.",
+    "B": "Subclasses multiply for each pair.",
+    "C": "Conditionals grow with each format.",
+    "D": "Copies duplicate code."
+   },
+   "topic": "Composition and aggregation"
+  }
+ ]
+}

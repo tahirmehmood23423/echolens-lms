@@ -1,0 +1,726 @@
+{
+ "course": "DB",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "jg-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "What does an INNER JOIN return?",
+   "options": {
+    "A": "Only rows with matching values in both tables",
+    "B": "All rows of the left table",
+    "C": "All rows of both tables",
+    "D": "Only unmatched rows"
+   },
+   "answer": "A",
+   "explanation": "Rows without a match on the join condition are dropped.",
+   "why": {
+    "A": "Correct: matches only.",
+    "B": "That is LEFT JOIN.",
+    "C": "That is FULL OUTER JOIN.",
+    "D": "That is an anti-join."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "What does LEFT JOIN return?",
+   "options": {
+    "A": "All rows from the left table, with NULLs for right columns where no match exists",
+    "B": "Only matching rows",
+    "C": "All rows from the right table",
+    "D": "The Cartesian product"
+   },
+   "answer": "A",
+   "explanation": "It keeps unmatched left rows.",
+   "why": {
+    "A": "Correct: left rows are always kept.",
+    "B": "That is INNER JOIN.",
+    "C": "That is RIGHT JOIN.",
+    "D": "That is CROSS JOIN."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Students(id, name) and Enrollment(student_id, course). Which query lists every student with their course, including students with no course?",
+   "options": {
+    "A": "SELECT s.name, e.course FROM student s LEFT JOIN enrollment e ON e.student_id = s.id;",
+    "B": "SELECT s.name, e.course FROM student s INNER JOIN enrollment e ON e.student_id = s.id;",
+    "C": "SELECT s.name, e.course FROM student s, enrollment e;",
+    "D": "SELECT name FROM student UNION enrollment;"
+   },
+   "answer": "A",
+   "explanation": "LEFT JOIN keeps students without enrollments.",
+   "why": {
+    "A": "Correct: keeps all students.",
+    "B": "INNER JOIN drops students with no course.",
+    "C": "A comma join is a Cartesian product.",
+    "D": "Invalid UNION."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-04",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does CROSS JOIN produce for tables of 4 and 5 rows?",
+   "options": {
+    "A": "20 rows",
+    "B": "9 rows",
+    "C": "5 rows",
+    "D": "4 rows"
+   },
+   "answer": "A",
+   "explanation": "Every row of one table pairs with every row of the other.",
+   "why": {
+    "A": "Correct: 4 × 5.",
+    "B": "That is 4 + 5.",
+    "C": "That is the larger table.",
+    "D": "That is the smaller table."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does FULL OUTER JOIN return?",
+   "options": {
+    "A": "All rows from both tables, matched where possible, with NULLs elsewhere",
+    "B": "Only matched rows",
+    "C": "Only rows from the left",
+    "D": "Only unmatched rows"
+   },
+   "answer": "A",
+   "explanation": "It is the union of LEFT and RIGHT joins.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "That is INNER.",
+    "C": "That is LEFT.",
+    "D": "That is an anti-join."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which query finds students who have no enrollment, using a join?",
+   "options": {
+    "A": "SELECT s.name FROM student s LEFT JOIN enrollment e ON e.student_id = s.id WHERE e.student_id IS NULL;",
+    "B": "SELECT s.name FROM student s INNER JOIN enrollment e ON e.student_id = s.id WHERE e.student_id IS NULL;",
+    "C": "SELECT s.name FROM student s LEFT JOIN enrollment e WHERE e.student_id = NULL;",
+    "D": "SELECT s.name FROM student s CROSS JOIN enrollment e;"
+   },
+   "answer": "A",
+   "explanation": "Unmatched rows have NULL on the right side.",
+   "why": {
+    "A": "Correct: the anti-join pattern.",
+    "B": "An inner join leaves no NULL rows.",
+    "C": "= NULL never matches and the ON clause is missing.",
+    "D": "That is a Cartesian product."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a self join?",
+   "options": {
+    "A": "Joining a table to itself using aliases, such as employees and their managers",
+    "B": "Joining a table to a view",
+    "C": "A join with no condition",
+    "D": "A join that returns one row"
+   },
+   "answer": "A",
+   "explanation": "Aliases tell the two roles apart.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "Views are different objects.",
+    "C": "That is a cross join.",
+    "D": "Row count is unrelated."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Emp(id, name, manager_id). Which lists each employee with their manager's name?",
+   "options": {
+    "A": "SELECT e.name, m.name FROM emp e JOIN emp m ON e.manager_id = m.id;",
+    "B": "SELECT name, name FROM emp;",
+    "C": "SELECT e.name FROM emp e WHERE manager_id;",
+    "D": "SELECT * FROM emp JOIN emp;"
+   },
+   "answer": "A",
+   "explanation": "A self join with two aliases.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "Both columns would be the same.",
+    "C": "No manager name is returned.",
+    "D": "Ambiguous with no condition."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does NATURAL JOIN do?",
+   "options": {
+    "A": "Joins on all columns with the same name in both tables",
+    "B": "Joins on primary keys only",
+    "C": "Joins without any condition",
+    "D": "Joins on the first column"
+   },
+   "answer": "A",
+   "explanation": "It is risky because new same-named columns change the result.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "It does not look at keys.",
+    "C": "That is CROSS JOIN.",
+    "D": "Position is not used."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-10",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "What does GROUP BY do?",
+   "options": {
+    "A": "Collapses rows with the same values in the listed columns into groups for aggregation",
+    "B": "Sorts the result",
+    "C": "Removes NULLs",
+    "D": "Joins two tables"
+   },
+   "answer": "A",
+   "explanation": "Aggregates like COUNT are then computed per group.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "ORDER BY sorts.",
+    "C": "NULLs form their own group.",
+    "D": "JOIN combines tables."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which query counts students per department?",
+   "options": {
+    "A": "SELECT dept, COUNT(*) FROM student GROUP BY dept;",
+    "B": "SELECT dept, COUNT(*) FROM student;",
+    "C": "SELECT COUNT(dept) FROM student ORDER BY dept;",
+    "D": "SELECT dept FROM student HAVING COUNT(*);"
+   },
+   "answer": "A",
+   "explanation": "dept is in GROUP BY, COUNT is aggregated.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "dept must be grouped when mixed with an aggregate.",
+    "C": "That gives one count and no per-dept result.",
+    "D": "HAVING needs a condition and GROUP BY."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-12",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is the difference between WHERE and HAVING?",
+   "options": {
+    "A": "WHERE filters rows before grouping; HAVING filters groups after aggregation",
+    "B": "They are the same",
+    "C": "HAVING runs before WHERE",
+    "D": "WHERE works only with joins"
+   },
+   "answer": "A",
+   "explanation": "Aggregate conditions belong in HAVING.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "They differ in timing.",
+    "C": "The order is reversed.",
+    "D": "WHERE works on any query."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which lists departments with more than 30 students?",
+   "options": {
+    "A": "SELECT dept FROM student GROUP BY dept HAVING COUNT(*) > 30;",
+    "B": "SELECT dept FROM student WHERE COUNT(*) > 30 GROUP BY dept;",
+    "C": "SELECT dept FROM student HAVING dept > 30;",
+    "D": "SELECT COUNT(*) > 30 FROM student;"
+   },
+   "answer": "A",
+   "explanation": "COUNT conditions go into HAVING.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "Aggregates are not allowed in WHERE.",
+    "C": "That compares dept, not counts.",
+    "D": "That returns a boolean."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-14",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "SELECT dept, name, COUNT(*) FROM student GROUP BY dept; What is wrong in standard SQL?",
+   "options": {
+    "A": "name is neither grouped nor aggregated",
+    "B": "COUNT cannot be used with GROUP BY",
+    "C": "dept cannot be grouped",
+    "D": "Nothing is wrong"
+   },
+   "answer": "A",
+   "explanation": "Every selected column must be grouped or aggregated.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "COUNT is the usual partner.",
+    "C": "dept is the grouping column.",
+    "D": "It is an error in PostgreSQL and standard SQL."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-15",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "How does COUNT(col) differ from COUNT(*)?",
+   "options": {
+    "A": "COUNT(col) skips NULLs in col; COUNT(*) counts all rows",
+    "B": "They are identical",
+    "C": "COUNT(*) skips NULLs",
+    "D": "COUNT(col) counts distinct values"
+   },
+   "answer": "A",
+   "explanation": "COUNT(DISTINCT col) is the distinct variant.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "They differ for NULLs.",
+    "C": "COUNT(*) counts every row.",
+    "D": "That needs DISTINCT."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-16",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A table has values 10, 20, NULL for column x. What does AVG(x) return?",
+   "options": {
+    "A": "15, because NULLs are ignored",
+    "B": "10",
+    "C": "Unknown",
+    "D": "20"
+   },
+   "answer": "A",
+   "explanation": "(10 + 20) / 2; aggregates other than COUNT(*) ignore NULLs.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "That is the smallest value, not the average.",
+    "C": "NULLs are skipped, not propagated.",
+    "D": "20 is the maximum, not the average."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which query shows the highest CGPA in each department?",
+   "options": {
+    "A": "SELECT dept, MAX(cgpa) FROM student GROUP BY dept;",
+    "B": "SELECT MAX(dept, cgpa) FROM student;",
+    "C": "SELECT dept, cgpa FROM student HAVING MAX;",
+    "D": "SELECT dept FROM student ORDER BY MAX(cgpa);"
+   },
+   "answer": "A",
+   "explanation": "Aggregate per group.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "MAX takes one argument.",
+    "C": "HAVING needs a condition.",
+    "D": "Invalid use of MAX in ORDER BY without grouping."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-18",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which counts enrollments per student name, including students with 0?",
+   "options": {
+    "A": "SELECT s.name, COUNT(e.course) FROM student s LEFT JOIN enrollment e ON e.student_id = s.id GROUP BY s.id, s.name;",
+    "B": "SELECT s.name, COUNT(*) FROM student s LEFT JOIN enrollment e ON e.student_id = s.id GROUP BY s.name;",
+    "C": "SELECT s.name, COUNT(*) FROM student s INNER JOIN enrollment e ON e.student_id = s.id GROUP BY s.name;",
+    "D": "SELECT s.name, COUNT(e.course) FROM enrollment e;"
+   },
+   "answer": "A",
+   "explanation": "COUNT(e.course) gives 0 for unmatched rows; COUNT(*) would give 1.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "COUNT(*) counts the NULL-extended row as 1.",
+    "C": "INNER JOIN drops zero-course students.",
+    "D": "s is not defined in that query."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-19",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "In which order does SQL logically evaluate these clauses?",
+   "options": {
+    "A": "FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY",
+    "B": "SELECT, FROM, WHERE, GROUP BY",
+    "C": "WHERE, FROM, HAVING, GROUP BY",
+    "D": "ORDER BY, SELECT, FROM"
+   },
+   "answer": "A",
+   "explanation": "This is why SELECT aliases cannot be used in WHERE.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "SELECT is written first but evaluated late.",
+    "C": "WHERE follows FROM.",
+    "D": "ORDER BY comes last."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which joins three tables: student, enrollment and course, listing student names with course titles?",
+   "options": {
+    "A": "SELECT s.name, c.title FROM student s JOIN enrollment e ON e.student_id = s.id JOIN course c ON c.code = e.course_code;",
+    "B": "SELECT s.name, c.title FROM student s, course c;",
+    "C": "SELECT name, title FROM student JOIN course;",
+    "D": "SELECT s.name, c.title FROM student s UNION course c;"
+   },
+   "answer": "A",
+   "explanation": "Chain joins through the junction table.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "That is a Cartesian product.",
+    "C": "No join condition.",
+    "D": "UNION does not join."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-21",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "Orders has 3 rows for customer 1 and each order has 2 items. A join of customers, orders and items is summed by customer. What mistake can occur?",
+   "options": {
+    "A": "Values from the one-side table are repeated per joined row, inflating sums",
+    "B": "Rows are lost",
+    "C": "Nulls appear",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "Fan-out: joining multiple one-to-many tables multiplies rows.",
+   "why": {
+    "A": "Correct: fan-out.",
+    "B": "Inner joins keep matches.",
+    "C": "No outer join was used.",
+    "D": "Totals are wrong."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-22",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is the difference between UNION and UNION ALL?",
+   "options": {
+    "A": "UNION removes duplicate rows; UNION ALL keeps them and is faster",
+    "B": "They are identical",
+    "C": "UNION ALL removes duplicates",
+    "D": "UNION needs a join condition"
+   },
+   "answer": "A",
+   "explanation": "Use UNION ALL when duplicates are impossible or fine.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "They differ in duplicates.",
+    "C": "The reverse is true.",
+    "D": "Neither needs a condition."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-23",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which query lists students with the number of courses, only those with at least 3?",
+   "options": {
+    "A": "SELECT student_id, COUNT(*) FROM enrollment GROUP BY student_id HAVING COUNT(*) >= 3;",
+    "B": "SELECT student_id FROM enrollment WHERE COUNT(*) >= 3;",
+    "C": "SELECT student_id, 3 FROM enrollment;",
+    "D": "SELECT COUNT(student_id) FROM enrollment HAVING 3;"
+   },
+   "answer": "A",
+   "explanation": "Group first, then filter with HAVING.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "Aggregates are not allowed in WHERE.",
+    "C": "That returns a constant.",
+    "D": "Invalid HAVING."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-24",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "SELECT s.name, e.course FROM student s LEFT JOIN enrollment e ON e.student_id = s.id WHERE e.course = 'CS101'; Students without CS101 are missing. Why?",
+   "options": {
+    "A": "The WHERE condition on the right table discards the NULL-extended rows, turning it into an inner join",
+    "B": "LEFT JOIN cannot have WHERE",
+    "C": "CS101 is a reserved word",
+    "D": "Statements cannot filter right tables"
+   },
+   "answer": "A",
+   "explanation": "Move the condition into ON to keep all students.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "LEFT JOIN can use WHERE.",
+    "C": "It is just a string.",
+    "D": "Filtering is allowed."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-25",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does GROUP BY ... WITH ROLLUP or GROUPING SETS provide?",
+   "options": {
+    "A": "Subtotals and grand totals in one query",
+    "B": "Faster joins",
+    "C": "Row locks",
+    "D": "Index creation"
+   },
+   "answer": "A",
+   "explanation": "Useful for reporting.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "They do not speed up joins.",
+    "C": "Locks are unrelated.",
+    "D": "Indexes are separate."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-26",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which returns the number of distinct departments?",
+   "options": {
+    "A": "SELECT COUNT(DISTINCT dept) FROM student;",
+    "B": "SELECT DISTINCT COUNT(dept) FROM student;",
+    "C": "SELECT COUNT(dept) FROM student GROUP BY *;",
+    "D": "SELECT dept FROM student;"
+   },
+   "answer": "A",
+   "explanation": "DISTINCT goes inside COUNT.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "That counts all rows then distincts one value.",
+    "C": "Invalid syntax.",
+    "D": "That lists all rows."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-27",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which aggregate functions does SQL standard provide?",
+   "options": {
+    "A": "COUNT, SUM, AVG, MIN, MAX",
+    "B": "LOOP, WHILE, IF",
+    "C": "JOIN, GROUP, SORT",
+    "D": "SELECT, WHERE, FROM"
+   },
+   "answer": "A",
+   "explanation": "They reduce many rows to one value.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "Those are control flow.",
+    "C": "Those are clauses or operations.",
+    "D": "Those are clauses."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-28",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which gives total marks per student and course, ordered from highest to lowest?",
+   "options": {
+    "A": "SELECT student_id, course, SUM(marks) AS total FROM result GROUP BY student_id, course ORDER BY total DESC;",
+    "B": "SELECT SUM(marks) FROM result ORDER BY DESC;",
+    "C": "SELECT student_id, course FROM result GROUP BY marks;",
+    "D": "SELECT * FROM result ORDER BY total;"
+   },
+   "answer": "A",
+   "explanation": "Group by both columns and sort by the alias.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "No group columns and invalid ORDER BY.",
+    "C": "Grouping on marks is wrong.",
+    "D": "total does not exist there."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-29",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "A join between A (1000 rows) and B (1000 rows) is written with no join condition by mistake. How many rows result?",
+   "options": {
+    "A": "1,000,000",
+    "B": "1,000",
+    "C": "2,000",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "A missing condition produces a Cartesian product.",
+   "why": {
+    "A": "Correct: 1000 × 1000.",
+    "B": "That would be a perfect one-to-one match.",
+    "C": "That is a UNION ALL count.",
+    "D": "Rows are produced."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "jg-30",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which returns each department whose average CGPA is below 2.5, with the average shown?",
+   "options": {
+    "A": "SELECT dept, AVG(cgpa) FROM student GROUP BY dept HAVING AVG(cgpa) < 2.5;",
+    "B": "SELECT dept, AVG(cgpa) FROM student WHERE AVG(cgpa) < 2.5;",
+    "C": "SELECT dept FROM student HAVING cgpa < 2.5;",
+    "D": "SELECT AVG(cgpa) FROM student GROUP BY 2.5;"
+   },
+   "answer": "A",
+   "explanation": "Averages are filtered with HAVING.",
+   "why": {
+    "A": "Correct: this is the right query.",
+    "B": "Aggregates are not allowed in WHERE.",
+    "C": "cgpa is not grouped.",
+    "D": "Invalid GROUP BY."
+   },
+   "topic": "Joins and Grouping in SQL"
+  }
+ ]
+}

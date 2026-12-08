@@ -454,8 +454,10 @@ module.exports = function createNsctAdminRouter({ currentUser, authRequired, adm
       const { product_slug, notes } = req.body || {};
       if (!product_slug) return res.status(400).json({ error: 'product_slug required.' });
 
-      // Grant to all nsct_profiles users who have no active entitlement yet
-      const { rows: users } = await db.query(`
+      let granted = 0;
+
+      // 1. Grant to all nsct_profiles users who have no active entitlement yet
+      const { rows: profileUsers } = await db.query(`
         SELECT p.user_id FROM nsct_profiles p
         WHERE NOT EXISTS (
           SELECT 1 FROM nsct_entitlements e
@@ -463,14 +465,34 @@ module.exports = function createNsctAdminRouter({ currentUser, authRequired, adm
             AND (e.expires_at IS NULL OR e.expires_at > now())
         )
       `);
-
-      let granted = 0;
-      for (const u of users) {
+      for (const u of profileUsers) {
         await db.query(`
           INSERT INTO nsct_entitlements (user_id, product_slug, granted_by, notes)
           VALUES ($1, $2, $3, $4)
           ON CONFLICT ON CONSTRAINT nsct_entitlements_unique DO NOTHING
-        `, [u.user_id, product_slug, req.nsctUser.id, notes || `Bulk grant by admin`]);
+        `, [u.user_id, product_slug, req.nsctUser.id, notes || 'Bulk grant by admin']);
+        granted++;
+      }
+
+      // 2. Re-grant enrolled students from nsct_registrations who lost their entitlement
+      //    (enrolled before migration 0013 was applied). Uses each student's own product_slug.
+      const { rows: regUsers } = await db.query(`
+        SELECT DISTINCT r.enrolled_user_id, r.product_slug
+        FROM nsct_registrations r
+        WHERE r.payment_stage = 'enrolled'
+          AND r.enrolled_user_id IS NOT NULL
+          AND NOT EXISTS (
+            SELECT 1 FROM nsct_entitlements e
+            WHERE e.user_id = r.enrolled_user_id
+              AND (e.expires_at IS NULL OR e.expires_at > now())
+          )
+      `).catch(() => ({ rows: [] })); // table may not exist on older schemas
+      for (const r of regUsers) {
+        await db.query(`
+          INSERT INTO nsct_entitlements (user_id, product_slug, granted_by, notes)
+          VALUES ($1, $2, $3, $4)
+          ON CONFLICT ON CONSTRAINT nsct_entitlements_unique DO NOTHING
+        `, [r.enrolled_user_id, r.product_slug, req.nsctUser.id, 'Re-granted from registration record']);
         granted++;
       }
 

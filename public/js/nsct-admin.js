@@ -635,7 +635,7 @@ async function loadEntitlements(el) {
       <h1>Entitlements</h1>
       <div class="card mb-16" style="padding:16px;">
         <h3 style="margin:0 0 12px;">Bulk-Grant Access</h3>
-        <p style="color:var(--gray-500); font-size:0.85rem; margin-bottom:12px;">Grant a product to every NSCT user who has no active entitlement yet (e.g. students enrolled before the payment pipeline was set up).</p>
+        <p style="color:var(--gray-500); font-size:0.85rem; margin-bottom:12px;">Grant access to every NSCT user who has no active entitlement yet. Also automatically re-grants enrolled students from the registration pipeline who lost their entitlement (using their original plan).</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end;">
           <select id="bulkGrantProduct" class="form-control" style="width:220px;">
             <option value="">Select product…</option>

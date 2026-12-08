@@ -290,7 +290,7 @@ Repeat: `gcd(a, b) = gcd(b, a % b)` until b = 0.
 ### (8) Fibonacci: 0, 1, 1, 2, 3, 5, 8, 13...
 Each term = sum of the previous two.
 
-### (9) Linear search, Binary search, Bubble sort: see Topic 6.
+### (9) Linear search, Binary search, Bubble sort: see *Lists and Arrays*.
 
 ## 2.7 Efficiency (Intro to Complexity)
 How does the work grow as input size **n** grows?
@@ -1090,7 +1090,7 @@ void swap(int &a, int &b) { int t = a; a = b; b = t; }
 ```
 (Passing by value would **not** swap the originals.)
 
-### (d) Arrays are passed by address (see Topic 6)
+### (d) Arrays are passed by address (see *Lists and Arrays*)
 ### (e) `const` parameters
 `void print(const string &s)` → efficient (no copy) and the function can't modify `s`.
 

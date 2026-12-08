@@ -531,7 +531,7 @@ cout << d.front() << d.back();        // 22
 | --- | --- |
 | **Queue** | **BFS**, CPU/job scheduling (round robin), printer queues, buffering (keyboard, streaming), call centres |
 | **Deque** | **Sliding window maximum**, palindrome checking, undo with limited history, work-stealing schedulers |
-| **Priority queue** | Dijkstra, event simulation (see Topic 10) |
+| **Priority queue** | Dijkstra, event simulation (see *Heaps and Priority Queues*) |
 
 ## 5.6 Stack ↔ Queue Conversions
 
@@ -704,7 +704,7 @@ You can **repeatedly swap neighbours** (bubble), **pick the smallest and place i
 | **Insertion** | **O(n)** | O(n²) | O(n²) | O(1) | Yes | Great for small/nearly sorted data |
 | **Merge** | O(n log n) | O(n log n) | O(n log n) | **O(n)** | Yes | Divide and conquer |
 | **Quick** | O(n log n) | O(n log n) | **O(n²)** | O(log n) stack | **No** | Fastest in practice |
-| **Heap** | O(n log n) | O(n log n) | O(n log n) | O(1) | **No** | See Topic 10 |
+| **Heap** | O(n log n) | O(n log n) | O(n log n) | O(1) | **No** | See *Heaps and Priority Queues* |
 | **Counting** | O(n + k) | O(n + k) | O(n + k) | O(k) | Yes | **Non-comparison**; k = value range |
 
 ## 7.4 Traces on `{5, 1, 4, 2, 8}`
@@ -995,7 +995,7 @@ Inserting **50, 30, 70, 20, 40, 60, 80** in this order builds exactly the tree a
 | Min / max | O(log n) | O(n) |
 | Inorder traversal | O(n) | O(n) |
 
-All costs are **O(h)** where h is the tree's **height**. Inserting **already sorted** keys (1, 2, 3, 4, 5) creates a right-skewed tree = a linked list with **O(n)** height. This is why **balanced trees** exist (Topic 11).
+All costs are **O(h)** where h is the tree's **height**. Inserting **already sorted** keys (1, 2, 3, 4, 5) creates a right-skewed tree = a linked list with **O(n)** height. This is why **balanced trees** exist (*Balanced Trees*).
 
 **Counting shapes:** the number of different BSTs with n keys is the **Catalan number** Cₙ = (2n)! / ((n+1)! n!). For n = 3 it is **5**.
 

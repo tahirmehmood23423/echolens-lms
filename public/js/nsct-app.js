@@ -1691,8 +1691,20 @@ function renderCode(code, lang) {
   return html;
 }
 
+// Study guide notes carry the guide's own chapter numbers ("# 4. Divide and Conquer",
+// "## 4.1 The Big Idea"). The page already shows the topic title and its position,
+// so drop the leading chapter heading and strip numeric prefixes from headings to
+// avoid "Topic 5 of 16" sitting above "4.1".
+function normaliseNotesMd(md) {
+  return md
+    .replace(/^\s*#\s+[^\n]*\n+/, '')
+    .replace(/^(#{1,4})\s+\d{1,2}(?:\.\d{1,2})*\.?\s+(?=\S)/gm, '$1 ')
+    .replace(/^#\s+/gm, '## ');
+}
+
 function renderRichMarkdown(md) {
   if (!md) return '';
+  md = normaliseNotesMd(md);
 
   // Extract fenced code blocks first (replace with placeholders to protect them)
   const codeBlocks = [];

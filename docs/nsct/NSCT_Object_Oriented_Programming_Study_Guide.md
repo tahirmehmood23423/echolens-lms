@@ -787,7 +787,7 @@ d.x = 5;                              // no ambiguity
 - Constructors/destructors/assignment are **not inherited**; pass arguments with `Derived(...) : Base(...)`.
 - `protected` is visible to derived classes; `private` is not.
 - Diamond problem → `virtual` inheritance.
-- To be safe with base pointers, make base destructors `virtual` (see Topic 1).
+- To be safe with base pointers, make base destructors `virtual` (see *Polymorphism and Virtual Functions*).
 
 ---
 

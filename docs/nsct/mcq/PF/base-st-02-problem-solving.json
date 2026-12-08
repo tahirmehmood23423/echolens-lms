@@ -1,0 +1,756 @@
+{
+ "course": "PF",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "psa-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Which property must every algorithm have?",
+   "options": {
+    "A": "It must be written in a programming language",
+    "B": "It must finish after a finite number of steps",
+    "C": "It must use at least one loop",
+    "D": "It must run in constant time"
+   },
+   "answer": "B",
+   "explanation": "An algorithm is a finite, well-defined sequence of steps that ends and produces an output. Finiteness is one of its defining properties.",
+   "why": {
+    "A": "Algorithms can be written in pseudocode or as flowcharts.",
+    "B": "Correct: an algorithm must terminate.",
+    "C": "Many algorithms, such as computing a + b, have no loop.",
+    "D": "Most useful algorithms take time that grows with the input."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this pseudocode output when n = 5?",
+   "code": "total = 0\nfor i = 1 to n\n    total = total + i\noutput total",
+   "lang": "text",
+   "options": {
+    "A": "5",
+    "B": "10",
+    "C": "15",
+    "D": "120"
+   },
+   "answer": "C",
+   "explanation": "The loop adds 1 + 2 + 3 + 4 + 5 = 15 to total.",
+   "why": {
+    "A": "5 is only the last value of i.",
+    "B": "10 is the sum of 1 to 4; the loop includes 5.",
+    "C": "Correct: 1 + 2 + 3 + 4 + 5 = 15.",
+    "D": "120 is 5!, which multiplies instead of adds."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python function return for find_max([3, -2, 9, 4])?",
+   "code": "def find_max(a):\n    best = a[0]\n    for x in a[1:]:\n        if x > best:\n            best = x\n    return best",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "9",
+    "C": "4",
+    "D": "-2"
+   },
+   "answer": "B",
+   "explanation": "best starts at the first element and is replaced whenever a larger value is seen, so it ends as 9.",
+   "why": {
+    "A": "3 is only the starting value.",
+    "B": "Correct: 9 is the largest element.",
+    "C": "4 is the last element, but it is smaller than 9.",
+    "D": "-2 is the smallest element."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-04",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "This function should return the largest mark, but for a class where every mark is negative (a penalty sheet) it returns 0. What is the bug?",
+   "code": "def find_max(a):\n    best = 0\n    for x in a:\n        if x > best:\n            best = x\n    return best",
+   "lang": "python",
+   "options": {
+    "A": "The loop starts at index 1",
+    "B": "best should start at the first element, not 0",
+    "C": "The comparison should be >=",
+    "D": "The function should sort the list first"
+   },
+   "answer": "B",
+   "explanation": "Starting best at 0 assumes some value is at least 0. With all-negative input, no element beats 0, so 0 is returned even though it is not in the list.",
+   "why": {
+    "A": "The loop covers every element, so its start is not the problem.",
+    "B": "Correct: initialise best from the data, e.g. best = a[0].",
+    "C": ">= would change ties, not the all-negative case.",
+    "D": "Sorting is slower and does not fix the wrong starting value."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "How many times does the body of this loop run when n = 64?",
+   "code": "count = 0\nwhile n > 0:\n    n = n // 2\n    count += 1",
+   "lang": "python",
+   "options": {
+    "A": "64",
+    "B": "32",
+    "C": "6",
+    "D": "7"
+   },
+   "answer": "D",
+   "explanation": "n takes the values 64, 32, 16, 8, 4, 2, 1 before becoming 0. That is 7 iterations (log2 64 + 1).",
+   "why": {
+    "A": "That would be a loop that decreases n by 1.",
+    "B": "That would be only one halving step.",
+    "C": "6 forgets the final iteration with n = 1.",
+    "D": "Correct: 64, 32, 16, 8, 4, 2, 1 is 7 values."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "In a flowchart, which symbol is used for a yes/no decision such as \"marks >= 50?\"",
+   "options": {
+    "A": "Rectangle",
+    "B": "Diamond",
+    "C": "Parallelogram",
+    "D": "Oval"
+   },
+   "answer": "B",
+   "explanation": "A diamond represents a decision with two or more exits, such as Yes and No.",
+   "why": {
+    "A": "A rectangle represents a process step such as a calculation.",
+    "B": "Correct: decisions use a diamond.",
+    "C": "A parallelogram represents input or output.",
+    "D": "An oval marks the start or end."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A student must check whether a roll number is in an unsorted list of 1,000 roll numbers. In the worst case, how many comparisons does linear search make?",
+   "options": {
+    "A": "10",
+    "B": "500",
+    "C": "1,000",
+    "D": "1,000,000"
+   },
+   "answer": "C",
+   "explanation": "In the worst case the roll number is last or missing, so every one of the 1,000 elements is compared once.",
+   "why": {
+    "A": "About 10 comparisons is binary search, which needs a sorted list.",
+    "B": "500 is the average for a successful search, not the worst case.",
+    "C": "Correct: n comparisons in the worst case.",
+    "D": "Linear search compares each element once, not n times each."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "A program compiles and runs, but it prints the average of 10, 20 and 30 as 10. What kind of error is this?",
+   "options": {
+    "A": "Syntax error",
+    "B": "Logic error",
+    "C": "Linker error",
+    "D": "Compile-time type error"
+   },
+   "answer": "B",
+   "explanation": "The program is valid and runs, but its result is wrong. That is a logic (semantic) error, found by testing rather than by the compiler.",
+   "why": {
+    "A": "A syntax error would stop compilation.",
+    "B": "Correct: the code runs but computes the wrong answer.",
+    "C": "A linker error would stop the build before it ran.",
+    "D": "The compiler accepted the program, so there was no type error."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Every .cpp file compiles, but the build fails with \"undefined reference to calculateFee\". Which tool reports this?",
+   "options": {
+    "A": "The preprocessor",
+    "B": "The compiler",
+    "C": "The linker",
+    "D": "The operating system loader at run time"
+   },
+   "answer": "C",
+   "explanation": "The compiler only needs a declaration to compile a call. The linker must find the actual definition; when no object file provides it, it reports an undefined reference.",
+   "why": {
+    "A": "The preprocessor only handles #include and macros.",
+    "B": "Each file compiled successfully, so the compiler was satisfied.",
+    "C": "Correct: unresolved symbols are a link-time error.",
+    "D": "The program never ran, so the loader was not involved."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this function return for gcd(48, 18)?",
+   "code": "int gcd(int a, int b) {\n    while (b != 0) {\n        int t = a % b;\n        a = b;\n        b = t;\n    }\n    return a;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "2",
+    "B": "6",
+    "C": "9",
+    "D": "18"
+   },
+   "answer": "B",
+   "explanation": "Euclid's algorithm: gcd(48,18) -> gcd(18,12) -> gcd(12,6) -> gcd(6,0) = 6.",
+   "why": {
+    "A": "2 divides both, but it is not the greatest common divisor.",
+    "B": "Correct: 6 is the largest number dividing 48 and 18.",
+    "C": "9 does not divide 48.",
+    "D": "18 does not divide 48."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "After this C++ code runs, what are the values of x and y?",
+   "code": "int x = 5, y = 3;\nint t = x;\nx = y;\ny = t;",
+   "lang": "cpp",
+   "options": {
+    "A": "x = 3, y = 3",
+    "B": "x = 5, y = 3",
+    "C": "x = 3, y = 5",
+    "D": "x = 5, y = 5"
+   },
+   "answer": "C",
+   "explanation": "The temporary variable keeps the old x, so the values are swapped: x becomes 3 and y becomes 5.",
+   "why": {
+    "A": "This happens if you write x = y; y = x; without a temporary.",
+    "B": "Nothing changes only if the code does nothing.",
+    "C": "Correct: a classic three-step swap.",
+    "D": "Both would be 5 only if y were set from x first without a temporary."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-12",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A developer swaps two variables with the code below. What are the values afterwards?",
+   "code": "a = 4\nb = 7\na = b\nb = a",
+   "lang": "python",
+   "options": {
+    "A": "a = 7, b = 4",
+    "B": "a = 7, b = 7",
+    "C": "a = 4, b = 4",
+    "D": "a = 4, b = 7"
+   },
+   "answer": "B",
+   "explanation": "a = b sets a to 7 and loses the original 4. Then b = a copies 7 back, so both are 7.",
+   "why": {
+    "A": "A swap needs a temporary to keep the old a.",
+    "B": "Correct: the old value of a is overwritten before it is saved.",
+    "C": "b is assigned last, from a which is already 7.",
+    "D": "Nothing was swapped back."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-13",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A function computes the shipping fee: 0 for orders of Rs 5,000 or more, otherwise Rs 250. Which set of test values checks the boundary best?",
+   "options": {
+    "A": "100, 1000, 10000",
+    "B": "4999, 5000, 5001",
+    "C": "0, 2500, 7500",
+    "D": "5000 only"
+   },
+   "answer": "B",
+   "explanation": "Boundary value testing checks just below, at and just above the limit, where off-by-one mistakes (> versus >=) show up.",
+   "why": {
+    "A": "These values are far from the boundary and miss off-by-one errors.",
+    "B": "Correct: they straddle the 5,000 boundary.",
+    "C": "None of these is near the boundary.",
+    "D": "One value cannot show whether the boundary is handled on both sides."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "n = 482915\ndigits = 0\nwhile n > 0:\n    n //= 10\n    digits += 1\nprint(digits)",
+   "lang": "python",
+   "options": {
+    "A": "4",
+    "B": "5",
+    "C": "6",
+    "D": "10"
+   },
+   "answer": "C",
+   "explanation": "The loop counts the digits by repeatedly dropping the last one: 482915 has 6 digits.",
+   "why": {
+    "A": "That would skip two digits.",
+    "B": "That stops one digit early.",
+    "C": "Correct: 6 divisions reach 0.",
+    "D": "10 is the base, not the digit count."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "n = 12345\ns = 0\nwhile n:\n    s += n % 10\n    n //= 10\nprint(s)",
+   "lang": "python",
+   "options": {
+    "A": "15",
+    "B": "51",
+    "C": "12",
+    "D": "6"
+   },
+   "answer": "A",
+   "explanation": "n % 10 takes the last digit each time: 5 + 4 + 3 + 2 + 1 = 15.",
+   "why": {
+    "A": "Correct: the digit sum of 12345 is 15.",
+    "B": "51 is not the result of any step here.",
+    "C": "12 is 5 + 4 + 3.",
+    "D": "6 is 1 + 2 + 3."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-16",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "To test whether n is prime, a loop checks divisors from 2 up to the square root of n. Why is that enough?",
+   "options": {
+    "A": "Primes are never larger than their square root",
+    "B": "If n = a x b with both factors above the root, a x b would exceed n",
+    "C": "Numbers above the root are always even",
+    "D": "It is only an approximation that sometimes gives wrong answers"
+   },
+   "answer": "B",
+   "explanation": "Any factorisation n = a x b has at least one factor no larger than sqrt(n). If both were larger, their product would be greater than n.",
+   "why": {
+    "A": "That statement is false for every n above 1.",
+    "B": "Correct: one factor of any pair must be at most sqrt(n).",
+    "C": "Many numbers above sqrt(n) are odd.",
+    "D": "The check is exact, not approximate."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A prime check tests divisors up to the square root of n. About how many divisions does it need, at most, for n = 1,000,000?",
+   "options": {
+    "A": "About 1,000",
+    "B": "About 500,000",
+    "C": "About 1,000,000",
+    "D": "About 20"
+   },
+   "answer": "A",
+   "explanation": "sqrt(1,000,000) = 1,000, so at most about 1,000 trial divisions are needed.",
+   "why": {
+    "A": "Correct: the loop stops at sqrt(n) = 1,000.",
+    "B": "That is checking up to n/2.",
+    "C": "That is checking every number up to n.",
+    "D": "About 20 is log2(1,000,000), which is not how trial division grows."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-18",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Which of these is the best pseudocode step for \"find the larger of a and b\"?",
+   "options": {
+    "A": "larger = a + b",
+    "B": "IF a > b THEN larger = a ELSE larger = b",
+    "C": "larger = a",
+    "D": "REPEAT larger = b UNTIL a > b"
+   },
+   "answer": "B",
+   "explanation": "A single comparison with two branches picks whichever value is larger.",
+   "why": {
+    "A": "The sum is not the larger value.",
+    "B": "Correct: one decision, two outcomes.",
+    "C": "This ignores b entirely.",
+    "D": "This loop never ends when a <= b, because nothing changes."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-19",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "This loop is meant to print 1 to 10 but never stops. What is the cause?",
+   "code": "i = 1\nwhile i <= 10:\n    print(i)\ni += 1",
+   "lang": "python",
+   "options": {
+    "A": "The condition should be i < 10",
+    "B": "i is never increased inside the loop",
+    "C": "print cannot be used inside a while loop",
+    "D": "i should start at 0"
+   },
+   "answer": "B",
+   "explanation": "The indented block only contains print(i). i += 1 is outside the loop body, so i stays 1 and the condition is always true.",
+   "why": {
+    "A": "Changing the bound does not help if i never changes.",
+    "B": "Correct: the update is not inside the loop body.",
+    "C": "print works fine inside loops.",
+    "D": "Starting at 0 would still loop forever."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int i;\nfor (i = 1; i <= 10; i++) { }\ncout << i;",
+   "lang": "cpp",
+   "options": {
+    "A": "1",
+    "B": "10",
+    "C": "11",
+    "D": "0"
+   },
+   "answer": "C",
+   "explanation": "The loop ends when i becomes 11, because that is the first value failing i <= 10. i was declared outside the loop, so it still exists.",
+   "why": {
+    "A": "1 is the first value, not the last.",
+    "B": "10 is the last value printed inside the loop, not the value after it.",
+    "C": "Correct: i is incremented to 11, then the test fails.",
+    "D": "i only grows."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-21",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA5",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A teacher has the marks of 40 students and wants the median. An AI assistant suggests \"add all marks and divide by 40\". What is wrong with this advice?",
+   "options": {
+    "A": "Nothing; this is the median",
+    "B": "It computes the mean; the median needs the marks sorted and the middle value(s) taken",
+    "C": "The median needs the largest and smallest values only",
+    "D": "It should divide by 39"
+   },
+   "answer": "B",
+   "explanation": "The median is the middle value of the sorted data (for 40 values, the average of the 20th and 21st). Summing and dividing gives the mean, which differs when marks are skewed.",
+   "why": {
+    "A": "The mean and median are different measures.",
+    "B": "Correct: sort first, then take the middle.",
+    "C": "The midpoint of min and max is not the median.",
+    "D": "Dividing by 39 is still a kind of mean, not a median."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-22",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this code output for n = 4?",
+   "code": "result = 1\nfor i = 1 to n\n    result = result * i\noutput result",
+   "lang": "text",
+   "options": {
+    "A": "4",
+    "B": "10",
+    "C": "24",
+    "D": "16"
+   },
+   "answer": "C",
+   "explanation": "result is multiplied by 1, 2, 3 and 4 in turn, giving 4! = 24.",
+   "why": {
+    "A": "4 is just n.",
+    "B": "10 is 1 + 2 + 3 + 4, a sum not a product.",
+    "C": "Correct: 1 x 2 x 3 x 4 = 24.",
+    "D": "16 is 4 squared."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-23",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "This factorial code prints 0 for every n. What is the bug?",
+   "code": "int result = 0;\nfor (int i = 1; i <= n; i++)\n    result *= i;\ncout << result;",
+   "lang": "cpp",
+   "options": {
+    "A": "The loop should start at 0",
+    "B": "result should start at 1, not 0",
+    "C": "The loop needs <= instead of <",
+    "D": "int is too small to hold the result"
+   },
+   "answer": "B",
+   "explanation": "Anything multiplied by 0 stays 0. The identity for multiplication is 1, so result must start at 1.",
+   "why": {
+    "A": "Starting at 0 would also multiply by 0.",
+    "B": "Correct: initialise the product to 1.",
+    "C": "The loop bound already includes n.",
+    "D": "Small factorials fit in an int; overflow is not why every answer is 0."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-24",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What is the main purpose of writing pseudocode before code?",
+   "options": {
+    "A": "To make the program run faster",
+    "B": "To plan the logic in plain steps without worrying about syntax",
+    "C": "To replace testing",
+    "D": "To let the compiler check the logic"
+   },
+   "answer": "B",
+   "explanation": "Pseudocode describes the steps of a solution in structured plain language, so the logic can be checked before choosing a language.",
+   "why": {
+    "A": "Pseudocode does not affect run time.",
+    "B": "Correct: it separates logic from syntax.",
+    "C": "The program still needs to be tested.",
+    "D": "Compilers do not read pseudocode."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python code print?",
+   "code": "a = [1, 2, 3]\nn = len(a)\nfor i in range(n // 2):\n    a[i], a[n - 1 - i] = a[n - 1 - i], a[i]\nprint(a)",
+   "lang": "python",
+   "options": {
+    "A": "[1, 2, 3]",
+    "B": "[3, 2, 1]",
+    "C": "[1, 3, 2]",
+    "D": "[2, 3, 1]"
+   },
+   "answer": "B",
+   "explanation": "The loop swaps a[0] with a[2] and stops after the first half, so the list is reversed in place.",
+   "why": {
+    "A": "The swap changes the list.",
+    "B": "Correct: swapping ends towards the middle reverses the list.",
+    "C": "The ends swap, not the last two elements.",
+    "D": "That would be a rotation, not a swap of ends."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-26",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A university portal must check whether a CNIC is already registered among 2 million records, thousands of times a day. Which approach is best?",
+   "options": {
+    "A": "Scan the whole list for every check",
+    "B": "Keep the CNICs in a hash set and check membership",
+    "C": "Sort the list again before every check",
+    "D": "Ask the user to confirm they are not registered"
+   },
+   "answer": "B",
+   "explanation": "A hash set answers membership in about constant time on average, so thousands of checks a day stay fast.",
+   "why": {
+    "A": "Each check would compare up to 2 million records.",
+    "B": "Correct: average O(1) lookups.",
+    "C": "Sorting 2 million records each time is far slower than a scan.",
+    "D": "User confirmation does not prevent duplicates."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-27",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A list of 8 marks is sorted. Binary search is used to find a value that is not in the list. At most how many elements are compared?",
+   "options": {
+    "A": "3",
+    "B": "4",
+    "C": "8",
+    "D": "2"
+   },
+   "answer": "B",
+   "explanation": "Each comparison halves the remaining range: 8 -> 4 -> 2 -> 1 -> 0. That is at most floor(log2 8) + 1 = 4 comparisons.",
+   "why": {
+    "A": "3 forgets the comparison with the last remaining element.",
+    "B": "Correct: log2(8) + 1 = 4.",
+    "C": "8 would be a linear search.",
+    "D": "Two halvings still leave 2 candidates."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-28",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A program works for every test the developer tried but crashes when a user enters an empty name. Which testing practice would most likely have caught this?",
+   "options": {
+    "A": "Testing only typical inputs",
+    "B": "Testing edge cases such as empty, very long and special-character inputs",
+    "C": "Running the program faster",
+    "D": "Adding more comments"
+   },
+   "answer": "B",
+   "explanation": "Edge and boundary cases (empty strings, zero, maximum sizes) are where code most often fails, so tests must include them.",
+   "why": {
+    "A": "Typical inputs are what already passed.",
+    "B": "Correct: edge cases reveal unhandled situations.",
+    "C": "Speed does not reveal missing input handling.",
+    "D": "Comments do not change behaviour."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-29",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this pseudocode output for the list [4, 8, 15, 16, 23]?",
+   "code": "count = 0\nfor each x in list\n    if x mod 2 = 0 then count = count + 1\noutput count",
+   "lang": "text",
+   "options": {
+    "A": "2",
+    "B": "3",
+    "C": "4",
+    "D": "5"
+   },
+   "answer": "B",
+   "explanation": "It counts the even values: 4, 8 and 16.",
+   "why": {
+    "A": "Only 4 and 8 would be 2; 16 is also even.",
+    "B": "Correct: three even numbers.",
+    "C": "15 and 23 are odd.",
+    "D": "That is the length of the list."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "psa-30",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "A delivery company must find the cheapest order to visit 25 shops. A developer proposes trying every possible order. Why is this a poor plan?",
+   "options": {
+    "A": "There are only 25 orders to try",
+    "B": "25! orders is about 1.5 x 10^25, far too many to try",
+    "C": "Computers cannot compare costs",
+    "D": "It would always pick the longest route"
+   },
+   "answer": "B",
+   "explanation": "The number of orders grows factorially. 25! is so large that even a billion orders per second would take far longer than the age of the universe, so heuristics or better algorithms are needed.",
+   "why": {
+    "A": "The orders number 25!, not 25.",
+    "B": "Correct: brute force explodes factorially.",
+    "C": "Comparing costs is easy; the count of orders is the problem.",
+    "D": "Trying every order would find the cheapest route, just far too slowly."
+   },
+   "topic": "Problem solving and algorithms"
+  }
+ ]
+}

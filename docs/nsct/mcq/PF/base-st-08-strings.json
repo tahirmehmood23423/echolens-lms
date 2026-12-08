@@ -1,0 +1,780 @@
+{
+ "course": "PF",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "str-01",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print?",
+   "code": "s = \"Pakistan\"\nprint(s[0:3])",
+   "lang": "python",
+   "options": {
+    "A": "Pak",
+    "B": "Paki",
+    "C": "akis",
+    "D": "kist"
+   },
+   "answer": "A",
+   "explanation": "Slicing s[0:3] takes indexes 0, 1 and 2 and stops before index 3.",
+   "why": {
+    "A": "Correct: the end index is excluded.",
+    "B": "That would need s[0:4].",
+    "C": "That would be s[1:5].",
+    "D": "That would be s[2:6]."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print?",
+   "code": "s = \"Pakistan\"\nprint(s[-1])",
+   "lang": "python",
+   "options": {
+    "A": "n",
+    "B": "a",
+    "C": "t",
+    "D": "An IndexError"
+   },
+   "answer": "A",
+   "explanation": "A negative index counts from the end, so s[-1] is the last character.",
+   "why": {
+    "A": "Correct: -1 is the last character.",
+    "B": "a is the second last character, s[-2].",
+    "C": "t is s[-3].",
+    "D": "Negative indexes are valid in Python."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print?",
+   "code": "s = \"min\"\nprint(s[::-1])",
+   "lang": "python",
+   "options": {
+    "A": "nim",
+    "B": "min",
+    "C": "mi",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "s[::-1] walks the string backwards with step -1, so it reverses it.",
+   "why": {
+    "A": "Correct: the slice reverses the string.",
+    "B": "That is the original string.",
+    "C": "A full reversed slice keeps all characters.",
+    "D": "A negative step is valid."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-04",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What happens when this Python code runs?",
+   "code": "s = \"Hello\"\ns[0] = \"J\"\nprint(s)",
+   "lang": "python",
+   "options": {
+    "A": "It prints Hello",
+    "B": "It prints hello",
+    "C": "It raises TypeError because strings are immutable",
+    "D": "It prints Jello"
+   },
+   "answer": "C",
+   "explanation": "Python strings are immutable, so item assignment is not allowed. Build a new string instead, for example \"J\" + s[1:].",
+   "why": {
+    "A": "The assignment fails before print runs.",
+    "B": "Nothing lowercases the string.",
+    "C": "Correct: str does not support item assignment.",
+    "D": "That would need a new string built from slices."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print?",
+   "code": "print(len(\"hello\"))",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "4",
+    "C": "5",
+    "D": "6"
+   },
+   "answer": "C",
+   "explanation": "len counts characters, and \"hello\" has 5 of them.",
+   "why": {
+    "A": "That counts only part of the word.",
+    "B": "That would be the last index.",
+    "C": "Correct: h, e, l, l, o.",
+    "D": "There is no hidden terminator in Python strings."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A C char array holds the string \"cat\". What is the minimum array size needed?",
+   "options": {
+    "A": "3",
+    "B": "4",
+    "C": "5",
+    "D": "6"
+   },
+   "answer": "B",
+   "explanation": "A C string needs one extra byte for the terminating null character \\0, so \"cat\" needs 4 bytes.",
+   "why": {
+    "A": "That leaves no room for the null terminator.",
+    "B": "Correct: 3 letters plus \\0.",
+    "C": "One byte more than needed.",
+    "D": "Two bytes more than needed."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "char s[] = \"hello\";\ncout << strlen(s) << \" \" << sizeof(s);",
+   "lang": "cpp",
+   "options": {
+    "A": "5 6",
+    "B": "6 5",
+    "C": "5 5",
+    "D": "6 6"
+   },
+   "answer": "A",
+   "explanation": "strlen counts characters up to (not including) the null terminator: 5. sizeof gives the array size, which includes the terminator: 6.",
+   "why": {
+    "A": "Correct: strlen excludes \\0, sizeof includes it.",
+    "B": "The two values are swapped.",
+    "C": "sizeof also counts the \\0 byte.",
+    "D": "strlen does not count the \\0 byte."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this Java code usually print false?",
+   "code": "String a = \"hi\";\nString b = new String(\"hi\");\nSystem.out.println(a == b);",
+   "lang": "java",
+   "options": {
+    "A": "== compares the characters one by one but ignores case",
+    "B": "== compares object references, not the contents",
+    "C": "The strings are different",
+    "D": "Java strings cannot be compared"
+   },
+   "answer": "B",
+   "explanation": "In Java, == checks whether two references point to the same object. new String creates a separate object. Use a.equals(b) to compare contents.",
+   "why": {
+    "A": "== does not compare characters at all.",
+    "B": "Correct: use equals() for content comparison.",
+    "C": "The contents are identical.",
+    "D": "equals() and compareTo() compare strings."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print?",
+   "code": "print(\"banana\".count(\"a\"))",
+   "lang": "python",
+   "options": {
+    "A": "2",
+    "B": "3",
+    "C": "4",
+    "D": "1"
+   },
+   "answer": "B",
+   "explanation": "count returns the number of non-overlapping occurrences. \"banana\" has a at indexes 1, 3 and 5.",
+   "why": {
+    "A": "There are more than two a characters.",
+    "B": "Correct: three a characters.",
+    "C": "There are only six letters, three of them a.",
+    "D": "count does not stop at the first match."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print(\"banana\".find(\"na\"))",
+   "lang": "python",
+   "options": {
+    "A": "1",
+    "B": "2",
+    "C": "3",
+    "D": "-1"
+   },
+   "answer": "B",
+   "explanation": "find returns the index of the first match. \"na\" first appears at index 2.",
+   "why": {
+    "A": "Index 1 is a, not the start of \"na\".",
+    "B": "Correct: b=0, a=1, n=2.",
+    "C": "That is not where \"na\" starts.",
+    "D": "find returns -1 only when there is no match."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print?",
+   "code": "print(\"a,b,c\".split(\",\"))",
+   "lang": "python",
+   "options": {
+    "A": "['a', 'b', 'c']",
+    "B": "['a,b,c']",
+    "C": "['a', ',', 'b', ',', 'c']",
+    "D": "abc"
+   },
+   "answer": "A",
+   "explanation": "split(\",\") cuts the string at each comma and returns the pieces as a list.",
+   "why": {
+    "A": "Correct: three pieces, no commas.",
+    "B": "That is what split() with a different separator would give.",
+    "C": "The separator is removed, not kept.",
+    "D": "split returns a list, not a joined string."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print?",
+   "code": "print(\"-\".join([\"a\", \"b\", \"c\"]))",
+   "lang": "python",
+   "options": {
+    "A": "a-b-c",
+    "B": "abc",
+    "C": "-a-b-c-",
+    "D": "['a', 'b', 'c']"
+   },
+   "answer": "A",
+   "explanation": "sep.join(list) puts the separator between items, not before or after them.",
+   "why": {
+    "A": "Correct: dashes go between the items.",
+    "B": "The separator is used.",
+    "C": "join does not add a leading or trailing separator.",
+    "D": "join returns a string."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print(\"  hi  \".strip())",
+   "lang": "python",
+   "options": {
+    "A": "\"hi\"",
+    "B": "\"  hi  \"",
+    "C": "\"hi  \"",
+    "D": "\"  hi\""
+   },
+   "answer": "A",
+   "explanation": "strip removes whitespace from both ends. Use lstrip or rstrip for one side.",
+   "why": {
+    "A": "Correct: both sides are trimmed.",
+    "B": "strip changes the result.",
+    "C": "That is what lstrip would give.",
+    "D": "That is what rstrip would give."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print?",
+   "code": "print(\"5\" + \"5\")",
+   "lang": "python",
+   "options": {
+    "A": "55",
+    "B": "10",
+    "C": "An error",
+    "D": "5 5"
+   },
+   "answer": "A",
+   "explanation": "Both operands are strings, so + concatenates them.",
+   "why": {
+    "A": "Correct: \"5\" + \"5\" is \"55\".",
+    "B": "That would need int(\"5\") + int(\"5\").",
+    "C": "Adding two strings is valid.",
+    "D": "No space is inserted."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-15",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What happens when this Python code runs?",
+   "code": "age = 20\nprint(\"Age: \" + age)",
+   "lang": "python",
+   "options": {
+    "A": "It prints Age: 20",
+    "B": "It prints Age: + 20",
+    "C": "It raises TypeError",
+    "D": "It prints Age:20"
+   },
+   "answer": "C",
+   "explanation": "Python does not convert an int to str automatically during +. Use str(age) or an f-string such as f\"Age: {age}\".",
+   "why": {
+    "A": "That needs str(age) or an f-string.",
+    "B": "The + is an operator, not text.",
+    "C": "Correct: str + int is a TypeError.",
+    "D": "Python will not join them at all."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-16",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print?",
+   "code": "print(\"ab\" * 3)",
+   "lang": "python",
+   "options": {
+    "A": "ababab",
+    "B": "ab3",
+    "C": "6",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "Multiplying a string by an int repeats it that many times.",
+   "why": {
+    "A": "Correct: \"ab\" repeated 3 times.",
+    "B": "The 3 is not appended as text.",
+    "C": "It is not the length.",
+    "D": "str * int is valid."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print(\"Apple\" == \"apple\")",
+   "lang": "python",
+   "options": {
+    "A": "True",
+    "B": "False",
+    "C": "An error",
+    "D": "None"
+   },
+   "answer": "B",
+   "explanation": "String comparison is case sensitive and compares character codes. \"A\" (65) and \"a\" (97) are different.",
+   "why": {
+    "A": "Case matters in comparison.",
+    "B": "Correct: the strings differ in case.",
+    "C": "Comparing strings is valid.",
+    "D": "== returns a bool."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-18",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print(\"Banana\" < \"apple\")",
+   "lang": "python",
+   "options": {
+    "A": "True",
+    "B": "False",
+    "C": "An error",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "Strings compare character by character using code points. \"B\" is 66 and \"a\" is 97, so \"Banana\" < \"apple\".",
+   "why": {
+    "A": "Correct: uppercase letters have smaller codes than lowercase.",
+    "B": "Comparison is not alphabetical ignoring case.",
+    "C": "Comparing strings with < is valid.",
+    "D": "< returns a bool."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print?",
+   "code": "print(ord(\"b\"))",
+   "lang": "python",
+   "options": {
+    "A": "98",
+    "B": "b",
+    "C": "97",
+    "D": "a"
+   },
+   "answer": "A",
+   "explanation": "ord gives the code point of a character. \"a\" is 97, so \"b\" is 98.",
+   "why": {
+    "A": "Correct: ord(\"b\") is 98.",
+    "B": "ord returns a number, not a character.",
+    "C": "97 is ord(\"a\").",
+    "D": "chr(97) would give a."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "char c = 'A' + 2;\ncout << c;",
+   "lang": "cpp",
+   "options": {
+    "A": "C",
+    "B": "B",
+    "C": "67",
+    "D": "66"
+   },
+   "answer": "A",
+   "explanation": "Adding 2 to the char A (65) gives 67. Assigning to a char variable and printing it shows the character C.",
+   "why": {
+    "A": "Correct: A + 2 is C.",
+    "B": "That would be A + 1.",
+    "C": "The variable is a char, so cout prints a character.",
+    "D": "That would be the code of B."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "char d = '7';\nint v = d - '0';\ncout << v - 5;",
+   "lang": "cpp",
+   "options": {
+    "A": "5",
+    "B": "2",
+    "C": "3",
+    "D": "8"
+   },
+   "answer": "B",
+   "explanation": "'7' - '0' converts a digit character to its value (7). 7 - 5 = 2.",
+   "why": {
+    "A": "That ignores the digit 7.",
+    "B": "Correct: the digit value is 7, and 7 - 5 = 2.",
+    "C": "That miscalculates the digit value.",
+    "D": "The code subtracts 5, not adds 1."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-22",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What does this Python function return for f(\"level\")?",
+   "code": "def f(s):\n    return s == s[::-1]",
+   "lang": "python",
+   "options": {
+    "A": "True",
+    "B": "False",
+    "C": "\"level\"",
+    "D": "\"level\" reversed"
+   },
+   "answer": "A",
+   "explanation": "The function checks whether the string equals its reverse. \"level\" is a palindrome.",
+   "why": {
+    "A": "Correct: \"level\" reads the same both ways.",
+    "B": "It would be False for a non-palindrome.",
+    "C": "It returns a bool, not the string.",
+    "D": "The comparison returns a bool."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-23",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What does this Python function return for f(\"Programming\")?",
+   "code": "def f(s):\n    n = 0\n    for ch in s:\n        if ch in \"aeiou\":\n            n += 1\n    return n",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "4",
+    "C": "2",
+    "D": "11"
+   },
+   "answer": "A",
+   "explanation": "It counts lowercase vowels: o, a, i. The capital P is not a vowel and there are no other vowels.",
+   "why": {
+    "A": "Correct: o, a, i.",
+    "B": "There are only three vowels.",
+    "C": "There is one more vowel than that.",
+    "D": "That is the total length."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-24",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "This Python loop builds a string of n characters by repeated +=. In the worst case (no interpreter optimisation), what is its time complexity?",
+   "code": "s = \"\"\nfor i in range(n):\n    s += \"x\"",
+   "lang": "python",
+   "options": {
+    "A": "O(n)",
+    "B": "O(n log n)",
+    "C": "O(n^2)",
+    "D": "O(1)"
+   },
+   "answer": "C",
+   "explanation": "Strings are immutable, so each += may copy the whole string so far: 1 + 2 + ... + n = O(n^2). Collecting the parts in a list and calling \"\".join once is O(n).",
+   "why": {
+    "A": "That is the cost of \"\".join over a list.",
+    "B": "No halving or sorting happens.",
+    "C": "Correct: repeated copies add up to a quadratic sum.",
+    "D": "The cost grows with n."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print(\"hELLO wORLD\".title())",
+   "lang": "python",
+   "options": {
+    "A": "HELLO world",
+    "B": "Hello World",
+    "C": "hello world",
+    "D": "HELLO WORLD"
+   },
+   "answer": "B",
+   "explanation": "title() capitalises the first letter of each word and lowercases the rest.",
+   "why": {
+    "A": "title changes every word in the same way.",
+    "B": "Correct: each word starts with a capital.",
+    "C": "That is lower().",
+    "D": "That is upper()."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-26",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print(\"banana\".replace(\"a\", \"@\"))",
+   "lang": "python",
+   "options": {
+    "A": "b@n@n@",
+    "B": "banana",
+    "C": "b@nana",
+    "D": "@"
+   },
+   "answer": "A",
+   "explanation": "replace replaces every occurrence of the substring unless a count is given.",
+   "why": {
+    "A": "Correct: all three a characters are replaced.",
+    "B": "replace returns a new, changed string.",
+    "C": "Without a count, every match is replaced.",
+    "D": "It returns the whole string, not the new character."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-27",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Why is this C code dangerous?",
+   "code": "char buf[8];\nstrcpy(buf, \"Hello World\");",
+   "lang": "cpp",
+   "options": {
+    "A": "strcpy cannot copy string literals",
+    "B": "The source needs 12 bytes but the buffer has 8, so strcpy writes past the end (buffer overflow)",
+    "C": "buf must be declared const",
+    "D": "strcpy adds two null terminators"
+   },
+   "answer": "B",
+   "explanation": "\"Hello World\" is 11 characters plus \\0. strcpy does no bounds checking, so it overflows buf. Use strncpy or snprintf with the buffer size, or std::string in C++.",
+   "why": {
+    "A": "strcpy copies from string literals fine.",
+    "B": "Correct: strcpy writes 12 bytes into an 8-byte buffer.",
+    "C": "buf is being written, so it cannot be const.",
+    "D": "strcpy copies exactly one terminator."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-28",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "String s = \"abc\";\ns.toUpperCase();\nSystem.out.println(s);",
+   "lang": "java",
+   "options": {
+    "A": "abc",
+    "B": "ABC",
+    "C": "Abc",
+    "D": "aBC"
+   },
+   "answer": "A",
+   "explanation": "Java strings are immutable. toUpperCase returns a new string, but the result is discarded, so s is unchanged.",
+   "why": {
+    "A": "Correct: the returned string is not assigned.",
+    "B": "That would need s = s.toUpperCase().",
+    "C": "No method here capitalises only the first letter.",
+    "D": "Nothing changes only part of the string."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-29",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Java program concatenates 100,000 short strings in a loop. Which choice is best?",
+   "options": {
+    "A": "Use + in the loop because it is simplest",
+    "B": "Use a StringBuilder and call append in the loop",
+    "C": "Store the strings in a char[] of size 10",
+    "D": "Convert each string to an int first"
+   },
+   "answer": "B",
+   "explanation": "StringBuilder is mutable, so append adds to one growing buffer in amortised O(1). Repeated + creates a new String each time, which is O(n^2) overall.",
+   "why": {
+    "A": "Repeated + copies the whole string each time.",
+    "B": "Correct: StringBuilder avoids repeated copying.",
+    "C": "A fixed 10-character array is far too small.",
+    "D": "Strings are not numbers."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "str-30",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Two strings are anagrams if they contain the same characters with the same counts. Which check is correct and runs in O(n) time for strings of length n?",
+   "options": {
+    "A": "Compare the strings with ==",
+    "B": "Compare the character counts of both strings using a dictionary or a 26-slot array",
+    "C": "Check that both strings have the same first and last letters",
+    "D": "Check that len(a) == len(b)"
+   },
+   "answer": "B",
+   "explanation": "Counting each character in one pass per string and comparing the counts is O(n). Sorting both strings also works but costs O(n log n).",
+   "why": {
+    "A": "== checks for identical order, not anagrams.",
+    "B": "Correct: equal counts mean an anagram, in linear time.",
+    "C": "Matching ends does not prove the rest match.",
+    "D": "Equal length is necessary but not enough."
+   },
+   "topic": "Strings"
+  }
+ ]
+}

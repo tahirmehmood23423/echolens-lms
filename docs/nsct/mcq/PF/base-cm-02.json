@@ -1,0 +1,768 @@
+{
+ "course": "PF",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-031",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "city = \"islamabad state bank\"\nprint(\"\".join(w[0] for w in city.split()).upper())",
+   "lang": "python",
+   "options": {
+    "A": "ISB",
+    "B": "isb",
+    "C": "Isb",
+    "D": "I"
+   },
+   "answer": "A",
+   "explanation": "The comprehension takes the first letter of each word and upper() capitalises it.",
+   "why": {
+    "A": "Correct: the initials in capitals.",
+    "B": "upper() is applied.",
+    "C": "Every letter is upper-cased.",
+    "D": "Each word adds a letter."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "cm-032",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "s = \"  data  science lab \"\nprint(len(s.split()))",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "2",
+    "C": "4",
+    "D": "1"
+   },
+   "answer": "A",
+   "explanation": "split() with no argument splits on any run of whitespace and ignores leading and trailing spaces, giving three words.",
+   "why": {
+    "A": "Correct: three words.",
+    "B": "The double space does not create an empty word with split().",
+    "C": "Leading and trailing spaces are ignored.",
+    "D": "There is more than one word."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "cm-033",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print(\"5\" == 5)",
+   "lang": "python",
+   "options": {
+    "A": "False",
+    "B": "True",
+    "C": "An error",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "\"5\" is a string and 5 is an int. They are never equal in Python, whatever the text is.",
+   "why": {
+    "A": "Correct: different types are not equal.",
+    "B": "Python does not convert between str and int when comparing.",
+    "C": "== between str and int is allowed.",
+    "D": "== returns a bool."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "cm-034",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What does this Python function return for f(\"aaabcc\")?",
+   "code": "def f(s):\n    out, i = \"\", 0\n    while i < len(s):\n        j = i\n        while j < len(s) and s[j] == s[i]:\n            j += 1\n        out += s[i] + str(j - i)\n        i = j\n    return out",
+   "lang": "python",
+   "options": {
+    "A": "a3b1c2",
+    "B": "abc",
+    "C": "3a1b2c",
+    "D": "a3bc2"
+   },
+   "answer": "A",
+   "explanation": "It is run-length encoding: each run of a character becomes the character followed by the run length.",
+   "why": {
+    "A": "Correct: runs are a x3, b x1, c x2.",
+    "B": "The counts are included.",
+    "C": "The letter comes before the count.",
+    "D": "Runs of length 1 still get a count."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "cm-035",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "A Python app builds an SQL query from user input as shown. What is the risk, and the fix?",
+   "code": "q = f\"SELECT * FROM students WHERE name = '{name}'\"\ncur.execute(q)",
+   "lang": "python",
+   "options": {
+    "A": "SQL injection; use a parameterised query such as cur.execute(\"... WHERE name = %s\", (name,))",
+    "B": "The query is too slow; add an index",
+    "C": "Strings cannot hold SQL; use a list",
+    "D": "No risk, because f-strings escape quotes"
+   },
+   "answer": "A",
+   "explanation": "A name such as ' OR '1'='1 changes the meaning of the query. Parameters send the value separately from the SQL text.",
+   "why": {
+    "A": "Correct: parameterise, never concatenate.",
+    "B": "Speed is not the issue.",
+    "C": "Strings can hold SQL text.",
+    "D": "f-strings do no escaping at all."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "cm-036",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "String a = \"NSCT\";\nSystem.out.println(a.equalsIgnoreCase(\"nsct\"));",
+   "lang": "java",
+   "options": {
+    "A": "true",
+    "B": "false",
+    "C": "It does not compile",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "equalsIgnoreCase compares contents without regard to case.",
+   "why": {
+    "A": "Correct: only the case differs.",
+    "B": "Case is ignored.",
+    "C": "The method exists on String.",
+    "D": "It returns a boolean."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "cm-037",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "std::string s = \"Karak\";\ncout << s.size();",
+   "lang": "cpp",
+   "options": {
+    "A": "5",
+    "B": "6",
+    "C": "4",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "std::string::size() counts characters and does not include any terminator.",
+   "why": {
+    "A": "Correct: \"Karak\" has 5 characters.",
+    "B": "The terminator is not counted.",
+    "C": "All characters are counted.",
+    "D": "std::string has size()."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "cm-038",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A form must accept a Pakistani mobile number written as 03XX-XXXXXXX. Which check is the most reliable?",
+   "options": {
+    "A": "A regular expression such as ^03[0-9]{2}-[0-9]{7}$",
+    "B": "Check that the length is 12",
+    "C": "Check that it starts with 0",
+    "D": "Check that it contains a dash"
+   },
+   "answer": "A",
+   "explanation": "A regular expression checks every position at once: the prefix, the dash and the exact number of digits.",
+   "why": {
+    "A": "Correct: the whole pattern is checked.",
+    "B": "Any 12 characters would pass.",
+    "C": "Most junk input starts with 0 too.",
+    "D": "A dash alone proves nothing."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "cm-039",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int a = 5;\nint* p = &a;\n*p = 7;\ncout << a << \" \" << *p;",
+   "lang": "cpp",
+   "options": {
+    "A": "7 7",
+    "B": "5 7",
+    "C": "7 5",
+    "D": "5 5"
+   },
+   "answer": "A",
+   "explanation": "p points to a, so *p = 7 changes a. Printing a and *p shows the same int.",
+   "why": {
+    "A": "Correct: a and *p are the same int.",
+    "B": "a was changed through p.",
+    "C": "*p and a cannot differ.",
+    "D": "The write through p took effect."
+   },
+   "topic": "Pointers and references"
+  },
+  {
+   "id": "cm-040",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this C++ code print?",
+   "code": "int arr[] = {10, 20, 30};\nint* q = arr + 1;\ncout << q[1];",
+   "lang": "cpp",
+   "options": {
+    "A": "30",
+    "B": "20",
+    "C": "10",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "q points to arr[1]. q[1] is the element after that, arr[2], which is 30.",
+   "why": {
+    "A": "Correct: q[1] is arr[2].",
+    "B": "That is q[0].",
+    "C": "That is q[-1].",
+    "D": "Indexing a pointer is valid."
+   },
+   "topic": "Pointers and references"
+  },
+  {
+   "id": "cm-041",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is wrong with this C++ function, which should return the larger of two ints by reference?",
+   "code": "int& bigger(int a, int b) {\n    return a > b ? a : b;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "Nothing; it is correct",
+    "B": "It returns a reference to a local copy, which dangles after the function returns",
+    "C": "It must return a pointer",
+    "D": "References cannot be returned"
+   },
+   "answer": "B",
+   "explanation": "a and b are value parameters, so they are local copies. Returning a reference to either one dangles. Take the parameters by reference, or return by value.",
+   "why": {
+    "A": "The returned reference is to a local.",
+    "B": "Correct: the copies are destroyed on return.",
+    "C": "Returning a reference is fine if the target outlives the call.",
+    "D": "Functions can return references."
+   },
+   "topic": "Pointers and references"
+  },
+  {
+   "id": "cm-042",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "void add10(int* p) { *p += 10; }\nint main() {\n    int x = 5;\n    add10(&x);\n    cout << x;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "15",
+    "B": "5",
+    "C": "10",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "p points to the int x. The function adds 10 through the pointer.",
+   "why": {
+    "A": "Correct: x becomes 5 + 10.",
+    "B": "x was changed.",
+    "C": "x had 5 to start with.",
+    "D": "Passing &x to int* is valid."
+   },
+   "topic": "Pointers and references"
+  },
+  {
+   "id": "cm-043",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A std::vector<int> v holds {1, 2, 3}. Why is using p after the push_back unsafe?",
+   "code": "int* p = &v[0];\nv.push_back(4);\ncout << *p;",
+   "lang": "cpp",
+   "options": {
+    "A": "push_back may reallocate the vector's storage, leaving p pointing to freed memory",
+    "B": "push_back deletes the first element",
+    "C": "p becomes nullptr automatically",
+    "D": "vectors cannot be pointed into"
+   },
+   "answer": "A",
+   "explanation": "When a vector grows past its capacity it moves its elements to a new block. Old pointers, references and iterators are invalidated.",
+   "why": {
+    "A": "Correct: reallocation invalidates pointers.",
+    "B": "push_back adds to the end only.",
+    "C": "Nothing updates p.",
+    "D": "Pointers into a vector are fine until it reallocates."
+   },
+   "topic": "Pointers and references"
+  },
+  {
+   "id": "cm-044",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "When should a C++ function take a pointer parameter rather than a reference?",
+   "options": {
+    "A": "When \"no object\" (nullptr) is a valid input",
+    "B": "When the object must never be null",
+    "C": "When the object is small, such as an int read-only",
+    "D": "Never; pointers are not allowed in parameters"
+   },
+   "answer": "A",
+   "explanation": "A reference must refer to an object, so a pointer is the natural way to say the argument is optional.",
+   "why": {
+    "A": "Correct: pointers can express absence.",
+    "B": "A reference already guarantees that.",
+    "C": "A small read-only value is best passed by value.",
+    "D": "Pointer parameters are allowed."
+   },
+   "topic": "Pointers and references"
+  },
+  {
+   "id": "cm-045",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "How many heap allocations does this C++ code leak?",
+   "code": "int* p = new int(1);\np = new int(2);\np = new int(3);\ndelete p;",
+   "lang": "cpp",
+   "options": {
+    "A": "2",
+    "B": "1",
+    "C": "3",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "Three ints are allocated, but only the last one is deleted, so two are leaked.",
+   "why": {
+    "A": "Correct: two allocations are never freed.",
+    "B": "Only one of the three is deleted.",
+    "C": "One allocation is freed.",
+    "D": "The first two lose their only pointer."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "cm-046",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A program creates 1 million objects of 48 bytes each on the heap, and the allocator adds 16 bytes of overhead per allocation. About how much memory is used?",
+   "options": {
+    "A": "64 MB",
+    "B": "48 MB",
+    "C": "16 MB",
+    "D": "6.4 MB"
+   },
+   "answer": "A",
+   "explanation": "Each allocation costs 48 + 16 = 64 bytes, and 10^6 x 64 bytes is 64 MB.",
+   "why": {
+    "A": "Correct: payload plus overhead.",
+    "B": "That ignores the overhead.",
+    "C": "That counts only the overhead.",
+    "D": "That is 10 times too small."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "cm-047",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A class owns a heap array and defines a destructor that deletes it. Which other members does the rule of three say it also needs?",
+   "options": {
+    "A": "A copy constructor and a copy assignment operator",
+    "B": "A default constructor and a getter",
+    "C": "A move constructor only",
+    "D": "A static counter and a friend function"
+   },
+   "answer": "A",
+   "explanation": "If a class needs a custom destructor, the default member-wise copy is almost always wrong, so the copy constructor and copy assignment must be written too.",
+   "why": {
+    "A": "Correct: destructor, copy constructor, copy assignment.",
+    "B": "These do not manage ownership.",
+    "C": "Move operations are the rule of five, and copying is still the issue.",
+    "D": "These have nothing to do with ownership."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "cm-048",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In C++, what is printed?",
+   "code": "std::vector<int> a = {10};\nstd::vector<int> b = a;\nb[0] = 20;\ncout << a[0] << \" \" << b[0];",
+   "lang": "cpp",
+   "options": {
+    "A": "10 20",
+    "B": "10 10",
+    "C": "20 20",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The vector copy constructor makes a deep copy, so changing b does not affect a.",
+   "why": {
+    "A": "Correct: a and b are separate vectors.",
+    "B": "b was changed.",
+    "C": "a was not changed.",
+    "D": "Copying a vector is valid."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "cm-049",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A game creates and destroys thousands of bullet objects every second, all of the same size. What is a good way to reduce allocation cost and fragmentation?",
+   "options": {
+    "A": "Use an object pool that reuses a fixed set of preallocated objects",
+    "B": "Call new and delete more often",
+    "C": "Use a bigger stack",
+    "D": "Store the bullets in a file"
+   },
+   "answer": "A",
+   "explanation": "A pool hands out and takes back objects from a preallocated block, avoiding repeated heap calls.",
+   "why": {
+    "A": "Correct: reuse instead of reallocating.",
+    "B": "That increases the cost.",
+    "C": "The stack is not where these objects live.",
+    "D": "File I/O is far slower."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "cm-050",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "a = [1, 2]\nb = a\nprint(a is b)",
+   "lang": "python",
+   "options": {
+    "A": "True",
+    "B": "False",
+    "C": "An error",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "a and b refer to the same list object, so is returns True. is checks identity, not equal contents.",
+   "why": {
+    "A": "Correct: same object.",
+    "B": "b = a does not copy.",
+    "C": "is is valid on any objects.",
+    "D": "is returns a bool."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "cm-051",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "a = [1, 2]\nb = [1, 2]\nprint(a == b, a is b)",
+   "lang": "python",
+   "options": {
+    "A": "True False",
+    "B": "False True",
+    "C": "True True",
+    "D": "False False"
+   },
+   "answer": "A",
+   "explanation": "The two lists have equal contents, so == is True, but they are different objects, so is is False.",
+   "why": {
+    "A": "Correct: equal but not identical.",
+    "B": "The two tests are the other way round.",
+    "C": "They are separate objects.",
+    "D": "Their contents are equal."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "cm-052",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "marks.txt holds the lines 70, 85 and 90. What does this Python code print?",
+   "code": "with open(\"marks.txt\") as f:\n    vals = [int(x) for x in f]\nprint(sorted(vals)[1])",
+   "lang": "python",
+   "options": {
+    "A": "85",
+    "B": "70",
+    "C": "90",
+    "D": "245"
+   },
+   "answer": "A",
+   "explanation": "The lines are converted to ints and sorted to [70, 85, 90]. Index 1 is the middle value, 85.",
+   "why": {
+    "A": "Correct: sorted(vals)[1] is the median here.",
+    "B": "That is index 0.",
+    "C": "That is index 2.",
+    "D": "Nothing is summed."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "cm-053",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does this Python program print nothing on the second loop?",
+   "code": "with open(\"a.txt\") as f:\n    for line in f:\n        pass\n    for line in f:\n        print(line)",
+   "lang": "python",
+   "options": {
+    "A": "The first loop read the file to the end, and the second loop starts from that position",
+    "B": "The file was closed after the first loop",
+    "C": "for cannot be used on a file twice",
+    "D": "The file was opened in write mode"
+   },
+   "answer": "A",
+   "explanation": "A file object keeps its position. Call f.seek(0) before reading again, or read the lines into a list once.",
+   "why": {
+    "A": "Correct: the position is at the end of the file.",
+    "B": "The with block is still open.",
+    "C": "It can, after rewinding.",
+    "D": "\"r\" is the default mode."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "cm-054",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A Python program stores a list of student records and must read them back later, with nested fields, in a way other languages can also read. Which format fits best?",
+   "options": {
+    "A": "JSON, with json.dump and json.load",
+    "B": "A plain text file with one str(record) per line",
+    "C": "A binary file written with arbitrary pickle data from untrusted users",
+    "D": "Printing the records to the console"
+   },
+   "answer": "A",
+   "explanation": "JSON keeps nested structure, is readable in almost every language, and is safe to parse.",
+   "why": {
+    "A": "Correct: structured and portable.",
+    "B": "str() output is hard to parse back reliably.",
+    "C": "Unpickling untrusted data can run code, and pickle is Python-only.",
+    "D": "Console output is not stored."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "cm-055",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "A Python program loads a file uploaded by a user with pickle.load. Why is this dangerous?",
+   "options": {
+    "A": "Unpickling can run arbitrary code chosen by whoever made the file",
+    "B": "pickle files are always very large",
+    "C": "pickle cannot read lists",
+    "D": "It only works on Windows"
+   },
+   "answer": "A",
+   "explanation": "A crafted pickle can call any function during loading. Never unpickle untrusted data; use JSON instead.",
+   "why": {
+    "A": "Correct: deserialisation runs code.",
+    "B": "Size is not the risk.",
+    "C": "pickle handles lists.",
+    "D": "pickle works on all platforms."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "cm-056",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code write into out.txt?",
+   "code": "{\n    ofstream out(\"out.txt\");\n    for (int i = 1; i <= 3; i++)\n        out << i << \"\\n\";\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "1\\n2\\n3\\n (three lines)",
+    "B": "123",
+    "C": "3",
+    "D": "Nothing, because the file is not closed"
+   },
+   "answer": "A",
+   "explanation": "Each value is written with a newline. The ofstream is closed automatically by its destructor at the end of the scope.",
+   "why": {
+    "A": "Correct: one number per line.",
+    "B": "Each number is followed by a newline.",
+    "C": "Every iteration writes.",
+    "D": "The destructor flushes and closes it."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "cm-057",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A CSV export has 2 million rows of about 120 bytes each. About how large is the file?",
+   "options": {
+    "A": "240 MB",
+    "B": "24 MB",
+    "C": "2.4 GB",
+    "D": "120 MB"
+   },
+   "answer": "A",
+   "explanation": "2 x 10^6 x 120 bytes = 2.4 x 10^8 bytes, about 240 MB.",
+   "why": {
+    "A": "Correct: 240 million bytes.",
+    "B": "That is 10 times too small.",
+    "C": "That is 10 times too large.",
+    "D": "That forgets the 2 million rows factor of 2."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "cm-058",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A program opens 5,000 files in a loop without closing them and then fails with \"Too many open files\". What is the fix?",
+   "options": {
+    "A": "Close each file after use, for example with a with block",
+    "B": "Open the files in binary mode",
+    "C": "Use shorter filenames",
+    "D": "Run the program twice"
+   },
+   "answer": "A",
+   "explanation": "Each open file uses an operating-system file descriptor, and the process has a limit. Releasing them avoids the error.",
+   "why": {
+    "A": "Correct: release each descriptor.",
+    "B": "Mode does not change descriptor use.",
+    "C": "Name length is unrelated.",
+    "D": "The same limit is hit again."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "cm-059",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print(\"-\".join(reversed(\"ban\")))",
+   "lang": "python",
+   "options": {
+    "A": "n-a-b",
+    "B": "nab",
+    "C": "ban",
+    "D": "b-a-n"
+   },
+   "answer": "A",
+   "explanation": "reversed gives the characters of \"ban\" from last to first, and \"-\".join puts dashes between them.",
+   "why": {
+    "A": "Correct: reversed and dash-joined.",
+    "B": "The dashes are added.",
+    "C": "The string is reversed.",
+    "D": "The order is reversed."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "cm-060",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "std::vector<int> v = {0, 1, 5};\nint& r = v[1];\nr++;\ncout << v[1];",
+   "lang": "cpp",
+   "options": {
+    "A": "2",
+    "B": "1",
+    "C": "3",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "r is a reference to the second element, so r++ changes v[1] from 1 to 2.",
+   "why": {
+    "A": "Correct: v[1] was incremented through r.",
+    "B": "The element was incremented.",
+    "C": "Only one increment happens.",
+    "D": "The element was not reset."
+   },
+   "topic": "Pointers and references"
+  }
+ ]
+}

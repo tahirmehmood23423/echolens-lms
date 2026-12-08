@@ -1,0 +1,766 @@
+{
+ "course": "PF",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-001",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A bus holds 40 passengers. Which C++ expression gives the number of buses needed for n passengers, using only integer arithmetic?",
+   "options": {
+    "A": "n / 40",
+    "B": "(n + 39) / 40",
+    "C": "n / 40 + 1",
+    "D": "n % 40"
+   },
+   "answer": "B",
+   "explanation": "Adding 39 before dividing rounds up: 80 gives 2, 81 gives 3. n / 40 + 1 is wrong when n is an exact multiple of 40.",
+   "why": {
+    "A": "That rounds down, so 81 passengers would get only 2 buses.",
+    "B": "Correct: the ceiling of n / 40 with integers.",
+    "C": "For n = 80 it gives 3 buses instead of 2.",
+    "D": "That is the number of passengers left over."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "cm-002",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "mins = 150\nprint(mins // 60, mins % 60)",
+   "lang": "python",
+   "options": {
+    "A": "2 30",
+    "B": "2.5 30",
+    "C": "2 0.5",
+    "D": "150 2"
+   },
+   "answer": "A",
+   "explanation": "150 // 60 is 2 whole hours and 150 % 60 is the 30 minutes left over.",
+   "why": {
+    "A": "Correct: 2 hours and 30 minutes.",
+    "B": "// gives a whole number.",
+    "C": "% gives the remainder in minutes, not a fraction.",
+    "D": "The values are computed from 150, not printed as is."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "cm-003",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "An average is computed in Java. The marks are 7, 8 and 8. What is printed?",
+   "code": "int sum = 7 + 8 + 8;\ndouble avg = sum / 3;\nSystem.out.println(avg);",
+   "lang": "java",
+   "options": {
+    "A": "7.0",
+    "B": "7.666666666666667",
+    "C": "8.0",
+    "D": "7"
+   },
+   "answer": "A",
+   "explanation": "sum / 3 is integer division (23 / 3 = 7) before the result is widened to double, so 7.0 is printed. Write sum / 3.0 instead.",
+   "why": {
+    "A": "Correct: the fraction is lost before the conversion.",
+    "B": "That needs a double operand in the division.",
+    "C": "Integer division truncates; it does not round up.",
+    "D": "A double prints with a decimal point."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "cm-004",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print(int(\"1\" + \"2\"))",
+   "lang": "python",
+   "options": {
+    "A": "12",
+    "B": "\"12\"",
+    "C": "3",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "int(\"1\" + \"2\") first joins the strings to \"12\", then converts it to the integer 12.",
+   "why": {
+    "A": "Correct: concatenation, then conversion.",
+    "B": "print shows an int without quotes.",
+    "C": "The strings are joined before conversion, not added as numbers.",
+    "D": "int(\"12\") is valid."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "cm-005",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A price of 19.99 is converted to paisa in C++. What is printed on a typical system?",
+   "code": "double price = 19.99;\nint paisa = (int)(price * 100);\ncout << paisa;",
+   "lang": "cpp",
+   "options": {
+    "A": "1998",
+    "B": "1999",
+    "C": "2000",
+    "D": "19"
+   },
+   "answer": "A",
+   "explanation": "19.99 cannot be stored exactly; it is slightly below 19.99, so 19.99 * 100 is about 1998.9999 and the cast truncates to 1998. Use round() or store money as integers.",
+   "why": {
+    "A": "Correct: truncation of 1998.999...",
+    "B": "That needs rounding, not truncation.",
+    "C": "The value is just below 1999, not above it.",
+    "D": "The multiplication happens before the cast."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "cm-006",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int a = 5;\nint r = a++ + 10;\ncout << r;",
+   "lang": "cpp",
+   "options": {
+    "A": "15",
+    "B": "16",
+    "C": "14",
+    "D": "11"
+   },
+   "answer": "A",
+   "explanation": "Post-increment gives the expression the old value 5 and then makes a 6, so r = 5 + 10 = 15.",
+   "why": {
+    "A": "Correct: the old value 5 is used.",
+    "B": "That would need ++a.",
+    "C": "No decrement happens.",
+    "D": "10 is added, not 6."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "cm-007",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "x = 10\nprint(1 <= x <= 20 and x % 2 == 0)",
+   "lang": "python",
+   "options": {
+    "A": "True",
+    "B": "False",
+    "C": "1",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "Both conditions are true: 10 is between 1 and 20, and 10 is even.",
+   "why": {
+    "A": "Correct: True and True is True.",
+    "B": "Both parts are True.",
+    "C": "and returns a bool here because both sides are bools.",
+    "D": "The chained comparison is valid Python."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "cm-008",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A program stores the age of 10 million people in an array. Ages fit in 0 to 255. Which choice uses the least memory while still being correct?",
+   "options": {
+    "A": "An array of unsigned char (1 byte each), about 10 MB",
+    "B": "An array of int (4 bytes each), about 40 MB",
+    "C": "An array of double (8 bytes each), about 80 MB",
+    "D": "An array of long long, about 80 MB"
+   },
+   "answer": "A",
+   "explanation": "Each age fits in one byte, so 10 million ages need about 10 MB.",
+   "why": {
+    "A": "Correct: 1 byte is enough for 0 to 255.",
+    "B": "It works but uses 4 times the memory.",
+    "C": "Ages are whole numbers, and this uses 8 times the memory.",
+    "D": "It works but uses 8 times the memory."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "cm-009",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "int x = 1;\nif (x) System.out.println(\"true\");\nelse System.out.println(\"false\");",
+   "lang": "java",
+   "options": {
+    "A": "true",
+    "B": "false",
+    "C": "It does not compile",
+    "D": "1"
+   },
+   "answer": "C",
+   "explanation": "In Java, int is not a boolean. if (x) does not compile; you must write if (x != 0).",
+   "why": {
+    "A": "Java does not convert int to boolean.",
+    "B": "The code never runs.",
+    "C": "Correct: the condition must be boolean.",
+    "D": "Java will not treat 1 as true."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "cm-010",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "In C++, an unsigned char holds 8 bits. What does this code print?",
+   "code": "unsigned char c = 255;\nc = c + 1;\ncout << (int)c;",
+   "lang": "cpp",
+   "options": {
+    "A": "0",
+    "B": "256",
+    "C": "255",
+    "D": "-1"
+   },
+   "answer": "A",
+   "explanation": "Unsigned arithmetic wraps modulo 2^8 = 256, so 255 + 1 stored back into an unsigned char becomes 0.",
+   "why": {
+    "A": "Correct: 256 mod 256 is 0.",
+    "B": "256 does not fit in 8 bits.",
+    "C": "The value did change.",
+    "D": "Unsigned types are never negative."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "cm-011",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which C++ expression tests whether bit 3 (value 8) of flags is set?",
+   "options": {
+    "A": "(flags & 8) != 0",
+    "B": "(flags | 8) != 0",
+    "C": "flags == 8",
+    "D": "(flags ^ 8) == 0"
+   },
+   "answer": "A",
+   "explanation": "AND with a mask keeps only that bit, so the result is non-zero exactly when the bit is set.",
+   "why": {
+    "A": "Correct: mask with AND.",
+    "B": "OR with 8 is always non-zero.",
+    "C": "That is true only when no other bit is set.",
+    "D": "That is true only when flags is exactly 8."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "cm-012",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A scholarship needs CGPA of at least 3.5 and family income under Rs 100,000, or any student with a disability. Which Python condition is correct?",
+   "options": {
+    "A": "cgpa >= 3.5 and income < 100000 or disabled",
+    "B": "cgpa >= 3.5 and (income < 100000 or disabled)",
+    "C": "cgpa > 3.5 and income < 100000 or disabled",
+    "D": "cgpa >= 3.5 or income < 100000 and disabled"
+   },
+   "answer": "A",
+   "explanation": "and binds tighter than or, so the first option means (cgpa >= 3.5 and income < 100000) or disabled, which matches the rule.",
+   "why": {
+    "A": "Correct: the and group is evaluated first.",
+    "B": "This wrongly requires a 3.5 CGPA even for disabled students.",
+    "C": "A CGPA of exactly 3.5 would be refused.",
+    "D": "This groups the conditions the wrong way."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cm-013",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A function returns \"fail\" for marks below 50, \"pass\" for 50 to 84 and \"distinction\" for 85 and above. Which set of test inputs best checks the boundaries?",
+   "options": {
+    "A": "49, 50, 84, 85",
+    "B": "10, 60, 90",
+    "C": "50, 60, 70",
+    "D": "0, 100"
+   },
+   "answer": "A",
+   "explanation": "Boundary tests use the values on each side of each cut-off, where off-by-one errors happen.",
+   "why": {
+    "A": "Correct: both sides of both boundaries.",
+    "B": "These miss every boundary.",
+    "C": "These miss the 85 boundary and the fail side.",
+    "D": "These miss both cut-offs."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cm-014",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print for n = 3?",
+   "code": "switch (n) {\n    case 1: cout << \"A\"; break;\n    case 2: cout << \"B\"; break;\n    case 3: cout << \"C\";\n    default: cout << \"D\";\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "CD",
+    "B": "C",
+    "C": "D",
+    "D": "BCD"
+   },
+   "answer": "A",
+   "explanation": "case 3 has no break, so execution falls into default.",
+   "why": {
+    "A": "Correct: falls through to default.",
+    "B": "case 3 does not stop.",
+    "C": "case 3 runs first.",
+    "D": "Execution starts at case 3."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cm-015",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A login check is written below. What is the security problem?",
+   "code": "if user is not None and user.password == typed:\n    login(user)",
+   "lang": "python",
+   "options": {
+    "A": "If the user is not found, user is None and the check crashes",
+    "B": "It compares plain-text passwords with == instead of checking a salted hash in constant time",
+    "C": "The login function is called too early",
+    "D": "It uses and where it should use or"
+   },
+   "answer": "B",
+   "explanation": "Comparing plain-text passwords is unsafe; passwords should be stored as salted hashes and compared with a constant-time function. The code already guards against None.",
+   "why": {
+    "A": "user is not None is checked first, so short-circuit avoids the crash.",
+    "B": "Correct: plain-text, timing-unsafe comparison.",
+    "C": "login runs only after both checks pass.",
+    "D": "or would let anyone with a valid username in."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cm-016",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "t = 0\nfor k in range(1, 6):\n    t = t + k\nprint(t)",
+   "lang": "python",
+   "options": {
+    "A": "15",
+    "B": "10",
+    "C": "6",
+    "D": "5"
+   },
+   "answer": "A",
+   "explanation": "range(1, 6) gives 1 to 5, and the loop adds them: 1 + 2 + 3 + 4 + 5 = 15.",
+   "why": {
+    "A": "Correct: the sum of 1 to 5.",
+    "B": "That is the sum of 1 to 4.",
+    "C": "That is the sum of 1 to 3.",
+    "D": "That is the count of numbers."
+   },
+   "topic": "Loops"
+  },
+  {
+   "id": "cm-017",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "int c = 0;\nfor (int i = 1; i < 20; i *= 3) c++;\nSystem.out.println(c);",
+   "lang": "java",
+   "options": {
+    "A": "3",
+    "B": "4",
+    "C": "2",
+    "D": "It loops forever"
+   },
+   "answer": "A",
+   "explanation": "i takes the values 1, 3 and 9. After 9, i becomes 27, which fails i < 20, so the body runs 3 times.",
+   "why": {
+    "A": "Correct: 1, 3 and 9.",
+    "B": "27 is not below 20.",
+    "C": "9 is still below 20.",
+    "D": "i grows each time."
+   },
+   "topic": "Loops"
+  },
+  {
+   "id": "cm-018",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "This Python loop is meant to find the first negative number. What does it print for [4, -1, 7, -3]?",
+   "code": "first = None\nfor x in [4, -1, 7, -3]:\n    if x < 0:\n        first = x\nprint(first)",
+   "lang": "python",
+   "options": {
+    "A": "-3",
+    "B": "-1",
+    "C": "None",
+    "D": "7"
+   },
+   "answer": "A",
+   "explanation": "There is no break, so the loop keeps overwriting first and ends with the last negative, -3.",
+   "why": {
+    "A": "Correct: without break the last match wins.",
+    "B": "That needs a break after the assignment.",
+    "C": "A negative value is found.",
+    "D": "7 is not negative."
+   },
+   "topic": "Loops"
+  },
+  {
+   "id": "cm-019",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A loop processes 2 million records and each takes 5 microseconds. About how long does the loop take?",
+   "options": {
+    "A": "10 seconds",
+    "B": "1 second",
+    "C": "100 seconds",
+    "D": "0.1 seconds"
+   },
+   "answer": "A",
+   "explanation": "2 x 10^6 x 5 x 10^-6 s = 10 s.",
+   "why": {
+    "A": "Correct: 10 seconds.",
+    "B": "That is 10 times too small.",
+    "C": "That is 10 times too large.",
+    "D": "That is 100 times too small."
+   },
+   "topic": "Loops"
+  },
+  {
+   "id": "cm-020",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int n = 2024, d = 0;\ndo { n /= 10; d++; } while (n > 0);\ncout << d;",
+   "lang": "cpp",
+   "options": {
+    "A": "4",
+    "B": "5",
+    "C": "3",
+    "D": "6"
+   },
+   "answer": "A",
+   "explanation": "The loop counts digits by dividing by 10 until n is 0: 2024 has 4 digits.",
+   "why": {
+    "A": "Correct: four divisions reach 0.",
+    "B": "2024 has only four digits.",
+    "C": "One division is missing.",
+    "D": "That is not the digit count."
+   },
+   "topic": "Loops"
+  },
+  {
+   "id": "cm-021",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "a = [1, 2, 3]\nprint(a[-1:] + a[:-1])",
+   "lang": "python",
+   "options": {
+    "A": "[3, 1, 2]",
+    "B": "[1, 2, 3]",
+    "C": "[2, 3, 1]",
+    "D": "[3, 2, 1]"
+   },
+   "answer": "A",
+   "explanation": "a[-1:] is [3] and a[:-1] is [1, 2], so joining them rotates the list right by one.",
+   "why": {
+    "A": "Correct: the last element moves to the front.",
+    "B": "The list is changed.",
+    "C": "That is a left rotation.",
+    "D": "That is a reversal."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "cm-022",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int a[] = {3, 9, 1, 6};\nint best = a[0];\nfor (int i = 1; i < 4; i++)\n    if (a[i] > best) best = a[i];\ncout << best;",
+   "lang": "cpp",
+   "options": {
+    "A": "9",
+    "B": "6",
+    "C": "3",
+    "D": "1"
+   },
+   "answer": "A",
+   "explanation": "The loop finds the largest element. best starts at a[0] and is replaced whenever a bigger value appears.",
+   "why": {
+    "A": "Correct: 9 is the maximum.",
+    "B": "6 is not the largest.",
+    "C": "3 is not the largest.",
+    "D": "1 is the smallest, not the largest."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "cm-023",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python code print?",
+   "code": "g = [[0] * 2 for _ in range(2)]\ng[0][0] = 1\nprint(g)",
+   "lang": "python",
+   "options": {
+    "A": "[[1, 0], [0, 0]]",
+    "B": "[[1, 0], [1, 0]]",
+    "C": "[[1, 1], [0, 0]]",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "The list comprehension creates a separate inner list for each row, so only row 0 changes.",
+   "why": {
+    "A": "Correct: rows are independent lists.",
+    "B": "That happens with [[0] * 2] * 2, not with a comprehension.",
+    "C": "Only one element is set.",
+    "D": "The indexing is valid."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "cm-024",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A 1000 x 1000 grid of C++ int values (4 bytes each) is stored as a 2D array. About how much memory does it use?",
+   "options": {
+    "A": "4 MB",
+    "B": "1 MB",
+    "C": "4 KB",
+    "D": "400 MB"
+   },
+   "answer": "A",
+   "explanation": "10^6 cells x 4 bytes = 4 x 10^6 bytes, about 4 MB.",
+   "why": {
+    "A": "Correct: one million ints.",
+    "B": "That forgets the 4 bytes per int.",
+    "C": "That is 1000 times too small.",
+    "D": "That is 100 times too large."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "cm-025",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "def f(x):\n    return x + 3\n\ndef g(x):\n    return x + 1\n\nprint(f(g(3)))",
+   "lang": "python",
+   "options": {
+    "A": "7",
+    "B": "12",
+    "C": "5",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "g(3) is 3 + 1 = 4 and f(4) is 4 + 3 = 7.",
+   "why": {
+    "A": "Correct: f(g(3)) = f(4) = 7.",
+    "B": "That adds the wrong values.",
+    "C": "That is g applied twice.",
+    "D": "Both functions return values."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "cm-026",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python function return for p(2, 10)?",
+   "code": "def p(b, e):\n    if e == 0:\n        return 1\n    h = p(b, e // 2)\n    return h * h if e % 2 == 0 else b * h * h",
+   "lang": "python",
+   "options": {
+    "A": "1024",
+    "B": "20",
+    "C": "100",
+    "D": "512"
+   },
+   "answer": "A",
+   "explanation": "It computes powers by repeated squaring: p(2, 10) = p(2, 5)^2, and p(2, 5) = 2 x p(2, 2)^2 = 32. So 32^2 = 1024.",
+   "why": {
+    "A": "Correct: 2 to the power 10.",
+    "B": "That is 2 x 10.",
+    "C": "That is 10 squared.",
+    "D": "That is 2 to the power 9."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "cm-027",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "The function p above computes b to the power e. How many recursive calls does it make, in Big O terms?",
+   "options": {
+    "A": "O(log e)",
+    "B": "O(e)",
+    "C": "O(e^2)",
+    "D": "O(1)"
+   },
+   "answer": "A",
+   "explanation": "Each call halves e, so the depth is about log2(e).",
+   "why": {
+    "A": "Correct: e is halved each call.",
+    "B": "That is the naive repeated multiplication.",
+    "C": "There are no nested loops.",
+    "D": "The number of calls grows with e."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "cm-028",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "void f(int& a, int b) { a = b + 5; b = 0; }\nint main() {\n    int x = 1, y = 3;\n    f(x, y);\n    cout << x << \" \" << y;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "8 3",
+    "B": "3 8",
+    "C": "8 8",
+    "D": "3 3"
+   },
+   "answer": "A",
+   "explanation": "a is a reference to x, so a = b + 5 sets x to 8. b is a copy of y, so setting b to 0 leaves y at 3.",
+   "why": {
+    "A": "Correct: a is a reference, b is a copy.",
+    "B": "The values are not swapped.",
+    "C": "y is passed by value.",
+    "D": "x was changed through the reference."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "cm-029",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A shop must check each of 100,000 daily sales against a sorted price list of 50,000 items. Which approach is fastest?",
+   "options": {
+    "A": "Binary search the sorted list for each sale",
+    "B": "Linear search the list for each sale",
+    "C": "Sort the sales list first and then linear search the price list for each sale",
+    "D": "Compare every sale with every other sale"
+   },
+   "answer": "A",
+   "explanation": "100,000 x log2(50,000) is about 1.6 million steps, versus 5 billion for linear search.",
+   "why": {
+    "A": "Correct: O(m log n).",
+    "B": "O(m x n) is about 5 billion comparisons.",
+    "C": "Sorting the sales does not speed up each linear search.",
+    "D": "That is irrelevant and quadratic."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "cm-030",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A program gives the right answer for small inputs but the wrong answer for n = 100,000, where the sum of squares is needed. What is the most likely cause?",
+   "options": {
+    "A": "The sum overflows a 32-bit int",
+    "B": "The loop is too slow",
+    "C": "The input is not sorted",
+    "D": "Python is not installed"
+   },
+   "answer": "A",
+   "explanation": "The sum of squares up to 100,000 is about 3.3 x 10^14, far beyond a 32-bit int (about 2.1 x 10^9). Use a 64-bit type.",
+   "why": {
+    "A": "Correct: the result exceeds 32 bits.",
+    "B": "Slowness does not give a wrong answer.",
+    "C": "A sum does not need sorted input.",
+    "D": "The program runs, so the language is installed."
+   },
+   "topic": "Problem solving and algorithms"
+  }
+ ]
+}

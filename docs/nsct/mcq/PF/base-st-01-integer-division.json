@@ -1,0 +1,780 @@
+{
+ "course": "PF",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "idt-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this C++ code print?",
+   "code": "int a = 7, b = 2;\ndouble r = a / b;\ncout << r;",
+   "lang": "cpp",
+   "options": {
+    "A": "3.5",
+    "B": "3",
+    "C": "4",
+    "D": "Compilation error"
+   },
+   "answer": "B",
+   "explanation": "a / b divides two ints, so the result is the int 3. Only then is it converted to double 3.0, which cout prints as 3.",
+   "why": {
+    "A": "3.5 would need one operand to be double before the division.",
+    "B": "Correct: integer division happens first, giving 3.",
+    "C": "Integer division truncates; it never rounds up to 4.",
+    "D": "Assigning an int to a double is a legal widening conversion."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python 3 code print?",
+   "code": "print(7 // 2, 7 / 2)",
+   "lang": "python",
+   "options": {
+    "A": "3 3.5",
+    "B": "3.5 3.5",
+    "C": "3 3",
+    "D": "4 3.5"
+   },
+   "answer": "A",
+   "explanation": "In Python 3, // is floor division (3) and / is true division, which always gives a float (3.5).",
+   "why": {
+    "A": "Correct: // floors to 3 and / gives 3.5.",
+    "B": "// is floor division, not true division.",
+    "C": "/ in Python 3 never truncates; it returns 3.5.",
+    "D": "Floor division of 7 by 2 is 3, not 4."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-03",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print(-7 // 2)",
+   "lang": "python",
+   "options": {
+    "A": "-3",
+    "B": "-4",
+    "C": "-3.5",
+    "D": "3"
+   },
+   "answer": "B",
+   "explanation": "Python's // rounds towards negative infinity. -7 / 2 = -3.5, and the floor of -3.5 is -4.",
+   "why": {
+    "A": "-3 is what C, C++ and Java give, because they truncate towards zero.",
+    "B": "Correct: floor(-3.5) = -4.",
+    "C": "// returns an int here, not -3.5.",
+    "D": "The sign of the result stays negative."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "cout << -7 / 2 << \" \" << -7 % 2;",
+   "lang": "cpp",
+   "options": {
+    "A": "-4 1",
+    "B": "-3 -1",
+    "C": "-3 1",
+    "D": "-4 -1"
+   },
+   "answer": "B",
+   "explanation": "C++ integer division truncates towards zero, so -7 / 2 = -3. The remainder keeps the sign of the dividend so that (a/b)*b + a%b = a: -3*2 + (-1) = -7.",
+   "why": {
+    "A": "-4 and 1 are the floor-division results Python gives.",
+    "B": "Correct: truncation gives -3 and the remainder is -1.",
+    "C": "The remainder must be -1 for (-3)*2 + r to equal -7.",
+    "D": "-4 would need floor division, which C++ does not use for ints."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print(-7 % 3)",
+   "lang": "python",
+   "options": {
+    "A": "-1",
+    "B": "1",
+    "C": "2",
+    "D": "-2"
+   },
+   "answer": "C",
+   "explanation": "In Python the result of % takes the sign of the divisor. -7 // 3 = -3, and -7 - (-3 * 3) = 2.",
+   "why": {
+    "A": "-1 is the C/Java result, where the remainder follows the dividend.",
+    "B": "1 does not satisfy (-7 // 3) * 3 + r = -7.",
+    "C": "Correct: -3 * 3 + 2 = -7, and 2 has the divisor's sign.",
+    "D": "The divisor 3 is positive, so Python's remainder cannot be negative."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "A fuel-tracking app should show 62.5 km per litre but shows 62.0. Which line fixes it?",
+   "code": "int km = 250, litres = 4;\ndouble kpl = km / litres;\nSystem.out.println(kpl);",
+   "lang": "java",
+   "options": {
+    "A": "double kpl = (double) (km / litres);",
+    "B": "double kpl = (double) km / litres;",
+    "C": "double kpl = km / litres * 1.0;",
+    "D": "float kpl = km / litres;"
+   },
+   "answer": "B",
+   "explanation": "Casting km to double before dividing makes the division floating-point, so 250 / 4 gives 62.5.",
+   "why": {
+    "A": "The cast is applied after the integer division has already produced 62.",
+    "B": "Correct: one double operand makes the whole division floating-point.",
+    "C": "km / litres is still evaluated first as int division; multiplying by 1.0 afterwards is too late.",
+    "D": "Changing the variable type does not change how the int division is done."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C program print?",
+   "code": "int x = 5 / 2 * 2.0;\nprintf(\"%d\", x);",
+   "lang": "c",
+   "options": {
+    "A": "5",
+    "B": "4",
+    "C": "4.0",
+    "D": "2"
+   },
+   "answer": "B",
+   "explanation": "5 / 2 is integer division (2). 2 * 2.0 is 4.0, which is then stored in the int x as 4.",
+   "why": {
+    "A": "5 would need 5 / 2 to be 2.5, but both operands are ints.",
+    "B": "Correct: 2 * 2.0 = 4.0, truncated to 4 when stored in an int.",
+    "C": "x is an int, and %d prints an int, so no decimal point appears.",
+    "D": "The multiplication by 2.0 happens after 5 / 2 = 2."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this C++ code print?",
+   "code": "double d = 9.99;\nint i = d;\ncout << i;",
+   "lang": "cpp",
+   "options": {
+    "A": "10",
+    "B": "9",
+    "C": "9.99",
+    "D": "Compilation error"
+   },
+   "answer": "B",
+   "explanation": "Converting a double to an int discards the fractional part (truncation towards zero), so 9.99 becomes 9.",
+   "why": {
+    "A": "Conversion to int truncates; it does not round.",
+    "B": "Correct: the fraction .99 is dropped.",
+    "C": "i is an int and cannot hold 9.99.",
+    "D": "Implicit double-to-int conversion compiles (perhaps with a warning)."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Java code print?",
+   "code": "int i = (int) -3.7;\nSystem.out.println(i);",
+   "lang": "java",
+   "options": {
+    "A": "-4",
+    "B": "-3",
+    "C": "3",
+    "D": "-3.7"
+   },
+   "answer": "B",
+   "explanation": "A cast from double to int in Java truncates towards zero, so -3.7 becomes -3.",
+   "why": {
+    "A": "-4 would be the floor; a cast truncates instead.",
+    "B": "Correct: truncation towards zero gives -3.",
+    "C": "The sign is kept; only the fraction is dropped.",
+    "D": "An int cannot hold a fractional value."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python 3 code print?",
+   "code": "print(int(-3.7), round(2.5), round(3.5))",
+   "lang": "python",
+   "options": {
+    "A": "-4 3 4",
+    "B": "-3 2 4",
+    "C": "-3 3 4",
+    "D": "-4 2 4"
+   },
+   "answer": "B",
+   "explanation": "int() truncates towards zero (-3). Python 3's round() uses round-half-to-even, so 2.5 rounds to 2 and 3.5 rounds to 4.",
+   "why": {
+    "A": "int() truncates; it does not floor, and round(2.5) is not 3 in Python 3.",
+    "B": "Correct: truncation, then banker's rounding for both halves.",
+    "C": "round(2.5) gives the even neighbour 2, not 3.",
+    "D": "int(-3.7) is -3, not -4."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-11",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "System.out.println('A' + 2);",
+   "lang": "java",
+   "options": {
+    "A": "C",
+    "B": "67",
+    "C": "A2",
+    "D": "Compilation error"
+   },
+   "answer": "B",
+   "explanation": "In 'A' + 2 the char is promoted to int (65), so the sum is the int 67. println prints the number, not a character.",
+   "why": {
+    "A": "It would print C only if the result were cast back to char.",
+    "B": "Correct: char + int is an int, 65 + 2 = 67.",
+    "C": "String concatenation needs a String operand; 'A' is a char.",
+    "D": "Adding an int to a char is legal Java."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-12",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A stock counter is an unsigned int. When stock is 0 and one item is sold, a check that warns about negative stock never fires. What does this code print?",
+   "code": "unsigned int stock = 0;\nstock = stock - 1;\ncout << (stock > 0);",
+   "lang": "cpp",
+   "options": {
+    "A": "0",
+    "B": "1",
+    "C": "-1",
+    "D": "Nothing, it crashes"
+   },
+   "answer": "B",
+   "explanation": "Unsigned arithmetic wraps around: 0 - 1 becomes 4294967295 (for a 32-bit unsigned int), which is greater than 0, so the comparison is true and prints 1.",
+   "why": {
+    "A": "The value does not stay at 0; it wraps to the largest value.",
+    "B": "Correct: the wrapped value is huge and positive.",
+    "C": "An unsigned int can never hold -1.",
+    "D": "Unsigned wrap-around is well defined and does not crash."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-13",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this C++ code print?",
+   "code": "int a = -1;\nunsigned int b = 1;\nif (a < b) cout << \"less\";\nelse cout << \"not less\";",
+   "lang": "cpp",
+   "options": {
+    "A": "less",
+    "B": "not less",
+    "C": "It does not compile",
+    "D": "The result is random"
+   },
+   "answer": "B",
+   "explanation": "When an int is compared with an unsigned int, the int is converted to unsigned. -1 becomes 4294967295, which is not less than 1.",
+   "why": {
+    "A": "That would be true only if both were signed.",
+    "B": "Correct: -1 becomes a very large unsigned value.",
+    "C": "Mixed comparison compiles; at most it gives a warning.",
+    "D": "The conversion rule is fixed, so the result is predictable."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A payment system adds two large amounts held in Java int variables. What does this print? (int is 32-bit; its maximum is 2,147,483,647.)",
+   "code": "int big = 2_000_000_000;\nint sum = big + big;\nSystem.out.println(sum);",
+   "lang": "java",
+   "options": {
+    "A": "4000000000",
+    "B": "-294967296",
+    "C": "An ArithmeticException",
+    "D": "2147483647"
+   },
+   "answer": "B",
+   "explanation": "4,000,000,000 does not fit in an int. Java int overflow wraps silently: 4,000,000,000 - 4,294,967,296 = -294,967,296.",
+   "why": {
+    "A": "4,000,000,000 exceeds the int range, so it cannot be stored.",
+    "B": "Correct: the sum wraps around by 2^32.",
+    "C": "Java does not throw on int overflow (only Math.addExact does).",
+    "D": "Java does not clamp to the maximum; it wraps."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "This line should hold the milliseconds in 30 days (2,592,000,000) but stores a negative number. Which fix works?",
+   "code": "long ms = 30 * 24 * 60 * 60 * 1000;",
+   "lang": "java",
+   "options": {
+    "A": "long ms = (long) (30 * 24 * 60 * 60 * 1000);",
+    "B": "long ms = 30L * 24 * 60 * 60 * 1000;",
+    "C": "double ms = 30 * 24 * 60 * 60 * 1000;",
+    "D": "long ms = 30 * 24 * 60 * 60 * 1000 + 0L;"
+   },
+   "answer": "B",
+   "explanation": "Making the first literal a long (30L) means every multiplication is done in 64-bit arithmetic, so nothing overflows.",
+   "why": {
+    "A": "The cast is applied after the int multiplication has already overflowed.",
+    "B": "Correct: the arithmetic is done in long from the start.",
+    "C": "The right-hand side is still computed in int before being widened to double.",
+    "D": "Adding 0L at the end is too late; the product has already overflowed."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-16",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A fee calculator is ported from Python to Java. For very large totals the Java version shows negative values while Python shows the right totals. What explains the difference?",
+   "options": {
+    "A": "Python stores integers as floating-point numbers",
+    "B": "Python ints grow as needed; Java long has a fixed 64-bit range and wraps",
+    "C": "Java rounds large numbers to the nearest million",
+    "D": "Python silently caps values at the largest long"
+   },
+   "answer": "B",
+   "explanation": "Python 3 integers have arbitrary precision, so they never overflow. Java's int and long have fixed sizes and wrap around on overflow.",
+   "why": {
+    "A": "Python ints are exact integers, not floats.",
+    "B": "Correct: arbitrary precision versus fixed-width wrap-around.",
+    "C": "Java never rounds integer results.",
+    "D": "Python does not cap integer values at all."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-17",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print?",
+   "code": "print(0.1 + 0.2 == 0.3)",
+   "lang": "python",
+   "options": {
+    "A": "True",
+    "B": "False",
+    "C": "An error",
+    "D": "0.3"
+   },
+   "answer": "B",
+   "explanation": "0.1 and 0.2 cannot be represented exactly in binary floating-point. Their sum is 0.30000000000000004, which is not equal to 0.3.",
+   "why": {
+    "A": "The tiny representation error makes the sum differ from 0.3.",
+    "B": "Correct: floating-point rounding makes the comparison false.",
+    "C": "Comparing floats with == is legal; it is just unreliable.",
+    "D": "The expression is a comparison, so it prints a bool."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-18",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A grading script must decide whether two computed GPAs (doubles) are \"the same\". Which test is best?",
+   "options": {
+    "A": "a == b",
+    "B": "Math.abs(a - b) < 1e-9",
+    "C": "(int) a == (int) b",
+    "D": "Double.toString(a).equals(Double.toString(b))"
+   },
+   "answer": "B",
+   "explanation": "Floating-point results carry small rounding errors, so two equal values should be compared within a small tolerance.",
+   "why": {
+    "A": "Exact equality fails when rounding errors differ by a tiny amount.",
+    "B": "Correct: a tolerance absorbs rounding error.",
+    "C": "Truncating to int treats 3.1 and 3.9 as the same GPA.",
+    "D": "Comparing the text has the same problem as == and is slower."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-19",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this C code print?",
+   "code": "float f = 7 / 2;\nprintf(\"%.1f\", f);",
+   "lang": "c",
+   "options": {
+    "A": "3.5",
+    "B": "3.0",
+    "C": "4.0",
+    "D": "3"
+   },
+   "answer": "B",
+   "explanation": "7 / 2 is integer division giving 3. That int is converted to the float 3.0, and %.1f prints 3.0.",
+   "why": {
+    "A": "The division is done in int before the value reaches the float.",
+    "B": "Correct: 3 becomes 3.0.",
+    "C": "Integer division truncates, so it cannot give 4.",
+    "D": "%.1f always prints one decimal place."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-20",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python 3 code print?",
+   "code": "print(type(10 / 5))",
+   "lang": "python",
+   "options": {
+    "A": "<class 'int'>",
+    "B": "<class 'float'>",
+    "C": "<class 'str'>",
+    "D": "<class 'double'>"
+   },
+   "answer": "B",
+   "explanation": "The / operator in Python 3 always returns a float, even when the division is exact (10 / 5 = 2.0).",
+   "why": {
+    "A": "Only // returns an int for int operands.",
+    "B": "Correct: true division returns a float.",
+    "C": "Nothing here produces a string.",
+    "D": "Python has no double type; its floats are double precision."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "A user types 5 at the prompt. What does this Python code print?",
+   "code": "x = input()\nprint(x * 3)",
+   "lang": "python",
+   "options": {
+    "A": "15",
+    "B": "555",
+    "C": "A TypeError",
+    "D": "5 5 5"
+   },
+   "answer": "B",
+   "explanation": "input() always returns a string. Multiplying the string \"5\" by 3 repeats it: \"555\". int(input()) is needed for arithmetic.",
+   "why": {
+    "A": "15 would need x to be converted with int() first.",
+    "B": "Correct: string repetition gives \"555\".",
+    "C": "str * int is legal in Python (repetition).",
+    "D": "Repetition does not add spaces."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-22",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "System.out.println(2 + 3 + \"5\" + 2 + 3);",
+   "lang": "java",
+   "options": {
+    "A": "5523",
+    "B": "10",
+    "C": "5 5 2 3",
+    "D": "23523"
+   },
+   "answer": "A",
+   "explanation": "Evaluation is left to right. 2 + 3 = 5 (int addition), then 5 + \"5\" = \"55\" (string), then \"55\" + 2 = \"552\", then + 3 = \"5523\".",
+   "why": {
+    "A": "Correct: addition happens until the first String, then everything is concatenation.",
+    "B": "Once a String appears, + means concatenation, not addition.",
+    "C": "Concatenation does not insert spaces.",
+    "D": "2 + 3 is added before the String appears, giving 5, not \"23\"."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-23",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A result card should show 75 (45 out of 60) but shows 0. Which line gives 75?",
+   "code": "int marks = 45, total = 60;\nint pct = marks / total * 100;",
+   "lang": "java",
+   "options": {
+    "A": "int pct = marks / total * 100.0;",
+    "B": "int pct = marks * 100 / total;",
+    "C": "int pct = (marks / total) * 100;",
+    "D": "double pct = marks / total * 100;"
+   },
+   "answer": "B",
+   "explanation": "Multiplying first keeps the integer arithmetic exact: 45 * 100 = 4500, and 4500 / 60 = 75.",
+   "why": {
+    "A": "marks / total is still int division (0) before the 100.0 is used; it also does not compile in Java without a cast.",
+    "B": "Correct: multiply before dividing.",
+    "C": "The brackets force the 0 result first.",
+    "D": "marks / total is 0 before the result is widened to double."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this C++ code print?",
+   "code": "int a = 10;\ndouble b = a / 4 + a % 4 / 2.0;\ncout << b;",
+   "lang": "cpp",
+   "options": {
+    "A": "3.5",
+    "B": "3",
+    "C": "2.5",
+    "D": "3.25"
+   },
+   "answer": "B",
+   "explanation": "a / 4 is int division: 2. a % 4 is 2, and 2 / 2.0 is 1.0. The sum 3.0 is printed by cout as 3.",
+   "why": {
+    "A": "3.5 would need a / 4 to be 2.5.",
+    "B": "Correct: 2 + 1.0 = 3.0.",
+    "C": "2.5 is 10 / 4 in floating-point, which is not what happens here.",
+    "D": "3.25 mixes up the remainder with a fraction."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "byte b = (byte) 200;\nSystem.out.println(b);",
+   "lang": "java",
+   "options": {
+    "A": "200",
+    "B": "-56",
+    "C": "56",
+    "D": "127"
+   },
+   "answer": "B",
+   "explanation": "A byte holds -128 to 127. Casting 200 keeps the low 8 bits (11001000), which as a signed byte is 200 - 256 = -56.",
+   "why": {
+    "A": "200 is outside the byte range.",
+    "B": "Correct: 200 wraps to -56.",
+    "C": "The sign bit is set, so the value is negative.",
+    "D": "A cast does not clamp to the maximum value."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-26",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python code print?",
+   "code": "print(10 % -3)",
+   "lang": "python",
+   "options": {
+    "A": "1",
+    "B": "-1",
+    "C": "-2",
+    "D": "2"
+   },
+   "answer": "C",
+   "explanation": "10 // -3 is -4 (floor of -3.33). The remainder is 10 - (-4 * -3) = -2, which has the sign of the divisor, as Python requires.",
+   "why": {
+    "A": "1 is the remainder of 10 % 3, with a positive divisor.",
+    "B": "-1 does not satisfy (10 // -3) * -3 + r = 10.",
+    "C": "Correct: -4 * -3 + (-2) = 10.",
+    "D": "The divisor is negative, so a non-zero remainder must be negative."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-27",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "A call log stores durations in seconds. What does this Python code print for a 3725-second call?",
+   "code": "s = 3725\nh = s // 3600\nm = s % 3600 // 60\nsec = s % 60\nprint(h, m, sec)",
+   "lang": "python",
+   "options": {
+    "A": "1 2 5",
+    "B": "1 62 5",
+    "C": "1 2 35",
+    "D": "1.03 2 5"
+   },
+   "answer": "A",
+   "explanation": "3725 // 3600 = 1 hour. 3725 % 3600 = 125 seconds left, and 125 // 60 = 2 minutes. 3725 % 60 = 5 seconds.",
+   "why": {
+    "A": "Correct: 1 hour, 2 minutes, 5 seconds.",
+    "B": "62 is the total minutes; the % 3600 step removes the full hour first.",
+    "C": "125 % 60 is 5, not 35.",
+    "D": "// gives a whole number, not 1.03."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-28",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A results page shows 10 students per page. Which integer expression gives the number of pages needed for n students (n > 0)?",
+   "options": {
+    "A": "n // 10",
+    "B": "(n + 10 - 1) // 10",
+    "C": "n / 10",
+    "D": "n // 10 + 1"
+   },
+   "answer": "B",
+   "explanation": "Adding (page size - 1) before dividing rounds up: 53 students give 62 // 10 = 6 pages, and 50 students give 59 // 10 = 5 pages.",
+   "why": {
+    "A": "This rounds down: 53 students would get only 5 pages.",
+    "B": "Correct: this is integer ceiling division.",
+    "C": "In Python 3 this is a float such as 5.3, not a page count.",
+    "D": "This adds an empty extra page when n is a multiple of 10 (50 gives 6)."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-29",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What happens when this C++11 code is compiled?",
+   "code": "int x{3.5};",
+   "lang": "cpp",
+   "options": {
+    "A": "x is 3",
+    "B": "x is 4",
+    "C": "Compilation error",
+    "D": "x is 3.5"
+   },
+   "answer": "C",
+   "explanation": "Brace (list) initialisation does not allow narrowing conversions. Converting the double 3.5 to int loses data, so the program is ill-formed.",
+   "why": {
+    "A": "Plain int x = 3.5; would give 3, but braces forbid narrowing.",
+    "B": "No conversion rounds to 4.",
+    "C": "Correct: narrowing inside braces is an error.",
+    "D": "An int cannot hold 3.5."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "idt-30",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which line does not compile in Java?",
+   "code": "int a = 7;\n// which line fails?",
+   "lang": "java",
+   "options": {
+    "A": "a /= 2.0;",
+    "B": "a = a / 2.0;",
+    "C": "a = (int) (a / 2.0);",
+    "D": "a = a / 2;"
+   },
+   "answer": "B",
+   "explanation": "a / 2.0 is a double, and assigning a double to an int needs an explicit cast. Compound assignment (/=) adds that cast automatically.",
+   "why": {
+    "A": "Compound assignment includes an implicit cast back to int.",
+    "B": "Correct: double to int is a lossy conversion and needs a cast.",
+    "C": "The explicit cast makes this legal.",
+    "D": "int / int is an int, so it compiles."
+   },
+   "topic": "Integer Division and Type Conversion"
+  }
+ ]
+}

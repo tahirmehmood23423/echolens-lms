@@ -1,0 +1,770 @@
+{
+ "course": "PF",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-091",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does this Python code print?",
+   "code": "print(float(5 // 2))",
+   "lang": "python",
+   "options": {
+    "A": "2.0",
+    "B": "2",
+    "C": "2.5",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "float(5 // 2) converts the int 2 to the float 2.0.",
+   "why": {
+    "A": "Correct: 5 // 2 is 2, then float makes it 2.0.",
+    "B": "float() returns a float.",
+    "C": "The // already dropped the fraction.",
+    "D": "The code is valid."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "cm-092",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A percentage is computed in C++ as shown. For correct = 45 and total = 50, what is printed?",
+   "code": "int correct = 45, total = 50;\ncout << correct * 100 / total;",
+   "lang": "cpp",
+   "options": {
+    "A": "90",
+    "B": "0",
+    "C": "0.9",
+    "D": "9"
+   },
+   "answer": "A",
+   "explanation": "correct * 100 is done first, giving 4500, and 4500 / 50 is exactly 90, so the order of operations avoids truncating to 0.",
+   "why": {
+    "A": "Correct: multiply first, then divide.",
+    "B": "That happens with correct / total * 100.",
+    "C": "The result is an int.",
+    "D": "That drops a digit."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "cm-093",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print(int(\"101\", 2))",
+   "lang": "python",
+   "options": {
+    "A": "5",
+    "B": "101",
+    "C": "3",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "int(text, 2) reads the text as a base-2 number: 101 in binary is 4 + 0 + 1 = 5.",
+   "why": {
+    "A": "Correct: binary 101 is 5.",
+    "B": "The base argument changes how the text is read.",
+    "C": "That is the number of digits.",
+    "D": "Base 2 is a valid base."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "cm-094",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "System.out.println(2 + 3 * 5);",
+   "lang": "java",
+   "options": {
+    "A": "17",
+    "B": "1",
+    "C": "8",
+    "D": "35"
+   },
+   "answer": "A",
+   "explanation": "* has higher precedence than +, so the expression is 2 + (3 * 5) = 17.",
+   "why": {
+    "A": "Correct: multiplication first.",
+    "B": "That is not this expression.",
+    "C": "That ignores the multiplication.",
+    "D": "That is (2 + 5) x 5, which is not this expression."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "cm-095",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python code print?",
+   "code": "a = [1, 2]\nb = a\nb = b + [3]\nprint(a, b)",
+   "lang": "python",
+   "options": {
+    "A": "[1, 2] [1, 2, 3]",
+    "B": "[1, 2, 3] [1, 2, 3]",
+    "C": "[1, 2] [1, 2]",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "a + [3] builds a new list and binds b to it, so a is unchanged. += would have changed a in place.",
+   "why": {
+    "A": "Correct: + creates a new list.",
+    "B": "a is not changed by +.",
+    "C": "b has the extra element.",
+    "D": "The code is valid."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "cm-096",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python code print?",
+   "code": "a = [1, 2]\nb = a\nb += [3]\nprint(a, b)",
+   "lang": "python",
+   "options": {
+    "A": "[1, 2, 3] [1, 2, 3]",
+    "B": "[1, 2] [1, 2, 3]",
+    "C": "[1, 2] [1, 2]",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "b += [3] extends the list in place. Since b and a are the same list, a changes too.",
+   "why": {
+    "A": "Correct: += mutates the shared list.",
+    "B": "+= does not create a new list for lists.",
+    "C": "The element was added.",
+    "D": "The code is valid."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "cm-097",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print for score = 85?",
+   "code": "if score >= 90: g = \"A\"\nelif score >= 80: g = \"B\"\nelif score >= 70: g = \"C\"\nelse: g = \"F\"\nprint(g)",
+   "lang": "python",
+   "options": {
+    "A": "B",
+    "B": "A",
+    "C": "C",
+    "D": "F"
+   },
+   "answer": "A",
+   "explanation": "The first condition that matches is score >= 80.",
+   "why": {
+    "A": "Correct: 85 is at least 80 but below 90.",
+    "B": "85 is below 90.",
+    "C": "An earlier branch already matched.",
+    "D": "85 is a pass."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cm-098",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "How many test cases are needed, at minimum, to make every branch of this code run at least once?",
+   "code": "if x < 0:\n    r = \"neg\"\nelif x == 0:\n    r = \"zero\"\nelse:\n    r = \"pos\"",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "2",
+    "C": "4",
+    "D": "1"
+   },
+   "answer": "A",
+   "explanation": "There are three separate outcomes (negative, zero, positive), and one input can reach only one of them.",
+   "why": {
+    "A": "Correct: one input per branch.",
+    "B": "Two inputs leave one branch untested.",
+    "C": "Three is enough.",
+    "D": "One input reaches only one branch."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cm-099",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print for x = 7?",
+   "code": "if (x % 2) cout << \"odd \";\nif (x > 5) cout << \"big\";",
+   "lang": "cpp",
+   "options": {
+    "A": "odd big",
+    "B": "odd",
+    "C": "big",
+    "D": "even"
+   },
+   "answer": "A",
+   "explanation": "Both if statements are independent, so both can print.",
+   "why": {
+    "A": "Correct: 7 is odd and greater than 5.",
+    "B": "The second if also runs.",
+    "C": "The first if also runs.",
+    "D": "7 % 2 is 1, so 7 is odd."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "cm-100",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "c = 0\nfor i in range(4):\n    for j in range(i):\n        c += 1\nprint(c)",
+   "lang": "python",
+   "options": {
+    "A": "6",
+    "B": "10",
+    "C": "3",
+    "D": "4"
+   },
+   "answer": "A",
+   "explanation": "The inner loop runs i times for i = 0, 1, 2, 3: 0 + 1 + 2 + 3 = 6.",
+   "why": {
+    "A": "Correct: the triangular sum up to 3.",
+    "B": "That would include i = 4.",
+    "C": "That counts only the outer loop range.",
+    "D": "That is the outer loop count."
+   },
+   "topic": "Loops"
+  },
+  {
+   "id": "cm-101",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int c = 0;\nfor (int i = 10; i > 0; i -= 2) c++;\ncout << c;",
+   "lang": "cpp",
+   "options": {
+    "A": "5",
+    "B": "4",
+    "C": "6",
+    "D": "It loops forever"
+   },
+   "answer": "A",
+   "explanation": "i starts at 10 and drops by 2 while it is positive: 10, 8, 6, 4, 2. That is 5 iterations.",
+   "why": {
+    "A": "Correct: five values above 0.",
+    "B": "2 is still positive.",
+    "C": "0 is not above 0.",
+    "D": "i decreases each time."
+   },
+   "topic": "Loops"
+  },
+  {
+   "id": "cm-102",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A nested loop compares every pair among 100,000 records and takes 2 hours. About how long would an O(n log n) method take, if each basic step costs the same?",
+   "options": {
+    "A": "About 1 second",
+    "B": "About 1 hour",
+    "C": "About 10 minutes",
+    "D": "About 2 hours"
+   },
+   "answer": "A",
+   "explanation": "n^2 is 10^10 steps; n log n is about 1.7 x 10^6 steps, roughly 6,000 times fewer. 7,200 seconds / 6,000 is about 1.2 seconds.",
+   "why": {
+    "A": "Correct: the step count drops by thousands of times.",
+    "B": "The saving is far more than half.",
+    "C": "The saving is far more than 12 times.",
+    "D": "The method is much faster."
+   },
+   "topic": "Loops"
+  },
+  {
+   "id": "cm-103",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "a = [10, 20, 30, 40]\nprint(a[::2])",
+   "lang": "python",
+   "options": {
+    "A": "[10, 30]",
+    "B": "[20, 40]",
+    "C": "[10, 20]",
+    "D": "[30, 40]"
+   },
+   "answer": "A",
+   "explanation": "a[::2] takes every second element starting at index 0.",
+   "why": {
+    "A": "Correct: indexes 0 and 2.",
+    "B": "That starts at index 1.",
+    "C": "That is a[:2].",
+    "D": "That is a[2:]."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "cm-104",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python code print?",
+   "code": "a = [1, 2, 3, 4]\nprint([x for x in a if x % 2 == 0])",
+   "lang": "python",
+   "options": {
+    "A": "[2, 4]",
+    "B": "[1, 2, 3, 4]",
+    "C": "[4]",
+    "D": "[]"
+   },
+   "answer": "A",
+   "explanation": "The comprehension builds a new list of the even values, leaving a unchanged; that new list is printed.",
+   "why": {
+    "A": "Correct: only even values are kept.",
+    "B": "Odd values are filtered out.",
+    "C": "2 is even too.",
+    "D": "Two values pass the test."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "cm-105",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "int[][] m = {{1, 2}, {3, 4, 5}};\nSystem.out.println(m[1].length);",
+   "lang": "java",
+   "options": {
+    "A": "3",
+    "B": "2",
+    "C": "4",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The array has two rows; the second row has three elements.",
+   "why": {
+    "A": "Correct: row 1 has three elements.",
+    "B": "That is the number of rows.",
+    "C": "No row has four elements.",
+    "D": "Jagged arrays are valid in Java."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "cm-106",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Why is looping over a large C++ 2D array row by row usually faster than column by column?",
+   "options": {
+    "A": "Row-major order keeps consecutive accesses in the same cache lines",
+    "B": "The compiler skips columns",
+    "C": "Columns are stored on disk",
+    "D": "Row loops use fewer instructions"
+   },
+   "answer": "A",
+   "explanation": "Elements of a row sit next to each other in memory, so row-wise access uses each loaded cache line fully.",
+   "why": {
+    "A": "Correct: spatial locality.",
+    "B": "Nothing is skipped.",
+    "C": "Both are in memory.",
+    "D": "The instruction count is the same."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "cm-107",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int tick() { static int n = 0; return ++n; }\nint main() {\n    cout << tick() << \" \";\n    cout << tick() << \" \";\n    cout << tick();\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "1 2 3",
+    "B": "3 3 3",
+    "C": "1 1 1",
+    "D": "0 1 2"
+   },
+   "answer": "A",
+   "explanation": "A static local keeps its value between calls, so each call returns the next number.",
+   "why": {
+    "A": "Correct: the counter persists.",
+    "B": "Each call returns a new value.",
+    "C": "The counter is not reset.",
+    "D": "The increment happens before return."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "cm-108",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this Python code print?",
+   "code": "def h(n):\n    if n <= 1:\n        return 1\n    return 1 + h(n // 2)\nprint(h(4))",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "1",
+    "C": "2",
+    "D": "6"
+   },
+   "answer": "A",
+   "explanation": "h(4) = 1 + h(2), h(2) = 1 + h(1), and h(1) = 1. So h(4) = 1 + 1 + 1 = 3.",
+   "why": {
+    "A": "Correct: three calls.",
+    "B": "That is only h(1).",
+    "C": "That stops one level early.",
+    "D": "That is not this recursion."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "cm-109",
+   "slot": "mock",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A function validate(form) both checks the form and saves it to the database. Which change most improves the design?",
+   "options": {
+    "A": "Split it into validate(form) and save(form), so each does one job",
+    "B": "Rename it to validate_and_save",
+    "C": "Make it longer with more comments",
+    "D": "Move it into a global variable"
+   },
+   "answer": "A",
+   "explanation": "Single-responsibility functions are easier to test and reuse.",
+   "why": {
+    "A": "Correct: separate concerns.",
+    "B": "A new name does not separate the work.",
+    "C": "Comments do not fix the design.",
+    "D": "Functions are not stored in globals like this."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "cm-110",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print?",
+   "code": "print(\"a-b-c\".rfind(\"-\"))",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "2",
+    "C": "-1",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "rfind returns the index of the last match. In \"a-b-c\" the last dash is at index 3.",
+   "why": {
+    "A": "Correct: the last \"-\" is at index 3.",
+    "B": "That is the first dash.",
+    "C": "-1 is returned only when there is no match.",
+    "D": "Index 0 is \"a\"."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "cm-111",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Java code print?",
+   "code": "System.out.println(\"abc\".substring(0, 2));",
+   "lang": "java",
+   "options": {
+    "A": "ab",
+    "B": "ba",
+    "C": "a",
+    "D": "b"
+   },
+   "answer": "A",
+   "explanation": "substring(start, end) excludes end, so substring(0, 2) is \"ab\".",
+   "why": {
+    "A": "Correct: indexes 0 and 1.",
+    "B": "The order is not reversed.",
+    "C": "Two characters are taken.",
+    "D": "Index 0 is included."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "cm-112",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which Python expression tests whether string s contains only digits, such as \"2027\"?",
+   "options": {
+    "A": "s.isdigit()",
+    "B": "s.isalpha()",
+    "C": "s == int(s)",
+    "D": "len(s) > 0"
+   },
+   "answer": "A",
+   "explanation": "isdigit returns True when every character is a digit and the string is not empty.",
+   "why": {
+    "A": "Correct: digits only.",
+    "B": "That tests for letters.",
+    "C": "A str never equals an int.",
+    "D": "Any non-empty string passes."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "cm-113",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C++ code print?",
+   "code": "int a = 3;\nint* p = &a;\ncout << *p * *p;",
+   "lang": "cpp",
+   "options": {
+    "A": "9",
+    "B": "3",
+    "C": "6",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "p points to a; *p * *p is 3 x 3 = 9.",
+   "why": {
+    "A": "Correct: the value squared.",
+    "B": "That is the value itself.",
+    "C": "That is 3 + 3.",
+    "D": "The expression is valid."
+   },
+   "topic": "Pointers and references"
+  },
+  {
+   "id": "cm-114",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this C++ code print?",
+   "code": "int a[] = {5, 6, 7, 8};\nint* b = a;\nint* e = a + 4;\ncout << e - b;",
+   "lang": "cpp",
+   "options": {
+    "A": "4",
+    "B": "1",
+    "C": "3",
+    "D": "2"
+   },
+   "answer": "A",
+   "explanation": "end - begin gives the number of elements between the pointers: 4.",
+   "why": {
+    "A": "Correct: four elements.",
+    "B": "That is not the distance.",
+    "C": "That stops one short.",
+    "D": "That is half the distance."
+   },
+   "topic": "Pointers and references"
+  },
+  {
+   "id": "cm-115",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is wrong with this C++ function?",
+   "code": "int sumTo(int n) {\n    int* t = new int[n];\n    int s = 0;\n    for (int i = 0; i < n; i++) { t[i] = i; s += t[i]; }\n    return s;\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "It allocates on every call and never frees the memory, so repeated calls leak",
+    "B": "It returns the wrong sum",
+    "C": "new cannot allocate ints",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "The temporary array is never deleted. A std::vector or a stack array would avoid the leak.",
+   "why": {
+    "A": "Correct: delete[] is missing.",
+    "B": "The sum is correct.",
+    "C": "new can allocate ints.",
+    "D": "The leak is a real problem."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "cm-116",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What problem does std::weak_ptr solve?",
+   "options": {
+    "A": "It refers to an object owned by shared_ptr without keeping it alive, which breaks reference cycles",
+    "B": "It makes objects faster to copy",
+    "C": "It allocates on the stack",
+    "D": "It deletes objects twice"
+   },
+   "answer": "A",
+   "explanation": "weak_ptr does not increase the reference count. Call lock() to get a shared_ptr if the object still exists.",
+   "why": {
+    "A": "Correct: a non-owning observer.",
+    "B": "Copy speed is not its purpose.",
+    "C": "It does not allocate.",
+    "D": "It prevents double deletes, not causes them."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "cm-117",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code print if nums.txt contains 1 2 3 on one line?",
+   "code": "with open(\"nums.txt\") as f:\n    print(sum(map(int, f.read().split())))",
+   "lang": "python",
+   "options": {
+    "A": "6",
+    "B": "123",
+    "C": "3",
+    "D": "An error"
+   },
+   "answer": "A",
+   "explanation": "split() gives [\"1\", \"2\", \"3\"], map converts them to ints and sum adds them.",
+   "why": {
+    "A": "Correct: 1 + 2 + 3.",
+    "B": "The values are added as numbers.",
+    "C": "That is the count.",
+    "D": "The conversion succeeds."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "cm-118",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Two programs append log lines to the same file at the same time. What can go wrong?",
+   "options": {
+    "A": "Lines from the two programs can interleave or overlap unless writes are atomic or the file is locked",
+    "B": "The file becomes read-only",
+    "C": "The second program cannot open the file",
+    "D": "Nothing can go wrong with files"
+   },
+   "answer": "A",
+   "explanation": "Concurrent writers need coordination, such as file locks or a single logging process.",
+   "why": {
+    "A": "Correct: concurrent writes can mix.",
+    "B": "Permissions do not change.",
+    "C": "Both can usually open it.",
+    "D": "Shared files need care."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "cm-119",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A program reads a 600 MB file from a disk that delivers 150 MB/s. About how long does reading take?",
+   "options": {
+    "A": "4 seconds",
+    "B": "40 seconds",
+    "C": "0.4 seconds",
+    "D": "90 seconds"
+   },
+   "answer": "A",
+   "explanation": "600 / 150 = 4 seconds.",
+   "why": {
+    "A": "Correct: size divided by speed.",
+    "B": "That is 10 times too long.",
+    "C": "That is 10 times too short.",
+    "D": "That multiplies instead of divides."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "cm-120",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "A greedy change-making program always picks the largest coin first. With coins 1, 3 and 4, how many coins does it use for 6, and what is the best possible?",
+   "options": {
+    "A": "Greedy uses 3 coins (4 + 1 + 1), but 2 coins (3 + 3) is best",
+    "B": "Greedy uses 2 coins, which is best",
+    "C": "Greedy uses 6 coins",
+    "D": "Greedy cannot make 6"
+   },
+   "answer": "A",
+   "explanation": "Greedy is not always optimal for arbitrary coin systems; dynamic programming finds the minimum.",
+   "why": {
+    "A": "Correct: greedy is not optimal here.",
+    "B": "Greedy takes the 4 first.",
+    "C": "Greedy uses larger coins first.",
+    "D": "4 + 1 + 1 makes 6."
+   },
+   "topic": "Problem solving and algorithms"
+  }
+ ]
+}

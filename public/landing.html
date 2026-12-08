@@ -161,7 +161,7 @@ img{display:block}
 .nav-burger{display:none;background:none;border:1px solid var(--line-2);border-radius:8px;padding:7px 10px;font-size:16px;cursor:pointer;color:var(--ink)}
 
 /* ---------- hero ---------- */
-.hero{padding:60px 0 30px;display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.hero{padding:60px 0 30px;display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:start}
 .hero-badge{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--violet);box-shadow:var(--sh-sm);margin-bottom:20px}
 .hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:18px}
 .hero h1 .hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -184,7 +184,8 @@ img{display:block}
 .hero-proof strong{color:var(--ink)}
 
 /* hero visual */
-.hero-vis{position:relative;min-height:420px}
+.hero-vis{position:relative;min-height:auto;display:flex;flex-direction:column;gap:14px}
+.hero-code-wrap{position:relative;min-height:300px}
 .code-win{position:absolute;top:8px;left:0;right:70px;background:#0D1226;border-radius:16px;box-shadow:0 24px 60px rgba(23,16,66,.35);overflow:hidden}
 .code-bar{display:flex;align-items:center;gap:8px;padding:11px 14px;background:#141A33;font-size:12px;color:#8B93B5}
 .dot{width:10px;height:10px;border-radius:50%}
@@ -406,6 +407,19 @@ footer{background:var(--navy);color:#B9C1E4}
 .skilltest-card>*{min-width:0}
 .skilltest-form select{width:100%;max-width:100%;min-width:0}
 @media(max-width:820px){.skilltest{padding:0 16px}.skilltest-card{grid-template-columns:1fr;padding:22px 18px}}
+
+/* -- NSCT hero mini-card -- */
+.nsct-hero-card{background:linear-gradient(135deg,#F0FDFA,#E6F7F5);border:1px solid #BDEDE4;border-top:3px solid #028090;border-radius:14px;padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.nsct-hero-eye{font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#028090}
+.nsct-hero-name{font-size:15px;font-weight:800;color:#0B2929;margin:0}
+.nsct-hero-chips{display:flex;flex-wrap:wrap;gap:5px}
+.nsct-hero-chips span{font-size:11px;font-weight:600;background:#fff;border:1px solid #BDEDE4;border-radius:14px;padding:3px 9px;color:#115E59}
+.nsct-hero-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nsct-hero-btn-p,.nsct-hero-btn-s{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;padding:10px 12px;border-radius:10px;text-decoration:none}
+.nsct-hero-btn-p{background:linear-gradient(94deg,#028090,#16C2B2);color:#fff}
+.nsct-hero-btn-s{border:1.5px solid #028090;color:#028090}
+.nsct-hero-note{font-size:11px;color:#5B6478;text-align:center;margin:0}
+@media(max-width:680px){.nsct-hero-btns{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="/css/workflow.css">
 <link rel="stylesheet" href="/css/public-navigation.css?v2">
@@ -416,7 +430,7 @@ footer{background:var(--navy);color:#B9C1E4}
 <body>
 
 <!-- ================================ NAV ================================ -->
-<nav class="open-nav public-navigation" aria-label="Main navigation"><a class="public-brand" href="/" aria-label="EchoLens Home"><img src="/img/logo.png" alt="EchoLens"><span>EchoLens<small>Digital</small></span></a><a class="nlink" href="/" data-tab="home">Home</a><a class="nlink" href="/open#paid" data-tab="courses" data-catnav="paid">Live Tech Courses</a><a class="nlink" href="/open#free" data-tab="courses" data-catnav="free">Free Certified Courses</a><a class="nlink" href="/open#events" data-tab="events">Events</a><a class="nlink" href="/open#announcements" data-tab="announcements">Announcements</a><a class="nlink" href="/open#feedback" data-tab="feedback">Feedback</a><a class="nlink" href="/nsct" style="color:#028090;font-weight:700;">NSCT Prep</a><a class="nlink" href="/career">Career Paths</a><a class="nlink" href="/compiler">Compiler</a><a class="nlink" href="/#faq">FAQ</a><span class="public-nav-account"><a class="btn btn-ghost btn-sm" id="signinBtn" data-public-login href="/login">Login</a><a class="btn btn-primary btn-sm" href="/open#signup">Get Started</a></span></nav>
+<nav class="open-nav public-navigation" aria-label="Main navigation"><a class="public-brand" href="/" aria-label="EchoLens Home"><img src="/img/logo.png" alt="EchoLens"><span>EchoLens<small>Digital</small></span></a><a class="nlink" href="/" data-tab="home">Home</a><a class="nlink" href="/open#paid" data-tab="courses" data-catnav="paid">Live Tech Courses</a><a class="nlink" href="/open#free" data-tab="courses" data-catnav="free">Free Certified Courses</a><a class="nlink" href="/open#events" data-tab="events">Events</a><a class="nlink" href="/nsct" style="color:#028090;font-weight:700;">NSCT Prep</a><a class="nlink" href="/career">Career Paths</a><a class="nlink" href="/compiler">Compiler</a><a class="nlink" href="/#faq">FAQ</a><span class="public-nav-account"><a class="btn btn-ghost btn-sm" id="signinBtn" data-public-login href="/login">Login</a><a class="btn btn-primary btn-sm" href="/open#signup">Get Started</a></span></nav>
 
 <div class="wrap">
 
@@ -444,6 +458,7 @@ footer{background:var(--navy);color:#B9C1E4}
   </div>
 
   <div class="hero-vis" aria-hidden="true">
+    <div class="hero-code-wrap">
     <div class="code-win">
       <div class="code-bar">
         <span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span>
@@ -486,33 +501,29 @@ footer{background:var(--navy);color:#B9C1E4}
 
     <svg class="gem-float gf1" viewBox="0 0 24 24"><defs><linearGradient id="gg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><path d="M6 3h12l4 6-10 12L2 9l4-6z" fill="url(#gg1)"/><path d="M6 3l6 6 6-6M2 9h20M12 9l0 12" stroke="rgba(255,255,255,.5)" stroke-width=".8" fill="none"/></svg>
     <svg class="gem-float gf2" viewBox="0 0 24 24"><defs><linearGradient id="gg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#93C5FD"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs><path d="M6 3h12l4 6-10 12L2 9l4-6z" fill="url(#gg2)"/><path d="M6 3l6 6 6-6M2 9h20M12 9l0 12" stroke="rgba(255,255,255,.5)" stroke-width=".8" fill="none"/></svg>
+    </div><!-- /hero-code-wrap -->
+
+    <div class="nsct-hero-card">
+      <span class="nsct-hero-eye">HEC NSCT Preparation</span>
+      <strong class="nsct-hero-name">NSCT Exam Prep</strong>
+      <div class="nsct-hero-chips">
+        <span>&#9997; 20 MCQ Diagnostic</span>
+        <span>&#128202; Score by Course</span>
+        <span>&#128218; 10 Sample Lessons</span>
+        <span>&#128274; 200 Practice Q&#39;s</span>
+      </div>
+      <div class="nsct-hero-btns">
+        <a class="nsct-hero-btn-p" href="/nsct/app#diagnostic">Take Free Diagnostic</a>
+        <a class="nsct-hero-btn-s" href="/nsct">Learn More &rarr;</a>
+      </div>
+      <p class="nsct-hero-note">Free &middot; No payment required &middot; Instant results</p>
+    </div>
   </div>
 </header>
 
 
 
 
-<!-- ============================ NSCT PREP ============================ -->
-<section class="skilltest" id="nsct-prep" aria-labelledby="nsct-title" style="margin-top:34px;">
-  <div class="skilltest-card" style="border-top-color:#028090;background:linear-gradient(135deg,#FAF8F3 0%,#E6F7F5 100%);">
-    <div class="skilltest-copy">
-      <span class="skilltest-eyebrow" style="color:#028090;">HEC NSCT Preparation</span>
-      <h2 id="nsct-title" style="font-size:26px;">NSCT Exam Prep</h2>
-      <p>HEC's National Skill Competency Test is mandatory for every 7th and 8th semester computing student. Take a free diagnostic covering all 10 Computing Core courses, get a detailed score report, and start practising with sample lessons and questions.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
-        <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;background:#fff;border:1px solid #BDEDE4;border-radius:20px;padding:5px 12px;color:#115E59;">&#9997; 20 MCQ Diagnostic</span>
-        <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;background:#fff;border:1px solid #BDEDE4;border-radius:20px;padding:5px 12px;color:#115E59;">&#128202; Score by Course</span>
-        <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;background:#fff;border:1px solid #BDEDE4;border-radius:20px;padding:5px 12px;color:#115E59;">&#128218; 10 Sample Lessons</span>
-        <span style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;background:#fff;border:1px solid #BDEDE4;border-radius:20px;padding:5px 12px;color:#115E59;">&#128274; 200 Practice Questions</span>
-      </div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:12px;align-items:stretch;">
-      <a class="btn btn-primary skilltest-btn" href="/nsct/app#diagnostic" style="background:linear-gradient(94deg,#028090,#16C2B2);text-decoration:none;text-align:center;">Take the Free Diagnostic</a>
-      <a class="btn" href="/nsct" style="border:1.5px solid #028090;color:#028090;text-align:center;text-decoration:none;border-radius:12px;padding:11px 20px;font-size:14px;font-weight:700;">Learn More About NSCT Prep</a>
-      <p class="skilltest-note" style="text-align:center;">Free. No payment required. Instant results.</p>
-    </div>
-  </div>
-</section>
 
 <!-- ============================ TEST YOUR SKILLS ============================ -->
 <section class="skilltest" id="test-your-skills" aria-labelledby="skilltest-title">

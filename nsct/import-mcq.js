@@ -151,8 +151,8 @@ async function importMcqs(db, { check = false, log = console.log } = {}) {
   return { questions };
 }
 
-/** Boot-time hook: import the MCQ files, then rebuild the tests. Never throws. */
-async function autoSeed() {
+/** Boot-time hook: import the MCQ files, then rebuild the tests. Throws only with throwOnError. */
+async function autoSeed({ throwOnError = false } = {}) {
   const db = require('../db');
   if (!db.enabled()) return;
   try {
@@ -160,6 +160,7 @@ async function autoSeed() {
     await require('./build-practice-tests').buildPracticeTests(db);
   } catch (e) {
     console.error('NSCT practice tests seed:', e.message);
+    if (throwOnError) throw e;
   }
 }
 

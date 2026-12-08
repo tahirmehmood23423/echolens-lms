@@ -5855,16 +5855,10 @@ if (looksLikeProductionDeploy && !db.enabled()) {
     if (process.env.DATABASE_URL) {
       (async () => {
         try {
-          await require('./nsct/import-os-bank').autoSeed();
-          await require('./nsct/import-cn-bank').autoSeed();
-          await require('./nsct/import-pf-notes').autoSeed();
-          await require('./nsct/import-oop-notes').autoSeed();
-          await require('./nsct/import-db-notes').autoSeed();
-          await require('./nsct/import-is-notes').autoSeed();
-          await require('./nsct/import-ds-notes').autoSeed();
-          await require('./nsct/import-guide-notes').autoSeed();
-          await require('./nsct/import-domain-courses').autoSeed();
-          await require('./nsct/import-mcq').autoSeed();
+          const results = await require('./nsct/seed-all').runAll();
+          const failed = results.filter((r) => !r.ok);
+          console.log(`[NSCT] Auto-seed finished: ${results.length - failed.length}/${results.length} steps ok`
+            + (failed.length ? ` (failed: ${failed.map((f) => f.step).join(', ')})` : ''));
         } catch (e) {
           console.error('NSCT auto-seed error (non-fatal):', e.message);
         }

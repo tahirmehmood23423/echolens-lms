@@ -315,13 +315,42 @@ function parseRosters() {
 
 // ── DB seeding ────────────────────────────────────────────────────────────────
 
-async function upsertQuestion(client, q, courseId) {
+// Map CN bank question subtopic code (ss) to nsct_topics by scanning topic titles
+function buildSubtopicToTopicId(topics) {
+  const find = (...keywords) => {
+    const t = topics.find(t =>
+      keywords.every(kw => t.title.toLowerCase().includes(kw.toLowerCase()))
+    );
+    return t ? t.id : null;
+  };
+  return {
+    '01': find('osi') || find('layer') || find('topology') || find('topolog'),
+    '02': find('data link') || find('mac') || find('physical') || find('multiple access'),
+    '03': find('switch') || find('lan') || find('wireless'),
+    '04': find('ipv4') || find('ipv6') || find('address'),
+    '05': find('subnet') || find('cidr'),
+    '06': find('routing') || find('route'),
+    '07': find('transport') || find('tcp') || find('udp') || find('congestion'),
+    '08': find('application') || find('http') || find('dns') || find('ftp'),
+  };
+}
+
+async function upsertQuestion(client, q, courseId, subtopicTopicMap) {
+  const topicId = subtopicTopicMap[q.subtopic] || null;
+
   const { rows: existing } = await client.query(
     'SELECT id, content_hash, version FROM nsct_questions WHERE code = $1',
     [q.code]
   );
 
   if (existing.length && existing[0].content_hash === q.content_hash) {
+    // Backfill topic_id if it was NULL before
+    if (topicId) {
+      await client.query(
+        'UPDATE nsct_questions SET topic_id = $1 WHERE code = $2 AND topic_id IS NULL',
+        [topicId, q.code]
+      );
+    }
     return 'unchanged';
   }
 
@@ -332,15 +361,15 @@ async function upsertQuestion(client, q, courseId) {
       (code, course_id, topic_id, set_type, level, ga, competency, difficulty,
        stem, code_snippet, code_lang, option_a, option_b, option_c, option_d,
        answer, explanation, why_a, why_b, why_c, why_d, status, content_hash, version)
-    VALUES ($1,$2,NULL,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,'approved',$21,$22)
+    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,'approved',$22,$23)
     ON CONFLICT (code) DO UPDATE SET
-      course_id=$2, topic_id=NULL, set_type=$3, level=$4, ga=$5, competency=$6,
-      difficulty=$7, stem=$8, code_snippet=$9, code_lang=$10,
-      option_a=$11, option_b=$12, option_c=$13, option_d=$14,
-      answer=$15, explanation=$16, why_a=$17, why_b=$18, why_c=$19, why_d=$20,
-      status='approved', content_hash=$21, version=$22
+      course_id=$2, topic_id=$3, set_type=$4, level=$5, ga=$6, competency=$7,
+      difficulty=$8, stem=$9, code_snippet=$10, code_lang=$11,
+      option_a=$12, option_b=$13, option_c=$14, option_d=$15,
+      answer=$16, explanation=$17, why_a=$18, why_b=$19, why_c=$20, why_d=$21,
+      status='approved', content_hash=$22, version=$23
   `, [
-    q.code, courseId, q.set_type, q.level, q.ga, q.competency,
+    q.code, courseId, topicId, q.set_type, q.level, q.ga, q.competency,
     q.difficulty, q.stem, q.code_snippet || null, q.code_lang || null,
     q.option_a, q.option_b, q.option_c, q.option_d,
     q.answer, q.explanation, q.why_a, q.why_b, q.why_c, q.why_d,
@@ -350,18 +379,96 @@ async function upsertQuestion(client, q, courseId) {
   return existing.length ? 'updated' : 'inserted';
 }
 
+// Map notes sections from NSCT_Course_CN_Full.md to DB topics and UPDATE notes_md
+async function seedTopicNotes(db, courseId, topics) {
+  const { parseBankFile } = require('./seed');
+  const { paidTopics } = parseBankFile(path.join(BANK_DIR, 'NSCT_Course_CN_Full.md'));
+
+  if (!paidTopics || !paidTopics.length) {
+    console.log('  No notes sections found in NSCT_Course_CN_Full.md – skipping.');
+    return;
+  }
+
+  // Keyword sets to match numbered section titles against DB topic titles
+  const SECTION_KEYWORDS = [
+    ['osi', 'layer'],          // 1. Layered Architecture, OSI, TCP/IP, Topologies
+    ['data link', 'mac'],      // 2. Physical and Data Link layers, MAC, Multiple Access
+    ['switch', 'lan'],         // 3. Switching, LANs, Wireless
+    ['ipv4', 'ipv6'],          // 4. IPv4 and IPv6 Addressing
+    ['subnet'],                // 5. Subnetting and CIDR
+    ['routing'],               // 6. Routing Protocols
+    ['transport', 'tcp'],      // 7. Transport Layer: TCP, UDP
+    ['application'],           // 8. Application Layer Protocols
+  ];
+
+  // Fallback: single-keyword match
+  const SECTION_FALLBACK = [
+    ['layer'],
+    ['physical'],
+    ['switch'],
+    ['address'],
+    ['subnet'],
+    ['routing'],
+    ['transport'],
+    ['application'],
+  ];
+
+  let seeded = 0, skipped = 0;
+  for (let i = 0; i < paidTopics.length; i++) {
+    const section = paidTopics[i];
+    const keywords = SECTION_KEYWORDS[i];
+    const fallback = SECTION_FALLBACK[i];
+
+    const topic = (keywords && topics.find(t => keywords.every(kw => t.title.toLowerCase().includes(kw))))
+      || (fallback && topics.find(t => fallback.some(kw => t.title.toLowerCase().includes(kw))));
+
+    if (!topic) {
+      console.log(`  Notes section "${section.title}": no matching topic found – skipped`);
+      skipped++;
+      continue;
+    }
+
+    await db.query(`
+      UPDATE nsct_topics
+      SET notes_md = $1,
+          content_hash = $2,
+          version = CASE WHEN content_hash IS DISTINCT FROM $2 THEN version + 1 ELSE version END
+      WHERE id = $3
+    `, [section.notes_md, section.content_hash, topic.id]);
+
+    console.log(`  Notes → topic "${topic.title}" (${section.notes_md.length} chars)`);
+    seeded++;
+  }
+  console.log(`  Notes: ${seeded} topics updated, ${skipped} sections skipped`);
+}
+
 async function seedToDb(allItems, papers) {
   const db = require('../db');
+
+  // Ensure migrations 0013/0014 are applied before touching content_hash/version columns
+  const { runNsctMigrations } = require('./migrations');
+  await runNsctMigrations(db.getPool());
 
   const { rows: courseRows } = await db.query("SELECT id, code FROM nsct_courses WHERE code = 'CN'");
   if (!courseRows.length) throw new Error("CN course not in DB; insert it first");
   const courseId = courseRows[0].id;
 
+  const { rows: topics } = await db.query(
+    'SELECT id, title FROM nsct_topics WHERE course_id = $1',
+    [courseId]
+  );
+  const subtopicTopicMap = buildSubtopicToTopicId(topics);
+  console.log('  Subtopic → topic mapping:');
+  for (const [ss, id] of Object.entries(subtopicTopicMap)) {
+    const title = topics.find(t => t.id === id)?.title || '(not found)';
+    console.log(`    ss=${ss} → topic ${id}: ${title}`);
+  }
+
   const stats = { inserted: 0, updated: 0, unchanged: 0 };
 
   await db.withTransaction(async (client) => {
     for (const q of allItems) {
-      const result = await upsertQuestion(client, q, courseId);
+      const result = await upsertQuestion(client, q, courseId, subtopicTopicMap);
       stats[result]++;
     }
 
@@ -391,6 +498,10 @@ async function seedToDb(allItems, papers) {
       process.stdout.write(`  ${paper.code}: ${paper.questions.length} questions\n`);
     }
   });
+
+  // Seed topic notes from NSCT_Course_CN_Full.md outside the transaction
+  console.log('\nSeeding topic notes...');
+  await seedTopicNotes(db, courseId, topics);
 
   return stats;
 }

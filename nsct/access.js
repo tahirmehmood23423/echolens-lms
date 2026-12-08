@@ -21,6 +21,18 @@ async function userEntitlements(userId) {
   return rows;
 }
 
+// True when the user has any entitlement row, including expired or revoked
+// ones. The enrolled-registration fallback is only for legacy users with no
+// rows at all, so an expired entitlement never turns back into access.
+async function hasAnyEntitlementRow(userId) {
+  try {
+    const { rows } = await db.query('SELECT 1 FROM nsct_entitlements WHERE user_id = $1 LIMIT 1', [userId]);
+    return rows.length > 0;
+  } catch {
+    return false;
+  }
+}
+
 async function isEnrolled(userId) {
   try {
     const { rows } = await db.query(
@@ -45,7 +57,7 @@ async function checkAccess(userId, courseCode, contentType) {
   const entitlements = await userEntitlements(userId);
   if (!entitlements.length) {
     if (contentType === 'bank_questions' || contentType === 'paid_notes' || contentType === 'mock_test') {
-      return isEnrolled(userId);
+      return !(await hasAnyEntitlementRow(userId)) && isEnrolled(userId);
     }
     return false;
   }
@@ -73,7 +85,7 @@ async function checkAccess(userId, courseCode, contentType) {
 
 async function userAccessSummary(userId) {
   const entitlements = await userEntitlements(userId);
-  const enrolled = !entitlements.length && await isEnrolled(userId);
+  const enrolled = !entitlements.length && !(await hasAnyEntitlementRow(userId)) && await isEnrolled(userId);
 
   const result = {
     has_paid: enrolled || entitlements.length > 0,
@@ -143,7 +155,7 @@ async function testAccess(user) {
   if (user.role === 'admin') return { courses: 'all', standard: true, premium: true };
   const entitlements = await userEntitlements(user.id);
   entitlements.forEach((e) => mergeTestTier(acc, e.product_slug, e.course_code));
-  if (!entitlements.length) {
+  if (!entitlements.length && !(await hasAnyEntitlementRow(user.id))) {
     // Enrolled through a registration whose entitlement row is missing:
     // fall back to the registered package and its chosen courses.
     try {

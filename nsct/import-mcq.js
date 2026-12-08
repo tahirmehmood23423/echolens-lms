@@ -130,7 +130,7 @@ async function importMcqs(db, { check = false, log = console.log } = {}) {
   if (check) return { questions };
   const { rows: courses } = await db.query('SELECT id, code FROM nsct_courses');
   const courseId = new Map(courses.map((c) => [c.code, c.id]));
-  const { rows: existing } = await db.query("SELECT code, content_hash FROM nsct_questions WHERE pool IS NOT NULL AND content_hash IS NOT NULL");
+  const { rows: existing } = await db.query("SELECT code, content_hash FROM nsct_questions WHERE pool IS NOT NULL AND content_hash IS NOT NULL AND status = 'approved'");
   const known = new Map(existing.map((r) => [r.code, r.content_hash]));
   let written = 0;
   for (const q of questions) {
@@ -143,11 +143,18 @@ async function importMcqs(db, { check = false, log = console.log } = {}) {
        VALUES ($1,$2,$3,'bank',$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,'approved',$21,$22,$23)
        ON CONFLICT (code) DO UPDATE SET topic_id = $3, level = $4, ga = $5, competency = $6, difficulty = $7, stem = $8,
          code_snippet = $9, code_lang = $10, option_a = $11, option_b = $12, option_c = $13, option_d = $14, answer = $15,
-         explanation = $16, why_a = $17, why_b = $18, why_c = $19, why_d = $20, pool = $21, slot = $22, content_hash = $23`,
+         explanation = $16, why_a = $17, why_b = $18, why_c = $19, why_d = $20, pool = $21, slot = $22, content_hash = $23, status = 'approved'`,
       [q.code, courseId.get(q.course), q.topic_id, q.level, q.ga, q.competency, q.difficulty, q.stem, q.code_snippet, q.code_lang,
         q.option_a, q.option_b, q.option_c, q.option_d, q.answer, q.explanation, q.why_a, q.why_b, q.why_c, q.why_d, q.pool, q.slot, hash]);
   }
-  log(`MCQs: ${written} new or changed, ${questions.length - written} unchanged`);
+  // Questions imported from these files earlier (codes COURSE-POOL-ID) but no
+  // longer in them are retired, so the builder stops using them. Bank-imported
+  // questions have other code patterns and are never touched here.
+  const { rowCount: retired } = await db.query(
+    `UPDATE nsct_questions SET status = 'retired'
+     WHERE code ~ '^[A-Z0-9]+-(BASE|STANDARD_FULL|PREMIUM|PREMIUM_FULL)-' AND status <> 'retired' AND NOT (code = ANY($1))`,
+    [questions.map((q) => q.code)]);
+  log(`MCQs: ${written} new or changed, ${questions.length - written} unchanged, ${retired} retired`);
   return { questions };
 }
 

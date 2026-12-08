@@ -126,6 +126,12 @@ async function loadDashboard(el) {
         </div>
       </div>
       <div class="card" style="padding:16px; margin-top:16px;">
+        <h3 style="font-size:0.95rem; margin-bottom:8px; color:var(--navy);">Course Content</h3>
+        <p id="contentStatus" style="font-size:0.9rem; color:var(--gray-500);">Checking...</p>
+        <button class="btn btn-primary btn-sm" id="reseedBtn" onclick="reseedContent()">Re-run content import</button>
+        <div id="reseedResult" style="margin-top:10px; font-size:0.85rem;"></div>
+      </div>
+      <div class="card" style="padding:16px; margin-top:16px;">
         <h3 style="font-size:0.95rem; margin-bottom:12px; color:var(--navy);">Content Counts</h3>
         <div style="display:flex; flex-wrap:wrap; gap:16px;">
           ${d.questions_by_type.map(r =>
@@ -141,9 +147,37 @@ async function loadDashboard(el) {
         </table>
       </div>
     `;
+    loadContentStatus();
   } catch (err) {
     el.innerHTML = `<div class="empty-state"><p>${esc(err.message)}</p></div>`;
   }
+}
+
+function renderContentStatus(st) {
+  const el = document.getElementById('contentStatus');
+  if (el) el.textContent = `${st.core_courses} core courses and ${st.domain_courses} domain courses are in the database (expected 10 and 29).`;
+}
+
+async function loadContentStatus() {
+  try { renderContentStatus(await api('/content-status')); } catch (err) {
+    const el = document.getElementById('contentStatus');
+    if (el) el.textContent = err.message;
+  }
+}
+
+async function reseedContent() {
+  const btn = document.getElementById('reseedBtn');
+  const out = document.getElementById('reseedResult');
+  btn.disabled = true;
+  out.textContent = 'Importing... this can take a minute.';
+  try {
+    const d = await api('/reseed', { method: 'POST' });
+    renderContentStatus(d.status);
+    out.innerHTML = d.steps.map(s => `<div>${s.ok ? '&#10003;' : '&#10007;'} ${esc(s.step)}${s.ok ? '' : ': <span style="color:#dc2626">' + esc(s.error) + '</span>'}</div>`).join('');
+  } catch (err) {
+    out.textContent = err.message;
+  }
+  btn.disabled = false;
 }
 
 // ---- QUESTIONS ----

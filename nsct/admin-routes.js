@@ -29,6 +29,29 @@ module.exports = function createNsctAdminRouter({ currentUser, authRequired, adm
     ).catch(err => console.error('Audit log error:', err.message));
   }
 
+  // ---------- CONTENT SEEDING ----------
+
+  router.get('/content-status', async (req, res) => {
+    try {
+      res.json(await require('./seed-all').contentStatus(db));
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+
+  // Re-runs every content importer (the same ones that run on server start)
+  // and reports each step, so a failed import is visible instead of silent.
+  router.post('/reseed', async (req, res) => {
+    try {
+      const seed = require('./seed-all');
+      const steps = await seed.runAll();
+      await auditLog(req, 'reseed', 'content', null, { failed: steps.filter((s) => !s.ok).map((s) => s.step) });
+      res.json({ steps, status: await seed.contentStatus(db) });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  });
+
   // ---------- DASHBOARD ----------
 
   router.get('/dashboard', async (req, res) => {

@@ -229,8 +229,12 @@ function parseBankFile(filepath) {
   }
 
   const paidTopics = [];
-  const notesStart = content.indexOf('### Full Notes');
-  const bankStart = content.indexOf('### Question Bank');
+  // Use line-anchored regex to avoid matching these strings when they appear
+  // inside backtick prose in the seeding-notes section at the top of the file.
+  const notesMatch = /^### Full Notes\s*$/m.exec(content);
+  const bankMatch  = /^### Question Bank\s*$/m.exec(content);
+  const notesStart = notesMatch ? notesMatch.index : -1;
+  const bankStart  = bankMatch  ? bankMatch.index  : -1;
   if (notesStart !== -1 && bankStart !== -1) {
     const notesSection = content.substring(notesStart, bankStart);
     const topicRegex = /^###\s+(?!Full Notes)(.+)$/gm;

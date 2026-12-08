@@ -315,7 +315,14 @@ function parseRosters() {
 
 // ── DB seeding ────────────────────────────────────────────────────────────────
 
-// Map CN bank question subtopic code (ss) to nsct_topics by scanning topic titles
+// Map CN bank question subtopic code (ss) to nsct_topics by scanning topic titles.
+// Actual DB topic titles (from NSCT_Free_Tier_Build_Spec.md):
+//   "Network models and layers"       "Physical and data link layers"
+//   "Switching and LANs"              "Wireless networks"
+//   "IPv4 and IPv6"                   "IP Addressing and Subnetting"
+//   "Routing protocols"               "TCP and UDP"
+//   "Flow and congestion control"     "Application layer protocols"
+//   "Performance calculations"
 function buildSubtopicToTopicId(topics) {
   const find = (...keywords) => {
     const t = topics.find(t =>
@@ -324,14 +331,14 @@ function buildSubtopicToTopicId(topics) {
     return t ? t.id : null;
   };
   return {
-    '01': find('osi') || find('layer') || find('topology') || find('topolog'),
-    '02': find('data link') || find('mac') || find('physical') || find('multiple access'),
-    '03': find('switch') || find('lan') || find('wireless'),
-    '04': find('ipv4') || find('ipv6') || find('address'),
-    '05': find('subnet') || find('cidr'),
-    '06': find('routing') || find('route'),
-    '07': find('transport') || find('tcp') || find('udp') || find('congestion'),
-    '08': find('application') || find('http') || find('dns') || find('ftp'),
+    '01': find('network model') || find('osi') || find('topolog'),
+    '02': find('data link') || find('physical', 'layer') || find('multiple access'),
+    '03': find('switching') || find('lan') || find('wireless'),
+    '04': find('ipv4') || find('ipv6'),
+    '05': find('subnet') || find('ip address') || find('cidr'),
+    '06': find('routing'),
+    '07': find('congestion') || find('tcp') || find('transport'),
+    '08': find('application'),
   };
 }
 
@@ -389,54 +396,73 @@ async function seedTopicNotes(db, courseId, topics) {
     return;
   }
 
-  // Keyword sets to match numbered section titles against DB topic titles
-  const SECTION_KEYWORDS = [
-    ['osi', 'layer'],          // 1. Layered Architecture, OSI, TCP/IP, Topologies
-    ['data link', 'mac'],      // 2. Physical and Data Link layers, MAC, Multiple Access
-    ['switch', 'lan'],         // 3. Switching, LANs, Wireless
-    ['ipv4', 'ipv6'],          // 4. IPv4 and IPv6 Addressing
-    ['subnet'],                // 5. Subnetting and CIDR
-    ['routing'],               // 6. Routing Protocols
-    ['transport', 'tcp'],      // 7. Transport Layer: TCP, UDP
-    ['application'],           // 8. Application Layer Protocols
+  // Map each notes section title → DB topic title keyword(s).
+  // Notes sections (from NSCT_Course_CN_Full.md) vs actual DB topic titles
+  // (from NSCT_Free_Tier_Build_Spec.md):
+  //
+  //  "1. Networks and Layered Models"  → "Network models and layers"
+  //  "2. Performance"                  → "Performance calculations"
+  //  "3. Physical Layer"               → "Physical and data link layers"
+  //  "4. Data Link Layer"              → "Physical and data link layers" (append)
+  //  "5. Multiple Access"              → "Physical and data link layers" (append)
+  //  "6. Wireless"                     → "Wireless networks"
+  //  "7. Network Layer: IP"            → "IPv4 and IPv6"
+  //  "8. Routing"                      → "Routing protocols"
+  //  "9. Transport Layer"              → "TCP and UDP" / "Flow and congestion control"
+  //  "10. Application Layer"           → "Application layer protocols"
+  //  "11. Troubleshooting Patterns"    → skip (general)
+  //  "Quick Revision Checklist"        → skip
+  //  "Common Traps"                    → skip
+  //
+  // For sections that map to the same DB topic, notes are appended.
+  const SECTION_TO_TOPIC_KW = [
+    'network model',   // 1 → Network models and layers
+    'performance',     // 2 → Performance calculations
+    'physical',        // 3 → Physical and data link layers
+    'data link',       // 4 → Physical and data link layers (append)
+    'data link',       // 5 Multiple Access → Physical and data link layers (append)
+    'wireless',        // 6 → Wireless networks
+    'ipv4',            // 7 → IPv4 and IPv6
+    'routing',         // 8 → Routing protocols
+    'tcp',             // 9 → TCP and UDP
+    'application',     // 10 → Application layer protocols
+    null,              // 11 Troubleshooting Patterns – skip
+    null,              // Quick Revision Checklist – skip
+    null,              // Common Traps – skip
   ];
 
-  // Fallback: single-keyword match
-  const SECTION_FALLBACK = [
-    ['layer'],
-    ['physical'],
-    ['switch'],
-    ['address'],
-    ['subnet'],
-    ['routing'],
-    ['transport'],
-    ['application'],
-  ];
-
-  let seeded = 0, skipped = 0;
+  // Accumulate notes per topic (append sections that share the same topic)
+  const topicNotesMap = new Map(); // topic.id → accumulated notes_md
   for (let i = 0; i < paidTopics.length; i++) {
     const section = paidTopics[i];
-    const keywords = SECTION_KEYWORDS[i];
-    const fallback = SECTION_FALLBACK[i];
+    const kw = SECTION_TO_TOPIC_KW[i];
+    if (!kw) continue;
 
-    const topic = (keywords && topics.find(t => keywords.every(kw => t.title.toLowerCase().includes(kw))))
-      || (fallback && topics.find(t => fallback.some(kw => t.title.toLowerCase().includes(kw))));
-
+    const topic = topics.find(t => t.title.toLowerCase().includes(kw));
     if (!topic) {
-      console.log(`  Notes section "${section.title}": no matching topic found – skipped`);
+      console.log(`  Notes section "${section.title}" (kw="${kw}"): no matching topic – skipped`);
       skipped++;
       continue;
     }
 
+    const existing = topicNotesMap.get(topic.id);
+    topicNotesMap.set(topic.id, existing
+      ? existing + '\n\n---\n\n' + section.notes_md
+      : section.notes_md
+    );
+    console.log(`  Notes section "${section.title}" → topic "${topic.title}"`);
+  }
+
+  let seeded = 0;
+  for (const [topicId, notesMd] of topicNotesMap) {
+    const h = require('crypto').createHash('sha256').update(notesMd, 'utf8').digest('hex');
     await db.query(`
       UPDATE nsct_topics
       SET notes_md = $1,
           content_hash = $2,
           version = CASE WHEN content_hash IS DISTINCT FROM $2 THEN version + 1 ELSE version END
       WHERE id = $3
-    `, [section.notes_md, section.content_hash, topic.id]);
-
-    console.log(`  Notes → topic "${topic.title}" (${section.notes_md.length} chars)`);
+    `, [notesMd, h, topicId]);
     seeded++;
   }
   console.log(`  Notes: ${seeded} topics updated, ${skipped} sections skipped`);

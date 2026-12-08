@@ -571,6 +571,7 @@ let coursesCache = null;
 let accessCache = null;
 const sampleDataCache = {}; // keyed by course code
 const bankDataCache = {};   // keyed by course code
+let _topicBankSets = null;  // { code, course, sets: [[q,...], ...] }
 
 async function getCoursesCached() {
   if (!coursesCache) {
@@ -825,12 +826,18 @@ async function showTopic(code, topicId) {
       sampleQs = untagged.filter((_, i) => i % topicCount === topicIdx);
     }
 
-    // Merge: bank questions first (they're the main practice set), then any sample Qs
-    // not already covered by bank
+    // Keep sample and bank separate for sectioned rendering
     const bankIds = new Set(bankQs.map(q => q.id));
-    const topicQs = [...bankQs, ...sampleQs.filter(q => !bankIds.has(q.id))];
+    const topicSampleQs = sampleQs.filter(q => !bankIds.has(q.id));
+    const topicQs = [...bankQs, ...topicSampleQs]; // merged count for sidebar stat
     const done = topicQs.filter(q => q.answered).length;
     const correct = topicQs.filter(q => q.answered && q.answered.is_correct).length;
+
+    // Split bank questions into practice sets of 20 and store for startTopicPracticeSet()
+    const BANK_SET_SIZE = 20;
+    const bankSets = [];
+    for (let i = 0; i < bankQs.length; i += BANK_SET_SIZE) bankSets.push(bankQs.slice(i, i + BANK_SET_SIZE));
+    _topicBankSets = bankSets.length ? { code, course: data.course, sets: bankSets } : null;
 
     let html = '<div class="lesson-layout">';
     html += '<div class="lesson-body">';
@@ -856,39 +863,38 @@ async function showTopic(code, topicId) {
       html += '</div>';
     }
 
-    // Topic practice questions (inline)
-    if (topicQs.length > 0) {
+    // ── Sample questions (inline, free preview) ───────────────────────────────
+    if (topicSampleQs.length > 0) {
+      const sampleDone    = topicSampleQs.filter(q => q.answered).length;
+      const sampleCorrect = topicSampleQs.filter(q => q.answered && q.answered.is_correct).length;
       html += '<div class="topic-qs-section">';
-      html += '<div class="topic-qs-header"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg> Practice Questions (' + topicQs.length + ')';
-      if (done > 0) html += ' <span class="topic-qs-score">' + correct + '/' + done + ' correct</span>';
+      html += '<div class="topic-qs-header"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>'
+        + ' Sample Questions (' + topicSampleQs.length + ')';
+      if (sampleDone > 0) html += ' <span class="topic-qs-score">' + sampleCorrect + '/' + sampleDone + ' correct</span>';
       html += '</div>';
-      topicQs.forEach((q, qi) => {
-        html += '<div class="topic-q-card" id="tq-' + q.id + '">';
-        html += '<div class="topic-q-stem"><strong>Q' + (qi + 1) + '.</strong> ' + esc(q.stem) + '</div>';
-        if (q.code_snippet) {
-          html += '<pre style="background:#0f172a;color:#e2e8f0;border-radius:8px;padding:12px;font-size:0.82rem;overflow-x:auto;margin:8px 0;"><code>' + esc(q.code_snippet) + '</code></pre>';
-        }
-        const opts = ['A', 'B', 'C', 'D'];
-        html += '<div class="topic-q-opts">';
-        opts.forEach(l => {
-          const val = q['option_' + l.toLowerCase()];
-          if (!val) return;
-          let cls = 'topic-q-opt';
-          if (q.answered) {
-            if (l === q.answered.chosen) cls += q.answered.is_correct ? ' correct' : ' wrong';
-          }
-          const click = q.answered ? '' : ' onclick="topicAnswer(' + q.id + ',\'' + l + '\',this)"';
-          html += '<div class="' + cls + '"' + click + '><span class="topic-q-opt-letter">' + l + '</span>' + esc(val) + '</div>';
-        });
+      topicSampleQs.forEach((q, qi) => { html += renderTopicQCard(q, qi + 1); });
+      html += '</div>';
+    }
+
+    // ── Bank practice sets (paid, launched as mini-tests) ─────────────────────
+    if (bankSets.length > 0) {
+      html += '<div class="topic-qs-section">';
+      html += '<div class="topic-qs-header"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'
+        + ' Bank Practice (' + bankQs.length + ' questions)</div>';
+      bankSets.forEach((set, si) => {
+        const setDone    = set.filter(q => q.answered).length;
+        const setCorrect = set.filter(q => q.answered && q.answered.is_correct).length;
+        html += '<div class="topic-practice-set-card">';
+        html += '<div class="set-info">';
+        html += '<div class="set-title">Practice Set ' + (si + 1) + '</div>';
+        html += '<div class="set-meta">' + set.length + ' questions</div>';
         html += '</div>';
-        if (q.answered) {
-          html += '<div class="topic-q-feedback ' + (q.answered.is_correct ? 'correct' : 'wrong') + '">'
-            + (q.answered.is_correct ? '✓ Correct' : '✗ Incorrect — correct answer: ' + (q.answer || '?')) + '</div>';
-        }
+        if (setDone > 0) html += '<div class="set-progress">' + setDone + '/' + set.length + ' done &bull; ' + setCorrect + ' correct</div>';
+        html += '<button class="btn btn-primary btn-sm" onclick="startTopicPracticeSet(\'' + esc(code) + '\',' + si + ')">Start</button>';
         html += '</div>';
       });
       html += '</div>';
-    } else if (currentUser) {
+    } else if (!paid && currentUser) {
       html += '<div class="lesson-practice-cta" style="margin:16px 0;">';
       html += '<div class="lesson-practice-cta-left"><div class="lesson-practice-title">Sample Practice</div>';
       html += '<div class="lesson-practice-sub">Take the full 20-question sample test for this course</div></div>';
@@ -971,6 +977,46 @@ async function topicAnswer(questionId, letter, el) {
   } catch (ex) {
     alert(ex.message);
   }
+}
+
+// Helper: render a single inline topic question card (used by showTopic)
+function renderTopicQCard(q, num) {
+  let h = '<div class="topic-q-card" id="tq-' + q.id + '">';
+  h += '<div class="topic-q-stem"><strong>Q' + num + '.</strong> ' + esc(q.stem) + '</div>';
+  if (q.code_snippet) {
+    h += '<pre style="background:#0f172a;color:#e2e8f0;border-radius:8px;padding:12px;font-size:0.82rem;overflow-x:auto;margin:8px 0;"><code>' + esc(q.code_snippet) + '</code></pre>';
+  }
+  h += '<div class="topic-q-opts">';
+  ['A','B','C','D'].forEach(l => {
+    const val = q['option_' + l.toLowerCase()];
+    if (!val) return;
+    let cls = 'topic-q-opt';
+    if (q.answered) {
+      if (l === q.answered.chosen) cls += q.answered.is_correct ? ' correct' : ' wrong';
+    }
+    const click = q.answered ? '' : ' onclick="topicAnswer(' + q.id + ',\'' + l + '\',this)"';
+    h += '<div class="' + cls + '"' + click + '><span class="topic-q-opt-letter">' + l + '</span>' + esc(val) + '</div>';
+  });
+  h += '</div>';
+  if (q.answered) {
+    h += '<div class="topic-q-feedback ' + (q.answered.is_correct ? 'correct' : 'wrong') + '">'
+      + (q.answered.is_correct ? '✓ Correct' : '✗ Incorrect — correct answer: ' + (q.answer || '?')) + '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+// Launch a topic bank practice set (uses the existing bankPractice renderer)
+function startTopicPracticeSet(code, setIdx) {
+  if (!_topicBankSets || !_topicBankSets.sets[setIdx]) return;
+  bankPracticeState = {
+    code,
+    course: _topicBankSets.course,
+    questions: _topicBankSets.sets[setIdx],
+    current: 0,
+    revealed: {},
+  };
+  renderBankPracticeQuestion();
 }
 
 // ---- PRACTICE MODE ----

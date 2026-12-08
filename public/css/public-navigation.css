@@ -1,21 +1,83 @@
-.public-navigation{position:sticky;top:0;z-index:60;display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;padding:10px 4vw;background:#fff;border-bottom:1px solid #e5e8f3;font-family:Inter,system-ui,sans-serif;box-sizing:border-box;width:100%;line-height:1.5}
-.public-navigation .public-brand{display:flex;gap:8px;align-items:center;color:#152039;text-decoration:none;margin-right:10px}
-.public-navigation .public-brand img{height:30px;width:auto;margin:0}
+/* ── Desktop nav ─────────────────────────────────────────── */
+.public-navigation{
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;flex-wrap:nowrap;gap:0 4px;
+  padding:0 4vw;height:56px;
+  background:#fff;border-bottom:1px solid #e5e8f3;
+  font-family:Inter,system-ui,sans-serif;
+  box-sizing:border-box;width:100%;
+}
+.public-navigation .public-brand{
+  display:flex;gap:8px;align-items:center;
+  color:#152039;text-decoration:none;margin-right:12px;flex-shrink:0;
+}
+.public-navigation .public-brand img{height:30px;width:auto}
 .public-brand>span{font-size:15px;font-weight:700;line-height:1.1}
 .public-brand small{display:block;font-size:10px;color:#68728a}
-.public-navigation .nlink{font-size:13px;font-weight:600;color:#657089;text-decoration:none;padding:8px 10px;border-radius:9px;cursor:pointer}
-.public-navigation .nlink:hover,.public-navigation .nlink.active{color:#6241de;background:#efecff}
-.public-nav-account{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.public-navigation a:focus-visible{outline:2px solid #6542db;outline-offset:3px}
-@media(max-width:700px){.public-navigation{padding:8px 4vw;gap:2px}.public-navigation .nlink{font-size:12px;padding:6px 8px}.public-nav-account{width:100%;margin-top:5px}.public-brand>span{font-size:13px}}
-.public-navigation .btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 14px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:600;line-height:1.4;border:1px solid #d9dced;color:#263248;background:white}
-.public-navigation .btn-primary{color:white;border-color:transparent;background:linear-gradient(110deg,#7440ee,#4c55ef)}
+
+.public-navigation .nlink{
+  min-height:40px;display:inline-flex;align-items:center;
+  padding:0 11px;font-size:13.5px;font-weight:600;
+  color:#4A5570;text-decoration:none;border-radius:9px;
+  white-space:nowrap;cursor:pointer;
+}
+.public-navigation .nlink:hover,
+.public-navigation .nlink.active{color:#075E55;background:#E3F6F2}
+
+.public-nav-account{
+  margin-left:auto;display:flex;gap:8px;align-items:center;flex-shrink:0;
+}
+.public-navigation a:focus-visible{outline:2px solid #0A7F73;outline-offset:3px}
+
+.public-navigation .btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;padding:0 16px;border-radius:10px;
+  text-decoration:none;font-size:13.5px;font-weight:600;line-height:1.4;
+  border:1px solid #d9dced;color:#263248;background:white;white-space:nowrap;
+}
+.public-navigation .btn-primary{color:#fff;border-color:transparent;background:#0A7F73}
+.public-navigation .btn-primary:hover{background:#075E55}
+
+/* hamburger button (hidden on desktop) */
+.nav-burger{
+  display:none;margin-left:auto;flex-shrink:0;
+  background:none;border:1px solid #d9dced;border-radius:9px;
+  padding:7px 11px;cursor:pointer;color:#152039;font-size:18px;line-height:1;
+}
+
+/* ── Mobile nav (≤ 768 px) ───────────────────────────────── */
+@media(max-width:768px){
+  .public-navigation{
+    flex-wrap:wrap;height:auto;padding:10px 4vw;gap:0;
+    position:sticky;top:0;
+  }
+
+  /* Hide all links and account buttons by default on mobile */
+  .public-navigation .nlink,
+  .public-nav-account{ display:none; }
+
+  /* Show the hamburger */
+  .nav-burger{ display:flex;align-items:center; }
+
+  /* When open: show links as a full-width vertical list */
+  .public-navigation.nav-open .nlink{
+    display:flex;width:100%;border-radius:8px;
+    padding:11px 12px;font-size:14px;border-bottom:1px solid #f0f2f8;
+    box-sizing:border-box;
+  }
+  .public-navigation.nav-open .nlink:last-of-type{ border-bottom:none; }
+
+  .public-navigation.nav-open .public-nav-account{
+    display:flex;width:100%;margin:10px 0 4px;padding-top:10px;
+    border-top:1px solid #e5e8f3;gap:10px;
+  }
+  .public-navigation.nav-open .public-nav-account .btn{
+    flex:1;justify-content:center;min-height:42px;font-size:14px;
+  }
+
+  /* rotate burger to X when open */
+  .public-navigation.nav-open .nav-burger{ border-color:#0A7F73;color:#0A7F73; }
+}
+
 .auth-body:has(>.public-navigation){display:block;padding:0 0 30px}
 .auth-body>.auth-wrap{margin:36px auto;padding:0 16px;box-sizing:border-box}
-
-/* Theme alignment (Nov 2026): teal active state and primary button, 40px targets. */
-.public-navigation .nlink{min-height:40px;display:inline-flex;align-items:center;padding:0 12px;font-size:14px;color:#4A5570}
-.public-navigation .nlink:hover,.public-navigation .nlink.active{color:#075E55;background:#E3F6F2}
-.public-navigation .btn{min-height:40px;padding:0 16px;font-size:14px}
-.public-navigation .btn-primary{background:#0A7F73;color:#fff}
-.public-navigation .btn-primary:hover{background:#075E55}

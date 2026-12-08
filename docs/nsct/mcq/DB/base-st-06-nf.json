@@ -1,0 +1,726 @@
+{
+ "course": "DB",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "nf-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "What does first normal form (1NF) require?",
+   "options": {
+    "A": "Every column holds a single atomic value, with no repeating groups",
+    "B": "No partial dependencies",
+    "C": "No transitive dependencies",
+    "D": "Every determinant is a key"
+   },
+   "answer": "A",
+   "explanation": "A column such as phones = \"0300..., 0333...\" breaks 1NF.",
+   "why": {
+    "A": "Correct: atomic values only.",
+    "B": "That is 2NF.",
+    "C": "That is 3NF.",
+    "D": "That is BCNF."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "Student(roll_no, name, courses) stores \"CS101, CS102\" in courses. How do you bring it to 1NF?",
+   "options": {
+    "A": "Move courses to a separate table with one row per (roll_no, course)",
+    "B": "Make courses the primary key",
+    "C": "Add more columns course1, course2, course3",
+    "D": "Store courses as uppercase"
+   },
+   "answer": "A",
+   "explanation": "One fact per row keeps values atomic and queryable.",
+   "why": {
+    "A": "Correct: separate rows.",
+    "B": "A list cannot be a key.",
+    "C": "Repeating columns are still a repeating group.",
+    "D": "Case does not fix atomicity."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-03",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "What does second normal form (2NF) add to 1NF?",
+   "options": {
+    "A": "No non-key attribute depends on only part of a composite candidate key",
+    "B": "No column may be null",
+    "C": "Every table has a single-column key",
+    "D": "No foreign keys allowed"
+   },
+   "answer": "A",
+   "explanation": "2NF removes partial dependencies.",
+   "why": {
+    "A": "Correct: no partial dependencies.",
+    "B": "Nulls are not a normal-form rule.",
+    "C": "Composite keys are allowed.",
+    "D": "Foreign keys are fine."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-04",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A relation in 1NF has a single-attribute primary key and no other candidate keys. Which is true?",
+   "options": {
+    "A": "It is automatically in 2NF",
+    "B": "It is automatically in 3NF",
+    "C": "It is automatically in BCNF",
+    "D": "It cannot be in 2NF"
+   },
+   "answer": "A",
+   "explanation": "Partial dependencies need a composite key.",
+   "why": {
+    "A": "Correct: no part of the key to depend on.",
+    "B": "Transitive dependencies may still exist.",
+    "C": "BCNF needs more.",
+    "D": "It is in 2NF."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does third normal form (3NF) add to 2NF?",
+   "options": {
+    "A": "No non-key attribute depends transitively on a key through another non-key attribute",
+    "B": "No composite keys",
+    "C": "No more than 10 columns",
+    "D": "Every column is indexed"
+   },
+   "answer": "A",
+   "explanation": "3NF removes transitive dependencies.",
+   "why": {
+    "A": "Correct: no transitive dependencies.",
+    "B": "Composite keys are allowed.",
+    "C": "Column count is irrelevant.",
+    "D": "Indexing is physical design."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Employee(emp_id, name, dept_id, dept_name) with dept_id → dept_name. Which normal form is violated and what is the fix?",
+   "options": {
+    "A": "3NF; move (dept_id, dept_name) to a Department table",
+    "B": "1NF; split names",
+    "C": "2NF; add a composite key",
+    "D": "BCNF only; nothing to fix"
+   },
+   "answer": "A",
+   "explanation": "dept_name depends on emp_id via dept_id.",
+   "why": {
+    "A": "Correct: transitive dependency, decompose.",
+    "B": "Values are atomic.",
+    "C": "The key is single-column, so 2NF holds.",
+    "D": "It already fails 3NF."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Enrollment(student_id, course_code, course_title, grade), key (student_id, course_code), course_code → course_title. What is the highest normal form?",
+   "options": {
+    "A": "1NF",
+    "B": "2NF",
+    "C": "3NF",
+    "D": "BCNF"
+   },
+   "answer": "A",
+   "explanation": "course_title depends on part of the key, so 2NF fails.",
+   "why": {
+    "A": "Correct: only 1NF.",
+    "B": "A partial dependency exists.",
+    "C": "It fails 2NF first.",
+    "D": "It fails 2NF first."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does Boyce-Codd normal form (BCNF) require?",
+   "options": {
+    "A": "For every non-trivial FD X → Y, X is a superkey",
+    "B": "Every attribute is part of a key",
+    "C": "No null values",
+    "D": "Every relation has two columns"
+   },
+   "answer": "A",
+   "explanation": "BCNF is stricter than 3NF.",
+   "why": {
+    "A": "Correct: every determinant is a superkey.",
+    "B": "That is not the rule.",
+    "C": "Nulls are unrelated.",
+    "D": "Size is unrelated."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "How can a relation be in 3NF but not in BCNF?",
+   "options": {
+    "A": "A non-superkey X determines a prime attribute (part of some candidate key)",
+    "B": "It has a multivalued attribute",
+    "C": "It has a partial dependency on a non-prime attribute",
+    "D": "It has no candidate key"
+   },
+   "answer": "A",
+   "explanation": "3NF allows X → A when A is prime; BCNF does not.",
+   "why": {
+    "A": "Correct: the prime-attribute exception.",
+    "B": "Multivalued attributes break 1NF.",
+    "C": "That breaks 2NF and 3NF.",
+    "D": "Every relation has a key."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "Teaches(student, course, teacher): each teacher teaches one course (teacher → course); key (student, course). Why is it not in BCNF?",
+   "options": {
+    "A": "teacher → course, and teacher is not a superkey",
+    "B": "student → teacher",
+    "C": "The key is composite",
+    "D": "It has a multivalued attribute"
+   },
+   "answer": "A",
+   "explanation": "It is in 3NF because course is prime, but not BCNF.",
+   "why": {
+    "A": "Correct: determinant is not a superkey.",
+    "B": "That FD is not given.",
+    "C": "Composite keys are fine.",
+    "D": "Values are atomic."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-11",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is an update anomaly?",
+   "options": {
+    "A": "The same fact is stored in many rows, so changing it in one row leaves others inconsistent",
+    "B": "A query returns rows in a different order",
+    "C": "A transaction is rolled back",
+    "D": "An index becomes slow"
+   },
+   "answer": "A",
+   "explanation": "For example, a department name copied into every employee row.",
+   "why": {
+    "A": "Correct: redundant copies drift apart.",
+    "B": "Order is not an anomaly.",
+    "C": "Rollback is normal.",
+    "D": "Performance is separate."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "In Enrollment(roll_no, course_code, course_title), a new course with no students yet cannot be stored. What is this called?",
+   "options": {
+    "A": "An insertion anomaly",
+    "B": "A deletion anomaly",
+    "C": "A lost update",
+    "D": "A deadlock"
+   },
+   "answer": "A",
+   "explanation": "Course data can only enter with a student row.",
+   "why": {
+    "A": "Correct: insertion anomaly.",
+    "B": "Deletion loses data on removal.",
+    "C": "Lost update is concurrency.",
+    "D": "Deadlock is locking."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "In the same table, deleting the last student enrolled in CS301 also loses the course title. What is this?",
+   "options": {
+    "A": "A deletion anomaly",
+    "B": "An insertion anomaly",
+    "C": "A dirty read",
+    "D": "A phantom read"
+   },
+   "answer": "A",
+   "explanation": "Unrelated facts are removed together.",
+   "why": {
+    "A": "Correct: deletion anomaly.",
+    "B": "Insertion is about adding.",
+    "C": "Dirty reads are concurrency.",
+    "D": "Phantoms are concurrency."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-14",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a lossless-join decomposition?",
+   "options": {
+    "A": "Joining the decomposed tables gives back exactly the original relation",
+    "B": "The tables have no rows lost after deletes",
+    "C": "Every FD is kept in one table",
+    "D": "The tables have the same number of columns"
+   },
+   "answer": "A",
+   "explanation": "No spurious rows appear on the natural join.",
+   "why": {
+    "A": "Correct: join restores the original.",
+    "B": "Deletes are unrelated.",
+    "C": "That is dependency preservation.",
+    "D": "Column counts differ."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "R(A, B, C) is decomposed into R1(A, B) and R2(B, C). When is this lossless?",
+   "options": {
+    "A": "When B → A or B → C holds, so the shared attribute is a key of one part",
+    "B": "Always",
+    "C": "Never",
+    "D": "Only when A → C"
+   },
+   "answer": "A",
+   "explanation": "The common attributes must determine one side.",
+   "why": {
+    "A": "Correct: common attribute is a key of one table.",
+    "B": "Some decompositions add spurious rows.",
+    "C": "It is lossless under that condition.",
+    "D": "A → C does not involve the shared attribute as a key."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-16",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does dependency preservation mean for a decomposition?",
+   "options": {
+    "A": "Every original FD can be checked within a single decomposed table, without joins",
+    "B": "Every table keeps all columns",
+    "C": "No foreign keys are used",
+    "D": "All rows are kept"
+   },
+   "answer": "A",
+   "explanation": "Otherwise enforcing an FD needs a join.",
+   "why": {
+    "A": "Correct: FDs checkable locally.",
+    "B": "Columns are split.",
+    "C": "Foreign keys are still used.",
+    "D": "That is losslessness."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-17",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "Which trade-off is true about 3NF and BCNF decompositions?",
+   "options": {
+    "A": "3NF can always be lossless and dependency-preserving; BCNF is always lossless but may lose dependency preservation",
+    "B": "BCNF always preserves dependencies",
+    "C": "3NF may be lossy",
+    "D": "Both always lose dependencies"
+   },
+   "answer": "A",
+   "explanation": "That is why 3NF is often the practical target.",
+   "why": {
+    "A": "Correct: the classic trade-off.",
+    "B": "BCNF may lose an FD.",
+    "C": "3NF synthesis is lossless.",
+    "D": "3NF can preserve all."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-18",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "What does fourth normal form (4NF) deal with?",
+   "options": {
+    "A": "Multivalued dependencies: independent multi-valued facts stored in one table",
+    "B": "Transitive dependencies",
+    "C": "Partial dependencies",
+    "D": "Null values"
+   },
+   "answer": "A",
+   "explanation": "For example, a teacher's courses and hobbies in one table.",
+   "why": {
+    "A": "Correct: MVDs.",
+    "B": "That is 3NF.",
+    "C": "That is 2NF.",
+    "D": "Nulls are unrelated."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "Teacher(name, course, language) lists every course with every language a teacher speaks, though they are unrelated. What is the fix?",
+   "options": {
+    "A": "Split into TeacherCourse(name, course) and TeacherLanguage(name, language)",
+    "B": "Add a surrogate key",
+    "C": "Merge course and language",
+    "D": "Store languages as a list"
+   },
+   "answer": "A",
+   "explanation": "Removing the multivalued dependency gives 4NF.",
+   "why": {
+    "A": "Correct: separate independent facts.",
+    "B": "A surrogate key keeps the redundancy.",
+    "C": "Merging mixes facts.",
+    "D": "Lists break 1NF."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-20",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is denormalisation?",
+   "options": {
+    "A": "Deliberately adding redundancy to speed up frequent reads",
+    "B": "Removing all keys",
+    "C": "Converting to 1NF",
+    "D": "Deleting old data"
+   },
+   "answer": "A",
+   "explanation": "Common in reporting tables, at the cost of update effort.",
+   "why": {
+    "A": "Correct: planned redundancy for speed.",
+    "B": "Keys stay.",
+    "C": "That is normalisation.",
+    "D": "That is archiving."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-21",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A reporting dashboard joins 6 tables for every page view and is slow; the data changes once a night. What is a reasonable step?",
+   "options": {
+    "A": "Build a denormalised summary table refreshed nightly",
+    "B": "Remove all primary keys",
+    "C": "Store everything in one text column",
+    "D": "Turn off transactions"
+   },
+   "answer": "A",
+   "explanation": "Read-heavy, rarely changed data suits denormalisation.",
+   "why": {
+    "A": "Correct: precompute for reads.",
+    "B": "Keys are still needed.",
+    "C": "That destroys querying.",
+    "D": "Transactions are unrelated to read speed."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-22",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Order(order_id, customer_id, customer_city, total) with customer_id → customer_city. Which normal form does it violate?",
+   "options": {
+    "A": "3NF",
+    "B": "1NF",
+    "C": "2NF",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "The key is order_id; customer_city depends on it through customer_id.",
+   "why": {
+    "A": "Correct: transitive dependency.",
+    "B": "Values are atomic.",
+    "C": "The key is single-column.",
+    "D": "It violates 3NF."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-23",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A table has key (A, B) and FDs A → C and C → D. Which problems exist?",
+   "options": {
+    "A": "A partial dependency (A → C) and a transitive one (C → D)",
+    "B": "Only a transitive dependency",
+    "C": "Only a partial dependency",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "It fails 2NF and, after fixing that, 3NF.",
+   "why": {
+    "A": "Correct: both.",
+    "B": "A → C is partial too.",
+    "C": "C → D is transitive too.",
+    "D": "Both exist."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "To bring Enrollment(student_id, course_code, student_name, grade) to 2NF, what do you do?",
+   "options": {
+    "A": "Move student_name to Student(student_id, student_name); keep Enrollment(student_id, course_code, grade)",
+    "B": "Drop the grade column",
+    "C": "Make student_name the key",
+    "D": "Add a course_title column"
+   },
+   "answer": "A",
+   "explanation": "Remove the partial dependency into its own table.",
+   "why": {
+    "A": "Correct: decompose the partial dependency.",
+    "B": "Grade depends on the full key.",
+    "C": "Names are not unique.",
+    "D": "That adds another partial dependency."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-25",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a prime attribute?",
+   "options": {
+    "A": "An attribute that belongs to at least one candidate key",
+    "B": "An attribute with numeric values",
+    "C": "The first column of a table",
+    "D": "An indexed attribute"
+   },
+   "answer": "A",
+   "explanation": "Prime attributes matter in the 3NF definition.",
+   "why": {
+    "A": "Correct: part of some candidate key.",
+    "B": "Type is irrelevant.",
+    "C": "Position is irrelevant.",
+    "D": "Indexes are physical."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-26",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "R(A, B, C) with AB → C and C → B. Which statement is correct?",
+   "options": {
+    "A": "R is in 3NF but not in BCNF",
+    "B": "R is in BCNF",
+    "C": "R is not in 2NF",
+    "D": "R is not in 1NF"
+   },
+   "answer": "A",
+   "explanation": "Keys are AB and AC; C → B has a non-superkey left side, but B is prime.",
+   "why": {
+    "A": "Correct: 3NF, not BCNF.",
+    "B": "C is not a superkey.",
+    "C": "No non-prime attribute exists.",
+    "D": "Values are atomic."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-27",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A student stores a full customer address in every order row \"for convenience\". What is the main risk?",
+   "options": {
+    "A": "When a customer moves, old and new addresses get mixed across rows",
+    "B": "Orders cannot be inserted",
+    "C": "The table cannot have a key",
+    "D": "SQL cannot read text columns"
+   },
+   "answer": "A",
+   "explanation": "Copied facts invite update anomalies.",
+   "why": {
+    "A": "Correct: inconsistent copies.",
+    "B": "Inserts still work.",
+    "C": "A key is still possible.",
+    "D": "Text columns are readable."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-28",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which ordering of normal forms from weakest to strongest is correct?",
+   "options": {
+    "A": "1NF, 2NF, 3NF, BCNF, 4NF",
+    "B": "BCNF, 3NF, 2NF, 1NF",
+    "C": "2NF, 1NF, 3NF, BCNF",
+    "D": "3NF, BCNF, 1NF, 2NF"
+   },
+   "answer": "A",
+   "explanation": "Each form includes the ones before it.",
+   "why": {
+    "A": "Correct order.",
+    "B": "That is reversed.",
+    "C": "1NF comes first.",
+    "D": "The order is mixed."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-29",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "R(A, B, C, D) with A → BCD and B → C. Decompose to BCNF.",
+   "options": {
+    "A": "R1(B, C) and R2(A, B, D)",
+    "B": "R1(A, B) and R2(C, D)",
+    "C": "R1(A, C) and R2(B, D)",
+    "D": "It is already in BCNF"
+   },
+   "answer": "A",
+   "explanation": "Split on the violating FD B → C; the shared B is the key of R1, so it is lossless.",
+   "why": {
+    "A": "Correct: split on B → C.",
+    "B": "This loses the B → C link and is lossy.",
+    "C": "This does not separate the violation.",
+    "D": "B is not a superkey."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "nf-30",
+   "slot": "subtopic",
+   "level": "Evaluate",
+   "ga": "GA4",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A team wants every table in BCNF even if one important FD then needs a join to check. What should they weigh?",
+   "options": {
+    "A": "Less redundancy against harder enforcement of that FD; 3NF may be the better balance",
+    "B": "Nothing, BCNF is always best",
+    "C": "BCNF always makes queries faster",
+    "D": "3NF tables cannot have keys"
+   },
+   "answer": "A",
+   "explanation": "Normal forms are a design trade-off.",
+   "why": {
+    "A": "Correct: weigh the trade-off.",
+    "B": "There is a real cost.",
+    "C": "More joins can slow reads.",
+    "D": "3NF tables have keys."
+   },
+   "topic": "Normal forms"
+  }
+ ]
+}

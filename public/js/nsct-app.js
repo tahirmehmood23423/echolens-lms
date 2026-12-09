@@ -94,17 +94,18 @@ window.addEventListener('hashchange', route);
 
 // ---- INIT ----
 (async function init() {
+  // Start the course catalogue request now so it runs alongside sign-in, not after it.
+  api('/courses').then(d => { coursesCache = d.courses; if (d.access) accessCache = d.access; }).catch(() => {});
   try {
-    const r = await fetch('/api/auth/me', { credentials: 'include' });
-    if (r.ok) {
-      const mainUser = await r.json();
-      try {
-        const nsctData = await api('/auth/me');
-        currentUser = nsctData.user;
-      } catch {
-        currentUser = { id: mainUser.id, full_name: mainUser.name, email: mainUser.email, role: mainUser.role };
-      }
-    } else { currentUser = null; }
+    // One request: the NSCT endpoint reads the same session cookie, so a 401 means signed out.
+    const r = await fetch(API + '/auth/me', { credentials: 'include' });
+    if (r.ok) currentUser = (await r.json()).user;
+    else if (r.status === 401) currentUser = null;
+    else {
+      const m = await fetch('/api/auth/me', { credentials: 'include' });
+      if (m.ok) { const u = await m.json(); currentUser = { id: u.id, full_name: u.name, email: u.email, role: u.role }; }
+      else currentUser = null;
+    }
   } catch { currentUser = null; }
   updateNav();
   route();

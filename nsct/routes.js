@@ -205,12 +205,11 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
       if (user) {
         const { rows } = await db.query(`
           SELECT q.course_id, q.set_type, COUNT(*) as done, SUM(CASE WHEN pa.is_correct THEN 1 ELSE 0 END) as correct
-          FROM nsct_practice_answers pa
-          JOIN nsct_questions q ON q.id = pa.question_id
-          WHERE pa.user_id = $1 AND pa.id IN (
-            SELECT DISTINCT ON (question_id) id FROM nsct_practice_answers
+          FROM (
+            SELECT DISTINCT ON (question_id) question_id, is_correct FROM nsct_practice_answers
             WHERE user_id = $1 ORDER BY question_id, answered_at DESC
-          )
+          ) pa
+          JOIN nsct_questions q ON q.id = pa.question_id
           GROUP BY q.course_id, q.set_type
         `, [user.id]);
         rows.forEach(r => {
@@ -260,11 +259,12 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
       let answered = {};
       if (user) {
         const { rows } = await db.query(`
-          SELECT DISTINCT ON (question_id) question_id, chosen, is_correct
-          FROM nsct_practice_answers
-          WHERE user_id = $1
-          ORDER BY question_id, answered_at DESC
-        `, [user.id]);
+          SELECT DISTINCT ON (pa.question_id) pa.question_id, pa.chosen, pa.is_correct
+          FROM nsct_practice_answers pa
+          JOIN nsct_questions q ON q.id = pa.question_id AND q.course_id = $2
+          WHERE pa.user_id = $1
+          ORDER BY pa.question_id, pa.answered_at DESC
+        `, [user.id, course.id]);
         rows.forEach(r => { answered[r.question_id] = r; });
       }
 

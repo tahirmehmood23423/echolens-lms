@@ -1,0 +1,246 @@
+{
+ "course": "ML",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "nb-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "Bayes' theorem states P(h|D) equals:",
+   "options": {
+    "A": "P(D|h)P(h)/P(D)",
+    "B": "P(h)P(D)/P(D|h)",
+    "C": "P(D|h)/P(h)",
+    "D": "P(h|D)P(D|h)"
+   },
+   "answer": "A",
+   "explanation": "The posterior is the likelihood times the prior, normalised by the evidence.",
+   "why": {
+    "A": "Correct: The posterior is the likelihood times the prior, normalised by the evidence.",
+    "B": "This expression inverts the roles of likelihood and evidence.",
+    "C": "This option does not fit the question (Dividing the likelihood by the prior is not Bayes' rule.) The correct answer is \"P(D|h)P(h)/P(D)\": The posterior is the likelihood times the prior, normalised by the evidence.",
+    "D": "This expression is circular and not a formula for the posterior."
+   },
+   "topic": "Naive Bayes and Probabilistic Classifiers"
+  },
+  {
+   "id": "nb-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "The \"naive\" assumption in Naive Bayes is that:",
+   "options": {
+    "A": "features are conditionally independent given the class",
+    "B": "classes are independent of each other",
+    "C": "all features have equal importance",
+    "D": "the prior is uniform"
+   },
+   "answer": "A",
+   "explanation": "Naive Bayes factors P(x1..xn|c) into a product of P(xi|c).",
+   "why": {
+    "A": "Correct: Naive Bayes factors P(x1..xn|c) into a product of P(xi|c).",
+    "B": "Classes are the output; independence between them is not assumed.",
+    "C": "This option does not fit the question (Features can have different likelihoods and thus weights.) The correct answer is \"features are conditionally independent given the class\": Naive Bayes factors P(x1..xn|c) into a product of P(xi|c).",
+    "D": "This option does not fit the question (Priors are estimated from data, not assumed uniform.) The correct answer is \"features are conditionally independent given the class\": Naive Bayes factors P(x1..xn|c) into a product of P(xi|c)."
+   },
+   "topic": "Naive Bayes and Probabilistic Classifiers"
+  },
+  {
+   "id": "nb-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "A disease has prior 1%. A test has sensitivity 90% and false-positive rate 9%. The posterior probability of disease after a positive test is approximately:",
+   "options": {
+    "A": "9.2%",
+    "B": "90%",
+    "C": "1%",
+    "D": "50%"
+   },
+   "answer": "A",
+   "explanation": "P = 0.9·0.01 / (0.9·0.01 + 0.09·0.99) = 0.009/0.0981 ≈ 0.092.",
+   "why": {
+    "A": "Correct: P = 0.9·0.01 / (0.9·0.01 + 0.09·0.99) = 0.009/0.0981 ≈ 0.092.",
+    "B": "This option does not fit the question (90% ignores the low prior (base-rate fallacy).) The correct answer is \"9.2%\": P = 0.9·0.01 / (0.9·0.01 + 0.09·0.99) = 0.009/0.0981 ≈ 0.092.",
+    "C": "This option does not fit the question (1% is the prior; the positive test raises it.) The correct answer is \"9.2%\": P = 0.9·0.01 / (0.9·0.01 + 0.09·0.99) = 0.009/0.0981 ≈ 0.092.",
+    "D": "This option does not fit the question (50% has no basis in the given numbers.) The correct answer is \"9.2%\": P = 0.9·0.01 / (0.9·0.01 + 0.09·0.99) = 0.009/0.0981 ≈ 0.092."
+   },
+   "topic": "Naive Bayes and Probabilistic Classifiers"
+  },
+  {
+   "id": "nb-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Using Laplace (add-one) smoothing, if the word \"free\" appears 0 times in 50 spam words and the vocabulary has 1000 words, P(free|spam) is:",
+   "options": {
+    "A": "1/1050",
+    "B": "0",
+    "C": "1/50",
+    "D": "1/1000"
+   },
+   "answer": "A",
+   "explanation": "(0+1)/(50+1000) = 1/1050.",
+   "why": {
+    "A": "Correct: (0+1)/(50+1000) = 1/1050.",
+    "B": "This option does not fit the question (Zero is what smoothing is designed to avoid.) The correct answer is \"1/1050\": (0+1)/(50+1000) = 1/1050.",
+    "C": "1/50 adds one to the numerator but not the vocabulary size to the denominator.",
+    "D": "This option does not fit the question (1/1000 forgets the 50 observed words in the denominator.) The correct answer is \"1/1050\": (0+1)/(50+1000) = 1/1050."
+   },
+   "topic": "Naive Bayes and Probabilistic Classifiers"
+  },
+  {
+   "id": "nb-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Without smoothing, one unseen feature value in a Naive Bayes classifier causes:",
+   "options": {
+    "A": "the whole product likelihood for that class to become zero",
+    "B": "the prior to become zero but not the posterior",
+    "C": "a runtime error in all cases",
+    "D": "the class to be chosen with certainty"
+   },
+   "answer": "A",
+   "explanation": "A zero factor multiplies the entire product, wiping out the evidence from other features.",
+   "why": {
+    "A": "Correct: A zero factor multiplies the entire product, wiping out the evidence from other features.",
+    "B": "The posterior is proportional to the product, so zero propagates there too.",
+    "C": "This option does not fit the question (It yields zero, not necessarily an error.) The correct answer is \"the whole product likelihood for that class to become zero\": A zero factor multiplies the entire product, wiping out the evidence from other features.",
+    "D": "A zero score eliminates that class rather than selecting it."
+   },
+   "topic": "Naive Bayes and Probabilistic Classifiers"
+  },
+  {
+   "id": "nb-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Why do implementations often add log probabilities instead of multiplying probabilities in Naive Bayes?",
+   "options": {
+    "A": "To avoid numerical underflow with many small probabilities",
+    "B": "To make the independence assumption true",
+    "C": "To turn the classifier into a regression model",
+    "D": "To avoid needing priors"
+   },
+   "answer": "A",
+   "explanation": "Products of many values below 1 underflow floating point; sums of logs are stable and keep ordering.",
+   "why": {
+    "A": "Correct: Products of many values below 1 underflow floating point; sums of logs are stable and keep ordering.",
+    "B": "This option does not fit the question (Logs do not change the independence assumption.) The correct answer is \"To avoid numerical underflow with many small probabilities\": Products of many values below 1 underflow floating point; sums of logs are stable and keep ordering.",
+    "C": "This option does not fit the question (The model still predicts classes.) The correct answer is \"To avoid numerical underflow with many small probabilities\": Products of many values below 1 underflow floating point; sums of logs are stable and keep ordering.",
+    "D": "This option does not fit the question (Priors are still included as log P(c).) The correct answer is \"To avoid numerical underflow with many small probabilities\": Products of many values below 1 underflow floating point; sums of logs are stable and keep ordering."
+   },
+   "topic": "Naive Bayes and Probabilistic Classifiers"
+  },
+  {
+   "id": "nb-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "The Maximum A Posteriori (MAP) hypothesis is the one that maximises:",
+   "options": {
+    "A": "P(D|h)P(h)",
+    "B": "P(D|h) only",
+    "C": "P(h) only",
+    "D": "P(D)"
+   },
+   "answer": "A",
+   "explanation": "MAP picks the hypothesis with the highest posterior, proportional to likelihood times prior.",
+   "why": {
+    "A": "Correct: MAP picks the hypothesis with the highest posterior, proportional to likelihood times prior.",
+    "B": "This option does not fit the question (Maximising only the likelihood is Maximum Likelihood (ML).) The correct answer is \"P(D|h)P(h)\": MAP picks the hypothesis with the highest posterior, proportional to likelihood times prior.",
+    "C": "This option does not fit the question (Maximising only the prior ignores the data.) The correct answer is \"P(D|h)P(h)\": MAP picks the hypothesis with the highest posterior, proportional to likelihood times prior.",
+    "D": "P(D) is constant across hypotheses and does not affect the choice."
+   },
+   "topic": "Naive Bayes and Probabilistic Classifiers"
+  },
+  {
+   "id": "nb-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "MAP and ML hypotheses coincide when:",
+   "options": {
+    "A": "all hypotheses have equal prior probability",
+    "B": "the likelihood is zero",
+    "C": "the data set is empty only",
+    "D": "the evidence is unknown"
+   },
+   "answer": "A",
+   "explanation": "With a uniform prior, the prior term is constant so maximising the posterior equals maximising the likelihood.",
+   "why": {
+    "A": "Correct: With a uniform prior, the prior term is constant so maximising the posterior equals maximising the likelihood.",
+    "B": "A zero likelihood has no bearing on equality and would make all posteriors zero.",
+    "C": "This option does not fit the question (The condition is about priors, not an empty dataset.) The correct answer is \"all hypotheses have equal prior probability\": With a uniform prior, the prior term is constant so maximising the posterior equals maximising the likelihood.",
+    "D": "This option does not fit the question (Evidence P(D) cancels in both anyway.) The correct answer is \"all hypotheses have equal prior probability\": With a uniform prior, the prior term is constant so maximising the posterior equals maximising the likelihood."
+   },
+   "topic": "Naive Bayes and Probabilistic Classifiers"
+  },
+  {
+   "id": "nb-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "Given P(Play=yes)=9/14, P(Sunny|yes)=2/9, P(Windy|yes)=3/9 and P(no)=5/14, P(Sunny|no)=3/5, P(Windy|no)=3/5, the Naive Bayes prediction for (Sunny, Windy) is:",
+   "options": {
+    "A": "No",
+    "B": "Yes",
+    "C": "Equal probability",
+    "D": "Cannot be determined"
+   },
+   "answer": "A",
+   "explanation": "Yes score = 9/14·2/9·3/9 ≈ 0.0476; No score = 5/14·3/5·3/5 ≈ 0.1286; No is larger.",
+   "why": {
+    "A": "Correct: Yes score = 9/14·2/9·3/9 ≈ 0.0476; No score = 5/14·3/5·3/5 ≈ 0.1286; No is larger.",
+    "B": "This option does not fit the question (The score for Yes (0.048) is smaller than for No (0.129).) The correct answer is \"No\": Yes score = 9/14·2/9·3/9 ≈ 0.0476; No score = 5/14·3/5·3/5 ≈ 0.1286; No is larger.",
+    "C": "This option does not fit the question (The two scores differ clearly.) The correct answer is \"No\": Yes score = 9/14·2/9·3/9 ≈ 0.0476; No score = 5/14·3/5·3/5 ≈ 0.1286; No is larger.",
+    "D": "All needed quantities are provided, so the class is determined."
+   },
+   "topic": "Naive Bayes and Probabilistic Classifiers"
+  },
+  {
+   "id": "nb-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Gaussian Naive Bayes is appropriate when features are:",
+   "options": {
+    "A": "continuous and assumed normally distributed within each class",
+    "B": "binary word-presence indicators only",
+    "C": "categorical with many levels only",
+    "D": "always independent in reality"
+   },
+   "answer": "A",
+   "explanation": "It models P(xi|c) with a per-class mean and variance.",
+   "why": {
+    "A": "Correct: It models P(xi|c) with a per-class mean and variance.",
+    "B": "This option does not fit the question (Binary word presence is handled by Bernoulli Naive Bayes.) The correct answer is \"continuous and assumed normally distributed within each class\": It models P(xi|c) with a per-class mean and variance.",
+    "C": "Categorical features use multinomial or categorical likelihoods.",
+    "D": "Independence is an assumption, often violated; it is not a precondition."
+   },
+   "topic": "Naive Bayes and Probabilistic Classifiers"
+  }
+ ]
+}

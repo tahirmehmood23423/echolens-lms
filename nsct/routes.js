@@ -936,7 +936,15 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
 
       const access = await userAccessSummary(userId);
 
+      // Practice tests the student started but has not submitted, for "Continue where you left off".
+      const { rows: openTests } = await db.query(`
+        SELECT t.code, t.title, t.kind, a.started_at
+        FROM nsct_attempts a JOIN nsct_tests t ON t.id = a.test_id
+        WHERE a.user_id = $1 AND a.submitted_at IS NULL AND t.kind IS NOT NULL AND t.tier <> 'retired'
+        ORDER BY a.started_at DESC LIMIT 5`, [userId]);
+
       res.json({
+        open_tests: openTests,
         attempts: submittedAttempts,
         in_progress: attempts.find(a => !a.submitted_at) || null,
         best: bestAttempt,

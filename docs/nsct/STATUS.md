@@ -22,17 +22,18 @@ Last updated: 2026-12-08 (by Claude, while the owner was asleep).
 | OOP: course-mock pool, 150 MCQs | PR #9 | Merged into v8-test |
 | Robust MCQ seeding + admin MCQ/test counts | PR #8 | Merged into v8-test |
 | Correct answers spread over A to D (importer shuffles options by question code) | PR #10 | Merged into v8-test |
-| DB: 12 subtopics x 30 + 70 mock questions (with the 80 legacy ones, 3 mocks) | PR #11 | Merged on completion |
+| DB: 12 subtopics x 30 + 70 mock questions (with the 80 legacy ones, 3 mocks) | PR #11 | Merged into v8-test |
+| DS: 12 subtopics x 30 + 70 mock questions (with the 80 legacy ones, 3 mocks) | PR #12 | Merged on completion |
 
 ## In progress
-- Next: DS (then IS, AI, CN, SE, OS, AOA). Run `node nsct/build-practice-tests.js --report` to see how many mock questions each still needs.
+- Next: IS (then AI, CN, SE, OS, AOA). Run `node nsct/build-practice-tests.js --report` to see how many mock questions each still needs.
 
 ## Left for Standard
-1. Core courses: DS, IS, AI, CN, SE, OS, AOA. OS, CN, AOA, DS and DB have legacy bank questions (pool `base`) that already build some tests; new files are needed to fill each subtopic to 30 and each course to 150 mock questions.
+1. Core courses: IS, AI, CN, SE, OS, AOA. OS, CN, AOA, DS and DB have legacy bank questions (pool `base`) that already build some tests; new files are needed to fill each subtopic to 30 and each course to 150 mock questions.
 2. The 29 domain courses, in this order: AI, CS, SE, DS, CY, BI, ISY, MG, IT, CE. These have notes only and no MCQs yet.
 3. The `standard_full` pool: 15 per course.
 
-Rough size: about 20,900 MCQs for Standard in total. About 1,390 are written so far (PF, OOP and DB are complete).
+Rough size: about 20,900 MCQs for Standard in total. About 1,820 are written so far (PF, OOP, DB and DS are complete).
 
 If MCQs do not show on the live site, open the admin dashboard: the Course Content card shows the MCQs and tests per course and the last import result. "Re-run content import" re-runs every seeder.
 

@@ -1,0 +1,736 @@
+{
+ "course": "DS",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "rc-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What are the two essential parts of a recursive function?",
+   "options": {
+    "A": "A base case and a recursive case that moves toward it",
+    "B": "A loop and a counter",
+    "C": "A global variable and a stack",
+    "D": "Two functions that call each other"
+   },
+   "answer": "A",
+   "explanation": "Without a base case the calls never stop.",
+   "why": {
+    "A": "Correct: Without a base case the calls never stop.",
+    "B": "Loops are iteration.",
+    "C": "Neither is required.",
+    "D": "Mutual recursion is a variation, not the essentials."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this code print?",
+   "code": "def f(n):\n    if n == 0:\n        return 0\n    return n + f(n - 1)\n\nprint(f(4))",
+   "lang": "python",
+   "options": {
+    "A": "10",
+    "B": "4",
+    "C": "0",
+    "D": "Error"
+   },
+   "answer": "A",
+   "explanation": "f(4) = 4 + 3 + 2 + 1 + 0 = 10.",
+   "why": {
+    "A": "Correct: f(4) = 4 + 3 + 2 + 1 + 0 = 10.",
+    "B": "That is only n.",
+    "C": "That is the base case result.",
+    "D": "The code is valid."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this code print?",
+   "code": "def g(n):\n    if n <= 1:\n        return 1\n    return n * g(n - 1)\n\nprint(g(5))",
+   "lang": "python",
+   "options": {
+    "A": "120",
+    "B": "24",
+    "C": "5",
+    "D": "720"
+   },
+   "answer": "A",
+   "explanation": "The factorial of 5 is 5 × 4 × 3 × 2 × 1 = 120.",
+   "why": {
+    "A": "Correct: The factorial of 5 is 5 × 4 × 3 × 2 × 1 = 120.",
+    "B": "That is 4!.",
+    "C": "That is n.",
+    "D": "That is 6!."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this code print?",
+   "code": "def h(n):\n    print(n, end=\" \")\n    if n > 0:\n        h(n - 1)\n\nh(3)",
+   "lang": "python",
+   "options": {
+    "A": "3 2 1 0",
+    "B": "0 1 2 3",
+    "C": "3",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "The print happens before the recursive call, counting down.",
+   "why": {
+    "A": "Correct: The print happens before the recursive call, counting down.",
+    "B": "That would need the print after the call.",
+    "C": "That is the reverse.",
+    "D": "The recursion continues to 0."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this code print?",
+   "code": "def fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(6))",
+   "lang": "python",
+   "options": {
+    "A": "8",
+    "B": "6",
+    "C": "13",
+    "D": "5"
+   },
+   "answer": "A",
+   "explanation": "fib(6) = 8 (0, 1, 1, 2, 3, 5, 8).",
+   "why": {
+    "A": "Correct: fib(6) = 8 (0, 1, 1, 2, 3, 5, 8).",
+    "B": "That is the index.",
+    "C": "13 is fib(7), not fib(6).",
+    "D": "That is fib(5)."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this code print?",
+   "code": "def r(s):\n    if len(s) <= 1:\n        return s\n    return r(s[1:]) + s[0]\n\nprint(r(\"abc\"))",
+   "lang": "python",
+   "options": {
+    "A": "cba",
+    "B": "abc",
+    "C": "a",
+    "D": "Error"
+   },
+   "answer": "A",
+   "explanation": "The function reverses the string.",
+   "why": {
+    "A": "Correct: The function reverses the string.",
+    "B": "That is the original.",
+    "C": "It returns the whole reversed string.",
+    "D": "The code is valid."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What happens if a recursive function has no base case?",
+   "options": {
+    "A": "It recurses until the call stack overflows",
+    "B": "It returns 0",
+    "C": "It runs once",
+    "D": "It becomes iterative"
+   },
+   "answer": "A",
+   "explanation": "Each call adds a frame without end.",
+   "why": {
+    "A": "Correct: Each call adds a frame without end.",
+    "B": "Nothing returns a default.",
+    "C": "It does not stop after one call.",
+    "D": "Recursion never turns into a loop automatically."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What is the call stack depth for f(n) = n + f(n−1) with base case f(0)?",
+   "options": {
+    "A": "n + 1 frames",
+    "B": "1 frame",
+    "C": "log n frames",
+    "D": "2n frames"
+   },
+   "answer": "A",
+   "explanation": "Calls f(n) down to f(0).",
+   "why": {
+    "A": "Correct: Calls f(n) down to f(0).",
+    "B": "Each call adds a frame.",
+    "C": "That would need halving.",
+    "D": "One frame per call."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the time complexity of the naive recursive Fibonacci?",
+   "options": {
+    "A": "O(2ⁿ)",
+    "B": "O(n)",
+    "C": "O(n²)",
+    "D": "O(log n)"
+   },
+   "answer": "A",
+   "explanation": "The call tree has about 2ⁿ nodes.",
+   "why": {
+    "A": "Correct: The call tree has about 2ⁿ nodes.",
+    "B": "That is memoised Fibonacci.",
+    "C": "Not quadratic.",
+    "D": "Not logarithmic."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "How does memoisation improve Fibonacci?",
+   "options": {
+    "A": "It caches results so each fib(k) is computed once, giving O(n)",
+    "B": "It removes the base case",
+    "C": "It uses a loop",
+    "D": "It increases the depth"
+   },
+   "answer": "A",
+   "explanation": "Repeated subproblems are looked up.",
+   "why": {
+    "A": "Correct: Repeated subproblems are looked up.",
+    "B": "The base case is still needed.",
+    "C": "It stays recursive.",
+    "D": "Depth stays about n."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is tail recursion?",
+   "options": {
+    "A": "The recursive call is the last operation of the function",
+    "B": "The function has no base case",
+    "C": "The function calls itself twice",
+    "D": "The function prints at the end"
+   },
+   "answer": "A",
+   "explanation": "Some compilers can reuse the frame.",
+   "why": {
+    "A": "Correct: Some compilers can reuse the frame.",
+    "B": "A base case is still needed.",
+    "C": "That is tree recursion.",
+    "D": "Printing is unrelated."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Why does Python not optimise tail recursion?",
+   "options": {
+    "A": "The language does not perform tail-call elimination",
+    "B": "It forbids recursion",
+    "C": "It has no stack",
+    "D": "It always loops"
+   },
+   "answer": "A",
+   "explanation": "Deep recursion hits the recursion limit.",
+   "why": {
+    "A": "Correct: Deep recursion hits the recursion limit.",
+    "B": "Recursion is allowed.",
+    "C": "It has a call stack.",
+    "D": "It does not convert to loops."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which problem is naturally recursive?",
+   "options": {
+    "A": "Traversing a tree",
+    "B": "Adding two numbers",
+    "C": "Printing a constant",
+    "D": "Swapping two variables"
+   },
+   "answer": "A",
+   "explanation": "Subtrees have the same structure as the whole tree.",
+   "why": {
+    "A": "Correct: Subtrees have the same structure as the whole tree.",
+    "B": "Those are direct operations.",
+    "C": "Those are direct operations.",
+    "D": "Those are direct operations."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "The recursive function gcd(a, b) = gcd(b, a mod b) with gcd(a, 0) = a. What is gcd(48, 18)?",
+   "options": {
+    "A": "6",
+    "B": "3",
+    "C": "12",
+    "D": "18"
+   },
+   "answer": "A",
+   "explanation": "48,18 → 18,12 → 12,6 → 6,0 → 6.",
+   "why": {
+    "A": "Correct: 48,18 → 18,12 → 12,6 → 6,0 → 6.",
+    "B": "3 divides but is not the greatest.",
+    "C": "12 does not divide 18.",
+    "D": "18 does not divide 48."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the recurrence for binary search?",
+   "options": {
+    "A": "T(n) = T(n/2) + O(1)",
+    "B": "T(n) = 2T(n/2) + O(n)",
+    "C": "T(n) = T(n−1) + O(1)",
+    "D": "T(n) = 2T(n−1)"
+   },
+   "answer": "A",
+   "explanation": "One half is discarded each step.",
+   "why": {
+    "A": "Correct: One half is discarded each step.",
+    "B": "That is merge sort.",
+    "C": "That is linear recursion.",
+    "D": "That is exponential."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-16",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Solve T(n) = T(n/2) + 1.",
+   "options": {
+    "A": "O(log n)",
+    "B": "O(n)",
+    "C": "O(n log n)",
+    "D": "O(1)"
+   },
+   "answer": "A",
+   "explanation": "There are log₂ n halvings.",
+   "why": {
+    "A": "Correct: There are log₂ n halvings.",
+    "B": "That would need two subproblems.",
+    "C": "That is merge sort.",
+    "D": "It depends on n."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-17",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Solve T(n) = 2T(n/2) + n.",
+   "options": {
+    "A": "O(n log n)",
+    "B": "O(n)",
+    "C": "O(n²)",
+    "D": "O(log n)"
+   },
+   "answer": "A",
+   "explanation": "There are log n levels, each doing n work.",
+   "why": {
+    "A": "Correct: There are log n levels, each doing n work.",
+    "B": "That ignores the levels.",
+    "C": "That is when the work per level shrinks.",
+    "D": "That is when the split is lopsided."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-18",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "How many moves does the Tower of Hanoi need for n disks?",
+   "options": {
+    "A": "2ⁿ − 1",
+    "B": "n²",
+    "C": "2n",
+    "D": "n!"
+   },
+   "answer": "A",
+   "explanation": "The moves satisfy M(n) = 2M(n−1) + 1, which solves to 2ⁿ − 1.",
+   "why": {
+    "A": "Correct: The moves satisfy M(n) = 2M(n−1) + 1, which solves to 2ⁿ − 1.",
+    "B": "That is too small.",
+    "C": "That is too small.",
+    "D": "That is too large."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the Tower of Hanoi recursive strategy?",
+   "options": {
+    "A": "Move n−1 disks aside, move the largest, then move n−1 on top",
+    "B": "Move disks randomly",
+    "C": "Move the largest disk first",
+    "D": "Move all disks at once"
+   },
+   "answer": "A",
+   "explanation": "The subproblems are smaller instances.",
+   "why": {
+    "A": "Correct: The subproblems are smaller instances.",
+    "B": "Random moves are not a strategy.",
+    "C": "The largest cannot move first.",
+    "D": "Only one disk moves at a time."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is backtracking?",
+   "options": {
+    "A": "Trying choices, recursing, and undoing a choice when it fails",
+    "B": "Sorting backward",
+    "C": "Reading a file in reverse",
+    "D": "Deleting the stack"
+   },
+   "answer": "A",
+   "explanation": "It explores a decision tree and prunes dead ends.",
+   "why": {
+    "A": "Correct: It explores a decision tree and prunes dead ends.",
+    "B": "Sorting is unrelated.",
+    "C": "File order is unrelated.",
+    "D": "The stack is used."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-21",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "How many permutations of n distinct items are there?",
+   "options": {
+    "A": "n!",
+    "B": "2ⁿ",
+    "C": "n²",
+    "D": "n log n"
+   },
+   "answer": "A",
+   "explanation": "n choices, then n−1, and so on.",
+   "why": {
+    "A": "Correct: n choices, then n−1, and so on.",
+    "B": "That counts subsets.",
+    "C": "That is far fewer.",
+    "D": "That is far fewer."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-22",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "How many subsets does a set of n elements have?",
+   "options": {
+    "A": "2ⁿ",
+    "B": "n!",
+    "C": "n²",
+    "D": "2n"
+   },
+   "answer": "A",
+   "explanation": "Each element is either in or out.",
+   "why": {
+    "A": "Correct: Each element is either in or out.",
+    "B": "That counts orderings.",
+    "C": "That is far fewer.",
+    "D": "That is far fewer."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-23",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which is true about recursion versus iteration?",
+   "options": {
+    "A": "Any recursion can be rewritten with a loop and an explicit stack",
+    "B": "Recursion is always faster",
+    "C": "Iteration cannot solve recursive problems",
+    "D": "Recursion uses no memory"
+   },
+   "answer": "A",
+   "explanation": "Both are equally powerful.",
+   "why": {
+    "A": "Correct: Both are equally powerful.",
+    "B": "Recursion adds call overhead.",
+    "C": "Loops can solve them.",
+    "D": "Frames use memory."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What does this function return for sum_digits(123)? def sum_digits(n): return n if n < 10 else n % 10 + sum_digits(n // 10)",
+   "options": {
+    "A": "6",
+    "B": "3",
+    "C": "123",
+    "D": "12"
+   },
+   "answer": "A",
+   "explanation": "The digit sum of 123 is 3 + 2 + 1 = 6.",
+   "why": {
+    "A": "Correct: The digit sum of 123 is 3 + 2 + 1 = 6.",
+    "B": "That ignores the other digits.",
+    "C": "That is the input.",
+    "D": "That is 3 + 9."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the base case of a recursive power function pow(x, n) = x * pow(x, n−1)?",
+   "options": {
+    "A": "n == 0, returning 1",
+    "B": "n == 1, returning 0",
+    "C": "x == 0, returning 1",
+    "D": "n < 0, returning x"
+   },
+   "answer": "A",
+   "explanation": "Anything to the power 0 is 1.",
+   "why": {
+    "A": "Correct: Anything to the power 0 is 1.",
+    "B": "pow(x, 1) is x.",
+    "C": "x = 0 is a special case, not the base.",
+    "D": "Negative powers are another problem."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-26",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Fast exponentiation computes x^n using x^(n/2). What is its complexity?",
+   "options": {
+    "A": "O(log n) multiplications",
+    "B": "O(n)",
+    "C": "O(n²)",
+    "D": "O(1)"
+   },
+   "answer": "A",
+   "explanation": "The exponent halves each call.",
+   "why": {
+    "A": "Correct: The exponent halves each call.",
+    "B": "That is the naive version.",
+    "C": "Not quadratic.",
+    "D": "Depends on n."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-27",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which is a risk of deep recursion in C or Java?",
+   "options": {
+    "A": "Stack overflow",
+    "B": "Compile error",
+    "C": "Syntax error",
+    "D": "Memory leak by default"
+   },
+   "answer": "A",
+   "explanation": "Each call consumes stack memory.",
+   "why": {
+    "A": "Correct: Each call consumes stack memory.",
+    "B": "It compiles.",
+    "C": "Syntax is fine.",
+    "D": "The stack is reclaimed on return."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-28",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is mutual recursion?",
+   "options": {
+    "A": "Two or more functions calling each other",
+    "B": "A function calling itself twice",
+    "C": "A function with two base cases",
+    "D": "A loop inside a function"
+   },
+   "answer": "A",
+   "explanation": "isEven(n) and isOdd(n) can call each other.",
+   "why": {
+    "A": "Correct: isEven(n) and isOdd(n) can call each other.",
+    "B": "That is tree recursion.",
+    "C": "Two base cases are separate.",
+    "D": "Loops are iteration."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-29",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which recursion pattern makes the number of calls grow exponentially?",
+   "options": {
+    "A": "Two recursive calls on nearly the same size, such as fib(n−1) and fib(n−2)",
+    "B": "A single call on n/2",
+    "C": "A single call on n−1",
+    "D": "A single call with memoisation"
+   },
+   "answer": "A",
+   "explanation": "The tree branches at every level.",
+   "why": {
+    "A": "Correct: The tree branches at every level.",
+    "B": "That is logarithmic.",
+    "C": "That is linear.",
+    "D": "That is linear after caching."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "rc-30",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A recursive function does nothing when n is 0. Otherwise it prints n, calls itself with n−1, and then prints n again. What is the output for n = 2?",
+   "options": {
+    "A": "2 1 1 2",
+    "B": "2 1 0 0 1 2",
+    "C": "2 1",
+    "D": "1 2"
+   },
+   "answer": "A",
+   "explanation": "It prints on the way down (2 1) and again on the way back up (1 2).",
+   "why": {
+    "A": "Correct: It prints on the way down (2 1) and again on the way back up (1 2).",
+    "B": "The base case prints nothing, so 0 does not appear.",
+    "C": "The way back up prints too.",
+    "D": "The way down prints too."
+   },
+   "topic": "Recursion"
+  }
+ ]
+}

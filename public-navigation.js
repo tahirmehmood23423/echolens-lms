@@ -7,6 +7,7 @@ const links = [
   ['Events','/open#events','events'],
   ['Announcements','/open#announcements','announcements'],
   ['Feedback','/open#feedback','feedback'],
+  ['NSCT Prep','/nsct','nsct'],
   ['Career Paths','/career'],
   ['Compiler','/compiler'],
   ['FAQ','/#faq'],

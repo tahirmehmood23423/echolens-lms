@@ -1,0 +1,246 @@
+{
+ "course": "DVIZ",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "tsa-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "Which component of a time series is a regular pattern that repeats over a fixed period, such as sales peaking every December?",
+   "options": {
+    "A": "Seasonality",
+    "B": "Trend",
+    "C": "Noise",
+    "D": "Censoring"
+   },
+   "answer": "A",
+   "explanation": "Seasonality is a periodic pattern tied to the calendar or a fixed cycle.",
+   "why": {
+    "A": "Correct: Seasonality is a periodic pattern tied to the calendar or a fixed cycle.",
+    "B": "\"Trend\" is wrong for this question: A trend is a long-term direction of increase or decrease.",
+    "C": "Noise is the random irregular part left after other components.",
+    "D": "Censoring is a concept in survival analysis, not a time series component."
+   },
+   "topic": "Time Series and Survival Analysis"
+  },
+  {
+   "id": "tsa-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "The survival function S(t) is related to the CDF F(t) of the time to event by:",
+   "options": {
+    "A": "S(t) = 1 - F(t)",
+    "B": "S(t) = F(t)",
+    "C": "S(t) = 1/F(t)",
+    "D": "S(t) = F(t) squared"
+   },
+   "answer": "A",
+   "explanation": "S(t) is the probability of surviving beyond t, the complement of the CDF.",
+   "why": {
+    "A": "Correct: S(t) is the probability of surviving beyond t, the complement of the CDF.",
+    "B": "S(t) = F(t) would give the probability that the event has already happened.",
+    "C": "The reciprocal 1/F(t) can exceed 1 and is not a probability.",
+    "D": "\"S(t) = F(t) squared\" is wrong for this question: Squaring F(t) has no meaning for survival."
+   },
+   "topic": "Time Series and Survival Analysis"
+  },
+  {
+   "id": "tsa-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "An exponentially weighted moving average uses s_t = alpha x_t + (1 - alpha) s_(t-1). With alpha = 0.5, s_(t-1) = 10 and x_t = 20, what is s_t?",
+   "options": {
+    "A": "15",
+    "B": "20",
+    "C": "10",
+    "D": "30"
+   },
+   "answer": "A",
+   "explanation": "s_t = 0.5 x 20 + 0.5 x 10 = 15, which is why it is the correct answer.",
+   "why": {
+    "A": "Correct: s_t = 0.5 x 20 + 0.5 x 10 = 15, which is why it is the correct answer.",
+    "B": "20 would be the result with alpha = 1, using only the new observation.",
+    "C": "10 would be the result with alpha = 0 and ignoring the new data.",
+    "D": "\"30\" is wrong for this question: 30 adds the two values and leaves out the weights."
+   },
+   "topic": "Time Series and Survival Analysis"
+  },
+  {
+   "id": "tsa-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "A 3-point simple moving average of 4, 6, 8, 10 produces which values?",
+   "options": {
+    "A": "6 and 8",
+    "B": "5 and 7",
+    "C": "6, 8 and 10",
+    "D": "4, 6 and 8"
+   },
+   "answer": "A",
+   "explanation": "The averages are (4 + 6 + 8)/3 = 6 and (6 + 8 + 10)/3 = 8.",
+   "why": {
+    "A": "Correct: The averages are (4 + 6 + 8)/3 = 6 and (6 + 8 + 10)/3 = 8.",
+    "B": "\"5 and 7\" is wrong for this question: 5 and 7 would be 2-point averages of consecutive pairs.",
+    "C": "A 3-point average of four values yields only two results, not three.",
+    "D": "\"4, 6 and 8\" is wrong for this question: The original values 4, 6, 8 are not averages."
+   },
+   "topic": "Time Series and Survival Analysis"
+  },
+  {
+   "id": "tsa-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Why is censoring important in survival analysis?",
+   "options": {
+    "A": "Some subjects have not yet had the event when observation ends, and ignoring them biases estimates",
+    "B": "It removes all patients who die",
+    "C": "It is the same as outlier removal",
+    "D": "It adds noise to the data"
+   },
+   "answer": "A",
+   "explanation": "Censored subjects are known only to survive at least to a time, so methods such as Kaplan-Meier use that partial information.",
+   "why": {
+    "A": "Correct: Censored subjects are known only to survive at least to a time, so methods such as Kaplan-Meier use that partial information.",
+    "B": "\"It removes all patients who die\" is wrong for this question: Censoring does not delete patients who die.",
+    "C": "It is not outlier removal; the data are valid but incomplete.",
+    "D": "\"It adds noise to the data\" is wrong for this question: It describes incomplete observation, not added noise."
+   },
+   "topic": "Time Series and Survival Analysis"
+  },
+  {
+   "id": "tsa-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "In a Kaplan-Meier estimate, 10 patients are at risk and 2 have the event at the first event time. What is the survival estimate afterwards?",
+   "options": {
+    "A": "0.8",
+    "B": "0.2",
+    "C": "2",
+    "D": "0.5"
+   },
+   "answer": "A",
+   "explanation": "S = 1 - d/n = 1 - 2/10 = 0.8, which is why it is the correct answer.",
+   "why": {
+    "A": "Correct: S = 1 - d/n = 1 - 2/10 = 0.8, which is why it is the correct answer.",
+    "B": "0.2 is the proportion who had the event, not the proportion surviving.",
+    "C": "\"2\" is wrong for this question: 2 is the number of events and not a probability.",
+    "D": "\"0.5\" is wrong for this question: 0.5 does not follow from 2 events among 10 at risk."
+   },
+   "topic": "Time Series and Survival Analysis"
+  },
+  {
+   "id": "tsa-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "At the next event time, 6 patients remain at risk and 1 has the event. What is the cumulative Kaplan-Meier survival after both steps (first step 0.8)?",
+   "options": {
+    "A": "About 0.667",
+    "B": "0.8",
+    "C": "0.833",
+    "D": "0.2"
+   },
+   "answer": "A",
+   "explanation": "S = 0.8 x (1 - 1/6) = 0.8 x 0.8333 = 0.667.",
+   "why": {
+    "A": "Correct: S = 0.8 x (1 - 1/6) = 0.8 x 0.8333 = 0.667.",
+    "B": "0.8 is the earlier estimate that has not been updated for the second event.",
+    "C": "0.833 is only the conditional survival of this step without multiplying by the earlier estimate.",
+    "D": "0.2 is unrelated to the cumulative product of survival fractions."
+   },
+   "topic": "Time Series and Survival Analysis"
+  },
+  {
+   "id": "tsa-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "In a time series with an upward trend, what does differencing (x_t - x_(t-1)) mainly achieve?",
+   "options": {
+    "A": "It removes the trend to make the series more stationary",
+    "B": "It adds seasonality",
+    "C": "It computes the mean",
+    "D": "It removes all noise"
+   },
+   "answer": "A",
+   "explanation": "First differences turn a linear trend into a constant level, helping later analysis.",
+   "why": {
+    "A": "Correct: First differences turn a linear trend into a constant level, helping later analysis.",
+    "B": "\"It adds seasonality\" is wrong for this question: Differencing does not add seasonal patterns.",
+    "C": "\"It computes the mean\" is wrong for this question: The mean is a separate summary of the whole series.",
+    "D": "\"It removes all noise\" is wrong for this question: Differencing can even amplify noise instead of removing it."
+   },
+   "topic": "Time Series and Survival Analysis"
+  },
+  {
+   "id": "tsa-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "The hazard function describes:",
+   "options": {
+    "A": "The instantaneous event rate at time t among those who have survived to t",
+    "B": "The total number of events",
+    "C": "The proportion censored",
+    "D": "The mean survival time only"
+   },
+   "answer": "A",
+   "explanation": "Hazard is the risk of the event in the next instant given survival so far.",
+   "why": {
+    "A": "Correct: Hazard is the risk of the event in the next instant given survival so far.",
+    "B": "\"The total number of events\" is wrong for this question: The total number of events is a count and not a rate.",
+    "C": "\"The proportion censored\" is wrong for this question: Censoring proportion is a data quality quantity.",
+    "D": "Mean survival time is a single summary and not a function over time."
+   },
+   "topic": "Time Series and Survival Analysis"
+  },
+  {
+   "id": "tsa-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Which plot is typical for showing the Kaplan-Meier estimate?",
+   "options": {
+    "A": "A step curve of survival probability against time",
+    "B": "A pie chart",
+    "C": "A scatter plot of two covariates",
+    "D": "A histogram of ages"
+   },
+   "answer": "A",
+   "explanation": "The estimate drops at each event time, producing a decreasing step function.",
+   "why": {
+    "A": "Correct: The estimate drops at each event time, producing a decreasing step function.",
+    "B": "\"A pie chart\" is wrong for this question: A pie chart cannot show survival over time.",
+    "C": "A scatter plot of covariates does not show survival probabilities.",
+    "D": "\"A histogram of ages\" is wrong for this question: A histogram of ages shows a distribution and not survival."
+   },
+   "topic": "Time Series and Survival Analysis"
+  }
+ ]
+}

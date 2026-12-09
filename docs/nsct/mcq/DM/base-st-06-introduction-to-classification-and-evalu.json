@@ -1,0 +1,246 @@
+{
+ "course": "DM",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cle-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "Classification is best described as:",
+   "options": {
+    "A": "Learning a model from labelled training data to predict the class of new records",
+    "B": "Grouping unlabelled records by similarity",
+    "C": "Finding items that are frequently bought together",
+    "D": "Reducing the number of attributes of a data set"
+   },
+   "answer": "A",
+   "explanation": "Classification is supervised: a model is trained on records with known class labels and used to label unseen records.",
+   "why": {
+    "A": "Correct: Classification is supervised: a model is trained on records with known class labels and used to label unseen records.",
+    "B": "Grouping unlabelled records is clustering, an unsupervised task with no predefined classes.",
+    "C": "Finding frequently co-occurring items is association rule mining and does not use class labels.",
+    "D": "Reducing attributes is dimensionality reduction, a pre-processing step rather than a classification objective."
+   },
+   "topic": "Introduction to Classification and Evaluation"
+  },
+  {
+   "id": "cle-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "A confusion matrix has TP = 40, FP = 10, FN = 20, TN = 30. What is the accuracy?",
+   "options": {
+    "A": "70%",
+    "B": "80%",
+    "C": "40%",
+    "D": "60%"
+   },
+   "answer": "A",
+   "explanation": "Accuracy = (TP + TN)/total = (40 + 30)/100 = 70%.",
+   "why": {
+    "A": "Correct: Accuracy = (TP + TN)/total = (40 + 30)/100 = 70%.",
+    "B": "80% is the precision (40/50), not the accuracy over all four cells.",
+    "C": "40% counts only the true positives out of the total and omits the true negatives.",
+    "D": "60% is not (TP + TN)/total here; the recall is 40/60 = 66.7% and neither equals the 70% accuracy."
+   },
+   "topic": "Introduction to Classification and Evaluation"
+  },
+  {
+   "id": "cle-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "With TP = 40, FP = 10, FN = 20 and TN = 30, what is the recall (sensitivity)?",
+   "options": {
+    "A": "About 66.7%",
+    "B": "80%",
+    "C": "75%",
+    "D": "50%"
+   },
+   "answer": "A",
+   "explanation": "Recall = TP/(TP + FN) = 40/60 = 0.667, the share of actual positives found.",
+   "why": {
+    "A": "Correct: Recall = TP/(TP + FN) = 40/60 = 0.667, the share of actual positives found.",
+    "B": "80% is the precision, TP/(TP + FP) = 40/50, which uses false positives rather than false negatives.",
+    "C": "75% is the specificity TN/(TN + FP) = 30/40, which measures the negative class instead.",
+    "D": "50% does not correspond to any of the standard ratios of these four numbers."
+   },
+   "topic": "Introduction to Classification and Evaluation"
+  },
+  {
+   "id": "cle-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Using TP = 40, FP = 10, FN = 20, what is the F1 score, the harmonic mean of precision (0.8) and recall (0.667)?",
+   "options": {
+    "A": "About 0.727",
+    "B": "About 0.733",
+    "C": "0.8",
+    "D": "0.667"
+   },
+   "answer": "A",
+   "explanation": "F1 = 2PR/(P + R) = 2 x 0.8 x 0.667 / 1.467 = 0.727, which equals 80/110.",
+   "why": {
+    "A": "Correct: F1 = 2PR/(P + R) = 2 x 0.8 x 0.667 / 1.467 = 0.727, which equals 80/110.",
+    "B": "0.733 is the arithmetic mean of 0.8 and 0.667, but F1 uses the harmonic mean, which is lower.",
+    "C": "0.8 is only the precision and ignores the recall in the combined score.",
+    "D": "0.667 is only the recall and ignores precision in the harmonic mean."
+   },
+   "topic": "Introduction to Classification and Evaluation"
+  },
+  {
+   "id": "cle-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Which evaluation method splits the data into k parts, each used once as the test set while the others train the model?",
+   "options": {
+    "A": "k-fold cross-validation",
+    "B": "Holdout with a single split",
+    "C": "Bootstrapping with replacement",
+    "D": "Leave-the-last-out testing"
+   },
+   "answer": "A",
+   "explanation": "In k-fold cross-validation each of the k folds is used once for testing, giving a more stable estimate than one split.",
+   "why": {
+    "A": "Correct: In k-fold cross-validation each of the k folds is used once for testing, giving a more stable estimate than one split.",
+    "B": "Holdout uses one fixed split into training and test sets and does not rotate the test portion.",
+    "C": "Bootstrapping samples with replacement to build the training set and tests on the left-out records, which is a different scheme.",
+    "D": "Testing on a single last portion is just another single split, not a rotation over k folds."
+   },
+   "topic": "Introduction to Classification and Evaluation"
+  },
+  {
+   "id": "cle-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "A fraud data set has 99% legitimate transactions. A model that predicts \"legitimate\" for everything has what accuracy and why is that misleading?",
+   "options": {
+    "A": "99% accuracy but it detects no fraud at all",
+    "B": "1% accuracy because all fraud is missed",
+    "C": "50% accuracy because there are two classes",
+    "D": "100% accuracy because it never makes a false positive"
+   },
+   "answer": "A",
+   "explanation": "It is right on all legitimate cases so accuracy is 99%, but recall for the fraud class is zero, so accuracy is misleading for imbalanced data.",
+   "why": {
+    "A": "Correct: It is right on all legitimate cases so accuracy is 99%, but recall for the fraud class is zero, so accuracy is misleading for imbalanced data.",
+    "B": "Accuracy counts the legitimate cases correct, which make up 99% of the data, so 1% is wrong.",
+    "C": "Accuracy depends on class proportions, not the number of classes, so 50% does not follow.",
+    "D": "It misses every fraud case, which are errors, so accuracy cannot be 100%."
+   },
+   "topic": "Introduction to Classification and Evaluation"
+  },
+  {
+   "id": "cle-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Overfitting is best recognised by which pattern?",
+   "options": {
+    "A": "Very high training accuracy but much lower test accuracy",
+    "B": "Low accuracy on both training and test data",
+    "C": "Equal training and test accuracy at 50%",
+    "D": "High test accuracy and low training accuracy"
+   },
+   "answer": "A",
+   "explanation": "An overfitted model memorises noise in the training set, so it scores well there and generalises poorly to unseen data.",
+   "why": {
+    "A": "Correct: An overfitted model memorises noise in the training set, so it scores well there and generalises poorly to unseen data.",
+    "B": "Low accuracy on both sets indicates underfitting, where the model is too simple to capture the pattern.",
+    "C": "Equal and low accuracy again points to underfitting rather than memorising the training data.",
+    "D": "Higher test than training accuracy is unusual and is the opposite of the overfitting signature."
+   },
+   "topic": "Introduction to Classification and Evaluation"
+  },
+  {
+   "id": "cle-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "In a ROC curve, which point corresponds to a perfect classifier?",
+   "options": {
+    "A": "True positive rate 1 with false positive rate 0",
+    "B": "True positive rate 0 with false positive rate 1",
+    "C": "True positive rate 0.5 with false positive rate 0.5",
+    "D": "True positive rate 0 with false positive rate 0"
+   },
+   "answer": "A",
+   "explanation": "A perfect classifier catches every positive (TPR 1) with no false alarms (FPR 0), the top-left corner of the ROC space.",
+   "why": {
+    "A": "Correct: A perfect classifier catches every positive (TPR 1) with no false alarms (FPR 0), the top-left corner of the ROC space.",
+    "B": "TPR 0 with FPR 1 is the worst possible classifier, which gets every case wrong.",
+    "C": "TPR equal to FPR lies on the diagonal and equals random guessing.",
+    "D": "TPR 0 and FPR 0 describes a classifier that predicts everything negative, which finds no positives."
+   },
+   "topic": "Introduction to Classification and Evaluation"
+  },
+  {
+   "id": "cle-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Which metric is most appropriate when missing a true positive is far more costly than raising a false alarm, such as in cancer screening?",
+   "options": {
+    "A": "Recall",
+    "B": "Specificity",
+    "C": "Precision",
+    "D": "Accuracy on a balanced sample only"
+   },
+   "answer": "A",
+   "explanation": "Recall measures the share of actual positives found, which matters most when false negatives are costly.",
+   "why": {
+    "A": "Correct: Recall measures the share of actual positives found, which matters most when false negatives are costly.",
+    "B": "Specificity measures how well negatives are recognised and does not penalise missed positives.",
+    "C": "Precision penalises false positives, which is the less costly error in this scenario.",
+    "D": "Accuracy blends both error types equally and can hide many missed positives."
+   },
+   "topic": "Introduction to Classification and Evaluation"
+  },
+  {
+   "id": "cle-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "A classifier has a 5-fold cross-validation accuracy of 0.82 with the test folds each of 20 records. How many records were in the whole data set and how many were correctly predicted in total?",
+   "options": {
+    "A": "100 records and 82 correct",
+    "B": "20 records and 16 correct",
+    "C": "100 records and 16 correct",
+    "D": "82 records and 100 correct"
+   },
+   "answer": "A",
+   "explanation": "Five folds of 20 records give 100 records, and 82% accuracy means 82 correct predictions across all folds.",
+   "why": {
+    "A": "Correct: Five folds of 20 records give 100 records, and 82% accuracy means 82 correct predictions across all folds.",
+    "B": "20 records is only one fold; the data set contains all five folds.",
+    "C": "16 correct is the count for a single fold (0.82 x 20 is about 16), not the total over all folds.",
+    "D": "The number of records cannot be 82 since accuracy is a fraction of the total, and the number correct cannot exceed the number of records."
+   },
+   "topic": "Introduction to Classification and Evaluation"
+  }
+ ]
+}

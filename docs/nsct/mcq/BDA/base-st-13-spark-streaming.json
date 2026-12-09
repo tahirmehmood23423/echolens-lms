@@ -1,0 +1,246 @@
+{
+ "course": "BDA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "sst-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "How does classic Spark Streaming (DStreams) process live data?",
+   "options": {
+    "A": "By dividing the stream into small batches (micro-batches) processed by the Spark engine",
+    "B": "Record by record with no batches",
+    "C": "Only once a day",
+    "D": "By storing everything first"
+   },
+   "answer": "A",
+   "explanation": "A DStream is a sequence of RDDs, one per batch interval.",
+   "why": {
+    "A": "Correct: A DStream is a sequence of RDDs, one per batch interval.",
+    "B": "True per-record processing describes engines such as Flink or Storm.",
+    "C": "\"Only once a day\" is wrong for this question: Streaming handles data continuously, not once a day.",
+    "D": "\"By storing everything first\" is wrong for this question: DStreams process data as it arrives in small batches."
+   },
+   "topic": "Spark Streaming"
+  },
+  {
+   "id": "sst-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which is a common source for Spark Streaming?",
+   "options": {
+    "A": "Kafka",
+    "B": "Photoshop",
+    "C": "A spreadsheet",
+    "D": "A printer"
+   },
+   "answer": "A",
+   "explanation": "Kafka, Flume, sockets and files are typical streaming sources.",
+   "why": {
+    "A": "Correct: Kafka, Flume, sockets and files are typical streaming sources.",
+    "B": "\"Photoshop\" is wrong for this question: Photoshop is not a data source.",
+    "C": "\"A spreadsheet\" is wrong for this question: A spreadsheet is static data.",
+    "D": "\"A printer\" is wrong for this question: A printer is an output device."
+   },
+   "topic": "Spark Streaming"
+  },
+  {
+   "id": "sst-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A streaming job uses a batch interval of 10 seconds. Which window parameters are valid?",
+   "options": {
+    "A": "Window length 30 seconds and slide interval 20 seconds",
+    "B": "Window length 25 seconds and slide interval 10 seconds",
+    "C": "Window length 30 seconds and slide interval 15 seconds",
+    "D": "Window length 5 seconds and slide interval 10 seconds"
+   },
+   "answer": "A",
+   "explanation": "Both window length and slide interval must be multiples of the batch interval, and 30 and 20 are multiples of 10.",
+   "why": {
+    "A": "Correct: Both window length and slide interval must be multiples of the batch interval, and 30 and 20 are multiples of 10.",
+    "B": "25 seconds is not a multiple of the 10-second batch interval.",
+    "C": "\"Window length 30 seconds and slide interval 15 seconds\" is wrong for this question: A 15-second slide is not a multiple of the batch interval.",
+    "D": "A 5-second window is shorter than, and not a multiple of, the batch interval."
+   },
+   "topic": "Spark Streaming"
+  },
+  {
+   "id": "sst-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Why is checkpointing needed for stateful streaming operations?",
+   "options": {
+    "A": "To save state and metadata to reliable storage so the application can recover after failure",
+    "B": "To speed up the network",
+    "C": "To delete old data",
+    "D": "To compile code"
+   },
+   "answer": "A",
+   "explanation": "Checkpointing cuts long lineage chains and allows recovery of state.",
+   "why": {
+    "A": "Correct: Checkpointing cuts long lineage chains and allows recovery of state.",
+    "B": "\"To speed up the network\" is wrong for this question: Network speed is not improved by checkpointing.",
+    "C": "\"To delete old data\" is wrong for this question: Checkpoints store state and do not delete data.",
+    "D": "\"To compile code\" is wrong for this question: Compilation is unrelated."
+   },
+   "topic": "Spark Streaming"
+  },
+  {
+   "id": "sst-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the programming model of Structured Streaming?",
+   "options": {
+    "A": "The stream is treated as an unbounded table to which new rows are continuously appended",
+    "B": "The stream is a file that cannot change",
+    "C": "Each record is a separate application",
+    "D": "Data are processed only at shutdown"
+   },
+   "answer": "A",
+   "explanation": "Queries on the unbounded table run incrementally using the DataFrame and SQL APIs.",
+   "why": {
+    "A": "Correct: Queries on the unbounded table run incrementally using the DataFrame and SQL APIs.",
+    "B": "\"The stream is a file that cannot change\" is wrong for this question: The input keeps growing, so it is not fixed.",
+    "C": "\"Each record is a separate application\" is wrong for this question: Records are processed within one query.",
+    "D": "\"Data are processed only at shutdown\" is wrong for this question: Processing occurs continuously and not at shutdown."
+   },
+   "topic": "Spark Streaming"
+  },
+  {
+   "id": "sst-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is a watermark in Structured Streaming?",
+   "options": {
+    "A": "A threshold that tells how late data can arrive before old state is dropped",
+    "B": "A picture on the output",
+    "C": "A security key",
+    "D": "The batch size"
+   },
+   "answer": "A",
+   "explanation": "Watermarks bound how long state is kept for event-time aggregations.",
+   "why": {
+    "A": "Correct: Watermarks bound how long state is kept for event-time aggregations.",
+    "B": "\"A picture on the output\" is wrong for this question: It is not a visual mark.",
+    "C": "\"A security key\" is wrong for this question: It is not a security feature.",
+    "D": "\"The batch size\" is wrong for this question: The batch size is configured separately by the trigger."
+   },
+   "topic": "Spark Streaming"
+  },
+  {
+   "id": "sst-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which output mode writes only the rows that changed since the last trigger?",
+   "options": {
+    "A": "Update mode",
+    "B": "Complete mode",
+    "C": "Append mode only for aggregations",
+    "D": "Delete mode"
+   },
+   "answer": "A",
+   "explanation": "Update mode outputs only changed rows of the result table.",
+   "why": {
+    "A": "Correct: Update mode outputs only changed rows of the result table.",
+    "B": "\"Complete mode\" is wrong for this question: Complete mode writes the entire result table each time.",
+    "C": "Append mode writes new rows only and is restricted for aggregations without watermarks.",
+    "D": "\"Delete mode\" is wrong for this question: Delete is not an output mode."
+   },
+   "topic": "Spark Streaming"
+  },
+  {
+   "id": "sst-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which operation maintains a running count per key across batches in DStreams?",
+   "options": {
+    "A": "updateStateByKey",
+    "B": "map",
+    "C": "filter",
+    "D": "foreachRDD only for printing"
+   },
+   "answer": "A",
+   "explanation": "updateStateByKey updates per-key state with each new batch and needs checkpointing.",
+   "why": {
+    "A": "Correct: updateStateByKey updates per-key state with each new batch and needs checkpointing.",
+    "B": "\"map\" is wrong for this question: map transforms each record without state.",
+    "C": "\"filter\" is wrong for this question: filter selects records without state.",
+    "D": "foreachRDD runs an output operation and does not maintain state."
+   },
+   "topic": "Spark Streaming"
+  },
+  {
+   "id": "sst-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "Which delivery guarantee does Structured Streaming offer with replayable sources and idempotent sinks?",
+   "options": {
+    "A": "End-to-end exactly-once",
+    "B": "At-most-once only",
+    "C": "Never-delivered",
+    "D": "Best-effort random"
+   },
+   "answer": "A",
+   "explanation": "Checkpointing and write-ahead logs allow results to be exactly-once under those conditions.",
+   "why": {
+    "A": "Correct: Checkpointing and write-ahead logs allow results to be exactly-once under those conditions.",
+    "B": "\"At-most-once only\" is wrong for this question: At-most-once would allow data loss.",
+    "C": "\"Never-delivered\" is wrong for this question: Never-delivered would not be a guarantee at all.",
+    "D": "\"Best-effort random\" is wrong for this question: Random best effort is not a guarantee."
+   },
+   "topic": "Spark Streaming"
+  },
+  {
+   "id": "sst-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What happens if the batch interval is smaller than the time needed to process each batch?",
+   "options": {
+    "A": "Batches queue up and latency grows, so the system falls behind",
+    "B": "Processing becomes faster",
+    "C": "Data are lost automatically",
+    "D": "Nothing changes"
+   },
+   "answer": "A",
+   "explanation": "The system must process each batch within the interval to keep up with the input rate.",
+   "why": {
+    "A": "Correct: The system must process each batch within the interval to keep up with the input rate.",
+    "B": "\"Processing becomes faster\" is wrong for this question: Processing does not become faster by itself.",
+    "C": "\"Data are lost automatically\" is wrong for this question: Data are queued rather than dropped automatically.",
+    "D": "\"Nothing changes\" is wrong for this question: The backlog causes growing delays."
+   },
+   "topic": "Spark Streaming"
+  }
+ ]
+}

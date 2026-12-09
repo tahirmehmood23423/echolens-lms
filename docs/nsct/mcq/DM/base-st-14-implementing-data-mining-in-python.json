@@ -1,0 +1,250 @@
+{
+ "course": "DM",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "pyd-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "Which library provides ready-made implementations of classifiers, clustering algorithms and preprocessing in Python data mining?",
+   "options": {
+    "A": "scikit-learn",
+    "B": "Matplotlib",
+    "C": "Requests",
+    "D": "Flask"
+   },
+   "answer": "A",
+   "explanation": "scikit-learn provides estimators with fit and predict, plus tools for preprocessing and model evaluation.",
+   "why": {
+    "A": "Correct: scikit-learn provides estimators with fit and predict, plus tools for preprocessing and model evaluation.",
+    "B": "Matplotlib is a plotting library and does not implement mining algorithms.",
+    "C": "Requests performs HTTP calls and is not a machine learning toolkit.",
+    "D": "Flask is a web framework and does not provide mining algorithms."
+   },
+   "topic": "Implementing Data Mining in Python"
+  },
+  {
+   "id": "pyd-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does pandas read_csv(\"data.csv\") return?",
+   "options": {
+    "A": "A DataFrame",
+    "B": "A NumPy scalar",
+    "C": "A trained model",
+    "D": "A confusion matrix"
+   },
+   "answer": "A",
+   "explanation": "read_csv parses the file into a tabular DataFrame with labelled columns.",
+   "why": {
+    "A": "Correct: read_csv parses the file into a tabular DataFrame with labelled columns.",
+    "B": "A scalar would hold only one value, whereas read_csv returns a whole table of rows and labelled columns.",
+    "C": "A trained model comes from fitting an estimator, not reading a file.",
+    "D": "A confusion matrix is computed from predictions and true labels."
+   },
+   "topic": "Implementing Data Mining in Python"
+  },
+  {
+   "id": "pyd-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which scikit-learn call splits data into 80% training and 20% test sets?",
+   "options": {
+    "A": "train_test_split(X, y, test_size=0.2)",
+    "B": "cross_val_score(X, y, 0.2)",
+    "C": "StandardScaler(0.2)",
+    "D": "KMeans(n_clusters=0.2)"
+   },
+   "answer": "A",
+   "explanation": "train_test_split with test_size=0.2 reserves 20% of the rows for testing.",
+   "why": {
+    "A": "Correct: train_test_split with test_size=0.2 reserves 20% of the rows for testing.",
+    "B": "cross_val_score evaluates a model across folds and does not just split the data.",
+    "C": "StandardScaler standardises features and takes no split fraction.",
+    "D": "KMeans expects an integer count of clusters, and clustering is not a data split."
+   },
+   "topic": "Implementing Data Mining in Python"
+  },
+  {
+   "id": "pyd-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this scikit-learn decision tree code do?",
+   "code": "from sklearn.tree import DecisionTreeClassifier\nclf = DecisionTreeClassifier(criterion='entropy')\nclf.fit(X_train, y_train)\nprint(clf.score(X_test, y_test))",
+   "lang": "python",
+   "options": {
+    "A": "It fits a decision tree on the training data and prints the accuracy on the test data",
+    "B": "It clusters the test data into two groups",
+    "C": "It scales the labels to the range 0 to 1",
+    "D": "It performs a 10-fold cross-validation"
+   },
+   "answer": "A",
+   "explanation": "The code builds a DecisionTreeClassifier, trains it with fit and reports score on unseen test data.",
+   "why": {
+    "A": "Correct: The code builds a DecisionTreeClassifier, trains it with fit and reports score on unseen test data.",
+    "B": "No clustering is performed; a supervised classifier is trained with labels y.",
+    "C": "Labels are not scaled in any statement of the code; only a classifier is created, fitted and scored.",
+    "D": "The code uses one fixed train-test split of the data and contains no loop over ten folds."
+   },
+   "topic": "Implementing Data Mining in Python"
+  },
+  {
+   "id": "pyd-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is the mistake in this feature-scaling code?",
+   "code": "sc = StandardScaler()\nX_train_s = sc.fit_transform(X_train)\nX_test_s = sc.fit_transform(X_test)\nclf.fit(X_train_s, y_train)",
+   "lang": "python",
+   "options": {
+    "A": "The scaler is fitted on the test data, leaking test information and giving inconsistent scaling",
+    "B": "The scaler is applied before the train-test split, which is always required",
+    "C": "fit_transform cannot be used with a scaler",
+    "D": "The classifier is fitted without any training data"
+   },
+   "answer": "A",
+   "explanation": "The scaler must learn mean and standard deviation from the training set only and then transform the test set with those values.",
+   "why": {
+    "A": "Correct: The scaler must learn mean and standard deviation from the training set only and then transform the test set with those values.",
+    "B": "Fitting on training data and applying to test is correct; the flaw is fitting on the test set.",
+    "C": "fit_transform is the standard method for fitting and scaling the training data.",
+    "D": "The classifier is given X_train_s and y_train, so it does have training data."
+   },
+   "topic": "Implementing Data Mining in Python"
+  },
+  {
+   "id": "pyd-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does KMeans(n_clusters=3, random_state=0).fit(X).labels_ contain?",
+   "options": {
+    "A": "The cluster index (0 to 2) assigned to each row of X",
+    "B": "The three centroid coordinates",
+    "C": "The SSE value",
+    "D": "The class labels given in the data"
+   },
+   "answer": "A",
+   "explanation": "labels_ holds one cluster index per sample, whereas cluster_centers_ holds the centroids and inertia_ the SSE.",
+   "why": {
+    "A": "Correct: labels_ holds one cluster index per sample, whereas cluster_centers_ holds the centroids and inertia_ the SSE.",
+    "B": "Centroid coordinates are stored in cluster_centers_ and not labels_.",
+    "C": "The SSE is stored in the separate inertia_ attribute, so it is not what labels_ returns.",
+    "D": "k-means is unsupervised and has no true class labels, only assigned cluster indices."
+   },
+   "topic": "Implementing Data Mining in Python"
+  },
+  {
+   "id": "pyd-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which pandas call would be used to count missing values per column?",
+   "options": {
+    "A": "df.isnull().sum()",
+    "B": "df.describe(0)",
+    "C": "df.dropna(1)",
+    "D": "df.corr(nan)"
+   },
+   "answer": "A",
+   "explanation": "isnull gives a boolean mask and sum counts the True values per column.",
+   "why": {
+    "A": "Correct: isnull gives a boolean mask and sum counts the True values per column.",
+    "B": "describe summarises statistics and does not take a missing-value counting argument.",
+    "C": "dropna removes rows or columns with missing values instead of counting them.",
+    "D": "corr computes correlation, and nan is not a valid argument that counts missing values."
+   },
+   "topic": "Implementing Data Mining in Python"
+  },
+  {
+   "id": "pyd-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A model scores 0.95 on the training set and 0.70 on the test set with default decision tree settings. Which change in scikit-learn is most likely to reduce this gap?",
+   "options": {
+    "A": "Setting max_depth or min_samples_leaf to limit tree growth",
+    "B": "Increasing the test set to 100%",
+    "C": "Removing the target column",
+    "D": "Using the test data for training"
+   },
+   "answer": "A",
+   "explanation": "Limiting the depth or leaf size is pre-pruning, which reduces overfitting.",
+   "why": {
+    "A": "Correct: Limiting the depth or leaf size is pre-pruning, which reduces overfitting.",
+    "B": "Using all of the data for testing leaves nothing to train on, so the model could not learn anything.",
+    "C": "Without the target column a supervised classifier has nothing to learn from and cannot be trained at all.",
+    "D": "Training on the test data leaks information and the test score would be meaningless."
+   },
+   "topic": "Implementing Data Mining in Python"
+  },
+  {
+   "id": "pyd-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which mlxtend or similar workflow produces frequent itemsets from a one-hot encoded transaction DataFrame?",
+   "options": {
+    "A": "apriori(df, min_support=0.3, use_colnames=True)",
+    "B": "KMeans(df, 0.3)",
+    "C": "DecisionTreeClassifier(df, 0.3)",
+    "D": "train_test_split(df, 0.3)"
+   },
+   "answer": "A",
+   "explanation": "The apriori function takes a boolean basket matrix and a min_support threshold and returns itemsets with their support.",
+   "why": {
+    "A": "Correct: The apriori function takes a boolean basket matrix and a min_support threshold and returns itemsets with their support.",
+    "B": "KMeans is a clustering estimator and does not return frequent itemsets.",
+    "C": "DecisionTreeClassifier is a classifier and takes features and labels.",
+    "D": "train_test_split only divides data into training and test parts and finds no frequent itemsets."
+   },
+   "topic": "Implementing Data Mining in Python"
+  },
+  {
+   "id": "pyd-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Why is cross_val_score(clf, X, y, cv=5) generally preferred over a single train-test split?",
+   "options": {
+    "A": "It averages performance across five different train-test partitions and reduces variance of the estimate",
+    "B": "It trains on 5 times more data",
+    "C": "It removes the need for a test set entirely in deployment",
+    "D": "It guarantees 100% accuracy"
+   },
+   "answer": "A",
+   "explanation": "Each fold serves once as test data, so the mean score is less dependent on one lucky or unlucky split.",
+   "why": {
+    "A": "Correct: Each fold serves once as test data, so the mean score is less dependent on one lucky or unlucky split.",
+    "B": "The training sets are about 80% of the data in each fold, not five times larger.",
+    "C": "Cross-validation estimates performance during development; deployment still needs unseen data.",
+    "D": "No evaluation procedure guarantees perfect accuracy, and cross-validation only estimates performance more reliably."
+   },
+   "topic": "Implementing Data Mining in Python"
+  }
+ ]
+}

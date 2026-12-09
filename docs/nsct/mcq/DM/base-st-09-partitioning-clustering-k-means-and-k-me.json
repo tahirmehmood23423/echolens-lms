@@ -1,0 +1,246 @@
+{
+ "course": "DM",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "kmc-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "What objective does k-means try to minimise?",
+   "options": {
+    "A": "The sum of squared distances of points to their cluster centroids",
+    "B": "The number of clusters",
+    "C": "The sum of distances between all pairs of centroids",
+    "D": "The information gain"
+   },
+   "answer": "A",
+   "explanation": "k-means minimises the within-cluster sum of squared errors (SSE).",
+   "why": {
+    "A": "Correct: k-means minimises the within-cluster sum of squared errors (SSE).",
+    "B": "The number of clusters k is chosen by the user and is not the objective.",
+    "C": "Distance between centroids should be large for good clustering, not minimised.",
+    "D": "Information gain is a supervised criterion for choosing splits in decision trees and is not used by k-means."
+   },
+   "topic": "Partitioning Clustering: k-means and k-medians"
+  },
+  {
+   "id": "kmc-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "Which statement about k-means is true?",
+   "options": {
+    "A": "The user must specify the number of clusters k in advance",
+    "B": "It automatically finds k",
+    "C": "It works only on categorical data",
+    "D": "It produces a dendrogram"
+   },
+   "answer": "A",
+   "explanation": "k-means requires k as input, and initial centroids are chosen randomly or by a heuristic.",
+   "why": {
+    "A": "Correct: k-means requires k as input, and initial centroids are chosen randomly or by a heuristic.",
+    "B": "k-means cannot determine k by itself; methods such as the elbow plot are used.",
+    "C": "It uses means, so it needs numeric attributes, and k-modes handles categorical data.",
+    "D": "Dendrograms are produced by hierarchical clustering, whereas k-means returns flat cluster assignments only."
+   },
+   "topic": "Partitioning Clustering: k-means and k-medians"
+  },
+  {
+   "id": "kmc-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Points 1, 2, 9, 10 on a line, initial centroids 1 and 10. What are the new centroids after one assignment and update step?",
+   "options": {
+    "A": "1.5 and 9.5",
+    "B": "1 and 10",
+    "C": "2 and 9",
+    "D": "5.5 and 5.5"
+   },
+   "answer": "A",
+   "explanation": "Assign 1 and 2 to centroid 1 and 9 and 10 to centroid 10, giving means 1.5 and 9.5.",
+   "why": {
+    "A": "Correct: Assign 1 and 2 to centroid 1 and 9 and 10 to centroid 10, giving means 1.5 and 9.5.",
+    "B": "1 and 10 are the old centroids, which move to the cluster means after an update.",
+    "C": "2 and 9 would be the nearest points of the other group rather than the means of each cluster.",
+    "D": "5.5 and 5.5 is the overall mean for both, but each centroid is only the mean of its own cluster."
+   },
+   "topic": "Partitioning Clustering: k-means and k-medians"
+  },
+  {
+   "id": "kmc-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "For the clusters {1, 2} and {9, 10} with centroids 1.5 and 9.5, what is the SSE?",
+   "options": {
+    "A": "1",
+    "B": "2",
+    "C": "0.5",
+    "D": "8"
+   },
+   "answer": "A",
+   "explanation": "Each point is 0.5 from its centroid, so SSE = 4 x 0.25 = 1.",
+   "why": {
+    "A": "Correct: Each point is 0.5 from its centroid, so SSE = 4 x 0.25 = 1.",
+    "B": "2 would double count the squared deviations, which total 4 x 0.25.",
+    "C": "0.5 is the deviation of one point and has not been squared and summed over all four points.",
+    "D": "8 is the distance between the two centroids and not the SSE."
+   },
+   "topic": "Partitioning Clustering: k-means and k-medians"
+  },
+  {
+   "id": "kmc-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Which is a known weakness of k-means?",
+   "options": {
+    "A": "It is sensitive to outliers and to the initial centroids",
+    "B": "It cannot cluster numeric data",
+    "C": "It needs class labels",
+    "D": "It always finds the global optimum"
+   },
+   "answer": "A",
+   "explanation": "Means are pulled by outliers, and different starts can converge to different local optima.",
+   "why": {
+    "A": "Correct: Means are pulled by outliers, and different starts can converge to different local optima.",
+    "B": "k-means is designed for numeric data and uses means as centroids.",
+    "C": "k-means is an unsupervised method that groups unlabelled points and never uses class labels.",
+    "D": "It converges to a local optimum and therefore several restarts are used."
+   },
+   "topic": "Partitioning Clustering: k-means and k-medians"
+  },
+  {
+   "id": "kmc-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Why is k-medians more robust to outliers than k-means?",
+   "options": {
+    "A": "The median of a cluster is not pulled by extreme values",
+    "B": "It uses squared distances",
+    "C": "It uses a larger value of k",
+    "D": "It removes all outliers beforehand"
+   },
+   "answer": "A",
+   "explanation": "Using medians (with Manhattan distance) limits the influence of extreme points on the cluster centre.",
+   "why": {
+    "A": "Correct: Using medians (with Manhattan distance) limits the influence of extreme points on the cluster centre.",
+    "B": "Squared distances amplify the effect of outliers, which is the problem of k-means.",
+    "C": "The value of k is chosen by the user in both methods, so switching to medians does not change it.",
+    "D": "k-medians does not remove outliers but is simply less sensitive to them."
+   },
+   "topic": "Partitioning Clustering: k-means and k-medians"
+  },
+  {
+   "id": "kmc-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "How does k-medoids (PAM) differ from k-means?",
+   "options": {
+    "A": "Cluster centres are actual data points, so it is more robust to outliers",
+    "B": "Cluster centres are means that may not exist in the data",
+    "C": "It does not need the number of clusters",
+    "D": "It is always faster than k-means"
+   },
+   "answer": "A",
+   "explanation": "A medoid is the most central actual object of the cluster, so extreme values affect it less.",
+   "why": {
+    "A": "Correct: A medoid is the most central actual object of the cluster, so extreme values affect it less.",
+    "B": "Means that may not be data points describe k-means rather than k-medoids.",
+    "C": "k-medoids still needs the number of clusters k as input, just like k-means does.",
+    "D": "PAM is more computationally expensive than k-means on large data sets."
+   },
+   "topic": "Partitioning Clustering: k-means and k-medians"
+  },
+  {
+   "id": "kmc-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "In the elbow method for choosing k, what do we plot and look for?",
+   "options": {
+    "A": "SSE against k and the point where the decrease slows sharply",
+    "B": "Accuracy against k and the maximum",
+    "C": "Centroid coordinates against iterations",
+    "D": "Entropy against k and the minimum"
+   },
+   "answer": "A",
+   "explanation": "SSE always falls as k grows, and the bend (elbow) shows where more clusters stop adding much.",
+   "why": {
+    "A": "Correct: SSE always falls as k grows, and the bend (elbow) shows where more clusters stop adding much.",
+    "B": "Accuracy needs true class labels, which unsupervised clustering does not have, so it cannot guide the choice of k.",
+    "C": "Centroid coordinates versus iteration track convergence, not the choice of k.",
+    "D": "Entropy of class labels is not the criterion used in the elbow method."
+   },
+   "topic": "Partitioning Clustering: k-means and k-medians"
+  },
+  {
+   "id": "kmc-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "Data: points 0, 0 and 4, 4 with a third point at 2, 2 in two dimensions, two clusters, initial centroids (0,0) and (4,4). To which cluster is (2,2) assigned if ties are broken by choosing the first centroid?",
+   "options": {
+    "A": "The first cluster, since both distances are equal",
+    "B": "The second cluster",
+    "C": "Neither, it becomes noise",
+    "D": "A third new cluster"
+   },
+   "answer": "A",
+   "explanation": "Distances to (0,0) and (4,4) are both sqrt(8), so the tie rule assigns the point to the first centroid.",
+   "why": {
+    "A": "Correct: Distances to (0,0) and (4,4) are both sqrt(8), so the tie rule assigns the point to the first centroid.",
+    "B": "The tie-breaking rule given picks the first centroid, not the second.",
+    "C": "k-means has no noise concept and assigns every point to a cluster.",
+    "D": "k-means keeps k fixed and never creates a new cluster for a point."
+   },
+   "topic": "Partitioning Clustering: k-means and k-medians"
+  },
+  {
+   "id": "kmc-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Which stopping criterion is typical for k-means?",
+   "options": {
+    "A": "Cluster assignments no longer change",
+    "B": "The tree becomes pure",
+    "C": "All support values exceed a threshold",
+    "D": "The confusion matrix is diagonal"
+   },
+   "answer": "A",
+   "explanation": "The algorithm iterates assignment and update steps until no point changes cluster or the SSE stabilises.",
+   "why": {
+    "A": "Correct: The algorithm iterates assignment and update steps until no point changes cluster or the SSE stabilises.",
+    "B": "Purity of nodes is a decision tree concept and has nothing to do with when k-means stops iterating.",
+    "C": "Support thresholds belong to association rule mining and are not used to stop k-means iterations.",
+    "D": "A confusion matrix requires class labels and is not part of k-means."
+   },
+   "topic": "Partitioning Clustering: k-means and k-medians"
+  }
+ ]
+}

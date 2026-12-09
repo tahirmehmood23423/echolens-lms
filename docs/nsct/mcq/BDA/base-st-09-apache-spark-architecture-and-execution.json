@@ -1,0 +1,246 @@
+{
+ "course": "BDA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "spa-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which component of a Spark application runs the main program and creates the SparkContext?",
+   "options": {
+    "A": "The driver",
+    "B": "An executor",
+    "C": "The NameNode",
+    "D": "The DataNode"
+   },
+   "answer": "A",
+   "explanation": "The driver converts the program into tasks, schedules them and collects results.",
+   "why": {
+    "A": "Correct: The driver converts the program into tasks, schedules them and collects results.",
+    "B": "Executors run tasks and hold data but do not run the main program.",
+    "C": "\"The NameNode\" is wrong for this question: The NameNode belongs to HDFS.",
+    "D": "\"The DataNode\" is wrong for this question: The DataNode stores HDFS blocks."
+   },
+   "topic": "Apache Spark Architecture and Execution"
+  },
+  {
+   "id": "spa-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What do Spark executors do?",
+   "options": {
+    "A": "Run tasks and store data for the application on worker nodes",
+    "B": "Create the DAG",
+    "C": "Store HDFS metadata",
+    "D": "Submit applications"
+   },
+   "answer": "A",
+   "explanation": "Executors are JVM processes on workers that run tasks and cache data.",
+   "why": {
+    "A": "Correct: Executors are JVM processes on workers that run tasks and cache data.",
+    "B": "\"Create the DAG\" is wrong for this question: The DAG is built by the driver.",
+    "C": "\"Store HDFS metadata\" is wrong for this question: HDFS metadata is kept by the NameNode.",
+    "D": "Applications are submitted from a client through spark-submit."
+   },
+   "topic": "Apache Spark Architecture and Execution"
+  },
+  {
+   "id": "spa-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What defines a stage boundary in a Spark job?",
+   "options": {
+    "A": "A shuffle (wide dependency)",
+    "B": "Every map call",
+    "C": "Every line of code",
+    "D": "The number of executors"
+   },
+   "answer": "A",
+   "explanation": "Narrow transformations are pipelined within a stage, while a shuffle starts a new stage.",
+   "why": {
+    "A": "Correct: Narrow transformations are pipelined within a stage, while a shuffle starts a new stage.",
+    "B": "\"Every map call\" is wrong for this question: Consecutive map calls are pipelined within one stage.",
+    "C": "\"Every line of code\" is wrong for this question: Lines of code do not determine stages.",
+    "D": "The number of executors affects parallelism and not stage boundaries."
+   },
+   "topic": "Apache Spark Architecture and Execution"
+  },
+  {
+   "id": "spa-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the relationship between jobs, stages and tasks?",
+   "options": {
+    "A": "An action triggers a job, which splits into stages at shuffles, and each stage runs one task per partition",
+    "B": "A job is a task and stages are actions",
+    "C": "Each stage is a job per executor",
+    "D": "A task contains several jobs"
+   },
+   "answer": "A",
+   "explanation": "The DAG scheduler turns the lineage into stages of tasks.",
+   "why": {
+    "A": "Correct: The DAG scheduler turns the lineage into stages of tasks.",
+    "B": "Jobs, stages and tasks are different levels of the hierarchy.",
+    "C": "\"Each stage is a job per executor\" is wrong for this question: Stages are not defined per executor.",
+    "D": "\"A task contains several jobs\" is wrong for this question: A task is the smallest unit and sits below jobs and stages."
+   },
+   "topic": "Apache Spark Architecture and Execution"
+  },
+  {
+   "id": "spa-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A stage processes an RDD with 200 partitions. How many tasks does the stage run?",
+   "options": {
+    "A": "200",
+    "B": "1",
+    "C": "The number of executors",
+    "D": "The number of stages"
+   },
+   "answer": "A",
+   "explanation": "Spark runs one task per partition in a stage.",
+   "why": {
+    "A": "Correct: Spark runs one task per partition in a stage.",
+    "B": "\"1\" is wrong for this question: One task would process one partition only.",
+    "C": "\"The number of executors\" is wrong for this question: Executors only determine how many tasks run simultaneously.",
+    "D": "The number of stages is unrelated to the tasks in a given stage."
+   },
+   "topic": "Apache Spark Architecture and Execution"
+  },
+  {
+   "id": "spa-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the difference between client and cluster deploy mode?",
+   "options": {
+    "A": "In cluster mode the driver runs inside the cluster; in client mode it runs on the submitting machine",
+    "B": "Client mode uses more executors",
+    "C": "Cluster mode has no driver",
+    "D": "They are identical"
+   },
+   "answer": "A",
+   "explanation": "Cluster mode lets the job continue even if the submitting client disconnects.",
+   "why": {
+    "A": "Correct: Cluster mode lets the job continue even if the submitting client disconnects.",
+    "B": "\"Client mode uses more executors\" is wrong for this question: The deploy mode does not change the number of executors.",
+    "C": "\"Cluster mode has no driver\" is wrong for this question: Every Spark application has a driver.",
+    "D": "\"They are identical\" is wrong for this question: They differ in where the driver runs."
+   },
+   "topic": "Apache Spark Architecture and Execution"
+  },
+  {
+   "id": "spa-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which is the unified entry point for DataFrame and SQL functionality in Spark 2.x and later?",
+   "options": {
+    "A": "SparkSession",
+    "B": "SQLContext only",
+    "C": "JobTracker",
+    "D": "HiveServer"
+   },
+   "answer": "A",
+   "explanation": "SparkSession combines SparkContext, SQLContext and HiveContext functionality.",
+   "why": {
+    "A": "Correct: SparkSession combines SparkContext, SQLContext and HiveContext functionality.",
+    "B": "SQLContext is the older entry point that SparkSession supersedes.",
+    "C": "\"JobTracker\" is wrong for this question: JobTracker belongs to Hadoop 1.x.",
+    "D": "\"HiveServer\" is wrong for this question: HiveServer is a separate service."
+   },
+   "topic": "Apache Spark Architecture and Execution"
+  },
+  {
+   "id": "spa-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which of these can act as a Spark cluster manager?",
+   "options": {
+    "A": "YARN",
+    "B": "HDFS",
+    "C": "Hive",
+    "D": "HBase"
+   },
+   "answer": "A",
+   "explanation": "Spark can run on Standalone, YARN, Mesos or Kubernetes cluster managers.",
+   "why": {
+    "A": "Correct: Spark can run on Standalone, YARN, Mesos or Kubernetes cluster managers.",
+    "B": "\"HDFS\" is wrong for this question: HDFS is storage and not a cluster manager.",
+    "C": "\"Hive\" is wrong for this question: Hive is a SQL warehouse layer.",
+    "D": "\"HBase\" is wrong for this question: HBase is a NoSQL database."
+   },
+   "topic": "Apache Spark Architecture and Execution"
+  },
+  {
+   "id": "spa-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "An executor fails during a stage. What does Spark do?",
+   "options": {
+    "A": "Reschedules the lost tasks on other executors, recomputing data using lineage",
+    "B": "Aborts the whole application immediately",
+    "C": "Ignores the lost data",
+    "D": "Restarts the NameNode"
+   },
+   "answer": "A",
+   "explanation": "The driver detects the failure and reruns the tasks elsewhere, up to a retry limit.",
+   "why": {
+    "A": "Correct: The driver detects the failure and reruns the tasks elsewhere, up to a retry limit.",
+    "B": "\"Aborts the whole application immediately\" is wrong for this question: Spark tolerates executor failures and retries tasks.",
+    "C": "\"Ignores the lost data\" is wrong for this question: Ignoring data would give wrong results.",
+    "D": "The NameNode is an HDFS component and is not involved in task retries."
+   },
+   "topic": "Apache Spark Architecture and Execution"
+  },
+  {
+   "id": "spa-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Why is the DAG scheduler useful in Spark?",
+   "options": {
+    "A": "It plans the execution of the whole lineage, pipelining narrow operations and minimising shuffles",
+    "B": "It stores data",
+    "C": "It manages HDFS replication",
+    "D": "It compiles Scala"
+   },
+   "answer": "A",
+   "explanation": "The DAG of stages lets Spark optimise the order and grouping of operations.",
+   "why": {
+    "A": "Correct: The DAG of stages lets Spark optimise the order and grouping of operations.",
+    "B": "\"It stores data\" is wrong for this question: Data storage is handled by block managers and file systems.",
+    "C": "\"It manages HDFS replication\" is wrong for this question: Replication is HDFS responsibility.",
+    "D": "\"It compiles Scala\" is wrong for this question: Compilation is performed by the Scala compiler."
+   },
+   "topic": "Apache Spark Architecture and Execution"
+  }
+ ]
+}

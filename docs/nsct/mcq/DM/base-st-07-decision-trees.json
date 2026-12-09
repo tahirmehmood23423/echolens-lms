@@ -1,0 +1,246 @@
+{
+ "course": "DM",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "dtr-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "Which measure does the ID3 algorithm use to select the splitting attribute?",
+   "options": {
+    "A": "Information gain",
+    "B": "Gain ratio",
+    "C": "Gini index",
+    "D": "Chi-square distance"
+   },
+   "answer": "A",
+   "explanation": "ID3 picks the attribute with the highest information gain, the reduction in entropy after the split.",
+   "why": {
+    "A": "Correct: ID3 picks the attribute with the highest information gain, the reduction in entropy after the split.",
+    "B": "Gain ratio is the normalised correction introduced in C4.5, so it is not the original ID3 criterion.",
+    "C": "The Gini index is the impurity criterion used by CART trees, whereas ID3 relies on entropy-based gain.",
+    "D": "Chi-square distance is used in CHAID-style trees and statistical tests, not in ID3."
+   },
+   "topic": "Decision Trees"
+  },
+  {
+   "id": "dtr-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "What is the entropy of a node with 9 positive and 5 negative examples?",
+   "options": {
+    "A": "About 0.940",
+    "B": "About 0.5",
+    "C": "1.0",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "Entropy = -(9/14)log2(9/14) - (5/14)log2(5/14) = 0.410 + 0.530 = 0.940.",
+   "why": {
+    "A": "Correct: Entropy = -(9/14)log2(9/14) - (5/14)log2(5/14) = 0.410 + 0.530 = 0.940.",
+    "B": "0.5 is the Gini index of an evenly split binary node, not this entropy.",
+    "C": "1.0 is the entropy of a perfectly even 50:50 split, but 9 to 5 is not even.",
+    "D": "0 is the entropy of a pure node, whereas this node has both classes."
+   },
+   "topic": "Decision Trees"
+  },
+  {
+   "id": "dtr-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "A node has 4 positive and 4 negative examples. After a split, one child has 4 positives and 0 negatives, the other has 0 positives and 4 negatives. What is the information gain?",
+   "options": {
+    "A": "1.0",
+    "B": "0",
+    "C": "0.5",
+    "D": "2.0"
+   },
+   "answer": "A",
+   "explanation": "The parent entropy is 1 and both children are pure with entropy 0, so the gain is 1 - 0 = 1.",
+   "why": {
+    "A": "Correct: The parent entropy is 1 and both children are pure with entropy 0, so the gain is 1 - 0 = 1.",
+    "B": "A gain of 0 would mean the split leaves the class mixture unchanged, but here it fully separates the classes.",
+    "C": "0.5 would apply to a split that removes only half of the entropy, which is not the case for pure children.",
+    "D": "The gain cannot exceed the parent entropy of 1 in a two-class problem, so 2.0 is impossible."
+   },
+   "topic": "Decision Trees"
+  },
+  {
+   "id": "dtr-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "What is the Gini index of a node with 6 examples in class A and 2 in class B?",
+   "options": {
+    "A": "0.375",
+    "B": "0.5",
+    "C": "0.75",
+    "D": "0.25"
+   },
+   "answer": "A",
+   "explanation": "Gini = 1 - (0.75^2 + 0.25^2) = 1 - (0.5625 + 0.0625) = 0.375.",
+   "why": {
+    "A": "Correct: Gini = 1 - (0.75^2 + 0.25^2) = 1 - (0.5625 + 0.0625) = 0.375.",
+    "B": "0.5 is the maximum Gini for two classes and applies only to a perfect 50:50 mix.",
+    "C": "0.75 is the proportion of class A and not 1 minus the sum of squared proportions.",
+    "D": "0.25 is only the proportion of class B (2/8) and not 1 minus the sum of squared class proportions."
+   },
+   "topic": "Decision Trees"
+  },
+  {
+   "id": "dtr-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Why does information gain tend to favour attributes with many distinct values such as an ID number?",
+   "options": {
+    "A": "Splitting on it produces many tiny, almost pure partitions",
+    "B": "ID values have the lowest entropy overall",
+    "C": "It is a continuous attribute and cannot be split",
+    "D": "Because the algorithm always chooses the first attribute"
+   },
+   "answer": "A",
+   "explanation": "An attribute with a unique value per record gives pure single-record partitions and a maximal gain, yet it generalises to nothing, so gain ratio normalises for this.",
+   "why": {
+    "A": "Correct: An attribute with a unique value per record gives pure single-record partitions and a maximal gain, yet it generalises to nothing, so gain ratio normalises for this.",
+    "B": "The bias comes from the pure partitions produced, not from low entropy of the ID attribute.",
+    "C": "Discrete ID values can be split into one branch per value, which is exactly what causes the bias.",
+    "D": "ID3 evaluates all attributes and picks the best score, not the first attribute in the list."
+   },
+   "topic": "Decision Trees"
+  },
+  {
+   "id": "dtr-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Which decision tree algorithm uses gain ratio to reduce the bias towards many-valued attributes?",
+   "options": {
+    "A": "C4.5",
+    "B": "ID3",
+    "C": "CART",
+    "D": "Naive Bayes"
+   },
+   "answer": "A",
+   "explanation": "C4.5 divides information gain by split information, which penalises attributes that fragment the data.",
+   "why": {
+    "A": "Correct: C4.5 divides information gain by split information, which penalises attributes that fragment the data.",
+    "B": "ID3 uses raw information gain and shows the very bias that gain ratio corrects.",
+    "C": "CART uses the Gini index and produces binary splits, so it does not normalise gain by split information.",
+    "D": "Naive Bayes is a probabilistic classifier and not a decision tree algorithm."
+   },
+   "topic": "Decision Trees"
+  },
+  {
+   "id": "dtr-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Which statement about pruning is correct?",
+   "options": {
+    "A": "Pruning removes branches that reflect noise to reduce overfitting",
+    "B": "Pre-pruning grows the full tree first and trims it afterwards",
+    "C": "Pruning always increases training accuracy",
+    "D": "Pruning adds extra attributes to the tree"
+   },
+   "answer": "A",
+   "explanation": "Pruning removes unreliable subtrees so the tree generalises better to unseen data.",
+   "why": {
+    "A": "Correct: Pruning removes unreliable subtrees so the tree generalises better to unseen data.",
+    "B": "Growing the full tree and trimming it is post-pruning; pre-pruning stops the growth early.",
+    "C": "Pruning usually lowers training accuracy slightly because it removes detail, even though it helps test accuracy.",
+    "D": "Pruning removes branches and never adds attributes to the tree."
+   },
+   "topic": "Decision Trees"
+  },
+  {
+   "id": "dtr-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "What does a leaf node of a decision tree represent?",
+   "options": {
+    "A": "A class label (or class distribution) for records reaching it",
+    "B": "A test on an attribute",
+    "C": "A threshold on the information gain",
+    "D": "The root of a subtree to be pruned"
+   },
+   "answer": "A",
+   "explanation": "Leaves hold the predicted class, while internal nodes hold attribute tests and branches hold the test outcomes.",
+   "why": {
+    "A": "Correct: Leaves hold the predicted class, while internal nodes hold attribute tests and branches hold the test outcomes.",
+    "B": "Attribute tests are stored in the internal nodes, while leaves terminate the path with a class prediction.",
+    "C": "Gain thresholds are stopping criteria used while building the tree and are not nodes of it.",
+    "D": "A leaf has no subtree beneath it; pruning replaces a subtree with a leaf."
+   },
+   "topic": "Decision Trees"
+  },
+  {
+   "id": "dtr-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "Entropy of the parent is 0.940. Splitting on attribute A gives children with weighted entropy 0.693. What is the gain, and what does it tell us?",
+   "options": {
+    "A": "0.247, a reduction in uncertainty about the class",
+    "B": "1.633, a strong improvement",
+    "C": "0.693, the quality of the split",
+    "D": "0.940, since the parent entropy is the gain"
+   },
+   "answer": "A",
+   "explanation": "Gain = 0.940 - 0.693 = 0.247, the expected reduction in entropy from knowing attribute A.",
+   "why": {
+    "A": "Correct: Gain = 0.940 - 0.693 = 0.247, the expected reduction in entropy from knowing attribute A.",
+    "B": "1.633 adds the two entropies, whereas gain is the parent entropy minus the weighted child entropy.",
+    "C": "0.693 is the remaining weighted entropy after the split and not the gain.",
+    "D": "The parent entropy is the starting uncertainty and the gain is how much of it the split removes."
+   },
+   "topic": "Decision Trees"
+  },
+  {
+   "id": "dtr-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "Which of the following is a typical advantage of decision trees?",
+   "options": {
+    "A": "The resulting model is easy to interpret as if-then rules",
+    "B": "They are always more accurate than ensembles",
+    "C": "They are unaffected by small changes in the training data",
+    "D": "They need no handling of overfitting"
+   },
+   "answer": "A",
+   "explanation": "A path from root to leaf is a readable rule, which makes trees easy to explain.",
+   "why": {
+    "A": "Correct: A path from root to leaf is a readable rule, which makes trees easy to explain.",
+    "B": "Ensembles such as random forests usually reach higher accuracy than a single tree.",
+    "C": "Trees are unstable, so small changes in the data may change the structure considerably.",
+    "D": "Trees readily overfit if grown fully, so pruning or depth limits are needed."
+   },
+   "topic": "Decision Trees"
+  }
+ ]
+}

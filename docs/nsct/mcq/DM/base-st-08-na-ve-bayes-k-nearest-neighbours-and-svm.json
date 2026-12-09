@@ -1,0 +1,246 @@
+{
+ "course": "DM",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "nbs-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "Why is Naïve Bayes called \"naïve\"?",
+   "options": {
+    "A": "It assumes the attributes are conditionally independent given the class",
+    "B": "It ignores the class label",
+    "C": "It only uses a single attribute",
+    "D": "It cannot use probabilities"
+   },
+   "answer": "A",
+   "explanation": "The naive assumption lets the likelihood factorise as the product of P(x_k | C) over the attributes.",
+   "why": {
+    "A": "Correct: The naive assumption lets the likelihood factorise as the product of P(x_k | C) over the attributes.",
+    "B": "Naive Bayes uses the class label, since the posterior is computed per class.",
+    "C": "It uses all attributes, multiplying their conditional probabilities.",
+    "D": "Probabilities are the core of Naive Bayes, which is a probabilistic classifier."
+   },
+   "topic": "Naïve Bayes, k-Nearest Neighbours and SVM"
+  },
+  {
+   "id": "nbs-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "k-nearest neighbours is called a lazy learner because:",
+   "options": {
+    "A": "It builds no model during training and defers the work to prediction time",
+    "B": "It learns slowly from large data sets",
+    "C": "It ignores the class labels",
+    "D": "It always uses k = 1"
+   },
+   "answer": "A",
+   "explanation": "k-NN just stores the training data and computes distances when a query arrives.",
+   "why": {
+    "A": "Correct: k-NN just stores the training data and computes distances when a query arrives.",
+    "B": "Lazy refers to deferring computation, not to the learning speed of the training algorithm.",
+    "C": "Class labels of the neighbours are in fact used for the majority vote, so k-NN does not ignore them.",
+    "D": "k is a tunable parameter that can be any positive integer, so k-NN is not restricted to k = 1."
+   },
+   "topic": "Naïve Bayes, k-Nearest Neighbours and SVM"
+  },
+  {
+   "id": "nbs-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Prior probabilities are P(Yes) = 0.6 and P(No) = 0.4. For a record, P(x1|Yes) = 0.5, P(x2|Yes) = 0.5, P(x1|No) = 0.5, P(x2|No) = 0.5. What is the Naive Bayes posterior probability of Yes?",
+   "options": {
+    "A": "0.6",
+    "B": "0.15",
+    "C": "0.25",
+    "D": "0.5"
+   },
+   "answer": "A",
+   "explanation": "Unnormalised scores are 0.6 x 0.25 = 0.15 and 0.4 x 0.25 = 0.10, so the posterior of Yes is 0.15/0.25 = 0.6.",
+   "why": {
+    "A": "Correct: Unnormalised scores are 0.6 x 0.25 = 0.15 and 0.4 x 0.25 = 0.10, so the posterior of Yes is 0.15/0.25 = 0.6.",
+    "B": "0.15 is the unnormalised score for Yes, which has not been divided by the sum of both class scores.",
+    "C": "0.25 is the product of likelihoods only and omits the prior and the normalisation.",
+    "D": "0.5 would apply with equal priors, but the prior of Yes is 0.6."
+   },
+   "topic": "Naïve Bayes, k-Nearest Neighbours and SVM"
+  },
+  {
+   "id": "nbs-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "In Naive Bayes a categorical value never appears with class C in the training data, so P(x|C) = 0. What is the standard fix?",
+   "options": {
+    "A": "Laplace (add-one) smoothing",
+    "B": "Drop the class C from the problem",
+    "C": "Multiply the zero by the prior",
+    "D": "Replace the zero by the maximum probability"
+   },
+   "answer": "A",
+   "explanation": "Adding one to each count avoids zero probabilities that would wipe out the whole product.",
+   "why": {
+    "A": "Correct: Adding one to each count avoids zero probabilities that would wipe out the whole product.",
+    "B": "Dropping the class would remove a valid outcome from the problem.",
+    "C": "Multiplying a zero by the prior still gives zero and does not solve anything.",
+    "D": "Setting the probability to the maximum would greatly overstate an unseen event."
+   },
+   "topic": "Naïve Bayes, k-Nearest Neighbours and SVM"
+  },
+  {
+   "id": "nbs-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "With Laplace smoothing, 0 of 10 records of class C have value v for an attribute with 2 possible values. What is the smoothed estimate of P(v|C)?",
+   "options": {
+    "A": "1/12",
+    "B": "0",
+    "C": "1/10",
+    "D": "1/2"
+   },
+   "answer": "A",
+   "explanation": "Add 1 to the count and the number of values (2) to the denominator: (0 + 1)/(10 + 2) = 1/12.",
+   "why": {
+    "A": "Correct: Add 1 to the count and the number of values (2) to the denominator: (0 + 1)/(10 + 2) = 1/12.",
+    "B": "Zero is the unsmoothed estimate that smoothing is meant to avoid.",
+    "C": "1/10 adds one to the numerator but forgets to add the number of values to the denominator.",
+    "D": "1/2 would be the estimate with no data, not the smoothed estimate after 10 observations."
+   },
+   "topic": "Naïve Bayes, k-Nearest Neighbours and SVM"
+  },
+  {
+   "id": "nbs-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Three nearest neighbours of a query have labels A, B and A. With k = 3 and majority voting, what is the predicted class?",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "Tie",
+    "D": "Cannot be determined"
+   },
+   "answer": "A",
+   "explanation": "Two of the three votes are for A, so A wins the majority vote.",
+   "why": {
+    "A": "Correct: Two of the three votes are for A, so A wins the majority vote.",
+    "B": "B receives only one of the three votes against two for A, so it cannot win the majority vote.",
+    "C": "There is no tie because three votes with two classes always produce a majority.",
+    "D": "The label can be determined since the neighbours and their labels are known."
+   },
+   "topic": "Naïve Bayes, k-Nearest Neighbours and SVM"
+  },
+  {
+   "id": "nbs-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Why should attributes be normalised before using k-NN with Euclidean distance?",
+   "options": {
+    "A": "An attribute with a large range would otherwise dominate the distance",
+    "B": "Because k-NN cannot read raw numbers",
+    "C": "Because normalisation chooses the value of k",
+    "D": "To convert numeric attributes into class labels"
+   },
+   "answer": "A",
+   "explanation": "Distance sums squared differences, so large-scale attributes such as salary would swamp small-scale ones such as age.",
+   "why": {
+    "A": "Correct: Distance sums squared differences, so large-scale attributes such as salary would swamp small-scale ones such as age.",
+    "B": "k-NN reads raw numbers perfectly well; the issue is scale and not readability.",
+    "C": "The value of k is chosen separately, for example by cross-validation.",
+    "D": "Normalisation rescales values and does not create class labels."
+   },
+   "topic": "Naïve Bayes, k-Nearest Neighbours and SVM"
+  },
+  {
+   "id": "nbs-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "A linear SVM has weight vector w = (3, 4). What is the width of the margin between the two supporting hyperplanes?",
+   "options": {
+    "A": "0.4",
+    "B": "5",
+    "C": "10",
+    "D": "0.2"
+   },
+   "answer": "A",
+   "explanation": "Margin = 2/||w|| and ||w|| = sqrt(9 + 16) = 5, so the margin is 2/5 = 0.4.",
+   "why": {
+    "A": "Correct: Margin = 2/||w|| and ||w|| = sqrt(9 + 16) = 5, so the margin is 2/5 = 0.4.",
+    "B": "5 is the length of w itself, not the margin, which is 2 divided by that length.",
+    "C": "10 is 2 times the norm of w, which inverts the formula, since the margin is 2 divided by the norm.",
+    "D": "0.2 would be 1/||w||, half the full margin width, which is the distance on one side only."
+   },
+   "topic": "Naïve Bayes, k-Nearest Neighbours and SVM"
+  },
+  {
+   "id": "nbs-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "Which records determine the position of the SVM separating hyperplane?",
+   "options": {
+    "A": "The support vectors lying on the margin boundaries",
+    "B": "All training records equally",
+    "C": "Only the records furthest from the boundary",
+    "D": "Only the records of the majority class"
+   },
+   "answer": "A",
+   "explanation": "Only the support vectors have non-zero weight, so removing other points does not move the hyperplane.",
+   "why": {
+    "A": "Correct: Only the support vectors have non-zero weight, so removing other points does not move the hyperplane.",
+    "B": "Points far from the boundary have no influence on the solution.",
+    "C": "The records furthest from the boundary are the least important in a maximum-margin classifier.",
+    "D": "Both classes contribute support vectors, not only the majority class."
+   },
+   "topic": "Naïve Bayes, k-Nearest Neighbours and SVM"
+  },
+  {
+   "id": "nbs-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "What is the purpose of the kernel trick in an SVM?",
+   "options": {
+    "A": "To separate non-linearly separable data by implicitly mapping it into a higher-dimensional space",
+    "B": "To reduce the number of training records",
+    "C": "To convert classification into clustering",
+    "D": "To estimate the prior probabilities of classes"
+   },
+   "answer": "A",
+   "explanation": "A kernel computes inner products in a feature space without computing the mapping explicitly, so a linear separator there is non-linear in the input.",
+   "why": {
+    "A": "Correct: A kernel computes inner products in a feature space without computing the mapping explicitly, so a linear separator there is non-linear in the input.",
+    "B": "Kernels do not reduce the number of records; support vectors are a by-product of training.",
+    "C": "SVMs are supervised classifiers and remain so with a kernel.",
+    "D": "Priors are a Naive Bayes concept and unrelated to SVM kernels."
+   },
+   "topic": "Naïve Bayes, k-Nearest Neighbours and SVM"
+  }
+ ]
+}

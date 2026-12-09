@@ -1,0 +1,246 @@
+{
+ "course": "DM",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "fpg-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "How many times does FP-Growth scan the transaction database to build the FP-tree?",
+   "options": {
+    "A": "Two",
+    "B": "One for each level of itemset size",
+    "C": "Once per candidate itemset",
+    "D": "It does not scan the database at all"
+   },
+   "answer": "A",
+   "explanation": "FP-Growth scans once to find frequent items and once to insert ordered frequent items into the tree.",
+   "why": {
+    "A": "Correct: FP-Growth scans once to find frequent items and once to insert ordered frequent items into the tree.",
+    "B": "A scan for each itemset size is the Apriori approach, which FP-Growth was designed to avoid.",
+    "C": "Scanning once per candidate belongs to candidate-generation methods, and FP-Growth generates no candidates.",
+    "D": "The tree is built from the database, so at least two scans are needed."
+   },
+   "topic": "Frequent Pattern Trees (FP-Growth)"
+  },
+  {
+   "id": "fpg-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "In an FP-tree, the items in each transaction are inserted in which order?",
+   "options": {
+    "A": "Descending order of global support count",
+    "B": "Alphabetical order",
+    "C": "Ascending order of support count",
+    "D": "Order of appearance in the transaction"
+   },
+   "answer": "A",
+   "explanation": "Sorting by descending frequency makes common prefixes shared, which compresses the tree.",
+   "why": {
+    "A": "Correct: Sorting by descending frequency makes common prefixes shared, which compresses the tree.",
+    "B": "Alphabetical order does not maximise prefix sharing, which is the aim of the ordering.",
+    "C": "Ascending support order would put rare items near the root and reduce compression.",
+    "D": "Transaction order would vary between records and prevent a consistent shared-prefix structure."
+   },
+   "topic": "Frequent Pattern Trees (FP-Growth)"
+  },
+  {
+   "id": "fpg-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Which structure links all occurrences of the same item in an FP-tree?",
+   "options": {
+    "A": "The header table with node-links",
+    "B": "The hash tree",
+    "C": "The confusion matrix",
+    "D": "The inverted index"
+   },
+   "answer": "A",
+   "explanation": "The header table stores each frequent item with a pointer to node-links that chain all its nodes in the tree.",
+   "why": {
+    "A": "Correct: The header table stores each frequent item with a pointer to node-links that chain all its nodes in the tree.",
+    "B": "A hash tree is used in Apriori to count candidates efficiently, not in FP-Growth.",
+    "C": "A confusion matrix summarises classifier results and has nothing to do with frequent patterns.",
+    "D": "An inverted index maps terms to documents in text search, not item occurrences in an FP-tree."
+   },
+   "topic": "Frequent Pattern Trees (FP-Growth)"
+  },
+  {
+   "id": "fpg-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "The conditional pattern base of an item in FP-Growth consists of:",
+   "options": {
+    "A": "The prefix paths in the tree that end at that item, with their counts",
+    "B": "All transactions that do not contain the item",
+    "C": "A list of association rules having the item as consequent",
+    "D": "The candidate itemsets of the next level"
+   },
+   "answer": "A",
+   "explanation": "The conditional pattern base collects the prefix paths leading to the item, each with the count of the item on that path.",
+   "why": {
+    "A": "Correct: The conditional pattern base collects the prefix paths leading to the item, each with the count of the item on that path.",
+    "B": "Transactions without the item are irrelevant to mining patterns involving it.",
+    "C": "Association rules are generated from frequent itemsets after mining, not used as the pattern base.",
+    "D": "FP-Growth does not build candidate itemsets of the next level; that is Apriori."
+   },
+   "topic": "Frequent Pattern Trees (FP-Growth)"
+  },
+  {
+   "id": "fpg-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Which is a main advantage of FP-Growth over Apriori?",
+   "options": {
+    "A": "It avoids candidate generation and uses a compact tree",
+    "B": "It finds rules with higher confidence",
+    "C": "It works only on small data",
+    "D": "It does not need a minimum support threshold"
+   },
+   "answer": "A",
+   "explanation": "FP-Growth mines patterns directly from the compressed tree using divide-and-conquer, so it avoids candidate generation.",
+   "why": {
+    "A": "Correct: FP-Growth mines patterns directly from the compressed tree using divide-and-conquer, so it avoids candidate generation.",
+    "B": "Both algorithms find the same frequent itemsets, so rule confidence is not changed by choosing FP-Growth.",
+    "C": "FP-Growth is designed to scale better than Apriori, not to restrict itself to small data.",
+    "D": "A minimum support threshold is required to decide which items enter the tree, so FP-Growth still needs it."
+   },
+   "topic": "Frequent Pattern Trees (FP-Growth)"
+  },
+  {
+   "id": "fpg-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Frequent items with counts: a:8, b:7, c:5, d:3 (min support count 3). Transaction {d, b, a, e} has item e infrequent. In what order is it inserted into the tree?",
+   "options": {
+    "A": "a, b, d",
+    "B": "d, b, a",
+    "C": "b, a, d",
+    "D": "a, b, d, e"
+   },
+   "answer": "A",
+   "explanation": "Infrequent e is dropped and the rest are sorted by descending count: a(8), b(7), d(3).",
+   "why": {
+    "A": "Correct: Infrequent e is dropped and the rest are sorted by descending count: a(8), b(7), d(3).",
+    "B": "d, b, a is ascending count order, which does not put common items at the top.",
+    "C": "b, a, d breaks the descending order since a has a higher count than b.",
+    "D": "Including e keeps an infrequent item, but items below minimum support are removed before insertion."
+   },
+   "topic": "Frequent Pattern Trees (FP-Growth)"
+  },
+  {
+   "id": "fpg-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Two transactions after ordering are {a, b, c} and {a, b, d}. How many nodes does the FP-tree have below the root?",
+   "options": {
+    "A": "4",
+    "B": "6",
+    "C": "3",
+    "D": "2"
+   },
+   "answer": "A",
+   "explanation": "Shared prefix a and b gives two nodes, then c and d are separate children, so 4 nodes in total.",
+   "why": {
+    "A": "Correct: Shared prefix a and b gives two nodes, then c and d are separate children, so 4 nodes in total.",
+    "B": "6 would be the node count with no prefix sharing, treating the transactions independently.",
+    "C": "3 would count only one of c or d, but both branches need their own node.",
+    "D": "2 counts only the shared prefix nodes a and b and omits the diverging c and d nodes."
+   },
+   "topic": "Frequent Pattern Trees (FP-Growth)"
+  },
+  {
+   "id": "fpg-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "Why can FP-Growth be slower or run out of memory on extremely sparse data with very many distinct items?",
+   "options": {
+    "A": "Little prefix sharing makes the tree large",
+    "B": "It must still generate every candidate pair",
+    "C": "It can only handle binary attributes with a class label",
+    "D": "The header table cannot store item names"
+   },
+   "answer": "A",
+   "explanation": "With sparse data transactions seldom share prefixes, so the tree approaches the size of the database and loses its compression benefit.",
+   "why": {
+    "A": "Correct: With sparse data transactions seldom share prefixes, so the tree approaches the size of the database and loses its compression benefit.",
+    "B": "FP-Growth never generates candidate pairs, so the problem is not candidate explosion.",
+    "C": "It handles plain transaction data without any class label, since frequent-pattern mining is unsupervised.",
+    "D": "The header table is only a list of items with pointers and is not the limiting structure."
+   },
+   "topic": "Frequent Pattern Trees (FP-Growth)"
+  },
+  {
+   "id": "fpg-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "In FP-Growth, if a conditional FP-tree for item x consists of a single path, how are frequent patterns obtained?",
+   "options": {
+    "A": "By enumerating all combinations of the items on the path combined with x",
+    "B": "By scanning the whole database again",
+    "C": "By sorting the path alphabetically",
+    "D": "By removing the path from the tree"
+   },
+   "answer": "A",
+   "explanation": "A single prefix path lets all item combinations on that path, each with x, be generated directly without further recursion.",
+   "why": {
+    "A": "Correct: A single prefix path lets all item combinations on that path, each with x, be generated directly without further recursion.",
+    "B": "No further database scan is needed because the tree already summarises the transactions.",
+    "C": "Sorting does not produce patterns; the combinations must be enumerated.",
+    "D": "Removing the path would discard the patterns instead of generating them."
+   },
+   "topic": "Frequent Pattern Trees (FP-Growth)"
+  },
+  {
+   "id": "fpg-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Which sentence about FP-Growth results compared with Apriori is correct?",
+   "options": {
+    "A": "They produce the same set of frequent itemsets for the same minimum support",
+    "B": "FP-Growth finds only closed itemsets while Apriori finds maximal ones",
+    "C": "FP-Growth produces more rules because of its tree structure",
+    "D": "Apriori finds frequent itemsets that FP-Growth cannot find"
+   },
+   "answer": "A",
+   "explanation": "Both algorithms are exact for the given minimum support, so only efficiency differs.",
+   "why": {
+    "A": "Correct: Both algorithms are exact for the given minimum support, so only efficiency differs.",
+    "B": "FP-Growth does not restrict itself to closed itemsets, and Apriori does not restrict itself to maximal ones.",
+    "C": "The number of rules depends on frequent itemsets and the confidence threshold, not on the tree.",
+    "D": "Apriori finds the same frequent itemsets; there are none it finds that FP-Growth cannot."
+   },
+   "topic": "Frequent Pattern Trees (FP-Growth)"
+  }
+ ]
+}

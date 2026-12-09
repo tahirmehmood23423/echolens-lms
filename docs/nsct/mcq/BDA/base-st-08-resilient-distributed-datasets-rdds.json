@@ -1,0 +1,252 @@
+{
+ "course": "BDA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "rdd-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which is true of an RDD?",
+   "options": {
+    "A": "It is an immutable, partitioned collection that can be processed in parallel",
+    "B": "It is a mutable single-machine array",
+    "C": "It is a SQL table",
+    "D": "It always stores data on disk only"
+   },
+   "answer": "A",
+   "explanation": "RDDs are immutable distributed collections that transformations turn into new RDDs.",
+   "why": {
+    "A": "Correct: RDDs are immutable distributed collections that transformations turn into new RDDs.",
+    "B": "RDDs are distributed over a cluster and not single-machine arrays.",
+    "C": "SQL tables belong to Spark SQL abstractions, not to the base RDD concept.",
+    "D": "RDDs can be cached in memory and are not restricted to disk."
+   },
+   "topic": "Resilient Distributed Datasets (RDDs)"
+  },
+  {
+   "id": "rdd-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which of these is an action?",
+   "options": {
+    "A": "count()",
+    "B": "map()",
+    "C": "filter()",
+    "D": "flatMap()"
+   },
+   "answer": "A",
+   "explanation": "Actions such as count, collect and saveAsTextFile trigger computation and return results to the driver or storage.",
+   "why": {
+    "A": "Correct: Actions such as count, collect and saveAsTextFile trigger computation and return results to the driver or storage.",
+    "B": "\"map()\" is wrong for this question: map is a transformation that is evaluated lazily.",
+    "C": "\"filter()\" is wrong for this question: filter is a lazy transformation.",
+    "D": "\"flatMap()\" is wrong for this question: flatMap is a lazy transformation."
+   },
+   "topic": "Resilient Distributed Datasets (RDDs)"
+  },
+  {
+   "id": "rdd-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "When does Spark actually start computing the transformations in this code?",
+   "code": "val rdd = sc.textFile(\"data.txt\")\nval words = rdd.map(_.length)\nval n = words.count()",
+   "lang": "scala",
+   "options": {
+    "A": "At the count() call, because transformations are lazy",
+    "B": "At the map call",
+    "C": "At the textFile call",
+    "D": "Never"
+   },
+   "answer": "A",
+   "explanation": "Spark records the lineage and runs the job only when an action is invoked.",
+   "why": {
+    "A": "Correct: Spark records the lineage and runs the job only when an action is invoked.",
+    "B": "\"At the map call\" is wrong for this question: map only records a transformation.",
+    "C": "textFile defines the RDD lazily and does not read the data yet.",
+    "D": "\"Never\" is wrong for this question: count is an action, so the job does run."
+   },
+   "topic": "Resilient Distributed Datasets (RDDs)"
+  },
+  {
+   "id": "rdd-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which operation causes a shuffle (wide dependency)?",
+   "options": {
+    "A": "reduceByKey",
+    "B": "map",
+    "C": "filter",
+    "D": "mapPartitions"
+   },
+   "answer": "A",
+   "explanation": "reduceByKey needs all values of a key together and so redistributes data across partitions.",
+   "why": {
+    "A": "Correct: reduceByKey needs all values of a key together and so redistributes data across partitions.",
+    "B": "map works within each partition, which is a narrow dependency.",
+    "C": "\"filter\" is wrong for this question: filter is applied per partition and needs no shuffle.",
+    "D": "\"mapPartitions\" is wrong for this question: mapPartitions works on partitions independently."
+   },
+   "topic": "Resilient Distributed Datasets (RDDs)"
+  },
+  {
+   "id": "rdd-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "How does Spark recover lost partitions of an RDD?",
+   "options": {
+    "A": "By recomputing them from the lineage graph",
+    "B": "By restoring from a mandatory backup tape",
+    "C": "By asking the user to rerun the job",
+    "D": "It cannot recover"
+   },
+   "answer": "A",
+   "explanation": "The lineage records how each RDD was derived, so lost partitions are recomputed from their parents.",
+   "why": {
+    "A": "Correct: The lineage records how each RDD was derived, so lost partitions are recomputed from their parents.",
+    "B": "\"By restoring from a mandatory backup tape\" is wrong for this question: No tape backup is part of Spark.",
+    "C": "Recovery is automatic and does not require reruns by the user.",
+    "D": "\"It cannot recover\" is wrong for this question: Fault tolerance is a key design goal of RDDs."
+   },
+   "topic": "Resilient Distributed Datasets (RDDs)"
+  },
+  {
+   "id": "rdd-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the default storage level used by rdd.cache()?",
+   "options": {
+    "A": "MEMORY_ONLY",
+    "B": "DISK_ONLY",
+    "C": "MEMORY_AND_DISK_SER",
+    "D": "OFF_HEAP"
+   },
+   "answer": "A",
+   "explanation": "cache() is shorthand for persist(StorageLevel.MEMORY_ONLY).",
+   "why": {
+    "A": "Correct: cache() is shorthand for persist(StorageLevel.MEMORY_ONLY).",
+    "B": "\"DISK_ONLY\" is wrong for this question: DISK_ONLY must be requested with persist.",
+    "C": "MEMORY_AND_DISK_SER is a different option set through persist.",
+    "D": "\"OFF_HEAP\" is wrong for this question: OFF_HEAP is not the default for cache."
+   },
+   "topic": "Resilient Distributed Datasets (RDDs)"
+  },
+  {
+   "id": "rdd-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Why is reduceByKey generally preferred over groupByKey followed by a sum?",
+   "options": {
+    "A": "It combines values locally on each partition before the shuffle, moving less data",
+    "B": "It avoids using keys",
+    "C": "It writes to HDFS",
+    "D": "It does not trigger a shuffle at all"
+   },
+   "answer": "A",
+   "explanation": "Map-side combining reduces the volume of shuffled data.",
+   "why": {
+    "A": "Correct: Map-side combining reduces the volume of shuffled data.",
+    "B": "\"It avoids using keys\" is wrong for this question: Both operations require keys.",
+    "C": "\"It writes to HDFS\" is wrong for this question: Neither writes final results to HDFS by default.",
+    "D": "\"It does not trigger a shuffle at all\" is wrong for this question: reduceByKey still shuffles, just less data."
+   },
+   "topic": "Resilient Distributed Datasets (RDDs)"
+  },
+  {
+   "id": "rdd-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the result of this code?",
+   "code": "val rdd = sc.parallelize(List(1, 2, 3, 4))\nrdd.map(_ * 2).filter(_ > 4).collect()",
+   "lang": "scala",
+   "options": {
+    "A": "Array(6, 8)",
+    "B": "Array(2, 4, 6, 8)",
+    "C": "Array(4)",
+    "D": "Array(1, 2, 3, 4)"
+   },
+   "answer": "A",
+   "explanation": "map doubles to 2, 4, 6, 8, and filter keeps values greater than 4, giving 6 and 8.",
+   "why": {
+    "A": "Correct: map doubles to 2, 4, 6, 8, and filter keeps values greater than 4, giving 6 and 8.",
+    "B": "\"Array(2, 4, 6, 8)\" is wrong for this question: Array(2, 4, 6, 8) skips the filter step.",
+    "C": "The count of survivors is 2 and not 4; Array(4) is not a result.",
+    "D": "\"Array(1, 2, 3, 4)\" is wrong for this question: The original values 1 to 4 are transformed by map."
+   },
+   "topic": "Resilient Distributed Datasets (RDDs)"
+  },
+  {
+   "id": "rdd-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "How many partitions does this RDD have?",
+   "code": "val rdd = sc.parallelize(1 to 10, 4)",
+   "lang": "scala",
+   "options": {
+    "A": "4",
+    "B": "10",
+    "C": "1",
+    "D": "2"
+   },
+   "answer": "A",
+   "explanation": "The second argument of parallelize sets the number of partitions explicitly.",
+   "why": {
+    "A": "Correct: The second argument of parallelize sets the number of partitions explicitly.",
+    "B": "\"10\" is wrong for this question: 10 is the number of elements and not the partition count.",
+    "C": "One partition would result only if specified or with a single core.",
+    "D": "\"2\" is wrong for this question: Two is not what was requested."
+   },
+   "topic": "Resilient Distributed Datasets (RDDs)"
+  },
+  {
+   "id": "rdd-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the purpose of a broadcast variable?",
+   "options": {
+    "A": "To ship a read-only value to each executor once instead of with every task",
+    "B": "To collect results into the driver",
+    "C": "To count events across tasks",
+    "D": "To write to HDFS"
+   },
+   "answer": "A",
+   "explanation": "Broadcasting avoids repeated transfer of large lookup data to tasks.",
+   "why": {
+    "A": "Correct: Broadcasting avoids repeated transfer of large lookup data to tasks.",
+    "B": "Collecting results to the driver is done with actions such as collect.",
+    "C": "\"To count events across tasks\" is wrong for this question: Counting across tasks is the job of accumulators.",
+    "D": "\"To write to HDFS\" is wrong for this question: Writing to HDFS uses save actions."
+   },
+   "topic": "Resilient Distributed Datasets (RDDs)"
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "course": "BDA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "yrn-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What does YARN stand for?",
+   "options": {
+    "A": "Yet Another Resource Negotiator",
+    "B": "Yearly Application Resource Node",
+    "C": "Your Application Runtime Network",
+    "D": "Yet Another Replication Node"
+   },
+   "answer": "A",
+   "explanation": "YARN is the resource management layer introduced in Hadoop 2.",
+   "why": {
+    "A": "Correct: YARN is the resource management layer introduced in Hadoop 2.",
+    "B": "\"Yearly Application Resource Node\" is wrong for this question: It is not an acronym for yearly nodes.",
+    "C": "\"Your Application Runtime Network\" is wrong for this question: It does not stand for a runtime network.",
+    "D": "\"Yet Another Replication Node\" is wrong for this question: Replication is handled by HDFS, not YARN."
+   },
+   "topic": "Resource Management with YARN"
+  },
+  {
+   "id": "yrn-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which YARN component runs on each worker node and manages containers there?",
+   "options": {
+    "A": "NodeManager",
+    "B": "ResourceManager",
+    "C": "NameNode",
+    "D": "ApplicationMaster"
+   },
+   "answer": "A",
+   "explanation": "The NodeManager launches and monitors containers and reports resource usage to the ResourceManager.",
+   "why": {
+    "A": "Correct: The NodeManager launches and monitors containers and reports resource usage to the ResourceManager.",
+    "B": "The ResourceManager runs once for the cluster and does not manage local containers.",
+    "C": "\"NameNode\" is wrong for this question: The NameNode belongs to HDFS.",
+    "D": "The ApplicationMaster is per application and runs inside a container."
+   },
+   "topic": "Resource Management with YARN"
+  },
+  {
+   "id": "yrn-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the role of the ApplicationMaster?",
+   "options": {
+    "A": "It negotiates resources for one application and coordinates its tasks",
+    "B": "It stores HDFS blocks",
+    "C": "It schedules all applications cluster-wide",
+    "D": "It manages the NameNode"
+   },
+   "answer": "A",
+   "explanation": "Each application has its own ApplicationMaster that requests containers from the ResourceManager.",
+   "why": {
+    "A": "Correct: Each application has its own ApplicationMaster that requests containers from the ResourceManager.",
+    "B": "\"It stores HDFS blocks\" is wrong for this question: Blocks are stored by DataNodes.",
+    "C": "\"It schedules all applications cluster-wide\" is wrong for this question: Global scheduling is done by the ResourceManager.",
+    "D": "The NameNode is part of HDFS and unrelated to the ApplicationMaster."
+   },
+   "topic": "Resource Management with YARN"
+  },
+  {
+   "id": "yrn-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is a YARN container?",
+   "options": {
+    "A": "An allocation of resources such as memory and CPU cores on a node",
+    "B": "A Docker image only",
+    "C": "A table in Hive",
+    "D": "A block of HDFS"
+   },
+   "answer": "A",
+   "explanation": "Containers bundle resources in which tasks run.",
+   "why": {
+    "A": "Correct: Containers bundle resources in which tasks run.",
+    "B": "YARN containers are resource allocations, not necessarily Docker images.",
+    "C": "\"A table in Hive\" is wrong for this question: Hive tables are data structures.",
+    "D": "\"A block of HDFS\" is wrong for this question: HDFS blocks are storage units."
+   },
+   "topic": "Resource Management with YARN"
+  },
+  {
+   "id": "yrn-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which YARN scheduler shares resources so that all running applications get an equal share over time?",
+   "options": {
+    "A": "Fair Scheduler",
+    "B": "FIFO Scheduler",
+    "C": "Random Scheduler",
+    "D": "Priority-less Scheduler"
+   },
+   "answer": "A",
+   "explanation": "The Fair Scheduler balances resources among running jobs.",
+   "why": {
+    "A": "Correct: The Fair Scheduler balances resources among running jobs.",
+    "B": "FIFO runs jobs in order of submission, so long jobs can block others.",
+    "C": "\"Random Scheduler\" is wrong for this question: Random is not a YARN scheduler.",
+    "D": "\"Priority-less Scheduler\" is wrong for this question: Priority-less is not a scheduler type."
+   },
+   "topic": "Resource Management with YARN"
+  },
+  {
+   "id": "yrn-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which scheduler divides cluster capacity into queues with guaranteed shares for organisations?",
+   "options": {
+    "A": "Capacity Scheduler",
+    "B": "FIFO Scheduler",
+    "C": "Round-robin DNS",
+    "D": "Delay Scheduler only"
+   },
+   "answer": "A",
+   "explanation": "The Capacity Scheduler gives queues guaranteed minimum capacity and allows sharing of unused capacity.",
+   "why": {
+    "A": "Correct: The Capacity Scheduler gives queues guaranteed minimum capacity and allows sharing of unused capacity.",
+    "B": "\"FIFO Scheduler\" is wrong for this question: FIFO has a single queue.",
+    "C": "\"Round-robin DNS\" is wrong for this question: Round-robin DNS is for name resolution.",
+    "D": "Delay scheduling is a technique in the Fair Scheduler and is not the queue-capacity model."
+   },
+   "topic": "Resource Management with YARN"
+  },
+  {
+   "id": "yrn-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What happens when a NodeManager fails during a job?",
+   "options": {
+    "A": "The ResourceManager detects it and the affected tasks are rescheduled on other nodes",
+    "B": "The entire cluster stops permanently",
+    "C": "All jobs are deleted",
+    "D": "The NameNode restarts the job"
+   },
+   "answer": "A",
+   "explanation": "YARN and the ApplicationMaster rerun lost tasks elsewhere.",
+   "why": {
+    "A": "Correct: YARN and the ApplicationMaster rerun lost tasks elsewhere.",
+    "B": "\"The entire cluster stops permanently\" is wrong for this question: A single failure does not stop the cluster.",
+    "C": "\"All jobs are deleted\" is wrong for this question: Jobs are not deleted automatically.",
+    "D": "\"The NameNode restarts the job\" is wrong for this question: The NameNode does not schedule jobs."
+   },
+   "topic": "Resource Management with YARN"
+  },
+  {
+   "id": "yrn-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "Why does YARN improve cluster utilisation compared with Hadoop 1.x slots?",
+   "options": {
+    "A": "Resources are allocated flexibly as containers rather than fixed map and reduce slots",
+    "B": "It uses fewer nodes",
+    "C": "It removes the need for HDFS",
+    "D": "It only runs MapReduce"
+   },
+   "answer": "A",
+   "explanation": "Fixed slots could sit idle, whereas containers are sized to each task.",
+   "why": {
+    "A": "Correct: Fixed slots could sit idle, whereas containers are sized to each task.",
+    "B": "\"It uses fewer nodes\" is wrong for this question: The number of nodes is unaffected.",
+    "C": "\"It removes the need for HDFS\" is wrong for this question: HDFS remains the storage layer.",
+    "D": "\"It only runs MapReduce\" is wrong for this question: YARN supports several frameworks and not just MapReduce."
+   },
+   "topic": "Resource Management with YARN"
+  },
+  {
+   "id": "yrn-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which service accepts application submissions from clients in YARN?",
+   "options": {
+    "A": "ResourceManager",
+    "B": "DataNode",
+    "C": "NameNode",
+    "D": "Secondary NameNode"
+   },
+   "answer": "A",
+   "explanation": "Clients submit to the ResourceManager, which starts the ApplicationMaster.",
+   "why": {
+    "A": "Correct: Clients submit to the ResourceManager, which starts the ApplicationMaster.",
+    "B": "\"DataNode\" is wrong for this question: DataNodes store data.",
+    "C": "\"NameNode\" is wrong for this question: The NameNode handles file system metadata.",
+    "D": "\"Secondary NameNode\" is wrong for this question: The Secondary NameNode performs checkpoints."
+   },
+   "topic": "Resource Management with YARN"
+  },
+  {
+   "id": "yrn-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which YARN feature removes the ResourceManager as a single point of failure?",
+   "options": {
+    "A": "ResourceManager High Availability with active and standby instances",
+    "B": "A bigger disk",
+    "C": "More containers",
+    "D": "A faster network"
+   },
+   "answer": "A",
+   "explanation": "An active-standby pair coordinated by ZooKeeper allows failover.",
+   "why": {
+    "A": "Correct: An active-standby pair coordinated by ZooKeeper allows failover.",
+    "B": "\"A bigger disk\" is wrong for this question: A bigger disk does not give failover.",
+    "C": "\"More containers\" is wrong for this question: More containers do not protect the ResourceManager.",
+    "D": "\"A faster network\" is wrong for this question: Network speed does not provide redundancy."
+   },
+   "topic": "Resource Management with YARN"
+  }
+ ]
+}

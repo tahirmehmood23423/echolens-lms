@@ -1,0 +1,355 @@
+{
+ "course": "DM",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "An analyst applies Apriori on transactions, then manually removes rules that state that customers who buy a laptop also buy a laptop bag as these are obvious. Which KDD concept does this removal illustrate?",
+   "options": {
+    "A": "Pattern evaluation using interestingness (novelty)",
+    "B": "Data cleaning",
+    "C": "Data integration",
+    "D": "Data selection"
+   },
+   "answer": "A",
+   "explanation": "Filtering out valid but obvious patterns applies interestingness criteria such as novelty in the evaluation stage.",
+   "why": {
+    "A": "Correct: Filtering out valid but obvious patterns applies interestingness criteria such as novelty in the evaluation stage.",
+    "B": "Cleaning removes noise and inconsistencies in the data, not patterns.",
+    "C": "Integration merges multiple sources and happens before mining.",
+    "D": "Selection picks the relevant data for the task before mining and does not judge patterns."
+   },
+   "topic": "Introduction to Data Mining and Basic Concepts"
+  },
+  {
+   "id": "sf-002",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "A data set has values 1, 2, 3, 4, 100. After min-max normalisation to the range 0 to 1, what is the approximate normalised value of 4, and what does this reveal?",
+   "options": {
+    "A": "About 0.03: the outlier compresses the normal values",
+    "B": "0.75: all values are evenly spread",
+    "C": "0.04: values are scaled by the mean",
+    "D": "1: it becomes the maximum"
+   },
+   "answer": "A",
+   "explanation": "(4 - 1)/(100 - 1) = 3/99 = 0.03, so all normal values lie within 0.03 of each other because of the outlier.",
+   "why": {
+    "A": "Correct: (4 - 1)/(100 - 1) = 3/99 = 0.03, so all normal values lie within 0.03 of each other because of the outlier.",
+    "B": "0.75 would be correct only if the maximum were 5 instead of 100, since (4 - 1)/(5 - 1) = 0.75.",
+    "C": "Min-max does not use the mean, and 4/100 is a miscalculation of the formula.",
+    "D": "Only the maximum value 100 maps to 1 under min-max scaling; the value 4 maps to a small number near 0."
+   },
+   "topic": "Data Pre-processing Techniques"
+  },
+  {
+   "id": "sf-003",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "For sample values 2, 4, 6, 8 what is the sample standard deviation (divide by n - 1) to two decimals?",
+   "options": {
+    "A": "2.58",
+    "B": "2.24",
+    "C": "6.67",
+    "D": "5.00"
+   },
+   "answer": "A",
+   "explanation": "The mean is 5, squared deviations total 9 + 1 + 1 + 9 = 20, variance 20/3 = 6.67 and the standard deviation is sqrt(6.67) = 2.58.",
+   "why": {
+    "A": "Correct: The mean is 5, squared deviations total 9 + 1 + 1 + 9 = 20, variance 20/3 = 6.67 and the standard deviation is sqrt(6.67) = 2.58.",
+    "B": "2.24 is the population standard deviation sqrt(20/4), which divides by n instead of n - 1.",
+    "C": "6.67 is the sample variance 20/3 and has not yet been square-rooted to give a standard deviation.",
+    "D": "5.00 is the mean of the four values and is a measure of centre, not of dispersion."
+   },
+   "topic": "Summary Statistics and Data Exploration"
+  },
+  {
+   "id": "sf-004",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "Frequent 2-itemsets are {A,B}, {A,C}, {B,C}, {B,D}. Which candidate 3-itemsets survive Apriori join and prune before counting?",
+   "options": {
+    "A": "{A,B,C} only",
+    "B": "{A,B,C} and {B,C,D}",
+    "C": "{A,B,D} only",
+    "D": "All four items together"
+   },
+   "answer": "A",
+   "explanation": "{A,B,C} has all its 2-subsets frequent. {B,C,D} needs {C,D}, and {A,B,D} needs {A,D}; neither is frequent, so they are pruned.",
+   "why": {
+    "A": "Correct: {A,B,C} has all its 2-subsets frequent. {B,C,D} needs {C,D}, and {A,B,D} needs {A,D}; neither is frequent, so they are pruned.",
+    "B": "{B,C,D} contains {C,D}, which is not frequent, so it is pruned.",
+    "C": "{A,B,D} contains {A,D}, which is not frequent, so it is pruned.",
+    "D": "A 4-itemset is not formed at the 3-itemset stage, since candidates of size 3 are generated from 2-itemsets."
+   },
+   "topic": "Association Rule Mining: Apriori"
+  },
+  {
+   "id": "sf-005",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "Which situation makes the FP-tree most compact?",
+   "options": {
+    "A": "Many transactions that share long common prefixes after frequency ordering",
+    "B": "All transactions have completely different items",
+    "C": "There are no frequent items",
+    "D": "Each transaction contains a single item only"
+   },
+   "answer": "A",
+   "explanation": "Shared prefixes are merged into the same path with counts, so highly similar transactions compress well.",
+   "why": {
+    "A": "Correct: Shared prefixes are merged into the same path with counts, so highly similar transactions compress well.",
+    "B": "Completely different items share no prefixes, so the tree is as large as the data.",
+    "C": "With no frequent items the tree has no nodes, but this is not a case of compressing frequent data.",
+    "D": "Single-item transactions create short branches without long prefix sharing."
+   },
+   "topic": "Frequent Pattern Trees (FP-Growth)"
+  },
+  {
+   "id": "sf-006",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "A test set has 90 negatives and 10 positives. The classifier finds 5 of the 10 positives and wrongly labels 9 negatives as positive. What are its precision and recall for the positive class?",
+   "options": {
+    "A": "Precision about 0.36 and recall 0.5",
+    "B": "Precision 0.5 and recall about 0.36",
+    "C": "Precision 0.5 and recall 0.5",
+    "D": "Precision about 0.36 and recall about 0.36"
+   },
+   "answer": "A",
+   "explanation": "TP = 5 and FP = 9 give precision 5/14 = 0.36, and FN = 5 gives recall 5/10 = 0.5.",
+   "why": {
+    "A": "Correct: TP = 5 and FP = 9 give precision 5/14 = 0.36, and FN = 5 gives recall 5/10 = 0.5.",
+    "B": "Swapping the values confuses the false positives with false negatives.",
+    "C": "Precision is lowered by the 9 false positives and cannot equal recall here.",
+    "D": "Recall is 5 of 10 actual positives, which is 0.5 and not 0.36."
+   },
+   "topic": "Introduction to Classification and Evaluation"
+  },
+  {
+   "id": "sf-007",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "Which situation commonly leads a fully grown decision tree to overfit?",
+   "options": {
+    "A": "Growing until every leaf is pure, including leaves fitted to noisy records",
+    "B": "Restricting the maximum depth to 3",
+    "C": "Requiring a large minimum number of records per leaf",
+    "D": "Stopping when the gain falls below a threshold"
+   },
+   "answer": "A",
+   "explanation": "A tree allowed to fit every training record learns noise as rules that do not generalise.",
+   "why": {
+    "A": "Correct: A tree allowed to fit every training record learns noise as rules that do not generalise.",
+    "B": "A shallow depth limit is pre-pruning and reduces overfitting.",
+    "C": "A large minimum leaf size prevents tiny leaves that fit noisy records, so it combats overfitting.",
+    "D": "A gain threshold stops unhelpful splits, again reducing overfitting."
+   },
+   "topic": "Decision Trees"
+  },
+  {
+   "id": "sf-008",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "A Naive Bayes classifier has P(Spam) = 0.3, P(word|Spam) = 0.8 and P(word|Ham) = 0.1. Which is the posterior P(Spam | word), using a single word?",
+   "options": {
+    "A": "0.77",
+    "B": "0.24",
+    "C": "0.8",
+    "D": "0.3"
+   },
+   "answer": "A",
+   "explanation": "Spam score is 0.3 x 0.8 = 0.24 and ham score is 0.7 x 0.1 = 0.07, so the posterior is 0.24/0.31 = 0.77.",
+   "why": {
+    "A": "Correct: Spam score is 0.3 x 0.8 = 0.24 and ham score is 0.7 x 0.1 = 0.07, so the posterior is 0.24/0.31 = 0.77.",
+    "B": "0.24 is the unnormalised spam score and must be divided by the total of 0.31.",
+    "C": "0.8 is the likelihood of the word given spam and not the posterior.",
+    "D": "0.3 is only the prior probability of spam before observing the word, not the posterior after seeing it."
+   },
+   "topic": "Naïve Bayes, k-Nearest Neighbours and SVM"
+  },
+  {
+   "id": "sf-009",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "Points 2, 4, 20 are clustered with k = 1. Which centre minimises the sum of absolute deviations and what is it?",
+   "options": {
+    "A": "The median, 4",
+    "B": "The mean, 8.67",
+    "C": "The midrange, 11",
+    "D": "The mode, 2"
+   },
+   "answer": "A",
+   "explanation": "The median minimises absolute deviations, which is why k-medians uses it, and for these values it is 4.",
+   "why": {
+    "A": "Correct: The median minimises absolute deviations, which is why k-medians uses it, and for these values it is 4.",
+    "B": "The mean minimises squared deviations, which is used by k-means.",
+    "C": "The midrange is determined by the extremes and does not minimise absolute deviation.",
+    "D": "The mode is not defined here as each value occurs once, and the smallest is not a centre."
+   },
+   "topic": "Partitioning Clustering: k-means and k-medians"
+  },
+  {
+   "id": "sf-010",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "Which pair of clustering algorithms can find arbitrarily shaped clusters and does not need the number of clusters in advance?",
+   "options": {
+    "A": "DBSCAN and single-link hierarchical clustering",
+    "B": "k-means and k-medoids",
+    "C": "k-means and SOM with fixed grid size",
+    "D": "Complete-link and k-modes"
+   },
+   "answer": "A",
+   "explanation": "DBSCAN infers the number of clusters from density, and single-link dendrograms can be cut at any level and follow chains of points.",
+   "why": {
+    "A": "Correct: DBSCAN infers the number of clusters from density, and single-link dendrograms can be cut at any level and follow chains of points.",
+    "B": "k-means and k-medoids both require k and favour compact shapes.",
+    "C": "A SOM has a predefined grid size and k-means needs k, so neither infers the number of clusters.",
+    "D": "k-modes needs k and complete link favours compact clusters, so this pair fits neither requirement."
+   },
+   "topic": "Hierarchical Clustering and Self-Organising Maps"
+  },
+  {
+   "id": "sf-011",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "In an isolated sensor reading stream, 5 consecutive readings of 0 occur, although each value of 0 happens normally. Which kind of anomaly is this?",
+   "options": {
+    "A": "Collective anomaly",
+    "B": "Point anomaly",
+    "C": "Contextual outlier by time of day only",
+    "D": "Class imbalance"
+   },
+   "answer": "A",
+   "explanation": "The sequence as a group is abnormal even though each individual value is normal.",
+   "why": {
+    "A": "Correct: The sequence as a group is abnormal even though each individual value is normal.",
+    "B": "A point anomaly would require a single abnormal value, whereas each reading here is individually normal.",
+    "C": "No contextual attribute such as time of day is needed to identify the pattern.",
+    "D": "Class imbalance describes label proportions in supervised data."
+   },
+   "topic": "Outlier and Anomaly Detection"
+  },
+  {
+   "id": "sf-012",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "A page has two in-links and PageRank is computed with a damping factor of 0.85. What happens if d is lowered to 0.5?",
+   "options": {
+    "A": "Links matter less and random jumps matter more, so PageRanks become more uniform",
+    "B": "Links matter more and PageRanks become less uniform",
+    "C": "PageRank stops converging",
+    "D": "All PageRanks become 0"
+   },
+   "answer": "A",
+   "explanation": "A lower d increases the random-jump probability, which spreads rank more evenly over pages.",
+   "why": {
+    "A": "Correct: A lower d increases the random-jump probability, which spreads rank more evenly over pages.",
+    "B": "Raising the influence of links would need a higher d, not a lower one.",
+    "C": "PageRank still converges for any damping value below 1, so lowering d does not stop the iteration.",
+    "D": "The random-jump term (1 - d)/N is always positive, so every page keeps a positive PageRank."
+   },
+   "topic": "Web and Social Network Mining"
+  },
+  {
+   "id": "sf-013",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "Which pair correctly matches an emerging issue with a response?",
+   "options": {
+    "A": "Concept drift and model retraining on recent data",
+    "B": "Data privacy and publishing raw personal records",
+    "C": "Class imbalance and removing the minority class",
+    "D": "Scalability and using only one machine"
+   },
+   "answer": "A",
+   "explanation": "Retraining or updating on recent data is the standard response to drift in the data distribution.",
+   "why": {
+    "A": "Correct: Retraining or updating on recent data is the standard response to drift in the data distribution.",
+    "B": "Publishing raw personal records worsens privacy risks and is not a remedy for them.",
+    "C": "Removing the minority class makes imbalance worse by removing the cases of interest.",
+    "D": "Single-machine processing is the cause of scalability limits."
+   },
+   "topic": "Data Mining Trends and Research Frontiers"
+  },
+  {
+   "id": "sf-014",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Why does this predict call fail on a single sample?",
+   "code": "clf = DecisionTreeClassifier().fit(X_train, y_train)\nprint(clf.predict([5.1, 3.5]))",
+   "lang": "python",
+   "options": {
+    "A": "predict expects a 2-D array of samples, so a single row must be reshaped, for example [[5.1, 3.5]]",
+    "B": "The model must be fitted after predicting",
+    "C": "predict cannot take numeric input",
+    "D": "fit returns the predictions directly"
+   },
+   "answer": "A",
+   "explanation": "scikit-learn estimators require a 2-D array of shape (n_samples, n_features), so a flat list raises an error.",
+   "why": {
+    "A": "Correct: scikit-learn estimators require a 2-D array of shape (n_samples, n_features), so a flat list raises an error.",
+    "B": "Predictions come after fit, so fitting first is correct in the code.",
+    "C": "predict takes numeric feature arrays, which is its normal input.",
+    "D": "fit returns the estimator itself, and predict returns the predictions."
+   },
+   "topic": "Implementing Data Mining in Python"
+  },
+  {
+   "id": "sf-015",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "In this k-means code, what does the inertia_ attribute hold?",
+   "code": "km = KMeans(n_clusters=3, random_state=0).fit(X)\nprint(km.inertia_)",
+   "lang": "python",
+   "options": {
+    "A": "The sum of squared distances of samples to their closest centroid",
+    "B": "The number of clusters",
+    "C": "The silhouette score",
+    "D": "The label of each sample"
+   },
+   "answer": "A",
+   "explanation": "inertia_ is the within-cluster SSE that k-means minimises.",
+   "why": {
+    "A": "Correct: inertia_ is the within-cluster SSE that k-means minimises.",
+    "B": "The number of clusters is the n_clusters parameter, given as an input rather than reported by inertia_.",
+    "C": "The silhouette score comes from metrics.silhouette_score and not from inertia_.",
+    "D": "The cluster assignment of each sample is held in the labels_ attribute and not in inertia_."
+   },
+   "topic": "Partitioning Clustering: k-means and k-medians"
+  }
+ ]
+}

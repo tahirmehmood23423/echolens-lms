@@ -1,0 +1,250 @@
+{
+ "course": "DVIZ",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "imp-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "Which pandas method gives count, mean, standard deviation and quartiles of numeric columns?",
+   "options": {
+    "A": "df.describe()",
+    "B": "df.head()",
+    "C": "df.shape",
+    "D": "df.columns"
+   },
+   "answer": "A",
+   "explanation": "describe returns a summary of counts and basic statistics.",
+   "why": {
+    "A": "Correct: describe returns a summary of counts and basic statistics.",
+    "B": "\"df.head()\" is wrong for this question: head shows only the first rows.",
+    "C": "\"df.shape\" is wrong for this question: shape gives the number of rows and columns.",
+    "D": "\"df.columns\" is wrong for this question: columns lists the column names."
+   },
+   "topic": "Implementing EDA in R and Python"
+  },
+  {
+   "id": "imp-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "Which R function gives a quick summary of each variable in a data frame?",
+   "options": {
+    "A": "summary(df)",
+    "B": "head(df)",
+    "C": "nrow(df)",
+    "D": "names(df)"
+   },
+   "answer": "A",
+   "explanation": "summary reports minimum, quartiles, mean and maximum for numeric columns and counts for factors.",
+   "why": {
+    "A": "Correct: summary reports minimum, quartiles, mean and maximum for numeric columns and counts for factors.",
+    "B": "\"head(df)\" is wrong for this question: head returns only the top rows.",
+    "C": "\"nrow(df)\" is wrong for this question: nrow returns just the number of rows.",
+    "D": "\"names(df)\" is wrong for this question: names lists the variable names."
+   },
+   "topic": "Implementing EDA in R and Python"
+  },
+  {
+   "id": "imp-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this Python code produce?",
+   "code": "import matplotlib.pyplot as plt\nplt.hist(df['age'], bins=20)\nplt.show()",
+   "lang": "python",
+   "options": {
+    "A": "A histogram of the column age with 20 bins",
+    "B": "A scatter plot of age",
+    "C": "A box plot",
+    "D": "A table of correlations"
+   },
+   "answer": "A",
+   "explanation": "plt.hist draws a histogram, and bins=20 sets the number of intervals.",
+   "why": {
+    "A": "Correct: plt.hist draws a histogram, and bins=20 sets the number of intervals.",
+    "B": "\"A scatter plot of age\" is wrong for this question: A scatter plot uses plt.scatter with two variables.",
+    "C": "\"A box plot\" is wrong for this question: A box plot would use plt.boxplot or a similar function.",
+    "D": "\"A table of correlations\" is wrong for this question: A correlation table would use df.corr()."
+   },
+   "topic": "Implementing EDA in R and Python"
+  },
+  {
+   "id": "imp-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which seaborn call draws a box plot of income for each education group?",
+   "options": {
+    "A": "sns.boxplot(x=\"education\", y=\"income\", data=df)",
+    "B": "sns.scatterplot(df.income)",
+    "C": "sns.heatmap(df.education)",
+    "D": "sns.histplot(df.education, y=df.income)"
+   },
+   "answer": "A",
+   "explanation": "boxplot with a categorical x and numeric y gives one box per group.",
+   "why": {
+    "A": "Correct: boxplot with a categorical x and numeric y gives one box per group.",
+    "B": "scatterplot draws point relationships between two variables rather than boxes.",
+    "C": "\"sns.heatmap(df.education)\" is wrong for this question: heatmap displays a matrix of values with colours.",
+    "D": "histplot of the categories would not produce one box per group."
+   },
+   "topic": "Implementing EDA in R and Python"
+  },
+  {
+   "id": "imp-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which pandas expression computes the average income for each city?",
+   "options": {
+    "A": "df.groupby(\"city\")[\"income\"].mean()",
+    "B": "df.mean(\"city\")",
+    "C": "df.income.groupby.mean",
+    "D": "df.sort_values(\"city\").mean(1)"
+   },
+   "answer": "A",
+   "explanation": "groupby splits rows by city and mean aggregates the income of each group.",
+   "why": {
+    "A": "Correct: groupby splits rows by city and mean aggregates the income of each group.",
+    "B": "\"df.mean(\"city\")\" is wrong for this question: mean does not accept a column name as a grouping argument.",
+    "C": "groupby needs to be called with a key and is not an attribute to chain like this.",
+    "D": "Sorting does not group, and mean(1) averages across columns for each row."
+   },
+   "topic": "Implementing EDA in R and Python"
+  },
+  {
+   "id": "imp-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which R ggplot2 code draws a scatter plot of weight against height?",
+   "options": {
+    "A": "ggplot(df, aes(x=height, y=weight)) + geom_point()",
+    "B": "ggplot(df) + geom_bar(height, weight)",
+    "C": "plot(df$height) + hist(df$weight)",
+    "D": "ggplot(df, aes(height)) + geom_line(weight)"
+   },
+   "answer": "A",
+   "explanation": "aes maps variables to axes and geom_point draws one point per row.",
+   "why": {
+    "A": "Correct: aes maps variables to axes and geom_point draws one point per row.",
+    "B": "geom_bar draws bars from counts and takes no positional columns this way.",
+    "C": "Adding two base R plotting calls with plus is not valid usage.",
+    "D": "geom_line connects ordered points and takes no weight argument like that."
+   },
+   "topic": "Implementing EDA in R and Python"
+  },
+  {
+   "id": "imp-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In pandas, df.corr() returns:",
+   "options": {
+    "A": "A matrix of pairwise Pearson correlations between numeric columns",
+    "B": "A single number for the entire table",
+    "C": "The covariance of the first column only",
+    "D": "A list of missing values"
+   },
+   "answer": "A",
+   "explanation": "By default corr computes Pearson correlation between all pairs of numeric columns.",
+   "why": {
+    "A": "Correct: By default corr computes Pearson correlation between all pairs of numeric columns.",
+    "B": "\"A single number for the entire table\" is wrong for this question: A single number would not describe all pairs.",
+    "C": "\"The covariance of the first column only\" is wrong for this question: Covariance is computed by df.cov().",
+    "D": "\"A list of missing values\" is wrong for this question: Missing values are found with isnull()."
+   },
+   "topic": "Implementing EDA in R and Python"
+  },
+  {
+   "id": "imp-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Before drawing this box plot of a column that contains missing values, which preparation step is usually needed?",
+   "code": "df['income'].plot(kind='box')",
+   "lang": "python",
+   "options": {
+    "A": "Handle or drop the missing values, for example with dropna()",
+    "B": "Convert numbers to strings",
+    "C": "Sort the data",
+    "D": "Square the values"
+   },
+   "answer": "A",
+   "explanation": "Many functions need complete numeric data, so missing values are removed or imputed first.",
+   "why": {
+    "A": "Correct: Many functions need complete numeric data, so missing values are removed or imputed first.",
+    "B": "\"Convert numbers to strings\" is wrong for this question: Strings cannot be plotted as numeric distributions.",
+    "C": "\"Sort the data\" is wrong for this question: Sorting does not remove missing entries.",
+    "D": "Squaring values changes the data and does not fix missing entries."
+   },
+   "topic": "Implementing EDA in R and Python"
+  },
+  {
+   "id": "imp-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which call checks the data types of all columns in a pandas data frame?",
+   "options": {
+    "A": "df.dtypes",
+    "B": "df.size",
+    "C": "df.index",
+    "D": "df.T"
+   },
+   "answer": "A",
+   "explanation": "dtypes lists the type of each column, which helps spot numbers stored as text.",
+   "why": {
+    "A": "Correct: dtypes lists the type of each column, which helps spot numbers stored as text.",
+    "B": "\"df.size\" is wrong for this question: size gives the total number of elements.",
+    "C": "\"df.index\" is wrong for this question: index gives the row labels.",
+    "D": "\"df.T\" is wrong for this question: T transposes the data frame."
+   },
+   "topic": "Implementing EDA in R and Python"
+  },
+  {
+   "id": "imp-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does the R command boxplot(income ~ group, data = df) display?",
+   "options": {
+    "A": "One box plot of income for each group",
+    "B": "A scatter plot of income and group",
+    "C": "A histogram of group",
+    "D": "A pie chart of income"
+   },
+   "answer": "A",
+   "explanation": "The formula notation splits income by group and draws side-by-side boxes.",
+   "why": {
+    "A": "Correct: The formula notation splits income by group and draws side-by-side boxes.",
+    "B": "\"A scatter plot of income and group\" is wrong for this question: A scatter plot would use plot with two numeric variables.",
+    "C": "\"A histogram of group\" is wrong for this question: A histogram needs a single numeric variable and hist.",
+    "D": "\"A pie chart of income\" is wrong for this question: A pie chart would use pie on counts."
+   },
+   "topic": "Implementing EDA in R and Python"
+  }
+ ]
+}

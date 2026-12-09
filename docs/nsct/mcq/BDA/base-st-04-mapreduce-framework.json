@@ -1,0 +1,246 @@
+{
+ "course": "BDA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "mrf-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which sequence correctly lists the phases of MapReduce?",
+   "options": {
+    "A": "Map, shuffle and sort, reduce",
+    "B": "Reduce, map, shuffle",
+    "C": "Shuffle, reduce, map",
+    "D": "Sort, map, reduce"
+   },
+   "answer": "A",
+   "explanation": "Mappers emit key-value pairs, the framework shuffles and sorts them by key, and reducers aggregate each key.",
+   "why": {
+    "A": "Correct: Mappers emit key-value pairs, the framework shuffles and sorts them by key, and reducers aggregate each key.",
+    "B": "\"Reduce, map, shuffle\" is wrong for this question: Reduce cannot occur before map output exists.",
+    "C": "\"Shuffle, reduce, map\" is wrong for this question: Shuffle moves map output and so cannot come first.",
+    "D": "Sorting happens after mapping as part of the shuffle, not before the mappers."
+   },
+   "topic": "MapReduce Framework"
+  },
+  {
+   "id": "mrf-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "In MapReduce word count, what does the mapper emit for the line \"to be or not to be\"?",
+   "options": {
+    "A": "(to,1), (be,1), (or,1), (not,1), (to,1), (be,1)",
+    "B": "(to,2), (be,2), (or,1), (not,1)",
+    "C": "One pair containing the entire line",
+    "D": "(6,words)"
+   },
+   "answer": "A",
+   "explanation": "The mapper emits a pair of word and 1 for every token, and aggregation occurs in the reducer.",
+   "why": {
+    "A": "Correct: The mapper emits a pair of word and 1 for every token, and aggregation occurs in the reducer.",
+    "B": "Summed counts such as (to,2) are what a combiner or reducer would produce.",
+    "C": "The mapper splits lines into tokens and does not emit whole lines as keys here.",
+    "D": "\"(6,words)\" is wrong for this question: The total word count is not a key-value pair keyed by word."
+   },
+   "topic": "MapReduce Framework"
+  },
+  {
+   "id": "mrf-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "For word count, what does a reducer receive for the key \"be\" after the shuffle?",
+   "options": {
+    "A": "be with the list of values [1, 1]",
+    "B": "be with the value 2 only",
+    "C": "All keys with all values",
+    "D": "The raw input line"
+   },
+   "answer": "A",
+   "explanation": "The reducer gets the key with all its grouped values and sums them, producing (be,2).",
+   "why": {
+    "A": "Correct: The reducer gets the key with all its grouped values and sums them, producing (be,2).",
+    "B": "\"be with the value 2 only\" is wrong for this question: The sum is computed by the reducer, not delivered to it.",
+    "C": "\"All keys with all values\" is wrong for this question: Each reduce call handles one key and its values.",
+    "D": "\"The raw input line\" is wrong for this question: Raw input lines go to mappers, not reducers."
+   },
+   "topic": "MapReduce Framework"
+  },
+  {
+   "id": "mrf-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the purpose of a combiner?",
+   "options": {
+    "A": "To perform local aggregation on map output to reduce data sent across the network",
+    "B": "To split input files",
+    "C": "To replace the reducer in all cases",
+    "D": "To read input from HDFS"
+   },
+   "answer": "A",
+   "explanation": "A combiner acts like a mini-reducer on each mapper node, valid for associative and commutative operations.",
+   "why": {
+    "A": "Correct: A combiner acts like a mini-reducer on each mapper node, valid for associative and commutative operations.",
+    "B": "\"To split input files\" is wrong for this question: Input splitting is done by the InputFormat.",
+    "C": "The combiner is an optimisation and the reducer is still required.",
+    "D": "\"To read input from HDFS\" is wrong for this question: Reading input is done by the RecordReader."
+   },
+   "topic": "MapReduce Framework"
+  },
+  {
+   "id": "mrf-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which operation can NOT safely be used as a combiner function directly?",
+   "options": {
+    "A": "Computing the average of values",
+    "B": "Summation",
+    "C": "Maximum",
+    "D": "Minimum"
+   },
+   "answer": "A",
+   "explanation": "The average of partial averages is not the overall average, so averaging is not associative in that form.",
+   "why": {
+    "A": "Correct: The average of partial averages is not the overall average, so averaging is not associative in that form.",
+    "B": "Summation is associative and commutative and is combiner-safe.",
+    "C": "Maximum is associative and commutative and so is combiner-safe.",
+    "D": "Minimum is associative and commutative and so is combiner-safe."
+   },
+   "topic": "MapReduce Framework"
+  },
+  {
+   "id": "mrf-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "How does the default partitioner decide which reducer receives a key?",
+   "options": {
+    "A": "hash(key) modulo the number of reducers",
+    "B": "Randomly for each pair",
+    "C": "Alphabetically by value",
+    "D": "By the size of the key"
+   },
+   "answer": "A",
+   "explanation": "Hash partitioning ensures all pairs with the same key reach the same reducer.",
+   "why": {
+    "A": "Correct: Hash partitioning ensures all pairs with the same key reach the same reducer.",
+    "B": "\"Randomly for each pair\" is wrong for this question: Random assignment would split one key across reducers.",
+    "C": "\"Alphabetically by value\" is wrong for this question: Partitioning is by key and not by value.",
+    "D": "\"By the size of the key\" is wrong for this question: Key size does not determine the reducer."
+   },
+   "topic": "MapReduce Framework"
+  },
+  {
+   "id": "mrf-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "The number of map tasks in a MapReduce job is normally determined by:",
+   "options": {
+    "A": "The number of input splits",
+    "B": "The number of reducers",
+    "C": "The number of distinct keys",
+    "D": "The replication factor"
+   },
+   "answer": "A",
+   "explanation": "One map task is created per input split, which is usually one HDFS block.",
+   "why": {
+    "A": "Correct: One map task is created per input split, which is usually one HDFS block.",
+    "B": "\"The number of reducers\" is wrong for this question: Reducers are configured separately.",
+    "C": "\"The number of distinct keys\" is wrong for this question: Distinct keys are known only after mapping.",
+    "D": "\"The replication factor\" is wrong for this question: Replication is a storage setting."
+   },
+   "topic": "MapReduce Framework"
+  },
+  {
+   "id": "mrf-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is speculative execution?",
+   "options": {
+    "A": "Launching duplicate copies of slow tasks and using the result of the first to finish",
+    "B": "Predicting the future of the data",
+    "C": "Executing tasks without data",
+    "D": "Skipping reducers"
+   },
+   "answer": "A",
+   "explanation": "It mitigates stragglers caused by slow or failing machines.",
+   "why": {
+    "A": "Correct: It mitigates stragglers caused by slow or failing machines.",
+    "B": "\"Predicting the future of the data\" is wrong for this question: It is not a data prediction.",
+    "C": "\"Executing tasks without data\" is wrong for this question: Tasks always need input data.",
+    "D": "\"Skipping reducers\" is wrong for this question: Reducers still run when speculative copies are launched."
+   },
+   "topic": "MapReduce Framework"
+  },
+  {
+   "id": "mrf-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A job runs with 0 reducers (map-only). What happens to the map output?",
+   "options": {
+    "A": "It is written directly to the output (HDFS) without shuffle and sort",
+    "B": "It is discarded",
+    "C": "It is sorted globally",
+    "D": "It goes to a single default reducer"
+   },
+   "answer": "A",
+   "explanation": "Map-only jobs skip the shuffle and write the mapper results to the output path.",
+   "why": {
+    "A": "Correct: Map-only jobs skip the shuffle and write the mapper results to the output path.",
+    "B": "\"It is discarded\" is wrong for this question: Output is not discarded.",
+    "C": "\"It is sorted globally\" is wrong for this question: No sorting occurs without reducers.",
+    "D": "No default reducer runs when the number of reducers is set to 0."
+   },
+   "topic": "MapReduce Framework"
+  },
+  {
+   "id": "mrf-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Where is intermediate map output written by default?",
+   "options": {
+    "A": "To the local disk of the mapper node",
+    "B": "To HDFS with replication 3",
+    "C": "To the NameNode",
+    "D": "To the client machine"
+   },
+   "answer": "A",
+   "explanation": "Map outputs are temporary and stored locally, since they can be regenerated if lost.",
+   "why": {
+    "A": "Correct: Map outputs are temporary and stored locally, since they can be regenerated if lost.",
+    "B": "\"To HDFS with replication 3\" is wrong for this question: Replicating temporary data in HDFS would be costly.",
+    "C": "\"To the NameNode\" is wrong for this question: The NameNode only holds metadata.",
+    "D": "\"To the client machine\" is wrong for this question: The client does not receive intermediate data."
+   },
+   "topic": "MapReduce Framework"
+  }
+ ]
+}

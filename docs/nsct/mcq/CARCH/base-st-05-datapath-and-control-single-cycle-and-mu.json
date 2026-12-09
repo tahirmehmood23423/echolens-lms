@@ -1,0 +1,246 @@
+{
+ "course": "CARCH",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "dp-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "In a single-cycle datapath, what determines the clock cycle time?",
+   "options": {
+    "A": "The slowest instruction (typically a load)",
+    "B": "The fastest instruction",
+    "C": "The average instruction",
+    "D": "The number of registers"
+   },
+   "answer": "A",
+   "explanation": "Every instruction must finish in one cycle, so the clock must accommodate the longest path, usually lw through all five stages.",
+   "why": {
+    "A": "Correct: Every instruction must finish in one cycle, so the clock must accommodate the longest path, usually lw through all five stages.",
+    "B": "The fastest instruction would leave slower ones unfinished, so it cannot set the cycle time.",
+    "C": "Using the average would break the longest instructions, which need more time than average.",
+    "D": "The number of registers affects register file size but not the critical path of a one-cycle instruction."
+   },
+   "topic": "Datapath and Control: Single-Cycle and Multi-Cycle"
+  },
+  {
+   "id": "dp-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Stage latencies are IF 200 ps, ID 100 ps, EX 200 ps, MEM 200 ps, WB 100 ps. What is the single-cycle clock period (determined by lw, which uses all stages)?",
+   "options": {
+    "A": "800 ps",
+    "B": "200 ps",
+    "C": "1000 ps",
+    "D": "700 ps"
+   },
+   "answer": "A",
+   "explanation": "A load uses every stage, so the period is 200 + 100 + 200 + 200 + 100 = 800 ps.",
+   "why": {
+    "A": "Correct: A load uses every stage, so the period is 200 + 100 + 200 + 200 + 100 = 800 ps.",
+    "B": "200 ps is the pipelined cycle time bounded by the slowest stage; a single-cycle design must cover all stages together.",
+    "C": "1000 ps would add an extra 200 ps stage that does not exist in this design.",
+    "D": "700 ps omits one of the 200 ps stages that lw must pass through."
+   },
+   "topic": "Datapath and Control: Single-Cycle and Multi-Cycle"
+  },
+  {
+   "id": "dp-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which control signal must be asserted for a store word (sw) instruction?",
+   "options": {
+    "A": "MemWrite",
+    "B": "RegWrite",
+    "C": "MemToReg",
+    "D": "Branch"
+   },
+   "answer": "A",
+   "explanation": "sw writes the register value to data memory, so MemWrite is 1 and RegWrite is 0.",
+   "why": {
+    "A": "Correct: sw writes the register value to data memory, so MemWrite is 1 and RegWrite is 0.",
+    "B": "RegWrite would write a result into the register file, which stores do not do.",
+    "C": "MemToReg selects a register write-back source and stores have no register write.",
+    "D": "Branch is for conditional branches, not stores. The right reasoning here: sw writes the register value to data memory, so MemWrite is 1 and RegWrite is 0."
+   },
+   "topic": "Datapath and Control: Single-Cycle and Multi-Cycle"
+  },
+  {
+   "id": "dp-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does the ALUSrc control signal select?",
+   "options": {
+    "A": "Whether the second ALU operand is a register or the sign-extended immediate",
+    "B": "Whether the ALU adds or subtracts",
+    "C": "Which register is written",
+    "D": "The next PC value"
+   },
+   "answer": "A",
+   "explanation": "ALUSrc = 1 feeds the immediate to the ALU (addi, lw, sw) and 0 uses the second register (R-type).",
+   "why": {
+    "A": "Correct: ALUSrc = 1 feeds the immediate to the ALU (addi, lw, sw) and 0 uses the second register (R-type).",
+    "B": "Add versus subtract is selected by ALU control based on ALUOp and funct fields.",
+    "C": "The destination register is chosen by the rd field and RegWrite, not ALUSrc.",
+    "D": "The next PC is chosen by the branch logic, using PCSrc. The right reasoning here: aLUSrc = 1 feeds the immediate to the ALU (addi, lw, sw) and 0 uses the second register (R-type)."
+   },
+   "topic": "Datapath and Control: Single-Cycle and Multi-Cycle"
+  },
+  {
+   "id": "dp-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the role of the immediate generator in the RISC-V datapath?",
+   "options": {
+    "A": "To sign-extend and arrange immediate bits for each format",
+    "B": "To compute the ALU result",
+    "C": "To read the register file",
+    "D": "To store the PC"
+   },
+   "answer": "A",
+   "explanation": "It extracts the immediate fields from the instruction according to its format and sign-extends them to 32 bits.",
+   "why": {
+    "A": "Correct: It extracts the immediate fields from the instruction according to its format and sign-extends them to 32 bits.",
+    "B": "The ALU computes arithmetic results, while the immediate generator only prepares constants.",
+    "C": "The register file reads and writes registers; the generator does not hold register data.",
+    "D": "The PC register stores the instruction address, which is separate from the immediate logic."
+   },
+   "topic": "Datapath and Control: Single-Cycle and Multi-Cycle"
+  },
+  {
+   "id": "dp-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A branch is taken when which condition holds in the single-cycle datapath for beq?",
+   "options": {
+    "A": "Branch control = 1 and the ALU Zero output = 1",
+    "B": "Branch control = 0 and Zero = 1",
+    "C": "Branch control = 1 and Zero = 0",
+    "D": "MemWrite = 1 and Zero = 1"
+   },
+   "answer": "A",
+   "explanation": "beq subtracts the operands, and Zero = 1 means they are equal, so with Branch = 1 the PC takes the target.",
+   "why": {
+    "A": "Correct: beq subtracts the operands, and Zero = 1 means they are equal, so with Branch = 1 the PC takes the target.",
+    "B": "If Branch is 0 the instruction is not a branch, so Zero cannot cause a PC change.",
+    "C": "Zero = 0 means the operands differ, so beq would not be taken.",
+    "D": "MemWrite is a store signal, unrelated to branch decisions. The right reasoning here: beq subtracts the operands, and Zero = 1 means they are equal, so with Branch = 1 the PC takes the target."
+   },
+   "topic": "Datapath and Control: Single-Cycle and Multi-Cycle"
+  },
+  {
+   "id": "dp-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "How many read ports and write ports does the standard RISC-V register file have?",
+   "options": {
+    "A": "Two read ports and one write port",
+    "B": "One read port and two write ports",
+    "C": "One read port and one write port",
+    "D": "Two read ports and two write ports"
+   },
+   "answer": "A",
+   "explanation": "R-type needs two source operands simultaneously and one result write per instruction.",
+   "why": {
+    "A": "Correct: R-type needs two source operands simultaneously and one result write per instruction.",
+    "B": "Two write ports are unnecessary since each instruction writes at most one register.",
+    "C": "A single read port could not supply both source operands in the same cycle.",
+    "D": "Both operands must be read at once, so a single read port is not enough."
+   },
+   "topic": "Datapath and Control: Single-Cycle and Multi-Cycle"
+  },
+  {
+   "id": "dp-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Why is a multi-cycle design able to use a shorter clock than single-cycle?",
+   "options": {
+    "A": "Each cycle performs only one short step, not a whole instruction",
+    "B": "It uses faster transistors",
+    "C": "It has fewer instructions",
+    "D": "It never needs memory"
+   },
+   "answer": "A",
+   "explanation": "The clock must cover only the longest single step, and instructions use as many cycles as they need.",
+   "why": {
+    "A": "Correct: The clock must cover only the longest single step, and instructions use as many cycles as they need.",
+    "B": "The speed of transistors is a technology issue, unrelated to how steps are split.",
+    "C": "Instruction count is determined by the program and ISA, not by the design style.",
+    "D": "Memory is still needed for instruction fetch and for loads and stores."
+   },
+   "topic": "Datapath and Control: Single-Cycle and Multi-Cycle"
+  },
+  {
+   "id": "dp-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "In a multi-cycle datapath with 4 ns cycles, lw takes 5 cycles, add 4 cycles, and beq 3 cycles. A mix of 25% lw, 50% add, 25% beq has what average time per instruction?",
+   "options": {
+    "A": "16 ns",
+    "B": "20 ns",
+    "C": "12 ns",
+    "D": "8 ns"
+   },
+   "answer": "A",
+   "explanation": "Average cycles = 0.25×5 + 0.5×4 + 0.25×3 = 1.25 + 2 + 0.75 = 4, so time = 4 × 4 ns = 16 ns.",
+   "why": {
+    "A": "Correct: Average cycles = 0.25×5 + 0.5×4 + 0.25×3 = 1.25 + 2 + 0.75 = 4, so time = 4 × 4 ns = 16 ns.",
+    "B": "20 ns assumes every instruction takes 5 cycles, which only loads need.",
+    "C": "12 ns assumes every instruction takes 3 cycles, the shortest case.",
+    "D": "8 ns would correspond to 2 cycles on average, which is below the minimum of 3 cycles."
+   },
+   "topic": "Datapath and Control: Single-Cycle and Multi-Cycle"
+  },
+  {
+   "id": "dp-10",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which step comes first in executing any instruction?",
+   "options": {
+    "A": "Instruction fetch",
+    "B": "Memory access",
+    "C": "Write back",
+    "D": "Execute"
+   },
+   "answer": "A",
+   "explanation": "The instruction must first be fetched from memory using the PC before it can be decoded or executed.",
+   "why": {
+    "A": "Correct: The instruction must first be fetched from memory using the PC before it can be decoded or executed.",
+    "B": "Memory access (for loads/stores) occurs after address calculation in the execute stage.",
+    "C": "Write back is the last step, storing results into registers. The right reasoning here: the instruction must first be fetched from memory using the PC before it can be decoded or executed.",
+    "D": "Execution needs the instruction to be fetched and decoded first."
+   },
+   "topic": "Datapath and Control: Single-Cycle and Multi-Cycle"
+  }
+ ]
+}

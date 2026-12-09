@@ -1,0 +1,246 @@
+{
+ "course": "TAFL",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "pl-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What does the pumping lemma for regular languages let us prove?",
+   "options": {
+    "A": "That certain languages are NOT regular",
+    "B": "That certain languages ARE regular",
+    "C": "That a language is context-free",
+    "D": "That a language is decidable"
+   },
+   "answer": "A",
+   "explanation": "It is a necessary condition for regularity, so failing it proves a language non-regular; passing it proves nothing.",
+   "why": {
+    "A": "Correct: It is a necessary condition for regularity, so failing it proves a language non-regular; passing it proves nothing.",
+    "B": "Satisfying the lemma does not establish regularity; the converse of the lemma is false in general.",
+    "C": "The lemma says nothing about context-free languages; a separate pumping lemma exists for those.",
+    "D": "Decidability is a different notion, and the lemma has no relation to Turing machines or halting."
+   },
+   "topic": "Pumping Lemma and Non-Regular Languages"
+  },
+  {
+   "id": "pl-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "In the pumping lemma, a string s = xyz in L with |s| ≥ p satisfies which conditions?",
+   "options": {
+    "A": "|xy| ≤ p, |y| > 0, and xy^i z ∈ L for all i ≥ 0",
+    "B": "|xy| ≥ p, |y| = 0, and xy^i z ∈ L",
+    "C": "|y| ≤ p and xz ∈ L only",
+    "D": "|x| = |z|, and xyyz ∈ L only"
+   },
+   "answer": "A",
+   "explanation": "The lemma guarantees a non-empty y within the first p symbols that can be repeated any number of times, including zero.",
+   "why": {
+    "A": "Correct: The lemma guarantees a non-empty y within the first p symbols that can be repeated any number of times, including zero.",
+    "B": "|y| = 0 would make pumping trivial; the lemma requires y non-empty and |xy| bounded above by p.",
+    "C": "Only requiring xz ∈ L is weaker than the lemma, which needs every i ≥ 0 to keep the string in L.",
+    "D": "Nothing demands |x| = |z|, and the lemma needs all i ≥ 0, not just i = 2."
+   },
+   "topic": "Pumping Lemma and Non-Regular Languages"
+  },
+  {
+   "id": "pl-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which language can be shown non-regular with the pumping lemma?",
+   "options": {
+    "A": "{0^n 1^n | n ≥ 0}",
+    "B": "{0^n | n ≥ 0}",
+    "C": "{(01)^n | n ≥ 0}",
+    "D": "Binary strings ending with 01"
+   },
+   "answer": "A",
+   "explanation": "Pumping y within the 0s changes the count of 0s but not 1s, breaking the equality, so the language is non-regular.",
+   "why": {
+    "A": "Correct: Pumping y within the 0s changes the count of 0s but not 1s, breaking the equality, so the language is non-regular.",
+    "B": "0^n is represented by 0*, so it is regular and cannot be refuted by pumping.",
+    "C": "(01)^n is described by the expression (01)*, regular and recognised by a small DFA.",
+    "D": "Strings ending with 01 form a regular language with a three-state DFA, so the lemma cannot refute it."
+   },
+   "topic": "Pumping Lemma and Non-Regular Languages"
+  },
+  {
+   "id": "pl-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "To prove L = {a^(n^2)} non-regular by pumping, what happens when we pump the string a^(p^2) once more (i = 2)?",
+   "options": {
+    "A": "The length lies strictly between p^2 and (p+1)^2, so it is not a perfect square",
+    "B": "The length becomes (p+1)^2 exactly",
+    "C": "The length stays p^2",
+    "D": "The length becomes 2p^2, which is a perfect square"
+   },
+   "answer": "A",
+   "explanation": "Pumping adds |y| ≤ p, so the new length is in (p^2, p^2+p] ⊂ (p^2,(p+1)^2), which is not a square, contradicting membership.",
+   "why": {
+    "A": "Correct: Pumping adds |y| ≤ p, so the new length is in (p^2, p^2+p] ⊂ (p^2,(p+1)^2), which is not a square, contradicting membership.",
+    "B": "(p+1)^2 = p^2 + 2p + 1 requires adding 2p+1 > p symbols, but pumping adds at most p.",
+    "C": "Pumping with i = 2 adds |y| ≥ 1 symbols, so the length cannot remain p^2.",
+    "D": "2p^2 is not a perfect square for integer p, and it is also far larger than the length reached by pumping once."
+   },
+   "topic": "Pumping Lemma and Non-Regular Languages"
+  },
+  {
+   "id": "pl-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Why is the pumping lemma NOT a sufficient test for regularity?",
+   "options": {
+    "A": "Some non-regular languages still satisfy its conditions",
+    "B": "It only works for finite languages",
+    "C": "It requires the language to be infinite and non-empty",
+    "D": "It was proven false for some DFAs"
+   },
+   "answer": "A",
+   "explanation": "The lemma gives only a necessary condition: certain non-regular languages can be pumped and so pass it, so passing is inconclusive.",
+   "why": {
+    "A": "Correct: The lemma gives only a necessary condition: certain non-regular languages can be pumped and so pass it, so passing is inconclusive.",
+    "B": "It is applied to infinite languages; finite languages are trivially regular, so it is not limited to them.",
+    "C": "Infinite size is not a requirement for the lemma to hold; finite languages satisfy it vacuously.",
+    "D": "The lemma is a proven theorem for all regular languages; no DFA contradicts it."
+   },
+   "topic": "Pumping Lemma and Non-Regular Languages"
+  },
+  {
+   "id": "pl-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which language over {a,b} is non-regular?",
+   "options": {
+    "A": "{ww^R | w ∈ {a,b}*}",
+    "B": "{w | |w| is divisible by 5}",
+    "C": "{a^i b^j | i,j ≥ 0}",
+    "D": "{w | w has an even number of a}"
+   },
+   "answer": "A",
+   "explanation": "Recognising the reverse of an arbitrary prefix needs unbounded memory; palindromes of even length are CFL but not regular.",
+   "why": {
+    "A": "Correct: Recognising the reverse of an arbitrary prefix needs unbounded memory; palindromes of even length are CFL but not regular.",
+    "B": "Lengths divisible by 5 need only five states in a counting cycle, so the language is regular.",
+    "C": "The set a^i b^j with independent i and j equals a*b*, a straightforward regular expression, so it is regular.",
+    "D": "Even number of a symbols needs only parity, so a two-state DFA accepts it."
+   },
+   "topic": "Pumping Lemma and Non-Regular Languages"
+  },
+  {
+   "id": "pl-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "In a pumping lemma proof, who chooses the string s and who chooses the decomposition xyz?",
+   "options": {
+    "A": "The prover chooses s; the adversary chooses xyz",
+    "B": "The adversary chooses both",
+    "C": "The prover chooses both",
+    "D": "Neither: they are computed automatically"
+   },
+   "answer": "A",
+   "explanation": "The proof is a game: the adversary gives p, we choose s with |s| ≥ p, the adversary chooses a legal split, and we choose i to reach a contradiction.",
+   "why": {
+    "A": "Correct: The proof is a game: the adversary gives p, we choose s with |s| ≥ p, the adversary chooses a legal split, and we choose i to reach a contradiction.",
+    "B": "If the adversary chose s too, the prover could not tailor a string to defeat every split.",
+    "C": "The prover cannot choose the split, since the lemma only guarantees SOME split exists, and it is not under our control.",
+    "D": "The roles are determined by the logic of the lemma; there is no automatic calculation."
+   },
+   "topic": "Pumping Lemma and Non-Regular Languages"
+  },
+  {
+   "id": "pl-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which language is regular even though it looks like it needs counting?",
+   "options": {
+    "A": "{w ∈ {0,1}* | the number of 1s is divisible by 4}",
+    "B": "{w | number of 0s equals number of 1s}",
+    "C": "{0^n 1^m | n > m}",
+    "D": "{0^n | n is prime}"
+   },
+   "answer": "A",
+   "explanation": "Divisibility of a count by a constant needs only a cycle of 4 remainders, so a 4-state DFA works.",
+   "why": {
+    "A": "Correct: Divisibility of a count by a constant needs only a cycle of 4 remainders, so a 4-state DFA works.",
+    "B": "Equal numbers of 0s and 1s needs an unbounded counter, so it is non-regular.",
+    "C": "n > m for blocks needs comparing unbounded counts, which a finite state machine cannot do.",
+    "D": "The set of primes is not an arithmetic progression and pumping a prime length gives composite lengths, so it is non-regular."
+   },
+   "topic": "Pumping Lemma and Non-Regular Languages"
+  },
+  {
+   "id": "pl-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the pumping length p intuitively tied to in a DFA with k states?",
+   "options": {
+    "A": "p can be taken as k, since a string of length ≥ k revisits a state",
+    "B": "p is always 2",
+    "C": "p equals the alphabet size",
+    "D": "p is the number of accepting states"
+   },
+   "answer": "A",
+   "explanation": "A string of length ≥ k visits k+1 states, so by pigeonhole some state repeats, giving the loop y that can be pumped.",
+   "why": {
+    "A": "Correct: A string of length ≥ k visits k+1 states, so by pigeonhole some state repeats, giving the loop y that can be pumped.",
+    "B": "A fixed p = 2 cannot work in general; it depends on the machine, scaling with the number of states.",
+    "C": "The alphabet size has no bearing on loop existence; states determine it.",
+    "D": "Accepting states are only the end points; the loop arises from any repeated state, not accepting ones."
+   },
+   "topic": "Pumping Lemma and Non-Regular Languages"
+  },
+  {
+   "id": "pl-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "In the pumping argument for {a^n b^n} using s = a^p b^p, why must the pumped part y consist only of a symbols?",
+   "options": {
+    "A": "Because |xy| ≤ p and the first p symbols of s are all a",
+    "B": "Because y must contain at least one b",
+    "C": "Because x must be empty",
+    "D": "Because the alphabet contains only a"
+   },
+   "answer": "A",
+   "explanation": "The lemma bounds |xy| by p, and the first p symbols of a^p b^p are all a, so y lies entirely inside the a block.",
+   "why": {
+    "A": "Correct: The lemma bounds |xy| by p, and the first p symbols of a^p b^p are all a, so y lies entirely inside the a block.",
+    "B": "y cannot contain b since b symbols begin after position p, outside the region |xy| ≤ p that the lemma constrains.",
+    "C": "x is allowed to be empty or not; the argument does not need x to be empty, only that |xy| ≤ p.",
+    "D": "The alphabet is {a,b}, and b appears in s; the restriction comes from the length bound and not from the alphabet."
+   },
+   "topic": "Pumping Lemma and Non-Regular Languages"
+  }
+ ]
+}

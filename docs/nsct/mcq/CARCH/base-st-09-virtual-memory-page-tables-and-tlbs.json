@@ -1,0 +1,246 @@
+{
+ "course": "CARCH",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "vm-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "What is the main purpose of virtual memory?",
+   "options": {
+    "A": "Give each process its own large address space and protect it",
+    "B": "Increase the clock speed",
+    "C": "Replace the cache",
+    "D": "Reduce instruction count"
+   },
+   "answer": "A",
+   "explanation": "Virtual memory maps virtual addresses to physical ones, providing isolation and the illusion of a larger memory.",
+   "why": {
+    "A": "Correct: Virtual memory maps virtual addresses to physical ones, providing isolation and the illusion of a larger memory.",
+    "B": "Clock speed is set by the hardware, not by address translation.",
+    "C": "Caches and virtual memory serve different purposes and coexist.",
+    "D": "Instruction count depends on the compiler and ISA, not on virtual memory."
+   },
+   "topic": "Virtual Memory, Page Tables and TLBs"
+  },
+  {
+   "id": "vm-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "With 4 KB pages, how many bits make up the page offset?",
+   "options": {
+    "A": "12",
+    "B": "10",
+    "C": "20",
+    "D": "4"
+   },
+   "answer": "A",
+   "explanation": "4 KB = 2^12 bytes, so 12 bits address a byte within a page.",
+   "why": {
+    "A": "Correct: 4 KB = 2^12 bytes, so 12 bits address a byte within a page.",
+    "B": "10 bits would suit 1 KB pages. The right reasoning here: 4 KB = 2^12 bytes, so 12 bits address a byte within a page.",
+    "C": "20 bits is the page number size in a 32-bit address with 4 KB pages, not the offset.",
+    "D": "4 is the number in \"4 KB\" and not the number of bits. The right reasoning here: 4 KB = 2^12 bytes, so 12 bits address a byte within a page."
+   },
+   "topic": "Virtual Memory, Page Tables and TLBs"
+  },
+  {
+   "id": "vm-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "In a 32-bit virtual address space with 4 KB pages, how many entries are in a single-level page table?",
+   "options": {
+    "A": "2^20",
+    "B": "2^12",
+    "C": "2^32",
+    "D": "2^10"
+   },
+   "answer": "A",
+   "explanation": "The virtual page number is 32 − 12 = 20 bits, so there are 2^20 entries.",
+   "why": {
+    "A": "Correct: The virtual page number is 32 − 12 = 20 bits, so there are 2^20 entries.",
+    "B": "2^12 is the number of bytes in a page. The right reasoning here: the virtual page number is 32 − 12 = 20 bits, so there are 2^20 entries.",
+    "C": "2^32 is the number of bytes in the address space, not pages. The right reasoning here: the virtual page number is 32 − 12 = 20 bits, so there are 2^20 entries.",
+    "D": "2^10 would result from 22-bit pages or a 22-bit address space."
+   },
+   "topic": "Virtual Memory, Page Tables and TLBs"
+  },
+  {
+   "id": "vm-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A single-level page table for 32-bit addresses with 4 KB pages uses 4-byte entries. What is its size?",
+   "options": {
+    "A": "4 MB",
+    "B": "4 KB",
+    "C": "1 MB",
+    "D": "16 MB"
+   },
+   "answer": "A",
+   "explanation": "2^20 entries × 4 bytes = 4 MB per process.",
+   "why": {
+    "A": "Correct: 2^20 entries × 4 bytes = 4 MB per process.",
+    "B": "4 KB would be a single page of table entries (2^10 entries). The right reasoning here: 2^20 entries × 4 bytes = 4 MB per process.",
+    "C": "1 MB would assume 1-byte entries. The right reasoning here: 2^20 entries × 4 bytes = 4 MB per process.",
+    "D": "16 MB would assume 16-byte entries. The right reasoning here: 2^20 entries × 4 bytes = 4 MB per process."
+   },
+   "topic": "Virtual Memory, Page Tables and TLBs"
+  },
+  {
+   "id": "vm-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What does a TLB cache?",
+   "options": {
+    "A": "Recent virtual-to-physical page translations",
+    "B": "Recent data blocks",
+    "C": "Instruction decode results",
+    "D": "Disk blocks"
+   },
+   "answer": "A",
+   "explanation": "The TLB avoids a page table walk in memory for pages recently translated.",
+   "why": {
+    "A": "Correct: The TLB avoids a page table walk in memory for pages recently translated.",
+    "B": "Data blocks are held in the data cache, not the TLB. The right reasoning here: the TLB avoids a page table walk in memory for pages recently translated.",
+    "C": "Decoded instructions are not stored in the TLB. The right reasoning here: the TLB avoids a page table walk in memory for pages recently translated.",
+    "D": "Disk blocks are managed by the buffer cache or file system, not a TLB."
+   },
+   "topic": "Virtual Memory, Page Tables and TLBs"
+  },
+  {
+   "id": "vm-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "Memory access takes 100 ns, TLB lookup 1 ns, TLB hit rate 98%, and a miss needs one extra page-table memory access. What is the effective access time?",
+   "options": {
+    "A": "103 ns",
+    "B": "101 ns",
+    "C": "102 ns",
+    "D": "200 ns"
+   },
+   "answer": "A",
+   "explanation": "0.98 × (1 + 100) + 0.02 × (1 + 100 + 100) = 98.98 + 4.02 = 103 ns.",
+   "why": {
+    "A": "Correct: 0.98 × (1 + 100) + 0.02 × (1 + 100 + 100) = 98.98 + 4.02 = 103 ns.",
+    "B": "101 ns is the hit case only and ignores the 2% of misses that cost an extra memory access.",
+    "C": "102 ns would result from a 1% miss rate, not 2%. The right reasoning here: 0.98 × (1 + 100) + 0.02 × (1 + 100 + 100) = 98.98 + 4.02 = 103 ns.",
+    "D": "200 ns assumes every access walks the page table without a TLB."
+   },
+   "topic": "Virtual Memory, Page Tables and TLBs"
+  },
+  {
+   "id": "vm-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What happens on a page fault?",
+   "options": {
+    "A": "The OS loads the page from disk and updates the page table",
+    "B": "The cache is flushed",
+    "C": "The TLB is disabled",
+    "D": "The program is always terminated"
+   },
+   "answer": "A",
+   "explanation": "The OS handler fetches the missing page, updates the mapping, and the instruction is restarted.",
+   "why": {
+    "A": "Correct: The OS handler fetches the missing page, updates the mapping, and the instruction is restarted.",
+    "B": "A page fault does not require flushing the entire cache. The right reasoning here: the OS handler fetches the missing page, updates the mapping, and the instruction is restarted.",
+    "C": "The TLB remains in operation after a page fault and gets the new mapping.",
+    "D": "Termination only occurs for invalid accesses, such as protection violations, not valid faults."
+   },
+   "topic": "Virtual Memory, Page Tables and TLBs"
+  },
+  {
+   "id": "vm-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "Which field in a page table entry indicates the page is currently in physical memory?",
+   "options": {
+    "A": "Valid (present) bit",
+    "B": "Dirty bit",
+    "C": "Reference bit",
+    "D": "Protection bit"
+   },
+   "answer": "A",
+   "explanation": "The valid bit tells whether the mapping to a physical frame exists; if not, access triggers a page fault.",
+   "why": {
+    "A": "Correct: The valid bit tells whether the mapping to a physical frame exists; if not, access triggers a page fault.",
+    "B": "The dirty bit shows modification, not presence. The right reasoning here: the valid bit tells whether the mapping to a physical frame exists; if not, access triggers a page fault.",
+    "C": "The reference bit records recent use for replacement decisions.",
+    "D": "Protection bits specify permitted access types, not residence."
+   },
+   "topic": "Virtual Memory, Page Tables and TLBs"
+  },
+  {
+   "id": "vm-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "Why are multi-level page tables used?",
+   "options": {
+    "A": "To avoid allocating table space for unused parts of a sparse address space",
+    "B": "To make translation faster in every case",
+    "C": "To remove the need for a TLB",
+    "D": "To increase page size"
+   },
+   "answer": "A",
+   "explanation": "Inner tables are created only for regions in use, saving memory compared with one huge flat table.",
+   "why": {
+    "A": "Correct: Inner tables are created only for regions in use, saving memory compared with one huge flat table.",
+    "B": "Multi-level lookup is slower on a TLB miss, since several memory accesses are needed.",
+    "C": "The TLB is still needed to avoid the repeated multi-level walks.",
+    "D": "Page size is a separate parameter, unaffected by the number of table levels."
+   },
+   "topic": "Virtual Memory, Page Tables and TLBs"
+  },
+  {
+   "id": "vm-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A 48-bit virtual address uses 4 KB pages. How many bits form the virtual page number?",
+   "options": {
+    "A": "36",
+    "B": "48",
+    "C": "12",
+    "D": "20"
+   },
+   "answer": "A",
+   "explanation": "48 − 12 offset bits leaves 36 bits for the page number.",
+   "why": {
+    "A": "Correct: 48 − 12 offset bits leaves 36 bits for the page number.",
+    "B": "48 is the whole address length including the offset. The right reasoning here: 48 − 12 offset bits leaves 36 bits for the page number.",
+    "C": "12 is the offset width, not the page number. The right reasoning here: 48 − 12 offset bits leaves 36 bits for the page number.",
+    "D": "20 is the page number width for 32-bit addresses, not 48-bit ones."
+   },
+   "topic": "Virtual Memory, Page Tables and TLBs"
+  }
+ ]
+}

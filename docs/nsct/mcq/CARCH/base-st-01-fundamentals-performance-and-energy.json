@@ -1,0 +1,246 @@
+{
+ "course": "CARCH",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "fpe-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "A program executes 2×10^9 instructions with CPI 1.5 on a 3 GHz processor. What is its CPU time?",
+   "options": {
+    "A": "1 s",
+    "B": "2 s",
+    "C": "0.5 s",
+    "D": "4.5 s"
+   },
+   "answer": "A",
+   "explanation": "CPU time = IC × CPI / clock rate = 2×10^9 × 1.5 / 3×10^9 = 1 s.",
+   "why": {
+    "A": "Correct: CPU time = IC × CPI / clock rate = 2×10^9 × 1.5 / 3×10^9 = 1 s.",
+    "B": "2 s would result from dividing by 1.5 GHz or ignoring the CPI factor of 1.5, but the clock is 3 GHz.",
+    "C": "0.5 s would divide by an extra factor of 2; the product IC × CPI is 3×10^9 cycles, which takes 1 s at 3 GHz.",
+    "D": "4.5 s multiplies by the clock rate instead of dividing; time is cycles divided by frequency, not times it."
+   },
+   "topic": "Fundamentals, Performance and Energy"
+  },
+  {
+   "id": "fpe-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Instruction classes: A has CPI 1 and 50% of instructions, B has CPI 2 and 30%, C has CPI 4 and 20%. What is the average CPI?",
+   "options": {
+    "A": "1.9",
+    "B": "2.33",
+    "C": "1.7",
+    "D": "2.0"
+   },
+   "answer": "A",
+   "explanation": "CPI = 0.5×1 + 0.3×2 + 0.2×4 = 0.5 + 0.6 + 0.8 = 1.9.",
+   "why": {
+    "A": "Correct: CPI = 0.5×1 + 0.3×2 + 0.2×4 = 0.5 + 0.6 + 0.8 = 1.9.",
+    "B": "2.33 is the simple unweighted average (1+2+4)/3, ignoring that the classes occur with different frequencies.",
+    "C": "1.7 would result if class C had CPI 3, but C has CPI 4, adding 0.8 and not 0.6 to the sum.",
+    "D": "2.0 is not the weighted result; the weighted sum of 0.5, 0.6 and 0.8 gives 1.9."
+   },
+   "topic": "Fundamentals, Performance and Energy"
+  },
+  {
+   "id": "fpe-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "By Amdahl's law, 80% of a program is sped up by a factor of 4. What is the overall speedup?",
+   "options": {
+    "A": "2.5",
+    "B": "3.2",
+    "C": "4",
+    "D": "1.25"
+   },
+   "answer": "A",
+   "explanation": "Speedup = 1 / ((1 − 0.8) + 0.8/4) = 1 / (0.2 + 0.2) = 2.5.",
+   "why": {
+    "A": "Correct: Speedup = 1 / ((1 − 0.8) + 0.8/4) = 1 / (0.2 + 0.2) = 2.5.",
+    "B": "3.2 is 0.8 × 4, which wrongly multiplies the fraction by the factor instead of applying Amdahl's formula.",
+    "C": "4 would apply only if the whole program were sped up, but 20% is unaffected and limits the gain.",
+    "D": "1.25 is 1/0.8, ignoring the 4× improvement on the enhanced portion of the program."
+   },
+   "topic": "Fundamentals, Performance and Energy"
+  },
+  {
+   "id": "fpe-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What is the maximum speedup possible from improving 90% of a program by an arbitrarily large factor?",
+   "options": {
+    "A": "10",
+    "B": "9",
+    "C": "90",
+    "D": "Infinite"
+   },
+   "answer": "A",
+   "explanation": "With s → ∞ the enhanced part takes no time, so speedup is limited by the 10% serial part: 1/0.1 = 10.",
+   "why": {
+    "A": "Correct: With s → ∞ the enhanced part takes no time, so speedup is limited by the 10% serial part: 1/0.1 = 10.",
+    "B": "9 equals 0.9 × 10, not a result of Amdahl's law; the bound is 1/(1−f) = 10.",
+    "C": "90 confuses the percentage with the speedup, whereas the limit is the reciprocal of the unimproved fraction.",
+    "D": "Infinite speedup would require improving 100% of the program; the untouched 10% caps the gain."
+   },
+   "topic": "Fundamentals, Performance and Energy"
+  },
+  {
+   "id": "fpe-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Reducing supply voltage by 20% while keeping frequency and capacitance fixed changes dynamic power to about what fraction of the original?",
+   "options": {
+    "A": "0.64",
+    "B": "0.8",
+    "C": "0.2",
+    "D": "0.4"
+   },
+   "answer": "A",
+   "explanation": "Dynamic power ∝ C V^2 f, so the new power is (0.8)^2 = 0.64 of the original.",
+   "why": {
+    "A": "Correct: Dynamic power ∝ C V^2 f, so the new power is (0.8)^2 = 0.64 of the original.",
+    "B": "0.8 treats power as linear in voltage, but it depends on voltage squared.",
+    "C": "0.2 would be the voltage reduction itself, not the remaining fraction of power.",
+    "D": "0.4 is 0.8 × 0.5, a number unrelated to the V^2 dependence. The right reasoning here: dynamic power ∝ C V^2 f, so the new power is (0.8)^2 = 0.64 of the original."
+   },
+   "topic": "Fundamentals, Performance and Energy"
+  },
+  {
+   "id": "fpe-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "Why did industry shift to multicore processors around 2004?",
+   "options": {
+    "A": "The power wall limited further increases in clock frequency",
+    "B": "Memory became cheaper than logic",
+    "C": "Software could suddenly use unlimited threads",
+    "D": "Instruction sets became obsolete"
+   },
+   "answer": "A",
+   "explanation": "Heat and power density prevented higher clock rates, so performance had to come from parallel cores.",
+   "why": {
+    "A": "Correct: Heat and power density prevented higher clock rates, so performance had to come from parallel cores.",
+    "B": "Memory cost was not the driver; the problem was heat dissipation from faster clocks.",
+    "C": "Software parallelism was and is limited, which is why multicore programming is difficult.",
+    "D": "Instruction sets did not become obsolete; the same ISAs continued on multicore chips."
+   },
+   "topic": "Fundamentals, Performance and Energy"
+  },
+  {
+   "id": "fpe-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Processor X runs a program in 12 s and processor Y in 8 s. How many times faster is Y than X?",
+   "options": {
+    "A": "1.5",
+    "B": "0.67",
+    "C": "4",
+    "D": "2"
+   },
+   "answer": "A",
+   "explanation": "Speedup of Y over X is Time_X / Time_Y = 12/8 = 1.5.",
+   "why": {
+    "A": "Correct: Speedup of Y over X is Time_X / Time_Y = 12/8 = 1.5.",
+    "B": "0.67 is the inverse ratio 8/12, which would say X is faster by a factor of 0.67 relative to Y, reversing the direction.",
+    "C": "4 is the difference in seconds, not a ratio of execution times.",
+    "D": "2 does not match 12/8 and has no basis in the given times. The right reasoning here: speedup of Y over X is Time_X / Time_Y = 12/8 = 1.5."
+   },
+   "topic": "Fundamentals, Performance and Energy"
+  },
+  {
+   "id": "fpe-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A compiler change reduces instruction count by 20% but raises average CPI from 1.5 to 1.8. The clock is unchanged. What happens to execution time?",
+   "options": {
+    "A": "It increases by 20%",
+    "B": "It decreases by 20%",
+    "C": "It is unchanged",
+    "D": "It decreases by 4%"
+   },
+   "answer": "A",
+   "explanation": "Relative time = 0.8 × (1.8/1.5) = 0.8 × 1.2 = 0.96 of the original, so execution time falls by 4%.",
+   "why": {
+    "A": "Correct: Relative time = 0.8 × (1.8/1.5) = 0.8 × 1.2 = 0.96 of the original, so execution time falls by 4%.",
+    "B": "A 20% rise would need IC and CPI to both worsen; here the lower IC partly offsets the higher CPI.",
+    "C": "A 20% fall assumes only the instruction count matters, ignoring the 20% higher CPI.",
+    "D": "The product 0.8 × 1.2 = 0.96 is not 1, so the time is not unchanged."
+   },
+   "topic": "Fundamentals, Performance and Energy"
+  },
+  {
+   "id": "fpe-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "Which of the \"great ideas in computer architecture\" describes using a hierarchy of memories?",
+   "options": {
+    "A": "Hierarchy of memories",
+    "B": "Performance via parallelism",
+    "C": "Dependability via redundancy",
+    "D": "Abstraction"
+   },
+   "answer": "A",
+   "explanation": "The memory hierarchy idea places small, fast memories near the processor and larger, slower ones further out.",
+   "why": {
+    "A": "Correct: The memory hierarchy idea places small, fast memories near the processor and larger, slower ones further out.",
+    "B": "Performance via parallelism concerns doing many operations at once, not layering memory.",
+    "C": "Dependability via redundancy is about spare components to tolerate failures.",
+    "D": "Abstraction hides lower-level details behind interfaces and is not specifically about memory levels."
+   },
+   "topic": "Fundamentals, Performance and Energy"
+  },
+  {
+   "id": "fpe-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "MIPS rating is defined as clock rate / (CPI × 10^6). Why is it a poor way to compare machines with different ISAs?",
+   "options": {
+    "A": "Instructions in different ISAs do different amounts of work",
+    "B": "It ignores the clock rate",
+    "C": "It always favours RISC machines",
+    "D": "It cannot be computed"
+   },
+   "answer": "A",
+   "explanation": "One CISC instruction can replace several RISC instructions, so instructions per second does not measure useful work completed.",
+   "why": {
+    "A": "Correct: One CISC instruction can replace several RISC instructions, so instructions per second does not measure useful work completed.",
+    "B": "MIPS directly includes clock rate in the numerator, so ignoring clock rate is not the problem.",
+    "C": "It does not systematically favour RISC; its misleading nature comes from varying instruction work.",
+    "D": "It can be computed for any machine once CPI and clock are known, so computability is not the issue."
+   },
+   "topic": "Fundamentals, Performance and Energy"
+  }
+ ]
+}

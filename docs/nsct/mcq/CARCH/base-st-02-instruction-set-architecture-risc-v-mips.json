@@ -1,0 +1,246 @@
+{
+ "course": "CARCH",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "isa-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "In RISC-V, which register is hard-wired to zero?",
+   "options": {
+    "A": "x0",
+    "B": "x1",
+    "C": "x2",
+    "D": "x31"
+   },
+   "answer": "A",
+   "explanation": "Register x0 always reads as 0 and ignores writes, providing a constant zero source.",
+   "why": {
+    "A": "Correct: Register x0 always reads as 0 and ignores writes, providing a constant zero source.",
+    "B": "x1 is the return-address register ra, which holds the link for procedure calls.",
+    "C": "x2 is the stack pointer sp, which points to the top of the stack.",
+    "D": "x31 (t6) is a general temporary register that can hold any value."
+   },
+   "topic": "Instruction Set Architecture (RISC-V / MIPS)"
+  },
+  {
+   "id": "isa-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does the RISC-V instruction lw x5, 8(x6) do?",
+   "options": {
+    "A": "Loads the word at address x6 + 8 into x5",
+    "B": "Stores x5 at x6 + 8",
+    "C": "Loads x6 + 8 as an immediate into x5",
+    "D": "Adds 8 to x5 and writes to x6"
+   },
+   "answer": "A",
+   "explanation": "lw reads a 32-bit word from memory at base register plus offset into the destination register.",
+   "why": {
+    "A": "Correct: lw reads a 32-bit word from memory at base register plus offset into the destination register.",
+    "B": "Writing x5 to memory is the sw instruction, not lw. The right reasoning here: lw reads a 32-bit word from memory at base register plus offset into the destination register.",
+    "C": "lw reads memory contents, whereas loading an immediate would use addi or lui.",
+    "D": "The instruction does not add to registers; it performs a memory load, with x5 as the destination."
+   },
+   "topic": "Instruction Set Architecture (RISC-V / MIPS)"
+  },
+  {
+   "id": "isa-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which instruction sequence sets x5 = x6 + 4 in RISC-V?",
+   "options": {
+    "A": "addi x5, x6, 4",
+    "B": "add x5, x6, 4",
+    "C": "lw x5, 4(x6)",
+    "D": "sw x5, 4(x6)"
+   },
+   "answer": "A",
+   "explanation": "addi takes a register and a 12-bit immediate, producing their sum in the destination register.",
+   "why": {
+    "A": "Correct: addi takes a register and a 12-bit immediate, producing their sum in the destination register.",
+    "B": "add accepts only registers, so a literal 4 is not a legal third operand for it.",
+    "C": "lw would load the memory word at address x6+4 rather than adding the value 4 to x6.",
+    "D": "sw writes memory, leaving registers unchanged. The right reasoning here: addi takes a register and a 12-bit immediate, producing their sum in the destination register."
+   },
+   "topic": "Instruction Set Architecture (RISC-V / MIPS)"
+  },
+  {
+   "id": "isa-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In the C statement A[3] = B + A[2] with A as an array of 4-byte ints at base x10, which offset loads A[2]?",
+   "options": {
+    "A": "8(x10)",
+    "B": "2(x10)",
+    "C": "12(x10)",
+    "D": "6(x10)"
+   },
+   "answer": "A",
+   "explanation": "Each int is 4 bytes, so element 2 lies at byte offset 2 × 4 = 8.",
+   "why": {
+    "A": "Correct: Each int is 4 bytes, so element 2 lies at byte offset 2 × 4 = 8.",
+    "B": "2(x10) uses the element index as a byte offset, but memory is byte-addressed and ints are 4 bytes.",
+    "C": "12(x10) is the byte offset for A[3], the element being stored to.",
+    "D": "6(x10) is not a multiple of 4 and would be misaligned for a word load."
+   },
+   "topic": "Instruction Set Architecture (RISC-V / MIPS)"
+  },
+  {
+   "id": "isa-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is the purpose of the RISC-V jal instruction?",
+   "options": {
+    "A": "Jump to a target and save the return address in a register",
+    "B": "Branch if two registers are equal",
+    "C": "Load an address from memory",
+    "D": "Shift left logically"
+   },
+   "answer": "A",
+   "explanation": "jal writes PC+4 into the link register (usually ra) and jumps, enabling procedure calls.",
+   "why": {
+    "A": "Correct: jal writes PC+4 into the link register (usually ra) and jumps, enabling procedure calls.",
+    "B": "Branching if equal is beq, which does not store a return address.",
+    "C": "Loads from memory are done by lw, not jal. The right reasoning here: jal writes PC+4 into the link register (usually ra) and jumps, enabling procedure calls.",
+    "D": "Logical shifts are sll or slli, unrelated to calls. The right reasoning here: jal writes PC+4 into the link register (usually ra) and jumps, enabling procedure calls."
+   },
+   "topic": "Instruction Set Architecture (RISC-V / MIPS)"
+  },
+  {
+   "id": "isa-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A procedure must preserve s-registers across calls. What should it do if it needs to use s0?",
+   "options": {
+    "A": "Save s0 on the stack at entry and restore it before returning",
+    "B": "Use s0 freely without saving",
+    "C": "Save s0 only in the caller before every call",
+    "D": "Copy s0 into x0"
+   },
+   "answer": "A",
+   "explanation": "Callee-saved registers must hold the same value at return, so the callee spills and restores any it uses.",
+   "why": {
+    "A": "Correct: Callee-saved registers must hold the same value at return, so the callee spills and restores any it uses.",
+    "B": "Overwriting s0 without saving would break callers that rely on it being unchanged.",
+    "C": "Saved registers are the callee's responsibility; temporaries are what the caller saves.",
+    "D": "x0 is hard-wired to zero and cannot hold a copy. The right reasoning here: callee-saved registers must hold the same value at return, so the callee spills and restores any it uses."
+   },
+   "topic": "Instruction Set Architecture (RISC-V / MIPS)"
+  },
+  {
+   "id": "isa-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "Which concept means instructions and data are both stored in memory as binary numbers?",
+   "options": {
+    "A": "Stored-program concept",
+    "B": "Pipelining",
+    "C": "Branch prediction",
+    "D": "Virtual memory"
+   },
+   "answer": "A",
+   "explanation": "The stored-program concept lets programs be loaded and treated as data, as in von Neumann machines.",
+   "why": {
+    "A": "Correct: The stored-program concept lets programs be loaded and treated as data, as in von Neumann machines.",
+    "B": "Pipelining overlaps the execution of instructions and does not relate to storing programs as data.",
+    "C": "Branch prediction guesses branch outcomes to keep the pipeline busy.",
+    "D": "Virtual memory maps virtual to physical addresses and does not define how programs are stored."
+   },
+   "topic": "Instruction Set Architecture (RISC-V / MIPS)"
+  },
+  {
+   "id": "isa-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which RISC-V instruction would implement \"if (a == b) goto L\" where a is in x5 and b in x6?",
+   "options": {
+    "A": "beq x5, x6, L",
+    "B": "bne x5, x6, L",
+    "C": "blt x5, x6, L",
+    "D": "slt x5, x6, L"
+   },
+   "answer": "A",
+   "explanation": "beq branches to L when the two registers are equal.",
+   "why": {
+    "A": "Correct: beq branches to L when the two registers are equal.",
+    "B": "bne branches when the registers differ, which is the opposite condition.",
+    "C": "blt branches when x5 is less than x6, which is not equality. The right reasoning here: beq branches to L when the two registers are equal.",
+    "D": "slt only sets a register to 1 or 0 and does not branch by itself."
+   },
+   "topic": "Instruction Set Architecture (RISC-V / MIPS)"
+  },
+  {
+   "id": "isa-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Which instruction pair loads a 32-bit constant 0x12345678 into x5 in RISC-V?",
+   "options": {
+    "A": "lui then addi",
+    "B": "addi twice with the same immediate",
+    "C": "lw from address zero",
+    "D": "jal then jalr"
+   },
+   "answer": "A",
+   "explanation": "lui loads the upper 20 bits and addi adds the lower 12 bits, together building a full 32-bit constant.",
+   "why": {
+    "A": "Correct: lui loads the upper 20 bits and addi adds the lower 12 bits, together building a full 32-bit constant.",
+    "B": "addi alone has only a 12-bit immediate, so repeating it cannot place upper bits without shifting.",
+    "C": "lw from address zero reads memory contents, not a constant embedded in the instruction.",
+    "D": "jal and jalr are jumps and do not construct constants. The right reasoning here: lui loads the upper 20 bits and addi adds the lower 12 bits, together building a full 32-bit constant."
+   },
+   "topic": "Instruction Set Architecture (RISC-V / MIPS)"
+  },
+  {
+   "id": "isa-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which MIPS register is conventionally the stack pointer?",
+   "options": {
+    "A": "$29 ($sp)",
+    "B": "$31 ($ra)",
+    "C": "$0 ($zero)",
+    "D": "$8 ($t0)"
+   },
+   "answer": "A",
+   "explanation": "MIPS register 29 is $sp, which points at the top of the stack.",
+   "why": {
+    "A": "Correct: MIPS register 29 is $sp, which points at the top of the stack.",
+    "B": "$31 holds the return address ($ra) written by jal. The right reasoning here: mIPS register 29 is $sp, which points at the top of the stack.",
+    "C": "$0 is the constant zero register. The right reasoning here: mIPS register 29 is $sp, which points at the top of the stack.",
+    "D": "$8 ($t0) is a temporary register used for intermediate values, not a stack pointer."
+   },
+   "topic": "Instruction Set Architecture (RISC-V / MIPS)"
+  }
+ ]
+}

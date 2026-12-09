@@ -1,0 +1,246 @@
+{
+ "course": "TAFL",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "snf-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "In which order should a CFG be simplified?",
+   "options": {
+    "A": "Remove ε-productions, then unit productions, then useless symbols",
+    "B": "Remove useless symbols first, then ε-productions, then unit productions",
+    "C": "Remove unit productions, then ε-productions, then useless symbols",
+    "D": "Any order gives the same result"
+   },
+   "answer": "A",
+   "explanation": "The standard order is ε-productions, then unit productions, then useless symbols, since earlier steps can create new useless symbols or unit rules.",
+   "why": {
+    "A": "Correct: The standard order is ε-productions, then unit productions, then useless symbols, since earlier steps can create new useless symbols or unit rules.",
+    "B": "Removing useless symbols first can leave useless symbols that appear again after ε and unit removal; the order is not recommended.",
+    "C": "Removing unit rules before ε-rules is unsafe because ε-removal can create new unit productions.",
+    "D": "Order matters; wrong order can leave ε or unit productions that reappear later."
+   },
+   "topic": "Simplifying CFGs, Normal Forms and Parsing"
+  },
+  {
+   "id": "snf-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A grammar is in Chomsky Normal Form if every production has which form?",
+   "options": {
+    "A": "A → BC or A → a",
+    "B": "A → aB or A → a",
+    "C": "A → BCD",
+    "D": "A → ε or A → aAb"
+   },
+   "answer": "A",
+   "explanation": "CNF restricts each production to two variables or one terminal on the right (plus S → ε if needed).",
+   "why": {
+    "A": "Correct: CNF restricts each production to two variables or one terminal on the right (plus S → ε if needed).",
+    "B": "A → aB or A → a describes Greibach Normal Form, where each right-hand side starts with a terminal.",
+    "C": "Three variables on the right are longer than CNF allows; CNF has at most two.",
+    "D": "A → ε is not allowed except for the start symbol, and A → aAb mixes terminals with variables."
+   },
+   "topic": "Simplifying CFGs, Normal Forms and Parsing"
+  },
+  {
+   "id": "snf-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "How many derivation steps does a CNF grammar need to derive a string of length n ≥ 1?",
+   "options": {
+    "A": "2n − 1",
+    "B": "n",
+    "C": "n − 1",
+    "D": "2n"
+   },
+   "answer": "A",
+   "explanation": "CNF derives a string of length n with n−1 binary rules and n terminal rules, which is 2n − 1.",
+   "why": {
+    "A": "Correct: CNF derives a string of length n with n−1 binary rules and n terminal rules, which is 2n − 1.",
+    "B": "n counts only terminal productions and forgets the n−1 binary variable-splitting steps.",
+    "C": "n − 1 counts only binary productions; each terminal also needs its own A → a step.",
+    "D": "2n would overcount by one; the binary tree has n−1 internal splits plus n leaf rules, totalling 2n−1."
+   },
+   "topic": "Simplifying CFGs, Normal Forms and Parsing"
+  },
+  {
+   "id": "snf-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which is a nullable variable?",
+   "options": {
+    "A": "A variable that can derive ε",
+    "B": "A variable that has no productions",
+    "C": "A variable that appears on no right-hand side",
+    "D": "A variable that derives only terminals"
+   },
+   "answer": "A",
+   "explanation": "A nullable variable A satisfies A ⇒* ε, and ε-removal adds alternative productions that omit such variables.",
+   "why": {
+    "A": "Correct: A nullable variable A satisfies A ⇒* ε, and ε-removal adds alternative productions that omit such variables.",
+    "B": "A variable with no productions derives nothing at all and is useless, not nullable.",
+    "C": "A variable that is unreachable from the start symbol is useless, but it may or may not be nullable.",
+    "D": "Deriving only terminals describes ordinary productions with non-empty yields, not the empty string."
+   },
+   "topic": "Simplifying CFGs, Normal Forms and Parsing"
+  },
+  {
+   "id": "snf-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the main property of Greibach Normal Form (GNF)?",
+   "options": {
+    "A": "Every production is A → aα with a terminal first and variables after",
+    "B": "Every production is A → BC",
+    "C": "Every production has ε on the right",
+    "D": "Every production has a single terminal only"
+   },
+   "answer": "A",
+   "explanation": "GNF has a terminal at the start of each right-hand side, so each derivation step consumes one input symbol, which suits PDA construction and avoids left recursion.",
+   "why": {
+    "A": "Correct: GNF has a terminal at the start of each right-hand side, so each derivation step consumes one input symbol, which suits PDA construction and avoids left recursion.",
+    "B": "A → BC is Chomsky Normal Form, which restricts to two variables rather than to a leading terminal.",
+    "C": "ε-productions are removed in normal forms apart from S → ε, so they are not the defining shape.",
+    "D": "Single terminal only would produce just finite languages; GNF allows variables after the first terminal."
+   },
+   "topic": "Simplifying CFGs, Normal Forms and Parsing"
+  },
+  {
+   "id": "snf-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the CYK algorithm used for?",
+   "options": {
+    "A": "Deciding whether a string belongs to the language of a CNF grammar",
+    "B": "Converting NFA to DFA",
+    "C": "Minimising a DFA",
+    "D": "Deciding halting of Turing machines"
+   },
+   "answer": "A",
+   "explanation": "CYK uses dynamic programming on CNF grammars to test membership in O(n^3 |G|) time.",
+   "why": {
+    "A": "Correct: CYK uses dynamic programming on CNF grammars to test membership in O(n^3 |G|) time.",
+    "B": "Subset construction converts NFAs to DFAs and has nothing to do with grammars in CNF.",
+    "C": "Minimisation of DFAs is done by partition refinement or table filling, not CYK.",
+    "D": "Halting is undecidable, so no algorithm like CYK can solve it for Turing machines."
+   },
+   "topic": "Simplifying CFGs, Normal Forms and Parsing"
+  },
+  {
+   "id": "snf-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "What is the time complexity of CYK parsing for a string of length n with a fixed CNF grammar?",
+   "options": {
+    "A": "O(n^3)",
+    "B": "O(n)",
+    "C": "O(n^2)",
+    "D": "O(2^n)"
+   },
+   "answer": "A",
+   "explanation": "CYK fills a triangular table of O(n^2) cells and each requires examining O(n) split points, giving O(n^3).",
+   "why": {
+    "A": "Correct: CYK fills a triangular table of O(n^2) cells and each requires examining O(n) split points, giving O(n^3).",
+    "B": "O(n) is reached by deterministic parsers for restricted grammars like LL(1), not by general CYK.",
+    "C": "O(n^2) counts only the cells and omits the work of trying all split points inside each cell.",
+    "D": "O(2^n) is a naive exhaustive derivation search, which CYK avoids through dynamic programming."
+   },
+   "topic": "Simplifying CFGs, Normal Forms and Parsing"
+  },
+  {
+   "id": "snf-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which of these productions is a unit production?",
+   "options": {
+    "A": "A → B",
+    "B": "A → BC",
+    "C": "A → a",
+    "D": "A → ε"
+   },
+   "answer": "A",
+   "explanation": "A unit production has exactly one variable on the right, A → B, and is removed by replacing with B's productions.",
+   "why": {
+    "A": "Correct: A unit production has exactly one variable on the right, A → B, and is removed by replacing with B's productions.",
+    "B": "A → BC has two variables on the right and so is not a unit production.",
+    "C": "A → a has a single terminal, which is a terminal production and not a unit one.",
+    "D": "A → ε is an ε-production and is handled by nullable-variable removal."
+   },
+   "topic": "Simplifying CFGs, Normal Forms and Parsing"
+  },
+  {
+   "id": "snf-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A variable X is useless if it fails which condition?",
+   "options": {
+    "A": "It must be reachable from S and derive some terminal string",
+    "B": "It must have a single production",
+    "C": "It must appear on the left of ε",
+    "D": "It must be the start symbol"
+   },
+   "answer": "A",
+   "explanation": "A symbol is useful only if S ⇒* αXβ and X ⇒* w for a terminal string w; otherwise it is dropped.",
+   "why": {
+    "A": "Correct: A symbol is useful only if S ⇒* αXβ and X ⇒* w for a terminal string w; otherwise it is dropped.",
+    "B": "The number of productions does not decide usefulness; X can have many productions and still be useful.",
+    "C": "ε appearing on the right of a production is irrelevant to reachability or generation.",
+    "D": "Only S is the start symbol; most useful variables are not S. The right reasoning here: a symbol is useful only if S ⇒* αXβ and X ⇒* w for a terminal string w; otherwise it is dropped."
+   },
+   "topic": "Simplifying CFGs, Normal Forms and Parsing"
+  },
+  {
+   "id": "snf-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "What is the first step in converting a CFG to CNF?",
+   "options": {
+    "A": "Eliminate ε-productions, unit productions and useless symbols",
+    "B": "Introduce binary productions",
+    "C": "Replace terminals with variables",
+    "D": "Eliminate left recursion"
+   },
+   "answer": "A",
+   "explanation": "Simplification comes first so that the later steps (terminals into variables, then breaking long rules) operate on a clean grammar.",
+   "why": {
+    "A": "Correct: Simplification comes first so that the later steps (terminals into variables, then breaking long rules) operate on a clean grammar.",
+    "B": "Binarisation of long right-hand sides happens after simplification, otherwise ε and unit rules interfere.",
+    "C": "Replacing terminals inside long rules comes after cleaning the grammar, not before.",
+    "D": "Removing left recursion is required for GNF conversion, not for CNF."
+   },
+   "topic": "Simplifying CFGs, Normal Forms and Parsing"
+  }
+ ]
+}

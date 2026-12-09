@@ -1,0 +1,246 @@
+{
+ "course": "TAFL",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ldp-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Over the alphabet Σ = {a, b}, how many distinct strings of length exactly 3 exist?",
+   "options": {
+    "A": "8",
+    "B": "6",
+    "C": "9",
+    "D": "3"
+   },
+   "answer": "A",
+   "explanation": "Each of the 3 positions can hold either of 2 symbols, so there are 2^3 = 8 strings of length 3.",
+   "why": {
+    "A": "Correct: Each of the 3 positions can hold either of 2 symbols, so there are 2^3 = 8 strings of length 3.",
+    "B": "6 would be the count of 2 × 3, which multiplies instead of exponentiating; positions are independent choices so the count grows as 2^3.",
+    "C": "9 is 3^2, which swaps base and exponent; the alphabet size is the base (2) and the string length is the exponent (3).",
+    "D": "3 is merely the string length itself and ignores that every position can be filled in two different ways."
+   },
+   "topic": "Language Definitions and Preliminaries"
+  },
+  {
+   "id": "ldp-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Which string is a member of Σ* for every alphabet Σ?",
+   "options": {
+    "A": "ε, the empty string",
+    "B": "The string \"a\"",
+    "C": "The string \"ab\"",
+    "D": "Σ itself as a single string"
+   },
+   "answer": "A",
+   "explanation": "Σ* contains all finite-length strings including the empty string ε, so ε belongs to Σ* regardless of which alphabet is chosen.",
+   "why": {
+    "A": "Correct: Σ* contains all finite-length strings including the empty string ε, so ε belongs to Σ* regardless of which alphabet is chosen.",
+    "B": "\"a\" belongs to Σ* only if the symbol a is in Σ; for Σ = {0,1} it is not a valid string over that alphabet.",
+    "C": "\"ab\" requires both a and b to be symbols of Σ, which is not true for every alphabet, so it is not universal.",
+    "D": "Σ is a set of symbols, not a string, so it is not an element of Σ* in general (single-symbol strings aside)."
+   },
+   "topic": "Language Definitions and Preliminaries"
+  },
+  {
+   "id": "ldp-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "If |w| = 5 and |x| = 3, what is |wx| and what is |w^R|?",
+   "options": {
+    "A": "|wx| = 8 and |w^R| = 5",
+    "B": "|wx| = 15 and |w^R| = 5",
+    "C": "|wx| = 8 and |w^R| = 3",
+    "D": "|wx| = 5 and |w^R| = 8"
+   },
+   "answer": "A",
+   "explanation": "Concatenation adds lengths (5 + 3 = 8) and reversal only reorders symbols so the length of w^R equals |w| = 5.",
+   "why": {
+    "A": "Correct: Concatenation adds lengths (5 + 3 = 8) and reversal only reorders symbols so the length of w^R equals |w| = 5.",
+    "B": "|wx| = 15 multiplies the lengths, but concatenation places strings end to end, so lengths add rather than multiply.",
+    "C": "|w^R| = 3 mixes up w with x; reversing w keeps its own length of 5 and has nothing to do with x.",
+    "D": "|wx| = 5 ignores the symbols of x entirely, while concatenation always appends them; reversal never changes length to 8."
+   },
+   "topic": "Language Definitions and Preliminaries"
+  },
+  {
+   "id": "ldp-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Let L = {a, ab}. What is the set L^2 (L concatenated with itself)?",
+   "options": {
+    "A": "{aa, aab, aba, abab}",
+    "B": "{aa, abab}",
+    "C": "{a, ab, aa, aab}",
+    "D": "{aa, aab, abab}"
+   },
+   "answer": "A",
+   "explanation": "L^2 = LL contains every concatenation of two members: a·a, a·ab, ab·a and ab·ab, giving aa, aab, aba, abab.",
+   "why": {
+    "A": "Correct: L^2 = LL contains every concatenation of two members: a·a, a·ab, ab·a and ab·ab, giving aa, aab, aba, abab.",
+    "B": "{aa, abab} only pairs each string with itself and omits the mixed concatenations a·ab and ab·a that L^2 must include.",
+    "C": "{a, ab, aa, aab} mixes L^1 and some L^2 strings; L^2 has only strings made of exactly two members of L.",
+    "D": "{aa, aab, abab} forgets the product ab·a = aba, which is also a valid concatenation of two members of L."
+   },
+   "topic": "Language Definitions and Preliminaries"
+  },
+  {
+   "id": "ldp-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which statement about the Kleene star L* of a language L is correct?",
+   "options": {
+    "A": "L* always contains ε, even when L is empty",
+    "B": "L* never contains ε unless ε is in L",
+    "C": "L* is finite whenever L is finite and non-empty",
+    "D": "L* equals L^+ for every language L"
+   },
+   "answer": "A",
+   "explanation": "L* = union of L^k for k ≥ 0, and L^0 = {ε}, so ε is always in L*; even ∅* = {ε}.",
+   "why": {
+    "A": "Correct: L* = union of L^k for k ≥ 0, and L^0 = {ε}, so ε is always in L*; even ∅* = {ε}.",
+    "B": "This reverses the rule: ε comes from the zeroth power L^0, so L* contains it whether or not ε is in L.",
+    "C": "A finite non-empty L with a non-empty string, such as {a}, gives the infinite set a*, so L* is infinite.",
+    "D": "L^+ omits L^0 and so lacks ε unless ε ∈ L; the two sets differ for any L not containing the empty string."
+   },
+   "topic": "Language Definitions and Preliminaries"
+  },
+  {
+   "id": "ldp-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the cardinality of the set of all possible languages over a non-empty alphabet Σ?",
+   "options": {
+    "A": "Uncountably infinite",
+    "B": "Countably infinite",
+    "C": "Finite",
+    "D": "Exactly |Σ|"
+   },
+   "answer": "A",
+   "explanation": "Σ* is countably infinite and a language is any subset of Σ*, so the set of languages is the power set of a countable set, which is uncountable.",
+   "why": {
+    "A": "Correct: Σ* is countably infinite and a language is any subset of Σ*, so the set of languages is the power set of a countable set, which is uncountable.",
+    "B": "Countable would hold for strings or for finite languages, but the full power set of Σ* is larger than the natural numbers.",
+    "C": "There are infinitely many strings and so infinitely many subsets of them; the language set cannot be finite.",
+    "D": "|Σ| counts alphabet symbols only, while languages are subsets of an infinite set of strings, which is far larger."
+   },
+   "topic": "Language Definitions and Preliminaries"
+  },
+  {
+   "id": "ldp-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which proof technique is most natural for proving that every string generated by a given recursive grammar has a property P?",
+   "options": {
+    "A": "Structural induction on the derivation",
+    "B": "Diagonalisation",
+    "C": "Pumping argument on a DFA",
+    "D": "Proof by exhaustive testing of all strings"
+   },
+   "answer": "A",
+   "explanation": "Grammars define strings recursively, so showing P for the base production and that each production preserves P proves it for all derived strings.",
+   "why": {
+    "A": "Correct: Grammars define strings recursively, so showing P for the base production and that each production preserves P proves it for all derived strings.",
+    "B": "Diagonalisation is used to prove uncountability or undecidability results, not properties of recursively generated strings.",
+    "C": "A pumping argument shows languages are NOT regular or CF; it does not establish a property of every generated string.",
+    "D": "Infinitely many strings exist, so testing cannot cover them; a finite check never proves a universal claim."
+   },
+   "topic": "Language Definitions and Preliminaries"
+  },
+  {
+   "id": "ldp-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Which of the following is a language over Σ = {0,1}?",
+   "options": {
+    "A": "The set of all strings with an even number of 1s",
+    "B": "The set of all strings of letters from a to z",
+    "C": "The set of all real numbers",
+    "D": "A single string 0101 without braces"
+   },
+   "answer": "A",
+   "explanation": "A language is any set of strings over the alphabet; even-parity strings over {0,1} form such a set.",
+   "why": {
+    "A": "Correct: A language is any set of strings over the alphabet; even-parity strings over {0,1} form such a set.",
+    "B": "Strings over a to z use symbols outside {0,1}, so they form a language over a different alphabet, not over Σ.",
+    "C": "Real numbers are not strings over {0,1} in the language sense; a language is a set of finite strings.",
+    "D": "A single string is not a language; a language is a set of strings, such as {0101}, so braces matter."
+   },
+   "topic": "Language Definitions and Preliminaries"
+  },
+  {
+   "id": "ldp-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "For Σ = {a,b}, how many strings have length at most 4 (including ε)?",
+   "options": {
+    "A": "31",
+    "B": "15",
+    "C": "16",
+    "D": "32"
+   },
+   "answer": "A",
+   "explanation": "Counts by length are 1 + 2 + 4 + 8 + 16 = 31, the geometric sum (2^5 − 1).",
+   "why": {
+    "A": "Correct: Counts by length are 1 + 2 + 4 + 8 + 16 = 31, the geometric sum (2^5 − 1).",
+    "B": "15 is the number of strings of length 1 to 3 including none, i.e. 1+2+4+8 and it leaves out the 16 strings of length 4.",
+    "C": "16 counts only strings of length exactly 4 and ignores the shorter strings that \"at most 4\" includes.",
+    "D": "32 would be 2^5, which overshoots by one because the sum 2^0+...+2^4 equals 2^5 − 1, not 2^5."
+   },
+   "topic": "Language Definitions and Preliminaries"
+  },
+  {
+   "id": "ldp-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "If L1 = {a^n | n ≥ 0} and L2 = {b^n | n ≥ 0}, which string belongs to L1L2?",
+   "options": {
+    "A": "aabbb",
+    "B": "abab",
+    "C": "baa",
+    "D": "ba"
+   },
+   "answer": "A",
+   "explanation": "L1L2 contains strings of the form a^i b^j; aabbb has two a followed by three b, so it fits.",
+   "why": {
+    "A": "Correct: L1L2 contains strings of the form a^i b^j; aabbb has two a followed by three b, so it fits.",
+    "B": "abab has an a after a b, but L1L2 strings are all a symbols followed by all b symbols.",
+    "C": "baa starts with b and then has a, which is the order of L2L1, not L1L2.",
+    "D": "ba is b followed by a, again the L2L1 order; L1L2 requires every a to precede every b."
+   },
+   "topic": "Language Definitions and Preliminaries"
+  }
+ ]
+}

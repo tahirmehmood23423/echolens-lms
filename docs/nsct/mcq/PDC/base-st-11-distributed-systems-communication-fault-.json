@@ -1,0 +1,246 @@
+{
+ "course": "PDC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "dis-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "What does the CAP theorem say about distributed data stores?",
+   "options": {
+    "A": "During a network partition you must choose between consistency and availability",
+    "B": "All three properties can always be achieved",
+    "C": "Partitions never happen",
+    "D": "Only consistency matters"
+   },
+   "answer": "A",
+   "explanation": "When the network splits, a system cannot be both fully consistent and fully available.",
+   "why": {
+    "A": "Correct: When the network splits, a system cannot be both fully consistent and fully available.",
+    "B": "Achieving all three at once is impossible during a partition. The right reasoning here: when the network splits, a system cannot be both fully consistent and fully available.",
+    "C": "Partitions are a fact of networks and must be tolerated. The right reasoning here: when the network splits, a system cannot be both fully consistent and fully available.",
+    "D": "Availability is also a design goal, so the theorem is about a trade-off."
+   },
+   "topic": "Distributed Systems: Communication, Fault Tolerance and Consensus"
+  },
+  {
+   "id": "dis-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the purpose of Lamport logical clocks?",
+   "options": {
+    "A": "Order events in a distributed system without synchronised physical clocks",
+    "B": "Measure wall time precisely",
+    "C": "Encrypt messages",
+    "D": "Store logs"
+   },
+   "answer": "A",
+   "explanation": "They give a partial-order-consistent numbering of events using message causality.",
+   "why": {
+    "A": "Correct: They give a partial-order-consistent numbering of events using message causality.",
+    "B": "They do not measure real time. The right reasoning here: they give a partial-order-consistent numbering of events using message causality.",
+    "C": "Encryption is unrelated to logical clocks. The right reasoning here: they give a partial-order-consistent numbering of events using message causality.",
+    "D": "Logs may use clocks but the clock does not store them. The right reasoning here: they give a partial-order-consistent numbering of events using message causality."
+   },
+   "topic": "Distributed Systems: Communication, Fault Tolerance and Consensus"
+  },
+  {
+   "id": "dis-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "How many replicas are needed to tolerate f crash failures in a consensus protocol like Paxos or Raft?",
+   "options": {
+    "A": "2f + 1",
+    "B": "f + 1",
+    "C": "3f + 1",
+    "D": "f"
+   },
+   "answer": "A",
+   "explanation": "A majority of 2f + 1 nodes remains available with f failed.",
+   "why": {
+    "A": "Correct: A majority of 2f + 1 nodes remains available with f failed.",
+    "B": "f + 1 nodes cannot guarantee a majority quorum. The right reasoning here: a majority of 2f + 1 nodes remains available with f failed.",
+    "C": "3f + 1 is needed for Byzantine, not crash, failures. The right reasoning here: a majority of 2f + 1 nodes remains available with f failed.",
+    "D": "f nodes cannot tolerate any failures. The right reasoning here: a majority of 2f + 1 nodes remains available with f failed."
+   },
+   "topic": "Distributed Systems: Communication, Fault Tolerance and Consensus"
+  },
+  {
+   "id": "dis-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "How many nodes are needed to tolerate f Byzantine faulty nodes?",
+   "options": {
+    "A": "3f + 1",
+    "B": "2f + 1",
+    "C": "f + 1",
+    "D": "2f"
+   },
+   "answer": "A",
+   "explanation": "Byzantine agreement requires n ≥ 3f + 1.",
+   "why": {
+    "A": "Correct: Byzantine agreement requires n ≥ 3f + 1.",
+    "B": "2f + 1 is the crash-fault requirement. The right reasoning here: byzantine agreement requires n ≥ 3f + 1.",
+    "C": "f + 1 is too few for any majority-based agreement. The right reasoning here: byzantine agreement requires n ≥ 3f + 1.",
+    "D": "2f cannot form a majority that outvotes faulty nodes. The right reasoning here: byzantine agreement requires n ≥ 3f + 1."
+   },
+   "topic": "Distributed Systems: Communication, Fault Tolerance and Consensus"
+  },
+  {
+   "id": "dis-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "In two-phase commit (2PC), what does the coordinator do after all participants vote yes in the prepare phase?",
+   "options": {
+    "A": "Sends a commit decision to all participants",
+    "B": "Aborts",
+    "C": "Waits forever",
+    "D": "Deletes the log"
+   },
+   "answer": "A",
+   "explanation": "Unanimous yes votes lead to a global commit message.",
+   "why": {
+    "A": "Correct: Unanimous yes votes lead to a global commit message.",
+    "B": "Abort occurs when at least one participant votes no. The right reasoning here: unanimous yes votes lead to a global commit message.",
+    "C": "There is no indefinite wait if all voted yes. The right reasoning here: unanimous yes votes lead to a global commit message.",
+    "D": "Logging is required to remain durable. The right reasoning here: unanimous yes votes lead to a global commit message."
+   },
+   "topic": "Distributed Systems: Communication, Fault Tolerance and Consensus"
+  },
+  {
+   "id": "dis-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "What is a known weakness of 2PC?",
+   "options": {
+    "A": "It can block if the coordinator fails after participants voted yes",
+    "B": "It never commits",
+    "C": "It needs no messages",
+    "D": "It is too fast"
+   },
+   "answer": "A",
+   "explanation": "Participants in the prepared state cannot decide alone, so they wait for the coordinator to recover.",
+   "why": {
+    "A": "Correct: Participants in the prepared state cannot decide alone, so they wait for the coordinator to recover.",
+    "B": "2PC does commit when all vote yes. The right reasoning here: participants in the prepared state cannot decide alone, so they wait for the coordinator to recover.",
+    "C": "It requires several message rounds. The right reasoning here: participants in the prepared state cannot decide alone, so they wait for the coordinator to recover.",
+    "D": "Speed is not its weakness; blocking is. The right reasoning here: participants in the prepared state cannot decide alone, so they wait for the coordinator to recover."
+   },
+   "topic": "Distributed Systems: Communication, Fault Tolerance and Consensus"
+  },
+  {
+   "id": "dis-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "What does an RPC (remote procedure call) provide?",
+   "options": {
+    "A": "A way to call a function on another machine as if it were local",
+    "B": "A new CPU",
+    "C": "Shared memory",
+    "D": "A file system"
+   },
+   "answer": "A",
+   "explanation": "Stubs marshal arguments and results across the network.",
+   "why": {
+    "A": "Correct: Stubs marshal arguments and results across the network.",
+    "B": "It does not create a CPU. The right reasoning here: stubs marshal arguments and results across the network.",
+    "C": "It uses message exchange, not shared memory. The right reasoning here: stubs marshal arguments and results across the network.",
+    "D": "File systems are a separate service. The right reasoning here: stubs marshal arguments and results across the network."
+   },
+   "topic": "Distributed Systems: Communication, Fault Tolerance and Consensus"
+  },
+  {
+   "id": "dis-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "What does a vector clock add over a Lamport clock?",
+   "options": {
+    "A": "It can detect concurrent events",
+    "B": "Physical time",
+    "C": "Compression",
+    "D": "Encryption"
+   },
+   "answer": "A",
+   "explanation": "Comparing vectors tells whether events are causally ordered or concurrent.",
+   "why": {
+    "A": "Correct: Comparing vectors tells whether events are causally ordered or concurrent.",
+    "B": "Physical time is not provided by vector clocks. The right reasoning here: comparing vectors tells whether events are causally ordered or concurrent.",
+    "C": "Compression is not a feature of vector clocks. The right reasoning here: comparing vectors tells whether events are causally ordered or concurrent.",
+    "D": "Encryption is not related. The right reasoning here: comparing vectors tells whether events are causally ordered or concurrent."
+   },
+   "topic": "Distributed Systems: Communication, Fault Tolerance and Consensus"
+  },
+  {
+   "id": "dis-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "In Raft, a leader is elected by:",
+   "options": {
+    "A": "Majority vote of the nodes",
+    "B": "Random choice without voting",
+    "C": "The oldest node always",
+    "D": "A single node's decision"
+   },
+   "answer": "A",
+   "explanation": "Candidates need votes from a majority of the cluster to become leader.",
+   "why": {
+    "A": "Correct: Candidates need votes from a majority of the cluster to become leader.",
+    "B": "Raft uses voting terms; randomness only affects election timeouts.",
+    "C": "Age does not determine leadership. The right reasoning here: candidates need votes from a majority of the cluster to become leader.",
+    "D": "One node alone cannot decide for the cluster. The right reasoning here: candidates need votes from a majority of the cluster to become leader."
+   },
+   "topic": "Distributed Systems: Communication, Fault Tolerance and Consensus"
+  },
+  {
+   "id": "dis-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Why are timeouts unreliable failure detectors in asynchronous systems?",
+   "options": {
+    "A": "A slow node cannot be distinguished from a crashed one",
+    "B": "Timeouts always fire instantly",
+    "C": "Messages are never delayed",
+    "D": "Nodes never fail"
+   },
+   "answer": "A",
+   "explanation": "Delays are unbounded, so a timeout may falsely suspect a live node.",
+   "why": {
+    "A": "Correct: Delays are unbounded, so a timeout may falsely suspect a live node.",
+    "B": "Timeouts fire after the chosen interval, not instantly. The right reasoning here: delays are unbounded, so a timeout may falsely suspect a live node.",
+    "C": "Messages can be delayed arbitrarily in asynchronous models. The right reasoning here: delays are unbounded, so a timeout may falsely suspect a live node.",
+    "D": "Failures are the very condition being detected. The right reasoning here: delays are unbounded, so a timeout may falsely suspect a live node."
+   },
+   "topic": "Distributed Systems: Communication, Fault Tolerance and Consensus"
+  }
+ ]
+}

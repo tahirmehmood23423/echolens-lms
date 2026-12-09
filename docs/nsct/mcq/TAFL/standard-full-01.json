@@ -1,0 +1,351 @@
+{
+ "course": "TAFL",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which minimal DFA over {a,b} accepts strings in which the number of a symbols is divisible by 3 and the number of b symbols is even?",
+   "options": {
+    "A": "6 states, the product of 3 and 2 residue classes",
+    "B": "5 states",
+    "C": "3 states",
+    "D": "2 states"
+   },
+   "answer": "A",
+   "explanation": "The machine must track a mod 3 and b mod 2 independently, and these 3 × 2 = 6 combinations are all distinguishable.",
+   "why": {
+    "A": "Correct: The machine must track a mod 3 and b mod 2 independently, and these 3 × 2 = 6 combinations are all distinguishable.",
+    "B": "5 states is 3+2, adding the classes instead of taking their product, which would lose combinations such as (a=1,b=1).",
+    "C": "3 states would track only the a count and cannot tell even and odd b.",
+    "D": "2 states would track only the parity of b and cannot count a mod 3."
+   },
+   "topic": "Finite Automata: DFA, NFA, Conversions and Minimisation"
+  },
+  {
+   "id": "sf-002",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "An NFA has start state p and accepting state r, with δ(p,a)={p,q}, δ(p,b)={p}, δ(q,b)={r} and no other moves. Which string is accepted?",
+   "options": {
+    "A": "bbab",
+    "B": "baa",
+    "C": "bba",
+    "D": "aa"
+   },
+   "answer": "A",
+   "explanation": "On bbab the machine stays in p for b,b, moves to q on a, and then q reads b into the accepting state r.",
+   "why": {
+    "A": "Correct: On bbab the machine stays in p for b,b, moves to q on a, and then q reads b into the accepting state r.",
+    "B": "baa never reads a b while in q, so the run ends in p or q and never reaches r.",
+    "C": "bba ends right after an a, which leaves the machine in p or q, not in the accepting state r.",
+    "D": "aa has no b at all, so the only transition into r (from q on b) is never used."
+   },
+   "topic": "Finite Automata: DFA, NFA, Conversions and Minimisation"
+  },
+  {
+   "id": "sf-003",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "For the language L = {a^i b^j c^k | i < j < k}, which statement is true?",
+   "options": {
+    "A": "L is not context-free",
+    "B": "L is regular",
+    "C": "L is context-free but not regular",
+    "D": "L is finite"
+   },
+   "answer": "A",
+   "explanation": "Comparing two strict inequalities among three unbounded counts is beyond a single stack, so L is not context-free.",
+   "why": {
+    "A": "Correct: Comparing two strict inequalities among three unbounded counts is beyond a single stack, so L is not context-free.",
+    "B": "Regular languages cannot compare unbounded counts at all, so L is not regular.",
+    "C": "A PDA can compare only one pair of counts at a time; the second inequality is beyond its power.",
+    "D": "Infinitely many triples satisfy i < j < k, so the language is infinite."
+   },
+   "topic": "Pumping Lemma and Non-Regular Languages"
+  },
+  {
+   "id": "sf-004",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which grammar is unambiguous and generates arithmetic expressions with + and * where * binds tighter and both are left-associative?",
+   "options": {
+    "A": "E → E+T | T ; T → T*F | F ; F → id",
+    "B": "E → E+E | E*E | id",
+    "C": "E → E+E | T ; T → T*T | id",
+    "D": "E → id+E | id*E | id"
+   },
+   "answer": "A",
+   "explanation": "Separate levels give * higher precedence, and the left-recursive rules force left associativity, so each string has one tree.",
+   "why": {
+    "A": "Correct: Separate levels give * higher precedence, and the left-recursive rules force left associativity, so each string has one tree.",
+    "B": "E → E+E | E*E | id offers several trees for id+id*id, so it is ambiguous.",
+    "C": "Using E+E and T*T allows both groupings of repeated operators, still ambiguous in associativity.",
+    "D": "E → id+E gives right recursion, making operators right-associative, and mixes precedence incorrectly."
+   },
+   "topic": "Context-Free Grammars, Derivations, Trees and Ambiguity"
+  },
+  {
+   "id": "sf-005",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which of the following is the correct first step to convert S → aSb | ab into Chomsky Normal Form?",
+   "options": {
+    "A": "Introduce variables A → a and B → b and replace terminals inside long rules",
+    "B": "Remove the production S → ab",
+    "C": "Add the production S → ε",
+    "D": "Replace S with a terminal"
+   },
+   "answer": "A",
+   "explanation": "Terminals sitting next to variables are replaced by new variables (A → a, B → b), after which long rules are split into binary ones.",
+   "why": {
+    "A": "Correct: Terminals sitting next to variables are replaced by new variables (A → a, B → b), after which long rules are split into binary ones.",
+    "B": "S → ab is needed to derive ab, so deleting it would change the language.",
+    "C": "Adding S → ε would add ε to the language, which is not allowed.",
+    "D": "S is a variable that derives strings of unbounded length and cannot be replaced by one terminal."
+   },
+   "topic": "Simplifying CFGs, Normal Forms and Parsing"
+  },
+  {
+   "id": "sf-006",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "A PDA accepts L = {a^i b^j c^k | i = j or j = k}. Which statement is true?",
+   "options": {
+    "A": "It needs non-determinism",
+    "B": "A DPDA suffices",
+    "C": "It is regular",
+    "D": "A single counter cannot be used"
+   },
+   "answer": "A",
+   "explanation": "The machine must guess which equality to check before seeing the end, which requires non-determinism; the language is inherently ambiguous.",
+   "why": {
+    "A": "Correct: The machine must guess which equality to check before seeing the end, which requires non-determinism; the language is inherently ambiguous.",
+    "B": "No deterministic PDA can know in advance which of the two conditions to verify, so DPDA does not suffice.",
+    "C": "Comparing unbounded counts means the language is not regular.",
+    "D": "A stack used as a counter can check one equality, so a counter is enough once the guess is made."
+   },
+   "topic": "Pushdown Automata"
+  },
+  {
+   "id": "sf-007",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which pair (language, smallest Chomsky class) is matched correctly?",
+   "options": {
+    "A": "{a^n b^n c^n} — context-sensitive",
+    "B": "{a^n b^n} — regular",
+    "C": "{ww^R} — regular",
+    "D": "{a^n} — context-sensitive only"
+   },
+   "answer": "A",
+   "explanation": "a^n b^n c^n requires the non-contracting rules of Type 1 and is not context-free.",
+   "why": {
+    "A": "Correct: a^n b^n c^n requires the non-contracting rules of Type 1 and is not context-free.",
+    "B": "a^n b^n is context-free but not regular, so regular is too small a class.",
+    "C": "ww^R is context-free but not regular, since the stack is needed to match reversed halves.",
+    "D": "a^n is regular, which is the smallest class, so listing it as context-sensitive only is wrong."
+   },
+   "topic": "Context-Sensitive Languages and the Chomsky Hierarchy"
+  },
+  {
+   "id": "sf-008",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which of these statements about Turing machines is correct?",
+   "options": {
+    "A": "A TM that halts on all inputs decides its language",
+    "B": "A TM must loop on strings it rejects",
+    "C": "A TM has a finite tape",
+    "D": "A TM cannot overwrite tape cells"
+   },
+   "answer": "A",
+   "explanation": "Halting on every input with an accept or reject verdict is the definition of a decider.",
+   "why": {
+    "A": "Correct: Halting on every input with an accept or reject verdict is the definition of a decider.",
+    "B": "A rejecting TM can halt in a reject state; looping is only a possible behaviour, not required.",
+    "C": "The tape is unbounded in at least one direction, which makes TMs more powerful than finite devices.",
+    "D": "Overwriting is a basic capability of the TM head, so it can write symbols over what it reads."
+   },
+   "topic": "Turing Machines, Variations and the Post Machine"
+  },
+  {
+   "id": "sf-009",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which of the following problems about context-free grammars is decidable?",
+   "options": {
+    "A": "Whether a given CFG generates at least one string",
+    "B": "Whether two given CFGs generate the same language",
+    "C": "Whether a given CFG is ambiguous",
+    "D": "Whether a given CFG generates every string over its alphabet"
+   },
+   "answer": "A",
+   "explanation": "Emptiness is decidable by marking variables that can derive terminal strings and checking whether the start symbol gets marked.",
+   "why": {
+    "A": "Correct: Emptiness is decidable by marking variables that can derive terminal strings and checking whether the start symbol gets marked.",
+    "B": "Equivalence of two CFGs is undecidable, as it generalises the universality problem below.",
+    "C": "Ambiguity of an arbitrary CFG is undecidable, by a reduction from Post correspondence problem.",
+    "D": "Universality (L(G) = Σ*) is undecidable for CFGs, in contrast to the decidable emptiness check."
+   },
+   "topic": "Context-Free Grammars, Derivations, Trees and Ambiguity"
+  },
+  {
+   "id": "sf-010",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "If L is recursive and L2 is recursively enumerable, which is true of the intersection of L and L2?",
+   "options": {
+    "A": "It is recursively enumerable",
+    "B": "It is recursive",
+    "C": "It is regular",
+    "D": "It is not recursively enumerable"
+   },
+   "answer": "A",
+   "explanation": "Run the decider for L and the recogniser for L2; accept only if both accept, so the intersection is recursively enumerable.",
+   "why": {
+    "A": "Correct: Run the decider for L and the recogniser for L2; accept only if both accept, so the intersection is recursively enumerable.",
+    "B": "Intersection need not be recursive, because L2 may have no decider and the intersection can coincide with L2 when L is everything.",
+    "C": "Nothing forces regularity, since neither input language is assumed regular.",
+    "D": "Recursively enumerable languages are closed under intersection, so the result is r.e."
+   },
+   "topic": "TM Encoding, the Universal Turing Machine and Decidability"
+  },
+  {
+   "id": "sf-011",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which statement follows from the undecidability of the halting problem?",
+   "options": {
+    "A": "No algorithm can detect for all programs whether they terminate",
+    "B": "All programs terminate",
+    "C": "Halting can be decided for TMs but not for DFAs",
+    "D": "Every language is recursively enumerable"
+   },
+   "answer": "A",
+   "explanation": "It is a limitation on any general analyser: no single algorithm decides termination for every program and input.",
+   "why": {
+    "A": "Correct: It is a limitation on any general analyser: no single algorithm decides termination for every program and input.",
+    "B": "Programs may loop forever, so the claim that all programs terminate is false.",
+    "C": "DFAs always halt, so the problem is trivial for them but remains undecidable for TMs, the reverse of the claim.",
+    "D": "Some languages, like the complement of the halting language, are not even recursively enumerable."
+   },
+   "topic": "TM Encoding, the Universal Turing Machine and Decidability"
+  },
+  {
+   "id": "sf-012",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "How many strings of length 3 over {0,1} do NOT contain the substring 11?",
+   "options": {
+    "A": "5",
+    "B": "3",
+    "C": "4",
+    "D": "6"
+   },
+   "answer": "A",
+   "explanation": "The strings without 11 are 000, 001, 010, 100, 101, which is 5 out of 8.",
+   "why": {
+    "A": "Correct: The strings without 11 are 000, 001, 010, 100, 101, which is 5 out of 8.",
+    "B": "3 undercounts: it omits 100 and 101 or other valid strings like 010.",
+    "C": "4 misses one of the five valid strings; check 000, 001, 010, 100, 101.",
+    "D": "6 would include 011 or 110, but both contain 11 and are excluded."
+   },
+   "topic": "Language Definitions and Preliminaries"
+  },
+  {
+   "id": "sf-013",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which regular language is described by (a*b*)* ?",
+   "options": {
+    "A": "All strings over {a,b}",
+    "B": "Strings with all a before all b",
+    "C": "Strings with an equal number of a and b",
+    "D": "Only strings starting with a"
+   },
+   "answer": "A",
+   "explanation": "Repeating blocks of a then b can reproduce every string, e.g. \"ba\" = (b)(a), so the language is (a+b)*.",
+   "why": {
+    "A": "Correct: Repeating blocks of a then b can reproduce every string, e.g. \"ba\" = (b)(a), so the language is (a+b)*.",
+    "B": "The restriction a-before-b holds inside each block only, while repeating the blocks allows alternation.",
+    "C": "Equal counts is not regular and cannot be expressed by this star expression.",
+    "D": "Starting with b is possible because a* may be empty at the first block, so not all strings start with a."
+   },
+   "topic": "Regular Expressions and Regular Languages"
+  },
+  {
+   "id": "sf-014",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "The grammar S → AB, A → aA | ε, B → bB | ε generates which language?",
+   "options": {
+    "A": "a*b*",
+    "B": "{a^n b^n}",
+    "C": "(a+b)*",
+    "D": "a*+b*"
+   },
+   "answer": "A",
+   "explanation": "A produces any number of a and B any number of b, and the concatenation puts all a before all b.",
+   "why": {
+    "A": "Correct: A produces any number of a and B any number of b, and the concatenation puts all a before all b.",
+    "B": "Counts of a and b are independent here, so equality (a^n b^n) is not enforced.",
+    "C": "(a+b)* would permit b before a, which this order of A then B prevents.",
+    "D": "The union a*+b* would not contain \"ab\", but this grammar produces ab with A → a and B → b."
+   },
+   "topic": "Context-Free Grammars, Derivations, Trees and Ambiguity"
+  },
+  {
+   "id": "sf-015",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which closure property statement about context-free languages is TRUE?",
+   "options": {
+    "A": "The intersection of a CFL with a regular language is a CFL",
+    "B": "CFLs are closed under intersection",
+    "C": "CFLs are closed under complement",
+    "D": "The intersection of two CFLs is always a CFL"
+   },
+   "answer": "A",
+   "explanation": "Running a PDA and a DFA together in a product construction yields a PDA, so CFL ∩ regular is a CFL.",
+   "why": {
+    "A": "Correct: Running a PDA and a DFA together in a product construction yields a PDA, so CFL ∩ regular is a CFL.",
+    "B": "General intersection of two CFLs fails, as a^n b^n c^m ∩ a^m b^n c^n gives a^n b^n c^n.",
+    "C": "Complement closure fails; otherwise union and complement would imply closure under intersection.",
+    "D": "This repeats the claim that two CFLs always intersect to a CFL, refuted by the counterexample above."
+   },
+   "topic": "Pushdown Automata"
+  }
+ ]
+}

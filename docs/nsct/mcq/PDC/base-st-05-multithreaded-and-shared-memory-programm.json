@@ -1,0 +1,246 @@
+{
+ "course": "PDC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "mt-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "Which OpenMP directive parallelises a for loop?",
+   "options": {
+    "A": "#pragma omp parallel for",
+    "B": "#pragma omp single",
+    "C": "#pragma omp barrier",
+    "D": "#pragma omp atomic"
+   },
+   "answer": "A",
+   "explanation": "It forks a team of threads and divides the loop iterations among them.",
+   "why": {
+    "A": "Correct: It forks a team of threads and divides the loop iterations among them.",
+    "B": "single runs a block by only one thread. The right reasoning here: it forks a team of threads and divides the loop iterations among them.",
+    "C": "barrier makes threads wait for each other without creating work sharing.",
+    "D": "atomic protects one memory update from races and does not distribute iterations."
+   },
+   "topic": "Multithreaded and Shared-Memory Programming (Pthreads, OpenMP, Cilk)"
+  },
+  {
+   "id": "mt-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which clause avoids a data race when summing array values in an OpenMP loop?",
+   "options": {
+    "A": "reduction(+:sum)",
+    "B": "private(sum) only",
+    "C": "nowait",
+    "D": "schedule(static)"
+   },
+   "answer": "A",
+   "explanation": "Each thread accumulates a private copy and OpenMP combines them at the end.",
+   "why": {
+    "A": "Correct: Each thread accumulates a private copy and OpenMP combines them at the end.",
+    "B": "private(sum) alone discards the partial results and leaves the final value undefined.",
+    "C": "nowait removes the barrier at loop end but does not fix the update race.",
+    "D": "schedule(static) only chooses how iterations are split among threads."
+   },
+   "topic": "Multithreaded and Shared-Memory Programming (Pthreads, OpenMP, Cilk)"
+  },
+  {
+   "id": "mt-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does pthread_join do?",
+   "options": {
+    "A": "Waits for a thread to terminate",
+    "B": "Creates a thread",
+    "C": "Locks a mutex",
+    "D": "Cancels all threads"
+   },
+   "answer": "A",
+   "explanation": "The caller blocks until the target thread finishes, optionally retrieving its return value.",
+   "why": {
+    "A": "Correct: The caller blocks until the target thread finishes, optionally retrieving its return value.",
+    "B": "pthread_create starts a new thread. The right reasoning here: the caller blocks until the target thread finishes, optionally retrieving its return value.",
+    "C": "pthread_mutex_lock acquires a mutex. The right reasoning here: the caller blocks until the target thread finishes, optionally retrieving its return value.",
+    "D": "Cancelling threads is done by pthread_cancel. The right reasoning here: the caller blocks until the target thread finishes, optionally retrieving its return value."
+   },
+   "topic": "Multithreaded and Shared-Memory Programming (Pthreads, OpenMP, Cilk)"
+  },
+  {
+   "id": "mt-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In Cilk, what does cilk_spawn do?",
+   "options": {
+    "A": "Marks a call that may run in parallel with the continuation of the parent",
+    "B": "Waits for all children",
+    "C": "Creates a lock",
+    "D": "Terminates the program"
+   },
+   "answer": "A",
+   "explanation": "The spawned function can run concurrently while the parent continues until a cilk_sync.",
+   "why": {
+    "A": "Correct: The spawned function can run concurrently while the parent continues until a cilk_sync.",
+    "B": "Waiting for children is cilk_sync. The right reasoning here: the spawned function can run concurrently while the parent continues until a cilk_sync.",
+    "C": "Cilk spawn does not create locks. The right reasoning here: the spawned function can run concurrently while the parent continues until a cilk_sync.",
+    "D": "Terminating the program is unrelated to spawning. The right reasoning here: the spawned function can run concurrently while the parent continues until a cilk_sync."
+   },
+   "topic": "Multithreaded and Shared-Memory Programming (Pthreads, OpenMP, Cilk)"
+  },
+  {
+   "id": "mt-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In OpenMP, what is the default scope of variables declared outside a parallel region?",
+   "options": {
+    "A": "Shared",
+    "B": "Private",
+    "C": "Thread-local",
+    "D": "Firstprivate"
+   },
+   "answer": "A",
+   "explanation": "Variables declared before the region are shared among threads unless a clause changes it.",
+   "why": {
+    "A": "Correct: Variables declared before the region are shared among threads unless a clause changes it.",
+    "B": "Private is not the default; each thread would otherwise get an uninitialised copy.",
+    "C": "Thread-local storage is a separate declaration, not the OpenMP default.",
+    "D": "Firstprivate must be requested explicitly and initialises a private copy."
+   },
+   "topic": "Multithreaded and Shared-Memory Programming (Pthreads, OpenMP, Cilk)"
+  },
+  {
+   "id": "mt-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A parallel program has work T1 = 1000 and span T∞ = 10. What is its parallelism (T1/T∞)?",
+   "options": {
+    "A": "100",
+    "B": "10",
+    "C": "1000",
+    "D": "990"
+   },
+   "answer": "A",
+   "explanation": "Parallelism is work divided by span: 1000/10 = 100.",
+   "why": {
+    "A": "Correct: Parallelism is work divided by span: 1000/10 = 100.",
+    "B": "10 is the span itself, the critical-path length. The right reasoning here: parallelism is work divided by span: 1000/10 = 100.",
+    "C": "1000 is the total work, not its ratio to the span. The right reasoning here: parallelism is work divided by span: 1000/10 = 100.",
+    "D": "990 is the difference of work and span and has no meaning here."
+   },
+   "topic": "Multithreaded and Shared-Memory Programming (Pthreads, OpenMP, Cilk)"
+  },
+  {
+   "id": "mt-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What best describes OpenMP's execution model?",
+   "options": {
+    "A": "Fork-join",
+    "B": "Message passing",
+    "C": "Dataflow only",
+    "D": "Client-server"
+   },
+   "answer": "A",
+   "explanation": "A master thread forks a team of threads for a parallel region and they join at the end.",
+   "why": {
+    "A": "Correct: A master thread forks a team of threads for a parallel region and they join at the end.",
+    "B": "Message passing describes MPI. The right reasoning here: a master thread forks a team of threads for a parallel region and they join at the end.",
+    "C": "Dataflow is not the basis of OpenMP. The right reasoning here: a master thread forks a team of threads for a parallel region and they join at the end.",
+    "D": "Client-server describes network roles, not OpenMP execution. The right reasoning here: a master thread forks a team of threads for a parallel region and they join at the end."
+   },
+   "topic": "Multithreaded and Shared-Memory Programming (Pthreads, OpenMP, Cilk)"
+  },
+  {
+   "id": "mt-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does schedule(dynamic, 4) do in an OpenMP for loop?",
+   "options": {
+    "A": "Threads take chunks of 4 iterations as they become free",
+    "B": "Assigns 4 iterations to each thread at compile time",
+    "C": "Uses only 4 threads",
+    "D": "Runs iterations in reverse"
+   },
+   "answer": "A",
+   "explanation": "Dynamic scheduling hands out chunks on demand, balancing irregular iteration costs.",
+   "why": {
+    "A": "Correct: Dynamic scheduling hands out chunks on demand, balancing irregular iteration costs.",
+    "B": "Static scheduling assigns chunks in advance. The right reasoning here: dynamic scheduling hands out chunks on demand, balancing irregular iteration costs.",
+    "C": "The thread count is set separately, not by the schedule clause.",
+    "D": "The iteration order is not reversed by the schedule type. The right reasoning here: dynamic scheduling hands out chunks on demand, balancing irregular iteration costs."
+   },
+   "topic": "Multithreaded and Shared-Memory Programming (Pthreads, OpenMP, Cilk)"
+  },
+  {
+   "id": "mt-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What is a risk of creating more threads than cores for a CPU-bound task?",
+   "options": {
+    "A": "Context-switch overhead and no extra speedup",
+    "B": "Faster execution always",
+    "C": "No effect",
+    "D": "Compiler errors"
+   },
+   "answer": "A",
+   "explanation": "Oversubscription adds switching cost and cache disruption without more compute capacity.",
+   "why": {
+    "A": "Correct: Oversubscription adds switching cost and cache disruption without more compute capacity.",
+    "B": "Extra threads cannot always speed up, since cores are the limit.",
+    "C": "There is a measurable overhead, so no effect is incorrect. The right reasoning here: oversubscription adds switching cost and cache disruption without more compute capacity.",
+    "D": "This is a runtime performance issue and does not cause compile errors."
+   },
+   "topic": "Multithreaded and Shared-Memory Programming (Pthreads, OpenMP, Cilk)"
+  },
+  {
+   "id": "mt-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does work stealing in Cilk do?",
+   "options": {
+    "A": "Idle workers take tasks from the queues of busy workers",
+    "B": "Threads steal each other's locks",
+    "C": "Workers copy memory",
+    "D": "The OS kills slow threads"
+   },
+   "answer": "A",
+   "explanation": "This dynamic load balancing keeps all workers busy with little coordination.",
+   "why": {
+    "A": "Correct: This dynamic load balancing keeps all workers busy with little coordination.",
+    "B": "Cilk does not steal locks; it moves tasks. The right reasoning here: this dynamic load balancing keeps all workers busy with little coordination.",
+    "C": "Memory copying is not the purpose of work stealing. The right reasoning here: this dynamic load balancing keeps all workers busy with little coordination.",
+    "D": "The OS does not kill threads for balance. The right reasoning here: this dynamic load balancing keeps all workers busy with little coordination."
+   },
+   "topic": "Multithreaded and Shared-Memory Programming (Pthreads, OpenMP, Cilk)"
+  }
+ ]
+}

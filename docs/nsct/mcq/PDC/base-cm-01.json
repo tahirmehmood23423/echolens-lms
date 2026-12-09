@@ -1,0 +1,366 @@
+{
+ "course": "PDC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-001",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which statement about the shift to multicore is most accurate?",
+   "options": {
+    "A": "Software must expose parallelism to benefit, since single-thread speed no longer scales",
+    "B": "Existing sequential programs automatically run N times faster on N cores",
+    "C": "Multicore removes the need for synchronisation",
+    "D": "Multicore chips run at much higher clock rates than single-core chips"
+   },
+   "answer": "A",
+   "explanation": "Extra cores help only if the program is parallelised, as clock frequencies have plateaued.",
+   "why": {
+    "A": "Correct: Extra cores help only if the program is parallelised, as clock frequencies have plateaued.",
+    "B": "A sequential program uses one core, so it does not speed up by itself on N cores.",
+    "C": "Shared data on several cores makes synchronisation more important, not unnecessary.",
+    "D": "Clock rates have plateaued at a few GHz because of power limits."
+   },
+   "topic": "Why Parallel and Distributed Computing"
+  },
+  {
+   "id": "cm-002",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which architecture class does a cluster of PCs communicating over Ethernet with MPI belong to?",
+   "options": {
+    "A": "Distributed-memory MIMD",
+    "B": "Shared-memory SIMD",
+    "C": "SISD",
+    "D": "UMA multiprocessor"
+   },
+   "answer": "A",
+   "explanation": "Each node has its own memory and runs its own instruction stream, with communication by messages.",
+   "why": {
+    "A": "Correct: Each node has its own memory and runs its own instruction stream, with communication by messages.",
+    "B": "SIMD applies a single instruction stream to many data elements in lockstep, which a PC cluster does not.",
+    "C": "SISD has one processor and one data stream. The right reasoning here: each node has its own memory and runs its own instruction stream, with communication by messages.",
+    "D": "UMA describes shared-memory systems with uniform access, not message-passing clusters."
+   },
+   "topic": "Parallel Architectures: Flynn, MIMD/SIMD, Memory Hierarchies, Heterogeneity"
+  },
+  {
+   "id": "cm-003",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A 3-dimensional hypercube has how many nodes and what diameter?",
+   "options": {
+    "A": "8 nodes, diameter 3",
+    "B": "6 nodes, diameter 3",
+    "C": "8 nodes, diameter 4",
+    "D": "9 nodes, diameter 2"
+   },
+   "answer": "A",
+   "explanation": "A d-dimensional hypercube has 2^d nodes and diameter d, so 8 nodes with diameter 3.",
+   "why": {
+    "A": "Correct: A d-dimensional hypercube has 2^d nodes and diameter d, so 8 nodes with diameter 3.",
+    "B": "6 is not a power of two, so it cannot be a hypercube node count.",
+    "C": "Diameter 4 would require 16 nodes (d = 4). The right reasoning here: a d-dimensional hypercube has 2^d nodes and diameter d, so 8 nodes with diameter 3.",
+    "D": "9 nodes would form a 3 × 3 mesh and not a hypercube. The right reasoning here: a d-dimensional hypercube has 2^d nodes and diameter d, so 8 nodes with diameter 3."
+   },
+   "topic": "Interconnection Topologies"
+  },
+  {
+   "id": "cm-004",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "In a ring of 10 nodes, what is the bisection width?",
+   "options": {
+    "A": "2",
+    "B": "1",
+    "C": "5",
+    "D": "10"
+   },
+   "answer": "A",
+   "explanation": "Splitting a ring into two halves cuts exactly two links.",
+   "why": {
+    "A": "Correct: Splitting a ring into two halves cuts exactly two links.",
+    "B": "1 is the bisection width of a linear array or star, which has no wrap-around link.",
+    "C": "5 is half the node count, which is the bisection width of a hypercube with 10 nodes (not possible).",
+    "D": "10 is the number of links in the ring, not the number cut by a bisection."
+   },
+   "topic": "Interconnection Topologies"
+  },
+  {
+   "id": "cm-005",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which PCAM phase decides which processor runs which task?",
+   "options": {
+    "A": "Mapping",
+    "B": "Partitioning",
+    "C": "Communication",
+    "D": "Agglomeration"
+   },
+   "answer": "A",
+   "explanation": "Mapping assigns the agglomerated tasks to processors, balancing load and reducing communication.",
+   "why": {
+    "A": "Correct: Mapping assigns the agglomerated tasks to processors, balancing load and reducing communication.",
+    "B": "Partitioning splits the problem into small tasks. The right reasoning here: mapping assigns the agglomerated tasks to processors, balancing load and reducing communication.",
+    "C": "Communication identifies data exchange between tasks. The right reasoning here: mapping assigns the agglomerated tasks to processors, balancing load and reducing communication.",
+    "D": "Agglomeration merges tasks to reduce overheads. The right reasoning here: mapping assigns the agglomerated tasks to processors, balancing load and reducing communication."
+   },
+   "topic": "Programming Models and Parallel Algorithm Design"
+  },
+  {
+   "id": "cm-006",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is wrong with this OpenMP snippet?  int sum=0;  #pragma omp parallel for  for(i=0;i<n;i++) sum += a[i];",
+   "options": {
+    "A": "Race condition on sum; needs reduction(+:sum)",
+    "B": "Nothing is wrong",
+    "C": "It will not compile",
+    "D": "sum should be declared private"
+   },
+   "answer": "A",
+   "explanation": "Several threads update sum simultaneously without protection, so updates are lost.",
+   "why": {
+    "A": "Correct: Several threads update sum simultaneously without protection, so updates are lost.",
+    "B": "The unprotected update to a shared variable is a real data race and yields wrong totals.",
+    "C": "OpenMP accepts the code, so the problem is incorrect results, not compile errors.",
+    "D": "Declaring sum private would discard each thread's partial result at the end of the loop."
+   },
+   "topic": "Multithreaded and Shared-Memory Programming (Pthreads, OpenMP, Cilk)"
+  },
+  {
+   "id": "cm-007",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "Which technique can avoid the lost-update problem for a shared counter incremented by many threads?",
+   "options": {
+    "A": "Protect the increment with a mutex or atomic operation",
+    "B": "Use more threads",
+    "C": "Increase the clock",
+    "D": "Use a bigger cache"
+   },
+   "answer": "A",
+   "explanation": "Making the read-modify-write indivisible prevents interleaving from losing updates.",
+   "why": {
+    "A": "Correct: Making the read-modify-write indivisible prevents interleaving from losing updates.",
+    "B": "More threads make lost updates more likely. The right reasoning here: making the read-modify-write indivisible prevents interleaving from losing updates.",
+    "C": "A faster clock does not remove the unsafe interleaving. The right reasoning here: making the read-modify-write indivisible prevents interleaving from losing updates.",
+    "D": "Cache size does not change the interleaving of updates. The right reasoning here: making the read-modify-write indivisible prevents interleaving from losing updates."
+   },
+   "topic": "Synchronisation, Concurrency Control and Memory Consistency"
+  },
+  {
+   "id": "cm-008",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which collective gathers one value from each process into an array on the root?",
+   "options": {
+    "A": "MPI_Gather",
+    "B": "MPI_Scatter",
+    "C": "MPI_Bcast",
+    "D": "MPI_Barrier"
+   },
+   "answer": "A",
+   "explanation": "Gather collects data from all ranks into the root's receive buffer.",
+   "why": {
+    "A": "Correct: Gather collects data from all ranks into the root's receive buffer.",
+    "B": "Scatter distributes the root's array to others, the opposite direction.",
+    "C": "Bcast copies the same data from the root to all. The right reasoning here: gather collects data from all ranks into the root's receive buffer.",
+    "D": "Barrier synchronises processes with no data transfer. The right reasoning here: gather collects data from all ranks into the root's receive buffer."
+   },
+   "topic": "Message Passing with MPI"
+  },
+  {
+   "id": "cm-009",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A CUDA warp has 32 threads. A block has 128 threads. How many warps per block?",
+   "options": {
+    "A": "4",
+    "B": "2",
+    "C": "32",
+    "D": "128"
+   },
+   "answer": "A",
+   "explanation": "128/32 = 4 warps, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: 128/32 = 4 warps, which is why this is the right answer.",
+    "B": "2 would be correct for 64 threads per block. The right reasoning here: 128/32 = 4 warps.",
+    "C": "32 is the warp size, not the number of warps. The right reasoning here: 128/32 = 4 warps.",
+    "D": "128 is the thread count. The right reasoning here: 128/32 = 4 warps."
+   },
+   "topic": "GPU Architecture and CUDA Programming"
+  },
+  {
+   "id": "cm-010",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A program has serial fraction 0.2. What is the maximum speedup per Amdahl's law?",
+   "options": {
+    "A": "5",
+    "B": "2",
+    "C": "0.2",
+    "D": "20"
+   },
+   "answer": "A",
+   "explanation": "The limit is 1/0.2 = 5, however many processors are used.",
+   "why": {
+    "A": "Correct: The limit is 1/0.2 = 5, however many processors are used.",
+    "B": "2 does not result from the formula for this serial fraction. The right reasoning here: the limit is 1/0.2 = 5, however many processors are used.",
+    "C": "0.2 is the serial fraction, not a speedup. The right reasoning here: the limit is 1/0.2 = 5, however many processors are used.",
+    "D": "20 would be the limit for a serial fraction of 0.05. The right reasoning here: the limit is 1/0.2 = 5, however many processors are used."
+   },
+   "topic": "Performance Analysis, Scalability and Power"
+  },
+  {
+   "id": "cm-011",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A program runs in 80 s on 1 processor and 12.5 s on 8 processors. What is the speedup and efficiency?",
+   "options": {
+    "A": "6.4 and 80%",
+    "B": "8 and 100%",
+    "C": "6.4 and 64%",
+    "D": "10 and 125%"
+   },
+   "answer": "A",
+   "explanation": "Speedup = 80/12.5 = 6.4; efficiency = 6.4/8 = 0.8, i.e. 80%.",
+   "why": {
+    "A": "Correct: Speedup = 80/12.5 = 6.4; efficiency = 6.4/8 = 0.8, i.e. 80%.",
+    "B": "8 and 100% would be the ideal linear case and requires 10 s. The right reasoning here: speedup = 80/12.5 = 6.4; efficiency = 6.4/8 = 0.8, i.e. 80%.",
+    "C": "Efficiency 64% would be 6.4/10 and mistakes the processor count.",
+    "D": "10 and 125% would be super-linear and doesn't match the numbers."
+   },
+   "topic": "Performance Analysis, Scalability and Power"
+  },
+  {
+   "id": "cm-012",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which strategy balances load automatically when task durations are unpredictable?",
+   "options": {
+    "A": "Dynamic scheduling or work stealing",
+    "B": "Static block partitioning",
+    "C": "Single-threaded execution",
+    "D": "Sorting tasks by name"
+   },
+   "answer": "A",
+   "explanation": "Idle workers pick up remaining work at run time.",
+   "why": {
+    "A": "Correct: Idle workers pick up remaining work at run time.",
+    "B": "Static partitioning fixes the allocation in advance and can leave processors idle.",
+    "C": "Single-threaded execution uses no parallel resources. The right reasoning here: idle workers pick up remaining work at run time.",
+    "D": "Alphabetical order has nothing to do with the task cost. The right reasoning here: idle workers pick up remaining work at run time."
+   },
+   "topic": "Scheduling and Load Balancing"
+  },
+  {
+   "id": "cm-013",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "In a 5-node Raft cluster, how many node failures can be tolerated while still being able to elect a leader and commit?",
+   "options": {
+    "A": "2",
+    "B": "1",
+    "C": "3",
+    "D": "4"
+   },
+   "answer": "A",
+   "explanation": "A majority of 3 out of 5 must survive, so at most 2 nodes can fail.",
+   "why": {
+    "A": "Correct: A majority of 3 out of 5 must survive, so at most 2 nodes can fail.",
+    "B": "1 is too conservative, as 4 nodes of 5 remain in a majority. The right reasoning here: a majority of 3 out of 5 must survive, so at most 2 nodes can fail.",
+    "C": "3 failures leave 2 nodes, which is not a majority of 5. The right reasoning here: a majority of 3 out of 5 must survive, so at most 2 nodes can fail.",
+    "D": "4 failures leave a single node, which cannot form a quorum. The right reasoning here: a majority of 3 out of 5 must survive, so at most 2 nodes can fail."
+   },
+   "topic": "Distributed Systems: Communication, Fault Tolerance and Consensus"
+  },
+  {
+   "id": "cm-014",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Google App Engine, where developers deploy code without managing servers or VMs, is an example of which cloud service model?",
+   "options": {
+    "A": "PaaS",
+    "B": "IaaS",
+    "C": "SaaS",
+    "D": "HPC grid"
+   },
+   "answer": "A",
+   "explanation": "A platform service supplies the runtime and scaling so developers only supply application code.",
+   "why": {
+    "A": "Correct: A platform service supplies the runtime and scaling so developers only supply application code.",
+    "B": "IaaS would give raw virtual machines to manage, as with EC2. The right reasoning here: a platform service supplies the runtime and scaling so developers only supply application code.",
+    "C": "SaaS delivers finished applications to end users, such as Gmail.",
+    "D": "A grid shares resources across organisations and is not a cloud service model."
+   },
+   "topic": "Cloud, Grid and Tools"
+  },
+  {
+   "id": "cm-015",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Why does HDFS replicate each block on three nodes by default?",
+   "options": {
+    "A": "To tolerate node or disk failures and improve read locality",
+    "B": "To waste disk",
+    "C": "To speed up writing",
+    "D": "Because blocks are small"
+   },
+   "answer": "A",
+   "explanation": "Multiple replicas keep data available when a DataNode fails and allow tasks to run near a copy.",
+   "why": {
+    "A": "Correct: Multiple replicas keep data available when a DataNode fails and allow tasks to run near a copy.",
+    "B": "Replication costs space deliberately, in exchange for reliability, rather than for waste.",
+    "C": "Writes become slower, not faster, since several copies must be written.",
+    "D": "HDFS blocks are large (128 MB), not small. The right reasoning here: multiple replicas keep data available when a DataNode fails and allow tasks to run near a copy."
+   },
+   "topic": "Parallel I/O, Storage Systems and Big Data (Hadoop, FUSE)"
+  }
+ ]
+}

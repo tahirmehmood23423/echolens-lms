@@ -1,0 +1,246 @@
+{
+ "course": "TAFL",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "rer-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Which regular expression describes all strings over {a,b} that end with b?",
+   "options": {
+    "A": "(a+b)*b",
+    "B": "b(a+b)*",
+    "C": "(a+b)*a",
+    "D": "a*b*"
+   },
+   "answer": "A",
+   "explanation": "(a+b)* generates any string and the trailing b forces the last symbol to be b.",
+   "why": {
+    "A": "Correct: (a+b)* generates any string and the trailing b forces the last symbol to be b.",
+    "B": "b(a+b)* forces the FIRST symbol to be b, describing strings that begin with b rather than end with b.",
+    "C": "(a+b)*a describes strings that end with a, which is the complement behaviour of what is asked.",
+    "D": "a*b* only produces strings of a block of a followed by a block of b, missing strings like \"bab\" that end in b."
+   },
+   "topic": "Regular Expressions and Regular Languages"
+  },
+  {
+   "id": "rer-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What language does the regular expression a*b denote?",
+   "options": {
+    "A": "Any number of a (including none) followed by exactly one b",
+    "B": "Exactly one a followed by any number of b",
+    "C": "Any number of a or b in any order",
+    "D": "Strings with equal numbers of a and b"
+   },
+   "answer": "A",
+   "explanation": "a* matches zero or more a and the single b follows, so strings are b, ab, aab, aaab and so on.",
+   "why": {
+    "A": "Correct: a* matches zero or more a and the single b follows, so strings are b, ab, aab, aaab and so on.",
+    "B": "That describes ab*, where the star sits on b; here the star is on a, so the repetition is of a.",
+    "C": "Any mix of a and b would be (a+b)*; a*b fixes all a before a single final b.",
+    "D": "Equal counts of a and b is a non-regular property that no regular expression can capture."
+   },
+   "topic": "Regular Expressions and Regular Languages"
+  },
+  {
+   "id": "rer-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which identity is correct for regular expressions?",
+   "options": {
+    "A": "(a+b)* = (a*b*)*",
+    "B": "(ab)* = a*b*",
+    "C": "a*a* = a",
+    "D": "(a+b)* = a*+b*"
+   },
+   "answer": "A",
+   "explanation": "(a*b*)* can still generate any string over {a,b}, and so equals (a+b)*; both denote all strings.",
+   "why": {
+    "A": "Correct: (a*b*)* can still generate any string over {a,b}, and so equals (a+b)*; both denote all strings.",
+    "B": "(ab)* only gives repetitions of \"ab\" while a*b* gives blocks such as aab, so the languages differ.",
+    "C": "a*a* equals a*, not a; a alone is a single symbol whereas a*a* includes ε and a^n for all n.",
+    "D": "a*+b* contains only strings made of a alone or b alone, so \"ab\" is missing, unlike (a+b)*."
+   },
+   "topic": "Regular Expressions and Regular Languages"
+  },
+  {
+   "id": "rer-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which regular expression generates strings over {0,1} with at least one 1?",
+   "options": {
+    "A": "0*1(0+1)*",
+    "B": "(0+1)*0",
+    "C": "1*0*",
+    "D": "0*(1+ε)"
+   },
+   "answer": "A",
+   "explanation": "0*1(0+1)* skips leading 0s, requires a 1, then allows anything, which exactly describes strings containing a 1.",
+   "why": {
+    "A": "Correct: 0*1(0+1)* skips leading 0s, requires a 1, then allows anything, which exactly describes strings containing a 1.",
+    "B": "(0+1)*0 describes strings ending in 0, and these include 000 with no 1, so the \"at least one 1\" condition is not forced.",
+    "C": "1*0* produces only 1s followed by 0s, missing strings like 010, and it accepts ε and 0s that contain no 1.",
+    "D": "0*(1+ε) allows at most one 1 after zeros, so it excludes 11 and also accepts the strings with no 1 at all."
+   },
+   "topic": "Regular Expressions and Regular Languages"
+  },
+  {
+   "id": "rer-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which of these languages is NOT regular?",
+   "options": {
+    "A": "{a^n b^n | n ≥ 0}",
+    "B": "{a^n | n ≥ 0}",
+    "C": "All strings over {a,b} of even length",
+    "D": "{w | w contains the substring ab}"
+   },
+   "answer": "A",
+   "explanation": "Matching a^n with b^n needs unbounded counting memory, which a finite automaton does not have, so it is not regular.",
+   "why": {
+    "A": "Correct: Matching a^n with b^n needs unbounded counting memory, which a finite automaton does not have, so it is not regular.",
+    "B": "{a^n} is generated by the regular expression a*, so it is regular and recognised by a one-state DFA.",
+    "C": "Even-length strings are given by ((a+b)(a+b))* and need only parity state, so they are regular.",
+    "D": "Containing \"ab\" is (a+b)*ab(a+b)*, a regular expression, and a small DFA recognises it."
+   },
+   "topic": "Regular Expressions and Regular Languages"
+  },
+  {
+   "id": "rer-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "The regular languages are closed under which of the following operations?",
+   "options": {
+    "A": "Union, concatenation, Kleene star, complement and intersection",
+    "B": "Only union and concatenation",
+    "C": "Only union and intersection",
+    "D": "Union and star, but not complement"
+   },
+   "answer": "A",
+   "explanation": "Regular languages are closed under all of the listed operations; DFA constructions give complement and product-intersection.",
+   "why": {
+    "A": "Correct: Regular languages are closed under all of the listed operations; DFA constructions give complement and product-intersection.",
+    "B": "Closure also holds for star, complement and intersection, so limiting it to two operations understates the class.",
+    "C": "Concatenation, star and complement also preserve regularity, so union and intersection are not the only ones.",
+    "D": "Complement is achieved by swapping accepting and non-accepting states of a complete DFA, so complement is included."
+   },
+   "topic": "Regular Expressions and Regular Languages"
+  },
+  {
+   "id": "rer-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What does the regular expression (ε + a)(b + ab)* represent when compared with (a + ε)b*?",
+   "options": {
+    "A": "A larger language: the first includes strings such as abab that the second does not",
+    "B": "The same language",
+    "C": "A smaller language because it forbids b alone",
+    "D": "A language containing only strings starting with a"
+   },
+   "answer": "A",
+   "explanation": "(ε+a)(b+ab)* allows strings like abab (ab·ab), while (a+ε)b* permits at most one a, so \"abab\" belongs only to the first.",
+   "why": {
+    "A": "Correct: (ε+a)(b+ab)* allows strings like abab (ab·ab), while (a+ε)b* permits at most one a, so \"abab\" belongs only to the first.",
+    "B": "They are not equal: abab has two a symbols, and the second expression allows at most one a, so equality fails.",
+    "C": "The first includes b alone (ε·b), so it forbids nothing there; it is larger, not smaller.",
+    "D": "Strings can begin with b, since the leading factor (ε+a) may choose ε, so not every member starts with a."
+   },
+   "topic": "Regular Expressions and Regular Languages"
+  },
+  {
+   "id": "rer-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "How many strings does the regular expression (a+b)(a+b)(a+b) denote?",
+   "options": {
+    "A": "8",
+    "B": "6",
+    "C": "9",
+    "D": "Infinite"
+   },
+   "answer": "A",
+   "explanation": "Three independent choices of 2 symbols give 2·2·2 = 8 strings, all of length exactly 3.",
+   "why": {
+    "A": "Correct: Three independent choices of 2 symbols give 2·2·2 = 8 strings, all of length exactly 3.",
+    "B": "6 adds 2+2+2 instead of multiplying; concatenation of choices multiplies the options.",
+    "C": "9 would be 3^2, using the wrong base and exponent; there are 2 choices in each of 3 positions.",
+    "D": "No star appears, so the language is finite; only fixed-length 3 strings are generated."
+   },
+   "topic": "Regular Expressions and Regular Languages"
+  },
+  {
+   "id": "rer-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Which operator in a regular expression gives repetition zero or more times?",
+   "options": {
+    "A": "Kleene star *",
+    "B": "Union +",
+    "C": "Concatenation",
+    "D": "Positive closure applied to ε"
+   },
+   "answer": "A",
+   "explanation": "The Kleene star * repeats its operand zero or more times, including the empty repetition that gives ε.",
+   "why": {
+    "A": "Correct: The Kleene star * repeats its operand zero or more times, including the empty repetition that gives ε.",
+    "B": "Union + selects between alternatives and never repeats the operand, so it cannot express unbounded repetition.",
+    "C": "Concatenation puts two expressions side by side once; it does not iterate anything.",
+    "D": "Positive closure on ε only yields ε and is not the general repetition operator in standard regex syntax."
+   },
+   "topic": "Regular Expressions and Regular Languages"
+  },
+  {
+   "id": "rer-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which regular expression defines binary strings that contain \"11\" as a substring?",
+   "options": {
+    "A": "(0+1)*11(0+1)*",
+    "B": "(0+1)*1(0+1)*1",
+    "C": "(0*1)*",
+    "D": "0*11*0*"
+   },
+   "answer": "A",
+   "explanation": "The substring 11 may be surrounded by any strings on both sides, giving (0+1)*11(0+1)*.",
+   "why": {
+    "A": "Correct: The substring 11 may be surrounded by any strings on both sides, giving (0+1)*11(0+1)*.",
+    "B": "(0+1)*1(0+1)*1 only needs two 1s somewhere, which accepts 101 that has no consecutive 11.",
+    "C": "(0*1)* generates all strings ending in 1 or empty, including 101, so it does not require adjacent 1s.",
+    "D": "0*11*0* would force the 1s to be one contiguous block with only 0s around, missing strings like 0110011."
+   },
+   "topic": "Regular Expressions and Regular Languages"
+  }
+ ]
+}

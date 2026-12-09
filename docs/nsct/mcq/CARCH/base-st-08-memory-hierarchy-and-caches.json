@@ -1,0 +1,246 @@
+{
+ "course": "CARCH",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cch-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "Which principle explains why a cache is effective?",
+   "options": {
+    "A": "Locality of reference",
+    "B": "Amdahl's law",
+    "C": "Pipelining",
+    "D": "Parallelism"
+   },
+   "answer": "A",
+   "explanation": "Programs reuse recently used data (temporal) and access nearby data (spatial), so caching small blocks pays off.",
+   "why": {
+    "A": "Correct: Programs reuse recently used data (temporal) and access nearby data (spatial), so caching small blocks pays off.",
+    "B": "Amdahl's law quantifies speedup limits, not why caches work. The right reasoning here: programs reuse recently used data (temporal) and access nearby data (spatial), so caching small blocks pays off.",
+    "C": "Pipelining overlaps instruction stages and does not explain caching.",
+    "D": "Parallelism exploits concurrent operations, unlike cache reuse of recent data."
+   },
+   "topic": "Memory Hierarchy and Caches"
+  },
+  {
+   "id": "cch-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A direct-mapped cache is 32 KB with 64-byte blocks. How many index bits are there?",
+   "options": {
+    "A": "9",
+    "B": "10",
+    "C": "5",
+    "D": "6"
+   },
+   "answer": "A",
+   "explanation": "The number of blocks is 32768/64 = 512 = 2^9, so 9 index bits.",
+   "why": {
+    "A": "Correct: The number of blocks is 32768/64 = 512 = 2^9, so 9 index bits.",
+    "B": "10 index bits would imply 1024 blocks, which requires a 64 KB cache.",
+    "C": "5 is not a derived bit count for this cache; the sets number 512.",
+    "D": "6 is the number of block-offset bits (64 = 2^6), not the index."
+   },
+   "topic": "Memory Hierarchy and Caches"
+  },
+  {
+   "id": "cch-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "For a 32-bit address, 32 KB direct-mapped cache and 64-byte blocks, how many tag bits are used?",
+   "options": {
+    "A": "17",
+    "B": "15",
+    "C": "23",
+    "D": "18"
+   },
+   "answer": "A",
+   "explanation": "Offset = 6 bits, index = 9 bits, so tag = 32 − 9 − 6 = 17.",
+   "why": {
+    "A": "Correct: Offset = 6 bits, index = 9 bits, so tag = 32 − 9 − 6 = 17.",
+    "B": "15 would subtract an extra 2 bits and does not match the offset and index widths.",
+    "C": "23 subtracts only the 9 index bits and forgets the 6 offset bits, which are also not part of the tag.",
+    "D": "18 would assume an offset of 5 bits, but 64-byte blocks need 6."
+   },
+   "topic": "Memory Hierarchy and Caches"
+  },
+  {
+   "id": "cch-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "AMAT with a 1-cycle hit time, 5% miss rate and a 100-cycle miss penalty equals what?",
+   "options": {
+    "A": "6 cycles",
+    "B": "5 cycles",
+    "C": "101 cycles",
+    "D": "105 cycles"
+   },
+   "answer": "A",
+   "explanation": "AMAT = hit time + miss rate × miss penalty = 1 + 0.05 × 100 = 6.",
+   "why": {
+    "A": "Correct: AMAT = hit time + miss rate × miss penalty = 1 + 0.05 × 100 = 6.",
+    "B": "5 cycles counts only the miss contribution and omits the 1-cycle hit time.",
+    "C": "101 adds the full miss penalty to every access, ignoring the 5% rate.",
+    "D": "105 mixes in the miss rate as a percentage of the hit time, which has no basis in the formula."
+   },
+   "topic": "Memory Hierarchy and Caches"
+  },
+  {
+   "id": "cch-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Which miss type occurs on the very first access to a block?",
+   "options": {
+    "A": "Compulsory miss",
+    "B": "Capacity miss",
+    "C": "Conflict miss",
+    "D": "Coherence miss"
+   },
+   "answer": "A",
+   "explanation": "A first reference can never be in the cache, so it is a compulsory (cold) miss.",
+   "why": {
+    "A": "Correct: A first reference can never be in the cache, so it is a compulsory (cold) miss.",
+    "B": "A capacity miss arises when the working set exceeds the cache size.",
+    "C": "A conflict miss arises when blocks compete for the same set despite free space elsewhere.",
+    "D": "A coherence miss arises in multiprocessors when another core invalidates a block."
+   },
+   "topic": "Memory Hierarchy and Caches"
+  },
+  {
+   "id": "cch-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What does the dirty bit in a write-back cache indicate?",
+   "options": {
+    "A": "The block has been modified and must be written to memory on eviction",
+    "B": "The block is invalid",
+    "C": "The block was never used",
+    "D": "The block is shared"
+   },
+   "answer": "A",
+   "explanation": "Write-back caches delay memory updates, so the dirty bit tells whether the memory copy is stale.",
+   "why": {
+    "A": "Correct: Write-back caches delay memory updates, so the dirty bit tells whether the memory copy is stale.",
+    "B": "An invalid block is marked by the valid bit, not the dirty bit.",
+    "C": "Usage recency is tracked by LRU state, not by the dirty bit. The right reasoning here: write-back caches delay memory updates, so the dirty bit tells whether the memory copy is stale.",
+    "D": "Sharing status is part of coherence protocol state such as MESI, not the dirty bit."
+   },
+   "topic": "Memory Hierarchy and Caches"
+  },
+  {
+   "id": "cch-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A 16 KB 4-way set-associative cache has 32-byte blocks. How many sets does it have?",
+   "options": {
+    "A": "128",
+    "B": "512",
+    "C": "256",
+    "D": "64"
+   },
+   "answer": "A",
+   "explanation": "Blocks = 16384/32 = 512; sets = 512/4 = 128.",
+   "why": {
+    "A": "Correct: Blocks = 16384/32 = 512; sets = 512/4 = 128.",
+    "B": "512 is the total number of blocks, not the number of sets. The right reasoning here: blocks = 16384/32 = 512; sets = 512/4 = 128.",
+    "C": "256 would be the number of sets for a 2-way cache of this size.",
+    "D": "64 would be the number of sets for an 8-way cache of this size."
+   },
+   "topic": "Memory Hierarchy and Caches"
+  },
+  {
+   "id": "cch-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A direct-mapped cache with 8 blocks sees the block-address sequence 0, 8, 0, 8, 0, 8. How many hits occur?",
+   "options": {
+    "A": "0",
+    "B": "2",
+    "C": "3",
+    "D": "4"
+   },
+   "answer": "A",
+   "explanation": "Blocks 0 and 8 both map to index 0, so each access evicts the other and every access misses.",
+   "why": {
+    "A": "Correct: Blocks 0 and 8 both map to index 0, so each access evicts the other and every access misses.",
+    "B": "Two hits would require some repeated access to survive in the cache, but each access evicts the previous one.",
+    "C": "Three hits would need three accesses to find their block still present, which does not happen with this conflict.",
+    "D": "Four hits would mean most accesses succeed, which is the opposite of the repeated conflict."
+   },
+   "topic": "Memory Hierarchy and Caches"
+  },
+  {
+   "id": "cch-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "Which write policy writes to both the cache and the main memory on every store?",
+   "options": {
+    "A": "Write-through",
+    "B": "Write-back",
+    "C": "Write-around",
+    "D": "Write-allocate only"
+   },
+   "answer": "A",
+   "explanation": "Write-through updates memory immediately with every store, keeping memory consistent but using more bandwidth.",
+   "why": {
+    "A": "Correct: Write-through updates memory immediately with every store, keeping memory consistent but using more bandwidth.",
+    "B": "Write-back updates memory only when a dirty block is evicted. The right reasoning here: write-through updates memory immediately with every store, keeping memory consistent but using more bandwidth.",
+    "C": "Write-around bypasses the cache on write misses and does not store in the cache.",
+    "D": "Write-allocate is a miss policy that loads the block and does not define when memory is updated."
+   },
+   "topic": "Memory Hierarchy and Caches"
+  },
+  {
+   "id": "cch-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "Increasing the block size from 16 B to 128 B typically has which effect?",
+   "options": {
+    "A": "Reduces compulsory misses but raises the miss penalty",
+    "B": "Eliminates all misses",
+    "C": "Increases the number of blocks in the cache",
+    "D": "Reduces the hit time"
+   },
+   "answer": "A",
+   "explanation": "Larger blocks exploit spatial locality but take longer to fetch and may cause more conflict misses.",
+   "why": {
+    "A": "Correct: Larger blocks exploit spatial locality but take longer to fetch and may cause more conflict misses.",
+    "B": "Misses cannot be fully eliminated, since capacity and conflict misses remain.",
+    "C": "For a fixed cache size, larger blocks mean fewer blocks, not more.",
+    "D": "Hit time does not fall with bigger blocks, as bigger blocks need wider data paths or multiplexing."
+   },
+   "topic": "Memory Hierarchy and Caches"
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "course": "CARCH",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ilp-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What does a superscalar processor do?",
+   "options": {
+    "A": "Issues multiple instructions per clock cycle",
+    "B": "Runs one instruction at a time",
+    "C": "Uses only vector instructions",
+    "D": "Executes instructions out of the program"
+   },
+   "answer": "A",
+   "explanation": "A superscalar core has several functional units and issues more than one instruction per cycle to exploit ILP.",
+   "why": {
+    "A": "Correct: A superscalar core has several functional units and issues more than one instruction per cycle to exploit ILP.",
+    "B": "Issuing one instruction per cycle describes a scalar pipeline, not a superscalar machine.",
+    "C": "Vector instructions belong to vector architectures; superscalar issue works on ordinary scalar instructions.",
+    "D": "Out-of-order execution is a separate feature; a superscalar core can issue in order too."
+   },
+   "topic": "Instruction-Level Parallelism: Superscalar and Out-of-Order"
+  },
+  {
+   "id": "ilp-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the ideal CPI of a 4-issue superscalar processor?",
+   "options": {
+    "A": "0.25",
+    "B": "1",
+    "C": "4",
+    "D": "0.5"
+   },
+   "answer": "A",
+   "explanation": "Four instructions per cycle at best gives CPI = 1/4 = 0.25.",
+   "why": {
+    "A": "Correct: Four instructions per cycle at best gives CPI = 1/4 = 0.25.",
+    "B": "1 is the ideal CPI of a scalar pipeline, not of a 4-issue machine.",
+    "C": "4 is the issue width (IPC), not CPI; CPI is its reciprocal. The right reasoning here: four instructions per cycle at best gives CPI = 1/4 = 0.25.",
+    "D": "0.5 would be the ideal CPI for a dual-issue machine. The right reasoning here: four instructions per cycle at best gives CPI = 1/4 = 0.25."
+   },
+   "topic": "Instruction-Level Parallelism: Superscalar and Out-of-Order"
+  },
+  {
+   "id": "ilp-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What problem does register renaming solve?",
+   "options": {
+    "A": "False dependences (WAR and WAW) between instructions",
+    "B": "True data dependences (RAW)",
+    "C": "Cache misses",
+    "D": "Branch mispredictions"
+   },
+   "answer": "A",
+   "explanation": "Mapping architectural registers to a larger set of physical registers removes name conflicts.",
+   "why": {
+    "A": "Correct: Mapping architectural registers to a larger set of physical registers removes name conflicts.",
+    "B": "RAW is a true dependence carrying real data, and renaming does not remove it.",
+    "C": "Cache misses are addressed by the memory hierarchy. The right reasoning here: mapping architectural registers to a larger set of physical registers removes name conflicts.",
+    "D": "Misprediction recovery uses checkpoints or the reorder buffer, not renaming alone."
+   },
+   "topic": "Instruction-Level Parallelism: Superscalar and Out-of-Order"
+  },
+  {
+   "id": "ilp-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the role of the reorder buffer (ROB)?",
+   "options": {
+    "A": "Commit instructions in program order and support precise exceptions",
+    "B": "Predict branches",
+    "C": "Store cache tags",
+    "D": "Fetch instructions"
+   },
+   "answer": "A",
+   "explanation": "Instructions execute out of order but retire in order through the ROB, keeping a precise architectural state.",
+   "why": {
+    "A": "Correct: Instructions execute out of order but retire in order through the ROB, keeping a precise architectural state.",
+    "B": "Branch prediction is done by predictor tables, not the ROB. The right reasoning here: instructions execute out of order but retire in order through the ROB, keeping a precise architectural state.",
+    "C": "Cache tags live in the cache arrays. The right reasoning here: instructions execute out of order but retire in order through the ROB, keeping a precise architectural state.",
+    "D": "Instruction fetch is performed by the front end and not by the ROB."
+   },
+   "topic": "Instruction-Level Parallelism: Superscalar and Out-of-Order"
+  },
+  {
+   "id": "ilp-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which is a true data dependence?",
+   "options": {
+    "A": "Read after write (RAW)",
+    "B": "Write after read (WAR)",
+    "C": "Write after write (WAW)",
+    "D": "Read after read (RAR)"
+   },
+   "answer": "A",
+   "explanation": "RAW means a later instruction needs the value an earlier one produces, which cannot be avoided by renaming.",
+   "why": {
+    "A": "Correct: RAW means a later instruction needs the value an earlier one produces, which cannot be avoided by renaming.",
+    "B": "WAR is an anti-dependence that is only a name conflict. The right reasoning here: rAW means a later instruction needs the value an earlier one produces, which cannot be avoided by renaming.",
+    "C": "WAW is an output dependence, also a name conflict removed by renaming.",
+    "D": "RAR does not create a dependence since reads do not change values."
+   },
+   "topic": "Instruction-Level Parallelism: Superscalar and Out-of-Order"
+  },
+  {
+   "id": "ilp-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "What is speculative execution?",
+   "options": {
+    "A": "Executing instructions before knowing whether they are needed, discarding results if wrong",
+    "B": "Executing instructions in parallel threads",
+    "C": "Executing only after all branches resolve",
+    "D": "Using fewer registers"
+   },
+   "answer": "A",
+   "explanation": "The processor guesses a branch outcome and runs ahead, committing results only if the guess was right.",
+   "why": {
+    "A": "Correct: The processor guesses a branch outcome and runs ahead, committing results only if the guess was right.",
+    "B": "Parallel threads describe thread-level parallelism, not speculation.",
+    "C": "Waiting for branches to resolve is the opposite of speculation.",
+    "D": "Register count is not what defines speculation. The right reasoning here: the processor guesses a branch outcome and runs ahead, committing results only if the guess was right."
+   },
+   "topic": "Instruction-Level Parallelism: Superscalar and Out-of-Order"
+  },
+  {
+   "id": "ilp-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What distinguishes VLIW from superscalar designs?",
+   "options": {
+    "A": "The compiler schedules parallel operations statically",
+    "B": "Hardware discovers parallelism dynamically",
+    "C": "VLIW has no functional units",
+    "D": "VLIW cannot run loops"
+   },
+   "answer": "A",
+   "explanation": "VLIW packs independent operations into long instruction words at compile time, simplifying the hardware.",
+   "why": {
+    "A": "Correct: VLIW packs independent operations into long instruction words at compile time, simplifying the hardware.",
+    "B": "Dynamic discovery by hardware is the superscalar approach. The right reasoning here: vLIW packs independent operations into long instruction words at compile time, simplifying the hardware.",
+    "C": "VLIW has several functional units; each slot in the word targets one.",
+    "D": "VLIW can run loops, and compilers use unrolling to fill slots."
+   },
+   "topic": "Instruction-Level Parallelism: Superscalar and Out-of-Order"
+  },
+  {
+   "id": "ilp-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Loop unrolling helps ILP mainly because it:",
+   "options": {
+    "A": "Exposes more independent instructions and reduces loop overhead",
+    "B": "Increases the clock rate",
+    "C": "Reduces register use",
+    "D": "Removes all hazards"
+   },
+   "answer": "A",
+   "explanation": "Fewer branches and more independent operations per iteration give the scheduler more room.",
+   "why": {
+    "A": "Correct: Fewer branches and more independent operations per iteration give the scheduler more room.",
+    "B": "Clock rate is determined by the circuit design, not by code transformation.",
+    "C": "Unrolling usually needs more registers, not fewer. The right reasoning here: fewer branches and more independent operations per iteration give the scheduler more room.",
+    "D": "Some dependences remain after unrolling, so hazards are not removed entirely."
+   },
+   "topic": "Instruction-Level Parallelism: Superscalar and Out-of-Order"
+  },
+  {
+   "id": "ilp-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "In Tomasulo's algorithm, what do reservation stations do?",
+   "options": {
+    "A": "Hold instructions and operands until operands are ready, then dispatch to functional units",
+    "B": "Hold only cache blocks",
+    "C": "Replace the register file",
+    "D": "Store branch history"
+   },
+   "answer": "A",
+   "explanation": "Instructions wait in reservation stations until their source operands arrive over the common data bus.",
+   "why": {
+    "A": "Correct: Instructions wait in reservation stations until their source operands arrive over the common data bus.",
+    "B": "Caching blocks is the job of the cache. The right reasoning here: instructions wait in reservation stations until their source operands arrive over the common data bus.",
+    "C": "The register file still exists; renaming uses station tags to refer to pending results.",
+    "D": "Branch history belongs to the branch predictor. The right reasoning here: instructions wait in reservation stations until their source operands arrive over the common data bus."
+   },
+   "topic": "Instruction-Level Parallelism: Superscalar and Out-of-Order"
+  },
+  {
+   "id": "ilp-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "Why does ILP show diminishing returns as issue width grows?",
+   "options": {
+    "A": "Dependences, branches and memory latency limit the available parallelism",
+    "B": "Clock rate falls to zero",
+    "C": "Compilers cannot compile code",
+    "D": "Registers vanish"
+   },
+   "answer": "A",
+   "explanation": "Real programs have limited independent instructions in a window, so wider issue stalls more often.",
+   "why": {
+    "A": "Correct: Real programs have limited independent instructions in a window, so wider issue stalls more often.",
+    "B": "Clock rate does not fall to zero; wider issue only makes it harder to hold.",
+    "C": "Compilers can compile code; the limit is in the program's dependence structure.",
+    "D": "Registers are not removed by widening issue. The right reasoning here: real programs have limited independent instructions in a window, so wider issue stalls more often."
+   },
+   "topic": "Instruction-Level Parallelism: Superscalar and Out-of-Order"
+  }
+ ]
+}

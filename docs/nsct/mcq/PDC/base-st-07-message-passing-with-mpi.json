@@ -1,0 +1,246 @@
+{
+ "course": "PDC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "mpi-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "What does MPI_Comm_rank return?",
+   "options": {
+    "A": "The ID of the calling process within a communicator",
+    "B": "The number of processes",
+    "C": "The message size",
+    "D": "The error code"
+   },
+   "answer": "A",
+   "explanation": "Ranks number the processes 0 to size − 1 within the communicator.",
+   "why": {
+    "A": "Correct: Ranks number the processes 0 to size − 1 within the communicator.",
+    "B": "The process count is returned by MPI_Comm_size. The right reasoning here: ranks number the processes 0 to size − 1 within the communicator.",
+    "C": "Message size is determined from MPI_Get_count or the count argument.",
+    "D": "Errors are returned as the function's return code, not as the rank."
+   },
+   "topic": "Message Passing with MPI"
+  },
+  {
+   "id": "mpi-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which MPI call sends data from one process to all processes in a communicator?",
+   "options": {
+    "A": "MPI_Bcast",
+    "B": "MPI_Gather",
+    "C": "MPI_Reduce",
+    "D": "MPI_Barrier"
+   },
+   "answer": "A",
+   "explanation": "Broadcast copies the root's buffer to every other process.",
+   "why": {
+    "A": "Correct: Broadcast copies the root's buffer to every other process.",
+    "B": "Gather collects data at the root from all processes. The right reasoning here: broadcast copies the root's buffer to every other process.",
+    "C": "Reduce combines values from all processes at the root. The right reasoning here: broadcast copies the root's buffer to every other process.",
+    "D": "Barrier only synchronises and moves no data. The right reasoning here: broadcast copies the root's buffer to every other process."
+   },
+   "topic": "Message Passing with MPI"
+  },
+  {
+   "id": "mpi-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What does MPI_Allreduce do?",
+   "options": {
+    "A": "Combines values from all processes and returns the result to all of them",
+    "B": "Sends a message to one process",
+    "C": "Splits a communicator",
+    "D": "Waits for a non-blocking send"
+   },
+   "answer": "A",
+   "explanation": "It is equivalent to a reduce followed by a broadcast.",
+   "why": {
+    "A": "Correct: It is equivalent to a reduce followed by a broadcast.",
+    "B": "Point-to-point messages are MPI_Send and MPI_Recv. The right reasoning here: it is equivalent to a reduce followed by a broadcast.",
+    "C": "Splitting communicators is done by MPI_Comm_split. The right reasoning here: it is equivalent to a reduce followed by a broadcast.",
+    "D": "Waiting for non-blocking ops is MPI_Wait. The right reasoning here: it is equivalent to a reduce followed by a broadcast."
+   },
+   "topic": "Message Passing with MPI"
+  },
+  {
+   "id": "mpi-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Two processes each call blocking MPI_Send to the other before posting a receive, with large messages. What can happen?",
+   "options": {
+    "A": "Deadlock",
+    "B": "Guaranteed success",
+    "C": "Message duplication",
+    "D": "Automatic reordering"
+   },
+   "answer": "A",
+   "explanation": "Large blocking sends may wait for a matching receive, so both block forever.",
+   "why": {
+    "A": "Correct: Large blocking sends may wait for a matching receive, so both block forever.",
+    "B": "Success depends on buffering and is not guaranteed for large messages.",
+    "C": "MPI does not duplicate messages. The right reasoning here: large blocking sends may wait for a matching receive, so both block forever.",
+    "D": "MPI does not rearrange operations to avoid the deadlock. The right reasoning here: large blocking sends may wait for a matching receive, so both block forever."
+   },
+   "topic": "Message Passing with MPI"
+  },
+  {
+   "id": "mpi-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What distinguishes MPI_Isend from MPI_Send?",
+   "options": {
+    "A": "It returns immediately and the buffer must not be reused until completion",
+    "B": "It is slower",
+    "C": "It sends to all",
+    "D": "It cannot send data"
+   },
+   "answer": "A",
+   "explanation": "Non-blocking send lets computation overlap with communication, and MPI_Wait confirms completion.",
+   "why": {
+    "A": "Correct: Non-blocking send lets computation overlap with communication, and MPI_Wait confirms completion.",
+    "B": "Its purpose is to overlap, not to be slower. The right reasoning here: non-blocking send lets computation overlap with communication, and MPI_Wait confirms completion.",
+    "C": "Sending to all is a broadcast. The right reasoning here: non-blocking send lets computation overlap with communication, and MPI_Wait confirms completion.",
+    "D": "It sends data, but asynchronously. The right reasoning here: non-blocking send lets computation overlap with communication, and MPI_Wait confirms completion."
+   },
+   "topic": "Message Passing with MPI"
+  },
+  {
+   "id": "mpi-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "With 4 processes holding values 3, 5, 7, 9, MPI_Reduce with MPI_SUM at root 0 produces:",
+   "options": {
+    "A": "24 at the root",
+    "B": "24 at every process",
+    "C": "3 at the root",
+    "D": "6 at the root"
+   },
+   "answer": "A",
+   "explanation": "The sum 3+5+7+9 = 24 is delivered only to the root with MPI_Reduce.",
+   "why": {
+    "A": "Correct: The sum 3+5+7+9 = 24 is delivered only to the root with MPI_Reduce.",
+    "B": "Delivering to every process is the job of MPI_Allreduce. The right reasoning here: the sum 3+5+7+9 = 24 is delivered only to the root with MPI_Reduce.",
+    "C": "3 is just the root's own value and ignores the others. The right reasoning here: the sum 3+5+7+9 = 24 is delivered only to the root with MPI_Reduce.",
+    "D": "6 is the average of the values, not the sum. The right reasoning here: the sum 3+5+7+9 = 24 is delivered only to the root with MPI_Reduce."
+   },
+   "topic": "Message Passing with MPI"
+  },
+  {
+   "id": "mpi-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "What does MPI_Scatter do?",
+   "options": {
+    "A": "Distributes pieces of the root's array to the processes",
+    "B": "Gathers pieces to the root",
+    "C": "Broadcasts the same data",
+    "D": "Synchronises processes"
+   },
+   "answer": "A",
+   "explanation": "Each process receives a different chunk of the root's send buffer.",
+   "why": {
+    "A": "Correct: Each process receives a different chunk of the root's send buffer.",
+    "B": "Gathering is the reverse operation, MPI_Gather. The right reasoning here: each process receives a different chunk of the root's send buffer.",
+    "C": "Broadcast sends the same complete data to all. The right reasoning here: each process receives a different chunk of the root's send buffer.",
+    "D": "Barrier performs synchronisation. The right reasoning here: each process receives a different chunk of the root's send buffer."
+   },
+   "topic": "Message Passing with MPI"
+  },
+  {
+   "id": "mpi-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the MPI programming model typically called?",
+   "options": {
+    "A": "SPMD (single program, multiple data)",
+    "B": "SIMD hardware only",
+    "C": "Fork-join threads",
+    "D": "Client-server only"
+   },
+   "answer": "A",
+   "explanation": "All processes run the same program and branch on their rank.",
+   "why": {
+    "A": "Correct: All processes run the same program and branch on their rank.",
+    "B": "SIMD is a hardware instruction model, not the typical MPI program structure.",
+    "C": "Fork-join describes OpenMP. The right reasoning here: all processes run the same program and branch on their rank.",
+    "D": "MPI programs usually use peers, not a fixed client-server structure."
+   },
+   "topic": "Message Passing with MPI"
+  },
+  {
+   "id": "mpi-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Why combine many small messages into fewer large ones in MPI programs?",
+   "options": {
+    "A": "The startup latency t_s is paid per message",
+    "B": "Large messages are always lossless",
+    "C": "MPI forbids small messages",
+    "D": "It reduces the number of processes"
+   },
+   "answer": "A",
+   "explanation": "With cost t_s + t_w m, aggregating amortises t_s over more data.",
+   "why": {
+    "A": "Correct: With cost t_s + t_w m, aggregating amortises t_s over more data.",
+    "B": "Reliability is not the reason for aggregation. The right reasoning here: with cost t_s + t_w m, aggregating amortises t_s over more data.",
+    "C": "MPI allows small messages; they are just inefficient. The right reasoning here: with cost t_s + t_w m, aggregating amortises t_s over more data.",
+    "D": "Process count is unaffected by message size. The right reasoning here: with cost t_s + t_w m, aggregating amortises t_s over more data."
+   },
+   "topic": "Message Passing with MPI"
+  },
+  {
+   "id": "mpi-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "What is a communicator in MPI?",
+   "options": {
+    "A": "A group of processes that can communicate, with a context",
+    "B": "A network cable",
+    "C": "A compiler flag",
+    "D": "A type of message"
+   },
+   "answer": "A",
+   "explanation": "MPI_COMM_WORLD contains all processes, and sub-communicators define subgroups.",
+   "why": {
+    "A": "Correct: MPI_COMM_WORLD contains all processes, and sub-communicators define subgroups.",
+    "B": "It is a software concept, not hardware. The right reasoning here: mPI_COMM_WORLD contains all processes, and sub-communicators define subgroups.",
+    "C": "Compiler flags are build options. The right reasoning here: mPI_COMM_WORLD contains all processes, and sub-communicators define subgroups.",
+    "D": "Messages are sent within communicators and are not themselves communicators."
+   },
+   "topic": "Message Passing with MPI"
+  }
+ ]
+}

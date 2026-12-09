@@ -1,0 +1,246 @@
+{
+ "course": "CARCH",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "dlp-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "In Flynn's taxonomy, which category describes vector processors and GPUs most closely?",
+   "options": {
+    "A": "SIMD",
+    "B": "SISD",
+    "C": "MISD",
+    "D": "MIMD only"
+   },
+   "answer": "A",
+   "explanation": "A single instruction operates on multiple data elements in parallel, which is SIMD.",
+   "why": {
+    "A": "Correct: A single instruction operates on multiple data elements in parallel, which is SIMD.",
+    "B": "SISD is a single instruction on a single data stream, like a simple scalar CPU.",
+    "C": "MISD is rarely implemented and does not describe vector or GPU designs.",
+    "D": "MIMD is for multiple instruction streams and is not the main category for vector units."
+   },
+   "topic": "Data-Level Parallelism: Vector, SIMD and GPU"
+  },
+  {
+   "id": "dlp-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A 128-bit SIMD register can hold how many 32-bit floating point values?",
+   "options": {
+    "A": "4",
+    "B": "2",
+    "C": "8",
+    "D": "16"
+   },
+   "answer": "A",
+   "explanation": "128 / 32 = 4 single-precision floats per register.",
+   "why": {
+    "A": "Correct: 128 / 32 = 4 single-precision floats per register.",
+    "B": "2 would apply to a 64-bit register. The right reasoning here: 128 / 32 = 4 single-precision floats per register.",
+    "C": "8 would apply to a 256-bit register. The right reasoning here: 128 / 32 = 4 single-precision floats per register.",
+    "D": "16 would be for a 512-bit register. The right reasoning here: 128 / 32 = 4 single-precision floats per register."
+   },
+   "topic": "Data-Level Parallelism: Vector, SIMD and GPU"
+  },
+  {
+   "id": "dlp-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the advantage of a vector instruction like vadd over a scalar loop?",
+   "options": {
+    "A": "One instruction performs many element operations, reducing fetch and decode overhead",
+    "B": "It removes all memory accesses",
+    "C": "It requires no registers",
+    "D": "It reduces the number of functional units"
+   },
+   "answer": "A",
+   "explanation": "A single vector instruction expresses many operations, lowering instruction bandwidth and loop overhead.",
+   "why": {
+    "A": "Correct: A single vector instruction expresses many operations, lowering instruction bandwidth and loop overhead.",
+    "B": "Vector instructions still read and write memory, usually through loads and stores.",
+    "C": "Vector registers are used, which is central to the design. The right reasoning here: a single vector instruction expresses many operations, lowering instruction bandwidth and loop overhead.",
+    "D": "Vector designs often add parallel lanes, increasing functional units."
+   },
+   "topic": "Data-Level Parallelism: Vector, SIMD and GPU"
+  },
+  {
+   "id": "dlp-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is \"strip mining\" in vector programming?",
+   "options": {
+    "A": "Splitting a long loop into chunks that fit the maximum vector length",
+    "B": "Compressing the program",
+    "C": "Removing dead code",
+    "D": "Caching vectors"
+   },
+   "answer": "A",
+   "explanation": "When n exceeds the vector register length, the loop is processed in strips of at most that length.",
+   "why": {
+    "A": "Correct: When n exceeds the vector register length, the loop is processed in strips of at most that length.",
+    "B": "Compression is a data-size technique and not related to vector length.",
+    "C": "Dead code removal is a compiler cleanup step. The right reasoning here: when n exceeds the vector register length, the loop is processed in strips of at most that length.",
+    "D": "Caching is a memory feature, whereas strip mining is a loop transformation."
+   },
+   "topic": "Data-Level Parallelism: Vector, SIMD and GPU"
+  },
+  {
+   "id": "dlp-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "In an NVIDIA-style GPU, a warp consists of how many threads?",
+   "options": {
+    "A": "32",
+    "B": "64",
+    "C": "16",
+    "D": "128"
+   },
+   "answer": "A",
+   "explanation": "A warp is a group of 32 threads executing in lock-step on a streaming multiprocessor.",
+   "why": {
+    "A": "Correct: A warp is a group of 32 threads executing in lock-step on a streaming multiprocessor.",
+    "B": "64 is the wavefront size on some AMD architectures. The right reasoning here: a warp is a group of 32 threads executing in lock-step on a streaming multiprocessor.",
+    "C": "16 is a half-warp, which older designs used for memory coalescing.",
+    "D": "128 would correspond to a thread-block fragment, not the warp size."
+   },
+   "topic": "Data-Level Parallelism: Vector, SIMD and GPU"
+  },
+  {
+   "id": "dlp-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "What is warp divergence?",
+   "options": {
+    "A": "Threads of a warp take different branch paths, so paths execute serially",
+    "B": "Warps run on different GPUs",
+    "C": "Memory becomes unaligned",
+    "D": "Threads exit early without synchronisation"
+   },
+   "answer": "A",
+   "explanation": "In SIMT execution, divergent paths are executed one after another with inactive threads masked, lowering efficiency.",
+   "why": {
+    "A": "Correct: In SIMT execution, divergent paths are executed one after another with inactive threads masked, lowering efficiency.",
+    "B": "Warps stay on the same multiprocessor and do not move between GPUs.",
+    "C": "Misalignment is a memory-access problem, unrelated to branch divergence.",
+    "D": "Early exit is a different situation that does not by itself serialise execution."
+   },
+   "topic": "Data-Level Parallelism: Vector, SIMD and GPU"
+  },
+  {
+   "id": "dlp-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What does \"chaining\" mean in a vector processor?",
+   "options": {
+    "A": "Forwarding results from one vector operation to the next element by element",
+    "B": "Linking two computers",
+    "C": "Splitting memory banks",
+    "D": "Repeating an instruction"
+   },
+   "answer": "A",
+   "explanation": "Chaining starts a dependent vector operation as soon as the first elements of the previous result are available.",
+   "why": {
+    "A": "Correct: Chaining starts a dependent vector operation as soon as the first elements of the previous result are available.",
+    "B": "Linking computers describes clusters, not chaining. The right reasoning here: chaining starts a dependent vector operation as soon as the first elements of the previous result are available.",
+    "C": "Memory banking is a separate technique for bandwidth. The right reasoning here: chaining starts a dependent vector operation as soon as the first elements of the previous result are available.",
+    "D": "Repeating the instruction is not forwarding of elements. The right reasoning here: chaining starts a dependent vector operation as soon as the first elements of the previous result are available."
+   },
+   "topic": "Data-Level Parallelism: Vector, SIMD and GPU"
+  },
+  {
+   "id": "dlp-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A vector unit has 4 lanes and executes a vector instruction of length 64. How many cycles does the element computation take (ignoring startup)?",
+   "options": {
+    "A": "16",
+    "B": "64",
+    "C": "4",
+    "D": "256"
+   },
+   "answer": "A",
+   "explanation": "Each cycle processes 4 elements, so 64 / 4 = 16 cycles.",
+   "why": {
+    "A": "Correct: Each cycle processes 4 elements, so 64 / 4 = 16 cycles.",
+    "B": "64 would be the time with only one lane. The right reasoning here: each cycle processes 4 elements, so 64 / 4 = 16 cycles.",
+    "C": "4 would be the number of lanes, not cycles. The right reasoning here: each cycle processes 4 elements, so 64 / 4 = 16 cycles.",
+    "D": "256 would multiply the length by the lanes instead of dividing."
+   },
+   "topic": "Data-Level Parallelism: Vector, SIMD and GPU"
+  },
+  {
+   "id": "dlp-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "Why do GPUs hide memory latency with many threads?",
+   "options": {
+    "A": "Switching to another ready warp keeps the units busy while one waits",
+    "B": "They use huge caches",
+    "C": "They run at a higher clock",
+    "D": "They avoid memory altogether"
+   },
+   "answer": "A",
+   "explanation": "With thousands of threads resident, the scheduler swaps in ready warps at no cost while others wait for memory.",
+   "why": {
+    "A": "Correct: With thousands of threads resident, the scheduler swaps in ready warps at no cost while others wait for memory.",
+    "B": "GPU caches are comparatively small; latency hiding relies on multithreading rather than caches.",
+    "C": "GPU clocks are usually lower than CPU clocks. The right reasoning here: with thousands of threads resident, the scheduler swaps in ready warps at no cost while others wait for memory.",
+    "D": "GPUs still access memory frequently. The right reasoning here: with thousands of threads resident, the scheduler swaps in ready warps at no cost while others wait for memory."
+   },
+   "topic": "Data-Level Parallelism: Vector, SIMD and GPU"
+  },
+  {
+   "id": "dlp-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "Which workload suits SIMD/GPU execution best?",
+   "options": {
+    "A": "Same operation applied to a large regular array",
+    "B": "Pointer chasing in a linked list",
+    "C": "Highly branchy control code",
+    "D": "A short serial script"
+   },
+   "answer": "A",
+   "explanation": "Data parallel code with uniform operations over many elements keeps all lanes busy.",
+   "why": {
+    "A": "Correct: Data parallel code with uniform operations over many elements keeps all lanes busy.",
+    "B": "Pointer chasing is serial and has irregular memory access, which wastes lanes.",
+    "C": "Branchy code causes divergence and reduces the usable parallelism.",
+    "D": "A short serial script has no data parallelism to exploit. The right reasoning here: data parallel code with uniform operations over many elements keeps all lanes busy."
+   },
+   "topic": "Data-Level Parallelism: Vector, SIMD and GPU"
+  }
+ ]
+}

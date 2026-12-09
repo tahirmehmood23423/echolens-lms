@@ -1,0 +1,246 @@
+{
+ "course": "CARCH",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "iee-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "How many bits does the IEEE 754 single-precision format use for the exponent field?",
+   "options": {
+    "A": "8",
+    "B": "11",
+    "C": "23",
+    "D": "5"
+   },
+   "answer": "A",
+   "explanation": "Single precision has 1 sign bit, 8 exponent bits (bias 127) and 23 fraction bits.",
+   "why": {
+    "A": "Correct: Single precision has 1 sign bit, 8 exponent bits (bias 127) and 23 fraction bits.",
+    "B": "11 exponent bits belong to double precision (bias 1023). The right reasoning here: single precision has 1 sign bit, 8 exponent bits (bias 127) and 23 fraction bits.",
+    "C": "23 is the width of the single-precision fraction, not the exponent.",
+    "D": "5 is the exponent width of half precision. The right reasoning here: single precision has 1 sign bit, 8 exponent bits (bias 127) and 23 fraction bits."
+   },
+   "topic": "Computer Arithmetic and IEEE 754 Floating Point"
+  },
+  {
+   "id": "iee-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the bias of the IEEE 754 double-precision exponent?",
+   "options": {
+    "A": "1023",
+    "B": "127",
+    "C": "1024",
+    "D": "255"
+   },
+   "answer": "A",
+   "explanation": "The double format has 11 exponent bits, so the bias is 2^10 − 1 = 1023.",
+   "why": {
+    "A": "Correct: The double format has 11 exponent bits, so the bias is 2^10 − 1 = 1023.",
+    "B": "127 is the single-precision bias. The right reasoning here: the double format has 11 exponent bits, so the bias is 2^10 − 1 = 1023.",
+    "C": "1024 is 2^10, one more than the actual bias. The right reasoning here: the double format has 11 exponent bits, so the bias is 2^10 − 1 = 1023.",
+    "D": "255 is the largest 8-bit exponent value and is reserved for infinity or NaN in single precision."
+   },
+   "topic": "Computer Arithmetic and IEEE 754 Floating Point"
+  },
+  {
+   "id": "iee-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What decimal value does the single-precision pattern 0x40400000 represent?",
+   "options": {
+    "A": "3.0",
+    "B": "2.0",
+    "C": "1.5",
+    "D": "6.0"
+   },
+   "answer": "A",
+   "explanation": "Sign 0, exponent 0x80 = 128, so 2^(128−127) = 2; fraction 0x400000 gives 1.5; value = 1.5 × 2 = 3.0.",
+   "why": {
+    "A": "Correct: Sign 0, exponent 0x80 = 128, so 2^(128−127) = 2; fraction 0x400000 gives 1.5; value = 1.5 × 2 = 3.0.",
+    "B": "2.0 would need a zero fraction with exponent 128; here the fraction bit pattern adds 0.5.",
+    "C": "1.5 would require exponent 127 (value 1.5 × 2^0), but the exponent here is 128.",
+    "D": "6.0 would need a mantissa of 1.5 with exponent 129. The right reasoning here: sign 0, exponent 0x80 = 128, so 2^(128−127) = 2; fraction 0x400000 gives 1.5; value = 1.5 × 2 = 3.0."
+   },
+   "topic": "Computer Arithmetic and IEEE 754 Floating Point"
+  },
+  {
+   "id": "iee-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is −5 in 8-bit two's complement?",
+   "options": {
+    "A": "11111011",
+    "B": "10000101",
+    "C": "11111010",
+    "D": "00000101"
+   },
+   "answer": "A",
+   "explanation": "+5 is 00000101; inverting gives 11111010 and adding one gives 11111011.",
+   "why": {
+    "A": "Correct: +5 is 00000101; inverting gives 11111010 and adding one gives 11111011.",
+    "B": "10000101 is the sign-magnitude form of −5, not two's complement.",
+    "C": "11111010 is the one's complement of 5 and lacks the final +1. The right reasoning here: +5 is 00000101; inverting gives 11111010 and adding one gives 11111011.",
+    "D": "00000101 is +5 itself. The right reasoning here: +5 is 00000101; inverting gives 11111010 and adding one gives 11111011."
+   },
+   "topic": "Computer Arithmetic and IEEE 754 Floating Point"
+  },
+  {
+   "id": "iee-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which exponent field and fraction represent infinity in IEEE 754 single precision?",
+   "options": {
+    "A": "Exponent all ones, fraction zero",
+    "B": "Exponent all zeros, fraction zero",
+    "C": "Exponent all ones, fraction non-zero",
+    "D": "Exponent 127, fraction zero"
+   },
+   "answer": "A",
+   "explanation": "Infinity is encoded with exponent 255 and fraction 0 (the sign gives ±∞).",
+   "why": {
+    "A": "Correct: Infinity is encoded with exponent 255 and fraction 0 (the sign gives ±∞).",
+    "B": "Exponent and fraction all zeros encode the value zero. The right reasoning here: infinity is encoded with exponent 255 and fraction 0 (the sign gives ±∞).",
+    "C": "Exponent all ones with non-zero fraction encodes NaN. The right reasoning here: infinity is encoded with exponent 255 and fraction 0 (the sign gives ±∞).",
+    "D": "Exponent 127 with zero fraction is the number 1.0. The right reasoning here: infinity is encoded with exponent 255 and fraction 0 (the sign gives ±∞)."
+   },
+   "topic": "Computer Arithmetic and IEEE 754 Floating Point"
+  },
+  {
+   "id": "iee-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Add 1.5 and 0.25 in binary floating point. What is the result?",
+   "options": {
+    "A": "1.75",
+    "B": "1.25",
+    "C": "1.8",
+    "D": "1.6"
+   },
+   "answer": "A",
+   "explanation": "1.5 = 1.1 binary and 0.25 = 0.01 binary; their sum is 1.11 binary = 1.75.",
+   "why": {
+    "A": "Correct: 1.5 = 1.1 binary and 0.25 = 0.01 binary; their sum is 1.11 binary = 1.75.",
+    "B": "1.25 would be 1.5 minus 0.25, a subtraction. The right reasoning here: 1.5 = 1.1 binary and 0.25 = 0.01 binary; their sum is 1.11 binary = 1.75.",
+    "C": "1.8 is not exactly representable by adding these two dyadic fractions; the sum is exactly 1.75.",
+    "D": "1.6 has no basis in the exact binary sum of 1.5 and 0.25. The right reasoning here: 1.5 = 1.1 binary and 0.25 = 0.01 binary; their sum is 1.11 binary = 1.75."
+   },
+   "topic": "Computer Arithmetic and IEEE 754 Floating Point"
+  },
+  {
+   "id": "iee-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Which overflow condition occurs when adding two positive two's complement numbers?",
+   "options": {
+    "A": "The result appears negative",
+    "B": "The result is zero",
+    "C": "A carry out occurs",
+    "D": "The result is odd"
+   },
+   "answer": "A",
+   "explanation": "Two positives summing to a value too large for the width wrap into the negative range.",
+   "why": {
+    "A": "Correct: Two positives summing to a value too large for the width wrap into the negative range.",
+    "B": "A zero result can occur validly, for example when adding 0 + 0.",
+    "C": "A carry out alone is not an overflow indicator for signed addition.",
+    "D": "Parity of the result has nothing to do with overflow. The right reasoning here: two positives summing to a value too large for the width wrap into the negative range."
+   },
+   "topic": "Computer Arithmetic and IEEE 754 Floating Point"
+  },
+  {
+   "id": "iee-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "What is the smallest number of bits to represent the signed range −128 to 127 in two's complement?",
+   "options": {
+    "A": "8",
+    "B": "7",
+    "C": "9",
+    "D": "16"
+   },
+   "answer": "A",
+   "explanation": "An n-bit two's complement covers −2^(n−1) to 2^(n−1)−1, so n = 8 gives −128 to 127.",
+   "why": {
+    "A": "Correct: An n-bit two's complement covers −2^(n−1) to 2^(n−1)−1, so n = 8 gives −128 to 127.",
+    "B": "7 bits only reach −64 to 63. The right reasoning here: an n-bit two's complement covers −2^(n−1) to 2^(n−1)−1, so n = 8 gives −128 to 127.",
+    "C": "9 bits are enough but not the smallest. The right reasoning here: an n-bit two's complement covers −2^(n−1) to 2^(n−1)−1, so n = 8 gives −128 to 127.",
+    "D": "16 bits are far more than required. The right reasoning here: an n-bit two's complement covers −2^(n−1) to 2^(n−1)−1, so n = 8 gives −128 to 127."
+   },
+   "topic": "Computer Arithmetic and IEEE 754 Floating Point"
+  },
+  {
+   "id": "iee-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the main purpose of the guard, round and sticky bits in floating-point arithmetic?",
+   "options": {
+    "A": "To round results correctly",
+    "B": "To store the sign",
+    "C": "To extend the exponent",
+    "D": "To detect NaN"
+   },
+   "answer": "A",
+   "explanation": "Extra bits kept during alignment allow the result to be rounded to nearest even as the standard requires.",
+   "why": {
+    "A": "Correct: Extra bits kept during alignment allow the result to be rounded to nearest even as the standard requires.",
+    "B": "The sign is stored in its own bit, independent of these extra bits.",
+    "C": "The exponent has a fixed field; these bits extend the fraction precision temporarily.",
+    "D": "NaN is detected by the exponent and fraction patterns, not by rounding bits."
+   },
+   "topic": "Computer Arithmetic and IEEE 754 Floating Point"
+  },
+  {
+   "id": "iee-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Shift-and-add multiplication of two n-bit unsigned numbers needs roughly how many add steps in the worst case?",
+   "options": {
+    "A": "n",
+    "B": "n^2",
+    "C": "2^n",
+    "D": "log n"
+   },
+   "answer": "A",
+   "explanation": "The multiplier has n bits, and each 1 bit adds a shifted multiplicand, giving at most n additions.",
+   "why": {
+    "A": "Correct: The multiplier has n bits, and each 1 bit adds a shifted multiplicand, giving at most n additions.",
+    "B": "n^2 would count bit operations for adding n-bit values n times, not the number of add steps.",
+    "C": "2^n is the count of possible multiplier values, not the number of steps for one multiplication.",
+    "D": "log n would suggest a divide-and-conquer approach that this basic algorithm does not use."
+   },
+   "topic": "Computer Arithmetic and IEEE 754 Floating Point"
+  }
+ ]
+}

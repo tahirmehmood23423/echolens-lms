@@ -1,0 +1,246 @@
+{
+ "course": "PDC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "sto-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "What is the default HDFS block size in the guide's convention?",
+   "options": {
+    "A": "128 MB",
+    "B": "4 KB",
+    "C": "1 GB",
+    "D": "64 B"
+   },
+   "answer": "A",
+   "explanation": "HDFS uses large blocks of 128 MB to reduce metadata and seeks.",
+   "why": {
+    "A": "Correct: HDFS uses large blocks of 128 MB to reduce metadata and seeks.",
+    "B": "4 KB is a typical local file system block size. The right reasoning here: hDFS uses large blocks of 128 MB to reduce metadata and seeks.",
+    "C": "1 GB blocks would reduce parallelism too much. The right reasoning here: hDFS uses large blocks of 128 MB to reduce metadata and seeks.",
+    "D": "64 B is a cache line size. The right reasoning here: hDFS uses large blocks of 128 MB to reduce metadata and seeks."
+   },
+   "topic": "Parallel I/O, Storage Systems and Big Data (Hadoop, FUSE)"
+  },
+  {
+   "id": "sto-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the default replication factor in HDFS?",
+   "options": {
+    "A": "3",
+    "B": "1",
+    "C": "5",
+    "D": "2"
+   },
+   "answer": "A",
+   "explanation": "Each block is stored on three DataNodes by default for fault tolerance.",
+   "why": {
+    "A": "Correct: Each block is stored on three DataNodes by default for fault tolerance.",
+    "B": "1 would give no redundancy. The right reasoning here: each block is stored on three DataNodes by default for fault tolerance.",
+    "C": "5 is not the default setting. The right reasoning here: each block is stored on three DataNodes by default for fault tolerance.",
+    "D": "2 is fewer copies than the default. The right reasoning here: each block is stored on three DataNodes by default for fault tolerance."
+   },
+   "topic": "Parallel I/O, Storage Systems and Big Data (Hadoop, FUSE)"
+  },
+  {
+   "id": "sto-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "In MapReduce, what happens in the shuffle phase?",
+   "options": {
+    "A": "Map outputs are grouped by key and sent to reducers",
+    "B": "Input is split",
+    "C": "Results are written to disk only",
+    "D": "Programs are compiled"
+   },
+   "answer": "A",
+   "explanation": "Intermediate (key, value) pairs are partitioned, transferred and sorted by key.",
+   "why": {
+    "A": "Correct: Intermediate (key, value) pairs are partitioned, transferred and sorted by key.",
+    "B": "Splitting input precedes mapping. The right reasoning here: intermediate (key, value) pairs are partitioned, transferred and sorted by key.",
+    "C": "Writing final output happens after reduce. The right reasoning here: intermediate (key, value) pairs are partitioned, transferred and sorted by key.",
+    "D": "Compilation is not part of job execution. The right reasoning here: intermediate (key, value) pairs are partitioned, transferred and sorted by key."
+   },
+   "topic": "Parallel I/O, Storage Systems and Big Data (Hadoop, FUSE)"
+  },
+  {
+   "id": "sto-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What does the HDFS NameNode store?",
+   "options": {
+    "A": "File system metadata and block locations",
+    "B": "The data blocks themselves",
+    "C": "Only logs",
+    "D": "Map outputs"
+   },
+   "answer": "A",
+   "explanation": "DataNodes store blocks, while the NameNode tracks the namespace and where blocks reside.",
+   "why": {
+    "A": "Correct: DataNodes store blocks, while the NameNode tracks the namespace and where blocks reside.",
+    "B": "The data blocks live on DataNodes. The right reasoning here: dataNodes store blocks, while the NameNode tracks the namespace and where blocks reside.",
+    "C": "Logs are only part of its function (edit log). The right reasoning here: dataNodes store blocks, while the NameNode tracks the namespace and where blocks reside.",
+    "D": "Map outputs are stored on the local disks of mappers. The right reasoning here: dataNodes store blocks, while the NameNode tracks the namespace and where blocks reside."
+   },
+   "topic": "Parallel I/O, Storage Systems and Big Data (Hadoop, FUSE)"
+  },
+  {
+   "id": "sto-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is FUSE in the context of file systems?",
+   "options": {
+    "A": "A framework for implementing file systems in user space",
+    "B": "A kernel module for networking",
+    "C": "A GPU driver",
+    "D": "A compiler"
+   },
+   "answer": "A",
+   "explanation": "FUSE lets user programs provide a file system interface, as in sshfs.",
+   "why": {
+    "A": "Correct: FUSE lets user programs provide a file system interface, as in sshfs.",
+    "B": "Networking modules are separate. The right reasoning here: fUSE lets user programs provide a file system interface, as in sshfs.",
+    "C": "GPU drivers are unrelated. The right reasoning here: fUSE lets user programs provide a file system interface, as in sshfs.",
+    "D": "Compilers translate code, not file systems. The right reasoning here: fUSE lets user programs provide a file system interface, as in sshfs."
+   },
+   "topic": "Parallel I/O, Storage Systems and Big Data (Hadoop, FUSE)"
+  },
+  {
+   "id": "sto-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Why is \"moving computation to data\" favoured in Hadoop?",
+   "options": {
+    "A": "Moving large data over the network is more costly than shipping small code",
+    "B": "Data cannot move",
+    "C": "Code is large",
+    "D": "Networks are infinitely fast"
+   },
+   "answer": "A",
+   "explanation": "Data locality reduces network traffic by running tasks on nodes that hold the blocks.",
+   "why": {
+    "A": "Correct: Data locality reduces network traffic by running tasks on nodes that hold the blocks.",
+    "B": "Data can move but at a cost. The right reasoning here: data locality reduces network traffic by running tasks on nodes that hold the blocks.",
+    "C": "Code is typically much smaller than data. The right reasoning here: data locality reduces network traffic by running tasks on nodes that hold the blocks.",
+    "D": "Network bandwidth is limited. The right reasoning here: data locality reduces network traffic by running tasks on nodes that hold the blocks."
+   },
+   "topic": "Parallel I/O, Storage Systems and Big Data (Hadoop, FUSE)"
+  },
+  {
+   "id": "sto-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "In word count, what does the map function emit?",
+   "options": {
+    "A": "(word, 1) pairs",
+    "B": "The total count",
+    "C": "The full text only",
+    "D": "Sorted words"
+   },
+   "answer": "A",
+   "explanation": "Each word produces a pair with value 1, and the reducer sums them.",
+   "why": {
+    "A": "Correct: Each word produces a pair with value 1, and the reducer sums them.",
+    "B": "Totals are computed by the reducer. The right reasoning here: each word produces a pair with value 1, and the reducer sums them.",
+    "C": "Emitting the full text would not decompose the work. The right reasoning here: each word produces a pair with value 1, and the reducer sums them.",
+    "D": "Sorting happens in the shuffle phase. The right reasoning here: each word produces a pair with value 1, and the reducer sums them."
+   },
+   "topic": "Parallel I/O, Storage Systems and Big Data (Hadoop, FUSE)"
+  },
+  {
+   "id": "sto-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What does collective I/O (MPI-IO) improve?",
+   "options": {
+    "A": "It merges many small requests into larger efficient ones",
+    "B": "It disables caching",
+    "C": "It removes files",
+    "D": "It slows I/O"
+   },
+   "answer": "A",
+   "explanation": "Combining requests reduces overhead and improves bandwidth on parallel file systems.",
+   "why": {
+    "A": "Correct: Combining requests reduces overhead and improves bandwidth on parallel file systems.",
+    "B": "It does not disable caching. The right reasoning here: combining requests reduces overhead and improves bandwidth on parallel file systems.",
+    "C": "Files are still used. The right reasoning here: combining requests reduces overhead and improves bandwidth on parallel file systems.",
+    "D": "The goal is faster I/O. The right reasoning here: combining requests reduces overhead and improves bandwidth on parallel file systems."
+   },
+   "topic": "Parallel I/O, Storage Systems and Big Data (Hadoop, FUSE)"
+  },
+  {
+   "id": "sto-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Which feature distinguishes Spark from classic MapReduce for iterative jobs?",
+   "options": {
+    "A": "In-memory RDDs avoid re-reading from disk each iteration",
+    "B": "It uses no cluster",
+    "C": "It cannot run on Hadoop",
+    "D": "It has no fault tolerance"
+   },
+   "answer": "A",
+   "explanation": "Keeping data in memory speeds up repeated passes over the same dataset.",
+   "why": {
+    "A": "Correct: Keeping data in memory speeds up repeated passes over the same dataset.",
+    "B": "Spark runs on clusters. The right reasoning here: keeping data in memory speeds up repeated passes over the same dataset.",
+    "C": "Spark can run on YARN, so it can run alongside Hadoop. The right reasoning here: keeping data in memory speeds up repeated passes over the same dataset.",
+    "D": "Spark tracks lineage for fault tolerance. The right reasoning here: keeping data in memory speeds up repeated passes over the same dataset."
+   },
+   "topic": "Parallel I/O, Storage Systems and Big Data (Hadoop, FUSE)"
+  },
+  {
+   "id": "sto-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "What does file striping across several storage servers provide?",
+   "options": {
+    "A": "Higher aggregate bandwidth by parallel access to pieces of a file",
+    "B": "Lower capacity",
+    "C": "Compression",
+    "D": "Encryption"
+   },
+   "answer": "A",
+   "explanation": "Parts of one file are read or written concurrently on different servers.",
+   "why": {
+    "A": "Correct: Parts of one file are read or written concurrently on different servers.",
+    "B": "Capacity is not reduced by striping. The right reasoning here: parts of one file are read or written concurrently on different servers.",
+    "C": "Compression is separate. The right reasoning here: parts of one file are read or written concurrently on different servers.",
+    "D": "Encryption is separate. The right reasoning here: parts of one file are read or written concurrently on different servers."
+   },
+   "topic": "Parallel I/O, Storage Systems and Big Data (Hadoop, FUSE)"
+  }
+ ]
+}

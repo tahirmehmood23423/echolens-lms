@@ -1,0 +1,246 @@
+{
+ "course": "CARCH",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ifm-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which RISC-V instruction format is used by add x1, x2, x3?",
+   "options": {
+    "A": "R-type",
+    "B": "I-type",
+    "C": "S-type",
+    "D": "U-type"
+   },
+   "answer": "A",
+   "explanation": "Register-to-register ALU operations use the R-type format with funct7, rs2, rs1, funct3, rd and opcode.",
+   "why": {
+    "A": "Correct: Register-to-register ALU operations use the R-type format with funct7, rs2, rs1, funct3, rd and opcode.",
+    "B": "I-type holds a 12-bit immediate and serves addi and loads, not three register operands.",
+    "C": "S-type is used for stores and carries a split immediate. The right reasoning here: register-to-register ALU operations use the R-type format with funct7, rs2, rs1, funct3, rd and opcode.",
+    "D": "U-type carries a 20-bit upper immediate for lui and auipc. The right reasoning here: register-to-register ALU operations use the R-type format with funct7, rs2, rs1, funct3, rd and opcode."
+   },
+   "topic": "Instruction Formats, Addressing Modes, RISC vs CISC"
+  },
+  {
+   "id": "ifm-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "How many bits does the opcode field occupy in a RISC-V base instruction?",
+   "options": {
+    "A": "7",
+    "B": "6",
+    "C": "5",
+    "D": "12"
+   },
+   "answer": "A",
+   "explanation": "The RISC-V opcode is 7 bits (bits 6:0); funct3 is 3 bits and funct7 is 7 bits.",
+   "why": {
+    "A": "Correct: The RISC-V opcode is 7 bits (bits 6:0); funct3 is 3 bits and funct7 is 7 bits.",
+    "B": "6 bits is the opcode length in MIPS, not RISC-V. The right reasoning here: the RISC-V opcode is 7 bits (bits 6:0); funct3 is 3 bits and funct7 is 7 bits.",
+    "C": "5 bits is the width of a register specifier, since 32 registers need 5 bits.",
+    "D": "12 bits is the size of the I-type immediate. The right reasoning here: the RISC-V opcode is 7 bits (bits 6:0); funct3 is 3 bits and funct7 is 7 bits."
+   },
+   "topic": "Instruction Formats, Addressing Modes, RISC vs CISC"
+  },
+  {
+   "id": "ifm-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "How many registers can a field of 5 bits specify?",
+   "options": {
+    "A": "32",
+    "B": "16",
+    "C": "64",
+    "D": "10"
+   },
+   "answer": "A",
+   "explanation": "A 5-bit field has 2^5 = 32 values, matching 32 registers in RISC-V and MIPS.",
+   "why": {
+    "A": "Correct: A 5-bit field has 2^5 = 32 values, matching 32 registers in RISC-V and MIPS.",
+    "B": "16 would need a 4-bit field. The right reasoning here: a 5-bit field has 2^5 = 32 values, matching 32 registers in RISC-V and MIPS.",
+    "C": "64 would need a 6-bit field. The right reasoning here: a 5-bit field has 2^5 = 32 values, matching 32 registers in RISC-V and MIPS.",
+    "D": "10 is not a power of two and does not describe the number of values in a 5-bit field."
+   },
+   "topic": "Instruction Formats, Addressing Modes, RISC vs CISC"
+  },
+  {
+   "id": "ifm-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the range of the signed 12-bit immediate in a RISC-V I-type instruction?",
+   "options": {
+    "A": "−2048 to 2047",
+    "B": "−4096 to 4095",
+    "C": "0 to 4095",
+    "D": "−1024 to 1023"
+   },
+   "answer": "A",
+   "explanation": "A 12-bit two's complement value ranges from −2^11 to 2^11 − 1, i.e. −2048 to 2047.",
+   "why": {
+    "A": "Correct: A 12-bit two's complement value ranges from −2^11 to 2^11 − 1, i.e. −2048 to 2047.",
+    "B": "−4096 to 4095 corresponds to a 13-bit signed field. The right reasoning here: a 12-bit two's complement value ranges from −2^11 to 2^11 − 1, i.e. −2048 to 2047.",
+    "C": "0 to 4095 is an unsigned 12-bit range, but I-type immediates are sign-extended.",
+    "D": "−1024 to 1023 corresponds to an 11-bit signed field. The right reasoning here: a 12-bit two's complement value ranges from −2^11 to 2^11 − 1, i.e. −2048 to 2047."
+   },
+   "topic": "Instruction Formats, Addressing Modes, RISC vs CISC"
+  },
+  {
+   "id": "ifm-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which addressing mode is used by lw x5, 8(x6)?",
+   "options": {
+    "A": "Base (displacement) addressing",
+    "B": "Immediate addressing",
+    "C": "PC-relative addressing",
+    "D": "Register addressing"
+   },
+   "answer": "A",
+   "explanation": "The effective address is the contents of the base register x6 plus the 8-byte displacement.",
+   "why": {
+    "A": "Correct: The effective address is the contents of the base register x6 plus the 8-byte displacement.",
+    "B": "Immediate addressing places the operand itself in the instruction, as in addi.",
+    "C": "PC-relative addressing adds an offset to the program counter, used for branches.",
+    "D": "Register addressing means the operand is in a register, whereas lw reads from memory."
+   },
+   "topic": "Instruction Formats, Addressing Modes, RISC vs CISC"
+  },
+  {
+   "id": "ifm-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "Branch instructions in RISC-V use PC-relative addressing. What is the main benefit?",
+   "options": {
+    "A": "Position-independent code and a short offset field",
+    "B": "Larger registers",
+    "C": "Faster ALU",
+    "D": "No need for the program counter"
+   },
+   "answer": "A",
+   "explanation": "Targets near the branch need only a small offset, and the code works wherever it is loaded.",
+   "why": {
+    "A": "Correct: Targets near the branch need only a small offset, and the code works wherever it is loaded.",
+    "B": "Register size is unrelated to the addressing mode of branches.",
+    "C": "ALU speed does not depend on branch addressing mode. The right reasoning here: targets near the branch need only a small offset, and the code works wherever it is loaded.",
+    "D": "The PC is required for PC-relative addressing; it is the base of the computation."
+   },
+   "topic": "Instruction Formats, Addressing Modes, RISC vs CISC"
+  },
+  {
+   "id": "ifm-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which is a characteristic of RISC compared with CISC?",
+   "options": {
+    "A": "Fixed-length instructions and load/store architecture",
+    "B": "Variable-length instructions",
+    "C": "Memory-to-memory operations in ALU instructions",
+    "D": "Complex microcoded instructions as the norm"
+   },
+   "answer": "A",
+   "explanation": "RISC uses simple fixed-length instructions, with only loads and stores accessing memory.",
+   "why": {
+    "A": "Correct: RISC uses simple fixed-length instructions, with only loads and stores accessing memory.",
+    "B": "Variable-length instructions are typical of CISC such as x86. The right reasoning here: rISC uses simple fixed-length instructions, with only loads and stores accessing memory.",
+    "C": "ALU operations with memory operands are a CISC feature; RISC operates on registers.",
+    "D": "Heavy microcode for complex instructions is characteristic of CISC."
+   },
+   "topic": "Instruction Formats, Addressing Modes, RISC vs CISC"
+  },
+  {
+   "id": "ifm-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which design principle says smaller is faster?",
+   "options": {
+    "A": "The number of registers is kept small",
+    "B": "Simplicity favours regularity",
+    "C": "Good design demands good compromises",
+    "D": "Make the common case fast"
+   },
+   "answer": "A",
+   "explanation": "A large register file would be slower to access, so architectures limit it, here 32 registers.",
+   "why": {
+    "A": "Correct: A large register file would be slower to access, so architectures limit it, here 32 registers.",
+    "B": "Simplicity favours regularity is about uniform instruction formats, not register count.",
+    "C": "Good design demands good compromises addresses the trade-off of formats, not size.",
+    "D": "Make the common case fast justifies features like small immediates."
+   },
+   "topic": "Instruction Formats, Addressing Modes, RISC vs CISC"
+  },
+  {
+   "id": "ifm-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "MIPS J-type instructions hold a 26-bit address field. How many words can a jump directly address?",
+   "options": {
+    "A": "2^26 words",
+    "B": "2^32 words",
+    "C": "2^16 words",
+    "D": "2^6 words"
+   },
+   "answer": "A",
+   "explanation": "26 bits address 2^26 word locations, and the upper 4 PC bits are combined to form the full address.",
+   "why": {
+    "A": "Correct: 26 bits address 2^26 word locations, and the upper 4 PC bits are combined to form the full address.",
+    "B": "2^32 would need all 32 address bits, but only 26 are in the instruction.",
+    "C": "2^16 words corresponds to the 16-bit immediate of I-type branches.",
+    "D": "2^6 is the size of the opcode field, not of the address field."
+   },
+   "topic": "Instruction Formats, Addressing Modes, RISC vs CISC"
+  },
+  {
+   "id": "ifm-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "Why does RISC-V split the S-type immediate across two fields?",
+   "options": {
+    "A": "To keep rs1 and rs2 in the same bit positions as other formats",
+    "B": "To save bits",
+    "C": "To increase the number of registers",
+    "D": "To avoid using funct3"
+   },
+   "answer": "A",
+   "explanation": "Stores have no rd field, so the immediate bits take its place while source register fields stay in fixed positions, simplifying decoding.",
+   "why": {
+    "A": "Correct: Stores have no rd field, so the immediate bits take its place while source register fields stay in fixed positions, simplifying decoding.",
+    "B": "The split does not save bits; the immediate remains 12 bits in total.",
+    "C": "The register count remains 32; this does not change. The right reasoning here: stores have no rd field, so the immediate bits take its place while source register fields stay in fixed positions, simplifying decoding.",
+    "D": "funct3 is still used by S-type to select the store width. The right reasoning here: stores have no rd field, so the immediate bits take its place while source register fields stay in fixed positions, simplifying decoding."
+   },
+   "topic": "Instruction Formats, Addressing Modes, RISC vs CISC"
+  }
+ ]
+}

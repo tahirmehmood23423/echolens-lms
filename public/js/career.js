@@ -34,8 +34,13 @@
   const CAT_DESC = { theory: 'concepts and code tracing', practical: 'hands-on coding, debugging and configuration', scenario: 'real-world problems and decisions' };
   const pctTxt = (v) => (v == null ? '-' : v + '%');
   const status = (s) => `<span class="cr-status" data-icon="${STATUS_ICON[s] || ''}" style="color:${STATUS_COLOR[s] || 'inherit'}">${esc(s)}</span>`;
-  const tabs = (cur) => `<nav class="cr-tabs" aria-label="Career sections">${[['discover', 'Discover'], ['tracks', 'Explore careers'], ['me', 'My dashboard'], ['report', 'Skill evidence'], ['roadmap', 'Learning plan'], ['history', 'Learning history']]
-    .map(([k, l]) => `<a href="#${k}"${cur === k ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
+  // The section nav lives in the page's left sidebar; this only marks the active item.
+  const tabs = (cur) => {
+    document.querySelectorAll('#caNav a').forEach((a) => {
+      if (cur && a.dataset.k === cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    return '';
+  };
   const learner = () => ME && ['free', 'student'].includes(ME.role);
   function needLogin(what) {
     return `${tabs('')}<div class="cr-hero"><h1>${esc(what)}</h1><p>Sign in with your free EchoLens account to take assessments and see your personalised roadmap. Exploring career tracks is open to everyone.</p>

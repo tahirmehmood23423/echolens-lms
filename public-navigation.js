@@ -5,8 +5,6 @@ const links = [
   ['Live Tech Courses','/open#paid','courses','paid'],
   ['Free Certified Courses','/open#free','courses','free'],
   ['Events','/open#events','events'],
-  ['Announcements','/open#announcements','announcements'],
-  ['Feedback','/open#feedback','feedback'],
   ['NSCT Prep','/nsct','nsct'],
   ['Career Paths','/career'],
   ['Compiler','/compiler'],

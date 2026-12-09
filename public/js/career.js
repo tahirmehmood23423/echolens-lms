@@ -34,8 +34,14 @@
   const CAT_DESC = { theory: 'concepts and code tracing', practical: 'hands-on coding, debugging and configuration', scenario: 'real-world problems and decisions' };
   const pctTxt = (v) => (v == null ? '-' : v + '%');
   const status = (s) => `<span class="cr-status" data-icon="${STATUS_ICON[s] || ''}" style="color:${STATUS_COLOR[s] || 'inherit'}">${esc(s)}</span>`;
-  const tabs = (cur) => `<nav class="cr-tabs" aria-label="Career sections">${[['discover', 'Discover'], ['tracks', 'Explore careers'], ['me', 'My dashboard'], ['report', 'Skill evidence'], ['roadmap', 'Learning plan'], ['history', 'Learning history']]
-    .map(([k, l]) => `<a href="#${k}"${cur === k ? ' aria-current="page"' : ''}>${l}</a>`).join('')}</nav>`;
+  // The section nav lives in the page's left sidebar; route() marks the active item from the URL hash,
+  // so a slow earlier route can never mark the wrong section. Views still call tabs() as before.
+  const tabs = () => '';
+  function markSidebar() {
+    const view = decodeURIComponent(location.hash.slice(1) || 'tracks').split('/')[0];
+    const key = { track: 'tracks', role: 'tracks', sub: 'tracks' }[view] || view;
+    document.querySelectorAll('#caNav a').forEach((a) => { if (a.dataset.k === key) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  }
   const learner = () => ME && ['free', 'student'].includes(ME.role);
   function needLogin(what) {
     return `${tabs('')}<div class="cr-hero"><h1>${esc(what)}</h1><p>Sign in with your free EchoLens account to take assessments and see your personalised roadmap. Exploring career tracks is open to everyone.</p>
@@ -518,7 +524,10 @@
     if (ME) { try { ME.career = await api('/api/career/me'); } catch { ME.career = null; } }
   }
   async function route() {
+    const signinLink = document.querySelector('[data-public-login]');
+    if (signinLink && !ME) signinLink.href = loginUrl();
     clearInterval(TICK);
+    markSidebar();
     document.body.classList.toggle('career-exam', ['stake', 'take'].includes(location.hash.slice(1)));
     root.setAttribute('aria-busy','true');
     root.innerHTML = CareerUI.skeleton();

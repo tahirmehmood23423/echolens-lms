@@ -606,7 +606,7 @@ const LOCK_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" st
 
 function testButton(t, label) {
   if (t.locked) {
-    return '<a class="test-chip locked" href="/nsct#pricing" title="' + (t.tier === 'premium' ? 'Premium' : 'Unlock with a package') + '">' + LOCK_SVG + ' ' + esc(label) + '</a>';
+    return '<a class="test-chip locked" href="/nsct#pricing" title="' + (t.kind === 'full_mock' || t.kind === 'domain_test' ? 'Included in Standard (Rs 2,500)' : 'Unlock with Single Course (Rs 500), Bundle of 5 (Rs 1,500) or Standard (Rs 2,500)') + '">' + LOCK_SVG + ' ' + esc(label) + '</a>';
   }
   const state = t.in_progress ? ' in-progress' : t.attempts ? ' done' : '';
   const score = t.attempts && t.best != null ? ' · ' + t.best + '/' + t.question_count : '';
@@ -628,6 +628,7 @@ async function loadCourseTests(code) {
     let html = '<div class="course-tests-section">';
     html += '<div class="course-topics-heading">Practice Tests</div>';
     html += '<p class="course-tests-note">Every answer comes with an explanation and the reason each wrong option is wrong. No question repeats across your package.</p>';
+    if (data.tests.some(t => t.locked)) html += '<p class="course-tests-note"><strong>Locked:</strong> unlock this course with Single Course (Rs 500) or Bundle of 5 (Rs 1,500), or every course with Standard (Rs 2,500). <a href="/nsct#pricing">See plans</a></p>';
     if (mocks.length) {
       html += '<div class="course-tests-group"><div class="course-tests-label">Course mocks · 50 MCQs · 100 min</div><div class="test-chip-row">';
       mocks.forEach(t => { html += testButton(t, 'Mock ' + t.seq + (t.tier === 'premium' ? ' ★' : '')); });
@@ -1384,7 +1385,7 @@ async function showDashboard() {
       const products = (data.access.products || []).filter(p => p !== 'free');
       const topPlan = products.reduce((best, p) => (PLAN_RANK[p] || 0) > (PLAN_RANK[best] || 0) ? p : best, products[0] || 'free');
       const isPaid = products.length > 0;
-      const isTopTier = topPlan === 'pro' || topPlan === 'university_licence';
+      const isTopTier = topPlan === 'complete_pack' || topPlan === 'pro' || topPlan === 'university_licence';
 
       html += '<div class="dash-section">';
       html += '<div class="dash-section-title">My Plan</div>';
@@ -1396,16 +1397,25 @@ async function showDashboard() {
       if (products.length > 1) {
         html += '<div class="dash-plan-extra">+ ' + products.slice(1).map(p => PLAN_LABELS[p] || p).join(', ') + '</div>';
       }
-      html += '<div class="dash-plan-desc">' + (isPaid ? 'Full access to your enrolled courses &amp; features.' : 'Access to free sample topics only.') + '</div>';
+      html += '<div class="dash-plan-desc">' + (isPaid ? 'Full access to the courses and tests in your plan.' : 'The first subtopic of every course and the sample test. Single Course Rs 500, Bundle of 5 Rs 1,500, Standard Rs 2,500.') + '</div>';
       html += '</div></div>';
       if (!isTopTier) {
-        const nextPlan = !isPaid ? 'complete_pack' : (topPlan === 'mock_pass' || topPlan === 'single_course') ? 'complete_pack' : 'pro';
+        const nextPlan = 'complete_pack';
         html += '<a href="/nsct#pricing" class="btn btn-primary dash-plan-upgrade">Upgrade to ' + (PLAN_LABELS[nextPlan] || 'Pro') + '</a>';
       } else {
         html += '<span class="dash-plan-badge">&#10003; Top Plan</span>';
       }
       html += '</div>';
       html += '</div>';
+    }
+
+    // Continue where you left off
+    if (data.open_tests && data.open_tests.length) {
+      html += '<div class="dash-section"><div class="dash-section-title">Continue where you left off</div><div class="test-chip-row">';
+      data.open_tests.forEach(t => {
+        html += '<button class="test-chip in-progress" onclick="startTest(\'' + esc(t.code) + '\')" title="Resume this test">' + esc(t.title) + ' · Resume</button>';
+      });
+      html += '</div></div>';
     }
 
     // In-progress alert

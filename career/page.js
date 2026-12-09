@@ -50,7 +50,7 @@ function render() {
 <script src="/js/career-discovery.js?v4"></script>
 <script src="/js/career-learning.js?v2"></script>
 <script src="/js/career-curriculum.js?v3"></script>
-<script src="/js/career.js?v13"></script>
+<script src="/js/career.js?v14"></script>
 </body>
 </html>`;
 }

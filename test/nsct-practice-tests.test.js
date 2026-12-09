@@ -24,7 +24,7 @@ const fill = (n, topics, slot) => Array.from({ length: n }, (_, i) => ({ topic_i
 const perTopic = (n, topics, slot) => topics.flatMap((t) => Array.from({ length: n }, () => ({ topic_id: t.id, slot })));
 
 const FULL = {
-  base: (c, t) => [...perTopic(30, t, 'subtopic'), ...fill(150, t, 'mock')],
+  base: (c, t) => (c.section === 'I' ? [...perTopic(30, t, 'subtopic'), ...fill(150, t, 'mock')] : [...perTopic(10, t, 'subtopic'), ...fill(15, t, 'mock')]),
   standard_full: (c, t) => fill(c.section === 'I' ? 15 : 15, t),
   premium: (c, t) => [...perTopic(70, t, 'subtopic'), ...fill(350, t, 'mock')],
   premium_full: (c, t) => fill(35, t),
@@ -35,14 +35,17 @@ test('a fully written catalogue builds every test at the right size', () => {
   const { tests, report } = planAllTests(courses);
   assert.deepStrictEqual(report, []);
   const n = (kind, tier) => tests.filter((t) => t.kind === kind && t.tier === tier).length;
-  assert.strictEqual(n('course_mock', 'base'), courses.length * 3);
-  assert.strictEqual(n('subtopic_test', 'base'), courses.length * 2 * 3);
+  const nCore = courses.filter((c) => c.section === 'I').length;
+  const nDomain = courses.length - nCore;
+  assert.strictEqual(n('course_mock', 'base'), nCore * 3);
+  assert.strictEqual(n('subtopic_test', 'base'), nCore * 2 * 3 + nDomain * 2);
+  assert.strictEqual(n('domain_test', 'base'), PROGRAMMES.length);
   assert.strictEqual(n('course_mock', 'premium'), courses.length * 7);
   assert.strictEqual(n('subtopic_test', 'premium'), courses.length * 2 * 7);
   assert.strictEqual(n('full_mock', 'standard'), PROGRAMMES.length * 3);
   assert.strictEqual(n('full_mock', 'premium'), PROGRAMMES.length * 7);
   tests.forEach((t) => {
-    const size = { course_mock: 50, subtopic_test: 10, full_mock: 60 }[t.kind];
+    const size = { course_mock: 50, subtopic_test: 10, full_mock: 60, domain_test: 45 }[t.kind];
     assert.strictEqual(t.question_ids.length, size, t.code);
   });
 });

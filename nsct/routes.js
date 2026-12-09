@@ -412,7 +412,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
         const { rows } = await db.query('SELECT programme FROM nsct_profiles WHERE user_id = $1', [req.nsctUser.id]).catch(() => ({ rows: [] }));
         programme = rows[0] && rows[0].programme ? String(rows[0].programme).toUpperCase() : '';
       }
-      const tests = await testsWithStatus(req.nsctUser.id, "t.kind = 'full_mock'", []);
+      const tests = await testsWithStatus(req.nsctUser.id, "t.kind IN ('full_mock', 'domain_test')", []);
       const programmes = [...new Set(tests.map((t) => t.programme))].sort();
       if (!programmes.includes(programme)) programme = programmes.includes('CS') ? 'CS' : (programmes[0] || '');
       res.json({

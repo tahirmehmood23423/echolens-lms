@@ -1,0 +1,246 @@
+{
+ "course": "SNA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ba11-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which backup type copies only the data changed since the last backup of any type?",
+   "options": {
+    "A": "Incremental",
+    "B": "Full",
+    "C": "Differential",
+    "D": "Mirror of the disk only"
+   },
+   "answer": "A",
+   "explanation": "Incremental backups are small and fast but require the whole chain to restore.",
+   "why": {
+    "A": "Correct: Incremental backups are small and fast but require the whole chain to restore.",
+    "B": "A full backup copies everything selected. So the option \"Full\" is wrong here; the correct choice is \"Incremental\".",
+    "C": "A differential copies changes since the last full backup, not since the last backup of any type.",
+    "D": "Disk mirroring copies in real time and is not a backup type of this kind."
+   },
+   "topic": "Backup and Recovery"
+  },
+  {
+   "id": "ba11-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which Linux command creates a compressed archive of /var/www named site.tar.gz?",
+   "options": {
+    "A": "tar -czf site.tar.gz /var/www",
+    "B": "tar -xzf site.tar.gz /var/www",
+    "C": "zip -r /var/www site",
+    "D": "cp -z /var/www site.tar.gz"
+   },
+   "answer": "A",
+   "explanation": "-c creates, -z compresses with gzip and -f names the file.",
+   "why": {
+    "A": "Correct: -c creates, -z compresses with gzip and -f names the file.",
+    "B": "-x extracts an archive rather than creating one. So the option \"tar -xzf site.tar.gz /var/www\" is wrong here; the correct choice is \"tar -czf site.tar.gz /var/www\".",
+    "C": "The zip command here has its arguments reversed and would not create a tar.gz.",
+    "D": "cp has no -z option for archiving. So the option \"cp -z /var/www site.tar.gz\" is wrong here; the correct choice is \"tar -czf site.tar.gz /var/www\"."
+   },
+   "topic": "Backup and Recovery"
+  },
+  {
+   "id": "ba11-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which tool efficiently synchronises files and transfers only differences?",
+   "options": {
+    "A": "rsync",
+    "B": "echo",
+    "C": "mkdir",
+    "D": "touch"
+   },
+   "answer": "A",
+   "explanation": "rsync compares files and sends only changed parts, often over SSH.",
+   "why": {
+    "A": "Correct: rsync compares files and sends only changed parts, often over SSH.",
+    "B": "echo prints text and copies nothing. So the option \"echo\" is wrong here; the correct choice is \"rsync\".",
+    "C": "mkdir creates directories. So the option \"mkdir\" is wrong here; the correct choice is \"rsync\".",
+    "D": "touch creates empty files or updates timestamps. So the option \"touch\" is wrong here; the correct choice is \"rsync\"."
+   },
+   "topic": "Backup and Recovery"
+  },
+  {
+   "id": "ba11-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which statement best describes the 3-2-1 backup rule?",
+   "options": {
+    "A": "Three copies of data on two media types with one copy off-site",
+    "B": "Three backups a day, two a week, one a month",
+    "C": "Three users, two admins, one backup",
+    "D": "Three tapes, two drives, one robot"
+   },
+   "answer": "A",
+   "explanation": "The rule provides redundancy against media failure and site loss.",
+   "why": {
+    "A": "Correct: The rule provides redundancy against media failure and site loss.",
+    "B": "The numbers refer to copies, media and off-site storage and not to frequency.",
+    "C": "The rule is not about the number of people. So the option \"Three users, two admins, one backup\" is wrong here; the correct choice is \"Three copies of data on two media types with one copy off...\".",
+    "D": "The rule is not about hardware counts. So the option \"Three tapes, two drives, one robot\" is wrong here; the correct choice is \"Three copies of data on two media types with one copy off...\"."
+   },
+   "topic": "Backup and Recovery"
+  },
+  {
+   "id": "ba11-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the purpose of a restore test?",
+   "options": {
+    "A": "To verify that backups can actually be restored within the required time",
+    "B": "To increase backup size",
+    "C": "To delete data",
+    "D": "To reduce network speed"
+   },
+   "answer": "A",
+   "explanation": "An untested backup may be corrupt or incomplete; testing confirms the recovery procedure works.",
+   "why": {
+    "A": "Correct: An untested backup may be corrupt or incomplete; testing confirms the recovery procedure works.",
+    "B": "A restore test does not change the size of the backup. So the option \"To increase backup size\" is wrong here; the correct choice is \"To verify that backups can actually be restored within th...\".",
+    "C": "Restore tests do not remove data from production. So the option \"To delete data\" is wrong here; the correct choice is \"To verify that backups can actually be restored within th...\".",
+    "D": "They do not affect network speed in any intended way. So the option \"To reduce network speed\" is wrong here; the correct choice is \"To verify that backups can actually be restored within th...\"."
+   },
+   "topic": "Backup and Recovery"
+  },
+  {
+   "id": "ba11-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A server is backed up with a full backup on Sunday and an incremental every other day. It fails on Wednesday morning. Which backups are required?",
+   "options": {
+    "A": "Sunday full, Monday incremental and Tuesday incremental",
+    "B": "Sunday full only",
+    "C": "Tuesday incremental only",
+    "D": "Wednesday incremental only"
+   },
+   "answer": "A",
+   "explanation": "The chain must be restored in order: full then each incremental up to the failure.",
+   "why": {
+    "A": "Correct: The chain must be restored in order: full then each incremental up to the failure.",
+    "B": "Sunday's full alone would lose Monday and Tuesday changes. So the option \"Sunday full only\" is wrong here; the correct choice is \"Sunday full, Monday incremental and Tuesday incremental\".",
+    "C": "Tuesday's incremental alone has no base and contains only that day's changes.",
+    "D": "Wednesday's incremental did not exist yet when the failure occurred."
+   },
+   "topic": "Backup and Recovery"
+  },
+  {
+   "id": "ba11-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Backups to an external USB drive attached to the same server are encrypted by ransomware along with the data. What would have prevented this?",
+   "options": {
+    "A": "An offline or immutable off-site copy",
+    "B": "More frequent file listing",
+    "C": "A bigger monitor",
+    "D": "Using a shorter password"
+   },
+   "answer": "A",
+   "explanation": "An air-gapped or immutable copy cannot be modified by malware running on the server.",
+   "why": {
+    "A": "Correct: An air-gapped or immutable copy cannot be modified by malware running on the server.",
+    "B": "Listing files more often does not protect copies from being encrypted.",
+    "C": "A monitor has nothing to do with data protection. So the option \"A bigger monitor\" is wrong here; the correct choice is \"An offline or immutable off-site copy\".",
+    "D": "A shorter password would weaken protection and does not stop ransomware."
+   },
+   "topic": "Backup and Recovery"
+  },
+  {
+   "id": "ba11-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "What does RTO stand for in disaster recovery?",
+   "options": {
+    "A": "Recovery Time Objective",
+    "B": "Real Time Operation",
+    "C": "Restore Tape Order",
+    "D": "Remote Transfer Option"
+   },
+   "answer": "A",
+   "explanation": "RTO is the maximum acceptable time to restore a service after an outage.",
+   "why": {
+    "A": "Correct: RTO is the maximum acceptable time to restore a service after an outage.",
+    "B": "Real Time Operation is not a standard disaster recovery term.",
+    "C": "Restore Tape Order is not a defined recovery metric. So the option \"Restore Tape Order\" is wrong here; the correct choice is \"Recovery Time Objective\".",
+    "D": "Remote Transfer Option is not a recovery objective. So the option \"Remote Transfer Option\" is wrong here; the correct choice is \"Recovery Time Objective\"."
+   },
+   "topic": "Backup and Recovery"
+  },
+  {
+   "id": "ba11-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which Windows feature creates point-in-time copies of files and volumes for quick restores of previous versions?",
+   "options": {
+    "A": "Volume Shadow Copy Service (VSS)",
+    "B": "Task Manager",
+    "C": "Paint",
+    "D": "Registry Editor"
+   },
+   "answer": "A",
+   "explanation": "VSS creates snapshots that backup tools and 'Previous Versions' use.",
+   "why": {
+    "A": "Correct: VSS creates snapshots that backup tools and 'Previous Versions' use.",
+    "B": "Task Manager only lists processes and performance data. So the option \"Task Manager\" is wrong here; the correct choice is \"Volume Shadow Copy Service (VSS)\".",
+    "C": "Paint is an image editor. So the option \"Paint\" is wrong here; the correct choice is \"Volume Shadow Copy Service (VSS)\".",
+    "D": "Registry Editor edits configuration keys and is not a snapshot service."
+   },
+   "topic": "Backup and Recovery"
+  },
+  {
+   "id": "ba11-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is bare-metal recovery?",
+   "options": {
+    "A": "Restoring a full system, including OS, to new or empty hardware from a backup image",
+    "B": "Cleaning the server with a cloth",
+    "C": "Restoring a single file",
+    "D": "Reinstalling only an application"
+   },
+   "answer": "A",
+   "explanation": "It rebuilds the entire machine state, which is needed after a total hardware or disk failure.",
+   "why": {
+    "A": "Correct: It rebuilds the entire machine state, which is needed after a total hardware or disk failure.",
+    "B": "Cleaning hardware physically is not a recovery technique. So the option \"Cleaning the server with a cloth\" is wrong here; the correct choice is \"Restoring a full system, including OS, to new or empty ha...\".",
+    "C": "Restoring a single file is a file-level restore, not a full system recovery.",
+    "D": "Reinstalling an application leaves the OS and other data unrecovered."
+   },
+   "topic": "Backup and Recovery"
+  }
+ ]
+}

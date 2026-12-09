@@ -1,0 +1,353 @@
+{
+ "course": "WEBT",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A browser sends a CORS preflight OPTIONS request before a PUT from https://a.com to https://api.b.com. The API replies without an Access-Control-Allow-Origin header. What happens?",
+   "options": {
+    "A": "The browser blocks the actual PUT request because the cross-origin check fails",
+    "B": "The PUT is sent anyway and the response is hidden",
+    "C": "The server automatically adds the header",
+    "D": "The browser retries using GET"
+   },
+   "answer": "A",
+   "explanation": "Without the permission header on the preflight response, the browser never sends the real request, enforcing the same-origin policy.",
+   "why": {
+    "A": "Correct: Without the permission header on the preflight response, the browser never sends the real request, enforcing the same-origin policy.",
+    "B": "The preflight exists precisely to stop the real request being sent; only simple requests are sent first and have their response hidden.",
+    "C": "Servers do not add the header themselves; the API must be configured to send it.",
+    "D": "Browsers never change the method of a request on their own after a CORS failure."
+   },
+   "topic": "HTTP"
+  },
+  {
+   "id": "sf-002",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "A query SELECT * FROM users WHERE email = ? is run 5,000 times per minute and is slow. Which first step is the most appropriate?",
+   "options": {
+    "A": "Check for an index on email and look at the query plan",
+    "B": "Convert the table to a CSV file",
+    "C": "Move the query to the browser",
+    "D": "Increase the font size of the dashboard"
+   },
+   "answer": "A",
+   "explanation": "An index on the lookup column avoids a full table scan, and the plan confirms whether it is used.",
+   "why": {
+    "A": "Correct: An index on the lookup column avoids a full table scan, and the plan confirms whether it is used.",
+    "B": "CSV files have no indexes and would make lookups slower and unsafe for concurrent writes.",
+    "C": "Database queries cannot run safely in the browser, which would also expose credentials.",
+    "D": "The font size used on a dashboard is a purely visual setting and has no relationship to how fast the database runs the query."
+   },
+   "topic": "Database Connectivity"
+  },
+  {
+   "id": "sf-003",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "A site issues a JWT valid for 30 days and stores it in localStorage. Which risk is the most significant?",
+   "options": {
+    "A": "An XSS flaw lets scripts read the token, and the long lifetime gives attackers a long window of access",
+    "B": "localStorage encrypts the token so it is safe",
+    "C": "The token cannot be verified",
+    "D": "JWTs only work on HTTP"
+   },
+   "answer": "A",
+   "explanation": "localStorage is readable by any script on the page, and a long-lived token cannot be revoked easily, so theft is costly.",
+   "why": {
+    "A": "Correct: localStorage is readable by any script on the page, and a long-lived token cannot be revoked easily, so theft is costly.",
+    "B": "localStorage stores data in plain text and offers no encryption.",
+    "C": "Signed tokens can be verified by anyone holding the key or public key, so verification is not the problem.",
+    "D": "JWTs are independent of the transport, and HTTPS is recommended to carry them."
+   },
+   "topic": "Sessions and Authentication"
+  },
+  {
+   "id": "sf-004",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "In React, a component displays stale data because state is updated like this: items.push(x); setItems(items);. What is the problem?",
+   "options": {
+    "A": "The array is mutated and the same reference is passed, so React may not detect a change",
+    "B": "push cannot be used in JavaScript",
+    "C": "setItems is not a function",
+    "D": "React forbids arrays in state"
+   },
+   "answer": "A",
+   "explanation": "State updates should create a new array, such as [...items, x], so the reference differs and a re-render is triggered.",
+   "why": {
+    "A": "Correct: State updates should create a new array, such as [...items, x], so the reference differs and a re-render is triggered.",
+    "B": "push is a valid array method; the issue is mutating state in place.",
+    "C": "setItems is the valid setter from useState and works with a new value.",
+    "D": "Arrays are commonly stored in state, provided they are replaced immutably."
+   },
+   "topic": "Client-Side Frameworks"
+  },
+  {
+   "id": "sf-005",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "An Express handler uses app.get('/a', (req,res)=>{ db.query('...', (err,rows)=>{ res.json(rows); }); res.send('done'); });. What is the likely error?",
+   "options": {
+    "A": "The response is sent twice, causing 'Cannot set headers after they are sent'",
+    "B": "The query blocks the event loop",
+    "C": "res.json is not a function",
+    "D": "Express forbids callbacks"
+   },
+   "answer": "A",
+   "explanation": "res.send('done') runs immediately and the later res.json in the callback tries to send a second response.",
+   "why": {
+    "A": "Correct: res.send('done') runs immediately and the later res.json in the callback tries to send a second response.",
+    "B": "The database call is asynchronous, so it does not block the event loop.",
+    "C": "res.json is a standard Express response method, so the error is not a missing function but a second attempt to send a response.",
+    "D": "Express fully supports asynchronous callbacks inside handlers, so using a callback is not what causes the header error described."
+   },
+   "topic": "Server-Side Programming (Node.js and PHP)"
+  },
+  {
+   "id": "sf-006",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which combination is most appropriate for an accessible icon-only button?",
+   "options": {
+    "A": "A button element with an aria-label describing the action",
+    "B": "A div with an onclick and no text",
+    "C": "An img inside a span with no alt",
+    "D": "A link with href=\"#\" and no label"
+   },
+   "answer": "A",
+   "explanation": "A native button gets keyboard focus and a role, and aria-label supplies the accessible name that screen readers read out.",
+   "why": {
+    "A": "Correct: A native button gets keyboard focus and a role, and aria-label supplies the accessible name that screen readers read out.",
+    "B": "A div with onclick is not keyboard focusable or announced as a button without extra roles and handlers.",
+    "C": "An image without alt gives no accessible name, so screen reader users do not know the purpose.",
+    "D": "An empty link announces nothing meaningful and misuses a link for an action."
+   },
+   "topic": "HTML5"
+  },
+  {
+   "id": "sf-007",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "Two rules target the same paragraph: .box p { color: blue; } and p.note { color: red; }. The element is <p class=\"note\"> inside <div class=\"box\">. Which colour is applied?",
+   "options": {
+    "A": "Red, because both have equal specificity (0,1,1) and the later declared rule wins if it is last, otherwise the order decides",
+    "B": "Blue always",
+    "C": "Red always, since it is shorter",
+    "D": "Black, because they conflict"
+   },
+   "answer": "A",
+   "explanation": "Both selectors have one class and one element, so specificity ties and the cascade falls back to source order.",
+   "why": {
+    "A": "Correct: Both selectors have one class and one element, so specificity ties and the cascade falls back to source order.",
+    "B": "Blue would win only when its rule appears later; specificity does not favour either selector here.",
+    "C": "Selector length alone does not decide the cascade; specificity values and order do.",
+    "D": "Conflicting rules do not cancel; the cascade always picks one winner."
+   },
+   "topic": "CSS3"
+  },
+  {
+   "id": "sf-008",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which statement about CSS Grid and Flexbox is accurate?",
+   "options": {
+    "A": "Grid controls rows and columns together, while Flexbox lays items along a single axis",
+    "B": "Flexbox cannot align items",
+    "C": "Grid is only for text",
+    "D": "They cannot be combined"
+   },
+   "answer": "A",
+   "explanation": "Grid is two-dimensional and Flexbox is one-dimensional, and the two are often nested in practice.",
+   "why": {
+    "A": "Correct: Grid is two-dimensional and Flexbox is one-dimensional, and the two are often nested in practice.",
+    "B": "Flexbox provides alignment properties such as justify-content and align-items.",
+    "C": "Grid lays out boxes of any content and is not limited to text.",
+    "D": "Grid and Flexbox can be used together, for example a flex container inside a grid cell."
+   },
+   "topic": "Responsive Design"
+  },
+  {
+   "id": "sf-009",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A REST API returns 200 OK with {\"error\":\"not found\"} for missing resources. Why is this poor design?",
+   "options": {
+    "A": "Clients, caches and monitoring rely on status codes, so errors must use codes like 404",
+    "B": "JSON cannot contain errors",
+    "C": "200 is not a valid code",
+    "D": "Clients never read bodies"
+   },
+   "answer": "A",
+   "explanation": "HTTP status codes convey outcome to generic tooling; hiding errors in a 200 breaks that contract.",
+   "why": {
+    "A": "Correct: HTTP status codes convey outcome to generic tooling; hiding errors in a 200 breaks that contract.",
+    "B": "JSON can carry error details, which is useful in addition to the right status code.",
+    "C": "200 is valid but means success, so it misreports the outcome here.",
+    "D": "Clients do read bodies, but they first act on the status line."
+   },
+   "topic": "RESTful Services and APIs"
+  },
+  {
+   "id": "sf-010",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "An attacker sends the input ' OR '1'='1 to a login form and gains access. Which control would have prevented this?",
+   "options": {
+    "A": "Parameterised queries with proper credential verification",
+    "B": "Larger buttons",
+    "C": "Using a different font",
+    "D": "Compressing responses"
+   },
+   "answer": "A",
+   "explanation": "Binding parameters keeps the input as data so it cannot alter the WHERE clause logic.",
+   "why": {
+    "A": "Correct: Binding parameters keeps the input as data so it cannot alter the WHERE clause logic.",
+    "B": "Button size changes appearance only and does not affect query construction.",
+    "C": "A font is purely cosmetic and has no security impact, so it cannot stop attacker-supplied input from changing the SQL query.",
+    "D": "Response compression does not influence whether the input is interpreted as SQL."
+   },
+   "topic": "Web Security Basics"
+  },
+  {
+   "id": "sf-011",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which deployment strategy keeps two identical environments and switches traffic between them to allow instant rollback?",
+   "options": {
+    "A": "Blue-green deployment",
+    "B": "Rolling restart of one server only",
+    "C": "Editing production files in place",
+    "D": "Cold backup restore"
+   },
+   "answer": "A",
+   "explanation": "Traffic moves from the old environment to the new one, and switching back is the rollback.",
+   "why": {
+    "A": "Correct: Traffic moves from the old environment to the new one, and switching back is the rollback.",
+    "B": "Restarting a single server does not provide a parallel environment to switch to.",
+    "C": "Editing live files offers no isolated copy and makes rollback difficult.",
+    "D": "Restoring a backup is slow and is a recovery action rather than a release strategy."
+   },
+   "topic": "Web Hosting and Deployment"
+  },
+  {
+   "id": "sf-012",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which statement about a three-tier architecture is correct?",
+   "options": {
+    "A": "Separating presentation, application and data tiers lets each scale and be maintained independently",
+    "B": "All logic must run in the browser",
+    "C": "The database should be directly exposed to clients",
+    "D": "Tiers must run on one machine"
+   },
+   "answer": "A",
+   "explanation": "Each tier has a single responsibility, which supports scaling and security.",
+   "why": {
+    "A": "Correct: Each tier has a single responsibility, which supports scaling and security.",
+    "B": "Running all logic in the browser is a two-tier or thick-client design.",
+    "C": "Exposing the database directly to the internet is a security risk that tiering avoids.",
+    "D": "Tiers are logical layers and can run on separate machines or on one machine."
+   },
+   "topic": "Internet and Web Architecture"
+  },
+  {
+   "id": "sf-013",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which header allows a response to be reused from cache for 1 hour by shared caches and browsers?",
+   "options": {
+    "A": "Cache-Control: public, max-age=3600",
+    "B": "Cache-Control: no-store",
+    "C": "Pragma: no-cache",
+    "D": "Set-Cookie: cache=1"
+   },
+   "answer": "A",
+   "explanation": "max-age gives freshness lifetime in seconds, and public allows shared caches to store it.",
+   "why": {
+    "A": "Correct: max-age gives freshness lifetime in seconds, and public allows shared caches to store it.",
+    "B": "Cache-Control: no-store tells browsers and shared caches not to store the response at all, so it prevents reuse rather than allowing it.",
+    "C": "Pragma: no-cache is an old HTTP/1.0 header that asks for revalidation, not for reuse.",
+    "D": "A cookie that happens to be named cache is just application data and does not control how browsers or proxies cache responses."
+   },
+   "topic": "HTTP"
+  },
+  {
+   "id": "sf-014",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "Transfer of 100 from account A to B runs as two UPDATE statements. The server fails after the first. Which mechanism keeps data correct?",
+   "options": {
+    "A": "Wrapping both statements in a transaction so it rolls back",
+    "B": "Running each update in separate connections",
+    "C": "Disabling constraints",
+    "D": "Using SELECT *"
+   },
+   "answer": "A",
+   "explanation": "A transaction guarantees atomicity, so the partial change is undone if the second update does not complete.",
+   "why": {
+    "A": "Correct: A transaction guarantees atomicity, so the partial change is undone if the second update does not complete.",
+    "B": "Separate connections make the statements independent, so a failure leaves money missing from A.",
+    "C": "Disabling constraints removes validation and risks invalid data.",
+    "D": "SELECT * only reads rows and does nothing to protect the two UPDATE statements from being applied only partially after a failure."
+   },
+   "topic": "Database Connectivity"
+  },
+  {
+   "id": "sf-015",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this code output? let a = [1,2,3]; let b = a; b.push(4); console.log(a.length);",
+   "code": "let a = [1,2,3];\nlet b = a;\nb.push(4);\nconsole.log(a.length);",
+   "lang": "javascript",
+   "options": {
+    "A": "4",
+    "B": "3",
+    "C": "undefined",
+    "D": "Error"
+   },
+   "answer": "A",
+   "explanation": "Assigning an array copies the reference, so a and b point to the same array and the push is visible through both.",
+   "why": {
+    "A": "Correct: Assigning an array copies the reference, so a and b point to the same array and the push is visible through both.",
+    "B": "3 would be correct only if b were a separate copy, for example created with slice or spread.",
+    "C": "a is defined and its length property is a number, so undefined is not the result.",
+    "D": "The code is syntactically valid and runs without throwing any error, so the question is what length it reports, not whether it fails."
+   },
+   "topic": "JavaScript and the DOM"
+  }
+ ]
+}

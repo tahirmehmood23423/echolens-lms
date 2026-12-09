@@ -1,0 +1,246 @@
+{
+ "course": "SNA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ma10-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which Linux directory contains most system log files?",
+   "options": {
+    "A": "/var/log",
+    "B": "/etc/log",
+    "C": "/home/log",
+    "D": "/bin/log"
+   },
+   "answer": "A",
+   "explanation": "System and service logs are conventionally stored in /var/log.",
+   "why": {
+    "A": "Correct: System and service logs are conventionally stored in /var/log.",
+    "B": "/etc holds configuration and there is no standard /etc/log directory for logs.",
+    "C": "/home holds user data, and logs are not kept there by default.",
+    "D": "/bin holds executable commands, not logs. So the option \"/bin/log\" is wrong here; the correct choice is \"/var/log\"."
+   },
+   "topic": "Monitoring and Logging"
+  },
+  {
+   "id": "ma10-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which command shows the last 50 lines of a log file and keeps following new entries?",
+   "options": {
+    "A": "tail -n 50 -f /var/log/syslog",
+    "B": "head -50 /var/log/syslog",
+    "C": "cat -f /var/log/syslog",
+    "D": "less +50 /var/log/syslog"
+   },
+   "answer": "A",
+   "explanation": "tail -f follows the file as it grows, and -n 50 starts from the last 50 lines.",
+   "why": {
+    "A": "Correct: tail -f follows the file as it grows, and -n 50 starts from the last 50 lines.",
+    "B": "head shows lines from the start of the file and does not follow it.",
+    "C": "cat -f is not an option for following a file. So the option \"cat -f /var/log/syslog\" is wrong here; the correct choice is \"tail -n 50 -f /var/log/syslog\".",
+    "D": "less +50 starts the viewer at line 50 and does not follow new entries by default."
+   },
+   "topic": "Monitoring and Logging"
+  },
+  {
+   "id": "ma10-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which tool is a popular open-source monitoring system that checks hosts and services and sends alerts?",
+   "options": {
+    "A": "Nagios (or Zabbix, Prometheus)",
+    "B": "Paint",
+    "C": "Notepad",
+    "D": "Calculator"
+   },
+   "answer": "A",
+   "explanation": "Monitoring systems poll or collect metrics and alert when thresholds are crossed.",
+   "why": {
+    "A": "Correct: Monitoring systems poll or collect metrics and alert when thresholds are crossed.",
+    "B": "Paint is for editing images. So the option \"Paint\" is wrong here; the correct choice is \"Nagios (or Zabbix, Prometheus)\".",
+    "C": "Notepad edits text. So the option \"Notepad\" is wrong here; the correct choice is \"Nagios (or Zabbix, Prometheus)\".",
+    "D": "Calculator does arithmetic. So the option \"Calculator\" is wrong here; the correct choice is \"Nagios (or Zabbix, Prometheus)\"."
+   },
+   "topic": "Monitoring and Logging"
+  },
+  {
+   "id": "ma10-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which protocol is commonly used to collect device metrics such as interface traffic from routers and switches?",
+   "options": {
+    "A": "SNMP",
+    "B": "SMTP",
+    "C": "IMAP",
+    "D": "LDAP"
+   },
+   "answer": "A",
+   "explanation": "SNMP lets monitoring systems poll or receive traps from network devices.",
+   "why": {
+    "A": "Correct: SNMP lets monitoring systems poll or receive traps from network devices.",
+    "B": "SMTP is for sending mail. So the option \"SMTP\" is wrong here; the correct choice is \"SNMP\".",
+    "C": "IMAP is for mailbox access. So the option \"IMAP\" is wrong here; the correct choice is \"SNMP\".",
+    "D": "LDAP is for directory queries. So the option \"LDAP\" is wrong here; the correct choice is \"SNMP\"."
+   },
+   "topic": "Monitoring and Logging"
+  },
+  {
+   "id": "ma10-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the purpose of centralised logging (for example syslog server or ELK stack)?",
+   "options": {
+    "A": "Collect logs from many hosts in one place for search, correlation and retention",
+    "B": "Delete logs faster",
+    "C": "Slow servers",
+    "D": "Replace backups"
+   },
+   "answer": "A",
+   "explanation": "Central logs survive host compromise or failure and help in correlation across systems.",
+   "why": {
+    "A": "Correct: Central logs survive host compromise or failure and help in correlation across systems.",
+    "B": "The goal is retention and analysis, not deleting logs sooner.",
+    "C": "Forwarding logs has a small overhead and slowing servers is not the purpose.",
+    "D": "Logs are not backups of system data. So the option \"Replace backups\" is wrong here; the correct choice is \"Collect logs from many hosts in one place for search, cor...\"."
+   },
+   "topic": "Monitoring and Logging"
+  },
+  {
+   "id": "ma10-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which systemd command filters logs for errors from the current boot?",
+   "options": {
+    "A": "journalctl -p err -b",
+    "B": "systemctl -err",
+    "C": "dmesg -z",
+    "D": "logrotate -b"
+   },
+   "answer": "A",
+   "explanation": "-p err filters by priority and -b selects the current boot.",
+   "why": {
+    "A": "Correct: -p err filters by priority and -b selects the current boot.",
+    "B": "systemctl -err is not a valid way to view logs. So the option \"systemctl -err\" is wrong here; the correct choice is \"journalctl -p err -b\".",
+    "C": "dmesg shows kernel ring buffer messages, and -z is not an option for errors.",
+    "D": "logrotate rotates log files and does not display them. So the option \"logrotate -b\" is wrong here; the correct choice is \"journalctl -p err -b\"."
+   },
+   "topic": "Monitoring and Logging"
+  },
+  {
+   "id": "ma10-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A monitoring alert triggers at 80% disk usage, when 100 GB is still free, and the disk is filling at 1 GB per minute. What is the issue?",
+   "options": {
+    "A": "The alert gives too little warning; alert earlier or use trend-based (predictive) thresholds",
+    "B": "The alert is perfect",
+    "C": "Disks never fill",
+    "D": "Logs should be disabled"
+   },
+   "answer": "A",
+   "explanation": "100 GB at 1 GB per minute is about 100 minutes of runway, so a fixed 80% threshold may not leave enough response time.",
+   "why": {
+    "A": "Correct: 100 GB at 1 GB per minute is about 100 minutes of runway, so a fixed 80% threshold may not leave enough response time.",
+    "B": "With under two hours of runway the team may be unable to react, so the threshold is not ideal.",
+    "C": "Disks do fill when data growth is not controlled. So the option \"Disks never fill\" is wrong here; the correct choice is \"The alert gives too little warning; alert earlier or use ...\".",
+    "D": "Disabling logs hides symptoms rather than addressing capacity."
+   },
+   "topic": "Monitoring and Logging"
+  },
+  {
+   "id": "ma10-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "What does log rotation do?",
+   "options": {
+    "A": "Renames and compresses old logs and starts new ones to limit file size",
+    "B": "Encrypts logs",
+    "C": "Prints logs",
+    "D": "Moves logs to the keyboard"
+   },
+   "answer": "A",
+   "explanation": "Rotation keeps logs manageable and retains a defined history.",
+   "why": {
+    "A": "Correct: Rotation keeps logs manageable and retains a defined history.",
+    "B": "Encryption is not the aim of rotation. So the option \"Encrypts logs\" is wrong here; the correct choice is \"Renames and compresses old logs and starts new ones to li...\".",
+    "C": "Printing is not what rotation is about. So the option \"Prints logs\" is wrong here; the correct choice is \"Renames and compresses old logs and starts new ones to li...\".",
+    "D": "Logs are not moved to input devices. So the option \"Moves logs to the keyboard\" is wrong here; the correct choice is \"Renames and compresses old logs and starts new ones to li...\"."
+   },
+   "topic": "Monitoring and Logging"
+  },
+  {
+   "id": "ma10-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which metric is the best indicator that a server is overloaded in terms of CPU demand on Linux?",
+   "options": {
+    "A": "Load average relative to the number of CPU cores",
+    "B": "Screen brightness",
+    "C": "Cable colour",
+    "D": "Keyboard layout"
+   },
+   "answer": "A",
+   "explanation": "A load average much higher than the core count means processes are waiting for CPU.",
+   "why": {
+    "A": "Correct: A load average much higher than the core count means processes are waiting for CPU.",
+    "B": "Screen brightness is unrelated to server load. So the option \"Screen brightness\" is wrong here; the correct choice is \"Load average relative to the number of CPU cores\".",
+    "C": "Cable colour has no technical relevance. So the option \"Cable colour\" is wrong here; the correct choice is \"Load average relative to the number of CPU cores\".",
+    "D": "Keyboard layout does not measure load. So the option \"Keyboard layout\" is wrong here; the correct choice is \"Load average relative to the number of CPU cores\"."
+   },
+   "topic": "Monitoring and Logging"
+  },
+  {
+   "id": "ma10-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which file records failed and successful SSH logins on many Debian-based systems?",
+   "options": {
+    "A": "/var/log/auth.log",
+    "B": "/var/log/kern.log only",
+    "C": "/etc/ssh/ssh_host_key",
+    "D": "/boot/vmlinuz"
+   },
+   "answer": "A",
+   "explanation": "auth.log holds authentication events such as SSH logins and sudo use.",
+   "why": {
+    "A": "Correct: auth.log holds authentication events such as SSH logins and sudo use.",
+    "B": "kern.log holds kernel messages and not login attempts. So the option \"/var/log/kern.log only\" is wrong here; the correct choice is \"/var/log/auth.log\".",
+    "C": "ssh_host_key is the server's private host key and not a log.",
+    "D": "vmlinuz is the kernel image file. So the option \"/boot/vmlinuz\" is wrong here; the correct choice is \"/var/log/auth.log\"."
+   },
+   "topic": "Monitoring and Logging"
+  }
+ ]
+}

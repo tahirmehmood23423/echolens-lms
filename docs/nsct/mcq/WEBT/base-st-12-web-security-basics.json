@@ -1,0 +1,246 @@
+{
+ "course": "WEBT",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ws11-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "What does XSS stand for and involve?",
+   "options": {
+    "A": "Cross-Site Scripting: injecting malicious scripts into pages viewed by other users",
+    "B": "Extra Secure Sockets",
+    "C": "XML Style Sheets",
+    "D": "Cross-Server Synchronisation"
+   },
+   "answer": "A",
+   "explanation": "If a site outputs untrusted input without encoding, the injected script runs in other users' browsers.",
+   "why": {
+    "A": "Correct: If a site outputs untrusted input without encoding, the injected script runs in other users' browsers.",
+    "B": "Secure Sockets is not an expansion that describes this attack; TLS/SSL is the transport protection.",
+    "C": "XML Style Sheets (XSLT/CSS) are formatting tools, not an attack.",
+    "D": "No synchronisation mechanism is involved; XSS is about script injection."
+   },
+   "topic": "Web Security Basics"
+  },
+  {
+   "id": "ws11-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which defence best prevents reflected and stored XSS?",
+   "options": {
+    "A": "Context-aware output encoding of untrusted data and a Content Security Policy",
+    "B": "Increasing the font size",
+    "C": "Using HTTP instead of HTTPS",
+    "D": "Disabling the database"
+   },
+   "answer": "A",
+   "explanation": "Encoding output stops injected markup being interpreted as code, and CSP limits which scripts can run.",
+   "why": {
+    "A": "Correct: Encoding output stops injected markup being interpreted as code, and CSP limits which scripts can run.",
+    "B": "Changing font size only affects how text looks and has no effect on whether injected script is executed by the victim's browser.",
+    "C": "HTTP has no protection and makes sessions easier to steal, so switching to it makes matters worse.",
+    "D": "Disabling the database would break the application and does not stop script injection into pages."
+   },
+   "topic": "Web Security Basics"
+  },
+  {
+   "id": "ws11-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which OWASP Top 10 (2021) category is ranked first?",
+   "options": {
+    "A": "Broken Access Control",
+    "B": "Injection",
+    "C": "Cryptographic Failures",
+    "D": "Security Misconfiguration"
+   },
+   "answer": "A",
+   "explanation": "Broken Access Control moved to first place in 2021 because it was found in most tested applications.",
+   "why": {
+    "A": "Correct: Broken Access Control moved to first place in 2021 because it was found in most tested applications.",
+    "B": "Injection fell to third position in 2021 after being first in earlier editions.",
+    "C": "Cryptographic Failures (formerly Sensitive Data Exposure) is ranked second in the OWASP 2021 list, so it does not hold the first position.",
+    "D": "Security Misconfiguration is ranked fifth in the OWASP Top 10 for 2021, which means it is well below the first position asked about here."
+   },
+   "topic": "Web Security Basics"
+  },
+  {
+   "id": "ws11-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does HTTPS provide?",
+   "options": {
+    "A": "Encryption, integrity and server authentication via TLS",
+    "B": "Faster database queries",
+    "C": "Automatic backup",
+    "D": "Protection from SQL injection"
+   },
+   "answer": "A",
+   "explanation": "TLS encrypts traffic between browser and server, detects tampering, and verifies the server's certificate.",
+   "why": {
+    "A": "Correct: TLS encrypts traffic between browser and server, detects tampering, and verifies the server's certificate.",
+    "B": "HTTPS secures data in transit between browser and server and has no effect on how quickly the database executes queries.",
+    "C": "HTTPS does not back up data; it protects data in transit only.",
+    "D": "Injection is an application-level flaw, and TLS does not stop an application from building unsafe queries."
+   },
+   "topic": "Web Security Basics"
+  },
+  {
+   "id": "ws11-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is Content Security Policy (CSP)?",
+   "options": {
+    "A": "A response header that restricts the sources from which scripts, styles and other resources may load",
+    "B": "A way to compress images",
+    "C": "A policy for database backups",
+    "D": "A CSS selector"
+   },
+   "answer": "A",
+   "explanation": "CSP lets the site declare allowed origins, which limits damage from injected scripts.",
+   "why": {
+    "A": "Correct: CSP lets the site declare allowed origins, which limits damage from injected scripts.",
+    "B": "Image compression is a performance step and unrelated to CSP.",
+    "C": "Backup policy is an operations matter and not implemented through a browser header.",
+    "D": "CSS selectors choose elements to style, whereas Content Security Policy is an HTTP response header that restricts resource loading and is not CSS."
+   },
+   "topic": "Web Security Basics"
+  },
+  {
+   "id": "ws11-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which input handling principle is the correct approach to validation?",
+   "options": {
+    "A": "Validate and sanitise on the server side even if client-side checks exist",
+    "B": "Only validate on the client",
+    "C": "Trust data from cookies",
+    "D": "Skip validation for logged-in users"
+   },
+   "answer": "A",
+   "explanation": "Client-side checks improve usability but can be bypassed, so the server must enforce rules.",
+   "why": {
+    "A": "Correct: Client-side checks improve usability but can be bypassed, so the server must enforce rules.",
+    "B": "Client-only validation can be skipped by editing requests or using tools like curl.",
+    "C": "Cookie values are user-controlled and can be modified, so they must not be trusted.",
+    "D": "Authenticated users can also send malicious or malformed input, so validation applies to everyone."
+   },
+   "topic": "Web Security Basics"
+  },
+  {
+   "id": "ws11-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "A URL parameter file=../../etc/passwd is used by the server to open a file. Which vulnerability is this?",
+   "options": {
+    "A": "Path (directory) traversal",
+    "B": "Clickjacking",
+    "C": "CSRF",
+    "D": "DNS spoofing"
+   },
+   "answer": "A",
+   "explanation": "Unvalidated file paths let attackers climb out of the intended directory; normalise paths and use an allow-list.",
+   "why": {
+    "A": "Correct: Unvalidated file paths let attackers climb out of the intended directory; normalise paths and use an allow-list.",
+    "B": "Clickjacking overlays hidden frames to trick clicks and has nothing to do with file paths.",
+    "C": "CSRF forges requests using the victim's session rather than reading arbitrary server files.",
+    "D": "DNS spoofing poisons name resolution and is not triggered by a file parameter."
+   },
+   "topic": "Web Security Basics"
+  },
+  {
+   "id": "ws11-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "Which header, when set to DENY or SAMEORIGIN, helps prevent clickjacking?",
+   "options": {
+    "A": "X-Frame-Options",
+    "B": "Accept-Language",
+    "C": "Content-Length",
+    "D": "Server"
+   },
+   "answer": "A",
+   "explanation": "It tells browsers whether the page may be displayed inside frames of other origins (CSP frame-ancestors is the modern equivalent).",
+   "why": {
+    "A": "Correct: It tells browsers whether the page may be displayed inside frames of other origins (CSP frame-ancestors is the modern equivalent).",
+    "B": "Accept-Language states preferred languages and has no effect on framing.",
+    "C": "Content-Length gives the body size and is not a security control.",
+    "D": "Server reveals software information and can even help attackers rather than prevent clickjacking."
+   },
+   "topic": "Web Security Basics"
+  },
+  {
+   "id": "ws11-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the principle of least privilege in web application security?",
+   "options": {
+    "A": "Give users and components only the permissions they need to do their job",
+    "B": "Give all users admin rights",
+    "C": "Use the same password everywhere",
+    "D": "Disable logging"
+   },
+   "answer": "A",
+   "explanation": "Limiting rights reduces the damage when an account or component is compromised.",
+   "why": {
+    "A": "Correct: Limiting rights reduces the damage when an account or component is compromised.",
+    "B": "Granting admin to everyone maximises the damage of any compromise.",
+    "C": "Password reuse means one breach exposes many systems and has nothing to do with limiting permissions.",
+    "D": "Logging supports detection and auditing; disabling it removes visibility."
+   },
+   "topic": "Web Security Basics"
+  },
+  {
+   "id": "ws11-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which tool/technique helps check dependencies for known vulnerabilities?",
+   "options": {
+    "A": "Software composition analysis such as npm audit",
+    "B": "CSS minification",
+    "C": "Image optimisation",
+    "D": "Spell checking"
+   },
+   "answer": "A",
+   "explanation": "npm audit compares installed packages with a vulnerability database and suggests fixes.",
+   "why": {
+    "A": "Correct: npm audit compares installed packages with a vulnerability database and suggests fixes.",
+    "B": "Minifying CSS only reduces file size and does not examine dependencies.",
+    "C": "Image optimisation reduces size and has no security analysis function.",
+    "D": "Spell checkers look for text errors and are unrelated to dependency risk."
+   },
+   "topic": "Web Security Basics"
+  }
+ ]
+}

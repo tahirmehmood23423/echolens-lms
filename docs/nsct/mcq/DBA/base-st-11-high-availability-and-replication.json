@@ -1,0 +1,246 @@
+{
+ "course": "DBA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ha10-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "What does 99.99% availability allow in terms of downtime per year?",
+   "options": {
+    "A": "About 52 minutes",
+    "B": "About 8.8 hours",
+    "C": "About 3.65 days",
+    "D": "About 5 seconds"
+   },
+   "answer": "A",
+   "explanation": "A year has 525,600 minutes, and 0.01% of that is about 52.6 minutes of permitted downtime.",
+   "why": {
+    "A": "Correct: A year has 525,600 minutes, and 0.01% of that is about 52.6 minutes of permitted downtime.",
+    "B": "About 8.8 hours per year corresponds to 99.9% availability (three nines), which allows ten times more downtime.",
+    "C": "About 3.65 days per year corresponds to 99% availability (two nines), which is far more downtime than four nines.",
+    "D": "About 5 seconds per year would need roughly 99.99998% availability, much stricter than four nines."
+   },
+   "topic": "High Availability and Replication"
+  },
+  {
+   "id": "ha10-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "In synchronous replication, when does the primary report a transaction as committed?",
+   "options": {
+    "A": "After the standby has also confirmed receiving or applying the change",
+    "B": "Before writing anything",
+    "C": "Only after a nightly job",
+    "D": "When the user closes the application"
+   },
+   "answer": "A",
+   "explanation": "Waiting for the standby guarantees no committed data is lost on failover, at the cost of added commit latency.",
+   "why": {
+    "A": "Correct: Waiting for the standby guarantees no committed data is lost on failover, at the cost of added commit latency.",
+    "B": "Reporting commit before anything is written would sacrifice durability on a crash.",
+    "C": "A nightly job describes batch copying, not synchronous replication of each commit.",
+    "D": "The application window has no role in commit confirmation. So the option \"When the user closes the application\" is wrong here; the correct choice is \"After the standby has also confirmed receiving or applyin...\"."
+   },
+   "topic": "High Availability and Replication"
+  },
+  {
+   "id": "ha10-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the main drawback of asynchronous replication?",
+   "options": {
+    "A": "The standby may lag, so committed transactions can be lost if the primary fails",
+    "B": "It always slows the primary a lot",
+    "C": "It cannot copy data",
+    "D": "It requires no network"
+   },
+   "answer": "A",
+   "explanation": "Because the primary does not wait, the replica can be behind and a failover may lose the latest commits.",
+   "why": {
+    "A": "Correct: Because the primary does not wait, the replica can be behind and a failover may lose the latest commits.",
+    "B": "Asynchronous replication typically adds little latency to the primary, which is its advantage.",
+    "C": "It does copy data continuously, just not at the same instant.",
+    "D": "Replication requires a network connection between the servers."
+   },
+   "topic": "High Availability and Replication"
+  },
+  {
+   "id": "ha10-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which setup has one writable server and one or more read-only copies receiving changes?",
+   "options": {
+    "A": "Primary-replica (master-slave) replication",
+    "B": "Multi-master replication",
+    "C": "Standalone server",
+    "D": "Sharding without replication"
+   },
+   "answer": "A",
+   "explanation": "All writes go to the primary and changes stream to replicas, which can serve reads.",
+   "why": {
+    "A": "Correct: All writes go to the primary and changes stream to replicas, which can serve reads.",
+    "B": "Multi-master allows writes on several nodes and needs conflict resolution.",
+    "C": "A standalone server has no copies at all. So the option \"Standalone server\" is wrong here; the correct choice is \"Primary-replica (master-slave) replication\".",
+    "D": "Sharding splits data across servers, which is not the same as keeping copies of the same data."
+   },
+   "topic": "High Availability and Replication"
+  },
+  {
+   "id": "ha10-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is failover?",
+   "options": {
+    "A": "Automatic or manual switching to a standby system when the primary fails",
+    "B": "Copying data to tape",
+    "C": "Deleting the standby",
+    "D": "Increasing disk size"
+   },
+   "answer": "A",
+   "explanation": "Failover restores service by promoting a standby to take over the primary role.",
+   "why": {
+    "A": "Correct: Failover restores service by promoting a standby to take over the primary role.",
+    "B": "Copying to tape is a backup activity and does not switch service to another node.",
+    "C": "Deleting the standby would eliminate the target for failover.",
+    "D": "Increasing disk size adds capacity and does not provide continuity after a failure."
+   },
+   "topic": "High Availability and Replication"
+  },
+  {
+   "id": "ha10-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is split-brain in a cluster?",
+   "options": {
+    "A": "Two nodes both believe they are primary and accept writes, risking data divergence",
+    "B": "A database split across two tables",
+    "C": "Two backups at once",
+    "D": "A query with two joins"
+   },
+   "answer": "A",
+   "explanation": "Without quorum or fencing, a network partition can lead both sides to act as primary and corrupt consistency.",
+   "why": {
+    "A": "Correct: Without quorum or fencing, a network partition can lead both sides to act as primary and corrupt consistency.",
+    "B": "Dividing data across tables is a schema design choice, not a failure scenario.",
+    "C": "Two backups running at once is an operational matter, not cluster inconsistency.",
+    "D": "Queries with joins are normal and unrelated to cluster roles."
+   },
+   "topic": "High Availability and Replication"
+  },
+  {
+   "id": "ha10-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A business needs zero data loss and failover within seconds, and the standby is 400 km away. Which trade-off is most relevant?",
+   "options": {
+    "A": "Synchronous replication at that distance increases commit latency due to network round trips",
+    "B": "Distance has no effect on latency",
+    "C": "Asynchronous replication gives zero data loss",
+    "D": "Backups can replace replication fully"
+   },
+   "answer": "A",
+   "explanation": "Each commit must wait for the remote acknowledgement, so network round-trip time directly affects response time.",
+   "why": {
+    "A": "Correct: Each commit must wait for the remote acknowledgement, so network round-trip time directly affects response time.",
+    "B": "Distance affects latency because signals take time and routes add hops.",
+    "C": "Asynchronous replication can lose the most recent transactions, so zero loss is not guaranteed.",
+    "D": "Backups restore data but cannot give failover within seconds."
+   },
+   "topic": "High Availability and Replication"
+  },
+  {
+   "id": "ha10-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "What does a load balancer in front of read replicas do?",
+   "options": {
+    "A": "Distributes read queries across the replicas",
+    "B": "Writes data to tape",
+    "C": "Creates indexes",
+    "D": "Encrypts passwords"
+   },
+   "answer": "A",
+   "explanation": "Spreading reads over replicas increases total read capacity.",
+   "why": {
+    "A": "Correct: Spreading reads over replicas increases total read capacity.",
+    "B": "Writing to tape is a backup process. So the option \"Writes data to tape\" is wrong here; the correct choice is \"Distributes read queries across the replicas\".",
+    "C": "Indexes are created by DBMS commands and not by a load balancer.",
+    "D": "Passwords are protected by hashing, and a load balancer does not do that."
+   },
+   "topic": "High Availability and Replication"
+  },
+  {
+   "id": "ha10-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is sharding?",
+   "options": {
+    "A": "Horizontally partitioning data across multiple servers",
+    "B": "Mirroring a disk",
+    "C": "Compressing logs",
+    "D": "Renaming tables"
+   },
+   "answer": "A",
+   "explanation": "Each shard holds a subset of rows, which scales storage and throughput beyond one server.",
+   "why": {
+    "A": "Correct: Each shard holds a subset of rows, which scales storage and throughput beyond one server.",
+    "B": "Mirroring a disk is RAID 1 and duplicates the same data rather than splitting it.",
+    "C": "Log compression saves space and does not divide data between servers.",
+    "D": "Renaming a table only changes metadata in the catalogue and neither splits the data across servers nor adds scalability."
+   },
+   "topic": "High Availability and Replication"
+  },
+  {
+   "id": "ha10-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which approach gives high availability for SQL Server using shared storage and a failover of the instance?",
+   "options": {
+    "A": "Failover Cluster Instance (FCI)",
+    "B": "Single-user mode",
+    "C": "Database snapshot",
+    "D": "Linked server"
+   },
+   "answer": "A",
+   "explanation": "An FCI uses Windows clustering so the instance restarts on another node when one fails.",
+   "why": {
+    "A": "Correct: An FCI uses Windows clustering so the instance restarts on another node when one fails.",
+    "B": "Single-user mode restricts connections for maintenance and gives no failover.",
+    "C": "A snapshot is a read-only point-in-time view and is not a failover mechanism.",
+    "D": "A linked server connects to another server for queries but provides no high availability."
+   },
+   "topic": "High Availability and Replication"
+  }
+ ]
+}

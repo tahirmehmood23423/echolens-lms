@@ -1,0 +1,366 @@
+{
+ "course": "DBA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-001",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which reason best explains why a DBA keeps a change log for all production modifications?",
+   "options": {
+    "A": "It supports troubleshooting, audit and rollback of changes",
+    "B": "It increases index speed",
+    "C": "It reduces licence cost",
+    "D": "It encrypts passwords"
+   },
+   "answer": "A",
+   "explanation": "Knowing what changed and when lets the team trace the cause of incidents and undo changes.",
+   "why": {
+    "A": "Correct: Knowing what changed and when lets the team trace the cause of incidents and undo changes.",
+    "B": "A change log is documentation and does not influence how fast indexes work.",
+    "C": "Licence costs are fixed by vendor terms and not by how changes are recorded.",
+    "D": "Encryption requires cryptographic features, not a record of changes."
+   },
+   "topic": "DBA Roles and Responsibilities"
+  },
+  {
+   "id": "cm-002",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which component of the three-schema architecture would show a sales manager only the columns needed for reports?",
+   "options": {
+    "A": "External schema (view)",
+    "B": "Internal schema",
+    "C": "Physical file",
+    "D": "Checkpoint"
+   },
+   "answer": "A",
+   "explanation": "External schemas provide customised views for user groups.",
+   "why": {
+    "A": "Correct: External schemas provide customised views for user groups.",
+    "B": "The internal schema describes physical storage and is not shown to report users.",
+    "C": "A physical file is how data is stored on disk and not a user-specific presentation.",
+    "D": "A checkpoint is a recovery mechanism and not a way of presenting data."
+   },
+   "topic": "DBMS Architecture"
+  },
+  {
+   "id": "cm-003",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "What is the safest first action when a vendor releases a critical patch for the production DBMS?",
+   "options": {
+    "A": "Apply and test it in a non-production copy first, then schedule production with a rollback plan",
+    "B": "Apply directly to production during peak hours",
+    "C": "Ignore it forever",
+    "D": "Delete the DBMS"
+   },
+   "answer": "A",
+   "explanation": "Testing first reveals compatibility problems before they affect users.",
+   "why": {
+    "A": "Correct: Testing first reveals compatibility problems before they affect users.",
+    "B": "Patching live systems during peak hours risks outages with no tested fallback.",
+    "C": "Ignoring a critical patch leaves a known vulnerability exposed.",
+    "D": "Deleting the DBMS removes the service entirely and is not a patching approach."
+   },
+   "topic": "Installation and Configuration"
+  },
+  {
+   "id": "cm-004",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which storage layout speeds up a database whose workload is mostly sequential log writes?",
+   "options": {
+    "A": "Place the transaction log on a dedicated fast disk separate from data files",
+    "B": "Put everything on one slow disk",
+    "C": "Store logs on a network share",
+    "D": "Store logs on removable media"
+   },
+   "answer": "A",
+   "explanation": "Sequential log writes benefit from an uncontended disk so commits are not delayed by data I/O.",
+   "why": {
+    "A": "Correct: Sequential log writes benefit from an uncontended disk so commits are not delayed by data I/O.",
+    "B": "One slow disk creates contention between log and data I/O. So the option \"Put everything on one slow disk\" is wrong here; the correct choice is \"Place the transaction log on a dedicated fast disk separa...\".",
+    "C": "A network share adds latency and a single point of failure. So the option \"Store logs on a network share\" is wrong here; the correct choice is \"Place the transaction log on a dedicated fast disk separa...\".",
+    "D": "Removable media is slow and may be unplugged. So the option \"Store logs on removable media\" is wrong here; the correct choice is \"Place the transaction log on a dedicated fast disk separa...\"."
+   },
+   "topic": "Storage Structures"
+  },
+  {
+   "id": "cm-005",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which SQL statement removes the ability of user bob to insert into the table sales?",
+   "options": {
+    "A": "REVOKE INSERT ON sales FROM bob;",
+    "B": "DROP USER sales;",
+    "C": "DENY bob TABLE;",
+    "D": "DELETE FROM bob;"
+   },
+   "answer": "A",
+   "explanation": "REVOKE removes a previously granted privilege.",
+   "why": {
+    "A": "Correct: REVOKE removes a previously granted privilege.",
+    "B": "DROP USER removes an entire account and the name used here is wrong.",
+    "C": "DENY is SQL Server syntax and this form is incomplete and not standard SQL.",
+    "D": "DELETE FROM removes rows from a table and does not change privileges."
+   },
+   "topic": "User and Privilege Management"
+  },
+  {
+   "id": "cm-006",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which feature records who read or modified sensitive rows for compliance reviews?",
+   "options": {
+    "A": "Database audit trail",
+    "B": "Query cache",
+    "C": "Autovacuum",
+    "D": "Table partitioning"
+   },
+   "answer": "A",
+   "explanation": "Audit trails log access and changes with user identity and time.",
+   "why": {
+    "A": "Correct: Audit trails log access and changes with user identity and time.",
+    "B": "A query cache stores results for performance, not user activity records.",
+    "C": "Autovacuum cleans dead rows and does not record accesses. So the option \"Autovacuum\" is wrong here; the correct choice is \"Database audit trail\".",
+    "D": "Partitioning splits tables for manageability and does not log access."
+   },
+   "topic": "Database Security and Auditing"
+  },
+  {
+   "id": "cm-007",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A full backup runs weekly on Sunday and differential backups every night. What must be restored for Friday night's state?",
+   "options": {
+    "A": "Sunday's full backup and Friday's differential",
+    "B": "All six differentials",
+    "C": "Only Friday's differential",
+    "D": "Only the latest log"
+   },
+   "answer": "A",
+   "explanation": "A differential contains all changes since the last full backup, so one full plus the latest differential is enough.",
+   "why": {
+    "A": "Correct: A differential contains all changes since the last full backup, so one full plus the latest differential is enough.",
+    "B": "Restoring all differentials is unnecessary because each one already includes the earlier changes.",
+    "C": "Friday's differential alone cannot be applied without the full backup it depends on.",
+    "D": "A log alone has no data pages to restore. So the option \"Only the latest log\" is wrong here; the correct choice is \"Sunday's full backup and Friday's differential\"."
+   },
+   "topic": "Backup Strategies"
+  },
+  {
+   "id": "cm-008",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the purpose of replaying archived logs after restoring a backup?",
+   "options": {
+    "A": "Roll forward changes to reach the desired point in time",
+    "B": "Make the backup smaller",
+    "C": "Encrypt the database",
+    "D": "Reindex all tables"
+   },
+   "answer": "A",
+   "explanation": "Archived logs contain changes made since the backup, which are reapplied to recover recent data.",
+   "why": {
+    "A": "Correct: Archived logs contain changes made since the backup, which are reapplied to recover recent data.",
+    "B": "Replaying logs adds changes; it does not reduce the backup size.",
+    "C": "Encryption is a separate configuration step. So the option \"Encrypt the database\" is wrong here; the correct choice is \"Roll forward changes to reach the desired point in time\".",
+    "D": "Index rebuilding is a maintenance operation, not a log replay objective."
+   },
+   "topic": "Recovery"
+  },
+  {
+   "id": "cm-009",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Which finding in a query plan most strongly suggests a missing index?",
+   "options": {
+    "A": "A sequential (full table) scan on a large table with a selective filter",
+    "B": "An index seek on the primary key",
+    "C": "A cached plan",
+    "D": "A small table scan of 10 rows"
+   },
+   "answer": "A",
+   "explanation": "Scanning millions of rows to return few indicates the filter column lacks a useful index.",
+   "why": {
+    "A": "Correct: Scanning millions of rows to return few indicates the filter column lacks a useful index.",
+    "B": "An index seek on the primary key is the efficient access path and shows indexes are working.",
+    "C": "A cached plan merely indicates reuse and is not a sign of inefficiency.",
+    "D": "Scanning 10 rows is cheap and often faster than using an index."
+   },
+   "topic": "Monitoring and Performance Tuning"
+  },
+  {
+   "id": "cm-010",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is the effect of adding a covering index that includes all columns a query needs?",
+   "options": {
+    "A": "The query can be answered from the index alone without reading the table",
+    "B": "The table is deleted",
+    "C": "The query becomes slower",
+    "D": "Backups become unnecessary"
+   },
+   "answer": "A",
+   "explanation": "An index-only access avoids extra lookups to table pages.",
+   "why": {
+    "A": "Correct: An index-only access avoids extra lookups to table pages.",
+    "B": "Creating a covering index adds an extra access structure alongside the table and never deletes or replaces the table that holds the data.",
+    "C": "Covering indexes normally make such queries faster, not slower.",
+    "D": "Backups remain necessary since indexes duplicate part of the data and can be lost in a failure."
+   },
+   "topic": "Indexing and Query Optimisation"
+  },
+  {
+   "id": "cm-011",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which replication mode is most suitable when losing even one committed transaction is unacceptable?",
+   "options": {
+    "A": "Synchronous replication",
+    "B": "Asynchronous replication",
+    "C": "Weekly tape backup only",
+    "D": "Manual copying of files"
+   },
+   "answer": "A",
+   "explanation": "The primary waits for the standby so a committed transaction exists on both servers.",
+   "why": {
+    "A": "Correct: The primary waits for the standby so a committed transaction exists on both servers.",
+    "B": "Asynchronous replication can lose the most recent transactions if the primary fails before they are sent.",
+    "C": "A weekly backup can lose a week of work. So the option \"Weekly tape backup only\" is wrong here; the correct choice is \"Synchronous replication\".",
+    "D": "Manual copying is error-prone and far from real time. So the option \"Manual copying of files\" is wrong here; the correct choice is \"Synchronous replication\"."
+   },
+   "topic": "High Availability and Replication"
+  },
+  {
+   "id": "cm-012",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a common reason to freeze changes to the source system during final cutover of a migration?",
+   "options": {
+    "A": "To ensure no new transactions are missed between the final sync and switch to the target",
+    "B": "To make the source larger",
+    "C": "To delete logs",
+    "D": "To avoid validation"
+   },
+   "answer": "A",
+   "explanation": "Freezing writes lets the last synchronisation capture everything for a consistent switch.",
+   "why": {
+    "A": "Correct: Freezing writes lets the last synchronisation capture everything for a consistent switch.",
+    "B": "Freezing does not grow the source system. So the option \"To make the source larger\" is wrong here; the correct choice is \"To ensure no new transactions are missed between the fina...\".",
+    "C": "Logs are not deleted as part of the freeze. So the option \"To delete logs\" is wrong here; the correct choice is \"To ensure no new transactions are missed between the fina...\".",
+    "D": "Validation is performed after the final sync, and the freeze supports it."
+   },
+   "topic": "Data Migration"
+  },
+  {
+   "id": "cm-013",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which Oracle tool is used for backup and recovery of datafiles and archive logs?",
+   "options": {
+    "A": "RMAN",
+    "B": "tnsping",
+    "C": "sqlldr only",
+    "D": "lsnrctl"
+   },
+   "answer": "A",
+   "explanation": "Recovery Manager automates backup, restore and recovery operations.",
+   "why": {
+    "A": "Correct: Recovery Manager automates backup, restore and recovery operations.",
+    "B": "tnsping tests network connectivity to a service and does not back anything up.",
+    "C": "SQL*Loader loads data from files, which is not a backup mechanism.",
+    "D": "lsnrctl controls the listener process and is not for backups."
+   },
+   "topic": "Hands-on Administration (Oracle, SQL Server, PostgreSQL)"
+  },
+  {
+   "id": "cm-014",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which setting makes sure data transmitted between application and database cannot be read on the network?",
+   "options": {
+    "A": "Enforcing TLS for connections",
+    "B": "Increasing buffer size",
+    "C": "Adding another index",
+    "D": "Enabling autovacuum"
+   },
+   "answer": "A",
+   "explanation": "TLS encrypts traffic and authenticates the server, protecting credentials and data in transit.",
+   "why": {
+    "A": "Correct: TLS encrypts traffic and authenticates the server, protecting credentials and data in transit.",
+    "B": "Buffer size affects memory usage rather than network confidentiality.",
+    "C": "Adding an index changes query speed but not packet confidentiality.",
+    "D": "Autovacuum is maintenance of dead rows and has no effect on network traffic."
+   },
+   "topic": "Database Security and Auditing"
+  },
+  {
+   "id": "cm-015",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Which statement about the buffer cache hit ratio is correct?",
+   "options": {
+    "A": "A very low ratio can indicate too little memory or inefficient scans",
+    "B": "A high ratio always means perfect performance",
+    "C": "It measures network speed",
+    "D": "It measures disk size"
+   },
+   "answer": "A",
+   "explanation": "If pages are often missing from memory, the server performs more physical reads.",
+   "why": {
+    "A": "Correct: If pages are often missing from memory, the server performs more physical reads.",
+    "B": "A high ratio can still hide bad queries that read cached data inefficiently.",
+    "C": "Network speed is measured by throughput and latency metrics, not cache hits.",
+    "D": "Disk size is capacity, not a hit-rate measure. So the option \"It measures disk size\" is wrong here; the correct choice is \"A very low ratio can indicate too little memory or ineffi...\"."
+   },
+   "topic": "Monitoring and Performance Tuning"
+  }
+ ]
+}

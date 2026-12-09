@@ -1,0 +1,246 @@
+{
+ "course": "WEBT",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "dc9-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "Which type of database stores data in tables with rows and columns and uses SQL?",
+   "options": {
+    "A": "Relational database",
+    "B": "Key-value store",
+    "C": "Graph database",
+    "D": "Document store"
+   },
+   "answer": "A",
+   "explanation": "Relational databases such as MySQL and PostgreSQL organise data in related tables and are queried with SQL.",
+   "why": {
+    "A": "Correct: Relational databases such as MySQL and PostgreSQL organise data in related tables and are queried with SQL.",
+    "B": "Key-value stores map keys to values without a tabular schema, as in Redis.",
+    "C": "Graph databases store nodes and edges and are queried with languages such as Cypher.",
+    "D": "Document stores such as MongoDB hold JSON-like documents rather than fixed tables."
+   },
+   "topic": "Database Connectivity"
+  },
+  {
+   "id": "dc9-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is SQL injection?",
+   "options": {
+    "A": "Inserting malicious SQL through user input so that the database executes unintended commands",
+    "B": "A method for speeding up queries",
+    "C": "A backup technique",
+    "D": "A database index type"
+   },
+   "answer": "A",
+   "explanation": "If input is concatenated into a query, an attacker can alter its logic, for example with ' OR '1'='1.",
+   "why": {
+    "A": "Correct: If input is concatenated into a query, an attacker can alter its logic, for example with ' OR '1'='1.",
+    "B": "Speeding up queries is the goal of indexing and tuning, not of injection.",
+    "C": "Backups copy data for recovery and are unrelated to attacking input handling.",
+    "D": "An index is a data structure that speeds up lookups in a table, so it is a performance feature and not an attack that injects commands."
+   },
+   "topic": "Database Connectivity"
+  },
+  {
+   "id": "dc9-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which is the safest way to include a user-supplied value in a SQL query from code?",
+   "options": {
+    "A": "Use a parameterised query / prepared statement",
+    "B": "Concatenate the value into the SQL string",
+    "C": "Escape quotes manually only",
+    "D": "Trust client-side validation"
+   },
+   "answer": "A",
+   "explanation": "Parameterised queries send the SQL and values separately, so values are never executed as SQL.",
+   "why": {
+    "A": "Correct: Parameterised queries send the SQL and values separately, so values are never executed as SQL.",
+    "B": "Concatenation allows the value to change the query structure, which is how injection works.",
+    "C": "Manual escaping is error-prone and has failed for many encodings, so it is weaker than parameters.",
+    "D": "Client-side validation can be bypassed by sending requests directly to the server."
+   },
+   "topic": "Database Connectivity"
+  },
+  {
+   "id": "dc9-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is a connection pool used for in web applications?",
+   "options": {
+    "A": "Reusing a set of open database connections to avoid the cost of opening a new one per request",
+    "B": "Storing user passwords",
+    "C": "Caching images in the browser",
+    "D": "Encrypting URLs"
+   },
+   "answer": "A",
+   "explanation": "Opening connections is costly, so pools keep several ready and lend them out to requests.",
+   "why": {
+    "A": "Correct: Opening connections is costly, so pools keep several ready and lend them out to requests.",
+    "B": "Passwords should be hashed and stored in the database, not in the pool, which only manages connections.",
+    "C": "Browser image caching is done by HTTP caching rules, not by database pools.",
+    "D": "URL encryption is not provided by pools; TLS protects traffic."
+   },
+   "topic": "Database Connectivity"
+  },
+  {
+   "id": "dc9-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which Node.js snippet pattern uses a placeholder to avoid injection with the pg library?",
+   "options": {
+    "A": "client.query('SELECT * FROM users WHERE id = $1', [id])",
+    "B": "client.query('SELECT * FROM users WHERE id = ' + id)",
+    "C": "client.query(`SELECT * FROM users WHERE id = ${id}`)",
+    "D": "client.execute(id)"
+   },
+   "answer": "A",
+   "explanation": "Using $1 with a values array lets the driver send the value separately from the SQL text.",
+   "why": {
+    "A": "Correct: Using $1 with a values array lets the driver send the value separately from the SQL text.",
+    "B": "String concatenation inserts the raw value into the SQL text, so crafted input can change the query.",
+    "C": "A template literal interpolates the value before the query is sent, which is just concatenation with nicer syntax.",
+    "D": "execute with only an id is not the pg API and has no SQL text to run."
+   },
+   "topic": "Database Connectivity"
+  },
+  {
+   "id": "dc9-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does ORM stand for and do?",
+   "options": {
+    "A": "Object-Relational Mapping, which maps database tables to objects in code",
+    "B": "Online Resource Manager, which hosts websites",
+    "C": "Operating Resource Monitor",
+    "D": "Open Router Module"
+   },
+   "answer": "A",
+   "explanation": "ORMs like Sequelize or Hibernate let developers work with objects instead of writing SQL for every operation.",
+   "why": {
+    "A": "Correct: ORMs like Sequelize or Hibernate let developers work with objects instead of writing SQL for every operation.",
+    "B": "Hosting websites is the job of a web host, and no standard tool by that expansion is meant here.",
+    "C": "That expansion does not describe a database access technique.",
+    "D": "No such standard networking module exists in the web data layer."
+   },
+   "topic": "Database Connectivity"
+  },
+  {
+   "id": "dc9-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "A page lists 50 items but the code runs one query for the list and then one query per item to fetch details. What is this problem called?",
+   "options": {
+    "A": "The N+1 query problem",
+    "B": "A deadlock",
+    "C": "A race condition in CSS",
+    "D": "Cross-site scripting"
+   },
+   "answer": "A",
+   "explanation": "One query plus N additional queries multiplies round trips; a join or batched query fixes it.",
+   "why": {
+    "A": "Correct: One query plus N additional queries multiplies round trips; a join or batched query fixes it.",
+    "B": "A deadlock happens when transactions wait for each other's locks, which is not the issue here.",
+    "C": "CSS has no race conditions; the problem is in database access code.",
+    "D": "XSS injects scripts into pages, which has nothing to do with query counts."
+   },
+   "topic": "Database Connectivity"
+  },
+  {
+   "id": "dc9-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "Which of these is a NoSQL document database?",
+   "options": {
+    "A": "MongoDB",
+    "B": "MySQL",
+    "C": "PostgreSQL",
+    "D": "SQLite"
+   },
+   "answer": "A",
+   "explanation": "MongoDB stores flexible JSON-like (BSON) documents in collections.",
+   "why": {
+    "A": "Correct: MongoDB stores flexible JSON-like (BSON) documents in collections.",
+    "B": "MySQL is a relational database management system using tables.",
+    "C": "PostgreSQL is a relational (object-relational) database that stores data in tables and uses SQL, so it is not a NoSQL document store.",
+    "D": "SQLite is an embedded relational database stored in a single file."
+   },
+   "topic": "Database Connectivity"
+  },
+  {
+   "id": "dc9-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Why should database credentials not be hard-coded in source code?",
+   "options": {
+    "A": "They can leak through version control; use environment variables or a secrets manager",
+    "B": "Because passwords make code slower",
+    "C": "Because SQL cannot read strings",
+    "D": "Because browsers block them"
+   },
+   "answer": "A",
+   "explanation": "Credentials in repositories can be exposed to anyone with access; externalising them allows rotation and restricted access.",
+   "why": {
+    "A": "Correct: Credentials in repositories can be exposed to anyone with access; externalising them allows rotation and restricted access.",
+    "B": "Password strings do not noticeably slow code; the risk is exposure, not performance.",
+    "C": "SQL and drivers handle string credentials normally, so that is not the concern.",
+    "D": "The database connection is made by the server and is not blocked by browsers."
+   },
+   "topic": "Database Connectivity"
+  },
+  {
+   "id": "dc9-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which transaction property ensures that either all statements in a transaction are applied or none are?",
+   "options": {
+    "A": "Atomicity",
+    "B": "Isolation",
+    "C": "Durability",
+    "D": "Idempotency"
+   },
+   "answer": "A",
+   "explanation": "Atomicity treats a transaction as one unit that is committed completely or rolled back.",
+   "why": {
+    "A": "Correct: Atomicity treats a transaction as one unit that is committed completely or rolled back.",
+    "B": "Isolation controls how concurrent transactions see each other's changes, not all-or-nothing behaviour.",
+    "C": "Durability guarantees that committed data survives crashes, which is a different guarantee.",
+    "D": "Idempotency describes operations that give the same result when repeated; it is an API concept, not the ACID property that gives all-or-nothing behaviour."
+   },
+   "topic": "Database Connectivity"
+  }
+ ]
+}

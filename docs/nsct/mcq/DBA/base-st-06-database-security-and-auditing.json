@@ -1,0 +1,246 @@
+{
+ "course": "DBA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ds5-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "Which control protects database data stored on disk if the physical drives are stolen?",
+   "options": {
+    "A": "Encryption at rest such as Transparent Data Encryption (TDE)",
+    "B": "Using a stronger monitor",
+    "C": "Renaming the database",
+    "D": "Enabling more indexes"
+   },
+   "answer": "A",
+   "explanation": "Encrypting data files and backups makes stolen media unreadable without the keys, which is the purpose of TDE.",
+   "why": {
+    "A": "Correct: Encrypting data files and backups makes stolen media unreadable without the keys, which is the purpose of TDE.",
+    "B": "A monitor is a display device and has no effect on the contents of data files on disk.",
+    "C": "Renaming a database changes only a label and leaves the stored data fully readable to anyone who gets the files.",
+    "D": "Indexes speed up queries and actually store extra copies of column data, so they add no protection."
+   },
+   "topic": "Database Security and Auditing"
+  },
+  {
+   "id": "ds5-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is SQL injection prevention at the database level best supported by?",
+   "options": {
+    "A": "Least-privilege accounts for applications and use of parameterised queries in the application",
+    "B": "Giving the application the DBA role",
+    "C": "Turning off auditing",
+    "D": "Using plain text connections"
+   },
+   "answer": "A",
+   "explanation": "Even if injection occurs, a limited account restricts what the attacker can do, and parameterised queries stop the injection itself.",
+   "why": {
+    "A": "Correct: Even if injection occurs, a limited account restricts what the attacker can do, and parameterised queries stop the injection itself.",
+    "B": "Granting the DBA role to the application means a successful injection could drop tables or read everything.",
+    "C": "Turning off auditing removes visibility into suspicious activity and does not prevent injection.",
+    "D": "Plain text connections expose queries and credentials on the network and do nothing to stop injection."
+   },
+   "topic": "Database Security and Auditing"
+  },
+  {
+   "id": "ds5-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does database auditing record?",
+   "options": {
+    "A": "Who accessed or changed which data and when, for accountability and compliance",
+    "B": "The colour theme of tools",
+    "C": "Only server CPU temperature",
+    "D": "The size of the keyboard buffer"
+   },
+   "answer": "A",
+   "explanation": "Audit trails capture logins, DDL, DML or privilege changes so incidents can be investigated.",
+   "why": {
+    "A": "Correct: Audit trails capture logins, DDL, DML or privilege changes so incidents can be investigated.",
+    "B": "Colour themes are user interface preferences and are not events that auditing tracks.",
+    "C": "Hardware temperature belongs to infrastructure monitoring, not to database audit trails.",
+    "D": "Keyboard buffers are a client-side detail that no database audit mechanism records."
+   },
+   "topic": "Database Security and Auditing"
+  },
+  {
+   "id": "ds5-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which technique hides real values of sensitive columns, such as showing only the last four digits of a card number, for non-privileged users?",
+   "options": {
+    "A": "Data masking",
+    "B": "Index rebuilding",
+    "C": "Table partitioning",
+    "D": "Log shipping"
+   },
+   "answer": "A",
+   "explanation": "Masking presents obfuscated values to users without the right to see the original data.",
+   "why": {
+    "A": "Correct: Masking presents obfuscated values to users without the right to see the original data.",
+    "B": "Rebuilding an index reorganises the structure for performance and does nothing to hide values.",
+    "C": "Partitioning splits a table for manageability and performance, not for hiding contents.",
+    "D": "Log shipping copies transaction logs to a standby server and has no relation to masking."
+   },
+   "topic": "Database Security and Auditing"
+  },
+  {
+   "id": "ds5-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Why should database servers not be placed directly on a public network?",
+   "options": {
+    "A": "To reduce exposure; place them in a protected network zone behind firewalls with limited access",
+    "B": "Because databases cannot use IP addresses",
+    "C": "Because firewalls slow the server",
+    "D": "Because public networks encrypt everything"
+   },
+   "answer": "A",
+   "explanation": "Placing databases in internal segments and allowing only the application tier to reach them reduces the attack surface.",
+   "why": {
+    "A": "Correct: Placing databases in internal segments and allowing only the application tier to reach them reduces the attack surface.",
+    "B": "Databases use IP addresses like any server; the issue is exposure to attackers, not addressing.",
+    "C": "Firewalls add negligible delay compared with the protection they offer, so avoiding them is not a justification.",
+    "D": "Public networks do not provide encryption by default, so exposure risks sniffing and attacks."
+   },
+   "topic": "Database Security and Auditing"
+  },
+  {
+   "id": "ds5-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which threat describes a legitimate user gaining unauthorised data by abusing excessive privileges?",
+   "options": {
+    "A": "Privilege abuse",
+    "B": "Buffer cache hit",
+    "C": "Checkpoint",
+    "D": "Tablespace growth"
+   },
+   "answer": "A",
+   "explanation": "Excessive or unneeded rights allow misuse by insiders, so least privilege and reviews counter it.",
+   "why": {
+    "A": "Correct: Excessive or unneeded rights allow misuse by insiders, so least privilege and reviews counter it.",
+    "B": "A buffer cache hit is a normal performance event when a requested page is found in memory.",
+    "C": "A checkpoint writes dirty pages to disk to shorten recovery and is not a security threat.",
+    "D": "Tablespace growth is a storage matter and does not describe misuse of access rights."
+   },
+   "topic": "Database Security and Auditing"
+  },
+  {
+   "id": "ds5-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "An auditor asks to prove that no one changed salary data without trace. Which DBA measure best supports this?",
+   "options": {
+    "A": "Enable fine-grained auditing or triggers writing changes to a protected audit table and restrict audit log access",
+    "B": "Allow all users to edit the audit table",
+    "C": "Disable logging to save space",
+    "D": "Store the audit log only in the same writable table"
+   },
+   "answer": "A",
+   "explanation": "Capturing who changed what and when, with tamper-resistant storage and restricted access, gives evidence the auditor can trust.",
+   "why": {
+    "A": "Correct: Capturing who changed what and when, with tamper-resistant storage and restricted access, gives evidence the auditor can trust.",
+    "B": "Letting users edit the audit table means they could erase or falsify the evidence they leave.",
+    "C": "Turning off logging removes the evidence the auditor wants and can never prove absence of change.",
+    "D": "Keeping the log in the same writable table as the data lets whoever changes data also alter its record."
+   },
+   "topic": "Database Security and Auditing"
+  },
+  {
+   "id": "ds5-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "What is encryption in transit for database connections usually provided by?",
+   "options": {
+    "A": "TLS/SSL",
+    "B": "RAID",
+    "C": "VACUUM",
+    "D": "Checkpoint"
+   },
+   "answer": "A",
+   "explanation": "TLS encrypts the client-server channel so credentials and data cannot be read on the network.",
+   "why": {
+    "A": "Correct: TLS encrypts the client-server channel so credentials and data cannot be read on the network.",
+    "B": "RAID provides disk redundancy or striping and does not encrypt network traffic.",
+    "C": "VACUUM reclaims dead row space in PostgreSQL and has no encryption role.",
+    "D": "A checkpoint flushes pages to disk and has nothing to do with protecting network traffic."
+   },
+   "topic": "Database Security and Auditing"
+  },
+  {
+   "id": "ds5-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which statement about backups and security is correct?",
+   "options": {
+    "A": "Backups contain the same sensitive data as the database and must be encrypted and access-controlled",
+    "B": "Backups need no protection",
+    "C": "Backups are public by default",
+    "D": "Backups cannot contain passwords or personal data"
+   },
+   "answer": "A",
+   "explanation": "A stolen unencrypted backup exposes everything the live database holds, so protect it equally.",
+   "why": {
+    "A": "Correct: A stolen unencrypted backup exposes everything the live database holds, so protect it equally.",
+    "B": "Leaving backups unprotected would allow attackers an easy route to all data.",
+    "C": "Backups are not public by default and should be stored with restricted permissions.",
+    "D": "Backups usually contain all tables, including personal data and hashed credentials, so they are sensitive."
+   },
+   "topic": "Database Security and Auditing"
+  },
+  {
+   "id": "ds5-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which practice limits the effect of vulnerabilities in a DBMS?",
+   "options": {
+    "A": "Applying vendor security patches promptly after testing",
+    "B": "Never updating",
+    "C": "Running the DBMS as the OS root/administrator",
+    "D": "Leaving default ports and passwords"
+   },
+   "answer": "A",
+   "explanation": "Vendors fix known flaws in patches, and testing before deployment avoids stability surprises.",
+   "why": {
+    "A": "Correct: Vendors fix known flaws in patches, and testing before deployment avoids stability surprises.",
+    "B": "Never updating leaves publicly known exploits available against the server.",
+    "C": "Running as OS root or administrator means a compromise of the DBMS gives full control of the machine.",
+    "D": "Default ports and passwords are the first targets automated attack tools check."
+   },
+   "topic": "Database Security and Auditing"
+  }
+ ]
+}

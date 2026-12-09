@@ -1,0 +1,246 @@
+{
+ "course": "DBA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ua4-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "Which statement best describes authentication in a DBMS?",
+   "options": {
+    "A": "Verifying the identity of a user or application connecting to the database",
+    "B": "Deciding which tables a user can read",
+    "C": "Encrypting data on disk",
+    "D": "Recording which queries ran"
+   },
+   "answer": "A",
+   "explanation": "Authentication confirms who is connecting, for example by a password, certificate or directory login.",
+   "why": {
+    "A": "Correct: Authentication confirms who is connecting, for example by a password, certificate or directory login.",
+    "B": "Deciding which tables may be read is authorisation, which follows successful authentication.",
+    "C": "Encrypting data at rest protects stored data but does not verify identity.",
+    "D": "Recording queries is auditing, which provides accountability rather than identity verification."
+   },
+   "topic": "User and Privilege Management"
+  },
+  {
+   "id": "ua4-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which SQL command gives a user permission to read a table?",
+   "options": {
+    "A": "GRANT SELECT ON employees TO alice;",
+    "B": "ALLOW alice READ employees;",
+    "C": "INSERT INTO employees VALUES alice;",
+    "D": "REVOKE SELECT ON employees FROM alice;"
+   },
+   "answer": "A",
+   "explanation": "GRANT assigns a privilege on an object to a user or role, in this case SELECT.",
+   "why": {
+    "A": "Correct: GRANT assigns a privilege on an object to a user or role, in this case SELECT.",
+    "B": "ALLOW ... READ is not valid SQL syntax and would be rejected by the DBMS.",
+    "C": "INSERT adds rows to a table and does not assign privileges to anyone.",
+    "D": "REVOKE removes a privilege, which is the opposite effect of what is needed."
+   },
+   "topic": "User and Privilege Management"
+  },
+  {
+   "id": "ua4-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is a role in a DBMS?",
+   "options": {
+    "A": "A named collection of privileges that can be granted to users",
+    "B": "A type of table",
+    "C": "A backup file",
+    "D": "A network cable"
+   },
+   "answer": "A",
+   "explanation": "Roles simplify administration since privileges are managed once and assigned to many users.",
+   "why": {
+    "A": "Correct: Roles simplify administration since privileges are managed once and assigned to many users.",
+    "B": "Tables store data, while roles store sets of permissions. So the option \"A type of table\" is wrong here; the correct choice is \"A named collection of privileges that can be granted to u...\".",
+    "C": "Backup files hold copies of data and are unrelated to privilege grouping.",
+    "D": "A network cable is hardware and has no role in access rights."
+   },
+   "topic": "User and Privilege Management"
+  },
+  {
+   "id": "ua4-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does WITH GRANT OPTION allow?",
+   "options": {
+    "A": "The grantee can pass the received privilege to others",
+    "B": "The grantee can delete the grantor",
+    "C": "The privilege is automatically revoked",
+    "D": "The grantee gets all privileges"
+   },
+   "answer": "A",
+   "explanation": "The option lets the recipient re-grant the privilege, so it should be used sparingly.",
+   "why": {
+    "A": "Correct: The option lets the recipient re-grant the privilege, so it should be used sparingly.",
+    "B": "The option controls privilege delegation only, so it cannot remove another user.",
+    "C": "Nothing is revoked automatically by the option; revocation needs a REVOKE statement or cascade.",
+    "D": "Only the stated privilege is delegated, not every privilege in the database."
+   },
+   "topic": "User and Privilege Management"
+  },
+  {
+   "id": "ua4-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which principle states users should have only the minimum privileges needed for their tasks?",
+   "options": {
+    "A": "Least privilege",
+    "B": "Maximum access",
+    "C": "Default open access",
+    "D": "Shared accounts"
+   },
+   "answer": "A",
+   "explanation": "Least privilege limits the damage from mistakes or compromised accounts.",
+   "why": {
+    "A": "Correct: Least privilege limits the damage from mistakes or compromised accounts.",
+    "B": "Maximum access is the opposite policy and increases risk. So the option \"Maximum access\" is wrong here; the correct choice is \"Least privilege\".",
+    "C": "Default open access leaves data exposed unless explicitly closed.",
+    "D": "Shared accounts hide who did what and often accumulate excessive rights."
+   },
+   "topic": "User and Privilege Management"
+  },
+  {
+   "id": "ua4-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "In PostgreSQL, which command creates a login user with a password?",
+   "options": {
+    "A": "CREATE ROLE alice LOGIN PASSWORD 'secret';",
+    "B": "MAKE USER alice;",
+    "C": "ADD LOGIN alice;",
+    "D": "CREATE TABLE alice;"
+   },
+   "answer": "A",
+   "explanation": "In PostgreSQL users are roles, and the LOGIN attribute lets them connect with the given password.",
+   "why": {
+    "A": "Correct: In PostgreSQL users are roles, and the LOGIN attribute lets them connect with the given password.",
+    "B": "MAKE USER is not a SQL command in PostgreSQL and would raise a syntax error.",
+    "C": "ADD LOGIN is not valid syntax in PostgreSQL; SQL Server uses CREATE LOGIN instead.",
+    "D": "CREATE TABLE makes a table object and not a user account. So the option \"CREATE TABLE alice;\" is wrong here; the correct choice is \"CREATE ROLE alice LOGIN PASSWORD 'secret';\"."
+   },
+   "topic": "User and Privilege Management"
+  },
+  {
+   "id": "ua4-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "A user is in role A (granted SELECT on orders) and role B (REVOKE not applied). The DBA runs REVOKE SELECT ON orders FROM alice; directly. Alice still reads orders. Why?",
+   "options": {
+    "A": "The privilege is still inherited via role A, so the role membership must be changed",
+    "B": "REVOKE never works",
+    "C": "The table is empty",
+    "D": "Alice is a superuser who cannot be limited by any means other than deleting her"
+   },
+   "answer": "A",
+   "explanation": "A direct revoke only removes direct grants; privileges obtained through role membership remain until the role is revoked.",
+   "why": {
+    "A": "Correct: A direct revoke only removes direct grants; privileges obtained through role membership remain until the role is revoked.",
+    "B": "REVOKE works on direct grants, and the issue is inheritance of privileges through roles.",
+    "C": "An empty table would return no rows but would not explain why the permission check still passes.",
+    "D": "A superuser would bypass checks, but the stem points to role inheritance and not superuser status."
+   },
+   "topic": "User and Privilege Management"
+  },
+  {
+   "id": "ua4-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "Why should the default administrator account (such as sa or SYS) not be used for everyday work?",
+   "options": {
+    "A": "It has unlimited power and actions are harder to attribute and could cause serious damage",
+    "B": "It is slower",
+    "C": "It does not exist",
+    "D": "It cannot connect"
+   },
+   "answer": "A",
+   "explanation": "Using named, limited accounts for routine tasks reduces risk and improves accountability.",
+   "why": {
+    "A": "Correct: Using named, limited accounts for routine tasks reduces risk and improves accountability.",
+    "B": "Speed is not the reason; the concern is privilege and accountability.",
+    "C": "These accounts exist by default, which is exactly why they are targeted.",
+    "D": "They can connect, which is why they must be protected. So the option \"It cannot connect\" is wrong here; the correct choice is \"It has unlimited power and actions are harder to attribut...\"."
+   },
+   "topic": "User and Privilege Management"
+  },
+  {
+   "id": "ua4-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which password policy setting reduces the risk of brute-force attacks on database accounts?",
+   "options": {
+    "A": "Account lockout after repeated failed attempts",
+    "B": "Unlimited login attempts",
+    "C": "Blank passwords allowed",
+    "D": "Password never expires and is the username"
+   },
+   "answer": "A",
+   "explanation": "Locking or delaying after failures stops automated guessing.",
+   "why": {
+    "A": "Correct: Locking or delaying after failures stops automated guessing.",
+    "B": "Unlimited attempts let an attacker keep guessing indefinitely.",
+    "C": "Blank passwords are trivially guessable by anyone. So the option \"Blank passwords allowed\" is wrong here; the correct choice is \"Account lockout after repeated failed attempts\".",
+    "D": "Using the username as a password is the first guess of an attacker."
+   },
+   "topic": "User and Privilege Management"
+  },
+  {
+   "id": "ua4-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "When an employee leaves, what should the DBA do with the employee's database account?",
+   "options": {
+    "A": "Disable or drop it promptly and reassign owned objects",
+    "B": "Leave it active for later",
+    "C": "Share it with the team",
+    "D": "Change the table names"
+   },
+   "answer": "A",
+   "explanation": "Prompt deprovisioning removes unused access that could be abused, and owned objects must be reassigned first.",
+   "why": {
+    "A": "Correct: Prompt deprovisioning removes unused access that could be abused, and owned objects must be reassigned first.",
+    "B": "Leaving an unused account active creates an unmonitored way in for attackers.",
+    "C": "Sharing the account breaks individual accountability and the account's rights go to people who should not have them.",
+    "D": "Renaming tables does not remove the account's access and would break applications."
+   },
+   "topic": "User and Privilege Management"
+  }
+ ]
+}

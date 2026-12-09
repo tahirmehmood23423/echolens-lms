@@ -1,0 +1,248 @@
+{
+ "course": "WEBT",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ja5-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does the expression typeof null return in JavaScript?",
+   "options": {
+    "A": "\"object\"",
+    "B": "\"null\"",
+    "C": "\"undefined\"",
+    "D": "\"number\""
+   },
+   "answer": "A",
+   "explanation": "This is a long-standing quirk of the language: null is a primitive, but typeof reports \"object\" because of how values were originally tagged.",
+   "why": {
+    "A": "Correct: This is a long-standing quirk of the language: null is a primitive, but typeof reports \"object\" because of how values were originally tagged.",
+    "B": "typeof never returns \"null\"; its possible results are strings such as object, string, number, boolean, undefined, function, symbol and bigint.",
+    "C": "\"undefined\" is the result for variables that have not been assigned, not for the null value which is an explicit empty reference.",
+    "D": "\"number\" is returned only for numeric values such as 0 or NaN and has no connection to null."
+   },
+   "topic": "JavaScript and the DOM"
+  },
+  {
+   "id": "ja5-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is the output of console.log(0.1 + 0.2 === 0.3) in JavaScript?",
+   "options": {
+    "A": "false",
+    "B": "true",
+    "C": "NaN",
+    "D": "undefined"
+   },
+   "answer": "A",
+   "explanation": "JavaScript uses IEEE 754 binary floating point, so 0.1 + 0.2 evaluates to 0.30000000000000004, which is not exactly 0.3.",
+   "why": {
+    "A": "Correct: JavaScript uses IEEE 754 binary floating point, so 0.1 + 0.2 evaluates to 0.30000000000000004, which is not exactly 0.3.",
+    "B": "The result would be true only with exact decimal arithmetic, but binary floating point cannot represent 0.1 or 0.2 exactly.",
+    "C": "NaN arises from invalid numeric operations such as 0/0, whereas this addition is valid and produces a finite number.",
+    "D": "A comparison with === always yields a boolean value, never undefined."
+   },
+   "topic": "JavaScript and the DOM"
+  },
+  {
+   "id": "ja5-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which statement about let and const is correct?",
+   "options": {
+    "A": "Both are block-scoped; const prevents reassignment of the binding",
+    "B": "Both are function-scoped like var",
+    "C": "const makes objects deeply immutable",
+    "D": "let variables are hoisted and usable before declaration"
+   },
+   "answer": "A",
+   "explanation": "Unlike var, both let and const are block-scoped, so they only exist inside the nearest enclosing braces.",
+   "why": {
+    "A": "Correct: Unlike var, both let and const are block-scoped, so they only exist inside the nearest enclosing braces.",
+    "B": "var is function-scoped, but let and const are block-scoped, so this grouping with var is incorrect.",
+    "C": "const only fixes the binding; properties of an object assigned to a const can still be changed unless Object.freeze is used.",
+    "D": "let is hoisted but stays in the temporal dead zone until its declaration runs, so using it earlier throws a ReferenceError."
+   },
+   "topic": "JavaScript and the DOM"
+  },
+  {
+   "id": "ja5-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which method adds a new element to the end of the DOM children of a parent element?",
+   "options": {
+    "A": "parent.appendChild(child)",
+    "B": "parent.removeChild(child)",
+    "C": "parent.getElementById(child)",
+    "D": "parent.innerHTML(child)"
+   },
+   "answer": "A",
+   "explanation": "appendChild inserts the node as the last child of the parent, which is exactly what the question describes.",
+   "why": {
+    "A": "Correct: appendChild inserts the node as the last child of the parent, which is exactly what the question describes.",
+    "B": "removeChild deletes a child from the parent, which is the opposite of adding one.",
+    "C": "getElementById looks up an element by its id and never inserts anything into the tree.",
+    "D": "innerHTML is a property that is assigned a string, not a method that accepts a node, so this call would raise an error."
+   },
+   "topic": "JavaScript and the DOM"
+  },
+  {
+   "id": "ja5-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is the difference between == and === in JavaScript?",
+   "options": {
+    "A": "== compares with type coercion, while === compares value and type without coercion",
+    "B": "== compares types only and === compares values only",
+    "C": "== is for strings and === is for numbers",
+    "D": "There is no difference, they are aliases"
+   },
+   "answer": "A",
+   "explanation": "Loose equality converts operands to a common type before comparing, whereas strict equality requires the same type and value.",
+   "why": {
+    "A": "Correct: Loose equality converts operands to a common type before comparing, whereas strict equality requires the same type and value.",
+    "B": "Neither operator compares only the type or only the value; both compare values, and they differ in whether coercion is applied.",
+    "C": "Both operators work on any types; they are not tied to strings or numbers specifically.",
+    "D": "They behave differently: 0 == \"0\" is true but 0 === \"0\" is false, so they are not aliases."
+   },
+   "topic": "JavaScript and the DOM"
+  },
+  {
+   "id": "ja5-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What will this code print?",
+   "code": "console.log(1);\nsetTimeout(() => console.log(2), 0);\nconsole.log(3);",
+   "lang": "javascript",
+   "options": {
+    "A": "1, 3, 2",
+    "B": "1, 2, 3",
+    "C": "3, 1, 2",
+    "D": "2, 3, 1"
+   },
+   "answer": "A",
+   "explanation": "Synchronous logs run first, then the setTimeout callback runs later from the task queue, giving 1, 3, 2.",
+   "why": {
+    "A": "Correct: Synchronous logs run first, then the setTimeout callback runs later from the task queue, giving 1, 3, 2.",
+    "B": "That order would occur only if the timeout callback ran immediately, but even a zero delay defers it until the call stack is empty.",
+    "C": "The timeout callback cannot run before the synchronous code finishes, so 3 will not come after 1 as the first printed item.",
+    "D": "The first synchronous statement logs 1 before anything else runs, so 2 cannot be printed first."
+   },
+   "topic": "JavaScript and the DOM"
+  },
+  {
+   "id": "ja5-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which event method attaches a click handler without overwriting existing handlers?",
+   "options": {
+    "A": "element.addEventListener('click', handler)",
+    "B": "element.onclick = handler",
+    "C": "element.click = handler",
+    "D": "element.setAttribute('click', handler)"
+   },
+   "answer": "A",
+   "explanation": "addEventListener registers multiple listeners for the same event on the same element, and each one runs.",
+   "why": {
+    "A": "Correct: addEventListener registers multiple listeners for the same event on the same element, and each one runs.",
+    "B": "Assigning onclick replaces any previous onclick handler, so earlier handlers would be lost.",
+    "C": "click is a method that triggers a click and assigning to it does not register a listener for user clicks.",
+    "D": "setAttribute with a function value would convert it to a string and not reliably attach a working event listener."
+   },
+   "topic": "JavaScript and the DOM"
+  },
+  {
+   "id": "ja5-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does a JavaScript closure allow?",
+   "options": {
+    "A": "A function to access variables from its outer scope even after the outer function has returned",
+    "B": "A function to run in a separate thread",
+    "C": "Variables to be declared without keywords",
+    "D": "Code to be loaded from a closed file"
+   },
+   "answer": "A",
+   "explanation": "A closure keeps a reference to its lexical environment, so a returned function can still read and modify the variables it captured.",
+   "why": {
+    "A": "Correct: A closure keeps a reference to its lexical environment, so a returned function can still read and modify the variables it captured.",
+    "B": "JavaScript functions run on the same thread; parallel work needs Web Workers, which are unrelated to closures.",
+    "C": "Declaring a variable without a keyword creates an implicit global in sloppy mode, which is a different feature.",
+    "D": "Closures concern scope, not file loading; modules or script tags load files."
+   },
+   "topic": "JavaScript and the DOM"
+  },
+  {
+   "id": "ja5-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does Promise.all([p1, p2, p3]) do?",
+   "options": {
+    "A": "Resolves when all promises resolve, and rejects as soon as any one rejects",
+    "B": "Resolves as soon as the first promise resolves",
+    "C": "Runs the promises one after another in sequence",
+    "D": "Ignores rejected promises and returns the successes"
+   },
+   "answer": "A",
+   "explanation": "The combined promise waits for every input to fulfil and fails fast on the first rejection.",
+   "why": {
+    "A": "Correct: The combined promise waits for every input to fulfil and fails fast on the first rejection.",
+    "B": "Resolving on the first settled promise is the behaviour of Promise.race or Promise.any, not Promise.all.",
+    "C": "The promises start running as soon as they are created, so Promise.all waits for them concurrently rather than sequentially.",
+    "D": "Collecting only successful results is the behaviour of Promise.allSettled and filtering, not Promise.all, which rejects on any failure."
+   },
+   "topic": "JavaScript and the DOM"
+  },
+  {
+   "id": "ja5-10",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "Which method parses a JSON string into a JavaScript object?",
+   "options": {
+    "A": "JSON.parse()",
+    "B": "JSON.stringify()",
+    "C": "JSON.toObject()",
+    "D": "eval.json()"
+   },
+   "answer": "A",
+   "explanation": "JSON.parse converts text in JSON format into the corresponding JavaScript value.",
+   "why": {
+    "A": "Correct: JSON.parse converts text in JSON format into the corresponding JavaScript value.",
+    "B": "JSON.stringify does the reverse and converts an object into a JSON string.",
+    "C": "JSON.toObject does not exist in the standard JSON object, so calling it throws a TypeError.",
+    "D": "eval.json is not a real API, and using eval on untrusted text would be an injection risk anyway."
+   },
+   "topic": "JavaScript and the DOM"
+  }
+ ]
+}

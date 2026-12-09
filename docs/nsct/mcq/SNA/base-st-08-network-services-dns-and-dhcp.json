@@ -1,0 +1,246 @@
+{
+ "course": "SNA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ns7-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which DNS record type maps a host name to an IPv4 address?",
+   "options": {
+    "A": "A",
+    "B": "MX",
+    "C": "PTR",
+    "D": "CNAME"
+   },
+   "answer": "A",
+   "explanation": "An A record contains the IPv4 address for a name.",
+   "why": {
+    "A": "Correct: An A record contains the IPv4 address for a name.",
+    "B": "MX records name the mail exchangers for a domain. So the option \"MX\" is wrong here; the correct choice is \"A\".",
+    "C": "PTR records map an IP address back to a name for reverse lookups.",
+    "D": "CNAME records alias one name to another name rather than giving an address."
+   },
+   "topic": "Network Services: DNS and DHCP"
+  },
+  {
+   "id": "ns7-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which DNS port and protocol are used for standard queries?",
+   "options": {
+    "A": "UDP and TCP port 53",
+    "B": "TCP port 80 only",
+    "C": "UDP port 67",
+    "D": "TCP port 25"
+   },
+   "answer": "A",
+   "explanation": "DNS uses UDP 53 for most queries and TCP 53 for large responses and zone transfers.",
+   "why": {
+    "A": "Correct: DNS uses UDP 53 for most queries and TCP 53 for large responses and zone transfers.",
+    "B": "TCP port 80 is HTTP and is not used for standard DNS queries.",
+    "C": "UDP port 67 is used by DHCP servers. So the option \"UDP port 67\" is wrong here; the correct choice is \"UDP and TCP port 53\".",
+    "D": "TCP port 25 is SMTP for mail transfer between servers. So the option \"TCP port 25\" is wrong here; the correct choice is \"UDP and TCP port 53\"."
+   },
+   "topic": "Network Services: DNS and DHCP"
+  },
+  {
+   "id": "ns7-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the role of a DNS recursive resolver?",
+   "options": {
+    "A": "Queries other DNS servers on behalf of the client until it finds the answer, and caches it",
+    "B": "Stores the authoritative zone for a domain only",
+    "C": "Assigns IP addresses to clients",
+    "D": "Encrypts DNS records"
+   },
+   "answer": "A",
+   "explanation": "The resolver walks from root to TLD to authoritative servers and caches results for the TTL.",
+   "why": {
+    "A": "Correct: The resolver walks from root to TLD to authoritative servers and caches results for the TTL.",
+    "B": "Holding the authoritative zone is the role of an authoritative name server.",
+    "C": "Assigning IP addresses is the role of DHCP. So the option \"Assigns IP addresses to clients\" is wrong here; the correct choice is \"Queries other DNS servers on behalf of the client until i...\".",
+    "D": "Encryption of queries needs DoT or DoH, and normal resolution does not encrypt records."
+   },
+   "topic": "Network Services: DNS and DHCP"
+  },
+  {
+   "id": "ns7-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which BIND zone file record defines the mail server for a domain with priority 10?",
+   "options": {
+    "A": "@ IN MX 10 mail.example.com.",
+    "B": "@ IN A 10 mail.example.com.",
+    "C": "@ IN NS 10 mail.example.com.",
+    "D": "@ IN PTR 10 mail.example.com."
+   },
+   "answer": "A",
+   "explanation": "MX records contain a preference value followed by the mail host name.",
+   "why": {
+    "A": "Correct: MX records contain a preference value followed by the mail host name.",
+    "B": "An A record takes an IPv4 address and not a priority and host name.",
+    "C": "An NS record names an authoritative name server and takes no preference value.",
+    "D": "A PTR record maps an address to a name in a reverse zone and is not used for mail routing."
+   },
+   "topic": "Network Services: DNS and DHCP"
+  },
+  {
+   "id": "ns7-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What are the four main steps of the DHCP lease process (DORA)?",
+   "options": {
+    "A": "Discover, Offer, Request, Acknowledge",
+    "B": "Delete, Open, Resolve, Accept",
+    "C": "Dial, Obtain, Route, Allocate",
+    "D": "Detect, Order, Reply, Assign"
+   },
+   "answer": "A",
+   "explanation": "The client broadcasts Discover, the server Offers, the client Requests, and the server Acknowledges.",
+   "why": {
+    "A": "Correct: The client broadcasts Discover, the server Offers, the client Requests, and the server Acknowledges.",
+    "B": "These words do not correspond to DHCP message types. So the option \"Delete, Open, Resolve, Accept\" is wrong here; the correct choice is \"Discover, Offer, Request, Acknowledge\".",
+    "C": "Dial, Obtain, Route, Allocate are not DHCP message names. So the option \"Dial, Obtain, Route, Allocate\" is wrong here; the correct choice is \"Discover, Offer, Request, Acknowledge\".",
+    "D": "Detect, Order, Reply and Assign are not the messages defined in the DHCP protocol."
+   },
+   "topic": "Network Services: DNS and DHCP"
+  },
+  {
+   "id": "ns7-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which DHCP option provides clients with the address of the default gateway?",
+   "options": {
+    "A": "Router option (option 3)",
+    "B": "DNS server option (option 6)",
+    "C": "Lease time option (option 51)",
+    "D": "Domain name option (option 15)"
+   },
+   "answer": "A",
+   "explanation": "Option 3 carries the default gateway address.",
+   "why": {
+    "A": "Correct: Option 3 carries the default gateway address.",
+    "B": "Option 6 tells clients which DNS servers to use, not the gateway.",
+    "C": "Option 51 sets the lease duration. So the option \"Lease time option (option 51)\" is wrong here; the correct choice is \"Router option (option 3)\".",
+    "D": "Option 15 provides the DNS domain name suffix. So the option \"Domain name option (option 15)\" is wrong here; the correct choice is \"Router option (option 3)\"."
+   },
+   "topic": "Network Services: DNS and DHCP"
+  },
+  {
+   "id": "ns7-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A DHCP scope is 192.168.10.100 to 192.168.10.150 and 51 hosts exist. What problem occurs?",
+   "options": {
+    "A": "The pool of 51 addresses is exactly exhausted, so any extra device receives no address (and leases cannot be reused until expiry)",
+    "B": "Nothing, DHCP can create unlimited addresses",
+    "C": "The DNS stops working",
+    "D": "The server gives out public addresses"
+   },
+   "answer": "A",
+   "explanation": "The range has 150 - 100 + 1 = 51 addresses, so any additional client cannot get one until a lease expires.",
+   "why": {
+    "A": "Correct: The range has 150 - 100 + 1 = 51 addresses, so any additional client cannot get one until a lease expires.",
+    "B": "DHCP can hand out only addresses within the configured scope, so it cannot create more.",
+    "C": "DNS is a separate service and is not affected by scope size.",
+    "D": "A private scope would give out private addresses only, not public ones."
+   },
+   "topic": "Network Services: DNS and DHCP"
+  },
+  {
+   "id": "ns7-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which command queries DNS for the IP address of example.com on Linux?",
+   "options": {
+    "A": "dig example.com",
+    "B": "ping -dns",
+    "C": "ifconfig example.com",
+    "D": "route example.com"
+   },
+   "answer": "A",
+   "explanation": "dig sends a DNS query and shows detailed results, as do nslookup and host.",
+   "why": {
+    "A": "Correct: dig sends a DNS query and shows detailed results, as do nslookup and host.",
+    "B": "ping -dns is not a valid option for performing a DNS lookup.",
+    "C": "ifconfig configures interfaces and does not query DNS. So the option \"ifconfig example.com\" is wrong here; the correct choice is \"dig example.com\".",
+    "D": "route manipulates the routing table. So the option \"route example.com\" is wrong here; the correct choice is \"dig example.com\"."
+   },
+   "topic": "Network Services: DNS and DHCP"
+  },
+  {
+   "id": "ns7-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What does a DHCP reservation do?",
+   "options": {
+    "A": "Always gives the same IP address to a specific MAC address",
+    "B": "Reserves bandwidth",
+    "C": "Blocks a device",
+    "D": "Encrypts the lease"
+   },
+   "answer": "A",
+   "explanation": "Reservations bind an address to a MAC so servers and printers keep a stable address while staying centrally managed.",
+   "why": {
+    "A": "Correct: Reservations bind an address to a MAC so servers and printers keep a stable address while staying centrally managed.",
+    "B": "DHCP reservations deal with addresses and not with bandwidth allocation.",
+    "C": "Blocking devices is done with filtering or MAC deny lists, not reservations.",
+    "D": "Leases are not encrypted by a reservation. So the option \"Encrypts the lease\" is wrong here; the correct choice is \"Always gives the same IP address to a specific MAC address\"."
+   },
+   "topic": "Network Services: DNS and DHCP"
+  },
+  {
+   "id": "ns7-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the effect of a long TTL on a DNS record?",
+   "options": {
+    "A": "Resolvers cache it longer, reducing queries but slowing propagation of changes",
+    "B": "Changes propagate instantly",
+    "C": "The record is deleted",
+    "D": "The server uses more CPU"
+   },
+   "answer": "A",
+   "explanation": "A longer TTL means clients keep old answers for longer after a change.",
+   "why": {
+    "A": "Correct: A longer TTL means clients keep old answers for longer after a change.",
+    "B": "Instant propagation is not possible when caches hold the old answer until it expires.",
+    "C": "TTL does not delete records; it controls how long resolvers cache them.",
+    "D": "A longer TTL usually reduces load because fewer queries reach the server."
+   },
+   "topic": "Network Services: DNS and DHCP"
+  }
+ ]
+}

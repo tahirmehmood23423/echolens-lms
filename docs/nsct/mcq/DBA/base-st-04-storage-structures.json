@@ -1,0 +1,246 @@
+{
+ "course": "DBA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ss3-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "In most DBMSs, what is the smallest unit of I/O between disk and memory?",
+   "options": {
+    "A": "A page (block)",
+    "B": "A single bit",
+    "C": "A whole database",
+    "D": "A table name"
+   },
+   "answer": "A",
+   "explanation": "Databases read and write fixed-size pages such as 8 KB, each containing multiple rows.",
+   "why": {
+    "A": "Correct: Databases read and write fixed-size pages such as 8 KB, each containing multiple rows.",
+    "B": "Single bits are not individually transferred by the storage engine, which works in pages.",
+    "C": "Entire databases are far too large to be the unit of one I/O operation.",
+    "D": "A table name is a label in the catalogue, not a unit of storage transfer."
+   },
+   "topic": "Storage Structures"
+  },
+  {
+   "id": "ss3-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which file organisation stores records in no particular order and appends new ones at the end?",
+   "options": {
+    "A": "Heap file",
+    "B": "Sequential file sorted by key",
+    "C": "Hash file",
+    "D": "Clustered B-tree file"
+   },
+   "answer": "A",
+   "explanation": "A heap file just places new records wherever space is available, which makes inserts fast but searches need scans.",
+   "why": {
+    "A": "Correct: A heap file just places new records wherever space is available, which makes inserts fast but searches need scans.",
+    "B": "A sequential file keeps records ordered by key, so inserts must keep that order.",
+    "C": "A hash file places records by hashing the key to a bucket, so placement is determined by the key rather than appended.",
+    "D": "A clustered B-tree file orders data by the index key and organises it as a tree."
+   },
+   "topic": "Storage Structures"
+  },
+  {
+   "id": "ss3-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which storage level is the fastest but smallest and most expensive per byte?",
+   "options": {
+    "A": "CPU cache / registers",
+    "B": "Magnetic tape",
+    "C": "HDD",
+    "D": "Network backup storage"
+   },
+   "answer": "A",
+   "explanation": "Registers and CPU caches have the lowest latency but small capacity and high cost.",
+   "why": {
+    "A": "Correct: Registers and CPU caches have the lowest latency but small capacity and high cost.",
+    "B": "Magnetic tape is the slowest and cheapest per byte and is used for archives.",
+    "C": "An HDD is far slower than cache because it has mechanical movement and relatively high latency.",
+    "D": "Network backup storage is slow and designed for capacity and retention, not speed."
+   },
+   "topic": "Storage Structures"
+  },
+  {
+   "id": "ss3-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What advantage does an SSD have over an HDD for random reads?",
+   "options": {
+    "A": "No mechanical seek time, giving much lower latency",
+    "B": "Higher capacity at the same cost",
+    "C": "Unlimited write cycles",
+    "D": "Data is stored on magnetic platters"
+   },
+   "answer": "A",
+   "explanation": "Flash memory accesses any location electronically, so random reads avoid seeks and rotational delay.",
+   "why": {
+    "A": "Correct: Flash memory accesses any location electronically, so random reads avoid seeks and rotational delay.",
+    "B": "HDDs usually offer more capacity for the cost, so that is an advantage of disks.",
+    "C": "Flash cells wear out after limited program or erase cycles, so writes are not unlimited.",
+    "D": "Magnetic platters are the storage medium of an HDD, not of an SSD."
+   },
+   "topic": "Storage Structures"
+  },
+  {
+   "id": "ss3-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "In PostgreSQL, what is a tablespace?",
+   "options": {
+    "A": "A location on the file system where database objects are stored",
+    "B": "A type of index",
+    "C": "A SQL function",
+    "D": "A backup tool"
+   },
+   "answer": "A",
+   "explanation": "Tablespaces map logical objects to directories, letting the DBA place data on specific disks.",
+   "why": {
+    "A": "Correct: Tablespaces map logical objects to directories, letting the DBA place data on specific disks.",
+    "B": "An index is an access structure, while a tablespace is a storage location that may contain indexes.",
+    "C": "A SQL function is a routine, and a tablespace is not a callable object.",
+    "D": "Backup tools such as pg_dump copy data but are not storage locations."
+   },
+   "topic": "Storage Structures"
+  },
+  {
+   "id": "ss3-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Row 1 occupies 100 bytes. A page is 8192 bytes with 192 bytes of header overhead. How many such rows fit per page (ignoring slot pointers)?",
+   "options": {
+    "A": "80",
+    "B": "81",
+    "C": "82",
+    "D": "100"
+   },
+   "answer": "A",
+   "explanation": "The usable space is 8192 minus 192 equals 8000 bytes, and 8000 divided by 100 gives 80 rows.",
+   "why": {
+    "A": "Correct: The usable space is 8192 minus 192 equals 8000 bytes, and 8000 divided by 100 gives 80 rows.",
+    "B": "81 would need 8100 bytes, which is more than the 8000 bytes of usable space after the header.",
+    "C": "82 would need 8200 bytes, which is more than the page can hold even before counting the header.",
+    "D": "100 rows would need 10000 bytes, which exceeds the whole 8192-byte page."
+   },
+   "topic": "Storage Structures"
+  },
+  {
+   "id": "ss3-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "A table has many deletes and updates and its file is larger than its live data. Which maintenance operation reclaims space?",
+   "options": {
+    "A": "VACUUM FULL (PostgreSQL) or table reorganisation / shrink",
+    "B": "Changing the font",
+    "C": "Adding another user",
+    "D": "Disabling indexes permanently"
+   },
+   "answer": "A",
+   "explanation": "Reclaiming dead space rewrites the table and releases unused space, and regular vacuum prevents bloat.",
+   "why": {
+    "A": "Correct: Reclaiming dead space rewrites the table and releases unused space, and regular vacuum prevents bloat.",
+    "B": "Fonts affect client display and have no effect on database file size.",
+    "C": "Adding users does not release the space occupied by dead rows.",
+    "D": "Disabling indexes does not shrink table storage and would slow queries."
+   },
+   "topic": "Storage Structures"
+  },
+  {
+   "id": "ss3-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "What is a B-tree index structure designed to do?",
+   "options": {
+    "A": "Keep keys sorted and allow efficient search, insert and range scans",
+    "B": "Store images",
+    "C": "Encrypt passwords",
+    "D": "Schedule backups"
+   },
+   "answer": "A",
+   "explanation": "A balanced tree gives logarithmic search time and supports ordered scans.",
+   "why": {
+    "A": "Correct: A balanced tree gives logarithmic search time and supports ordered scans.",
+    "B": "Images are stored as binary data and are not what index structures hold.",
+    "C": "Encryption uses cryptographic algorithms and not tree indexes.",
+    "D": "Backups are scheduled with jobs and not with indexes. So the option \"Schedule backups\" is wrong here; the correct choice is \"Keep keys sorted and allow efficient search, insert and r...\"."
+   },
+   "topic": "Storage Structures"
+  },
+  {
+   "id": "ss3-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does RAID 1 provide?",
+   "options": {
+    "A": "Mirroring, so data is duplicated across two disks",
+    "B": "Striping with no redundancy",
+    "C": "Parity across 3 or more disks only",
+    "D": "Compression"
+   },
+   "answer": "A",
+   "explanation": "RAID 1 writes the same data to two disks, tolerating loss of one.",
+   "why": {
+    "A": "Correct: RAID 1 writes the same data to two disks, tolerating loss of one.",
+    "B": "Striping without redundancy is RAID 0, which improves speed but loses all data if a disk fails.",
+    "C": "Distributed parity across three or more disks describes RAID 5, not mirroring.",
+    "D": "RAID levels do not compress data; they provide performance or redundancy."
+   },
+   "topic": "Storage Structures"
+  },
+  {
+   "id": "ss3-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "For a database transaction log, which disk configuration is usually recommended?",
+   "options": {
+    "A": "A fast, separate volume with sequential write performance and redundancy",
+    "B": "The same slow disk as backups",
+    "C": "A removable USB stick",
+    "D": "Network share without redundancy"
+   },
+   "answer": "A",
+   "explanation": "Logs are written sequentially and flushed at commit, so dedicated fast redundant storage helps both speed and safety.",
+   "why": {
+    "A": "Correct: Logs are written sequentially and flushed at commit, so dedicated fast redundant storage helps both speed and safety.",
+    "B": "Putting logs on slow backup disks would delay every commit and harm performance.",
+    "C": "A removable USB stick is slow and unreliable and could be unplugged during operation.",
+    "D": "A share without redundancy risks losing log data, which is critical for recovery."
+   },
+   "topic": "Storage Structures"
+  }
+ ]
+}

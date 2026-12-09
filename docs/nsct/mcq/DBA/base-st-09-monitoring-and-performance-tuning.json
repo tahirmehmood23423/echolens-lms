@@ -1,0 +1,246 @@
+{
+ "course": "DBA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ma8-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "Which metric indicates how often requested data pages are found in memory instead of read from disk?",
+   "options": {
+    "A": "Buffer cache hit ratio",
+    "B": "Disk RPM",
+    "C": "Screen refresh rate",
+    "D": "Network cable length"
+   },
+   "answer": "A",
+   "explanation": "A high hit ratio means fewer slow disk reads, which is a sign of efficient memory use.",
+   "why": {
+    "A": "Correct: A high hit ratio means fewer slow disk reads, which is a sign of efficient memory use.",
+    "B": "Disk RPM is a hardware specification and not a measure of cache efficiency.",
+    "C": "Screen refresh rate describes display hardware and has no link to database caching.",
+    "D": "Cable length is a physical network property that does not measure caching."
+   },
+   "topic": "Monitoring and Performance Tuning"
+  },
+  {
+   "id": "ma8-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Which PostgreSQL view shows currently running sessions and their queries?",
+   "options": {
+    "A": "pg_stat_activity",
+    "B": "pg_hba.conf",
+    "C": "pg_dump",
+    "D": "pg_basebackup"
+   },
+   "answer": "A",
+   "explanation": "pg_stat_activity lists each backend process with state, query text and wait information.",
+   "why": {
+    "A": "Correct: pg_stat_activity lists each backend process with state, query text and wait information.",
+    "B": "pg_hba.conf is a configuration file for client authentication, not a monitoring view.",
+    "C": "pg_dump is a backup utility and not a live monitoring tool. So the option \"pg_dump\" is wrong here; the correct choice is \"pg_stat_activity\".",
+    "D": "pg_basebackup takes physical base backups for replication or PITR, not session statistics."
+   },
+   "topic": "Monitoring and Performance Tuning"
+  },
+  {
+   "id": "ma8-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What is the first step of a sound tuning methodology?",
+   "options": {
+    "A": "Measure and establish a baseline, then identify the bottleneck",
+    "B": "Change many parameters at once",
+    "C": "Buy new hardware immediately",
+    "D": "Disable monitoring"
+   },
+   "answer": "A",
+   "explanation": "Without baseline measurements one cannot tell what is slow or whether a change helped.",
+   "why": {
+    "A": "Correct: Without baseline measurements one cannot tell what is slow or whether a change helped.",
+    "B": "Changing many settings together makes it impossible to know which change helped or harmed.",
+    "C": "New hardware may not address the real cause, such as a missing index, and costs money.",
+    "D": "Disabling monitoring would remove the data needed for tuning."
+   },
+   "topic": "Monitoring and Performance Tuning"
+  },
+  {
+   "id": "ma8-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A query is slow due to a full table scan on a large table filtered by customer_id. Which action most likely helps?",
+   "options": {
+    "A": "Create an index on customer_id",
+    "B": "Add more users",
+    "C": "Reduce the font size in reports",
+    "D": "Restart the server daily"
+   },
+   "answer": "A",
+   "explanation": "An index lets the optimiser locate matching rows without scanning the entire table.",
+   "why": {
+    "A": "Correct: An index lets the optimiser locate matching rows without scanning the entire table.",
+    "B": "Adding users increases load and does not remove the scan. So the option \"Add more users\" is wrong here; the correct choice is \"Create an index on customer_id\".",
+    "C": "Font size in reports has no influence on query execution. So the option \"Reduce the font size in reports\" is wrong here; the correct choice is \"Create an index on customer_id\".",
+    "D": "Restarting does not change the plan; the scan will come back after restart."
+   },
+   "topic": "Monitoring and Performance Tuning"
+  },
+  {
+   "id": "ma8-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Which wait type typically indicates that sessions are blocked by locks held by other transactions?",
+   "options": {
+    "A": "Lock waits",
+    "B": "Idle waits",
+    "C": "Disk sleep of the printer",
+    "D": "Screen waits"
+   },
+   "answer": "A",
+   "explanation": "Lock waits show sessions queued for resources held by others, which suggests contention or long transactions.",
+   "why": {
+    "A": "Correct: Lock waits show sessions queued for resources held by others, which suggests contention or long transactions.",
+    "B": "Idle waits show sessions simply waiting for client work and are not a sign of blocking.",
+    "C": "Printer states are not database wait events. So the option \"Disk sleep of the printer\" is wrong here; the correct choice is \"Lock waits\".",
+    "D": "Screen waits are not a database performance category. So the option \"Screen waits\" is wrong here; the correct choice is \"Lock waits\"."
+   },
+   "topic": "Monitoring and Performance Tuning"
+  },
+  {
+   "id": "ma8-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What does updating optimiser statistics (for example ANALYZE) help with?",
+   "options": {
+    "A": "Gives the optimiser accurate row counts and distributions for choosing good plans",
+    "B": "Compresses the database",
+    "C": "Encrypts data",
+    "D": "Deletes old logs"
+   },
+   "answer": "A",
+   "explanation": "Outdated statistics lead to bad cardinality estimates and poor plans.",
+   "why": {
+    "A": "Correct: Outdated statistics lead to bad cardinality estimates and poor plans.",
+    "B": "Statistics collection does not compress data; it just gathers information.",
+    "C": "Encryption is a different security feature. So the option \"Encrypts data\" is wrong here; the correct choice is \"Gives the optimiser accurate row counts and distributions...\".",
+    "D": "Log deletion is housekeeping unrelated to statistics gathering."
+   },
+   "topic": "Monitoring and Performance Tuning"
+  },
+  {
+   "id": "ma8-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "CPU is at 100% while disk and memory are low. A top query runs a function on every row of a million-row table in the WHERE clause. What is the best first tuning step?",
+   "options": {
+    "A": "Rewrite the query to avoid per-row functions on indexed columns (make it sargable) and check the plan",
+    "B": "Add RAM",
+    "C": "Add more disks",
+    "D": "Increase network bandwidth"
+   },
+   "answer": "A",
+   "explanation": "Applying functions to columns prevents index use and wastes CPU, so a sargable predicate reduces CPU load.",
+   "why": {
+    "A": "Correct: Applying functions to columns prevents index use and wastes CPU, so a sargable predicate reduces CPU load.",
+    "B": "More RAM addresses memory shortages, but memory usage was already low.",
+    "C": "More disks help I/O-bound workloads, whereas disk usage here is low.",
+    "D": "Network bandwidth does not influence CPU-bound query evaluation inside the server."
+   },
+   "topic": "Monitoring and Performance Tuning"
+  },
+  {
+   "id": "ma8-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "Which tool is Oracle's built-in framework for performance snapshots and reports?",
+   "options": {
+    "A": "AWR (Automatic Workload Repository)",
+    "B": "pg_stat_activity",
+    "C": "SQL Profiler only",
+    "D": "mysqladmin"
+   },
+   "answer": "A",
+   "explanation": "AWR captures performance statistics at intervals and produces reports for tuning analysis.",
+   "why": {
+    "A": "Correct: AWR captures performance statistics at intervals and produces reports for tuning analysis.",
+    "B": "pg_stat_activity belongs to PostgreSQL and is not an Oracle tool.",
+    "C": "SQL Server Profiler is a Microsoft tool for tracing SQL Server events.",
+    "D": "mysqladmin is a MySQL administration utility and has nothing to do with Oracle."
+   },
+   "topic": "Monitoring and Performance Tuning"
+  },
+  {
+   "id": "ma8-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Why should changes be made one at a time during tuning?",
+   "options": {
+    "A": "So the effect of each change can be measured and rolled back if harmful",
+    "B": "To waste time",
+    "C": "Because DBMS accepts only one change",
+    "D": "To avoid backups"
+   },
+   "answer": "A",
+   "explanation": "Single changes allow clear cause-effect analysis and easy undo.",
+   "why": {
+    "A": "Correct: Single changes allow clear cause-effect analysis and easy undo.",
+    "B": "Tuning one change at a time exists to give clear cause and effect, so deliberately wasting time is not a purpose of the practice.",
+    "C": "A DBMS can accept many parameter changes at once, though doing so is bad practice.",
+    "D": "Backups are unaffected and remain necessary. So the option \"To avoid backups\" is wrong here; the correct choice is \"So the effect of each change can be measured and rolled b...\"."
+   },
+   "topic": "Monitoring and Performance Tuning"
+  },
+  {
+   "id": "ma8-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Which indicator is most useful to detect a growing storage problem early?",
+   "options": {
+    "A": "Trend of database and log file size over time with alert thresholds",
+    "B": "Number of keyboard keys",
+    "C": "Server paint colour",
+    "D": "Count of desktop icons"
+   },
+   "answer": "A",
+   "explanation": "Tracking growth lets the DBA add space before the database runs out and stops accepting writes.",
+   "why": {
+    "A": "Correct: Tracking growth lets the DBA add space before the database runs out and stops accepting writes.",
+    "B": "Keyboard keys are a fixed hardware property that says nothing about storage consumption.",
+    "C": "Paint colour is irrelevant to resource monitoring. So the option \"Server paint colour\" is wrong here; the correct choice is \"Trend of database and log file size over time with alert ...\".",
+    "D": "Icon counts on desktops are unrelated to database storage usage."
+   },
+   "topic": "Monitoring and Performance Tuning"
+  }
+ ]
+}

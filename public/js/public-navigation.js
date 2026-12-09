@@ -26,17 +26,10 @@
   window.addEventListener('hashchange', update);
 
   /* ── Signed-in visitors: the Login button becomes "My Account" ── */
-  const login = nav.querySelector('[data-public-login]');
   const accountLink = (me) => {
     if (!me || !me.id) return;
     nav.querySelectorAll('[data-public-login]').forEach(a => { a.textContent = 'My Account'; a.href = '/home'; a.dataset.account = '1'; });
     nav.querySelectorAll('.public-nav-account a[href$="#signup"]').forEach(a => { a.hidden = true; a.style.display = 'none'; });
-    if (!login) {
-      const a = document.createElement('a');
-      a.className = 'nlink'; a.href = '/home'; a.textContent = 'My Account';
-      const slot = nav.querySelector('.public-nav-account');
-      if (slot) nav.insertBefore(a, slot); else nav.appendChild(a);
-    }
   };
   fetch('/api/auth/me', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(accountLink).catch(() => {});
 

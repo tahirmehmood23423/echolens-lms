@@ -5739,6 +5739,7 @@ app.get('/reset-password', (req, res) => res.sendFile(path.join(__dirname, 'publ
 app.get('/recruiter-signup', (req, res) => res.sendFile(path.join(__dirname, 'public', 'recruiter-signup.html')));
 require('./legal-pages').register(app); // Legal/information pages; no persistence access.
 app.get('/home', (req, res) => res.sendFile(path.join(__dirname, 'public', 'home.html')));
+app.get('/practice', (req, res) => res.sendFile(path.join(__dirname, 'public', 'practice.html')));
 app.get('/dashboard', (req, res) => res.sendFile(path.join(__dirname, 'public', 'dashboard.html')));
 // Same single-page app as /dashboard, unauthenticated at the HTML level
 // exactly like every other page here (see the api() helper's 401 handler

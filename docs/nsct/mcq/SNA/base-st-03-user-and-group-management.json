@@ -1,0 +1,246 @@
+{
+ "course": "SNA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ua2-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "Which file stores Linux user account information (user name, UID, home directory, shell)?",
+   "options": {
+    "A": "/etc/passwd",
+    "B": "/etc/shadow",
+    "C": "/etc/group",
+    "D": "/etc/hosts"
+   },
+   "answer": "A",
+   "explanation": "Each line in /etc/passwd defines one account with seven colon-separated fields.",
+   "why": {
+    "A": "Correct: Each line in /etc/passwd defines one account with seven colon-separated fields.",
+    "B": "/etc/shadow stores hashed passwords and ageing information, not the account's shell or home.",
+    "C": "/etc/group lists groups and their members rather than user accounts.",
+    "D": "/etc/hosts maps names to IP addresses and has no user data. So the option \"/etc/hosts\" is wrong here; the correct choice is \"/etc/passwd\"."
+   },
+   "topic": "User and Group Management"
+  },
+  {
+   "id": "ua2-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which command creates a user alice with a home directory and bash shell on Linux?",
+   "options": {
+    "A": "sudo useradd -m -s /bin/bash alice",
+    "B": "sudo adduser -d alice -x",
+    "C": "mkuser alice --home",
+    "D": "sudo usermod -c alice"
+   },
+   "answer": "A",
+   "explanation": "useradd -m creates the home directory and -s selects the login shell.",
+   "why": {
+    "A": "Correct: useradd -m creates the home directory and -s selects the login shell.",
+    "B": "The adduser flags used here (-d without a path and -x) are not valid ways to create an account with a home and shell.",
+    "C": "mkuser is not a standard Linux account creation command. So the option \"mkuser alice --home\" is wrong here; the correct choice is \"sudo useradd -m -s /bin/bash alice\".",
+    "D": "usermod modifies an existing account, and -c only sets the comment field."
+   },
+   "topic": "User and Group Management"
+  },
+  {
+   "id": "ua2-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A file has permissions rwxr-x--- (octal). What is the octal value?",
+   "options": {
+    "A": "750",
+    "B": "755",
+    "C": "640",
+    "D": "570"
+   },
+   "answer": "A",
+   "explanation": "rwx is 7, r-x is 5 and --- is 0, giving 750.",
+   "why": {
+    "A": "Correct: rwx is 7, r-x is 5 and --- is 0, giving 750.",
+    "B": "755 would allow others to read and execute, but the last triplet is --- so others have no access.",
+    "C": "640 would be rw-r-----, which gives the owner no execute permission.",
+    "D": "570 would give the owner r-x and the group rwx, which reverses the permissions shown."
+   },
+   "topic": "User and Group Management"
+  },
+  {
+   "id": "ua2-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which command changes the owner of a file to bob and group to staff?",
+   "options": {
+    "A": "chown bob:staff file.txt",
+    "B": "chmod bob:staff file.txt",
+    "C": "chgrp bob file.txt staff",
+    "D": "usermod bob staff"
+   },
+   "answer": "A",
+   "explanation": "chown accepts owner:group and changes both.",
+   "why": {
+    "A": "Correct: chown accepts owner:group and changes both.",
+    "B": "chmod changes permission bits and does not accept owner and group names.",
+    "C": "chgrp sets only the group, and the argument order given is wrong.",
+    "D": "usermod modifies account properties and does not change a file's ownership."
+   },
+   "topic": "User and Group Management"
+  },
+  {
+   "id": "ua2-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which Windows tool is used on a domain controller to create and manage domain user accounts?",
+   "options": {
+    "A": "Active Directory Users and Computers",
+    "B": "Task Manager",
+    "C": "Disk Cleanup",
+    "D": "Device Manager"
+   },
+   "answer": "A",
+   "explanation": "ADUC provides a console for managing users, groups and organisational units in AD.",
+   "why": {
+    "A": "Correct: ADUC provides a console for managing users, groups and organisational units in AD.",
+    "B": "Task Manager lists and ends processes and services, not user accounts in the directory.",
+    "C": "Disk Cleanup removes temporary files to free space. So the option \"Disk Cleanup\" is wrong here; the correct choice is \"Active Directory Users and Computers\".",
+    "D": "Device Manager manages hardware drivers. So the option \"Device Manager\" is wrong here; the correct choice is \"Active Directory Users and Computers\"."
+   },
+   "topic": "User and Group Management"
+  },
+  {
+   "id": "ua2-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does the setuid bit on an executable do on Linux?",
+   "options": {
+    "A": "Runs the program with the privileges of the file owner instead of the user running it",
+    "B": "Prevents anyone from running it",
+    "C": "Makes the file read-only",
+    "D": "Deletes the file after use"
+   },
+   "answer": "A",
+   "explanation": "Programs like passwd use setuid root so ordinary users can change their password in protected files.",
+   "why": {
+    "A": "Correct: Programs like passwd use setuid root so ordinary users can change their password in protected files.",
+    "B": "The setuid bit does not block execution, since it changes which identity is used.",
+    "C": "File mode read-only is set by removing write permission, not with setuid.",
+    "D": "Setuid has no automatic deletion behaviour. So the option \"Deletes the file after use\" is wrong here; the correct choice is \"Runs the program with the privileges of the file owner in...\"."
+   },
+   "topic": "User and Group Management"
+  },
+  {
+   "id": "ua2-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "User carol must read files in /srv/data owned by group finance but she is not in that group. What is the least intrusive fix?",
+   "options": {
+    "A": "Add carol to the finance group with usermod -aG finance carol",
+    "B": "chmod 777 /srv/data",
+    "C": "Make carol the owner of /srv",
+    "D": "Give carol the root password"
+   },
+   "answer": "A",
+   "explanation": "Group membership gives exactly the group's permissions and nothing more, so it follows least privilege.",
+   "why": {
+    "A": "Correct: Group membership gives exactly the group's permissions and nothing more, so it follows least privilege.",
+    "B": "chmod 777 gives every user full access, which is excessive and insecure.",
+    "C": "Changing ownership of /srv would affect the whole tree and break other access rules.",
+    "D": "The root password gives complete control, far beyond reading files."
+   },
+   "topic": "User and Group Management"
+  },
+  {
+   "id": "ua2-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "Which command shows which groups the user currently logged in belongs to?",
+   "options": {
+    "A": "id or groups",
+    "B": "who -a only",
+    "C": "ls -g",
+    "D": "passwd -g"
+   },
+   "answer": "A",
+   "explanation": "id prints the UID, GID and all supplementary groups, and groups prints the group names.",
+   "why": {
+    "A": "Correct: id prints the UID, GID and all supplementary groups, and groups prints the group names.",
+    "B": "who -a shows logged-in sessions, not group membership. So the option \"who -a only\" is wrong here; the correct choice is \"id or groups\".",
+    "C": "ls -g lists files with group information and does not show a user's groups.",
+    "D": "passwd -g is not how to list groups; passwd changes passwords."
+   },
+   "topic": "User and Group Management"
+  },
+  {
+   "id": "ua2-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which command locks a Linux user account so the password can no longer be used to log in?",
+   "options": {
+    "A": "sudo usermod -L bob",
+    "B": "sudo userdel -r bob",
+    "C": "sudo chmod 000 bob",
+    "D": "sudo kill bob"
+   },
+   "answer": "A",
+   "explanation": "usermod -L puts a ! in front of the password hash, which disables password login.",
+   "why": {
+    "A": "Correct: usermod -L puts a ! in front of the password hash, which disables password login.",
+    "B": "userdel -r deletes the account and its home directory, not just locking it.",
+    "C": "chmod works on files and cannot lock an account by name this way.",
+    "D": "kill signals processes by PID and does not lock accounts. So the option \"sudo kill bob\" is wrong here; the correct choice is \"sudo usermod -L bob\"."
+   },
+   "topic": "User and Group Management"
+  },
+  {
+   "id": "ua2-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which sudo configuration file should be edited with visudo?",
+   "options": {
+    "A": "/etc/sudoers",
+    "B": "/etc/fstab",
+    "C": "/etc/ssh/sshd_config",
+    "D": "/etc/resolv.conf"
+   },
+   "answer": "A",
+   "explanation": "visudo locks and syntax-checks /etc/sudoers so a typo does not lock out administrators.",
+   "why": {
+    "A": "Correct: visudo locks and syntax-checks /etc/sudoers so a typo does not lock out administrators.",
+    "B": "/etc/fstab defines mounts, and a mistake there can prevent booting, but it is not for sudo.",
+    "C": "sshd_config configures the SSH daemon and is edited with a normal editor and tested with sshd -t.",
+    "D": "/etc/resolv.conf lists DNS resolvers. So the option \"/etc/resolv.conf\" is wrong here; the correct choice is \"/etc/sudoers\"."
+   },
+   "topic": "User and Group Management"
+  }
+ ]
+}

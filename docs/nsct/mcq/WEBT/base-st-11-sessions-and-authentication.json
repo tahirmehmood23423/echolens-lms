@@ -1,0 +1,246 @@
+{
+ "course": "WEBT",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "sa10-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "HTTP is stateless. Which mechanism lets a server recognise a returning user across requests?",
+   "options": {
+    "A": "A session identifier stored in a cookie",
+    "B": "The browser's back button",
+    "C": "The CSS file",
+    "D": "The IP address alone"
+   },
+   "answer": "A",
+   "explanation": "The server stores session data keyed by an ID, and the browser returns the ID with each request in a cookie.",
+   "why": {
+    "A": "Correct: The server stores session data keyed by an ID, and the browser returns the ID with each request in a cookie.",
+    "B": "The back button only navigates browser history and sends no identity to the server.",
+    "C": "CSS only describes how pages look and carries no user identity information, so it cannot let the server recognise a returning user.",
+    "D": "IP addresses are shared by many users behind NAT and change over time, so they are not reliable identifiers."
+   },
+   "topic": "Sessions and Authentication"
+  },
+  {
+   "id": "sa10-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the difference between authentication and authorisation?",
+   "options": {
+    "A": "Authentication verifies who you are; authorisation decides what you may do",
+    "B": "Authentication decides what you can do; authorisation verifies identity",
+    "C": "They are identical",
+    "D": "Authentication is only for admins"
+   },
+   "answer": "A",
+   "explanation": "Logging in proves identity, and permission checks afterwards determine allowed actions.",
+   "why": {
+    "A": "Correct: Logging in proves identity, and permission checks afterwards determine allowed actions.",
+    "B": "This definition is swapped; authorisation is the permission step that follows identification.",
+    "C": "They are separate steps, as a user may be authenticated but still denied access to a resource.",
+    "D": "Every user type must authenticate; it is not restricted to admins."
+   },
+   "topic": "Sessions and Authentication"
+  },
+  {
+   "id": "sa10-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which is the recommended way to store user passwords?",
+   "options": {
+    "A": "Hash with a slow salted algorithm such as bcrypt, scrypt or Argon2",
+    "B": "Store in plain text",
+    "C": "Encrypt with a reversible key stored next to the data",
+    "D": "Hash with unsalted MD5"
+   },
+   "answer": "A",
+   "explanation": "Slow adaptive hashing with a unique salt makes brute-force and rainbow-table attacks expensive.",
+   "why": {
+    "A": "Correct: Slow adaptive hashing with a unique salt makes brute-force and rainbow-table attacks expensive.",
+    "B": "Plain text exposes every password immediately if the database leaks.",
+    "C": "Reversible encryption with a nearby key lets an attacker who steals the data also steal the key and decrypt all passwords.",
+    "D": "MD5 is fast and broken, and without salt identical passwords produce identical hashes that can be looked up in rainbow tables."
+   },
+   "topic": "Sessions and Authentication"
+  },
+  {
+   "id": "sa10-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which cookie attribute prevents JavaScript from reading the cookie, reducing the impact of XSS on session theft?",
+   "options": {
+    "A": "HttpOnly",
+    "B": "Secure",
+    "C": "SameSite=None",
+    "D": "Max-Age"
+   },
+   "answer": "A",
+   "explanation": "HttpOnly hides the cookie from document.cookie so injected scripts cannot read it.",
+   "why": {
+    "A": "Correct: HttpOnly hides the cookie from document.cookie so injected scripts cannot read it.",
+    "B": "Secure only restricts the cookie to HTTPS connections; scripts can still read it.",
+    "C": "SameSite=None allows cross-site sending, which does not block script access and loosens CSRF protection.",
+    "D": "Max-Age sets lifetime and does not control script visibility."
+   },
+   "topic": "Sessions and Authentication"
+  },
+  {
+   "id": "sa10-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is a JSON Web Token (JWT) typically made of?",
+   "options": {
+    "A": "Header, payload and signature, encoded in Base64URL and separated by dots",
+    "B": "A password and a username",
+    "C": "A CSS file and a script",
+    "D": "An encrypted database dump"
+   },
+   "answer": "A",
+   "explanation": "The signature lets the server verify that the header and payload have not been altered.",
+   "why": {
+    "A": "Correct: The signature lets the server verify that the header and payload have not been altered.",
+    "B": "Credentials are not the structure of a JWT, which carries claims rather than a password.",
+    "C": "CSS files and scripts are page resources downloaded by the browser, and neither is part of the header, payload or signature structure of a token.",
+    "D": "A JWT is a compact signed token holding claims and is not an encrypted export of a database, which would be far larger and unrelated."
+   },
+   "topic": "Sessions and Authentication"
+  },
+  {
+   "id": "sa10-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which statement about JWT payloads is correct?",
+   "options": {
+    "A": "They are encoded, not encrypted, so sensitive data should not be placed in them (unless using JWE)",
+    "B": "They are always encrypted",
+    "C": "They can only hold a single number",
+    "D": "They can never expire"
+   },
+   "answer": "A",
+   "explanation": "Base64URL encoding is reversible by anyone, so the payload is readable by the client and any observer.",
+   "why": {
+    "A": "Correct: Base64URL encoding is reversible by anyone, so the payload is readable by the client and any observer.",
+    "B": "A standard signed JWT (JWS) is not encrypted; encryption needs the separate JWE standard.",
+    "C": "Payloads hold JSON claims such as sub, exp and roles, not just one number.",
+    "D": "The exp claim sets an expiry time, and tokens normally should expire."
+   },
+   "topic": "Sessions and Authentication"
+  },
+  {
+   "id": "sa10-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "A site stores the session ID in a cookie without the SameSite attribute and a user is tricked into visiting a malicious page that submits a form to the bank. What attack is this?",
+   "options": {
+    "A": "Cross-Site Request Forgery (CSRF)",
+    "B": "SQL injection",
+    "C": "Directory traversal",
+    "D": "Buffer overflow"
+   },
+   "answer": "A",
+   "explanation": "The browser automatically attaches the victim's cookie to the forged request, so the server thinks it is legitimate. SameSite and CSRF tokens mitigate this.",
+   "why": {
+    "A": "Correct: The browser automatically attaches the victim's cookie to the forged request, so the server thinks it is legitimate. SameSite and CSRF tokens mitigate this.",
+    "B": "SQL injection manipulates database queries through input and does not rely on the victim's cookies.",
+    "C": "Directory traversal uses ../ sequences to read files outside the web root and is unrelated to forged form submissions.",
+    "D": "A buffer overflow exploits memory handling in native code and is not how browsers submit cross-site forms."
+   },
+   "topic": "Sessions and Authentication"
+  },
+  {
+   "id": "sa10-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "Which protocol is widely used for delegated authorisation, letting an app access a user's data at another service without sharing the password?",
+   "options": {
+    "A": "OAuth 2.0",
+    "B": "FTP",
+    "C": "SNMP",
+    "D": "Telnet"
+   },
+   "answer": "A",
+   "explanation": "OAuth 2.0 issues access tokens to a client after the user consents, so credentials are never given to the client.",
+   "why": {
+    "A": "Correct: OAuth 2.0 issues access tokens to a client after the user consents, so credentials are never given to the client.",
+    "B": "FTP transfers files and has no delegated authorisation model.",
+    "C": "SNMP is for managing network devices and does not handle user consent.",
+    "D": "Telnet is an unencrypted remote terminal protocol, not an authorisation framework."
+   },
+   "topic": "Sessions and Authentication"
+  },
+  {
+   "id": "sa10-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the purpose of session expiry and regenerating the session ID after login?",
+   "options": {
+    "A": "To limit the window for hijacking and prevent session fixation",
+    "B": "To make pages load faster",
+    "C": "To change the database schema",
+    "D": "To compress cookies"
+   },
+   "answer": "A",
+   "explanation": "A fresh ID after login invalidates any ID an attacker planted beforehand, and expiry limits how long a stolen ID is usable.",
+   "why": {
+    "A": "Correct: A fresh ID after login invalidates any ID an attacker planted beforehand, and expiry limits how long a stolen ID is usable.",
+    "B": "Session regeneration adds negligible work and is not a performance measure.",
+    "C": "Regenerating or expiring session IDs only changes the identifier and lifetime of the session and never alters the structure of database tables.",
+    "D": "Cookies are not compressed by regeneration; it only changes the identifier."
+   },
+   "topic": "Sessions and Authentication"
+  },
+  {
+   "id": "sa10-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is multi-factor authentication (MFA)?",
+   "options": {
+    "A": "Requiring two or more independent proofs such as something you know, have or are",
+    "B": "Using a very long password",
+    "C": "Logging in twice with the same password",
+    "D": "Using two usernames"
+   },
+   "answer": "A",
+   "explanation": "Combining a password with a code from a device or a fingerprint makes a stolen password alone insufficient.",
+   "why": {
+    "A": "Correct: Combining a password with a code from a device or a fingerprint makes a stolen password alone insufficient.",
+    "B": "A long password is still a single factor, since it is only something you know.",
+    "C": "Repeating the same factor does not add independent evidence of identity.",
+    "D": "Two usernames do not prove anything extra about the person logging in."
+   },
+   "topic": "Sessions and Authentication"
+  }
+ ]
+}

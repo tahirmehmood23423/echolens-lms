@@ -1,0 +1,246 @@
+{
+ "course": "DBA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "da1-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "In the ANSI/SPARC three-schema architecture, which level describes how data is physically stored?",
+   "options": {
+    "A": "Internal schema",
+    "B": "Conceptual schema",
+    "C": "External schema",
+    "D": "Network schema"
+   },
+   "answer": "A",
+   "explanation": "The internal level deals with storage structures, file organisations and access paths.",
+   "why": {
+    "A": "Correct: The internal level deals with storage structures, file organisations and access paths.",
+    "B": "The conceptual schema describes the logical structure of the entire database, independent of physical storage.",
+    "C": "External schemas are user views that present part of the data to particular applications or users.",
+    "D": "There is no network level in the ANSI/SPARC model; the three levels are external, conceptual and internal."
+   },
+   "topic": "DBMS Architecture"
+  },
+  {
+   "id": "da1-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does logical data independence mean?",
+   "options": {
+    "A": "Changes to the conceptual schema do not require changes to external views or applications",
+    "B": "Changes to hardware do not affect any data",
+    "C": "Data can be stored without a schema",
+    "D": "Users never need to log in"
+   },
+   "answer": "A",
+   "explanation": "Logical independence lets the DBA modify the conceptual schema, for example adding a column, without rewriting external views.",
+   "why": {
+    "A": "Correct: Logical independence lets the DBA modify the conceptual schema, for example adding a column, without rewriting external views.",
+    "B": "Hardware and storage changes not affecting the conceptual level is physical data independence, a different property.",
+    "C": "Storing data with no schema describes schema-less systems and is not what logical independence refers to.",
+    "D": "Authentication is a security matter unrelated to the isolation of schema levels."
+   },
+   "topic": "DBMS Architecture"
+  },
+  {
+   "id": "da1-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which DBMS component translates a SQL query into an efficient execution plan?",
+   "options": {
+    "A": "Query optimiser",
+    "B": "Buffer manager",
+    "C": "Lock manager",
+    "D": "Log writer"
+   },
+   "answer": "A",
+   "explanation": "The optimiser evaluates candidate plans using statistics and picks the one with the lowest estimated cost.",
+   "why": {
+    "A": "Correct: The optimiser evaluates candidate plans using statistics and picks the one with the lowest estimated cost.",
+    "B": "The buffer manager moves pages between disk and memory and does not choose how a query is executed.",
+    "C": "The lock manager coordinates concurrent access and cannot decide the access paths used by a query.",
+    "D": "The log writer records changes for recovery and does not generate plans for query execution."
+   },
+   "topic": "DBMS Architecture"
+  },
+  {
+   "id": "da1-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which ACID property is enforced mainly through locking or multi-version concurrency control?",
+   "options": {
+    "A": "Isolation",
+    "B": "Atomicity",
+    "C": "Durability",
+    "D": "Consistency of schema names"
+   },
+   "answer": "A",
+   "explanation": "Isolation ensures concurrent transactions do not see each other's intermediate states, implemented with locks or MVCC.",
+   "why": {
+    "A": "Correct: Isolation ensures concurrent transactions do not see each other's intermediate states, implemented with locks or MVCC.",
+    "B": "Atomicity is mainly enforced through undo information in the transaction log so partial work can be rolled back.",
+    "C": "Durability is achieved by forcing committed log records to stable storage before reporting commit.",
+    "D": "Schema names are not an ACID property; consistency refers to moving between valid database states."
+   },
+   "topic": "DBMS Architecture"
+  },
+  {
+   "id": "da1-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "In a client-server DBMS, where is the query processed?",
+   "options": {
+    "A": "On the database server",
+    "B": "Always inside the client's browser",
+    "C": "On the network switch",
+    "D": "On the printer"
+   },
+   "answer": "A",
+   "explanation": "The server runs the DBMS engine, which parses, optimises and executes the query and returns results.",
+   "why": {
+    "A": "Correct: The server runs the DBMS engine, which parses, optimises and executes the query and returns results.",
+    "B": "Browsers do not execute database queries directly in this architecture, since clients send requests to the server.",
+    "C": "A network switch only forwards frames and has no ability to parse or run SQL.",
+    "D": "Printers output documents and are not involved in query processing."
+   },
+   "topic": "DBMS Architecture"
+  },
+  {
+   "id": "da1-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "What is the role of the write-ahead log (WAL) rule?",
+   "options": {
+    "A": "Log records describing a change must be written to stable storage before the changed data page is written",
+    "B": "Data pages must be written before log records",
+    "C": "Logs are optional for committed transactions",
+    "D": "Logs replace data files permanently"
+   },
+   "answer": "A",
+   "explanation": "Writing the log first lets the system redo or undo changes after a crash, guaranteeing atomicity and durability.",
+   "why": {
+    "A": "Correct: Writing the log first lets the system redo or undo changes after a crash, guaranteeing atomicity and durability.",
+    "B": "Writing data pages first would leave changes on disk with no log to undo them if the transaction aborted.",
+    "C": "Without logs, committed work could be lost in a crash, so they are essential rather than optional.",
+    "D": "Logs describe changes but do not replace the data files, which hold the actual stored tables and indexes."
+   },
+   "topic": "DBMS Architecture"
+  },
+  {
+   "id": "da1-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which component of a DBMS manages the in-memory cache of data pages?",
+   "options": {
+    "A": "Buffer manager",
+    "B": "Parser",
+    "C": "Report generator",
+    "D": "Backup scheduler"
+   },
+   "answer": "A",
+   "explanation": "The buffer manager keeps frequently used pages in memory to reduce disk I/O.",
+   "why": {
+    "A": "Correct: The buffer manager keeps frequently used pages in memory to reduce disk I/O.",
+    "B": "The parser checks SQL syntax and builds a parse tree, but it does not cache data pages.",
+    "C": "A report generator formats output for users and is not a core engine component that caches pages.",
+    "D": "A backup scheduler launches backup jobs on a timetable and does not manage the memory cache."
+   },
+   "topic": "DBMS Architecture"
+  },
+  {
+   "id": "da1-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does a data dictionary (system catalogue) contain?",
+   "options": {
+    "A": "Metadata about tables, columns, indexes, users and privileges",
+    "B": "The users' passwords in plain text",
+    "C": "Only backup files",
+    "D": "Application source code"
+   },
+   "answer": "A",
+   "explanation": "The catalogue stores definitions and structure that the DBMS uses to resolve names and enforce rules.",
+   "why": {
+    "A": "Correct: The catalogue stores definitions and structure that the DBMS uses to resolve names and enforce rules.",
+    "B": "Passwords must not be stored in plain text, and the catalogue stores hashed credentials at most.",
+    "C": "Backup files are separate objects stored outside the catalogue, which holds metadata about the database.",
+    "D": "Application source code is stored in repositories, though stored procedure definitions may be kept as metadata."
+   },
+   "topic": "DBMS Architecture"
+  },
+  {
+   "id": "da1-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which architecture lets multiple database servers share the same storage and work in parallel, as in Oracle RAC?",
+   "options": {
+    "A": "Shared-disk clustering",
+    "B": "Single-user desktop mode",
+    "C": "Flat file storage",
+    "D": "Peer-to-peer file sharing"
+   },
+   "answer": "A",
+   "explanation": "In shared-disk designs, several nodes access the same disks and coordinate with cache-fusion or locking.",
+   "why": {
+    "A": "Correct: In shared-disk designs, several nodes access the same disks and coordinate with cache-fusion or locking.",
+    "B": "Single-user desktop mode has one process using the database and offers no parallel server nodes.",
+    "C": "Flat files lack the transaction and coordination features required by clustered database servers.",
+    "D": "Peer-to-peer file sharing is a content distribution technique, not a database clustering architecture."
+   },
+   "topic": "DBMS Architecture"
+  },
+  {
+   "id": "da1-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which ACID property is violated if a crash leaves only half of a funds transfer applied?",
+   "options": {
+    "A": "Atomicity",
+    "B": "Durability",
+    "C": "Isolation",
+    "D": "Consistency of indexes only"
+   },
+   "answer": "A",
+   "explanation": "Atomicity requires that all operations in a transaction take effect or none do, so a half-applied transfer breaks it.",
+   "why": {
+    "A": "Correct: Atomicity requires that all operations in a transaction take effect or none do, so a half-applied transfer breaks it.",
+    "B": "Durability concerns committed data surviving failure, and here the transaction never completed so durability is not what failed.",
+    "C": "Isolation concerns visibility between concurrent transactions and is not about partial application after a crash.",
+    "D": "Index consistency is a storage detail, whereas the all-or-nothing rule for a transaction is a separate ACID property."
+   },
+   "topic": "DBMS Architecture"
+  }
+ ]
+}

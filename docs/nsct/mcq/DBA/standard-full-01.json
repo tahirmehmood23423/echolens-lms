@@ -1,0 +1,351 @@
+{
+ "course": "DBA",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A database changes by 5 GB per day. Full backup takes 10 hours and a differential contains cumulative changes since Sunday. What is the approximate size of Thursday night's differential (Sunday full)?",
+   "options": {
+    "A": "About 20 GB (four days of changes)",
+    "B": "5 GB",
+    "C": "25 GB",
+    "D": "About 40 GB"
+   },
+   "answer": "A",
+   "explanation": "Monday to Thursday is four days of cumulative changes, so 4 x 5 = 20 GB.",
+   "why": {
+    "A": "Correct: Monday to Thursday is four days of cumulative changes, so 4 x 5 = 20 GB.",
+    "B": "5 GB would be an incremental backup holding only one day, not a cumulative differential.",
+    "C": "25 GB would assume five days of changes, but there are only four days after Sunday by Thursday night.",
+    "D": "40 GB would double count the changes and does not match cumulative size."
+   },
+   "topic": "Backup Strategies"
+  },
+  {
+   "id": "sf-002",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Which sequence describes the ARIES-style recovery phases after a crash?",
+   "options": {
+    "A": "Analysis, Redo, Undo",
+    "B": "Undo, Redo, Analysis",
+    "C": "Redo, Analysis, Commit",
+    "D": "Backup, Restore, Ignore"
+   },
+   "answer": "A",
+   "explanation": "Analysis finds dirty pages and active transactions, redo repeats history, undo rolls back losers.",
+   "why": {
+    "A": "Correct: Analysis finds dirty pages and active transactions, redo repeats history, undo rolls back losers.",
+    "B": "Undoing before redoing would try to roll back changes that have not yet been repeated.",
+    "C": "A commit phase is not one of the ARIES recovery steps. So the option \"Redo, Analysis, Commit\" is wrong here; the correct choice is \"Analysis, Redo, Undo\".",
+    "D": "Backup and restore are media recovery, not crash recovery phases."
+   },
+   "topic": "Recovery"
+  },
+  {
+   "id": "sf-003",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "A table has 10 million rows. A query filters on status = 'ACTIVE' which matches 90% of rows. Why may the optimiser ignore an index on status?",
+   "options": {
+    "A": "A full scan is cheaper than millions of random index lookups when most rows match",
+    "B": "Indexes cannot be used on text",
+    "C": "The optimiser cannot read indexes",
+    "D": "Indexes are always ignored"
+   },
+   "answer": "A",
+   "explanation": "Low selectivity makes sequential scanning more efficient than index access for most of the table.",
+   "why": {
+    "A": "Correct: Low selectivity makes sequential scanning more efficient than index access for most of the table.",
+    "B": "Indexes work on text columns, and their selectivity decides the benefit.",
+    "C": "Optimisers read indexes routinely when they are beneficial. So the option \"The optimiser cannot read indexes\" is wrong here; the correct choice is \"A full scan is cheaper than millions of random index look...\".",
+    "D": "Indexes are used when selective, so they are not ignored always."
+   },
+   "topic": "Indexing and Query Optimisation"
+  },
+  {
+   "id": "sf-004",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Two data centres are linked by a 40 ms round-trip network. With synchronous replication, roughly how much latency does each commit add at least?",
+   "options": {
+    "A": "About 40 ms",
+    "B": "About 4 ms",
+    "C": "About 400 ms",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "The commit must wait for the acknowledgement across the link, so at least one round trip is added.",
+   "why": {
+    "A": "Correct: The commit must wait for the acknowledgement across the link, so at least one round trip is added.",
+    "B": "4 ms underestimates the delay, since the network alone takes 40 ms for a round trip.",
+    "C": "400 ms overestimates; a commit needs about one round trip rather than ten.",
+    "D": "Synchronous commit waits for the standby, so it adds latency rather than none."
+   },
+   "topic": "High Availability and Replication"
+  },
+  {
+   "id": "sf-005",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "A page has 8192 bytes, rows need 120 bytes each and 20% free space (fill factor 80) is reserved. How many rows fit per page?",
+   "options": {
+    "A": "54",
+    "B": "68",
+    "C": "80",
+    "D": "51"
+   },
+   "answer": "A",
+   "explanation": "Usable space is 8192 x 0.8 = 6553.6 bytes, and 6553.6 / 120 is 54.6, so 54 whole rows fit.",
+   "why": {
+    "A": "Correct: Usable space is 8192 x 0.8 = 6553.6 bytes, and 6553.6 / 120 is 54.6, so 54 whole rows fit.",
+    "B": "68 rows is 8192 / 120 rounded down and ignores the 20% space reserved by the fill factor.",
+    "C": "80 rows would need only about 100 bytes per row and has no basis in the figures given.",
+    "D": "51 rows would need about 128 bytes per row, which does not match the 120-byte row size."
+   },
+   "topic": "Storage Structures"
+  },
+  {
+   "id": "sf-006",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "User alice has SELECT via role analyst and the DBA also granted SELECT directly. The role is revoked from alice. Can she still read the table?",
+   "options": {
+    "A": "Yes, through the direct grant",
+    "B": "No, since all access ends",
+    "C": "Only after reboot",
+    "D": "Only on weekends"
+   },
+   "answer": "A",
+   "explanation": "Direct privileges are independent of role membership, so removing the role leaves the direct grant in place.",
+   "why": {
+    "A": "Correct: Direct privileges are independent of role membership, so removing the role leaves the direct grant in place.",
+    "B": "Access ends only when every source of the privilege is removed, and here a direct grant remains.",
+    "C": "Reboots do not alter privileges stored in the catalogue. So the option \"Only after reboot\" is wrong here; the correct choice is \"Yes, through the direct grant\".",
+    "D": "Privileges have no weekend condition unless explicitly configured."
+   },
+   "topic": "User and Privilege Management"
+  },
+  {
+   "id": "sf-007",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "Which combination best satisfies a requirement to prove data was not altered in backups stored off-site?",
+   "options": {
+    "A": "Encrypt and checksum or sign the backups and restrict access",
+    "B": "Store them unencrypted on a public share",
+    "C": "Delete after one day",
+    "D": "Compress only"
+   },
+   "answer": "A",
+   "explanation": "Integrity checks detect tampering and encryption and access control prevent exposure.",
+   "why": {
+    "A": "Correct: Integrity checks detect tampering and encryption and access control prevent exposure.",
+    "B": "A public share allows anyone to read or modify files. So the option \"Store them unencrypted on a public share\" is wrong here; the correct choice is \"Encrypt and checksum or sign the backups and restrict access\".",
+    "C": "Deleting after a day removes the backups and the ability to restore.",
+    "D": "Compression reduces size but offers no tamper detection. So the option \"Compress only\" is wrong here; the correct choice is \"Encrypt and checksum or sign the backups and restrict access\"."
+   },
+   "topic": "Database Security and Auditing"
+  },
+  {
+   "id": "sf-008",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "Average disk latency is 25 ms with queue length 40 on the data disk while CPU is 15%. What is the likely bottleneck?",
+   "options": {
+    "A": "Disk I/O",
+    "B": "CPU",
+    "C": "Network latency only",
+    "D": "Screen resolution"
+   },
+   "answer": "A",
+   "explanation": "High latency and a long queue with low CPU point to storage saturation.",
+   "why": {
+    "A": "Correct: High latency and a long queue with low CPU point to storage saturation.",
+    "B": "CPU at 15% shows the processor is not the limit. So the option \"CPU\" is wrong here; the correct choice is \"Disk I/O\".",
+    "C": "Network latency would show up as client delays, not queued disk requests.",
+    "D": "Screen resolution is unrelated to server I/O performance. So the option \"Screen resolution\" is wrong here; the correct choice is \"Disk I/O\"."
+   },
+   "topic": "Monitoring and Performance Tuning"
+  },
+  {
+   "id": "sf-009",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "A DBA must provide RTO of 30 minutes and RPO of 5 minutes for a critical database. Which design meets both?",
+   "options": {
+    "A": "Synchronous or near-synchronous replica with automated failover and frequent log shipping",
+    "B": "Weekly full backup only",
+    "C": "Daily differential only",
+    "D": "Monthly export"
+   },
+   "answer": "A",
+   "explanation": "A hot standby with continuous log transfer limits data loss to minutes and failover to minutes.",
+   "why": {
+    "A": "Correct: A hot standby with continuous log transfer limits data loss to minutes and failover to minutes.",
+    "B": "Weekly backups could lose up to a week of data, exceeding 5 minutes of RPO.",
+    "C": "A nightly differential can lose up to a day of data, far above the RPO.",
+    "D": "Monthly exports can lose weeks of work and take hours to restore."
+   },
+   "topic": "DBA Roles and Responsibilities"
+  },
+  {
+   "id": "sf-010",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "During migration, source dates use DD/MM/YYYY but the target parses MM/DD/YYYY. What is the likely result for 05/11/2025?",
+   "options": {
+    "A": "It is interpreted as 11 May 2025 instead of 5 November, silently corrupting data",
+    "B": "It is rejected always",
+    "C": "It is converted correctly",
+    "D": "It becomes null always"
+   },
+   "answer": "A",
+   "explanation": "Ambiguous dates that are valid in both formats are loaded with swapped day and month without any error.",
+   "why": {
+    "A": "Correct: Ambiguous dates that are valid in both formats are loaded with swapped day and month without any error.",
+    "B": "It would be rejected only if it were invalid under the target format, which 05/11 is not.",
+    "C": "Without explicit format mapping the conversion follows the target default, so it is not correct.",
+    "D": "Valid ambiguous values are parsed, not turned into null. So the option \"It becomes null always\" is wrong here; the correct choice is \"It is interpreted as 11 May 2025 instead of 5 November, s...\"."
+   },
+   "topic": "Data Migration"
+  },
+  {
+   "id": "sf-011",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which PostgreSQL parameter sets the amount of memory used as the shared data page cache?",
+   "options": {
+    "A": "shared_buffers",
+    "B": "max_connections",
+    "C": "wal_level",
+    "D": "listen_addresses"
+   },
+   "answer": "A",
+   "explanation": "shared_buffers defines the cache for table and index pages.",
+   "why": {
+    "A": "Correct: shared_buffers defines the cache for table and index pages.",
+    "B": "max_connections limits the number of simultaneous client connections.",
+    "C": "wal_level sets how much information is written to the write-ahead log.",
+    "D": "listen_addresses sets which network interfaces accept connections."
+   },
+   "topic": "Installation and Configuration"
+  },
+  {
+   "id": "sf-012",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which SQL Server recovery model allows point-in-time restore using transaction log backups?",
+   "options": {
+    "A": "FULL",
+    "B": "SIMPLE",
+    "C": "BULK_LOGGED with no log backups ever",
+    "D": "READ_ONLY"
+   },
+   "answer": "A",
+   "explanation": "FULL keeps all log records until backed up, enabling restore to a specific point.",
+   "why": {
+    "A": "Correct: FULL keeps all log records until backed up, enabling restore to a specific point.",
+    "B": "SIMPLE truncates the log automatically, so log backups and point-in-time restore are not possible.",
+    "C": "Bulk-logged minimally logs some operations and, without log backups, offers no point-in-time recovery.",
+    "D": "READ_ONLY is a database state and not a recovery model. So the option \"READ_ONLY\" is wrong here; the correct choice is \"FULL\"."
+   },
+   "topic": "Hands-on Administration (Oracle, SQL Server, PostgreSQL)"
+  },
+  {
+   "id": "sf-013",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which statement about MVCC (multi-version concurrency control) is true?",
+   "options": {
+    "A": "Readers do not block writers because each sees a consistent snapshot of versions",
+    "B": "Readers always lock the table exclusively",
+    "C": "It stores only one version of a row",
+    "D": "It requires no storage"
+   },
+   "answer": "A",
+   "explanation": "Keeping multiple versions lets readers see a snapshot while writers create new versions.",
+   "why": {
+    "A": "Correct: Keeping multiple versions lets readers see a snapshot while writers create new versions.",
+    "B": "MVCC avoids reader locks, so exclusive table locks by readers are not its behaviour.",
+    "C": "By definition several versions of rows may exist at once. So the option \"It stores only one version of a row\" is wrong here; the correct choice is \"Readers do not block writers because each sees a consiste...\".",
+    "D": "Old versions consume space until cleaned up, so storage overhead is real."
+   },
+   "topic": "DBMS Architecture"
+  },
+  {
+   "id": "sf-014",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which join method is typically chosen for two large unsorted tables joined on equality with no useful indexes?",
+   "options": {
+    "A": "Hash join",
+    "B": "Nested loop with full scan per row",
+    "C": "Cartesian product",
+    "D": "Index seek join"
+   },
+   "answer": "A",
+   "explanation": "A hash join builds a hash table on one input and probes it with the other, which is efficient for large equality joins.",
+   "why": {
+    "A": "Correct: A hash join builds a hash table on one input and probes it with the other, which is efficient for large equality joins.",
+    "B": "A nested loop that scans one table per row of the other would be very slow for large inputs.",
+    "C": "A Cartesian product returns every combination of rows and is not a join on equality.",
+    "D": "Index seek joins need an index, and none is available in this scenario."
+   },
+   "topic": "Indexing and Query Optimisation"
+  },
+  {
+   "id": "sf-015",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A cluster has 3 nodes. With majority quorum, how many nodes must be reachable to keep running?",
+   "options": {
+    "A": "2",
+    "B": "1",
+    "C": "3",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "Majority of 3 is 2, preventing split-brain because two partitions cannot both have a majority.",
+   "why": {
+    "A": "Correct: Majority of 3 is 2, preventing split-brain because two partitions cannot both have a majority.",
+    "B": "One node is not a majority and could be a partitioned minority.",
+    "C": "Requiring all three would stop the cluster when a single node fails, defeating high availability.",
+    "D": "Zero nodes cannot form any quorum. So the option \"0\" is wrong here; the correct choice is \"2\"."
+   },
+   "topic": "High Availability and Replication"
+  }
+ ]
+}

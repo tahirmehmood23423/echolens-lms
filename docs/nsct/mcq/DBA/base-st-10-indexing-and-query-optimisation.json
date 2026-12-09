@@ -1,0 +1,246 @@
+{
+ "course": "DBA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ia9-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "What is the main purpose of a database index?",
+   "options": {
+    "A": "To speed up data retrieval by avoiding full scans",
+    "B": "To store backups",
+    "C": "To encrypt passwords",
+    "D": "To grant privileges"
+   },
+   "answer": "A",
+   "explanation": "An index provides a fast access path to rows by key, reducing the work needed for lookups.",
+   "why": {
+    "A": "Correct: An index provides a fast access path to rows by key, reducing the work needed for lookups.",
+    "B": "Backups are copies of the database and are stored separately from indexes.",
+    "C": "Passwords are protected with hashing or encryption, not with an index structure.",
+    "D": "Privileges are managed with GRANT and roles, not with indexes."
+   },
+   "topic": "Indexing and Query Optimisation"
+  },
+  {
+   "id": "ia9-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which index type is best for equality lookups only on a column with a hash function and no range queries?",
+   "options": {
+    "A": "Hash index",
+    "B": "B-tree for sorting ranges only",
+    "C": "Full-text index",
+    "D": "Spatial index"
+   },
+   "answer": "A",
+   "explanation": "Hash indexes map keys to buckets and handle equality, but not ranges or sorted output.",
+   "why": {
+    "A": "Correct: Hash indexes map keys to buckets and handle equality, but not ranges or sorted output.",
+    "B": "B-trees support both equality and range lookups, so they are not specific to hashing.",
+    "C": "Full-text indexes support word searches in text and are not meant for exact key equality on any column.",
+    "D": "Spatial indexes support geometric queries such as nearby points."
+   },
+   "topic": "Indexing and Query Optimisation"
+  },
+  {
+   "id": "ia9-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Why can too many indexes on a table hurt performance?",
+   "options": {
+    "A": "Every INSERT, UPDATE and DELETE must also maintain each index, and they use storage",
+    "B": "Indexes make SELECT slower always",
+    "C": "Indexes delete rows",
+    "D": "Indexes stop backups"
+   },
+   "answer": "A",
+   "explanation": "Each index is updated on data changes, so write-heavy tables pay a cost for every extra index.",
+   "why": {
+    "A": "Correct: Each index is updated on data changes, so write-heavy tables pay a cost for every extra index.",
+    "B": "Indexes generally speed up SELECT queries rather than slowing all of them.",
+    "C": "Indexes do not delete rows; they store key references. So the option \"Indexes delete rows\" is wrong here; the correct choice is \"Every INSERT, UPDATE and DELETE must also maintain each i...\".",
+    "D": "Indexes do not block backups, though they add to the backup size."
+   },
+   "topic": "Indexing and Query Optimisation"
+  },
+  {
+   "id": "ia9-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which query is sargable and can use an index on order_date?",
+   "options": {
+    "A": "SELECT * FROM orders WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01'",
+    "B": "SELECT * FROM orders WHERE YEAR(order_date) = 2025",
+    "C": "SELECT * FROM orders WHERE order_date + 0 = '2025-01-01'",
+    "D": "SELECT * FROM orders WHERE CAST(order_date AS CHAR) LIKE '2025%'"
+   },
+   "answer": "A",
+   "explanation": "A direct range on the bare column lets the optimiser perform an index range scan.",
+   "why": {
+    "A": "Correct: A direct range on the bare column lets the optimiser perform an index range scan.",
+    "B": "Wrapping the column in YEAR() forces the function to be evaluated for every row, which prevents an index seek.",
+    "C": "Adding zero to the column is an expression on the column, which blocks a direct index seek.",
+    "D": "Casting the column to text before comparing disables the index and forces a scan."
+   },
+   "topic": "Indexing and Query Optimisation"
+  },
+  {
+   "id": "ia9-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does an execution plan show?",
+   "options": {
+    "A": "The steps the optimiser chooses, such as scans, joins and index use, with cost estimates",
+    "B": "The table names only",
+    "C": "The users' passwords",
+    "D": "The backup times"
+   },
+   "answer": "A",
+   "explanation": "Plans let the DBA see where time is spent and whether indexes are used.",
+   "why": {
+    "A": "Correct: Plans let the DBA see where time is spent and whether indexes are used.",
+    "B": "Table names are only part of what the plan displays; it also lists operators and costs.",
+    "C": "Execution plans never display passwords. So the option \"The users' passwords\" is wrong here; the correct choice is \"The steps the optimiser chooses, such as scans, joins and...\".",
+    "D": "Backup times belong to backup logs and not to query plans. So the option \"The backup times\" is wrong here; the correct choice is \"The steps the optimiser chooses, such as scans, joins and...\"."
+   },
+   "topic": "Indexing and Query Optimisation"
+  },
+  {
+   "id": "ia9-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A composite index is created on (last_name, first_name). Which query can use it efficiently?",
+   "options": {
+    "A": "WHERE last_name = 'Khan'",
+    "B": "WHERE first_name = 'Ali' only",
+    "C": "WHERE first_name LIKE '%li'",
+    "D": "WHERE middle_name = 'X'"
+   },
+   "answer": "A",
+   "explanation": "The leftmost column of a composite index can be used alone because the entries are sorted by it first.",
+   "why": {
+    "A": "Correct: The leftmost column of a composite index can be used alone because the entries are sorted by it first.",
+    "B": "Filtering only on the second column cannot use the sort order effectively because last_name comes first.",
+    "C": "A leading wildcard cannot use any B-tree index since the sort order cannot locate matches.",
+    "D": "middle_name is not in the index, so it can only be found by scanning."
+   },
+   "topic": "Indexing and Query Optimisation"
+  },
+  {
+   "id": "ia9-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "The optimiser chooses a nested loop join between a 10-row table and a 5 million-row table with an index on the join column of the large table. Why is that reasonable?",
+   "options": {
+    "A": "Each of the 10 outer rows does an index lookup into the large table, which is cheap",
+    "B": "Because nested loops always scan 5 million rows for each row",
+    "C": "Because the large table has no index",
+    "D": "Because joins are illegal for tables of this size"
+   },
+   "answer": "A",
+   "explanation": "With a small outer set and an index on the inner side, nested loops need only a handful of index seeks.",
+   "why": {
+    "A": "Correct: With a small outer set and an index on the inner side, nested loops need only a handful of index seeks.",
+    "B": "Scanning 5 million rows per outer row would be a poor plan and is what an index avoids.",
+    "C": "The index on the join column exists in this scenario, which is why the plan is efficient.",
+    "D": "Joins have no size limit; the optimiser picks the algorithm according to cost."
+   },
+   "topic": "Indexing and Query Optimisation"
+  },
+  {
+   "id": "ia9-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "What is normalisation primarily intended to do?",
+   "options": {
+    "A": "Reduce data redundancy and update anomalies",
+    "B": "Increase redundancy",
+    "C": "Delete indexes",
+    "D": "Encrypt tables"
+   },
+   "answer": "A",
+   "explanation": "Splitting data into related tables avoids duplication and keeps data consistent.",
+   "why": {
+    "A": "Correct: Splitting data into related tables avoids duplication and keeps data consistent.",
+    "B": "Increasing redundancy would cause update anomalies, which is what normalisation aims to avoid.",
+    "C": "Index handling is a physical design matter separate from normal forms.",
+    "D": "Encryption protects confidentiality and is unrelated to table design."
+   },
+   "topic": "Indexing and Query Optimisation"
+  },
+  {
+   "id": "ia9-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which statement about SELECT * in production queries is best practice?",
+   "options": {
+    "A": "Avoid it and list only needed columns to reduce I/O and allow covering indexes",
+    "B": "Always use it",
+    "C": "It improves index use always",
+    "D": "It is required for joins"
+   },
+   "answer": "A",
+   "explanation": "Selecting only what is needed reduces data transferred and can be answered from an index alone.",
+   "why": {
+    "A": "Correct: Selecting only what is needed reduces data transferred and can be answered from an index alone.",
+    "B": "Using SELECT * always reads all columns, which wastes resources.",
+    "C": "SELECT * can prevent index-only scans, so it does not improve index usage.",
+    "D": "Joins work with explicit column lists and do not require SELECT *."
+   },
+   "topic": "Indexing and Query Optimisation"
+  },
+  {
+   "id": "ia9-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is index fragmentation and how is it fixed?",
+   "options": {
+    "A": "Pages become out of order or sparsely filled; fix by rebuilding or reorganising the index",
+    "B": "Indexes become encrypted; fix by decrypting",
+    "C": "Indexes are deleted; fix by dropping tables",
+    "D": "Indexes become public; fix by revoking"
+   },
+   "answer": "A",
+   "explanation": "Frequent changes leave gaps and disorder, so rebuild or reorganise restores compact, ordered pages.",
+   "why": {
+    "A": "Correct: Frequent changes leave gaps and disorder, so rebuild or reorganise restores compact, ordered pages.",
+    "B": "Fragmentation has nothing to do with encryption. So the option \"Indexes become encrypted; fix by decrypting\" is wrong here; the correct choice is \"Pages become out of order or sparsely filled; fix by rebu...\".",
+    "C": "Fragmentation does not delete the index, so dropping tables is no fix.",
+    "D": "Fragmentation is a physical layout issue and not a permission problem."
+   },
+   "topic": "Indexing and Query Optimisation"
+  }
+ ]
+}

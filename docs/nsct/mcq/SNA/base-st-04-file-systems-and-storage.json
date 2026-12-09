@@ -1,0 +1,246 @@
+{
+ "course": "SNA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "fs3-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which Linux file system is the default on many modern distributions and supports journaling and large files?",
+   "options": {
+    "A": "ext4",
+    "B": "FAT12",
+    "C": "ISO9660",
+    "D": "NTFS only"
+   },
+   "answer": "A",
+   "explanation": "ext4 is a journaling file system widely used as the Linux default.",
+   "why": {
+    "A": "Correct: ext4 is a journaling file system widely used as the Linux default.",
+    "B": "FAT12 is an old limited file system for floppy disks, without journaling or large-file support.",
+    "C": "ISO9660 is the format used on optical discs and is read-only.",
+    "D": "NTFS is the Windows file system, and Linux uses it only through additional drivers."
+   },
+   "topic": "File Systems and Storage"
+  },
+  {
+   "id": "fs3-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which command shows disk space usage of mounted file systems on Linux?",
+   "options": {
+    "A": "df -h",
+    "B": "du -a /",
+    "C": "free",
+    "D": "lsblk -m only"
+   },
+   "answer": "A",
+   "explanation": "df reports used and available space for each mounted file system.",
+   "why": {
+    "A": "Correct: df reports used and available space for each mounted file system.",
+    "B": "du -a / lists the size of every file under the root and does not summarise file systems.",
+    "C": "free displays memory usage rather than disk space. So the option \"free\" is wrong here; the correct choice is \"df -h\".",
+    "D": "lsblk lists block devices and their layout and does not give used space."
+   },
+   "topic": "File Systems and Storage"
+  },
+  {
+   "id": "fs3-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which RAID level can survive one disk failure using distributed parity and needs at least 3 disks?",
+   "options": {
+    "A": "RAID 5",
+    "B": "RAID 0",
+    "C": "RAID 1 with one disk",
+    "D": "JBOD"
+   },
+   "answer": "A",
+   "explanation": "RAID 5 stripes data with parity so that one failed disk can be rebuilt.",
+   "why": {
+    "A": "Correct: RAID 5 stripes data with parity so that one failed disk can be rebuilt.",
+    "B": "RAID 0 stripes without redundancy, so any single disk failure loses all data.",
+    "C": "RAID 1 is mirroring and needs two disks, with no parity. So the option \"RAID 1 with one disk\" is wrong here; the correct choice is \"RAID 5\".",
+    "D": "JBOD simply concatenates disks and provides no redundancy. So the option \"JBOD\" is wrong here; the correct choice is \"RAID 5\"."
+   },
+   "topic": "File Systems and Storage"
+  },
+  {
+   "id": "fs3-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Four 2 TB disks are configured as RAID 5. What is the usable capacity?",
+   "options": {
+    "A": "6 TB",
+    "B": "8 TB",
+    "C": "4 TB",
+    "D": "2 TB"
+   },
+   "answer": "A",
+   "explanation": "RAID 5 uses the equivalent of one disk for parity, so usable space is (4 - 1) x 2 TB = 6 TB.",
+   "why": {
+    "A": "Correct: RAID 5 uses the equivalent of one disk for parity, so usable space is (4 - 1) x 2 TB = 6 TB.",
+    "B": "8 TB is the raw capacity and ignores the space used for parity.",
+    "C": "4 TB would be the capacity of RAID 10 (half of the disks), not RAID 5.",
+    "D": "2 TB is the usable capacity of a four-way mirror, which is not RAID 5."
+   },
+   "topic": "File Systems and Storage"
+  },
+  {
+   "id": "fs3-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which command correctly mounts the partition /dev/sdb1 on /mnt/data?",
+   "options": {
+    "A": "sudo mount /dev/sdb1 /mnt/data",
+    "B": "sudo mkfs /dev/sdb1 /mnt/data",
+    "C": "sudo fdisk /mnt/data",
+    "D": "sudo umount /dev/sdb1 /mnt/data"
+   },
+   "answer": "A",
+   "explanation": "mount attaches the file system on the device to the given directory.",
+   "why": {
+    "A": "Correct: mount attaches the file system on the device to the given directory.",
+    "B": "mkfs creates a new file system and would erase existing data instead of mounting it.",
+    "C": "fdisk edits partition tables on disks and does not attach file systems.",
+    "D": "umount detaches a file system, which is the opposite of the action asked for."
+   },
+   "topic": "File Systems and Storage"
+  },
+  {
+   "id": "fs3-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the purpose of LVM (Logical Volume Manager) on Linux?",
+   "options": {
+    "A": "Flexible management of storage, such as resizing volumes and combining disks, in logical volumes",
+    "B": "Encrypting network traffic",
+    "C": "Providing DNS",
+    "D": "Compressing mail"
+   },
+   "answer": "A",
+   "explanation": "LVM abstracts physical disks into volume groups and logical volumes that can grow, shrink and span disks.",
+   "why": {
+    "A": "Correct: LVM abstracts physical disks into volume groups and logical volumes that can grow, shrink and span disks.",
+    "B": "Encrypting network traffic is done with TLS or VPNs, not by LVM.",
+    "C": "DNS resolution is a network service unrelated to storage management.",
+    "D": "Mail compression is not a function of the volume manager. So the option \"Compressing mail\" is wrong here; the correct choice is \"Flexible management of storage, such as resizing volumes ...\"."
+   },
+   "topic": "File Systems and Storage"
+  },
+  {
+   "id": "fs3-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A root partition is 95% full because /var/log has grown. What is the best long-term fix?",
+   "options": {
+    "A": "Configure log rotation with logrotate and set retention, and extend the volume if needed",
+    "B": "Delete /etc",
+    "C": "Disable the kernel",
+    "D": "Reboot every hour"
+   },
+   "answer": "A",
+   "explanation": "Rotation and compression limit log growth, and adding capacity covers real growth.",
+   "why": {
+    "A": "Correct: Rotation and compression limit log growth, and adding capacity covers real growth.",
+    "B": "Deleting /etc removes essential configuration and would break the system.",
+    "C": "Disabling the kernel would stop the operating system from running.",
+    "D": "Rebooting hourly does not remove old log files and causes downtime."
+   },
+   "topic": "File Systems and Storage"
+  },
+  {
+   "id": "fs3-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which file system is the native default on modern Windows Server?",
+   "options": {
+    "A": "NTFS (and ReFS for some workloads)",
+    "B": "ext4",
+    "C": "XFS",
+    "D": "HFS+"
+   },
+   "answer": "A",
+   "explanation": "NTFS supports permissions, journaling, compression and encryption on Windows.",
+   "why": {
+    "A": "Correct: NTFS supports permissions, journaling, compression and encryption on Windows.",
+    "B": "ext4 is a Linux file system that Windows does not use natively.",
+    "C": "XFS is a Linux file system known for large volumes. So the option \"XFS\" is wrong here; the correct choice is \"NTFS (and ReFS for some workloads)\".",
+    "D": "HFS+ was Apple's older macOS file system. So the option \"HFS+\" is wrong here; the correct choice is \"NTFS (and ReFS for some workloads)\"."
+   },
+   "topic": "File Systems and Storage"
+  },
+  {
+   "id": "fs3-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which storage type presents a raw block device to servers over a dedicated network, such as via Fibre Channel or iSCSI?",
+   "options": {
+    "A": "SAN",
+    "B": "NAS",
+    "C": "DAS only",
+    "D": "Optical media"
+   },
+   "answer": "A",
+   "explanation": "A SAN provides block-level storage that servers format with their own file system.",
+   "why": {
+    "A": "Correct: A SAN provides block-level storage that servers format with their own file system.",
+    "B": "A NAS presents file shares (NFS or SMB) rather than raw block devices.",
+    "C": "DAS is storage connected directly to one server rather than shared over a storage network.",
+    "D": "Optical media are discs and are not a networked storage architecture."
+   },
+   "topic": "File Systems and Storage"
+  },
+  {
+   "id": "fs3-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which command checks and repairs a file system on an unmounted partition /dev/sdb1?",
+   "options": {
+    "A": "sudo fsck /dev/sdb1",
+    "B": "sudo mount -a",
+    "C": "sudo df /dev/sdb1",
+    "D": "sudo ln /dev/sdb1"
+   },
+   "answer": "A",
+   "explanation": "fsck verifies file system structures and repairs inconsistencies, ideally while unmounted.",
+   "why": {
+    "A": "Correct: fsck verifies file system structures and repairs inconsistencies, ideally while unmounted.",
+    "B": "mount -a mounts everything listed in fstab and does not check consistency.",
+    "C": "df only reports space usage and repairs nothing. So the option \"sudo df /dev/sdb1\" is wrong here; the correct choice is \"sudo fsck /dev/sdb1\".",
+    "D": "ln creates links and cannot check or repair file systems. So the option \"sudo ln /dev/sdb1\" is wrong here; the correct choice is \"sudo fsck /dev/sdb1\"."
+   },
+   "topic": "File Systems and Storage"
+  }
+ ]
+}

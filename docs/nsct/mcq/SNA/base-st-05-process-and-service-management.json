@@ -1,0 +1,246 @@
+{
+ "course": "SNA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "pa4-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which Linux command lists running processes with their PIDs?",
+   "options": {
+    "A": "ps aux",
+    "B": "ls /proc only",
+    "C": "cat /etc/passwd",
+    "D": "df -h"
+   },
+   "answer": "A",
+   "explanation": "ps aux shows all processes with user, PID, CPU and memory usage.",
+   "why": {
+    "A": "Correct: ps aux shows all processes with user, PID, CPU and memory usage.",
+    "B": "Listing /proc shows numeric directories but not readable process details like CPU or command line without more work.",
+    "C": "/etc/passwd holds account entries and not running processes.",
+    "D": "df -h lists disk usage of file systems. So the option \"df -h\" is wrong here; the correct choice is \"ps aux\"."
+   },
+   "topic": "Process and Service Management"
+  },
+  {
+   "id": "pa4-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which command sends the default (SIGTERM) termination signal to process 1234?",
+   "options": {
+    "A": "kill 1234",
+    "B": "kill -9 1234",
+    "C": "stop 1234",
+    "D": "pause 1234"
+   },
+   "answer": "A",
+   "explanation": "kill without a signal sends SIGTERM, which lets the process shut down cleanly.",
+   "why": {
+    "A": "Correct: kill without a signal sends SIGTERM, which lets the process shut down cleanly.",
+    "B": "kill -9 sends SIGKILL, which cannot be caught and gives the process no chance to clean up, so it is a last resort rather than the default signal.",
+    "C": "There is no standard stop command taking a PID on Linux. So the option \"stop 1234\" is wrong here; the correct choice is \"kill 1234\".",
+    "D": "pause is not a command for signalling a process by PID. So the option \"pause 1234\" is wrong here; the correct choice is \"kill 1234\"."
+   },
+   "topic": "Process and Service Management"
+  },
+  {
+   "id": "pa4-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which systemctl command makes the nginx service start automatically at boot?",
+   "options": {
+    "A": "sudo systemctl enable nginx",
+    "B": "sudo systemctl start nginx",
+    "C": "sudo systemctl status nginx",
+    "D": "sudo systemctl mask nginx"
+   },
+   "answer": "A",
+   "explanation": "enable creates the symlinks so that systemd starts the unit at boot.",
+   "why": {
+    "A": "Correct: enable creates the symlinks so that systemd starts the unit at boot.",
+    "B": "start launches the service now but does not make it start at the next boot.",
+    "C": "status only displays the current state of the service. So the option \"sudo systemctl status nginx\" is wrong here; the correct choice is \"sudo systemctl enable nginx\".",
+    "D": "mask prevents the unit from being started at all, the opposite of automatic start."
+   },
+   "topic": "Process and Service Management"
+  },
+  {
+   "id": "pa4-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which cron expression runs a job every day at 02:30?",
+   "options": {
+    "A": "30 2 * * *",
+    "B": "2 30 * * *",
+    "C": "* * 2 30 *",
+    "D": "0 0 2 30 *"
+   },
+   "answer": "A",
+   "explanation": "The five fields are minute, hour, day of month, month, day of week, so minute 30 and hour 2 give 02:30 daily.",
+   "why": {
+    "A": "Correct: The five fields are minute, hour, day of month, month, day of week, so minute 30 and hour 2 give 02:30 daily.",
+    "B": "2 30 means minute 2 and hour 30, and hour 30 is invalid. So the option \"2 30 * * *\" is wrong here; the correct choice is \"30 2 * * *\".",
+    "C": "This places 2 and 30 in the day of month and month fields, which are not valid for a daily 02:30 run.",
+    "D": "This runs at midnight on the 2nd day of month 30, which does not exist."
+   },
+   "topic": "Process and Service Management"
+  },
+  {
+   "id": "pa4-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which command shows real-time process and resource usage, sorted by CPU, in an interactive view?",
+   "options": {
+    "A": "top",
+    "B": "cat",
+    "C": "touch",
+    "D": "tar"
+   },
+   "answer": "A",
+   "explanation": "top refreshes the list of processes and system load continuously.",
+   "why": {
+    "A": "Correct: top refreshes the list of processes and system load continuously.",
+    "B": "cat prints file contents and does not monitor processes. So the option \"cat\" is wrong here; the correct choice is \"top\".",
+    "C": "touch creates empty files or updates timestamps. So the option \"touch\" is wrong here; the correct choice is \"top\".",
+    "D": "tar creates and extracts archives. So the option \"tar\" is wrong here; the correct choice is \"top\"."
+   },
+   "topic": "Process and Service Management"
+  },
+  {
+   "id": "pa4-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is a zombie process on Linux?",
+   "options": {
+    "A": "A finished process whose entry remains in the process table until the parent reads its exit status",
+    "B": "A process using 100% CPU",
+    "C": "A process that has been killed by SIGKILL and removed",
+    "D": "A kernel thread"
+   },
+   "answer": "A",
+   "explanation": "Zombies use no CPU and only hold a process table slot until the parent calls wait().",
+   "why": {
+    "A": "Correct: Zombies use no CPU and only hold a process table slot until the parent calls wait().",
+    "B": "A process stuck using full CPU is a runaway or busy process, not a zombie.",
+    "C": "A SIGKILLed process is normally cleaned up fully once its parent reaps it.",
+    "D": "Kernel threads are active parts of the kernel, not defunct children."
+   },
+   "topic": "Process and Service Management"
+  },
+  {
+   "id": "pa4-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A service fails after boot. Which command shows its recent logs in systemd?",
+   "options": {
+    "A": "journalctl -u servicename -b",
+    "B": "systemctl enable",
+    "C": "ls /bin",
+    "D": "reboot"
+   },
+   "answer": "A",
+   "explanation": "journalctl filters the systemd journal by unit and current boot, which reveals the startup errors.",
+   "why": {
+    "A": "Correct: journalctl filters the systemd journal by unit and current boot, which reveals the startup errors.",
+    "B": "systemctl enable changes boot-time startup and does not show logs.",
+    "C": "ls /bin lists binaries and shows nothing about service failures.",
+    "D": "Rebooting again does not reveal the cause and may repeat the failure."
+   },
+   "topic": "Process and Service Management"
+  },
+  {
+   "id": "pa4-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which Windows tool shows and manages running services graphically?",
+   "options": {
+    "A": "services.msc",
+    "B": "regedit only",
+    "C": "notepad",
+    "D": "calc"
+   },
+   "answer": "A",
+   "explanation": "The Services console lists services and lets admins start, stop and configure startup type.",
+   "why": {
+    "A": "Correct: The Services console lists services and lets admins start, stop and configure startup type.",
+    "B": "regedit edits the registry and is not the proper service management console.",
+    "C": "Notepad is a text editor and cannot manage services. So the option \"notepad\" is wrong here; the correct choice is \"services.msc\".",
+    "D": "Calculator performs arithmetic and has no service functions."
+   },
+   "topic": "Process and Service Management"
+  },
+  {
+   "id": "pa4-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which command changes the priority of a running process to a lower priority (nicer) value of 10?",
+   "options": {
+    "A": "renice 10 -p 1234",
+    "B": "nice -n -20 1234",
+    "C": "kill -10 1234",
+    "D": "chmod 10 1234"
+   },
+   "answer": "A",
+   "explanation": "renice changes the niceness of a running process, and higher values mean lower priority.",
+   "why": {
+    "A": "Correct: renice changes the niceness of a running process, and higher values mean lower priority.",
+    "B": "nice starts a new command with a given niceness and does not change an existing PID, and -20 would be the highest priority.",
+    "C": "kill -10 sends signal 10 (SIGUSR1 on Linux), which does not change priority.",
+    "D": "chmod changes file permissions, not process scheduling. So the option \"chmod 10 1234\" is wrong here; the correct choice is \"renice 10 -p 1234\"."
+   },
+   "topic": "Process and Service Management"
+  },
+  {
+   "id": "pa4-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which systemd target corresponds to a multi-user text-mode boot without a GUI?",
+   "options": {
+    "A": "multi-user.target",
+    "B": "graphical.target",
+    "C": "rescue.target only",
+    "D": "reboot.target"
+   },
+   "answer": "A",
+   "explanation": "multi-user.target brings up networking and services with no graphical session.",
+   "why": {
+    "A": "Correct: multi-user.target brings up networking and services with no graphical session.",
+    "B": "graphical.target adds a display manager on top of multi-user.target.",
+    "C": "rescue.target boots a minimal single-user environment for repairs.",
+    "D": "reboot.target restarts the system rather than describing a running state."
+   },
+   "topic": "Process and Service Management"
+  }
+ ]
+}

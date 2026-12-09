@@ -1,0 +1,353 @@
+{
+ "course": "SNA",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A company needs at least 450 hosts in one subnet. What is the smallest prefix length (largest mask) that works?",
+   "options": {
+    "A": "/23",
+    "B": "/24",
+    "C": "/25",
+    "D": "/22"
+   },
+   "answer": "A",
+   "explanation": "A /23 has 9 host bits, so 2^9 - 2 = 510 usable hosts, which is the smallest block that holds 450.",
+   "why": {
+    "A": "Correct: A /23 has 9 host bits, so 2^9 - 2 = 510 usable hosts, which is the smallest block that holds 450.",
+    "B": "/24 provides only 254 usable hosts, which cannot hold 450. So the option \"/24\" is wrong here; the correct choice is \"/23\".",
+    "C": "/25 provides only 126 usable hosts. So the option \"/25\" is wrong here; the correct choice is \"/23\".",
+    "D": "/22 has 1022 usable hosts and works but is larger than needed, so it is not the smallest block."
+   },
+   "topic": "Network Configuration"
+  },
+  {
+   "id": "sf-002",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Six 4 TB disks are configured as RAID 10. What is the usable capacity?",
+   "options": {
+    "A": "12 TB",
+    "B": "24 TB",
+    "C": "20 TB",
+    "D": "8 TB"
+   },
+   "answer": "A",
+   "explanation": "RAID 10 mirrors pairs, so half of the raw 24 TB is usable, which is 12 TB.",
+   "why": {
+    "A": "Correct: RAID 10 mirrors pairs, so half of the raw 24 TB is usable, which is 12 TB.",
+    "B": "24 TB is the raw capacity, which ignores the mirror copies. So the option \"24 TB\" is wrong here; the correct choice is \"12 TB\".",
+    "C": "20 TB would be the usable space of RAID 5 with six disks, which is (6 - 1) x 4 TB.",
+    "D": "8 TB is the capacity of only two disks and does not match mirroring of six disks."
+   },
+   "topic": "File Systems and Storage"
+  },
+  {
+   "id": "sf-003",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A weekly full backup is 400 GB and daily incrementals are about 20 GB. How much data is needed to restore on Friday evening (full on Sunday, incrementals Mon-Fri)?",
+   "options": {
+    "A": "500 GB",
+    "B": "420 GB",
+    "C": "400 GB",
+    "D": "520 GB"
+   },
+   "answer": "A",
+   "explanation": "The full backup (400 GB) plus five incrementals (5 x 20 GB = 100 GB) gives 500 GB.",
+   "why": {
+    "A": "Correct: The full backup (400 GB) plus five incrementals (5 x 20 GB = 100 GB) gives 500 GB.",
+    "B": "420 GB would include only one incremental. So the option \"420 GB\" is wrong here; the correct choice is \"500 GB\".",
+    "C": "400 GB is the full backup only and misses all five days of changes.",
+    "D": "520 GB would add six incrementals, but only five exist from Monday to Friday."
+   },
+   "topic": "Backup and Recovery"
+  },
+  {
+   "id": "sf-004",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A TTL of 86400 seconds is set on a DNS record that must change immediately due to a server move. What is the maximum time old answers may still be cached?",
+   "options": {
+    "A": "Up to 24 hours",
+    "B": "Up to 1 hour",
+    "C": "Up to 86,400 minutes",
+    "D": "Zero seconds"
+   },
+   "answer": "A",
+   "explanation": "86,400 seconds equals 24 hours, so resolvers may keep the old answer that long.",
+   "why": {
+    "A": "Correct: 86,400 seconds equals 24 hours, so resolvers may keep the old answer that long.",
+    "B": "One hour would apply to a TTL of 3600 seconds. So the option \"Up to 1 hour\" is wrong here; the correct choice is \"Up to 24 hours\".",
+    "C": "86,400 minutes would be 60 days, since the TTL is in seconds not minutes.",
+    "D": "A resolver may continue to use the cached answer until the TTL expires, so zero is wrong."
+   },
+   "topic": "Network Services: DNS and DHCP"
+  },
+  {
+   "id": "sf-005",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "A file has mode 4755. What does it mean?",
+   "options": {
+    "A": "Setuid bit set, owner rwx, group and others r-x",
+    "B": "Sticky bit set, everyone rwx",
+    "C": "Setgid bit set, owner rwx only",
+    "D": "No special bits, owner rwx"
+   },
+   "answer": "A",
+   "explanation": "The leading 4 is the setuid bit, and 755 gives rwxr-xr-x.",
+   "why": {
+    "A": "Correct: The leading 4 is the setuid bit, and 755 gives rwxr-xr-x.",
+    "B": "The sticky bit is represented by 1 as the first digit, and 755 does not give everyone rwx.",
+    "C": "Setgid is the digit 2 and the permissions would not be 755 for owner only.",
+    "D": "The leading 4 sets a special bit, so special bits are present."
+   },
+   "topic": "User and Group Management"
+  },
+  {
+   "id": "sf-006",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A zombie process count keeps growing on a server. Which action addresses the root cause?",
+   "options": {
+    "A": "Fix or restart the parent process so it calls wait() on its children",
+    "B": "Kill the zombies with kill -9",
+    "C": "Reboot every night",
+    "D": "Add more RAM"
+   },
+   "answer": "A",
+   "explanation": "Zombies are removed only when the parent reads their exit status, so the parent must be fixed or restarted.",
+   "why": {
+    "A": "Correct: Zombies are removed only when the parent reads their exit status, so the parent must be fixed or restarted.",
+    "B": "kill -9 cannot kill a process that is already dead, so it does not remove zombies.",
+    "C": "A nightly reboot hides the symptoms and the problem recurs. So the option \"Reboot every night\" is wrong here; the correct choice is \"Fix or restart the parent process so it calls wait() on i...\".",
+    "D": "RAM does not matter because zombies hold only a process table entry."
+   },
+   "topic": "Process and Service Management"
+  },
+  {
+   "id": "sf-007",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this script print? x=5; if [ $x -gt 3 ] && [ $x -lt 5 ]; then echo A; else echo B; fi",
+   "code": "x=5\nif [ $x -gt 3 ] && [ $x -lt 5 ]; then echo A; else echo B; fi",
+   "lang": "bash",
+   "options": {
+    "A": "B",
+    "B": "A",
+    "C": "AB",
+    "D": "Nothing"
+   },
+   "answer": "A",
+   "explanation": "The first test is true but 5 is not less than 5, so the condition is false and the else branch prints B.",
+   "why": {
+    "A": "Correct: The first test is true but 5 is not less than 5, so the condition is false and the else branch prints B.",
+    "B": "A would require both conditions to be true, and 5 -lt 5 is false.",
+    "C": "Only one branch of if/else runs, so both letters cannot print.",
+    "D": "The else branch is present and prints B rather than nothing."
+   },
+   "topic": "Scripting for Automation"
+  },
+  {
+   "id": "sf-008",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Mail sent from your domain is flagged as spam by receivers. SPF is set but DKIM and DMARC are not. What is the best improvement?",
+   "options": {
+    "A": "Publish DKIM keys and sign mail, and add a DMARC policy",
+    "B": "Disable SPF",
+    "C": "Change the mail server to port 80",
+    "D": "Delete MX records"
+   },
+   "answer": "A",
+   "explanation": "DKIM adds a cryptographic signature and DMARC tells receivers how to handle failures, which improves trust.",
+   "why": {
+    "A": "Correct: DKIM adds a cryptographic signature and DMARC tells receivers how to handle failures, which improves trust.",
+    "B": "Disabling SPF removes an existing protection. So the option \"Disable SPF\" is wrong here; the correct choice is \"Publish DKIM keys and sign mail, and add a DMARC policy\".",
+    "C": "Port 80 is HTTP and is unrelated to mail delivery. So the option \"Change the mail server to port 80\" is wrong here; the correct choice is \"Publish DKIM keys and sign mail, and add a DMARC policy\".",
+    "D": "Deleting MX records stops the domain from receiving mail. So the option \"Delete MX records\" is wrong here; the correct choice is \"Publish DKIM keys and sign mail, and add a DMARC policy\"."
+   },
+   "topic": "Network Services: Web and Mail"
+  },
+  {
+   "id": "sf-009",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "A user can log in to a domain PC but cannot access a file share they should reach. Group Policy and permissions look correct. Which step is the most logical next to check?",
+   "options": {
+    "A": "Whether the user's token has refreshed (log off and on) after being added to the group",
+    "B": "Replacing the monitor",
+    "C": "Reinstalling the DNS server",
+    "D": "Deleting the domain"
+   },
+   "answer": "A",
+   "explanation": "Group membership is placed in the access token at logon, so a new membership needs a fresh logon.",
+   "why": {
+    "A": "Correct: Group membership is placed in the access token at logon, so a new membership needs a fresh logon.",
+    "B": "A monitor has no influence on file share permissions. So the option \"Replacing the monitor\" is wrong here; the correct choice is \"Whether the user's token has refreshed (log off and on) a...\".",
+    "C": "Reinstalling DNS is drastic and unrelated to a single user's access token.",
+    "D": "Deleting the domain would break all authentication. So the option \"Deleting the domain\" is wrong here; the correct choice is \"Whether the user's token has refreshed (log off and on) a...\"."
+   },
+   "topic": "Directory Services"
+  },
+  {
+   "id": "sf-010",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A server is slow, load average is 12 on 4 cores, CPU idle is 70%, and many processes are in D state. What is the most likely bottleneck?",
+   "options": {
+    "A": "Disk I/O wait",
+    "B": "CPU",
+    "C": "Network cable colour",
+    "D": "Insufficient swap only"
+   },
+   "answer": "A",
+   "explanation": "D state means uninterruptible I/O wait, which raises the load average without using CPU.",
+   "why": {
+    "A": "Correct: D state means uninterruptible I/O wait, which raises the load average without using CPU.",
+    "B": "CPU is 70% idle, so CPU is not saturated. So the option \"CPU\" is wrong here; the correct choice is \"Disk I/O wait\".",
+    "C": "Cable colour is irrelevant. So the option \"Network cable colour\" is wrong here; the correct choice is \"Disk I/O wait\".",
+    "D": "Swap shortage would show memory pressure, whereas D state processes and idle CPU point at I/O."
+   },
+   "topic": "Monitoring and Logging"
+  },
+  {
+   "id": "sf-011",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which SSH hardening step has the highest impact against brute-force password attacks?",
+   "options": {
+    "A": "Disable password authentication and require key-based login",
+    "B": "Use a longer banner",
+    "C": "Change the prompt colour",
+    "D": "Add more users"
+   },
+   "answer": "A",
+   "explanation": "Without password logins, guessing passwords cannot succeed.",
+   "why": {
+    "A": "Correct: Without password logins, guessing passwords cannot succeed.",
+    "B": "A banner is only a message shown to users. So the option \"Use a longer banner\" is wrong here; the correct choice is \"Disable password authentication and require key-based login\".",
+    "C": "Prompt colour is cosmetic. So the option \"Change the prompt colour\" is wrong here; the correct choice is \"Disable password authentication and require key-based login\".",
+    "D": "More users increase the attack surface. So the option \"Add more users\" is wrong here; the correct choice is \"Disable password authentication and require key-based login\"."
+   },
+   "topic": "Basic System Hardening"
+  },
+  {
+   "id": "sf-012",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which statement about a Type 2 hypervisor is correct?",
+   "options": {
+    "A": "It runs as an application on a host operating system, suitable for desktops and labs",
+    "B": "It runs directly on hardware",
+    "C": "It needs no OS at all",
+    "D": "It cannot run Linux guests"
+   },
+   "answer": "A",
+   "explanation": "VirtualBox and VMware Workstation are Type 2 products running on top of a host OS.",
+   "why": {
+    "A": "Correct: VirtualBox and VMware Workstation are Type 2 products running on top of a host OS.",
+    "B": "Running directly on hardware describes Type 1 hypervisors. So the option \"It runs directly on hardware\" is wrong here; the correct choice is \"It runs as an application on a host operating system, sui...\".",
+    "C": "A Type 2 hypervisor depends on a host OS to run. So the option \"It needs no OS at all\" is wrong here; the correct choice is \"It runs as an application on a host operating system, sui...\".",
+    "D": "Type 2 hypervisors can run Linux as well as Windows guests. So the option \"It cannot run Linux guests\" is wrong here; the correct choice is \"It runs as an application on a host operating system, sui...\"."
+   },
+   "topic": "Installing and Configuring Linux and Windows Servers"
+  },
+  {
+   "id": "sf-013",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which monitoring approach alerts the admin before a problem becomes an outage?",
+   "options": {
+    "A": "Threshold and trend-based alerts on disk, memory and service health",
+    "B": "Checking logs only when users complain",
+    "C": "Disabling alerts at night",
+    "D": "Relying on rumours"
+   },
+   "answer": "A",
+   "explanation": "Proactive alerting gives time to fix issues before users notice.",
+   "why": {
+    "A": "Correct: Proactive alerting gives time to fix issues before users notice.",
+    "B": "Waiting for complaints means problems are found only after users are affected.",
+    "C": "Disabling alerts at night means nobody is told about night-time failures.",
+    "D": "Rumours are unreliable and unmeasured. So the option \"Relying on rumours\" is wrong here; the correct choice is \"Threshold and trend-based alerts on disk, memory and serv...\"."
+   },
+   "topic": "Role of a System Administrator"
+  },
+  {
+   "id": "sf-014",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What does the command df -i show?",
+   "options": {
+    "A": "Inode usage of file systems",
+    "B": "Interface status",
+    "C": "Installed packages",
+    "D": "Idle processes"
+   },
+   "answer": "A",
+   "explanation": "A file system can run out of inodes even when space remains, and df -i reports it.",
+   "why": {
+    "A": "Correct: A file system can run out of inodes even when space remains, and df -i reports it.",
+    "B": "Interface status is shown by ip link. So the option \"Interface status\" is wrong here; the correct choice is \"Inode usage of file systems\".",
+    "C": "Installed packages are listed by the package manager. So the option \"Installed packages\" is wrong here; the correct choice is \"Inode usage of file systems\".",
+    "D": "Idle processes are not shown by df. So the option \"Idle processes\" is wrong here; the correct choice is \"Inode usage of file systems\"."
+   },
+   "topic": "File Systems and Storage"
+  },
+  {
+   "id": "sf-015",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which command traces the path packets take to a destination on Linux?",
+   "options": {
+    "A": "traceroute (or tracepath)",
+    "B": "ping -t only",
+    "C": "arp -a",
+    "D": "hostname -I"
+   },
+   "answer": "A",
+   "explanation": "traceroute lists each hop by using increasing TTL values.",
+   "why": {
+    "A": "Correct: traceroute lists each hop by using increasing TTL values.",
+    "B": "ping with -t does not show the hops and is not the Linux way of repeating pings.",
+    "C": "arp -a displays the ARP cache of local neighbours. So the option \"arp -a\" is wrong here; the correct choice is \"traceroute (or tracepath)\".",
+    "D": "hostname -I prints the host's own IP addresses. So the option \"hostname -I\" is wrong here; the correct choice is \"traceroute (or tracepath)\"."
+   },
+   "topic": "Network Configuration"
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "course": "SNA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "nc6-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "How many usable host addresses are there in the subnet 192.168.1.0/24?",
+   "options": {
+    "A": "254",
+    "B": "256",
+    "C": "255",
+    "D": "253"
+   },
+   "answer": "A",
+   "explanation": "A /24 has 8 host bits, giving 2^8 = 256 addresses, minus the network and broadcast addresses, leaving 254.",
+   "why": {
+    "A": "Correct: A /24 has 8 host bits, giving 2^8 = 256 addresses, minus the network and broadcast addresses, leaving 254.",
+    "B": "256 is the total number of addresses in the block, including the network and broadcast addresses that cannot be assigned to hosts.",
+    "C": "255 would only subtract the network address and forget the broadcast address, which is also unusable.",
+    "D": "253 would subtract one more address than necessary, such as also removing the default gateway, which is still a valid host address."
+   },
+   "topic": "Network Configuration"
+  },
+  {
+   "id": "nc6-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which subnet mask corresponds to /26?",
+   "options": {
+    "A": "255.255.255.192",
+    "B": "255.255.255.128",
+    "C": "255.255.255.224",
+    "D": "255.255.255.240"
+   },
+   "answer": "A",
+   "explanation": "/26 has 26 network bits, so the last octet has 2 network bits (128+64 = 192).",
+   "why": {
+    "A": "Correct: /26 has 26 network bits, so the last octet has 2 network bits (128+64 = 192).",
+    "B": "255.255.255.128 is /25, which has only one network bit in the last octet.",
+    "C": "255.255.255.224 is /27, which uses three network bits in the last octet.",
+    "D": "255.255.255.240 is /28, which uses four network bits in the last octet."
+   },
+   "topic": "Network Configuration"
+  },
+  {
+   "id": "nc6-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which Linux command shows IP addresses of interfaces in modern distributions?",
+   "options": {
+    "A": "ip addr",
+    "B": "ifconfig -z",
+    "C": "netstat -p only",
+    "D": "hostname -x"
+   },
+   "answer": "A",
+   "explanation": "ip addr (or ip a) lists interfaces and their addresses and replaces the older ifconfig.",
+   "why": {
+    "A": "Correct: ip addr (or ip a) lists interfaces and their addresses and replaces the older ifconfig.",
+    "B": "ifconfig is deprecated and -z is not a standard option for listing addresses.",
+    "C": "netstat shows connections and routing tables, and -p only adds process names.",
+    "D": "hostname -x is not a valid option for showing interface addresses."
+   },
+   "topic": "Network Configuration"
+  },
+  {
+   "id": "nc6-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which command displays the routing table on Linux?",
+   "options": {
+    "A": "ip route",
+    "B": "route-show only",
+    "C": "ls /route",
+    "D": "cat /dev/net"
+   },
+   "answer": "A",
+   "explanation": "ip route lists routes, including the default gateway.",
+   "why": {
+    "A": "Correct: ip route lists routes, including the default gateway.",
+    "B": "route-show is not a real command on Linux. So the option \"route-show only\" is wrong here; the correct choice is \"ip route\".",
+    "C": "/route is not a directory that stores the routing table. So the option \"ls /route\" is wrong here; the correct choice is \"ip route\".",
+    "D": "/dev/net is not a file holding routes and cat would not parse them."
+   },
+   "topic": "Network Configuration"
+  },
+  {
+   "id": "nc6-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A host can ping its default gateway but cannot reach any internet host by name, yet pinging 8.8.8.8 works. What is the most likely issue?",
+   "options": {
+    "A": "DNS resolution is failing or misconfigured",
+    "B": "The cable is unplugged",
+    "C": "The subnet mask is wrong",
+    "D": "The gateway is down"
+   },
+   "answer": "A",
+   "explanation": "Reaching an IP but not names points at the resolver settings or DNS server.",
+   "why": {
+    "A": "Correct: Reaching an IP but not names points at the resolver settings or DNS server.",
+    "B": "An unplugged cable would prevent all traffic, including the ping to the gateway and 8.8.8.8.",
+    "C": "A wrong mask often breaks reaching the gateway or other local hosts, but the gateway and the internet IP were reachable.",
+    "D": "If the gateway were down, ping to 8.8.8.8 would also fail. So the option \"The gateway is down\" is wrong here; the correct choice is \"DNS resolution is failing or misconfigured\"."
+   },
+   "topic": "Network Configuration"
+  },
+  {
+   "id": "nc6-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which private IPv4 range is 172.16.0.0/12?",
+   "options": {
+    "A": "172.16.0.0 to 172.31.255.255",
+    "B": "172.0.0.0 to 172.255.255.255",
+    "C": "172.16.0.0 to 172.16.255.255",
+    "D": "172.32.0.0 to 172.47.255.255"
+   },
+   "answer": "A",
+   "explanation": "A /12 mask fixes 12 bits, so the second octet runs from 16 to 31 for the private block.",
+   "why": {
+    "A": "Correct: A /12 mask fixes 12 bits, so the second octet runs from 16 to 31 for the private block.",
+    "B": "172.0.0.0 to 172.255.255.255 would be a /8 and includes many public addresses.",
+    "C": "172.16.0.0 to 172.16.255.255 is only a /16 slice of the private block.",
+    "D": "172.32.0.0 and above are public addresses outside the private range."
+   },
+   "topic": "Network Configuration"
+  },
+  {
+   "id": "nc6-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Two hosts, 10.0.1.5/24 and 10.0.2.5/24, are connected to the same switch with no router. Can they communicate?",
+   "options": {
+    "A": "No, they are in different subnets and need a router (layer 3 device) between them",
+    "B": "Yes, because they share a switch",
+    "C": "Yes, because they both start with 10",
+    "D": "No, because /24 cannot use a switch"
+   },
+   "answer": "A",
+   "explanation": "Different networks require routing; a layer 2 switch only forwards within one broadcast domain.",
+   "why": {
+    "A": "Correct: Different networks require routing; a layer 2 switch only forwards within one broadcast domain.",
+    "B": "Sharing a switch does not put hosts in the same IP subnet, so they cannot talk directly without routing.",
+    "C": "Starting with 10 is irrelevant, since the third octet differs and the /24 mask separates them.",
+    "D": "Switches fully support /24 subnets; the problem is the missing router."
+   },
+   "topic": "Network Configuration"
+  },
+  {
+   "id": "nc6-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which protocol automatically assigns IP addresses to hosts?",
+   "options": {
+    "A": "DHCP",
+    "B": "SMTP",
+    "C": "SNMP",
+    "D": "NTP"
+   },
+   "answer": "A",
+   "explanation": "DHCP hands out IP configuration such as address, mask, gateway and DNS.",
+   "why": {
+    "A": "Correct: DHCP hands out IP configuration such as address, mask, gateway and DNS.",
+    "B": "SMTP sends email between servers. So the option \"SMTP\" is wrong here; the correct choice is \"DHCP\".",
+    "C": "SNMP is used to monitor and manage network devices. So the option \"SNMP\" is wrong here; the correct choice is \"DHCP\".",
+    "D": "NTP synchronises clocks across hosts. So the option \"NTP\" is wrong here; the correct choice is \"DHCP\"."
+   },
+   "topic": "Network Configuration"
+  },
+  {
+   "id": "nc6-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which command tests whether a TCP port 443 is reachable on host example.com from a Linux machine?",
+   "options": {
+    "A": "nc -vz example.com 443",
+    "B": "ping example.com:443",
+    "C": "traceroute -p 443 -h",
+    "D": "host example.com 443"
+   },
+   "answer": "A",
+   "explanation": "nc (netcat) with -z attempts a connection without sending data and reports success or failure.",
+   "why": {
+    "A": "Correct: nc (netcat) with -z attempts a connection without sending data and reports success or failure.",
+    "B": "ping uses ICMP and does not accept a port number. So the option \"ping example.com:443\" is wrong here; the correct choice is \"nc -vz example.com 443\".",
+    "C": "traceroute with those options would not simply test a connection, and -h expects a value for hop limits.",
+    "D": "host performs DNS lookups, and the extra argument is not a port test."
+   },
+   "topic": "Network Configuration"
+  },
+  {
+   "id": "nc6-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What does NAT do on a router?",
+   "options": {
+    "A": "Translates private internal addresses to a public address so many hosts share one public IP",
+    "B": "Encrypts all traffic",
+    "C": "Assigns MAC addresses",
+    "D": "Blocks all inbound traffic permanently"
+   },
+   "answer": "A",
+   "explanation": "NAT rewrites addresses and ports for outbound connections, conserving public IPv4 addresses.",
+   "why": {
+    "A": "Correct: NAT rewrites addresses and ports for outbound connections, conserving public IPv4 addresses.",
+    "B": "Encryption is provided by TLS, IPsec or VPNs, and NAT does not encrypt packets.",
+    "C": "MAC addresses are fixed in network interfaces, and NAT does not assign them.",
+    "D": "NAT does not by itself block all inbound traffic, though unsolicited inbound flows lack a mapping."
+   },
+   "topic": "Network Configuration"
+  }
+ ]
+}

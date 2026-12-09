@@ -1,0 +1,246 @@
+{
+ "course": "WEBT",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "rs8-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which architectural style defines REST?",
+   "options": {
+    "A": "Stateless client-server communication using standard HTTP methods on resources",
+    "B": "A protocol that requires XML envelopes",
+    "C": "A database design pattern",
+    "D": "A client-side JavaScript library"
+   },
+   "answer": "A",
+   "explanation": "REST (Fielding, 2000) treats everything as a resource identified by a URI and manipulated through uniform operations without server-held session state.",
+   "why": {
+    "A": "Correct: REST (Fielding, 2000) treats everything as a resource identified by a URI and manipulated through uniform operations without server-held session state.",
+    "B": "XML envelopes are characteristic of SOAP, a different, more rigid protocol.",
+    "C": "REST concerns how services communicate, not how databases are normalised or modelled.",
+    "D": "REST is an architectural style and not a library, though many libraries help implement it."
+   },
+   "topic": "RESTful Services and APIs"
+  },
+  {
+   "id": "rs8-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which URI follows good REST resource naming for retrieving the order with id 42?",
+   "options": {
+    "A": "GET /orders/42",
+    "B": "GET /getOrder?id=42",
+    "C": "POST /fetchOrder/42",
+    "D": "GET /order/delete/42"
+   },
+   "answer": "A",
+   "explanation": "Nouns in plural form with an identifier, plus the HTTP verb for the action, is the recommended style.",
+   "why": {
+    "A": "Correct: Nouns in plural form with an identifier, plus the HTTP verb for the action, is the recommended style.",
+    "B": "Putting a verb in the URI and using a query parameter ties the endpoint to an RPC style instead of resources.",
+    "C": "POST with a fetch verb in the URL misuses the method; retrieval should use GET.",
+    "D": "A URI containing delete combined with GET is both unsafe and wrongly mixes the action into the path."
+   },
+   "topic": "RESTful Services and APIs"
+  },
+  {
+   "id": "rs8-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does it mean that a REST API is stateless?",
+   "options": {
+    "A": "Each request contains all information the server needs, and the server stores no client session between requests",
+    "B": "The API never uses a database",
+    "C": "The API has no URLs",
+    "D": "The API only works over FTP"
+   },
+   "answer": "A",
+   "explanation": "Statelessness improves scalability, since any server instance can handle any request.",
+   "why": {
+    "A": "Correct: Statelessness improves scalability, since any server instance can handle any request.",
+    "B": "Stateless refers to session state, and a REST API can use databases for resource data.",
+    "C": "REST relies on URIs to identify resources, so URLs are central to it.",
+    "D": "REST is an architectural style normally implemented over HTTP using its methods and status codes, and FTP is a file-transfer protocol not used for APIs."
+   },
+   "topic": "RESTful Services and APIs"
+  },
+  {
+   "id": "rs8-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which status code best indicates that an API call succeeded and returned no body, such as after DELETE?",
+   "options": {
+    "A": "204 No Content",
+    "B": "200 with a body only",
+    "C": "301",
+    "D": "401"
+   },
+   "answer": "A",
+   "explanation": "204 tells the client the action worked and there is nothing to return.",
+   "why": {
+    "A": "Correct: 204 tells the client the action worked and there is nothing to return.",
+    "B": "200 is also a success code, but the point here is the specific code meaning success with no body, which is 204.",
+    "C": "301 Moved Permanently is a redirection code telling the client a resource has a new URL, and it does not confirm that a delete succeeded.",
+    "D": "401 means authentication is missing or invalid, so it is an error rather than success."
+   },
+   "topic": "RESTful Services and APIs"
+  },
+  {
+   "id": "rs8-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which data format is most commonly used by modern REST APIs?",
+   "options": {
+    "A": "JSON",
+    "B": "COBOL",
+    "C": "Binary executables",
+    "D": "Excel macros"
+   },
+   "answer": "A",
+   "explanation": "JSON is light, human-readable and easy to parse in JavaScript and most other languages.",
+   "why": {
+    "A": "Correct: JSON is light, human-readable and easy to parse in JavaScript and most other languages.",
+    "B": "COBOL is a programming language, not a data interchange format.",
+    "C": "Executables are programs, not formats for exchanging structured data between services.",
+    "D": "Excel macros are scripts inside spreadsheets and are not a standard API data format."
+   },
+   "topic": "RESTful Services and APIs"
+  },
+  {
+   "id": "rs8-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is a key difference between REST and GraphQL?",
+   "options": {
+    "A": "GraphQL lets the client request exactly the fields it needs from a single endpoint",
+    "B": "GraphQL uses many endpoints, one per resource, while REST uses one",
+    "C": "GraphQL requires XML",
+    "D": "GraphQL cannot return JSON"
+   },
+   "answer": "A",
+   "explanation": "A GraphQL query specifies the shape of the response, which avoids over-fetching and under-fetching.",
+   "why": {
+    "A": "Correct: A GraphQL query specifies the shape of the response, which avoids over-fetching and under-fetching.",
+    "B": "It is the reverse: REST typically exposes multiple resource endpoints while GraphQL exposes a single endpoint.",
+    "C": "GraphQL responses are normally JSON, so XML is not required.",
+    "D": "GraphQL servers return JSON by default, so the claim that GraphQL cannot return JSON is simply false and describes no real limitation."
+   },
+   "topic": "RESTful Services and APIs"
+  },
+  {
+   "id": "rs8-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A mobile client calls GET /users/7/orders and receives a large payload each time though only a few fields are needed. Which API design change helps most within REST?",
+   "options": {
+    "A": "Support sparse fieldsets and pagination via query parameters (e.g. ?fields=id,total&page=1)",
+    "B": "Change the method to POST",
+    "C": "Return XML instead of JSON",
+    "D": "Remove authentication"
+   },
+   "answer": "A",
+   "explanation": "Letting the client select fields and page through results reduces payload size without breaking REST conventions.",
+   "why": {
+    "A": "Correct: Letting the client select fields and page through results reduces payload size without breaking REST conventions.",
+    "B": "Switching to POST misuses the method for a read operation and breaks caching.",
+    "C": "XML is usually more verbose than JSON, so payloads would not shrink.",
+    "D": "Removing authentication does not shrink payloads and creates a serious security problem."
+   },
+   "topic": "RESTful Services and APIs"
+  },
+  {
+   "id": "rs8-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which HTTP method is used to delete a resource in a REST API?",
+   "options": {
+    "A": "DELETE",
+    "B": "REMOVE",
+    "C": "GET",
+    "D": "HEAD"
+   },
+   "answer": "A",
+   "explanation": "DELETE is the standard method for removing the resource at the URI.",
+   "why": {
+    "A": "Correct: DELETE is the standard method for removing the resource at the URI.",
+    "B": "REMOVE is not an HTTP method defined in the standard, so servers would reject it.",
+    "C": "GET retrieves a resource and must be safe, meaning it must not remove data.",
+    "D": "HEAD returns only headers for a resource and removes nothing."
+   },
+   "topic": "RESTful Services and APIs"
+  },
+  {
+   "id": "rs8-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which practice protects a public REST API from abuse by one client sending thousands of requests?",
+   "options": {
+    "A": "Rate limiting with 429 Too Many Requests responses",
+    "B": "Using HTTP/0.9",
+    "C": "Returning 200 for every error",
+    "D": "Removing the Content-Type header"
+   },
+   "answer": "A",
+   "explanation": "Rate limiting caps requests per time window and signals clients with 429 and Retry-After.",
+   "why": {
+    "A": "Correct: Rate limiting caps requests per time window and signals clients with 429 and Retry-After.",
+    "B": "HTTP/0.9 is an obsolete protocol version and offers no abuse control.",
+    "C": "Returning 200 for errors hides failures from clients and monitoring and does not limit abuse.",
+    "D": "Content-Type describes the body format; removing it does not limit request volume."
+   },
+   "topic": "RESTful Services and APIs"
+  },
+  {
+   "id": "rs8-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "In API versioning, which of these is a commonly used approach?",
+   "options": {
+    "A": "Including the version in the URL, such as /api/v2/users",
+    "B": "Changing the server's IP address",
+    "C": "Renaming the database",
+    "D": "Compiling the API to PDF"
+   },
+   "answer": "A",
+   "explanation": "URL path versioning (or a version header) lets old clients keep using old behaviour while new ones adopt the new one.",
+   "why": {
+    "A": "Correct: URL path versioning (or a version header) lets old clients keep using old behaviour while new ones adopt the new one.",
+    "B": "IP addresses identify hosts and do not convey which API contract is used.",
+    "C": "Database names are internal and invisible to clients, so they cannot version the contract.",
+    "D": "Compiling an API to PDF is only documentation output and does nothing to let old and new clients use different versions of the API contract."
+   },
+   "topic": "RESTful Services and APIs"
+  }
+ ]
+}

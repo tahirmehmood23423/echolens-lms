@@ -1,0 +1,246 @@
+{
+ "course": "DBA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "bs6-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "What is a full backup?",
+   "options": {
+    "A": "A copy of all the selected data in the database at a point in time",
+    "B": "A copy of only the changes since the last backup",
+    "C": "A copy of the log only",
+    "D": "A copy of the schema name"
+   },
+   "answer": "A",
+   "explanation": "A full backup is a complete copy and the base for restoring and for incremental or differential backups.",
+   "why": {
+    "A": "Correct: A full backup is a complete copy and the base for restoring and for incremental or differential backups.",
+    "B": "Copying only changes since the last backup describes an incremental backup.",
+    "C": "Copying only the log is a log backup, which does not contain the data files themselves.",
+    "D": "A name is not data; a schema name alone cannot restore any table contents."
+   },
+   "topic": "Backup Strategies"
+  },
+  {
+   "id": "bs6-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What does a differential backup contain?",
+   "options": {
+    "A": "All changes since the last full backup",
+    "B": "All data again",
+    "C": "Changes since the last incremental backup only",
+    "D": "Only deleted rows"
+   },
+   "answer": "A",
+   "explanation": "A differential contains everything changed since the previous full backup, so restore needs the full plus the latest differential.",
+   "why": {
+    "A": "Correct: A differential contains everything changed since the previous full backup, so restore needs the full plus the latest differential.",
+    "B": "All data again is a full backup, which differs from a differential that copies only what changed.",
+    "C": "Changes since the last incremental describes an incremental backup chain, whose reference point moves with each run.",
+    "D": "Backups of only deleted rows would be useless for restoring the whole database."
+   },
+   "topic": "Backup Strategies"
+  },
+  {
+   "id": "bs6-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A database is backed up fully on Sunday and incrementally every other night. A failure occurs on Thursday morning. Which backups are needed to restore?",
+   "options": {
+    "A": "Sunday full plus Monday, Tuesday and Wednesday incrementals",
+    "B": "Only Wednesday's incremental",
+    "C": "Only Sunday's full",
+    "D": "Only Thursday's logs"
+   },
+   "answer": "A",
+   "explanation": "Each incremental holds changes since the previous backup, so the whole chain from the full backup must be applied in order.",
+   "why": {
+    "A": "Correct: Each incremental holds changes since the previous backup, so the whole chain from the full backup must be applied in order.",
+    "B": "Wednesday's incremental alone contains only that day's changes and cannot rebuild the database.",
+    "C": "Sunday's full alone would lose all changes made between Monday and Wednesday.",
+    "D": "Logs from Thursday only cover that day and cannot replace the data of the earlier days."
+   },
+   "topic": "Backup Strategies"
+  },
+  {
+   "id": "bs6-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "If RPO is 15 minutes, what does that mean?",
+   "options": {
+    "A": "At most 15 minutes of data loss is acceptable",
+    "B": "Recovery must finish in 15 minutes",
+    "C": "Backups must be 15 GB",
+    "D": "Users must wait 15 minutes to log in"
+   },
+   "answer": "A",
+   "explanation": "RPO (Recovery Point Objective) is the maximum acceptable data loss measured in time and drives backup or log frequency.",
+   "why": {
+    "A": "Correct: RPO (Recovery Point Objective) is the maximum acceptable data loss measured in time and drives backup or log frequency.",
+    "B": "The time allowed to restore service is RTO (Recovery Time Objective), a different metric.",
+    "C": "RPO is about time, not a size in gigabytes. So the option \"Backups must be 15 GB\" is wrong here; the correct choice is \"At most 15 minutes of data loss is acceptable\".",
+    "D": "RPO is not a login delay policy for users. So the option \"Users must wait 15 minutes to log in\" is wrong here; the correct choice is \"At most 15 minutes of data loss is acceptable\"."
+   },
+   "topic": "Backup Strategies"
+  },
+  {
+   "id": "bs6-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which backup type needs the database to remain online and available during the backup?",
+   "options": {
+    "A": "Hot (online) backup",
+    "B": "Cold (offline) backup",
+    "C": "Paper printout",
+    "D": "Shutdown-only backup"
+   },
+   "answer": "A",
+   "explanation": "Hot backups run while the database is open, using logs to keep the copy consistent.",
+   "why": {
+    "A": "Correct: Hot backups run while the database is open, using logs to keep the copy consistent.",
+    "B": "A cold backup requires shutting down the database, so it is unavailable during the copy.",
+    "C": "A paper printout is not a feasible method for backing up database contents.",
+    "D": "A shutdown-only backup is another name for a cold backup, which needs the database to be offline."
+   },
+   "topic": "Backup Strategies"
+  },
+  {
+   "id": "bs6-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the 3-2-1 backup rule?",
+   "options": {
+    "A": "Keep 3 copies of data, on 2 different media types, with 1 copy off-site",
+    "B": "3 databases, 2 users, 1 admin",
+    "C": "Back up 3 times a day for 2 days for 1 week",
+    "D": "Use 3 passwords for 2 servers"
+   },
+   "answer": "A",
+   "explanation": "The rule protects against media failure and site disasters by diversifying copies and locations.",
+   "why": {
+    "A": "Correct: The rule protects against media failure and site disasters by diversifying copies and locations.",
+    "B": "The numbers refer to copies, media and off-site storage, not counts of databases or admins.",
+    "C": "The rule is not a time schedule of daily backups. So the option \"Back up 3 times a day for 2 days for 1 week\" is wrong here; the correct choice is \"Keep 3 copies of data, on 2 different media types, with 1...\".",
+    "D": "Passwords and server counts have nothing to do with the rule."
+   },
+   "topic": "Backup Strategies"
+  },
+  {
+   "id": "bs6-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A nightly full backup takes 6 hours and the maintenance window is 4 hours. Which change fits the window best?",
+   "options": {
+    "A": "Weekly full plus daily incremental or differential backups",
+    "B": "Stop taking backups",
+    "C": "Run the full backup during peak hours",
+    "D": "Backup only on the first of the year"
+   },
+   "answer": "A",
+   "explanation": "Less frequent full backups with daily smaller backups reduce nightly duration while retaining recoverability.",
+   "why": {
+    "A": "Correct: Less frequent full backups with daily smaller backups reduce nightly duration while retaining recoverability.",
+    "B": "Having no backups removes the ability to recover from failure, so it cannot be an acceptable solution.",
+    "C": "Running during peak hours would hurt production performance and not fix the fact that the job is long.",
+    "D": "Yearly backups would leave enormous data loss exposure, violating any reasonable RPO."
+   },
+   "topic": "Backup Strategies"
+  },
+  {
+   "id": "bs6-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Why must backups be tested by performing restores?",
+   "options": {
+    "A": "To verify the backup is usable and the procedure works within the RTO",
+    "B": "Because tests make backups bigger",
+    "C": "Because untested backups are encrypted",
+    "D": "To delete the database"
+   },
+   "answer": "A",
+   "explanation": "A backup that has never been restored may be corrupted or incomplete, and only a trial proves recoverability.",
+   "why": {
+    "A": "Correct: A backup that has never been restored may be corrupted or incomplete, and only a trial proves recoverability.",
+    "B": "Testing does not enlarge the backup files; it checks that they work.",
+    "C": "Encryption is a separate property and is not caused by leaving a backup untested.",
+    "D": "The purpose is verification on a test system, not destroying the production database."
+   },
+   "topic": "Backup Strategies"
+  },
+  {
+   "id": "bs6-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which tool is the standard logical backup utility for PostgreSQL?",
+   "options": {
+    "A": "pg_dump",
+    "B": "rman",
+    "C": "bcp only",
+    "D": "mysqldump"
+   },
+   "answer": "A",
+   "explanation": "pg_dump exports a consistent logical copy of a PostgreSQL database as SQL or archive format.",
+   "why": {
+    "A": "Correct: pg_dump exports a consistent logical copy of a PostgreSQL database as SQL or archive format.",
+    "B": "RMAN is Oracle's Recovery Manager, used for physical backups of Oracle databases.",
+    "C": "bcp is the SQL Server bulk copy utility used to import and export data in bulk, not the PostgreSQL logical backup tool.",
+    "D": "mysqldump belongs to MySQL and MariaDB and cannot back up a PostgreSQL server."
+   },
+   "topic": "Backup Strategies"
+  },
+  {
+   "id": "bs6-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the advantage of compressing backups?",
+   "options": {
+    "A": "Smaller backup size and less storage and transfer time, at the cost of some CPU",
+    "B": "Faster database queries",
+    "C": "Stronger encryption automatically",
+    "D": "Automatic replication"
+   },
+   "answer": "A",
+   "explanation": "Compression reduces storage use and network transfer, which is a good trade for most backups.",
+   "why": {
+    "A": "Correct: Compression reduces storage use and network transfer, which is a good trade for most backups.",
+    "B": "Compression of backup files has no effect on the speed of live queries.",
+    "C": "Compression does not encrypt; encryption must be configured separately.",
+    "D": "Replication is a different mechanism that copies changes to another server continuously."
+   },
+   "topic": "Backup Strategies"
+  }
+ ]
+}

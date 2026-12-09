@@ -1,0 +1,246 @@
+{
+ "course": "DBA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "r7-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which kind of failure is caused by a power cut that stops the DBMS process but leaves disks intact?",
+   "options": {
+    "A": "System (instance) failure",
+    "B": "Media failure",
+    "C": "User error",
+    "D": "Network partition"
+   },
+   "answer": "A",
+   "explanation": "A system failure loses memory contents, and crash recovery uses the log to redo and undo transactions.",
+   "why": {
+    "A": "Correct: A system failure loses memory contents, and crash recovery uses the log to redo and undo transactions.",
+    "B": "A media failure involves damaged storage devices, which is not the case when disks stay intact.",
+    "C": "A user error is a human mistake such as deleting data, not a power loss.",
+    "D": "A network partition separates nodes and does not stop the local DBMS process."
+   },
+   "topic": "Recovery"
+  },
+  {
+   "id": "r7-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "During crash recovery, what is the purpose of the redo phase?",
+   "options": {
+    "A": "Reapply committed changes that were not yet written to data files",
+    "B": "Delete all committed transactions",
+    "C": "Roll back transactions that were committed",
+    "D": "Start a new backup"
+   },
+   "answer": "A",
+   "explanation": "Redo ensures durability by re-executing logged changes for committed transactions found in the log.",
+   "why": {
+    "A": "Correct: Redo ensures durability by re-executing logged changes for committed transactions found in the log.",
+    "B": "Deleting committed transactions would violate durability. So the option \"Delete all committed transactions\" is wrong here; the correct choice is \"Reapply committed changes that were not yet written to da...\".",
+    "C": "Rolling back committed transactions is exactly what recovery must avoid.",
+    "D": "A backup is not started by recovery; the log is used to repair the state."
+   },
+   "topic": "Recovery"
+  },
+  {
+   "id": "r7-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is point-in-time recovery (PITR)?",
+   "options": {
+    "A": "Restoring a backup and then replaying logs up to a chosen moment",
+    "B": "Restoring only the latest backup",
+    "C": "Restoring data from a printout",
+    "D": "Rebooting the server"
+   },
+   "answer": "A",
+   "explanation": "PITR combines a base backup with archived logs so the database can be returned to just before an error.",
+   "why": {
+    "A": "Correct: PITR combines a base backup with archived logs so the database can be returned to just before an error.",
+    "B": "Restoring only the backup loses all changes made after it, so it cannot target a specific moment.",
+    "C": "Printouts cannot recreate a database. So the option \"Restoring data from a printout\" is wrong here; the correct choice is \"Restoring a backup and then replaying logs up to a chosen...\".",
+    "D": "A reboot restarts the machine and does not restore data to an earlier time."
+   },
+   "topic": "Recovery"
+  },
+  {
+   "id": "r7-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A developer ran DELETE FROM orders at 14:05 by mistake. The last full backup was at 02:00 and archive logs exist. What is the best recovery?",
+   "options": {
+    "A": "Restore the full backup and replay logs up to 14:04",
+    "B": "Restore the backup only",
+    "C": "Do nothing",
+    "D": "Delete the logs"
+   },
+   "answer": "A",
+   "explanation": "Replaying logs up to just before the error recovers all work up to that point with minimal loss.",
+   "why": {
+    "A": "Correct: Replaying logs up to just before the error recovers all work up to that point with minimal loss.",
+    "B": "Restoring only the backup loses all changes between 02:00 and 14:05.",
+    "C": "Doing nothing leaves the orders table empty. So the option \"Do nothing\" is wrong here; the correct choice is \"Restore the full backup and replay logs up to 14:04\".",
+    "D": "Deleting the logs destroys the information needed to roll forward."
+   },
+   "topic": "Recovery"
+  },
+  {
+   "id": "r7-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the difference between RTO and RPO?",
+   "options": {
+    "A": "RTO is how long recovery may take, and RPO is how much data may be lost",
+    "B": "They are the same",
+    "C": "RTO is data loss and RPO is time to recover",
+    "D": "RTO is backup size and RPO is backup cost"
+   },
+   "answer": "A",
+   "explanation": "RTO limits downtime, whereas RPO limits the age of the data that can be lost.",
+   "why": {
+    "A": "Correct: RTO limits downtime, whereas RPO limits the age of the data that can be lost.",
+    "B": "They are different measures, so mixing them would lead to wrong designs.",
+    "C": "This swaps the definitions: RPO covers data loss and RTO covers recovery time.",
+    "D": "Neither metric is a size or a cost; both are time-based targets."
+   },
+   "topic": "Recovery"
+  },
+  {
+   "id": "r7-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which log-based technique do most DBMSs use to speed up crash recovery by limiting how far back the log must be scanned?",
+   "options": {
+    "A": "Checkpoints",
+    "B": "Defragmenting the keyboard",
+    "C": "Index dropping",
+    "D": "Table renaming"
+   },
+   "answer": "A",
+   "explanation": "A checkpoint flushes dirty pages and records a point in the log from which recovery can start.",
+   "why": {
+    "A": "Correct: A checkpoint flushes dirty pages and records a point in the log from which recovery can start.",
+    "B": "Keyboard defragmentation is not a real database operation. So the option \"Defragmenting the keyboard\" is wrong here; the correct choice is \"Checkpoints\".",
+    "C": "Dropping indexes would not reduce the amount of log that must be scanned after a crash.",
+    "D": "Renaming tables changes metadata only and has no effect on recovery duration."
+   },
+   "topic": "Recovery"
+  },
+  {
+   "id": "r7-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A transaction updates a row and commits, but the DBMS crashes before the data page is written to disk. What brings the row to its committed value after restart?",
+   "options": {
+    "A": "Redo using the write-ahead log",
+    "B": "Undo using the backup of last week",
+    "C": "Nothing, the change is lost",
+    "D": "Re-running the application manually"
+   },
+   "answer": "A",
+   "explanation": "The commit record and change record were in the log on stable storage, so redo rebuilds the page change.",
+   "why": {
+    "A": "Correct: The commit record and change record were in the log on stable storage, so redo rebuilds the page change.",
+    "B": "Undo removes uncommitted work, and last week's backup is unrelated to this recent commit.",
+    "C": "Losing a committed change would violate durability, which WAL is designed to prevent.",
+    "D": "The application should not have to repeat committed work; the DBMS recovers it from the log."
+   },
+   "topic": "Recovery"
+  },
+  {
+   "id": "r7-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "What is a disaster recovery (DR) site?",
+   "options": {
+    "A": "A secondary location that can take over operations if the primary site fails",
+    "B": "A second keyboard",
+    "C": "A table of users",
+    "D": "A type of index"
+   },
+   "answer": "A",
+   "explanation": "A DR site holds data copies and infrastructure to restore services after a site-wide outage.",
+   "why": {
+    "A": "Correct: A DR site holds data copies and infrastructure to restore services after a site-wide outage.",
+    "B": "A keyboard is an input device with no role in recovering services.",
+    "C": "A table of users is application data and does not provide a place to restore services.",
+    "D": "An index is a database structure and not a physical or virtual location."
+   },
+   "topic": "Recovery"
+  },
+  {
+   "id": "r7-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which restore mode lets users access the database only after all recovery is done, rather than while it recovers?",
+   "options": {
+    "A": "Offline restore",
+    "B": "Online (piecemeal) restore",
+    "C": "Hot standby promotion in progress",
+    "D": "Read replica"
+   },
+   "answer": "A",
+   "explanation": "Offline restore keeps the database unavailable until the restore finishes completely.",
+   "why": {
+    "A": "Correct: Offline restore keeps the database unavailable until the restore finishes completely.",
+    "B": "Online or piecemeal restore (e.g. SQL Server enterprise feature) can make some data available while other parts restore.",
+    "C": "Promoting a hot standby brings a ready copy online quickly without a full restore.",
+    "D": "A read replica is a copy for reads, not a restore mode. So the option \"Read replica\" is wrong here; the correct choice is \"Offline restore\"."
+   },
+   "topic": "Recovery"
+  },
+  {
+   "id": "r7-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the correct order of steps to restore an Oracle or SQL Server database to the latest point with a full backup, differential and logs?",
+   "options": {
+    "A": "Restore full, then latest differential, then apply log backups in sequence",
+    "B": "Apply logs, then full",
+    "C": "Restore differential only",
+    "D": "Restore the oldest log first only"
+   },
+   "answer": "A",
+   "explanation": "The chain begins with the full backup, adds the differential to skip earlier logs, then rolls forward with logs.",
+   "why": {
+    "A": "Correct: The chain begins with the full backup, adds the differential to skip earlier logs, then rolls forward with logs.",
+    "B": "Logs cannot be applied before a base backup exists, because they only describe changes.",
+    "C": "A differential alone has no base to apply to, since it relies on the full backup.",
+    "D": "Logs alone cannot recreate data without the base backup. So the option \"Restore the oldest log first only\" is wrong here; the correct choice is \"Restore full, then latest differential, then apply log ba...\"."
+   },
+   "topic": "Recovery"
+  }
+ ]
+}

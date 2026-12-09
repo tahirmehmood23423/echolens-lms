@@ -1,0 +1,246 @@
+{
+ "course": "SNA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "bs12-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "What is the main aim of system hardening?",
+   "options": {
+    "A": "Reduce the attack surface by removing unnecessary services and applying secure configuration",
+    "B": "Increase the number of open ports",
+    "C": "Disable updates",
+    "D": "Share administrator accounts"
+   },
+   "answer": "A",
+   "explanation": "Hardening means fewer exposed services, strong settings and timely patches.",
+   "why": {
+    "A": "Correct: Hardening means fewer exposed services, strong settings and timely patches.",
+    "B": "More open ports give attackers more targets. So the option \"Increase the number of open ports\" is wrong here; the correct choice is \"Reduce the attack surface by removing unnecessary service...\".",
+    "C": "Disabling updates leaves known vulnerabilities unpatched. So the option \"Disable updates\" is wrong here; the correct choice is \"Reduce the attack surface by removing unnecessary service...\".",
+    "D": "Shared accounts destroy accountability and are insecure. So the option \"Share administrator accounts\" is wrong here; the correct choice is \"Reduce the attack surface by removing unnecessary service...\"."
+   },
+   "topic": "Basic System Hardening"
+  },
+  {
+   "id": "bs12-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which SSH setting improves security by preventing direct root login?",
+   "options": {
+    "A": "PermitRootLogin no",
+    "B": "PermitEmptyPasswords yes",
+    "C": "Port 22 only",
+    "D": "X11Forwarding yes"
+   },
+   "answer": "A",
+   "explanation": "Forcing admins to log in as themselves and then use sudo adds accountability and limits brute-force targets.",
+   "why": {
+    "A": "Correct: Forcing admins to log in as themselves and then use sudo adds accountability and limits brute-force targets.",
+    "B": "Allowing empty passwords lets anyone with the username in. So the option \"PermitEmptyPasswords yes\" is wrong here; the correct choice is \"PermitRootLogin no\".",
+    "C": "Port 22 is simply the default port, and having it does not improve security.",
+    "D": "X11 forwarding exposes graphical channels and is usually disabled on servers."
+   },
+   "topic": "Basic System Hardening"
+  },
+  {
+   "id": "bs12-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which tool on Ubuntu provides a simple interface to manage iptables firewall rules?",
+   "options": {
+    "A": "ufw",
+    "B": "visudo",
+    "C": "fsck",
+    "D": "crontab"
+   },
+   "answer": "A",
+   "explanation": "ufw (Uncomplicated Firewall) lets admins allow or deny ports with short commands.",
+   "why": {
+    "A": "Correct: ufw (Uncomplicated Firewall) lets admins allow or deny ports with short commands.",
+    "B": "visudo edits the sudoers file. So the option \"visudo\" is wrong here; the correct choice is \"ufw\".",
+    "C": "fsck checks file systems. So the option \"fsck\" is wrong here; the correct choice is \"ufw\".",
+    "D": "crontab edits scheduled tasks. So the option \"crontab\" is wrong here; the correct choice is \"ufw\"."
+   },
+   "topic": "Basic System Hardening"
+  },
+  {
+   "id": "bs12-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which practice is a key part of securing user passwords on a Linux server?",
+   "options": {
+    "A": "Enforce complexity, ageing and use key-based SSH authentication",
+    "B": "Store passwords in a text file",
+    "C": "Use the same password on all servers",
+    "D": "Avoid passwords by leaving accounts open"
+   },
+   "answer": "A",
+   "explanation": "Policies, ageing and SSH keys make guessing or reuse far harder.",
+   "why": {
+    "A": "Correct: Policies, ageing and SSH keys make guessing or reuse far harder.",
+    "B": "Passwords in text files are readable by anyone with access to the file.",
+    "C": "Reusing a password means one compromise exposes all servers.",
+    "D": "Accounts without a password let anyone log in. So the option \"Avoid passwords by leaving accounts open\" is wrong here; the correct choice is \"Enforce complexity, ageing and use key-based SSH authenti...\"."
+   },
+   "topic": "Basic System Hardening"
+  },
+  {
+   "id": "bs12-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which command lists listening TCP ports and the processes behind them on Linux?",
+   "options": {
+    "A": "ss -tlnp",
+    "B": "ls /ports",
+    "C": "cat /etc/ports",
+    "D": "who -t"
+   },
+   "answer": "A",
+   "explanation": "ss -tlnp shows listening TCP sockets, numeric addresses and process names.",
+   "why": {
+    "A": "Correct: ss -tlnp shows listening TCP sockets, numeric addresses and process names.",
+    "B": "There is no /ports directory with that purpose. So the option \"ls /ports\" is wrong here; the correct choice is \"ss -tlnp\".",
+    "C": "/etc/ports is not a standard file listing listening services.",
+    "D": "who shows logged-in users rather than listening ports. So the option \"who -t\" is wrong here; the correct choice is \"ss -tlnp\"."
+   },
+   "topic": "Basic System Hardening"
+  },
+  {
+   "id": "bs12-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the benefit of the principle of 'default deny' in firewall configuration?",
+   "options": {
+    "A": "Only explicitly allowed traffic is permitted, which limits unintended exposure",
+    "B": "All traffic is permitted unless blocked",
+    "C": "Rules are not needed",
+    "D": "Speed increases automatically"
+   },
+   "answer": "A",
+   "explanation": "Allow-listing known required services is safer than trying to block each bad one.",
+   "why": {
+    "A": "Correct: Allow-listing known required services is safer than trying to block each bad one.",
+    "B": "Allowing everything by default is the opposite approach, called default allow.",
+    "C": "Rules are essential, since they define what is allowed. So the option \"Rules are not needed\" is wrong here; the correct choice is \"Only explicitly allowed traffic is permitted, which limit...\".",
+    "D": "Default deny is about security and does not guarantee speed gains."
+   },
+   "topic": "Basic System Hardening"
+  },
+  {
+   "id": "bs12-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "A scan shows telnet (port 23) open on a production server used only for SSH administration. What should the admin do?",
+   "options": {
+    "A": "Disable and remove the telnet service and block port 23 in the firewall",
+    "B": "Leave it for convenience",
+    "C": "Change its port to 2323",
+    "D": "Give everyone the password"
+   },
+   "answer": "A",
+   "explanation": "Telnet sends credentials in plain text and is unnecessary, so removing it shrinks the attack surface.",
+   "why": {
+    "A": "Correct: Telnet sends credentials in plain text and is unnecessary, so removing it shrinks the attack surface.",
+    "B": "Leaving an unencrypted login service exposed invites credential theft.",
+    "C": "Moving the port is security through obscurity and still exposes cleartext logins.",
+    "D": "Sharing passwords makes the situation worse. So the option \"Give everyone the password\" is wrong here; the correct choice is \"Disable and remove the telnet service and block port 23 i...\"."
+   },
+   "topic": "Basic System Hardening"
+  },
+  {
+   "id": "bs12-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "Which Linux security module provides mandatory access control on Red Hat systems?",
+   "options": {
+    "A": "SELinux",
+    "B": "SSHD",
+    "C": "FTP",
+    "D": "Telnet"
+   },
+   "answer": "A",
+   "explanation": "SELinux confines processes with policy labels beyond normal file permissions.",
+   "why": {
+    "A": "Correct: SELinux confines processes with policy labels beyond normal file permissions.",
+    "B": "SSHD is the SSH daemon and not an access control module. So the option \"SSHD\" is wrong here; the correct choice is \"SELinux\".",
+    "C": "FTP is a file transfer protocol and not a security module. So the option \"FTP\" is wrong here; the correct choice is \"SELinux\".",
+    "D": "Telnet is an insecure remote login service. So the option \"Telnet\" is wrong here; the correct choice is \"SELinux\"."
+   },
+   "topic": "Basic System Hardening"
+  },
+  {
+   "id": "bs12-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Why should unused user accounts and services be removed or disabled?",
+   "options": {
+    "A": "Each one is a potential entry point and increases the attack surface",
+    "B": "They improve performance",
+    "C": "They make logging impossible",
+    "D": "They are required by law"
+   },
+   "answer": "A",
+   "explanation": "Unused items are often unpatched or forgotten, which makes them easy targets.",
+   "why": {
+    "A": "Correct: Unused items are often unpatched or forgotten, which makes them easy targets.",
+    "B": "Unused accounts and services do not improve performance, and may waste resources.",
+    "C": "Logging is unaffected by leaving accounts, so this is not why they are removed.",
+    "D": "No law demands keeping unused accounts and services running."
+   },
+   "topic": "Basic System Hardening"
+  },
+  {
+   "id": "bs12-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which Windows built-in feature encrypts entire disks to protect data if a laptop is stolen?",
+   "options": {
+    "A": "BitLocker",
+    "B": "Defender Firewall only",
+    "C": "Task Scheduler",
+    "D": "Event Viewer"
+   },
+   "answer": "A",
+   "explanation": "BitLocker provides full-volume encryption, often with a TPM.",
+   "why": {
+    "A": "Correct: BitLocker provides full-volume encryption, often with a TPM.",
+    "B": "Defender Firewall filters network traffic and does not encrypt disks.",
+    "C": "Task Scheduler runs scheduled jobs. So the option \"Task Scheduler\" is wrong here; the correct choice is \"BitLocker\".",
+    "D": "Event Viewer displays logs and does not encrypt data. So the option \"Event Viewer\" is wrong here; the correct choice is \"BitLocker\"."
+   },
+   "topic": "Basic System Hardening"
+  }
+ ]
+}

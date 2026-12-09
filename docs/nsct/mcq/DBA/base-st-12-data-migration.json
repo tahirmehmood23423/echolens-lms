@@ -1,0 +1,246 @@
+{
+ "course": "DBA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "dm11-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "What is data migration?",
+   "options": {
+    "A": "Moving data from one system, format or storage to another",
+    "B": "Deleting old data",
+    "C": "Backing up data to tape only",
+    "D": "Indexing data"
+   },
+   "answer": "A",
+   "explanation": "Migration transfers data between databases, platforms or versions, usually with transformation.",
+   "why": {
+    "A": "Correct: Migration transfers data between databases, platforms or versions, usually with transformation.",
+    "B": "Deleting data is purging or archiving, not migration. So the option \"Deleting old data\" is wrong here; the correct choice is \"Moving data from one system, format or storage to another\".",
+    "C": "Backing up copies data for protection, while migration moves it to a new location for use.",
+    "D": "Indexing creates access structures within the same database."
+   },
+   "topic": "Data Migration"
+  },
+  {
+   "id": "dm11-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which sequence best describes the ETL process used in migration?",
+   "options": {
+    "A": "Extract from source, transform to the target format, load into the target",
+    "B": "Load, extract, delete",
+    "C": "Transform, back up, drop",
+    "D": "Copy, encrypt, ignore"
+   },
+   "answer": "A",
+   "explanation": "ETL pulls data out, cleans and converts it, then inserts it into the destination.",
+   "why": {
+    "A": "Correct: ETL pulls data out, cleans and converts it, then inserts it into the destination.",
+    "B": "Loading before extracting is impossible because there would be no data to load.",
+    "C": "Dropping the source after backing up is not a transformation sequence.",
+    "D": "Ignoring data after copying leaves the migration unfinished."
+   },
+   "topic": "Data Migration"
+  },
+  {
+   "id": "dm11-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Why is a pilot or test migration performed before the final one?",
+   "options": {
+    "A": "To find data quality and mapping problems and estimate duration without risking production",
+    "B": "To increase the data size",
+    "C": "To remove the need for validation",
+    "D": "To change the licence"
+   },
+   "answer": "A",
+   "explanation": "A rehearsal exposes errors and timing so the cutover can be planned safely.",
+   "why": {
+    "A": "Correct: A rehearsal exposes errors and timing so the cutover can be planned safely.",
+    "B": "A pilot does not change the volume of data, only validates the approach.",
+    "C": "Validation is still required after the final migration. So the option \"To remove the need for validation\" is wrong here; the correct choice is \"To find data quality and mapping problems and estimate du...\".",
+    "D": "Licensing is unrelated to rehearsing data movement. So the option \"To change the licence\" is wrong here; the correct choice is \"To find data quality and mapping problems and estimate du...\"."
+   },
+   "topic": "Data Migration"
+  },
+  {
+   "id": "dm11-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "After migrating 2,000,000 rows, which check best verifies completeness?",
+   "options": {
+    "A": "Compare row counts and checksums or sample values between source and target",
+    "B": "Count the number of screens",
+    "C": "Trust that no errors appeared",
+    "D": "Check the file name"
+   },
+   "answer": "A",
+   "explanation": "Counts and checksums catch lost or altered rows that may not raise errors.",
+   "why": {
+    "A": "Correct: Counts and checksums catch lost or altered rows that may not raise errors.",
+    "B": "Screen counts have no relation to the data's completeness. So the option \"Count the number of screens\" is wrong here; the correct choice is \"Compare row counts and checksums or sample values between...\".",
+    "C": "Silent truncation or conversion can occur with no error message, so trust alone is risky.",
+    "D": "A file name says nothing about whether all rows arrived correctly."
+   },
+   "topic": "Data Migration"
+  },
+  {
+   "id": "dm11-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which risk is specific to migrating between different database platforms?",
+   "options": {
+    "A": "Differences in data types, SQL dialects and character encodings",
+    "B": "Differences in desk height",
+    "C": "Different server paint",
+    "D": "Different keyboard languages"
+   },
+   "answer": "A",
+   "explanation": "Types like NUMBER versus NUMERIC, date handling and encodings can break or corrupt data if not mapped.",
+   "why": {
+    "A": "Correct: Types like NUMBER versus NUMERIC, date handling and encodings can break or corrupt data if not mapped.",
+    "B": "Desk height has nothing to do with the data or platform. So the option \"Differences in desk height\" is wrong here; the correct choice is \"Differences in data types, SQL dialects and character enc...\".",
+    "C": "Server paint colour is irrelevant to compatibility. So the option \"Different server paint\" is wrong here; the correct choice is \"Differences in data types, SQL dialects and character enc...\".",
+    "D": "Keyboard layouts do not change how databases store data. So the option \"Different keyboard languages\" is wrong here; the correct choice is \"Differences in data types, SQL dialects and character enc...\"."
+   },
+   "topic": "Data Migration"
+  },
+  {
+   "id": "dm11-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which PostgreSQL command bulk-loads data from a CSV file into a table?",
+   "options": {
+    "A": "COPY table FROM 'file.csv' WITH (FORMAT csv)",
+    "B": "SELECT INTO FILE",
+    "C": "DROP TABLE",
+    "D": "VACUUM"
+   },
+   "answer": "A",
+   "explanation": "COPY is a fast bulk import and export command.",
+   "why": {
+    "A": "Correct: COPY is a fast bulk import and export command.",
+    "B": "SELECT INTO creates a new table from query results, not loading from a CSV.",
+    "C": "DROP TABLE removes a table and its data. So the option \"DROP TABLE\" is wrong here; the correct choice is \"COPY table FROM 'file.csv' WITH (FORMAT csv)\".",
+    "D": "VACUUM cleans dead rows and does not import data. So the option \"VACUUM\" is wrong here; the correct choice is \"COPY table FROM 'file.csv' WITH (FORMAT csv)\"."
+   },
+   "topic": "Data Migration"
+  },
+  {
+   "id": "dm11-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "A migration of a 500 GB database must keep downtime under 10 minutes. Which approach fits best?",
+   "options": {
+    "A": "Initial bulk load, then continuous change capture (replication) and a short cutover",
+    "B": "One export and import during business hours",
+    "C": "Stop the application for a week",
+    "D": "Copy files by email"
+   },
+   "answer": "A",
+   "explanation": "Capturing changes keeps the target current so only a brief final sync is needed at cutover.",
+   "why": {
+    "A": "Correct: Capturing changes keeps the target current so only a brief final sync is needed at cutover.",
+    "B": "A single export/import would take far longer than 10 minutes of downtime for 500 GB.",
+    "C": "A week-long outage violates the 10-minute requirement. So the option \"Stop the application for a week\" is wrong here; the correct choice is \"Initial bulk load, then continuous change capture (replic...\".",
+    "D": "Email cannot practically carry 500 GB and offers no consistency."
+   },
+   "topic": "Data Migration"
+  },
+  {
+   "id": "dm11-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "What is data cleansing during migration?",
+   "options": {
+    "A": "Correcting or removing inaccurate, duplicate and incomplete records",
+    "B": "Adding duplicates",
+    "C": "Deleting the target",
+    "D": "Changing the DBMS vendor"
+   },
+   "answer": "A",
+   "explanation": "Cleansing improves quality so bad data is not carried into the new system.",
+   "why": {
+    "A": "Correct: Cleansing improves quality so bad data is not carried into the new system.",
+    "B": "Adding duplicates reduces quality instead of improving it. So the option \"Adding duplicates\" is wrong here; the correct choice is \"Correcting or removing inaccurate, duplicate and incomple...\".",
+    "C": "Deleting the target destroys the destination before data is loaded.",
+    "D": "Changing vendor is a platform decision, separate from record quality."
+   },
+   "topic": "Data Migration"
+  },
+  {
+   "id": "dm11-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Why should a rollback plan exist for a migration?",
+   "options": {
+    "A": "So the old system can be restored if the new one fails validation",
+    "B": "To slow the project",
+    "C": "To delete the source immediately",
+    "D": "To avoid testing"
+   },
+   "answer": "A",
+   "explanation": "Keeping the source intact and a tested way back reduces business risk.",
+   "why": {
+    "A": "Correct: Keeping the source intact and a tested way back reduces business risk.",
+    "B": "The plan is a safety measure, not a delay tactic. So the option \"To slow the project\" is wrong here; the correct choice is \"So the old system can be restored if the new one fails va...\".",
+    "C": "Deleting the source immediately removes the ability to go back.",
+    "D": "Testing remains essential and is complemented by rollback planning."
+   },
+   "topic": "Data Migration"
+  },
+  {
+   "id": "dm11-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which tool family moves data between heterogeneous databases with mapping and transformation steps?",
+   "options": {
+    "A": "ETL tools such as SSIS, Talend or Oracle Data Integrator",
+    "B": "Spreadsheet formulas",
+    "C": "Text editors",
+    "D": "Screen savers"
+   },
+   "answer": "A",
+   "explanation": "ETL suites provide connectors and transformations designed for large migrations.",
+   "why": {
+    "A": "Correct: ETL suites provide connectors and transformations designed for large migrations.",
+    "B": "Spreadsheet formulas do not scale to millions of rows and lack transactional safety.",
+    "C": "Text editors edit text files and cannot orchestrate database transfers.",
+    "D": "Screen savers have no data-handling function. So the option \"Screen savers\" is wrong here; the correct choice is \"ETL tools such as SSIS, Talend or Oracle Data Integrator\"."
+   },
+   "topic": "Data Migration"
+  }
+ ]
+}

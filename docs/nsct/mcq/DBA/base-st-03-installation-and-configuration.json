@@ -1,0 +1,246 @@
+{
+ "course": "DBA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ia2-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "Before installing a DBMS in production, which planning step is most important?",
+   "options": {
+    "A": "Sizing hardware and storage based on expected workload and growth",
+    "B": "Choosing desktop wallpaper",
+    "C": "Deleting the operating system",
+    "D": "Disabling the network"
+   },
+   "answer": "A",
+   "explanation": "Correct sizing of CPU, memory, disk and I/O avoids performance problems after go-live.",
+   "why": {
+    "A": "Correct: Correct sizing of CPU, memory, disk and I/O avoids performance problems after go-live.",
+    "B": "Wallpaper is irrelevant to server capacity, so it contributes nothing to planning an installation.",
+    "C": "Deleting the OS would remove the platform the DBMS needs to run.",
+    "D": "Disabling the network would prevent applications and clients from reaching the database."
+   },
+   "topic": "Installation and Configuration"
+  },
+  {
+   "id": "ia2-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "In PostgreSQL, which file mainly controls which hosts and users can connect and with what authentication method?",
+   "options": {
+    "A": "pg_hba.conf",
+    "B": "postgresql.conf only",
+    "C": "pg_ident.map",
+    "D": "data/base"
+   },
+   "answer": "A",
+   "explanation": "pg_hba.conf lists host-based authentication rules by connection type, database, user and address.",
+   "why": {
+    "A": "Correct: pg_hba.conf lists host-based authentication rules by connection type, database, user and address.",
+    "B": "postgresql.conf holds server parameters like memory and port, while client access rules live in pg_hba.conf.",
+    "C": "pg_ident.map maps operating system user names to database roles for ident or peer authentication, not host rules.",
+    "D": "The base directory contains the database files on disk and is not a configuration file."
+   },
+   "topic": "Installation and Configuration"
+  },
+  {
+   "id": "ia2-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which Oracle parameter configures the total memory area shared by all server processes (SGA)?",
+   "options": {
+    "A": "SGA_TARGET",
+    "B": "LISTENER_PORT",
+    "C": "PGA_ONLY",
+    "D": "TNS_ADMIN_USER"
+   },
+   "answer": "A",
+   "explanation": "SGA_TARGET sets the size of the System Global Area, which is the shared memory structure for the instance.",
+   "why": {
+    "A": "Correct: SGA_TARGET sets the size of the System Global Area, which is the shared memory structure for the instance.",
+    "B": "LISTENER_PORT is not an initialisation parameter, as the listener port is set in listener.ora.",
+    "C": "The PGA is private per-process memory configured by PGA_AGGREGATE_TARGET, and PGA_ONLY is not a parameter.",
+    "D": "TNS_ADMIN_USER is not a real parameter; TNS_ADMIN is an environment variable pointing to network configuration files."
+   },
+   "topic": "Installation and Configuration"
+  },
+  {
+   "id": "ia2-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Why should the DBMS data directory be placed on a separate disk or volume from the operating system?",
+   "options": {
+    "A": "To isolate I/O, simplify backups and prevent a full OS disk from stopping the database",
+    "B": "Because the DBMS cannot read the system disk",
+    "C": "To increase the font size",
+    "D": "To disable logging"
+   },
+   "answer": "A",
+   "explanation": "Separate volumes reduce I/O contention and allow growth and backup of data independently of the OS.",
+   "why": {
+    "A": "Correct: Separate volumes reduce I/O contention and allow growth and backup of data independently of the OS.",
+    "B": "The DBMS can read the system disk; the reason for separation is operational, not a technical prohibition.",
+    "C": "Font size is unrelated to storage layout. So the option \"To increase the font size\" is wrong here; the correct choice is \"To isolate I/O, simplify backups and prevent a full OS di...\".",
+    "D": "Logging stays enabled and is typically also placed on its own fast volume."
+   },
+   "topic": "Installation and Configuration"
+  },
+  {
+   "id": "ia2-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which SQL Server setting limits the memory that the database engine can use so the OS still has enough?",
+   "options": {
+    "A": "max server memory",
+    "B": "min password length",
+    "C": "autogrow only",
+    "D": "TempDB owner"
+   },
+   "answer": "A",
+   "explanation": "Setting max server memory prevents SQL Server from consuming all RAM and starving the operating system.",
+   "why": {
+    "A": "Correct: Setting max server memory prevents SQL Server from consuming all RAM and starving the operating system.",
+    "B": "Minimum password length is a security policy and does not control memory allocation.",
+    "C": "Autogrow controls how files extend when full, not how much RAM the engine takes.",
+    "D": "TempDB owner is a property of a database and does not cap the engine's memory use."
+   },
+   "topic": "Installation and Configuration"
+  },
+  {
+   "id": "ia2-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "What is typically done immediately after installation to improve security?",
+   "options": {
+    "A": "Change default passwords, remove sample databases and restrict network access",
+    "B": "Leave default accounts unchanged",
+    "C": "Open all ports",
+    "D": "Disable authentication"
+   },
+   "answer": "A",
+   "explanation": "Default accounts and sample objects are well-known attack targets, so they should be locked down or removed.",
+   "why": {
+    "A": "Correct: Default accounts and sample objects are well-known attack targets, so they should be locked down or removed.",
+    "B": "Unchanged default accounts have publicly known credentials and are among the first things attackers try.",
+    "C": "Opening all ports exposes the server to unnecessary attack surface.",
+    "D": "Disabling authentication would let anyone connect without credentials."
+   },
+   "topic": "Installation and Configuration"
+  },
+  {
+   "id": "ia2-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "After installing PostgreSQL, clients on another server cannot connect even though the service is running. Which two settings should be checked first?",
+   "options": {
+    "A": "listen_addresses in postgresql.conf and an entry in pg_hba.conf allowing the client",
+    "B": "The monitor resolution and keyboard",
+    "C": "The tablespace name only",
+    "D": "Only the backup schedule"
+   },
+   "answer": "A",
+   "explanation": "By default PostgreSQL listens on localhost only, and pg_hba.conf must also permit the client host and user.",
+   "why": {
+    "A": "Correct: By default PostgreSQL listens on localhost only, and pg_hba.conf must also permit the client host and user.",
+    "B": "Monitor resolution and keyboard layout are local workstation settings that have no effect on network connections.",
+    "C": "A tablespace name affects where data is stored, not whether remote hosts can connect.",
+    "D": "A backup schedule has no influence on accepting new connections from clients."
+   },
+   "topic": "Installation and Configuration"
+  },
+  {
+   "id": "ia2-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "What is a silent (unattended) installation useful for?",
+   "options": {
+    "A": "Automated, repeatable deployments using a response or configuration file",
+    "B": "Installing without a licence",
+    "C": "Installing only on laptops",
+    "D": "Bypassing security checks"
+   },
+   "answer": "A",
+   "explanation": "Response files allow the same configuration to be deployed across many servers consistently.",
+   "why": {
+    "A": "Correct: Response files allow the same configuration to be deployed across many servers consistently.",
+    "B": "Silent mode does not remove licence terms; licensing is a separate legal matter.",
+    "C": "Unattended installs are popular for servers, so they are not restricted to laptops.",
+    "D": "They run the same checks and do not bypass security requirements."
+   },
+   "topic": "Installation and Configuration"
+  },
+  {
+   "id": "ia2-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which configuration parameter pair affects how many clients may connect at once?",
+   "options": {
+    "A": "max_connections (PostgreSQL) or processes/sessions (Oracle)",
+    "B": "shared_buffers only",
+    "C": "autovacuum only",
+    "D": "wal_level only"
+   },
+   "answer": "A",
+   "explanation": "Connection limits are controlled by max_connections in PostgreSQL and by PROCESSES and SESSIONS in Oracle.",
+   "why": {
+    "A": "Correct: Connection limits are controlled by max_connections in PostgreSQL and by PROCESSES and SESSIONS in Oracle.",
+    "B": "shared_buffers sizes the memory cache for data pages and does not limit client connections.",
+    "C": "autovacuum configures automatic cleanup of dead rows and has no role in limiting sessions.",
+    "D": "wal_level defines how much information goes into the write-ahead log, not how many clients can connect."
+   },
+   "topic": "Installation and Configuration"
+  },
+  {
+   "id": "ia2-10",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "Which document should a DBA complete after installation for future maintenance?",
+   "options": {
+    "A": "A configuration and installation record listing versions, paths, parameters and accounts",
+    "B": "A holiday calendar",
+    "C": "A menu plan",
+    "D": "A seating chart"
+   },
+   "answer": "A",
+   "explanation": "Records of what was installed and configured speed up troubleshooting, patching and rebuilding the server.",
+   "why": {
+    "A": "Correct: Records of what was installed and configured speed up troubleshooting, patching and rebuilding the server.",
+    "B": "A holiday calendar covers staff leave and has no information needed to rebuild or maintain the server.",
+    "C": "A menu plan is unrelated to database installation or operation.",
+    "D": "A seating chart describes office layout and has no operational value for the database system."
+   },
+   "topic": "Installation and Configuration"
+  }
+ ]
+}

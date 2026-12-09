@@ -1,0 +1,366 @@
+{
+ "course": "MMM",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-001",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A sensor produces a signal whose highest frequency component is 22 kHz. What is the lowest sampling rate that avoids aliasing?",
+   "options": {
+    "A": "44 kHz",
+    "B": "22 kHz",
+    "C": "11 kHz",
+    "D": "88 kHz"
+   },
+   "answer": "A",
+   "explanation": "The Nyquist criterion requires at least twice the highest frequency, so 2 x 22 kHz = 44 kHz.",
+   "why": {
+    "A": "Correct: The Nyquist criterion requires at least twice the highest frequency, so 2 x 22 kHz = 44 kHz.",
+    "B": "22 kHz equals the highest frequency itself, which is only one sample per cycle of that component and would cause aliasing.",
+    "C": "11 kHz is half of the highest frequency and would undersample the signal severely, so components above 5.5 kHz would alias.",
+    "D": "88 kHz is four times the highest frequency, which is adequate but not the lowest rate that avoids aliasing as the question asks."
+   },
+   "topic": "Multimedia Fundamentals"
+  },
+  {
+   "id": "cm-002",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A phone screenshot is 1080 x 2400 pixels stored uncompressed with 32 bits per pixel. How many bytes does it need?",
+   "options": {
+    "A": "10,368,000 bytes",
+    "B": "2,592,000 bytes",
+    "C": "82,944,000 bytes",
+    "D": "7,776,000 bytes"
+   },
+   "answer": "A",
+   "explanation": "1080 x 2400 = 2,592,000 pixels, and 32 bits is 4 bytes per pixel, giving 10,368,000 bytes.",
+   "why": {
+    "A": "Correct: 1080 x 2400 = 2,592,000 pixels, and 32 bits is 4 bytes per pixel, giving 10,368,000 bytes.",
+    "B": "2,592,000 is only the pixel count and corresponds to a single byte per pixel, not four bytes for 32 bits.",
+    "C": "82,944,000 is the size in bits (10,368,000 x 8), so it was not divided by eight to convert into bytes.",
+    "D": "7,776,000 bytes would correspond to 24 bits (three bytes) per pixel, but the image here has an extra alpha byte making 32 bits."
+   },
+   "topic": "Text and Digital Images"
+  },
+  {
+   "id": "cm-003",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "How many bytes are needed for 5 minutes of uncompressed stereo audio at 44.1 kHz and 16 bits?",
+   "options": {
+    "A": "52,920,000 bytes",
+    "B": "10,584,000 bytes",
+    "C": "26,460,000 bytes",
+    "D": "105,840,000 bytes"
+   },
+   "answer": "A",
+   "explanation": "One minute is 10,584,000 bytes (44,100 x 16 x 2 x 60 / 8), so five minutes need 52,920,000 bytes.",
+   "why": {
+    "A": "Correct: One minute is 10,584,000 bytes (44,100 x 16 x 2 x 60 / 8), so five minutes need 52,920,000 bytes.",
+    "B": "10,584,000 bytes is the figure for a single minute of the same audio, not for five minutes.",
+    "C": "26,460,000 bytes would be correct for five minutes of mono audio, but the recording is stereo with two channels.",
+    "D": "105,840,000 bytes would result from ten minutes or from doubling the sample size to 32 bits, which does not match the data."
+   },
+   "topic": "Digital Audio"
+  },
+  {
+   "id": "cm-004",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "In 4:2:0 chroma subsampling, how many Cb and Cr samples are stored for each 2 x 2 block of four luma samples?",
+   "options": {
+    "A": "One Cb and one Cr",
+    "B": "Four Cb and four Cr",
+    "C": "Two Cb and two Cr",
+    "D": "No chroma samples"
+   },
+   "answer": "A",
+   "explanation": "Each 2 x 2 block shares a single Cb and a single Cr sample, so chroma has a quarter of the luma resolution.",
+   "why": {
+    "A": "Correct: Each 2 x 2 block shares a single Cb and a single Cr sample, so chroma has a quarter of the luma resolution.",
+    "B": "Four Cb and four Cr samples per block would be 4:4:4, which keeps chroma at full resolution.",
+    "C": "Two Cb and two Cr samples per block describes 4:2:2, where chroma keeps full vertical resolution but half horizontal.",
+    "D": "Without any chroma samples the picture would be monochrome; 4:2:0 still carries colour at reduced resolution."
+   },
+   "topic": "Digital Video and Animation"
+  },
+  {
+   "id": "cm-005",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Four symbols occur with probabilities 0.4, 0.3, 0.2 and 0.1. What is the average code length of an optimal Huffman code?",
+   "options": {
+    "A": "1.9 bits",
+    "B": "2.0 bits",
+    "C": "1.5 bits",
+    "D": "2.5 bits"
+   },
+   "answer": "A",
+   "explanation": "Huffman gives lengths 1, 2, 3 and 3, so the average is 0.4 x 1 + 0.3 x 2 + 0.2 x 3 + 0.1 x 3 = 1.9 bits.",
+   "why": {
+    "A": "Correct: Huffman gives lengths 1, 2, 3 and 3, so the average is 0.4 x 1 + 0.3 x 2 + 0.2 x 3 + 0.1 x 3 = 1.9 bits.",
+    "B": "2.0 bits is the cost of a fixed-length code for four symbols, which Huffman improves on because probabilities are unequal.",
+    "C": "1.5 bits is below what is achievable here, since the entropy of this source is about 1.85 bits and the Huffman code cannot go lower.",
+    "D": "2.5 bits is worse than a plain 2-bit code and no optimal Huffman code can be longer than fixed-length coding."
+   },
+   "topic": "File Formats and Compression Principles"
+  },
+  {
+   "id": "cm-006",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "Why can B-frames force a decoder to receive frames in a different order from the display order?",
+   "options": {
+    "A": "They reference a future frame, so that frame must be decoded first",
+    "B": "They contain no picture data",
+    "C": "They are always larger than I-frames",
+    "D": "They are encoded at a lower frame rate"
+   },
+   "answer": "A",
+   "explanation": "A B-frame is predicted from a later reference frame as well as an earlier one, so the later frame is transmitted and decoded before the B-frame is shown.",
+   "why": {
+    "A": "Correct: A B-frame is predicted from a later reference frame as well as an earlier one, so the later frame is transmitted and decoded before the B-frame is shown.",
+    "B": "B-frames do contain picture information, namely motion vectors and residuals, relative to their reference frames.",
+    "C": "B-frames are normally the smallest frame type because they are predicted from two references, not larger than I-frames.",
+    "D": "Frame rate is a property of the whole stream and B-frames are not encoded at a separate lower rate."
+   },
+   "topic": "Compression Standards: JPEG, MP3, MPEG and H.264"
+  },
+  {
+   "id": "cm-007",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which protocol is still widely used to send a live feed from an encoder to a streaming platform (ingest)?",
+   "options": {
+    "A": "RTMP",
+    "B": "SMTP",
+    "C": "FTP only",
+    "D": "POP3"
+   },
+   "answer": "A",
+   "explanation": "RTMP, though old, remains the common ingest protocol for platforms such as YouTube Live and Twitch.",
+   "why": {
+    "A": "Correct: RTMP, though old, remains the common ingest protocol for platforms such as YouTube Live and Twitch.",
+    "B": "SMTP is an email transfer protocol and does not carry live audio and video streams.",
+    "C": "FTP transfers complete files and is not designed for continuous live ingest.",
+    "D": "POP3 is an email retrieval protocol and has no function in streaming media."
+   },
+   "topic": "Multimedia Streaming and Delivery over Mobile Networks"
+  },
+  {
+   "id": "cm-008",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "On an xxhdpi Android screen (3x density), how many physical pixels wide is a 48 dp icon?",
+   "options": {
+    "A": "144 px",
+    "B": "48 px",
+    "C": "96 px",
+    "D": "16 px"
+   },
+   "answer": "A",
+   "explanation": "At 3x density, 1 dp equals 3 px, so 48 dp corresponds to 144 px.",
+   "why": {
+    "A": "Correct: At 3x density, 1 dp equals 3 px, so 48 dp corresponds to 144 px.",
+    "B": "48 px would be correct only at 1x (mdpi) density, not on a 3x screen.",
+    "C": "96 px would correspond to a 2x (xhdpi) screen, one density bucket below xxhdpi.",
+    "D": "16 px results from dividing 48 by 3 instead of multiplying, which reverses the conversion."
+   },
+   "topic": "Mobile Device Capabilities and Constraints"
+  },
+  {
+   "id": "cm-009",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which iOS framework provides GPU-accelerated image filters such as blur and colour adjustment?",
+   "options": {
+    "A": "Core Image",
+    "B": "PhotoKit",
+    "C": "AVKit",
+    "D": "Core Bluetooth"
+   },
+   "answer": "A",
+   "explanation": "Core Image applies chains of filters to images and video frames using the GPU.",
+   "why": {
+    "A": "Correct: Core Image applies chains of filters to images and video frames using the GPU.",
+    "B": "PhotoKit gives access to the user's photo library assets, not image filtering pipelines.",
+    "C": "AVKit supplies the standard player user interface rather than filters.",
+    "D": "Core Bluetooth communicates with Bluetooth Low Energy devices and does not process images."
+   },
+   "topic": "Mobile Multimedia APIs"
+  },
+  {
+   "id": "cm-010",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Unity projects written with C# scripts are an example of which authoring approach?",
+   "options": {
+    "A": "Scripting/programming-based",
+    "B": "Card/page-based",
+    "C": "Icon/flow-based",
+    "D": "Timeline-only"
+   },
+   "answer": "A",
+   "explanation": "In Unity the interactivity is defined through code, which is the scripting or programming-based paradigm.",
+   "why": {
+    "A": "Correct: In Unity the interactivity is defined through code, which is the scripting or programming-based paradigm.",
+    "B": "Card/page-based tools such as HyperCard organise content as linked cards and need little code.",
+    "C": "Icon/flow-based tools such as Authorware build logic from flowchart icons instead of scripts.",
+    "D": "A timeline-only tool sequences media over time and does not describe a C# scripted engine."
+   },
+   "topic": "Authoring Tools"
+  },
+  {
+   "id": "cm-011",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which approach lets a website be installed on a phone's home screen without going through an app store?",
+   "options": {
+    "A": "Progressive Web App (PWA)",
+    "B": "Native Kotlin app",
+    "C": "Unity build for consoles",
+    "D": "Flutter desktop build"
+   },
+   "answer": "A",
+   "explanation": "A PWA is a web application that the browser can install, giving an app-like icon and offline support.",
+   "why": {
+    "A": "Correct: A PWA is a web application that the browser can install, giving an app-like icon and offline support.",
+    "B": "A native Kotlin app is distributed through app stores or as an APK and is not a web page.",
+    "C": "A console Unity build targets game consoles and is not a browser-installed site.",
+    "D": "A Flutter desktop build produces desktop software rather than an installable web page on the phone."
+   },
+   "topic": "Mobile Application Development with Multimedia"
+  },
+  {
+   "id": "cm-012",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A token bucket traffic shaper has a bucket size of 50 KB. What does this allow?",
+   "options": {
+    "A": "Bursts of up to 50 KB above the average rate",
+    "B": "A constant rate with no bursts",
+    "C": "Unlimited bursts",
+    "D": "Dropping every packet"
+   },
+   "answer": "A",
+   "explanation": "Tokens accumulate up to the bucket size, so a source can send a burst of that size before being limited to the token rate.",
+   "why": {
+    "A": "Correct: Tokens accumulate up to the bucket size, so a source can send a burst of that size before being limited to the token rate.",
+    "B": "A strictly constant rate with no bursts is the behaviour of a leaky bucket output, not of a token bucket.",
+    "C": "Bursts are bounded by the number of tokens stored, so they cannot be unlimited.",
+    "D": "A shaper delays or drops only packets that exceed the allowed rate, not every packet."
+   },
+   "topic": "Quality of Service"
+  },
+  {
+   "id": "cm-013",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which PSNR value generally indicates the better reconstruction quality of a compressed video?",
+   "options": {
+    "A": "40 dB",
+    "B": "25 dB",
+    "C": "15 dB",
+    "D": "5 dB"
+   },
+   "answer": "A",
+   "explanation": "A higher PSNR means lower error relative to the maximum signal, so 40 dB is better than the lower values.",
+   "why": {
+    "A": "Correct: A higher PSNR means lower error relative to the maximum signal, so 40 dB is better than the lower values.",
+    "B": "25 dB represents a noticeably worse reconstruction than 40 dB.",
+    "C": "15 dB indicates large errors and clearly visible degradation.",
+    "D": "5 dB shows an extremely poor match, meaning the reconstruction has very large errors compared with the original."
+   },
+   "topic": "Quality of Service"
+  },
+  {
+   "id": "cm-014",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the purpose of the zig-zag scan in baseline JPEG?",
+   "options": {
+    "A": "To order quantised coefficients so that long runs of zeros appear together for run-length coding",
+    "B": "To convert RGB to YCbCr",
+    "C": "To remove blocking artefacts",
+    "D": "To increase the resolution"
+   },
+   "answer": "A",
+   "explanation": "Zig-zag scanning reads coefficients from low to high frequency, grouping the many zeros of high frequencies at the end.",
+   "why": {
+    "A": "Correct: Zig-zag scanning reads coefficients from low to high frequency, grouping the many zeros of high frequencies at the end.",
+    "B": "The colour conversion is a separate first step and does not use a zig-zag scan.",
+    "C": "Blocking artefacts are a consequence of block-based quantisation and zig-zag scanning does not remove them.",
+    "D": "Scanning only reorders coefficients and cannot increase the image resolution."
+   },
+   "topic": "Compression Standards: JPEG, MP3, MPEG and H.264"
+  },
+  {
+   "id": "cm-015",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What is the approximate uncompressed bit rate of 1920 x 1080 video at 24 bits per pixel and 60 frames per second?",
+   "options": {
+    "A": "About 2.99 Gbps",
+    "B": "About 1.49 Gbps",
+    "C": "About 5.97 Gbps",
+    "D": "About 373 Mbps"
+   },
+   "answer": "A",
+   "explanation": "1920 x 1080 x 24 x 60 = 2,985,984,000 bits per second, about 2.99 Gbps.",
+   "why": {
+    "A": "Correct: 1920 x 1080 x 24 x 60 = 2,985,984,000 bits per second, about 2.99 Gbps.",
+    "B": "1.49 Gbps is the result at 30 fps, half the rate of the 60 fps video in the question.",
+    "C": "5.97 Gbps would correspond to 120 fps, or doubling the frame rate again.",
+    "D": "373 Mbps is the byte rate in megabytes per second and not the bit rate in bits per second."
+   },
+   "topic": "Digital Video and Animation"
+  }
+ ]
+}

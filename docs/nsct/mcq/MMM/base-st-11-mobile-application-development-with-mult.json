@@ -1,0 +1,250 @@
+{
+ "course": "MMM",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ma-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which language does the Flutter framework use for app code?",
+   "options": {
+    "A": "Dart",
+    "B": "Swift",
+    "C": "Kotlin",
+    "D": "C#"
+   },
+   "answer": "A",
+   "explanation": "Flutter apps are written in Dart and compiled to native code for Android and iOS.",
+   "why": {
+    "A": "Correct: Flutter apps are written in Dart and compiled to native code for Android and iOS.",
+    "B": "Swift is the main native language for iOS apps and is not used for Flutter application code.",
+    "C": "Kotlin is the preferred native Android language, not the one used by Flutter.",
+    "D": "C# is the language of Unity and .NET MAUI, which are different frameworks from Flutter, whose apps are written in Dart."
+   },
+   "topic": "Mobile Application Development with Multimedia"
+  },
+  {
+   "id": "ma-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which language is used to write React Native apps?",
+   "options": {
+    "A": "JavaScript (or TypeScript)",
+    "B": "Dart",
+    "C": "Objective-C only",
+    "D": "Fortran"
+   },
+   "answer": "A",
+   "explanation": "React Native builds mobile UIs from React components written in JavaScript or TypeScript.",
+   "why": {
+    "A": "Correct: React Native builds mobile UIs from React components written in JavaScript or TypeScript.",
+    "B": "Dart is the language for Flutter, a different cross-platform framework.",
+    "C": "Objective-C only is a native iOS language and not what React Native uses for app logic.",
+    "D": "Fortran is a scientific computing language with no role in mobile UI frameworks."
+   },
+   "topic": "Mobile Application Development with Multimedia"
+  },
+  {
+   "id": "ma-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Consider this Kotlin snippet. Which call begins loading the media and acquiring resources before playback?",
+   "code": "val player = ExoPlayer.Builder(context).build()\nplayerView.player = player\nplayer.setMediaItem(MediaItem.fromUri(\"https://example.com/video/master.m3u8\"))\nplayer.prepare()\nplayer.play()",
+   "lang": "kotlin",
+   "options": {
+    "A": "player.prepare()",
+    "B": "player.release()",
+    "C": "playerView.player = player",
+    "D": "player.setMediaItem(...)"
+   },
+   "answer": "A",
+   "explanation": "prepare() makes the player start acquiring and buffering the media; play() then starts playback.",
+   "why": {
+    "A": "Correct: prepare() makes the player start acquiring and buffering the media; play() then starts playback.",
+    "B": "release() frees the player and its resources, which should happen in onStop or onDestroy, not before playback.",
+    "C": "Assigning the player to the view only attaches the output surface and controls, it does not load data.",
+    "D": "setMediaItem() only supplies the item to play; the player does not begin loading until prepare() is called."
+   },
+   "topic": "Mobile Application Development with Multimedia"
+  },
+  {
+   "id": "ma-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In the Android ExoPlayer example, when should player.release() be called?",
+   "options": {
+    "A": "In onStop()/onDestroy() when the player is no longer needed",
+    "B": "Immediately after play()",
+    "C": "Never, the garbage collector handles it",
+    "D": "Only when the app is installed"
+   },
+   "answer": "A",
+   "explanation": "Releasing the player frees decoders and memory when the UI goes away; failing to do so leaks resources.",
+   "why": {
+    "A": "Correct: Releasing the player frees decoders and memory when the UI goes away; failing to do so leaks resources.",
+    "B": "Releasing right after play() would destroy the player before it can play anything.",
+    "C": "Hardware codecs are limited native resources that the garbage collector does not reliably free, so the app must release them.",
+    "D": "Installation happens once outside of the app lifecycle, so it is not a point to release a player."
+   },
+   "topic": "Mobile Application Development with Multimedia"
+  },
+  {
+   "id": "ma-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Which libraries are commonly used on Android to load and cache images efficiently?",
+   "options": {
+    "A": "Glide, Coil or Picasso",
+    "B": "ExoPlayer, Media3 or Oboe",
+    "C": "Retrofit only",
+    "D": "ARCore"
+   },
+   "answer": "A",
+   "explanation": "Glide, Coil and Picasso handle downloading, decoding, downsampling and caching of images off the UI thread.",
+   "why": {
+    "A": "Correct: Glide, Coil and Picasso handle downloading, decoding, downsampling and caching of images off the UI thread.",
+    "B": "ExoPlayer, Media3 and Oboe are about audio and video playback, not image loading.",
+    "C": "Retrofit is a networking client for REST APIs and does not handle bitmap caching on its own.",
+    "D": "ARCore provides augmented reality functions rather than image loading."
+   },
+   "topic": "Mobile Application Development with Multimedia"
+  },
+  {
+   "id": "ma-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is a main advantage of native app development for multimedia-heavy apps?",
+   "options": {
+    "A": "Best performance and full access to platform media APIs",
+    "B": "Single code base for all platforms with no platform code",
+    "C": "No need to test on devices",
+    "D": "Apps run only in a browser"
+   },
+   "answer": "A",
+   "explanation": "Native development gives direct access to the latest platform APIs and hardware codecs with minimal overhead.",
+   "why": {
+    "A": "Correct: Native development gives direct access to the latest platform APIs and hardware codecs with minimal overhead.",
+    "B": "A single code base for all platforms is the claim of cross-platform frameworks, not of native development.",
+    "C": "Every approach needs testing on real devices and network conditions, including native.",
+    "D": "Apps that run only in a browser are web apps or PWAs, not native."
+   },
+   "topic": "Mobile Application Development with Multimedia"
+  },
+  {
+   "id": "ma-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which DRM systems protect premium video on Android and iOS respectively?",
+   "options": {
+    "A": "Widevine and FairPlay",
+    "B": "FairPlay and Widevine",
+    "C": "PlayReady only for both",
+    "D": "SSL and TLS"
+   },
+   "answer": "A",
+   "explanation": "Widevine is Google's DRM used on Android and Chrome, while FairPlay is Apple's DRM for iOS and Safari.",
+   "why": {
+    "A": "Correct: Widevine is Google's DRM used on Android and Chrome, while FairPlay is Apple's DRM for iOS and Safari.",
+    "B": "This swaps the pairing: FairPlay is Apple's system for iOS and Widevine belongs to Android.",
+    "C": "PlayReady is Microsoft's DRM and is not the one used natively on both mobile platforms.",
+    "D": "SSL and TLS secure transport connections and are not digital rights management systems for content."
+   },
+   "topic": "Mobile Application Development with Multimedia"
+  },
+  {
+   "id": "ma-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Why should heavy media decoding or image processing be run off the main (UI) thread?",
+   "options": {
+    "A": "To keep the interface responsive and avoid frozen screens",
+    "B": "To use less storage",
+    "C": "To change the video resolution",
+    "D": "To disable the camera"
+   },
+   "answer": "A",
+   "explanation": "Long-running work on the UI thread blocks drawing and touch handling, causing jank or Application Not Responding errors.",
+   "why": {
+    "A": "Correct: Long-running work on the UI thread blocks drawing and touch handling, causing jank or Application Not Responding errors.",
+    "B": "Thread choice does not change how much storage the media uses.",
+    "C": "Resolution is a property of the content or encoder settings and not of the thread.",
+    "D": "Moving work to a background thread only changes where code runs; it has no effect on whether the camera hardware is enabled."
+   },
+   "topic": "Mobile Application Development with Multimedia"
+  },
+  {
+   "id": "ma-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In the iOS Swift example, what does AVPlayerViewController provide?",
+   "code": "let player = AVPlayer(url: URL(string: \"https://example.com/video/master.m3u8\")!)\nlet controller = AVPlayerViewController()\ncontroller.player = player\npresent(controller, animated: true) { player.play() }",
+   "lang": "swift",
+   "options": {
+    "A": "A standard playback UI with controls and Picture in Picture support",
+    "B": "A network protocol",
+    "C": "A database",
+    "D": "A compression codec"
+   },
+   "answer": "A",
+   "explanation": "AVKit's AVPlayerViewController wraps an AVPlayer in the system video player interface.",
+   "why": {
+    "A": "Correct: AVKit's AVPlayerViewController wraps an AVPlayer in the system video player interface.",
+    "B": "AVPlayerViewController is a UI class; protocols like HLS are handled by the player under the hood, not by this controller.",
+    "C": "It does not store data; a database would be a separate component such as Core Data.",
+    "D": "Codecs are in the media pipeline, and this controller merely presents the player."
+   },
+   "topic": "Mobile Application Development with Multimedia"
+  },
+  {
+   "id": "ma-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does respecting audio focus mean for a music app on Android?",
+   "options": {
+    "A": "Pausing or lowering volume when another app needs the audio output",
+    "B": "Always playing louder than other apps",
+    "C": "Muting the microphone",
+    "D": "Disabling Bluetooth"
+   },
+   "answer": "A",
+   "explanation": "Audio focus is a cooperative mechanism: apps request focus and yield (pause or duck) when another app gains it.",
+   "why": {
+    "A": "Correct: Audio focus is a cooperative mechanism: apps request focus and yield (pause or duck) when another app gains it.",
+    "B": "Playing louder than others ignores the cooperative model and annoys users.",
+    "C": "The microphone is unrelated to the output audio focus mechanism.",
+    "D": "Bluetooth connectivity is separate; focus does not require disabling it."
+   },
+   "topic": "Mobile Application Development with Multimedia"
+  }
+ ]
+}

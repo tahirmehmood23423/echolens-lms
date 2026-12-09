@@ -529,7 +529,7 @@ app.post('/api/auth/forgot-password', limitEmailSend, async (req, res) => {
   const u = Users.allByLogin(email).find(x => RECOVERABLE_ROLES.includes(x.role) && String(x.email).toLowerCase() === email);
   if (!u) console.warn('[recovery] PIN requested for an email with no learner account');
   if (u) {
-    const pin = recovery.issue(email, u.id, safeReturnPath(req.body.returnTo, APP_URL, ['free', 'student'].includes(u.role) ? '/career' : '/dashboard'));
+    const pin = recovery.issue(email, u.id, safeReturnPath(req.body.returnTo, APP_URL, ['free', 'student'].includes(u.role) ? '/home' : '/dashboard'));
     if (pin) {
       try {
         const result = await mailer.send({ to: u.email, subject: 'Your EchoLens password recovery PIN',
@@ -1868,7 +1868,7 @@ app.get('/auth/google/callback', async (req, res) => {
     if (u.email && u.profile?.marketing_opt_in==='yes') Leads.upsert({ name: u.name, email: u.email, whatsapp: (u.profile || {}).phone || null, source: 'google', user_id: u.id });
     setAuthCookie(res, sign(u));
     // Google sign-ins from the open site go back to the open site.
-    const back = safeReturnPath(oauthState.back, APP_URL, ['free', 'student'].includes(u.role) ? '/career' : '/dashboard');
+    const back = safeReturnPath(oauthState.back, APP_URL, ['free', 'student'].includes(u.role) ? '/home' : '/dashboard');
     res.clearCookie('el_back');
     res.redirect(back);
   } catch (e) {
@@ -5738,6 +5738,7 @@ app.get('/login', (req, res) => res.sendFile(path.join(__dirname, 'public', 'log
 app.get('/reset-password', (req, res) => res.sendFile(path.join(__dirname, 'public', 'reset-password.html')));
 app.get('/recruiter-signup', (req, res) => res.sendFile(path.join(__dirname, 'public', 'recruiter-signup.html')));
 require('./legal-pages').register(app); // Legal/information pages; no persistence access.
+app.get('/home', (req, res) => res.sendFile(path.join(__dirname, 'public', 'home.html')));
 app.get('/dashboard', (req, res) => res.sendFile(path.join(__dirname, 'public', 'dashboard.html')));
 // Same single-page app as /dashboard, unauthenticated at the HTML level
 // exactly like every other page here (see the api() helper's 401 handler

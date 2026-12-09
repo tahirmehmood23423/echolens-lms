@@ -1,0 +1,726 @@
+{
+ "course": "AI",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ih-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What is a heuristic function in search?",
+   "options": {
+    "A": "An estimate of the cost from a state to the goal",
+    "B": "The exact cost to the goal",
+    "C": "The path found",
+    "D": "The number of states"
+   },
+   "answer": "A",
+   "explanation": "It guides which node to expand next.",
+   "why": {
+    "A": "Correct: It guides which node to expand next.",
+    "B": "Exact cost is rarely known.",
+    "C": "The path is the result.",
+    "D": "Counting is not its role."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What does informed search use that uninformed search does not?",
+   "options": {
+    "A": "Problem-specific knowledge through a heuristic",
+    "B": "More memory only",
+    "C": "Randomness",
+    "D": "A bigger queue"
+   },
+   "answer": "A",
+   "explanation": "The heuristic ranks nodes.",
+   "why": {
+    "A": "Correct: The heuristic ranks nodes.",
+    "B": "Memory is not the difference.",
+    "C": "Not random in this situation.",
+    "D": "Queue size is incidental."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A heuristic h is admissible if:",
+   "options": {
+    "A": "0 <= h(n) <= h*(n) for all n",
+    "B": "h(n) > h*(n) for some n",
+    "C": "h(n) = h*(n) only",
+    "D": "h(n) is negative"
+   },
+   "answer": "A",
+   "explanation": "h* is the true cheapest cost to the goal.",
+   "why": {
+    "A": "Correct: h* is the true cheapest cost to the goal.",
+    "B": "That is overestimating.",
+    "C": "Equality is not required.",
+    "D": "Costs are non-negative."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which heuristic value must hold at a goal state for admissibility?",
+   "options": {
+    "A": "h(goal) = 0",
+    "B": "h(goal) = 1",
+    "C": "h(goal) = infinity",
+    "D": "h(goal) = g(goal)"
+   },
+   "answer": "A",
+   "explanation": "The remaining cost is zero.",
+   "why": {
+    "A": "Correct: The remaining cost is zero.",
+    "B": "Would overestimate.",
+    "C": "Would overestimate.",
+    "D": "Not required."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Euclidean distance to a goal is admissible for road routing because:",
+   "options": {
+    "A": "The straight line is never longer than any road",
+    "B": "Roads are straight",
+    "C": "It equals the road distance",
+    "D": "It is always zero"
+   },
+   "answer": "A",
+   "explanation": "Any path is at least as long as the straight line.",
+   "why": {
+    "A": "Correct: Any path is at least as long as the straight line.",
+    "B": "Roads curve.",
+    "C": "Not equal in general.",
+    "D": "It is not zero."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Heuristic h1 = 4 and h2 = 7 for the same node with true cost 8. Which is better for A*?",
+   "options": {
+    "A": "h2, because it is admissible and closer",
+    "B": "h1, because it is smaller",
+    "C": "Neither is admissible",
+    "D": "Both are equal"
+   },
+   "answer": "A",
+   "explanation": "A tighter admissible bound prunes more.",
+   "why": {
+    "A": "Correct: A tighter admissible bound prunes more.",
+    "B": "Smaller is weaker.",
+    "C": "Both are below 8.",
+    "D": "They differ."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What happens to A* if you use h(n) = h*(n), the perfect heuristic?",
+   "options": {
+    "A": "It expands only nodes on an optimal path",
+    "B": "It expands everything",
+    "C": "It becomes uniform-cost",
+    "D": "It fails"
+   },
+   "answer": "A",
+   "explanation": "It goes straight to the goal.",
+   "why": {
+    "A": "Correct: It goes straight to the goal.",
+    "B": "No unnecessary nodes.",
+    "C": "Not UCS in this situation.",
+    "D": "It works perfectly."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Why is a heuristic that is too expensive to compute self-defeating?",
+   "options": {
+    "A": "The time spent computing it can exceed the search saved",
+    "B": "It becomes inadmissible",
+    "C": "It is random",
+    "D": "It uses less memory"
+   },
+   "answer": "A",
+   "explanation": "The overall cost matters.",
+   "why": {
+    "A": "Correct: The overall cost matters.",
+    "B": "Cost does not change admissibility.",
+    "C": "Not random in this situation.",
+    "D": "Not memory in this situation."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which heuristic is NOT admissible for the 8-puzzle?",
+   "options": {
+    "A": "Twice the Manhattan distance",
+    "B": "Misplaced tiles",
+    "C": "Manhattan distance",
+    "D": "Zero"
+   },
+   "answer": "A",
+   "explanation": "It can overestimate the moves.",
+   "why": {
+    "A": "Correct: It can overestimate the moves.",
+    "B": "Admissible in this situation.",
+    "C": "Admissible in this situation.",
+    "D": "Admissible in this situation."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the effective branching factor b*?",
+   "options": {
+    "A": "The branching factor of a uniform tree with the same size and depth as the search",
+    "B": "The maximum branching factor",
+    "C": "The goal depth",
+    "D": "The heuristic value"
+   },
+   "answer": "A",
+   "explanation": "Lower b* means a better heuristic.",
+   "why": {
+    "A": "Correct: Lower b* means a better heuristic.",
+    "B": "Not the definition.",
+    "C": "Not the definition.",
+    "D": "Not related."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Greedy best-first search uses which evaluation function?",
+   "options": {
+    "A": "f(n) = h(n)",
+    "B": "f(n) = g(n) + h(n)",
+    "C": "f(n) = g(n)",
+    "D": "f(n) = 1"
+   },
+   "answer": "A",
+   "explanation": "It chases the node that looks closest.",
+   "why": {
+    "A": "Correct: It chases the node that looks closest.",
+    "B": "That is A* in this situation.",
+    "C": "That is UCS.",
+    "D": "Constant gives no guidance."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is a weakness of greedy best-first search?",
+   "options": {
+    "A": "It can get stuck in dead ends or loops",
+    "B": "It is always optimal",
+    "C": "It uses g(n)",
+    "D": "It stores nothing"
+   },
+   "answer": "A",
+   "explanation": "It ignores the cost so far.",
+   "why": {
+    "A": "Correct: It ignores the cost so far.",
+    "B": "Not guaranteed optimal.",
+    "C": "It does not use g.",
+    "D": "It stores a frontier."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Weighted A* uses f(n) = g(n) + w*h(n) with w > 1. What is the trade-off?",
+   "options": {
+    "A": "Faster search, but the solution may be sub-optimal",
+    "B": "Slower search, always optimal",
+    "C": "Same as BFS",
+    "D": "Uses less memory in all cases"
+   },
+   "answer": "A",
+   "explanation": "The heuristic is emphasised.",
+   "why": {
+    "A": "Correct: The heuristic is emphasised.",
+    "B": "It is faster.",
+    "C": "It is not BFS.",
+    "D": "Not guaranteed."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A consistent heuristic ensures which property of f along a path?",
+   "options": {
+    "A": "f never decreases",
+    "B": "f always decreases",
+    "C": "f is constant",
+    "D": "f is random"
+   },
+   "answer": "A",
+   "explanation": "This lets A* close a node when first expanded.",
+   "why": {
+    "A": "Correct: This lets A* close a node when first expanded.",
+    "B": "Not true in this situation.",
+    "C": "Not generally true.",
+    "D": "Not random in this situation."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which statement is true?",
+   "options": {
+    "A": "Every consistent heuristic is admissible",
+    "B": "Every admissible heuristic is consistent",
+    "C": "They are unrelated",
+    "D": "Neither can be zero"
+   },
+   "answer": "A",
+   "explanation": "Consistency is the stronger property.",
+   "why": {
+    "A": "Correct: Consistency is the stronger property.",
+    "B": "The reverse is false.",
+    "C": "They are related.",
+    "D": "Zero is both."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-16",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which heuristic is best for A* when both are admissible?",
+   "options": {
+    "A": "The one with the larger values",
+    "B": "The one with the smaller values",
+    "C": "The random one",
+    "D": "The one computed faster only"
+   },
+   "answer": "A",
+   "explanation": "Larger admissible values give more pruning.",
+   "why": {
+    "A": "Correct: Larger admissible values give more pruning.",
+    "B": "Smaller is weaker.",
+    "C": "Not random in this situation.",
+    "D": "Quality also matters."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Pattern databases are used to:",
+   "options": {
+    "A": "Store exact costs of solving subproblems as heuristics",
+    "B": "Store the goal",
+    "C": "Replace the search",
+    "D": "Sort nodes by depth"
+   },
+   "answer": "A",
+   "explanation": "They give strong admissible heuristics.",
+   "why": {
+    "A": "Correct: They give strong admissible heuristics.",
+    "B": "Not the goal.",
+    "C": "They support search.",
+    "D": "Not related."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-18",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "How can two admissible heuristics h1 and h2 be combined safely?",
+   "options": {
+    "A": "Take max(h1, h2)",
+    "B": "Take h1 + h2",
+    "C": "Take h1 * h2",
+    "D": "Take min(h1, h2) + 5"
+   },
+   "answer": "A",
+   "explanation": "The max is admissible and dominates both.",
+   "why": {
+    "A": "Correct: The max is admissible and dominates both.",
+    "B": "A sum can overestimate.",
+    "C": "A product can overestimate.",
+    "D": "Adding can overestimate."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which is a relaxation of the 8-puzzle rules that yields Manhattan distance?",
+   "options": {
+    "A": "A tile can move to any adjacent square even if occupied",
+    "B": "A tile can teleport anywhere",
+    "C": "No tile can move",
+    "D": "Tiles are swapped freely"
+   },
+   "answer": "A",
+   "explanation": "The relaxed problem is easy to solve exactly.",
+   "why": {
+    "A": "Correct: The relaxed problem is easy to solve exactly.",
+    "B": "That yields misplaced tiles.",
+    "C": "That is not a move.",
+    "D": "No solution results."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A* with a consistent heuristic never expands a node:",
+   "options": {
+    "A": "More than once in graph search",
+    "B": "At all",
+    "C": "With f below the optimal cost",
+    "D": "On the optimal path"
+   },
+   "answer": "A",
+   "explanation": "Optimal g is found first.",
+   "why": {
+    "A": "Correct: Optimal g is found first.",
+    "B": "It expands nodes.",
+    "C": "It must expand those.",
+    "D": "It expands those."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "For a node with g = 7 and h = 3, and a second with g = 2 and h = 9, which does A* expand first?",
+   "options": {
+    "A": "The first (f = 10)",
+    "B": "The second (f = 11)",
+    "C": "Both together",
+    "D": "Neither"
+   },
+   "answer": "A",
+   "explanation": "The lower f wins, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: The lower f wins, which is why this is the right answer.",
+    "B": "f = 11 is higher.",
+    "C": "One is chosen first.",
+    "D": "One must be chosen."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-22",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Hill-climbing-like greedy choice in routing would send you toward:",
+   "options": {
+    "A": "The neighbour that looks closest to the goal",
+    "B": "The cheapest edge",
+    "C": "The longest road",
+    "D": "A random road"
+   },
+   "answer": "A",
+   "explanation": "It uses h only, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: It uses h only, which is why this is the right answer.",
+    "B": "That is UCS.",
+    "C": "Not related.",
+    "D": "Not random in this situation."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-23",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Why can A* be optimal with a non-consistent but admissible heuristic only if nodes may be re-opened?",
+   "options": {
+    "A": "A node can be reached again by a cheaper path",
+    "B": "The heuristic changes",
+    "C": "The goal moves",
+    "D": "Costs become negative"
+   },
+   "answer": "A",
+   "explanation": "Re-opening corrects an earlier worse g value.",
+   "why": {
+    "A": "Correct: Re-opening corrects an earlier worse g value.",
+    "B": "The heuristic is fixed.",
+    "C": "The goal is fixed.",
+    "D": "Costs stay positive."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the main goal of a good heuristic?",
+   "options": {
+    "A": "Reduce nodes expanded while staying admissible",
+    "B": "Increase branching",
+    "C": "Reduce the state space only",
+    "D": "Eliminate the goal test"
+   },
+   "answer": "A",
+   "explanation": "It prunes the search, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: It prunes the search, which is why this is the right answer.",
+    "B": "Branching is unchanged.",
+    "C": "State space is unchanged.",
+    "D": "The goal test stays."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "In A*, a node already in the frontier is found by a cheaper path. What should happen?",
+   "options": {
+    "A": "Update its g value and parent",
+    "B": "Ignore the new path",
+    "C": "Delete the goal",
+    "D": "Stop the search"
+   },
+   "answer": "A",
+   "explanation": "Keep the best known path.",
+   "why": {
+    "A": "Correct: Keep the best known path.",
+    "B": "That keeps a worse path.",
+    "C": "Not relevant.",
+    "D": "Not a stop condition."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-26",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which cost does IDA* use as its threshold?",
+   "options": {
+    "A": "An f-cost limit",
+    "B": "A depth limit",
+    "C": "A time limit",
+    "D": "A heuristic only"
+   },
+   "answer": "A",
+   "explanation": "It raises the limit to the smallest f that exceeded it.",
+   "why": {
+    "A": "Correct: It raises the limit to the smallest f that exceeded it.",
+    "B": "That is IDDFS.",
+    "C": "Not used in this situation.",
+    "D": "Not the definition."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-27",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which algorithm expands the fewest nodes with an admissible heuristic among optimal ones?",
+   "options": {
+    "A": "A* is optimally efficient for a given heuristic",
+    "B": "BFS",
+    "C": "DFS",
+    "D": "Random search"
+   },
+   "answer": "A",
+   "explanation": "No other optimal algorithm expands fewer nodes.",
+   "why": {
+    "A": "Correct: No other optimal algorithm expands fewer nodes.",
+    "B": "More nodes in this situation.",
+    "C": "More nodes in this situation.",
+    "D": "Not optimal."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-28",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Manhattan distance is suitable when movement is:",
+   "options": {
+    "A": "Along grid axes with four directions",
+    "B": "In any direction",
+    "C": "Diagonal only",
+    "D": "Teleporting"
+   },
+   "answer": "A",
+   "explanation": "It counts horizontal plus vertical steps.",
+   "why": {
+    "A": "Correct: It counts horizontal plus vertical steps.",
+    "B": "That suits Euclidean.",
+    "C": "That suits Chebyshev.",
+    "D": "Not related."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-29",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Chebyshev distance suits a grid that allows:",
+   "options": {
+    "A": "Eight-direction moves with equal cost",
+    "B": "Four-direction moves only",
+    "C": "No moves",
+    "D": "Weighted roads"
+   },
+   "answer": "A",
+   "explanation": "Diagonal moves cost the same as straight ones.",
+   "why": {
+    "A": "Correct: Diagonal moves cost the same as straight ones.",
+    "B": "That suits Manhattan.",
+    "C": "No movement.",
+    "D": "Not related."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  },
+  {
+   "id": "ih-30",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the purpose of the tie-breaking rule preferring larger g among equal f?",
+   "options": {
+    "A": "It reaches the goal sooner by going deeper",
+    "B": "It makes A* inadmissible",
+    "C": "It removes the heuristic",
+    "D": "It uses less memory always"
+   },
+   "answer": "A",
+   "explanation": "Deeper nodes are closer to the goal.",
+   "why": {
+    "A": "Correct: Deeper nodes are closer to the goal.",
+    "B": "Admissibility is unaffected.",
+    "C": "The heuristic stays.",
+    "D": "Not guaranteed."
+   },
+   "topic": "Informed Search Heuristics and A*"
+  }
+ ]
+}

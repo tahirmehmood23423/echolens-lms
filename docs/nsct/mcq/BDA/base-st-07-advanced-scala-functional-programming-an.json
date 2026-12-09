@@ -1,0 +1,252 @@
+{
+ "course": "BDA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "asc-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does List(1, 2, 3).map(_ * 2) return?",
+   "options": {
+    "A": "List(2, 4, 6)",
+    "B": "List(1, 2, 3)",
+    "C": "6",
+    "D": "List(3, 6)"
+   },
+   "answer": "A",
+   "explanation": "map applies the function to every element and keeps the list structure.",
+   "why": {
+    "A": "Correct: map applies the function to every element and keeps the list structure.",
+    "B": "The original values would be unchanged only if no function were applied.",
+    "C": "A single value like 6 would come from reduce-type operations on the list.",
+    "D": "List(3, 6) does not result from doubling each of the three elements."
+   },
+   "topic": "Advanced Scala: Functional Programming and Collections"
+  },
+  {
+   "id": "asc-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What does List(1, 2, 3, 4).filter(_ % 2 == 0) return?",
+   "options": {
+    "A": "List(2, 4)",
+    "B": "List(1, 3)",
+    "C": "List(1, 2, 3, 4)",
+    "D": "List(0, 0)"
+   },
+   "answer": "A",
+   "explanation": "filter keeps the elements for which the predicate is true, here the even numbers.",
+   "why": {
+    "A": "Correct: filter keeps the elements for which the predicate is true, here the even numbers.",
+    "B": "List(1, 3) contains the odd numbers that the predicate rejects.",
+    "C": "The list is not returned in full because filter removes elements that fail the predicate.",
+    "D": "filter returns existing elements and does not compute remainders as new values."
+   },
+   "topic": "Advanced Scala: Functional Programming and Collections"
+  },
+  {
+   "id": "asc-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is List(1, 2, 3).foldLeft(10)(_ + _)?",
+   "options": {
+    "A": "16",
+    "B": "6",
+    "C": "10",
+    "D": "13"
+   },
+   "answer": "A",
+   "explanation": "foldLeft starts with 10 and adds each element: 10 + 1 + 2 + 3 = 16.",
+   "why": {
+    "A": "Correct: foldLeft starts with 10 and adds each element: 10 + 1 + 2 + 3 = 16.",
+    "B": "\"6\" is wrong for this question: 6 would be the sum without the starting value of 10.",
+    "C": "\"10\" is wrong for this question: 10 ignores the elements that must be folded in.",
+    "D": "13 would result from adding only 1 and 2 to the start value, missing the last element."
+   },
+   "topic": "Advanced Scala: Functional Programming and Collections"
+  },
+  {
+   "id": "asc-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is the difference between map and flatMap on List(\"a b\", \"c\")?",
+   "options": {
+    "A": "flatMap(_.split(\" \")) gives List(a, b, c) while map gives a List of arrays",
+    "B": "They always return the same result",
+    "C": "map flattens and flatMap does not",
+    "D": "flatMap returns an Int"
+   },
+   "answer": "A",
+   "explanation": "flatMap flattens the nested results of the function into a single collection.",
+   "why": {
+    "A": "Correct: flatMap flattens the nested results of the function into a single collection.",
+    "B": "The results differ whenever the function returns a collection.",
+    "C": "\"map flattens and flatMap does not\" is wrong for this question: It is flatMap and not map that flattens.",
+    "D": "\"flatMap returns an Int\" is wrong for this question: flatMap returns a collection, not an Int."
+   },
+   "topic": "Advanced Scala: Functional Programming and Collections"
+  },
+  {
+   "id": "asc-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does List(1, 2).zip(List(\"a\", \"b\")) return?",
+   "options": {
+    "A": "List((1,a), (2,b))",
+    "B": "List(1, 2, a, b)",
+    "C": "List((a,1), (b,2))",
+    "D": "List(3)"
+   },
+   "answer": "A",
+   "explanation": "zip pairs elements by position in the two lists.",
+   "why": {
+    "A": "Correct: zip pairs elements by position in the two lists.",
+    "B": "Concatenation would give List(1, 2, a, b), which is a different operation.",
+    "C": "The pair order follows the order of the lists, first element from the receiver.",
+    "D": "\"List(3)\" is wrong for this question: zip does not add or combine values into a single number."
+   },
+   "topic": "Advanced Scala: Functional Programming and Collections"
+  },
+  {
+   "id": "asc-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "After this code, what is l?",
+   "code": "val l = List(1, 2)\nl :+ 3\nprintln(l)",
+   "lang": "scala",
+   "options": {
+    "A": "List(1, 2), because the original is immutable and :+ returns a new list",
+    "B": "List(1, 2, 3)",
+    "C": "An exception",
+    "D": "List(3)"
+   },
+   "answer": "A",
+   "explanation": "Immutable collections are never modified in place, so the new list must be captured to be used.",
+   "why": {
+    "A": "Correct: Immutable collections are never modified in place, so the new list must be captured to be used.",
+    "B": "\"List(1, 2, 3)\" is wrong for this question: The extended list is a separate value discarded here.",
+    "C": "\"An exception\" is wrong for this question: No exception is raised for appending to an immutable list.",
+    "D": "\"List(3)\" is wrong for this question: The list still holds its original elements."
+   },
+   "topic": "Advanced Scala: Functional Programming and Collections"
+  },
+  {
+   "id": "asc-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does the following return?",
+   "code": "for (x <- 1 to 3) yield x * x",
+   "lang": "scala",
+   "options": {
+    "A": "Vector(1, 4, 9)",
+    "B": "List(1, 2, 3)",
+    "C": "Vector(1, 2, 3)",
+    "D": "14"
+   },
+   "answer": "A",
+   "explanation": "A for comprehension with yield builds a collection of the squares of 1, 2 and 3.",
+   "why": {
+    "A": "Correct: A for comprehension with yield builds a collection of the squares of 1, 2 and 3.",
+    "B": "\"List(1, 2, 3)\" is wrong for this question: The squares are produced rather than the original values.",
+    "C": "\"Vector(1, 2, 3)\" is wrong for this question: The values are transformed by the yield expression.",
+    "D": "\"14\" is wrong for this question: The sum 14 would need an aggregation like sum."
+   },
+   "topic": "Advanced Scala: Functional Programming and Collections"
+  },
+  {
+   "id": "asc-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is a higher-order function?",
+   "options": {
+    "A": "A function that takes other functions as parameters or returns a function",
+    "B": "A function declared with val only",
+    "C": "A function that is always recursive",
+    "D": "A function without a name"
+   },
+   "answer": "A",
+   "explanation": "map, filter and reduce are examples since they take a function argument.",
+   "why": {
+    "A": "Correct: map, filter and reduce are examples since they take a function argument.",
+    "B": "The keyword used to define it does not make it higher order.",
+    "C": "\"A function that is always recursive\" is wrong for this question: Higher-order functions need not be recursive.",
+    "D": "Anonymous functions are function values, not necessarily higher-order."
+   },
+   "topic": "Advanced Scala: Functional Programming and Collections"
+  },
+  {
+   "id": "asc-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does collect do in this example?",
+   "code": "List(1, \"a\", 2).collect { case i: Int => i * 2 }",
+   "lang": "scala",
+   "options": {
+    "A": "Keeps only the Int elements and doubles them, giving List(2, 4)",
+    "B": "Returns all elements doubled",
+    "C": "Returns a count of elements",
+    "D": "Throws a MatchError"
+   },
+   "answer": "A",
+   "explanation": "collect applies a partial function and keeps only the elements where it is defined.",
+   "why": {
+    "A": "Correct: collect applies a partial function and keeps only the elements where it is defined.",
+    "B": "Non-integers have no case, so they are skipped and not doubled.",
+    "C": "\"Returns a count of elements\" is wrong for this question: collect does not count elements.",
+    "D": "A partial function does not throw a MatchError inside collect for undefined inputs."
+   },
+   "topic": "Advanced Scala: Functional Programming and Collections"
+  },
+  {
+   "id": "asc-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Folding subtraction from the left over List(1, 2, 3) with the starting value 10 using foldLeft gives what result?",
+   "options": {
+    "A": "4",
+    "B": "-8",
+    "C": "6",
+    "D": "8"
+   },
+   "answer": "A",
+   "explanation": "foldLeft processes from the left: ((10 - 1) - 2) - 3 = 4.",
+   "why": {
+    "A": "Correct: foldLeft processes from the left: ((10 - 1) - 2) - 3 = 4.",
+    "B": "-8 results from foldRight, which nests the subtraction from the right as 1 - (2 - (3 - 10)).",
+    "C": "\"6\" is wrong for this question: 6 would be 10 - 1 - 2 - 1 and miscalculates the sequence.",
+    "D": "\"8\" is wrong for this question: 8 would subtract only the first two elements, missing 3."
+   },
+   "topic": "Advanced Scala: Functional Programming and Collections"
+  }
+ ]
+}

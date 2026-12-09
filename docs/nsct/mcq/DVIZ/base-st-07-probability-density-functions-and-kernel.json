@@ -1,0 +1,246 @@
+{
+ "course": "DVIZ",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "pdf-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "For a continuous variable, probabilities are obtained from the PDF by:",
+   "options": {
+    "A": "Integrating (taking the area under) the density over an interval",
+    "B": "Reading the height at a point as a probability",
+    "C": "Adding the PDF values at integers",
+    "D": "Taking its logarithm"
+   },
+   "answer": "A",
+   "explanation": "P(a < X < b) is the area under the density between a and b.",
+   "why": {
+    "A": "Correct: P(a < X < b) is the area under the density between a and b.",
+    "B": "The height of a density at a point is not a probability and can exceed 1.",
+    "C": "Summing values at integers belongs to discrete distributions.",
+    "D": "Taking logarithms gives the log density, which is not a probability."
+   },
+   "topic": "Probability Density Functions and Kernel Density Estimation"
+  },
+  {
+   "id": "pdf-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "What is the total area under any probability density function?",
+   "options": {
+    "A": "1",
+    "B": "0",
+    "C": "Infinity",
+    "D": "The sample size"
+   },
+   "answer": "A",
+   "explanation": "A density integrates to 1 because the total probability must be 1.",
+   "why": {
+    "A": "Correct: A density integrates to 1 because the total probability must be 1.",
+    "B": "\"0\" is wrong for this question: An area of 0 would mean no probability mass at all.",
+    "C": "\"Infinity\" is wrong for this question: An infinite area would not be a valid density.",
+    "D": "The sample size is relevant for counts, not for probability densities."
+   },
+   "topic": "Probability Density Functions and Kernel Density Estimation"
+  },
+  {
+   "id": "pdf-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Kernel density estimation (KDE) is best described as:",
+   "options": {
+    "A": "A smooth estimate of the PDF made by placing a kernel at each data point and summing",
+    "B": "A method of clustering by density only",
+    "C": "A test of normality",
+    "D": "A way of computing percentiles"
+   },
+   "answer": "A",
+   "explanation": "KDE averages smooth bumps centred on the observations to approximate the underlying density.",
+   "why": {
+    "A": "Correct: KDE averages smooth bumps centred on the observations to approximate the underlying density.",
+    "B": "Clustering is a different task, though density can be used by algorithms such as DBSCAN.",
+    "C": "Normality tests are statistical tests and KDE is a descriptive estimate.",
+    "D": "\"A way of computing percentiles\" is wrong for this question: Percentiles come from the CDF or order statistics."
+   },
+   "topic": "Probability Density Functions and Kernel Density Estimation"
+  },
+  {
+   "id": "pdf-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "What is the effect of a very small bandwidth in KDE?",
+   "options": {
+    "A": "The estimate is spiky and overfits the sample",
+    "B": "The estimate is oversmoothed and shows one broad bump",
+    "C": "The estimate becomes a straight line",
+    "D": "The estimate does not change"
+   },
+   "answer": "A",
+   "explanation": "A tiny bandwidth makes each kernel narrow, so the estimate follows individual observations and shows spurious peaks.",
+   "why": {
+    "A": "Correct: A tiny bandwidth makes each kernel narrow, so the estimate follows individual observations and shows spurious peaks.",
+    "B": "Oversmoothing with one broad bump results from a very large bandwidth.",
+    "C": "\"The estimate becomes a straight line\" is wrong for this question: The estimate is a sum of bumps and is not a straight line.",
+    "D": "Bandwidth is the main smoothing parameter and strongly affects the estimate."
+   },
+   "topic": "Probability Density Functions and Kernel Density Estimation"
+  },
+  {
+   "id": "pdf-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Which statement describes a very large KDE bandwidth?",
+   "options": {
+    "A": "It hides real features such as separate modes",
+    "B": "It reveals more detail",
+    "C": "It reduces bias to zero",
+    "D": "It makes the area greater than 1"
+   },
+   "answer": "A",
+   "explanation": "Oversmoothing blends nearby peaks together, increasing bias.",
+   "why": {
+    "A": "Correct: Oversmoothing blends nearby peaks together, increasing bias.",
+    "B": "\"It reveals more detail\" is wrong for this question: More detail is shown by smaller bandwidths.",
+    "C": "A large bandwidth increases bias since the estimate no longer follows the data.",
+    "D": "KDE estimates are scaled to integrate to 1 for any bandwidth."
+   },
+   "topic": "Probability Density Functions and Kernel Density Estimation"
+  },
+  {
+   "id": "pdf-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "A density curve has a maximum height of 3 over an interval of width 0.2. Is this possible?",
+   "options": {
+    "A": "Yes, density values can exceed 1 as long as the total area is 1",
+    "B": "No, densities cannot exceed 1",
+    "C": "No, densities must equal 0.5",
+    "D": "Only if the data are discrete"
+   },
+   "answer": "A",
+   "explanation": "Density is probability per unit, so narrow intervals can have large heights while the area stays at most 1.",
+   "why": {
+    "A": "Correct: Density is probability per unit, so narrow intervals can have large heights while the area stays at most 1.",
+    "B": "The bound of 1 applies to probabilities, not to density heights.",
+    "C": "\"No, densities must equal 0.5\" is wrong for this question: Densities do not have to equal any fixed value like 0.5.",
+    "D": "\"Only if the data are discrete\" is wrong for this question: Discrete variables use PMFs, which cannot exceed 1."
+   },
+   "topic": "Probability Density Functions and Kernel Density Estimation"
+  },
+  {
+   "id": "pdf-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Which is an advantage of KDE over a histogram?",
+   "options": {
+    "A": "It gives a smooth estimate that does not depend on bin edges",
+    "B": "It always shows the exact data",
+    "C": "It needs no parameters",
+    "D": "It is always normal"
+   },
+   "answer": "A",
+   "explanation": "KDE is smooth and independent of bin placement, though it still needs a bandwidth.",
+   "why": {
+    "A": "Correct: KDE is smooth and independent of bin placement, though it still needs a bandwidth.",
+    "B": "\"It always shows the exact data\" is wrong for this question: KDE shows an estimate and not the exact data points.",
+    "C": "\"It needs no parameters\" is wrong for this question: KDE needs a bandwidth and a kernel choice.",
+    "D": "\"It is always normal\" is wrong for this question: KDE can take any shape and need not be normal."
+   },
+   "topic": "Probability Density Functions and Kernel Density Estimation"
+  },
+  {
+   "id": "pdf-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "For a continuous variable, P(X = 3) is:",
+   "options": {
+    "A": "0",
+    "B": "The density at 3",
+    "C": "1",
+    "D": "The CDF at 3"
+   },
+   "answer": "A",
+   "explanation": "A single point has zero width, so the area under the density at that point is zero.",
+   "why": {
+    "A": "Correct: A single point has zero width, so the area under the density at that point is zero.",
+    "B": "The density at 3 is not a probability and may be greater than 1.",
+    "C": "\"1\" is wrong for this question: A probability of 1 would apply to a certain event.",
+    "D": "\"The CDF at 3\" is wrong for this question: The CDF at 3 equals P(X <= 3) and not P(X = 3)."
+   },
+   "topic": "Probability Density Functions and Kernel Density Estimation"
+  },
+  {
+   "id": "pdf-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Which kernel is the most common choice in KDE?",
+   "options": {
+    "A": "Gaussian",
+    "B": "Binary",
+    "C": "Exponential decay with no smoothing",
+    "D": "Step function"
+   },
+   "answer": "A",
+   "explanation": "The Gaussian kernel is smooth and widely used, though the bandwidth matters more than the kernel shape.",
+   "why": {
+    "A": "Correct: The Gaussian kernel is smooth and widely used, though the bandwidth matters more than the kernel shape.",
+    "B": "\"Binary\" is wrong for this question: A binary kernel is not a standard smooth kernel.",
+    "C": "\"Exponential decay with no smoothing\" is wrong for this question: An exponential kernel is not the usual default choice.",
+    "D": "A step (rectangular) kernel gives rougher estimates and is rarely preferred."
+   },
+   "topic": "Probability Density Functions and Kernel Density Estimation"
+  },
+  {
+   "id": "pdf-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Plotting a KDE for several groups on the same axes is useful to:",
+   "options": {
+    "A": "Compare shapes, centres and spreads of their distributions",
+    "B": "Calculate the mean exactly",
+    "C": "Count missing values",
+    "D": "Remove outliers"
+   },
+   "answer": "A",
+   "explanation": "Overlaid density curves allow direct comparison of location, spread and modality.",
+   "why": {
+    "A": "Correct: Overlaid density curves allow direct comparison of location, spread and modality.",
+    "B": "Means are obtained from calculations and not from curve overlays.",
+    "C": "\"Count missing values\" is wrong for this question: Missing values are not displayed in a density plot.",
+    "D": "\"Remove outliers\" is wrong for this question: Plots do not remove outliers."
+   },
+   "topic": "Probability Density Functions and Kernel Density Estimation"
+  }
+ ]
+}

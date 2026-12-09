@@ -1,0 +1,248 @@
+{
+ "course": "BDA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ssq-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "What is a DataFrame in Spark?",
+   "options": {
+    "A": "A distributed collection of data organised into named columns with a schema",
+    "B": "A mutable single-machine list",
+    "C": "A type of cluster manager",
+    "D": "A Hadoop daemon"
+   },
+   "answer": "A",
+   "explanation": "DataFrames resemble relational tables and let Spark apply the Catalyst optimiser.",
+   "why": {
+    "A": "Correct: DataFrames resemble relational tables and let Spark apply the Catalyst optimiser.",
+    "B": "DataFrames are distributed across the cluster and are not single-machine lists.",
+    "C": "Cluster managers such as YARN schedule resources, which is unrelated to DataFrames.",
+    "D": "Hadoop daemons are services like NameNode and are not data abstractions."
+   },
+   "topic": "Spark SQL and DataFrames"
+  },
+  {
+   "id": "ssq-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "Which format is columnar and compressed, and commonly used with Spark SQL?",
+   "options": {
+    "A": "Parquet",
+    "B": "Plain CSV",
+    "C": "JSON lines only",
+    "D": "Word documents"
+   },
+   "answer": "A",
+   "explanation": "Parquet stores data by column, so queries read only the needed columns and benefit from compression and encoding.",
+   "why": {
+    "A": "Correct: Parquet stores data by column, so queries read only the needed columns and benefit from compression and encoding.",
+    "B": "CSV is row-oriented text with no built-in compression or schema.",
+    "C": "\"JSON lines only\" is wrong for this question: JSON is a row-oriented text format.",
+    "D": "\"Word documents\" is wrong for this question: Word documents are not a data format for analytics engines."
+   },
+   "topic": "Spark SQL and DataFrames"
+  },
+  {
+   "id": "ssq-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is the role of the Catalyst optimiser?",
+   "options": {
+    "A": "It transforms logical query plans into optimised physical plans using rules such as predicate pushdown",
+    "B": "It stores the data in memory",
+    "C": "It manages cluster resources",
+    "D": "It reads files from HDFS"
+   },
+   "answer": "A",
+   "explanation": "Catalyst applies rule-based and cost-based optimisations to DataFrame and SQL queries.",
+   "why": {
+    "A": "Correct: Catalyst applies rule-based and cost-based optimisations to DataFrame and SQL queries.",
+    "B": "\"It stores the data in memory\" is wrong for this question: Memory storage is handled by the storage layer and caching.",
+    "C": "\"It manages cluster resources\" is wrong for this question: Resource management is the cluster manager responsibility.",
+    "D": "\"It reads files from HDFS\" is wrong for this question: Reading files is done by data source implementations."
+   },
+   "topic": "Spark SQL and DataFrames"
+  },
+  {
+   "id": "ssq-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does Tungsten focus on?",
+   "options": {
+    "A": "Efficient memory and CPU use through binary data layout and code generation",
+    "B": "SQL parsing",
+    "C": "Cluster scheduling",
+    "D": "Network protocols for HDFS"
+   },
+   "answer": "A",
+   "explanation": "Project Tungsten improves execution performance at the physical level.",
+   "why": {
+    "A": "Correct: Project Tungsten improves execution performance at the physical level.",
+    "B": "\"SQL parsing\" is wrong for this question: SQL parsing is a front-end task for Catalyst.",
+    "C": "\"Cluster scheduling\" is wrong for this question: Cluster scheduling belongs to the cluster manager.",
+    "D": "\"Network protocols for HDFS\" is wrong for this question: HDFS protocols are unrelated to Tungsten."
+   },
+   "topic": "Spark SQL and DataFrames"
+  },
+  {
+   "id": "ssq-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which call lets you query a DataFrame df with SQL?",
+   "options": {
+    "A": "df.createOrReplaceTempView(\"t\") then spark.sql(\"SELECT * FROM t\")",
+    "B": "df.sql(\"t\")",
+    "C": "sc.sql(df)",
+    "D": "df.toSQL()"
+   },
+   "answer": "A",
+   "explanation": "Registering a temporary view makes the DataFrame addressable by name in SQL.",
+   "why": {
+    "A": "Correct: Registering a temporary view makes the DataFrame addressable by name in SQL.",
+    "B": "\"df.sql(\"t\")\" is wrong for this question: df.sql is not an API method.",
+    "C": "\"sc.sql(df)\" is wrong for this question: The SparkContext does not accept a DataFrame in a sql call.",
+    "D": "\"df.toSQL()\" is wrong for this question: toSQL does not exist in the DataFrame API."
+   },
+   "topic": "Spark SQL and DataFrames"
+  },
+  {
+   "id": "ssq-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does the following code compute?",
+   "code": "df.groupBy(\"dept\").count()",
+   "lang": "scala",
+   "options": {
+    "A": "The number of rows per department",
+    "B": "The sum of salaries per department",
+    "C": "The average salary overall",
+    "D": "All distinct departments"
+   },
+   "answer": "A",
+   "explanation": "groupBy followed by count returns the number of rows for each department.",
+   "why": {
+    "A": "Correct: groupBy followed by count returns the number of rows for each department.",
+    "B": "\"The sum of salaries per department\" is wrong for this question: A sum would need agg(sum(...)).",
+    "C": "\"The average salary overall\" is wrong for this question: The overall average would not need grouping.",
+    "D": "Distinct departments would use select and distinct and not report counts."
+   },
+   "topic": "Spark SQL and DataFrames"
+  },
+  {
+   "id": "ssq-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is predicate pushdown?",
+   "options": {
+    "A": "Applying filters as early as possible, often inside the data source, to read less data",
+    "B": "Moving data to the driver",
+    "C": "Sorting data by key",
+    "D": "Replicating blocks"
+   },
+   "answer": "A",
+   "explanation": "Pushing filters down reduces the data read and processed.",
+   "why": {
+    "A": "Correct: Pushing filters down reduces the data read and processed.",
+    "B": "\"Moving data to the driver\" is wrong for this question: Moving data to the driver is the action collect.",
+    "C": "\"Sorting data by key\" is wrong for this question: Sorting is a separate operation.",
+    "D": "\"Replicating blocks\" is wrong for this question: Replication is an HDFS feature."
+   },
+   "topic": "Spark SQL and DataFrames"
+  },
+  {
+   "id": "ssq-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What is an advantage of DataFrames over raw RDDs?",
+   "options": {
+    "A": "Schema information allows optimisation by Catalyst",
+    "B": "They are mutable",
+    "C": "They cannot be cached",
+    "D": "They need no cluster"
+   },
+   "answer": "A",
+   "explanation": "Because Spark knows column types, it can optimise plans and use efficient binary storage.",
+   "why": {
+    "A": "Correct: Because Spark knows column types, it can optimise plans and use efficient binary storage.",
+    "B": "\"They are mutable\" is wrong for this question: DataFrames are immutable like RDDs.",
+    "C": "\"They cannot be cached\" is wrong for this question: DataFrames can be cached.",
+    "D": "\"They need no cluster\" is wrong for this question: DataFrames run on clusters or locally just like RDDs."
+   },
+   "topic": "Spark SQL and DataFrames"
+  },
+  {
+   "id": "ssq-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "What does explain() show for a DataFrame?",
+   "options": {
+    "A": "The logical and physical query plan that Spark will run",
+    "B": "The data in the DataFrame",
+    "C": "The cluster nodes",
+    "D": "The Scala version"
+   },
+   "answer": "A",
+   "explanation": "explain prints plans so the effect of optimisations such as pushdown can be checked.",
+   "why": {
+    "A": "Correct: explain prints plans so the effect of optimisations such as pushdown can be checked.",
+    "B": "\"The data in the DataFrame\" is wrong for this question: Data are displayed by show.",
+    "C": "\"The cluster nodes\" is wrong for this question: Cluster nodes are shown in the web UI.",
+    "D": "\"The Scala version\" is wrong for this question: The Scala version is not shown by explain."
+   },
+   "topic": "Spark SQL and DataFrames"
+  },
+  {
+   "id": "ssq-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "How does a Dataset differ from a DataFrame in Scala Spark?",
+   "options": {
+    "A": "A Dataset is typed, giving compile-time type safety, while a DataFrame is Dataset[Row]",
+    "B": "A Dataset is slower and has no optimiser",
+    "C": "A DataFrame is mutable",
+    "D": "Datasets exist only in Python"
+   },
+   "answer": "A",
+   "explanation": "DataFrame is a Dataset of untyped Row objects.",
+   "why": {
+    "A": "Correct: DataFrame is a Dataset of untyped Row objects.",
+    "B": "\"A Dataset is slower and has no optimiser\" is wrong for this question: Datasets also benefit from Catalyst and Tungsten.",
+    "C": "\"A DataFrame is mutable\" is wrong for this question: DataFrames are immutable.",
+    "D": "\"Datasets exist only in Python\" is wrong for this question: Typed Datasets are available in Scala and Java, not Python."
+   },
+   "topic": "Spark SQL and DataFrames"
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "course": "BDA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "hdp-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which components make up the core of Apache Hadoop 2.x?",
+   "options": {
+    "A": "HDFS, YARN, MapReduce and Hadoop Common",
+    "B": "Hive, Pig, HBase and Oozie only",
+    "C": "Spark, Kafka and Flume only",
+    "D": "Scala, Java and Python"
+   },
+   "answer": "A",
+   "explanation": "The core consists of storage (HDFS), resource management (YARN), the MapReduce engine and shared libraries (Common).",
+   "why": {
+    "A": "Correct: The core consists of storage (HDFS), resource management (YARN), the MapReduce engine and shared libraries (Common).",
+    "B": "Hive, Pig, HBase and Oozie are ecosystem tools built on top of the core.",
+    "C": "Spark, Kafka and Flume are separate projects and not the core Hadoop modules.",
+    "D": "Scala, Java and Python are programming languages and not Hadoop components."
+   },
+   "topic": "Platforms for Big Data and Hadoop as a Platform"
+  },
+  {
+   "id": "hdp-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Hadoop was inspired by which Google publications?",
+   "options": {
+    "A": "The Google File System and MapReduce papers",
+    "B": "The PageRank and Bigtable papers only",
+    "C": "The TensorFlow and Spanner papers",
+    "D": "The Borg paper only"
+   },
+   "answer": "A",
+   "explanation": "HDFS follows the design of GFS and the MapReduce programming model came from Google's paper.",
+   "why": {
+    "A": "Correct: HDFS follows the design of GFS and the MapReduce programming model came from Google's paper.",
+    "B": "PageRank and Bigtable were important, but Hadoop's core came from the GFS and MapReduce papers.",
+    "C": "TensorFlow and Spanner appeared well after Hadoop was created.",
+    "D": "Borg inspired later systems like Kubernetes and YARN ideas, not the original Hadoop core."
+   },
+   "topic": "Platforms for Big Data and Hadoop as a Platform"
+  },
+  {
+   "id": "hdp-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which is a key difference between Hadoop 1.x and Hadoop 2.x?",
+   "options": {
+    "A": "Hadoop 2.x separates resource management (YARN) from MapReduce, removing the JobTracker bottleneck",
+    "B": "Hadoop 2.x removed HDFS",
+    "C": "Hadoop 1.x already had YARN",
+    "D": "Hadoop 2.x supports only MapReduce jobs"
+   },
+   "answer": "A",
+   "explanation": "YARN allows multiple processing frameworks to share one cluster.",
+   "why": {
+    "A": "Correct: YARN allows multiple processing frameworks to share one cluster.",
+    "B": "\"Hadoop 2.x removed HDFS\" is wrong for this question: HDFS remains the storage layer in Hadoop 2.x.",
+    "C": "YARN was introduced in Hadoop 2.x and does not exist in 1.x.",
+    "D": "YARN supports engines such as Spark and Tez in addition to MapReduce."
+   },
+   "topic": "Platforms for Big Data and Hadoop as a Platform"
+  },
+  {
+   "id": "hdp-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "In which Hadoop mode do all daemons run on a single machine as separate processes?",
+   "options": {
+    "A": "Pseudo-distributed mode",
+    "B": "Standalone mode",
+    "C": "Fully distributed mode",
+    "D": "Cloud mode"
+   },
+   "answer": "A",
+   "explanation": "Pseudo-distributed mode simulates a cluster on one node with each daemon in its own JVM.",
+   "why": {
+    "A": "Correct: Pseudo-distributed mode simulates a cluster on one node with each daemon in its own JVM.",
+    "B": "Standalone mode runs everything in a single JVM without daemons.",
+    "C": "Fully distributed mode spreads daemons over several machines.",
+    "D": "\"Cloud mode\" is wrong for this question: Cloud mode is not an official Hadoop run mode name."
+   },
+   "topic": "Platforms for Big Data and Hadoop as a Platform"
+  },
+  {
+   "id": "hdp-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Why is Spark often faster than MapReduce for iterative algorithms?",
+   "options": {
+    "A": "It keeps intermediate data in memory instead of writing it to disk between steps",
+    "B": "It uses more disks",
+    "C": "It avoids using a cluster",
+    "D": "It does not support iterations"
+   },
+   "answer": "A",
+   "explanation": "MapReduce writes intermediate results to HDFS between jobs, while Spark can cache datasets in memory.",
+   "why": {
+    "A": "Correct: MapReduce writes intermediate results to HDFS between jobs, while Spark can cache datasets in memory.",
+    "B": "\"It uses more disks\" is wrong for this question: Disk writes are what slow MapReduce down.",
+    "C": "\"It avoids using a cluster\" is wrong for this question: Spark runs on clusters as well.",
+    "D": "Iterative algorithms such as PageRank benefit from Spark's in-memory reuse."
+   },
+   "topic": "Platforms for Big Data and Hadoop as a Platform"
+  },
+  {
+   "id": "hdp-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which Hadoop daemon in Hadoop 2.x manages cluster resources?",
+   "options": {
+    "A": "ResourceManager",
+    "B": "NameNode",
+    "C": "DataNode",
+    "D": "JobTracker"
+   },
+   "answer": "A",
+   "explanation": "The YARN ResourceManager allocates cluster resources to applications.",
+   "why": {
+    "A": "Correct: The YARN ResourceManager allocates cluster resources to applications.",
+    "B": "The NameNode manages HDFS metadata and not compute resources.",
+    "C": "\"DataNode\" is wrong for this question: The DataNode stores HDFS blocks.",
+    "D": "\"JobTracker\" is wrong for this question: JobTracker is the Hadoop 1.x component that YARN replaced."
+   },
+   "topic": "Platforms for Big Data and Hadoop as a Platform"
+  },
+  {
+   "id": "hdp-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which statement about Hadoop Common is correct?",
+   "options": {
+    "A": "It contains shared libraries and utilities used by other Hadoop modules",
+    "B": "It is the storage layer",
+    "C": "It is a query language",
+    "D": "It is a scheduler"
+   },
+   "answer": "A",
+   "explanation": "Common provides file system abstractions, RPC and utilities for the other modules.",
+   "why": {
+    "A": "Correct: Common provides file system abstractions, RPC and utilities for the other modules.",
+    "B": "\"It is the storage layer\" is wrong for this question: HDFS is the storage layer.",
+    "C": "\"It is a query language\" is wrong for this question: Hive provides the SQL-like query language.",
+    "D": "\"It is a scheduler\" is wrong for this question: Schedulers belong to YARN."
+   },
+   "topic": "Platforms for Big Data and Hadoop as a Platform"
+  },
+  {
+   "id": "hdp-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A company needs low-cost storage and batch analysis of petabytes of logs on commodity servers. Which platform is the most natural fit?",
+   "options": {
+    "A": "Hadoop with HDFS and MapReduce or Spark",
+    "B": "A single large relational server",
+    "C": "A spreadsheet",
+    "D": "A local text file"
+   },
+   "answer": "A",
+   "explanation": "Hadoop scales out over commodity nodes with fault-tolerant storage and parallel processing.",
+   "why": {
+    "A": "Correct: Hadoop scales out over commodity nodes with fault-tolerant storage and parallel processing.",
+    "B": "A single relational server cannot economically scale to petabytes.",
+    "C": "\"A spreadsheet\" is wrong for this question: Spreadsheets cannot store or process this volume.",
+    "D": "\"A local text file\" is wrong for this question: A local file does not scale over machines."
+   },
+   "topic": "Platforms for Big Data and Hadoop as a Platform"
+  },
+  {
+   "id": "hdp-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which statement describes Hadoop-as-a-service in the cloud?",
+   "options": {
+    "A": "Managed clusters such as Amazon EMR or Azure HDInsight run Hadoop without the user managing hardware",
+    "B": "Hadoop cannot run in the cloud",
+    "C": "Only on-premise installation exists",
+    "D": "Cloud services replace HDFS with spreadsheets"
+   },
+   "answer": "A",
+   "explanation": "Cloud providers offer managed Hadoop and Spark clusters on demand.",
+   "why": {
+    "A": "Correct: Cloud providers offer managed Hadoop and Spark clusters on demand.",
+    "B": "\"Hadoop cannot run in the cloud\" is wrong for this question: Hadoop runs in the cloud, for example on EMR.",
+    "C": "\"Only on-premise installation exists\" is wrong for this question: On-premise is only one deployment option.",
+    "D": "Managed services still use HDFS or cloud object storage, not spreadsheets."
+   },
+   "topic": "Platforms for Big Data and Hadoop as a Platform"
+  },
+  {
+   "id": "hdp-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What was a limitation of the Hadoop 1.x JobTracker?",
+   "options": {
+    "A": "It handled both resource management and job scheduling, limiting scalability and creating a single point of failure",
+    "B": "It stored HDFS blocks",
+    "C": "It was written in Scala",
+    "D": "It supported unlimited nodes"
+   },
+   "answer": "A",
+   "explanation": "The JobTracker combined duties that YARN later split between the ResourceManager and ApplicationMasters.",
+   "why": {
+    "A": "Correct: The JobTracker combined duties that YARN later split between the ResourceManager and ApplicationMasters.",
+    "B": "\"It stored HDFS blocks\" is wrong for this question: Block storage is the work of DataNodes.",
+    "C": "\"It was written in Scala\" is wrong for this question: Hadoop is written mainly in Java.",
+    "D": "\"It supported unlimited nodes\" is wrong for this question: The JobTracker limited scaling to a few thousand nodes."
+   },
+   "topic": "Platforms for Big Data and Hadoop as a Platform"
+  }
+ ]
+}

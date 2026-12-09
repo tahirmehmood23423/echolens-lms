@@ -1,0 +1,254 @@
+{
+ "course": "BDA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "sbc-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "In Scala, which keyword declares an immutable variable?",
+   "options": {
+    "A": "val",
+    "B": "var",
+    "C": "def",
+    "D": "lazy"
+   },
+   "answer": "A",
+   "explanation": "val creates a read-only binding that cannot be reassigned, whereas var allows reassignment.",
+   "why": {
+    "A": "Correct: val creates a read-only binding that cannot be reassigned, whereas var allows reassignment.",
+    "B": "var declares a mutable variable that can be reassigned later in the program.",
+    "C": "def declares a method or function, and it is re-evaluated on every call.",
+    "D": "lazy is a modifier that delays initialisation of a val and is not itself a variable declaration."
+   },
+   "topic": "Scala Basics"
+  },
+  {
+   "id": "sbc-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "On which platform does Scala code run?",
+   "options": {
+    "A": "The Java Virtual Machine",
+    "B": "The .NET CLR only",
+    "C": "A Python interpreter",
+    "D": "Directly on bare hardware without a runtime"
+   },
+   "answer": "A",
+   "explanation": "Scala compiles to JVM bytecode and interoperates with Java libraries.",
+   "why": {
+    "A": "Correct: Scala compiles to JVM bytecode and interoperates with Java libraries.",
+    "B": "\"The .NET CLR only\" is wrong for this question: .NET CLR is not the main target of standard Scala.",
+    "C": "\"A Python interpreter\" is wrong for this question: Scala is compiled and not interpreted by CPython.",
+    "D": "Scala programs need the JVM and are not compiled to bare-metal code."
+   },
+   "topic": "Scala Basics"
+  },
+  {
+   "id": "sbc-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What happens when this code is compiled?",
+   "code": "val x = 5\nx = 6\nprintln(x)",
+   "lang": "scala",
+   "options": {
+    "A": "A compile-time error because a val cannot be reassigned",
+    "B": "It prints 6",
+    "C": "It prints 5",
+    "D": "It prints nothing but compiles"
+   },
+   "answer": "A",
+   "explanation": "x is declared as val, so x = 6 is a reassignment to a val and is rejected by the compiler.",
+   "why": {
+    "A": "Correct: x is declared as val, so x = 6 is a reassignment to a val and is rejected by the compiler.",
+    "B": "The assignment never executes because compilation fails first.",
+    "C": "The value 5 is not printed since the program does not compile.",
+    "D": "The program does not compile, so it cannot even run silently."
+   },
+   "topic": "Scala Basics"
+  },
+  {
+   "id": "sbc-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is the result of (1 to 5).sum compared with (1 until 5).sum?",
+   "options": {
+    "A": "15 and 10",
+    "B": "10 and 15",
+    "C": "15 and 15",
+    "D": "10 and 10"
+   },
+   "answer": "A",
+   "explanation": "to includes the upper bound (1+2+3+4+5 = 15), while until excludes it (1+2+3+4 = 10).",
+   "why": {
+    "A": "Correct: to includes the upper bound (1+2+3+4+5 = 15), while until excludes it (1+2+3+4 = 10).",
+    "B": "\"10 and 15\" is wrong for this question: This swaps the inclusive and exclusive ranges.",
+    "C": "\"15 and 15\" is wrong for this question: until excludes 5, so the second sum is 10 and not 15.",
+    "D": "\"10 and 10\" is wrong for this question: to includes 5, so the first sum is 15 and not 10."
+   },
+   "topic": "Scala Basics"
+  },
+  {
+   "id": "sbc-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this print?",
+   "code": "println(s\"Total: ${2+3}\")",
+   "lang": "scala",
+   "options": {
+    "A": "Total: 5",
+    "B": "Total: ${2+3}",
+    "C": "Total: 2+3",
+    "D": "Total: s"
+   },
+   "answer": "A",
+   "explanation": "The s interpolator evaluates the expression in braces and inserts its value 5.",
+   "why": {
+    "A": "Correct: The s interpolator evaluates the expression in braces and inserts its value 5.",
+    "B": "Without the s prefix it would print the braces literally, but the prefix is there.",
+    "C": "The expression is evaluated by the interpolator and not printed as source.",
+    "D": "The prefix s is the interpolator and not part of the output."
+   },
+   "topic": "Scala Basics"
+  },
+  {
+   "id": "sbc-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In Scala, what is the value of r?",
+   "code": "val r = if (3 > 2) \"yes\" else \"no\"",
+   "lang": "scala",
+   "options": {
+    "A": "\"yes\", because if is an expression that returns a value",
+    "B": "Unit, because if is a statement",
+    "C": "A compile error",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "In Scala, if-else yields the value of the chosen branch, so r is \"yes\".",
+   "why": {
+    "A": "Correct: In Scala, if-else yields the value of the chosen branch, so r is \"yes\".",
+    "B": "If-else is an expression in Scala, so it returns the branch value rather than Unit.",
+    "C": "\"A compile error\" is wrong for this question: The code is valid and compiles.",
+    "D": "The condition 3 > 2 is true, so a value from the first branch is returned and not null."
+   },
+   "topic": "Scala Basics"
+  },
+  {
+   "id": "sbc-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does Option help to avoid?",
+   "options": {
+    "A": "Null pointer errors, by representing a value as Some(x) or None",
+    "B": "Immutable values",
+    "C": "Type inference",
+    "D": "Pattern matching"
+   },
+   "answer": "A",
+   "explanation": "Option makes absence explicit so that code must handle the missing case.",
+   "why": {
+    "A": "Correct: Option makes absence explicit so that code must handle the missing case.",
+    "B": "\"Immutable values\" is wrong for this question: Option does not affect mutability.",
+    "C": "Type inference is a compiler feature and not related to Option.",
+    "D": "Pattern matching is often used with Option and does not need to be avoided."
+   },
+   "topic": "Scala Basics"
+  },
+  {
+   "id": "sbc-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does None.getOrElse(0) return?",
+   "options": {
+    "A": "0",
+    "B": "None",
+    "C": "null",
+    "D": "An exception"
+   },
+   "answer": "A",
+   "explanation": "getOrElse returns the supplied default when the Option is empty.",
+   "why": {
+    "A": "Correct: getOrElse returns the supplied default when the Option is empty.",
+    "B": "\"None\" is wrong for this question: The default is returned instead of the empty Option itself.",
+    "C": "\"null\" is wrong for this question: Scala returns the default and not null.",
+    "D": "\"An exception\" is wrong for this question: getOrElse is a safe accessor and does not throw on None."
+   },
+   "topic": "Scala Basics"
+  },
+  {
+   "id": "sbc-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Given case class Point(x: Int, y: Int), what is Point(1, 2) == Point(1, 2)?",
+   "options": {
+    "A": "true, because case classes have structural equality",
+    "B": "false, because they are different objects",
+    "C": "A compile error",
+    "D": "null"
+   },
+   "answer": "A",
+   "explanation": "Case classes generate equals, hashCode, toString and copy based on their fields.",
+   "why": {
+    "A": "Correct: Case classes generate equals, hashCode, toString and copy based on their fields.",
+    "B": "\"false, because they are different objects\" is wrong for this question: Case classes compare by field values and not by reference.",
+    "C": "\"A compile error\" is wrong for this question: The comparison compiles without any extra code.",
+    "D": "\"null\" is wrong for this question: An equality test returns a Boolean and never null."
+   },
+   "topic": "Scala Basics"
+  },
+  {
+   "id": "sbc-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What is the result of the match expression for x = 7?",
+   "code": "val x = 7\nval s = x match {\n  case 1 => \"one\"\n  case _ => \"other\"\n}",
+   "lang": "scala",
+   "options": {
+    "A": "\"other\"",
+    "B": "\"one\"",
+    "C": "A MatchError",
+    "D": "7"
+   },
+   "answer": "A",
+   "explanation": "The value 7 does not match 1, so the wildcard case _ returns \"other\".",
+   "why": {
+    "A": "Correct: The value 7 does not match 1, so the wildcard case _ returns \"other\".",
+    "B": "\"\"one\"\" is wrong for this question: \"one\" would be returned only for x = 1.",
+    "C": "A MatchError arises only when no case matches, but the wildcard matches everything.",
+    "D": "The match returns the string chosen by the case and not the input value."
+   },
+   "topic": "Scala Basics"
+  }
+ ]
+}

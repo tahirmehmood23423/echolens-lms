@@ -1,0 +1,246 @@
+{
+ "course": "DM",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ppt-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "Which approach to missing values replaces them with the mean of the attribute for the same class?",
+   "options": {
+    "A": "Class-conditional mean imputation",
+    "B": "Deleting the entire attribute",
+    "C": "Using a global constant such as \"unknown\"",
+    "D": "Leaving the values untouched and running the algorithm"
+   },
+   "answer": "A",
+   "explanation": "Filling a missing value with the mean of records in the same class uses more information than the global mean and is a common cleaning method.",
+   "why": {
+    "A": "Correct: Filling a missing value with the mean of records in the same class uses more information than the global mean and is a common cleaning method.",
+    "B": "Deleting the entire attribute discards all other known values and does not fill the missing ones with any mean.",
+    "C": "A global constant such as unknown is a different imputation strategy that may mislead algorithms into treating it as a real value.",
+    "D": "Leaving values untouched is not a filling method, and many algorithms fail or bias results when missing values remain."
+   },
+   "topic": "Data Pre-processing Techniques"
+  },
+  {
+   "id": "ppt-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "Min-max normalisation maps the value 60 from the range 20 to 100 onto the range 0 to 1. What is the result?",
+   "options": {
+    "A": "0.5",
+    "B": "0.6",
+    "C": "0.4",
+    "D": "0.75"
+   },
+   "answer": "A",
+   "explanation": "Min-max gives (60 - 20)/(100 - 20) = 40/80 = 0.5.",
+   "why": {
+    "A": "Correct: Min-max gives (60 - 20)/(100 - 20) = 40/80 = 0.5.",
+    "B": "0.6 would be 60/100, ignoring the shift by the minimum value of 20, so it does not use the min-max formula.",
+    "C": "0.4 would result from (100 - 60)/100 or similar misuse of the range and is not the min-max mapping.",
+    "D": "0.75 would correspond to a value of 80 in this range, since (80 - 20)/80 = 0.75, not 60."
+   },
+   "topic": "Data Pre-processing Techniques"
+  },
+  {
+   "id": "ppt-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A data set has mean 50 and standard deviation 10. What is the z-score of the value 70?",
+   "options": {
+    "A": "2",
+    "B": "0.2",
+    "C": "7",
+    "D": "-2"
+   },
+   "answer": "A",
+   "explanation": "z = (x - mean)/sd = (70 - 50)/10 = 2, i.e. two standard deviations above the mean.",
+   "why": {
+    "A": "Correct: z = (x - mean)/sd = (70 - 50)/10 = 2, i.e. two standard deviations above the mean.",
+    "B": "0.2 would be 20/100, dividing the difference by the variance of 100 rather than by the standard deviation of 10.",
+    "C": "7 is just 70 divided by 10, ignoring that the mean must be subtracted first when standardising.",
+    "D": "-2 has the wrong sign: 70 lies above the mean of 50, so its z-score must be positive."
+   },
+   "topic": "Data Pre-processing Techniques"
+  },
+  {
+   "id": "ppt-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which technique smooths noisy data by sorting values into bins and replacing each value by its bin mean?",
+   "options": {
+    "A": "Binning",
+    "B": "Principal component analysis",
+    "C": "Stratified sampling",
+    "D": "Concept hierarchy generation"
+   },
+   "answer": "A",
+   "explanation": "Smoothing by bin means sorts values into equal-depth or equal-width bins and replaces each value with the mean of its bin.",
+   "why": {
+    "A": "Correct: Smoothing by bin means sorts values into equal-depth or equal-width bins and replaces each value with the mean of its bin.",
+    "B": "PCA reduces dimensionality by projecting onto principal components and does not smooth values by bin averages.",
+    "C": "Stratified sampling selects a representative subset of records and does not change attribute values.",
+    "D": "Concept hierarchy generation replaces low-level values with higher-level concepts, such as city with country, not bin means."
+   },
+   "topic": "Data Pre-processing Techniques"
+  },
+  {
+   "id": "ppt-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Sorted data: 4, 8, 15, 21, 21, 24, 25, 28, 34. With equal-depth bins of size 3, what is the smoothing-by-bin-means value for the first bin?",
+   "options": {
+    "A": "9",
+    "B": "8",
+    "C": "4",
+    "D": "15"
+   },
+   "answer": "A",
+   "explanation": "Bin 1 holds 4, 8 and 15, and the mean is (4 + 8 + 15)/3 = 27/3 = 9.",
+   "why": {
+    "A": "Correct: Bin 1 holds 4, 8 and 15, and the mean is (4 + 8 + 15)/3 = 27/3 = 9.",
+    "B": "8 is the median of the first bin, which would be the result for smoothing by bin medians, not by bin means.",
+    "C": "4 is the minimum and would be the result of smoothing by bin boundaries for the lower value, not the mean.",
+    "D": "15 is the largest value in the bin and would be the upper boundary, not the average of the three values."
+   },
+   "topic": "Data Pre-processing Techniques"
+  },
+  {
+   "id": "ppt-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which of the following is a data reduction technique that reduces the number of attributes?",
+   "options": {
+    "A": "Principal component analysis",
+    "B": "Smoothing by bin means",
+    "C": "Min-max normalisation",
+    "D": "Filling missing values with the mean"
+   },
+   "answer": "A",
+   "explanation": "PCA creates a smaller set of uncorrelated components that capture most of the variance, reducing dimensionality.",
+   "why": {
+    "A": "Correct: PCA creates a smaller set of uncorrelated components that capture most of the variance, reducing dimensionality.",
+    "B": "Bin-mean smoothing changes values to remove noise but keeps the same number of attributes.",
+    "C": "Min-max normalisation rescales values into a new range and does not reduce the number of attributes.",
+    "D": "Mean imputation fills missing entries and leaves the attribute count unchanged."
+   },
+   "topic": "Data Pre-processing Techniques"
+  },
+  {
+   "id": "ppt-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Entity identification and redundancy removal using correlation analysis are tasks of which pre-processing step?",
+   "options": {
+    "A": "Data integration",
+    "B": "Data discretisation",
+    "C": "Data cleaning of noisy values",
+    "D": "Data sampling"
+   },
+   "answer": "A",
+   "explanation": "Integration merges multiple sources, resolving entity matching and detecting redundant attributes with correlation or chi-square tests.",
+   "why": {
+    "A": "Correct: Integration merges multiple sources, resolving entity matching and detecting redundant attributes with correlation or chi-square tests.",
+    "B": "Discretisation converts continuous attributes into intervals and does not match entities across sources.",
+    "C": "Cleaning of noisy values targets errors and outliers within data rather than merging heterogeneous sources.",
+    "D": "Sampling selects a subset of records for efficiency and does not resolve duplicate entities across databases."
+   },
+   "topic": "Data Pre-processing Techniques"
+  },
+  {
+   "id": "ppt-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "Decimal scaling divides each value by 10^j, where j is the smallest integer such that the largest absolute value becomes less than 1. For values ranging up to 986, what is the scaled value of 986?",
+   "options": {
+    "A": "0.986",
+    "B": "9.86",
+    "C": "0.0986",
+    "D": "98.6"
+   },
+   "answer": "A",
+   "explanation": "The largest absolute value 986 needs j = 3 so that 986/1000 = 0.986 is below 1.",
+   "why": {
+    "A": "Correct: The largest absolute value 986 needs j = 3 so that 986/1000 = 0.986 is below 1.",
+    "B": "9.86 would use j = 2 which leaves a value above 1, violating the rule that the maximum absolute value must be below 1.",
+    "C": "0.0986 uses j = 4, which scales more than necessary because j must be the smallest valid integer.",
+    "D": "98.6 uses j = 1 and still leaves the value far above 1, so it is not a decimal-scaling result."
+   },
+   "topic": "Data Pre-processing Techniques"
+  },
+  {
+   "id": "ppt-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "Why is it generally wrong to apply min-max normalisation before removing extreme outliers?",
+   "options": {
+    "A": "Extreme outliers stretch the min and max so most values are squeezed into a tiny part of the range",
+    "B": "Min-max normalisation can only be applied to categorical data",
+    "C": "It always turns every attribute into a binary value",
+    "D": "It changes the class labels of the records"
+   },
+   "answer": "A",
+   "explanation": "Min-max uses the extremes of the data, so one huge outlier makes the range large and compresses all normal values together.",
+   "why": {
+    "A": "Correct: Min-max uses the extremes of the data, so one huge outlier makes the range large and compresses all normal values together.",
+    "B": "Min-max is for numeric attributes; categorical attributes are not normalised this way.",
+    "C": "It maps values into a continuous interval such as 0 to 1 and does not produce binary values.",
+    "D": "Normalisation is applied to attributes, not class labels, which stay unchanged."
+   },
+   "topic": "Data Pre-processing Techniques"
+  },
+  {
+   "id": "ppt-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Discretising age into the groups young, middle-aged and senior is an example of which transformation?",
+   "options": {
+    "A": "Concept hierarchy generalisation",
+    "B": "Attribute construction through feature creation",
+    "C": "Smoothing by regression",
+    "D": "Dimensionality reduction by wavelets"
+   },
+   "answer": "A",
+   "explanation": "Replacing numeric ages by higher-level concepts such as young or senior is discretisation based on a concept hierarchy.",
+   "why": {
+    "A": "Correct: Replacing numeric ages by higher-level concepts such as young or senior is discretisation based on a concept hierarchy.",
+    "B": "Attribute construction builds new attributes from existing ones, such as area from width and height, and does not group values into labels.",
+    "C": "Smoothing by regression fits a function to remove noise but does not replace numbers with category labels.",
+    "D": "Wavelet reduction compresses data by keeping wavelet coefficients, which is unrelated to age groups."
+   },
+   "topic": "Data Pre-processing Techniques"
+  }
+ ]
+}

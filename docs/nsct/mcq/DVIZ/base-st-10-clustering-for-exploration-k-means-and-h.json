@@ -1,0 +1,246 @@
+{
+ "course": "DVIZ",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "clu-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "Why is clustering considered an exploratory technique?",
+   "options": {
+    "A": "It looks for groups in data without predefined labels",
+    "B": "It tests a specific hypothesis",
+    "C": "It predicts a numeric target",
+    "D": "It needs class labels for training"
+   },
+   "answer": "A",
+   "explanation": "Clustering discovers structure that analysts did not specify beforehand, which suits exploration.",
+   "why": {
+    "A": "Correct: Clustering discovers structure that analysts did not specify beforehand, which suits exploration.",
+    "B": "Hypothesis testing is confirmatory and uses a prestated question.",
+    "C": "Predicting a numeric target is regression and needs labelled responses.",
+    "D": "Class labels are needed for supervised learning, but clustering is unsupervised."
+   },
+   "topic": "Clustering for Exploration: k-means and Hierarchical"
+  },
+  {
+   "id": "clu-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "In k-means, what does k stand for?",
+   "options": {
+    "A": "The number of clusters",
+    "B": "The number of iterations",
+    "C": "The number of variables",
+    "D": "The kernel width"
+   },
+   "answer": "A",
+   "explanation": "The analyst chooses k, the number of clusters and centroids.",
+   "why": {
+    "A": "Correct: The analyst chooses k, the number of clusters and centroids.",
+    "B": "Iterations are controlled by a convergence criterion and not by k.",
+    "C": "\"The number of variables\" is wrong for this question: The number of variables is the dimensionality of the data.",
+    "D": "Kernel width is a bandwidth of KDE and not a clustering parameter."
+   },
+   "topic": "Clustering for Exploration: k-means and Hierarchical"
+  },
+  {
+   "id": "clu-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Points 1, 2, 9, 10 with initial centroids 1 and 9 are clustered by k-means. What is the final pair of centroids?",
+   "options": {
+    "A": "1.5 and 9.5",
+    "B": "1 and 9",
+    "C": "5.5 and 5.5",
+    "D": "2 and 10"
+   },
+   "answer": "A",
+   "explanation": "Points 1 and 2 are nearest centroid 1, points 9 and 10 are nearest centroid 9, and the means are 1.5 and 9.5.",
+   "why": {
+    "A": "Correct: Points 1 and 2 are nearest centroid 1, points 9 and 10 are nearest centroid 9, and the means are 1.5 and 9.5.",
+    "B": "1 and 9 are the starting centroids, which move to the cluster means after updating.",
+    "C": "5.5 would be the mean of all four points, not of each cluster.",
+    "D": "2 and 10 are the largest members of each cluster and not their means."
+   },
+   "topic": "Clustering for Exploration: k-means and Hierarchical"
+  },
+  {
+   "id": "clu-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Why should variables be standardised before k-means on data such as height in centimetres and income in rupees?",
+   "options": {
+    "A": "Distances would be dominated by the variable with the larger numeric range",
+    "B": "K-means cannot read centimetres",
+    "C": "Standardising removes all outliers",
+    "D": "It makes the clusters labelled"
+   },
+   "answer": "A",
+   "explanation": "Euclidean distance mixes units, so the variable with large numbers would decide cluster membership.",
+   "why": {
+    "A": "Correct: Euclidean distance mixes units, so the variable with large numbers would decide cluster membership.",
+    "B": "K-means works on any numbers, and the issue is relative scale.",
+    "C": "Standardising does not remove outliers, though it may rescale them.",
+    "D": "\"It makes the clusters labelled\" is wrong for this question: Clusters stay unlabelled in k-means."
+   },
+   "topic": "Clustering for Exploration: k-means and Hierarchical"
+  },
+  {
+   "id": "clu-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "On a dendrogram, a very long vertical line before a merge suggests:",
+   "options": {
+    "A": "The merged clusters are far apart, so cutting below it gives a natural cluster set",
+    "B": "The clusters are identical",
+    "C": "The data contain no outliers",
+    "D": "The algorithm has failed"
+   },
+   "answer": "A",
+   "explanation": "A big jump in merge distance shows that the clusters joined are dissimilar, which is a good place to cut.",
+   "why": {
+    "A": "Correct: A big jump in merge distance shows that the clusters joined are dissimilar, which is a good place to cut.",
+    "B": "Identical clusters merge at distance close to zero, giving short vertical lines.",
+    "C": "\"The data contain no outliers\" is wrong for this question: Long lines say nothing about the absence of outliers.",
+    "D": "Long merges are normal in hierarchical clustering and not a failure."
+   },
+   "topic": "Clustering for Exploration: k-means and Hierarchical"
+  },
+  {
+   "id": "clu-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Which statement about the silhouette score is correct?",
+   "options": {
+    "A": "Values near 1 indicate that points are well matched to their own cluster and far from others",
+    "B": "Values near -1 indicate perfect clustering",
+    "C": "It requires class labels",
+    "D": "It is the number of clusters"
+   },
+   "answer": "A",
+   "explanation": "Silhouette compares cohesion within a cluster to separation from the nearest other cluster.",
+   "why": {
+    "A": "Correct: Silhouette compares cohesion within a cluster to separation from the nearest other cluster.",
+    "B": "Values near -1 mean points are probably assigned to the wrong cluster.",
+    "C": "\"It requires class labels\" is wrong for this question: Silhouette is an internal measure that needs no labels.",
+    "D": "The number of clusters is a parameter, not what silhouette is."
+   },
+   "topic": "Clustering for Exploration: k-means and Hierarchical"
+  },
+  {
+   "id": "clu-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "What does the elbow method plot against k?",
+   "options": {
+    "A": "Within-cluster sum of squares",
+    "B": "Class accuracy",
+    "C": "The p-value",
+    "D": "The correlation"
+   },
+   "answer": "A",
+   "explanation": "The within-cluster SSE decreases with k, and the bend suggests a good number of clusters.",
+   "why": {
+    "A": "Correct: The within-cluster SSE decreases with k, and the bend suggests a good number of clusters.",
+    "B": "\"Class accuracy\" is wrong for this question: Accuracy requires labels and clustering has none.",
+    "C": "\"The p-value\" is wrong for this question: P-values belong to hypothesis tests.",
+    "D": "Correlation is not the quantity monitored by the elbow method."
+   },
+   "topic": "Clustering for Exploration: k-means and Hierarchical"
+  },
+  {
+   "id": "clu-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "Two runs of k-means on the same data give different clusters. What is the most likely reason?",
+   "options": {
+    "A": "Random initial centroids leading to different local optima",
+    "B": "The data changed",
+    "C": "The mean is undefined",
+    "D": "Hierarchical clustering was used"
+   },
+   "answer": "A",
+   "explanation": "K-means is sensitive to initialisation, so multiple restarts and k-means++ are recommended.",
+   "why": {
+    "A": "Correct: K-means is sensitive to initialisation, so multiple restarts and k-means++ are recommended.",
+    "B": "\"The data changed\" is wrong for this question: The data were the same in both runs by assumption.",
+    "C": "\"The mean is undefined\" is wrong for this question: The mean is defined for numeric data and is not the cause.",
+    "D": "The question concerns k-means and not hierarchical clustering."
+   },
+   "topic": "Clustering for Exploration: k-means and Hierarchical"
+  },
+  {
+   "id": "clu-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Which linkage tends to make hierarchical clusters of similar diameter that are compact?",
+   "options": {
+    "A": "Complete linkage",
+    "B": "Single linkage",
+    "C": "Random linkage",
+    "D": "Minimum spanning tree linkage"
+   },
+   "answer": "A",
+   "explanation": "Complete linkage uses the maximum distance between members, so merged clusters have limited diameter.",
+   "why": {
+    "A": "Correct: Complete linkage uses the maximum distance between members, so merged clusters have limited diameter.",
+    "B": "Single linkage uses the minimum distance and tends to chain clusters.",
+    "C": "\"Random linkage\" is wrong for this question: Random linkage is not a standard method.",
+    "D": "Minimum spanning tree linkage is equivalent to single linkage and tends to chain."
+   },
+   "topic": "Clustering for Exploration: k-means and Hierarchical"
+  },
+  {
+   "id": "clu-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "When is hierarchical clustering preferable to k-means for exploration?",
+   "options": {
+    "A": "When you want to see the nested structure at all levels without fixing k first",
+    "B": "When the data have billions of rows",
+    "C": "When a single cluster is wanted",
+    "D": "When class labels are available"
+   },
+   "answer": "A",
+   "explanation": "The dendrogram displays merges at every scale, so k can be chosen after seeing the structure.",
+   "why": {
+    "A": "Correct: The dendrogram displays merges at every scale, so k can be chosen after seeing the structure.",
+    "B": "\"When the data have billions of rows\" is wrong for this question: Hierarchical methods scale poorly to huge data sets.",
+    "C": "\"When a single cluster is wanted\" is wrong for this question: Wanting a single cluster needs no clustering method.",
+    "D": "Available labels suggest supervised methods rather than clustering."
+   },
+   "topic": "Clustering for Exploration: k-means and Hierarchical"
+  }
+ ]
+}

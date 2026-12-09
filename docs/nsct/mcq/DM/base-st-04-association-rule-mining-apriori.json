@@ -1,0 +1,246 @@
+{
+ "course": "DM",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "apr-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "In a database of 200 transactions, itemset {A, B} appears in 40 of them. What is its support?",
+   "options": {
+    "A": "20%",
+    "B": "40%",
+    "C": "5%",
+    "D": "80%"
+   },
+   "answer": "A",
+   "explanation": "Support is count divided by total transactions: 40/200 = 0.20 or 20%.",
+   "why": {
+    "A": "Correct: Support is count divided by total transactions: 40/200 = 0.20 or 20%.",
+    "B": "40% would use 40 out of 100 and ignores that the database actually has 200 transactions.",
+    "C": "5% inverts the ratio as 200/40 expressed oddly; support is count divided by the total, not the reverse.",
+    "D": "80% would need 160 occurrences; it equals the share of transactions that do not contain the itemset."
+   },
+   "topic": "Association Rule Mining: Apriori"
+  },
+  {
+   "id": "apr-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "State the Apriori property.",
+   "options": {
+    "A": "Every non-empty subset of a frequent itemset must also be frequent",
+    "B": "Every superset of a frequent itemset must also be frequent",
+    "C": "An itemset is frequent only if its confidence is above the threshold",
+    "D": "Frequent itemsets always contain at most two items"
+   },
+   "answer": "A",
+   "explanation": "The Apriori property says subsets of frequent itemsets are frequent, which lets the algorithm prune any candidate with an infrequent subset.",
+   "why": {
+    "A": "Correct: The Apriori property says subsets of frequent itemsets are frequent, which lets the algorithm prune any candidate with an infrequent subset.",
+    "B": "Supersets of a frequent itemset can be infrequent, because adding items can only lower or keep the support.",
+    "C": "Confidence is defined for rules, not itemsets, and frequency of an itemset is judged using support.",
+    "D": "Frequent itemsets can contain many items; there is no limit of two items in the property."
+   },
+   "topic": "Association Rule Mining: Apriori"
+  },
+  {
+   "id": "apr-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "For the rule X -> Y, support(X and Y) = 30% and support(X) = 60%. What is the confidence?",
+   "options": {
+    "A": "50%",
+    "B": "90%",
+    "C": "18%",
+    "D": "30%"
+   },
+   "answer": "A",
+   "explanation": "Confidence = support(X and Y) / support(X) = 0.30 / 0.60 = 0.5.",
+   "why": {
+    "A": "Correct: Confidence = support(X and Y) / support(X) = 0.30 / 0.60 = 0.5.",
+    "B": "90% adds the two supports, but confidence is a ratio of supports and not their sum.",
+    "C": "18% multiplies the supports (0.3 x 0.6), which is not the confidence formula.",
+    "D": "30% is simply the support of the rule, not the conditional probability of Y given X."
+   },
+   "topic": "Association Rule Mining: Apriori"
+  },
+  {
+   "id": "apr-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "A rule has confidence 0.75 and the consequent Y has support 0.5. What is its lift?",
+   "options": {
+    "A": "1.5",
+    "B": "0.375",
+    "C": "0.75",
+    "D": "1.25"
+   },
+   "answer": "A",
+   "explanation": "Lift = confidence / support(Y) = 0.75 / 0.5 = 1.5, meaning Y is 1.5 times more likely given X.",
+   "why": {
+    "A": "Correct: Lift = confidence / support(Y) = 0.75 / 0.5 = 1.5, meaning Y is 1.5 times more likely given X.",
+    "B": "0.375 multiplies confidence by support(Y) instead of dividing by it.",
+    "C": "0.75 is the confidence itself and has not been divided by the baseline support of Y.",
+    "D": "1.25 is the difference between 0.75 and 0.5 plus 1 and is not the lift formula."
+   },
+   "topic": "Association Rule Mining: Apriori"
+  },
+  {
+   "id": "apr-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Frequent 1-itemsets are L1 = {A, B, C, D}. How many candidate 2-itemsets does Apriori generate before pruning by support counts?",
+   "options": {
+    "A": "6",
+    "B": "4",
+    "C": "8",
+    "D": "12"
+   },
+   "answer": "A",
+   "explanation": "All unordered pairs of 4 items are generated, C(4,2) = 6, and are then counted against the database.",
+   "why": {
+    "A": "Correct: All unordered pairs of 4 items are generated, C(4,2) = 6, and are then counted against the database.",
+    "B": "4 is the number of frequent items, not the number of pairs formed from them.",
+    "C": "8 would result from miscounting ordered or duplicated combinations and is not C(4,2).",
+    "D": "12 counts ordered pairs, but itemsets are unordered, so each pair is counted once."
+   },
+   "topic": "Association Rule Mining: Apriori"
+  },
+  {
+   "id": "apr-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Candidate 3-itemset {A, B, C} is generated, but {B, C} is not frequent. What does Apriori do with it?",
+   "options": {
+    "A": "Prunes it without scanning the database",
+    "B": "Counts it anyway and keeps it if support is high",
+    "C": "Replaces {B, C} with another pair",
+    "D": "Keeps it as a rule with confidence 100%"
+   },
+   "answer": "A",
+   "explanation": "By the Apriori property, a superset of an infrequent itemset cannot be frequent, so the candidate is pruned before counting.",
+   "why": {
+    "A": "Correct: By the Apriori property, a superset of an infrequent itemset cannot be frequent, so the candidate is pruned before counting.",
+    "B": "Counting would waste a database scan, since a candidate with an infrequent subset cannot reach minimum support.",
+    "C": "Apriori does not substitute pairs; candidates are formed only from frequent itemsets and pruned if a subset fails.",
+    "D": "Confidence is a property of rules generated from frequent itemsets, and this candidate is not frequent."
+   },
+   "topic": "Association Rule Mining: Apriori"
+  },
+  {
+   "id": "apr-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Which is a known weakness of the Apriori algorithm?",
+   "options": {
+    "A": "It requires multiple database scans and can generate a huge number of candidates",
+    "B": "It can mine only itemsets of size two",
+    "C": "It cannot be used with transactional data",
+    "D": "It requires a class label for each transaction"
+   },
+   "answer": "A",
+   "explanation": "Apriori scans the database once per level and may generate very large candidate sets, which motivates FP-Growth.",
+   "why": {
+    "A": "Correct: Apriori scans the database once per level and may generate very large candidate sets, which motivates FP-Growth.",
+    "B": "Apriori mines itemsets of all sizes level by level, not just pairs.",
+    "C": "Transactional data is exactly what Apriori is designed for, so this is not a limitation.",
+    "D": "Association mining is unsupervised and needs no class labels."
+   },
+   "topic": "Association Rule Mining: Apriori"
+  },
+  {
+   "id": "apr-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "Two rules have the same support. Rule 1 has lift 1.0 and rule 2 has lift 2.5. What can be concluded?",
+   "options": {
+    "A": "Rule 2 shows a positive association while rule 1 shows statistical independence",
+    "B": "Rule 1 is the stronger positive association",
+    "C": "Rule 2 shows negative correlation between antecedent and consequent",
+    "D": "Both rules are equally interesting because their support is equal"
+   },
+   "answer": "A",
+   "explanation": "Lift 1 means antecedent and consequent are independent, while a lift above 1 indicates they occur together more often than by chance.",
+   "why": {
+    "A": "Correct: Lift 1 means antecedent and consequent are independent, while a lift above 1 indicates they occur together more often than by chance.",
+    "B": "Lift of 1.0 means no association, so rule 1 cannot be the stronger positive association.",
+    "C": "Negative correlation is indicated by lift below 1, not above 1 as in 2.5.",
+    "D": "Equal support does not make rules equally interesting, because lift measures dependence beyond baseline frequencies."
+   },
+   "topic": "Association Rule Mining: Apriori"
+  },
+  {
+   "id": "apr-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "Min support is 50% in 4 transactions: {A,B,C}, {A,B}, {A,C}, {B,C}. Which 2-itemsets are frequent?",
+   "options": {
+    "A": "{A,B}, {A,C} and {B,C}",
+    "B": "Only {A,B}",
+    "C": "Only {A,B} and {A,C}",
+    "D": "None of them"
+   },
+   "answer": "A",
+   "explanation": "Minimum count is 2 of 4. {A,B} appears twice, {A,C} twice and {B,C} twice, so all three pairs are frequent.",
+   "why": {
+    "A": "Correct: Minimum count is 2 of 4. {A,B} appears twice, {A,C} twice and {B,C} twice, so all three pairs are frequent.",
+    "B": "{A,B} is frequent, but so are {A,C} and {B,C}, each appearing in two of the four transactions.",
+    "C": "{B,C} also appears in two transactions, so leaving it out miscounts its occurrences.",
+    "D": "Each pair appears twice, which equals the required count of 2, so frequent pairs do exist."
+   },
+   "topic": "Association Rule Mining: Apriori"
+  },
+  {
+   "id": "apr-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Which measure tells how often the rule X -> Y is found true among the transactions that contain X?",
+   "options": {
+    "A": "Confidence",
+    "B": "Support of the consequent",
+    "C": "Lift",
+    "D": "Coverage of the whole database"
+   },
+   "answer": "A",
+   "explanation": "Confidence is the conditional proportion of transactions containing X that also contain Y.",
+   "why": {
+    "A": "Correct: Confidence is the conditional proportion of transactions containing X that also contain Y.",
+    "B": "Support of the consequent measures how often Y alone occurs, regardless of X.",
+    "C": "Lift compares confidence to the baseline support of Y and is a ratio, not a proportion among X transactions.",
+    "D": "Coverage of the database is not a standard rule metric and ignores the relation between X and Y."
+   },
+   "topic": "Association Rule Mining: Apriori"
+  }
+ ]
+}

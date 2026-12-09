@@ -1,0 +1,246 @@
+{
+ "course": "BDA",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "hdf-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What is the default block size in HDFS in Hadoop 2.x?",
+   "options": {
+    "A": "128 MB",
+    "B": "4 KB",
+    "C": "64 KB",
+    "D": "1 GB"
+   },
+   "answer": "A",
+   "explanation": "Hadoop 2 and later use 128 MB blocks by default, much larger than local file system blocks.",
+   "why": {
+    "A": "Correct: Hadoop 2 and later use 128 MB blocks by default, much larger than local file system blocks.",
+    "B": "4 KB is a typical local file system block, far too small for HDFS.",
+    "C": "\"64 KB\" is wrong for this question: 64 KB is not the HDFS default.",
+    "D": "1 GB is larger than the default, though block size can be configured."
+   },
+   "topic": "Hadoop Distributed File System (HDFS)"
+  },
+  {
+   "id": "hdf-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What is the default replication factor in HDFS?",
+   "options": {
+    "A": "3",
+    "B": "1",
+    "C": "2",
+    "D": "5"
+   },
+   "answer": "A",
+   "explanation": "Each block is stored on three DataNodes by default for fault tolerance.",
+   "why": {
+    "A": "Correct: Each block is stored on three DataNodes by default for fault tolerance.",
+    "B": "\"1\" is wrong for this question: A replication of 1 would offer no fault tolerance.",
+    "C": "\"2\" is wrong for this question: Two copies is not the default setting.",
+    "D": "\"5\" is wrong for this question: Five copies would waste storage and is not the default."
+   },
+   "topic": "Hadoop Distributed File System (HDFS)"
+  },
+  {
+   "id": "hdf-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A 1 GB (1024 MB) file is stored in HDFS with 128 MB blocks and replication 3. How many blocks and how many block replicas are stored in total?",
+   "options": {
+    "A": "8 blocks and 24 replicas",
+    "B": "8 blocks and 8 replicas",
+    "C": "24 blocks and 24 replicas",
+    "D": "3 blocks and 8 replicas"
+   },
+   "answer": "A",
+   "explanation": "1024/128 = 8 blocks and 8 x 3 = 24 stored replicas.",
+   "why": {
+    "A": "Correct: 1024/128 = 8 blocks and 8 x 3 = 24 stored replicas.",
+    "B": "8 replicas ignores replication, which stores each block three times.",
+    "C": "\"24 blocks and 24 replicas\" is wrong for this question: 24 blocks confuses replicas with unique blocks.",
+    "D": "3 blocks and 8 replicas confuses the replication factor with the block count."
+   },
+   "topic": "Hadoop Distributed File System (HDFS)"
+  },
+  {
+   "id": "hdf-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A 300 MB file is stored with a 128 MB block size. How many blocks result and how large is the last block?",
+   "options": {
+    "A": "3 blocks, with the last block 44 MB",
+    "B": "2 blocks, with the last block 172 MB",
+    "C": "3 blocks, each 128 MB",
+    "D": "4 blocks, with the last block 12 MB"
+   },
+   "answer": "A",
+   "explanation": "128 + 128 = 256, leaving 44 MB in the third block, which only occupies 44 MB of disk.",
+   "why": {
+    "A": "Correct: 128 + 128 = 256, leaving 44 MB in the third block, which only occupies 44 MB of disk.",
+    "B": "An HDFS block never exceeds the block size, so a 172 MB block is impossible.",
+    "C": "Three full blocks would hold 384 MB, which is more than the file.",
+    "D": "Four blocks would be needed only if the file were larger than 384 MB."
+   },
+   "topic": "Hadoop Distributed File System (HDFS)"
+  },
+  {
+   "id": "hdf-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which role does the NameNode play?",
+   "options": {
+    "A": "It stores the file system namespace and block locations (metadata)",
+    "B": "It stores the data blocks",
+    "C": "It runs MapReduce tasks",
+    "D": "It compresses files"
+   },
+   "answer": "A",
+   "explanation": "The NameNode keeps the directory tree and the mapping of files to blocks, while DataNodes hold the data.",
+   "why": {
+    "A": "Correct: The NameNode keeps the directory tree and the mapping of files to blocks, while DataNodes hold the data.",
+    "B": "\"It stores the data blocks\" is wrong for this question: Data blocks are stored by DataNodes.",
+    "C": "\"It runs MapReduce tasks\" is wrong for this question: Tasks are run by NodeManagers under YARN.",
+    "D": "Compression is a codec feature unrelated to NameNode duties."
+   },
+   "topic": "Hadoop Distributed File System (HDFS)"
+  },
+  {
+   "id": "hdf-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does the Secondary NameNode do?",
+   "options": {
+    "A": "It periodically merges the edit log with the fsimage (checkpointing), but it is not a hot standby",
+    "B": "It takes over automatically when the NameNode fails",
+    "C": "It stores a third replica of every block",
+    "D": "It balances DataNodes"
+   },
+   "answer": "A",
+   "explanation": "The Secondary NameNode creates checkpoints, which keeps the edit log small; failover requires HA with a standby NameNode.",
+   "why": {
+    "A": "Correct: The Secondary NameNode creates checkpoints, which keeps the edit log small; failover requires HA with a standby NameNode.",
+    "B": "\"It takes over automatically when the NameNode fails\" is wrong for this question: It is not an automatic failover node despite its name.",
+    "C": "\"It stores a third replica of every block\" is wrong for this question: Block replicas are stored on DataNodes.",
+    "D": "\"It balances DataNodes\" is wrong for this question: Balancing is done by the HDFS balancer tool."
+   },
+   "topic": "Hadoop Distributed File System (HDFS)"
+  },
+  {
+   "id": "hdf-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "How do DataNodes show the NameNode that they are alive?",
+   "options": {
+    "A": "By sending periodic heartbeats and block reports",
+    "B": "By writing to a shared log file",
+    "C": "By restarting every hour",
+    "D": "By sending e-mail"
+   },
+   "answer": "A",
+   "explanation": "Missing heartbeats lead the NameNode to mark a node dead and re-replicate its blocks.",
+   "why": {
+    "A": "Correct: Missing heartbeats lead the NameNode to mark a node dead and re-replicate its blocks.",
+    "B": "\"By writing to a shared log file\" is wrong for this question: A shared log file is not the HDFS liveness mechanism.",
+    "C": "\"By restarting every hour\" is wrong for this question: Hourly restarts would not communicate health.",
+    "D": "\"By sending e-mail\" is wrong for this question: E-mail is not used for HDFS protocol communication."
+   },
+   "topic": "Hadoop Distributed File System (HDFS)"
+  },
+  {
+   "id": "hdf-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Why is HDFS a poor choice for storing millions of tiny files?",
+   "options": {
+    "A": "Each file and block consumes NameNode memory for metadata, so many small files strain the NameNode",
+    "B": "Small files cannot be replicated",
+    "C": "HDFS cannot store files under 1 GB",
+    "D": "Blocks must be 1 KB"
+   },
+   "answer": "A",
+   "explanation": "NameNode memory holds the metadata of every file and block in RAM.",
+   "why": {
+    "A": "Correct: NameNode memory holds the metadata of every file and block in RAM.",
+    "B": "\"Small files cannot be replicated\" is wrong for this question: Small files are replicated like others.",
+    "C": "\"HDFS cannot store files under 1 GB\" is wrong for this question: HDFS can store small files, just inefficiently.",
+    "D": "\"Blocks must be 1 KB\" is wrong for this question: The default block size is 128 MB, not 1 KB."
+   },
+   "topic": "Hadoop Distributed File System (HDFS)"
+  },
+  {
+   "id": "hdf-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "With the default rack-aware placement policy for replication factor 3, where are the replicas typically placed?",
+   "options": {
+    "A": "One on the writer's node, a second on a node in a different rack, and a third on another node in that second rack",
+    "B": "All three on the same node",
+    "C": "All three in the same rack on the same node",
+    "D": "One on each of three different racks"
+   },
+   "answer": "A",
+   "explanation": "This policy balances reliability against cross-rack write bandwidth.",
+   "why": {
+    "A": "Correct: This policy balances reliability against cross-rack write bandwidth.",
+    "B": "Placing all replicas on a single node would lose all copies if it failed.",
+    "C": "\"All three in the same rack on the same node\" is wrong for this question: A single rack failure would lose all copies in that case.",
+    "D": "Three racks would cost more cross-rack bandwidth than needed."
+   },
+   "topic": "Hadoop Distributed File System (HDFS)"
+  },
+  {
+   "id": "hdf-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A cluster stores 10 TB of data with replication 3. How much raw disk space is needed at minimum?",
+   "options": {
+    "A": "30 TB",
+    "B": "10 TB",
+    "C": "13 TB",
+    "D": "3.3 TB"
+   },
+   "answer": "A",
+   "explanation": "Each byte is stored three times, so 10 x 3 = 30 TB.",
+   "why": {
+    "A": "Correct: Each byte is stored three times, so 10 x 3 = 30 TB.",
+    "B": "\"10 TB\" is wrong for this question: 10 TB would hold only one copy.",
+    "C": "13 TB adds the replication factor to the size instead of multiplying.",
+    "D": "3.3 TB divides by the replication factor, which is the wrong direction."
+   },
+   "topic": "Hadoop Distributed File System (HDFS)"
+  }
+ ]
+}

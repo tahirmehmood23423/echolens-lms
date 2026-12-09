@@ -1,0 +1,351 @@
+{
+ "course": "DFOR",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "A 3,000 byte file is stored on a volume with 512-byte sectors and 4 KB clusters (4,096 bytes). How many bytes of file slack remain in its cluster?",
+   "options": {
+    "A": "1,096 bytes",
+    "B": "3,000 bytes",
+    "C": "4,096 bytes",
+    "D": "512 bytes"
+   },
+   "answer": "A",
+   "explanation": "One cluster = 4,096 bytes; slack = 4,096 - 3,000 = 1,096 bytes.",
+   "why": {
+    "A": "Correct: One cluster = 4,096 bytes; slack = 4,096 - 3,000 = 1,096 bytes.",
+    "B": "3,000 is the size of the file itself, not the unused remainder of the cluster.",
+    "C": "4,096 is the whole cluster size, but the file occupies 3,000 bytes of it.",
+    "D": "512 is the sector size and has no connection with the unused part of the cluster."
+   },
+   "topic": "Introduction to Digital Forensics, Uses and Key Technical Concepts"
+  },
+  {
+   "id": "sf-002",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "A forensic examiner and an IT technician both receive a damaged laptop. Which action is correct only for the examiner?",
+   "options": {
+    "A": "Acquire a hashed image behind a write blocker and work on the verified copy",
+    "B": "Run a disk repair utility on the original",
+    "C": "Reinstall the operating system to restore function",
+    "D": "Defragment the drive to improve speed"
+   },
+   "answer": "A",
+   "explanation": "Forensic work preserves the original and uses validated tools.",
+   "why": {
+    "A": "Correct: Forensic work preserves the original and uses validated tools.",
+    "B": "A repair utility modifies the original and is normal for a technician, not an examiner.",
+    "C": "Choosing \"Reinstall the operating system to restore function\" is wrong here: Reinstalling would overwrite evidence.",
+    "D": "Defragmentation moves data and overwrites unallocated space."
+   },
+   "topic": "Challenges, and Computer Experts vs Forensic Experts"
+  },
+  {
+   "id": "sf-003",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "The examiner finds the suspect system running and decides to capture RAM. Which phase of the NIST SP 800-86 process does this fall under?",
+   "options": {
+    "A": "Collection",
+    "B": "Examination",
+    "C": "Analysis",
+    "D": "Reporting"
+   },
+   "answer": "A",
+   "explanation": "Collection includes acquiring volatile and non-volatile data.",
+   "why": {
+    "A": "Correct: Collection includes acquiring volatile and non-volatile data.",
+    "B": "Choosing \"Examination\" is wrong here: Examination processes data already collected.",
+    "C": "Analysis interprets data after it has been collected and examined.",
+    "D": "Choosing \"Reporting\" is wrong here: Reporting presents the findings at the end."
+   },
+   "topic": "Investigative Process Methodologies"
+  },
+  {
+   "id": "sf-004",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "Which situation is a conflict of interest for an examiner?",
+   "options": {
+    "A": "The examiner is a shareholder in the company that is the opposing party in the case",
+    "B": "The examiner uses a validated tool",
+    "C": "The examiner attends a training course",
+    "D": "The examiner writes the report in plain language"
+   },
+   "answer": "A",
+   "explanation": "Such interest threatens impartiality and must be disclosed or the case declined.",
+   "why": {
+    "A": "Correct: Such interest threatens impartiality and must be disclosed or the case declined.",
+    "B": "Using a validated tool is good practice and creates no personal or financial interest that could compromise impartiality.",
+    "C": "Choosing \"The examiner attends a training course\" is wrong here: Training is expected.",
+    "D": "Writing in plain language is good practice for readers and has no connection with any personal interest in the outcome of the case."
+   },
+   "topic": "Education, Training and Awareness; Ethics and Professional Conduct"
+  },
+  {
+   "id": "sf-005",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "A US court is deciding whether an examiner method is scientifically reliable. Which test considers error rates, peer review and testing?",
+   "options": {
+    "A": "Daubert standard",
+    "B": "Frye standard",
+    "C": "Best evidence rule",
+    "D": "Hearsay rule"
+   },
+   "answer": "A",
+   "explanation": "Daubert lists testability, peer review, error rate and acceptance.",
+   "why": {
+    "A": "Correct: Daubert lists testability, peer review, error rate and acceptance.",
+    "B": "Frye focuses mainly on general acceptance in the relevant scientific community.",
+    "C": "The best evidence rule concerns the original or accurate copies of documents.",
+    "D": "Choosing \"Hearsay rule\" is wrong here: Hearsay concerns out-of-court statements."
+   },
+   "topic": "Laws, Standards and Regulations"
+  },
+  {
+   "id": "sf-006",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "An examiner must collect from a running server. Which collection order follows RFC 3227?",
+   "options": {
+    "A": "RAM and network state, then temporary files, then disk, then remote logs and backups",
+    "B": "Backups, disk, then RAM",
+    "C": "Disk first, then RAM, then network state",
+    "D": "Remote logs first, then RAM"
+   },
+   "answer": "A",
+   "explanation": "RFC 3227 says the most volatile evidence goes first, so RAM and network state precede disk and archives.",
+   "why": {
+    "A": "Correct: RFC 3227 says the most volatile evidence goes first, so RAM and network state precede disk and archives.",
+    "B": "Choosing \"Backups, disk, then RAM\" fails because this is the reverse order of volatility.",
+    "C": "Disk is less volatile and should not precede RAM and network state.",
+    "D": "Choosing \"Remote logs first, then RAM\" is wrong here: Remote logs persist and can wait."
+   },
+   "topic": "Digital Evidence Management and Collecting Evidence"
+  },
+  {
+   "id": "sf-007",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "An examiner needs to recover deleted JPEG files from unallocated space where the directory entries have been overwritten. Which technique is appropriate?",
+   "options": {
+    "A": "File carving using header and footer signatures",
+    "B": "Restoring from the recycle bin",
+    "C": "Using the MFT entries to read file names",
+    "D": "Hash set filtering with the NSRL"
+   },
+   "answer": "A",
+   "explanation": "Carving ignores the file system and uses signatures.",
+   "why": {
+    "A": "Correct: Carving ignores the file system and uses signatures.",
+    "B": "The recycle bin only helps for files that were deleted through the shell.",
+    "C": "Choosing \"Using the MFT entries to read file names\" fails because the entries were overwritten.",
+    "D": "Choosing \"Hash set filtering with the NSRL\" is wrong here: NSRL filtering reduces review volume."
+   },
+   "topic": "Discovery of Computers and Storage Media"
+  },
+  {
+   "id": "sf-008",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "During analysis a large file shows uniformly high entropy, no recognisable header and an innocuous name. Which anti-forensic technique is most likely?",
+   "options": {
+    "A": "An encrypted container hiding data",
+    "B": "Plain text log file",
+    "C": "An uncompressed bitmap image",
+    "D": "A system configuration file"
+   },
+   "answer": "A",
+   "explanation": "Random-looking content with no signature is typical of encrypted volumes.",
+   "why": {
+    "A": "Correct: Random-looking content with no signature is typical of encrypted volumes.",
+    "B": "Choosing \"Plain text log file\" is wrong here: Plain text has low entropy and recognisable characters.",
+    "C": "Choosing \"An uncompressed bitmap image\" is wrong here: Bitmaps have structure and lower entropy.",
+    "D": "Choosing \"A system configuration file\" is wrong here: Config files are structured text."
+   },
+   "topic": "Anti-Forensics"
+  },
+  {
+   "id": "sf-009",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "In an email header, the bottom Received line shows server A, the next shows server B and the top shows server C. Which server first handled the message?",
+   "options": {
+    "A": "Server A",
+    "B": "Server C",
+    "C": "Server B",
+    "D": "The recipient"
+   },
+   "answer": "A",
+   "explanation": "Received lines are read from bottom to top.",
+   "why": {
+    "A": "Correct: Received lines are read from bottom to top.",
+    "B": "C added the top line, so it was the last server to handle the message.",
+    "C": "Choosing \"Server B\" is wrong here: B handled it second, after A.",
+    "D": "Choosing \"The recipient\" fails because the recipient is the destination."
+   },
+   "topic": "Network and Internet Forensics"
+  },
+  {
+   "id": "sf-010",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "An examiner needs deleted SMS messages from a locked, supported Android phone. Which acquisition type is most likely to recover deleted records?",
+   "options": {
+    "A": "Physical acquisition",
+    "B": "Manual acquisition of the screen",
+    "C": "Logical acquisition of backups",
+    "D": "Reading the SIM ICCID"
+   },
+   "answer": "A",
+   "explanation": "Physical images include unallocated flash areas.",
+   "why": {
+    "A": "Correct: Physical images include unallocated flash areas.",
+    "B": "Choosing \"Manual acquisition of the screen\" fails because this captures only what is displayed.",
+    "C": "Choosing \"Logical acquisition of backups\" fails because this usually omits deleted records.",
+    "D": "Choosing \"Reading the SIM ICCID\" is wrong here: ICCID is the SIM serial."
+   },
+   "topic": "Mobile and Embedded Forensics"
+  },
+  {
+   "id": "sf-011",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "A company stored sensitive data in a SaaS application and an insider is suspected of exporting it. Which source is most useful?",
+   "options": {
+    "A": "The provider audit and access logs for the tenant account",
+    "B": "Disk images of the provider servers",
+    "C": "The suspect monitor settings",
+    "D": "The IMEI of a phone"
+   },
+   "answer": "A",
+   "explanation": "Audit logs show who accessed or exported data and when.",
+   "why": {
+    "A": "Correct: Audit logs show who accessed or exported data and when.",
+    "B": "Choosing \"Disk images of the provider servers\" is wrong here: Customers cannot image provider servers.",
+    "C": "Choosing \"The suspect monitor settings\" is wrong here: Display settings are irrelevant.",
+    "D": "Choosing \"The IMEI of a phone\" fails because the IMEI identifies a phone."
+   },
+   "topic": "Cloud and Social Media Forensics"
+  },
+  {
+   "id": "sf-012",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "Which factor most strengthens the admissibility of CCTV footage as evidence?",
+   "options": {
+    "A": "Documented provenance with hashes, metadata checks and an unbroken chain of custody",
+    "B": "A higher screen resolution on the viewing monitor",
+    "C": "Converting it to a different format first",
+    "D": "Deleting the original after copying"
+   },
+   "answer": "A",
+   "explanation": "Authentication and integrity are central.",
+   "why": {
+    "A": "Correct: Authentication and integrity are central.",
+    "B": "Choosing \"A higher screen resolution on the viewing monitor\" fails because the viewing monitor does not affect authenticity.",
+    "C": "Choosing \"Converting it to a different format first\" is wrong here: Conversion may alter the evidence.",
+    "D": "Choosing \"Deleting the original after copying\" fails because the original must be preserved."
+   },
+   "topic": "Audio/Video Evidence, Forensic Readiness and Tools"
+  },
+  {
+   "id": "sf-013",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "Which analysis most directly places a suspect at a crime scene using a smartphone?",
+   "options": {
+    "A": "Plotting GPS locations from photos and location history on a map with a call timeline",
+    "B": "Plotting battery levels by hour",
+    "C": "Counting installed apps by category",
+    "D": "Viewing the keyboard dictionary"
+   },
+   "answer": "A",
+   "explanation": "Geographic visualisation combined with a timeline correlates presence with events.",
+   "why": {
+    "A": "Correct: Geographic visualisation combined with a timeline correlates presence with events.",
+    "B": "Choosing \"Plotting battery levels by hour\" is wrong here: Battery levels do not show location.",
+    "C": "Choosing \"Counting installed apps by category\" fails because this gives no location information.",
+    "D": "The keyboard dictionary lists words the user typed and contains no GPS or tower data that could place a person at a scene."
+   },
+   "topic": "Data Visualization and Analysis for Forensics"
+  },
+  {
+   "id": "sf-014",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "Which statement about illegally obtained evidence is generally correct?",
+   "options": {
+    "A": "It may be excluded from court, so authority such as a warrant or consent is required",
+    "B": "It is always more reliable",
+    "C": "It is admissible if the examiner is certified",
+    "D": "It is admissible if the hash matches"
+   },
+   "answer": "A",
+   "explanation": "Lawful collection is an element of admissibility.",
+   "why": {
+    "A": "Correct: Lawful collection is an element of admissibility.",
+    "B": "Choosing \"It is always more reliable\" is wrong here: Reliability is separate from legality.",
+    "C": "Choosing \"It is admissible if the examiner is certified\" is wrong here: Certification does not cure unlawful collection.",
+    "D": "Choosing \"It is admissible if the hash matches\" fails because a hash proves integrity and not legality."
+   },
+   "topic": "Laws, Standards and Regulations"
+  },
+  {
+   "id": "sf-015",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "Which approach is best to validate a result produced by a single forensic tool?",
+   "options": {
+    "A": "Repeat the analysis with a second independent tool and compare",
+    "B": "Re-run the same tool on the same data without comparison",
+    "C": "Accept it if the vendor is well known",
+    "D": "Delete conflicting results"
+   },
+   "answer": "A",
+   "explanation": "Cross-tool verification supports reliability.",
+   "why": {
+    "A": "Correct: Cross-tool verification supports reliability.",
+    "B": "Choosing \"Re-run the same tool on the same data without comparison\" fails because this does not provide independent verification.",
+    "C": "Choosing \"Accept it if the vendor is well known\" is wrong here: Even leading tools have bugs.",
+    "D": "Deleting conflicting results is tampering with evidence and would destroy the credibility of the whole examination."
+   },
+   "topic": "Audio/Video Evidence, Forensic Readiness and Tools"
+  }
+ ]
+}

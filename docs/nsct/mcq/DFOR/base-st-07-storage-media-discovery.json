@@ -1,0 +1,246 @@
+{
+ "course": "DFOR",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "sto-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "How do MBR and GPT partitioning differ?",
+   "options": {
+    "A": "GPT supports far more partitions and larger disks, while MBR is limited to 4 primary partitions and 2 TB",
+    "B": "MBR supports 128 partitions and GPT only 4",
+    "C": "GPT is used only on USB sticks",
+    "D": "MBR stores files while GPT stores the registry"
+   },
+   "answer": "A",
+   "explanation": "Examiners must be able to read both schemes to find all partitions.",
+   "why": {
+    "A": "Correct: Examiners must be able to read both schemes to find all partitions.",
+    "B": "The numbers are reversed: GPT commonly supports 128 partitions while MBR has the 4 primary partition limit.",
+    "C": "GPT is common on modern internal disks and UEFI systems and is not restricted to removable media.",
+    "D": "Both are partition table schemes that describe disk layout and neither stores files or registry data."
+   },
+   "topic": "Discovery of Computers and Storage Media"
+  },
+  {
+   "id": "sto-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which areas can hide data from normal operating system access on a hard disk?",
+   "options": {
+    "A": "Host Protected Area (HPA) and Device Configuration Overlay (DCO)",
+    "B": "The desktop folder",
+    "C": "The recycle bin",
+    "D": "The start menu"
+   },
+   "answer": "A",
+   "explanation": "Examiners compare reported and actual disk size to spot HPA and DCO.",
+   "why": {
+    "A": "Correct: Examiners compare reported and actual disk size to spot HPA and DCO.",
+    "B": "The desktop is an ordinary visible folder that any file manager and forensic tool lists normally.",
+    "C": "Recycle bin contents are tracked by $I and $R files and are readily listed by forensic tools.",
+    "D": "The start menu is a normal user interface location and does not hide data from the operating system."
+   },
+   "topic": "Discovery of Computers and Storage Media"
+  },
+  {
+   "id": "sto-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which Windows registry key stores information on USB storage devices that were connected, including serial numbers?",
+   "options": {
+    "A": "USBSTOR",
+    "B": "SAM",
+    "C": "RecentDocs",
+    "D": "UserAssist"
+   },
+   "answer": "A",
+   "explanation": "USBSTOR helps prove which removable media were attached to the machine.",
+   "why": {
+    "A": "Correct: USBSTOR helps prove which removable media were attached to the machine.",
+    "B": "SAM holds local user accounts and password hashes, not the history of attached USB devices.",
+    "C": "RecentDocs lists documents the user recently opened and does not identify connected hardware.",
+    "D": "UserAssist records execution counts of programs launched through the shell, not USB devices."
+   },
+   "topic": "Discovery of Computers and Storage Media"
+  },
+  {
+   "id": "sto-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which Windows artefact records that a program has been executed, including run count and last run time?",
+   "options": {
+    "A": "Prefetch files",
+    "B": "The SAM hive",
+    "C": "Thumbs.db",
+    "D": "desktop.ini"
+   },
+   "answer": "A",
+   "explanation": "Prefetch is a standard source for proving a program ran, including wiping tools.",
+   "why": {
+    "A": "Correct: Prefetch is a standard source for proving a program ran, including wiping tools.",
+    "B": "SAM contains local account information and does not log program execution.",
+    "C": "Thumbs.db is a cache of image thumbnails and says nothing about programs that were run.",
+    "D": "desktop.ini stores folder display settings and has no execution history."
+   },
+   "topic": "Discovery of Computers and Storage Media"
+  },
+  {
+   "id": "sto-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which Windows Security event ID represents a successful logon?",
+   "options": {
+    "A": "4624",
+    "B": "4625",
+    "C": "4688",
+    "D": "1102"
+   },
+   "answer": "A",
+   "explanation": "A burst of 4625 events followed by a 4624 suggests a successful brute-force attack.",
+   "why": {
+    "A": "Correct: A burst of 4625 events followed by a 4624 suggests a successful brute-force attack.",
+    "B": "Event 4625 is a failed logon attempt, the opposite outcome from a successful logon.",
+    "C": "Event 4688 records the creation of a process, not an authentication result.",
+    "D": "Event 1102 signals that the audit log was cleared, a possible sign of tampering rather than a logon."
+   },
+   "topic": "Discovery of Computers and Storage Media"
+  },
+  {
+   "id": "sto-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "What is the main benefit of hash filtering using NSRL known-good sets?",
+   "options": {
+    "A": "Known operating system and application files are excluded so the examiner can focus on unknown files",
+    "B": "It decrypts encrypted volumes",
+    "C": "It recovers deleted files",
+    "D": "It captures volatile memory"
+   },
+   "answer": "A",
+   "explanation": "Excluding known-good files reduces the number of items to review; known-bad hashes can flag contraband.",
+   "why": {
+    "A": "Correct: Excluding known-good files reduces the number of items to review; known-bad hashes can flag contraband.",
+    "B": "Hash sets only list fingerprints of known files and have no ability to decrypt any data.",
+    "C": "Hash filtering reduces review volume but does not recover anything from unallocated space.",
+    "D": "Memory capture is done with tools such as WinPmem or DumpIt, not by hash sets."
+   },
+   "topic": "Discovery of Computers and Storage Media"
+  },
+  {
+   "id": "sto-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which tool is widely used to analyse RAM images for processes and network connections?",
+   "options": {
+    "A": "Volatility",
+    "B": "Wireshark",
+    "C": "Scalpel",
+    "D": "DBAN"
+   },
+   "answer": "A",
+   "explanation": "Plugins such as pslist, netscan and malfind reveal hidden processes and injected code.",
+   "why": {
+    "A": "Correct: Plugins such as pslist, netscan and malfind reveal hidden processes and injected code.",
+    "B": "Wireshark analyses packet captures and cannot parse a memory image for process lists.",
+    "C": "Scalpel carves files from disk images by signature and is not a memory analysis framework.",
+    "D": "DBAN is a disk wiping utility that destroys data rather than analysing it."
+   },
+   "topic": "Discovery of Computers and Storage Media"
+  },
+  {
+   "id": "sto-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "Which Windows artefacts may contain remnants of memory contents on a powered-off system?",
+   "options": {
+    "A": "pagefile.sys and hiberfil.sys",
+    "B": "boot.ini",
+    "C": "desktop.ini",
+    "D": "Thumbs.db"
+   },
+   "answer": "A",
+   "explanation": "Paging and hibernation files write memory pages to disk and may contain passwords, keys or fragments.",
+   "why": {
+    "A": "Correct: Paging and hibernation files write memory pages to disk and may contain passwords, keys or fragments.",
+    "B": "boot.ini is a boot configuration file and holds no memory pages.",
+    "C": "desktop.ini holds folder view settings and not memory remnants.",
+    "D": "Thumbs.db caches thumbnails of images in a folder and does not store memory pages."
+   },
+   "topic": "Discovery of Computers and Storage Media"
+  },
+  {
+   "id": "sto-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A timeline for a disk is built mainly from which data?",
+   "options": {
+    "A": "MAC(B) timestamps, logs and registry entries ordered chronologically",
+    "B": "Icon colours of files",
+    "C": "File names sorted alphabetically",
+    "D": "Monitor resolution settings"
+   },
+   "answer": "A",
+   "explanation": "Tools such as Plaso and log2timeline merge many sources into a super-timeline.",
+   "why": {
+    "A": "Correct: Tools such as Plaso and log2timeline merge many sources into a super-timeline.",
+    "B": "Icon colours have no forensic meaning and cannot be used to order events.",
+    "C": "Alphabetical order of names conveys no timing information at all.",
+    "D": "Display settings do not record when files or user actions occurred."
+   },
+   "topic": "Discovery of Computers and Storage Media"
+  },
+  {
+   "id": "sto-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "An examiner finds a disk reports 450 GB but the model label says 500 GB. What should be suspected and checked?",
+   "options": {
+    "A": "A Host Protected Area or DCO hiding part of the disk",
+    "B": "A virus that shrinks the label",
+    "C": "Normal use of the recycle bin",
+    "D": "A different keyboard layout"
+   },
+   "answer": "A",
+   "explanation": "HPA and DCO can hide sectors from the OS, so tools that read native max size are used.",
+   "why": {
+    "A": "Correct: HPA and DCO can hide sectors from the OS, so tools that read native max size are used.",
+    "B": "Labels are printed by the manufacturer and viruses do not alter them; the discrepancy is on the drive reporting side.",
+    "C": "The recycle bin only holds deleted files within the visible capacity and does not change the reported size.",
+    "D": "Keyboard layout has no connection with the capacity a drive reports to the operating system."
+   },
+   "topic": "Discovery of Computers and Storage Media"
+  }
+ ]
+}

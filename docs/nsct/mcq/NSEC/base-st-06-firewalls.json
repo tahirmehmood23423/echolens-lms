@@ -1,0 +1,246 @@
+{
+ "course": "NSEC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "fwl-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which firewall type makes decisions using only source and destination IP, port and protocol, without tracking connection state?",
+   "options": {
+    "A": "Stateless packet-filtering firewall",
+    "B": "Stateful inspection firewall",
+    "C": "Application-layer proxy firewall",
+    "D": "Next-generation firewall"
+   },
+   "answer": "A",
+   "explanation": "Packet filters evaluate each packet against rules independently; they are fast but cannot tell whether a packet belongs to an established session.",
+   "why": {
+    "A": "Correct: Packet filters evaluate each packet against rules independently; they are fast but cannot tell whether a packet belongs to an established session.",
+    "B": "A stateful firewall keeps a table of active connections and judges packets in context, so it does track state, unlike a simple packet filter.",
+    "C": "A proxy firewall terminates connections and inspects application content, which goes well beyond header-only decisions.",
+    "D": "A next-generation firewall adds application awareness, user identity and intrusion prevention on top of stateful inspection, so it does much more than header checks."
+   },
+   "topic": "Firewalls"
+  },
+  {
+   "id": "fwl-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Why can a stateful firewall allow return traffic for an outbound web request without an explicit inbound rule?",
+   "options": {
+    "A": "It records the outbound connection in a state table and permits matching replies",
+    "B": "It automatically opens every port above 1024",
+    "C": "It disables filtering for traffic from trusted users",
+    "D": "It copies all traffic to the IDS and trusts the verdict"
+   },
+   "answer": "A",
+   "explanation": "The state table lets the firewall treat replies as part of an already-permitted session, keeping the ruleset small and safer.",
+   "why": {
+    "A": "Correct: The state table lets the firewall treat replies as part of an already-permitted session, keeping the ruleset small and safer.",
+    "B": "Opening all high ports would be a serious weakness; stateful filtering only allows replies matching a tracked connection.",
+    "C": "Stateful inspection is not an exemption for users; it works by matching packets to entries in the connection table.",
+    "D": "Mirroring to an IDS is a sensor function and does not decide whether return packets are allowed by the firewall."
+   },
+   "topic": "Firewalls"
+  },
+  {
+   "id": "fwl-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "In what order are firewall rules normally evaluated, and what does the final rule usually do?",
+   "options": {
+    "A": "Top to bottom with first match winning; the final rule is a default deny",
+    "B": "Bottom to top with the last match winning; the final rule is a default allow",
+    "C": "In random order for load balancing",
+    "D": "Alphabetically by rule name"
+   },
+   "answer": "A",
+   "explanation": "Specific rules are placed first, followed by broader ones, with an implicit or explicit deny-all at the end following the deny-by-default principle.",
+   "why": {
+    "A": "Correct: Specific rules are placed first, followed by broader ones, with an implicit or explicit deny-all at the end following the deny-by-default principle.",
+    "B": "Firewalls process rules from the top and stop at the first match, and a default allow would defeat the purpose of a restrictive policy.",
+    "C": "Random ordering would make behaviour unpredictable; ordering is deliberate and first-match based.",
+    "D": "Rule names are labels only and have no effect on the evaluation order."
+   },
+   "topic": "Firewalls"
+  },
+  {
+   "id": "fwl-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which architecture places a public web server in a separate zone between two firewalls?",
+   "options": {
+    "A": "Screened subnet (DMZ)",
+    "B": "Dual-homed host with routing enabled",
+    "C": "Flat network with a single switch",
+    "D": "Peer-to-peer mesh"
+   },
+   "answer": "A",
+   "explanation": "A screened subnet keeps exposed servers isolated; a compromise there still faces the internal firewall.",
+   "why": {
+    "A": "Correct: A screened subnet keeps exposed servers isolated; a compromise there still faces the internal firewall.",
+    "B": "A dual-homed host with routing enabled connects two networks directly and does not create a protected buffer zone with two filtering layers.",
+    "C": "A flat network has no segmentation, so a compromised web server would sit next to internal hosts.",
+    "D": "A peer-to-peer mesh has no central filtering and is not an architecture for protecting exposed servers."
+   },
+   "topic": "Firewalls"
+  },
+  {
+   "id": "fwl-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A rule set permits TCP 80 and 443 to the web server and denies everything else. A user asks why SSH to the web server is refused. What is the explanation?",
+   "options": {
+    "A": "The default deny rule drops traffic not explicitly allowed",
+    "B": "The firewall inspects SSH and finds it malicious",
+    "C": "TCP 22 is reserved for the firewall itself",
+    "D": "SSH cannot pass through any firewall"
+   },
+   "answer": "A",
+   "explanation": "Default deny implements least privilege at the network level: only listed services are reachable.",
+   "why": {
+    "A": "Correct: Default deny implements least privilege at the network level: only listed services are reachable.",
+    "B": "The firewall did not need to judge SSH content; it simply has no rule allowing port 22, so default deny applies.",
+    "C": "Port 22 is not reserved for firewalls; it is blocked because no rule permits it.",
+    "D": "SSH can pass through firewalls when a rule permits it; it is refused here only because it was not permitted."
+   },
+   "topic": "Firewalls"
+  },
+  {
+   "id": "fwl-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which firewall type inspects the content of HTTP or FTP requests and can act on behalf of the client?",
+   "options": {
+    "A": "Application-level proxy firewall",
+    "B": "Packet filter",
+    "C": "Hub",
+    "D": "Router without ACLs"
+   },
+   "answer": "A",
+   "explanation": "Proxy firewalls break the connection into two, inspect application data and hide internal hosts, at the cost of performance.",
+   "why": {
+    "A": "Correct: Proxy firewalls break the connection into two, inspect application data and hide internal hosts, at the cost of performance.",
+    "B": "A packet filter looks only at headers and cannot understand the application commands carried in the payload.",
+    "C": "A hub repeats signals on all ports and has no filtering or content-inspection capability.",
+    "D": "A router without ACLs forwards packets by destination address and does not inspect application content."
+   },
+   "topic": "Firewalls"
+  },
+  {
+   "id": "fwl-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What does NAT contribute to security, and why is it not a firewall replacement?",
+   "options": {
+    "A": "It hides internal addresses but does not by itself filter or inspect traffic",
+    "B": "It encrypts all outbound traffic, so no firewall is needed",
+    "C": "It authenticates every internal user",
+    "D": "It blocks all inbound connections including port forwards"
+   },
+   "answer": "A",
+   "explanation": "NAT obscures internal topology but offers no policy enforcement or content checks, so a proper firewall is still needed.",
+   "why": {
+    "A": "Correct: NAT obscures internal topology but offers no policy enforcement or content checks, so a proper firewall is still needed.",
+    "B": "NAT only rewrites addresses and ports; it does not encrypt anything.",
+    "C": "NAT has no user authentication role; it translates addresses.",
+    "D": "Port forwarding rules can expose internal services; NAT is not a deliberate security filter."
+   },
+   "topic": "Firewalls"
+  },
+  {
+   "id": "fwl-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "An administrator wants to stop an internal host from reaching a malicious site while still allowing other web browsing. Which firewall capability is best?",
+   "options": {
+    "A": "Outbound (egress) filtering with a URL or domain block list",
+    "B": "Disabling stateful inspection",
+    "C": "Allowing all outbound traffic by default",
+    "D": "Blocking all inbound traffic only"
+   },
+   "answer": "A",
+   "explanation": "Egress filtering and URL or DNS filtering control where internal clients can connect, limiting malware callbacks.",
+   "why": {
+    "A": "Correct: Egress filtering and URL or DNS filtering control where internal clients can connect, limiting malware callbacks.",
+    "B": "Turning off stateful inspection reduces security and does not specifically block one destination.",
+    "C": "Allowing all outbound traffic removes the ability to restrict access to malicious destinations.",
+    "D": "Inbound blocking does nothing to stop an internal host initiating a connection to a bad site."
+   },
+   "topic": "Firewalls"
+  },
+  {
+   "id": "fwl-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which benefit does a next-generation firewall (NGFW) add over a basic stateful firewall?",
+   "options": {
+    "A": "Application awareness, user identity and integrated intrusion prevention",
+    "B": "Replacing the need for patching hosts",
+    "C": "Physical protection of the server room",
+    "D": "Elimination of the need for rule sets"
+   },
+   "answer": "A",
+   "explanation": "NGFWs identify applications and users beyond ports and add IPS, TLS inspection and threat feeds.",
+   "why": {
+    "A": "Correct: NGFWs identify applications and users beyond ports and add IPS, TLS inspection and threat feeds.",
+    "B": "No firewall replaces patching; vulnerable hosts remain exploitable through allowed traffic.",
+    "C": "Physical security is separate from network filtering and is not provided by NGFWs.",
+    "D": "NGFWs still rely on rule and policy sets, just with richer matching criteria."
+   },
+   "topic": "Firewalls"
+  },
+  {
+   "id": "fwl-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which statement about firewalls is true?",
+   "options": {
+    "A": "A firewall cannot inspect traffic it cannot see, such as encrypted payloads or internal-to-internal traffic bypassing it",
+    "B": "A firewall stops all malware regardless of how it enters",
+    "C": "A firewall protects against insider threats completely",
+    "D": "A firewall makes antivirus unnecessary"
+   },
+   "answer": "A",
+   "explanation": "Firewalls control network flows according to policy but are blind to traffic that bypasses them or is encrypted end to end.",
+   "why": {
+    "A": "Correct: Firewalls control network flows according to policy but are blind to traffic that bypasses them or is encrypted end to end.",
+    "B": "Firewalls cannot stop malware delivered via email attachments, USB devices or encrypted channels that they do not inspect.",
+    "C": "Insiders already inside the perimeter can bypass the firewall, so it offers limited protection against them.",
+    "D": "Firewalls and endpoint protection address different threats; both are required under defence in depth."
+   },
+   "topic": "Firewalls"
+  }
+ ]
+}

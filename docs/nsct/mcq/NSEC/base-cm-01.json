@@ -1,0 +1,366 @@
+{
+ "course": "NSEC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-001",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A hospital must ensure that a patient record cannot be viewed by unauthorised staff. Which security goal and control pair is most directly relevant?",
+   "options": {
+    "A": "Confidentiality, enforced through encryption and access control",
+    "B": "Availability, enforced through redundant power supplies",
+    "C": "Integrity, enforced through hash comparison only",
+    "D": "Non-repudiation, enforced through log retention"
+   },
+   "answer": "A",
+   "explanation": "Preventing unauthorised disclosure is the definition of confidentiality, achieved with encryption and strict access control.",
+   "why": {
+    "A": "Correct: Preventing unauthorised disclosure is the definition of confidentiality, achieved with encryption and strict access control.",
+    "B": "Redundant power supports uptime of the system, which is availability, and does not stop unauthorised staff from reading records.",
+    "C": "Hashes help detect changes to records but do nothing to hide the contents of a record from people who should not see it.",
+    "D": "Logs help attribute actions after the fact; they do not prevent an unauthorised person from reading the record in the first place."
+   },
+   "topic": "Introduction to Network Security"
+  },
+  {
+   "id": "cm-002",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "An analyst sees traffic to UDP port 500 between two gateways. What is most likely happening?",
+   "options": {
+    "A": "IKE negotiation for an IPsec tunnel",
+    "B": "A DHCP lease exchange between clients and server",
+    "C": "SNMP polling of a switch",
+    "D": "NTP time synchronisation"
+   },
+   "answer": "A",
+   "explanation": "UDP 500 is the Internet Key Exchange port used to set up IPsec security associations.",
+   "why": {
+    "A": "Correct: UDP 500 is the Internet Key Exchange port used to set up IPsec security associations.",
+    "B": "DHCP uses UDP ports 67 and 68, so port 500 does not indicate lease negotiation.",
+    "C": "SNMP uses UDP port 161 for polling and 162 for traps, not 500.",
+    "D": "NTP uses UDP port 123, so traffic on 500 is not clock synchronisation."
+   },
+   "topic": "Networking Concepts and Protocols for Security"
+  },
+  {
+   "id": "cm-003",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which attack stage involves an attacker scanning a company network to list live hosts and open ports?",
+   "options": {
+    "A": "Reconnaissance (scanning)",
+    "B": "Exfiltration",
+    "C": "Persistence",
+    "D": "Covering tracks"
+   },
+   "answer": "A",
+   "explanation": "Scanning and enumeration form the early information gathering phase in which targets and services are mapped.",
+   "why": {
+    "A": "Correct: Scanning and enumeration form the early information gathering phase in which targets and services are mapped.",
+    "B": "Exfiltration is the later theft of data from the victim, which cannot happen until the attacker has found a way in.",
+    "C": "Persistence is maintaining access after compromise, such as installing a backdoor, which follows rather than precedes scanning.",
+    "D": "Covering tracks means removing evidence of the attack and takes place after the objective has been achieved."
+   },
+   "topic": "Network Threats and Vulnerabilities"
+  },
+  {
+   "id": "cm-004",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A company lets the payroll clerk create payments but requires a different manager to approve them. Which principle is applied?",
+   "options": {
+    "A": "Separation of duties",
+    "B": "Defence in depth",
+    "C": "Security through obscurity",
+    "D": "Fail secure"
+   },
+   "answer": "A",
+   "explanation": "Dividing a critical process among individuals means fraud requires collusion.",
+   "why": {
+    "A": "Correct: Dividing a critical process among individuals means fraud requires collusion.",
+    "B": "Defence in depth is about layers of different controls, whereas this example splits one process between two people.",
+    "C": "Obscurity relies on hiding details; here the control is a structural division of responsibility.",
+    "D": "Fail secure describes system behaviour on error and does not describe splitting a task among people."
+   },
+   "topic": "Security Planning, Policy and Access Control"
+  },
+  {
+   "id": "cm-005",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A web server shows thousands of half-open TCP connections from many random addresses and legitimate users cannot connect. What is the most likely attack?",
+   "options": {
+    "A": "Distributed SYN flood",
+    "B": "ARP spoofing",
+    "C": "DNS cache poisoning",
+    "D": "SQL injection"
+   },
+   "answer": "A",
+   "explanation": "Spoofed SYN packets fill the backlog queue so the server cannot accept new connections.",
+   "why": {
+    "A": "Correct: Spoofed SYN packets fill the backlog queue so the server cannot accept new connections.",
+    "B": "ARP spoofing redirects traffic on a local LAN and would not create thousands of half-open TCP connections from random remote addresses.",
+    "C": "Cache poisoning changes name resolution results and does not create a pile of unfinished connections at the server.",
+    "D": "SQL injection abuses application input to alter queries, which is unrelated to TCP connection state exhaustion."
+   },
+   "topic": "DoS and DDoS Detection and Prevention"
+  },
+  {
+   "id": "cm-006",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A firewall has the rules: 1) allow TCP 443 from any to web server; 2) deny all from any to any; 3) allow TCP 22 from admin PC to web server. Can the admin PC use SSH?",
+   "options": {
+    "A": "No, because rule 2 matches first and denies it",
+    "B": "Yes, because specific rules always override general ones regardless of order",
+    "C": "Yes, because rule 3 was written last and last match wins",
+    "D": "No, because SSH is always blocked by firewalls"
+   },
+   "answer": "A",
+   "explanation": "Rule order matters: the allow for SSH must come before the default deny to take effect.",
+   "why": {
+    "A": "Correct: Rule order matters: the allow for SSH must come before the default deny to take effect.",
+    "B": "Firewalls use first-match order, so a broad deny placed before the SSH rule blocks the traffic.",
+    "C": "Most firewalls stop at the first match, so the later rule is never reached for SSH packets.",
+    "D": "SSH is not inherently blocked; it would work if the allow rule were placed before the deny all."
+   },
+   "topic": "Firewalls"
+  },
+  {
+   "id": "cm-007",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which situation would a honeypot be best suited to reveal?",
+   "options": {
+    "A": "An attacker probing and exploiting systems that no legitimate user should touch",
+    "B": "The speed of the internal LAN",
+    "C": "Passwords stored in the HR database",
+    "D": "Which staff are late to work"
+   },
+   "answer": "A",
+   "explanation": "Because no legitimate traffic should reach it, any connection is suspicious and tools and tactics can be studied.",
+   "why": {
+    "A": "Correct: Because no legitimate traffic should reach it, any connection is suspicious and tools and tactics can be studied.",
+    "B": "A honeypot does not measure throughput; it records unauthorised interactions.",
+    "C": "A decoy does not hold real HR data, so it reveals nothing about those passwords.",
+    "D": "Attendance is unrelated; a honeypot is not used for staff monitoring."
+   },
+   "topic": "Intrusion Detection and Prevention, Antivirus Filtering and Honeypots"
+  },
+  {
+   "id": "cm-008",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A company wants clients to be sure that DNS answers for its domain have not been forged. What should it deploy?",
+   "options": {
+    "A": "DNSSEC signing of the zone",
+    "B": "A longer TTL on all records",
+    "C": "A larger DNS cache on the resolver",
+    "D": "Port forwarding on the router"
+   },
+   "answer": "A",
+   "explanation": "DNSSEC lets validating resolvers verify signatures and detect forged or altered data.",
+   "why": {
+    "A": "Correct: DNSSEC lets validating resolvers verify signatures and detect forged or altered data.",
+    "B": "TTL controls caching duration and does not authenticate answers.",
+    "C": "A bigger cache improves performance and does not verify who produced an answer.",
+    "D": "Port forwarding passes traffic to internal hosts and has no effect on the authenticity of DNS data."
+   },
+   "topic": "DNS Security and DNSSEC"
+  },
+  {
+   "id": "cm-009",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A branch office must connect its whole LAN to headquarters over the internet with encryption. Which solution fits best?",
+   "options": {
+    "A": "A site-to-site IPsec VPN between gateways",
+    "B": "A remote-access VPN client installed on each printer",
+    "C": "Port mirroring on the branch switch",
+    "D": "A hub at both sites"
+   },
+   "answer": "A",
+   "explanation": "Gateway-to-gateway IPsec tunnels protect all traffic between the networks transparently.",
+   "why": {
+    "A": "Correct: Gateway-to-gateway IPsec tunnels protect all traffic between the networks transparently.",
+    "B": "Remote-access clients are meant for individual users, and per-device installation does not scale or suit a whole LAN.",
+    "C": "Port mirroring copies traffic to a sensor and does not create an encrypted path to headquarters.",
+    "D": "Hubs only repeat signals locally and do not encrypt or connect sites securely."
+   },
+   "topic": "IPsec and VPNs"
+  },
+  {
+   "id": "cm-010",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Why can a TLS server certificate not be forged by a network attacker simply by copying it?",
+   "options": {
+    "A": "The attacker cannot prove possession of the private key matching the certificate public key",
+    "B": "Certificates are encrypted so cannot be copied",
+    "C": "Browsers only trust certificates less than one hour old",
+    "D": "The CA signs every packet in the session"
+   },
+   "answer": "A",
+   "explanation": "A copied certificate is useless without the private key needed to complete the handshake.",
+   "why": {
+    "A": "Correct: A copied certificate is useless without the private key needed to complete the handshake.",
+    "B": "Certificates are public and freely sent in the handshake; copying is easy.",
+    "C": "Certificate lifetimes are far longer; trust depends on CA signature and key possession.",
+    "D": "The CA signs only the certificate, not each packet; sessions are protected by negotiated keys."
+   },
+   "topic": "SSL/TLS"
+  },
+  {
+   "id": "cm-011",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "An attacker on a switched LAN wants to see another host traffic. Which action allows this by making the victim send frames to the attacker?",
+   "options": {
+    "A": "ARP poisoning",
+    "B": "Using a stronger Wi-Fi antenna",
+    "C": "Raising the switch speed",
+    "D": "Changing the monitor resolution"
+   },
+   "answer": "A",
+   "explanation": "Poisoned ARP caches make hosts send frames to the attacker MAC, enabling a man-in-the-middle.",
+   "why": {
+    "A": "Correct: Poisoned ARP caches make hosts send frames to the attacker MAC, enabling a man-in-the-middle.",
+    "B": "Antenna strength has no effect on traffic that is on a wired switch.",
+    "C": "Port speed settings only change link rate and do not cause the victim to send its frames to another host on the switch.",
+    "D": "Display settings have nothing to do with network traffic flow."
+   },
+   "topic": "Packet Sniffing, Spoofing and Ethernet (LAN) Security"
+  },
+  {
+   "id": "cm-012",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which Wi-Fi security option should an organisation avoid because its key can be recovered in minutes?",
+   "options": {
+    "A": "WEP",
+    "B": "WPA2-Enterprise",
+    "C": "WPA3-Personal",
+    "D": "WPA2-Personal with a long random passphrase"
+   },
+   "answer": "A",
+   "explanation": "WEP RC4 with a 24-bit IV is fundamentally broken.",
+   "why": {
+    "A": "Correct: WEP RC4 with a 24-bit IV is fundamentally broken.",
+    "B": "WPA2-Enterprise uses 802.1X and AES-CCMP and is considered strong when properly configured.",
+    "C": "WPA3-Personal uses SAE and resists offline dictionary attacks.",
+    "D": "WPA2-Personal with a long random passphrase remains reasonably secure, unlike WEP."
+   },
+   "topic": "Wireless Security: Attacks, 802.11i and WIDS"
+  },
+  {
+   "id": "cm-013",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "An investigator needs to prove later that a packet capture was not altered. What should be done?",
+   "options": {
+    "A": "Calculate a hash at acquisition and record it in the chain of custody",
+    "B": "Compress the file with a password",
+    "C": "Open and re-save the file in a viewer",
+    "D": "Copy it to a USB stick without notes"
+   },
+   "answer": "A",
+   "explanation": "A matching hash later demonstrates integrity.",
+   "why": {
+    "A": "Correct: A matching hash later demonstrates integrity.",
+    "B": "Compression and a password do not prove that content stayed unchanged.",
+    "C": "Re-saving may change the file and break the match with the original.",
+    "D": "Without documentation of who handled it, the evidence handling cannot be demonstrated and no integrity proof exists."
+   },
+   "topic": "Physical Security, Tor and Network Forensics"
+  },
+  {
+   "id": "cm-014",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which term describes an IDS failing to alert on a real attack?",
+   "options": {
+    "A": "False negative",
+    "B": "False positive",
+    "C": "True positive",
+    "D": "True negative"
+   },
+   "answer": "A",
+   "explanation": "Missing a real attack is the most damaging detection error.",
+   "why": {
+    "A": "Correct: Missing a real attack is the most damaging detection error.",
+    "B": "A false positive is an alert for something that is not an attack, the opposite error.",
+    "C": "A true positive is a correct alert on a real attack, so it describes success, not a failure to alert on an attack.",
+    "D": "A true negative is correct silence for benign activity, so it cannot describe an IDS missing a genuine attack."
+   },
+   "topic": "Intrusion Detection and Prevention, Antivirus Filtering and Honeypots"
+  },
+  {
+   "id": "cm-015",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "Which AAA function decides which resources an authenticated user may use?",
+   "options": {
+    "A": "Authorisation",
+    "B": "Authentication",
+    "C": "Accounting",
+    "D": "Encryption"
+   },
+   "answer": "A",
+   "explanation": "Authorisation grants or denies access to resources after authentication, based on policy, roles or labels.",
+   "why": {
+    "A": "Correct: Authorisation grants or denies access to resources after authentication, based on policy, roles or labels.",
+    "B": "Authentication verifies who the user claims to be and happens before any decision about which resources that user may use.",
+    "C": "Accounting records what the user did for auditing and billing and does not decide which resources are permitted.",
+    "D": "Encryption protects data confidentiality and is not one of the three AAA functions that govern identity and permissions."
+   },
+   "topic": "Security Planning, Policy and Access Control"
+  }
+ ]
+}

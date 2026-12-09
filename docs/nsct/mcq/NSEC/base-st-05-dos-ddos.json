@@ -1,0 +1,246 @@
+{
+ "course": "NSEC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "dos-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "What is the main difference between a DoS and a DDoS attack?",
+   "options": {
+    "A": "DDoS uses many distributed sources such as a botnet, while DoS uses one source",
+    "B": "DoS targets confidentiality while DDoS targets integrity",
+    "C": "DDoS only affects wireless networks",
+    "D": "DoS always uses encryption"
+   },
+   "answer": "A",
+   "explanation": "A DDoS is launched from many compromised hosts, making it harder to block by filtering a single source.",
+   "why": {
+    "A": "Correct: A DDoS is launched from many compromised hosts, making it harder to block by filtering a single source.",
+    "B": "Both primarily target availability; they differ in the number of attacking sources, not in the security property.",
+    "C": "DDoS can target any internet-connected service and is not limited to wireless.",
+    "D": "Encryption is not a defining feature of either attack type; both aim at exhausting resources, and the difference is the number of sources."
+   },
+   "topic": "DoS and DDoS Detection and Prevention"
+  },
+  {
+   "id": "dos-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "In a DNS amplification attack the attacker sends small queries with a forged source address equal to the victim. Why does this work?",
+   "options": {
+    "A": "The DNS responses are much larger than the queries and are sent to the victim",
+    "B": "The victim DNS server crashes from a malformed packet",
+    "C": "The attacker gains the DNS root key",
+    "D": "TCP three-way handshake is forced to repeat"
+   },
+   "answer": "A",
+   "explanation": "Spoofed UDP queries to open resolvers produce large replies aimed at the victim, multiplying the attacker bandwidth.",
+   "why": {
+    "A": "Correct: Spoofed UDP queries to open resolvers produce large replies aimed at the victim, multiplying the attacker bandwidth.",
+    "B": "Amplification relies on legitimate large replies reaching the victim, not on crashing the DNS server itself.",
+    "C": "Amplification does not involve any key theft; it abuses open resolvers and UDP spoofing.",
+    "D": "DNS queries over UDP do not use a handshake, which is why source spoofing is easy."
+   },
+   "topic": "DoS and DDoS Detection and Prevention"
+  },
+  {
+   "id": "dos-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which mitigation helps most against SYN floods at the server?",
+   "options": {
+    "A": "SYN cookies",
+    "B": "Disabling TCP checksums",
+    "C": "Increasing the TTL of every packet",
+    "D": "Using longer passwords for services"
+   },
+   "answer": "A",
+   "explanation": "SYN cookies encode connection state in the server initial sequence number so no memory is allocated until the final ACK arrives.",
+   "why": {
+    "A": "Correct: SYN cookies encode connection state in the server initial sequence number so no memory is allocated until the final ACK arrives.",
+    "B": "Disabling checksums does not reduce half-open connections and weakens error detection.",
+    "C": "TTL controls hop limit and has no effect on the half-open connection backlog.",
+    "D": "Passwords have no impact on resource exhaustion by half-open connections."
+   },
+   "topic": "DoS and DDoS Detection and Prevention"
+  },
+  {
+   "id": "dos-04",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "In the context of DDoS attacks, what is a botnet?",
+   "options": {
+    "A": "A network of compromised machines controlled remotely by an attacker",
+    "B": "A group of load-balanced web servers",
+    "C": "A set of redundant firewalls",
+    "D": "A virtual private network"
+   },
+   "answer": "A",
+   "explanation": "Botnets of infected computers are used to generate DDoS traffic, send spam and distribute malware.",
+   "why": {
+    "A": "Correct: Botnets of infected computers are used to generate DDoS traffic, send spam and distribute malware.",
+    "B": "Load-balanced servers are a legitimate availability measure, not malware-controlled machines.",
+    "C": "Redundant firewalls improve resilience and are not compromised hosts.",
+    "D": "A VPN provides secure tunnelling and does not involve compromised, remotely controlled hosts."
+   },
+   "topic": "DoS and DDoS Detection and Prevention"
+  },
+  {
+   "id": "dos-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which technique filters packets whose source address is impossible for the interface they arrive on, reducing spoofed floods?",
+   "options": {
+    "A": "Ingress filtering (BCP 38)",
+    "B": "Port mirroring",
+    "C": "Content caching",
+    "D": "Data masking"
+   },
+   "answer": "A",
+   "explanation": "Ingress and egress filtering drop packets with invalid source addresses at network edges, limiting spoofed attack traffic.",
+   "why": {
+    "A": "Correct: Ingress and egress filtering drop packets with invalid source addresses at network edges, limiting spoofed attack traffic.",
+    "B": "Port mirroring copies traffic to a monitoring port and does not drop spoofed packets.",
+    "C": "Caching reduces server load for repeated content but does not validate source addresses.",
+    "D": "Data masking hides sensitive values in data and is unrelated to filtering spoofed packets."
+   },
+   "topic": "DoS and DDoS Detection and Prevention"
+  },
+  {
+   "id": "dos-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which of the following is a typical sign that a volumetric DDoS is in progress?",
+   "options": {
+    "A": "Sudden surge of traffic from many addresses causing bandwidth saturation",
+    "B": "A single failed login",
+    "C": "A scheduled backup completing",
+    "D": "Slightly higher CPU on one workstation"
+   },
+   "answer": "A",
+   "explanation": "Volumetric attacks consume bandwidth, visible as abnormal traffic spikes and degraded service for legitimate users.",
+   "why": {
+    "A": "Correct: Volumetric attacks consume bandwidth, visible as abnormal traffic spikes and degraded service for legitimate users.",
+    "B": "One failed login is normal and does not indicate saturation of resources.",
+    "C": "A backup might use bandwidth but is predictable and internal.",
+    "D": "A small CPU rise on a workstation is ordinary and does not suggest a network-wide flood."
+   },
+   "topic": "DoS and DDoS Detection and Prevention"
+  },
+  {
+   "id": "dos-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the purpose of rate limiting in DoS defence?",
+   "options": {
+    "A": "It restricts the number of requests per source or time period so that no client monopolises resources",
+    "B": "It encrypts all requests",
+    "C": "It permanently blocks all new users",
+    "D": "It removes the need for any monitoring"
+   },
+   "answer": "A",
+   "explanation": "Limits on requests per second or per IP reduce the impact of floods and abusive clients.",
+   "why": {
+    "A": "Correct: Limits on requests per second or per IP reduce the impact of floods and abusive clients.",
+    "B": "Rate limiting only controls how many requests are accepted per period; it does not provide any confidentiality for the requests.",
+    "C": "Rate limiting only caps the rate, still allowing normal use within limits.",
+    "D": "Rate limits complement monitoring; they do not replace detection."
+   },
+   "topic": "DoS and DDoS Detection and Prevention"
+  },
+  {
+   "id": "dos-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Which defence uses a large distributed network of scrubbing centres to absorb and clean attack traffic before it reaches the origin?",
+   "options": {
+    "A": "A cloud DDoS mitigation or CDN service",
+    "B": "Host-based antivirus",
+    "C": "A single on-premise switch ACL",
+    "D": "Disk encryption"
+   },
+   "answer": "A",
+   "explanation": "Cloud scrubbing and CDNs have far more bandwidth than the victim and can filter malicious traffic upstream.",
+   "why": {
+    "A": "Correct: Cloud scrubbing and CDNs have far more bandwidth than the victim and can filter malicious traffic upstream.",
+    "B": "Antivirus examines files and processes on the host and cannot absorb network-scale floods.",
+    "C": "A local ACL cannot handle traffic larger than the uplink bandwidth, which a volumetric attack can exceed.",
+    "D": "Disk encryption protects stored data and has no role in absorbing network traffic."
+   },
+   "topic": "DoS and DDoS Detection and Prevention"
+  },
+  {
+   "id": "dos-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A smurf attack sends ICMP echo requests with the victim as the spoofed source to a broadcast address. What causes the flood?",
+   "options": {
+    "A": "Every host on the broadcast network replies to the victim",
+    "B": "The victim answers each echo itself",
+    "C": "The router duplicates packets by design",
+    "D": "TCP retransmissions repeat the packet"
+   },
+   "answer": "A",
+   "explanation": "The directed broadcast amplifies one spoofed request into many replies; disabling directed broadcasts prevents it.",
+   "why": {
+    "A": "Correct: The directed broadcast amplifies one spoofed request into many replies; disabling directed broadcasts prevents it.",
+    "B": "The victim is not the one replying; it receives the replies from the broadcast network hosts.",
+    "C": "Routers do not duplicate packets in this way; the flood comes from the multiple replying hosts.",
+    "D": "Smurf uses ICMP echo and has no TCP retransmission mechanism; the flood comes from many hosts replying to a broadcast."
+   },
+   "topic": "DoS and DDoS Detection and Prevention"
+  },
+  {
+   "id": "dos-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which is an application-layer DoS attack?",
+   "options": {
+    "A": "HTTP flood or slowloris",
+    "B": "ICMP flood",
+    "C": "SYN flood",
+    "D": "Smurf"
+   },
+   "answer": "A",
+   "explanation": "Layer-7 attacks like slowloris hold HTTP connections open or send expensive requests to exhaust the web server with little bandwidth.",
+   "why": {
+    "A": "Correct: Layer-7 attacks like slowloris hold HTTP connections open or send expensive requests to exhaust the web server with little bandwidth.",
+    "B": "An ICMP flood works at the network layer, using echo requests to saturate bandwidth.",
+    "C": "A SYN flood targets the transport layer by exhausting TCP connection state.",
+    "D": "Smurf is a network-layer ICMP amplification attack that uses broadcast replies, not a request flood aimed at the HTTP application."
+   },
+   "topic": "DoS and DDoS Detection and Prevention"
+  }
+ ]
+}

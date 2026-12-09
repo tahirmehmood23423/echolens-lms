@@ -1,0 +1,246 @@
+{
+ "course": "NSEC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "vpn-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which IPsec protocol provides confidentiality as well as integrity of the payload?",
+   "options": {
+    "A": "ESP (Encapsulating Security Payload)",
+    "B": "AH (Authentication Header)",
+    "C": "IKE",
+    "D": "ICMP"
+   },
+   "answer": "A",
+   "explanation": "ESP encrypts and can also authenticate payloads, so it is the usual choice in VPNs.",
+   "why": {
+    "A": "Correct: ESP encrypts and can also authenticate payloads, so it is the usual choice in VPNs.",
+    "B": "AH offers integrity and authentication of the packet but no encryption of the payload.",
+    "C": "IKE negotiates keys and security associations and does not itself carry protected user data.",
+    "D": "ICMP is a control and diagnostic protocol and has no security function in IPsec."
+   },
+   "topic": "IPsec and VPNs"
+  },
+  {
+   "id": "vpn-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the difference between IPsec transport mode and tunnel mode?",
+   "options": {
+    "A": "Transport mode protects only the payload of the original packet, tunnel mode encapsulates the entire original packet in a new IP packet",
+    "B": "Transport mode encrypts the whole packet including the header, tunnel mode does not encrypt",
+    "C": "Tunnel mode is used only for IPv6",
+    "D": "Transport mode needs no keys"
+   },
+   "answer": "A",
+   "explanation": "Tunnel mode is typical for gateway-to-gateway VPNs; transport mode for host-to-host protection.",
+   "why": {
+    "A": "Correct: Tunnel mode is typical for gateway-to-gateway VPNs; transport mode for host-to-host protection.",
+    "B": "This reverses the modes; tunnel mode hides the original header inside a new one.",
+    "C": "Both modes are usable with IPv4 and IPv6, so the address family is not what distinguishes transport mode from tunnel mode.",
+    "D": "Both modes require keys and security associations, so a mode that needs no keys does not exist in IPsec at all."
+   },
+   "topic": "IPsec and VPNs"
+  },
+  {
+   "id": "vpn-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which statement correctly describes a security association (SA)?",
+   "options": {
+    "A": "A one-way agreement defining the algorithms and keys used for protecting traffic",
+    "B": "A two-way agreement that needs no negotiation",
+    "C": "A firewall rule describing allowed ports",
+    "D": "A certificate issued by a CA"
+   },
+   "answer": "A",
+   "explanation": "Each direction has its own SA identified by an SPI, containing algorithms, keys and lifetimes.",
+   "why": {
+    "A": "Correct: Each direction has its own SA identified by an SPI, containing algorithms, keys and lifetimes.",
+    "B": "SAs are unidirectional, so two are needed for two-way communication, and they are normally negotiated using IKE.",
+    "C": "An SA describes cryptographic protection and not port filtering.",
+    "D": "A certificate binds a key to an identity; an SA is a negotiated set of parameters."
+   },
+   "topic": "IPsec and VPNs"
+  },
+  {
+   "id": "vpn-04",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "What is the primary purpose of a VPN?",
+   "options": {
+    "A": "To create a secure encrypted tunnel across an untrusted network",
+    "B": "To speed up all internet downloads",
+    "C": "To block all malware",
+    "D": "To replace passwords"
+   },
+   "answer": "A",
+   "explanation": "VPNs provide confidentiality and integrity over public networks, either site-to-site or remote-access.",
+   "why": {
+    "A": "Correct: VPNs provide confidentiality and integrity over public networks, either site-to-site or remote-access.",
+    "B": "A VPN adds overhead, and its purpose is privacy and security rather than speed.",
+    "C": "A VPN protects traffic in transit but does not scan for malware.",
+    "D": "A VPN still needs authentication; it does not replace passwords."
+   },
+   "topic": "IPsec and VPNs"
+  },
+  {
+   "id": "vpn-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Why is IPsec AH in transport mode generally incompatible with NAT?",
+   "options": {
+    "A": "AH authenticates parts of the IP header including addresses that NAT rewrites, so verification fails",
+    "B": "AH encrypts the port numbers",
+    "C": "NAT does not support IP packets",
+    "D": "AH needs UDP port 80"
+   },
+   "answer": "A",
+   "explanation": "NAT traversal normally uses ESP encapsulated in UDP 4500 so addresses can change without breaking integrity.",
+   "why": {
+    "A": "Correct: NAT traversal normally uses ESP encapsulated in UDP 4500 so addresses can change without breaking integrity.",
+    "B": "AH does not encrypt anything; the problem is the integrity check covering IP addresses.",
+    "C": "NAT works on IP packets; it is the modification of covered fields that breaks AH.",
+    "D": "AH is its own IP protocol (number 51) and does not use any TCP or UDP port; the problem is the covered address fields."
+   },
+   "topic": "IPsec and VPNs"
+  },
+  {
+   "id": "vpn-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "IKE phase 1 establishes",
+   "options": {
+    "A": "A secure authenticated channel (IKE SA) used to negotiate the IPsec SAs in phase 2",
+    "B": "The bulk data encryption of user traffic",
+    "C": "The DHCP lease for the client",
+    "D": "The DNSSEC trust anchor"
+   },
+   "answer": "A",
+   "explanation": "Phase 1 authenticates peers and sets up key material; phase 2 creates SAs for ESP or AH.",
+   "why": {
+    "A": "Correct: Phase 1 authenticates peers and sets up key material; phase 2 creates SAs for ESP or AH.",
+    "B": "Bulk traffic is protected by the IPsec SAs created in phase 2.",
+    "C": "DHCP is not part of IKE phase 1, which authenticates the two peers and builds the IKE security association between them.",
+    "D": "DNSSEC trust anchors are used for validating DNS data and are unrelated to the IKE negotiation of IPsec security associations."
+   },
+   "topic": "IPsec and VPNs"
+  },
+  {
+   "id": "vpn-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which VPN design lets a remote employee connect to the corporate network from a laptop?",
+   "options": {
+    "A": "Remote-access VPN",
+    "B": "Site-to-site VPN",
+    "C": "Wireless mesh",
+    "D": "Port mirroring"
+   },
+   "answer": "A",
+   "explanation": "Remote-access VPNs authenticate individual users and give them tunnelled access to internal resources.",
+   "why": {
+    "A": "Correct: Remote-access VPNs authenticate individual users and give them tunnelled access to internal resources.",
+    "B": "A site-to-site VPN joins two networks through gateways and is not meant for individual laptops.",
+    "C": "A mesh is a wireless topology and not a secure tunnel to a corporate network.",
+    "D": "Port mirroring copies packets to a monitor and provides no remote access."
+   },
+   "topic": "IPsec and VPNs"
+  },
+  {
+   "id": "vpn-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Split tunnelling in a remote-access VPN means",
+   "options": {
+    "A": "Only traffic for corporate networks goes through the tunnel, while other traffic goes directly to the internet",
+    "B": "All traffic is forced through the tunnel",
+    "C": "The VPN uses two different encryption algorithms",
+    "D": "The tunnel is divided between two users"
+   },
+   "answer": "A",
+   "explanation": "Split tunnelling saves bandwidth but exposes the client to the internet while connected to the corporate network.",
+   "why": {
+    "A": "Correct: Split tunnelling saves bandwidth but exposes the client to the internet while connected to the corporate network.",
+    "B": "That is full tunnelling, which gives more control but uses more bandwidth.",
+    "C": "Split tunnelling refers to traffic routing, not to the algorithms.",
+    "D": "Tunnels are per session, and split refers to routing decisions."
+   },
+   "topic": "IPsec and VPNs"
+  },
+  {
+   "id": "vpn-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which of the following can be used for authentication of IPsec peers?",
+   "options": {
+    "A": "Pre-shared keys or digital certificates",
+    "B": "Only the MAC address",
+    "C": "Only the TTL value",
+    "D": "The packet size"
+   },
+   "answer": "A",
+   "explanation": "Peers authenticate using PSKs or X.509 certificates; certificates scale better in large deployments.",
+   "why": {
+    "A": "Correct: Peers authenticate using PSKs or X.509 certificates; certificates scale better in large deployments.",
+    "B": "MAC addresses are easily spoofed and not used as IPsec credentials.",
+    "C": "TTL is a hop counter decremented by routers and has no authentication role; peers use PSKs or certificates instead.",
+    "D": "Packet size is not a credential and anyone can craft packets of any size, so it cannot prove the identity of an IPsec peer."
+   },
+   "topic": "IPsec and VPNs"
+  },
+  {
+   "id": "vpn-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which protocol is commonly used for SSL VPNs and works through a web browser or client over port 443?",
+   "options": {
+    "A": "TLS",
+    "B": "AH",
+    "C": "RIP",
+    "D": "SNMP"
+   },
+   "answer": "A",
+   "explanation": "TLS-based VPNs pass through firewalls easily because they use HTTPS port 443.",
+   "why": {
+    "A": "Correct: TLS-based VPNs pass through firewalls easily because they use HTTPS port 443.",
+    "B": "AH is an IPsec protocol on IP protocol 51 and not a TLS-based web VPN transport.",
+    "C": "RIP is a routing protocol and has no relevance to creating VPN tunnels.",
+    "D": "SNMP is for network device management over UDP 161 and is not a VPN transport, and it does not run through port 443."
+   },
+   "topic": "IPsec and VPNs"
+  }
+ ]
+}

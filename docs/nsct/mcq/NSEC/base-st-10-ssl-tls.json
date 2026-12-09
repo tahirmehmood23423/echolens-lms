@@ -1,0 +1,246 @@
+{
+ "course": "NSEC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "tls-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which two things does the TLS handshake establish before application data is sent?",
+   "options": {
+    "A": "Agreed cipher parameters and shared session keys, with server authentication",
+    "B": "A new IP address and a default gateway",
+    "C": "A VLAN membership and a MAC table entry",
+    "D": "A DNS zone transfer and a root hint"
+   },
+   "answer": "A",
+   "explanation": "The handshake negotiates the version and cipher suite, authenticates the server by certificate and derives symmetric session keys.",
+   "why": {
+    "A": "Correct: The handshake negotiates the version and cipher suite, authenticates the server by certificate and derives symmetric session keys.",
+    "B": "Addressing is configured by DHCP or static settings; TLS operates above IP and does not assign network addresses to the client.",
+    "C": "VLAN membership and MAC tables are layer-2 switch matters, and the TLS handshake does not touch them.",
+    "D": "DNS zone transfers and root hints belong to name resolution and are unrelated to establishing TLS session keys."
+   },
+   "topic": "SSL/TLS"
+  },
+  {
+   "id": "tls-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Why does TLS use asymmetric cryptography only during the handshake and then switch to symmetric encryption?",
+   "options": {
+    "A": "Symmetric ciphers are much faster for bulk data, while asymmetric methods solve key exchange and authentication",
+    "B": "Symmetric ciphers are more secure than asymmetric ones in every respect",
+    "C": "Asymmetric cryptography cannot encrypt anything at all",
+    "D": "Browsers do not support asymmetric algorithms after the handshake"
+   },
+   "answer": "A",
+   "explanation": "Using public-key methods to establish a shared secret and AES or ChaCha20 for traffic gives security with good throughput.",
+   "why": {
+    "A": "Correct: Using public-key methods to establish a shared secret and AES or ChaCha20 for traffic gives security with good throughput.",
+    "B": "Neither type is simply more secure; they solve different problems, and the main reason for the switch is performance.",
+    "C": "Asymmetric algorithms can encrypt small data such as keys; they are simply too slow for large volumes.",
+    "D": "Support in browsers is not the limit; the design uses the cheaper cipher for the data phase on purpose."
+   },
+   "topic": "SSL/TLS"
+  },
+  {
+   "id": "tls-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is a main improvement of TLS 1.3 over TLS 1.2?",
+   "options": {
+    "A": "A faster handshake of one round trip and removal of weak legacy algorithms",
+    "B": "It reintroduced RC4 and static RSA key exchange",
+    "C": "It sends all handshake messages in clear text",
+    "D": "It no longer needs certificates"
+   },
+   "answer": "A",
+   "explanation": "TLS 1.3 mandates forward secrecy through ephemeral key exchange and reduces the full handshake to one round trip.",
+   "why": {
+    "A": "Correct: TLS 1.3 mandates forward secrecy through ephemeral key exchange and reduces the full handshake to one round trip.",
+    "B": "TLS 1.3 removed RC4, static RSA key exchange, CBC modes and similar weak options.",
+    "C": "TLS 1.3 encrypts most of the handshake after the server hello, improving privacy.",
+    "D": "Certificates are still used to authenticate servers in TLS 1.3."
+   },
+   "topic": "SSL/TLS"
+  },
+  {
+   "id": "tls-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does forward secrecy guarantee?",
+   "options": {
+    "A": "Compromise of the long-term private key does not reveal past session keys",
+    "B": "Future sessions can never be attacked",
+    "C": "The server certificate never expires",
+    "D": "Clients do not need to validate certificates"
+   },
+   "answer": "A",
+   "explanation": "Ephemeral Diffie-Hellman keys are discarded after use, so recorded traffic stays safe even if the server key leaks later.",
+   "why": {
+    "A": "Correct: Ephemeral Diffie-Hellman keys are discarded after use, so recorded traffic stays safe even if the server key leaks later.",
+    "B": "Forward secrecy protects past sessions from later key compromise; it does not stop attacks on future ones.",
+    "C": "Certificates have a validity period independent of forward secrecy.",
+    "D": "Validation is still essential; forward secrecy concerns the key exchange only."
+   },
+   "topic": "SSL/TLS"
+  },
+  {
+   "id": "tls-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A browser shows a certificate warning because the certificate common name does not match the host name requested. What does this protect against?",
+   "options": {
+    "A": "Connecting to a different server that presents a valid certificate for another name",
+    "B": "Packet loss on the connection",
+    "C": "Slow DNS responses",
+    "D": "Weak passwords on the server"
+   },
+   "answer": "A",
+   "explanation": "The client checks that the certificate names the host contacted and is signed by a trusted CA, preventing impersonation.",
+   "why": {
+    "A": "Correct: The client checks that the certificate names the host contacted and is signed by a trusted CA, preventing impersonation.",
+    "B": "Packet loss is a reliability issue and does not trigger identity warnings.",
+    "C": "Slow DNS is a performance issue and not a certificate check.",
+    "D": "Password strength is not part of certificate name verification."
+   },
+   "topic": "SSL/TLS"
+  },
+  {
+   "id": "tls-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "Which attack downgrades a connection to an older protocol version to exploit known weaknesses, such as POODLE?",
+   "options": {
+    "A": "Protocol downgrade attack",
+    "B": "SYN flood",
+    "C": "ARP poisoning",
+    "D": "Smurf attack"
+   },
+   "answer": "A",
+   "explanation": "Disabling SSLv3 and old TLS versions, and using downgrade protection, removes this route.",
+   "why": {
+    "A": "Correct: Disabling SSLv3 and old TLS versions, and using downgrade protection, removes this route.",
+    "B": "A SYN flood exhausts connection state and does not force a weaker protocol version.",
+    "C": "ARP poisoning redirects local traffic but is not about negotiating older protocol versions.",
+    "D": "Smurf is an ICMP amplification attack and has no relation to TLS version negotiation."
+   },
+   "topic": "SSL/TLS"
+  },
+  {
+   "id": "tls-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "In the TLS cipher suite name TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256, what does RSA refer to?",
+   "options": {
+    "A": "The algorithm used to authenticate the server (signature)",
+    "B": "The bulk encryption algorithm",
+    "C": "The hash used for the MAC",
+    "D": "The key exchange method"
+   },
+   "answer": "A",
+   "explanation": "Reading the suite: ECDHE for key exchange, RSA for authentication, AES-128-GCM for bulk encryption, SHA256 for the hash.",
+   "why": {
+    "A": "Correct: Reading the suite: ECDHE for key exchange, RSA for authentication, AES-128-GCM for bulk encryption, SHA256 for the hash.",
+    "B": "The bulk cipher in that suite name is AES_128_GCM, so RSA is not the bulk encryption algorithm but the authentication part.",
+    "C": "The hash is SHA256, which appears at the end of the suite name.",
+    "D": "The key exchange is ECDHE, the ephemeral elliptic curve Diffie-Hellman part."
+   },
+   "topic": "SSL/TLS"
+  },
+  {
+   "id": "tls-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the purpose of certificate revocation checking, such as OCSP?",
+   "options": {
+    "A": "To find out whether a certificate has been withdrawn before its expiry date",
+    "B": "To speed up the TLS handshake",
+    "C": "To generate session keys",
+    "D": "To encrypt the certificate"
+   },
+   "answer": "A",
+   "explanation": "If a private key is compromised, the CA revokes the certificate and OCSP or CRLs let clients detect it.",
+   "why": {
+    "A": "Correct: If a private key is compromised, the CA revokes the certificate and OCSP or CRLs let clients detect it.",
+    "B": "Revocation checking adds a check rather than reducing handshake time, though stapling reduces its cost.",
+    "C": "Session keys come from the key exchange, not from revocation checks.",
+    "D": "Certificates are public and are not encrypted by revocation mechanisms."
+   },
+   "topic": "SSL/TLS"
+  },
+  {
+   "id": "tls-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which port does HTTPS use by default?",
+   "options": {
+    "A": "443",
+    "B": "80",
+    "C": "22",
+    "D": "25"
+   },
+   "answer": "A",
+   "explanation": "HTTPS is HTTP carried inside TLS on TCP port 443.",
+   "why": {
+    "A": "Correct: HTTPS is HTTP carried inside TLS on TCP port 443.",
+    "B": "Port 80 is the default for plain HTTP, which sends everything unencrypted and has no TLS protection at all.",
+    "C": "Port 22 is used by SSH for secure remote login and file transfer, not for TLS-protected web traffic.",
+    "D": "Port 25 is used for SMTP mail transfer between servers, and it is unrelated to web browsing over TLS."
+   },
+   "topic": "SSL/TLS"
+  },
+  {
+   "id": "tls-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "An attacker strips https links from pages so the victim stays on plain HTTP. Which defence stops this?",
+   "options": {
+    "A": "HSTS, which tells browsers to use HTTPS only for the site",
+    "B": "Using a longer password",
+    "C": "Disabling the firewall",
+    "D": "Switching to FTP"
+   },
+   "answer": "A",
+   "explanation": "HSTS makes the browser refuse plain HTTP for the domain, defeating SSL stripping attacks.",
+   "why": {
+    "A": "Correct: HSTS makes the browser refuse plain HTTP for the domain, defeating SSL stripping attacks.",
+    "B": "Passwords do not prevent downgrade to HTTP; the browser still sends requests in plain text.",
+    "C": "Disabling a firewall does not stop link stripping and weakens defences.",
+    "D": "FTP is also unencrypted by default and is not a fix for stripping."
+   },
+   "topic": "SSL/TLS"
+  }
+ ]
+}

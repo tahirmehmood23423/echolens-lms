@@ -1,0 +1,351 @@
+{
+ "course": "NSEC",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "A system uses a keyed hash to protect messages between two servers that share a secret. A third party later disputes that server A sent a particular message. Why can the log not prove that A sent it?",
+   "options": {
+    "A": "Both servers know the key, so either could have generated the tag",
+    "B": "Keyed hashes can always be reversed",
+    "C": "The hash length is too short to compare",
+    "D": "A message authentication code cannot detect modification"
+   },
+   "answer": "A",
+   "explanation": "Non-repudiation requires asymmetric signatures, because only the sender holds the private key.",
+   "why": {
+    "A": "Correct: Non-repudiation requires asymmetric signatures, because only the sender holds the private key.",
+    "B": "Keyed hashes are one-way functions; the issue is who holds the key, not reversibility.",
+    "C": "Length is not the root issue; even a long tag from a shared key does not identify a single sender.",
+    "D": "MACs are designed to detect modification; they just cannot give non-repudiation."
+   },
+   "topic": "Introduction to Network Security"
+  },
+  {
+   "id": "sf-002",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A security team wants to stop ARP-based attacks but a router performs layer-3 forwarding only. At which layer must the control be placed and why?",
+   "options": {
+    "A": "Layer 2 on the access switches, because ARP is a link-layer mechanism within a broadcast domain",
+    "B": "Layer 7 on the web server, because ARP carries web content",
+    "C": "Layer 3 on the core router, because ARP packets are routed across the internet",
+    "D": "Layer 4 on the firewall, because ARP uses TCP ports"
+   },
+   "answer": "A",
+   "explanation": "Dynamic ARP inspection and port security on switches see the frames between hosts.",
+   "why": {
+    "A": "Correct: Dynamic ARP inspection and port security on switches see the frames between hosts.",
+    "B": "ARP does not carry web content; it maps IP to MAC addresses locally.",
+    "C": "ARP is not routed and never leaves the local broadcast domain, so a router cannot inspect it between hosts on the same segment.",
+    "D": "ARP has no ports and does not run over TCP or UDP, so a firewall port rule at layer 4 cannot see or stop it."
+   },
+   "topic": "Networking Concepts and Protocols for Security"
+  },
+  {
+   "id": "sf-003",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "Which scenario best fits an advanced persistent threat?",
+   "options": {
+    "A": "A state-backed group quietly maintains access for months using custom malware to exfiltrate documents",
+    "B": "A teenager running a downloaded flooding tool for fun for an hour",
+    "C": "A worm that spreads randomly and crashes servers on day one",
+    "D": "An employee losing a laptop on a train"
+   },
+   "answer": "A",
+   "explanation": "APTs are targeted, patient and stealthy, often with state resources.",
+   "why": {
+    "A": "Correct: APTs are targeted, patient and stealthy, often with state resources.",
+    "B": "That is a low-skill, short-lived attack typical of a script kiddie rather than a sustained, resourced campaign.",
+    "C": "Random, noisy, short-term spread is typical of an opportunistic worm and not a targeted, stealthy campaign.",
+    "D": "Accidental loss is an insider incident and not a deliberate long-term targeted intrusion."
+   },
+   "topic": "Network Threats and Vulnerabilities"
+  },
+  {
+   "id": "sf-004",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "A company classifies documents as Public, Internal and Secret, and users have clearances that the OS enforces regardless of the file owner wishes. Which model is this?",
+   "options": {
+    "A": "Mandatory access control",
+    "B": "Discretionary access control",
+    "C": "Role-based access control",
+    "D": "Rule-based time-of-day control"
+   },
+   "answer": "A",
+   "explanation": "MAC enforces a central policy comparing subject clearance with object label.",
+   "why": {
+    "A": "Correct: MAC enforces a central policy comparing subject clearance with object label.",
+    "B": "Under DAC owners decide sharing, but here the system enforces labels irrespective of owner.",
+    "C": "RBAC uses job roles rather than classification labels and clearances.",
+    "D": "Time rules restrict by schedule and do not implement label-based clearance."
+   },
+   "topic": "Security Planning, Policy and Access Control"
+  },
+  {
+   "id": "sf-005",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A DNS amplification attack uses a 60-byte query that triggers a 3,000-byte response. What is the amplification factor?",
+   "options": {
+    "A": "50",
+    "B": "5",
+    "C": "500",
+    "D": "3060"
+   },
+   "answer": "A",
+   "explanation": "Amplification factor = response size / request size = 3000/60 = 50.",
+   "why": {
+    "A": "Correct: Amplification factor = response size / request size = 3000/60 = 50.",
+    "B": "The ratio 3000 divided by 60 is 50, so 5 understates the amplification tenfold.",
+    "C": "Dividing 3000 by 60 gives 50, not 500, which would need a 30,000-byte response.",
+    "D": "That adds the two sizes together rather than dividing the response size by the query size."
+   },
+   "topic": "DoS and DDoS Detection and Prevention"
+  },
+  {
+   "id": "sf-006",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Which design is most resilient to a compromised public web server reaching the internal database?",
+   "options": {
+    "A": "Web server in a DMZ with a second firewall allowing only the application port to the database",
+    "B": "Web server and database on the same flat subnet",
+    "C": "Database exposed to the internet with a strong password",
+    "D": "Web server connected directly to the internal LAN without filtering"
+   },
+   "answer": "A",
+   "explanation": "Segmentation and least-privilege rules between tiers limit lateral movement.",
+   "why": {
+    "A": "Correct: Segmentation and least-privilege rules between tiers limit lateral movement.",
+    "B": "A flat subnet lets a compromised web server contact the database freely.",
+    "C": "Exposing the database multiplies attack surface and relies on a single control.",
+    "D": "No filtering means a compromise gives direct access to all internal hosts."
+   },
+   "topic": "Firewalls"
+  },
+  {
+   "id": "sf-007",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "An organisation wants to detect attacks never seen before and accepts more false alarms. Which detection method suits this?",
+   "options": {
+    "A": "Anomaly-based detection",
+    "B": "Signature-based detection",
+    "C": "Static allow list of file hashes",
+    "D": "Manual log reading once a year"
+   },
+   "answer": "A",
+   "explanation": "Behavioural baselines flag deviations even without a signature.",
+   "why": {
+    "A": "Correct: Behavioural baselines flag deviations even without a signature.",
+    "B": "Signatures only match known patterns, so brand-new attacks go unseen.",
+    "C": "A hash list can only recognise known files and says nothing about new network behaviour.",
+    "D": "Annual manual review is far too slow and cannot detect new attacks in time."
+   },
+   "topic": "Intrusion Detection and Prevention, Antivirus Filtering and Honeypots"
+  },
+  {
+   "id": "sf-008",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A validating resolver receives an A record, RRSIG and the zone DNSKEY. What must it still check to trust the DNSKEY?",
+   "options": {
+    "A": "The DS record in the parent zone, chained up to a trust anchor",
+    "B": "That the TTL is more than 3600",
+    "C": "That the DNS server responds over TCP",
+    "D": "That the domain name is shorter than 20 characters"
+   },
+   "answer": "A",
+   "explanation": "The chain of trust links the DNSKEY hash in DS up to the signed root.",
+   "why": {
+    "A": "Correct: The chain of trust links the DNSKEY hash in DS up to the signed root.",
+    "B": "The TTL only controls how long a record may be cached and has no bearing on whether the DNSKEY is authentic.",
+    "C": "The transport protocol, UDP or TCP, does not prove authenticity because a forger can use either one to deliver data.",
+    "D": "Domain name length is irrelevant to trust validation, which depends on signatures chained to the trust anchor."
+   },
+   "topic": "DNS Security and DNSSEC"
+  },
+  {
+   "id": "sf-009",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Why is IPsec ESP in tunnel mode often preferred between two gateways?",
+   "options": {
+    "A": "It hides the original IP header and endpoints by encapsulating the whole packet",
+    "B": "It avoids any encryption overhead",
+    "C": "It lets internal private addresses be sent unchanged over the public internet",
+    "D": "It removes the need for keys"
+   },
+   "answer": "A",
+   "explanation": "Encapsulation protects internal addressing and traffic patterns between sites.",
+   "why": {
+    "A": "Correct: Encapsulation protects internal addressing and traffic patterns between sites.",
+    "B": "Encryption always adds overhead, and tunnel mode adds a new header too.",
+    "C": "Private addresses are hidden inside the encrypted payload, and only the gateways outer addresses are visible.",
+    "D": "ESP always needs keys and security associations in both modes, so tunnel mode cannot remove the need for them."
+   },
+   "topic": "IPsec and VPNs"
+  },
+  {
+   "id": "sf-010",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "A server must keep past recorded sessions confidential even if its private key is stolen next year. Which TLS feature is required?",
+   "options": {
+    "A": "Ephemeral (EC)DHE key exchange giving forward secrecy",
+    "B": "Static RSA key exchange",
+    "C": "A longer certificate validity",
+    "D": "Disabling certificate checking"
+   },
+   "answer": "A",
+   "explanation": "Ephemeral keys are discarded after each session.",
+   "why": {
+    "A": "Correct: Ephemeral keys are discarded after each session.",
+    "B": "With static RSA the recorded session keys could be decrypted later using the stolen key.",
+    "C": "Longer validity does not protect past sessions and increases exposure.",
+    "D": "Skipping validation would make impersonation easier and does nothing for past sessions."
+   },
+   "topic": "SSL/TLS"
+  },
+  {
+   "id": "sf-011",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A switch port is configured with a maximum of 2 MAC addresses and violation mode shutdown. A user connects a hub with 5 PCs. What happens?",
+   "options": {
+    "A": "The port goes error-disabled after more than 2 MACs are seen",
+    "B": "All 5 PCs work normally",
+    "C": "Only the first PC is blocked",
+    "D": "The switch changes the limit to 5 automatically"
+   },
+   "answer": "A",
+   "explanation": "Shutdown mode disables the port when the secure MAC limit is violated.",
+   "why": {
+    "A": "Correct: Shutdown mode disables the port when the secure MAC limit is violated.",
+    "B": "The limit of 2 is exceeded, so the violation action is triggered.",
+    "C": "In shutdown mode the whole port is disabled, not individual devices.",
+    "D": "Port security does not raise the configured limit automatically; exceeding it triggers the configured violation action."
+   },
+   "topic": "Packet Sniffing, Spoofing and Ethernet (LAN) Security"
+  },
+  {
+   "id": "sf-012",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Why does WPA3-SAE resist offline dictionary attacks on captured handshakes?",
+   "options": {
+    "A": "Every guess requires an interactive exchange with the AP, so captured data cannot be brute forced offline",
+    "B": "Because it uses a shorter password",
+    "C": "Because it broadcasts the passphrase",
+    "D": "Because it relies on MAC filtering"
+   },
+   "answer": "A",
+   "explanation": "SAE is a password-authenticated key exchange with forward secrecy.",
+   "why": {
+    "A": "Correct: SAE is a password-authenticated key exchange with forward secrecy.",
+    "B": "Shorter passwords would be weaker, not stronger, and SAE security does not depend on shortening the password at all.",
+    "C": "Broadcasting the passphrase would defeat security completely, and SAE never transmits the password or a direct hash of it.",
+    "D": "MAC filtering is not part of SAE; the protection comes from the password-authenticated key exchange itself."
+   },
+   "topic": "Wireless Security: Attacks, 802.11i and WIDS"
+  },
+  {
+   "id": "sf-013",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "Which statement about Tor is true?",
+   "options": {
+    "A": "Using Tor does not protect the content of traffic leaving the exit node unless end-to-end encryption such as HTTPS is also used",
+    "B": "Tor encrypts traffic all the way to the destination automatically",
+    "C": "The entry node knows the destination website",
+    "D": "Tor prevents all website tracking by cookies"
+   },
+   "answer": "A",
+   "explanation": "Anonymity comes from separation of knowledge, not from content encryption at the exit.",
+   "why": {
+    "A": "Correct: Anonymity comes from separation of knowledge, not from content encryption at the exit.",
+    "B": "The Tor layers are removed at the exit, so the last hop may be unencrypted.",
+    "C": "The entry guard knows the client but not the final destination.",
+    "D": "Cookies and fingerprinting can still identify users if they are not handled."
+   },
+   "topic": "Physical Security, Tor and Network Forensics"
+  },
+  {
+   "id": "sf-014",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "An employee receives an email asking to log in to a site that looks identical to the corporate portal but is hosted elsewhere. Which pair of controls best reduces the risk?",
+   "options": {
+    "A": "User awareness training and multi-factor authentication",
+    "B": "Larger disk drives and more RAM",
+    "C": "Disabling the DHCP server",
+    "D": "A faster internet link"
+   },
+   "answer": "A",
+   "explanation": "Training helps users spot phishing and MFA limits the value of stolen passwords.",
+   "why": {
+    "A": "Correct: Training helps users spot phishing and MFA limits the value of stolen passwords.",
+    "B": "Hardware capacity such as disk space or RAM does not stop a user from handing credentials to a fake login page.",
+    "C": "DHCP only hands out network addresses and is unrelated to whether users are tricked by a phishing site.",
+    "D": "Bandwidth has no effect on social engineering, since the deception works equally well on slow and fast links."
+   },
+   "topic": "Network Threats and Vulnerabilities"
+  },
+  {
+   "id": "sf-015",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Which service is a poor choice to leave exposed to the internet because it transmits credentials in clear text?",
+   "options": {
+    "A": "Telnet on TCP 23",
+    "B": "SSH on TCP 22",
+    "C": "HTTPS on TCP 443",
+    "D": "IKE on UDP 500"
+   },
+   "answer": "A",
+   "explanation": "Telnet exposes usernames and passwords to anyone on the path.",
+   "why": {
+    "A": "Correct: Telnet exposes usernames and passwords to anyone on the path.",
+    "B": "SSH is encrypted and is the recommended replacement for Telnet, so exposing it is far less risky than cleartext remote login.",
+    "C": "HTTPS uses TLS to protect credentials in transit, so it is not the clear-text service the question asks about.",
+    "D": "IKE negotiates IPsec with authentication and protected exchanges."
+   },
+   "topic": "Networking Concepts and Protocols for Security"
+  }
+ ]
+}

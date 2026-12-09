@@ -1,0 +1,246 @@
+{
+ "course": "DFOR",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "nif-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which network data source records metadata about conversations without storing full payloads?",
+   "options": {
+    "A": "NetFlow or IPFIX records",
+    "B": "Full packet capture (PCAP)",
+    "C": "A memory dump",
+    "D": "A disk image"
+   },
+   "answer": "A",
+   "explanation": "Flow data is compact and can be kept longer, useful for spotting beaconing or exfiltration.",
+   "why": {
+    "A": "Correct: Flow data is compact and can be kept longer, useful for spotting beaconing or exfiltration.",
+    "B": "PCAP stores whole packets including payloads, which is more than metadata.",
+    "C": "A memory dump contains RAM contents of a host rather than a record of network conversations.",
+    "D": "A disk image holds storage contents and not network flow metadata."
+   },
+   "topic": "Network and Internet Forensics"
+  },
+  {
+   "id": "nif-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "When reading an email header to trace a message path, in what order should the Received lines be read?",
+   "options": {
+    "A": "Bottom to top, because each server adds its line above the previous ones",
+    "B": "Top to bottom, because the top line is the origin",
+    "C": "In alphabetical order of server names",
+    "D": "Only the first line matters"
+   },
+   "answer": "A",
+   "explanation": "The bottom Received line is nearest the sender; forged lines are typically at the bottom.",
+   "why": {
+    "A": "Correct: The bottom Received line is nearest the sender; forged lines are typically at the bottom.",
+    "B": "The top Received line is added by the last server, closest to the recipient, so it is not the origin.",
+    "C": "Alphabetical order of names has no relation to the path the message took.",
+    "D": "Ignoring the other lines would discard the hops needed to trace the path from sender to recipient."
+   },
+   "topic": "Network and Internet Forensics"
+  },
+  {
+   "id": "nif-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which capture approach records all traffic for later analysis?",
+   "options": {
+    "A": "Catch-it-as-you-can",
+    "B": "Stop, look and listen",
+    "C": "Port scanning",
+    "D": "Packet crafting"
+   },
+   "answer": "A",
+   "explanation": "It needs large storage but preserves complete evidence for later study.",
+   "why": {
+    "A": "Correct: It needs large storage but preserves complete evidence for later study.",
+    "B": "That approach analyses traffic on the fly and stores only selected information.",
+    "C": "Port scanning actively probes hosts and is not a capture approach.",
+    "D": "Packet crafting creates new packets and does not record existing traffic."
+   },
+   "topic": "Network and Internet Forensics"
+  },
+  {
+   "id": "nif-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which tool is commonly used to follow TCP streams and extract files from packet captures?",
+   "options": {
+    "A": "Wireshark",
+    "B": "Volatility",
+    "C": "Scalpel",
+    "D": "Eraser"
+   },
+   "answer": "A",
+   "explanation": "Zeek, NetworkMiner and tcpdump are also used for network forensics.",
+   "why": {
+    "A": "Correct: Zeek, NetworkMiner and tcpdump are also used for network forensics.",
+    "B": "Volatility analyses memory images and not network packet captures.",
+    "C": "Choosing \"Scalpel\" is wrong here: Scalpel carves files from disk images using signatures.",
+    "D": "Eraser is a secure deletion tool, which is an anti-forensic utility."
+   },
+   "topic": "Network and Internet Forensics"
+  },
+  {
+   "id": "nif-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Why are DHCP logs important in network forensics?",
+   "options": {
+    "A": "They map an IP address to a particular device at a particular time",
+    "B": "They store users passwords",
+    "C": "They encrypt network traffic",
+    "D": "They record file contents sent over the network"
+   },
+   "answer": "A",
+   "explanation": "Addresses change over time, so leases are needed to attribute activity to a device.",
+   "why": {
+    "A": "Correct: Addresses change over time, so leases are needed to attribute activity to a device.",
+    "B": "Choosing \"They store users passwords\" is wrong here: DHCP logs record leases and do not store user passwords.",
+    "C": "DHCP is an address assignment service and provides no encryption.",
+    "D": "DHCP logs hold lease data only and do not capture the contents of transferred files."
+   },
+   "topic": "Network and Internet Forensics"
+  },
+  {
+   "id": "nif-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "Which browser artefact stores the pages visited with timestamps?",
+   "options": {
+    "A": "The browser history database",
+    "B": "The BIOS settings",
+    "C": "The MBR",
+    "D": "The SAM hive"
+   },
+   "answer": "A",
+   "explanation": "Chrome uses SQLite history databases and Firefox uses places.sqlite.",
+   "why": {
+    "A": "Correct: Chrome uses SQLite history databases and Firefox uses places.sqlite.",
+    "B": "BIOS settings configure hardware at boot and have no relation to web browsing records.",
+    "C": "The Master Boot Record holds boot code and the partition table, not browsing records.",
+    "D": "Choosing \"The SAM hive\" is wrong here: SAM stores local accounts and not web history."
+   },
+   "topic": "Network and Internet Forensics"
+  },
+  {
+   "id": "nif-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Where may private browsing sessions still leave traces?",
+   "options": {
+    "A": "In memory, the DNS cache and the pagefile",
+    "B": "Only in bookmarks",
+    "C": "In the standard history database",
+    "D": "In the BIOS"
+   },
+   "answer": "A",
+   "explanation": "Private mode avoids saving history locally, but fragments survive in RAM, the DNS cache and the pagefile.",
+   "why": {
+    "A": "Correct: Private mode avoids saving history locally, but fragments survive in RAM, the DNS cache and the pagefile.",
+    "B": "Private mode normally does not save bookmarks automatically; traces are in system-level places.",
+    "C": "Private browsing avoids writing to the standard history database.",
+    "D": "Choosing \"In the BIOS\" fails because the BIOS does not store browsing activity."
+   },
+   "topic": "Network and Internet Forensics"
+  },
+  {
+   "id": "nif-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What do SPF, DKIM and DMARC results in email headers help assess?",
+   "options": {
+    "A": "Whether the message genuinely came from the domain it claims",
+    "B": "Whether the attachment is encrypted",
+    "C": "Whether the recipient mailbox is full",
+    "D": "Which spelling dictionary was used"
+   },
+   "answer": "A",
+   "explanation": "A failed SPF, DKIM or DMARC check suggests the sender domain was spoofed or the message was forged.",
+   "why": {
+    "A": "Correct: A failed SPF, DKIM or DMARC check suggests the sender domain was spoofed or the message was forged.",
+    "B": "These mechanisms authenticate the sending domain and do not examine attachment encryption.",
+    "C": "Mailbox quotas are unrelated to sender authentication results.",
+    "D": "Spelling dictionaries have nothing to do with sender domain authentication."
+   },
+   "topic": "Network and Internet Forensics"
+  },
+  {
+   "id": "nif-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A line chart of outbound traffic shows small spikes at exact 60-second intervals from one workstation to an external IP. What is the most likely explanation?",
+   "options": {
+    "A": "Command-and-control beaconing by malware",
+    "B": "Normal printing activity",
+    "C": "A scheduled windows update",
+    "D": "Backup to a local NAS"
+   },
+   "answer": "A",
+   "explanation": "Very regular intervals indicate automated check-ins to an attacker server.",
+   "why": {
+    "A": "Correct: Very regular intervals indicate automated check-ins to an attacker server.",
+    "B": "Printing is local network traffic and does not produce regular outbound spikes to an external address.",
+    "C": "Updates download in bursts from vendor servers at irregular times rather than regular tiny beats.",
+    "D": "A local NAS backup would stay on the internal network and would not target an external IP."
+   },
+   "topic": "Network and Internet Forensics"
+  },
+  {
+   "id": "nif-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Why correlate firewall logs with DHCP and authentication logs?",
+   "options": {
+    "A": "To attribute an IP address to a person or device at the time of the event",
+    "B": "To reduce the size of the logs",
+    "C": "To increase router speed",
+    "D": "To encrypt the logs"
+   },
+   "answer": "A",
+   "explanation": "Linking sources turns raw network events into evidence about who did what.",
+   "why": {
+    "A": "Correct: Linking sources turns raw network events into evidence about who did what.",
+    "B": "Correlation adds understanding and does not shrink log volume.",
+    "C": "Correlating logs is an analysis task and has no effect on routing performance.",
+    "D": "Correlation does not encrypt data; integrity protection is a separate measure."
+   },
+   "topic": "Network and Internet Forensics"
+  }
+ ]
+}

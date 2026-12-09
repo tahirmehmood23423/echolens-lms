@@ -1,0 +1,353 @@
+{
+ "course": "BIOI",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which of the following correctly distinguishes a primary from a secondary database?",
+   "options": {
+    "A": "Primary databases hold submitted experimental data (GenBank, PDB), secondary ones hold curated derived data (Pfam, RefSeq)",
+    "B": "Primary databases are always curated and secondary ones are raw",
+    "C": "Primary databases hold only proteins",
+    "D": "Secondary databases hold only literature"
+   },
+   "answer": "A",
+   "explanation": "GenBank and PDB archive what researchers submit, whereas Pfam, PROSITE and RefSeq derive curated information from them.",
+   "why": {
+    "A": "Correct: GenBank and PDB archive what researchers submit, whereas Pfam, PROSITE and RefSeq derive curated information from them.",
+    "B": "Archival primary databases are not curated by experts; curation is the feature of secondary resources.",
+    "C": "Primary databases include nucleotide (GenBank) and structure (PDB) archives, not only proteins.",
+    "D": "Secondary databases cover derived annotation such as families and motifs; literature is held in resources such as PubMed."
+   },
+   "topic": "Biological Databases: GenBank, UniProt, PDB"
+  },
+  {
+   "id": "sf-002",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A FASTQ file has 2 million reads of length 100. How many lines does it contain?",
+   "options": {
+    "A": "8 million",
+    "B": "2 million",
+    "C": "4 million",
+    "D": "200 million"
+   },
+   "answer": "A",
+   "explanation": "Each read occupies 4 lines, so 2 × 10^6 reads give 8 × 10^6 lines.",
+   "why": {
+    "A": "Correct: Each read occupies 4 lines, so 2 × 10^6 reads give 8 × 10^6 lines.",
+    "B": "2 million would be one line per read, but FASTQ uses four lines per read.",
+    "C": "4 million would correspond to two lines per read, as in simple unwrapped FASTA.",
+    "D": "200 million is the total number of bases (2 × 10^6 × 100), not the number of lines."
+   },
+   "topic": "Sequence Formats"
+  },
+  {
+   "id": "sf-003",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "In Smith-Waterman scoring with match +2, mismatch -1, gap -2, which cell value can never occur in the matrix?",
+   "options": {
+    "A": "-1",
+    "B": "0",
+    "C": "2",
+    "D": "4"
+   },
+   "answer": "A",
+   "explanation": "Smith-Waterman floors scores at 0 by taking a maximum with 0, so negative values never appear.",
+   "why": {
+    "A": "Correct: Smith-Waterman floors scores at 0 by taking a maximum with 0, so negative values never appear.",
+    "B": "Negative scores are replaced with zero, so -1 cannot appear in any cell.",
+    "C": "Zero is possible because it marks the start or restart of a local alignment.",
+    "D": "A score of 2 results from a single match starting a new alignment."
+   },
+   "topic": "Pairwise Alignment and Dynamic Programming"
+  },
+  {
+   "id": "sf-004",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Using +1 for a match, -1 for a mismatch and -2 per gap, what is F(1,2) when aligning G with GC, if F(0,0) = 0, F(0,1) = -2, F(1,1) = 1?",
+   "options": {
+    "A": "-1",
+    "B": "1",
+    "C": "-4",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "F(1,2) = max(F(0,1) + s(G,C), F(0,2) - 2, F(1,1) - 2) = max(-2 - 1, -4 - 2, 1 - 2) = -1.",
+   "why": {
+    "A": "Correct: F(1,2) = max(F(0,1) + s(G,C), F(0,2) - 2, F(1,1) - 2) = max(-2 - 1, -4 - 2, 1 - 2) = -1.",
+    "B": "A value of 1 is F(1,1), the diagonal cell where G has just been matched to G, not the cell for G against GC.",
+    "C": "-4 is F(0,2), the cost of two initial gaps, and is not the best choice.",
+    "D": "Zero would require a higher score along one of the three candidate moves, which none of them gives."
+   },
+   "topic": "Pairwise Alignment and Dynamic Programming"
+  },
+  {
+   "id": "sf-005",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "Two BLAST hits have the same bit score, but one search used a database 10 times larger. Which statement is correct?",
+   "options": {
+    "A": "The E-value of the larger-database hit is about 10 times larger",
+    "B": "The E-values are identical",
+    "C": "The larger database gives a smaller E-value",
+    "D": "The bit score will differ in the two searches"
+   },
+   "answer": "A",
+   "explanation": "E scales with search space, so a ten times larger database gives roughly a ten times larger E-value for the same score.",
+   "why": {
+    "A": "Correct: E scales with search space, so a ten times larger database gives roughly a ten times larger E-value for the same score.",
+    "B": "The E-value depends on database size, whereas the bit score is normalised to be independent of it.",
+    "C": "A larger database makes chance hits more likely, so the E-value increases and does not shrink.",
+    "D": "The bit score is independent of database size, so it stays the same."
+   },
+   "topic": "BLAST and Database Searching"
+  },
+  {
+   "id": "sf-006",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "How many pairwise comparisons are needed to compute the distance matrix for 8 sequences in progressive alignment?",
+   "options": {
+    "A": "28",
+    "B": "56",
+    "C": "8",
+    "D": "64"
+   },
+   "answer": "A",
+   "explanation": "The number of pairs is C(8,2) = 8 × 7 / 2 = 28.",
+   "why": {
+    "A": "Correct: The number of pairs is C(8,2) = 8 × 7 / 2 = 28.",
+    "B": "56 counts ordered pairs (8 × 7) and double counts each comparison.",
+    "C": "8 is the number of sequences, not the number of pairs among them.",
+    "D": "64 is 8 squared, which includes self comparisons and both orders."
+   },
+   "topic": "Multiple Sequence Alignment"
+  },
+  {
+   "id": "sf-007",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A tree has bootstrap support of 98% for clade X and 35% for clade Y. What is the most sensible interpretation?",
+   "options": {
+    "A": "X is well supported and Y should be treated as unresolved",
+    "B": "Y is supported by 65%",
+    "C": "X is certainly correct",
+    "D": "Both clades are equally reliable"
+   },
+   "answer": "A",
+   "explanation": "Bootstrap values above about 70% are usually considered good, while low values show unstable grouping.",
+   "why": {
+    "A": "Correct: Bootstrap values above about 70% are usually considered good, while low values show unstable grouping.",
+    "B": "A 35% bootstrap does not imply 65% support for some other grouping.",
+    "C": "High bootstrap is strong support but not proof that the clade is correct.",
+    "D": "The two values differ greatly, so the clades are not equally reliable."
+   },
+   "topic": "Phylogenetic Analysis"
+  },
+  {
+   "id": "sf-008",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A DNA sequence ATGGCTTAAGGCATG is read in frame 1. How many codons come before the first stop codon?",
+   "options": {
+    "A": "2 sense codons (ATG GCT) then TAA stop",
+    "B": "4 codons",
+    "C": "0",
+    "D": "5"
+   },
+   "answer": "A",
+   "explanation": "Frame 1 reads ATG GCT TAA GGC ATG, and TAA is a stop after two sense codons.",
+   "why": {
+    "A": "Correct: Frame 1 reads ATG GCT TAA GGC ATG, and TAA is a stop after two sense codons.",
+    "B": "The reading stops at TAA, the third codon, so four sense codons are not read.",
+    "C": "The first codon ATG is a start and sense codon, so there is at least one codon before the stop.",
+    "D": "There are 5 codons in total, but translation ends at the third codon, TAA."
+   },
+   "topic": "Gene Finding and Motif Finding"
+  },
+  {
+   "id": "sf-009",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A target protein is 40% identical to a protein of known structure. Which method gives the most reliable model?",
+   "options": {
+    "A": "Homology modelling",
+    "B": "Ab initio modelling",
+    "C": "Random assignment",
+    "D": "Dot-plot analysis"
+   },
+   "answer": "A",
+   "explanation": "More than about 30% identity means a reliable template exists, so comparative modelling gives accurate models.",
+   "why": {
+    "A": "Correct: More than about 30% identity means a reliable template exists, so comparative modelling gives accurate models.",
+    "B": "Ab initio methods are used when no template is available and they are less accurate.",
+    "C": "Random assignment of coordinates has no predictive value and would give a physically meaningless structure.",
+    "D": "A dot plot compares sequences visually and does not produce 3-D models."
+   },
+   "topic": "Protein Structure Prediction"
+  },
+  {
+   "id": "sf-010",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A 4.6 Mb bacterial genome is sequenced to 50× coverage using 100 bp reads. How many reads are needed (approximately)?",
+   "options": {
+    "A": "2.3 million",
+    "B": "460,000",
+    "C": "23 million",
+    "D": "230,000"
+   },
+   "answer": "A",
+   "explanation": "Reads = coverage × genome size / read length = 50 × 4.6 × 10^6 / 100 = 2.3 × 10^6.",
+   "why": {
+    "A": "Correct: Reads = coverage × genome size / read length = 50 × 4.6 × 10^6 / 100 = 2.3 × 10^6.",
+    "B": "460,000 reads of 100 bp would give only 10× coverage of a 4.6 Mb genome, not the 50× required.",
+    "C": "23 million would give 500× coverage, ten times higher than required.",
+    "D": "230,000 would give about 5× coverage and is far below the target."
+   },
+   "topic": "Microarray and Sequencing Data Analysis"
+  },
+  {
+   "id": "sf-011",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which statement about Illumina and nanopore sequencing is correct?",
+   "options": {
+    "A": "Illumina gives short accurate reads while nanopore gives very long reads",
+    "B": "Illumina reads are longer than nanopore reads",
+    "C": "Nanopore uses ddNTPs",
+    "D": "Illumina is a microarray technology"
+   },
+   "answer": "A",
+   "explanation": "Illumina sequencing by synthesis yields short reads with low error, whereas nanopore reads can reach megabases.",
+   "why": {
+    "A": "Correct: Illumina sequencing by synthesis yields short reads with low error, whereas nanopore reads can reach megabases.",
+    "B": "Nanopore reads, tens of kb or more, are longer than Illumina reads (up to about 300 bp).",
+    "C": "ddNTP chain termination is the basis of Sanger sequencing, not nanopore.",
+    "D": "Illumina is a sequencing technology based on massively parallel synthesis, not a hybridisation array."
+   },
+   "topic": "Microarray and Sequencing Data Analysis"
+  },
+  {
+   "id": "sf-012",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "What is printed by this regular-expression search for start codons?",
+   "code": "import re\ns = \"CATGAATGCC\"\nprint([m.start() for m in re.finditer(\"ATG\", s)])",
+   "lang": "python",
+   "options": {
+    "A": "[1, 5]",
+    "B": "[0, 4]",
+    "C": "[2, 6]",
+    "D": "[1, 5, 9]"
+   },
+   "answer": "A",
+   "explanation": "finditer reports the start index of each ATG; in CATGAATGCC the ATG triplets begin at index 1 and at index 5.",
+   "why": {
+    "A": "Correct: finditer reports the start index of each ATG; in CATGAATGCC the ATG triplets begin at index 1 and at index 5.",
+    "B": "Indices 0 and 4 would be the positions just before each ATG, one off from the true zero-based starts of 1 and 5.",
+    "C": "Indices 2 and 6 are the positions of the T in each ATG, not where the match begins.",
+    "D": "The string contains only two ATG triplets, so a third index of 9 cannot be reported."
+   },
+   "topic": "Scripting for Biological Data with Python and Biopython"
+  },
+  {
+   "id": "sf-013",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A mutation changes codon GAG to GTG. What type of mutation is this in the protein?",
+   "options": {
+    "A": "Missense (Glu to Val)",
+    "B": "Silent",
+    "C": "Nonsense",
+    "D": "Frameshift"
+   },
+   "answer": "A",
+   "explanation": "GAG codes for glutamate and GTG for valine, so the amino acid changes; this is the sickle-cell mutation.",
+   "why": {
+    "A": "Correct: GAG codes for glutamate and GTG for valine, so the amino acid changes; this is the sickle-cell mutation.",
+    "B": "A silent change keeps the same amino acid, but here Glu becomes Val.",
+    "C": "A nonsense mutation creates a stop codon, but GTG is a valine codon.",
+    "D": "A frameshift requires insertion or deletion of bases not divisible by three, but this is a single substitution."
+   },
+   "topic": "Introduction to Bioinformatics and Molecular Biology Basics"
+  },
+  {
+   "id": "sf-014",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "Which scenario best calls for using a maximum likelihood tree rather than UPGMA?",
+   "options": {
+    "A": "Sequences evolve at different rates among lineages",
+    "B": "All sequences are identical",
+    "C": "The data are a distance matrix of identical rates",
+    "D": "No alignment is available"
+   },
+   "answer": "A",
+   "explanation": "ML with a substitution model can accommodate rate variation, while UPGMA assumes a constant molecular clock.",
+   "why": {
+    "A": "Correct: ML with a substitution model can accommodate rate variation, while UPGMA assumes a constant molecular clock.",
+    "B": "Identical sequences carry no phylogenetic signal for any method.",
+    "C": "Equal rates among lineages is the one situation in which UPGMA is reasonable.",
+    "D": "ML needs an alignment, so lack of an alignment is not an argument in its favour."
+   },
+   "topic": "Phylogenetic Analysis"
+  },
+  {
+   "id": "sf-015",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "At one motif position, 6 of 8 aligned binding sites have base A. With a uniform background of 0.25, what is the PWM log-odds score for A (to two decimals)?",
+   "options": {
+    "A": "1.58",
+    "B": "0.75",
+    "C": "3.00",
+    "D": "-1.58"
+   },
+   "answer": "A",
+   "explanation": "The probability of A is 6/8 = 0.75, so the log-odds is log2(0.75/0.25) = log2(3) = 1.58 bits.",
+   "why": {
+    "A": "Correct: The probability of A is 6/8 = 0.75, so the log-odds is log2(0.75/0.25) = log2(3) = 1.58 bits.",
+    "B": "A value of 0.75 is the observed frequency of A, not the log-odds score against background.",
+    "C": "A value of 3.00 is the odds ratio 0.75/0.25 before taking the base-2 logarithm.",
+    "D": "A negative score would mean A is under-represented relative to background, but 0.75 is above 0.25."
+   },
+   "topic": "Gene Finding and Motif Finding"
+  }
+ ]
+}

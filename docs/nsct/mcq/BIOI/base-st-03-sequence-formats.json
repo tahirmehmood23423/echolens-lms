@@ -1,0 +1,246 @@
+{
+ "course": "BIOI",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "sf-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "A FASTA record begins with a header line starting with which character?",
+   "options": {
+    "A": ">",
+    "B": "@",
+    "C": "+",
+    "D": "#"
+   },
+   "answer": "A",
+   "explanation": "FASTA headers start with the greater-than sign, followed by the sequence lines.",
+   "why": {
+    "A": "Correct: FASTA headers start with the greater-than sign, followed by the sequence lines.",
+    "B": "The @ symbol begins the identifier line of a FASTQ record, whereas FASTA headers use the greater-than sign.",
+    "C": "+ is the separator line in a FASTQ record, between the sequence and quality lines.",
+    "D": "# is not a FASTA header marker; it is often used for comment lines in other formats."
+   },
+   "topic": "Sequence Formats"
+  },
+  {
+   "id": "sf-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "How many lines does one FASTQ read normally occupy?",
+   "options": {
+    "A": "Four",
+    "B": "Two",
+    "C": "Three",
+    "D": "Six"
+   },
+   "answer": "A",
+   "explanation": "A FASTQ record has an @ identifier line, the sequence, a + separator line and the quality string.",
+   "why": {
+    "A": "Correct: A FASTQ record has an @ identifier line, the sequence, a + separator line and the quality string.",
+    "B": "Two lines is the layout of a simple unwrapped FASTA record, not a FASTQ read.",
+    "C": "Three lines would omit one of the four components, either the + line or the quality line.",
+    "D": "Six lines is not a FASTQ layout; each read has exactly four lines."
+   },
+   "topic": "Sequence Formats"
+  },
+  {
+   "id": "sf-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A base has Phred quality Q = 30. What is its estimated error probability?",
+   "options": {
+    "A": "0.001 (0.1%)",
+    "B": "0.01 (1%)",
+    "C": "0.03 (3%)",
+    "D": "0.0001 (0.01%)"
+   },
+   "answer": "A",
+   "explanation": "Q = -10 log10(P), so P = 10^(-30/10) = 10^-3 = 0.001, or 99.9% accuracy.",
+   "why": {
+    "A": "Correct: Q = -10 log10(P), so P = 10^(-30/10) = 10^-3 = 0.001, or 99.9% accuracy.",
+    "B": "An error probability of 0.01 (1%) corresponds to Q20, which is ten times less accurate than Q30.",
+    "C": "0.03 comes from naively treating Q as a percentage, which the formula does not do.",
+    "D": "0.0001 corresponds to Q40, which is ten times more accurate than Q30."
+   },
+   "topic": "Sequence Formats"
+  },
+  {
+   "id": "sf-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "In Phred+33 encoding, the quality character I corresponds to which score?",
+   "options": {
+    "A": "Q40",
+    "B": "Q73",
+    "C": "Q0",
+    "D": "Q33"
+   },
+   "answer": "A",
+   "explanation": "The ASCII code of I is 73; subtracting the offset 33 gives Q = 40.",
+   "why": {
+    "A": "Correct: The ASCII code of I is 73; subtracting the offset 33 gives Q = 40.",
+    "B": "73 is the raw ASCII code of I before subtracting the 33 offset.",
+    "C": "Q0 corresponds to the character ! (ASCII 33), the lowest score.",
+    "D": "33 is the offset used in the encoding, not the score of the character I."
+   },
+   "topic": "Sequence Formats"
+  },
+  {
+   "id": "sf-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which file format stores read alignments to a reference genome in binary compressed form?",
+   "options": {
+    "A": "BAM",
+    "B": "VCF",
+    "C": "GFF3",
+    "D": "FASTA"
+   },
+   "answer": "A",
+   "explanation": "BAM is the binary compressed version of SAM, usually sorted and indexed with SAMtools.",
+   "why": {
+    "A": "Correct: BAM is the binary compressed version of SAM, usually sorted and indexed with SAMtools.",
+    "B": "VCF lists genetic variants (positions, alleles and genotypes), not read alignments.",
+    "C": "GFF3 stores genome annotations such as genes and exons with coordinates, not the alignments of reads to a reference.",
+    "D": "FASTA stores sequences with headers and does not hold alignment records."
+   },
+   "topic": "Sequence Formats"
+  },
+  {
+   "id": "sf-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which format is used to describe genomic intervals using a 0-based start coordinate?",
+   "options": {
+    "A": "BED",
+    "B": "GenBank",
+    "C": "Newick",
+    "D": "PDB"
+   },
+   "answer": "A",
+   "explanation": "BED lines give chromosome, start (0-based) and end of a region.",
+   "why": {
+    "A": "Correct: BED lines give chromosome, start (0-based) and end of a region.",
+    "B": "GenBank is an annotated flat-file format with 1-based feature coordinates.",
+    "C": "Newick represents phylogenetic trees as nested parentheses and does not describe regions on a chromosome.",
+    "D": "PDB files store atomic coordinates of 3-D structures rather than chromosomal start and end positions of regions."
+   },
+   "topic": "Sequence Formats"
+  },
+  {
+   "id": "sf-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Which Newick string describes a tree in which A and B are sister taxa and C is outside them?",
+   "options": {
+    "A": "((A:0.1,B:0.2):0.3,C:0.4);",
+    "B": "(A,B,C,A,B);",
+    "C": ">A B C",
+    "D": "@A:B:C"
+   },
+   "answer": "A",
+   "explanation": "Nested parentheses group A and B first, with branch lengths after colons, then C joins at the root.",
+   "why": {
+    "A": "Correct: Nested parentheses group A and B first, with branch lengths after colons, then C joins at the root.",
+    "B": "Repeating taxa without nested grouping does not encode a valid binary tree.",
+    "C": "A greater-than sign starts a FASTA header and is not a tree notation.",
+    "D": "A line starting with @ is a FASTQ read identifier and does not encode a tree topology with branch lengths."
+   },
+   "topic": "Sequence Formats"
+  },
+  {
+   "id": "sf-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "Which IUPAC code stands for A or G (a purine)?",
+   "options": {
+    "A": "R",
+    "B": "Y",
+    "C": "N",
+    "D": "W"
+   },
+   "answer": "A",
+   "explanation": "R means purine (A or G), while Y means pyrimidine (C or T).",
+   "why": {
+    "A": "Correct: R means purine (A or G), while Y means pyrimidine (C or T).",
+    "B": "Y is the ambiguity code for the pyrimidines C or T, which is the opposite class from the purines A or G.",
+    "C": "N stands for any base (A, C, G or T) and is therefore not restricted to the purines A and G.",
+    "D": "W stands for A or T (weak, two hydrogen bonds) and does not represent the purine pair A or G."
+   },
+   "topic": "Sequence Formats"
+  },
+  {
+   "id": "sf-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "easy",
+   "stem": "Which format would you use to store a list of SNPs and indels called from sequencing data?",
+   "options": {
+    "A": "VCF",
+    "B": "FASTQ",
+    "C": "PDB",
+    "D": "Clustal"
+   },
+   "answer": "A",
+   "explanation": "VCF records variant positions, reference and alternate alleles, quality and genotypes.",
+   "why": {
+    "A": "Correct: VCF records variant positions, reference and alternate alleles, quality and genotypes.",
+    "B": "FASTQ stores raw reads with quality scores, not called variants.",
+    "C": "The PDB format stores 3-D coordinates of macromolecules and has no fields for SNP or indel calls.",
+    "D": "The Clustal format stores multiple sequence alignments and does not record called variants against a reference."
+   },
+   "topic": "Sequence Formats"
+  },
+  {
+   "id": "sf-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "Which format would you choose for a multiple sequence alignment produced by Clustal?",
+   "options": {
+    "A": ".aln (Clustal format)",
+    "B": "BED",
+    "C": "VCF",
+    "D": "SAM"
+   },
+   "answer": "A",
+   "explanation": "The Clustal .aln format has aligned blocks with conservation symbols and is accepted by tools such as Jalview.",
+   "why": {
+    "A": "Correct: The Clustal .aln format has aligned blocks with conservation symbols and is accepted by tools such as Jalview.",
+    "B": "BED describes genomic regions by chromosome, start and end and does not hold aligned homologous sequences.",
+    "C": "VCF contains variant calls against a reference and cannot represent a column-by-column alignment of homologous sequences.",
+    "D": "SAM contains reads aligned to a reference, not a multiple sequence alignment of homologous sequences."
+   },
+   "topic": "Sequence Formats"
+  }
+ ]
+}

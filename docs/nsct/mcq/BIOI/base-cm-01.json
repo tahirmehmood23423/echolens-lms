@@ -1,0 +1,368 @@
+{
+ "course": "BIOI",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-001",
+   "slot": "mock",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "Which molecule carries the amino acid to the ribosome during translation?",
+   "options": {
+    "A": "tRNA",
+    "B": "mRNA",
+    "C": "rRNA only",
+    "D": "DNA polymerase"
+   },
+   "answer": "A",
+   "explanation": "Transfer RNA carries a specific amino acid and pairs its anticodon with an mRNA codon on the ribosome.",
+   "why": {
+    "A": "Correct: Transfer RNA carries a specific amino acid and pairs its anticodon with an mRNA codon on the ribosome.",
+    "B": "mRNA carries the coding sequence from the gene to the ribosome but does not carry amino acids.",
+    "C": "rRNA forms the structural and catalytic core of the ribosome and does not ferry individual amino acids.",
+    "D": "DNA polymerase synthesises DNA in replication and plays no part in translation."
+   },
+   "topic": "Introduction to Bioinformatics and Molecular Biology Basics"
+  },
+  {
+   "id": "cm-002",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A researcher needs manually reviewed, high-quality protein annotation. Which resource should she choose?",
+   "options": {
+    "A": "UniProtKB/Swiss-Prot",
+    "B": "UniProtKB/TrEMBL",
+    "C": "GenBank",
+    "D": "GEO"
+   },
+   "answer": "A",
+   "explanation": "Swiss-Prot entries are curated by experts and have reviewed annotation.",
+   "why": {
+    "A": "Correct: Swiss-Prot entries are curated by experts and have reviewed annotation.",
+    "B": "TrEMBL records are automatically annotated and not manually reviewed.",
+    "C": "GenBank is a primary nucleotide archive with submitter-provided annotation and no manual protein curation.",
+    "D": "GEO stores functional genomics data such as expression datasets, not curated protein knowledge."
+   },
+   "topic": "Biological Databases: GenBank, UniProt, PDB"
+  },
+  {
+   "id": "cm-003",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "In a Phred+33 FASTQ quality string \"!!II\", which statement is correct?",
+   "options": {
+    "A": "The first two bases have Q0 and the last two Q40",
+    "B": "All four bases have Q40",
+    "C": "The first two bases have Q40 and the last two Q0",
+    "D": "All four bases have Q33"
+   },
+   "answer": "A",
+   "explanation": "The character ! has ASCII 33, giving Q0, and I has ASCII 73, giving Q40 after subtracting 33.",
+   "why": {
+    "A": "Correct: The character ! has ASCII 33, giving Q0, and I has ASCII 73, giving Q40 after subtracting 33.",
+    "B": "Only the I characters correspond to Q40; the ! characters are the lowest quality score.",
+    "C": "This reverses the order; the string starts with ! (Q0) and ends with I (Q40).",
+    "D": "33 is the offset of the encoding, not the quality of the bases; ! corresponds to Q0 and I to Q40."
+   },
+   "topic": "Sequence Formats"
+  },
+  {
+   "id": "cm-004",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "In global alignment of ACG and AG (match +1, mismatch -1, gap -1), what is the best score?",
+   "options": {
+    "A": "1",
+    "B": "2",
+    "C": "0",
+    "D": "-1"
+   },
+   "answer": "A",
+   "explanation": "Aligning A-A, gap, G-G gives +1 -1 +1 = 1, and no alignment scores better with these parameters.",
+   "why": {
+    "A": "Correct: Aligning A-A, gap, G-G gives +1 -1 +1 = 1, and no alignment scores better with these parameters.",
+    "B": "A score of 2 would need two matches without any gap, which is impossible since the lengths differ.",
+    "C": "A score of 0 is below the optimum, because aligning A-A and G-G with a single gap in the shorter sequence already gives 1.",
+    "D": "A score of -1 would correspond to an alignment with fewer matches than the optimum."
+   },
+   "topic": "Pairwise Alignment and Dynamic Programming"
+  },
+  {
+   "id": "cm-005",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which BLAST output best indicates that a hit is unlikely to have arisen by chance?",
+   "options": {
+    "A": "A very small E-value such as 1e-50",
+    "B": "An E-value of 10",
+    "C": "A low percent identity only",
+    "D": "A short alignment length"
+   },
+   "answer": "A",
+   "explanation": "The E-value is the expected number of chance hits at that score, so tiny values indicate significance.",
+   "why": {
+    "A": "Correct: The E-value is the expected number of chance hits at that score, so tiny values indicate significance.",
+    "B": "An E-value of 10 means ten chance hits are expected, so the hit is not significant.",
+    "C": "Low identity alone does not imply significance, and a long, mildly similar alignment can be significant.",
+    "D": "Short alignments score poorly and are more likely to occur by chance."
+   },
+   "topic": "BLAST and Database Searching"
+  },
+  {
+   "id": "cm-006",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which statement about progressive MSA is correct?",
+   "options": {
+    "A": "Order of alignment follows a guide tree from most similar sequences",
+    "B": "All sequences are aligned in one dynamic programming step",
+    "C": "Gaps added early can be removed freely later",
+    "D": "It requires a known 3-D structure for each sequence"
+   },
+   "answer": "A",
+   "explanation": "The most similar pairs are aligned first and later groups are added according to the guide tree.",
+   "why": {
+    "A": "Correct: The most similar pairs are aligned first and later groups are added according to the guide tree.",
+    "B": "A single exact DP step for many sequences would cost O(n^k), so it is not used.",
+    "C": "Early gaps persist in progressive alignment (\"once a gap, always a gap\").",
+    "D": "Progressive alignment works on sequences alone; structure-based tools are a separate class."
+   },
+   "topic": "Multiple Sequence Alignment"
+  },
+  {
+   "id": "cm-007",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which pairing of method and property is correct?",
+   "options": {
+    "A": "UPGMA: rooted tree that assumes a molecular clock",
+    "B": "Neighbour-joining: assumes a molecular clock",
+    "C": "Maximum parsimony: uses a distance matrix",
+    "D": "Bayesian: no model needed"
+   },
+   "answer": "A",
+   "explanation": "UPGMA averages distances and yields a rooted ultrametric tree that assumes a constant rate.",
+   "why": {
+    "A": "Correct: UPGMA averages distances and yields a rooted ultrametric tree that assumes a constant rate.",
+    "B": "Neighbour-joining does not assume a clock and produces an unrooted tree.",
+    "C": "Parsimony uses character states directly and counts changes without a distance matrix.",
+    "D": "Bayesian inference requires an explicit substitution model and priors."
+   },
+   "topic": "Phylogenetic Analysis"
+  },
+  {
+   "id": "cm-008",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Why must an ORF search of genomic DNA examine the reverse complement as well as the given strand?",
+   "options": {
+    "A": "Genes can lie on either strand, giving six reading frames in total",
+    "B": "Only the reverse strand is ever transcribed",
+    "C": "DNA polymerase reads the reverse strand",
+    "D": "The forward strand contains no stop codons"
+   },
+   "answer": "A",
+   "explanation": "Genes may be encoded on either strand, so three frames on each of the two strands (six in total) must be searched.",
+   "why": {
+    "A": "Correct: Genes may be encoded on either strand, so three frames on each of the two strands (six in total) must be searched.",
+    "B": "Transcription uses the template strand of each individual gene, which can be on either strand, not only the reverse one.",
+    "C": "DNA polymerase reads both strands during replication and is not related to the choice of ORF frames.",
+    "D": "Stop codons occur on both strands by chance, and the frequency of stops is the reason ORFs are short in non-coding DNA."
+   },
+   "topic": "Gene Finding and Motif Finding"
+  },
+  {
+   "id": "cm-009",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which approach is chosen when no template is available and fragment assembly with an energy function is used?",
+   "options": {
+    "A": "Ab initio modelling (for example Rosetta)",
+    "B": "Homology modelling",
+    "C": "Threading",
+    "D": "Sanger sequencing"
+   },
+   "answer": "A",
+   "explanation": "Ab initio or de novo prediction assembles structures from fragments and scores them with energy functions.",
+   "why": {
+    "A": "Correct: Ab initio or de novo prediction assembles structures from fragments and scores them with energy functions.",
+    "B": "Homology modelling needs a template with detectable similarity to the target.",
+    "C": "Threading needs a library of known folds onto which the sequence is fitted.",
+    "D": "Sanger sequencing is a DNA sequencing method and not a structure prediction approach."
+   },
+   "topic": "Protein Structure Prediction"
+  },
+  {
+   "id": "cm-010",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which step normally follows quality control and trimming of DNA reads in a variant discovery pipeline?",
+   "options": {
+    "A": "Alignment to a reference genome with BWA or Bowtie2",
+    "B": "Phylogenetic tree building",
+    "C": "Protein docking",
+    "D": "Primer design"
+   },
+   "answer": "A",
+   "explanation": "Cleaned reads are mapped to the reference, then sorted, duplicate-marked and used for variant calling.",
+   "why": {
+    "A": "Correct: Cleaned reads are mapped to the reference, then sorted, duplicate-marked and used for variant calling.",
+    "B": "Tree building is an evolutionary analysis, not a step in mapping reads for variant discovery.",
+    "C": "Docking involves ligand-protein interaction modelling and is not part of read processing.",
+    "D": "Primer design is carried out before PCR, not after read processing in a sequencing pipeline."
+   },
+   "topic": "Microarray and Sequencing Data Analysis"
+  },
+  {
+   "id": "cm-011",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is the output of this code?",
+   "code": "seqs = [\"ATGC\", \"GGCC\", \"CCCA\"]\nn = 0\nfor s in seqs:\n    gc = (s.count(\"G\") + s.count(\"C\")) / len(s)\n    if gc > 0.5:\n        n += 1\nprint(n)",
+   "lang": "python",
+   "options": {
+    "A": "2",
+    "B": "3",
+    "C": "4",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "The loop counts records with GC content above 50%; in the three records ATGC (50%), GGCC (100%) and CCCA (75%), two exceed 50%.",
+   "why": {
+    "A": "Correct: The loop counts records with GC content above 50%; in the three records ATGC (50%), GGCC (100%) and CCCA (75%), two exceed 50%.",
+    "B": "Three would include ATGC, whose GC fraction is exactly 0.5 and is not greater than 0.5.",
+    "C": "Four exceeds the number of records in the list, so it cannot be the count.",
+    "D": "GGCC and CCCA both have GC above 0.5, so the count cannot be zero."
+   },
+   "topic": "Scripting for Biological Data with Python and Biopython"
+  },
+  {
+   "id": "cm-012",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which statement about the genetic code is correct?",
+   "options": {
+    "A": "It is degenerate, so several codons can specify the same amino acid",
+    "B": "Each codon specifies several amino acids",
+    "C": "It has 20 stop codons",
+    "D": "It differs completely between all species"
+   },
+   "answer": "A",
+   "explanation": "With 64 codons for 20 amino acids and three stops, many amino acids have multiple codons.",
+   "why": {
+    "A": "Correct: With 64 codons for 20 amino acids and three stops, many amino acids have multiple codons.",
+    "B": "The code is unambiguous, so each codon specifies one amino acid or a stop.",
+    "C": "There are only three stop codons (UAA, UAG and UGA) among the 64 codons, not twenty.",
+    "D": "The code is nearly universal across organisms, with small exceptions in mitochondria and some microbes."
+   },
+   "topic": "Introduction to Bioinformatics and Molecular Biology Basics"
+  },
+  {
+   "id": "cm-013",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "The Jukes-Cantor distance is -0.75 ln(1 - 4p/3). Which p-distance value makes the formula undefined (argument of the logarithm zero)?",
+   "options": {
+    "A": "0.75",
+    "B": "0.25",
+    "C": "1.0",
+    "D": "0.5"
+   },
+   "answer": "A",
+   "explanation": "1 - 4p/3 = 0 when p = 0.75, which is the saturation level for random four-state sequences.",
+   "why": {
+    "A": "Correct: 1 - 4p/3 = 0 when p = 0.75, which is the saturation level for random four-state sequences.",
+    "B": "At p = 0.25 the argument is 0.667 and the distance is defined and finite (about 0.30).",
+    "C": "At p = 1.0 the argument is negative, which is also invalid, but the first failure occurs at p = 0.75.",
+    "D": "At p = 0.5 the argument is 0.333 and the distance is defined (about 0.82)."
+   },
+   "topic": "Phylogenetic Analysis"
+  },
+  {
+   "id": "cm-014",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "Which resource is best for finding an experimentally determined 3-D structure of a protein-ligand complex?",
+   "options": {
+    "A": "PDB",
+    "B": "Swiss-Prot",
+    "C": "GEO",
+    "D": "OMIM"
+   },
+   "answer": "A",
+   "explanation": "The Protein Data Bank holds atomic coordinates of macromolecules and their complexes.",
+   "why": {
+    "A": "Correct: The Protein Data Bank holds atomic coordinates of macromolecules and their complexes.",
+    "B": "Swiss-Prot provides curated sequence annotation and does not host coordinate files, though it links to the PDB.",
+    "C": "GEO archives expression data and has no structural coordinates.",
+    "D": "OMIM describes human genes and phenotypes rather than coordinate data."
+   },
+   "topic": "Biological Databases: GenBank, UniProt, PDB"
+  },
+  {
+   "id": "cm-015",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "A researcher has a newly sequenced DNA fragment from an unknown organism and wants to find similar known proteins. Which program fits best?",
+   "options": {
+    "A": "blastx",
+    "B": "blastn",
+    "C": "tblastn",
+    "D": "megablast"
+   },
+   "answer": "A",
+   "explanation": "blastx translates the nucleotide query in six frames and searches a protein database, ideal for unknown coding DNA.",
+   "why": {
+    "A": "Correct: blastx translates the nucleotide query in six frames and searches a protein database, ideal for unknown coding DNA.",
+    "B": "blastn compares nucleotide sequences with a nucleotide database, so it would find only DNA-level similarity.",
+    "C": "tblastn uses a protein query against translated nucleotide data, which is the reverse of this situation.",
+    "D": "megablast is tuned for near-identical nucleotide sequences and would miss divergent homologues."
+   },
+   "topic": "BLAST and Database Searching"
+  }
+ ]
+}

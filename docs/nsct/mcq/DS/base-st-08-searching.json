@@ -1,0 +1,728 @@
+{
+ "course": "DS",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "sr-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What is the precondition for binary search?",
+   "options": {
+    "A": "The array must be sorted",
+    "B": "The array must contain no duplicates",
+    "C": "The array must have even length",
+    "D": "The array must be in a hash table"
+   },
+   "answer": "A",
+   "explanation": "Halving relies on order.",
+   "why": {
+    "A": "Correct: Halving relies on order.",
+    "B": "Duplicates are allowed.",
+    "C": "Length does not matter.",
+    "D": "Hashing is a different method."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What is the time complexity of linear search?",
+   "options": {
+    "A": "O(n)",
+    "B": "O(log n)",
+    "C": "O(1)",
+    "D": "O(n²)"
+   },
+   "answer": "A",
+   "explanation": "Each element may be checked.",
+   "why": {
+    "A": "Correct: Each element may be checked.",
+    "B": "That is binary search.",
+    "C": "That is a hash lookup.",
+    "D": "It is not nested."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-03",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What is the time complexity of binary search?",
+   "options": {
+    "A": "O(log n)",
+    "B": "O(n)",
+    "C": "O(1)",
+    "D": "O(n log n)"
+   },
+   "answer": "A",
+   "explanation": "The range halves every step.",
+   "why": {
+    "A": "Correct: The range halves every step.",
+    "B": "That is linear search.",
+    "C": "That is hash lookup.",
+    "D": "That is sorting."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this code print?",
+   "code": "def bs(a, x):\n    lo, hi = 0, len(a) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if a[mid] == x:\n            return mid\n        if a[mid] < x:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n\nprint(bs([2, 4, 6, 8, 10], 8))",
+   "lang": "python",
+   "options": {
+    "A": "3",
+    "B": "4",
+    "C": "8",
+    "D": "-1"
+   },
+   "answer": "A",
+   "explanation": "The value 8 is at index 3.",
+   "why": {
+    "A": "Correct: The value 8 is at index 3.",
+    "B": "4 is the index of 10.",
+    "C": "8 is the value, not the index.",
+    "D": "8 is present."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "How many comparisons does binary search need at most for 1,000 sorted items?",
+   "options": {
+    "A": "About 10",
+    "B": "About 1,000",
+    "C": "About 500",
+    "D": "About 100"
+   },
+   "answer": "A",
+   "explanation": "The number of halvings is about log₂ 1000, which is roughly 10.",
+   "why": {
+    "A": "Correct: The number of halvings is about log₂ 1000, which is roughly 10.",
+    "B": "That is linear search.",
+    "C": "That is half of linear.",
+    "D": "That is too many."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "How many comparisons does binary search need at most for 1,000,000 sorted items?",
+   "options": {
+    "A": "About 20",
+    "B": "About 1,000",
+    "C": "About 500,000",
+    "D": "About 100"
+   },
+   "answer": "A",
+   "explanation": "The number of halvings is about log₂ 10⁶, which is roughly 20.",
+   "why": {
+    "A": "Correct: The number of halvings is about log₂ 10⁶, which is roughly 20.",
+    "B": "That is far more.",
+    "C": "That is linear territory.",
+    "D": "That is still far more."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "In binary search on [1, 3, 5, 7, 9, 11], searching for 4, what is the sequence of mid values (0-based, integer division)?",
+   "options": {
+    "A": "Indexes 2, then 0, then 1, then not found",
+    "B": "Index 0, then 1, then 2",
+    "C": "Index 5, then 4, then 3",
+    "D": "Index 2 only"
+   },
+   "answer": "A",
+   "explanation": "Start lo=0, hi=5, mid=2 (5 > 4, so hi=1); mid=0 (1 < 4, lo=1); mid=1 (3 < 4, lo=2); lo > hi.",
+   "why": {
+    "A": "Correct: Start lo=0, hi=5, mid=2 (5 > 4, so hi=1); mid=0 (1 < 4, lo=1); mid=1 (3 < 4, lo=2); lo > hi.",
+    "B": "Binary search does not step by one.",
+    "C": "It does not start at the end.",
+    "D": "It continues until lo exceeds hi."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is a bug in mid = (lo + hi) / 2 in languages with fixed-size integers?",
+   "options": {
+    "A": "lo + hi may overflow; use lo + (hi − lo) / 2",
+    "B": "It always returns 0",
+    "C": "It rounds to the wrong half",
+    "D": "It is O(n)"
+   },
+   "answer": "A",
+   "explanation": "Overflow is a real concern for large indexes.",
+   "why": {
+    "A": "Correct: Overflow is a real concern for large indexes.",
+    "B": "It returns the middle.",
+    "C": "Rounding does not change correctness.",
+    "D": "It is still O(1)."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which is the loop condition for the standard binary search with inclusive bounds?",
+   "options": {
+    "A": "lo <= hi",
+    "B": "lo < hi",
+    "C": "lo == hi",
+    "D": "hi < lo"
+   },
+   "answer": "A",
+   "explanation": "The range is empty only when lo > hi.",
+   "why": {
+    "A": "Correct: The range is empty only when lo > hi.",
+    "B": "That misses a one-element range.",
+    "C": "That only handles the final range.",
+    "D": "That is the stop condition."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Searching for a value larger than every item in a sorted array of n items, how many steps does binary search take?",
+   "options": {
+    "A": "About log n",
+    "B": "1",
+    "C": "n",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "The range shrinks to empty after about log₂ n steps.",
+   "why": {
+    "A": "Correct: The range shrinks to empty after about log₂ n steps.",
+    "B": "It needs more than one comparison.",
+    "C": "That is linear search.",
+    "D": "It still performs steps."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "When is linear search a better choice than binary search?",
+   "options": {
+    "A": "When the data is unsorted or very small",
+    "B": "When the data is sorted and huge",
+    "C": "When searching many times",
+    "D": "Never"
+   },
+   "answer": "A",
+   "explanation": "Sorting first costs O(n log n).",
+   "why": {
+    "A": "Correct: Sorting first costs O(n log n).",
+    "B": "Binary search wins there.",
+    "C": "Binary search wins there.",
+    "D": "It is a valid choice."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "You will search an unsorted array of n items k times. Roughly when is sorting first worthwhile?",
+   "options": {
+    "A": "When k is large enough that n log n + k log n beats k·n",
+    "B": "Always",
+    "C": "Never",
+    "D": "Only when n is odd"
+   },
+   "answer": "A",
+   "explanation": "Sorting pays off over many searches.",
+   "why": {
+    "A": "Correct: Sorting pays off over many searches.",
+    "B": "One search does not repay it.",
+    "C": "It can pay off.",
+    "D": "Parity is irrelevant."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What does binary search return in a common variant when the item is absent?",
+   "options": {
+    "A": "−1 or an insertion point",
+    "B": "The last element",
+    "C": "0 always",
+    "D": "An error always"
+   },
+   "answer": "A",
+   "explanation": "Conventions differ by library.",
+   "why": {
+    "A": "Correct: Conventions differ by library.",
+    "B": "No last-element rule exists.",
+    "C": "Zero would look like a hit.",
+    "D": "Most return a sentinel."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which Python module provides binary search on sorted lists?",
+   "options": {
+    "A": "bisect",
+    "B": "heapq",
+    "C": "random",
+    "D": "itertools"
+   },
+   "answer": "A",
+   "explanation": "bisect_left returns an insertion point.",
+   "why": {
+    "A": "Correct: bisect_left returns an insertion point.",
+    "B": "heapq is for heaps.",
+    "C": "random is for randomness.",
+    "D": "itertools is for iteration."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-15",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "With duplicates [1, 2, 2, 2, 3], which variant finds the first occurrence of 2?",
+   "options": {
+    "A": "Lower bound: keep searching left after a match",
+    "B": "Plain binary search stopping at any match",
+    "C": "Linear search from the right",
+    "D": "Binary search on unsorted data"
+   },
+   "answer": "A",
+   "explanation": "A match is recorded and the right edge shrinks.",
+   "why": {
+    "A": "Correct: A match is recorded and the right edge shrinks.",
+    "B": "Plain search may return any 2.",
+    "C": "Linear from the right gives the last.",
+    "D": "Sorting is required."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-16",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is interpolation search?",
+   "options": {
+    "A": "A search that guesses the position by value, good for uniformly distributed sorted data",
+    "B": "A search on linked lists",
+    "C": "A search that uses a hash",
+    "D": "A search that sorts first"
+   },
+   "answer": "A",
+   "explanation": "It estimates where the key should be.",
+   "why": {
+    "A": "Correct: It estimates where the key should be.",
+    "B": "Linked lists lack random access.",
+    "C": "Hashing is a different method.",
+    "D": "It requires sorted data."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the average time of interpolation search on uniformly distributed sorted data?",
+   "options": {
+    "A": "O(log log n)",
+    "B": "O(n)",
+    "C": "O(1)",
+    "D": "O(n²)"
+   },
+   "answer": "A",
+   "explanation": "The probe lands very near the key.",
+   "why": {
+    "A": "Correct: The probe lands very near the key.",
+    "B": "That is linear search.",
+    "C": "That is hashing.",
+    "D": "Not quadratic."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-18",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "How does jump search work on a sorted array of n items?",
+   "options": {
+    "A": "Jump ahead by about √n until the value is passed, then scan back linearly",
+    "B": "Halve the range each time",
+    "C": "Hash the key",
+    "D": "Scan from both ends"
+   },
+   "answer": "A",
+   "explanation": "Total cost is about O(√n).",
+   "why": {
+    "A": "Correct: Total cost is about O(√n).",
+    "B": "That is binary search.",
+    "C": "Hashing is separate.",
+    "D": "Two-ended scans are not jump search."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the time complexity of searching in a hash table on average?",
+   "options": {
+    "A": "O(1)",
+    "B": "O(log n)",
+    "C": "O(n)",
+    "D": "O(n log n)"
+   },
+   "answer": "A",
+   "explanation": "The hash gives the bucket directly.",
+   "why": {
+    "A": "Correct: The hash gives the bucket directly.",
+    "B": "That is binary search.",
+    "C": "That is the worst case.",
+    "D": "That is sorting."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which search would you use on a sorted linked list?",
+   "options": {
+    "A": "Linear search, since there is no index access",
+    "B": "Binary search",
+    "C": "Interpolation search",
+    "D": "Jump search"
+   },
+   "answer": "A",
+   "explanation": "Binary search needs O(1) access to the middle.",
+   "why": {
+    "A": "Correct: Binary search needs O(1) access to the middle.",
+    "B": "Reaching the middle costs O(n).",
+    "C": "Needs random access.",
+    "D": "Needs random access."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Searching a sorted array of 16 items with binary search, what is the maximum number of comparisons?",
+   "options": {
+    "A": "5",
+    "B": "4",
+    "C": "16",
+    "D": "8"
+   },
+   "answer": "A",
+   "explanation": "The maximum is floor(log₂ 16) + 1 = 5 comparisons.",
+   "why": {
+    "A": "Correct: The maximum is floor(log₂ 16) + 1 = 5 comparisons.",
+    "B": "That is log₂ 16, short by one.",
+    "C": "That is linear.",
+    "D": "That is half."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-22",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Binary search on a rotated sorted array [4, 5, 6, 1, 2, 3] can still run in O(log n). What does it check at each step?",
+   "options": {
+    "A": "Which half is properly sorted, and whether the target lies in it",
+    "B": "Whether the array is empty",
+    "C": "The sum of the halves",
+    "D": "The largest element"
+   },
+   "answer": "A",
+   "explanation": "One half is always sorted.",
+   "why": {
+    "A": "Correct: One half is always sorted.",
+    "B": "Emptiness does not narrow the range.",
+    "C": "Sums do not decide direction.",
+    "D": "The maximum alone is not enough."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-23",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the answer to: index of 7 in [1, 3, 5, 7, 9] by binary search?",
+   "options": {
+    "A": "3",
+    "B": "2",
+    "C": "4",
+    "D": "7"
+   },
+   "answer": "A",
+   "explanation": "lo=0, hi=4, mid=2 (5 < 7), lo=3; mid=3 matches.",
+   "why": {
+    "A": "Correct: lo=0, hi=4, mid=2 (5 < 7), lo=3; mid=3 matches.",
+    "B": "That is the index of 5.",
+    "C": "That is the index of 9.",
+    "D": "That is the value."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the space complexity of iterative binary search?",
+   "options": {
+    "A": "O(1)",
+    "B": "O(n)",
+    "C": "O(log n)",
+    "D": "O(n²)"
+   },
+   "answer": "A",
+   "explanation": "Only a few indexes are stored.",
+   "why": {
+    "A": "Correct: Only a few indexes are stored.",
+    "B": "No copy is made.",
+    "C": "That is the recursive call depth.",
+    "D": "No pairs of items are stored."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the space complexity of recursive binary search?",
+   "options": {
+    "A": "O(log n) for the call stack",
+    "B": "O(1)",
+    "C": "O(n)",
+    "D": "O(n²)"
+   },
+   "answer": "A",
+   "explanation": "Each halving adds a frame.",
+   "why": {
+    "A": "Correct: Each halving adds a frame.",
+    "B": "That is the iterative version.",
+    "C": "Depth is only log n.",
+    "D": "Not quadratic."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-26",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "You search for the smallest x such that f(x) is true, where f is false then true over a range. Which method fits?",
+   "options": {
+    "A": "Binary search on the answer",
+    "B": "Linear search only",
+    "C": "Hashing",
+    "D": "Sorting"
+   },
+   "answer": "A",
+   "explanation": "Monotone predicates allow halving.",
+   "why": {
+    "A": "Correct: Monotone predicates allow halving.",
+    "B": "That is slower.",
+    "C": "Hashing needs equality.",
+    "D": "The data is not a list to sort."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-27",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which condition makes binary search give wrong results?",
+   "options": {
+    "A": "The data is not sorted",
+    "B": "The data has even length",
+    "C": "The data has duplicates",
+    "D": "The data holds strings"
+   },
+   "answer": "A",
+   "explanation": "The halving logic assumes order.",
+   "why": {
+    "A": "Correct: The halving logic assumes order.",
+    "B": "Even length works.",
+    "C": "Duplicates still work.",
+    "D": "Strings can be ordered."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-28",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What does this return? bs([1, 3, 5], 5) using the standard algorithm (returns index or −1).",
+   "options": {
+    "A": "2",
+    "B": "1",
+    "C": "0",
+    "D": "-1"
+   },
+   "answer": "A",
+   "explanation": "The last element, 5, sits at index 2 of the three-item list.",
+   "why": {
+    "A": "Correct: The last element, 5, sits at index 2 of the three-item list.",
+    "B": "1 is the index of 3.",
+    "C": "0 is the index of 1.",
+    "D": "5 is present."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-29",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which is true of searching a sorted array for a range of values between a and b?",
+   "options": {
+    "A": "Find the lower bound of a and the upper bound of b, each in O(log n)",
+    "B": "Each value needs O(n)",
+    "C": "Hashing is required",
+    "D": "Sorting is required again"
+   },
+   "answer": "A",
+   "explanation": "The range lies between two positions.",
+   "why": {
+    "A": "Correct: The range lies between two positions.",
+    "B": "That ignores the order.",
+    "C": "Hashing cannot find ranges.",
+    "D": "The array is already sorted."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "sr-30",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which search needs no ordering and works on any list?",
+   "options": {
+    "A": "Linear search",
+    "B": "Binary search",
+    "C": "Interpolation search",
+    "D": "Jump search"
+   },
+   "answer": "A",
+   "explanation": "It only tests equality.",
+   "why": {
+    "A": "Correct: It only tests equality.",
+    "B": "It needs sorted data.",
+    "C": "It needs sorted data.",
+    "D": "It needs sorted data."
+   },
+   "topic": "Searching"
+  }
+ ]
+}

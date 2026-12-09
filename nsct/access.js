@@ -175,7 +175,7 @@ function canTakeTest(acc, test) {
   if (test.tier === 'premium') return !!acc.premium;
   if (test.kind === 'domain_test') {
     // The domain test combines a programme's 3 courses, so it needs all 3.
-    if (acc.courses === 'all') return true;
+    if (acc.standard || acc.courses === 'all') return true;
     const prog = require('./domain-courses').PROGRAMMES.find((p) => p.code === test.programme);
     return !!prog && prog.courses.every((c) => acc.courses.includes(c.code));
   }

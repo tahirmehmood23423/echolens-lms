@@ -430,7 +430,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
   router.post('/tests/:code/start', nsctAuth, async (req, res) => {
     try {
       const { rows: [test] } = await db.query(`
-        SELECT t.id, t.code, t.title, t.kind, t.tier, t.duration_minutes, t.max_attempts_free, c.code AS course_code
+        SELECT t.id, t.code, t.title, t.kind, t.tier, t.duration_minutes, t.max_attempts_free, t.programme, c.code AS course_code
         FROM nsct_tests t LEFT JOIN nsct_courses c ON c.id = t.course_id
         WHERE t.code = $1 AND t.kind IS NOT NULL AND t.tier <> 'retired'`, [req.params.code]);
       if (!test) return res.status(404).json({ error: 'Test not found.' });

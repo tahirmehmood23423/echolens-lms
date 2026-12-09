@@ -886,6 +886,25 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
 
   // ---------- DASHBOARD ----------
 
+  // Light summary for the My Account hub: three small indexed queries instead of the full
+  // per-course progress aggregation that /me/dashboard runs.
+  router.get('/me/summary', nsctAuth, async (req, res) => {
+    try {
+      const userId = req.nsctUser.id;
+      const [att, open, access] = await Promise.all([
+        db.query(`SELECT count(*)::int AS n FROM nsct_attempts a JOIN nsct_tests t ON t.id = a.test_id
+                  WHERE a.user_id = $1 AND a.submitted_at IS NOT NULL AND t.code = 'NSCT-DIAG-01'`, [userId]),
+        db.query(`SELECT count(*)::int AS n FROM nsct_attempts a JOIN nsct_tests t ON t.id = a.test_id
+                  WHERE a.user_id = $1 AND a.submitted_at IS NULL AND t.kind IS NOT NULL AND t.tier <> 'retired'`, [userId]),
+        userAccessSummary(userId),
+      ]);
+      res.json({ diagnostic_attempts: att.rows[0].n, open_tests: open.rows[0].n, access: { products: access.products || [] } });
+    } catch (err) {
+      console.error('NSCT summary error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
+
   router.get('/me/dashboard', nsctAuth, async (req, res) => {
     try {
       const userId = req.nsctUser.id;

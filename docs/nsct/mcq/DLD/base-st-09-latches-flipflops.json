@@ -1,0 +1,246 @@
+{
+ "course": "DLD",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ffl-01",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "In a NOR-based SR latch, what happens when S = R = 1?",
+   "options": {
+    "A": "Both outputs become 0 and the condition is invalid",
+    "B": "The latch toggles",
+    "C": "The latch holds its state",
+    "D": "Both outputs become 1"
+   },
+   "answer": "A",
+   "explanation": "With both inputs 1 each NOR gate outputs 0, so Q = Q' = 0, contradicting complementarity; the state after release is unpredictable.",
+   "why": {
+    "A": "Correct: With both inputs 1 each NOR gate outputs 0, so Q = Q' = 0, contradicting complementarity; the state after release is unpredictable.",
+    "B": "Toggling is a feature of the JK flip-flop, not an SR latch. The right choice is \"Both outputs become 0 and the condition is invalid\" because With both inputs 1 each NOR gate outputs 0, so Q = Q' = 0, contradicting complementarity; the state after release is unpredictable.",
+    "C": "Holding the state happens when S = R = 0, not when both are 1.",
+    "D": "The NOR gates output 0 when any input is 1, so both outputs cannot be 1."
+   },
+   "topic": "Latches and Flip-Flops (Triggered Devices)"
+  },
+  {
+   "id": "ffl-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What does a D flip-flop do on the active clock edge?",
+   "options": {
+    "A": "Q takes the value of D",
+    "B": "Q toggles",
+    "C": "Q resets to 0 always",
+    "D": "Q holds its previous value always"
+   },
+   "answer": "A",
+   "explanation": "A D flip-flop captures the data input at the clock edge, so Q(next) = D.",
+   "why": {
+    "A": "Correct: A D flip-flop captures the data input at the clock edge, so Q(next) = D.",
+    "B": "Toggling is the T (or JK with J = K = 1) behaviour. The right choice is \"Q takes the value of D\" because A D flip-flop captures the data input at the clock edge, so Q(next) = D.",
+    "C": "Resetting happens only with an explicit reset input, not automatically at each clock edge.",
+    "D": "Holding is the behaviour between edges; at the active edge it samples D."
+   },
+   "topic": "Latches and Flip-Flops (Triggered Devices)"
+  },
+  {
+   "id": "ffl-03",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What does a JK flip-flop do for J = K = 1 at a clock edge?",
+   "options": {
+    "A": "Toggles its output",
+    "B": "Sets to 1",
+    "C": "Resets to 0",
+    "D": "Holds its state"
+   },
+   "answer": "A",
+   "explanation": "J = K = 1 makes Q(next) = Q', which is the toggle mode.",
+   "why": {
+    "A": "Correct: J = K = 1 makes Q(next) = Q', which is the toggle mode.",
+    "B": "Setting needs J = 1 and K = 0. The right choice is \"Toggles its output\" because J = K = 1 makes Q(next) = Q', which is the toggle mode.",
+    "C": "Resetting needs J = 0 and K = 1. The right choice is \"Toggles its output\" because J = K = 1 makes Q(next) = Q', which is the toggle mode.",
+    "D": "Holding needs J = K = 0. The right choice is \"Toggles its output\" because J = K = 1 makes Q(next) = Q', which is the toggle mode."
+   },
+   "topic": "Latches and Flip-Flops (Triggered Devices)"
+  },
+  {
+   "id": "ffl-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the characteristic equation of a T flip-flop?",
+   "options": {
+    "A": "Q+ = T xor Q",
+    "B": "Q+ = T",
+    "C": "Q+ = T Q",
+    "D": "Q+ = T + Q"
+   },
+   "answer": "A",
+   "explanation": "When T = 1 the output toggles and when T = 0 it holds, which is Q+ = T xor Q.",
+   "why": {
+    "A": "Correct: When T = 1 the output toggles and when T = 0 it holds, which is Q+ = T xor Q.",
+    "B": "Q+ = T is the D flip-flop equation. The right choice is \"Q+ = T xor Q\" because When T = 1 the output toggles and when T = 0 it holds, which is Q+ = T xor Q.",
+    "C": "T AND Q cannot toggle, since Q+ would never become 1 from Q = 0.",
+    "D": "T OR Q could never return to 0 once Q is 1. The right choice is \"Q+ = T xor Q\" because When T = 1 the output toggles and when T = 0 it holds, which is Q+ = T xor Q."
+   },
+   "topic": "Latches and Flip-Flops (Triggered Devices)"
+  },
+  {
+   "id": "ffl-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What is the key difference between a latch and a flip-flop?",
+   "options": {
+    "A": "A latch is level-sensitive whereas a flip-flop is edge-triggered",
+    "B": "A latch is faster",
+    "C": "A flip-flop has no clock",
+    "D": "A latch has more states"
+   },
+   "answer": "A",
+   "explanation": "A latch is transparent for the whole enable level; a flip-flop samples only at a clock edge.",
+   "why": {
+    "A": "Correct: A latch is transparent for the whole enable level; a flip-flop samples only at a clock edge.",
+    "B": "Speed is not the defining difference; both are fast but differ in timing behaviour.",
+    "C": "Flip-flops are clocked, so they do have a clock input. The right choice is \"A latch is level-sensitive whereas a flip-flop is edge-triggered\" because A latch is transparent for the whole enable level; a flip-flop samples only at a clock edge.",
+    "D": "Both store a single bit and have two stable states. The right choice is \"A latch is level-sensitive whereas a flip-flop is edge-triggered\" because A latch is transparent for the whole enable level; a flip-flop samples only at a clock edge."
+   },
+   "topic": "Latches and Flip-Flops (Triggered Devices)"
+  },
+  {
+   "id": "ffl-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does the setup time of a flip-flop specify?",
+   "options": {
+    "A": "The time the data must be stable before the active clock edge",
+    "B": "The time data must remain stable after the edge",
+    "C": "The delay from clock to output",
+    "D": "The clock period"
+   },
+   "answer": "A",
+   "explanation": "Setup time is the minimum interval before the clock edge during which D must stay stable.",
+   "why": {
+    "A": "Correct: Setup time is the minimum interval before the clock edge during which D must stay stable.",
+    "B": "Stability after the edge is the hold time. The right choice is \"The time the data must be stable before the active clock edge\" because Setup time is the minimum interval before the clock edge during which D must stay stable.",
+    "C": "The delay from clock edge to the output is the clock-to-Q delay.",
+    "D": "The clock period is set by the timing path and is not itself a setup specification."
+   },
+   "topic": "Latches and Flip-Flops (Triggered Devices)"
+  },
+  {
+   "id": "ffl-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the characteristic equation of the JK flip-flop?",
+   "options": {
+    "A": "Q+ = J Q' + K' Q",
+    "B": "Q+ = J K",
+    "C": "Q+ = J + K",
+    "D": "Q+ = J xor K"
+   },
+   "answer": "A",
+   "explanation": "It sets on J, holds when K' with Q, and toggles when J = K = 1, giving Q+ = JQ' + K'Q.",
+   "why": {
+    "A": "Correct: It sets on J, holds when K' with Q, and toggles when J = K = 1, giving Q+ = JQ' + K'Q.",
+    "B": "JK is only 1 when both inputs are 1, which does not describe set or hold behaviour.",
+    "C": "J + K would give 1 even for reset (J = 0, K = 1), which should give 0.",
+    "D": "J xor K would give 1 for reset condition J = 0, K = 1. The right choice is \"Q+ = J Q' + K' Q\" because It sets on J, holds when K' with Q, and toggles when J = K = 1, giving Q+ = JQ' + K'Q."
+   },
+   "topic": "Latches and Flip-Flops (Triggered Devices)"
+  },
+  {
+   "id": "ffl-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "What is the race-around condition?",
+   "options": {
+    "A": "A level-triggered JK with J = K = 1 toggling repeatedly while the clock is high",
+    "B": "A glitch in a decoder",
+    "C": "Two clocks arriving together",
+    "D": "A synchronous reset"
+   },
+   "answer": "A",
+   "explanation": "If the clock pulse is longer than the propagation delay, the output toggles multiple times; master-slave or edge-triggered designs prevent it.",
+   "why": {
+    "A": "Correct: If the clock pulse is longer than the propagation delay, the output toggles multiple times; master-slave or edge-triggered designs prevent it.",
+    "B": "Glitches in decoders are hazards, which are a combinational effect.",
+    "C": "Skew between two clocks is a different timing problem. The right choice is \"A level-triggered JK with J = K = 1 toggling repeatedly while the clock is high\" because If the clock pulse is longer than the propagation delay, the output toggles multiple times; master-slave or edge-triggered designs prevent it.",
+    "D": "A synchronous reset is a controlled input, not an uncontrolled oscillation."
+   },
+   "topic": "Latches and Flip-Flops (Triggered Devices)"
+  },
+  {
+   "id": "ffl-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "How can a T flip-flop be built from a D flip-flop?",
+   "options": {
+    "A": "D = T xor Q",
+    "B": "D = T",
+    "C": "D = T Q",
+    "D": "D = T'"
+   },
+   "answer": "A",
+   "explanation": "The D flip-flop must receive Q' when T = 1 and Q when T = 0, which is D = T xor Q.",
+   "why": {
+    "A": "Correct: The D flip-flop must receive Q' when T = 1 and Q when T = 0, which is D = T xor Q.",
+    "B": "D = T makes Q equal T after each clock rather than toggling.",
+    "C": "D = T AND Q would only ever clear Q, never set it. The right choice is \"D = T xor Q\" because The D flip-flop must receive Q' when T = 1 and Q when T = 0, which is D = T xor Q.",
+    "D": "D = T' just inverts the T input and has nothing to do with Q."
+   },
+   "topic": "Latches and Flip-Flops (Triggered Devices)"
+  },
+  {
+   "id": "ffl-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does the hold time specify?",
+   "options": {
+    "A": "How long data must remain stable after the active clock edge",
+    "B": "How long before the edge data must arrive",
+    "C": "The time between two clock pulses",
+    "D": "The delay through the flip-flop"
+   },
+   "answer": "A",
+   "explanation": "Hold time is the minimum duration D must remain unchanged after the active edge.",
+   "why": {
+    "A": "Correct: Hold time is the minimum duration D must remain unchanged after the active edge.",
+    "B": "Arriving before the edge is the setup time. The right choice is \"How long data must remain stable after the active clock edge\" because Hold time is the minimum duration D must remain unchanged after the active edge.",
+    "C": "The time between pulses is the clock period. The right choice is \"How long data must remain stable after the active clock edge\" because Hold time is the minimum duration D must remain unchanged after the active edge.",
+    "D": "The delay through the flip-flop is the clock-to-Q propagation delay."
+   },
+   "topic": "Latches and Flip-Flops (Triggered Devices)"
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "course": "DLD",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "qmc-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "How does the Quine-McCluskey method group minterms at the start?",
+   "options": {
+    "A": "By the number of 1s in their binary representation",
+    "B": "By their decimal value in ascending order only",
+    "C": "By the number of variables",
+    "D": "By their parity of index only"
+   },
+   "answer": "A",
+   "explanation": "Minterms are grouped by the count of 1s because only terms differing in one bit (hence one extra 1) can combine.",
+   "why": {
+    "A": "Correct: Minterms are grouped by the count of 1s because only terms differing in one bit (hence one extra 1) can combine.",
+    "B": "Ordering only by decimal value does not reveal which minterms differ in a single bit, which is what combining needs.",
+    "C": "All minterms have the same number of variables, so that cannot be used to separate them into useful groups.",
+    "D": "Index parity does not tell whether two minterms differ in exactly one bit position, so it is not the grouping key."
+   },
+   "topic": "Simplification: Quine–McCluskey Method"
+  },
+  {
+   "id": "qmc-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What results from combining minterms 0101 and 0111 in the QM method?",
+   "options": {
+    "A": "01-1",
+    "B": "0-11",
+    "C": "-101",
+    "D": "01-0"
+   },
+   "answer": "A",
+   "explanation": "They differ only in the third bit from the left, which is replaced by a dash: 01-1.",
+   "why": {
+    "A": "Correct: They differ only in the third bit from the left, which is replaced by a dash: 01-1.",
+    "B": "0-11 puts the dash in the second position, but the minterms agree there and differ in the third bit.",
+    "C": "-101 puts the dash in the first position, but both minterms have 0 there; they differ elsewhere.",
+    "D": "01-0 changes the last bit to 0 but both minterms have a 1 there, so that term does not represent them."
+   },
+   "topic": "Simplification: Quine–McCluskey Method"
+  },
+  {
+   "id": "qmc-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the purpose of the prime implicant chart in the QM method?",
+   "options": {
+    "A": "To select a minimal set of prime implicants that covers all minterms",
+    "B": "To list the minterms in Gray code",
+    "C": "To convert SOP to POS",
+    "D": "To check for static hazards"
+   },
+   "answer": "A",
+   "explanation": "The chart has prime implicants as rows and minterms as columns; essential PIs are chosen first, then others to cover the rest at minimum cost.",
+   "why": {
+    "A": "Correct: The chart has prime implicants as rows and minterms as columns; essential PIs are chosen first, then others to cover the rest at minimum cost.",
+    "B": "Gray code ordering is the K-map layout technique, not what the PI chart is for.",
+    "C": "SOP to POS conversion is done by complementing or grouping zeros, not through the PI chart.",
+    "D": "Hazard checking is a timing analysis of a finished circuit, unrelated to selecting a minimal cover."
+   },
+   "topic": "Simplification: Quine–McCluskey Method"
+  },
+  {
+   "id": "qmc-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Why is Quine-McCluskey preferred over K-maps for functions with many variables?",
+   "options": {
+    "A": "It is systematic and can be programmed on a computer",
+    "B": "It always needs fewer steps by hand",
+    "C": "It needs no prime implicants",
+    "D": "It works only for 3-variable functions"
+   },
+   "answer": "A",
+   "explanation": "The tabular procedure has no visual pattern recognition, so it can be automated for any number of variables.",
+   "why": {
+    "A": "Correct: The tabular procedure has no visual pattern recognition, so it can be automated for any number of variables.",
+    "B": "By hand QM is usually more laborious than a K-map for 3 or 4 variables; its strength is automation, not speed by hand.",
+    "C": "QM relies on prime implicants and builds the PI chart from them, so it certainly uses them.",
+    "D": "QM is designed for any number of variables, not only three; K-maps become impractical beyond five or six."
+   },
+   "topic": "Simplification: Quine–McCluskey Method"
+  },
+  {
+   "id": "qmc-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which pair of minterms can be compared in the first QM combining step?",
+   "options": {
+    "A": "0110 and 0111",
+    "B": "0110 and 1001",
+    "C": "0001 and 0111",
+    "D": "0000 and 0011"
+   },
+   "answer": "A",
+   "explanation": "Only terms in adjacent groups (number of 1s differing by one) can differ in one bit; 0110 has two 1s and 0111 has three.",
+   "why": {
+    "A": "Correct: Only terms in adjacent groups (number of 1s differing by one) can differ in one bit; 0110 has two 1s and 0111 has three.",
+    "B": "0110 and 1001 both have two 1s, so they are in the same group, and they differ in four bits.",
+    "C": "0001 has one 1 and 0111 has three 1s; the groups are not adjacent and the terms differ in two bits.",
+    "D": "0000 and 0011 differ in two bit positions, so they cannot combine into a single-dash term."
+   },
+   "topic": "Simplification: Quine–McCluskey Method"
+  },
+  {
+   "id": "qmc-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What does it mean when a term is NOT checked after the combining passes?",
+   "options": {
+    "A": "It is a prime implicant",
+    "B": "It is an essential minterm",
+    "C": "It is a don't-care",
+    "D": "It is redundant and discarded"
+   },
+   "answer": "A",
+   "explanation": "A term that cannot be combined with any other is left unchecked and is a prime implicant.",
+   "why": {
+    "A": "Correct: A term that cannot be combined with any other is left unchecked and is a prime implicant.",
+    "B": "Essential status is decided later in the PI chart, depending on unique coverage, and not by the checking mark.",
+    "C": "Don't-care status comes from the problem statement; it is not determined by a failure to combine.",
+    "D": "Unchecked terms are exactly those that are kept, because they are the prime implicants."
+   },
+   "topic": "Simplification: Quine–McCluskey Method"
+  },
+  {
+   "id": "qmc-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "How do you recognise an essential prime implicant in the PI chart?",
+   "options": {
+    "A": "A minterm column with a single X",
+    "B": "A row with the most X marks",
+    "C": "A column with all X marks",
+    "D": "A row with no X marks"
+   },
+   "answer": "A",
+   "explanation": "If a minterm is covered by only one prime implicant, that PI is essential and must be selected.",
+   "why": {
+    "A": "Correct: If a minterm is covered by only one prime implicant, that PI is essential and must be selected.",
+    "B": "A row with many Xs covers many minterms but may still be replaceable by other PIs.",
+    "C": "A column full of Xs means that minterm is covered by every PI and shows no unique coverage.",
+    "D": "A row with no Xs covers no required minterms and so is never needed."
+   },
+   "topic": "Simplification: Quine–McCluskey Method"
+  },
+  {
+   "id": "qmc-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "How are don't-care minterms handled in the QM method?",
+   "options": {
+    "A": "Included in the combining stage but not required to be covered in the PI chart",
+    "B": "Excluded from everything",
+    "C": "Treated as required minterms",
+    "D": "Converted into maxterms"
+   },
+   "answer": "A",
+   "explanation": "Including them lets prime implicants grow larger, but the chart only demands coverage of true minterms.",
+   "why": {
+    "A": "Correct: Including them lets prime implicants grow larger, but the chart only demands coverage of true minterms.",
+    "B": "Excluding them would lose the simplification benefit that makes don't-cares useful.",
+    "C": "Treating them as required would force extra terms to cover cells that can be either value.",
+    "D": "Converting to maxterms mixes up the POS and SOP viewpoints and does not describe their handling."
+   },
+   "topic": "Simplification: Quine–McCluskey Method"
+  },
+  {
+   "id": "qmc-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which two terms can be combined in QM?",
+   "options": {
+    "A": "-010 and -011",
+    "B": "0-10 and 01-0",
+    "C": "-010 and 0-10",
+    "D": "1-10 and 01-0"
+   },
+   "answer": "A",
+   "explanation": "Terms must have dashes in the same position and differ in exactly one other bit; -010 and -011 give -01-.",
+   "why": {
+    "A": "Correct: Terms must have dashes in the same position and differ in exactly one other bit; -010 and -011 give -01-.",
+    "B": "0-10 and 01-0 have their dashes in different positions, so they cannot be merged.",
+    "C": "-010 and 0-10 have dashes in different positions as well and are not comparable.",
+    "D": "1-10 and 01-0 also have mismatched dash positions and cover different sets of minterms."
+   },
+   "topic": "Simplification: Quine–McCluskey Method"
+  },
+  {
+   "id": "qmc-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "What does the QM term 1-0- stand for on 4 variables ABCD?",
+   "options": {
+    "A": "AC'",
+    "B": "A C",
+    "C": "B D",
+    "D": "A'C"
+   },
+   "answer": "A",
+   "explanation": "Position 1 (A) is 1, position 3 (C) is 0 and positions 2 and 4 are dashes, giving the product AC'.",
+   "why": {
+    "A": "Correct: Position 1 (A) is 1, position 3 (C) is 0 and positions 2 and 4 are dashes, giving the product AC'.",
+    "B": "AC would need C = 1, but the third position is 0. The right choice is \"AC'\" because Position 1 (A) is 1, position 3 (C) is 0 and positions 2 and 4 are dashes, giving the product AC'.",
+    "C": "BD would be written -1-1; the given term has fixed bits in positions 1 and 3.",
+    "D": "A'C would need A = 0 and C = 1, which is the opposite of the given pattern."
+   },
+   "topic": "Simplification: Quine–McCluskey Method"
+  }
+ ]
+}

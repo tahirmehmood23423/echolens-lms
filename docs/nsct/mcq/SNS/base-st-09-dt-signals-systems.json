@@ -1,0 +1,246 @@
+{
+ "course": "SNS",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "dts-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What is the highest distinct DT frequency?",
+   "options": {
+    "A": "pi rad/sample",
+    "B": "2 pi rad/sample",
+    "C": "pi/2 rad/sample",
+    "D": "1 rad/sample"
+   },
+   "answer": "A",
+   "explanation": "DT frequency is periodic with period 2 pi, so the distinct range is (-pi, pi] and pi is the highest.",
+   "why": {
+    "A": "Correct: DT frequency is periodic with period 2 pi, so the distinct range is (-pi, pi] and pi is the highest.",
+    "B": "2 pi is identical to 0 in DT. The right choice is \"pi rad/sample\" because DT frequency is periodic with period 2 pi, so the distinct range is (-pi, pi] and pi is the highest.",
+    "C": "pi/2 is a quarter of the sampling rate, not the maximum. The right choice is \"pi rad/sample\" because DT frequency is periodic with period 2 pi, so the distinct range is (-pi, pi] and pi is the highest.",
+    "D": "1 rad/sample is just an arbitrary value. The right choice is \"pi rad/sample\" because DT frequency is periodic with period 2 pi, so the distinct range is (-pi, pi] and pi is the highest."
+   },
+   "topic": "Discrete-Time Signals and Systems"
+  },
+  {
+   "id": "dts-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A 1 kHz tone is sampled at fs = 8 kHz. What is the DT frequency?",
+   "options": {
+    "A": "pi/4 rad/sample",
+    "B": "pi/8 rad/sample",
+    "C": "pi/2 rad/sample",
+    "D": "1/8 rad/sample"
+   },
+   "answer": "A",
+   "explanation": "Omega = 2 pi f / fs = 2 pi x 1000 / 8000 = pi/4.",
+   "why": {
+    "A": "Correct: Omega = 2 pi f / fs = 2 pi x 1000 / 8000 = pi/4.",
+    "B": "pi/8 would result from forgetting the factor 2. The right choice is \"pi/4 rad/sample\" because Omega = 2 pi f / fs = 2 pi x 1000 / 8000 = pi/4.",
+    "C": "pi/2 would correspond to a 2 kHz tone. The right choice is \"pi/4 rad/sample\" because Omega = 2 pi f / fs = 2 pi x 1000 / 8000 = pi/4.",
+    "D": "1/8 is the cycles per sample, not radians. The right choice is \"pi/4 rad/sample\" because Omega = 2 pi f / fs = 2 pi x 1000 / 8000 = pi/4."
+   },
+   "topic": "Discrete-Time Signals and Systems"
+  },
+  {
+   "id": "dts-03",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Is y[n] = 0.5 y[n - 1] + x[n] an FIR or IIR system?",
+   "options": {
+    "A": "IIR, because it uses feedback from past outputs",
+    "B": "FIR, because it is causal",
+    "C": "FIR, because it is linear",
+    "D": "Neither"
+   },
+   "answer": "A",
+   "explanation": "Recursion on past outputs makes the impulse response infinite in length.",
+   "why": {
+    "A": "Correct: Recursion on past outputs makes the impulse response infinite in length.",
+    "B": "Causality does not make a system FIR. The right choice is \"IIR, because it uses feedback from past outputs\" because Recursion on past outputs makes the impulse response infinite in length.",
+    "C": "Linearity is unrelated to the impulse response length. The right choice is \"IIR, because it uses feedback from past outputs\" because Recursion on past outputs makes the impulse response infinite in length.",
+    "D": "It is IIR, so it does belong to one of the two classes. The right choice is \"IIR, because it uses feedback from past outputs\" because Recursion on past outputs makes the impulse response infinite in length."
+   },
+   "topic": "Discrete-Time Signals and Systems"
+  },
+  {
+   "id": "dts-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the impulse response of y[n] = 0.5 y[n - 1] + x[n]?",
+   "options": {
+    "A": "(0.5)^n u[n]",
+    "B": "(2)^n u[n]",
+    "C": "0.5 delta[n]",
+    "D": "u[n]"
+   },
+   "answer": "A",
+   "explanation": "Feeding in delta[n] gives h[0] = 1, h[1] = 0.5, h[2] = 0.25 and so on.",
+   "why": {
+    "A": "Correct: Feeding in delta[n] gives h[0] = 1, h[1] = 0.5, h[2] = 0.25 and so on.",
+    "B": "(2)^n u[n] would grow without bound. The right choice is \"(0.5)^n u[n]\" because Feeding in delta[n] gives h[0] = 1, h[1] = 0.5, h[2] = 0.25 and so on.",
+    "C": "0.5 delta[n] has finite length, which feedback would not produce.",
+    "D": "u[n] would correspond to a coefficient of 1 in the feedback."
+   },
+   "topic": "Discrete-Time Signals and Systems"
+  },
+  {
+   "id": "dts-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Is the moving average y[n] = (x[n] + x[n - 1]) / 2 FIR or IIR, and is it stable?",
+   "options": {
+    "A": "FIR and always stable",
+    "B": "IIR and unstable",
+    "C": "IIR and stable",
+    "D": "FIR and unstable"
+   },
+   "answer": "A",
+   "explanation": "It has only two non-zero impulse response samples, so it is FIR and stable.",
+   "why": {
+    "A": "Correct: It has only two non-zero impulse response samples, so it is FIR and stable.",
+    "B": "It has no feedback, so it is not IIR. The right choice is \"FIR and always stable\" because It has only two non-zero impulse response samples, so it is FIR and stable.",
+    "C": "Finite-length responses are always absolutely summable. The right choice is \"FIR and always stable\" because It has only two non-zero impulse response samples, so it is FIR and stable.",
+    "D": "A two-tap FIR cannot be unstable. The right choice is \"FIR and always stable\" because It has only two non-zero impulse response samples, so it is FIR and stable."
+   },
+   "topic": "Discrete-Time Signals and Systems"
+  },
+  {
+   "id": "dts-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A 1024-point DFT is taken at fs = 8000 Hz. What is the frequency resolution?",
+   "options": {
+    "A": "7.8125 Hz",
+    "B": "8 Hz",
+    "C": "1024 Hz",
+    "D": "0.125 Hz"
+   },
+   "answer": "A",
+   "explanation": "Resolution = fs / N = 8000 / 1024 = 7.8125 Hz.",
+   "why": {
+    "A": "Correct: Resolution = fs / N = 8000 / 1024 = 7.8125 Hz.",
+    "B": "8 Hz would result from rounding or fs/1000. The right choice is \"7.8125 Hz\" because Resolution = fs / N = 8000 / 1024 = 7.8125 Hz.",
+    "C": "1024 Hz is the number of points, not the resolution. The right choice is \"7.8125 Hz\" because Resolution = fs / N = 8000 / 1024 = 7.8125 Hz.",
+    "D": "0.125 Hz is the reciprocal of 8, which is not fs/N. The right choice is \"7.8125 Hz\" because Resolution = fs / N = 8000 / 1024 = 7.8125 Hz."
+   },
+   "topic": "Discrete-Time Signals and Systems"
+  },
+  {
+   "id": "dts-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What is the complexity of the FFT?",
+   "options": {
+    "A": "O(N log N)",
+    "B": "O(N^2)",
+    "C": "O(N)",
+    "D": "O(log N)"
+   },
+   "answer": "A",
+   "explanation": "The FFT reduces the DFT cost from N^2 to N log N operations.",
+   "why": {
+    "A": "Correct: The FFT reduces the DFT cost from N^2 to N log N operations.",
+    "B": "O(N^2) is the direct DFT cost. The right choice is \"O(N log N)\" because The FFT reduces the DFT cost from N^2 to N log N operations.",
+    "C": "O(N) is impossible since every output depends on all inputs.",
+    "D": "O(log N) is far too small for N outputs. The right choice is \"O(N log N)\" because The FFT reduces the DFT cost from N^2 to N log N operations."
+   },
+   "topic": "Discrete-Time Signals and Systems"
+  },
+  {
+   "id": "dts-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Multiplying the DFTs of two sequences of lengths N1 and N2 corresponds to which operation, and what size is needed to get linear convolution?",
+   "options": {
+    "A": "Circular convolution; zero-pad to at least N1 + N2 - 1",
+    "B": "Linear convolution; no padding",
+    "C": "Circular convolution; zero-pad to N1",
+    "D": "Correlation only"
+   },
+   "answer": "A",
+   "explanation": "DFT products correspond to circular convolution; padding to N1 + N2 - 1 avoids wraparound.",
+   "why": {
+    "A": "Correct: DFT products correspond to circular convolution; padding to N1 + N2 - 1 avoids wraparound.",
+    "B": "Without padding the result is wrapped. The right choice is \"Circular convolution; zero-pad to at least N1 + N2 - 1\" because DFT products correspond to circular convolution; padding to N1 + N2 - 1 avoids wraparound.",
+    "C": "Padding to N1 is not enough to hold the full result. The right choice is \"Circular convolution; zero-pad to at least N1 + N2 - 1\" because DFT products correspond to circular convolution; padding to N1 + N2 - 1 avoids wraparound.",
+    "D": "Correlation uses a conjugate in the product. The right choice is \"Circular convolution; zero-pad to at least N1 + N2 - 1\" because DFT products correspond to circular convolution; padding to N1 + N2 - 1 avoids wraparound."
+   },
+   "topic": "Discrete-Time Signals and Systems"
+  },
+  {
+   "id": "dts-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Where does the autocorrelation of a signal peak?",
+   "options": {
+    "A": "At lag 0",
+    "B": "At lag 1",
+    "C": "At the fundamental period only",
+    "D": "At infinity"
+   },
+   "answer": "A",
+   "explanation": "A signal is most similar to itself with no shift; r[0] equals the energy.",
+   "why": {
+    "A": "Correct: A signal is most similar to itself with no shift; r[0] equals the energy.",
+    "B": "Lag 1 gives lower or equal similarity. The right choice is \"At lag 0\" because A signal is most similar to itself with no shift; r[0] equals the energy.",
+    "C": "Periodic signals also have peaks at the period, but equal to the lag 0 value, not larger.",
+    "D": "Correlation does not grow with lag. The right choice is \"At lag 0\" because A signal is most similar to itself with no shift; r[0] equals the energy."
+   },
+   "topic": "Discrete-Time Signals and Systems"
+  },
+  {
+   "id": "dts-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the period of the DTFT X(e^(j Omega)) in Omega?",
+   "options": {
+    "A": "2 pi",
+    "B": "pi",
+    "C": "1",
+    "D": "Infinite"
+   },
+   "answer": "A",
+   "explanation": "Since e^(-j Omega n) is periodic with period 2 pi in Omega, so is the DTFT.",
+   "why": {
+    "A": "Correct: Since e^(-j Omega n) is periodic with period 2 pi in Omega, so is the DTFT.",
+    "B": "pi would only be half the period. The right choice is \"2 pi\" because Since e^(-j Omega n) is periodic with period 2 pi in Omega, so is the DTFT.",
+    "C": "1 is not related to a radian period. The right choice is \"2 pi\" because Since e^(-j Omega n) is periodic with period 2 pi in Omega, so is the DTFT.",
+    "D": "The DTFT is not aperiodic in Omega. The right choice is \"2 pi\" because Since e^(-j Omega n) is periodic with period 2 pi in Omega, so is the DTFT."
+   },
+   "topic": "Discrete-Time Signals and Systems"
+  }
+ ]
+}

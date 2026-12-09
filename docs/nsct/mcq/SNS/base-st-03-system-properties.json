@@ -1,0 +1,246 @@
+{
+ "course": "SNS",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "spr-01",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which system is linear?",
+   "options": {
+    "A": "y(t) = 2 x(t)",
+    "B": "y(t) = x(t)^2",
+    "C": "y(t) = x(t) + 1",
+    "D": "y(t) = |x(t)|"
+   },
+   "answer": "A",
+   "explanation": "Scaling by a constant satisfies superposition and gives zero output for zero input.",
+   "why": {
+    "A": "Correct: Scaling by a constant satisfies superposition and gives zero output for zero input.",
+    "B": "Squaring is non-linear because (x1 + x2)^2 differs from x1^2 + x2^2.",
+    "C": "Adding the constant 1 gives non-zero output for zero input, violating linearity.",
+    "D": "The absolute value is non-linear since |x1 + x2| is not generally |x1| + |x2|."
+   },
+   "topic": "System Properties"
+  },
+  {
+   "id": "spr-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which system is time-invariant?",
+   "options": {
+    "A": "y(t) = x(t - 1)",
+    "B": "y(t) = t x(t)",
+    "C": "y(t) = x(2t)",
+    "D": "y(t) = x(-t)"
+   },
+   "answer": "A",
+   "explanation": "A fixed delay commutes with any input shift, so it is time-invariant.",
+   "why": {
+    "A": "Correct: A fixed delay commutes with any input shift, so it is time-invariant.",
+    "B": "The explicit factor t makes the behaviour depend on absolute time, so it is time-varying.",
+    "C": "Scaling the time axis by 2 breaks time invariance. The right choice is \"y(t) = x(t - 1)\" because A fixed delay commutes with any input shift, so it is time-invariant.",
+    "D": "Time reversal breaks time invariance because a delayed input produces an advanced output."
+   },
+   "topic": "System Properties"
+  },
+  {
+   "id": "spr-03",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Is y[n] = x[n] + x[n + 1] causal?",
+   "options": {
+    "A": "No, since it uses a future input sample x[n + 1]",
+    "B": "Yes, since it is linear",
+    "C": "Yes, since it is a difference equation",
+    "D": "Yes, since it is time-invariant"
+   },
+   "answer": "A",
+   "explanation": "Causality requires that the output depend only on present and past inputs; x[n + 1] is a future value.",
+   "why": {
+    "A": "Correct: Causality requires that the output depend only on present and past inputs; x[n + 1] is a future value.",
+    "B": "Linearity is independent of causality; the system is linear but still non-causal.",
+    "C": "Being described by a difference equation does not guarantee causality.",
+    "D": "Time invariance is a different property and has no bearing on dependence on future inputs."
+   },
+   "topic": "System Properties"
+  },
+  {
+   "id": "spr-04",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Is the accumulator y[n] = sum of x[k] for k from -infinity to n BIBO stable?",
+   "options": {
+    "A": "No, a bounded input such as u[n] produces an unbounded output",
+    "B": "Yes, because it is causal",
+    "C": "Yes, because it is linear",
+    "D": "Yes, because the sum is finite"
+   },
+   "answer": "A",
+   "explanation": "With x[n] = u[n] the output grows as n + 1 without limit, so it is unstable.",
+   "why": {
+    "A": "Correct: With x[n] = u[n] the output grows as n + 1 without limit, so it is unstable.",
+    "B": "Causality does not imply stability; many causal systems are unstable.",
+    "C": "Linearity does not ensure bounded outputs either. The right choice is \"No, a bounded input such as u[n] produces an unbounded output\" because With x[n] = u[n] the output grows as n + 1 without limit, so it is unstable.",
+    "D": "The sum has infinitely many terms, so it is not automatically finite."
+   },
+   "topic": "System Properties"
+  },
+  {
+   "id": "spr-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "The system y(t) = x(t)^2 is",
+   "options": {
+    "A": "Non-linear, memoryless and time-invariant",
+    "B": "Linear and memoryless",
+    "C": "Linear and time-varying",
+    "D": "Non-linear and time-varying"
+   },
+   "answer": "A",
+   "explanation": "Squaring breaks superposition, depends only on the current input, and does not change under a shift.",
+   "why": {
+    "A": "Correct: Squaring breaks superposition, depends only on the current input, and does not change under a shift.",
+    "B": "It is not linear because scaling the input by a scales the output by a^2.",
+    "C": "It is not linear, so the description \"linear\" fails even though it is memoryless.",
+    "D": "It is time-invariant because a shifted input gives an equally shifted output."
+   },
+   "topic": "System Properties"
+  },
+  {
+   "id": "spr-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Which system is memoryless?",
+   "options": {
+    "A": "y(t) = sin(x(t))",
+    "B": "y(t) = x(t - 1)",
+    "C": "y(t) = integral of x from -infinity to t",
+    "D": "y(t) = x(t) + x(t - 2)"
+   },
+   "answer": "A",
+   "explanation": "The output at time t depends only on the input at the same instant t.",
+   "why": {
+    "A": "Correct: The output at time t depends only on the input at the same instant t.",
+    "B": "A one-unit delay needs the past value of the input. The right choice is \"y(t) = sin(x(t))\" because The output at time t depends only on the input at the same instant t.",
+    "C": "An integrator accumulates all past values and so has memory.",
+    "D": "The term x(t - 2) requires past input, so it has memory. The right choice is \"y(t) = sin(x(t))\" because The output at time t depends only on the input at the same instant t."
+   },
+   "topic": "System Properties"
+  },
+  {
+   "id": "spr-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the condition for BIBO stability of an LTI system?",
+   "options": {
+    "A": "The integral of |h(t)| is finite",
+    "B": "h(t) is zero for t < 0",
+    "C": "h(t) is an even function",
+    "D": "h(t) is a unit impulse"
+   },
+   "answer": "A",
+   "explanation": "Absolute integrability of the impulse response guarantees a bounded output for every bounded input.",
+   "why": {
+    "A": "Correct: Absolute integrability of the impulse response guarantees a bounded output for every bounded input.",
+    "B": "h(t) = 0 for t < 0 is the condition for causality, not stability.",
+    "C": "Evenness of h has no bearing on stability. The right choice is \"The integral of |h(t)| is finite\" because Absolute integrability of the impulse response guarantees a bounded output for every bounded input.",
+    "D": "An impulse response being exactly delta(t) is a special case of a stable identity system, not the general condition."
+   },
+   "topic": "System Properties"
+  },
+  {
+   "id": "spr-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which system is invertible?",
+   "options": {
+    "A": "y(t) = 2 x(t)",
+    "B": "y(t) = x(t)^2",
+    "C": "y(t) = 0",
+    "D": "y(t) = |x(t)|"
+   },
+   "answer": "A",
+   "explanation": "Scaling by 2 can be undone by dividing by 2, so distinct inputs give distinct outputs.",
+   "why": {
+    "A": "Correct: Scaling by 2 can be undone by dividing by 2, so distinct inputs give distinct outputs.",
+    "B": "Squaring maps x and -x to the same output, so the input cannot be recovered uniquely.",
+    "C": "A zero output gives no information about the input. The right choice is \"y(t) = 2 x(t)\" because Scaling by 2 can be undone by dividing by 2, so distinct inputs give distinct outputs.",
+    "D": "The absolute value loses the sign of the input. The right choice is \"y(t) = 2 x(t)\" because Scaling by 2 can be undone by dividing by 2, so distinct inputs give distinct outputs."
+   },
+   "topic": "System Properties"
+  },
+  {
+   "id": "spr-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Is y[n] = x[-n] causal?",
+   "options": {
+    "A": "No, since y[-1] depends on x[1]",
+    "B": "Yes, since it has no memory",
+    "C": "Yes, since it is linear",
+    "D": "Yes, since it is time-invariant"
+   },
+   "answer": "A",
+   "explanation": "At n = -1 the output depends on x[1], a future input, so the system is non-causal.",
+   "why": {
+    "A": "Correct: At n = -1 the output depends on x[1], a future input, so the system is non-causal.",
+    "B": "Time reversal needs input values at other times, so it does have memory.",
+    "C": "Linearity holds but is independent of causality. The right choice is \"No, since y[-1] depends on x[1]\" because At n = -1 the output depends on x[1], a future input, so the system is non-causal.",
+    "D": "The system is in fact time-varying, and in any case time invariance does not ensure causality."
+   },
+   "topic": "System Properties"
+  },
+  {
+   "id": "spr-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "The system y(t) = t x(t) is",
+   "options": {
+    "A": "Linear and time-varying",
+    "B": "Linear and time-invariant",
+    "C": "Non-linear and time-invariant",
+    "D": "Non-linear and time-varying"
+   },
+   "answer": "A",
+   "explanation": "Superposition holds since t is a fixed multiplier, but a delayed input does not produce a correspondingly delayed output.",
+   "why": {
+    "A": "Correct: Superposition holds since t is a fixed multiplier, but a delayed input does not produce a correspondingly delayed output.",
+    "B": "It is time-varying because the gain t changes with absolute time.",
+    "C": "It is linear but not time-invariant, so it is not an LTI system.",
+    "D": "The system is linear because scaling or adding inputs gives scaled or added outputs."
+   },
+   "topic": "System Properties"
+  }
+ ]
+}

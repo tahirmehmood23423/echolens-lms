@@ -1,0 +1,246 @@
+{
+ "course": "SCD",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ref-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What is refactoring?",
+   "options": {
+    "A": "Improving the internal structure of code without changing its external behaviour",
+    "B": "Adding new features to the program",
+    "C": "Fixing a defect found in production",
+    "D": "Rewriting the program in a new language"
+   },
+   "answer": "A",
+   "explanation": "Refactoring changes the internal structure of code to make it easier to understand and maintain without changing its observable behaviour.",
+   "why": {
+    "A": "Correct: Refactoring changes the internal structure of code to make it easier to understand and maintain without changing its observable behaviour.",
+    "B": "Adding features changes behaviour; refactoring explicitly preserves it.",
+    "C": "Bug fixing changes behaviour to correct a fault, which is a different activity from refactoring.",
+    "D": "A language migration is a rewrite or port, not a behaviour-preserving restructuring of existing code."
+   },
+   "topic": "Refactoring"
+  },
+  {
+   "id": "ref-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which safety net is most important before refactoring?",
+   "options": {
+    "A": "A suite of automated tests that passes before the change",
+    "B": "A larger development team",
+    "C": "A new programming language",
+    "D": "A signed contract"
+   },
+   "answer": "A",
+   "explanation": "A set of automated tests lets the developer confirm that behaviour is unchanged after each small refactoring step.",
+   "why": {
+    "A": "Correct: A set of automated tests lets the developer confirm that behaviour is unchanged after each small refactoring step.",
+    "B": "Team size does not protect behaviour; tests are what detect accidental changes.",
+    "C": "Changing language is not a safeguard; tests are the way to verify unchanged behaviour.",
+    "D": "A contract does not detect behaviour changes in code, so it does not help refactoring."
+   },
+   "topic": "Refactoring"
+  },
+  {
+   "id": "ref-03",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which of these is a code smell?",
+   "options": {
+    "A": "A very long method",
+    "B": "A short, well-named function",
+    "C": "A test that passes",
+    "D": "A meaningful commit message"
+   },
+   "answer": "A",
+   "explanation": "A long method is a classic smell because it does too much and is hard to understand, suggesting extract-method refactoring.",
+   "why": {
+    "A": "Correct: A long method is a classic smell because it does too much and is hard to understand, suggesting extract-method refactoring.",
+    "B": "Short, focused, well-named functions are desirable and are the aim of clean code, not a smell.",
+    "C": "A passing test is expected; smells are signs of poor structure in the production code.",
+    "D": "Good commit messages are good practice, not a sign of poor code structure."
+   },
+   "topic": "Refactoring"
+  },
+  {
+   "id": "ref-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Duplicated code appears in three methods. Which refactoring is the most suitable?",
+   "options": {
+    "A": "Extract Method",
+    "B": "Inline Method everywhere",
+    "C": "Rename Variable only",
+    "D": "Add comments to each copy"
+   },
+   "answer": "A",
+   "explanation": "Extract Method pulls the repeated code into one method that all three call, removing duplication and giving a single place to change.",
+   "why": {
+    "A": "Correct: Extract Method pulls the repeated code into one method that all three call, removing duplication and giving a single place to change.",
+    "B": "Inlining would copy the logic further into callers and increase duplication rather than remove it.",
+    "C": "Renaming improves clarity but leaves the repeated logic in three places.",
+    "D": "Comments do not remove duplication, and copies can drift apart when one is changed."
+   },
+   "topic": "Refactoring"
+  },
+  {
+   "id": "ref-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A class uses many fields and methods from another class more than its own. Which smell is this?",
+   "options": {
+    "A": "Feature Envy",
+    "B": "Shotgun Surgery",
+    "C": "Primitive Obsession",
+    "D": "Dead Code"
+   },
+   "answer": "A",
+   "explanation": "Feature Envy occurs when a method is more interested in another class's data than its own, suggesting it be moved to that class.",
+   "why": {
+    "A": "Correct: Feature Envy occurs when a method is more interested in another class's data than its own, suggesting it be moved to that class.",
+    "B": "Shotgun surgery is when one change requires small edits in many classes, not envy of another class's data.",
+    "C": "Primitive obsession is overuse of basic types instead of small objects, which is a different smell.",
+    "D": "Dead code is unused code, whereas this scenario describes misplaced behaviour."
+   },
+   "topic": "Refactoring"
+  },
+  {
+   "id": "ref-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A single change, such as adding a new tax rate, requires tiny edits in a dozen different classes. Which smell is this?",
+   "options": {
+    "A": "Shotgun Surgery",
+    "B": "Divergent Change",
+    "C": "Lazy Class",
+    "D": "Speculative Generality"
+   },
+   "answer": "A",
+   "explanation": "Shotgun Surgery means one logical change is scattered across many classes, so the related behaviour should be consolidated.",
+   "why": {
+    "A": "Correct: Shotgun Surgery means one logical change is scattered across many classes, so the related behaviour should be consolidated.",
+    "B": "Divergent change is the opposite: one class is edited for many unrelated reasons.",
+    "C": "A lazy class does too little to justify its existence, which is not the scattered edits described.",
+    "D": "Speculative generality is unnecessary abstraction for hypothetical needs, not edits spread across many places."
+   },
+   "topic": "Refactoring"
+  },
+  {
+   "id": "ref-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A developer both renames methods and changes a pricing rule in the same commit, labelled \"refactoring\". Why is this a problem?",
+   "options": {
+    "A": "It mixes a behaviour change with structural changes, so it is not pure refactoring and is hard to review",
+    "B": "Renaming methods is never allowed",
+    "C": "Pricing rules must never change",
+    "D": "Commits cannot contain more than one file"
+   },
+   "answer": "A",
+   "explanation": "Refactoring must preserve behaviour; changing the pricing rule alters behaviour, so mixing it in hides the behavioural change and complicates review and rollback.",
+   "why": {
+    "A": "Correct: Refactoring must preserve behaviour; changing the pricing rule alters behaviour, so mixing it in hides the behavioural change and complicates review and rollback.",
+    "B": "Renaming is a standard refactoring; the issue is mixing it with a behavioural change.",
+    "C": "Rules can change, but as a separate, clearly labelled change rather than hidden in a refactoring.",
+    "D": "Commits may include many files; the concern is mixing different kinds of change in one commit."
+   },
+   "topic": "Refactoring"
+  },
+  {
+   "id": "ref-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "When is a good time to refactor according to common guidance?",
+   "options": {
+    "A": "In small steps when code is hard to change, with passing tests",
+    "B": "Only just before the release deadline in one huge change",
+    "C": "Never, because working code must not be touched",
+    "D": "Only when the customer requests it"
+   },
+   "answer": "A",
+   "explanation": "Refactor in small steps while adding a feature or fixing a bug, when the code is hard to change, and keep tests green throughout.",
+   "why": {
+    "A": "Correct: Refactor in small steps while adding a feature or fixing a bug, when the code is hard to change, and keep tests green throughout.",
+    "B": "A large last-minute change is risky and hard to verify, the opposite of small, safe steps.",
+    "C": "Neglecting structure leads to technical debt; refactoring in small steps keeps code maintainable.",
+    "D": "Refactoring is an internal developer practice and customers do not usually see or request it."
+   },
+   "topic": "Refactoring"
+  },
+  {
+   "id": "ref-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "Which refactoring replaces a long if-else chain that selects behaviour by type with objects that each implement the behaviour?",
+   "options": {
+    "A": "Replace Conditional with Polymorphism",
+    "B": "Extract Variable",
+    "C": "Remove Parameter",
+    "D": "Inline Temp"
+   },
+   "answer": "A",
+   "explanation": "Replace Conditional with Polymorphism moves each branch into a subclass or strategy so new types can be added without editing the chain.",
+   "why": {
+    "A": "Correct: Replace Conditional with Polymorphism moves each branch into a subclass or strategy so new types can be added without editing the chain.",
+    "B": "Extracting a variable names an expression but leaves the conditional chain in place.",
+    "C": "Removing an unused parameter simplifies a signature and does not replace type-based conditionals.",
+    "D": "Inlining a temporary variable removes an intermediate name and does not restructure type-based branching."
+   },
+   "topic": "Refactoring"
+  },
+  {
+   "id": "ref-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is technical debt?",
+   "options": {
+    "A": "The extra future work created by shortcuts and poor design choices",
+    "B": "Money borrowed from a bank to buy servers",
+    "C": "The total number of lines in a code base",
+    "D": "The licence fees paid for software tools"
+   },
+   "answer": "A",
+   "explanation": "Technical debt is the future cost of rework caused by choosing quick, suboptimal solutions now; refactoring is a way to repay it.",
+   "why": {
+    "A": "Correct: Technical debt is the future cost of rework caused by choosing quick, suboptimal solutions now; refactoring is a way to repay it.",
+    "B": "This is financial debt; technical debt describes accumulated design and code shortcuts.",
+    "C": "Size alone is not debt; it is the cost of poor structure that makes later change expensive.",
+    "D": "Licence costs are operating expenses and are unrelated to design shortcuts that cost more later."
+   },
+   "topic": "Refactoring"
+  }
+ ]
+}

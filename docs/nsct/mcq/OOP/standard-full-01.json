@@ -1,0 +1,359 @@
+{
+ "course": "OOP",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Base::show() is virtual and Derived overrides it. What does this C++ program print?",
+   "code": "struct Base { virtual void show() { cout << \"Base\"; } };\nstruct Derived : Base { void show() override { cout << \"Derived\"; } };\nvoid f(Base b) { b.show(); }\nint main() { Derived d; f(d); }",
+   "lang": "cpp",
+   "options": {
+    "A": "Base",
+    "B": "Derived",
+    "C": "BaseDerived",
+    "D": "It does not compile"
+   },
+   "answer": "A",
+   "explanation": "The parameter b is a Base copy; the Derived part is sliced off, so there is no Derived dynamic type and Base::show runs.",
+   "why": {
+    "A": "Correct: The parameter b is a Base copy; the Derived part is sliced off, so there is no Derived dynamic type and Base::show runs.",
+    "B": "This would need a pointer or reference; passing by value copies only the Base part of the object (slicing), so the virtual call resolves to Base::show.",
+    "C": "Only one call to show() is made and it runs exactly one version of the function; virtual dispatch never executes both overrides.",
+    "D": "Passing a Derived object where a Base parameter is expected is legal, because a Derived converts to Base by slicing, so there is no compile error."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "sf-002",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this program print when a Derived object is created?",
+   "code": "struct Base { Base() { cout << \"Base::Base \"; hello(); } virtual void hello() { cout << \"Base::hello\"; } };\nstruct Derived : Base { void hello() override { cout << \"Derived::hello\"; } };\nint main() { Derived d; }",
+   "lang": "cpp",
+   "options": {
+    "A": "Base::Base then Base::hello",
+    "B": "Base::Base then Derived::hello",
+    "C": "Derived::hello only",
+    "D": "A pure virtual function call error at run time"
+   },
+   "answer": "A",
+   "explanation": "During the Base constructor the dynamic type is Base, so the virtual call binds to Base::hello.",
+   "why": {
+    "A": "Correct: During the Base constructor the dynamic type is Base, so the virtual call binds to Base::hello.",
+    "B": "Inside a constructor the object is still treated as the class being constructed, so virtual dispatch does not reach the Derived override yet.",
+    "C": "The Base constructor always runs first and calls hello(), and that call resolves to Base::hello, since the Derived part does not exist yet.",
+    "D": "hello() has a body in Base and is not pure, so it is simply called; no run-time abort occurs."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "sf-003",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Why is it a bug to write \"Base* p = new Derived; delete p;\" when Base has a non-virtual destructor?",
+   "options": {
+    "A": "The behaviour is undefined and the Derived destructor may not run, leaking Derived resources",
+    "B": "It fails to compile because Base* cannot point to a Derived",
+    "C": "The Base destructor runs twice",
+    "D": "It is safe in C++ because delete always uses the dynamic type"
+   },
+   "answer": "A",
+   "explanation": "Deleting a derived object through a base pointer without a virtual destructor is undefined behaviour; make the base destructor virtual.",
+   "why": {
+    "A": "Correct: Deleting a derived object through a base pointer without a virtual destructor is undefined behaviour; make the base destructor virtual.",
+    "B": "Upcasting a Derived pointer to Base* is the standard way to use polymorphism, so it compiles; the danger arises at the delete.",
+    "C": "Without a virtual destructor, only the destructor chosen statically (Base) runs, and it runs once; the problem is skipping ~Derived, not duplicating ~Base.",
+    "D": "Dynamic dispatch for delete only occurs when the destructor is declared virtual; otherwise the static type decides, giving undefined behaviour."
+   },
+   "topic": "Polymorphism and Virtual Functions"
+  },
+  {
+   "id": "sf-004",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which declaration lets a const member function cache a value in a data member?",
+   "options": {
+    "A": "Declaring that data member mutable",
+    "B": "Declaring that data member static const",
+    "C": "Declaring the member function static",
+    "D": "Using const_cast on this inside every const function, as the standard design"
+   },
+   "answer": "A",
+   "explanation": "A mutable member may be modified even through a const member function, which is the intended way to keep a cache in a logically-const method.",
+   "why": {
+    "A": "Correct: A mutable member may be modified even through a const member function, which is the intended way to keep a cache in a logically-const method.",
+    "B": "A static const member cannot be assigned to after initialisation, so the cache could never be updated from any function.",
+    "C": "A static function has no this pointer and cannot reach a per-object member at all, so it cannot update the object cache.",
+    "D": "const_cast on a truly const object is undefined behaviour when modifying; mutable is the language feature intended for logical-constness caches."
+   },
+   "topic": "Classes and objects"
+  },
+  {
+   "id": "sf-005",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "In this class, what is the state of a and b after construction?",
+   "code": "class T {\n  int a, b;\npublic:\n  T() : b(1), a(b + 1) {}\n};",
+   "lang": "cpp",
+   "options": {
+    "A": "b is 1 and a holds an indeterminate (garbage) value",
+    "B": "a is 2 and b is 1",
+    "C": "a is 0 and b is 1",
+    "D": "The code does not compile"
+   },
+   "answer": "A",
+   "explanation": "Members are initialised in declaration order, so a(b+1) runs first while b is uninitialised, then b(1) runs.",
+   "why": {
+    "A": "Correct: Members are initialised in declaration order, so a(b+1) runs first while b is uninitialised, then b(1) runs.",
+    "B": "This assumes the initialiser list order decides execution; members are initialised in declaration order (a first), so a uses b before b is set.",
+    "C": "Members of built-in type are not zero-initialised automatically, so a is not guaranteed to be 0; it reads an uninitialised b and is indeterminate.",
+    "D": "Using a member in another member initialiser is legal syntax; it only gives a compiler warning about order, not an error."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "sf-006",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A class owns a raw int* allocated in its constructor and freed in its destructor, with no user-written copy constructor. What goes wrong when it is copied?",
+   "options": {
+    "A": "Both copies hold the same pointer, so the memory is deleted twice",
+    "B": "The compiler refuses to copy objects with pointer members",
+    "C": "The copy gets its own independent array automatically",
+    "D": "The copy constructor deletes the original array"
+   },
+   "answer": "A",
+   "explanation": "The implicit copy constructor does a shallow copy, so both objects delete the same block (double free); follow the rule of three or five.",
+   "why": {
+    "A": "Correct: The implicit copy constructor does a shallow copy, so both objects delete the same block (double free); follow the rule of three or five.",
+    "B": "The compiler generates a default copy constructor anyway; it copies the pointer value without error, which is the root of the problem.",
+    "C": "The default copy is memberwise and shallow, so only the pointer value is copied, not the array it points to.",
+    "D": "The implicit copy constructor performs no deletion; the double free happens later when both destructors run on the shared pointer."
+   },
+   "topic": "Constructors and destructors"
+  },
+  {
+   "id": "sf-007",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "class D : private B { }. Which statement is correct for code outside D using a D object?",
+   "options": {
+    "A": "Public members of B are not accessible through a D object",
+    "B": "Public members of B stay public in D",
+    "C": "Protected members of B become public in D",
+    "D": "D cannot access any member of B"
+   },
+   "answer": "A",
+   "explanation": "With private inheritance, B public and protected members become private members of D, so outside code cannot reach them.",
+   "why": {
+    "A": "Correct: With private inheritance, B public and protected members become private members of D, so outside code cannot reach them.",
+    "B": "That is public inheritance; private inheritance turns all public and protected B members into private members of D.",
+    "C": "Private inheritance never widens access: they become private in D, so even less accessible than before.",
+    "D": "D itself can still use B public and protected members inside its own member functions; only outside code and further-derived classes lose access."
+   },
+   "topic": "Encapsulation and access modifiers"
+  },
+  {
+   "id": "sf-008",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "On a platform with 4-byte int, what is sizeof(A) for class A { static int count; int x; };?",
+   "options": {
+    "A": "4",
+    "B": "8",
+    "C": "0",
+    "D": "12"
+   },
+   "answer": "A",
+   "explanation": "Static data members are shared and stored outside the objects, so only x contributes: sizeof(A) = 4.",
+   "why": {
+    "A": "Correct: Static data members are shared and stored outside the objects, so only x contributes: sizeof(A) = 4.",
+    "B": "This adds the static member to every object; a static data member is stored once for the whole class, outside any individual object.",
+    "C": "A class with a non-static data member always has non-zero size; the int x occupies 4 bytes in every object.",
+    "D": "This would count the static data three times; static data does not increase object size, so only the 4-byte x counts."
+   },
+   "topic": "Static members"
+  },
+  {
+   "id": "sf-009",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Given void f(int) and void f(double), which function is called by f(3.5f), where 3.5f is a float?",
+   "options": {
+    "A": "f(double), because float is promoted to double",
+    "B": "f(int), because the value is converted by truncation",
+    "C": "Neither: the call is ambiguous",
+    "D": "f(int), because the first declared overload wins"
+   },
+   "answer": "A",
+   "explanation": "Floating-point promotion (float to double) is better than the floating-integral conversion to int, so f(double) is the best match.",
+   "why": {
+    "A": "Correct: Floating-point promotion (float to double) is better than the floating-integral conversion to int, so f(double) is the best match.",
+    "B": "Float to int is a standard conversion (ranked lower), whereas float to double is a promotion, which overload resolution prefers.",
+    "C": "A promotion beats a conversion in overload ranking, so there is a single best match and no ambiguity error.",
+    "D": "Overload resolution ranks conversions; declaration order never decides which candidate is chosen."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "sf-010",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which pair of declarations is illegal in the same C++ scope?",
+   "options": {
+    "A": "int f(int x); and double f(int x);",
+    "B": "int f(int x); and int f(double x);",
+    "C": "int f(int x); and int f(int x, int y);",
+    "D": "int f(int x); and int f(int x) const; as member functions"
+   },
+   "answer": "A",
+   "explanation": "Overloads must differ in their parameter lists (or const qualification of members); the return type alone cannot distinguish them.",
+   "why": {
+    "A": "Correct: Overloads must differ in their parameter lists (or const qualification of members); the return type alone cannot distinguish them.",
+    "B": "The parameter types differ, so these are valid overloads chosen by the type of the argument.",
+    "C": "A different number of parameters gives a different signature, so these two functions are valid overloads of each other.",
+    "D": "The const qualifier on a member function takes part in overload resolution, so these two members are valid overloads."
+   },
+   "topic": "Overloading"
+  },
+  {
+   "id": "sf-011",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A University has Departments that cannot exist without it, and Professors who may move between universities. Which modelling is correct?",
+   "options": {
+    "A": "Departments by composition (owned), professors by aggregation (referenced)",
+    "B": "Both by composition",
+    "C": "Departments by aggregation, professors by composition",
+    "D": "Both by inheritance"
+   },
+   "answer": "A",
+   "explanation": "Composition is a strong has-a where parts die with the whole (departments); aggregation is a weaker has-a where parts live independently (professors).",
+   "why": {
+    "A": "Correct: Composition is a strong has-a where parts die with the whole (departments); aggregation is a weaker has-a where parts live independently (professors).",
+    "B": "Composition implies lifetime ownership; professors outlive a single university, so storing them as owned parts would wrongly delete them with it.",
+    "C": "This reverses the relationship: the departments whose lifetime depends on the university are the owned parts.",
+    "D": "Inheritance models an is-a relationship; a department is not a kind of university, so has-a relationships need composition or aggregation instead."
+   },
+   "topic": "Composition and aggregation"
+  },
+  {
+   "id": "sf-012",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "Class D inherits from B and C, which both inherit from A, producing an ambiguous A member. What is the standard fix?",
+   "options": {
+    "A": "Make B and C inherit from A virtually so that D has a single A subobject",
+    "B": "Make D inherit from A as well",
+    "C": "Declare all of A members private",
+    "D": "Use a template instead of inheritance"
+   },
+   "answer": "A",
+   "explanation": "Virtual inheritance makes B and C share one A subobject inside D, removing the ambiguity of the diamond.",
+   "why": {
+    "A": "Correct: Virtual inheritance makes B and C share one A subobject inside D, removing the ambiguity of the diamond.",
+    "B": "This adds a third path to A and makes the ambiguity worse, since D would contain even more A subobjects.",
+    "C": "Access control does not resolve name ambiguity: lookup finds both A subobjects first and access checks occur afterwards.",
+    "D": "Templates are unrelated to the diamond problem; virtual inheritance is the language mechanism designed to merge the duplicate base."
+   },
+   "topic": "Inheritance"
+  },
+  {
+   "id": "sf-013",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A base class declares \"virtual ~Shape() = 0;\". What is required for a program with derived classes to link and run?",
+   "options": {
+    "A": "A definition (body) of Shape::~Shape() must still be provided",
+    "B": "Nothing; pure virtual functions never need a body",
+    "C": "The destructor must be declared again in every derived class as pure",
+    "D": "Shape must also be declared final"
+   },
+   "answer": "A",
+   "explanation": "Destructors run in a chain up the hierarchy, so even a pure virtual destructor needs a body, otherwise linking fails.",
+   "why": {
+    "A": "Correct: Destructors run in a chain up the hierarchy, so even a pure virtual destructor needs a body, otherwise linking fails.",
+    "B": "A pure virtual destructor is the exception: derived destructors call it implicitly, so a missing definition gives a linker error.",
+    "C": "Derived classes get an implicit destructor; they need not redeclare it, and redeclaring it pure would stop them from being instantiated.",
+    "D": "final prevents further derivation and has nothing to do with the missing destructor body."
+   },
+   "topic": "Abstract classes and interfaces"
+  },
+  {
+   "id": "sf-014",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Given template<class T> T mx(T a, T b) { return a > b ? a : b; }, what happens for mx(3, 4.5)?",
+   "options": {
+    "A": "Compile error: T is deduced as int from one argument and double from the other",
+    "B": "It returns 4.5 as a double",
+    "C": "It returns 4 because T becomes int",
+    "D": "It compiles to a run-time error"
+   },
+   "answer": "A",
+   "explanation": "Each function argument is deduced independently; int and double conflict so deduction fails (mx<double>(3,4.5) would work).",
+   "why": {
+    "A": "Correct: Each function argument is deduced independently; int and double conflict so deduction fails (mx<double>(3,4.5) would work).",
+    "B": "Deduction does not unify int and double; with no explicit template argument the conflicting deductions make the call ill-formed.",
+    "C": "Template deduction never picks one argument and silently converts the other; conflicting deductions are an error rather than a choice.",
+    "D": "Template deduction is done at compile time, so the conflict is reported by the compiler, not at run time."
+   },
+   "topic": "Templates and generics"
+  },
+  {
+   "id": "sf-015",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this program output?",
+   "code": "struct T { char n; T(char c) : n(c) {} ~T() { cout << n; } };\nint main() {\n  try { T a('a'); T b('b'); throw 1; }\n  catch (int) { cout << \"c\"; }\n}",
+   "lang": "cpp",
+   "options": {
+    "A": "bac",
+    "B": "abc",
+    "C": "cba",
+    "D": "cab"
+   },
+   "answer": "A",
+   "explanation": "On throw, locals of the try block are destroyed in reverse order (b then a), then the handler prints c.",
+   "why": {
+    "A": "Correct: On throw, locals of the try block are destroyed in reverse order (b then a), then the handler prints c.",
+    "B": "This is construction order; destructors run in the reverse order of construction during stack unwinding, so b is destroyed before a.",
+    "C": "This runs the catch handler first, but the stack is unwound (locals destroyed) before the handler body executes.",
+    "D": "The catch block prints only after the try-block locals have been destroyed, so c comes last, not first."
+   },
+   "topic": "Exception handling"
+  }
+ ]
+}

@@ -1,0 +1,353 @@
+{
+ "course": "AI",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Edges: S-A 1, S-B 4, A-G 6, B-G 2. Heuristics: h(S)=6, h(A)=4, h(B)=2, h(G)=0. In which order does A* expand nodes and what path cost does it return?",
+   "options": {
+    "A": "S, A, B, G with cost 6 via S-B-G",
+    "B": "S, A, G with cost 7 via S-A-G",
+    "C": "S, B, G with cost 6",
+    "D": "S, A, B, G with cost 7"
+   },
+   "answer": "A",
+   "explanation": "f(A)=5 < f(B)=6 so A is expanded first and puts G in the queue at 7; B then gives G at 6, which is the cheapest, so the answer is cost 6.",
+   "why": {
+    "A": "Correct: f(A)=5 < f(B)=6 so A is expanded first and puts G in the queue at 7; B then gives G at 6, which is the cheapest, so the answer is cost 6.",
+    "B": "G is first reached with f=7 through A, but B has f=6, which is lower, so B is expanded first and finds the cheaper route.",
+    "C": "A has f = 1+4 = 5, lower than B with f = 4+2 = 6, so A is expanded before B even though the final path goes through B.",
+    "D": "The expansion order is right but the cost is not: G is reached through B at g = 4+2 = 6, better than 1+6 = 7 via A."
+   },
+   "topic": "Search Algorithms and A*"
+  },
+  {
+   "id": "sf-002",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "An agent chooses actions with condition-action rules on the current percept only and fails because a single percept does not reveal the full world state. What addition fixes this?",
+   "options": {
+    "A": "An internal state or world model, as in a model-based reflex agent",
+    "B": "A faster processor for the same rules",
+    "C": "A larger table of condition-action rules",
+    "D": "Replace sensors with random action selection"
+   },
+   "answer": "A",
+   "explanation": "A model-based agent keeps internal state updated from the percept history, which lets it cope with partial observability.",
+   "why": {
+    "A": "Correct: A model-based agent keeps internal state updated from the percept history, which lets it cope with partial observability.",
+    "B": "Speed does not add information: the failure comes from missing state that the current percept alone cannot provide.",
+    "C": "Rules on the same single percept still cannot distinguish situations that look identical; extra memory of past percepts is needed.",
+    "D": "Random choice ignores the percept completely and would not repair incomplete observations of the environment."
+   },
+   "topic": "Intelligent agents"
+  },
+  {
+   "id": "sf-003",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "With branching factor b = 10 and the goal at depth d = 3, how many nodes does iterative deepening generate in total (counting nodes generated in every iteration)?",
+   "options": {
+    "A": "1,234",
+    "B": "1,111",
+    "C": "1,000",
+    "D": "4,444"
+   },
+   "answer": "A",
+   "explanation": "Level k is generated (d-k+1) times: 4*1 + 3*10 + 2*100 + 1*1000 = 1,234.",
+   "why": {
+    "A": "Correct: Level k is generated (d-k+1) times: 4*1 + 3*10 + 2*100 + 1*1000 = 1,234.",
+    "B": "This is the single breadth-first total 1+10+100+1000; iterative deepening regenerates the upper levels in each repeated iteration.",
+    "C": "This counts only the nodes at depth 3 in the last iteration; the shallower levels and repeated iterations add more.",
+    "D": "This counts every level four times; only the root is generated in every iteration, and level k is repeated just d-k+1 times."
+   },
+   "topic": "Uninformed search"
+  },
+  {
+   "id": "sf-004",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which statement about heuristics for A* is true?",
+   "options": {
+    "A": "Every consistent heuristic is admissible, but an admissible heuristic need not be consistent",
+    "B": "Every admissible heuristic is consistent",
+    "C": "Consistent heuristics may overestimate the goal cost",
+    "D": "Consistency is only needed for greedy best-first search"
+   },
+   "answer": "A",
+   "explanation": "Consistency (triangle inequality) implies admissibility by induction along the path, but admissible heuristics can violate the triangle inequality.",
+   "why": {
+    "A": "Correct: Consistency (triangle inequality) implies admissibility by induction along the path, but admissible heuristics can violate the triangle inequality.",
+    "B": "Admissible only bounds h by the true remaining cost; consistency is stronger, requiring h(n) <= c(n,n') + h(n') on every edge.",
+    "C": "A consistent heuristic cannot overestimate, because applying the triangle condition along the path to the goal bounds it by the true cost.",
+    "D": "Greedy best-first has no optimality guarantee anyway; consistency matters for A*, avoiding re-expansion of nodes."
+   },
+   "topic": "Informed Search, Heuristics and A*"
+  },
+  {
+   "id": "sf-005",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Simulated annealing considers a move that worsens the objective by delta = 2 at temperature T = 1. Roughly what is the acceptance probability e^(-delta/T)?",
+   "options": {
+    "A": "About 0.135",
+    "B": "About 0.37",
+    "C": "About 0.86",
+    "D": "Exactly 0"
+   },
+   "answer": "A",
+   "explanation": "The Metropolis rule accepts with probability e^(-2/1) = e^-2, about 0.135, which lets the search escape local optima.",
+   "why": {
+    "A": "Correct: The Metropolis rule accepts with probability e^(-2/1) = e^-2, about 0.135, which lets the search escape local optima.",
+    "B": "0.37 is e^-1, which would apply for delta/T = 1; here delta/T = 2, so e^-2.",
+    "C": "0.86 is about 1 - 0.135, the probability of rejection, not acceptance.",
+    "D": "Annealing is designed to accept some worsening moves, and e^-2 is positive, so the chance is not zero."
+   },
+   "topic": "Local search"
+  },
+  {
+   "id": "sf-006",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Max root with three Min children whose leaves are [3, 12, 8], [2, 4, 6] and [14, 5, 2], evaluated left to right with alpha-beta. What is the root value and how many leaves are evaluated?",
+   "options": {
+    "A": "Value 3, with 7 leaves evaluated",
+    "B": "Value 3, with 9 leaves evaluated",
+    "C": "Value 2, with 7 leaves evaluated",
+    "D": "Value 3, with 5 leaves evaluated"
+   },
+   "answer": "A",
+   "explanation": "Branch values are 3, 2 and 2 so the root is 3; the second branch is cut after the leaf 2, so 3 + 1 + 3 = 7 leaves are evaluated.",
+   "why": {
+    "A": "Correct: Branch values are 3, 2 and 2 so the root is 3; the second branch is cut after the leaf 2, so 3 + 1 + 3 = 7 leaves are evaluated.",
+    "B": "The value is right but the middle branch is pruned: after seeing 2 (below alpha = 3) its other leaves 4 and 6 cannot matter.",
+    "C": "2 is the value of the second and third Min nodes; Max picks the best, which is the first branch at 3.",
+    "D": "The last branch cannot be pruned early: its first leaf 14 is above alpha = 3, so all of 14, 5 and 2 are evaluated."
+   },
+   "topic": "Game playing, minimax and alpha beta pruning"
+  },
+  {
+   "id": "sf-007",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "The knowledge base contains P -> Q and Q. Which conclusion is logically valid?",
+   "options": {
+    "A": "Neither P nor not-P follows",
+    "B": "P",
+    "C": "Not P",
+    "D": "Q -> P"
+   },
+   "answer": "A",
+   "explanation": "With Q true, P -> Q holds for both truth values of P, so the KB entails nothing about P.",
+   "why": {
+    "A": "Correct: With Q true, P -> Q holds for both truth values of P, so the KB entails nothing about P.",
+    "B": "Inferring P from P -> Q and Q is the fallacy of affirming the consequent; Q may be true for other reasons.",
+    "C": "Nothing in the KB forbids P: P -> Q is satisfied whether P is true or false when Q is true, so not-P does not follow either.",
+    "D": "The converse of an implication is not entailed by it; P -> Q with Q true does not imply Q -> P."
+   },
+   "topic": "Knowledge representation and reasoning"
+  },
+  {
+   "id": "sf-008",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "A node has 8 positive and 8 negative examples. A split gives children with 6+/2- and 2+/6-. What is the information gain (entropy of 6/2 is 0.811)?",
+   "options": {
+    "A": "About 0.19",
+    "B": "About 0.81",
+    "C": "About 1.00",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "Parent entropy is 1; weighted child entropy = 0.5*0.811 + 0.5*0.811 = 0.811; gain = 1 - 0.811, about 0.19.",
+   "why": {
+    "A": "Correct: Parent entropy is 1; weighted child entropy = 0.5*0.811 + 0.5*0.811 = 0.811; gain = 1 - 0.811, about 0.19.",
+    "B": "0.811 is the entropy of each child, not the gain; the gain is the parent entropy 1 minus the weighted child entropy.",
+    "C": "1.00 is the entropy of the parent node; subtracting the weighted child entropy gives the gain.",
+    "D": "A zero gain would mean the split leaves the class mix unchanged; here the children are much purer than the parent, so entropy falls."
+   },
+   "topic": "Learning from examples"
+  },
+  {
+   "id": "sf-009",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "A network reaches 99% training accuracy but only 70% validation accuracy. Which action is most appropriate?",
+   "options": {
+    "A": "Add regularisation (such as L2 weight decay, dropout or early stopping) or more training data",
+    "B": "Add more layers to increase capacity",
+    "C": "Train for many more epochs",
+    "D": "Evaluate only on the training set to report 99%"
+   },
+   "answer": "A",
+   "explanation": "A large train-validation gap signals overfitting, which regularisation or more data addresses by limiting the capacity to memorise noise.",
+   "why": {
+    "A": "Correct: A large train-validation gap signals overfitting, which regularisation or more data addresses by limiting the capacity to memorise noise.",
+    "B": "The model already memorises the training set; more capacity usually increases overfitting rather than reducing it.",
+    "C": "Longer training typically worsens overfitting, as the model fits noise in the training data even more closely.",
+    "D": "Training accuracy hides the problem; reporting only it would give a misleading estimate of real performance."
+   },
+   "topic": "Neural networks basics"
+  },
+  {
+   "id": "sf-010",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "The derivative of the sigmoid is at most 0.25. What is the largest the product of these factors can be across 10 sigmoid layers (ignoring the weights)?",
+   "options": {
+    "A": "About 1e-6 (0.25^10 is about 9.5e-7)",
+    "B": "About 2.5",
+    "C": "About 0.01",
+    "D": "Exactly 1"
+   },
+   "answer": "A",
+   "explanation": "0.25^10 = 1/4^10 = 1/1,048,576, about 9.5e-7, which illustrates the vanishing gradient problem.",
+   "why": {
+    "A": "Correct: 0.25^10 = 1/4^10 = 1/1,048,576, about 9.5e-7, which illustrates the vanishing gradient problem.",
+    "B": "This multiplies by 10 rather than raising 0.25 to the 10th power; each layer scales the gradient by at most 0.25, which shrinks it.",
+    "C": "0.25^10 is much smaller than 0.01, because the product shrinks by a factor of four per layer.",
+    "D": "The factor per layer is at most 0.25, never above 1, so the product cannot stay at 1; it vanishes exponentially."
+   },
+   "topic": "Neural networks basics"
+  },
+  {
+   "id": "sf-011",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "On data with 99% negatives and 1% positives, a model that always predicts negative is evaluated. Which statement is correct?",
+   "options": {
+    "A": "Accuracy is 99% but recall for the positive class is 0",
+    "B": "Accuracy is 50% and recall is 100%",
+    "C": "Both accuracy and recall are 99%",
+    "D": "Accuracy is 1% because positives are missed"
+   },
+   "answer": "A",
+   "explanation": "Always predicting the majority class is right 99% of the time but finds no positives (recall 0), so accuracy misleads on imbalanced data.",
+   "why": {
+    "A": "Correct: Always predicting the majority class is right 99% of the time but finds no positives (recall 0), so accuracy misleads on imbalanced data.",
+    "B": "Accuracy equals the share of correct predictions, which is 99% here because almost every example is negative.",
+    "C": "Recall for positives is 0 because no positive is ever detected; it is not the same as overall accuracy.",
+    "D": "Missing the 1% positives costs only 1% of accuracy; the 99% negatives are all classified correctly."
+   },
+   "topic": "Evaluating models"
+  },
+  {
+   "id": "sf-012",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "In 5-fold cross-validation on 1,000 labelled examples, how many examples are used to train and to validate in each round?",
+   "options": {
+    "A": "800 to train, 200 to validate",
+    "B": "200 to train, 800 to validate",
+    "C": "1,000 to train, 200 to validate",
+    "D": "500 to train, 500 to validate"
+   },
+   "answer": "A",
+   "explanation": "The data is split into 5 folds of 200; each round trains on 4 folds (800) and validates on the remaining fold (200).",
+   "why": {
+    "A": "Correct: The data is split into 5 folds of 200; each round trains on 4 folds (800) and validates on the remaining fold (200).",
+    "B": "This reverses the split; with k folds, k-1 folds (800 examples) train and one fold (200) validates each round.",
+    "C": "Validation data must not be used for training that round, otherwise performance estimates would be optimistic through leakage.",
+    "D": "That is a 50/50 holdout split, not 5-fold cross-validation, where each fold holds 1/5 of the data."
+   },
+   "topic": "Evaluating models"
+  },
+  {
+   "id": "sf-013",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "A bigram model is trained on \"<s> I like cats </s>\", \"<s> I like dogs </s>\" and \"<s> I eat cats </s>\", with a vocabulary of 7 tokens. What is P(cats | like) with add-one (Laplace) smoothing?",
+   "options": {
+    "A": "2/9",
+    "B": "1/2",
+    "C": "1/3",
+    "D": "2/7"
+   },
+   "answer": "A",
+   "explanation": "(count(like cats) + 1)/(count(like) + V) = (1+1)/(2+7) = 2/9.",
+   "why": {
+    "A": "Correct: (count(like cats) + 1)/(count(like) + V) = (1+1)/(2+7) = 2/9.",
+    "B": "This is the unsmoothed maximum-likelihood estimate (count 1 out of 2 occurrences of \"like\"); add-one smoothing changes it.",
+    "C": "This adds 1 only to the denominator or uses the wrong vocabulary size; smoothing adds 1 to the numerator and V = 7 to the denominator.",
+    "D": "This adds 1 to the numerator but forgets that the denominator becomes count(like) + V = 2 + 7 = 9."
+   },
+   "topic": "Natural language processing basics"
+  },
+  {
+   "id": "sf-014",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "Self-attention compares every token with every other token. If the context length grows from 2,000 to 8,000 tokens, how much does the attention computation grow?",
+   "options": {
+    "A": "About 16 times",
+    "B": "About 4 times",
+    "C": "About 64 times",
+    "D": "It stays the same"
+   },
+   "answer": "A",
+   "explanation": "Attention cost is O(n^2), so quadrupling n gives 4^2 = 16 times the work.",
+   "why": {
+    "A": "Correct: Attention cost is O(n^2), so quadrupling n gives 4^2 = 16 times the work.",
+    "B": "Four is the ratio of lengths; attention cost grows with the square of the sequence length, so the factor is 4^2.",
+    "C": "That would be cubic growth; the pairwise score matrix is n x n, so cost grows quadratically.",
+    "D": "Context length directly sets the size of the n x n attention matrix, so longer contexts cost more."
+   },
+   "topic": "Recent trends in AI"
+  },
+  {
+   "id": "sf-015",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In NumPy, a has shape (3, 1) and b has shape (4,). What is the shape of a + b?",
+   "code": "import numpy as np\na = np.zeros((3, 1))\nb = np.ones(4)\nprint((a + b).shape)",
+   "lang": "python",
+   "options": {
+    "A": "(3, 4)",
+    "B": "(3, 1)",
+    "C": "(4,)",
+    "D": "A ValueError because the shapes differ"
+   },
+   "answer": "A",
+   "explanation": "b is treated as (1, 4); size-1 axes broadcast, so (3,1) + (1,4) gives (3,4).",
+   "why": {
+    "A": "Correct: b is treated as (1, 4); size-1 axes broadcast, so (3,1) + (1,4) gives (3,4).",
+    "B": "Broadcasting stretches both operands to a common shape: a is stretched along its size-1 axis to length 4, so the result is wider.",
+    "C": "The result keeps the larger rank; b is broadcast to (1, 4) and a gives 3 rows, so a 1-D result is not possible.",
+    "D": "Shapes (3,1) and (4,) are compatible under the rules: aligned from the right, 1 matches 4 and 3 pairs with an implicit 1."
+   },
+   "topic": "Python for AI"
+  }
+ ]
+}

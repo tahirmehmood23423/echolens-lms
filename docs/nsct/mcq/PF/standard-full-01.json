@@ -1,0 +1,371 @@
+{
+ "course": "PF",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C99 code print?",
+   "code": "int a = -7, b = 2;\nprintf(\"%d %d\", a / b, a % b);",
+   "lang": "c",
+   "options": {
+    "A": "-3 -1",
+    "B": "-4 1",
+    "C": "-3 1",
+    "D": "-4 -1"
+   },
+   "answer": "A",
+   "explanation": "C99 truncates toward zero, so -7/2 = -3, and the identity a == (a/b)*b + a%b forces a%b = -7 - (-6) = -1.",
+   "why": {
+    "A": "Correct: C99 truncates toward zero, so -7/2 = -3, and the identity a == (a/b)*b + a%b forces a%b = -7 - (-6) = -1.",
+    "B": "This is floored division with a positive remainder (Python style). C99 requires division to truncate toward zero, so -7/2 is -3, not -4.",
+    "C": "The quotient is right but the remainder is wrong: in C99 the sign of a % b follows the dividend, so -7 % 2 is -1, never +1.",
+    "D": "These two values are inconsistent: C guarantees (a/b)*b + a%b == a, but (-4)*2 + (-1) = -9, not -7."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "sf-002",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "On a typical platform with 32-bit int, what is printed by the code below?",
+   "code": "unsigned int u = 3;\nint i = -1;\nprintf(u > i ? \"yes\" : \"no\");",
+   "lang": "c",
+   "options": {
+    "A": "no",
+    "B": "yes",
+    "C": "It does not compile",
+    "D": "The behaviour is undefined"
+   },
+   "answer": "A",
+   "explanation": "The signed operand is converted to unsigned int, so -1 becomes UINT_MAX and 3 > UINT_MAX is false, printing \"no\".",
+   "why": {
+    "A": "Correct: The signed operand is converted to unsigned int, so -1 becomes UINT_MAX and 3 > UINT_MAX is false, printing \"no\".",
+    "B": "This ignores the usual arithmetic conversions: in the comparison the signed -1 is converted to unsigned (4294967295), so 3 > 4294967295 is false.",
+    "C": "Mixing signed and unsigned operands in a comparison is legal C; compilers may warn but the code compiles and runs normally.",
+    "D": "Converting a negative int to unsigned is well defined (modulo 2^32), so there is no undefined behaviour and the result is deterministic."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "sf-003",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Merging two already sorted arrays of sizes 6 and 9 into one sorted array needs at most how many element comparisons?",
+   "options": {
+    "A": "14",
+    "B": "15",
+    "C": "54",
+    "D": "9"
+   },
+   "answer": "A",
+   "explanation": "Each comparison outputs one element and the final element needs none, so the worst case is m+n-1 = 6+9-1 = 14 comparisons.",
+   "why": {
+    "A": "Correct: Each comparison outputs one element and the final element needs none, so the worst case is m+n-1 = 6+9-1 = 14 comparisons.",
+    "B": "This is m+n, the number of elements written. The last element is copied without a comparison once one array is exhausted, so the bound is m+n-1.",
+    "C": "This is 6*9, the cost of comparing every pair. Merging exploits sortedness and never compares each element with every element of the other array.",
+    "D": "This is only the size of the longer array; each comparison places one output element, so almost all 15 outputs can need a comparison, not just 9."
+   },
+   "topic": "Problem solving and algorithms"
+  },
+  {
+   "id": "sf-004",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "In C, what is the value of the expression 5 & 3 | 4 ^ 1 ?",
+   "code": "printf(\"%d\", 5 & 3 | 4 ^ 1);",
+   "lang": "c",
+   "options": {
+    "A": "5",
+    "B": "4",
+    "C": "0",
+    "D": "7"
+   },
+   "answer": "A",
+   "explanation": "Precedence is & then ^ then |, so it is (5&3) | (4^1) = 1 | 5 = 5.",
+   "why": {
+    "A": "Correct: Precedence is & then ^ then |, so it is (5&3) | (4^1) = 1 | 5 = 5.",
+    "B": "This evaluates strictly left to right: ((5&3)|4)^1 = 4. C precedence ranks & above ^ above |, so the expression is (5&3) | (4^1) = 1 | 5 = 5.",
+    "C": "Zero would only arise if every bitwise term cancelled; here 5&3 = 1 and 4^1 = 5, and 1|5 is 5, not 0.",
+    "D": "7 is just 3|4; it ignores that & and ^ bind tighter than |, so the operands are grouped as (5&3) and (4^1) before the OR is applied."
+   },
+   "topic": "Data types and operators"
+  },
+  {
+   "id": "sf-005",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this C fragment print?",
+   "code": "int a = 1, b = 0;\nif (a)\n    if (b) printf(\"X\");\n    else printf(\"Y\");",
+   "lang": "c",
+   "options": {
+    "A": "Y",
+    "B": "X",
+    "C": "Nothing",
+    "D": "XY"
+   },
+   "answer": "A",
+   "explanation": "The else pairs with the nearest if (if(b)); a is true, b is false, so the else branch prints Y.",
+   "why": {
+    "A": "Correct: The else pairs with the nearest if (if(b)); a is true, b is false, so the else branch prints Y.",
+    "B": "X needs both a and b to be true, but b is 0, so the inner if condition is false and the X branch is skipped.",
+    "C": "This assumes the else belongs to the outer if (which is true so it would be skipped); in C an else binds to the nearest unmatched if, the inner one.",
+    "D": "Only one branch of an if/else executes. X and Y are mutually exclusive alternatives of the inner if, so both cannot be printed."
+   },
+   "topic": "Conditionals"
+  },
+  {
+   "id": "sf-006",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What value does s hold after this loop finishes?",
+   "code": "int s = 0;\nfor (int i = 1; i <= 20; i *= 2)\n    s += i;",
+   "lang": "c",
+   "options": {
+    "A": "31",
+    "B": "15",
+    "C": "63",
+    "D": "210"
+   },
+   "answer": "A",
+   "explanation": "i takes 1,2,4,8,16 (32 exceeds 20) and 1+2+4+8+16 = 31.",
+   "why": {
+    "A": "Correct: i takes 1,2,4,8,16 (32 exceeds 20) and 1+2+4+8+16 = 31.",
+    "B": "This stops before adding 8, as if the condition were i<8; the condition is i<=20, so i takes the values 1, 2, 4, 8 and 16, which sum to 31.",
+    "C": "63 would require i=32 to be added as well, but 32 > 20 so the loop condition fails before that iteration.",
+    "D": "This is the sum 1+2+...+20; the loop multiplies i by 2 each time, so it visits only powers of two, not every integer up to 20."
+   },
+   "topic": "Loops"
+  },
+  {
+   "id": "sf-007",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "On a typical 64-bit platform (4-byte int, 8-byte pointer), what does this program print?",
+   "code": "void f(int a[10]) { printf(\"%zu\", sizeof(a)); }\nint main() {\n  int x[10];\n  printf(\"%zu \", sizeof(x));\n  f(x);\n}",
+   "lang": "c",
+   "options": {
+    "A": "40 8",
+    "B": "40 40",
+    "C": "10 10",
+    "D": "8 8"
+   },
+   "answer": "A",
+   "explanation": "sizeof on the real array gives 10*4 = 40, but a function parameter declared int a[10] is adjusted to int*, so sizeof(a) is 8.",
+   "why": {
+    "A": "Correct: sizeof on the real array gives 10*4 = 40, but a function parameter declared int a[10] is adjusted to int*, so sizeof(a) is 8.",
+    "B": "Inside f the parameter a is just an int* (the array decays when passed), so sizeof(a) is the pointer size 8, not the array size.",
+    "C": "The element count is not what sizeof returns; sizeof gives bytes, and the declared bound in the parameter is ignored by the compiler.",
+    "D": "In main, x is a real array of 10 ints, so sizeof(x) is 40 bytes; only the parameter inside f has pointer size."
+   },
+   "topic": "Lists and arrays"
+  },
+  {
+   "id": "sf-008",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A recursive function f(n) = (n==0 ? 0 : 1 + f(n-1)) is called as f(1000). Each stack frame uses 32 bytes. What is the peak stack use for these frames?",
+   "options": {
+    "A": "32,032 bytes",
+    "B": "32,000 bytes",
+    "C": "1,024 bytes",
+    "D": "64 bytes"
+   },
+   "answer": "A",
+   "explanation": "The deepest point holds f(1000)...f(0), which is 1001 frames of 32 bytes = 32,032 bytes.",
+   "why": {
+    "A": "Correct: The deepest point holds f(1000)...f(0), which is 1001 frames of 32 bytes = 32,032 bytes.",
+    "B": "This counts 1000 frames; the calls are f(1000) down to f(0), which is 1001 active frames at the deepest point, giving 1001*32 bytes.",
+    "C": "This looks like 32 frames; the depth is determined by n, not by the frame size, so 1000 nested calls cannot fit in 32 frames.",
+    "D": "This assumes the compiler reuses one frame, which only happens with tail-call optimisation, and this function adds 1 after returning, so it is not a tail call."
+   },
+   "topic": "Functions and the call stack"
+  },
+  {
+   "id": "sf-009",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is the behaviour of this C code?",
+   "code": "char *p = \"abc\";\np[0] = 'X';\nprintf(\"%s\", p);",
+   "lang": "c",
+   "options": {
+    "A": "Undefined behaviour: it writes to a string literal that is normally in read-only memory",
+    "B": "It changes the string to \"Xbc\" and prints it",
+    "C": "It does not compile because p is const",
+    "D": "It prints \"abc\" because the write is silently ignored"
+   },
+   "answer": "A",
+   "explanation": "Modifying a string literal is undefined behaviour; the literal usually lives in read-only memory and the write typically crashes.",
+   "why": {
+    "A": "Correct: Modifying a string literal is undefined behaviour; the literal usually lives in read-only memory and the write typically crashes.",
+    "B": "This is only valid if p pointed to a modifiable array (char s[]=\"abc\"); a pointer to a literal refers to read-only storage, so the write is not allowed.",
+    "C": "A string literal has type char[] in C, so assigning it to a char * compiles; the error only appears at run time (or as a warning with -Wwrite-strings).",
+    "D": "The standard never guarantees a silent ignore; the write is undefined behaviour and usually crashes with a segmentation fault."
+   },
+   "topic": "Strings"
+  },
+  {
+   "id": "sf-010",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "With int a[10] and 4-byte int, p = &a[0] and q = &a[3]. What are (q - p) and (char*)q - (char*)p?",
+   "options": {
+    "A": "3 and 12",
+    "B": "12 and 12",
+    "C": "3 and 3",
+    "D": "12 and 3"
+   },
+   "answer": "A",
+   "explanation": "Pointer subtraction is scaled by the pointed-to type: int* gives 3 elements, char* gives 3*4 = 12 bytes.",
+   "why": {
+    "A": "Correct: Pointer subtraction is scaled by the pointed-to type: int* gives 3 elements, char* gives 3*4 = 12 bytes.",
+    "B": "Subtracting two int pointers gives a count of elements, 3, not bytes; only the char* subtraction is measured in bytes (12).",
+    "C": "The cast to char* changes the unit of the subtraction to single bytes, so the second result is 12, not 3.",
+    "D": "This reverses the units: the int pointer difference is in elements (3) and the char pointer difference is in bytes (12)."
+   },
+   "topic": "Pointers and references"
+  },
+  {
+   "id": "sf-011",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which is the safest way to grow a heap array with realloc?",
+   "options": {
+    "A": "Store the result in a temporary pointer, check it for NULL, and only then assign it to p",
+    "B": "p = realloc(p, newsize); and use p directly",
+    "C": "free(p); then p = malloc(newsize);",
+    "D": "Call realloc and ignore the result, since it grows in place"
+   },
+   "answer": "A",
+   "explanation": "On failure realloc returns NULL but leaves the old block valid, so a temporary pointer avoids leaking it by overwriting p.",
+   "why": {
+    "A": "Correct: On failure realloc returns NULL but leaves the old block valid, so a temporary pointer avoids leaking it by overwriting p.",
+    "B": "If realloc fails it returns NULL and the old block is still allocated; overwriting p loses the only pointer to it, which leaks memory.",
+    "C": "This discards the existing contents, which realloc is meant to preserve, so the data would have to be copied beforehand.",
+    "D": "realloc may move the block to a new address, so the old pointer can dangle; the returned pointer must always be used."
+   },
+   "topic": "Dynamic memory"
+  },
+  {
+   "id": "sf-012",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A 100-byte file is opened with fopen(name, \"r+\") and 5 bytes are written immediately. What is the file afterwards?",
+   "options": {
+    "A": "Still 100 bytes, with the first 5 bytes replaced",
+    "B": "5 bytes, because the file is truncated",
+    "C": "105 bytes, because the data is appended",
+    "D": "The fopen call fails because r+ cannot write"
+   },
+   "answer": "A",
+   "explanation": "\"r+\" opens an existing file for update without truncation, positioned at byte 0, so 5 bytes are overwritten and the size stays 100.",
+   "why": {
+    "A": "Correct: \"r+\" opens an existing file for update without truncation, positioned at byte 0, so 5 bytes are overwritten and the size stays 100.",
+    "B": "Truncation to zero length happens with the \"w\" and \"w+\" modes, not \"r+\", which keeps the existing contents.",
+    "C": "Appending is the behaviour of \"a\" and \"a+\"; with \"r+\" the file position starts at offset 0, so the new bytes overwrite existing ones.",
+    "D": "\"r+\" opens an existing file for both reading and writing; only plain \"r\" is read-only, so the write succeeds."
+   },
+   "topic": "File handling"
+  },
+  {
+   "id": "sf-013",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is printed by this C code?",
+   "code": "int x = 7;\ndouble d = x / 2 * 2.0;\nprintf(\"%f\", d);",
+   "lang": "c",
+   "options": {
+    "A": "6.000000",
+    "B": "7.000000",
+    "C": "3.500000",
+    "D": "3.000000"
+   },
+   "answer": "A",
+   "explanation": "x/2 is integer division = 3, then 3*2.0 = 6.0, printed with %f as 6.000000.",
+   "why": {
+    "A": "Correct: x/2 is integer division = 3, then 3*2.0 = 6.0, printed with %f as 6.000000.",
+    "B": "This treats x/2*2.0 as x*(2.0/2); the operators are evaluated left to right, so the integer division 7/2 = 3 happens first and loses the .5.",
+    "C": "3.5 would need floating-point division of 7 by 2; here both operands of / are int, so integer division gives 3 and 3*2.0 = 6.0.",
+    "D": "This forgets the final multiplication; after 7/2 = 3 the value is multiplied by 2.0, giving 6.0, not 3.0."
+   },
+   "topic": "Integer Division and Type Conversion"
+  },
+  {
+   "id": "sf-014",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is wrong with this loop?",
+   "code": "for (unsigned int i = 3; i >= 0; i--)\n    printf(\"%u \", i);",
+   "lang": "c",
+   "options": {
+    "A": "i >= 0 is always true for an unsigned variable, so the loop never terminates (i wraps to a huge value)",
+    "B": "It runs exactly four times and prints 3, 2, 1, 0",
+    "C": "It prints nothing because 3 is not less than 0",
+    "D": "It fails to compile because i is unsigned"
+   },
+   "answer": "A",
+   "explanation": "An unsigned value is never negative, so i >= 0 never fails; after 0 the decrement wraps around to UINT_MAX and the loop continues.",
+   "why": {
+    "A": "Correct: An unsigned value is never negative, so i >= 0 never fails; after 0 the decrement wraps around to UINT_MAX and the loop continues.",
+    "B": "The loop would stop after 0 only for a signed variable; decrementing an unsigned 0 wraps to UINT_MAX, which is still >= 0.",
+    "C": "The condition is i >= 0, not i < 0, and it is true at the start, so the body does run.",
+    "D": "Declaring a loop variable unsigned is legal; compilers may only warn that the comparison is always true."
+   },
+   "topic": "Loops"
+  },
+  {
+   "id": "sf-015",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is printed?",
+   "code": "unsigned char u = 250;\nu += 10;\nprintf(\"%d\", u);",
+   "lang": "c",
+   "options": {
+    "A": "4",
+    "B": "260",
+    "C": "-252",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "unsigned char arithmetic wraps modulo 256, so 260 becomes 4.",
+   "why": {
+    "A": "Correct: unsigned char arithmetic wraps modulo 256, so 260 becomes 4.",
+    "B": "260 is the mathematical sum; an unsigned char holds only 0-255, so the stored value wraps modulo 256.",
+    "C": "A negative result would need a signed char overflow; unsigned arithmetic never goes negative, it wraps around modulo 256 instead.",
+    "D": "Zero would happen only if the sum were exactly 256; 250+10 = 260 and 260-256 = 4."
+   },
+   "topic": "Data types and operators"
+  }
+ ]
+}

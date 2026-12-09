@@ -1,0 +1,351 @@
+{
+ "course": "IS",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A system raises its bcrypt cost factor from 10 to 13. Roughly how much more work does each password hash take?",
+   "options": {
+    "A": "8 times more",
+    "B": "3 times more",
+    "C": "13/10 = 1.3 times more",
+    "D": "1000 times more"
+   },
+   "answer": "A",
+   "explanation": "bcrypt performs 2^cost key-setup rounds, so cost 13 is 2^(13-10) = 8 times slower than cost 10.",
+   "why": {
+    "A": "Correct: bcrypt performs 2^cost key-setup rounds, so cost 13 is 2^(13-10) = 8 times slower than cost 10.",
+    "B": "The cost factor is an exponent: each increment doubles the iteration count (2^cost), so 3 extra steps multiply the work by 2^3, not by 3.",
+    "C": "The work is not proportional to the factor; bcrypt performs 2^cost rounds, so going from 10 to 13 is an exponential change.",
+    "D": "This treats the cost factor as a power of ten; bcrypt uses powers of two, so the increase is 2^3 = 8."
+   },
+   "topic": "Storing Passwords Safely"
+  },
+  {
+   "id": "sf-002",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A hospital insider silently changes a patient allergy field. No data is leaked and the system stays online. Which CIA property was violated?",
+   "options": {
+    "A": "Integrity",
+    "B": "Confidentiality",
+    "C": "Availability",
+    "D": "Non-repudiation"
+   },
+   "answer": "A",
+   "explanation": "Unauthorised modification of data breaks integrity, the guarantee that information stays accurate and unaltered.",
+   "why": {
+    "A": "Correct: Unauthorised modification of data breaks integrity, the guarantee that information stays accurate and unaltered.",
+    "B": "Confidentiality is violated when unauthorised parties read data; here nothing was disclosed, only altered.",
+    "C": "Availability is about the system and data being usable on time; the system stayed online, so nothing was denied.",
+    "D": "This is a related property about proving who performed an action; the attack here changed data accuracy, which is integrity, one of the three CIA properties."
+   },
+   "topic": "Security principles and the CIA triad"
+  },
+  {
+   "id": "sf-003",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "Why is reusing the same nonce with the same key in AES-GCM or CTR mode a serious flaw?",
+   "options": {
+    "A": "The same keystream is generated again, so XORing two ciphertexts reveals the XOR of the plaintexts",
+    "B": "It makes the key shorter after each use",
+    "C": "It only slows down encryption",
+    "D": "It is harmless because the key is secret"
+   },
+   "answer": "A",
+   "explanation": "CTR and GCM XOR a keystream (derived from key and nonce) with the plaintext, so a repeated nonce repeats the keystream and leaks the XOR of messages.",
+   "why": {
+    "A": "Correct: CTR and GCM XOR a keystream (derived from key and nonce) with the plaintext, so a repeated nonce repeats the keystream and leaks the XOR of messages.",
+    "B": "A key does not lose length with use; the flaw is the repeated keystream, not any weakening of the key.",
+    "C": "Reuse has no performance effect; it breaks confidentiality (and for GCM, authenticity) regardless of speed.",
+    "D": "Secrecy of the key does not help: with equal keystreams, c1 XOR c2 = p1 XOR p2, which leaks plaintext structure."
+   },
+   "topic": "Symmetric cryptography"
+  },
+  {
+   "id": "sf-004",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "10 users want private two-party channels using symmetric encryption, with a distinct key per pair. How many keys are needed?",
+   "options": {
+    "A": "45",
+    "B": "10",
+    "C": "90",
+    "D": "100"
+   },
+   "answer": "A",
+   "explanation": "The number of pairs is n(n-1)/2 = 10*9/2 = 45, which is why key distribution is hard in symmetric systems.",
+   "why": {
+    "A": "Correct: The number of pairs is n(n-1)/2 = 10*9/2 = 45, which is why key distribution is hard in symmetric systems.",
+    "B": "This gives one key per user; a symmetric key is shared by exactly two parties, so each pair of users needs its own.",
+    "C": "This is n(n-1), which counts each pair twice (A-B and B-A); a shared key serves both directions, so divide by 2.",
+    "D": "This is n squared, which also counts self-pairs and both directions; the correct count is n(n-1)/2 pairs."
+   },
+   "topic": "Symmetric cryptography"
+  },
+  {
+   "id": "sf-005",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Textbook RSA uses p = 3, q = 11 and public exponent e = 3. What is the ciphertext of the message m = 4?",
+   "options": {
+    "A": "31",
+    "B": "4",
+    "C": "7",
+    "D": "64"
+   },
+   "answer": "A",
+   "explanation": "n = 33, and c = m^e mod n = 4^3 mod 33 = 64 mod 33 = 31.",
+   "why": {
+    "A": "Correct: n = 33, and c = m^e mod n = 4^3 mod 33 = 64 mod 33 = 31.",
+    "B": "This is the plaintext itself; encryption computes m^e mod n = 4^3 mod 33, which is not 4.",
+    "C": "7 is the private exponent d (3*7 = 21 = 1 mod 20); it is not a ciphertext of this message.",
+    "D": "64 is 4^3 before the modulus is applied; the ciphertext must be reduced mod n = 33, giving 31."
+   },
+   "topic": "Asymmetric cryptography"
+  },
+  {
+   "id": "sf-006",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A message is signed with the sender private key and sent in clear. Which property is NOT provided?",
+   "options": {
+    "A": "Confidentiality",
+    "B": "Integrity",
+    "C": "Authentication of the sender",
+    "D": "Non-repudiation"
+   },
+   "answer": "A",
+   "explanation": "A signature protects origin, integrity and non-repudiation, but the message remains readable by anyone, so confidentiality is missing.",
+   "why": {
+    "A": "Correct: A signature protects origin, integrity and non-repudiation, but the message remains readable by anyone, so confidentiality is missing.",
+    "B": "Verifying the signature over the hash detects any change to the message, so integrity is provided.",
+    "C": "Only the holder of the private key could produce a signature that verifies with the matching public key, so origin is authenticated.",
+    "D": "The signer cannot plausibly deny signing because only they hold the private key, so non-repudiation is provided."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "sf-007",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "An attacker tries the single password \"Welcome1\" against thousands of accounts, one attempt each. Which attack is this and why does a 5-attempts-per-account lockout not stop it?",
+   "options": {
+    "A": "Password spraying: each account sees only one failed attempt, so no account reaches the lockout threshold",
+    "B": "Brute force: the lockout is bypassed because attempts are slower",
+    "C": "Phishing: the attacker tricks users into typing the password",
+    "D": "A dictionary attack on the password hash file"
+   },
+   "answer": "A",
+   "explanation": "Spraying spreads guesses of a common password across many accounts, staying below per-account lockout limits; per-IP rate limits, banned passwords and MFA counter it.",
+   "why": {
+    "A": "Correct: Spraying spreads guesses of a common password across many accounts, staying below per-account lockout limits; per-IP rate limits, banned passwords and MFA counter it.",
+    "B": "Brute force tries many passwords against one account, which would trigger the lockout; here one password is tried across many accounts.",
+    "C": "Phishing relies on deceiving the user; here the attacker guesses a common password directly against the login service.",
+    "D": "That needs access to stored hashes; spraying uses the live login interface, so per-account counters apply."
+   },
+   "topic": "Authentication and access control"
+  },
+  {
+   "id": "sf-008",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "Under Bell-LaPadula, a subject cleared Secret acts on documents. Which pair of actions is permitted?",
+   "options": {
+    "A": "Read a Confidential document and write to a Top Secret document",
+    "B": "Read a Top Secret document and write to a Confidential document",
+    "C": "Read a Top Secret document and write to a Top Secret document",
+    "D": "Write to a Confidential document and read a Secret document"
+   },
+   "answer": "A",
+   "explanation": "BLP enforces no read up and no write down, so a Secret subject may read lower levels and write to higher ones.",
+   "why": {
+    "A": "Correct: BLP enforces no read up and no write down, so a Secret subject may read lower levels and write to higher ones.",
+    "B": "Both are blocked: reading up violates the simple security property, and writing down to a lower level violates the star property.",
+    "C": "Reading a higher classification (read up) is forbidden by the simple security rule, even though writing up is allowed.",
+    "D": "Writing down to a lower level breaks the star property because it could leak secret information to less trusted readers."
+   },
+   "topic": "Authentication and access control"
+  },
+  {
+   "id": "sf-009",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A site builds SQL as \"SELECT * FROM users WHERE name = '\" + name + \"'\". What is the most reliable fix for injection?",
+   "options": {
+    "A": "Use parameterised queries (prepared statements) so input is never parsed as SQL",
+    "B": "Reject inputs containing a single quote",
+    "C": "Validate the input only in client-side JavaScript",
+    "D": "Hash the name before building the query"
+   },
+   "answer": "A",
+   "explanation": "Parameterised queries keep code and data separate, so attacker-supplied text is always treated as a value, not SQL syntax.",
+   "why": {
+    "A": "Correct: Parameterised queries keep code and data separate, so attacker-supplied text is always treated as a value, not SQL syntax.",
+    "B": "A blacklist is easily bypassed with encodings or other syntax, and it breaks legitimate names such as O'Brien.",
+    "C": "Client-side checks are trivially bypassed by sending requests directly, so they offer no security guarantee.",
+    "D": "Hashing changes the value, so the lookup would no longer match; and it does not stop a malicious string from altering the query structure."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sf-010",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A logged-in bank user visits a malicious page that auto-submits a hidden form to the bank transfer URL. Which defence best stops this?",
+   "options": {
+    "A": "A per-session unpredictable anti-CSRF token validated on the server (plus SameSite cookies)",
+    "B": "Encrypting the transfer URL with TLS",
+    "C": "Hashing the session cookie with a salt",
+    "D": "Limiting password length to 12 characters"
+   },
+   "answer": "A",
+   "explanation": "A token the attacker cannot predict must accompany state-changing requests, so a forged cross-site request lacks it and is rejected.",
+   "why": {
+    "A": "Correct: A token the attacker cannot predict must accompany state-changing requests, so a forged cross-site request lacks it and is rejected.",
+    "B": "TLS protects data in transit but the browser still sends the user cookies with the forged request, so the transfer is accepted.",
+    "C": "The attack does not steal the cookie; the browser attaches it automatically, so hashing it changes nothing.",
+    "D": "Password length is unrelated to CSRF; the attacker never needs the password because the victim session is already authenticated."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sf-011",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which malware hides its presence by hooking operating-system calls so that its files and processes disappear from listings?",
+   "options": {
+    "A": "A rootkit",
+    "B": "A worm",
+    "C": "Ransomware",
+    "D": "Adware"
+   },
+   "answer": "A",
+   "explanation": "A rootkit modifies OS-level functions to conceal malicious files, processes and network connections.",
+   "why": {
+    "A": "Correct: A rootkit modifies OS-level functions to conceal malicious files, processes and network connections.",
+    "B": "A worm spreads on its own across networks; its distinguishing feature is self-replication, not concealing itself from the OS.",
+    "C": "Ransomware encrypts data and demands payment, and it announces itself rather than hiding.",
+    "D": "Adware shows unwanted advertisements, which are deliberately visible; it does not conceal processes by hooking OS calls."
+   },
+   "topic": "Malware"
+  },
+  {
+   "id": "sf-012",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A firewall must allow replies to outbound connections without opening all inbound ports. Which firewall type does this?",
+   "options": {
+    "A": "A stateful inspection firewall",
+    "B": "A stateless packet filter",
+    "C": "A hub",
+    "D": "A switch with port security"
+   },
+   "answer": "A",
+   "explanation": "A stateful firewall tracks connection state, so only packets that belong to an established outbound connection are allowed back in.",
+   "why": {
+    "A": "Correct: A stateful firewall tracks connection state, so only packets that belong to an established outbound connection are allowed back in.",
+    "B": "A stateless filter judges each packet in isolation using static rules, so it cannot tell a reply to a connection from an unsolicited packet.",
+    "C": "A hub just repeats frames to every port and has no filtering rules at all.",
+    "D": "Port security limits MAC addresses per switch port at layer 2; it does not track transport-layer connections."
+   },
+   "topic": "Network security and firewalls"
+  },
+  {
+   "id": "sf-013",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "1% of 10,000 events are attacks. An IDS detects 90% of attacks and falsely alerts on 5% of benign events. About what fraction of alerts are real attacks?",
+   "options": {
+    "A": "About 15%",
+    "B": "90%",
+    "C": "95%",
+    "D": "50%"
+   },
+   "answer": "A",
+   "explanation": "TP = 90 and FP = 0.05*9900 = 495, so precision = 90/585, about 15%: the base-rate effect.",
+   "why": {
+    "A": "Correct: TP = 90 and FP = 0.05*9900 = 495, so precision = 90/585, about 15%: the base-rate effect.",
+    "B": "90% is the detection rate (recall), not the share of alerts that are real; with so few attacks, false alarms dominate.",
+    "C": "95% is the specificity (1 - false positive rate), which says nothing about how many alerts are true.",
+    "D": "Ignoring the 5% false-positive rate on 9,900 benign events overstates precision; here 495 false alerts outnumber 90 real ones."
+   },
+   "topic": "Intrusion detection"
+  },
+  {
+   "id": "sf-014",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "An asset is worth 200,000, exposure factor 25%, ARO 0.2. A control costing 12,000 per year cuts ARO to 0.05. Is it cost-effective?",
+   "options": {
+    "A": "No: ALE falls from 10,000 to 2,500, a saving of 7,500 which is below the cost of 12,000",
+    "B": "Yes: it removes 10,000 of loss for a cost of 12,000",
+    "C": "Yes: it saves 50,000 per year",
+    "D": "Cannot be determined without the asset type"
+   },
+   "answer": "A",
+   "explanation": "SLE = 200,000 x 0.25 = 50,000; ALE before = 10,000, after = 2,500; saving 7,500 < 12,000, so the control is not worth its cost.",
+   "why": {
+    "A": "Correct: SLE = 200,000 x 0.25 = 50,000; ALE before = 10,000, after = 2,500; saving 7,500 < 12,000, so the control is not worth its cost.",
+    "B": "It cannot remove the whole 10,000: ARO drops to 0.05, leaving a residual ALE of 2,500, so the saving is 7,500.",
+    "C": "50,000 is the single loss expectancy (200,000 x 25%), not the yearly loss; the yearly figure uses ARO, so the saving is only 7,500.",
+    "D": "The figures given (SLE x ARO before and after) are enough to compare the saving of 7,500 against the 12,000 cost."
+   },
+   "topic": "Risk assessment"
+  },
+  {
+   "id": "sf-015",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A newsletter signup form also demands a home address and national ID number that it never uses. Which privacy principle does this mainly violate?",
+   "options": {
+    "A": "Data minimisation",
+    "B": "Data portability",
+    "C": "Integrity of data",
+    "D": "Right to rectification"
+   },
+   "answer": "A",
+   "explanation": "Collecting only what is necessary for the stated purpose is data minimisation; address and ID are not needed to send a newsletter.",
+   "why": {
+    "A": "Correct: Collecting only what is necessary for the stated purpose is data minimisation; address and ID are not needed to send a newsletter.",
+    "B": "Portability concerns letting users export their data; the problem here is collecting more than necessary in the first place.",
+    "C": "Data integrity means keeping data accurate and unaltered, which says nothing about the collection of unneeded fields.",
+    "D": "Rectification lets a person correct wrong data held about them; the issue here is excessive collection, not correction."
+   },
+   "topic": "Law, ethics and privacy"
+  }
+ ]
+}

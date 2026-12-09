@@ -1,0 +1,351 @@
+{
+ "course": "CN",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the network address of the host 172.16.50.200/21?",
+   "options": {
+    "A": "172.16.48.0",
+    "B": "172.16.50.0",
+    "C": "172.16.32.0",
+    "D": "172.16.56.0"
+   },
+   "answer": "A",
+   "explanation": "/21 leaves 5 bits in the third octet (mask 248); 50 AND 248 = 48, so the network is 172.16.48.0 and its broadcast is 172.16.55.255.",
+   "why": {
+    "A": "Correct: /21 leaves 5 bits in the third octet (mask 248); 50 AND 248 = 48, so the network is 172.16.48.0 and its broadcast is 172.16.55.255.",
+    "B": "A /21 mask is 255.255.248.0, so the third octet is masked in blocks of 8; 50 falls in the block starting at 48, not 50.",
+    "C": "The block size is 8 in the third octet (256 - 248), so blocks start at 0, 8, ... 48, 56; 32 is a block start but 50 is not in it.",
+    "D": "56 is the start of the next block (56-63); 50 lies in the block 48-55, so the network address is 48."
+   },
+   "topic": "IP Addressing and Subnetting"
+  },
+  {
+   "id": "sf-002",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A subnet must hold at least 500 hosts. Which is the longest prefix (smallest block) that works?",
+   "options": {
+    "A": "/23",
+    "B": "/24",
+    "C": "/22",
+    "D": "/25"
+   },
+   "answer": "A",
+   "explanation": "A /23 has 9 host bits: 2^9 - 2 = 510 usable addresses, the smallest block that covers 500 hosts.",
+   "why": {
+    "A": "Correct: A /23 has 9 host bits: 2^9 - 2 = 510 usable addresses, the smallest block that covers 500 hosts.",
+    "B": "A /24 has 8 host bits, so 2^8 - 2 = 254 usable addresses, which is too few for 500 hosts.",
+    "C": "A /22 gives 1022 usable hosts, which works, but it wastes space: /23 is longer and also sufficient, so it is not the smallest.",
+    "D": "A /25 has only 7 host bits and 126 usable hosts, far below the 500 required."
+   },
+   "topic": "IP Addressing and Subnetting"
+  },
+  {
+   "id": "sf-003",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A 1000-byte application payload is sent over TCP/IPv4 (20-byte headers each, no options) in an Ethernet frame with an 18-byte header plus trailer. What is the frame size?",
+   "options": {
+    "A": "1058 bytes",
+    "B": "1040 bytes",
+    "C": "1018 bytes",
+    "D": "1020 bytes"
+   },
+   "answer": "A",
+   "explanation": "Encapsulation adds TCP 20 + IP 20 + Ethernet 18 = 58 bytes to the 1000-byte payload: 1058 bytes.",
+   "why": {
+    "A": "Correct: Encapsulation adds TCP 20 + IP 20 + Ethernet 18 = 58 bytes to the 1000-byte payload: 1058 bytes.",
+    "B": "This leaves out the 18 bytes of Ethernet header and FCS; the frame must carry the link-layer overhead as well.",
+    "C": "This adds only the link overhead to the payload and forgets the 20-byte TCP header and the 20-byte IP header.",
+    "D": "This adds only one transport or network header; both the 20-byte TCP and 20-byte IP headers are added, then the Ethernet framing."
+   },
+   "topic": "Network models and layers"
+  },
+  {
+   "id": "sf-004",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Data 1101 is sent with CRC generator 1011 (x^3 + x + 1). What codeword is transmitted?",
+   "options": {
+    "A": "1101001",
+    "B": "1101000",
+    "C": "1101011",
+    "D": "1011101"
+   },
+   "answer": "A",
+   "explanation": "Divide 1101000 by 1011 using modulo-2 arithmetic: the remainder is 001, which is appended to the data to give 1101001.",
+   "why": {
+    "A": "Correct: Divide 1101000 by 1011 using modulo-2 arithmetic: the remainder is 001, which is appended to the data to give 1101001.",
+    "B": "This is the data with three zero bits appended but without the remainder that replaces them.",
+    "C": "The remainder of 1101000 divided by 1011 is 001, not 011, so these check bits would not make the codeword divisible by the generator.",
+    "D": "This just rearranges the generator and data bits; the check bits are the remainder of the division, appended to the original data."
+   },
+   "topic": "Physical and data link layers"
+  },
+  {
+   "id": "sf-005",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A 24-port switch has 12 ports in VLAN 10 and 12 ports in VLAN 20, each with one host. How many collision and broadcast domains are there?",
+   "options": {
+    "A": "24 collision domains and 2 broadcast domains",
+    "B": "1 collision domain and 2 broadcast domains",
+    "C": "24 collision domains and 1 broadcast domain",
+    "D": "2 collision domains and 2 broadcast domains"
+   },
+   "answer": "A",
+   "explanation": "Switches isolate each port into its own collision domain (24), and each VLAN is a separate broadcast domain (2).",
+   "why": {
+    "A": "Correct: Switches isolate each port into its own collision domain (24), and each VLAN is a separate broadcast domain (2).",
+    "B": "Every switch port is its own collision domain, so 24 hosts on separate ports give 24 collision domains.",
+    "C": "VLANs split the broadcast domain; two VLANs give two separate broadcast domains.",
+    "D": "Collision domains are per port on a switch, not per VLAN, so 24 exist."
+   },
+   "topic": "Switching and LANs"
+  },
+  {
+   "id": "sf-006",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Stations A and C can both hear B but cannot hear each other, so both transmit to B at once. Which mechanism in 802.11 reduces this hidden terminal problem?",
+   "options": {
+    "A": "The RTS/CTS handshake",
+    "B": "Carrier sensing alone before transmitting",
+    "C": "CSMA/CD collision detection",
+    "D": "Increasing the transmit power of every station"
+   },
+   "answer": "A",
+   "explanation": "B answers an RTS with a CTS that all stations in its range hear, so hidden stations defer for the announced duration.",
+   "why": {
+    "A": "Correct: B answers an RTS with a CTS that all stations in its range hear, so hidden stations defer for the announced duration.",
+    "B": "A cannot sense C, so carrier sensing does not detect the other transmission; that is the definition of the hidden terminal problem.",
+    "C": "Wireless radios cannot listen while they transmit, so collision detection is unavailable on 802.11; it is used on classic wired Ethernet.",
+    "D": "Higher power enlarges interference range and may create more collisions; it does not coordinate access to the medium."
+   },
+   "topic": "Wireless networks"
+  },
+  {
+   "id": "sf-007",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A 4000-byte IPv4 datagram (20-byte header) crosses a link with MTU 1500. What is the fragment offset field in the last fragment?",
+   "options": {
+    "A": "370",
+    "B": "2960",
+    "C": "185",
+    "D": "3"
+   },
+   "answer": "A",
+   "explanation": "Data = 3980 bytes; each full fragment carries 1480 bytes, so the third fragment starts at 2960 bytes, which is 2960/8 = 370.",
+   "why": {
+    "A": "Correct: Data = 3980 bytes; each full fragment carries 1480 bytes, so the third fragment starts at 2960 bytes, which is 2960/8 = 370.",
+    "B": "This is the byte offset (2 x 1480); the offset field counts in units of 8 bytes, so it holds 2960/8 = 370.",
+    "C": "185 is the offset field of the second fragment (1480/8); the last fragment follows two full 1480-byte fragments.",
+    "D": "This is the number of fragments, not the offset value; the offset field gives the position of the data in units of 8 bytes."
+   },
+   "topic": "IPv4 and IPv6"
+  },
+  {
+   "id": "sf-008",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "What is the shortest valid form of 2001:0db8:0000:0000:0000:ff00:0042:8329?",
+   "options": {
+    "A": "2001:db8::ff00:42:8329",
+    "B": "2001:db8::ff00:0042:8329",
+    "C": "2001:db8:::ff00:42:8329",
+    "D": "2001:db8::ff:42:8329"
+   },
+   "answer": "A",
+   "explanation": "Drop leading zeros in each group and replace the longest run of all-zero groups with a single \"::\".",
+   "why": {
+    "A": "Correct: Drop leading zeros in each group and replace the longest run of all-zero groups with a single \"::\".",
+    "B": "Leading zeros inside a group may be dropped, so 0042 shortens to 42; this form is valid but not the shortest.",
+    "C": "Three consecutive colons are not allowed; the run of zero groups is replaced by a single double colon.",
+    "D": "The group ff00 cannot be shortened to ff; only leading zeros may be removed, not trailing ones."
+   },
+   "topic": "IPv4 and IPv6"
+  },
+  {
+   "id": "sf-009",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Router A has direct neighbours B (cost 2) and C (cost 4). B advertises a distance of 5 to X and C advertises 2 to X. What cost to X does A choose in distance-vector routing?",
+   "options": {
+    "A": "6, via C",
+    "B": "7, via B",
+    "C": "2, via C",
+    "D": "5, via B"
+   },
+   "answer": "A",
+   "explanation": "Bellman-Ford takes the minimum of link cost plus advertised distance: min(2+5, 4+2) = 6 via C.",
+   "why": {
+    "A": "Correct: Bellman-Ford takes the minimum of link cost plus advertised distance: min(2+5, 4+2) = 6 via C.",
+    "B": "The cost via B is 2+5 = 7, but via C it is 4+2 = 6, which is lower, so B is not chosen.",
+    "C": "2 is only C own distance to X; A must add the cost of the link to C (4).",
+    "D": "5 is B own distance to X; A must add the cost of the link to B (2), giving 7, which is still worse than 6."
+   },
+   "topic": "Routing protocols"
+  },
+  {
+   "id": "sf-010",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A receiver has received bytes 1000-1499 and 2000-2499 but segment 1500-1999 was lost. What ACK number does it send when the 2000-2499 segment arrives?",
+   "options": {
+    "A": "1500",
+    "B": "2500",
+    "C": "2000",
+    "D": "No ACK is sent"
+   },
+   "answer": "A",
+   "explanation": "ACKs are cumulative: the receiver keeps acknowledging the next missing byte (1500), producing duplicate ACKs.",
+   "why": {
+    "A": "Correct: ACKs are cumulative: the receiver keeps acknowledging the next missing byte (1500), producing duplicate ACKs.",
+    "B": "TCP uses cumulative acknowledgements and 2500 would acknowledge the lost bytes 1500-1999, which the receiver has not received.",
+    "C": "2000 is the sequence number of the out-of-order segment; the ACK names the next byte expected, which is 1500.",
+    "D": "Out-of-order arrivals trigger an immediate duplicate ACK, which helps the sender detect the loss (fast retransmit)."
+   },
+   "topic": "TCP and UDP"
+  },
+  {
+   "id": "sf-011",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "TCP Reno is in congestion avoidance with cwnd = 18 MSS when a triple duplicate ACK arrives. What are the new ssthresh and cwnd after fast recovery completes?",
+   "options": {
+    "A": "ssthresh = 9, cwnd = 9",
+    "B": "ssthresh = 18, cwnd = 1",
+    "C": "ssthresh = 9, cwnd = 1",
+    "D": "ssthresh = 36, cwnd = 18"
+   },
+   "answer": "A",
+   "explanation": "On a triple duplicate ACK Reno halves the window: ssthresh = cwnd/2 = 9 and cwnd continues at 9 instead of restarting.",
+   "why": {
+    "A": "Correct: On a triple duplicate ACK Reno halves the window: ssthresh = cwnd/2 = 9 and cwnd continues at 9 instead of restarting.",
+    "B": "Dropping to one MSS happens on a timeout, not on three duplicate ACKs, and ssthresh would be halved to 9.",
+    "C": "Setting cwnd to 1 MSS is the response to a retransmission timeout; Reno uses fast recovery on triple dup ACKs and continues at half the window.",
+    "D": "The window is halved on loss, not doubled; a doubling would be slow start, not a loss reaction."
+   },
+   "topic": "Flow and congestion control"
+  },
+  {
+   "id": "sf-012",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A link of 10 Mbps has an RTT of 100 ms (propagation only). Frames are 10,000 bits. What window size (in frames) of a sliding-window protocol is needed to keep the sender busy?",
+   "options": {
+    "A": "101",
+    "B": "1",
+    "C": "100",
+    "D": "1000"
+   },
+   "answer": "A",
+   "explanation": "Transmission time = 1 ms, so the cycle of 1 + 100 ms holds 101 frame times: a window of 101 frames fills the pipe.",
+   "why": {
+    "A": "Correct: Transmission time = 1 ms, so the cycle of 1 + 100 ms holds 101 frame times: a window of 101 frames fills the pipe.",
+    "B": "A window of 1 is stop-and-wait: the sender transmits one frame (1 ms) then idles for the 100 ms round trip.",
+    "C": "The sender needs the transmit time plus the RTT: 1 ms + 100 ms = 101 ms, which equals 101 frame times, not 100.",
+    "D": "The transmission time is 10,000 bits/10 Mbps = 1 ms, so only about 100 further frames fit in the RTT, not 1000."
+   },
+   "topic": "Flow and congestion control"
+  },
+  {
+   "id": "sf-013",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A page has 1 HTML file and 10 images on one server. With persistent HTTP/1.1 (no pipelining, no parallel connections), ignoring transmission time, how many RTTs are needed?",
+   "options": {
+    "A": "12",
+    "B": "22",
+    "C": "2",
+    "D": "11"
+   },
+   "answer": "A",
+   "explanation": "One RTT for the handshake plus one per object (11) gives 12 RTTs.",
+   "why": {
+    "A": "Correct: One RTT for the handshake plus one per object (11) gives 12 RTTs.",
+    "B": "This is non-persistent HTTP/1.0, which pays two RTTs per object (handshake plus request) for 11 objects.",
+    "C": "This would need all objects in one response; without pipelining each object needs its own request/response round trip.",
+    "D": "This forgets the single TCP handshake that costs one RTT before the first request is sent."
+   },
+   "topic": "Application layer protocols"
+  },
+  {
+   "id": "sf-014",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A 10 MB file (10^7 bytes) crosses a 100 Mbps link with 20 ms one-way propagation delay. Ignoring queuing and headers, how long until the last bit arrives?",
+   "options": {
+    "A": "0.82 s",
+    "B": "0.1 s",
+    "C": "0.8 s",
+    "D": "0.84 s"
+   },
+   "answer": "A",
+   "explanation": "Transmission delay = 8x10^7 / 10^8 = 0.8 s; add 0.02 s propagation: 0.82 s.",
+   "why": {
+    "A": "Correct: Transmission delay = 8x10^7 / 10^8 = 0.8 s; add 0.02 s propagation: 0.82 s.",
+    "B": "This divides the bytes by the rate without converting bytes to bits; 10^7 bytes = 8 x 10^7 bits, so the transmission time alone is 0.8 s.",
+    "C": "This is only the transmission time; the last bit still needs the 20 ms propagation to reach the receiver.",
+    "D": "This adds the propagation delay twice (a full RTT); only the one-way delay applies to the arrival of the last bit."
+   },
+   "topic": "Performance calculations"
+  },
+  {
+   "id": "sf-015",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A 1 Gbps path has a round-trip time of 40 ms. What is its bandwidth-delay product?",
+   "options": {
+    "A": "40 Mbit (5 MB)",
+    "B": "40 Gbit",
+    "C": "25 Mbit",
+    "D": "1 Gbit"
+   },
+   "answer": "A",
+   "explanation": "BDP = 10^9 bit/s x 0.04 s = 4 x 10^7 bits = 40 Mbit = 5 MB: the data in flight needed to keep the pipe full.",
+   "why": {
+    "A": "Correct: BDP = 10^9 bit/s x 0.04 s = 4 x 10^7 bits = 40 Mbit = 5 MB: the data in flight needed to keep the pipe full.",
+    "B": "This multiplies by 40 instead of 0.040 seconds; the RTT is 40 ms, which is a fraction of a second.",
+    "C": "This divides the bandwidth by the RTT in milliseconds (1000/40); the product must be multiplied.",
+    "D": "This is one full second of transmission; the round trip lasts only 0.04 s, so 0.04 x 1 Gbit."
+   },
+   "topic": "Performance calculations"
+  }
+ ]
+}

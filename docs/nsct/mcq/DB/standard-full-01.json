@@ -1,0 +1,353 @@
+{
+ "course": "DB",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "What does this query effectively return?",
+   "code": "SELECT a.id, b.status\nFROM a LEFT JOIN b ON a.id = b.aid\nWHERE b.status = 'x';",
+   "lang": "sql",
+   "options": {
+    "A": "The same rows as an INNER JOIN, because the WHERE filter on B discards the NULL-extended rows",
+    "B": "All rows of A, with NULLs for B columns where there is no match",
+    "C": "Only the rows of A that have no matching row in B",
+    "D": "A Cartesian product of A and B filtered by status"
+   },
+   "answer": "A",
+   "explanation": "Unmatched A rows get NULL b.status, and NULL = 'x' is not true, so WHERE removes them; the result equals an inner join.",
+   "why": {
+    "A": "Correct: Unmatched A rows get NULL b.status, and NULL = 'x' is not true, so WHERE removes them; the result equals an inner join.",
+    "B": "This is the plain LEFT JOIN result, but the WHERE condition on b.status is false for NULL, so the unmatched rows are filtered out afterwards.",
+    "C": "Anti-join results would require WHERE b.aid IS NULL; this query asks for a specific b.status value, which unmatched rows cannot satisfy.",
+    "D": "A join condition is given in the ON clause, so rows are matched on id; no unrestricted Cartesian product is formed."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "sf-002",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Table A has ids 1,2,3. Table B has aid values 1,1,2,2,2. How many rows does A LEFT JOIN B ON A.id = B.aid return?",
+   "options": {
+    "A": "6",
+    "B": "5",
+    "C": "3",
+    "D": "15"
+   },
+   "answer": "A",
+   "explanation": "A1 matches 2 rows, A2 matches 3 rows and A3 has no match but is kept once: 2 + 3 + 1 = 6.",
+   "why": {
+    "A": "Correct: A1 matches 2 rows, A2 matches 3 rows and A3 has no match but is kept once: 2 + 3 + 1 = 6.",
+    "B": "This is the number of rows in the INNER JOIN; the LEFT JOIN also keeps A id 3 once, with NULLs, giving one more row.",
+    "C": "This counts only the rows of A; each A row is repeated once for every matching B row, so ids 1 and 2 expand to 2 and 3 rows.",
+    "D": "This is the 3 x 5 Cartesian product; the ON condition keeps only matching pairs, so far fewer rows are produced."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "sf-003",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "Column c of table T holds 10, 10, NULL, 20, NULL. What do COUNT(*), COUNT(c) and COUNT(DISTINCT c) return?",
+   "options": {
+    "A": "5, 3, 2",
+    "B": "5, 5, 3",
+    "C": "3, 3, 2",
+    "D": "5, 3, 3"
+   },
+   "answer": "A",
+   "explanation": "COUNT(*) counts all 5 rows, COUNT(c) the 3 non-NULL values, and DISTINCT leaves 10 and 20, so 2.",
+   "why": {
+    "A": "Correct: COUNT(*) counts all 5 rows, COUNT(c) the 3 non-NULL values, and DISTINCT leaves 10 and 20, so 2.",
+    "B": "COUNT(c) skips NULLs, so it counts only the three non-NULL values, and DISTINCT collapses the repeated 10 as well.",
+    "C": "COUNT(*) counts every row regardless of NULLs, so it returns 5, not 3.",
+    "D": "COUNT(DISTINCT c) ignores NULL and merges the duplicate 10s, leaving the two distinct values 10 and 20, not three."
+   },
+   "topic": "Joins and Grouping in SQL"
+  },
+  {
+   "id": "sf-004",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which DBMS component chooses between a full table scan and an index lookup for a submitted query?",
+   "options": {
+    "A": "The query optimiser, which estimates plan costs using catalog statistics",
+    "B": "The lock manager",
+    "C": "The recovery manager",
+    "D": "The DDL compiler"
+   },
+   "answer": "A",
+   "explanation": "The optimiser compares candidate execution plans using statistics held in the catalog and picks the one with the lowest estimated cost.",
+   "why": {
+    "A": "Correct: The optimiser compares candidate execution plans using statistics held in the catalog and picks the one with the lowest estimated cost.",
+    "B": "The lock manager grants and releases locks for concurrency control; it does not decide how a query will be executed.",
+    "C": "The recovery manager uses the log to restore consistency after failures and does not plan query execution.",
+    "D": "The DDL compiler records schema definitions in the data dictionary; it is not involved in costing query plans."
+   },
+   "topic": "Database concepts and architecture"
+  },
+  {
+   "id": "sf-005",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "A relation R(A, B, C) has A as its only candidate key. How many superkeys does R have?",
+   "options": {
+    "A": "4",
+    "B": "1",
+    "C": "3",
+    "D": "7"
+   },
+   "answer": "A",
+   "explanation": "Every superset of the key A is a superkey: {A}, {A,B}, {A,C}, {A,B,C} gives 4.",
+   "why": {
+    "A": "Correct: Every superset of the key A is a superkey: {A}, {A,B}, {A,C}, {A,B,C} gives 4.",
+    "B": "Only A alone is not the whole story: every attribute set containing A is also a superkey, so there are more than one.",
+    "C": "This omits one: the superkeys are A, AB, AC and ABC, which is all four sets that contain A.",
+    "D": "This counts all non-empty subsets of {A,B,C}; sets without A, such as BC, do not determine A and are not superkeys."
+   },
+   "topic": "Relational model and keys"
+  },
+  {
+   "id": "sf-006",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "R(A,B) has 10 tuples; S(B) has 4 tuples and B is a key of S. What is the maximum number of tuples in R natural join S?",
+   "options": {
+    "A": "10",
+    "B": "40",
+    "C": "4",
+    "D": "14"
+   },
+   "answer": "A",
+   "explanation": "Because B is a key of S, each R tuple matches at most one S tuple, so the join has at most 10 tuples.",
+   "why": {
+    "A": "Correct: Because B is a key of S, each R tuple matches at most one S tuple, so the join has at most 10 tuples.",
+    "B": "This is R x S; a natural join matches on B, and since B is unique in S each R tuple joins at most one S tuple.",
+    "C": "This ignores that many R tuples can share the same B value; each of them can match, so the result can have more than 4 tuples.",
+    "D": "Adding the cardinalities is the size of a union, not of a join; the join cannot exceed one output tuple per R tuple here."
+   },
+   "topic": "Relational algebra"
+  },
+  {
+   "id": "sf-007",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Student and Course have a many-to-many Enrols relationship with attribute grade. How many relations result in the relational mapping, and where is grade stored?",
+   "options": {
+    "A": "3 relations; grade goes in the Enrols table keyed by (student id, course id)",
+    "B": "2 relations; grade goes in Student",
+    "C": "2 relations; grade goes in Course",
+    "D": "3 relations; grade goes in Course"
+   },
+   "answer": "A",
+   "explanation": "An M:N relationship needs its own table with the two foreign keys as a composite key, and its attributes (grade) are stored there.",
+   "why": {
+    "A": "Correct: An M:N relationship needs its own table with the two foreign keys as a composite key, and its attributes (grade) are stored there.",
+    "B": "A student takes many courses with a different grade in each, so a single grade column in Student cannot hold them.",
+    "C": "A course has many students, each with a different grade, so the grade depends on the pair and cannot be stored in Course.",
+    "D": "The Enrols table is needed, but grade depends on both the student and course, so it belongs with the composite key there."
+   },
+   "topic": "ER modelling"
+  },
+  {
+   "id": "sf-008",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "R(A,B,C,D,E) has FDs A->B, BC->D, D->E, E->A. How many candidate keys does R have?",
+   "options": {
+    "A": "4 (AC, BC, CD, CE)",
+    "B": "1",
+    "C": "2",
+    "D": "5"
+   },
+   "answer": "A",
+   "explanation": "C must be in every key; AC, BC, CD and CE each have closure ABCDE and are minimal, so there are 4 candidate keys.",
+   "why": {
+    "A": "Correct: C must be in every key; AC, BC, CD and CE each have closure ABCDE and are minimal, so there are 4 candidate keys.",
+    "B": "C appears on no right-hand side so every key contains C, but pairing C with A, B, D or E each yields all attributes, so several keys exist.",
+    "C": "This lists only AC and BC; CD and CE also have closure ABCDE (via D->E->A->B and E->A->B), so they are candidate keys too.",
+    "D": "C alone is not a key because {C}+ = {C}; a fifth candidate would need a set not containing C, but C is never derived so none can be a key."
+   },
+   "topic": "Functional dependencies"
+  },
+  {
+   "id": "sf-009",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "R(A,B,C) with FDs A->B and B->C is decomposed into R1(A,B) and R2(A,C). Which statement is correct?",
+   "options": {
+    "A": "The decomposition is lossless but does not preserve the dependency B->C",
+    "B": "It is lossless and dependency preserving",
+    "C": "It is lossy because R1 and R2 share only A",
+    "D": "It is lossy and not dependency preserving"
+   },
+   "answer": "A",
+   "explanation": "A is a key of R1 and R2 so the join is lossless; B->C needs both B and C in one relation, so it is lost.",
+   "why": {
+    "A": "Correct: A is a key of R1 and R2 so the join is lossless; B->C needs both B and C in one relation, so it is lost.",
+    "B": "The FD B->C cannot be checked in R1 (no C) or R2 (no B), and A->B, A->C do not imply B->C, so it is not preserved.",
+    "C": "The shared attribute A is a key of both relations, so joining them reproduces R exactly; sharing a key makes it lossless.",
+    "D": "The join on A is lossless because A determines every other attribute; only the dependency preservation fails."
+   },
+   "topic": "Normal forms"
+  },
+  {
+   "id": "sf-010",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "Table B has a NULL in its aid column. What does SELECT * FROM A WHERE id NOT IN (SELECT aid FROM B) return?",
+   "options": {
+    "A": "No rows at all",
+    "B": "The rows of A whose id is absent from B.aid",
+    "C": "All rows of A",
+    "D": "An error is raised because of the NULL"
+   },
+   "answer": "A",
+   "explanation": "x NOT IN (..., NULL) evaluates to unknown when x is not found, so no row passes; use NOT EXISTS or filter NULLs.",
+   "why": {
+    "A": "Correct: x NOT IN (..., NULL) evaluates to unknown when x is not found, so no row passes; use NOT EXISTS or filter NULLs.",
+    "B": "This holds when the subquery has no NULLs; with a NULL, id <> NULL is unknown, so the NOT IN predicate is never true.",
+    "C": "Rows are returned only if the predicate is true; with a NULL in the list the predicate is unknown (not true) for every id that is not found.",
+    "D": "SQL has no run-time error for NULLs in IN lists; it uses three-valued logic and silently returns no qualifying rows."
+   },
+   "topic": "Subqueries"
+  },
+  {
+   "id": "sf-011",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "data management and SQL",
+   "difficulty": "hard",
+   "stem": "Schedule: r1(x) w2(x) w1(x), with T2 committing. Is it conflict serialisable?",
+   "options": {
+    "A": "No: the precedence graph has a cycle T1 -> T2 -> T1",
+    "B": "Yes, equivalent to T1 followed by T2",
+    "C": "Yes, equivalent to T2 followed by T1",
+    "D": "Yes, because only one transaction reads x"
+   },
+   "answer": "A",
+   "explanation": "r1-w2 gives T1->T2 and w2-w1 gives T2->T1, so the precedence graph is cyclic and the schedule is not conflict serialisable.",
+   "why": {
+    "A": "Correct: r1-w2 gives T1->T2 and w2-w1 gives T2->T1, so the precedence graph is cyclic and the schedule is not conflict serialisable.",
+    "B": "In T1,T2 order w1(x) would come before w2(x), but here w2(x) precedes w1(x), so a conflict pair is reversed.",
+    "C": "In T2,T1 order r1(x) would come after w2(x), but in this schedule r1(x) happens before w2(x), which reverses the r-w conflict.",
+    "D": "Conflict serialisability depends on conflicting pairs; write-after-read and write-write conflicts between T1 and T2 create edges in both directions."
+   },
+   "topic": "Transactions and concurrency"
+  },
+  {
+   "id": "sf-012",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Why can SELECT name FROM emp WHERE dept = 5 be answered much faster with an index on (dept, name) than with an index on (dept) alone?",
+   "options": {
+    "A": "The index contains every column the query needs, so no table rows have to be fetched (an index-only scan)",
+    "B": "The composite index makes the table physically smaller",
+    "C": "The composite index removes the need to compare dept",
+    "D": "A composite index is always sorted by name first"
+   },
+   "answer": "A",
+   "explanation": "A covering index holds both dept and name, so the engine reads them from the index leaves without extra random reads of table pages.",
+   "why": {
+    "A": "Correct: A covering index holds both dept and name, so the engine reads them from the index leaves without extra random reads of table pages.",
+    "B": "An index is an extra structure and does not shrink the table; it only provides a different access path.",
+    "C": "The query still compares dept to find the start of the range; the benefit is that name is already in the index entries.",
+    "D": "The order follows the declared column order (dept first), so entries are grouped by dept, which is what supports the equality lookup."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "sf-013",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A B+-tree page is 8192 bytes and each key plus pointer takes 16 bytes, so fan-out is 512. What is the minimum number of levels to index 100 million entries?",
+   "options": {
+    "A": "3",
+    "B": "2",
+    "C": "4",
+    "D": "27"
+   },
+   "answer": "A",
+   "explanation": "512^2 = 262,144 is too small but 512^3 = 134,217,728 >= 100,000,000, so 3 levels suffice.",
+   "why": {
+    "A": "Correct: 512^2 = 262,144 is too small but 512^3 = 134,217,728 >= 100,000,000, so 3 levels suffice.",
+    "B": "Two levels reach at most 512^2 = 262,144 entries, far fewer than 100 million.",
+    "C": "Three levels already reach 512^3 = 134,217,728 entries, which is at least 100 million, so a fourth level is unnecessary.",
+    "D": "This divides 100 million by something unrelated; tree height grows with the logarithm base 512 of the number of entries, so it is tiny."
+   },
+   "topic": "Indexes"
+  },
+  {
+   "id": "sf-014",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "data management and SQL",
+   "difficulty": "medium",
+   "stem": "After a crash, T1 had committed but its pages were not flushed; T2 had not committed but some of its pages were flushed. What does ARIES-style recovery do?",
+   "options": {
+    "A": "Redo T1 and undo T2 using the write-ahead log",
+    "B": "Undo T1 and redo T2",
+    "C": "Redo both transactions",
+    "D": "Ignore both, since the data is on disk"
+   },
+   "answer": "A",
+   "explanation": "Write-ahead logging ensures the log survives; recovery redoes committed T1 changes and undoes uncommitted T2 changes.",
+   "why": {
+    "A": "Correct: Write-ahead logging ensures the log survives; recovery redoes committed T1 changes and undoes uncommitted T2 changes.",
+    "B": "This reverses the rule: committed work must be preserved (redone) and uncommitted work must be removed (undone).",
+    "C": "Redoing the uncommitted T2 would make its partial changes permanent, violating atomicity.",
+    "D": "T1 changes are missing from disk and T2 changes are partial; the log must be used to repair both."
+   },
+   "topic": "Backup and recovery"
+  },
+  {
+   "id": "sf-015",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A store keeps accepting writes on both sides of a network partition and merges conflicts later. In CAP terms what does it choose?",
+   "options": {
+    "A": "Availability and partition tolerance (AP), giving up immediate consistency",
+    "B": "Consistency and availability (CA) with no partition tolerance",
+    "C": "Consistency and partition tolerance (CP)",
+    "D": "All three, because it is a NoSQL system"
+   },
+   "answer": "A",
+   "explanation": "Serving writes on both sides during a partition keeps availability but permits divergent replicas that are reconciled later: AP, eventual consistency.",
+   "why": {
+    "A": "Correct: Serving writes on both sides during a partition keeps availability but permits divergent replicas that are reconciled later: AP, eventual consistency.",
+    "B": "Networks do partition, so a distributed system cannot drop P; staying writable on both sides is an explicit consistency trade-off.",
+    "C": "A CP system would refuse or block writes on the minority side to stay consistent, which is the opposite of what is described.",
+    "D": "CAP says a partitioned system cannot guarantee both consistency and availability, whatever its data model."
+   },
+   "topic": "NoSQL"
+  }
+ ]
+}

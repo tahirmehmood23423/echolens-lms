@@ -1,0 +1,353 @@
+{
+ "course": "OS",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "12 units of one resource. Allocated: P1 5, P2 2, P3 2 (3 free). Maximum needs: P1 10, P2 4, P3 9. Which statement is correct?",
+   "options": {
+    "A": "The state is safe, with safe sequence P2, P1, P3",
+    "B": "The state is unsafe because only 3 units are free",
+    "C": "The state is safe with sequence P1, P2, P3",
+    "D": "The state is safe with sequence P3, P1, P2"
+   },
+   "answer": "A",
+   "explanation": "P2 needs 2 (3 free) and releases 4, leaving 5; P1 needs 5 and releases 10; then P3 needs 7 which is available.",
+   "why": {
+    "A": "Correct: P2 needs 2 (3 free) and releases 4, leaving 5; P1 needs 5 and releases 10; then P3 needs 7 which is available.",
+    "B": "Free units alone do not decide safety: P2 needs only 2 more, finishes, and releases its units, so a safe sequence exists.",
+    "C": "P1 still needs 5 units but only 3 are free, so it cannot run first to completion.",
+    "D": "P3 still needs 7 units, more than the 3 free, so it cannot be first in a safe sequence."
+   },
+   "topic": "Deadlocks"
+  },
+  {
+   "id": "sf-002",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "4 processes each need up to 3 units of an identical resource, allocated one at a time. What is the minimum number of units that guarantees no deadlock?",
+   "options": {
+    "A": "9",
+    "B": "8",
+    "C": "12",
+    "D": "4"
+   },
+   "answer": "A",
+   "explanation": "The worst case gives each process max-1 = 2 units (8 in total); one extra unit (9) lets some process finish, so n(m-1)+1 = 9.",
+   "why": {
+    "A": "Correct: The worst case gives each process max-1 = 2 units (8 in total); one extra unit (9) lets some process finish, so n(m-1)+1 = 9.",
+    "B": "With 8 units each process can hold 2 units (4 x 2 = 8) and wait for a third, which is a deadlock.",
+    "C": "Twelve (4 x 3) satisfies every maximum claim, so it guarantees no deadlock, but it is not the minimum.",
+    "D": "With 4 units each process could hold one unit and wait for more, which deadlocks."
+   },
+   "topic": "Deadlocks"
+  },
+  {
+   "id": "sf-003",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which operation must be a privileged instruction, executable only in kernel mode?",
+   "options": {
+    "A": "Disabling interrupts",
+    "B": "Adding two registers",
+    "C": "Reading a word from the process own memory",
+    "D": "Executing a trap (system call) instruction"
+   },
+   "answer": "A",
+   "explanation": "Disabling interrupts could let a program monopolise the CPU, so only kernel mode is allowed to execute it.",
+   "why": {
+    "A": "Correct: Disabling interrupts could let a program monopolise the CPU, so only kernel mode is allowed to execute it.",
+    "B": "Arithmetic on registers is harmless and runs in user mode like any normal instruction.",
+    "C": "Ordinary loads from the process own address space are allowed in user mode, checked only by the memory protection hardware.",
+    "D": "The trap instruction is how user code requests kernel services; it must be allowed in user mode, then it switches to kernel mode."
+   },
+   "topic": "OS basics and system calls"
+  },
+  {
+   "id": "sf-004",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "How many processes exist in total (including the original) after this code runs?",
+   "code": "if (fork()) fork();\nfork();",
+   "lang": "c",
+   "options": {
+    "A": "6",
+    "B": "4",
+    "C": "8",
+    "D": "5"
+   },
+   "answer": "A",
+   "explanation": "After the first two forks there are 3 processes (the child of the first skips the second); the final fork doubles them to 6.",
+   "why": {
+    "A": "Correct: After the first two forks there are 3 processes (the child of the first skips the second); the final fork doubles them to 6.",
+    "B": "This treats the program as two forks; the first fork is conditional but the parent also forks and then every process executes the last fork.",
+    "C": "Eight would result from three unconditional forks; here the child of the first fork gets 0 and skips the second fork.",
+    "D": "Each of the three processes alive before the last fork creates one child, so the total is 6, not 5."
+   },
+   "topic": "Processes and states"
+  },
+  {
+   "id": "sf-005",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "In a many-to-one threading model, one user-level thread makes a blocking read() system call. What happens?",
+   "options": {
+    "A": "The whole process blocks, including all its other threads",
+    "B": "Only that thread blocks and the others keep running",
+    "C": "The kernel creates a new thread to continue the others",
+    "D": "The read() call fails immediately with an error"
+   },
+   "answer": "A",
+   "explanation": "The kernel knows only one kernel thread for the process, so a blocking call blocks every user thread mapped to it.",
+   "why": {
+    "A": "Correct: The kernel knows only one kernel thread for the process, so a blocking call blocks every user thread mapped to it.",
+    "B": "This holds for one-to-one mapping; with many-to-one the kernel sees only one schedulable entity, so the entire process waits.",
+    "C": "Kernels do not spawn threads automatically; the thread library has no kernel visibility in this model.",
+    "D": "Blocking calls do not fail because of the threading model; they simply suspend the calling kernel thread."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "sf-006",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Round robin, quantum 4. P1 arrives at 0 with burst 10, P2 at 1 with burst 4, P3 at 2 with burst 6. What is the average waiting time?",
+   "options": {
+    "A": "About 7.67",
+    "B": "About 5.5",
+    "C": "About 14.33",
+    "D": "About 3.33"
+   },
+   "answer": "A",
+   "explanation": "Completion times are P2 8, P3 18, P1 20, so waits are 10, 3 and 10, averaging 23/3 = 7.67.",
+   "why": {
+    "A": "Correct: Completion times are P2 8, P3 18, P1 20, so waits are 10, 3 and 10, averaging 23/3 = 7.67.",
+    "B": "This ignores the waiting time that P1 and P3 accumulate across their repeated turns; their waits are 10 each.",
+    "C": "This is the average turnaround time (20, 7, 16); waiting time subtracts each burst, giving waits of 10, 3 and 10.",
+    "D": "This is only about 10/3, as if one long wait were shared by all three; P1 and P3 each wait 10 units and P2 waits 3."
+   },
+   "topic": "CPU scheduling"
+  },
+  {
+   "id": "sf-007",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "A bounded-buffer producer does wait(mutex) first and then wait(empty). What can go wrong?",
+   "options": {
+    "A": "Deadlock: with a full buffer the producer holds the mutex while waiting for an empty slot, so no consumer can enter",
+    "B": "Nothing; the order of the two waits is irrelevant",
+    "C": "Lost updates to the buffer",
+    "D": "Starvation of the consumers only"
+   },
+   "answer": "A",
+   "explanation": "Acquire the counting semaphore (empty) before the mutex; otherwise the producer sleeps holding the lock the consumer needs.",
+   "why": {
+    "A": "Correct: Acquire the counting semaphore (empty) before the mutex; otherwise the producer sleeps holding the lock the consumer needs.",
+    "B": "The order matters: a process that sleeps on empty while holding mutex blocks the consumer that would free a slot.",
+    "C": "Mutual exclusion is preserved, so updates are not lost; the problem is a circular wait between the two semaphores.",
+    "D": "Consumers are not just starved; both sides stop forever because the producer never releases the mutex, which is a deadlock."
+   },
+   "topic": "Synchronisation and semaphores"
+  },
+  {
+   "id": "sf-008",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "In the classic readers-preference solution to the readers-writers problem, what is a known weakness?",
+   "options": {
+    "A": "Writers can starve if readers keep arriving",
+    "B": "Two readers cannot read at the same time",
+    "C": "Readers can starve because writers always go first",
+    "D": "It cannot prevent readers from reading while a writer writes"
+   },
+   "answer": "A",
+   "explanation": "New readers may enter while others are reading, so a continuous stream of readers can keep a waiting writer out indefinitely.",
+   "why": {
+    "A": "Correct: New readers may enter while others are reading, so a continuous stream of readers can keep a waiting writer out indefinitely.",
+    "B": "Concurrent reading is the point of the solution; readers share access and only writers get exclusive access.",
+    "C": "That describes writers preference; in readers preference new readers join an active reading group, so writers wait.",
+    "D": "The solution guarantees mutual exclusion between a writer and everyone else; starvation is the weakness, not safety."
+   },
+   "topic": "Synchronisation and semaphores"
+  },
+  {
+   "id": "sf-009",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A system has 32-bit logical addresses, 4 KB pages and 4-byte page table entries with a single-level page table. How large is the page table?",
+   "options": {
+    "A": "4 MB",
+    "B": "4 KB",
+    "C": "1 MB",
+    "D": "16 MB"
+   },
+   "answer": "A",
+   "explanation": "Page number = 32 - 12 = 20 bits, so 2^20 entries x 4 bytes = 4 MB.",
+   "why": {
+    "A": "Correct: Page number = 32 - 12 = 20 bits, so 2^20 entries x 4 bytes = 4 MB.",
+    "B": "This is the page size; the table needs one entry for each of the 2^20 pages, which occupies 4 MB.",
+    "C": "1 MB would hold 2^18 entries of 4 bytes; with 4 KB pages a 32-bit space has 2^20 pages, so the table is 4 times larger.",
+    "D": "16 MB would need 2^22 entries; 4 KB pages leave 20 bits for the page number, giving 2^20 entries."
+   },
+   "topic": "Memory management and paging"
+  },
+  {
+   "id": "sf-010",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Free holes in order: 100, 500, 200, 300, 600 KB. Requests in order: 212, 417, 112, 426 KB. Which request cannot be placed under first-fit?",
+   "options": {
+    "A": "The 426 KB request",
+    "B": "The 417 KB request",
+    "C": "The 112 KB request",
+    "D": "All requests fit"
+   },
+   "answer": "A",
+   "explanation": "First-fit uses 500 for 212, 600 for 417, 288 for 112; the largest remaining hole is 300, so 426 cannot be placed.",
+   "why": {
+    "A": "Correct: First-fit uses 500 for 212, 600 for 417, 288 for 112; the largest remaining hole is 300, so 426 cannot be placed.",
+    "B": "417 fits the 600 KB hole (500 is used by 212 first), so it is placed.",
+    "C": "112 fits the 288 KB remainder of the 500 hole, so it is placed.",
+    "D": "Under first-fit the 426 request is left with holes of at most 300 KB, while best-fit would place all four."
+   },
+   "topic": "Memory management and paging"
+  },
+  {
+   "id": "sf-011",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Reference string 1,2,3,4,1,2,5,1,2,3,4,5 with FIFO replacement. How many page faults occur with 4 frames?",
+   "options": {
+    "A": "10",
+    "B": "9",
+    "C": "8",
+    "D": "12"
+   },
+   "answer": "A",
+   "explanation": "Tracing FIFO with 4 frames gives 4 initial faults, two hits (1,2), then 6 more faults: 10 in total, more than 9 with 3 frames.",
+   "why": {
+    "A": "Correct: Tracing FIFO with 4 frames gives 4 initial faults, two hits (1,2), then 6 more faults: 10 in total, more than 9 with 3 frames.",
+    "B": "Nine is the count for 3 frames; with 4 frames FIFO gives more, 10, a phenomenon known as Belady's anomaly.",
+    "C": "Eight faults would need two further hits; tracing FIFO with 4 frames gives faults at 1,2,3,4,5,1,2,3,4,5, which is 10.",
+    "D": "Twelve would mean every reference faults; here references 5 and 6 (pages 1 and 2) hit because they are resident."
+   },
+   "topic": "Virtual memory and page replacement"
+  },
+  {
+   "id": "sf-012",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "Memory access takes 100 ns, the page-fault rate is 0.001 and servicing a fault takes 8 ms. What is the effective access time?",
+   "options": {
+    "A": "About 8,100 ns",
+    "B": "About 100 ns",
+    "C": "About 8,000,100 ns",
+    "D": "About 800 ns"
+   },
+   "answer": "A",
+   "explanation": "EAT = 0.999 x 100 + 0.001 x 8,000,000 = 99.9 + 8,000 = 8,099.9 ns.",
+   "why": {
+    "A": "Correct: EAT = 0.999 x 100 + 0.001 x 8,000,000 = 99.9 + 8,000 = 8,099.9 ns.",
+    "B": "This ignores the cost of faults; at 0.1% fault rate the 8 ms service time dominates the average.",
+    "C": "This adds the full fault time to every access; faults happen only once in a thousand accesses.",
+    "D": "800 would come from a fault rate of 0.0001 with the same service time; with 0.001 the penalty is 8000 ns."
+   },
+   "topic": "Virtual memory and page replacement"
+  },
+  {
+   "id": "sf-013",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "An inode has 12 direct pointers and 1 single-indirect pointer. Blocks are 4 KB and pointers are 4 bytes. What is the maximum file size?",
+   "options": {
+    "A": "4,144 KB",
+    "B": "48 KB",
+    "C": "4,096 KB",
+    "D": "4,148 KB"
+   },
+   "answer": "A",
+   "explanation": "An indirect block holds 4096/4 = 1024 pointers; (12 + 1024) x 4 KB = 4,144 KB.",
+   "why": {
+    "A": "Correct: An indirect block holds 4096/4 = 1024 pointers; (12 + 1024) x 4 KB = 4,144 KB.",
+    "B": "This counts only the 12 direct blocks and ignores the indirect block, which adds 1024 more.",
+    "C": "This counts only the 1024 blocks reachable through the indirect block and omits the 12 direct blocks.",
+    "D": "This also counts the indirect pointer block itself as data; the block that holds pointers does not store file data."
+   },
+   "topic": "File systems"
+  },
+  {
+   "id": "sf-014",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Head at cylinder 53 moving toward lower cylinders, queue 98, 183, 37, 122, 14, 124, 65, 67. What is the total head movement under LOOK?",
+   "options": {
+    "A": "208",
+    "B": "236",
+    "C": "640",
+    "D": "169"
+   },
+   "answer": "A",
+   "explanation": "LOOK goes 53 to 14 (39), then reverses to 183 (169): 39 + 169 = 208.",
+   "why": {
+    "A": "Correct: LOOK goes 53 to 14 (39), then reverses to 183 (169): 39 + 169 = 208.",
+    "B": "This is the total for SSTF (and for SCAN going to cylinder 0); LOOK turns around at 14, the last request, not at 0.",
+    "C": "This is the total for FCFS, which serves requests in arrival order and moves far more.",
+    "D": "This is only the sweep from 14 up to 183; the first leg from 53 down to 14 (39) also counts."
+   },
+   "topic": "Disk scheduling"
+  },
+  {
+   "id": "sf-015",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which protection structure makes it easiest to revoke one user access to a specific file?",
+   "options": {
+    "A": "An access control list kept with the file",
+    "B": "A capability list kept by each user",
+    "C": "A single global access matrix in user space",
+    "D": "Setting the sticky bit on the file"
+   },
+   "answer": "A",
+   "explanation": "An ACL is stored per object, so removing the user entry from the file list revokes access immediately.",
+   "why": {
+    "A": "Correct: An ACL is stored per object, so removing the user entry from the file list revokes access immediately.",
+    "B": "Capabilities are held by the subjects, so revoking one means finding and invalidating copies; this is harder.",
+    "C": "A matrix that user code can read and edit is not trustworthy, and it does not simplify per-file revocation by itself.",
+    "D": "The sticky bit controls who can delete files in a shared directory, and is not a per-user access list."
+   },
+   "topic": "Protection and virtual machines"
+  }
+ ]
+}

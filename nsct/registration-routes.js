@@ -22,7 +22,7 @@ const crypto = require('crypto');
 const db = require('../db');
 const { challanPdf } = require('../challan-pdf');
 
-const REGISTERABLE_PRODUCTS = ['mock_pass', 'single_course', 'bundle_5', 'complete_pack', 'pro'];
+const REGISTERABLE_PRODUCTS = ['single_course', 'bundle_5', 'complete_pack'];
 // Packages scoped to courses the buyer picks, and how many they pick.
 const COURSE_PICKS = { single_course: 1, bundle_5: 5 };
 
@@ -127,7 +127,7 @@ module.exports = function createNsctRegistrationRouter({
       if (picked.length !== need) return res.status(400).json({ error: need === 1 ? 'Select which course you would like.' : `Select exactly ${need} courses.` });
       const { rows: valid } = await db.query('SELECT code FROM nsct_courses WHERE code = ANY($1)', [picked]);
       if (valid.length !== need) return res.status(400).json({ error: 'One of the selected courses was not found.' });
-      courseCodes = picked;
+      courseCodes = picked.sort();
     }
 
     const email = String(b.email).trim().toLowerCase();
@@ -135,8 +135,13 @@ module.exports = function createNsctRegistrationRouter({
     const product = productRows[0];
     if (!product) return res.status(400).json({ error: 'That product is not available right now.' });
 
+    // One registration per email, plan and course pick, so a student can still
+    // buy a Single Course twice for two different courses.
     const { rows: existingReg } = await db.query(
-      'SELECT id, challan_serial FROM nsct_registrations WHERE lower(email) = $1 AND product_slug = $2', [email, b.product_slug]
+      `SELECT id, challan_serial FROM nsct_registrations
+       WHERE lower(email) = $1 AND product_slug = $2
+         AND (course_codes IS NOT DISTINCT FROM $3::text[] OR $3::text[] IS NULL)`,
+      [email, b.product_slug, courseCodes ? [...courseCodes].sort() : null]
     );
     if (existingReg.length) return res.json({ ok: true, existing: true, reference: `NSCT-R-${existingReg[0].id}`, message: 'A registration for this email and plan already exists. Check your inbox for the fee challan.' });
 
@@ -379,10 +384,8 @@ module.exports = function createNsctRegistrationRouter({
       const created = Users.create({ name: r.name, role: 'free', email: r.email });
       u = created.user; password = created.password; freshAccount = true;
     } else {
-      // Existing account: generate a fresh temporary password so the student
-      // always receives working login credentials in the confirmation email.
-      const reset = Users.resetPassword(u.id);
-      password = reset.password;
+      // Existing account: keep their password. Resetting it on every purchase
+      // would lock them out of their own login.
     }
 
     // Course-scoped packages get one entitlement per picked course.
@@ -406,9 +409,9 @@ module.exports = function createNsctRegistrationRouter({
     const emailSubject = freshAccount
       ? 'Welcome to EchoLens NSCT Prep - payment confirmed, your account is ready'
       : `Payment confirmed - NSCT Prep ${r.product_name} unlocked`;
-    const emailBody = `${hi(u.name)},\n\nYour payment has been verified and you now have full access to NSCT Prep (${r.product_name}).\n\nHere are your login credentials:\n\n  Username : ${u.username}\n  Email    : ${u.email}\n  Password : ${password}\n\nSign in at ${APP_URL}/nsct/app using your email (or username) and the password above.\nWe recommend changing your password from your profile after your first login.\n\nEchoLens Digital`;
+    const emailBody = `${hi(u.name)},\n\nYour payment has been verified and you now have full access to NSCT Prep (${r.product_name}).\n\n${password ? `Here are your login credentials:\n\n  Username : ${u.username}\n  Email    : ${u.email}\n  Password : ${password}\n\nSign in at ${APP_URL}/nsct/app using your email (or username) and the password above.\nWe recommend changing your password from your profile after your first login.` : `Sign in at ${APP_URL}/nsct/app with your existing EchoLens login (${u.email}). If you forgot your password, use "Forgot password" on the sign-in page.`}\n\nEchoLens Digital`;
     mailer.notify(r.email, emailSubject, emailBody);
-    res.json({ ok: true, credentials: { username: u.username, password } });
+    res.json({ ok: true, credentials: { username: u.username, password: password || null } });
   }));
 
   /* ============================== SEARCH: by challan no, student id or email ============================== */

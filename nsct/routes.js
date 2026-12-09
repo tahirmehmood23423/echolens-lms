@@ -100,12 +100,104 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
     }
   });
 
+  // Plans with key details (counts come from the live content, cached briefly).
+  let plansCache = { at: 0, body: null };
+  async function buildPlans() {
+    const { rows: products } = await db.query(
+      'SELECT slug, name, description, price_pkr, sort_order FROM nsct_products WHERE active = true ORDER BY sort_order');
+    const { rows: [s] } = await db.query(`
+      SELECT
+        (SELECT count(*) FROM nsct_courses) AS courses,
+        (SELECT count(*) FROM nsct_courses WHERE section = 'I') AS core_courses,
+        (SELECT count(*) FROM nsct_topics WHERE is_free) AS free_topics,
+        count(distinct t.id) FILTER (WHERE t.kind = 'subtopic_test' AND c.section = 'I') AS core_st,
+        count(distinct tq.question_id) FILTER (WHERE t.kind = 'subtopic_test' AND c.section = 'I') AS core_stq,
+        count(distinct t.id) FILTER (WHERE t.kind = 'subtopic_test' AND c.section = 'II') AS dom_st,
+        count(distinct tq.question_id) FILTER (WHERE t.kind = 'subtopic_test' AND c.section = 'II') AS dom_stq,
+        count(distinct t.id) FILTER (WHERE t.kind = 'course_mock') AS course_mocks,
+        count(distinct t.id) FILTER (WHERE t.kind = 'domain_test') AS domain_tests,
+        count(distinct t.id) FILTER (WHERE t.kind = 'full_mock') AS full_mocks,
+        count(distinct tq.question_id) AS mcqs
+      FROM nsct_tests t
+      LEFT JOIN nsct_courses c ON c.id = t.course_id
+      LEFT JOIN nsct_test_questions tq ON tq.test_id = t.id
+      WHERE t.tier IN ('base', 'standard') AND t.kind IS NOT NULL`);
+    const n = (k) => Number(s[k]) || 0;
+    const coreCourses = n('core_courses') || 10;
+    const domCourses = n('courses') - coreCourses;
+    const perCore = Math.round((n('core_stq') + 150) / coreCourses / 10) * 10;
+    const perDom = Math.round(n('dom_stq') / (domCourses || 1) / 10) * 10;
+    const details = {
+      free: [
+        `The first subtopic of every course (${n('free_topics')} lessons)`,
+        'Free diagnostic: 1 sample test of 20 MCQs',
+        'Answers and an explanation for every wrong option',
+      ],
+      single_course: [
+        `A core course: about ${perCore} MCQs (3 course mocks of 50, 3 tests of 10 per subtopic)`,
+        `A domain course: about ${perDom} MCQs (a 10 MCQ test per subtopic)`,
+        'Full notes for the course',
+        'Explanation for why each wrong option is wrong',
+      ],
+      bundle_5: [
+        'Any 5 courses, each with the same content as a Single Course',
+        `Core courses: 3 course mocks of 50 MCQs and 3 tests of 10 per subtopic`,
+        'Domain courses: a 10 MCQ test per subtopic',
+        'Full notes and explanations for every option',
+      ],
+      complete_pack: [
+        `All ${n('courses')} courses (${coreCourses} core and ${domCourses} domain)`,
+        `About ${n('mcqs').toLocaleString('en-US')} unique MCQs`,
+        `${n('course_mocks')} course mocks of 50 MCQs and ${n('core_st') + n('dom_st')} subtopic tests`,
+        `${n('domain_tests')} programme domain tests (one for your degree)`,
+        `${n('full_mocks') / 10 || 3} full NSCT mocks (60 MCQs each, 2 hours)`,
+      ],
+      university_licence: [
+        'Standard for a whole batch, registered together',
+        'Batch dashboard of weak areas across students',
+        'Pricing on request: info@echolens.digital',
+      ],
+    };
+    return {
+      stats: { courses: n('courses'), mcqs: n('mcqs'), subtopic_tests: n('core_st') + n('dom_st'), course_mocks: n('course_mocks'), full_mocks: n('full_mocks'), domain_tests: n('domain_tests') },
+      plans: products.map((p) => ({ ...p, details: details[p.slug] || [] })),
+    };
+  }
+
+  router.get('/plans', async (req, res) => {
+    try {
+      if (!plansCache.body || Date.now() - plansCache.at > 5 * 60 * 1000) {
+        plansCache = { at: Date.now(), body: await buildPlans() };
+      }
+      res.set('Cache-Control', 'public, max-age=300');
+      res.json(plansCache.body);
+    } catch (err) {
+      console.error('NSCT plans error:', err);
+      res.status(500).json({ error: 'Something went wrong.' });
+    }
+  });
+
   // ---------- COURSES ----------
+
+  // Course and topic lists change only on a content import, so keep them for a minute.
+  let catalogueCache = { at: 0, body: null };
+  async function catalogue() {
+    if (catalogueCache.body && Date.now() - catalogueCache.at < 60 * 1000) return catalogueCache.body;
+    const { rows: courses } = await db.query('SELECT id, code, name, section, programme, sort_order FROM nsct_courses ORDER BY sort_order');
+    const { rows: topicRows } = await db.query('SELECT id, course_id, title, is_free, sort_order FROM nsct_topics ORDER BY sort_order');
+    const { rows: bankCounts } = await db.query(
+      "SELECT course_id, COUNT(*) as count FROM nsct_questions WHERE set_type = 'bank' AND status = 'approved' GROUP BY course_id");
+    const topics = new Map();
+    topicRows.forEach((t) => { if (!topics.has(t.course_id)) topics.set(t.course_id, []); topics.get(t.course_id).push(t); });
+    const bankCountMap = {};
+    bankCounts.forEach((r) => { bankCountMap[r.course_id] = +r.count; });
+    catalogueCache = { at: Date.now(), body: { courses, topics, bankCountMap } };
+    return catalogueCache.body;
+  }
 
   router.get('/courses', async (req, res) => {
     try {
-      const { rows: courses } = await db.query('SELECT id, code, name, section, programme, sort_order FROM nsct_courses ORDER BY sort_order');
-      const { rows: topics } = await db.query('SELECT id, course_id, title, is_free, sort_order FROM nsct_topics ORDER BY sort_order');
+      const { courses, topics, bankCountMap } = await catalogue();
 
       const user = optionalUser(req);
       let practiceProgress = {};
@@ -128,16 +220,10 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
         access = await userAccessSummary(user.id);
       }
 
-      const { rows: bankCounts } = await db.query(
-        "SELECT course_id, COUNT(*) as count FROM nsct_questions WHERE set_type = 'bank' AND status = 'approved' GROUP BY course_id"
-      );
-      const bankCountMap = {};
-      bankCounts.forEach(r => { bankCountMap[r.course_id] = +r.count; });
-
       res.json({
         courses: courses.map(c => ({
           ...c,
-          topics: topics.filter(t => t.course_id === c.id),
+          topics: topics.get(c.id) || [],
           practice_sample: practiceProgress[`${c.id}:sample`] || { done: 0, correct: 0 },
           practice_bank: practiceProgress[`${c.id}:bank`] || { done: 0, correct: 0 },
           bank_count: bankCountMap[c.id] || 0,

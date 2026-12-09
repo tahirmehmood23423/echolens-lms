@@ -746,9 +746,9 @@ function hasBankAccess(courseCode) {
 
 const PLAN_LABELS = {
   mock_pass: 'Mock Pass', single_course: 'Single Course',
-  complete_pack: 'Standard', pro: 'Premium', university_licence: 'University Licence',
+  complete_pack: 'Standard', bundle_5: 'Bundle of 5', pro: 'Premium', university_licence: 'University / Batch',
 };
-const PLAN_RANK = { free: 0, mock_pass: 1, single_course: 1, complete_pack: 2, pro: 3, university_licence: 4 };
+const PLAN_RANK = { free: 0, mock_pass: 1, single_course: 1, bundle_5: 1, complete_pack: 2, pro: 3, university_licence: 4 };
 
 async function renderStudySidebar(activeCode) {
   const sidebar = document.getElementById('studySidebar');
@@ -886,7 +886,7 @@ async function showLesson(code) {
     if (!paid) {
       html += '<div class="upgrade-cta" style="margin-top:14px;">';
       html += '<p class="upgrade-cta-title">Unlock all ' + data.topics.length + ' topics &amp; full question bank</p>';
-      html += '<p class="upgrade-cta-sub">Available from the Standard plan</p>';
+      html += '<p class="upgrade-cta-sub">Single Course Rs 500, Bundle of 5 Rs 1,500 or Standard Rs 2,500</p>';
       html += '<a href="/nsct#pricing" class="btn btn-primary btn-sm">View Plans</a>';
       html += '</div>';
     }

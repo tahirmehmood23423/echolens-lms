@@ -621,11 +621,9 @@ function showGrantEntitlement(userId) {
     <div class="form-group">
       <label>Product</label>
       <select id="grantProduct">
-        <option value="mock_pass">Mock Pass (PKR 999)</option>
-        <option value="single_course">Single Course (PKR 399)</option>
-        <option value="complete_pack">Complete Pack (PKR 2,499)</option>
-        <option value="pro">Pro (PKR 3,999)</option>
-        <option value="university_licence">University Licence</option>
+        <option value="single_course">Single Course (PKR 500)</option>
+        <option value="complete_pack">Standard (PKR 2,500)</option>
+        <option value="university_licence">University / Batch</option>
       </select>
     </div>
     <div class="form-group">

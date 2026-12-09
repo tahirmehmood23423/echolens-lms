@@ -23,7 +23,7 @@
     el('div', { class: 'grow' }, el('div', { class: 't' }, title), meta ? el('div', { class: 'm' }, meta) : null, p == null ? null : bar(p)),
     el('a', { class: 'btn', href }, label || 'Continue'));
   const section = (title, desc, summary, rows, cta, key) => el('section', { class: 'card', 'data-k': key },
-    el('div', { class: 'card-head' }, el('h2', {}, title), el('p', { class: 'desc' }, desc)),
+    el('div', { class: 'card-head' }, el('div', {}, el('h2', {}, title), el('p', { class: 'desc' }, desc))),
     el('div', { class: 'card-body' },
       summary ? el('div', { class: 'sum' }, summary.map((x) => el('span', {}, x))) : null,
       rows.length ? rows : el('div', { class: 'empty' }, cta.text),

@@ -6,7 +6,7 @@
     for (const k of kids.flat()) if (k != null) n.append(k.nodeType ? k : document.createTextNode(String(k))); return n; };
   const pct = (a, b) => (b > 0 ? Math.max(0, Math.min(100, Math.round((a / b) * 100))) : 0);
   const bar = (p) => el('div', { class: 'bar', role: 'progressbar', 'aria-valuenow': p, 'aria-valuemin': 0, 'aria-valuemax': 100 }, el('i', { style: 'width:' + p + '%' }));
-  const card = (key, title, desc, body) => el('section', { class: 'card', 'data-k': key }, el('div', { class: 'card-head' }, el('h2', {}, title), el('p', { class: 'desc' }, desc)), el('div', { class: 'card-body' }, body));
+  const card = (key, title, desc, body) => el('section', { class: 'card', 'data-k': key }, el('div', { class: 'card-head' }, el('div', {}, el('h2', {}, title), el('p', { class: 'desc' }, desc))), el('div', { class: 'card-body' }, body));
   const get = async (p) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), 8000);
     try { const r = await fetch(p, { credentials: 'same-origin', signal: c.signal }); if (r.status === 401) return { _401: true }; return r.ok ? await r.json() : { _error: true }; }
     catch { return { _error: true }; } finally { clearTimeout(t); } };

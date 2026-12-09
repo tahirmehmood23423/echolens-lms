@@ -1,0 +1,726 @@
+{
+ "course": "IS",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ds-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "What does a digital signature provide?",
+   "options": {
+    "A": "Authenticity, integrity and non-repudiation",
+    "B": "Confidentiality only",
+    "C": "Availability",
+    "D": "Compression"
+   },
+   "answer": "A",
+   "explanation": "The signer proves origin and the data cannot be changed unnoticed.",
+   "why": {
+    "A": "Correct: The signer proves origin and the data cannot be changed unnoticed.",
+    "B": "Confidentiality needs encryption.",
+    "C": "Availability is separate.",
+    "D": "Compression is unrelated."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "How is a digital signature created?",
+   "options": {
+    "A": "Hash the message, then encrypt (sign) the hash with the signer's private key",
+    "B": "Encrypt the message with the public key",
+    "C": "Hash the message with a salt only",
+    "D": "Compress the message"
+   },
+   "answer": "A",
+   "explanation": "Signing the hash is efficient for long messages.",
+   "why": {
+    "A": "Correct: Signing the hash is efficient for long messages.",
+    "B": "That gives confidentiality, not a signature.",
+    "C": "A salted hash proves nothing about the signer.",
+    "D": "Compression is unrelated."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "How does the receiver verify a signature?",
+   "options": {
+    "A": "Hash the message and compare with the signature decrypted using the signer's public key",
+    "B": "Decrypt the message with the private key",
+    "C": "Check the file size",
+    "D": "Compare the filenames"
+   },
+   "answer": "A",
+   "explanation": "A match shows the signer and integrity.",
+   "why": {
+    "A": "Correct: A match shows the signer and integrity.",
+    "B": "The receiver lacks the signer's private key.",
+    "C": "Size proves nothing.",
+    "D": "Names prove nothing."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A signed document is changed by one character. What happens at verification?",
+   "options": {
+    "A": "The hashes differ and verification fails",
+    "B": "Verification succeeds",
+    "C": "The signature updates itself",
+    "D": "The public key changes"
+   },
+   "answer": "A",
+   "explanation": "Any change alters the hash.",
+   "why": {
+    "A": "Correct: Any change alters the hash.",
+    "B": "The change is detected.",
+    "C": "Signatures do not update.",
+    "D": "Keys are unchanged."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which key signs and which key verifies?",
+   "options": {
+    "A": "Private key signs; public key verifies",
+    "B": "Public key signs; private key verifies",
+    "C": "The same shared key does both",
+    "D": "Neither uses keys"
+   },
+   "answer": "A",
+   "explanation": "Only the owner can sign; anyone can verify.",
+   "why": {
+    "A": "Correct: Only the owner can sign; anyone can verify.",
+    "B": "That is reversed.",
+    "C": "That is symmetric MAC use.",
+    "D": "Signatures use keys."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the difference between a MAC and a digital signature?",
+   "options": {
+    "A": "A MAC uses a shared secret key; a signature uses a key pair and provides non-repudiation",
+    "B": "A MAC uses public keys",
+    "C": "They are identical",
+    "D": "A signature uses a shared key"
+   },
+   "answer": "A",
+   "explanation": "With a shared key, either party could have made the tag.",
+   "why": {
+    "A": "Correct: With a shared key, either party could have made the tag.",
+    "B": "A MAC is symmetric.",
+    "C": "They differ.",
+    "D": "Signatures use key pairs."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is an X.509 certificate?",
+   "options": {
+    "A": "A signed document binding an identity to a public key",
+    "B": "A password file",
+    "C": "A firewall rule",
+    "D": "A hash table"
+   },
+   "answer": "A",
+   "explanation": "It includes the subject, public key, validity and issuer.",
+   "why": {
+    "A": "Correct: It includes the subject, public key, validity and issuer.",
+    "B": "It is not a password file.",
+    "C": "It is not a rule.",
+    "D": "It is not a table."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does a certificate authority (CA) sign?",
+   "options": {
+    "A": "The certificate, vouching for the name-key binding",
+    "B": "The user's password",
+    "C": "The network packets",
+    "D": "The hard drive"
+   },
+   "answer": "A",
+   "explanation": "Clients trust the CA's signature.",
+   "why": {
+    "A": "Correct: Clients trust the CA's signature.",
+    "B": "Passwords are not signed.",
+    "C": "Packets are not signed by CAs.",
+    "D": "Disks are unrelated."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which fields are normally in a certificate?",
+   "options": {
+    "A": "Subject, public key, issuer, validity dates and signature",
+    "B": "Private key and password",
+    "C": "Only the domain name",
+    "D": "Only the signature"
+   },
+   "answer": "A",
+   "explanation": "The private key never appears.",
+   "why": {
+    "A": "Correct: The private key never appears.",
+    "B": "Private keys stay secret.",
+    "C": "Much more is included.",
+    "D": "Much more is included."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is a certificate chain?",
+   "options": {
+    "A": "A series of certificates from the site up to a trusted root CA",
+    "B": "A list of passwords",
+    "C": "Several servers linked together",
+    "D": "A block of data"
+   },
+   "answer": "A",
+   "explanation": "Intermediate CAs link the site to the root.",
+   "why": {
+    "A": "Correct: Intermediate CAs link the site to the root.",
+    "B": "Not passwords.",
+    "C": "Not servers.",
+    "D": "Not blocks in this situation."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Why does a browser trust a site certificate?",
+   "options": {
+    "A": "It chains to a root CA already trusted by the browser or OS",
+    "B": "The site says it is trusted",
+    "C": "The URL is short",
+    "D": "The page is fast"
+   },
+   "answer": "A",
+   "explanation": "Root stores are preinstalled.",
+   "why": {
+    "A": "Correct: Root stores are preinstalled.",
+    "B": "Self-claims prove nothing.",
+    "C": "URL length is irrelevant.",
+    "D": "Speed is irrelevant."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is a self-signed certificate?",
+   "options": {
+    "A": "A certificate signed by its own key, with no CA vouching",
+    "B": "A certificate signed by a government",
+    "C": "A certificate with no key",
+    "D": "A certificate with two keys"
+   },
+   "answer": "A",
+   "explanation": "Browsers warn because no trusted party vouches.",
+   "why": {
+    "A": "Correct: Browsers warn because no trusted party vouches.",
+    "B": "Not about governments.",
+    "C": "It has a key.",
+    "D": "It has one public key."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What happens if a certificate has expired?",
+   "options": {
+    "A": "Browsers warn because the validity period has ended",
+    "B": "It works forever",
+    "C": "It becomes self-signed",
+    "D": "It is deleted automatically"
+   },
+   "answer": "A",
+   "explanation": "Expiry limits the damage from a stolen key.",
+   "why": {
+    "A": "Correct: Expiry limits the damage from a stolen key.",
+    "B": "Validity is enforced.",
+    "C": "It does not change type.",
+    "D": "It is not deleted."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What are CRL and OCSP used for?",
+   "options": {
+    "A": "Checking whether a certificate has been revoked",
+    "B": "Encrypting traffic",
+    "C": "Hashing passwords",
+    "D": "Compressing data"
+   },
+   "answer": "A",
+   "explanation": "Revoked certificates should not be trusted.",
+   "why": {
+    "A": "Correct: Revoked certificates should not be trusted.",
+    "B": "Not encryption.",
+    "C": "Not hashing.",
+    "D": "Not compression."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which field of the certificate must match the site you are visiting?",
+   "options": {
+    "A": "The subject or subject alternative name (domain)",
+    "B": "The issuer logo",
+    "C": "The file size",
+    "D": "The serial number only"
+   },
+   "answer": "A",
+   "explanation": "Otherwise the certificate is for another site.",
+   "why": {
+    "A": "Correct: Otherwise the certificate is for another site.",
+    "B": "Logos are not checked.",
+    "C": "Size is irrelevant.",
+    "D": "Serial numbers identify, not match."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-16",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does HTTPS use certificates for?",
+   "options": {
+    "A": "To authenticate the server and set up an encrypted session",
+    "B": "To store cookies",
+    "C": "To speed up pages",
+    "D": "To block ads"
+   },
+   "answer": "A",
+   "explanation": "TLS uses the certificate during the handshake.",
+   "why": {
+    "A": "Correct: TLS uses the certificate during the handshake.",
+    "B": "Cookies are separate.",
+    "C": "Speed is separate.",
+    "D": "Ads are separate."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is a code-signing certificate used for?",
+   "options": {
+    "A": "Proving who published software and that it was not modified",
+    "B": "Encrypting emails",
+    "C": "Hashing passwords",
+    "D": "Logging in"
+   },
+   "answer": "A",
+   "explanation": "Operating systems check the signature.",
+   "why": {
+    "A": "Correct: Operating systems check the signature.",
+    "B": "That is S/MIME.",
+    "C": "Hashing is separate.",
+    "D": "Logins are separate."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-18",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is a Merkle tree hash (hash chain) used for in signatures of large data?",
+   "options": {
+    "A": "Efficiently verifying integrity of many items with one root hash",
+    "B": "Encrypting files",
+    "C": "Compressing files",
+    "D": "Generating keys"
+   },
+   "answer": "A",
+   "explanation": "Used in certificates transparency and blockchains.",
+   "why": {
+    "A": "Correct: Used in certificates transparency and blockchains.",
+    "B": "Not encryption.",
+    "C": "Not compression.",
+    "D": "Not key generation."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which threat does a signed software update defend against?",
+   "options": {
+    "A": "An attacker replacing the update with malicious code",
+    "B": "Slow downloads",
+    "C": "Disk failure",
+    "D": "Forgotten passwords"
+   },
+   "answer": "A",
+   "explanation": "The device verifies the vendor signature.",
+   "why": {
+    "A": "Correct: The device verifies the vendor signature.",
+    "B": "Speed is unrelated.",
+    "C": "Hardware is unrelated.",
+    "D": "Passwords are unrelated."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Why is the signer's private key in a certificate infrastructure so critical?",
+   "options": {
+    "A": "Anyone holding it could sign as that identity",
+    "B": "It is needed to read certificates",
+    "C": "It is shared with every user",
+    "D": "It encrypts the browser"
+   },
+   "answer": "A",
+   "explanation": "Protect it in hardware where possible.",
+   "why": {
+    "A": "Correct: Protect it in hardware where possible.",
+    "B": "Certificates are public.",
+    "C": "It must not be shared.",
+    "D": "It does not encrypt browsers."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "In the context of a signed contract, what does non-repudiation guarantee about the signer?",
+   "options": {
+    "A": "The signer cannot credibly deny having signed",
+    "B": "The data is encrypted",
+    "C": "The data is hashed twice",
+    "D": "The key is shared"
+   },
+   "answer": "A",
+   "explanation": "Only the private-key holder could have signed.",
+   "why": {
+    "A": "Correct: Only the private-key holder could have signed.",
+    "B": "That is confidentiality.",
+    "C": "That is hashing.",
+    "D": "Shared keys remove it."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-22",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Why do signatures not provide confidentiality?",
+   "options": {
+    "A": "The message is still readable; the signature only proves origin and integrity",
+    "B": "Signatures encrypt the message",
+    "C": "Signatures use a shared key",
+    "D": "Signatures delete the message"
+   },
+   "answer": "A",
+   "explanation": "Encrypt separately if secrecy is needed.",
+   "why": {
+    "A": "Correct: Encrypt separately if secrecy is needed.",
+    "B": "They do not encrypt.",
+    "C": "They use a key pair.",
+    "D": "They do not delete."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-23",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "An attacker replaces a site's certificate with one for the attacker's key, signed by an unknown CA. Why does the browser object?",
+   "options": {
+    "A": "The chain does not lead to a trusted root",
+    "B": "The site is slow",
+    "C": "The URL is long",
+    "D": "The page is large"
+   },
+   "answer": "A",
+   "explanation": "Trust anchors define what is accepted.",
+   "why": {
+    "A": "Correct: Trust anchors define what is accepted.",
+    "B": "Speed is irrelevant.",
+    "C": "Length is irrelevant.",
+    "D": "Size is irrelevant."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does certificate pinning do?",
+   "options": {
+    "A": "Restricts a client to specific expected certificates or keys for a service",
+    "B": "Makes certificates cheaper",
+    "C": "Hides the certificate",
+    "D": "Encrypts the CA"
+   },
+   "answer": "A",
+   "explanation": "It limits the damage from a rogue CA.",
+   "why": {
+    "A": "Correct: It limits the damage from a rogue CA.",
+    "B": "Cost is unrelated.",
+    "C": "It does not hide.",
+    "D": "CAs are not encrypted."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is Certificate Transparency?",
+   "options": {
+    "A": "Public logs of issued certificates so misissuance can be spotted",
+    "B": "A way to hide certificates",
+    "C": "A password manager",
+    "D": "A firewall"
+   },
+   "answer": "A",
+   "explanation": "Domain owners can monitor the logs.",
+   "why": {
+    "A": "Correct: Domain owners can monitor the logs.",
+    "B": "It is the opposite of hiding.",
+    "C": "Not a manager.",
+    "D": "Not a firewall."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-26",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A signature is 2048 bits long for any message size. Why?",
+   "options": {
+    "A": "It signs a fixed-size hash, not the whole message",
+    "B": "The message is truncated",
+    "C": "The signature compresses data",
+    "D": "The key is the message"
+   },
+   "answer": "A",
+   "explanation": "The hash gives a fixed input size.",
+   "why": {
+    "A": "Correct: The hash gives a fixed input size.",
+    "B": "Messages are not truncated.",
+    "C": "It is not compression.",
+    "D": "The key is separate."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-27",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which algorithms are commonly used for signatures?",
+   "options": {
+    "A": "RSA, ECDSA and EdDSA",
+    "B": "AES, DES and RC4",
+    "C": "MD5 and CRC32",
+    "D": "Base64"
+   },
+   "answer": "A",
+   "explanation": "ECDSA and EdDSA use elliptic curves.",
+   "why": {
+    "A": "Correct: ECDSA and EdDSA use elliptic curves.",
+    "B": "Those are symmetric ciphers.",
+    "C": "Those are hashes and checksums.",
+    "D": "That is an encoding."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-28",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is a timestamp authority used for in signing?",
+   "options": {
+    "A": "Proving a document was signed at a time when the certificate was valid",
+    "B": "Speeding up verification",
+    "C": "Encrypting the signature",
+    "D": "Generating keys"
+   },
+   "answer": "A",
+   "explanation": "It keeps signatures valid after the certificate expires.",
+   "why": {
+    "A": "Correct: It keeps signatures valid after the certificate expires.",
+    "B": "Speed is unrelated.",
+    "C": "Not encryption.",
+    "D": "Not key generation."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-29",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the web of trust?",
+   "options": {
+    "A": "A decentralised model where users sign each other's keys instead of relying on CAs",
+    "B": "A model with one root CA",
+    "C": "A password database",
+    "D": "A VPN"
+   },
+   "answer": "A",
+   "explanation": "PGP uses it, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: PGP uses it, which is why this is the right answer.",
+    "B": "That is hierarchical PKI.",
+    "C": "Not a database.",
+    "D": "Not a VPN in this situation."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "ds-30",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which is a risk of trusting too many root CAs?",
+   "options": {
+    "A": "A compromise of any one of them could allow forged certificates",
+    "B": "Slower computers",
+    "C": "Larger monitors",
+    "D": "Weaker passwords"
+   },
+   "answer": "A",
+   "explanation": "This is why root programs are strict.",
+   "why": {
+    "A": "Correct: This is why root programs are strict.",
+    "B": "Speed is unrelated.",
+    "C": "Displays are unrelated.",
+    "D": "Passwords are separate."
+   },
+   "topic": "Digital signatures and certificates"
+  }
+ ]
+}

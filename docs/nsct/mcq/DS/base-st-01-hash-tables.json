@@ -1,0 +1,726 @@
+{
+ "course": "DS",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ht-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What is a hash table?",
+   "options": {
+    "A": "A structure that maps keys to values using a hash function to choose a bucket",
+    "B": "A sorted array of keys",
+    "C": "A tree ordered by key",
+    "D": "A queue of pairs"
+   },
+   "answer": "A",
+   "explanation": "It gives average O(1) insert, lookup and delete.",
+   "why": {
+    "A": "Correct: It gives average O(1) insert, lookup and delete.",
+    "B": "Sorted arrays use binary search, not hashing.",
+    "C": "Trees order keys by comparison.",
+    "D": "Queues are FIFO, not keyed."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What does a hash function do?",
+   "options": {
+    "A": "Converts a key into an integer index into the table",
+    "B": "Sorts the keys",
+    "C": "Encrypts the values",
+    "D": "Removes duplicate keys"
+   },
+   "answer": "A",
+   "explanation": "A good hash function spreads keys evenly over the buckets.",
+   "why": {
+    "A": "Correct: A good hash function spreads keys evenly over the buckets.",
+    "B": "Sorting is a different operation.",
+    "C": "Hashing in tables is not encryption.",
+    "D": "Duplicates are handled by the insert logic."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-03",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What is a collision in a hash table?",
+   "options": {
+    "A": "Two different keys hash to the same index",
+    "B": "A key is not found",
+    "C": "The table is empty",
+    "D": "A key is deleted"
+   },
+   "answer": "A",
+   "explanation": "Every hash table needs a collision strategy.",
+   "why": {
+    "A": "Correct: Every hash table needs a collision strategy.",
+    "B": "A missing key is a failed lookup.",
+    "C": "An empty table has no collisions.",
+    "D": "Deletion is unrelated."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-04",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Which technique stores colliding keys in a linked list at the same bucket?",
+   "options": {
+    "A": "Separate chaining",
+    "B": "Linear probing",
+    "C": "Double hashing",
+    "D": "Quadratic probing"
+   },
+   "answer": "A",
+   "explanation": "Each bucket holds a chain of entries.",
+   "why": {
+    "A": "Correct: Each bucket holds a chain of entries.",
+    "B": "Probing looks for another free slot.",
+    "C": "Double hashing is a probing method.",
+    "D": "Quadratic probing is a probing method."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Which technique places a colliding key in the next free slot, scanning one by one?",
+   "options": {
+    "A": "Linear probing",
+    "B": "Separate chaining",
+    "C": "Rehashing the whole table",
+    "D": "Binary search"
+   },
+   "answer": "A",
+   "explanation": "Open addressing probes slots until it finds a free one.",
+   "why": {
+    "A": "Correct: Open addressing probes slots until it finds a free one.",
+    "B": "Chaining uses lists.",
+    "C": "Rehashing rebuilds the table.",
+    "D": "Binary search is for sorted arrays."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A table of size 10 uses h(k) = k mod 10 with linear probing. Insert 15, 25, 35 in that order. Where does 35 land?",
+   "options": {
+    "A": "Index 7",
+    "B": "Index 5",
+    "C": "Index 6",
+    "D": "Index 8"
+   },
+   "answer": "A",
+   "explanation": "15 goes to 5, 25 collides and goes to 6, 35 collides at 5 and 6 and goes to 7.",
+   "why": {
+    "A": "Correct: 15 goes to 5, 25 collides and goes to 6, 35 collides at 5 and 6 and goes to 7.",
+    "B": "5 is taken by 15.",
+    "C": "6 is taken by 25.",
+    "D": "35 stops at the first free slot, which is 7."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A table of size 7 uses h(k) = k mod 7 with chaining. Which keys share the bucket of 22?",
+   "options": {
+    "A": "1, 8, 15",
+    "B": "2, 9, 16",
+    "C": "3, 10, 17",
+    "D": "22 alone"
+   },
+   "answer": "A",
+   "explanation": "22 mod 7 = 1, so keys congruent to 1 mod 7 share it.",
+   "why": {
+    "A": "Correct: 22 mod 7 = 1, so keys congruent to 1 mod 7 share it.",
+    "B": "Those are 2 mod 7.",
+    "C": "Those are 3 mod 7.",
+    "D": "Other keys do collide with it."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What is the load factor of a hash table?",
+   "options": {
+    "A": "Number of stored entries divided by the number of buckets",
+    "B": "Number of buckets divided by entries",
+    "C": "Entries times buckets",
+    "D": "The size of the largest chain"
+   },
+   "answer": "A",
+   "explanation": "A high load factor means more collisions.",
+   "why": {
+    "A": "Correct: A high load factor means more collisions.",
+    "B": "That is the inverse.",
+    "C": "The product has no meaning here.",
+    "D": "The chain length is related but is not the load factor."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A table has 16 buckets and 12 entries. What is the load factor?",
+   "options": {
+    "A": "0.75",
+    "B": "1.33",
+    "C": "0.25",
+    "D": "12"
+   },
+   "answer": "A",
+   "explanation": "Load factor is entries divided by buckets: 12 / 16 = 0.75.",
+   "why": {
+    "A": "Correct: Load factor is entries divided by buckets: 12 / 16 = 0.75.",
+    "B": "That is 16 / 12.",
+    "C": "That is 4 / 16.",
+    "D": "That is the entry count."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Why do most hash tables resize (rehash) when the load factor passes a threshold?",
+   "options": {
+    "A": "To keep chains short and operations close to O(1)",
+    "B": "To sort the keys",
+    "C": "To free memory for other programs",
+    "D": "To change the hash function"
+   },
+   "answer": "A",
+   "explanation": "Resizing spreads entries over more buckets.",
+   "why": {
+    "A": "Correct: Resizing spreads entries over more buckets.",
+    "B": "Hash tables are not sorted.",
+    "C": "Resizing uses more memory, not less.",
+    "D": "The function is the same; indexes are recomputed."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-11",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What is the average-case time for lookup in a well-sized hash table?",
+   "options": {
+    "A": "O(1)",
+    "B": "O(n)",
+    "C": "O(log n)",
+    "D": "O(n log n)"
+   },
+   "answer": "A",
+   "explanation": "Index computation and a short chain scan take constant time on average.",
+   "why": {
+    "A": "Correct: Index computation and a short chain scan take constant time on average.",
+    "B": "That is the worst case.",
+    "C": "That is a balanced tree.",
+    "D": "That is sorting."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the worst-case lookup time with chaining if all n keys land in one bucket?",
+   "options": {
+    "A": "O(n)",
+    "B": "O(1)",
+    "C": "O(log n)",
+    "D": "O(n²)"
+   },
+   "answer": "A",
+   "explanation": "The chain becomes a list of n entries.",
+   "why": {
+    "A": "Correct: The chain becomes a list of n entries.",
+    "B": "That is the average case.",
+    "C": "That needs a balanced tree.",
+    "D": "A single scan is linear."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-13",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Why is h(k) = k mod 10 a poor hash if all keys end in 0?",
+   "options": {
+    "A": "Every key maps to index 0, so everything collides",
+    "B": "It is too slow",
+    "C": "It produces negative numbers",
+    "D": "It needs a prime table size"
+   },
+   "answer": "A",
+   "explanation": "Hash functions must use the whole key, and sizes with common factors with the keys cause clustering.",
+   "why": {
+    "A": "Correct: Hash functions must use the whole key, and sizes with common factors with the keys cause clustering.",
+    "B": "The function is fast.",
+    "C": "Modulus of a non-negative key is non-negative.",
+    "D": "Primes help but the issue is the shared factor."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Why are prime table sizes often recommended with modulo hashing?",
+   "options": {
+    "A": "They reduce clustering when keys have common factors",
+    "B": "They make the table smaller",
+    "C": "They make hashing reversible",
+    "D": "They remove all collisions"
+   },
+   "answer": "A",
+   "explanation": "A prime modulus mixes patterns in keys.",
+   "why": {
+    "A": "Correct: A prime modulus mixes patterns in keys.",
+    "B": "Size is a choice, not reduced.",
+    "C": "Hashing is not meant to be reversible.",
+    "D": "Collisions remain possible."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-15",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What is primary clustering?",
+   "options": {
+    "A": "Long runs of occupied slots caused by linear probing",
+    "B": "Many keys in one chain",
+    "C": "A resize operation",
+    "D": "A tree imbalance"
+   },
+   "answer": "A",
+   "explanation": "Runs grow because keys land at the end of runs.",
+   "why": {
+    "A": "Correct: Runs grow because keys land at the end of runs.",
+    "B": "Chains belong to chaining.",
+    "C": "Resizing is a different event.",
+    "D": "Trees are unrelated."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-16",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which probing scheme reduces primary clustering by jumping in increasing steps like i²?",
+   "options": {
+    "A": "Quadratic probing",
+    "B": "Linear probing",
+    "C": "Chaining",
+    "D": "Binary probing"
+   },
+   "answer": "A",
+   "explanation": "Steps of 1, 4, 9 break up runs.",
+   "why": {
+    "A": "Correct: Steps of 1, 4, 9 break up runs.",
+    "B": "Linear steps are constant.",
+    "C": "Chaining does not probe.",
+    "D": "Binary probing is not a standard scheme."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What does double hashing use for the probe step?",
+   "options": {
+    "A": "A second hash function of the key",
+    "B": "A fixed step of 1",
+    "C": "A random value each time",
+    "D": "The table size"
+   },
+   "answer": "A",
+   "explanation": "The step varies per key, which reduces clustering.",
+   "why": {
+    "A": "Correct: The step varies per key, which reduces clustering.",
+    "B": "That is linear probing.",
+    "C": "Probes must be reproducible.",
+    "D": "The size is the modulus, not the step."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-18",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "In open addressing, why is deleting a key by simply emptying its slot a problem?",
+   "options": {
+    "A": "It can break the probe path to later keys that collided",
+    "B": "It wastes memory",
+    "C": "It changes the hash",
+    "D": "It sorts the table"
+   },
+   "answer": "A",
+   "explanation": "A tombstone marker keeps searches going.",
+   "why": {
+    "A": "Correct: A tombstone marker keeps searches going.",
+    "B": "Memory is not the issue.",
+    "C": "The hash stays the same.",
+    "D": "Nothing is sorted."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-19",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What is a tombstone in an open-addressing table?",
+   "options": {
+    "A": "A marker for a deleted slot so probing continues past it",
+    "B": "The last key in the table",
+    "C": "A locked bucket",
+    "D": "A resized table"
+   },
+   "answer": "A",
+   "explanation": "Searches skip tombstones; inserts may reuse them.",
+   "why": {
+    "A": "Correct: Searches skip tombstones; inserts may reuse them.",
+    "B": "It marks a deletion, not the last key.",
+    "C": "Locks are unrelated.",
+    "D": "Resizing is separate."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which Python structure is implemented as a hash table?",
+   "options": {
+    "A": "dict",
+    "B": "list",
+    "C": "tuple",
+    "D": "range"
+   },
+   "answer": "A",
+   "explanation": "Dictionaries map hashable keys to values.",
+   "why": {
+    "A": "Correct: Dictionaries map hashable keys to values.",
+    "B": "Lists are dynamic arrays.",
+    "C": "Tuples are immutable sequences.",
+    "D": "Ranges are lazy sequences."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Why must dictionary keys in Python be hashable and effectively immutable?",
+   "options": {
+    "A": "Changing a key would change its hash and make the entry unreachable",
+    "B": "They are sorted by value",
+    "C": "They must be strings",
+    "D": "They are copied on every lookup"
+   },
+   "answer": "A",
+   "explanation": "The bucket is chosen from the hash at insert time.",
+   "why": {
+    "A": "Correct: The bucket is chosen from the hash at insert time.",
+    "B": "Dicts are not sorted.",
+    "C": "Tuples and numbers can be keys too.",
+    "D": "Keys are not copied on lookup."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-22",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which operation is NOT efficient in a hash table?",
+   "options": {
+    "A": "Finding the smallest key",
+    "B": "Insert",
+    "C": "Lookup by key",
+    "D": "Delete by key"
+   },
+   "answer": "A",
+   "explanation": "Hash tables have no key order, so a minimum needs a full scan.",
+   "why": {
+    "A": "Correct: Hash tables have no key order, so a minimum needs a full scan.",
+    "B": "Insert is O(1) on average.",
+    "C": "Lookup is O(1) on average.",
+    "D": "Delete is O(1) on average."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-23",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Two strings are equal. What must be true of their hashes?",
+   "options": {
+    "A": "They must be equal",
+    "B": "They may differ",
+    "C": "They must be consecutive",
+    "D": "They must be zero"
+   },
+   "answer": "A",
+   "explanation": "Equal keys must produce equal hashes, or lookups fail.",
+   "why": {
+    "A": "Correct: Equal keys must produce equal hashes, or lookups fail.",
+    "B": "Differing hashes would break lookup.",
+    "C": "Consecutive values are not required.",
+    "D": "Zero is not required."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-24",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Two keys have equal hashes. What can you conclude?",
+   "options": {
+    "A": "Nothing: they may be different keys, so equality must still be checked",
+    "B": "They are the same key",
+    "C": "One is a duplicate and is dropped",
+    "D": "They are adjacent in the table"
+   },
+   "answer": "A",
+   "explanation": "Equal hashes allow, but do not prove, equal keys.",
+   "why": {
+    "A": "Correct: Equal hashes allow, but do not prove, equal keys.",
+    "B": "Collisions exist because different keys can match.",
+    "C": "Duplicates are not dropped automatically.",
+    "D": "Position depends on the table layout."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A hash table with chaining holds 1000 entries in 1000 buckets and hashing is uniform. What is the expected chain length?",
+   "options": {
+    "A": "About 1",
+    "B": "About 1000",
+    "C": "About 10",
+    "D": "About 0.001"
+   },
+   "answer": "A",
+   "explanation": "Load factor 1 means one entry per bucket on average.",
+   "why": {
+    "A": "Correct: Load factor 1 means one entry per bucket on average.",
+    "B": "That would mean one bucket holds all.",
+    "C": "That is more than uniform spreading gives.",
+    "D": "Entries cannot be fractional."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-26",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which problem is a hash set best suited for?",
+   "options": {
+    "A": "Checking whether an item has been seen before",
+    "B": "Sorting items",
+    "C": "Finding the median",
+    "D": "Finding the k-th smallest"
+   },
+   "answer": "A",
+   "explanation": "Membership tests take O(1) on average.",
+   "why": {
+    "A": "Correct: Membership tests take O(1) on average.",
+    "B": "Sorting needs order.",
+    "C": "Medians need order.",
+    "D": "Order statistics need order."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-27",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "You count how many times each word appears in a text. Which structure is the natural choice?",
+   "options": {
+    "A": "A hash map from word to count",
+    "B": "A sorted array of words",
+    "C": "A stack",
+    "D": "A queue"
+   },
+   "answer": "A",
+   "explanation": "Each word is a key and increments are O(1) on average.",
+   "why": {
+    "A": "Correct: Each word is a key and increments are O(1) on average.",
+    "B": "Sorted arrays make updates slow.",
+    "C": "Stacks do not index words.",
+    "D": "Queues do not index words."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-28",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Find two numbers in an array that sum to a target. Which approach gives O(n) average time?",
+   "options": {
+    "A": "Store each number in a hash set and check whether target − x is present",
+    "B": "Try every pair",
+    "C": "Sort and try every pair",
+    "D": "Use a stack"
+   },
+   "answer": "A",
+   "explanation": "One pass with constant-time lookups.",
+   "why": {
+    "A": "Correct: One pass with constant-time lookups.",
+    "B": "Trying all pairs is O(n²).",
+    "C": "Sorting alone does not remove the pair loop.",
+    "D": "A stack does not answer membership quickly."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-29",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Why might a hash table be a poor choice when you need entries in sorted key order?",
+   "options": {
+    "A": "It has no ordering of keys",
+    "B": "It is too slow for lookups",
+    "C": "It cannot store strings",
+    "D": "It cannot grow"
+   },
+   "answer": "A",
+   "explanation": "Use a balanced tree when order matters.",
+   "why": {
+    "A": "Correct: Use a balanced tree when order matters.",
+    "B": "Lookups are fast.",
+    "C": "Strings are fine.",
+    "D": "Tables can resize."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "ht-30",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which statement about a good hash function is true?",
+   "options": {
+    "A": "It is deterministic and spreads keys uniformly",
+    "B": "It returns a random value each call",
+    "C": "It always returns 0",
+    "D": "It must be reversible"
+   },
+   "answer": "A",
+   "explanation": "Determinism makes lookups work; uniformity limits collisions.",
+   "why": {
+    "A": "Correct: Determinism makes lookups work; uniformity limits collisions.",
+    "B": "Randomness would lose entries.",
+    "C": "That would put every key in one bucket.",
+    "D": "Reversibility is not required."
+   },
+   "topic": "Hash Tables"
+  }
+ ]
+}

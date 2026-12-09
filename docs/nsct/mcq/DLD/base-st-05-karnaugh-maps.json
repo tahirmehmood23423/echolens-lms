@@ -1,0 +1,246 @@
+{
+ "course": "DLD",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "kmp-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "In which order are the rows and columns of a K-map labelled?",
+   "options": {
+    "A": "Gray code (00, 01, 11, 10)",
+    "B": "Binary (00, 01, 10, 11)",
+    "C": "Decreasing binary",
+    "D": "Random order"
+   },
+   "answer": "A",
+   "explanation": "Gray code order ensures neighbouring cells differ in just one variable, which is what allows grouping.",
+   "why": {
+    "A": "Correct: Gray code order ensures neighbouring cells differ in just one variable, which is what allows grouping.",
+    "B": "Ordinary binary order puts 01 next to 10 with two bits differing, destroying single-variable adjacency.",
+    "C": "Decreasing binary order has the same problem as binary order, with adjacent labels differing in more than one bit.",
+    "D": "A random labelling would break the adjacency property needed to eliminate variables."
+   },
+   "topic": "Simplification: Karnaugh Maps"
+  },
+  {
+   "id": "kmp-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "On a 4-variable K-map, how many variables are eliminated by a valid group of 8 cells?",
+   "options": {
+    "A": "3",
+    "B": "1",
+    "C": "2",
+    "D": "4"
+   },
+   "answer": "A",
+   "explanation": "A group of 2^k cells eliminates k variables; 8 = 2^3, so three variables disappear leaving one literal.",
+   "why": {
+    "A": "Correct: A group of 2^k cells eliminates k variables; 8 = 2^3, so three variables disappear leaving one literal.",
+    "B": "Eliminating 1 variable corresponds to a group of just 2 cells.",
+    "C": "Eliminating 2 variables corresponds to a group of 4 cells. The right choice is \"3\" because A group of 2^k cells eliminates k variables; 8 = 2^3, so three variables disappear leaving one literal.",
+    "D": "Eliminating 4 variables would require all 16 cells, giving the constant 1."
+   },
+   "topic": "Simplification: Karnaugh Maps"
+  },
+  {
+   "id": "kmp-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "On a 4-variable K-map (ABCD), what does the group of minterms m0, m2, m8, m10 simplify to?",
+   "options": {
+    "A": "B'D'",
+    "B": "A'C'",
+    "C": "BD",
+    "D": "B'D"
+   },
+   "answer": "A",
+   "explanation": "The cells are 0000, 0010, 1000, 1010; B and D are 0 in all of them, so the term is B'D'.",
+   "why": {
+    "A": "Correct: The cells are 0000, 0010, 1000, 1010; B and D are 0 in all of them, so the term is B'D'.",
+    "B": "A'C' would need A = 0 and C = 0 in every cell, but m8 has A = 1 and m2 has C = 1.",
+    "C": "BD would need B = D = 1, which none of these cells has. The right choice is \"B'D'\" because The cells are 0000, 0010, 1000, 1010; B and D are 0 in all of them, so the term is B'D'.",
+    "D": "B'D would need D = 1, but all four of these minterms have D = 0."
+   },
+   "topic": "Simplification: Karnaugh Maps"
+  },
+  {
+   "id": "kmp-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "On a 3-variable map (ABC), the minterms 1, 3, 5, 7 are all 1. What is the simplified function?",
+   "options": {
+    "A": "C",
+    "B": "A",
+    "C": "B",
+    "D": "A'C"
+   },
+   "answer": "A",
+   "explanation": "The minterms 001, 011, 101, 111 share only C = 1, so the function is C.",
+   "why": {
+    "A": "Correct: The minterms 001, 011, 101, 111 share only C = 1, so the function is C.",
+    "B": "A is not constant across the group because 001 has A = 0 and 101 has A = 1.",
+    "C": "B is not constant: 001 has B = 0 while 011 has B = 1. The right choice is \"C\" because The minterms 001, 011, 101, 111 share only C = 1, so the function is C.",
+    "D": "A'C would cover only m1 and m3; the group of four also includes the A = 1 cells m5 and m7."
+   },
+   "topic": "Simplification: Karnaugh Maps"
+  },
+  {
+   "id": "kmp-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "How should don't-care cells be treated when grouping on a K-map?",
+   "options": {
+    "A": "As 1 only if that allows a larger group",
+    "B": "Always as 1",
+    "C": "Always as 0",
+    "D": "They must be excluded from the map"
+   },
+   "answer": "A",
+   "explanation": "Don't-cares are used as 1s only when they enlarge a group and so reduce the expression; otherwise they are ignored.",
+   "why": {
+    "A": "Correct: Don't-cares are used as 1s only when they enlarge a group and so reduce the expression; otherwise they are ignored.",
+    "B": "Always treating them as 1 would force extra, unnecessary terms and groups.",
+    "C": "Always treating them as 0 would waste the freedom that makes simpler expressions possible.",
+    "D": "They belong on the map and are marked X; excluding them throws away useful simplification."
+   },
+   "topic": "Simplification: Karnaugh Maps"
+  },
+  {
+   "id": "kmp-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is an essential prime implicant?",
+   "options": {
+    "A": "A prime implicant that covers at least one minterm covered by no other prime implicant",
+    "B": "A prime implicant covering the most minterms",
+    "C": "Any single minterm",
+    "D": "A group of don't-cares"
+   },
+   "answer": "A",
+   "explanation": "An essential PI is the only one covering some minterm, so it must be in every minimal expression.",
+   "why": {
+    "A": "Correct: An essential PI is the only one covering some minterm, so it must be in every minimal expression.",
+    "B": "Covering the most minterms does not make a PI essential; essentiality depends on uniquely covering a minterm.",
+    "C": "A single minterm is not necessarily a prime implicant, since it may combine into a larger group.",
+    "D": "A group consisting only of don't-cares need not be covered at all, so it cannot be essential."
+   },
+   "topic": "Simplification: Karnaugh Maps"
+  },
+  {
+   "id": "kmp-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "On a 4-variable map (ABCD), minterms 4, 5, 6, 7, 12, 13, 14, 15 are 1. What is the simplified function?",
+   "options": {
+    "A": "B",
+    "B": "A",
+    "C": "B'",
+    "D": "CD"
+   },
+   "answer": "A",
+   "explanation": "All eight cells have B = 1 (0100-0111 and 1100-1111), so the 8-cell group simplifies to B.",
+   "why": {
+    "A": "Correct: All eight cells have B = 1 (0100-0111 and 1100-1111), so the 8-cell group simplifies to B.",
+    "B": "A is not constant: m4-m7 have A = 0 and m12-m15 have A = 1. The right choice is \"B\" because All eight cells have B = 1 (0100-0111 and 1100-1111), so the 8-cell group simplifies to B.",
+    "C": "B' is wrong; B is 1 in every listed minterm, not 0. The right choice is \"B\" because All eight cells have B = 1 (0100-0111 and 1100-1111), so the 8-cell group simplifies to B.",
+    "D": "CD would cover only the four cells with C = D = 1, not all eight listed cells."
+   },
+   "topic": "Simplification: Karnaugh Maps"
+  },
+  {
+   "id": "kmp-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which pair of cells on a 4-variable K-map is adjacent?",
+   "options": {
+    "A": "m5 and m13",
+    "B": "m3 and m12",
+    "C": "m1 and m6",
+    "D": "m7 and m8"
+   },
+   "answer": "A",
+   "explanation": "m5 = 0101 and m13 = 1101 differ only in A, so they are logically adjacent (a vertical wrap or neighbour).",
+   "why": {
+    "A": "Correct: m5 = 0101 and m13 = 1101 differ only in A, so they are logically adjacent (a vertical wrap or neighbour).",
+    "B": "m3 = 0011 and m12 = 1100 differ in all four variables, so they are far apart.",
+    "C": "m1 = 0001 and m6 = 0110 differ in three bits, so they are not adjacent.",
+    "D": "m7 = 0111 and m8 = 1000 differ in all four bits and are opposite each other."
+   },
+   "topic": "Simplification: Karnaugh Maps"
+  },
+  {
+   "id": "kmp-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "How many cells does a 5-variable K-map have?",
+   "options": {
+    "A": "32",
+    "B": "16",
+    "C": "25",
+    "D": "64"
+   },
+   "answer": "A",
+   "explanation": "Five variables give 2^5 = 32 cells, usually drawn as two 16-cell maps.",
+   "why": {
+    "A": "Correct: Five variables give 2^5 = 32 cells, usually drawn as two 16-cell maps.",
+    "B": "16 cells is a 4-variable map. The right choice is \"32\" because Five variables give 2^5 = 32 cells, usually drawn as two 16-cell maps.",
+    "C": "25 is 5 squared and has no connection with the 2^n count of input combinations.",
+    "D": "64 cells would be a 6-variable map. The right choice is \"32\" because Five variables give 2^5 = 32 cells, usually drawn as two 16-cell maps."
+   },
+   "topic": "Simplification: Karnaugh Maps"
+  },
+  {
+   "id": "kmp-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A 3-variable function F has zeros at minterms 0 and 1 (all other cells are 1). What is the minimal POS or simple form of F?",
+   "options": {
+    "A": "A + B",
+    "B": "A'B'",
+    "C": "A + B'",
+    "D": "C"
+   },
+   "answer": "A",
+   "explanation": "Zeros at 000 and 001 form the group A'B' for F'; so F = (A'B')' = A + B.",
+   "why": {
+    "A": "Correct: Zeros at 000 and 001 form the group A'B' for F'; so F = (A'B')' = A + B.",
+    "B": "A'B' is the complement F'; it is 1 exactly where F is 0. The right choice is \"A + B\" because Zeros at 000 and 001 form the group A'B' for F'; so F = (A'B')' = A + B.",
+    "C": "A + B' would be 0 at A = 0, B = 1 only, i.e. m2 and m3, not at m0 and m1.",
+    "D": "C is 1 at the odd minterms, which does not match zeros at m0 and m1 only."
+   },
+   "topic": "Simplification: Karnaugh Maps"
+  }
+ ]
+}

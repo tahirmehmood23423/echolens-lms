@@ -1,0 +1,246 @@
+{
+ "course": "SNS",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "smp-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "What is the minimum (Nyquist) sampling rate for a signal band-limited to 4 kHz?",
+   "options": {
+    "A": "8 kHz",
+    "B": "4 kHz",
+    "C": "2 kHz",
+    "D": "16 kHz"
+   },
+   "answer": "A",
+   "explanation": "The Nyquist rate is twice the highest frequency: 2 x 4 kHz = 8 kHz.",
+   "why": {
+    "A": "Correct: The Nyquist rate is twice the highest frequency: 2 x 4 kHz = 8 kHz.",
+    "B": "4 kHz equals fmax and gives overlapping spectra. The right choice is \"8 kHz\" because The Nyquist rate is twice the highest frequency: 2 x 4 kHz = 8 kHz.",
+    "C": "2 kHz is below fmax and would alias heavily. The right choice is \"8 kHz\" because The Nyquist rate is twice the highest frequency: 2 x 4 kHz = 8 kHz.",
+    "D": "16 kHz would work but is not the minimum rate. The right choice is \"8 kHz\" because The Nyquist rate is twice the highest frequency: 2 x 4 kHz = 8 kHz."
+   },
+   "topic": "Sampling Theorem"
+  },
+  {
+   "id": "smp-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A 7 kHz tone is sampled at 10 kHz. At what frequency does it appear?",
+   "options": {
+    "A": "3 kHz",
+    "B": "7 kHz",
+    "C": "17 kHz",
+    "D": "5 kHz"
+   },
+   "answer": "A",
+   "explanation": "The alias is |7 - 10| = 3 kHz, within the range 0 to fs/2 = 5 kHz.",
+   "why": {
+    "A": "Correct: The alias is |7 - 10| = 3 kHz, within the range 0 to fs/2 = 5 kHz.",
+    "B": "7 kHz is above fs/2 = 5 kHz and cannot be represented unchanged.",
+    "C": "17 kHz is a higher replica, not the baseband alias. The right choice is \"3 kHz\" because The alias is |7 - 10| = 3 kHz, within the range 0 to fs/2 = 5 kHz.",
+    "D": "5 kHz is the Nyquist frequency, not the alias location. The right choice is \"3 kHz\" because The alias is |7 - 10| = 3 kHz, within the range 0 to fs/2 = 5 kHz."
+   },
+   "topic": "Sampling Theorem"
+  },
+  {
+   "id": "smp-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "x(t) = cos(2000 pi t) + cos(6000 pi t). What is the Nyquist rate?",
+   "options": {
+    "A": "6000 Hz",
+    "B": "3000 Hz",
+    "C": "12000 Hz",
+    "D": "1000 Hz"
+   },
+   "answer": "A",
+   "explanation": "The highest frequency is 3000 Hz (6000 pi / 2 pi), so the Nyquist rate is 6000 Hz.",
+   "why": {
+    "A": "Correct: The highest frequency is 3000 Hz (6000 pi / 2 pi), so the Nyquist rate is 6000 Hz.",
+    "B": "3000 Hz is fmax itself rather than twice that value. The right choice is \"6000 Hz\" because The highest frequency is 3000 Hz (6000 pi / 2 pi), so the Nyquist rate is 6000 Hz.",
+    "C": "12000 Hz would be twice the Nyquist rate. The right choice is \"6000 Hz\" because The highest frequency is 3000 Hz (6000 pi / 2 pi), so the Nyquist rate is 6000 Hz.",
+    "D": "1000 Hz is the lower tone, not the maximum. The right choice is \"6000 Hz\" because The highest frequency is 3000 Hz (6000 pi / 2 pi), so the Nyquist rate is 6000 Hz."
+   },
+   "topic": "Sampling Theorem"
+  },
+  {
+   "id": "smp-04",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "Where is the anti-aliasing filter placed?",
+   "options": {
+    "A": "Before the sampler, as an analog low-pass filter",
+    "B": "After the DAC only",
+    "C": "At the output of the ADC",
+    "D": "Inside the FFT"
+   },
+   "answer": "A",
+   "explanation": "Frequencies above fs/2 must be removed before sampling because aliasing cannot be undone afterwards.",
+   "why": {
+    "A": "Correct: Frequencies above fs/2 must be removed before sampling because aliasing cannot be undone afterwards.",
+    "B": "A reconstruction filter after the DAC is a different filter that removes images.",
+    "C": "After the ADC the aliasing has already corrupted the data. The right choice is \"Before the sampler, as an analog low-pass filter\" because Frequencies above fs/2 must be removed before sampling because aliasing cannot be undone afterwards.",
+    "D": "The FFT is a computation that cannot remove aliasing. The right choice is \"Before the sampler, as an analog low-pass filter\" because Frequencies above fs/2 must be removed before sampling because aliasing cannot be undone afterwards."
+   },
+   "topic": "Sampling Theorem"
+  },
+  {
+   "id": "smp-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What does the spectrum of an ideally sampled signal look like?",
+   "options": {
+    "A": "Copies of X(jw) repeated every ws",
+    "B": "A single narrow line",
+    "C": "The original spectrum only",
+    "D": "Zero outside DC"
+   },
+   "answer": "A",
+   "explanation": "Sampling multiplies by an impulse train, replicating the spectrum at multiples of the sampling frequency.",
+   "why": {
+    "A": "Correct: Sampling multiplies by an impulse train, replicating the spectrum at multiples of the sampling frequency.",
+    "B": "A single line would be a pure tone, not the general spectrum.",
+    "C": "The original spectrum is accompanied by replicas. The right choice is \"Copies of X(jw) repeated every ws\" because Sampling multiplies by an impulse train, replicating the spectrum at multiples of the sampling frequency.",
+    "D": "The spectrum extends over all frequencies due to replication."
+   },
+   "topic": "Sampling Theorem"
+  },
+  {
+   "id": "smp-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What is the theoretical SQNR of a 12-bit ADC for a full-scale sinusoid?",
+   "options": {
+    "A": "About 74 dB",
+    "B": "About 72 dB",
+    "C": "About 12 dB",
+    "D": "About 144 dB"
+   },
+   "answer": "A",
+   "explanation": "The ideal SQNR is 6.02 B + 1.76 dB = 6.02 x 12 + 1.76 = 74.0 dB.",
+   "why": {
+    "A": "Correct: The ideal SQNR is 6.02 B + 1.76 dB = 6.02 x 12 + 1.76 = 74.0 dB.",
+    "B": "72 dB omits the 1.76 dB sinusoid term. The right choice is \"About 74 dB\" because The ideal SQNR is 6.02 B + 1.76 dB = 6.02 x 12 + 1.76 = 74.0 dB.",
+    "C": "12 dB confuses bit count with decibels. The right choice is \"About 74 dB\" because The ideal SQNR is 6.02 B + 1.76 dB = 6.02 x 12 + 1.76 = 74.0 dB.",
+    "D": "144 dB would come from doubling the figure wrongly. The right choice is \"About 74 dB\" because The ideal SQNR is 6.02 B + 1.76 dB = 6.02 x 12 + 1.76 = 74.0 dB."
+   },
+   "topic": "Sampling Theorem"
+  },
+  {
+   "id": "smp-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "What is the ideal reconstruction filter?",
+   "options": {
+    "A": "Ideal low-pass with cutoff fs/2",
+    "B": "High-pass at fs",
+    "C": "Band-pass around fs",
+    "D": "All-pass"
+   },
+   "answer": "A",
+   "explanation": "Ideal sinc interpolation keeps the baseband spectrum and removes images.",
+   "why": {
+    "A": "Correct: Ideal sinc interpolation keeps the baseband spectrum and removes images.",
+    "B": "A high-pass filter would keep the unwanted images. The right choice is \"Ideal low-pass with cutoff fs/2\" because Ideal sinc interpolation keeps the baseband spectrum and removes images.",
+    "C": "Band-pass around fs would keep only a replica. The right choice is \"Ideal low-pass with cutoff fs/2\" because Ideal sinc interpolation keeps the baseband spectrum and removes images.",
+    "D": "An all-pass filter would preserve all images and so not reconstruct the signal."
+   },
+   "topic": "Sampling Theorem"
+  },
+  {
+   "id": "smp-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "What is the Nyquist frequency when fs = 44.1 kHz?",
+   "options": {
+    "A": "22.05 kHz",
+    "B": "44.1 kHz",
+    "C": "88.2 kHz",
+    "D": "11.025 kHz"
+   },
+   "answer": "A",
+   "explanation": "The Nyquist frequency is fs/2 = 22.05 kHz.",
+   "why": {
+    "A": "Correct: The Nyquist frequency is fs/2 = 22.05 kHz.",
+    "B": "44.1 kHz is the sampling rate, not the Nyquist frequency. The right choice is \"22.05 kHz\" because The Nyquist frequency is fs/2 = 22.05 kHz.",
+    "C": "88.2 kHz is twice the sampling rate. The right choice is \"22.05 kHz\" because The Nyquist frequency is fs/2 = 22.05 kHz.",
+    "D": "11.025 kHz is fs/4. The right choice is \"22.05 kHz\" because The Nyquist frequency is fs/2 = 22.05 kHz."
+   },
+   "topic": "Sampling Theorem"
+  },
+  {
+   "id": "smp-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Which circuit describes a typical DAC stage before a smoothing filter?",
+   "options": {
+    "A": "Zero-order hold",
+    "B": "Impulse train generator",
+    "C": "Ideal differentiator",
+    "D": "Mixer"
+   },
+   "answer": "A",
+   "explanation": "A zero-order hold keeps each sample value until the next one, forming a staircase that is then smoothed.",
+   "why": {
+    "A": "Correct: A zero-order hold keeps each sample value until the next one, forming a staircase that is then smoothed.",
+    "B": "An impulse train generator is the model of sampling, not the DAC output.",
+    "C": "A differentiator would amplify high frequencies. The right choice is \"Zero-order hold\" because A zero-order hold keeps each sample value until the next one, forming a staircase that is then smoothed.",
+    "D": "A mixer shifts frequencies and does not form a staircase. The right choice is \"Zero-order hold\" because A zero-order hold keeps each sample value until the next one, forming a staircase that is then smoothed."
+   },
+   "topic": "Sampling Theorem"
+  },
+  {
+   "id": "smp-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "What is the minimum number of ADC bits to achieve at least 60 dB SQNR (6.02 B + 1.76)?",
+   "options": {
+    "A": "10",
+    "B": "8",
+    "C": "9",
+    "D": "12"
+   },
+   "answer": "A",
+   "explanation": "B >= (60 - 1.76) / 6.02 = 9.67, so 10 bits are needed.",
+   "why": {
+    "A": "Correct: B >= (60 - 1.76) / 6.02 = 9.67, so 10 bits are needed.",
+    "B": "8 bits give 49.9 dB. The right choice is \"10\" because B >= (60 - 1.76) / 6.02 = 9.67, so 10 bits are needed.",
+    "C": "9 bits give 55.9 dB, below 60 dB. The right choice is \"10\" because B >= (60 - 1.76) / 6.02 = 9.67, so 10 bits are needed.",
+    "D": "12 bits satisfy the requirement but are not the minimum. The right choice is \"10\" because B >= (60 - 1.76) / 6.02 = 9.67, so 10 bits are needed."
+   },
+   "topic": "Sampling Theorem"
+  }
+ ]
+}

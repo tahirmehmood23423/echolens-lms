@@ -1,0 +1,246 @@
+{
+ "course": "DLD",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cnt-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What is the modulus of a 4-bit binary counter?",
+   "options": {
+    "A": "16",
+    "B": "4",
+    "C": "8",
+    "D": "15"
+   },
+   "answer": "A",
+   "explanation": "A 4-bit counter goes through 2^4 = 16 states (0 to 15) before repeating.",
+   "why": {
+    "A": "Correct: A 4-bit counter goes through 2^4 = 16 states (0 to 15) before repeating.",
+    "B": "4 is the number of flip-flops, not the number of states. The right choice is \"16\" because A 4-bit counter goes through 2^4 = 16 states (0 to 15) before repeating.",
+    "C": "8 is the modulus of a 3-bit counter. The right choice is \"16\" because A 4-bit counter goes through 2^4 = 16 states (0 to 15) before repeating.",
+    "D": "15 is the maximum count value, but the counter passes through 16 distinct states including zero."
+   },
+   "topic": "Counters"
+  },
+  {
+   "id": "cnt-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Why is a ripple (asynchronous) counter slower than a synchronous counter?",
+   "options": {
+    "A": "Each flip-flop is clocked by the previous one, so delays accumulate",
+    "B": "It uses more flip-flops",
+    "C": "It has no flip-flops",
+    "D": "It uses a faster clock"
+   },
+   "answer": "A",
+   "explanation": "In a ripple counter the clock edge ripples through the stages, so total delay grows with the number of bits.",
+   "why": {
+    "A": "Correct: In a ripple counter the clock edge ripples through the stages, so total delay grows with the number of bits.",
+    "B": "Both counter styles use the same number of flip-flops for the same modulus.",
+    "C": "Ripple counters are built from flip-flops, which is exactly why delays add up.",
+    "D": "A faster clock cannot be the cause; the issue is the chain of delays between stages."
+   },
+   "topic": "Counters"
+  },
+  {
+   "id": "cnt-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A 4-bit binary counter is driven by a 10 kHz clock. What is the frequency at the MSB output?",
+   "options": {
+    "A": "625 Hz",
+    "B": "2.5 kHz",
+    "C": "1.25 kHz",
+    "D": "160 Hz"
+   },
+   "answer": "A",
+   "explanation": "The MSB toggles at f / 2^4 = 10 000 / 16 = 625 Hz.",
+   "why": {
+    "A": "Correct: The MSB toggles at f / 2^4 = 10 000 / 16 = 625 Hz.",
+    "B": "2.5 kHz is f/4, which would be the output of the second flip-flop.",
+    "C": "1.25 kHz is f/8, the output of the third flip-flop. The right choice is \"625 Hz\" because The MSB toggles at f / 2^4 = 10 000 / 16 = 625 Hz.",
+    "D": "160 Hz would result from multiplying instead of dividing by 16 in a wrong way."
+   },
+   "topic": "Counters"
+  },
+  {
+   "id": "cnt-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "How is a decade (mod-10) counter built from a 4-bit binary counter?",
+   "options": {
+    "A": "Detect the count 1010 and reset the counter",
+    "B": "Use 10 flip-flops",
+    "C": "Stop the clock at 1001 permanently",
+    "D": "Invert the output"
+   },
+   "answer": "A",
+   "explanation": "The count 1010 is detected and used to clear all flip-flops asynchronously, giving states 0 to 9.",
+   "why": {
+    "A": "Correct: The count 1010 is detected and used to clear all flip-flops asynchronously, giving states 0 to 9.",
+    "B": "10 flip-flops would be needed for a ring counter, not for a binary decade counter.",
+    "C": "Stopping the clock only halts the counter rather than making it recycle.",
+    "D": "Inverting the output does not change the number of states in the sequence."
+   },
+   "topic": "Counters"
+  },
+  {
+   "id": "cnt-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "How many distinct states does an n-bit Johnson (twisted-ring) counter have?",
+   "options": {
+    "A": "2n",
+    "B": "n",
+    "C": "2^n",
+    "D": "n + 1"
+   },
+   "answer": "A",
+   "explanation": "A Johnson counter feeds back the inverted last output, producing 2n unique states.",
+   "why": {
+    "A": "Correct: A Johnson counter feeds back the inverted last output, producing 2n unique states.",
+    "B": "n states is the count for a standard ring counter. The right choice is \"2n\" because A Johnson counter feeds back the inverted last output, producing 2n unique states.",
+    "C": "2^n states is the number of a full binary counter. The right choice is \"2n\" because A Johnson counter feeds back the inverted last output, producing 2n unique states.",
+    "D": "n + 1 is not a sequence length of any standard shift counter."
+   },
+   "topic": "Counters"
+  },
+  {
+   "id": "cnt-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "How many states does an n-bit ring counter have, with one flip-flop set at a time?",
+   "options": {
+    "A": "n",
+    "B": "2n",
+    "C": "2^n",
+    "D": "n^2"
+   },
+   "answer": "A",
+   "explanation": "A single 1 circulates through the n flip-flops, giving n states.",
+   "why": {
+    "A": "Correct: A single 1 circulates through the n flip-flops, giving n states.",
+    "B": "2n is the Johnson counter sequence length. The right choice is \"n\" because A single 1 circulates through the n flip-flops, giving n states.",
+    "C": "2^n is the sequence length of a binary counter. The right choice is \"n\" because A single 1 circulates through the n flip-flops, giving n states.",
+    "D": "n^2 is not a sequence length of a shift counter. The right choice is \"n\" because A single 1 circulates through the n flip-flops, giving n states."
+   },
+   "topic": "Counters"
+  },
+  {
+   "id": "cnt-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "To build an asynchronous down counter from negative-edge-triggered flip-flops, where is each clock taken from?",
+   "options": {
+    "A": "The Q' output of the previous flip-flop",
+    "B": "The Q output of the previous flip-flop",
+    "C": "The external clock directly",
+    "D": "The D input"
+   },
+   "answer": "A",
+   "explanation": "Clocking from Q' makes each stage toggle when the previous bit goes from 0 to 1, giving the down count; clocking from Q gives an up counter.",
+   "why": {
+    "A": "Correct: Clocking from Q' makes each stage toggle when the previous bit goes from 0 to 1, giving the down count; clocking from Q gives an up counter.",
+    "B": "Taking the clock from Q gives an up counter with negative-edge triggering.",
+    "C": "Applying the external clock to all stages makes the counter synchronous, not ripple.",
+    "D": "D is a data input, not a clock input. The right choice is \"The Q' output of the previous flip-flop\" because Clocking from Q' makes each stage toggle when the previous bit goes from 0 to 1, giving the down count; clocking from Q gives an up counter."
+   },
+   "topic": "Counters"
+  },
+  {
+   "id": "cnt-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the main advantage of a synchronous counter over a ripple counter?",
+   "options": {
+    "A": "All flip-flops change together, so there is no accumulated delay",
+    "B": "It uses fewer gates",
+    "C": "It uses no clock",
+    "D": "It cannot be reset"
+   },
+   "answer": "A",
+   "explanation": "A common clock drives all stages at the same instant, so the counter works at higher speed.",
+   "why": {
+    "A": "Correct: A common clock drives all stages at the same instant, so the counter works at higher speed.",
+    "B": "Synchronous counters need extra gating logic and so use more gates.",
+    "C": "They are clocked circuits and obviously use a clock. The right choice is \"All flip-flops change together, so there is no accumulated delay\" because A common clock drives all stages at the same instant, so the counter works at higher speed.",
+    "D": "Reset is possible in both counter styles. The right choice is \"All flip-flops change together, so there is no accumulated delay\" because A common clock drives all stages at the same instant, so the counter works at higher speed."
+   },
+   "topic": "Counters"
+  },
+  {
+   "id": "cnt-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "How many flip-flops are needed for a mod-60 counter?",
+   "options": {
+    "A": "6",
+    "B": "5",
+    "C": "7",
+    "D": "60"
+   },
+   "answer": "A",
+   "explanation": "2^5 = 32 < 60 and 2^6 = 64 >= 60, so 6 flip-flops are needed.",
+   "why": {
+    "A": "Correct: 2^5 = 32 < 60 and 2^6 = 64 >= 60, so 6 flip-flops are needed.",
+    "B": "5 flip-flops give only 32 states. The right choice is \"6\" because 2^5 = 32 < 60 and 2^6 = 64 >= 60, so 6 flip-flops are needed.",
+    "C": "7 flip-flops is more than needed. The right choice is \"6\" because 2^5 = 32 < 60 and 2^6 = 64 >= 60, so 6 flip-flops are needed.",
+    "D": "60 flip-flops would only be required for a one-hot encoding."
+   },
+   "topic": "Counters"
+  },
+  {
+   "id": "cnt-10",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What is the highest count reached by a 5-bit binary up counter?",
+   "options": {
+    "A": "31",
+    "B": "32",
+    "C": "16",
+    "D": "5"
+   },
+   "answer": "A",
+   "explanation": "A 5-bit counter counts from 0 to 2^5 - 1 = 31.",
+   "why": {
+    "A": "Correct: A 5-bit counter counts from 0 to 2^5 - 1 = 31.",
+    "B": "32 would need a sixth bit. The right choice is \"31\" because A 5-bit counter counts from 0 to 2^5 - 1 = 31.",
+    "C": "16 is the highest count of a 4-bit counter plus one. The right choice is \"31\" because A 5-bit counter counts from 0 to 2^5 - 1 = 31.",
+    "D": "5 is the number of bits, not the highest count. The right choice is \"31\" because A 5-bit counter counts from 0 to 2^5 - 1 = 31."
+   },
+   "topic": "Counters"
+  }
+ ]
+}

@@ -13,6 +13,19 @@ function msg(text, ok) {
   el.className = 'form-msg ' + (ok ? 'ok' : 'err'); el.textContent = text;
 }
 
+// Google sign-in: shown only when the server has Google credentials configured.
+(async () => {
+  const err = new URLSearchParams(location.search).get('err');
+  if (err) msg(err);
+  try {
+    const p = await api('/api/auth/providers');
+    if (!p.google) return;
+    const rt = new URLSearchParams(location.search).get('returnTo');
+    if (rt) $('googleBtn').href = '/auth/google?returnTo=' + encodeURIComponent(rt);
+    $('googleBox').hidden = false;
+  } catch {}
+})();
+
 // Already signed in? Go straight to the dashboard.
 // Already signed in? Route by role: open (free) accounts live on the open
 // portal, everyone else on the LMS portal.

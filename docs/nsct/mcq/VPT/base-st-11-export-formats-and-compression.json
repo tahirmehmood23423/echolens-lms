@@ -1,0 +1,250 @@
+{
+ "course": "VPT",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ef-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which codec and container combination is the most widely compatible for delivery?",
+   "options": {
+    "A": "H.264 video with AAC audio in an MP4 file",
+    "B": "ProRes in an AVI",
+    "C": "Uncompressed RAW in a ZIP",
+    "D": "MPEG-1 in WebM"
+   },
+   "answer": "A",
+   "explanation": "H.264 in MP4 with AAC plays on practically all phones, browsers and platforms.",
+   "why": {
+    "A": "Correct: H.264 in MP4 with AAC plays on practically all phones, browsers and platforms.",
+    "B": "ProRes is an editing and mastering codec with large files, and not the usual delivery format.",
+    "C": "Uncompressed RAW files are huge and meant for capture and grading, so they are not a practical delivery format.",
+    "D": "MPEG-1 is a very old standard and is not the compatible modern choice for WebM."
+   },
+   "topic": "Export Formats and Compression"
+  },
+  {
+   "id": "ef-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Approximately how much smaller is HEVC (H.265) than H.264 at similar quality?",
+   "options": {
+    "A": "About half the size",
+    "B": "About the same size",
+    "C": "Twice as large",
+    "D": "Ten times smaller"
+   },
+   "answer": "A",
+   "explanation": "HEVC reduces the bit rate by around 50% for similar visual quality, which suits 4K and HDR.",
+   "why": {
+    "A": "Correct: HEVC reduces the bit rate by around 50% for similar visual quality, which suits 4K and HDR.",
+    "B": "They are not the same, since HEVC has better compression efficiency.",
+    "C": "Twice as large would make HEVC less efficient than H.264, which contradicts why the newer codec was designed.",
+    "D": "Ten times smaller exaggerates the gain far beyond what the codec generation achieves."
+   },
+   "topic": "Export Formats and Compression"
+  },
+  {
+   "id": "ef-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which codecs are typical high-quality intermediate (mezzanine) formats for editing and masters?",
+   "options": {
+    "A": "ProRes and DNxHR",
+    "B": "H.264 and AAC",
+    "C": "MP3 and OGG",
+    "D": "GIF and BMP"
+   },
+   "answer": "A",
+   "explanation": "ProRes and DNxHR are intra-frame codecs that keep high quality and edit smoothly.",
+   "why": {
+    "A": "Correct: ProRes and DNxHR are intra-frame codecs that keep high quality and edit smoothly.",
+    "B": "H.264 and AAC are delivery codecs with heavy inter-frame compression.",
+    "C": "MP3 and OGG are lossy audio formats and not video intermediates.",
+    "D": "GIF and BMP are image formats and not video mezzanine codecs."
+   },
+   "topic": "Export Formats and Compression"
+  },
+  {
+   "id": "ef-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A video is exported at 10 Mbps and lasts 120 seconds. What is the approximate video file size (ignoring audio)?",
+   "options": {
+    "A": "150 MB",
+    "B": "1,200 MB",
+    "C": "15 MB",
+    "D": "12 MB"
+   },
+   "answer": "A",
+   "explanation": "10 Mbps x 120 s = 1,200 Mb, and dividing by 8 gives 150 MB.",
+   "why": {
+    "A": "Correct: 10 Mbps x 120 s = 1,200 Mb, and dividing by 8 gives 150 MB.",
+    "B": "1,200 MB forgets to divide the 1,200 megabits by 8 to convert to megabytes.",
+    "C": "15 MB would be for 12 seconds of the same video or a rate of 1 Mbps.",
+    "D": "12 MB would result from simply dividing 120 by 10, which uses neither the bit rate in bits nor the conversion to bytes."
+   },
+   "topic": "Export Formats and Compression"
+  },
+  {
+   "id": "ef-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A video is exported at 8 Mbps and lasts 60 seconds. What is the approximate video file size?",
+   "options": {
+    "A": "60 MB",
+    "B": "480 MB",
+    "C": "8 MB",
+    "D": "7.5 MB"
+   },
+   "answer": "A",
+   "explanation": "8 Mbps x 60 s = 480 Mb, and dividing by 8 gives 60 MB.",
+   "why": {
+    "A": "Correct: 8 Mbps x 60 s = 480 Mb, and dividing by 8 gives 60 MB.",
+    "B": "480 MB would be the figure in megabits and was not divided by 8.",
+    "C": "8 MB would result from ignoring the 60-second duration and the rate in bits.",
+    "D": "7.5 MB would result from dividing 60 by 8 and ignoring the bit rate."
+   },
+   "topic": "Export Formats and Compression"
+  },
+  {
+   "id": "ef-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "In the ffmpeg encoding, what does a lower CRF value mean?",
+   "code": "ffmpeg -i master.mov -c:v libx264 -crf 20 -preset slow -c:a aac -b:a 192k output.mp4",
+   "lang": "bash",
+   "options": {
+    "A": "Higher quality and a larger file",
+    "B": "Lower quality and a larger file",
+    "C": "Higher quality and a smaller file",
+    "D": "The same quality"
+   },
+   "answer": "A",
+   "explanation": "CRF is a constant quality target, so lower values keep more detail and require more bits.",
+   "why": {
+    "A": "Correct: CRF is a constant quality target, so lower values keep more detail and require more bits.",
+    "B": "Lower CRF does not reduce quality, and it increases the size.",
+    "C": "It cannot produce both better quality and a smaller file because more detail needs more bits.",
+    "D": "CRF values change the quality target, so the output quality is not the same."
+   },
+   "topic": "Export Formats and Compression"
+  },
+  {
+   "id": "ef-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does -c:a aac -b:a 192k do in the command below?",
+   "code": "ffmpeg -i master.mov -c:v libx264 -crf 20 -preset slow -c:a aac -b:a 192k output.mp4",
+   "lang": "bash",
+   "options": {
+    "A": "Encodes the audio as AAC at 192 kbps",
+    "B": "Encodes the video as AAC",
+    "C": "Removes audio",
+    "D": "Sets the video CRF to 192"
+   },
+   "answer": "A",
+   "explanation": "The -c:a option selects the audio codec and -b:a sets the audio bit rate.",
+   "why": {
+    "A": "Correct: The -c:a option selects the audio codec and -b:a sets the audio bit rate.",
+    "B": "The video codec is chosen by -c:v, which is libx264 in this command.",
+    "C": "The command keeps audio and encodes it, and does not remove it.",
+    "D": "The CRF value is set separately by the -crf option and is 20 in this command, so it is not 192 as claimed."
+   },
+   "topic": "Export Formats and Compression"
+  },
+  {
+   "id": "ef-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which aspect ratio fits vertical platforms such as Reels, TikTok and Shorts?",
+   "options": {
+    "A": "9:16",
+    "B": "16:9",
+    "C": "4:3",
+    "D": "2.39:1"
+   },
+   "answer": "A",
+   "explanation": "Vertical video fills a portrait phone screen with the 9:16 ratio.",
+   "why": {
+    "A": "Correct: Vertical video fills a portrait phone screen with the 9:16 ratio.",
+    "B": "16:9 is landscape widescreen used by YouTube and television, so it would leave black bars on a vertical phone video.",
+    "C": "4:3 is the older standard-definition ratio, which is almost square and not the tall portrait shape of vertical video.",
+    "D": "2.39:1 is a very wide cinema scope ratio, which is the opposite of the tall shape of vertical video."
+   },
+   "topic": "Export Formats and Compression"
+  },
+  {
+   "id": "ef-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Why export a high-quality master (such as ProRes) before creating delivery versions?",
+   "options": {
+    "A": "It keeps an archive and avoids repeated lossy re-encoding for each delivery file",
+    "B": "It makes the video shorter",
+    "C": "It removes the audio",
+    "D": "It always produces a smaller file"
+   },
+   "answer": "A",
+   "explanation": "Encoding delivery files from the master avoids generation loss and prepares for future formats.",
+   "why": {
+    "A": "Correct: Encoding delivery files from the master avoids generation loss and prepares for future formats.",
+    "B": "The duration is unchanged by the format used for the master.",
+    "C": "The master retains the full audio track and does not discard it, so creating it does not remove sound.",
+    "D": "Masters are usually much larger than delivery files because they are lightly compressed, so a smaller output is not guaranteed."
+   },
+   "topic": "Export Formats and Compression"
+  },
+  {
+   "id": "ef-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Which type of codec edits more smoothly because every frame is independent?",
+   "options": {
+    "A": "Intra-frame (all-I) codec such as ProRes",
+    "B": "Long-GOP codec such as H.264",
+    "C": "Audio codec",
+    "D": "Image codec like GIF"
+   },
+   "answer": "A",
+   "explanation": "All-I codecs need no neighbouring frames for decoding, so scrubbing and cutting are fast.",
+   "why": {
+    "A": "Correct: All-I codecs need no neighbouring frames for decoding, so scrubbing and cutting are fast.",
+    "B": "Long-GOP codecs rely on other frames, which makes editing heavier on the computer.",
+    "C": "Audio codecs do not encode video and cannot be edited as video.",
+    "D": "GIF is an image format limited to 256 colours and is not a production video codec."
+   },
+   "topic": "Export Formats and Compression"
+  }
+ ]
+}

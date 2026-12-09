@@ -1,0 +1,246 @@
+{
+ "course": "GDD",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "gl-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What are the three basic steps of a typical game loop?",
+   "options": {
+    "A": "Process input, update, render",
+    "B": "Compile, link, run",
+    "C": "Save, load, quit",
+    "D": "Draw, undo, redo"
+   },
+   "answer": "A",
+   "explanation": "Each iteration reads input, updates game logic and physics, and renders the frame.",
+   "why": {
+    "A": "Correct: Each iteration reads input, updates game logic and physics, and renders the frame.",
+    "B": "Compile, link and run are steps for building a program, not for each frame of the game.",
+    "C": "Save, load and quit are menu actions rather than steps repeated each frame.",
+    "D": "Draw, undo and redo are editor-style actions and not the loop structure."
+   },
+   "topic": "The Game Loop"
+  },
+  {
+   "id": "gl-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "How much time is available per frame at 60 FPS?",
+   "options": {
+    "A": "About 16.67 ms",
+    "B": "About 33.3 ms",
+    "C": "About 60 ms",
+    "D": "About 6.0 ms"
+   },
+   "answer": "A",
+   "explanation": "One second is 1000 ms, so at 60 frames per second each frame gets 1000 / 60 = 16.67 ms.",
+   "why": {
+    "A": "Correct: One second is 1000 ms, so at 60 frames per second each frame gets 1000 / 60 = 16.67 ms.",
+    "B": "33.3 ms is the frame time at 30 FPS (1000 / 30), which is twice as long as the 60 FPS frame time asked for here.",
+    "C": "60 ms would correspond to roughly 16.7 FPS, since 1000 / 60 gives the rate rather than the time.",
+    "D": "6.0 ms would correspond to about 167 FPS, which is much faster than 60 FPS."
+   },
+   "topic": "The Game Loop"
+  },
+  {
+   "id": "gl-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What is the frame time budget at 144 FPS (rounded)?",
+   "options": {
+    "A": "About 6.94 ms",
+    "B": "About 16.67 ms",
+    "C": "About 14.4 ms",
+    "D": "About 144 ms"
+   },
+   "answer": "A",
+   "explanation": "Frame time is 1000 ms / 144, which is about 6.94 ms per frame.",
+   "why": {
+    "A": "Correct: Frame time is 1000 ms / 144, which is about 6.94 ms per frame.",
+    "B": "16.67 ms is the budget at 60 FPS, a lower frame rate than 144.",
+    "C": "14.4 ms would correspond to about 69 FPS and comes from a wrong shift of the decimal point.",
+    "D": "144 ms would correspond to about 7 FPS, which is far too slow."
+   },
+   "topic": "The Game Loop"
+  },
+  {
+   "id": "gl-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Why do many engines use a fixed time step for physics?",
+   "options": {
+    "A": "It gives deterministic, stable simulation independent of rendering speed",
+    "B": "It makes rendering slower",
+    "C": "It removes input",
+    "D": "It disables collisions"
+   },
+   "answer": "A",
+   "explanation": "Fixed steps keep integration stable and reproducible, while rendering interpolates between states.",
+   "why": {
+    "A": "Correct: Fixed steps keep integration stable and reproducible, while rendering interpolates between states.",
+    "B": "A fixed step does not slow rendering, which can run as fast as the hardware allows.",
+    "C": "Input is still processed every iteration of the loop, so a fixed time step does not remove it from the game.",
+    "D": "Collisions are detected as part of the fixed physics step and are not disabled."
+   },
+   "topic": "The Game Loop"
+  },
+  {
+   "id": "gl-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What is the default fixed timestep of Unity's FixedUpdate?",
+   "options": {
+    "A": "0.02 s (50 Hz)",
+    "B": "0.2 s",
+    "C": "0.002 s",
+    "D": "1 s"
+   },
+   "answer": "A",
+   "explanation": "Unity runs FixedUpdate every 0.02 seconds by default, which is 50 times per second.",
+   "why": {
+    "A": "Correct: Unity runs FixedUpdate every 0.02 seconds by default, which is 50 times per second.",
+    "B": "0.2 s would be only 5 updates per second, which is much too coarse for physics.",
+    "C": "0.002 s would be 500 updates per second, which is ten times the default rate.",
+    "D": "1 s would be a single update per second, far too slow for physics."
+   },
+   "topic": "The Game Loop"
+  },
+  {
+   "id": "gl-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which Unity method is best for a camera that follows a moving player after movement has been updated?",
+   "options": {
+    "A": "LateUpdate",
+    "B": "Awake",
+    "C": "OnDestroy",
+    "D": "Start"
+   },
+   "answer": "A",
+   "explanation": "LateUpdate runs after all Update calls, so the camera sees the final position of the player each frame.",
+   "why": {
+    "A": "Correct: LateUpdate runs after all Update calls, so the camera sees the final position of the player each frame.",
+    "B": "Awake runs once at initialisation, so it cannot follow movement every frame.",
+    "C": "OnDestroy is called when an object is destroyed and not every frame.",
+    "D": "Start runs once before the first frame and does not track movement afterwards."
+   },
+   "topic": "The Game Loop"
+  },
+  {
+   "id": "gl-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does VSync prevent?",
+   "options": {
+    "A": "Screen tearing",
+    "B": "Memory leaks",
+    "C": "Network lag",
+    "D": "Compilation errors"
+   },
+   "answer": "A",
+   "explanation": "VSync waits for the display's refresh so that a new frame is not shown halfway through a screen update.",
+   "why": {
+    "A": "Correct: VSync waits for the display's refresh so that a new frame is not shown halfway through a screen update.",
+    "B": "Memory leaks are caused by unreleased allocations and have nothing to do with display refresh.",
+    "C": "Network lag is a delay in data transmission, unrelated to the frame presentation.",
+    "D": "Compilation errors occur when building code and are not affected by VSync."
+   },
+   "topic": "The Game Loop"
+  },
+  {
+   "id": "gl-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does a coroutine like yield return new WaitForSeconds(1) allow in Unity?",
+   "options": {
+    "A": "Spreading work over time and pausing for a second without blocking the frame",
+    "B": "Stopping the game permanently",
+    "C": "Freezing the main thread for a second",
+    "D": "Compiling the scene"
+   },
+   "answer": "A",
+   "explanation": "Coroutines yield control back to the engine and resume later, so waiting does not block the rest of the frame.",
+   "why": {
+    "A": "Correct: Coroutines yield control back to the engine and resume later, so waiting does not block the rest of the frame.",
+    "B": "A coroutine does not stop the game; it resumes after the delay.",
+    "C": "Blocking the thread would freeze the game, which is what coroutines are designed to avoid.",
+    "D": "Compiling happens at edit time and is not what a coroutine does at run time."
+   },
+   "topic": "The Game Loop"
+  },
+  {
+   "id": "gl-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "What is a drawback of a simple variable time step (using elapsed delta time) for physics?",
+   "options": {
+    "A": "Simulation can become unstable and non-deterministic with large or varying frames",
+    "B": "It always runs at 60 FPS",
+    "C": "It cannot render graphics",
+    "D": "It requires fixed-length frames"
+   },
+   "answer": "A",
+   "explanation": "Large or fluctuating delta values can cause tunnelling or inconsistent results, which is why physics prefers fixed steps.",
+   "why": {
+    "A": "Correct: Large or fluctuating delta values can cause tunnelling or inconsistent results, which is why physics prefers fixed steps.",
+    "B": "A variable time step runs at whatever speed the hardware allows, not a fixed 60 FPS.",
+    "C": "It still renders normally since only the update timing differs.",
+    "D": "A fixed-length frame is the property of the fixed time step, not of the variable one."
+   },
+   "topic": "The Game Loop"
+  },
+  {
+   "id": "gl-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which order do Unity initialisation methods run in for a new active object?",
+   "options": {
+    "A": "Awake, OnEnable, Start",
+    "B": "Start, Awake, OnEnable",
+    "C": "OnEnable, Start, Awake",
+    "D": "Update, Awake, Start"
+   },
+   "answer": "A",
+   "explanation": "Awake runs first when the object loads, then OnEnable, and Start just before the first frame update.",
+   "why": {
+    "A": "Correct: Awake runs first when the object loads, then OnEnable, and Start just before the first frame update.",
+    "B": "Starting with Start is wrong because Start waits until just before the first Update.",
+    "C": "OnEnable cannot precede Awake, which is called first when the script instance loads.",
+    "D": "Update runs every frame after initialisation and cannot come before Awake."
+   },
+   "topic": "The Game Loop"
+  }
+ ]
+}

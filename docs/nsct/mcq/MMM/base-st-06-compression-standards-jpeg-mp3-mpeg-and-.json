@@ -1,0 +1,246 @@
+{
+ "course": "MMM",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cs-01",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which step of baseline JPEG compression is the main lossy step?",
+   "options": {
+    "A": "Quantisation of DCT coefficients",
+    "B": "Conversion from RGB to YCbCr",
+    "C": "Zig-zag scanning",
+    "D": "Huffman coding"
+   },
+   "answer": "A",
+   "explanation": "Dividing the DCT coefficients by a quantisation table and rounding permanently discards fine detail, which is where JPEG loses information.",
+   "why": {
+    "A": "Correct: Dividing the DCT coefficients by a quantisation table and rounding permanently discards fine detail, which is where JPEG loses information.",
+    "B": "Colour space conversion is mathematically reversible apart from rounding; the major loss does not occur here.",
+    "C": "Zig-zag scanning only reorders coefficients so that zeros group together; it keeps every value intact.",
+    "D": "Huffman coding is a lossless entropy coder and reproduces its input exactly."
+   },
+   "topic": "Compression Standards: JPEG, MP3, MPEG and H.264"
+  },
+  {
+   "id": "cs-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Into what block size does JPEG divide the image before applying the DCT?",
+   "options": {
+    "A": "8 x 8 pixels",
+    "B": "16 x 16 pixels",
+    "C": "4 x 4 pixels",
+    "D": "64 x 64 pixels"
+   },
+   "answer": "A",
+   "explanation": "Baseline JPEG transforms the image in 8 x 8 blocks, which is why strong compression shows blocking artefacts.",
+   "why": {
+    "A": "Correct: Baseline JPEG transforms the image in 8 x 8 blocks, which is why strong compression shows blocking artefacts.",
+    "B": "16 x 16 is the macroblock size in MPEG video motion estimation, not the JPEG DCT block.",
+    "C": "4 x 4 transforms appear in H.264 as the smallest block, not in baseline JPEG.",
+    "D": "64 x 64 is the largest coding tree unit size in HEVC, not a JPEG block size."
+   },
+   "topic": "Compression Standards: JPEG, MP3, MPEG and H.264"
+  },
+  {
+   "id": "cs-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "In a JPEG 8 x 8 block, what does the top-left DC coefficient represent?",
+   "options": {
+    "A": "The average (mean) value of the block",
+    "B": "The highest-frequency detail",
+    "C": "The quantisation table",
+    "D": "The chroma subsampling mode"
+   },
+   "answer": "A",
+   "explanation": "The DC coefficient is the zero-frequency term and corresponds to the average intensity of the block.",
+   "why": {
+    "A": "Correct: The DC coefficient is the zero-frequency term and corresponds to the average intensity of the block.",
+    "B": "The highest-frequency detail sits in the bottom-right corner of the coefficient grid, opposite to the DC term.",
+    "C": "The quantisation table is a separate set of divisors stored in the file header, not a coefficient from the block.",
+    "D": "Chroma subsampling is a setting applied to the colour components and is not represented by any DCT coefficient."
+   },
+   "topic": "Compression Standards: JPEG, MP3, MPEG and H.264"
+  },
+  {
+   "id": "cs-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What principle allows MP3 to discard some audio components with little audible effect?",
+   "options": {
+    "A": "Psychoacoustic masking",
+    "B": "Run-length encoding",
+    "C": "Chroma subsampling",
+    "D": "Motion compensation"
+   },
+   "answer": "A",
+   "explanation": "A louder sound can mask quieter nearby frequencies (or sounds just before or after it), so the encoder can drop or coarsely code them.",
+   "why": {
+    "A": "Correct: A louder sound can mask quieter nearby frequencies (or sounds just before or after it), so the encoder can drop or coarsely code them.",
+    "B": "Run-length encoding is a lossless technique and does not remove audio content based on human perception.",
+    "C": "Chroma subsampling reduces colour resolution in images and video and has no role in audio coding.",
+    "D": "Motion compensation predicts video blocks from other frames and is not used for audio compression."
+   },
+   "topic": "Compression Standards: JPEG, MP3, MPEG and H.264"
+  },
+  {
+   "id": "cs-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which MPEG frame type is predicted from both past and future frames?",
+   "options": {
+    "A": "B-frame",
+    "B": "I-frame",
+    "C": "P-frame",
+    "D": "Key frame only"
+   },
+   "answer": "A",
+   "explanation": "B-frames are bidirectionally predicted, which makes them the smallest of the three frame types.",
+   "why": {
+    "A": "Correct: B-frames are bidirectionally predicted, which makes them the smallest of the three frame types.",
+    "B": "I-frames are intra-coded and use no other frame as a reference.",
+    "C": "P-frames are predicted only from previous I or P frames, not from future frames.",
+    "D": "A key frame is another name for an I-frame, which is coded on its own with no prediction from other frames."
+   },
+   "topic": "Compression Standards: JPEG, MP3, MPEG and H.264"
+  },
+  {
+   "id": "cs-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Why are I-frames important for seeking within a video stream?",
+   "options": {
+    "A": "They can be decoded without any other frame, giving random access points",
+    "B": "They are the smallest frames",
+    "C": "They contain only audio",
+    "D": "They are always B-frames"
+   },
+   "answer": "A",
+   "explanation": "An I-frame is self-contained, so a decoder can start playback from it without needing earlier frames.",
+   "why": {
+    "A": "Correct: An I-frame is self-contained, so a decoder can start playback from it without needing earlier frames.",
+    "B": "I-frames are generally the largest of the frame types because nothing is predicted from neighbours.",
+    "C": "Frames of any type hold picture data; audio is carried in a separate stream in the container.",
+    "D": "B-frames depend on other frames and so cannot serve as independent random access points."
+   },
+   "topic": "Compression Standards: JPEG, MP3, MPEG and H.264"
+  },
+  {
+   "id": "cs-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "What is the main trade-off of using a longer group of pictures (GOP)?",
+   "options": {
+    "A": "Better compression, but slower recovery from errors and less precise seeking",
+    "B": "Worse compression but faster seeking",
+    "C": "Higher audio quality",
+    "D": "No effect on the bit rate"
+   },
+   "answer": "A",
+   "explanation": "Fewer I-frames means more predicted frames and a smaller file, but errors propagate further and seeking must decode from the previous I-frame.",
+   "why": {
+    "A": "Correct: Fewer I-frames means more predicted frames and a smaller file, but errors propagate further and seeking must decode from the previous I-frame.",
+    "B": "A longer GOP uses fewer large I-frames, so compression improves rather than gets worse, and seeking is slower.",
+    "C": "GOP structure concerns video frames and does not change the audio quality.",
+    "D": "The number of I-frames directly changes the average bit rate, so the GOP length does have an effect on it."
+   },
+   "topic": "Compression Standards: JPEG, MP3, MPEG and H.264"
+  },
+  {
+   "id": "cs-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Approximately how much smaller is HEVC (H.265) than H.264 at equal visual quality?",
+   "options": {
+    "A": "About 50%",
+    "B": "About 5%",
+    "C": "About 200%",
+    "D": "About 90%"
+   },
+   "answer": "A",
+   "explanation": "HEVC achieves roughly half the bit rate of H.264 for comparable quality, using larger coding tree units and better prediction.",
+   "why": {
+    "A": "Correct: HEVC achieves roughly half the bit rate of H.264 for comparable quality, using larger coding tree units and better prediction.",
+    "B": "5% would be a very small gain and understates the efficiency improvements that justified a new standard.",
+    "C": "200% would mean it is bigger, not smaller, which contradicts HEVC being the more efficient codec.",
+    "D": "90% smaller would be unrealistic; codec generations typically improve efficiency by around 30 to 50%."
+   },
+   "topic": "Compression Standards: JPEG, MP3, MPEG and H.264"
+  },
+  {
+   "id": "cs-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which of these video codecs is royalty-free?",
+   "options": {
+    "A": "AV1",
+    "B": "H.264/AVC",
+    "C": "H.265/HEVC",
+    "D": "MPEG-2"
+   },
+   "answer": "A",
+   "explanation": "AV1 was developed by the Alliance for Open Media to be royalty-free, and is used by YouTube and Netflix.",
+   "why": {
+    "A": "Correct: AV1 was developed by the Alliance for Open Media to be royalty-free, and is used by YouTube and Netflix.",
+    "B": "H.264/AVC is covered by patent pools that charge licensing royalties for some uses.",
+    "C": "H.265/HEVC also depends on multiple patent pools and is known for complicated licensing.",
+    "D": "MPEG-2 is a patented standard used in DVDs and digital TV whose patents were licensed via a pool."
+   },
+   "topic": "Compression Standards: JPEG, MP3, MPEG and H.264"
+  },
+  {
+   "id": "cs-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "In MPEG motion estimation, what is sent for a 16 x 16 macroblock matched to a reference frame?",
+   "options": {
+    "A": "A motion vector and the residual (difference)",
+    "B": "The whole block as raw RGB",
+    "C": "Only the colour of the first pixel",
+    "D": "A hyperlink to the reference frame"
+   },
+   "answer": "A",
+   "explanation": "The encoder transmits where the best match was found (motion vector) plus the small DCT-coded residual error.",
+   "why": {
+    "A": "Correct: The encoder transmits where the best match was found (motion vector) plus the small DCT-coded residual error.",
+    "B": "Sending raw RGB for every block would be intra coding with no compression gain from prediction.",
+    "C": "A single pixel colour does not describe a 16 x 16 block and would lose all of its detail.",
+    "D": "Hyperlinks belong to hypermedia, not to bitstream coding; the decoder uses vectors, not links."
+   },
+   "topic": "Compression Standards: JPEG, MP3, MPEG and H.264"
+  }
+ ]
+}

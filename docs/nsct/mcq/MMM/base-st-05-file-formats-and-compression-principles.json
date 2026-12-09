@@ -1,0 +1,246 @@
+{
+ "course": "MMM",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "fc-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which of the following audio formats is lossless?",
+   "options": {
+    "A": "FLAC",
+    "B": "MP3",
+    "C": "AAC",
+    "D": "AMR"
+   },
+   "answer": "A",
+   "explanation": "FLAC compresses audio without discarding any information, so the original samples can be reconstructed exactly.",
+   "why": {
+    "A": "Correct: FLAC compresses audio without discarding any information, so the original samples can be reconstructed exactly.",
+    "B": "MP3 is a lossy perceptual codec that permanently discards inaudible information to reach a small size.",
+    "C": "AAC is also a lossy perceptual codec, an improved successor to MP3, and does not preserve the original exactly.",
+    "D": "AMR is a lossy narrow-band speech codec used for mobile voice calls, so it cannot restore the original signal."
+   },
+   "topic": "File Formats and Compression Principles"
+  },
+  {
+   "id": "fc-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Using run-length encoding, how is the string AAAAABBB represented?",
+   "options": {
+    "A": "5A3B",
+    "B": "A5B3",
+    "C": "AAAAABBB5",
+    "D": "8AB"
+   },
+   "answer": "A",
+   "explanation": "RLE replaces each run with its length and symbol: five As then three Bs gives 5A3B.",
+   "why": {
+    "A": "Correct: RLE replaces each run with its length and symbol: five As then three Bs gives 5A3B.",
+    "B": "A5B3 swaps the order of count and symbol; it could be decoded as a run of 5 only if that convention were fixed, and the standard form here lists count first.",
+    "C": "AAAAABBB5 only appends a number and does not collapse the runs, so nothing is compressed and the string is longer.",
+    "D": "8AB merges the runs into a total count of 8 and loses how many As and Bs there were, so the original cannot be rebuilt."
+   },
+   "topic": "File Formats and Compression Principles"
+  },
+  {
+   "id": "fc-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Symbols A, B, C, D occur with probabilities 50%, 25%, 12.5% and 12.5% and receive Huffman codes 0, 10, 110, 111. What is the average code length?",
+   "options": {
+    "A": "1.75 bits",
+    "B": "2 bits",
+    "C": "1.5 bits",
+    "D": "2.25 bits"
+   },
+   "answer": "A",
+   "explanation": "Average = 0.5 x 1 + 0.25 x 2 + 0.125 x 3 + 0.125 x 3 = 1.75 bits per symbol, better than a fixed 2-bit code.",
+   "why": {
+    "A": "Correct: Average = 0.5 x 1 + 0.25 x 2 + 0.125 x 3 + 0.125 x 3 = 1.75 bits per symbol, better than a fixed 2-bit code.",
+    "B": "2 bits would be the fixed-length cost for four symbols and ignores the saving that Huffman coding gives frequent symbols.",
+    "C": "1.5 bits would need more short codes than this code set has; weighting the lengths 1, 2, 3, 3 by the probabilities gives 1.75, not 1.5.",
+    "D": "2.25 bits is longer than a fixed 2-bit code, which cannot happen for an optimal Huffman code over these probabilities."
+   },
+   "topic": "File Formats and Compression Principles"
+  },
+  {
+   "id": "fc-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A 6,220,800-byte image is compressed to 311,040 bytes. What is the compression ratio?",
+   "options": {
+    "A": "20:1",
+    "B": "10:1",
+    "C": "200:1",
+    "D": "2:1"
+   },
+   "answer": "A",
+   "explanation": "Ratio = original / compressed = 6,220,800 / 311,040 = 20, so the ratio is 20:1.",
+   "why": {
+    "A": "Correct: Ratio = original / compressed = 6,220,800 / 311,040 = 20, so the ratio is 20:1.",
+    "B": "10:1 would mean a compressed size of 622,080 bytes, which is twice the size stated in the question.",
+    "C": "200:1 would need a compressed file of only about 31,104 bytes, ten times smaller than the 311,040 bytes given.",
+    "D": "2:1 is the order of magnitude achieved by typical lossless methods and would leave about 3.1 MB, not 311,040 bytes."
+   },
+   "topic": "File Formats and Compression Principles"
+  },
+  {
+   "id": "fc-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What is the difference between a container format and a codec?",
+   "options": {
+    "A": "A container wraps encoded streams and metadata; a codec compresses and decompresses the streams",
+    "B": "A container compresses the data; a codec only stores subtitles",
+    "C": "They are the same thing",
+    "D": "A codec is a network protocol and a container is a screen"
+   },
+   "answer": "A",
+   "explanation": "MP4 is a container that holds streams such as H.264 video and AAC audio, whereas the codec is the algorithm that encodes and decodes each stream.",
+   "why": {
+    "A": "Correct: MP4 is a container that holds streams such as H.264 video and AAC audio, whereas the codec is the algorithm that encodes and decodes each stream.",
+    "B": "Compression is performed by the codec, not the container, and subtitles are among the streams a container may hold.",
+    "C": "They are different layers: one packages streams, the other transforms data, which is why one MP4 can hold different codecs.",
+    "D": "A codec is a coder-decoder algorithm and a container is a file wrapper; neither is a network protocol or a display device."
+   },
+   "topic": "File Formats and Compression Principles"
+  },
+  {
+   "id": "fc-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which image format is lossless and supports transparency, making it ideal for logos on web pages?",
+   "options": {
+    "A": "PNG",
+    "B": "JPEG",
+    "C": "BMP",
+    "D": "GIF with 24-bit colour"
+   },
+   "answer": "A",
+   "explanation": "PNG uses lossless DEFLATE compression and has an alpha channel, so it suits logos and graphics with transparency.",
+   "why": {
+    "A": "Correct: PNG uses lossless DEFLATE compression and has an alpha channel, so it suits logos and graphics with transparency.",
+    "B": "JPEG is lossy and has no alpha channel, so it produces artefacts around sharp logo edges and cannot be transparent.",
+    "C": "BMP is typically uncompressed and gives very large files, and it is not the web-friendly lossless choice for logos.",
+    "D": "GIF is limited to a 256-colour palette with only 1-bit transparency, so it cannot hold 24-bit colour at all."
+   },
+   "topic": "File Formats and Compression Principles"
+  },
+  {
+   "id": "fc-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Why does inter-frame (temporal) compression reduce video size so effectively?",
+   "options": {
+    "A": "It encodes only the differences between frames using motion compensation",
+    "B": "It stores every frame as a separate JPEG",
+    "C": "It removes the audio track",
+    "D": "It lowers the screen brightness"
+   },
+   "answer": "A",
+   "explanation": "Successive frames are very similar, so storing just the changes and motion vectors needs far fewer bits than full frames.",
+   "why": {
+    "A": "Correct: Successive frames are very similar, so storing just the changes and motion vectors needs far fewer bits than full frames.",
+    "B": "Storing every frame as a separate JPEG is intra-only compression (as in Motion JPEG), which gives much larger files.",
+    "C": "Removing audio saves some bytes but is not what temporal compression does; it works on picture redundancy between frames.",
+    "D": "Screen brightness is a display setting and has no effect on how many bits the encoder produces."
+   },
+   "topic": "File Formats and Compression Principles"
+  },
+  {
+   "id": "fc-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which audio codec is designed for low-latency interactive use such as VoIP and WebRTC?",
+   "options": {
+    "A": "Opus",
+    "B": "FLAC",
+    "C": "WAV (PCM)",
+    "D": "MP3 at 320 kbps"
+   },
+   "answer": "A",
+   "explanation": "Opus was designed to adapt from narrow-band speech to full-band music with very low algorithmic delay, so it is standard in WebRTC.",
+   "why": {
+    "A": "Correct: Opus was designed to adapt from narrow-band speech to full-band music with very low algorithmic delay, so it is standard in WebRTC.",
+    "B": "FLAC is lossless and prioritises exact reproduction over low delay, so it is used for archiving rather than calls.",
+    "C": "WAV is uncompressed PCM, giving high bit rates unsuitable for mobile real-time links.",
+    "D": "MP3 has relatively high encoding delay and is not designed for interactive communication, even at high bit rates."
+   },
+   "topic": "File Formats and Compression Principles"
+  },
+  {
+   "id": "fc-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "What does entropy represent in lossless compression?",
+   "options": {
+    "A": "A lower bound on the average number of bits per symbol",
+    "B": "The maximum compression ratio of lossy codecs",
+    "C": "The number of colours in an image",
+    "D": "The delay of a network link"
+   },
+   "answer": "A",
+   "explanation": "Shannon entropy gives the theoretical minimum average bits per symbol that any lossless code can reach for a source.",
+   "why": {
+    "A": "Correct: Shannon entropy gives the theoretical minimum average bits per symbol that any lossless code can reach for a source.",
+    "B": "Lossy codecs can go below the entropy of the original data by discarding information, so it is not their maximum ratio.",
+    "C": "The number of colours is a property of image palettes and bit depth, not of entropy as a measure of symbol information.",
+    "D": "Network delay is a transmission metric in milliseconds, unrelated to the information content of a source."
+   },
+   "topic": "File Formats and Compression Principles"
+  },
+  {
+   "id": "fc-10",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "How many colours can a GIF image display in one frame?",
+   "options": {
+    "A": "Up to 256",
+    "B": "Up to 16.7 million",
+    "C": "Up to 65,536",
+    "D": "Only 2"
+   },
+   "answer": "A",
+   "explanation": "GIF uses an 8-bit indexed palette, so each frame contains at most 256 distinct colours.",
+   "why": {
+    "A": "Correct: GIF uses an 8-bit indexed palette, so each frame contains at most 256 distinct colours.",
+    "B": "16.7 million colours belong to 24-bit true colour formats such as PNG-24 or JPEG, not to GIF.",
+    "C": "65,536 colours would be 16-bit colour, a depth that GIF does not use.",
+    "D": "Only 2 colours would be a 1-bit black-and-white image; GIF supports up to 256 colours."
+   },
+   "topic": "File Formats and Compression Principles"
+  }
+ ]
+}

@@ -5668,6 +5668,8 @@ app.get('/nsct/app/*', (req, res) => res.sendFile(path.join(__dirname, 'public',
 app.get('/nsct/admin', (req, res) => res.sendFile(path.join(__dirname, 'public', 'nsct-admin.html')));
 app.get('/nsct/admin/*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'nsct-admin.html')));
 app.use('/uploads', authGate, express.static(UPLOAD_DIR));
+// Versioned NSCT app assets (?v=N in nsct-app.html) can be cached; the version is bumped on change.
+app.use(['/js/nsct-app.js', '/css/nsct.css'], (req, res, next) => { if (req.query.v) res.set('Cache-Control', 'public, max-age=86400'); next(); });
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'landing.html')));
 /* Server-rendered Course structured data for /open so search engines can index

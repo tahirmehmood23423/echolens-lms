@@ -34,6 +34,10 @@
     const me = await get('/api/auth/me');
     if (!me || me._401 || !me.id) { location.replace('/login?returnTo=' + encodeURIComponent('/home')); return; }
     const staff = !['free', 'student'].includes(me.role);
+    const showLms = () => { const l = document.getElementById('navLms'); if (l) l.hidden = false; };
+    if (staff) showLms();
+    const so = document.getElementById('navSignOut');
+    if (so) so.addEventListener('click', async () => { try { await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }); } catch {} location.href = '/'; });
     document.getElementById('hello').textContent = 'Welcome, ' + (me.name || 'learner');
     const slots = {}; const order = ['lms', 'free', 'practice', 'career', 'nsct'];
     const stat = {};
@@ -50,7 +54,7 @@
         [item('Open the LMS dashboard', null, null, '/dashboard', 'Open')], { text: '' }, 'lms')) : null,
       me.role === 'student' ? run('lms', '/api/my/courses', (d) => {
         if (bad(d)) return errorCard('LMS: paid courses');
-        const paid = d.courses || []; stat.paid = paid.length; if (!paid.length) return null;
+        const paid = d.courses || []; stat.paid = paid.length; if (paid.length) showLms(); if (!paid.length) return null;
         const done = paid.filter((c) => c.progress_pct >= 100).length;
         return section('LMS: paid courses', 'Live cohort courses you are enrolled in.', [paid.length + ' enrolled', done + ' completed'],
           paid.map((c) => item(c.title || c.name, c.next_level ? 'Next: ' + c.next_level.title : (c.progress_pct >= 100 ? 'Completed' : null), c.progress_pct || 0, '/dashboard#view=course&batch=' + c.id)), { text: '' }, 'lms');

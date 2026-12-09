@@ -94,18 +94,15 @@ window.addEventListener('hashchange', route);
 
 // ---- INIT ----
 (async function init() {
-  try {
-    const r = await fetch('/api/auth/me', { credentials: 'include' });
-    if (r.ok) {
-      const mainUser = await r.json();
-      try {
-        const nsctData = await api('/auth/me');
-        currentUser = nsctData.user;
-      } catch {
-        currentUser = { id: mainUser.id, full_name: mainUser.name, email: mainUser.email, role: mainUser.role };
-      }
-    } else { currentUser = null; }
-  } catch { currentUser = null; }
+  // Sign-in checks and the course catalogue run in parallel instead of one after another.
+  getCoursesCached().catch(() => {});
+  const mainReq = fetch('/api/auth/me', { credentials: 'include' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const nsctReq = api('/auth/me').then(d => d.user).catch(() => null);
+  const [mainUser, nsctUser] = await Promise.all([mainReq, nsctReq]);
+  // The main endpoint decides who is signed in (deactivation, daily activity); the NSCT one adds profile data.
+  if (mainUser && mainUser.id) {
+    currentUser = nsctUser || { id: mainUser.id, full_name: mainUser.name, email: mainUser.email, role: mainUser.role };
+  } else currentUser = null;
   updateNav();
   route();
 })();
@@ -782,12 +779,22 @@ function groupCourses(courses) {
   return groups.filter(g => g.courses.length);
 }
 
-async function getCoursesCached() {
-  if (!coursesCache) {
-    const data = await api('/courses');
-    coursesCache = data.courses;
-    if (data.access) accessCache = data.access;
+let coursesPromise = null, coursesAt = 0;
+// Reuse an in-flight or very recent catalogue request; otherwise fetch fresh progress.
+function loadCourses(force) {
+  if (force ? Date.now() - coursesAt > 5000 || !coursesPromise : !coursesPromise) {
+    coursesAt = Date.now();
+    coursesPromise = api('/courses').then(data => {
+      coursesCache = data.courses;
+      if (data.access) accessCache = data.access;
+      return data;
+    }).catch(e => { coursesPromise = null; throw e; });
   }
+  return coursesPromise;
+}
+
+async function getCoursesCached() {
+  if (!coursesCache) await loadCourses();
   return coursesCache;
 }
 
@@ -842,8 +849,7 @@ async function showLessons() {
   area.innerHTML = '<p class="text-center">Loading...</p>';
 
   try {
-    const data = await api('/courses');
-    coursesCache = data.courses;
+    const data = await loadCourses(true);
     let html = '<h2 style="color:var(--navy); margin-bottom:8px;">Sample Lessons</h2>';
     html += '<p class="mb-24" style="color:var(--gray-500);">One free topic per course. Computing Core courses are common to every programme; Domain Core courses are grouped by your BS programme.</p>';
     groupCourses(data.courses).forEach(g => {

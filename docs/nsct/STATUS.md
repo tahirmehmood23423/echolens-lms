@@ -27,17 +27,18 @@ Last updated: 2026-12-08 (by Claude, while the owner was asleep).
 | IS: 12 subtopics x 30 + 150 mock = 510 MCQs | PR #13 | Merged into v8-test |
 | AI: 13 subtopics x 30 + 150 mock = 540 MCQs | PR #14 | Merged into v8-test |
 | CN: 100 new MCQs on top of the 425 legacy ones (Wireless, TCP and UDP, Performance calculations, plus 10 for Physical and data link) | PR #15 | Merged into v8-test |
-| SE: 13 subtopics x 30 + 150 mock = 540 MCQs. Also replaced placeholder wrong-option reasons in AI, SE, IS, CN with explanatory text | PR #16 | Merged on completion |
+| SE: 13 subtopics x 30 + 150 mock = 540 MCQs. Also replaced placeholder wrong-option reasons in AI, SE, IS, CN with explanatory text | PR #16 | Merged into v8-test |
+| OS: 90 new MCQs on top of the 428 legacy ones (Threads, Disk scheduling, Protection and virtual machines) | PR #17 | Merged on completion |
 
 ## In progress
-- Next: OS (then AOA). Run `node nsct/build-practice-tests.js --report` to see how many mock questions each still needs.
+- Next: AOA. Run `node nsct/build-practice-tests.js --report` to see how many mock questions each still needs.
 
 ## Left for Standard
-1. Core courses: OS, AOA. OS, CN, AOA, DS and DB have legacy bank questions (pool `base`) that already build some tests; new files are needed to fill each subtopic to 30 and each course to 150 mock questions.
+1. Core course: AOA. OS, CN, AOA, DS and DB have legacy bank questions (pool `base`) that already build some tests; new files are needed to fill each subtopic to 30 and each course to 150 mock questions.
 2. The 29 domain courses, in this order: AI, CS, SE, DS, CY, BI, ISY, MG, IT, CE. These have notes only and no MCQs yet.
 3. The `standard_full` pool: 15 per course.
 
-Rough size: about 20,900 MCQs for Standard in total. About 3,510 are written so far (PF, OOP, DB, DS, IS, AI, CN and SE are complete).
+Rough size: about 20,900 MCQs for Standard in total. About 3,600 are written so far (PF, OOP, DB, DS, IS, AI, CN, SE and OS are complete).
 
 If MCQs do not show on the live site, open the admin dashboard: the Course Content card shows the MCQs and tests per course and the last import result. "Re-run content import" re-runs every seeder.
 

@@ -1,0 +1,726 @@
+{
+ "course": "OS",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "th-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "easy",
+   "stem": "What is a thread?",
+   "options": {
+    "A": "The smallest unit of CPU execution within a process",
+    "B": "A separate program with its own address space",
+    "C": "A file",
+    "D": "A device driver"
+   },
+   "answer": "A",
+   "explanation": "Threads of one process share its address space.",
+   "why": {
+    "A": "Correct: Threads of one process share its address space.",
+    "B": "That describes a process.",
+    "C": "A file is data on disk.",
+    "D": "A driver is kernel code for a device."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "easy",
+   "stem": "What do threads of the same process share?",
+   "options": {
+    "A": "Code, data and open files",
+    "B": "The stack",
+    "C": "The registers",
+    "D": "The program counter"
+   },
+   "answer": "A",
+   "explanation": "Each thread has its own stack, registers and program counter.",
+   "why": {
+    "A": "Correct: Each thread has its own stack, registers and program counter.",
+    "B": "Stacks are private.",
+    "C": "Registers are private.",
+    "D": "Each thread has its own counter."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What does each thread have of its own?",
+   "options": {
+    "A": "Stack, registers and program counter",
+    "B": "Heap",
+    "C": "Global variables",
+    "D": "Code segment"
+   },
+   "answer": "A",
+   "explanation": "These hold the thread's execution state.",
+   "why": {
+    "A": "Correct: These hold the thread's execution state.",
+    "B": "The heap is shared.",
+    "C": "Globals are shared.",
+    "D": "Code is shared."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "Why is creating a thread cheaper than creating a process?",
+   "options": {
+    "A": "It shares the address space and resources instead of copying them",
+    "B": "It uses more memory",
+    "C": "It needs a new file table",
+    "D": "It needs a new page table"
+   },
+   "answer": "A",
+   "explanation": "Less state must be set up.",
+   "why": {
+    "A": "Correct: Less state must be set up.",
+    "B": "It uses less memory.",
+    "C": "Files are shared.",
+    "D": "The page table is shared."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "Which is an advantage of multithreading?",
+   "options": {
+    "A": "Responsiveness and resource sharing",
+    "B": "Complete isolation between threads",
+    "C": "No need for synchronisation",
+    "D": "Slower context switches"
+   },
+   "answer": "A",
+   "explanation": "A thread can continue while another blocks.",
+   "why": {
+    "A": "Correct: A thread can continue while another blocks.",
+    "B": "Threads are not isolated.",
+    "C": "Shared data needs synchronisation.",
+    "D": "Thread switches are faster."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is a user-level thread?",
+   "options": {
+    "A": "A thread managed by a library in user space without kernel support",
+    "B": "A thread managed by the kernel",
+    "C": "A hardware thread",
+    "D": "A process"
+   },
+   "answer": "A",
+   "explanation": "The kernel sees only one schedulable entity.",
+   "why": {
+    "A": "Correct: The kernel sees only one schedulable entity.",
+    "B": "That is a kernel thread.",
+    "C": "Not hardware.",
+    "D": "Incorrect: this does not answer the question. The right answer is \"A thread managed by a library in user space without kernel support\". The kernel sees only one schedulable entity."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is a drawback of user-level threads?",
+   "options": {
+    "A": "A blocking system call can block the whole process",
+    "B": "They are slow to create",
+    "C": "They need kernel mode for switching",
+    "D": "They cannot share memory"
+   },
+   "answer": "A",
+   "explanation": "The kernel does not know about the other threads.",
+   "why": {
+    "A": "Correct: The kernel does not know about the other threads.",
+    "B": "They are fast to create.",
+    "C": "Switching stays in user space.",
+    "D": "They share memory."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is a kernel-level thread?",
+   "options": {
+    "A": "A thread scheduled directly by the operating system",
+    "B": "A library-only thread",
+    "C": "A process",
+    "D": "A signal"
+   },
+   "answer": "A",
+   "explanation": "The kernel can run threads on different CPUs.",
+   "why": {
+    "A": "Correct: The kernel can run threads on different CPUs.",
+    "B": "That is user-level.",
+    "C": "Incorrect: this does not answer the question. The right answer is \"A thread scheduled directly by the operating system\". The kernel can run threads on different CPUs.",
+    "D": "Incorrect: this does not answer the question. The right answer is \"A thread scheduled directly by the operating system\". The kernel can run threads on different CPUs."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "In the many-to-one model, many user threads map to:",
+   "options": {
+    "A": "One kernel thread",
+    "B": "Many kernel threads",
+    "C": "No kernel thread",
+    "D": "One process per thread"
+   },
+   "answer": "A",
+   "explanation": "Concurrency on multiple CPUs is lost.",
+   "why": {
+    "A": "Correct: Concurrency on multiple CPUs is lost.",
+    "B": "That is many-to-many or one-to-one.",
+    "C": "Each needs at least one.",
+    "D": "Incorrect: this does not answer the question. The right answer is \"One kernel thread\". Concurrency on multiple CPUs is lost."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "In the one-to-one model, each user thread maps to:",
+   "options": {
+    "A": "One kernel thread",
+    "B": "All kernel threads",
+    "C": "No kernel thread",
+    "D": "One process"
+   },
+   "answer": "A",
+   "explanation": "It allows true parallelism but costs more kernel resources.",
+   "why": {
+    "A": "Correct: It allows true parallelism but costs more kernel resources.",
+    "B": "Not many-to-one.",
+    "C": "Needs a kernel thread.",
+    "D": "Incorrect: this does not answer the question. The right answer is \"One kernel thread\". It allows true parallelism but costs more kernel resources."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is the many-to-many model?",
+   "options": {
+    "A": "Many user threads multiplexed onto a smaller or equal number of kernel threads",
+    "B": "One user thread per process",
+    "C": "No kernel threads",
+    "D": "Only one user thread"
+   },
+   "answer": "A",
+   "explanation": "It combines the benefits of both models.",
+   "why": {
+    "A": "Correct: It combines the benefits of both models.",
+    "B": "That is one-to-one.",
+    "C": "Kernel threads exist.",
+    "D": "Many user threads exist."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is a thread pool?",
+   "options": {
+    "A": "A set of pre-created threads that wait for work",
+    "B": "A list of finished threads",
+    "C": "A pool of processes",
+    "D": "A memory pool"
+   },
+   "answer": "A",
+   "explanation": "It avoids creation cost per request.",
+   "why": {
+    "A": "Correct: It avoids creation cost per request.",
+    "B": "Not finished threads.",
+    "C": "Not processes.",
+    "D": "Not memory for this question."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What problem does a thread pool address?",
+   "options": {
+    "A": "Overhead of creating a thread for every task and unbounded thread counts",
+    "B": "Memory leaks",
+    "C": "Deadlock only",
+    "D": "Paging"
+   },
+   "answer": "A",
+   "explanation": "It limits and reuses threads.",
+   "why": {
+    "A": "Correct: It limits and reuses threads.",
+    "B": "Incorrect: this does not answer the question. The right answer is \"Overhead of creating a thread for every task and unbounded thread counts\". It limits and reuses threads.",
+    "C": "Incorrect: this does not answer the question. The right answer is \"Overhead of creating a thread for every task and unbounded thread counts\". It limits and reuses threads.",
+    "D": "Incorrect: this does not answer the question. The right answer is \"Overhead of creating a thread for every task and unbounded thread counts\". It limits and reuses threads."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is a race condition?",
+   "options": {
+    "A": "The outcome depends on the timing of threads accessing shared data",
+    "B": "Two threads running fast",
+    "C": "A deadlock",
+    "D": "A page fault"
+   },
+   "answer": "A",
+   "explanation": "Unsynchronised updates produce wrong results.",
+   "why": {
+    "A": "Correct: Unsynchronised updates produce wrong results.",
+    "B": "Not about speed.",
+    "C": "Incorrect: this does not answer the question. The right answer is \"The outcome depends on the timing of threads accessing shared data\". Unsynchronised updates produce wrong results.",
+    "D": "Incorrect: this does not answer the question. The right answer is \"The outcome depends on the timing of threads accessing shared data\". Unsynchronised updates produce wrong results."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "Two threads each execute counter++ on a shared counter that starts at 0. What can the final value be?",
+   "options": {
+    "A": "1 or 2",
+    "B": "Always 2",
+    "C": "Always 1",
+    "D": "Always 0"
+   },
+   "answer": "A",
+   "explanation": "The read-modify-write can interleave.",
+   "why": {
+    "A": "Correct: The read-modify-write can interleave.",
+    "B": "Incorrect: this does not answer the question. The right answer is \"1 or 2\". The read-modify-write can interleave.",
+    "C": "Incorrect: this does not answer the question. The right answer is \"1 or 2\". The read-modify-write can interleave.",
+    "D": "Incorrect: this does not answer the question. The right answer is \"1 or 2\". The read-modify-write can interleave."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-16",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is a critical section?",
+   "options": {
+    "A": "Code that accesses shared resources and must not be run by more than one thread at a time",
+    "B": "Any loop",
+    "C": "The main function",
+    "D": "An interrupt handler only"
+   },
+   "answer": "A",
+   "explanation": "It needs mutual exclusion.",
+   "why": {
+    "A": "Correct: It needs mutual exclusion.",
+    "B": "Not every loop.",
+    "C": "Incorrect: this does not answer the question. The right answer is \"Code that accesses shared resources and must not be run by more than one thread at a time\". It needs mutual exclusion.",
+    "D": "Incorrect: this does not answer the question. The right answer is \"Code that accesses shared resources and must not be run by more than one thread at a time\". It needs mutual exclusion."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What does fork() do in a multithreaded process on POSIX?",
+   "options": {
+    "A": "Creates a new process that is a copy of the calling process",
+    "B": "Creates a thread",
+    "C": "Ends the process",
+    "D": "Loads a program"
+   },
+   "answer": "A",
+   "explanation": "Use pthread_create for threads.",
+   "why": {
+    "A": "Correct: Use pthread_create for threads.",
+    "B": "That is pthread_create.",
+    "C": "That is exit.",
+    "D": "That is exec."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-18",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "Which call creates a thread in POSIX?",
+   "options": {
+    "A": "pthread_create",
+    "B": "fork",
+    "C": "exec",
+    "D": "wait"
+   },
+   "answer": "A",
+   "explanation": "It starts a new thread running a function.",
+   "why": {
+    "A": "Correct: It starts a new thread running a function.",
+    "B": "Creates a process.",
+    "C": "Replaces the image.",
+    "D": "Waits for a child."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What does pthread_join do?",
+   "options": {
+    "A": "Waits for a thread to terminate",
+    "B": "Creates a thread",
+    "C": "Kills all threads",
+    "D": "Locks a mutex"
+   },
+   "answer": "A",
+   "explanation": "It collects the thread's result.",
+   "why": {
+    "A": "Correct: It collects the thread's result.",
+    "B": "That is create.",
+    "C": "Incorrect: this does not answer the question. The right answer is \"Waits for a thread to terminate\". It collects the thread's result.",
+    "D": "Incorrect: this does not answer the question. The right answer is \"Waits for a thread to terminate\". It collects the thread's result."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is thread-local storage?",
+   "options": {
+    "A": "Data private to each thread",
+    "B": "Global shared data",
+    "C": "Kernel memory",
+    "D": "Disk storage"
+   },
+   "answer": "A",
+   "explanation": "Each thread sees its own copy.",
+   "why": {
+    "A": "Correct: Each thread sees its own copy.",
+    "B": "Incorrect: this does not answer the question. The right answer is \"Data private to each thread\". Each thread sees its own copy.",
+    "C": "Not kernel memory.",
+    "D": "Not disk for this question."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "Why is a context switch between threads of the same process cheaper than between processes?",
+   "options": {
+    "A": "The address space does not change",
+    "B": "There is no register saving",
+    "C": "No kernel is needed",
+    "D": "No scheduling occurs"
+   },
+   "answer": "A",
+   "explanation": "There is no page-table or TLB switch.",
+   "why": {
+    "A": "Correct: There is no page-table or TLB switch.",
+    "B": "Registers are still saved.",
+    "C": "The kernel is involved for kernel threads.",
+    "D": "Scheduling still occurs."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-22",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is Amdahl's law about?",
+   "options": {
+    "A": "The speed-up limit from the serial fraction of a program",
+    "B": "Memory size",
+    "C": "Disk speed",
+    "D": "Thread count only"
+   },
+   "answer": "A",
+   "explanation": "Speed-up <= 1 / (S + (1-S)/N).",
+   "why": {
+    "A": "Correct: Speed-up <= 1 / (S + (1-S)/N).",
+    "B": "Not memory for this question.",
+    "C": "Not disk for this question.",
+    "D": "Incorrect: this does not answer the question. The right answer is \"The speed-up limit from the serial fraction of a program\". Speed-up <= 1 / (S + (1-S)/N)."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-23",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "A program is 25 percent serial. What is the maximum speed-up with unlimited processors?",
+   "options": {
+    "A": "4",
+    "B": "25",
+    "C": "2",
+    "D": "100"
+   },
+   "answer": "A",
+   "explanation": "1 / 0.25 = 4, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: 1 / 0.25 = 4, which is why this is the right answer.",
+    "B": "Incorrect: this does not answer the question. The right answer is \"4\". 1 / 0.25 = 4, which is why this is the right answer.",
+    "C": "Incorrect: this does not answer the question. The right answer is \"4\". 1 / 0.25 = 4, which is why this is the right answer.",
+    "D": "Incorrect: this does not answer the question. The right answer is \"4\". 1 / 0.25 = 4, which is why this is the right answer."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "A program is 50 percent serial. What is the speed-up on 2 cores?",
+   "options": {
+    "A": "1.33",
+    "B": "2",
+    "C": "1.5",
+    "D": "0.5"
+   },
+   "answer": "A",
+   "explanation": "1 / (0.5 + 0.25) = 1.33.",
+   "why": {
+    "A": "Correct: 1 / (0.5 + 0.25) = 1.33.",
+    "B": "Incorrect: this does not answer the question. The right answer is \"1.33\". 1 / (0.5 + 0.25) = 1.33.",
+    "C": "Incorrect: this does not answer the question. The right answer is \"1.33\". 1 / (0.5 + 0.25) = 1.33.",
+    "D": "Incorrect: this does not answer the question. The right answer is \"1.33\". 1 / (0.5 + 0.25) = 1.33."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is thread cancellation?",
+   "options": {
+    "A": "Terminating a thread before it finishes",
+    "B": "Creating a thread",
+    "C": "Joining a thread",
+    "D": "Locking a thread"
+   },
+   "answer": "A",
+   "explanation": "It can be asynchronous or deferred.",
+   "why": {
+    "A": "Correct: It can be asynchronous or deferred.",
+    "B": "Not creation.",
+    "C": "Not join for this question.",
+    "D": "Not lock for this question."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-26",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is the issue with asynchronous cancellation?",
+   "options": {
+    "A": "Resources may not be released properly",
+    "B": "It is slow",
+    "C": "It cannot be used",
+    "D": "It needs more memory"
+   },
+   "answer": "A",
+   "explanation": "The target is stopped immediately.",
+   "why": {
+    "A": "Correct: The target is stopped immediately.",
+    "B": "It is fast for this question.",
+    "C": "It can be used.",
+    "D": "Not memory for this question."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-27",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is a daemon thread?",
+   "options": {
+    "A": "A background thread that does not keep the program alive",
+    "B": "A foreground thread",
+    "C": "A kernel module",
+    "D": "A zombie"
+   },
+   "answer": "A",
+   "explanation": "The program can exit even if it runs.",
+   "why": {
+    "A": "Correct: The program can exit even if it runs.",
+    "B": "Not foreground.",
+    "C": "Incorrect: this does not answer the question. The right answer is \"A background thread that does not keep the program alive\". The program can exit even if it runs.",
+    "D": "Incorrect: this does not answer the question. The right answer is \"A background thread that does not keep the program alive\". The program can exit even if it runs."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-28",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "Which is true of Java threads?",
+   "options": {
+    "A": "They are mapped to kernel threads by the JVM on most systems",
+    "B": "They are always user-level only",
+    "C": "They cannot share objects",
+    "D": "They need no synchronisation"
+   },
+   "answer": "A",
+   "explanation": "Shared objects need synchronisation.",
+   "why": {
+    "A": "Correct: Shared objects need synchronisation.",
+    "B": "Not always for this question.",
+    "C": "They share objects.",
+    "D": "They need it."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-29",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "A server creates a new thread per request. Under heavy load it slows down badly. What is the best fix?",
+   "options": {
+    "A": "Use a bounded thread pool",
+    "B": "Create more threads",
+    "C": "Remove locks",
+    "D": "Use one process per request"
+   },
+   "answer": "A",
+   "explanation": "Unbounded threads cause overhead and exhaustion.",
+   "why": {
+    "A": "Correct: Unbounded threads cause overhead and exhaustion.",
+    "B": "Worsens it for this question.",
+    "C": "Incorrect: this does not answer the question. The right answer is \"Use a bounded thread pool\". Unbounded threads cause overhead and exhaustion.",
+    "D": "Heavier for this question."
+   },
+   "topic": "Threads"
+  },
+  {
+   "id": "th-30",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "Why do multicore systems favour multithreaded design?",
+   "options": {
+    "A": "Threads can run in parallel on different cores",
+    "B": "A core runs only one process",
+    "C": "Threads need no memory",
+    "D": "Cores replace the OS"
+   },
+   "answer": "A",
+   "explanation": "Parallelism improves throughput.",
+   "why": {
+    "A": "Correct: Parallelism improves throughput.",
+    "B": "Incorrect: this does not answer the question. The right answer is \"Threads can run in parallel on different cores\". Parallelism improves throughput.",
+    "C": "Incorrect: this does not answer the question. The right answer is \"Threads can run in parallel on different cores\". Parallelism improves throughput.",
+    "D": "Incorrect: this does not answer the question. The right answer is \"Threads can run in parallel on different cores\". Parallelism improves throughput."
+   },
+   "topic": "Threads"
+  }
+ ]
+}

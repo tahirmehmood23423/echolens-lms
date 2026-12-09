@@ -1,0 +1,246 @@
+{
+ "course": "ML",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "dt-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "The ID3 algorithm chooses the attribute to split on by selecting the one with the highest:",
+   "options": {
+    "A": "information gain",
+    "B": "Gini index",
+    "C": "number of distinct values",
+    "D": "prior probability"
+   },
+   "answer": "A",
+   "explanation": "ID3 maximises information gain, the reduction in entropy after the split.",
+   "why": {
+    "A": "Correct: ID3 maximises information gain, the reduction in entropy after the split.",
+    "B": "Gini index is used by CART and is minimised, not what ID3 uses.",
+    "C": "Many distinct values is actually a bias problem for gain, not the criterion.",
+    "D": "Class priors are not an attribute selection criterion in ID3."
+   },
+   "topic": "Decision Trees, Overfitting and Pruning"
+  },
+  {
+   "id": "dt-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "A node contains 10 examples: 5 positive and 5 negative. Its entropy is:",
+   "options": {
+    "A": "1 bit",
+    "B": "0 bits",
+    "C": "0.5 bits",
+    "D": "2 bits"
+   },
+   "answer": "A",
+   "explanation": "Entropy = -0.5 log2 0.5 - 0.5 log2 0.5 = 1 bit for a perfectly mixed binary node.",
+   "why": {
+    "A": "Correct: Entropy = -0.5 log2 0.5 - 0.5 log2 0.5 = 1 bit for a perfectly mixed binary node.",
+    "B": "This option does not fit the question (0 bits is the entropy of a pure node.) The correct answer is \"1 bit\": Entropy = -0.5 log2 0.5 - 0.5 log2 0.5 = 1 bit for a perfectly mixed binary node.",
+    "C": "This option does not fit the question (0.5 is the probability of each class, not the entropy.) The correct answer is \"1 bit\": Entropy = -0.5 log2 0.5 - 0.5 log2 0.5 = 1 bit for a perfectly mixed binary node.",
+    "D": "This option does not fit the question (2 bits would need four equally likely classes.) The correct answer is \"1 bit\": Entropy = -0.5 log2 0.5 - 0.5 log2 0.5 = 1 bit for a perfectly mixed binary node."
+   },
+   "topic": "Decision Trees, Overfitting and Pruning"
+  },
+  {
+   "id": "dt-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "A set has 9 positive and 5 negative examples. Splitting by attribute A gives branches (6+,2-) and (3+,3-). Which approximate information gain is correct? (H(9,5)=0.940, H(6,2)=0.811, H(3,3)=1)",
+   "options": {
+    "A": "0.048",
+    "B": "0.940",
+    "C": "0.152",
+    "D": "0.811"
+   },
+   "answer": "A",
+   "explanation": "Gain = 0.940 - (8/14)(0.811) - (6/14)(1) = 0.940 - 0.4634 - 0.4286 = 0.048.",
+   "why": {
+    "A": "Correct: Gain = 0.940 - (8/14)(0.811) - (6/14)(1) = 0.940 - 0.4634 - 0.4286 = 0.048.",
+    "B": "This option does not fit the question (0.940 is just the parent entropy, with nothing subtracted.) The correct answer is \"0.048\": Gain = 0.940 - (8/14)(0.811) - (6/14)(1) = 0.940 - 0.4634 - 0.4286 = 0.048.",
+    "C": "0.152 is not the result of the weighted-average calculation (it comes from a different split).",
+    "D": "This option does not fit the question (0.811 is the entropy of one child branch, not the gain.) The correct answer is \"0.048\": Gain = 0.940 - (8/14)(0.811) - (6/14)(1) = 0.940 - 0.4634 - 0.4286 = 0.048."
+   },
+   "topic": "Decision Trees, Overfitting and Pruning"
+  },
+  {
+   "id": "dt-04",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "Entropy of a pure node (all examples in one class) equals:",
+   "options": {
+    "A": "0",
+    "B": "1",
+    "C": "log2 of the number of examples",
+    "D": "undefined"
+   },
+   "answer": "A",
+   "explanation": "With p = 1 the entropy is -1·log2(1) = 0, meaning no uncertainty.",
+   "why": {
+    "A": "Correct: With p = 1 the entropy is -1·log2(1) = 0, meaning no uncertainty.",
+    "B": "This option does not fit the question (1 bit is the maximum for two balanced classes.) The correct answer is \"0\": With p = 1 the entropy is -1·log2(1) = 0, meaning no uncertainty.",
+    "C": "The log2 of the number of examples has no role in this entropy formula.",
+    "D": "Entropy is defined for pure nodes by the convention 0·log 0 = 0."
+   },
+   "topic": "Decision Trees, Overfitting and Pruning"
+  },
+  {
+   "id": "dt-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Gain ratio is used instead of plain information gain mainly to:",
+   "options": {
+    "A": "avoid favouring attributes with many distinct values",
+    "B": "speed up tree prediction time",
+    "C": "handle missing class labels",
+    "D": "remove the need for pruning"
+   },
+   "answer": "A",
+   "explanation": "Gain is biased toward many-valued attributes like IDs; dividing by split information penalises this.",
+   "why": {
+    "A": "Correct: Gain is biased toward many-valued attributes like IDs; dividing by split information penalises this.",
+    "B": "This option does not fit the question (Gain ratio does not change prediction time notably.) The correct answer is \"avoid favouring attributes with many distinct values\": Gain is biased toward many-valued attributes like IDs; dividing by split information penalises this.",
+    "C": "This option does not fit the question (Missing class labels are not addressed by gain ratio.) The correct answer is \"avoid favouring attributes with many distinct values\": Gain is biased toward many-valued attributes like IDs; dividing by split information penalises this.",
+    "D": "This option does not fit the question (Pruning is still needed to limit overfitting.) The correct answer is \"avoid favouring attributes with many distinct values\": Gain is biased toward many-valued attributes like IDs; dividing by split information penalises this."
+   },
+   "topic": "Decision Trees, Overfitting and Pruning"
+  },
+  {
+   "id": "dt-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Which technique is post-pruning?",
+   "options": {
+    "A": "Reduced-error pruning using a validation set",
+    "B": "Stopping growth when a node has fewer than 5 examples",
+    "C": "Limiting maximum depth to 3 before training",
+    "D": "Choosing the root attribute randomly"
+   },
+   "answer": "A",
+   "explanation": "Post-pruning grows the full tree first, then removes subtrees that do not hurt validation accuracy.",
+   "why": {
+    "A": "Correct: Post-pruning grows the full tree first, then removes subtrees that do not hurt validation accuracy.",
+    "B": "This option does not fit the question (Stopping on node size is pre-pruning (early stopping).) The correct answer is \"Reduced-error pruning using a validation set\": Post-pruning grows the full tree first, then removes subtrees that do not hurt validation accuracy.",
+    "C": "This option does not fit the question (Limiting depth in advance is also pre-pruning.) The correct answer is \"Reduced-error pruning using a validation set\": Post-pruning grows the full tree first, then removes subtrees that do not hurt validation accuracy.",
+    "D": "This option does not fit the question (Random root selection is not a pruning method at all.) The correct answer is \"Reduced-error pruning using a validation set\": Post-pruning grows the full tree first, then removes subtrees that do not hurt validation accuracy."
+   },
+   "topic": "Decision Trees, Overfitting and Pruning"
+  },
+  {
+   "id": "dt-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "A fully grown decision tree reaches 100% training accuracy but 70% validation accuracy. The best next step is most likely to:",
+   "options": {
+    "A": "prune the tree or limit its depth",
+    "B": "add more levels to the tree",
+    "C": "remove the validation set",
+    "D": "use only the training accuracy to select the model"
+   },
+   "answer": "A",
+   "explanation": "The gap signals overfitting; reducing complexity via pruning should improve generalisation.",
+   "why": {
+    "A": "Correct: The gap signals overfitting; reducing complexity via pruning should improve generalisation.",
+    "B": "This option does not fit the question (Adding levels makes the tree even more complex and overfit.) The correct answer is \"prune the tree or limit its depth\": The gap signals overfitting; reducing complexity via pruning should improve generalisation.",
+    "C": "Removing validation data hides the problem rather than fixing it.",
+    "D": "Training accuracy is misleading since the tree memorises the data."
+   },
+   "topic": "Decision Trees, Overfitting and Pruning"
+  },
+  {
+   "id": "dt-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "Decision trees are considered easy to interpret because:",
+   "options": {
+    "A": "each root-to-leaf path can be read as an if-then rule",
+    "B": "they always have the highest accuracy",
+    "C": "they require no training data",
+    "D": "they use only linear boundaries"
+   },
+   "answer": "A",
+   "explanation": "A path of attribute tests leading to a class label forms a readable rule.",
+   "why": {
+    "A": "Correct: A path of attribute tests leading to a class label forms a readable rule.",
+    "B": "This option does not fit the question (Accuracy is not guaranteed and often lags ensembles.) The correct answer is \"each root-to-leaf path can be read as an if-then rule\": A path of attribute tests leading to a class label forms a readable rule.",
+    "C": "This option does not fit the question (Trees are learned from training data.) The correct answer is \"each root-to-leaf path can be read as an if-then rule\": A path of attribute tests leading to a class label forms a readable rule.",
+    "D": "Trees split on axis-aligned tests but this is not why they are readable."
+   },
+   "topic": "Decision Trees, Overfitting and Pruning"
+  },
+  {
+   "id": "dt-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "ID3 is described as having a preference bias for:",
+   "options": {
+    "A": "shorter trees, with high-gain attributes close to the root",
+    "B": "the largest tree consistent with data",
+    "C": "trees using the fewest attributes overall regardless of depth",
+    "D": "a restriction bias that excludes trees with more than 3 levels"
+   },
+   "answer": "A",
+   "explanation": "ID3 searches a complete hypothesis space but prefers short trees by its greedy gain heuristic (Occam's razor).",
+   "why": {
+    "A": "Correct: ID3 searches a complete hypothesis space but prefers short trees by its greedy gain heuristic (Occam's razor).",
+    "B": "This option does not fit the question (It prefers short, not large, trees.) The correct answer is \"shorter trees, with high-gain attributes close to the root\": ID3 searches a complete hypothesis space but prefers short trees by its greedy gain heuristic (Occam's razor).",
+    "C": "Its preference is about tree size and gain ordering, not a count of distinct attributes.",
+    "D": "ID3 does not restrict hypothesis space; its bias is a preference, not a restriction."
+   },
+   "topic": "Decision Trees, Overfitting and Pruning"
+  },
+  {
+   "id": "dt-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "For a node with 8 examples, 4 of each class, the Gini impurity is:",
+   "options": {
+    "A": "0.5",
+    "B": "0",
+    "C": "1",
+    "D": "0.25"
+   },
+   "answer": "A",
+   "explanation": "Gini = 1 - (0.5² + 0.5²) = 0.5.",
+   "why": {
+    "A": "Correct: Gini = 1 - (0.5² + 0.5²) = 0.5.",
+    "B": "This option does not fit the question (0 would mean a pure node.) The correct answer is \"0.5\": Gini = 1 - (0.5² + 0.5²) = 0.5.",
+    "C": "This option does not fit the question (1 is not reachable for two classes; the maximum is 0.5.) The correct answer is \"0.5\": Gini = 1 - (0.5² + 0.5²) = 0.5.",
+    "D": "This option does not fit the question (0.25 is a single squared probability, not the full formula.) The correct answer is \"0.5\": Gini = 1 - (0.5² + 0.5²) = 0.5."
+   },
+   "topic": "Decision Trees, Overfitting and Pruning"
+  }
+ ]
+}

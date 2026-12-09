@@ -1,0 +1,246 @@
+{
+ "course": "ML",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cl-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "In concept learning, a hypothesis h is consistent with the training set D if:",
+   "options": {
+    "A": "h(x) = c(x) for every training example (x, c(x)) in D",
+    "B": "h covers only the positive examples in D",
+    "C": "h is the most general hypothesis in H",
+    "D": "h has the fewest literals of all hypotheses"
+   },
+   "answer": "A",
+   "explanation": "Consistency means h classifies every training example correctly.",
+   "why": {
+    "A": "Correct: Consistency means h classifies every training example correctly.",
+    "B": "Covering positives only could still misclassify negatives, so it is not consistency.",
+    "C": "Most general is a different ordering property and may be inconsistent.",
+    "D": "Having few literals describes simplicity, not agreement with data."
+   },
+   "topic": "Concept Learning: Version Spaces and Candidate Elimination"
+  },
+  {
+   "id": "cl-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "The version space is:",
+   "options": {
+    "A": "the subset of hypotheses in H consistent with all training examples",
+    "B": "all hypotheses in H regardless of the data",
+    "C": "the set of training examples that are positive",
+    "D": "the hypothesis with highest accuracy on the test set"
+   },
+   "answer": "A",
+   "explanation": "VS(H,D) contains exactly those hypotheses that agree with every example seen.",
+   "why": {
+    "A": "Correct: VS(H,D) contains exactly those hypotheses that agree with every example seen.",
+    "B": "All of H is the starting version space before any data, not after training.",
+    "C": "This option does not fit the question (The version space contains hypotheses, not examples.) The correct answer is \"the subset of hypotheses in H consistent with all training examples\": VS(H,D) contains exactly those hypotheses that agree with every example seen.",
+    "D": "This option does not fit the question (Test accuracy is not used to define the version space.) The correct answer is \"the subset of hypotheses in H consistent with all training examples\": VS(H,D) contains exactly those hypotheses that agree with every example seen."
+   },
+   "topic": "Concept Learning: Version Spaces and Candidate Elimination"
+  },
+  {
+   "id": "cl-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "In Find-S, the initial hypothesis is the most specific one: <∅, ∅, ∅, ...>. After the first positive example <Sunny, Warm, Normal> it becomes:",
+   "options": {
+    "A": "<Sunny, Warm, Normal>",
+    "B": "<?, ?, ?>",
+    "C": "<Sunny, ?, ?>",
+    "D": "<∅, ∅, ∅>"
+   },
+   "answer": "A",
+   "explanation": "Find-S generalises minimally to cover the first positive example, which gives that exact instance.",
+   "why": {
+    "A": "Correct: Find-S generalises minimally to cover the first positive example, which gives that exact instance.",
+    "B": "<?, ?, ?> is the most general hypothesis, which Find-S never starts from.",
+    "C": "Attributes are only replaced by ? when a later positive example disagrees.",
+    "D": "<∅, ∅, ∅> covers nothing and cannot cover the positive example."
+   },
+   "topic": "Concept Learning: Version Spaces and Candidate Elimination"
+  },
+  {
+   "id": "cl-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "Find-S ignores negative examples. Under which condition is this safe?",
+   "options": {
+    "A": "The target concept is in H and the data are noise-free",
+    "B": "Whenever the data contain noise",
+    "C": "Whenever H is a very large space",
+    "D": "When the target concept is disjunctive"
+   },
+   "answer": "A",
+   "explanation": "If c is in H and there is no noise, the maximally specific consistent hypothesis never covers negatives.",
+   "why": {
+    "A": "Correct: If c is in H and there is no noise, the maximally specific consistent hypothesis never covers negatives.",
+    "B": "Noisy data can lead Find-S to over-generalise or fail to converge on the true concept.",
+    "C": "Hypothesis space size alone does not guarantee that ignoring negatives is safe.",
+    "D": "Conjunctive-only H cannot represent disjunctive targets, so Find-S fails there."
+   },
+   "topic": "Concept Learning: Version Spaces and Candidate Elimination"
+  },
+  {
+   "id": "cl-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "The Candidate Elimination algorithm maintains:",
+   "options": {
+    "A": "the specific boundary S and the general boundary G",
+    "B": "only the most specific hypothesis",
+    "C": "a decision tree of training examples",
+    "D": "a probability distribution over classes"
+   },
+   "answer": "A",
+   "explanation": "It tracks S and G, which together delimit the version space.",
+   "why": {
+    "A": "Correct: It tracks S and G, which together delimit the version space.",
+    "B": "This option does not fit the question (Only keeping the most specific hypothesis describes Find-S.) The correct answer is \"the specific boundary S and the general boundary G\": It tracks S and G, which together delimit the version space.",
+    "C": "This option does not fit the question (Decision trees are a separate representation used by ID3.) The correct answer is \"the specific boundary S and the general boundary G\": It tracks S and G, which together delimit the version space.",
+    "D": "Probability distributions are used by Bayesian learners, not Candidate Elimination."
+   },
+   "topic": "Concept Learning: Version Spaces and Candidate Elimination"
+  },
+  {
+   "id": "cl-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "In Candidate Elimination, a positive training example causes:",
+   "options": {
+    "A": "inconsistent hypotheses to be removed from G and S to be minimally generalised",
+    "B": "G to be specialised to exclude it",
+    "C": "S to be reset to <∅, ∅, ...>",
+    "D": "both boundaries to remain unchanged"
+   },
+   "answer": "A",
+   "explanation": "A positive example prunes G members that fail to cover it and generalises S just enough to cover it.",
+   "why": {
+    "A": "Correct: A positive example prunes G members that fail to cover it and generalises S just enough to cover it.",
+    "B": "This option does not fit the question (Specialising G is the response to a negative example.) The correct answer is \"inconsistent hypotheses to be removed from G and S to be minimally generalised\": A positive example prunes G members that fail to cover it and generalises S just enough to cover it.",
+    "C": "This option does not fit the question (Resetting S would discard all learned information.) The correct answer is \"inconsistent hypotheses to be removed from G and S to be minimally generalised\": A positive example prunes G members that fail to cover it and generalises S just enough to cover it.",
+    "D": "At least one boundary usually changes when new evidence arrives."
+   },
+   "topic": "Concept Learning: Version Spaces and Candidate Elimination"
+  },
+  {
+   "id": "cl-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "medium",
+   "stem": "If the version space collapses to the empty set, the most likely explanation is:",
+   "options": {
+    "A": "the data are noisy or the target concept is not in H",
+    "B": "the training set is too small",
+    "C": "the hypothesis space is too large",
+    "D": "S and G have become identical"
+   },
+   "answer": "A",
+   "explanation": "An empty version space means no hypothesis in H agrees with all data.",
+   "why": {
+    "A": "Correct: An empty version space means no hypothesis in H agrees with all data.",
+    "B": "This option does not fit the question (Few examples leave many consistent hypotheses, not none.) The correct answer is \"the data are noisy or the target concept is not in H\": An empty version space means no hypothesis in H agrees with all data.",
+    "C": "A larger H makes it more likely a consistent hypothesis exists.",
+    "D": "S = G means the version space has converged to a single hypothesis, not that it is empty."
+   },
+   "topic": "Concept Learning: Version Spaces and Candidate Elimination"
+  },
+  {
+   "id": "cl-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "A conjunctive hypothesis space over n boolean attributes allows each attribute to be 0, 1 or \"?\", plus one empty hypothesis. How many semantically distinct hypotheses does it have?",
+   "options": {
+    "A": "3^n + 1",
+    "B": "2^n",
+    "C": "3^n",
+    "D": "2^(2^n)"
+   },
+   "answer": "A",
+   "explanation": "Each attribute has 3 choices giving 3^n, and all hypotheses containing ∅ collapse into one empty hypothesis, so 3^n + 1.",
+   "why": {
+    "A": "Correct: Each attribute has 3 choices giving 3^n, and all hypotheses containing ∅ collapse into one empty hypothesis, so 3^n + 1.",
+    "B": "This option does not fit the question (2^n would count only instances, not hypotheses with \"?\".) The correct answer is \"3^n + 1\": Each attribute has 3 choices giving 3^n, and all hypotheses containing ∅ collapse into one empty hypothesis, so 3^n + 1.",
+    "C": "3^n omits the single empty hypothesis that classifies everything negative.",
+    "D": "2^(2^n) is the number of all possible boolean concepts, a far larger unrestricted space."
+   },
+   "topic": "Concept Learning: Version Spaces and Candidate Elimination"
+  },
+  {
+   "id": "cl-09",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "AI/ML practice",
+   "difficulty": "easy",
+   "stem": "The \"more-general-than-or-equal-to\" relation over hypotheses is:",
+   "options": {
+    "A": "a partial order",
+    "B": "a total order",
+    "C": "a random order",
+    "D": "undefined for conjunctions"
+   },
+   "answer": "A",
+   "explanation": "Some hypotheses are incomparable, so the relation is a partial order, which structures the version space.",
+   "why": {
+    "A": "Correct: Some hypotheses are incomparable, so the relation is a partial order, which structures the version space.",
+    "B": "In a total order every pair would be comparable, which is false for hypotheses like <Sunny,?> and <?,Warm>.",
+    "C": "This option does not fit the question (The relation is well defined, not random.) The correct answer is \"a partial order\": Some hypotheses are incomparable, so the relation is a partial order, which structures the version space.",
+    "D": "This option does not fit the question (It is defined for conjunctive attribute constraints.) The correct answer is \"a partial order\": Some hypotheses are incomparable, so the relation is a partial order, which structures the version space."
+   },
+   "topic": "Concept Learning: Version Spaces and Candidate Elimination"
+  },
+  {
+   "id": "cl-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "AI/ML practice",
+   "difficulty": "hard",
+   "stem": "A learner that can represent every possible concept (an unbiased learner) over the instance space has what consequence for generalisation?",
+   "options": {
+    "A": "It cannot classify any unseen instance beyond voting memorised data",
+    "B": "It generalises best of all learners",
+    "C": "It always yields a single hypothesis",
+    "D": "It has maximal inductive bias"
+   },
+   "answer": "A",
+   "explanation": "With no bias the version space contains all consistent concepts, which disagree on every unseen instance, so there is no basis for generalisation.",
+   "why": {
+    "A": "Correct: With no bias the version space contains all consistent concepts, which disagree on every unseen instance, so there is no basis for generalisation.",
+    "B": "Generalisation requires bias; the unbiased learner only memorises.",
+    "C": "The version space remains very large, not a single hypothesis.",
+    "D": "This option does not fit the question (It has no inductive bias, not maximal bias.) The correct answer is \"It cannot classify any unseen instance beyond voting memorised data\": With no bias the version space contains all consistent concepts, which disagree on every unseen instance, so there is no basis for generalisation."
+   },
+   "topic": "Concept Learning: Version Spaces and Candidate Elimination"
+  }
+ ]
+}

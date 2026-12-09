@@ -1,0 +1,852 @@
+{
+ "course": "DS",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-101",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this code print?",
+   "code": "def f(a):\n    total = 0\n    for i in range(len(a)):\n        for j in range(i, len(a)):\n            total += 1\n    return total\n\nprint(f([7, 7, 7, 7]))",
+   "lang": "python",
+   "options": {
+    "A": "10",
+    "B": "16",
+    "C": "4",
+    "D": "7"
+   },
+   "answer": "A",
+   "explanation": "The inner loop runs 4 + 3 + 2 + 1 = 10 times.",
+   "why": {
+    "A": "Correct: The inner loop runs 4 + 3 + 2 + 1 = 10 times.",
+    "B": "That is 4 × 4.",
+    "C": "That is only the length.",
+    "D": "That is 4 + 3."
+   },
+   "topic": "Complexity and Big O"
+  },
+  {
+   "id": "cm-102",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "An algorithm does n log n work for sorting and then a linear scan. What is its overall complexity?",
+   "options": {
+    "A": "O(n log n)",
+    "B": "O(n)",
+    "C": "O(n²)",
+    "D": "O(log n)"
+   },
+   "answer": "A",
+   "explanation": "The larger term dominates the sum.",
+   "why": {
+    "A": "Correct: The larger term dominates the sum.",
+    "B": "The sort is slower than linear.",
+    "C": "Nothing here is nested.",
+    "D": "The sort alone is above log n."
+   },
+   "topic": "Complexity and Big O"
+  },
+  {
+   "id": "cm-103",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which statement about 3n² + 50n is correct?",
+   "options": {
+    "A": "It is Θ(n²)",
+    "B": "It is Θ(n)",
+    "C": "It is Θ(n³)",
+    "D": "It is Θ(1)"
+   },
+   "answer": "A",
+   "explanation": "The quadratic term dominates and bounds the growth tightly.",
+   "why": {
+    "A": "Correct: The quadratic term dominates and bounds the growth tightly.",
+    "B": "The n² term outgrows 50n.",
+    "C": "Cubic growth is faster than this.",
+    "D": "It grows with n."
+   },
+   "topic": "Complexity and Big O"
+  },
+  {
+   "id": "cm-104",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this code print?",
+   "code": "class Node:\n    def __init__(self, v):\n        self.v = v\n        self.next = None\n\nhead = Node(1)\nhead.next = Node(2)\nhead.next.next = Node(3)\ncur = head\nn = 0\nwhile cur:\n    n += cur.v\n    cur = cur.next\nprint(n)",
+   "lang": "python",
+   "options": {
+    "A": "6",
+    "B": "3",
+    "C": "1",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "The loop adds 1 + 2 + 3.",
+   "why": {
+    "A": "Correct: The loop adds 1 + 2 + 3.",
+    "B": "That ignores the other nodes.",
+    "C": "That is the number of nodes.",
+    "D": "That is only the head."
+   },
+   "topic": "Arrays and linked lists"
+  },
+  {
+   "id": "cm-105",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which operation is O(1) on a singly linked list that keeps both head and tail pointers?",
+   "options": {
+    "A": "Appending a node at the tail",
+    "B": "Removing the tail node",
+    "C": "Accessing the middle node",
+    "D": "Searching for a value"
+   },
+   "answer": "A",
+   "explanation": "The tail pointer gives direct access.",
+   "why": {
+    "A": "Correct: The tail pointer gives direct access.",
+    "B": "Removing the tail needs the previous node.",
+    "C": "The middle needs a walk.",
+    "D": "Searching needs a walk."
+   },
+   "topic": "Arrays and linked lists"
+  },
+  {
+   "id": "cm-106",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Why does inserting at index 0 in an array of 1,000,000 items feel slow, but not for a linked list head?",
+   "options": {
+    "A": "Every element shifts right in the array, while a list only updates a pointer",
+    "B": "Arrays cannot be modified",
+    "C": "Linked lists are sorted",
+    "D": "Arrays have no index 0"
+   },
+   "answer": "A",
+   "explanation": "Shifting costs O(n).",
+   "why": {
+    "A": "Correct: Shifting costs O(n).",
+    "B": "Arrays can be modified.",
+    "C": "Order is not sorting.",
+    "D": "Arrays start at index 0."
+   },
+   "topic": "Arrays and linked lists"
+  },
+  {
+   "id": "cm-107",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which situation makes hash table lookups degrade toward O(n)?",
+   "options": {
+    "A": "All keys hash to the same bucket",
+    "B": "The table is sorted",
+    "C": "The keys are integers",
+    "D": "The table has few items"
+   },
+   "answer": "A",
+   "explanation": "A single chain holds everything.",
+   "why": {
+    "A": "Correct: A single chain holds everything.",
+    "B": "A hash table is not sorted.",
+    "C": "Integers hash fine.",
+    "D": "Few items are fast."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "cm-108",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A table resizes from 8 to 16 buckets. Why must every key be re-inserted?",
+   "options": {
+    "A": "The index depends on the table size, so positions change",
+    "B": "The keys are re-sorted",
+    "C": "Memory is reset",
+    "D": "The hash function changes type"
+   },
+   "answer": "A",
+   "explanation": "hash(k) mod size differs for a new size.",
+   "why": {
+    "A": "Correct: hash(k) mod size differs for a new size.",
+    "B": "Sorting is not involved.",
+    "C": "Memory reset is irrelevant.",
+    "D": "The function is the same."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "cm-109",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the output of the postfix expression 4 5 * 2 - 3 /?",
+   "options": {
+    "A": "6",
+    "B": "7",
+    "C": "6.5",
+    "D": "18"
+   },
+   "answer": "A",
+   "explanation": "4 × 5 = 20, 20 − 2 = 18, 18 / 3 = 6.",
+   "why": {
+    "A": "Correct: 4 × 5 = 20, 20 − 2 = 18, 18 / 3 = 6.",
+    "B": "Check the subtraction.",
+    "C": "Check the division.",
+    "D": "Check the operator order."
+   },
+   "topic": "Stacks"
+  },
+  {
+   "id": "cm-110",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "A recursive depth-first traversal of a degenerate tree with 100,000 nodes crashes with a stack overflow. What is a robust fix?",
+   "options": {
+    "A": "Use an explicit stack and loop",
+    "B": "Use a queue and BFS only",
+    "C": "Sort the tree",
+    "D": "Convert it to a hash table"
+   },
+   "answer": "A",
+   "explanation": "An explicit stack lives on the heap.",
+   "why": {
+    "A": "Correct: An explicit stack lives on the heap.",
+    "B": "BFS would also work, but the standard DFS fix is an explicit stack.",
+    "C": "Sorting does not remove depth.",
+    "D": "Hashing loses the structure."
+   },
+   "topic": "Stacks"
+  },
+  {
+   "id": "cm-111",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A printer queue gets jobs A, B, C. Job A is cancelled. What is printed first?",
+   "options": {
+    "A": "B",
+    "B": "C",
+    "C": "A",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "After removing A, B is at the front.",
+   "why": {
+    "A": "Correct: After removing A, B is at the front.",
+    "B": "C is behind B.",
+    "C": "A was cancelled.",
+    "D": "Jobs remain."
+   },
+   "topic": "Queues and deques"
+  },
+  {
+   "id": "cm-112",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which scheduling policy models a queue?",
+   "options": {
+    "A": "First come, first served",
+    "B": "Last come, first served",
+    "C": "Shortest priority only",
+    "D": "Random order"
+   },
+   "answer": "A",
+   "explanation": "Arrival order is preserved.",
+   "why": {
+    "A": "Correct: Arrival order is preserved.",
+    "B": "That is a stack.",
+    "C": "That needs a priority queue.",
+    "D": "That is unordered."
+   },
+   "topic": "Queues and deques"
+  },
+  {
+   "id": "cm-113",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this code print?",
+   "code": "def h(n):\n    if n == 0:\n        return 1\n    return 2 * h(n - 1)\n\nprint(h(5))",
+   "lang": "python",
+   "options": {
+    "A": "32",
+    "B": "10",
+    "C": "25",
+    "D": "5"
+   },
+   "answer": "A",
+   "explanation": "Each call doubles the result of the smaller call, so h(5) = 2⁵ = 32.",
+   "why": {
+    "A": "Correct: Each call doubles the result of the smaller call, so h(5) = 2⁵ = 32.",
+    "B": "That is 2 × 5.",
+    "C": "That is 5².",
+    "D": "That is n."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "cm-114",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which technique lets recursive Fibonacci run in O(n) by storing computed values?",
+   "options": {
+    "A": "Memoisation",
+    "B": "Tail recursion",
+    "C": "Backtracking",
+    "D": "Sorting"
+   },
+   "answer": "A",
+   "explanation": "Each fib(k) is computed once.",
+   "why": {
+    "A": "Correct: Each fib(k) is computed once.",
+    "B": "Tail recursion alone does not cache.",
+    "C": "Backtracking undoes choices.",
+    "D": "Sorting is unrelated."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "cm-115",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "The recurrence T(n) = T(n − 1) + n describes which running time?",
+   "options": {
+    "A": "O(n²)",
+    "B": "O(n)",
+    "C": "O(n log n)",
+    "D": "O(2ⁿ)"
+   },
+   "answer": "A",
+   "explanation": "It sums 1 + 2 + … + n.",
+   "why": {
+    "A": "Correct: It sums 1 + 2 + … + n.",
+    "B": "That is T(n−1) + 1.",
+    "C": "That is T(n/2) + n type.",
+    "D": "That is branching recursion."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "cm-116",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which sort is best when data is almost sorted and n is small?",
+   "options": {
+    "A": "Insertion sort",
+    "B": "Heap sort",
+    "C": "Radix sort",
+    "D": "Quick sort with a random pivot"
+   },
+   "answer": "A",
+   "explanation": "Few shifts are needed.",
+   "why": {
+    "A": "Correct: Few shifts are needed.",
+    "B": "It does not exploit order.",
+    "C": "It has overhead.",
+    "D": "It has overhead."
+   },
+   "topic": "Sorting algorithms"
+  },
+  {
+   "id": "cm-117",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "After one pass of selection sort on [4, 2, 7, 1], what is the array?",
+   "options": {
+    "A": "[1, 2, 7, 4]",
+    "B": "[2, 4, 7, 1]",
+    "C": "[1, 2, 4, 7]",
+    "D": "[4, 2, 7, 1]"
+   },
+   "answer": "A",
+   "explanation": "The minimum 1 swaps with the first element.",
+   "why": {
+    "A": "Correct: The minimum 1 swaps with the first element.",
+    "B": "That is not the swap with the minimum.",
+    "C": "The array is not fully sorted after one pass.",
+    "D": "Something must change."
+   },
+   "topic": "Sorting algorithms"
+  },
+  {
+   "id": "cm-118",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which statement about the lower bound is correct?",
+   "options": {
+    "A": "No comparison sort can beat Ω(n log n) in the worst case",
+    "B": "Merge sort is Ω(n²)",
+    "C": "Counting sort is Ω(n log n)",
+    "D": "All sorts need Ω(n²)"
+   },
+   "answer": "A",
+   "explanation": "A decision tree for n items has n! leaves.",
+   "why": {
+    "A": "Correct: A decision tree for n items has n! leaves.",
+    "B": "Merge sort is O(n log n).",
+    "C": "Counting sort does not compare.",
+    "D": "Many sorts beat n²."
+   },
+   "topic": "Sorting algorithms"
+  },
+  {
+   "id": "cm-119",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which input makes binary search return the wrong answer?",
+   "options": {
+    "A": "An unsorted array",
+    "B": "An array with duplicates",
+    "C": "An array with one element",
+    "D": "A very large array"
+   },
+   "answer": "A",
+   "explanation": "Halving needs sorted order.",
+   "why": {
+    "A": "Correct: Halving needs sorted order.",
+    "B": "Duplicates still return a match.",
+    "C": "One element works.",
+    "D": "Size does not matter."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "cm-120",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "After sorting, how can you find all values in [a, b] quickly?",
+   "options": {
+    "A": "Binary search for the first value ≥ a and scan until > b",
+    "B": "Hash each value",
+    "C": "Scan from the end",
+    "D": "Rebuild the array"
+   },
+   "answer": "A",
+   "explanation": "The range is contiguous.",
+   "why": {
+    "A": "Correct: The range is contiguous.",
+    "B": "Hashing cannot find ranges.",
+    "C": "That ignores order.",
+    "D": "Rebuilding is wasteful."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "cm-121",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the maximum number of nodes at level k (root at level 0) of a binary tree?",
+   "options": {
+    "A": "2^k",
+    "B": "2k",
+    "C": "k²",
+    "D": "k"
+   },
+   "answer": "A",
+   "explanation": "Each level can double.",
+   "why": {
+    "A": "Correct: Each level can double.",
+    "B": "That is linear.",
+    "C": "That is quadratic.",
+    "D": "That is too small."
+   },
+   "topic": "Trees and BSTs"
+  },
+  {
+   "id": "cm-122",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A BST has 7 nodes and its height is 6 (edges). What shape is it?",
+   "options": {
+    "A": "A chain (degenerate)",
+    "B": "A perfect tree",
+    "C": "A complete tree",
+    "D": "A heap"
+   },
+   "answer": "A",
+   "explanation": "Each node has one child.",
+   "why": {
+    "A": "Correct: Each node has one child.",
+    "B": "A perfect 7-node tree has height 2.",
+    "C": "A complete tree is short.",
+    "D": "Heaps are complete."
+   },
+   "topic": "Trees and BSTs"
+  },
+  {
+   "id": "cm-123",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Delete the root 50 of this BST: 50 has left child 30 and right child 70; 70 has left child 60. Which key becomes the new root using the inorder successor?",
+   "options": {
+    "A": "60",
+    "B": "30",
+    "C": "70",
+    "D": "40"
+   },
+   "answer": "A",
+   "explanation": "The successor is the smallest key in the right subtree.",
+   "why": {
+    "A": "Correct: The successor is the smallest key in the right subtree.",
+    "B": "30 is the predecessor.",
+    "C": "70 is the right child.",
+    "D": "40 is not in the tree."
+   },
+   "topic": "Trees and BSTs"
+  },
+  {
+   "id": "cm-124",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which is the correct sift-down step after extracting the minimum from [2, 5, 3, 9, 8]?",
+   "options": {
+    "A": "Move 8 to the root, then swap with the smaller child 3 → [3, 5, 8, 9]",
+    "B": "Delete 5",
+    "C": "Sort the array",
+    "D": "Swap 2 with 9"
+   },
+   "answer": "A",
+   "explanation": "The last element replaces the root and sifts down.",
+   "why": {
+    "A": "Correct: The last element replaces the root and sifts down.",
+    "B": "5 is not the one removed.",
+    "C": "Sorting is not the method.",
+    "D": "The minimum is already removed."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "cm-125",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which statement about a heap is TRUE?",
+   "options": {
+    "A": "The maximum of a min-heap is at a leaf",
+    "B": "The maximum is at the root",
+    "C": "The heap is a BST",
+    "D": "Searching is O(log n)"
+   },
+   "answer": "A",
+   "explanation": "The maximum has no children that could be larger.",
+   "why": {
+    "A": "Correct: The maximum has no children that could be larger.",
+    "B": "The minimum is at the root.",
+    "C": "Heaps are not BSTs.",
+    "D": "Searching is O(n)."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "cm-126",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which tree keeps all leaves at the same depth by splitting nodes?",
+   "options": {
+    "A": "B-tree",
+    "B": "AVL tree",
+    "C": "Red-black tree",
+    "D": "Plain BST"
+   },
+   "answer": "A",
+   "explanation": "Splits propagate upward.",
+   "why": {
+    "A": "Correct: Splits propagate upward.",
+    "B": "It uses rotations.",
+    "C": "It uses rotations and colours.",
+    "D": "It is not balanced."
+   },
+   "topic": "Balanced trees"
+  },
+  {
+   "id": "cm-127",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Insert 3, 2, 1 into an empty AVL tree. What is the root after rebalancing?",
+   "options": {
+    "A": "2",
+    "B": "3",
+    "C": "1",
+    "D": "It stays 3"
+   },
+   "answer": "A",
+   "explanation": "A left-left imbalance triggers a right rotation making 2 the root.",
+   "why": {
+    "A": "Correct: A left-left imbalance triggers a right rotation making 2 the root.",
+    "B": "3 becomes the right child.",
+    "C": "1 becomes the left child.",
+    "D": "Rebalancing occurs."
+   },
+   "topic": "Balanced trees"
+  },
+  {
+   "id": "cm-128",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "How many edges does a complete undirected graph on 6 vertices have?",
+   "options": {
+    "A": "15",
+    "B": "6",
+    "C": "12",
+    "D": "30"
+   },
+   "answer": "A",
+   "explanation": "A complete graph has V(V − 1)/2 edges, which is 6 × 5 / 2 = 15 here.",
+   "why": {
+    "A": "Correct: A complete graph has V(V − 1)/2 edges, which is 6 × 5 / 2 = 15 here.",
+    "B": "That is the vertex count.",
+    "C": "That is not the pair count.",
+    "D": "That counts ordered pairs."
+   },
+   "topic": "Graphs and traversals"
+  },
+  {
+   "id": "cm-129",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A graph search visits vertices level by level from the start. Which algorithm is it?",
+   "options": {
+    "A": "Breadth-first search",
+    "B": "Depth-first search",
+    "C": "Dijkstra's with negative weights",
+    "D": "Topological sort"
+   },
+   "answer": "A",
+   "explanation": "BFS uses a queue so that nearer vertices are visited first.",
+   "why": {
+    "A": "Correct: BFS uses a queue so that nearer vertices are visited first.",
+    "B": "DFS goes deep first.",
+    "C": "It does not handle negative weights.",
+    "D": "Topological sort orders a DAG."
+   },
+   "topic": "Graphs and traversals"
+  },
+  {
+   "id": "cm-130",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which algorithm would you run to find the cheapest total cabling that connects every office in a building?",
+   "options": {
+    "A": "Kruskal's or Prim's algorithm",
+    "B": "Dijkstra's algorithm",
+    "C": "Binary search",
+    "D": "Heap sort"
+   },
+   "answer": "A",
+   "explanation": "A minimum spanning tree connects all nodes cheaply.",
+   "why": {
+    "A": "Correct: A minimum spanning tree connects all nodes cheaply.",
+    "B": "That finds shortest paths.",
+    "C": "That searches sorted arrays.",
+    "D": "That sorts."
+   },
+   "topic": "Graphs and traversals"
+  },
+  {
+   "id": "cm-131",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "An undirected graph has 10 vertices and 8 edges. Can it be a tree?",
+   "options": {
+    "A": "No: a tree on 10 vertices needs exactly 9 edges",
+    "B": "Yes",
+    "C": "Only if it has a cycle",
+    "D": "Only if directed"
+   },
+   "answer": "A",
+   "explanation": "A tree has V − 1 edges.",
+   "why": {
+    "A": "Correct: A tree has V − 1 edges.",
+    "B": "8 edges cannot connect 10 vertices.",
+    "C": "A tree has no cycle.",
+    "D": "The graph is undirected."
+   },
+   "topic": "Graphs and traversals"
+  },
+  {
+   "id": "cm-132",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Counting character frequencies in a long string is best done with which structure?",
+   "options": {
+    "A": "A hash map from character to count",
+    "B": "A sorted list of characters",
+    "C": "A stack",
+    "D": "A queue"
+   },
+   "answer": "A",
+   "explanation": "Each update is O(1) on average.",
+   "why": {
+    "A": "Correct: Each update is O(1) on average.",
+    "B": "Updates would be slow.",
+    "C": "A stack does not count.",
+    "D": "A queue does not count."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "cm-133",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which data structure supports \"push, pop and read the minimum\" all in O(1) with a helper?",
+   "options": {
+    "A": "A stack with a second stack of minimums",
+    "B": "A queue",
+    "C": "A binary search tree",
+    "D": "A hash table"
+   },
+   "answer": "A",
+   "explanation": "The second stack tracks the minimum at each depth.",
+   "why": {
+    "A": "Correct: The second stack tracks the minimum at each depth.",
+    "B": "A queue gives FIFO.",
+    "C": "A BST is O(log n).",
+    "D": "Hash tables do not order."
+   },
+   "topic": "Stacks"
+  },
+  {
+   "id": "cm-134",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the time complexity of this loop? for i in range(n): for j in range(5): work()",
+   "options": {
+    "A": "O(n)",
+    "B": "O(n²)",
+    "C": "O(5n²)",
+    "D": "O(log n)"
+   },
+   "answer": "A",
+   "explanation": "The inner loop is constant, so the total is 5n.",
+   "why": {
+    "A": "Correct: The inner loop is constant, so the total is 5n.",
+    "B": "The inner loop does not grow with n.",
+    "C": "That would need an inner loop of n.",
+    "D": "Halving is absent."
+   },
+   "topic": "Complexity and Big O"
+  },
+  {
+   "id": "cm-135",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "In a sorted list of 1,000 items, how many comparisons does linear search need on average for a present key?",
+   "options": {
+    "A": "About 500",
+    "B": "About 10",
+    "C": "About 1",
+    "D": "About 1,000"
+   },
+   "answer": "A",
+   "explanation": "The expected position is in the middle.",
+   "why": {
+    "A": "Correct: The expected position is in the middle.",
+    "B": "That is binary search.",
+    "C": "That is the best case.",
+    "D": "That is the worst case."
+   },
+   "topic": "Searching"
+  }
+ ]
+}

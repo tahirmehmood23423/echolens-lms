@@ -1,0 +1,728 @@
+{
+ "course": "DS",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "hp-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What is the heap property of a min-heap?",
+   "options": {
+    "A": "Every parent is less than or equal to its children",
+    "B": "Every parent is greater than its children",
+    "C": "Left children are smaller than right children",
+    "D": "All leaves are equal"
+   },
+   "answer": "A",
+   "explanation": "The minimum sits at the root.",
+   "why": {
+    "A": "Correct: The minimum sits at the root.",
+    "B": "That is a max-heap.",
+    "C": "That is a BST rule.",
+    "D": "Leaves can differ."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Where is the smallest element in a min-heap?",
+   "options": {
+    "A": "At the root",
+    "B": "At a leaf",
+    "C": "At the last level",
+    "D": "In the middle"
+   },
+   "answer": "A",
+   "explanation": "The root is the minimum by the heap property.",
+   "why": {
+    "A": "Correct: The root is the minimum by the heap property.",
+    "B": "Leaves are larger or equal to ancestors.",
+    "C": "Any leaf is not necessarily smallest.",
+    "D": "The middle has no special role."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-03",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What shape does a binary heap have?",
+   "options": {
+    "A": "A complete binary tree",
+    "B": "A perfect tree only",
+    "C": "A degenerate tree",
+    "D": "A BST"
+   },
+   "answer": "A",
+   "explanation": "It fills level by level from the left.",
+   "why": {
+    "A": "Correct: It fills level by level from the left.",
+    "B": "Perfect is a special case.",
+    "C": "That would waste the array layout.",
+    "D": "A heap is not a BST."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A heap is stored in an array with 0-based indexes. What is the index of the left child of node i?",
+   "options": {
+    "A": "2i + 1",
+    "B": "2i",
+    "C": "i + 1",
+    "D": "i / 2"
+   },
+   "answer": "A",
+   "explanation": "Children are at 2i+1 and 2i+2.",
+   "why": {
+    "A": "Correct: Children are at 2i+1 and 2i+2.",
+    "B": "That is the 1-based formula.",
+    "C": "That ignores the offset.",
+    "D": "That is the sibling area."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "In a 0-based array heap, what is the parent index of node i (i > 0)?",
+   "options": {
+    "A": "(i − 1) / 2 (integer division)",
+    "B": "i / 2 + 1",
+    "C": "2i",
+    "D": "i − 1"
+   },
+   "answer": "A",
+   "explanation": "Inverse of the child formulas.",
+   "why": {
+    "A": "Correct: Inverse of the child formulas.",
+    "B": "That is off by one.",
+    "C": "That is the left child side.",
+    "D": "That is the previous slot only."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the time of finding the minimum in a min-heap?",
+   "options": {
+    "A": "O(1)",
+    "B": "O(log n)",
+    "C": "O(n)",
+    "D": "O(n log n)"
+   },
+   "answer": "A",
+   "explanation": "The minimum is always at the root, so peeking at it takes constant time.",
+   "why": {
+    "A": "Correct: The minimum is always at the root, so peeking at it takes constant time.",
+    "B": "That is removal.",
+    "C": "That is a scan.",
+    "D": "That is sorting."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the time of inserting into a binary heap?",
+   "options": {
+    "A": "O(log n)",
+    "B": "O(1) always",
+    "C": "O(n)",
+    "D": "O(n²)"
+   },
+   "answer": "A",
+   "explanation": "Sift the new element up the height of the tree.",
+   "why": {
+    "A": "Correct: Sift the new element up the height of the tree.",
+    "B": "That is average only for random data, not guaranteed.",
+    "C": "That is a scan.",
+    "D": "Not quadratic."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the time of extracting the minimum from a binary heap?",
+   "options": {
+    "A": "O(log n)",
+    "B": "O(1)",
+    "C": "O(n)",
+    "D": "O(n log n)"
+   },
+   "answer": "A",
+   "explanation": "Move the last element to the root and sift down.",
+   "why": {
+    "A": "Correct: Move the last element to the root and sift down.",
+    "B": "That is peek.",
+    "C": "That is a scan.",
+    "D": "That is sorting."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Insert 5, 3, 8, 1 into an empty min-heap in that order. What is the root afterwards?",
+   "options": {
+    "A": "1",
+    "B": "3",
+    "C": "5",
+    "D": "8"
+   },
+   "answer": "A",
+   "explanation": "1 sifts up past 3 to the root.",
+   "why": {
+    "A": "Correct: 1 sifts up past 3 to the root.",
+    "B": "3 is the second smallest.",
+    "C": "5 was the first inserted.",
+    "D": "8 is the largest."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this code print?",
+   "code": "import heapq\nh = []\nfor x in [5, 3, 8, 1]:\n    heapq.heappush(h, x)\nprint(heapq.heappop(h))",
+   "lang": "python",
+   "options": {
+    "A": "1",
+    "B": "5",
+    "C": "3",
+    "D": "8"
+   },
+   "answer": "A",
+   "explanation": "heappop returns the smallest item.",
+   "why": {
+    "A": "Correct: heappop returns the smallest item.",
+    "B": "5 was only first inserted.",
+    "C": "3 is the second smallest.",
+    "D": "8 is the largest."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "How does Python get a max-heap from heapq, which is a min-heap?",
+   "options": {
+    "A": "Store negated values",
+    "B": "Use heapq.maxpush",
+    "C": "Sort descending first",
+    "D": "It cannot"
+   },
+   "answer": "A",
+   "explanation": "The smallest negative is the largest original.",
+   "why": {
+    "A": "Correct: The smallest negative is the largest original.",
+    "B": "No such function exists.",
+    "C": "Sorting is not a heap.",
+    "D": "Negation works."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which structure is the standard way to implement a priority queue?",
+   "options": {
+    "A": "Binary heap",
+    "B": "Sorted linked list",
+    "C": "Hash table",
+    "D": "Stack"
+   },
+   "answer": "A",
+   "explanation": "Both operations are O(log n).",
+   "why": {
+    "A": "Correct: Both operations are O(log n).",
+    "B": "Insertion is O(n).",
+    "C": "Hash tables lack order.",
+    "D": "Stacks are LIFO."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the time to build a heap from n unordered items using bottom-up heapify?",
+   "options": {
+    "A": "O(n)",
+    "B": "O(n log n)",
+    "C": "O(log n)",
+    "D": "O(n²)"
+   },
+   "answer": "A",
+   "explanation": "Most nodes are near the bottom and sift down only a little.",
+   "why": {
+    "A": "Correct: Most nodes are near the bottom and sift down only a little.",
+    "B": "Repeated insertion gives that.",
+    "C": "Too small.",
+    "D": "Not quadratic."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "How does heap sort work?",
+   "options": {
+    "A": "Build a max-heap and repeatedly swap the root to the end and re-heapify",
+    "B": "Partition around a pivot",
+    "C": "Merge two halves",
+    "D": "Insert into a BST"
+   },
+   "answer": "A",
+   "explanation": "The sorted suffix grows from the end.",
+   "why": {
+    "A": "Correct: The sorted suffix grows from the end.",
+    "B": "That is quick sort.",
+    "C": "That is merge sort.",
+    "D": "That is tree sort."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the time and space of heap sort?",
+   "options": {
+    "A": "O(n log n) time, O(1) extra space",
+    "B": "O(n²) time, O(1) space",
+    "C": "O(n log n) time, O(n) space",
+    "D": "O(n) time, O(n) space"
+   },
+   "answer": "A",
+   "explanation": "Heap sort rearranges the array itself, so it needs no extra array.",
+   "why": {
+    "A": "Correct: Heap sort rearranges the array itself, so it needs no extra array.",
+    "B": "That is a simple sort.",
+    "C": "That is merge sort.",
+    "D": "No comparison sort is O(n)."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-16",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Is heap sort stable?",
+   "options": {
+    "A": "No",
+    "B": "Yes",
+    "C": "Only for small inputs",
+    "D": "Only for strings"
+   },
+   "answer": "A",
+   "explanation": "Swapping the root to the end can reorder equal items.",
+   "why": {
+    "A": "Correct: Swapping the root to the end can reorder equal items.",
+    "B": "Stability is not guaranteed.",
+    "C": "Size does not matter.",
+    "D": "Type does not matter."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which problem is a heap especially good at?",
+   "options": {
+    "A": "Finding the k largest items in a stream",
+    "B": "Searching for a key",
+    "C": "Matching brackets",
+    "D": "Reversing a list"
+   },
+   "answer": "A",
+   "explanation": "Keep a min-heap of size k.",
+   "why": {
+    "A": "Correct: Keep a min-heap of size k.",
+    "B": "That is a hash or BST.",
+    "C": "That is a stack.",
+    "D": "That is a list operation."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-18",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "How can you find the k-th largest element of n numbers using a min-heap of size k?",
+   "options": {
+    "A": "Push each number and pop when the size exceeds k; the root is the answer",
+    "B": "Sort and take the end",
+    "C": "Use a stack",
+    "D": "Use binary search"
+   },
+   "answer": "A",
+   "explanation": "Each of the n items costs O(log k), so the total is O(n log k) time.",
+   "why": {
+    "A": "Correct: Each of the n items costs O(log k), so the total is O(n log k) time.",
+    "B": "That is O(n log n).",
+    "C": "A stack cannot do this.",
+    "D": "The data is unsorted."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "In a min-heap [1, 3, 2, 7, 4], what are the children of 3 (0-based indexes)?",
+   "options": {
+    "A": "7 and 4",
+    "B": "1 and 2",
+    "C": "2 and 7",
+    "D": "4 only"
+   },
+   "answer": "A",
+   "explanation": "Node at index 1 has children at indexes 3 and 4.",
+   "why": {
+    "A": "Correct: Node at index 1 has children at indexes 3 and 4.",
+    "B": "Those are the root and sibling.",
+    "C": "They are not the children of index 1.",
+    "D": "There are two children."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "After removing the minimum from [1, 3, 2, 7, 4] and re-heapifying, what is the new root?",
+   "options": {
+    "A": "2",
+    "B": "3",
+    "C": "4",
+    "D": "7"
+   },
+   "answer": "A",
+   "explanation": "The remaining minimum is 2.",
+   "why": {
+    "A": "Correct: The remaining minimum is 2.",
+    "B": "3 is larger than 2.",
+    "C": "4 is larger than 2.",
+    "D": "7 is the largest."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-21",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Why does extract-min move the last element to the root first?",
+   "options": {
+    "A": "To keep the tree complete, then sift down to restore the heap property",
+    "B": "To sort the heap",
+    "C": "To balance the tree",
+    "D": "To free memory"
+   },
+   "answer": "A",
+   "explanation": "Removing a leaf keeps the shape.",
+   "why": {
+    "A": "Correct: Removing a leaf keeps the shape.",
+    "B": "Sorting is not the goal.",
+    "C": "Heaps are not balanced by rotation.",
+    "D": "Memory is unrelated."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-22",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which operation is slow in a binary heap?",
+   "options": {
+    "A": "Searching for an arbitrary value",
+    "B": "Finding the minimum",
+    "C": "Inserting",
+    "D": "Extracting the minimum"
+   },
+   "answer": "A",
+   "explanation": "No ordering exists between siblings, so it takes O(n).",
+   "why": {
+    "A": "Correct: No ordering exists between siblings, so it takes O(n).",
+    "B": "That is O(1).",
+    "C": "That is O(log n).",
+    "D": "That is O(log n)."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-23",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is a max-heap used for in heap sort?",
+   "options": {
+    "A": "The largest element is placed at the end of the array each pass",
+    "B": "The smallest is placed at the start",
+    "C": "Sorting by key lookup",
+    "D": "Balancing a tree"
+   },
+   "answer": "A",
+   "explanation": "The root is swapped with the last unsorted element.",
+   "why": {
+    "A": "Correct: The root is swapped with the last unsorted element.",
+    "B": "That is a min-heap approach.",
+    "C": "Lookups are not used.",
+    "D": "Balancing is unrelated."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Dijkstra's algorithm uses a priority queue to do what?",
+   "options": {
+    "A": "Pick the unvisited vertex with the smallest tentative distance",
+    "B": "Sort the edges",
+    "C": "Store the visited set",
+    "D": "Detect cycles"
+   },
+   "answer": "A",
+   "explanation": "The heap gives the next closest vertex.",
+   "why": {
+    "A": "Correct: The heap gives the next closest vertex.",
+    "B": "Edges are not sorted.",
+    "C": "A set stores visited vertices.",
+    "D": "Cycles are not the goal."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the height of a binary heap with n nodes?",
+   "options": {
+    "A": "⌊log₂ n⌋",
+    "B": "n",
+    "C": "n/2",
+    "D": "√n"
+   },
+   "answer": "A",
+   "explanation": "It is a complete tree.",
+   "why": {
+    "A": "Correct: It is a complete tree.",
+    "B": "That is the height of a chain.",
+    "C": "n/2 is taller than a complete tree.",
+    "D": "√n is taller than a complete tree."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-26",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "How many elements can a complete binary tree of height 3 (edges) hold at most?",
+   "options": {
+    "A": "15",
+    "B": "8",
+    "C": "7",
+    "D": "16"
+   },
+   "answer": "A",
+   "explanation": "The levels hold 1, 2, 4 and 8 nodes, which sum to 15.",
+   "why": {
+    "A": "Correct: The levels hold 1, 2, 4 and 8 nodes, which sum to 15.",
+    "B": "That is the last level only.",
+    "C": "That is height 2.",
+    "D": "That counts one too many."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-27",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "What is the minimum number of elements that must be examined to find the maximum in a min-heap?",
+   "options": {
+    "A": "About n/2: the leaves",
+    "B": "1",
+    "C": "log n",
+    "D": "n"
+   },
+   "answer": "A",
+   "explanation": "The maximum must be a leaf, and about half the nodes are leaves.",
+   "why": {
+    "A": "Correct: The maximum must be a leaf, and about half the nodes are leaves.",
+    "B": "The root is the minimum.",
+    "C": "Not enough.",
+    "D": "The leaves suffice."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-28",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which data structure would you use to merge k sorted lists efficiently?",
+   "options": {
+    "A": "A min-heap of the current heads",
+    "B": "A stack",
+    "C": "A hash table",
+    "D": "A queue"
+   },
+   "answer": "A",
+   "explanation": "Extract the smallest head and push its next item.",
+   "why": {
+    "A": "Correct: Extract the smallest head and push its next item.",
+    "B": "A stack does not order.",
+    "C": "Hash tables do not order.",
+    "D": "A queue does not order."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-29",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Inserting values 10, 20, 30 into an empty max-heap in order. What is the array?",
+   "options": {
+    "A": "[30, 10, 20]",
+    "B": "[10, 20, 30]",
+    "C": "[30, 20, 10]",
+    "D": "[20, 10, 30]"
+   },
+   "answer": "A",
+   "explanation": "20 sifts above 10, then 30 sifts up past 20 to the root, giving [30, 10, 20].",
+   "why": {
+    "A": "Correct: 20 sifts above 10, then 30 sifts up past 20 to the root, giving [30, 10, 20].",
+    "B": "That would need no swaps.",
+    "C": "Check the sift-up.",
+    "D": "Check the sift-up."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "hp-30",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which is TRUE of a binary heap compared with a BST?",
+   "options": {
+    "A": "A heap guarantees nothing about left versus right children, only parent versus child",
+    "B": "A heap supports ordered iteration",
+    "C": "A heap supports fast search by key",
+    "D": "A heap is always a BST"
+   },
+   "answer": "A",
+   "explanation": "That is why searching is O(n).",
+   "why": {
+    "A": "Correct: That is why searching is O(n).",
+    "B": "Iteration gives no order.",
+    "C": "Search is slow.",
+    "D": "They are different structures."
+   },
+   "topic": "Heaps and priority queues"
+  }
+ ]
+}

@@ -1,0 +1,351 @@
+{
+ "course": "SE",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A function takes 3 independent integer inputs, each with a valid range. How many test cases does robust boundary value analysis (min-1, min, min+1, nominal, max-1, max, max+1 for one variable at a time, others nominal) produce?",
+   "options": {
+    "A": "19",
+    "B": "13",
+    "C": "27",
+    "D": "21"
+   },
+   "answer": "A",
+   "explanation": "Robust BVA with single-fault assumption gives 6n + 1 test cases, so 6*3 + 1 = 19.",
+   "why": {
+    "A": "Correct: Robust BVA with single-fault assumption gives 6n + 1 test cases, so 6*3 + 1 = 19.",
+    "B": "13 is 4n+1 for n = 3 (basic BVA with min, min+, nominal, max-, max); robust BVA adds min-1 and max+1, giving 6n+1.",
+    "C": "27 would be 3^3, the combinations for worst-case testing with three values per variable; robust single-fault BVA varies one variable at a time.",
+    "D": "This is 7n, treating the nominal value as a separate case for every variable; the nominal case is shared, so there is one: 6n+1 = 19."
+   },
+   "topic": "Black Box Testing: Equivalence Partitioning and Boundary Values"
+  },
+  {
+   "id": "sf-002",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Two inputs each have 1 valid and 2 invalid equivalence classes. What is the minimum number of tests so that every class is exercised and each invalid class is tested alone with valid values for the other input?",
+   "options": {
+    "A": "5",
+    "B": "3",
+    "C": "9",
+    "D": "4"
+   },
+   "answer": "A",
+   "explanation": "One test covers both valid classes, and each of the 4 invalid classes needs its own test: 1 + 4 = 5.",
+   "why": {
+    "A": "Correct: One test covers both valid classes, and each of the 4 invalid classes needs its own test: 1 + 4 = 5.",
+    "B": "Three would cover each class of one input only; each invalid class must appear in its own test, and there are 4 invalid classes in total.",
+    "C": "Nine is the full combination 3 x 3 (strong equivalence testing); the minimum needs far fewer because classes are covered independently.",
+    "D": "Four would cover the 4 invalid classes, but one more test with both valid classes is needed to cover the valid combination."
+   },
+   "topic": "Black Box Testing: Equivalence Partitioning and Boundary Values"
+  },
+  {
+   "id": "sf-003",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Requirements are understood up front, but the client wants working core features early. The team builds the core first and adds features in successive releases. Which model is this?",
+   "options": {
+    "A": "Incremental development",
+    "B": "Waterfall",
+    "C": "Throwaway prototyping",
+    "D": "Spiral"
+   },
+   "answer": "A",
+   "explanation": "Incremental development delivers the system in successive working releases, each adding functionality to what was already delivered.",
+   "why": {
+    "A": "Correct: Incremental development delivers the system in successive working releases, each adding functionality to what was already delivered.",
+    "B": "Waterfall delivers a single complete system at the end of the phases, not working releases in successive increments.",
+    "C": "Prototypes are discarded after clarifying requirements; here each increment is retained and extended into the final product.",
+    "D": "The spiral model is driven by repeated risk analysis; the scenario is about staged delivery of known requirements."
+   },
+   "topic": "Software process models"
+  },
+  {
+   "id": "sf-004",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A team has a 120-point backlog and its last three sprints delivered 20, 24 and 28 points. Sprints last 2 weeks. About how long will the backlog take?",
+   "options": {
+    "A": "5 sprints (about 10 weeks)",
+    "B": "3 sprints (6 weeks)",
+    "C": "6 sprints (12 weeks)",
+    "D": "120 sprints"
+   },
+   "answer": "A",
+   "explanation": "Average velocity = (20+24+28)/3 = 24 points per sprint, so 120/24 = 5 sprints = 10 weeks.",
+   "why": {
+    "A": "Correct: Average velocity = (20+24+28)/3 = 24 points per sprint, so 120/24 = 5 sprints = 10 weeks.",
+    "B": "Using the best sprint (28 points) gives about 4.3 sprints; the average velocity of 24 is a fairer basis, giving 5.",
+    "C": "At the average velocity of 24 the backlog needs 120/24 = 5 sprints, not 6.",
+    "D": "This treats one point as one sprint; velocity measures points completed per sprint."
+   },
+   "topic": "Agile and Scrum"
+  },
+  {
+   "id": "sf-005",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A requirement changes. Which artefact shows which design elements, code modules and tests are affected?",
+   "options": {
+    "A": "The requirements traceability matrix",
+    "B": "The Gantt chart",
+    "C": "The burn-down chart",
+    "D": "The glossary"
+   },
+   "answer": "A",
+   "explanation": "A traceability matrix maps each requirement to its design, code and test items, so the impact of a change can be found.",
+   "why": {
+    "A": "Correct: A traceability matrix maps each requirement to its design, code and test items, so the impact of a change can be found.",
+    "B": "A Gantt chart shows task scheduling over time and does not link requirements to design, code and tests.",
+    "C": "A burn-down chart tracks remaining work against time; it has no mapping from requirements to artefacts.",
+    "D": "A glossary defines terms used in the project; it does not link requirements to downstream artefacts."
+   },
+   "topic": "Requirements engineering"
+  },
+  {
+   "id": "sf-006",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "In a use-case diagram, \"Apply discount\" happens only when the customer has a coupon during \"Checkout\". Which relationship connects them?",
+   "options": {
+    "A": "An extend relationship from Apply discount to Checkout",
+    "B": "An include relationship from Checkout to Apply discount",
+    "C": "A generalisation from Apply discount to Checkout",
+    "D": "A composition between the two use cases"
+   },
+   "answer": "A",
+   "explanation": "<<extend>> adds optional, conditional behaviour to a base use case at an extension point.",
+   "why": {
+    "A": "Correct: <<extend>> adds optional, conditional behaviour to a base use case at an extension point.",
+    "B": "Include models mandatory behaviour that is always executed; the discount here is conditional.",
+    "C": "Generalisation models an is-a relation between use cases or actors; applying a discount is not a kind of checkout.",
+    "D": "Composition is a class-diagram relationship between objects, not a relationship between use cases."
+   },
+   "topic": "System modelling and UML"
+  },
+  {
+   "id": "sf-007",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A compiler passes source through a lexer, parser, optimiser and code generator, each reading a stream and writing a stream. Which architectural style is this?",
+   "options": {
+    "A": "Pipe and filter",
+    "B": "Client-server",
+    "C": "Model-View-Controller",
+    "D": "Blackboard"
+   },
+   "answer": "A",
+   "explanation": "Independent processing stages connected by streams, where the output of one is the input of the next, form a pipe-and-filter architecture.",
+   "why": {
+    "A": "Correct: Independent processing stages connected by streams, where the output of one is the input of the next, form a pipe-and-filter architecture.",
+    "B": "Client-server splits work between requesting clients and a serving host; the compiler stages are sequential transformations, not requests.",
+    "C": "MVC separates data, presentation and input handling in interactive applications, which is not the structure of a compiler.",
+    "D": "A blackboard has independent knowledge sources reading and writing shared data opportunistically, not a fixed linear chain of stream transformations."
+   },
+   "topic": "Architectural design"
+  },
+  {
+   "id": "sf-008",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Logging, compression and encryption wrappers must be stacked dynamically on a stream, in any combination, without a subclass for every combination. Which pattern fits?",
+   "options": {
+    "A": "Decorator",
+    "B": "Adapter",
+    "C": "Singleton",
+    "D": "Factory Method"
+   },
+   "answer": "A",
+   "explanation": "Decorator wraps an object in objects with the same interface, adding behaviour dynamically and avoiding subclass explosion.",
+   "why": {
+    "A": "Correct: Decorator wraps an object in objects with the same interface, adding behaviour dynamically and avoiding subclass explosion.",
+    "B": "Adapter converts one interface into another expected by clients; it does not add stackable behaviour.",
+    "C": "Singleton ensures one instance of a class and is unrelated to wrapping objects with extra responsibilities.",
+    "D": "Factory Method defers instantiation to subclasses, which does not solve combining optional behaviours at run time."
+   },
+   "topic": "Design patterns"
+  },
+  {
+   "id": "sf-009",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "A decision table has 3 boolean conditions (8 rules). Whenever C1 is false the action is X regardless of C2 and C3. How many rules remain after combining these?",
+   "options": {
+    "A": "5",
+    "B": "8",
+    "C": "4",
+    "D": "6"
+   },
+   "answer": "A",
+   "explanation": "The 4 rules with C1 = false collapse into 1, and the 4 rules with C1 = true stay: 1 + 4 = 5.",
+   "why": {
+    "A": "Correct: The 4 rules with C1 = false collapse into 1, and the 4 rules with C1 = true stay: 1 + 4 = 5.",
+    "B": "Eight is the uncollapsed table; the four rules with C1 false have the same outcome and merge into one.",
+    "C": "Four rules with C1 false merge into one, but the four rules with C1 true remain, giving 1 + 4 = 5, not 4.",
+    "D": "The C1 false rules (4) become 1 rule, not 2, since C2 and C3 are don't-care values there."
+   },
+   "topic": "Black Box Testing Techniques"
+  },
+  {
+   "id": "sf-010",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Module A calls modules B and C, which are not ready. Which is needed to test A in isolation?",
+   "options": {
+    "A": "Stubs standing in for B and C",
+    "B": "A driver for B and C",
+    "C": "A load generator",
+    "D": "A mutation test suite"
+   },
+   "answer": "A",
+   "explanation": "A stub simulates a missing called module so the caller can be tested, as in top-down integration.",
+   "why": {
+    "A": "Correct: A stub simulates a missing called module so the caller can be tested, as in top-down integration.",
+    "B": "Drivers call a module under test; here A is the caller, and it needs stand-ins for the called modules, not callers.",
+    "C": "A load generator creates volume for performance tests and does not replace missing called modules.",
+    "D": "Mutation testing measures test suite quality by injecting faults, which does not supply missing dependencies."
+   },
+   "topic": "Test levels and strategies"
+  },
+  {
+   "id": "sf-011",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A function has: if (a > 0) { x++; }. A single test with a = 1 gives what coverage?",
+   "options": {
+    "A": "100% statement coverage but 50% branch coverage",
+    "B": "100% statement and 100% branch coverage",
+    "C": "50% statement coverage and 50% branch coverage",
+    "D": "0% branch coverage"
+   },
+   "answer": "A",
+   "explanation": "a = 1 executes every statement but takes only the true branch of the decision; a = 0 would be needed for the false branch.",
+   "why": {
+    "A": "Correct: a = 1 executes every statement but takes only the true branch of the decision; a = 0 would be needed for the false branch.",
+    "B": "The false outcome of the if is never exercised by a = 1, so only one of the two branches is covered.",
+    "C": "The only statement, x++, is executed by the test, so statement coverage is already 100%.",
+    "D": "The true branch of the decision was taken, so one of the two branches is covered."
+   },
+   "topic": "Quality assurance"
+  },
+  {
+   "id": "sf-012",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "The government changes the VAT rate and a billing system must be modified. Which category of maintenance is this?",
+   "options": {
+    "A": "Adaptive maintenance",
+    "B": "Corrective maintenance",
+    "C": "Perfective maintenance",
+    "D": "Preventive maintenance"
+   },
+   "answer": "A",
+   "explanation": "Adaptive maintenance modifies software to keep it working as its environment, such as legislation or platform, changes.",
+   "why": {
+    "A": "Correct: Adaptive maintenance modifies software to keep it working as its environment, such as legislation or platform, changes.",
+    "B": "Corrective maintenance repairs defects; the software was not faulty, the external rules changed.",
+    "C": "Perfective maintenance improves features or performance, not responding to an external change.",
+    "D": "Preventive maintenance restructures code to avoid future problems; here the trigger is a present change in the environment."
+   },
+   "topic": "Software evolution and maintenance"
+  },
+  {
+   "id": "sf-013",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "Basic COCOMO (organic mode) uses effort = 2.4 x (KLOC)^1.05 person-months. About how much effort does a 32 KLOC product need?",
+   "options": {
+    "A": "About 91 person-months",
+    "B": "About 77 person-months",
+    "C": "About 4,096 person-months",
+    "D": "About 33 person-months"
+   },
+   "answer": "A",
+   "explanation": "32^1.05 = e^(1.05 ln 32), about 38.06; multiplied by 2.4 gives about 91 person-months.",
+   "why": {
+    "A": "Correct: 32^1.05 = e^(1.05 ln 32), about 38.06; multiplied by 2.4 gives about 91 person-months.",
+    "B": "This is 2.4 x 32, ignoring the exponent 1.05; the exponent makes the effort grow slightly faster than size.",
+    "C": "This raises 32 to the power 2.4 (32^2.4 = 2^12) instead of multiplying 2.4 by 32^1.05; the constants are swapped.",
+    "D": "This is 32 plus the exponent, which has no basis in the model; effort is 2.4 times 32 to the 1.05."
+   },
+   "topic": "Project management and estimation"
+  },
+  {
+   "id": "sf-014",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Tasks: A (3 days), B (4) and C (2) both follow A, and D (5) follows both B and C. How much slack does C have?",
+   "options": {
+    "A": "2 days",
+    "B": "0 days",
+    "C": "3 days",
+    "D": "5 days"
+   },
+   "answer": "A",
+   "explanation": "The critical path A-B-D = 12 days; the path through C = 3+2+5 = 10, so C can slip by 12 - 10 = 2 days.",
+   "why": {
+    "A": "Correct: The critical path A-B-D = 12 days; the path through C = 3+2+5 = 10, so C can slip by 12 - 10 = 2 days.",
+    "B": "C is not on the critical path A-B-D (12 days); path A-C-D takes only 10 days, so C has float.",
+    "C": "This takes the difference between C and A durations; slack is the difference between the longest path and the path through C (12 - 10).",
+    "D": "This equals the duration of D; slack is a difference of path lengths, not a duration of a successor task."
+   },
+   "topic": "Project management and estimation"
+  },
+  {
+   "id": "sf-015",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "The current release is 2.4.7 and the next one removes a public API function that clients use. Under semantic versioning, which version is next?",
+   "options": {
+    "A": "3.0.0",
+    "B": "2.4.8",
+    "C": "2.5.0",
+    "D": "2.4.7-rc1"
+   },
+   "answer": "A",
+   "explanation": "Breaking changes raise the major version and reset minor and patch: 3.0.0.",
+   "why": {
+    "A": "Correct: Breaking changes raise the major version and reset minor and patch: 3.0.0.",
+    "B": "A patch increment is only for backward-compatible bug fixes; removing a public API is a breaking change.",
+    "C": "A minor increment indicates backward-compatible new functionality; breaking changes require a major version.",
+    "D": "A release candidate suffix marks a pre-release of the same version number; it does not communicate an incompatible change."
+   },
+   "topic": "Configuration management"
+  }
+ ]
+}

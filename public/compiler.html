@@ -339,7 +339,7 @@ function assembleWebCode() {
     ME = await r.json();
   } catch { ME = null; }
   $('userBox').innerHTML = ME
-    ? `<span class="s" style="color:var(--muted);margin-right:10px">${ME.name}</span><a class="btn btn-ghost btn-sm" href="${ME.role === 'free' ? '/open' : '/dashboard'}">${ME.role === 'free' ? 'Open portal' : 'My portal'}</a>`
+    ? `<span class="s" style="color:var(--muted);margin-right:10px">${ME.name}</span><a class="btn btn-ghost btn-sm" href="/home">My Account</a>`
     : '<a class="btn btn-ghost btn-sm" href="/login" style="margin-right:8px">Login</a><a class="btn btn-primary btn-sm" href="/open#signup">Get Started</a>';
   // Signing in is required to use the compiler - browsing in is not enough.
   if (!ME) { $('gateWrap').style.display = ''; return; }
@@ -552,7 +552,7 @@ async function run() {
   btn.textContent = 'Run';
 }
 </script>
-<script src="/js/public-navigation.js?v3"></script>
+<script src="/js/public-navigation.js?v4"></script>
 <footer class="public-footer" aria-label="Site footer">
   <div class="foot-in">
     <div class="foot-brand">

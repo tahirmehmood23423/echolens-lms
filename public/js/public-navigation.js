@@ -25,6 +25,17 @@
   window.addEventListener('popstate', update);
   window.addEventListener('hashchange', update);
 
+  /* ── "My Account" link for signed-in visitors ───────────── */
+  if (location.pathname !== '/home' && !nav.querySelector('a[href="/home"]')) {
+    fetch('/api/auth/me', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : null).then(me => {
+      if (!me || !me.id || nav.querySelector('a[href="/home"]')) return;
+      const a = document.createElement('a');
+      a.className = 'nlink'; a.href = '/home'; a.textContent = 'My Account';
+      const slot = nav.querySelector('.public-nav-account');
+      if (slot) nav.insertBefore(a, slot); else nav.appendChild(a);
+    }).catch(() => {});
+  }
+
   /* ── Hamburger menu ───────────────────────────────────── */
   const burger = document.createElement('button');
   burger.className = 'nav-burger';

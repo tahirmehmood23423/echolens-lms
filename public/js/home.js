@@ -75,12 +75,12 @@
           })),
           { text: 'Pick a career path to get a personal roadmap.', href: '/career', label: 'Explore career paths' }, 'career');
       }),
-      run('nsct', '/api/nsct/me/dashboard', (nsct) => {
+      run('nsct', '/api/nsct/me/summary', (nsct) => {
         if (nsct && nsct._error) return errorCard('NSCT prep');
         const products = (nsct.access && nsct.access.products) || [];
-        const attempts = (nsct.attempts || []).length;
-        const pending = (nsct.open_tests || []).length;
-        const plan = products.length ? products.join(', ').replace(/_/g, ' ') : 'free';
+        const attempts = nsct.diagnostic_attempts || 0;
+        const pending = nsct.open_tests || 0;
+        const plan = products.length ? products.join(', ').replace(/_/g, ' ') : (nsct.access && nsct.access.has_paid ? 'enrolled' : 'free');
         return section('NSCT prep', 'Practice MCQs, tests and mock exams.',
           ['Plan: ' + plan, attempts + ' diagnostic attempt' + (attempts === 1 ? '' : 's')],
           [item('NSCT practice portal', pending ? 'You have an unfinished test' : 'Open your tests, notes and results', null, '/nsct/app', pending ? 'Resume' : 'Open NSCT')], { text: '' }, 'nsct');

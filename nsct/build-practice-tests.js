@@ -3,7 +3,9 @@
 /**
  * Builds the NSCT practice tests from the question pools.
  *
- *   base          -> 3 course mocks of 50 per course + 3 subtopic tests of 10 per topic
+ *   base          -> core courses: 3 course mocks of 50 + 3 subtopic tests of 10 per topic
+ *                    domain courses: 1 subtopic test of 10 per topic, and one 45-MCQ domain test per
+ *                    programme (15 from each of its 3 courses, slot 'mock')
  *   standard_full -> 3 full NSCT mocks per programme (45 Section I + 15 Section II)
  *   premium       -> course mocks 4-10 + subtopic tests 4-10 (hard)
  *   premium_full  -> full NSCT mocks 4-10 per programme (hard)
@@ -19,8 +21,8 @@
 
 const { PROGRAMMES } = require('./domain-courses');
 
-const SIZES = { course_mock: 50, subtopic_test: 10, full_mock_core: 45, full_mock_domain_per_course: 5 };
-const DURATION_MIN = { course_mock: 100, subtopic_test: 20, full_mock: 120 };
+const SIZES = { course_mock: 50, subtopic_test: 10, full_mock_core: 45, full_mock_domain_per_course: 5, domain_test_per_course: 15 };
+const DURATION_MIN = { course_mock: 100, subtopic_test: 20, full_mock: 120, domain_test: 90 };
 const TIER_SEQ = { base: [1, 2, 3], premium: [4, 5, 6, 7, 8, 9, 10] };
 const FULL_SEQ = { standard_full: [1, 2, 3], premium_full: [4, 5, 6, 7, 8, 9, 10] };
 
@@ -60,7 +62,9 @@ function roundRobinByTopic(questions, topicOrder) {
 /** Course mocks + subtopic tests for one course from one pool. */
 function planCourseTier(course, pool, tier, report) {
   if (!pool.length) return [];
-  const seqs = TIER_SEQ[tier];
+  // Domain (Section II) courses get one subtopic test per topic in the base tier and no course mocks.
+  const domainBase = course.section === 'II' && tier === 'base';
+  const seqs = domainBase ? [1] : TIER_SEQ[tier];
   const topics = testableTopics(course);
   const topicOrder = new Map(topics.map((t, i) => [t.id, i]));
   const tests = [];
@@ -86,6 +90,8 @@ function planCourseTier(course, pool, tier, report) {
     });
   });
 
+  if (domainBase) return tests;
+
   // Course mocks: slot 'mock' plus anything the subtopic tests did not take.
   const rest = pool.filter((q) => !used.has(q.id) && q.slot !== 'subtopic');
   const ordered = roundRobinByTopic(rest, topicOrder);
@@ -99,6 +105,32 @@ function planCourseTier(course, pool, tier, report) {
       code: `NSCT-CM-${course.code}-${seq}`, kind: 'course_mock', tier, seq, course_code: course.code,
       title: `${course.name}: Course Mock ${seq}`, duration_minutes: DURATION_MIN.course_mock,
       question_ids: slice.map((q) => q.id),
+    });
+  });
+  return tests;
+}
+
+/** One domain test per programme: 15 'mock'-slot questions from each of its 3 courses. */
+function planDomainTests(courses, report) {
+  const byCode = new Map(courses.map((c) => [c.code, c]));
+  const tests = [];
+  PROGRAMMES.forEach((p) => {
+    const n = SIZES.domain_test_per_course;
+    const ids = [];
+    let ok = true;
+    p.courses.forEach((pc) => {
+      const c = byCode.get(pc.code);
+      const pool = c ? c.questions.filter((q) => q.pool === 'base' && q.slot === 'mock') : [];
+      const order = new Map(c ? [...c.topics].sort((a, b) => a.sort_order - b.sort_order).map((t, i) => [t.id, i]) : []);
+      const slice = roundRobinByTopic(pool, order).slice(0, n);
+      if (slice.length < n) { ok = false; report.push(`${p.code}/${pc.code} base domain test: ${slice.length}/${n}`); }
+      ids.push(...slice.map((q) => q.id));
+    });
+    if (!ok) return;
+    tests.push({
+      code: `NSCT-DT-${p.code}`, kind: 'domain_test', tier: 'base', seq: 1, programme: p.code,
+      title: `${p.name}: Domain Test (all 3 courses)`, duration_minutes: DURATION_MIN.domain_test,
+      question_ids: ids,
     });
   });
   return tests;
@@ -167,6 +199,7 @@ function planAllTests(courses) {
     tests.push(...planCourseTier(c, c.questions.filter((q) => q.pool === 'base'), 'base', report));
     tests.push(...planCourseTier(c, c.questions.filter((q) => q.pool === 'premium'), 'premium', report));
   });
+  tests.push(...planDomainTests(courses, report));
   tests.push(...planFullMocks(courses, 'standard_full', report));
   tests.push(...planFullMocks(courses, 'premium_full', report));
   return { tests, report };
@@ -175,7 +208,7 @@ function planAllTests(courses) {
 /** Tests a buyer of each package sees (full mocks: one programme's version). */
 function packageTests(tests, pkg, programme) {
   const tiers = { single: ['base'], standard: ['base', 'standard'], premium: ['base', 'standard', 'premium'] }[pkg];
-  return tests.filter((t) => tiers.includes(t.tier) && (t.kind !== 'full_mock' || t.programme === programme));
+  return tests.filter((t) => tiers.includes(t.tier) && (!['full_mock', 'domain_test'].includes(t.kind) || t.programme === programme));
 }
 
 /** Question ids placed more than once within one package's tests. */
@@ -245,14 +278,14 @@ async function buildPracticeTests(db, { dryRun = false, log = console.log } = {}
   }
 
   const count = (k, tier) => tests.filter((t) => t.kind === k && t.tier === tier).length;
-  log(`Practice tests: base ${count('course_mock', 'base')} course mocks, ${count('subtopic_test', 'base')} subtopic tests; `
+  log(`Practice tests: base ${count('course_mock', 'base')} course mocks, ${count('subtopic_test', 'base')} subtopic tests, ${count('domain_test', 'base')} domain tests; `
     + `standard ${count('full_mock', 'standard')} full mocks; premium ${count('course_mock', 'premium')} course mocks, `
     + `${count('subtopic_test', 'premium')} subtopic tests, ${count('full_mock', 'premium')} full mocks.`);
   log(`Incomplete (not built): ${report.length}`);
   return { tests, report };
 }
 
-module.exports = { testableTopics, planAllTests, planCourseTier, planFullMocks, packageTests, duplicatesInPackage, buildPracticeTests, SIZES };
+module.exports = { testableTopics, planAllTests, planDomainTests, planCourseTier, planFullMocks, packageTests, duplicatesInPackage, buildPracticeTests, SIZES };
 
 if (require.main === module) {
   const db = require('../db');

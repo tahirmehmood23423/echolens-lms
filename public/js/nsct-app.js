@@ -592,7 +592,7 @@ async function showResults(attemptId) {
 
     // Pricing CTA (diagnostic only); course tests link back to their course
     if (isDiag) html += renderPricingBlock();
-    else if (data.test.kind === 'full_mock') html += '<p><a class="btn btn-teal" href="#mocks">Back to full mocks</a></p>';
+    else if (data.test.kind === 'full_mock' || data.test.kind === 'domain_test') html += '<p><a class="btn btn-teal" href="#mocks">Back to full mocks</a></p>';
     else html += '<p><a class="btn btn-teal" href="#lesson/' + esc(Object.keys(data.by_course)[0] || '') + '">Back to the course</a></p>';
 
     area.innerHTML = html;

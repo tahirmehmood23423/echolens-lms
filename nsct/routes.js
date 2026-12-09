@@ -412,7 +412,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
         const { rows } = await db.query('SELECT programme FROM nsct_profiles WHERE user_id = $1', [req.nsctUser.id]).catch(() => ({ rows: [] }));
         programme = rows[0] && rows[0].programme ? String(rows[0].programme).toUpperCase() : '';
       }
-      const tests = await testsWithStatus(req.nsctUser.id, "t.kind = 'full_mock'", []);
+      const tests = await testsWithStatus(req.nsctUser.id, "t.kind IN ('full_mock', 'domain_test')", []);
       const programmes = [...new Set(tests.map((t) => t.programme))].sort();
       if (!programmes.includes(programme)) programme = programmes.includes('CS') ? 'CS' : (programmes[0] || '');
       res.json({
@@ -430,7 +430,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
   router.post('/tests/:code/start', nsctAuth, async (req, res) => {
     try {
       const { rows: [test] } = await db.query(`
-        SELECT t.id, t.code, t.title, t.kind, t.tier, t.duration_minutes, t.max_attempts_free, c.code AS course_code
+        SELECT t.id, t.code, t.title, t.kind, t.tier, t.duration_minutes, t.max_attempts_free, t.programme, c.code AS course_code
         FROM nsct_tests t LEFT JOIN nsct_courses c ON c.id = t.course_id
         WHERE t.code = $1 AND t.kind IS NOT NULL AND t.tier <> 'retired'`, [req.params.code]);
       if (!test) return res.status(404).json({ error: 'Test not found.' });

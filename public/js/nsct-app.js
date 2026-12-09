@@ -85,6 +85,7 @@ function route() {
   if (view === 'discuss' && params[0]) return showDiscuss(params[0]);
   if (view === 'dashboard') return showDashboard();
   if (view === 'mocks') return showFullMocks(params[0]);
+  if (view === 'programme' && params[0]) return showProgramme(params[0].toUpperCase());
   if (view === 'admin') return showAdmin();
   showDiagnosticIntro();
 }
@@ -617,42 +618,97 @@ function testButton(t, label) {
   return html;
 }
 
+function courseTestsHtml(data, opts) {
+  opts = opts || {};
+  const mocks = data.tests.filter(t => t.kind === 'course_mock');
+  const subtopic = data.tests.filter(t => t.kind === 'subtopic_test');
+  let html = '<div class="course-tests-section">';
+  if (!opts.noHeading) html += '<div class="course-topics-heading">Practice Tests</div>';
+  html += '<p class="course-tests-note">Every answer comes with an explanation and the reason each wrong option is wrong. No question repeats across your package.</p>';
+  if (data.tests.some(t => t.locked)) html += '<p class="course-tests-note"><strong>Locked:</strong> unlock this course with Single Course (Rs 500) or Bundle of 5 (Rs 1,500), or every course with Standard (Rs 2,500). <a href="/nsct#pricing">See plans</a></p>';
+  if (mocks.length) {
+    html += '<div class="course-tests-group"><div class="course-tests-label">Course mocks · 50 MCQs · 100 min</div><div class="test-chip-row">';
+    mocks.forEach(t => { html += testButton(t, 'Mock ' + t.seq + (t.tier === 'premium' ? ' ★' : '')); });
+    html += '</div></div>';
+  }
+  if (subtopic.length) {
+    const byTopic = new Map();
+    subtopic.forEach(t => {
+      if (!byTopic.has(t.topic_id)) byTopic.set(t.topic_id, { title: t.topic_title, sort: t.topic_sort, tests: [] });
+      byTopic.get(t.topic_id).tests.push(t);
+    });
+    html += '<div class="course-tests-group"><div class="course-tests-label">Subtopic tests · 10 MCQs · 20 min</div>';
+    [...byTopic.values()].sort((a, b) => a.sort - b.sort).forEach(g => {
+      html += '<div class="subtopic-test-row"><div class="subtopic-test-title">' + esc(g.title) + '</div><div class="test-chip-row">';
+      g.tests.sort((a, b) => a.seq - b.seq).forEach(t => {
+        // Domain courses have one test per subtopic, so label it by name rather than "Test 1".
+        html += testButton(t, (subtopic.length === byTopic.size ? 'Start test' : 'Test ' + t.seq) + (t.tier === 'premium' ? ' ★' : ''));
+      });
+      html += '</div></div>';
+    });
+    html += '</div>';
+  }
+  if (data.tests.some(t => t.tier === 'premium')) html += '<p class="course-tests-note">★ Premium tests use hard questions.</p>';
+  html += '</div>';
+  return html;
+}
+
 async function loadCourseTests(code) {
   const box = document.getElementById('courseTests');
   if (!box) return;
   try {
     const data = await api('/courses/' + code + '/tests');
     if (!data.tests.length) return;
-    const mocks = data.tests.filter(t => t.kind === 'course_mock');
-    const subtopic = data.tests.filter(t => t.kind === 'subtopic_test');
-    let html = '<div class="course-tests-section">';
-    html += '<div class="course-topics-heading">Practice Tests</div>';
-    html += '<p class="course-tests-note">Every answer comes with an explanation and the reason each wrong option is wrong. No question repeats across your package.</p>';
-    if (data.tests.some(t => t.locked)) html += '<p class="course-tests-note"><strong>Locked:</strong> unlock this course with Single Course (Rs 500) or Bundle of 5 (Rs 1,500), or every course with Standard (Rs 2,500). <a href="/nsct#pricing">See plans</a></p>';
-    if (mocks.length) {
-      html += '<div class="course-tests-group"><div class="course-tests-label">Course mocks · 50 MCQs · 100 min</div><div class="test-chip-row">';
-      mocks.forEach(t => { html += testButton(t, 'Mock ' + t.seq + (t.tier === 'premium' ? ' ★' : '')); });
-      html += '</div></div>';
+    let link = '';
+    const course = (coursesCache || []).find(c => c.code === code);
+    if (course && course.section === 'II') {
+      const prog = String(course.programme || '').split(',')[0];
+      link = '<a class="btn btn-primary programme-test-link" href="#programme/' + esc(prog) + '">Take the ' + esc(PROGRAMME_NAMES[prog] || prog) + ' domain test (all 3 courses) &rsaquo;</a>';
     }
-    if (subtopic.length) {
-      const byTopic = new Map();
-      subtopic.forEach(t => {
-        if (!byTopic.has(t.topic_id)) byTopic.set(t.topic_id, { title: t.topic_title, sort: t.topic_sort, tests: [] });
-        byTopic.get(t.topic_id).tests.push(t);
-      });
-      html += '<div class="course-tests-group"><div class="course-tests-label">Subtopic tests · 10 MCQs · 20 min</div>';
-      [...byTopic.values()].sort((a, b) => a.sort - b.sort).forEach(g => {
-        html += '<div class="subtopic-test-row"><div class="subtopic-test-title">' + esc(g.title) + '</div><div class="test-chip-row">';
-        g.tests.sort((a, b) => a.seq - b.seq).forEach(t => { html += testButton(t, 'Test ' + t.seq + (t.tier === 'premium' ? ' ★' : '')); });
-        html += '</div></div>';
-      });
-      html += '</div>';
-    }
-    if (data.tests.some(t => t.tier === 'premium')) html += '<p class="course-tests-note">★ Premium tests use hard questions.</p>';
-    html += '</div>';
-    box.innerHTML = html;
+    box.innerHTML = link + courseTestsHtml(data);
   } catch (ex) {
     box.innerHTML = '';
+  }
+}
+
+// ---- PROGRAMME PAGE: the programme's domain test plus every course and every test in it ----
+async function showProgramme(code) {
+  showView('study');
+  renderStudySidebar(null);
+  const area = document.getElementById('studyMain');
+  area.innerHTML = '<p class="text-center">Loading...</p>';
+  if (!currentUser) { window.location.href = '/login'; return; }
+  try {
+    const [courses, mocks] = await Promise.all([
+      getCoursesCached(),
+      api('/full-mocks?programme=' + encodeURIComponent(code)).catch(() => ({ tests: [] })),
+    ]);
+    const list = courses.filter(c => c.section === 'II' && String(c.programme || '').split(',').includes(code));
+    const results = await Promise.all(list.map(c => api('/courses/' + c.code + '/tests').catch(() => ({ tests: [] }))));
+    const domainTests = (mocks.tests || []).filter(t => t.kind === 'domain_test');
+    let html = '<div class="lesson-body" style="max-width:860px">';
+    html += '<h1 style="color:var(--navy); margin-bottom:6px;">' + esc(PROGRAMME_NAMES[code] || code) + '</h1>';
+    html += '<p style="color:var(--gray-500); margin-bottom:16px;">Domain Core (Section II): ' + list.length + ' courses. Every test in each course is listed below.</p>';
+    html += '<div class="programme-domain-test"><h3 style="margin:0 0 4px;">Domain test (all ' + list.length + ' courses combined)</h3>';
+    if (domainTests.length) {
+      domainTests.forEach(t => {
+        html += '<div class="full-mock-row"><div><strong>' + esc(t.title) + '</strong><div style="color:var(--gray-500); font-size:0.85rem;">' + t.question_count + ' MCQs · ' + t.duration_minutes + ' min'
+          + (t.attempts ? ' · best ' + t.best + '/' + t.question_count : '') + '</div></div><div>'
+          + testButton(t, t.locked ? 'Locked' : t.in_progress ? 'Resume' : t.attempts ? 'Retake' : 'Start') + '</div></div>';
+      });
+      if (domainTests.some(t => t.locked)) html += '<p class="course-tests-note">Included in Standard (Rs 2,500), or buy all ' + list.length + ' courses of this programme. <a href="/nsct#pricing">See plans</a></p>';
+    } else {
+      html += '<div class="alert alert-info">The domain test is being prepared and will appear here.</div>';
+    }
+    html += '</div>';
+    list.forEach((c, i) => {
+      html += '<h2 class="programme-course-title"><a href="#lesson/' + esc(c.code) + '">' + esc(c.name) + '</a></h2>';
+      html += results[i].tests.length ? courseTestsHtml(results[i], { noHeading: true }) : '<p class="course-tests-note">No tests added yet.</p>';
+    });
+    html += '</div>';
+    area.innerHTML = html;
+  } catch (ex) {
+    area.innerHTML = '<div class="alert alert-error">' + esc(ex.message) + '</div>';
   }
 }
 
@@ -759,7 +815,8 @@ async function renderStudySidebar(activeCode) {
       + '<span class="study-course-dot" style="background:var(--teal);"></span><span class="study-course-name">Full NSCT Mocks</span></div>';
     const groups = groupCourses(courses);
     groups.forEach(g => {
-    if (groups.length > 1) html += '<div class="study-group-label">' + esc(g.label) + '</div>';
+    if (groups.length > 1) html += g.key === 'core' ? '<div class="study-group-label">' + esc(g.label) + '</div>'
+      : '<div class="study-group-label study-group-link" onclick="location.hash=\'#programme/' + esc(g.key) + '\'" title="All courses and tests in this programme">' + esc(g.label) + ' &rsaquo;</div>';
     g.courses.forEach(c => {
       const isActive = c.code === activeCode;
       const meta = courseMeta(c.code);
@@ -788,7 +845,7 @@ async function showLessons() {
     let html = '<h2 style="color:var(--navy); margin-bottom:8px;">Sample Lessons</h2>';
     html += '<p class="mb-24" style="color:var(--gray-500);">One free topic per course. Computing Core courses are common to every programme; Domain Core courses are grouped by your BS programme.</p>';
     groupCourses(data.courses).forEach(g => {
-    html += '<h3 class="course-group-title">' + esc(g.label) + ' <span class="course-group-sub">' + esc(g.sub) + '</span></h3>';
+    html += '<h3 class="course-group-title">' + (g.key === 'core' ? esc(g.label) : '<a href="#programme/' + esc(g.key) + '">' + esc(g.label) + ' &rsaquo;</a>') + ' <span class="course-group-sub">' + esc(g.sub) + '</span></h3>';
     html += '<div class="course-grid">';
     g.courses.forEach(c => {
       const free = c.topics.find(t => t.is_free);

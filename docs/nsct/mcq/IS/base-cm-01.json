@@ -1,0 +1,726 @@
+{
+ "course": "IS",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-001",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A startup stores SHA-256(password) for every user with no salt. A breach leaks the table. Which statement is the most accurate?",
+   "options": {
+    "A": "Attackers can crack common passwords fast and spot users with identical passwords",
+    "B": "The passwords are safe because SHA-256 is strong",
+    "C": "Only the salt needs changing",
+    "D": "Nothing can be learned from equal hashes"
+   },
+   "answer": "A",
+   "explanation": "Unsalted fast hashes allow bulk cracking and reveal duplicates.",
+   "why": {
+    "A": "Correct: Unsalted fast hashes allow bulk cracking and reveal duplicates.",
+    "B": "SHA-256 is too fast for password storage.",
+    "C": "There is no salt to change.",
+    "D": "Equal hashes expose equal passwords."
+   },
+   "topic": "Storing Passwords Safely"
+  },
+  {
+   "id": "cm-002",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which change gives the largest security improvement for the startup above?",
+   "options": {
+    "A": "Switch to Argon2id or bcrypt with a unique salt per user",
+    "B": "Switch to MD5",
+    "C": "Add a longer username",
+    "D": "Store passwords reversibly encrypted"
+   },
+   "answer": "A",
+   "explanation": "Slow, salted hashing makes each guess costly.",
+   "why": {
+    "A": "Correct: Slow, salted hashing makes each guess costly.",
+    "B": "MD5 is weaker.",
+    "C": "Usernames do not help.",
+    "D": "Reversible storage is worse."
+   },
+   "topic": "Storing Passwords Safely"
+  },
+  {
+   "id": "cm-003",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A login form returns \"no such user\" for unknown emails and \"wrong password\" for known ones. What is the weakness?",
+   "options": {
+    "A": "It allows account enumeration",
+    "B": "It speeds up logins",
+    "C": "It leaks the salt",
+    "D": "It breaks hashing"
+   },
+   "answer": "A",
+   "explanation": "Use one generic message for both cases.",
+   "why": {
+    "A": "Correct: Use one generic message for both cases.",
+    "B": "Speed is unaffected.",
+    "C": "Salts are not revealed.",
+    "D": "Hashing is unaffected."
+   },
+   "topic": "Storing Passwords Safely"
+  },
+  {
+   "id": "cm-004",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A system uses a pepper stored in an environment variable and per-user salts in the database. What does the pepper add?",
+   "options": {
+    "A": "Protection when only the database is leaked",
+    "B": "Protection against all attacks",
+    "C": "Faster verification",
+    "D": "Shorter hashes"
+   },
+   "answer": "A",
+   "explanation": "The attacker lacks the secret value.",
+   "why": {
+    "A": "Correct: The attacker lacks the secret value.",
+    "B": "It does not stop everything.",
+    "C": "It does not speed anything.",
+    "D": "Hash length is unchanged."
+   },
+   "topic": "Storing Passwords Safely"
+  },
+  {
+   "id": "cm-005",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A hospital ransomware attack encrypts patient records so staff cannot open them. Which CIA property is hit directly?",
+   "options": {
+    "A": "Availability",
+    "B": "Confidentiality",
+    "C": "Integrity only",
+    "D": "Non-repudiation"
+   },
+   "answer": "A",
+   "explanation": "Access to the data is denied.",
+   "why": {
+    "A": "Correct: Access to the data is denied.",
+    "B": "No data was disclosed at first.",
+    "C": "Data was locked, not altered.",
+    "D": "Not a CIA property."
+   },
+   "topic": "Security principles and the CIA triad"
+  },
+  {
+   "id": "cm-006",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "An employee emails a patient list to a personal address. Which property is violated?",
+   "options": {
+    "A": "Confidentiality",
+    "B": "Availability",
+    "C": "Integrity",
+    "D": "Accountability only"
+   },
+   "answer": "A",
+   "explanation": "Unauthorised disclosure.",
+   "why": {
+    "A": "Correct: Unauthorised disclosure.",
+    "B": "The data is still available.",
+    "C": "The data is unchanged.",
+    "D": "Accountability helps trace it."
+   },
+   "topic": "Security principles and the CIA triad"
+  },
+  {
+   "id": "cm-007",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A clerk without approval raises their own salary in the payroll database. Which property is violated?",
+   "options": {
+    "A": "Integrity",
+    "B": "Confidentiality",
+    "C": "Availability",
+    "D": "Encryption"
+   },
+   "answer": "A",
+   "explanation": "Unauthorised modification.",
+   "why": {
+    "A": "Correct: Unauthorised modification.",
+    "B": "No data was disclosed.",
+    "C": "The system still works.",
+    "D": "Not a CIA property."
+   },
+   "topic": "Security principles and the CIA triad"
+  },
+  {
+   "id": "cm-008",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Giving a student only read access to the grades table is an example of which principle?",
+   "options": {
+    "A": "Least privilege",
+    "B": "Defence in depth",
+    "C": "Security through obscurity",
+    "D": "Single sign-on"
+   },
+   "answer": "A",
+   "explanation": "Access matches the need.",
+   "why": {
+    "A": "Correct: Access matches the need.",
+    "B": "Layers are different.",
+    "C": "Hiding is different.",
+    "D": "Login convenience is different."
+   },
+   "topic": "Security principles and the CIA triad"
+  },
+  {
+   "id": "cm-009",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "You must encrypt a 2 GB backup file for a trusted partner who already shares a secret key. Which is the best choice?",
+   "options": {
+    "A": "AES in an authenticated mode such as GCM",
+    "B": "RSA-2048 directly",
+    "C": "MD5",
+    "D": "Caesar cipher"
+   },
+   "answer": "A",
+   "explanation": "Symmetric ciphers are fast for bulk data.",
+   "why": {
+    "A": "Correct: Symmetric ciphers are fast for bulk data.",
+    "B": "RSA is too slow and size-limited.",
+    "C": "MD5 is not encryption.",
+    "D": "Caesar is trivial to break."
+   },
+   "topic": "Symmetric cryptography"
+  },
+  {
+   "id": "cm-010",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Two identical 16-byte plaintext blocks encrypt to identical ciphertext blocks. Which mode is most likely used?",
+   "options": {
+    "A": "ECB",
+    "B": "CBC with a random IV",
+    "C": "CTR with a unique nonce",
+    "D": "GCM"
+   },
+   "answer": "A",
+   "explanation": "ECB encrypts each block independently.",
+   "why": {
+    "A": "Correct: ECB encrypts each block independently.",
+    "B": "CBC randomises with an IV.",
+    "C": "CTR randomises with the nonce.",
+    "D": "GCM randomises too."
+   },
+   "topic": "Symmetric cryptography"
+  },
+  {
+   "id": "cm-011",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "How many keys do 20 employees need so every pair can talk using separate symmetric keys?",
+   "options": {
+    "A": "190",
+    "B": "20",
+    "C": "40",
+    "D": "400"
+   },
+   "answer": "A",
+   "explanation": "20 × 19 / 2 = 190, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: 20 × 19 / 2 = 190, which is why this is the right answer.",
+    "B": "One per person is not pairwise.",
+    "C": "Two per person is not pairwise.",
+    "D": "That counts ordered pairs with self."
+   },
+   "topic": "Symmetric cryptography"
+  },
+  {
+   "id": "cm-012",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Encrypting with AES-CBC but no MAC allows which attack?",
+   "options": {
+    "A": "Undetected tampering, since ciphertext changes may produce controlled plaintext changes",
+    "B": "Faster brute force",
+    "C": "Key recovery from ciphertext alone",
+    "D": "Port scanning"
+   },
+   "answer": "A",
+   "explanation": "Add authentication, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: Add authentication, which is why this is the right answer.",
+    "B": "The key space is the same.",
+    "C": "Ciphertext alone does not give the key.",
+    "D": "Unrelated in this situation."
+   },
+   "topic": "Symmetric cryptography"
+  },
+  {
+   "id": "cm-013",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Alice wants to send Bob a confidential message and prove it came from her. What does she use?",
+   "options": {
+    "A": "Bob's public key to encrypt and her private key to sign",
+    "B": "Her public key to encrypt",
+    "C": "Bob's private key to sign",
+    "D": "A shared hash"
+   },
+   "answer": "A",
+   "explanation": "Encryption protects secrecy; the signature proves origin.",
+   "why": {
+    "A": "Correct: Encryption protects secrecy; the signature proves origin.",
+    "B": "Her public key would not protect it for Bob.",
+    "C": "Only Bob has his private key.",
+    "D": "Hashes alone prove nothing about the sender."
+   },
+   "topic": "Asymmetric cryptography"
+  },
+  {
+   "id": "cm-014",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Why does HTTPS use RSA or ECDHE only to establish a session key?",
+   "options": {
+    "A": "Symmetric ciphers are much faster for the data",
+    "B": "RSA cannot encrypt anything",
+    "C": "Symmetric keys are public",
+    "D": "It is required by law"
+   },
+   "answer": "A",
+   "explanation": "Hybrid encryption, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: Hybrid encryption, which is why this is the right answer.",
+    "B": "RSA can encrypt small data.",
+    "C": "Symmetric keys are secret.",
+    "D": "It is a design choice."
+   },
+   "topic": "Asymmetric cryptography"
+  },
+  {
+   "id": "cm-015",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A private key leaks. What is the correct response?",
+   "options": {
+    "A": "Revoke the certificate, generate a new key pair and reissue",
+    "B": "Keep using it",
+    "C": "Hash it",
+    "D": "Share it"
+   },
+   "answer": "A",
+   "explanation": "The old key can no longer be trusted.",
+   "why": {
+    "A": "Correct: The old key can no longer be trusted.",
+    "B": "The key is compromised.",
+    "C": "Hashing does not undo exposure.",
+    "D": "Sharing worsens it."
+   },
+   "topic": "Asymmetric cryptography"
+  },
+  {
+   "id": "cm-016",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A browser shows a warning that a site's certificate was issued by an unknown authority. What is the most likely cause?",
+   "options": {
+    "A": "The chain does not lead to a trusted root, perhaps a self-signed certificate",
+    "B": "The site is too fast",
+    "C": "The user has a short password",
+    "D": "The cookie is large"
+   },
+   "answer": "A",
+   "explanation": "The browser cannot verify the binding.",
+   "why": {
+    "A": "Correct: The browser cannot verify the binding.",
+    "B": "Speed is irrelevant.",
+    "C": "Passwords are unrelated.",
+    "D": "Cookies are unrelated."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "cm-017",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A signed PDF is altered by one character. What happens at verification?",
+   "options": {
+    "A": "The hash differs and the signature check fails",
+    "B": "The signature stays valid",
+    "C": "The private key is revealed",
+    "D": "The PDF is deleted"
+   },
+   "answer": "A",
+   "explanation": "Integrity is protected, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: Integrity is protected, which is why this is the right answer.",
+    "B": "The signature protects integrity.",
+    "C": "Keys remain secret.",
+    "D": "Nothing is deleted."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "cm-018",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Why does a signature cover a hash of the document instead of the document itself?",
+   "options": {
+    "A": "It is faster and gives a fixed-size input to the signing operation",
+    "B": "Documents cannot be signed",
+    "C": "Hashes are secret",
+    "D": "Signing needs a salt"
+   },
+   "answer": "A",
+   "explanation": "Signing is expensive for large data.",
+   "why": {
+    "A": "Correct: Signing is expensive for large data.",
+    "B": "Documents can be signed via hashes.",
+    "C": "Hashes are public.",
+    "D": "Salts are for passwords."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "cm-019",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A bank requires a password and a code from an authenticator app. Which factors are these?",
+   "options": {
+    "A": "Something you know and something you have",
+    "B": "Two things you know",
+    "C": "Two things you are",
+    "D": "Something you are and know"
+   },
+   "answer": "A",
+   "explanation": "Different types make MFA.",
+   "why": {
+    "A": "Correct: Different types make MFA.",
+    "B": "The app is a possession factor.",
+    "C": "The code is not biometric.",
+    "D": "No biometric is used."
+   },
+   "topic": "Authentication and access control"
+  },
+  {
+   "id": "cm-020",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "An RBAC system has roles Teacher, Student and Admin. A new teacher joins. What is the correct step?",
+   "options": {
+    "A": "Assign the Teacher role to the account",
+    "B": "Give admin rights",
+    "C": "Share another teacher's password",
+    "D": "Copy every permission by hand"
+   },
+   "answer": "A",
+   "explanation": "Roles simplify and limit access.",
+   "why": {
+    "A": "Correct: Roles simplify and limit access.",
+    "B": "That violates least privilege.",
+    "C": "Sharing is unsafe.",
+    "D": "That is error-prone."
+   },
+   "topic": "Authentication and access control"
+  },
+  {
+   "id": "cm-021",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which cookie attribute stops JavaScript from reading a session cookie?",
+   "options": {
+    "A": "HttpOnly",
+    "B": "Secure",
+    "C": "Path",
+    "D": "Expires"
+   },
+   "answer": "A",
+   "explanation": "It limits XSS impact, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: It limits XSS impact, which is why this is the right answer.",
+    "B": "Secure limits to HTTPS.",
+    "C": "Path scopes the URL.",
+    "D": "Expires sets lifetime."
+   },
+   "topic": "Authentication and access control"
+  },
+  {
+   "id": "cm-022",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A search box passes input into SELECT * FROM books WHERE title = '<input>' by string concatenation. What is the standard fix?",
+   "options": {
+    "A": "Use parameterised queries",
+    "B": "Remove the search box",
+    "C": "Make the title uppercase",
+    "D": "Use a longer table name"
+   },
+   "answer": "A",
+   "explanation": "Separate code from data.",
+   "why": {
+    "A": "Correct: Separate code from data.",
+    "B": "That removes functionality.",
+    "C": "Case does not stop injection.",
+    "D": "Names are irrelevant."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "cm-023",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A comment form echoes user text unescaped to all visitors. What attack is possible?",
+   "options": {
+    "A": "Stored cross-site scripting",
+    "B": "Buffer overflow",
+    "C": "ARP spoofing",
+    "D": "Ransomware"
+   },
+   "answer": "A",
+   "explanation": "Scripts run in other users' browsers.",
+   "why": {
+    "A": "Correct: Scripts run in other users' browsers.",
+    "B": "That is a memory bug.",
+    "C": "That is a LAN attack.",
+    "D": "That is malware."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "cm-024",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A URL /invoice?id=105 shows another customer's invoice when the id is changed to 106. What is the flaw?",
+   "options": {
+    "A": "Broken access control (IDOR)",
+    "B": "A weak cipher",
+    "C": "A slow query",
+    "D": "A missing backup"
+   },
+   "answer": "A",
+   "explanation": "Check authorisation per object.",
+   "why": {
+    "A": "Correct: Check authorisation per object.",
+    "B": "Ciphers are not involved.",
+    "C": "Speed is not involved.",
+    "D": "Backups are not involved."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "cm-025",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which defence randomises code and data addresses in memory to make exploits harder?",
+   "options": {
+    "A": "ASLR",
+    "B": "NAT",
+    "C": "DNSSEC",
+    "D": "CRC"
+   },
+   "answer": "A",
+   "explanation": "Addresses vary at each run.",
+   "why": {
+    "A": "Correct: Addresses vary at each run.",
+    "B": "NAT translates addresses.",
+    "C": "DNSSEC signs DNS.",
+    "D": "CRC detects errors."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "cm-026",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A program that spreads automatically across the network by exploiting a flaw, without user action, is a:",
+   "options": {
+    "A": "Worm",
+    "B": "Virus",
+    "C": "Trojan",
+    "D": "Keylogger"
+   },
+   "answer": "A",
+   "explanation": "Worms self-propagate, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: Worms self-propagate, which is why this is the right answer.",
+    "B": "Viruses need a host and action.",
+    "C": "Trojans need the user to run them.",
+    "D": "Keyloggers record keys."
+   },
+   "topic": "Malware"
+  },
+  {
+   "id": "cm-027",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A user installs a \"free PDF tool\" that also opens a backdoor. What is it?",
+   "options": {
+    "A": "A trojan",
+    "B": "A worm",
+    "C": "A logic bomb",
+    "D": "A firewall"
+   },
+   "answer": "A",
+   "explanation": "It masquerades as useful software.",
+   "why": {
+    "A": "Correct: It masquerades as useful software.",
+    "B": "Worms spread alone.",
+    "C": "Logic bombs trigger on conditions.",
+    "D": "Firewalls defend."
+   },
+   "topic": "Malware"
+  },
+  {
+   "id": "cm-028",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which is the most reliable protection against losing data to ransomware?",
+   "options": {
+    "A": "Regular tested offline backups",
+    "B": "Paying quickly",
+    "C": "Disabling updates",
+    "D": "Using one password everywhere"
+   },
+   "answer": "A",
+   "explanation": "Backups remove the attacker's leverage.",
+   "why": {
+    "A": "Correct: Backups remove the attacker's leverage.",
+    "B": "Payment encourages attacks.",
+    "C": "Updates fix flaws.",
+    "D": "Password reuse is dangerous."
+   },
+   "topic": "Malware"
+  },
+  {
+   "id": "cm-029",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A rule set ends with \"deny all\". A packet from the internet to TCP port 3389 matches no earlier allow rule. What happens?",
+   "options": {
+    "A": "It is dropped",
+    "B": "It is allowed",
+    "C": "It is encrypted",
+    "D": "It is logged only"
+   },
+   "answer": "A",
+   "explanation": "Default deny blocks unlisted traffic.",
+   "why": {
+    "A": "Correct: Default deny blocks unlisted traffic.",
+    "B": "No allow rule matches.",
+    "C": "Firewalls do not encrypt here.",
+    "D": "The final rule drops."
+   },
+   "topic": "Network security and firewalls"
+  },
+  {
+   "id": "cm-030",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Where should a public web server be placed?",
+   "options": {
+    "A": "In a DMZ, separate from the internal network",
+    "B": "Directly on the internal LAN",
+    "C": "On a staff laptop",
+    "D": "Inside the database server"
+   },
+   "answer": "A",
+   "explanation": "A compromise should not reach internal systems.",
+   "why": {
+    "A": "Correct: A compromise should not reach internal systems.",
+    "B": "That exposes the LAN.",
+    "C": "Not a server location.",
+    "D": "Not a good location."
+   },
+   "topic": "Network security and firewalls"
+  }
+ ]
+}

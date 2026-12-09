@@ -1,0 +1,246 @@
+{
+ "course": "SCD",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "vcs-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "In Git, what is the correct order of the three areas a change passes through before it is committed?",
+   "options": {
+    "A": "Working directory, staging area, repository",
+    "B": "Repository, staging area, working directory",
+    "C": "Staging area, working directory, repository",
+    "D": "Working directory, repository, staging area"
+   },
+   "answer": "A",
+   "explanation": "A change is edited in the working directory, added to the staging area with git add, and then recorded in the repository by git commit.",
+   "why": {
+    "A": "Correct: A change is edited in the working directory, added to the staging area with git add, and then recorded in the repository by git commit.",
+    "B": "This reverses the flow; changes begin in the working directory and are only stored in the repository after a commit.",
+    "C": "Edits happen in the working directory first and are staged afterward, so staging cannot come first.",
+    "D": "The staging area sits between the working directory and the repository, so a change cannot reach the repository before it."
+   },
+   "topic": "Version Control and Branching Strategies"
+  },
+  {
+   "id": "vcs-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "You have pushed a faulty commit to a shared branch. Which command safely undoes it without rewriting shared history?",
+   "options": {
+    "A": "git revert",
+    "B": "git reset --hard followed by a forced push",
+    "C": "git clone",
+    "D": "git stash"
+   },
+   "answer": "A",
+   "explanation": "git revert creates a new commit that reverses the faulty one, preserving history that teammates already pulled.",
+   "why": {
+    "A": "Correct: git revert creates a new commit that reverses the faulty one, preserving history that teammates already pulled.",
+    "B": "This rewrites shared history and can discard teammates' work, which is unsafe on a branch others have pulled.",
+    "C": "Cloning copies a repository; it does not undo a commit on the existing branch.",
+    "D": "Stashing saves uncommitted changes temporarily and has no effect on a commit that has already been made and pushed."
+   },
+   "topic": "Version Control and Branching Strategies"
+  },
+  {
+   "id": "vcs-03",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "What does git clone do?",
+   "options": {
+    "A": "Copies a remote repository with its history to your machine",
+    "B": "Merges two branches together",
+    "C": "Deletes a branch from the remote",
+    "D": "Creates a new commit from staged files"
+   },
+   "answer": "A",
+   "explanation": "git clone copies a remote repository, with its full history, to the local machine and sets up the remote tracking.",
+   "why": {
+    "A": "Correct: git clone copies a remote repository, with its full history, to the local machine and sets up the remote tracking.",
+    "B": "Merging is done with git merge; clone creates a local copy of a repository.",
+    "C": "Branch deletion uses git push with a delete option or git branch -d; clone does not remove anything.",
+    "D": "Committing staged changes is done by git commit, not by clone."
+   },
+   "topic": "Version Control and Branching Strategies"
+  },
+  {
+   "id": "vcs-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "What is the difference between git merge and git rebase when integrating a feature branch?",
+   "options": {
+    "A": "Merge keeps branch history with a merge commit; rebase replays commits to make a linear history",
+    "B": "Merge deletes the feature branch; rebase keeps it",
+    "C": "Merge changes the remote only; rebase changes the local only",
+    "D": "They are identical in every respect"
+   },
+   "answer": "A",
+   "explanation": "Merge joins histories with a merge commit and preserves the branch shape, while rebase replays the feature commits onto the new base to give a linear history.",
+   "why": {
+    "A": "Correct: Merge joins histories with a merge commit and preserves the branch shape, while rebase replays the feature commits onto the new base to give a linear history.",
+    "B": "Neither command inherently deletes the branch; the difference lies in how commits are combined and history is shaped.",
+    "C": "Both operate on local branches and can be pushed afterwards; the difference is in resulting history.",
+    "D": "Their histories differ: merge adds a merge commit while rebase rewrites commits, so they are not interchangeable."
+   },
+   "topic": "Version Control and Branching Strategies"
+  },
+  {
+   "id": "vcs-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which strategy keeps developers committing small changes directly to a single main branch, using feature flags to hide unfinished work?",
+   "options": {
+    "A": "Trunk-based development",
+    "B": "Git Flow",
+    "C": "Fork-per-developer with quarterly merges",
+    "D": "Release-branch-only development"
+   },
+   "answer": "A",
+   "explanation": "Trunk-based development has short-lived branches or direct commits to trunk, with feature flags concealing incomplete features.",
+   "why": {
+    "A": "Correct: Trunk-based development has short-lived branches or direct commits to trunk, with feature flags concealing incomplete features.",
+    "B": "Git Flow uses long-lived develop, release and hotfix branches, the opposite of frequent commits to one trunk.",
+    "C": "Infrequent merges lead to large conflicts; trunk-based development integrates continuously instead.",
+    "D": "Working only on release branches would isolate changes for long periods, again contrary to trunk-based integration."
+   },
+   "topic": "Version Control and Branching Strategies"
+  },
+  {
+   "id": "vcs-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which branching model uses master/main, develop, feature, release and hotfix branches?",
+   "options": {
+    "A": "Git Flow",
+    "B": "GitHub Flow",
+    "C": "Trunk-based development",
+    "D": "Centralised check-in only"
+   },
+   "answer": "A",
+   "explanation": "Git Flow defines these long-lived and supporting branches and suits scheduled release cycles.",
+   "why": {
+    "A": "Correct: Git Flow defines these long-lived and supporting branches and suits scheduled release cycles.",
+    "B": "GitHub Flow uses only main plus short-lived feature branches merged through pull requests, with no develop or release branches.",
+    "C": "Trunk-based development relies on a single trunk without a separate develop and release branch structure.",
+    "D": "This is not a branching model; it describes working on one line with no branches at all."
+   },
+   "topic": "Version Control and Branching Strategies"
+  },
+  {
+   "id": "vcs-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "A merge produces conflict markers in a file. What is the correct way to resolve it?",
+   "options": {
+    "A": "Edit the file to the intended content, stage it and complete the merge commit",
+    "B": "Delete the repository and clone again",
+    "C": "Run git revert on the merge immediately without reading the file",
+    "D": "Commit the file with the markers left in place"
+   },
+   "answer": "A",
+   "explanation": "Edit the file to choose or combine the intended changes, remove the markers, stage the file and complete the merge with a commit.",
+   "why": {
+    "A": "Correct: Edit the file to choose or combine the intended changes, remove the markers, stage the file and complete the merge with a commit.",
+    "B": "Re-cloning loses your local work and is a drastic response; conflicts are resolved in place.",
+    "C": "Reverting does not resolve the conflicting content and discards the merge attempt without analysis of the differences.",
+    "D": "Committing with markers leaves broken, non-compilable content in the repository."
+   },
+   "topic": "Version Control and Branching Strategies"
+  },
+  {
+   "id": "vcs-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "What is the purpose of a .gitignore file?",
+   "options": {
+    "A": "To list files and patterns that Git should not track",
+    "B": "To list the contributors allowed to push",
+    "C": "To store the commit history compressed",
+    "D": "To define the branching strategy"
+   },
+   "answer": "A",
+   "explanation": "A .gitignore lists files and patterns, such as build outputs and secrets, that Git should not track.",
+   "why": {
+    "A": "Correct: A .gitignore lists files and patterns, such as build outputs and secrets, that Git should not track.",
+    "B": "Access control is set in the hosting platform, not in .gitignore, which only concerns tracked files.",
+    "C": "Commit history is kept in the .git directory by Git itself, not in the .gitignore file, which only lists exclusions.",
+    "D": ".gitignore does not define workflow; it only excludes file patterns from tracking."
+   },
+   "topic": "Version Control and Branching Strategies"
+  },
+  {
+   "id": "vcs-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which commit message follows good commit practice?",
+   "options": {
+    "A": "Fix null pointer in invoice total when no items are present",
+    "B": "changes",
+    "C": "fixed stuff and also added login and updated css",
+    "D": "asdf"
+   },
+   "answer": "A",
+   "explanation": "Good commit messages are concise, in the imperative mood and explain the change and its purpose, and each commit holds one logical change.",
+   "why": {
+    "A": "Correct: Good commit messages are concise, in the imperative mood and explain the change and its purpose, and each commit holds one logical change.",
+    "B": "A vague one-word message tells reviewers nothing about what was changed or why, making history useless.",
+    "C": "This mixes unrelated changes in one commit with an unclear message, making it hard to review or revert.",
+    "D": "A meaningless string gives no information and is useless when searching history or generating release notes."
+   },
+   "topic": "Version Control and Branching Strategies"
+  },
+  {
+   "id": "vcs-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "Developers want to apply one specific bug-fix commit from another branch onto their current branch only. Which Git command does this?",
+   "options": {
+    "A": "git cherry-pick",
+    "B": "git rebase --abort",
+    "C": "git fetch",
+    "D": "git blame"
+   },
+   "answer": "A",
+   "explanation": "git cherry-pick applies the changes of a chosen commit as a new commit on the current branch without merging the whole source branch.",
+   "why": {
+    "A": "Correct: git cherry-pick applies the changes of a chosen commit as a new commit on the current branch without merging the whole source branch.",
+    "B": "Aborting a rebase cancels one in progress; it does not apply a commit from another branch.",
+    "C": "Fetch downloads remote objects without changing the current branch, so it does not apply a single commit.",
+    "D": "Blame shows who last changed each line of a file; it does not copy commits between branches."
+   },
+   "topic": "Version Control and Branching Strategies"
+  }
+ ]
+}

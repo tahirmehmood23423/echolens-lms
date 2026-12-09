@@ -1,0 +1,246 @@
+{
+ "course": "SCD",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "dep-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "What is the purpose of a deployment pipeline?",
+   "options": {
+    "A": "To automate building, testing and releasing a change toward production",
+    "B": "To write requirements for the product",
+    "C": "To manage employee payroll",
+    "D": "To design the database schema"
+   },
+   "answer": "A",
+   "explanation": "A deployment pipeline automates the path from commit through build, test and release stages so that changes reach production reliably.",
+   "why": {
+    "A": "Correct: A deployment pipeline automates the path from commit through build, test and release stages so that changes reach production reliably.",
+    "B": "Requirements are produced early by analysts; a pipeline automates delivery of built code.",
+    "C": "Payroll is business administration, unrelated to software delivery stages.",
+    "D": "Schema design is a design activity; the pipeline automates stages that follow it."
+   },
+   "topic": "Deployment Basics"
+  },
+  {
+   "id": "dep-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A team releases a new version to a small percentage of users first and monitors it before releasing to everyone. Which release strategy is this?",
+   "options": {
+    "A": "Canary release",
+    "B": "Big-bang release",
+    "C": "Blue-green release with instant full switch",
+    "D": "Waterfall release"
+   },
+   "answer": "A",
+   "explanation": "A canary release exposes the new version to a small subset of traffic to catch problems before full rollout.",
+   "why": {
+    "A": "Correct: A canary release exposes the new version to a small subset of traffic to catch problems before full rollout.",
+    "B": "A big-bang release switches everyone at once and gives no small-group early warning.",
+    "C": "Blue-green switches all traffic between two full environments rather than starting with a small percentage.",
+    "D": "Waterfall is a development process model, not a method of exposing a new version to small user groups."
+   },
+   "topic": "Deployment Basics"
+  },
+  {
+   "id": "dep-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "What is a blue-green deployment?",
+   "options": {
+    "A": "Two identical environments are used and traffic is switched to the new one, so rollback is a switch back",
+    "B": "Deploying to a blue server and deleting the green one permanently",
+    "C": "Releasing to blue users on Monday and green users on Friday",
+    "D": "Colour-coding the code review comments"
+   },
+   "answer": "A",
+   "explanation": "Two identical environments are kept, one live and one idle; the new version is deployed to the idle one and traffic is switched over, allowing instant rollback.",
+   "why": {
+    "A": "Correct: Two identical environments are kept, one live and one idle; the new version is deployed to the idle one and traffic is switched over, allowing instant rollback.",
+    "B": "Blue-green keeps both environments so that rollback is possible; deleting one removes the safety net.",
+    "C": "This describes a staged release by user group, not two identical environments with a traffic switch.",
+    "D": "Colours in this name refer to environments, not to review comments."
+   },
+   "topic": "Deployment Basics"
+  },
+  {
+   "id": "dep-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "What is a rolling deployment?",
+   "options": {
+    "A": "Gradually replacing instances with the new version while the service stays available",
+    "B": "Stopping the whole service and replacing it at once",
+    "C": "Releasing only to the developers' machines",
+    "D": "Reverting all servers to the last year's version"
+   },
+   "answer": "A",
+   "explanation": "A rolling deployment replaces instances of the old version with the new one gradually, so the service stays available throughout.",
+   "why": {
+    "A": "Correct: A rolling deployment replaces instances of the old version with the new one gradually, so the service stays available throughout.",
+    "B": "That is a recreate or big-bang deployment with downtime, not a gradual replacement.",
+    "C": "Limiting release to developers is not production deployment and does not describe a rolling update.",
+    "D": "This is a rollback to an old release, not a gradual update to a new one."
+   },
+   "topic": "Deployment Basics"
+  },
+  {
+   "id": "dep-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "What is a feature flag (toggle)?",
+   "options": {
+    "A": "A runtime switch that enables or disables a feature without redeploying",
+    "B": "A comment marking a bug in the source",
+    "C": "A tag naming a release version",
+    "D": "A warning shown by the compiler"
+   },
+   "answer": "A",
+   "explanation": "A feature flag is a configuration switch that turns a feature on or off at runtime without redeploying code, letting unfinished work be merged safely.",
+   "why": {
+    "A": "Correct: A feature flag is a configuration switch that turns a feature on or off at runtime without redeploying code, letting unfinished work be merged safely.",
+    "B": "A comment has no runtime effect, whereas a feature flag actively controls behaviour.",
+    "C": "A version tag marks a commit; it cannot enable or disable features at runtime.",
+    "D": "Compiler warnings are build-time diagnostics and do not switch features on or off."
+   },
+   "topic": "Deployment Basics"
+  },
+  {
+   "id": "dep-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which environment sequence is conventional before production?",
+   "options": {
+    "A": "Development, test, staging, production",
+    "B": "Production, staging, test, development",
+    "C": "Staging, production, development, test",
+    "D": "Test, production, development, staging"
+   },
+   "answer": "A",
+   "explanation": "Changes usually move through development, test or QA and staging environments, with staging mirroring production, before release.",
+   "why": {
+    "A": "Correct: Changes usually move through development, test or QA and staging environments, with staging mirroring production, before release.",
+    "B": "Reversing the order would expose untested code to real users first.",
+    "C": "Production is the final destination, so it cannot come before development and test.",
+    "D": "Production should come last, after the code has been tested and verified in staging."
+   },
+   "topic": "Deployment Basics"
+  },
+  {
+   "id": "dep-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "After releasing, error rate rises sharply and the team wants to restore service quickly. What is the best immediate action?",
+   "options": {
+    "A": "Roll back to the previous version or disable the new feature, then investigate",
+    "B": "Leave it running while debugging live for several days",
+    "C": "Delete the monitoring system to remove the alerts",
+    "D": "Redeploy the same faulty version repeatedly"
+   },
+   "answer": "A",
+   "explanation": "Rolling back to the last known good version, or switching a flag off, restores service fast; the root cause can be investigated afterward.",
+   "why": {
+    "A": "Correct: Rolling back to the last known good version, or switching a flag off, restores service fast; the root cause can be investigated afterward.",
+    "B": "Prolonged exposure to a high error rate harms users; service should be restored first.",
+    "C": "Removing monitoring hides the problem and removes the means of knowing if recovery works.",
+    "D": "Repeating the same release re-creates the same failure and does not restore service."
+   },
+   "topic": "Deployment Basics"
+  },
+  {
+   "id": "dep-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Why is containerisation (for example Docker) useful for deployment?",
+   "options": {
+    "A": "It packages the app with its dependencies so it runs the same in every environment",
+    "B": "It makes the code run without an operating system",
+    "C": "It removes the need for testing",
+    "D": "It rewrites the source code in a faster language"
+   },
+   "answer": "A",
+   "explanation": "A container bundles the application with its dependencies, so the same image runs consistently across environments.",
+   "why": {
+    "A": "Correct: A container bundles the application with its dependencies, so the same image runs consistently across environments.",
+    "B": "Containers still rely on a host operating system kernel; they just isolate and package the application.",
+    "C": "Containers do not test code; they only make the runtime environment consistent.",
+    "D": "Containers do not change the source code or language; they package it with its environment."
+   },
+   "topic": "Deployment Basics"
+  },
+  {
+   "id": "dep-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "Which post-deployment activity helps detect problems that automated tests missed?",
+   "options": {
+    "A": "Monitoring and logging of the running system",
+    "B": "Deleting old logs to save space immediately",
+    "C": "Waiting for users to email support",
+    "D": "Disabling alerts at night"
+   },
+   "answer": "A",
+   "explanation": "Monitoring and logging of errors, latency and usage in production reveal real-world failures and let the team respond quickly.",
+   "why": {
+    "A": "Correct: Monitoring and logging of errors, latency and usage in production reveal real-world failures and let the team respond quickly.",
+    "B": "Removing logs eliminates the evidence needed to diagnose production problems.",
+    "C": "Relying on user complaints delays detection and harms customers before the team learns of the issue.",
+    "D": "Turning off alerts leaves failures unnoticed, so problems can persist for hours."
+   },
+   "topic": "Deployment Basics"
+  },
+  {
+   "id": "dep-10",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "Which of these describes a hotfix?",
+   "options": {
+    "A": "An urgent patch released to correct a critical production problem",
+    "B": "A planned feature release at the end of a sprint",
+    "C": "A full redesign of the architecture",
+    "D": "A refactoring done during a quiet week"
+   },
+   "answer": "A",
+   "explanation": "A hotfix is an urgent patch released outside the normal cycle to correct a critical production defect.",
+   "why": {
+    "A": "Correct: A hotfix is an urgent patch released outside the normal cycle to correct a critical production defect.",
+    "B": "Planned features follow the regular release cycle; a hotfix is urgent and unscheduled.",
+    "C": "A redesign is a major planned change, not a small emergency fix.",
+    "D": "Refactoring improves internal structure on a planned basis and is not an emergency correction."
+   },
+   "topic": "Deployment Basics"
+  }
+ ]
+}

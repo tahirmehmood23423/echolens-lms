@@ -1,0 +1,246 @@
+{
+ "course": "SQE",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "bbt-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "What is the idea of equivalence class partitioning (ECP)?",
+   "options": {
+    "A": "Divide inputs into classes treated alike and test one value from each class",
+    "B": "Test every possible input value",
+    "C": "Test only the largest input",
+    "D": "Select inputs from the code paths"
+   },
+   "answer": "A",
+   "explanation": "ECP divides inputs into classes that the system should treat the same way, so one representative value per class is enough.",
+   "why": {
+    "A": "Correct: ECP divides inputs into classes that the system should treat the same way, so one representative value per class is enough.",
+    "B": "Testing every value is usually impossible; ECP reduces the number of tests.",
+    "C": "Using only the largest value misses other classes of valid and invalid input.",
+    "D": "That is a white-box technique, whereas ECP is derived from the specification."
+   },
+   "topic": "Black Box Testing Techniques"
+  },
+  {
+   "id": "bbt-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A field accepts ages from 18 to 60 inclusive. How many equivalence classes are there, and what are they?",
+   "options": {
+    "A": "Three: below 18, 18 to 60, above 60",
+    "B": "One: all numbers",
+    "C": "Two: valid and invalid only",
+    "D": "Sixty: one per age value"
+   },
+   "answer": "A",
+   "explanation": "There are three classes: below 18 (invalid), 18 to 60 (valid) and above 60 (invalid).",
+   "why": {
+    "A": "Correct: There are three classes: below 18 (invalid), 18 to 60 (valid) and above 60 (invalid).",
+    "B": "A single class would not separate valid from invalid values, so tests would not detect range errors.",
+    "C": "Invalid values below 18 and above 60 are separate classes, since errors may differ at each end.",
+    "D": "ECP is meant to reduce the count of tests, not to create one class per possible value."
+   },
+   "topic": "Black Box Testing Techniques"
+  },
+  {
+   "id": "bbt-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "For an input range 18 to 60 inclusive, which set is the standard 2-value boundary value analysis set?",
+   "options": {
+    "A": "17, 18, 60, 61",
+    "B": "0, 30, 100",
+    "C": "18, 19, 59, 60",
+    "D": "1, 18, 60, 100"
+   },
+   "answer": "A",
+   "explanation": "Boundary analysis tests each boundary and its closest neighbour: 17, 18, 60 and 61 (2-value form).",
+   "why": {
+    "A": "Correct: Boundary analysis tests each boundary and its closest neighbour: 17, 18, 60 and 61 (2-value form).",
+    "B": "These are arbitrary values far from the boundaries, so errors at the edges would go unnoticed.",
+    "C": "These stay inside the valid range and omit the first invalid values on both sides.",
+    "D": "These do not take the closest neighbours of each boundary, missing off-by-one defects at the edges."
+   },
+   "topic": "Black Box Testing Techniques"
+  },
+  {
+   "id": "bbt-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "For a field that accepts integers from 1 to 100 inclusive, how many test values does 3-value boundary value analysis give?",
+   "options": {
+    "A": "6",
+    "B": "4",
+    "C": "3",
+    "D": "8"
+   },
+   "answer": "A",
+   "explanation": "Three-value BVA tests each boundary plus the values on either side, so 0, 1, 2 and 99, 100, 101 give 6 values.",
+   "why": {
+    "A": "Correct: Three-value BVA tests each boundary plus the values on either side, so 0, 1, 2 and 99, 100, 101 give 6 values.",
+    "B": "Four values correspond to 2-value BVA (0, 1, 100, 101), not the 3-value form.",
+    "C": "Three is the number of values around one boundary, and there are two boundaries.",
+    "D": "Eight would be more than three per boundary and does not match 3-value BVA over the two boundaries."
+   },
+   "topic": "Black Box Testing Techniques"
+  },
+  {
+   "id": "bbt-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A decision table has 3 independent binary conditions. How many rules does the full table have?",
+   "options": {
+    "A": "8",
+    "B": "3",
+    "C": "6",
+    "D": "9"
+   },
+   "answer": "A",
+   "explanation": "A full decision table has 2 to the power of n rules, so 2^3 = 8.",
+   "why": {
+    "A": "Correct: A full decision table has 2 to the power of n rules, so 2^3 = 8.",
+    "B": "Three is the number of conditions, not the number of combinations of true and false.",
+    "C": "Six is not a power of two and does not match the number of combinations of three binary conditions.",
+    "D": "Nine would be 3 squared, but binary combinations give 2 cubed."
+   },
+   "topic": "Black Box Testing Techniques"
+  },
+  {
+   "id": "bbt-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which technique is best for a system whose behaviour depends on its current state and the events it receives?",
+   "options": {
+    "A": "State transition testing",
+    "B": "Equivalence partitioning of input ranges only",
+    "C": "Statement coverage",
+    "D": "Cyclomatic complexity measurement"
+   },
+   "answer": "A",
+   "explanation": "State transition testing derives tests from the states, transitions and events of the system.",
+   "why": {
+    "A": "Correct: State transition testing derives tests from the states, transitions and events of the system.",
+    "B": "This looks at input ranges and ignores sequences of events and state-dependent behaviour.",
+    "C": "Statement coverage is a white-box measure of executed code and cannot be applied to derive tests from states and events.",
+    "D": "This measures code complexity and does not derive tests from states and events."
+   },
+   "topic": "Black Box Testing Techniques"
+  },
+  {
+   "id": "bbt-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "A discount applies if a customer is a member AND spends over 100, or if a coupon is used. The tester lists all combinations of the three binary conditions. Which technique is this?",
+   "options": {
+    "A": "Decision table testing",
+    "B": "Boundary value analysis",
+    "C": "Statement testing",
+    "D": "Random testing"
+   },
+   "answer": "A",
+   "explanation": "A decision table lists combinations of conditions with the resulting actions, so it handles combinations of business rules.",
+   "why": {
+    "A": "Correct: A decision table lists combinations of conditions with the resulting actions, so it handles combinations of business rules.",
+    "B": "BVA looks at the edges of ranges, not combinations of conditions.",
+    "C": "Statement testing is a white-box technique based on the code.",
+    "D": "Random testing does not systematically enumerate combinations of conditions."
+   },
+   "topic": "Black Box Testing Techniques"
+  },
+  {
+   "id": "bbt-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "Black-box test cases are derived from:",
+   "options": {
+    "A": "The specification and requirements",
+    "B": "The internal control flow graph",
+    "C": "The compiler output",
+    "D": "The developer's variable names"
+   },
+   "answer": "A",
+   "explanation": "Black-box techniques derive tests from specifications and requirements, without using the internal structure.",
+   "why": {
+    "A": "Correct: Black-box techniques derive tests from specifications and requirements, without using the internal structure.",
+    "B": "A control flow graph is used in white-box testing, not black-box testing.",
+    "C": "Compiler output is not a basis for tests derived from specified behaviour.",
+    "D": "Names are internal details that black-box testers do not use."
+   },
+   "topic": "Black Box Testing Techniques"
+  },
+  {
+   "id": "bbt-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "An age field accepts 0 to 17 as \"minor\", 18 to 64 as \"adult\" and 65 or more as \"senior\". Which set gives full 2-value boundary coverage of the minor/adult boundary and the adult/senior boundary?",
+   "options": {
+    "A": "17, 18, 64, 65",
+    "B": "0, 18, 65",
+    "C": "1, 17, 64, 66",
+    "D": "16, 19, 63, 66"
+   },
+   "answer": "A",
+   "explanation": "The boundaries are between 17 and 18, and between 64 and 65; testing the values on each side of them covers both: 17, 18, 64 and 65.",
+   "why": {
+    "A": "Correct: The boundaries are between 17 and 18, and between 64 and 65; testing the values on each side of them covers both: 17, 18, 64 and 65.",
+    "B": "These skip the values just below each boundary, so off-by-one faults on the lower sides remain undetected.",
+    "C": "These do not pair the boundary values with their neighbours, so some boundary faults would remain hidden.",
+    "D": "These sit away from the boundaries, so errors exactly at 17/18 and 64/65 would not be found."
+   },
+   "topic": "Black Box Testing Techniques"
+  },
+  {
+   "id": "bbt-10",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "Which statement describes error guessing?",
+   "options": {
+    "A": "The tester uses experience to guess where defects are likely",
+    "B": "It is a formal technique that guarantees full coverage",
+    "C": "It needs the source code to be analysed",
+    "D": "It is used only by compilers"
+   },
+   "answer": "A",
+   "explanation": "Error guessing relies on the tester's experience to anticipate likely faults, such as division by zero or empty input.",
+   "why": {
+    "A": "Correct: Error guessing relies on the tester's experience to anticipate likely faults, such as division by zero or empty input.",
+    "B": "Error guessing is informal and gives no guarantee of coverage.",
+    "C": "It does not need any code analysis, because the tester draws on experience of typical faults instead.",
+    "D": "Error guessing is a human testing technique based on experience and is not a feature of compilers."
+   },
+   "topic": "Black Box Testing Techniques"
+  }
+ ]
+}

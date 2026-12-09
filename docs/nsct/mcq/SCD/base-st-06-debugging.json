@@ -1,0 +1,246 @@
+{
+ "course": "SCD",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "dbg-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "In debugging terminology, what is a failure?",
+   "options": {
+    "A": "Observable behaviour that differs from what is expected",
+    "B": "A mistake made by the programmer in their thinking",
+    "C": "A line of code that contains a defect",
+    "D": "A message printed to a log file"
+   },
+   "answer": "A",
+   "explanation": "A failure is the observable deviation of the system from expected behaviour, caused by a fault in the code that was triggered.",
+   "why": {
+    "A": "Correct: A failure is the observable deviation of the system from expected behaviour, caused by a fault in the code that was triggered.",
+    "B": "That is an error or mistake; the failure is its observable result at runtime.",
+    "C": "That is a fault or defect in the code; a failure is the visible symptom produced when it executes.",
+    "D": "A log message might record a failure but is not the failure itself."
+   },
+   "topic": "Debugging"
+  },
+  {
+   "id": "dbg-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which sequence correctly orders the chain from cause to symptom?",
+   "options": {
+    "A": "Error, fault, failure",
+    "B": "Failure, fault, error",
+    "C": "Fault, failure, error",
+    "D": "Failure, error, fault"
+   },
+   "answer": "A",
+   "explanation": "A human error introduces a fault in the code, and when the fault executes under certain inputs it can produce a visible failure.",
+   "why": {
+    "A": "Correct: A human error introduces a fault in the code, and when the fault executes under certain inputs it can produce a visible failure.",
+    "B": "This reverses the causal chain; the observed failure is the last link, not the first.",
+    "C": "The human mistake (error) comes first and creates the fault, so it cannot come last.",
+    "D": "The failure is the end result, so it cannot precede the error that eventually caused it."
+   },
+   "topic": "Debugging"
+  },
+  {
+   "id": "dbg-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is the first step of the scientific debugging process?",
+   "options": {
+    "A": "Reproduce the failure and observe it",
+    "B": "Rewrite the module from scratch",
+    "C": "Change random lines until the symptom disappears",
+    "D": "Close the bug as not reproducible without trying"
+   },
+   "answer": "A",
+   "explanation": "Debugging starts by reproducing the failure reliably and observing its behaviour so a hypothesis can be formed and tested.",
+   "why": {
+    "A": "Correct: Debugging starts by reproducing the failure reliably and observing its behaviour so a hypothesis can be formed and tested.",
+    "B": "Rewriting without understanding the cause may reproduce the same defect and wastes effort.",
+    "C": "Random changes obscure the real cause and may introduce new defects; a hypothesis-driven approach is needed.",
+    "D": "A failure should be investigated and reproduced first; dismissing it early leaves a real defect in the product."
+   },
+   "topic": "Debugging"
+  },
+  {
+   "id": "dbg-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A breakpoint is used to do what?",
+   "options": {
+    "A": "Pause execution at a line to inspect program state",
+    "B": "Permanently remove a line of code",
+    "C": "Compile the project in release mode",
+    "D": "Automatically fix the defect"
+   },
+   "answer": "A",
+   "explanation": "A breakpoint pauses execution at a chosen line so the developer can inspect variable values and step through the code.",
+   "why": {
+    "A": "Correct: A breakpoint pauses execution at a chosen line so the developer can inspect variable values and step through the code.",
+    "B": "Breakpoints do not alter the source; they only stop execution temporarily for inspection.",
+    "C": "Compiling is a build action; a breakpoint is a debugger feature used while running.",
+    "D": "Debuggers help locate a defect but cannot repair it automatically."
+   },
+   "topic": "Debugging"
+  },
+  {
+   "id": "dbg-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is the idea behind binary search debugging (for example git bisect)?",
+   "options": {
+    "A": "Halve the range of suspect changes repeatedly to isolate the one that introduced the bug",
+    "B": "Test every commit one at a time starting from the oldest",
+    "C": "Ask each team member to guess the defective commit",
+    "D": "Revert all commits at once"
+   },
+   "answer": "A",
+   "explanation": "By repeatedly testing the midpoint of a range of changes, the commit that introduced a regression is found in logarithmic time.",
+   "why": {
+    "A": "Correct: By repeatedly testing the midpoint of a range of changes, the commit that introduced a regression is found in logarithmic time.",
+    "B": "This is a linear search that takes far longer than halving the range at each step.",
+    "C": "Guessing is unsystematic; bisect uses test results to narrow down the range reliably.",
+    "D": "Reverting everything removes all work and does not identify the specific change responsible."
+   },
+   "topic": "Debugging"
+  },
+  {
+   "id": "dbg-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What is a Heisenbug?",
+   "options": {
+    "A": "A bug that seems to disappear or change when it is observed",
+    "B": "A bug that always occurs at the same line",
+    "C": "A bug found only in documentation",
+    "D": "A bug that crashes the compiler"
+   },
+   "answer": "A",
+   "explanation": "A Heisenbug is a defect whose behaviour changes or disappears when you try to observe it, such as with a debugger or added logging.",
+   "why": {
+    "A": "Correct: A Heisenbug is a defect whose behaviour changes or disappears when you try to observe it, such as with a debugger or added logging.",
+    "B": "Such a bug is deterministic and easy to reproduce, the opposite of a Heisenbug.",
+    "C": "Documentation errors are not Heisenbugs, which relate to program behaviour changing with observation.",
+    "D": "A compiler crash is a compiler defect; a Heisenbug is defined by observation altering its symptoms."
+   },
+   "topic": "Debugging"
+  },
+  {
+   "id": "dbg-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A program prints correct output in the debugger but fails when run normally, and failures vary between runs. Which cause is MOST likely?",
+   "options": {
+    "A": "A race condition or uninitialised variable affected by timing and memory state",
+    "B": "A syntax error in the source file",
+    "C": "A missing semicolon in a comment",
+    "D": "An incorrect file name in the README"
+   },
+   "answer": "A",
+   "explanation": "Timing changes from the debugger can hide race conditions, and an uninitialised variable can also differ between runs; both give run-to-run variation.",
+   "why": {
+    "A": "Correct: Timing changes from the debugger can hide race conditions, and an uninitialised variable can also differ between runs; both give run-to-run variation.",
+    "B": "A syntax error would stop compilation in all cases, not cause varying behaviour at runtime.",
+    "C": "Comments are ignored by the compiler, so this cannot change run-time behaviour.",
+    "D": "A README name has no influence on program behaviour or on differences between debug and normal runs."
+   },
+   "topic": "Debugging"
+  },
+  {
+   "id": "dbg-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does rubber duck debugging involve?",
+   "options": {
+    "A": "Explaining your code step by step to someone or something to find the flaw",
+    "B": "Adding rubber seals to hardware connectors",
+    "C": "Running the program with all optimisations enabled",
+    "D": "Deleting log files before running"
+   },
+   "answer": "A",
+   "explanation": "Explaining the code line by line to an inanimate object forces the developer to articulate assumptions, which often reveals the flaw.",
+   "why": {
+    "A": "Correct: Explaining the code line by line to an inanimate object forces the developer to articulate assumptions, which often reveals the flaw.",
+    "B": "This is a literal reading; the technique is a mental method of verbalising code to expose faults.",
+    "C": "Optimisation flags do not relate to explaining the logic aloud to spot mistakes.",
+    "D": "Removing logs eliminates diagnostic evidence, the opposite of the reasoning method described."
+   },
+   "topic": "Debugging"
+  },
+  {
+   "id": "dbg-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A bug was fixed and the fix works, but nothing prevents it from recurring. Which action best protects against that?",
+   "options": {
+    "A": "Add a regression test that reproduces the original failure",
+    "B": "Delete the bug report",
+    "C": "Announce that the bug is fixed in the chat only",
+    "D": "Disable the affected feature permanently"
+   },
+   "answer": "A",
+   "explanation": "Adding a regression test that fails without the fix and passes with it ensures the same defect is caught if it reappears.",
+   "why": {
+    "A": "Correct: Adding a regression test that fails without the fix and passes with it ensures the same defect is caught if it reappears.",
+    "B": "Removing the report loses the history and does nothing to prevent the defect returning.",
+    "C": "An announcement is not an automated safeguard; the defect could return unnoticed in a future change.",
+    "D": "Disabling the feature removes functionality instead of protecting it with a test."
+   },
+   "topic": "Debugging"
+  },
+  {
+   "id": "dbg-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which technique inserts output statements to trace the values of variables as the program runs?",
+   "options": {
+    "A": "Logging (print) debugging",
+    "B": "Static type checking",
+    "C": "Code minification",
+    "D": "Dependency injection"
+   },
+   "answer": "A",
+   "explanation": "Logging or print debugging records state at chosen points so that the sequence of events can be examined after or during a run.",
+   "why": {
+    "A": "Correct: Logging or print debugging records state at chosen points so that the sequence of events can be examined after or during a run.",
+    "B": "Static type checking analyses code without running it and does not trace values at runtime.",
+    "C": "Minification shrinks source for delivery and does not produce traces of variable values.",
+    "D": "Dependency injection is a design technique for supplying collaborators and is unrelated to tracing execution."
+   },
+   "topic": "Debugging"
+  }
+ ]
+}

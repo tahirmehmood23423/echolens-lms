@@ -1,0 +1,353 @@
+{
+ "course": "SCD",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A module depends directly on a concrete database class, making it impossible to test without a database. Which SOLID principle most directly addresses this?",
+   "options": {
+    "A": "Dependency Inversion Principle",
+    "B": "Single Responsibility Principle",
+    "C": "Liskov Substitution Principle",
+    "D": "Open-Closed Principle"
+   },
+   "answer": "A",
+   "explanation": "Dependency Inversion says high-level modules should depend on abstractions, so the database can be replaced by a test substitute.",
+   "why": {
+    "A": "Correct: Dependency Inversion says high-level modules should depend on abstractions, so the database can be replaced by a test substitute.",
+    "B": "SRP limits a class to one reason to change, and does not address depending on concrete implementations.",
+    "C": "LSP concerns subtype behaviour matching its base type, not the direction of dependencies.",
+    "D": "OCP is about extending without modifying, which is related but not the direct rule about depending on abstractions."
+   },
+   "topic": "Software Construction Fundamentals"
+  },
+  {
+   "id": "sf-002",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "A function is passed a user-supplied filename and opens it. Which defensive measure is MOST important for security?",
+   "options": {
+    "A": "Validate and restrict the path to an allowed directory",
+    "B": "Print the filename to the console",
+    "C": "Convert the filename to upper case",
+    "D": "Open the file twice to be safe"
+   },
+   "answer": "A",
+   "explanation": "Validating and canonicalising the path, and restricting it to an allowed directory, prevents path traversal attacks using sequences such as ../.",
+   "why": {
+    "A": "Correct: Validating and canonicalising the path, and restricting it to an allowed directory, prevents path traversal attacks using sequences such as ../.",
+    "B": "Printing does nothing to prevent malicious paths from being opened.",
+    "C": "Changing case does not remove traversal sequences and can break legitimate names.",
+    "D": "Opening twice does not check where the path points, so traversal remains possible."
+   },
+   "topic": "Coding Standards, Clean Code and Defensive Programming"
+  },
+  {
+   "id": "sf-003",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A team measures that inspections find 60 defects per 1,000 lines of code reviewed while testing later finds 10 in the same code. What does this most strongly suggest?",
+   "options": {
+    "A": "Inspections are an effective early defect-removal technique",
+    "B": "Testing is useless and can be dropped",
+    "C": "Inspections cannot be used with code",
+    "D": "The code contains no defects"
+   },
+   "answer": "A",
+   "explanation": "Reviews are effective at finding defects early, when they are cheap to fix, which supports their use alongside testing.",
+   "why": {
+    "A": "Correct: Reviews are effective at finding defects early, when they are cheap to fix, which supports their use alongside testing.",
+    "B": "Testing found additional defects, and reviews and tests find different kinds of faults, so both are needed.",
+    "C": "They apply to code and other work products; the data shows they found many code defects.",
+    "D": "Defects were found by both techniques, so the code clearly did contain defects."
+   },
+   "topic": "Code Review"
+  },
+  {
+   "id": "sf-004",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "Two developers have changed the same lines of a file in different branches. What happens when the second branch is merged?",
+   "options": {
+    "A": "A merge conflict is reported and must be resolved manually",
+    "B": "Git silently picks the newer commit and discards the other",
+    "C": "Git deletes the file from both branches",
+    "D": "The merge always succeeds with no output"
+   },
+   "answer": "A",
+   "explanation": "Git cannot choose between overlapping edits, so it reports a conflict and leaves markers for the developer to resolve.",
+   "why": {
+    "A": "Correct: Git cannot choose between overlapping edits, so it reports a conflict and leaves markers for the developer to resolve.",
+    "B": "Git does not silently discard changes; overlapping edits are flagged as conflicts.",
+    "C": "Deleting is not how conflicts are handled; the file remains with conflict markers.",
+    "D": "Overlapping edits prevent an automatic merge, so success without action cannot occur."
+   },
+   "topic": "Version Control and Branching Strategies"
+  },
+  {
+   "id": "sf-005",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which is the main benefit of running automated unit tests on every commit in CI?",
+   "options": {
+    "A": "Faults are found quickly, when the offending change is small and recent",
+    "B": "The code no longer needs to be reviewed",
+    "C": "Developers can skip writing tests",
+    "D": "The build time becomes zero"
+   },
+   "answer": "A",
+   "explanation": "Running tests on each commit exposes regressions immediately when the cause is still small and easy to find.",
+   "why": {
+    "A": "Correct: Running tests on each commit exposes regressions immediately when the cause is still small and easy to find.",
+    "B": "Automated tests do not replace reviews of design and readability.",
+    "C": "The pipeline can only run tests that developers have already written, so writing tests stays a developer task.",
+    "D": "Running tests adds to build time; it is the feedback speed that improves."
+   },
+   "topic": "Build Automation and Continuous Integration"
+  },
+  {
+   "id": "sf-006",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A failing test is hard to explain after hundreds of recent commits. Which technique is best to find the commit that introduced the regression?",
+   "options": {
+    "A": "git bisect",
+    "B": "git push",
+    "C": "git init",
+    "D": "git config"
+   },
+   "answer": "A",
+   "explanation": "git bisect applies binary search over the commit history, marking commits good or bad until the first bad commit is found.",
+   "why": {
+    "A": "Correct: git bisect applies binary search over the commit history, marking commits good or bad until the first bad commit is found.",
+    "B": "Push uploads commits to a remote and does not search history for a fault.",
+    "C": "Init creates a new repository and is irrelevant to locating a regression.",
+    "D": "git config only sets options for the repository or user and does not test or search commits for a regression."
+   },
+   "topic": "Debugging"
+  },
+  {
+   "id": "sf-007",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A developer extracts a method, runs the tests and they pass; then renames a class, runs the tests and they pass. What principle of safe refactoring is being applied?",
+   "options": {
+    "A": "Small steps, with tests run after each one",
+    "B": "One large rewrite verified only at the end",
+    "C": "Refactoring without tests because it does not change behaviour",
+    "D": "Combining refactoring with new features in the same step"
+   },
+   "answer": "A",
+   "explanation": "Making small behaviour-preserving steps and running tests after each gives fast feedback and makes failures easy to attribute.",
+   "why": {
+    "A": "Correct: Making small behaviour-preserving steps and running tests after each gives fast feedback and makes failures easy to attribute.",
+    "B": "This is the risky approach; a failure at the end cannot be tied to a specific step.",
+    "C": "Without tests there is no way to confirm that behaviour was in fact preserved.",
+    "D": "Mixing makes failures ambiguous, since it is unclear whether structure or behaviour changed."
+   },
+   "topic": "Refactoring"
+  },
+  {
+   "id": "sf-008",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A REST endpoint that deletes a resource is called twice with the same URL. The second call returns 404 and the resource is already gone. Why is DELETE still considered idempotent?",
+   "options": {
+    "A": "The server state after one call and after many calls is the same",
+    "B": "Because DELETE always returns 200",
+    "C": "Because DELETE never changes any data",
+    "D": "Because the second call creates the resource again"
+   },
+   "answer": "A",
+   "explanation": "Idempotent means repeating a request leaves the server in the same final state; after the first delete the resource is absent, and repeats do not change that.",
+   "why": {
+    "A": "Correct: Idempotent means repeating a request leaves the server in the same final state; after the first delete the resource is absent, and repeats do not change that.",
+    "B": "Idempotency refers to server state, not to returning an identical status code each time.",
+    "C": "DELETE does change data by removing the resource; idempotency concerns repeated effects.",
+    "D": "Recreating the resource would change state, which would make the operation non-idempotent."
+   },
+   "topic": "APIs, Libraries and Frameworks"
+  },
+  {
+   "id": "sf-009",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "An emergency fix must be traced back to the approved change request that authorised it. Which SCM activity ensures this traceability?",
+   "options": {
+    "A": "Change control with status accounting",
+    "B": "Static code analysis",
+    "C": "Load testing",
+    "D": "Code minification"
+   },
+   "answer": "A",
+   "explanation": "Status accounting and change control records link every change to its approved request, version and baseline.",
+   "why": {
+    "A": "Correct: Status accounting and change control records link every change to its approved request, version and baseline.",
+    "B": "Static analysis inspects code quality and does not link changes to approvals.",
+    "C": "Load testing measures behaviour under demand and has no record of change authorisations.",
+    "D": "Minification shrinks source code for delivery and has no role in authorising or tracking changes."
+   },
+   "topic": "Configuration Management"
+  },
+  {
+   "id": "sf-010",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "A feature is merged to main but is not ready for customers. Which technique allows it to be deployed in production while remaining invisible to users?",
+   "options": {
+    "A": "Wrap the feature in a feature flag set to off",
+    "B": "Delete the feature until the release date",
+    "C": "Release it to all users and ask them to ignore it",
+    "D": "Commit it directly to production servers without version control"
+   },
+   "answer": "A",
+   "explanation": "A feature flag keeps the code deployed but disabled until it is ready, separating deployment from release.",
+   "why": {
+    "A": "Correct: A feature flag keeps the code deployed but disabled until it is ready, separating deployment from release.",
+    "B": "Deleting loses the work and defeats the aim of merging frequently.",
+    "C": "Exposing unfinished functionality to everyone harms users and is not hiding it.",
+    "D": "Bypassing version control loses traceability and does not hide the feature from users."
+   },
+   "topic": "Deployment Basics"
+  },
+  {
+   "id": "sf-011",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "During sprint planning a team picks stories totalling 45 points but its last three sprints delivered 30, 28 and 32 points. What does \"yesterday's weather\" suggest?",
+   "options": {
+    "A": "Plan about 30 points, near the recent average velocity",
+    "B": "Commit to 60 points to stretch the team",
+    "C": "Ignore velocity and use the longest estimate",
+    "D": "Always plan the same number as the first sprint"
+   },
+   "answer": "A",
+   "explanation": "Yesterday's weather says to plan around recent actual velocity, about 30 points, rather than an optimistic figure.",
+   "why": {
+    "A": "Correct: Yesterday's weather says to plan around recent actual velocity, about 30 points, rather than an optimistic figure.",
+    "B": "Doubling load ignores demonstrated capacity and risks failing the sprint goal.",
+    "C": "Velocity data is exactly what planning should use, so ignoring it is unsound.",
+    "D": "Using only the first sprint ignores later evidence about the team's actual capacity."
+   },
+   "topic": "Working in Agile Teams"
+  },
+  {
+   "id": "sf-012",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Why are guard clauses preferred over deeply nested conditionals?",
+   "options": {
+    "A": "They handle invalid cases early so the main path is flat and readable",
+    "B": "They make the compiler produce faster code in all cases",
+    "C": "They are required by every language standard",
+    "D": "They remove the need for tests"
+   },
+   "answer": "A",
+   "explanation": "Guard clauses handle invalid cases early and return, so the main logic stays at a shallow indentation and is easier to follow.",
+   "why": {
+    "A": "Correct: Guard clauses handle invalid cases early and return, so the main logic stays at a shallow indentation and is easier to follow.",
+    "B": "Guard clauses are about readability; any speed effect is negligible and not their purpose.",
+    "C": "No language standard requires them; they are simply a readability practice chosen by teams for clarity.",
+    "D": "Control-flow style has no effect on whether tests are needed."
+   },
+   "topic": "Coding Standards, Clean Code and Defensive Programming"
+  },
+  {
+   "id": "sf-013",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "What does this test check, and does it pass?",
+   "code": "def test_sum():\n    assert sum([1, 2, 3]) == 7",
+   "lang": "python",
+   "options": {
+    "A": "It fails because the sum is 6, not 7",
+    "B": "It passes because the list contains three numbers",
+    "C": "It fails because sum is not defined in Python",
+    "D": "It passes because 7 is the length plus the sum"
+   },
+   "answer": "A",
+   "explanation": "sum([1, 2, 3]) is 6, so the assertion 6 == 7 is false and the test fails, revealing a wrong expected value.",
+   "why": {
+    "A": "Correct: sum([1, 2, 3]) is 6, so the assertion 6 == 7 is false and the test fails, revealing a wrong expected value.",
+    "B": "The number of elements does not determine the sum, which is 6, so the comparison with 7 fails.",
+    "C": "sum is a built-in Python function, so the failure is due to the expected value only.",
+    "D": "The assertion compares sum([1,2,3]) with 7 directly, and 6 does not equal 7."
+   },
+   "topic": "Unit Testing and Test-Driven Development"
+  },
+  {
+   "id": "sf-014",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "Which situation indicates the need for a CI quality gate?",
+   "options": {
+    "A": "Preventing merges when tests or static analysis fail",
+    "B": "Allowing any commit regardless of results",
+    "C": "Deleting failing tests to make the build green",
+    "D": "Running the build manually once a month"
+   },
+   "answer": "A",
+   "explanation": "A quality gate blocks a merge when checks such as tests, coverage or static analysis fail, keeping poor changes out of the mainline.",
+   "why": {
+    "A": "Correct: A quality gate blocks a merge when checks such as tests, coverage or static analysis fail, keeping poor changes out of the mainline.",
+    "B": "This is the absence of a gate and lets defects reach the mainline.",
+    "C": "Removing tests hides defects and is the opposite of enforcing quality.",
+    "D": "Infrequent manual builds provide no automatic gate on each change."
+   },
+   "topic": "Build Automation and Continuous Integration"
+  },
+  {
+   "id": "sf-015",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "A canary release of version 2 shows an error rate of 8 percent on the canary group against 0.5 percent on the stable group. What should the team do?",
+   "options": {
+    "A": "Halt the rollout and roll back the canary group",
+    "B": "Increase the canary share to 100 percent immediately",
+    "C": "Ignore the difference as random noise without analysis",
+    "D": "Delete the stable version to save space"
+   },
+   "answer": "A",
+   "explanation": "A large error difference means the new version is faulty, so the team should halt the rollout and roll back the canary before more users are affected.",
+   "why": {
+    "A": "Correct: A large error difference means the new version is faulty, so the team should halt the rollout and roll back the canary before more users are affected.",
+    "B": "Expanding a faulty release exposes every user to the 8 percent error rate.",
+    "C": "A sixteen-fold difference is unlikely to be noise and should be investigated before the release proceeds.",
+    "D": "Removing the stable version destroys the fallback that is needed to restore service."
+   },
+   "topic": "Deployment Basics"
+  }
+ ]
+}

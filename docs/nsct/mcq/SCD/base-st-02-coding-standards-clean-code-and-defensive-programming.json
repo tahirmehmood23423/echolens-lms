@@ -1,0 +1,246 @@
+{
+ "course": "SCD",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cod-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "What is the main purpose of a team coding standard?",
+   "options": {
+    "A": "To make code consistent and readable across the team",
+    "B": "To guarantee that the program contains no defects",
+    "C": "To make the program run faster at runtime",
+    "D": "To remove the need for any comments or documentation"
+   },
+   "answer": "A",
+   "explanation": "A coding standard gives the team consistent conventions for naming, layout and structure so that code is easier to read, review and maintain.",
+   "why": {
+    "A": "Correct: A coding standard gives the team consistent conventions for naming, layout and structure so that code is easier to read, review and maintain.",
+    "B": "Standards improve readability and consistency but cannot guarantee defect-free code; testing and reviews are still required.",
+    "C": "Naming and layout conventions have no effect on execution speed, which depends on algorithms and compiled output.",
+    "D": "Standards can guide how comments are written but do not eliminate the need for documentation of intent and interfaces."
+   },
+   "topic": "Coding Standards, Clean Code and Defensive Programming"
+  },
+  {
+   "id": "cod-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which variable name best follows clean-code naming guidance?",
+   "options": {
+    "A": "daysSinceLastLogin",
+    "B": "d",
+    "C": "tmp2",
+    "D": "theThingWeUseForCounting"
+   },
+   "answer": "A",
+   "explanation": "Clean code uses intention-revealing names, so a name like daysSinceLastLogin tells the reader what the value means without a comment.",
+   "why": {
+    "A": "Correct: Clean code uses intention-revealing names, so a name like daysSinceLastLogin tells the reader what the value means without a comment.",
+    "B": "A single letter conveys nothing about meaning, forcing readers to trace the code to find out what the variable stores.",
+    "C": "A generic temporary name with a numeric suffix hides the purpose of the value and invites confusion with other temporaries.",
+    "D": "This name is long and vague; it still does not say what is being counted, so it is not intention-revealing."
+   },
+   "topic": "Coding Standards, Clean Code and Defensive Programming"
+  },
+  {
+   "id": "cod-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "A function validates input, queries the database, formats a report and sends an email. Which clean-code guideline does it break most clearly?",
+   "options": {
+    "A": "A function should do one thing",
+    "B": "Names should be pronounceable",
+    "C": "Lines should not exceed 80 characters",
+    "D": "Every function must return a value"
+   },
+   "answer": "A",
+   "explanation": "Functions should do one thing; this one mixes validation, persistence, formatting and notification, so it should be split into focused functions.",
+   "why": {
+    "A": "Correct: Functions should do one thing; this one mixes validation, persistence, formatting and notification, so it should be split into focused functions.",
+    "B": "Pronounceable names are a naming guideline; the problem described is the function's mixture of responsibilities.",
+    "C": "Line length is a layout convention; the scenario is about too many responsibilities rather than formatting.",
+    "D": "Functions that perform an action may legitimately return nothing; the real fault is that this function does several unrelated jobs."
+   },
+   "topic": "Coding Standards, Clean Code and Defensive Programming"
+  },
+  {
+   "id": "cod-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is a \"magic number\" in code and how should it be handled?",
+   "options": {
+    "A": "An unexplained literal value, which should be replaced by a named constant",
+    "B": "A random value generated at runtime, which should be seeded",
+    "C": "A number that is always zero, which should be removed",
+    "D": "A very large integer, which should be stored as a string"
+   },
+   "answer": "A",
+   "explanation": "A magic number is an unexplained literal in the code; replacing it with a named constant documents its meaning and gives one place to change it.",
+   "why": {
+    "A": "Correct: A magic number is an unexplained literal in the code; replacing it with a named constant documents its meaning and gives one place to change it.",
+    "B": "Random generation is unrelated; a magic number is a hard-coded literal whose meaning is unclear to the reader.",
+    "C": "The term concerns unexplained literals of any value, and many such literals are needed; they should be named rather than deleted.",
+    "D": "Size has nothing to do with it; the issue is lack of meaning, solved by a named constant, not by changing the data type."
+   },
+   "topic": "Coding Standards, Clean Code and Defensive Programming"
+  },
+  {
+   "id": "cod-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which defensive-programming practice checks that data coming from outside the program is acceptable before it is used?",
+   "options": {
+    "A": "Input validation",
+    "B": "Code formatting",
+    "C": "Dead code elimination",
+    "D": "Loop unrolling"
+   },
+   "answer": "A",
+   "explanation": "Input validation tests data from users, files and networks against expected type, range and format before the program relies on it.",
+   "why": {
+    "A": "Correct: Input validation tests data from users, files and networks against expected type, range and format before the program relies on it.",
+    "B": "Formatting changes layout only and cannot reject bad external data before it is processed.",
+    "C": "Removing unreachable code improves tidiness but does nothing to check the content of external inputs.",
+    "D": "Loop unrolling is a performance transformation and has no role in checking whether received data is acceptable."
+   },
+   "topic": "Coding Standards, Clean Code and Defensive Programming"
+  },
+  {
+   "id": "cod-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the usual role of assertions in defensive programming?",
+   "options": {
+    "A": "To check conditions that must always hold, flagging programmer errors during development",
+    "B": "To handle expected user input errors in production",
+    "C": "To replace unit tests entirely",
+    "D": "To speed up the program by skipping checks"
+   },
+   "answer": "A",
+   "explanation": "Assertions document and check conditions that should never be false in correct code, catching programmer errors early during development.",
+   "why": {
+    "A": "Correct: Assertions document and check conditions that should never be false in correct code, catching programmer errors early during development.",
+    "B": "Expected bad input should be handled with validation and error handling, because assertions may be disabled and signal bugs, not user mistakes.",
+    "C": "Assertions detect violated assumptions at runtime but cannot replace tests that exercise behaviour and compare results with expectations.",
+    "D": "Assertions add checks rather than skipping them; they are often disabled in release builds, but speed is not their purpose."
+   },
+   "topic": "Coding Standards, Clean Code and Defensive Programming"
+  },
+  {
+   "id": "cod-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A system treats all data inside a \"barricade\" as trusted and validates everything at its boundary. What is gained by this approach?",
+   "options": {
+    "A": "Validation is centralised at the boundary so internal code can assume clean data",
+    "B": "Every internal routine must repeat all validation checks",
+    "C": "The system no longer needs any exception handling",
+    "D": "External data is trusted without checking"
+   },
+   "answer": "A",
+   "explanation": "With a barricade, validation is concentrated at the boundary so inner routines can use assertions and assume clean data, simplifying their code.",
+   "why": {
+    "A": "Correct: With a barricade, validation is concentrated at the boundary so inner routines can use assertions and assume clean data, simplifying their code.",
+    "B": "The point of a barricade is to avoid repeated validation; inside it, routines assume data already checked.",
+    "C": "Exceptions can still arise from resources and logic faults inside the barricade, so error handling remains necessary.",
+    "D": "The boundary is precisely where external data is checked; only data already past it is treated as trusted."
+   },
+   "topic": "Coding Standards, Clean Code and Defensive Programming"
+  },
+  {
+   "id": "cod-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Why is swallowing an exception with an empty catch block considered poor practice?",
+   "options": {
+    "A": "It hides the failure so the program continues in an unknown state",
+    "B": "It makes the compiler reject the program",
+    "C": "It causes the exception to be thrown twice",
+    "D": "It always makes the program slower"
+   },
+   "answer": "A",
+   "explanation": "An empty catch hides the failure, so the program continues in an unknown state and later faults become difficult to trace to the original cause.",
+   "why": {
+    "A": "Correct: An empty catch hides the failure, so the program continues in an unknown state and later faults become difficult to trace to the original cause.",
+    "B": "Most compilers accept empty catch blocks; the problem is a runtime one, since the error is silently lost.",
+    "C": "Catching an exception does not rethrow it; an empty block simply discards it with no logging or recovery.",
+    "D": "Performance is not the issue; the harm is loss of diagnostic information and continuing with corrupt or incomplete state."
+   },
+   "topic": "Coding Standards, Clean Code and Defensive Programming"
+  },
+  {
+   "id": "cod-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which comment is most consistent with clean-code advice?",
+   "options": {
+    "A": "// Use a 30 s timeout because the payment gateway can be slow under load",
+    "B": "// Add one to i",
+    "C": "// Loop through the array",
+    "D": "// Fixed by Ali on 3 May, see old version"
+   },
+   "answer": "A",
+   "explanation": "Good comments explain why a decision was made or warn of consequences; comments that restate the code add noise and drift out of date.",
+   "why": {
+    "A": "Correct: Good comments explain why a decision was made or warn of consequences; comments that restate the code add noise and drift out of date.",
+    "B": "This comment merely restates the obvious operation and gives the reader no new information, so it is noise.",
+    "C": "Narrating what the loop does repeats the code itself and will become stale when the code changes.",
+    "D": "Change history belongs in version control, not in comments, where it clutters the code and goes out of date."
+   },
+   "topic": "Coding Standards, Clean Code and Defensive Programming"
+  },
+  {
+   "id": "cod-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A method has deeply nested if statements six levels deep. Which refactoring-oriented fix best improves readability?",
+   "options": {
+    "A": "Use guard clauses with early returns and extract helper methods",
+    "B": "Add more comments inside each nested level",
+    "C": "Join all conditions with the same variable name",
+    "D": "Convert the method to use goto statements"
+   },
+   "answer": "A",
+   "explanation": "Guard clauses return early for invalid cases, flattening nesting so the main path reads straight down; extracting methods can further reduce depth.",
+   "why": {
+    "A": "Correct: Guard clauses return early for invalid cases, flattening nesting so the main path reads straight down; extracting methods can further reduce depth.",
+    "B": "Comments do not reduce the complexity of the control flow; the nesting remains hard to follow and the comments may drift from the code.",
+    "C": "Renaming variables does not flatten control flow; the structural problem of deep nesting remains untouched.",
+    "D": "Goto statements make control flow harder to follow, so they worsen rather than improve readability."
+   },
+   "topic": "Coding Standards, Clean Code and Defensive Programming"
+  }
+ ]
+}

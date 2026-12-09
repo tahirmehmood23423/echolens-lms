@@ -1,0 +1,246 @@
+{
+ "course": "SQE",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "met-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "Defect density is calculated as:",
+   "options": {
+    "A": "Number of defects divided by size (for example KLOC)",
+    "B": "Size divided by number of defects",
+    "C": "Number of defects multiplied by cost",
+    "D": "Number of tests divided by number of testers"
+   },
+   "answer": "A",
+   "explanation": "Defect density is the number of defects divided by the size of the software, commonly per KLOC.",
+   "why": {
+    "A": "Correct: Defect density is the number of defects divided by the size of the software, commonly per KLOC.",
+    "B": "This inverts the ratio and would give size per defect (lines per defect) instead of defects per unit of size.",
+    "C": "This is not a density because it multiplies defects by cost, whereas density divides defects by software size.",
+    "D": "This gives tests per tester, which measures workload, not defect density."
+   },
+   "topic": "Software Metrics"
+  },
+  {
+   "id": "met-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A 40 KLOC module has 120 defects. What is the defect density?",
+   "options": {
+    "A": "3 defects per KLOC",
+    "B": "0.33 defects per KLOC",
+    "C": "30 defects per KLOC",
+    "D": "160 defects per KLOC"
+   },
+   "answer": "A",
+   "explanation": "120 defects / 40 KLOC = 3 defects per KLOC.",
+   "why": {
+    "A": "Correct: 120 defects / 40 KLOC = 3 defects per KLOC.",
+    "B": "0.33 would result from dividing 40 by 120, inverting the ratio.",
+    "C": "30 is not the quotient of the two numbers, because 120 divided by 40 is 3 and not 30 defects per KLOC.",
+    "D": "160 adds the defects and size, which is not how density is calculated."
+   },
+   "topic": "Software Metrics"
+  },
+  {
+   "id": "met-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Defect removal efficiency (DRE) is defined as:",
+   "options": {
+    "A": "Defects found before release divided by total defects found before and after",
+    "B": "Defects found after release divided by defects found before",
+    "C": "Defects found divided by lines of code",
+    "D": "Test cases passed divided by test cases run"
+   },
+   "answer": "A",
+   "explanation": "DRE is E / (E + D), where E is the number of defects found before release and D the number found after release.",
+   "why": {
+    "A": "Correct: DRE is E / (E + D), where E is the number of defects found before release and D the number found after release.",
+    "B": "This ratio is not DRE; it compares post-release defects to those found earlier.",
+    "C": "This is defect density, which measures defects per unit of size rather than how many defects were removed.",
+    "D": "This is a pass rate and does not measure removal of defects."
+   },
+   "topic": "Software Metrics"
+  },
+  {
+   "id": "met-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Before release 90 defects are found, and after release 10 defects are found. What is the DRE?",
+   "options": {
+    "A": "90 percent",
+    "B": "10 percent",
+    "C": "9 percent",
+    "D": "100 percent"
+   },
+   "answer": "A",
+   "explanation": "DRE = 90 / (90 + 10) = 0.9, or 90 percent.",
+   "why": {
+    "A": "Correct: DRE = 90 / (90 + 10) = 0.9, or 90 percent.",
+    "B": "10 percent is the share of defects that escaped, not the removal efficiency.",
+    "C": "9 percent has no relation to the calculation 90 / (90 + 10), which gives 0.9 or 90 percent for DRE.",
+    "D": "100 percent would only apply if no defects were found after release, but 10 were."
+   },
+   "topic": "Software Metrics"
+  },
+  {
+   "id": "met-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "A system has a mean time to failure (MTTF) of 400 hours and a mean time to repair (MTTR) of 100 hours. What is the availability?",
+   "options": {
+    "A": "80 percent",
+    "B": "25 percent",
+    "C": "20 percent",
+    "D": "400 percent"
+   },
+   "answer": "A",
+   "explanation": "Availability = MTTF / (MTTF + MTTR) = 400 / 500 = 0.8, or 80 percent.",
+   "why": {
+    "A": "Correct: Availability = MTTF / (MTTF + MTTR) = 400 / 500 = 0.8, or 80 percent.",
+    "B": "25 percent comes from MTTR divided by MTTF (100 / 400), which is not the availability formula MTTF / (MTTF + MTTR).",
+    "C": "20 percent is the fraction of time spent under repair, the unavailability, not the availability.",
+    "D": "Availability is a proportion of uptime and cannot exceed 100 percent, so 400 percent is impossible."
+   },
+   "topic": "Software Metrics"
+  },
+  {
+   "id": "met-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "What is the McCabe cyclomatic complexity of a method with 5 decision points (single if conditions) and no loops?",
+   "options": {
+    "A": "6",
+    "B": "5",
+    "C": "10",
+    "D": "32"
+   },
+   "answer": "A",
+   "explanation": "V(G) is the number of predicates plus one, so 5 + 1 = 6.",
+   "why": {
+    "A": "Correct: V(G) is the number of predicates plus one, so 5 + 1 = 6.",
+    "B": "Five is the number of decisions and omits the plus one in the formula.",
+    "C": "Ten would double the number of predicates, which is not the formula.",
+    "D": "Thirty-two is 2^5 and counts condition combinations, not the cyclomatic number."
+   },
+   "topic": "Software Metrics"
+  },
+  {
+   "id": "met-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "The Goal-Question-Metric (GQM) approach says that metrics should be chosen:",
+   "options": {
+    "A": "By defining goals first, then questions, then metrics",
+    "B": "By picking whatever is easy to measure",
+    "C": "By copying every metric from other companies",
+    "D": "By measuring only lines of code"
+   },
+   "answer": "A",
+   "explanation": "GQM starts with a measurement goal, derives questions that characterise it and then selects the metrics that answer those questions.",
+   "why": {
+    "A": "Correct: GQM starts with a measurement goal, derives questions that characterise it and then selects the metrics that answer those questions.",
+    "B": "Collecting easy numbers without a goal yields data that nobody can use.",
+    "C": "Metrics should relate to the organisation's own goals; copying leads to irrelevant measures.",
+    "D": "LOC is one possible metric but GQM chooses metrics from goals, not just size."
+   },
+   "topic": "Software Metrics"
+  },
+  {
+   "id": "met-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "Which of these is a product metric?",
+   "options": {
+    "A": "Cyclomatic complexity",
+    "B": "Team morale survey score",
+    "C": "Time taken to complete the sprint review meeting",
+    "D": "Number of staff hired"
+   },
+   "answer": "A",
+   "explanation": "Cyclomatic complexity is measured on the code, making it a product metric.",
+   "why": {
+    "A": "Correct: Cyclomatic complexity is measured on the code, making it a product metric.",
+    "B": "Morale reflects the people and is not a property of the software product.",
+    "C": "Meeting duration is a process or project measure, not a product property.",
+    "D": "Hiring numbers describe the organisation and its staffing, and not any measurable property of the product."
+   },
+   "topic": "Software Metrics"
+  },
+  {
+   "id": "met-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "Why is lines of code (LOC) a weak measure of programmer productivity?",
+   "options": {
+    "A": "It depends on language and style and rewards verbose code, ignoring quality",
+    "B": "Because it cannot be counted",
+    "C": "Because it is the best measure available",
+    "D": "Because it measures runtime speed"
+   },
+   "answer": "A",
+   "explanation": "LOC rewards verbose code, depends on language and style, and ignores design quality and reuse, so it can be inflated without adding value.",
+   "why": {
+    "A": "Correct: LOC rewards verbose code, depends on language and style, and ignores design quality and reuse, so it can be inflated without adding value.",
+    "B": "It can be counted easily by tools; its weakness is validity as a productivity measure.",
+    "C": "Its limitations are well known, which is why alternatives such as function points exist.",
+    "D": "LOC measures the size of the source code, not execution speed, and it is a poor productivity measure for other reasons."
+   },
+   "topic": "Software Metrics"
+  },
+  {
+   "id": "met-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "In software reliability, MTBF is equal to:",
+   "options": {
+    "A": "MTTF + MTTR",
+    "B": "MTTF - MTTR",
+    "C": "MTTF / MTTR",
+    "D": "MTTF * MTTR"
+   },
+   "answer": "A",
+   "explanation": "Mean time between failures is the mean time to failure plus the mean time to repair, MTBF = MTTF + MTTR.",
+   "why": {
+    "A": "Correct: Mean time between failures is the mean time to failure plus the mean time to repair, MTBF = MTTF + MTTR.",
+    "B": "Subtraction would reduce the interval and is not how MTBF is defined.",
+    "C": "The ratio of failure time to repair time is not a time between failures.",
+    "D": "Multiplying times gives a squared unit rather than a time between failures."
+   },
+   "topic": "Software Metrics"
+  }
+ ]
+}

@@ -523,6 +523,8 @@
     if (ME) { try { ME.career = await api('/api/career/me'); } catch { ME.career = null; } }
   }
   async function route() {
+    const signinLink = document.querySelector('[data-public-login]');
+    if (signinLink && !ME) signinLink.href = loginUrl();
     clearInterval(TICK);
     document.body.classList.toggle('career-exam', ['stake', 'take'].includes(location.hash.slice(1)));
     root.setAttribute('aria-busy','true');

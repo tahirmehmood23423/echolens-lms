@@ -18,9 +18,10 @@ function render() {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..650&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css?v1451">
-<link rel="stylesheet" href="/css/career.css?v31">
+<link rel="stylesheet" href="/css/career.css?v32">
 </head>
 <body class="career-page career-app">
+<a class="cx-skip" href="#career">Skip to career content</a>
 <header class="ca-header">
   <a class="ca-brand" href="/career" aria-label="EchoLens Career Paths"><img src="/img/logo.png" alt=""><span class="ca-name">ECHOLENS</span><span class="ca-sep">|</span><span class="ca-sub">Career Paths</span></a>
   <nav class="ca-links" aria-label="Site">
@@ -49,7 +50,7 @@ function render() {
 <script src="/js/career-discovery.js?v4"></script>
 <script src="/js/career-learning.js?v2"></script>
 <script src="/js/career-curriculum.js?v3"></script>
-<script src="/js/career.js?v12"></script>
+<script src="/js/career.js?v13"></script>
 </body>
 </html>`;
 }

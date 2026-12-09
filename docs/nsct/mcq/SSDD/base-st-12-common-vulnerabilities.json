@@ -1,0 +1,248 @@
+{
+ "course": "SSDD",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "vul-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "Which C function call is a classic cause of stack buffer overflow when copying unchecked user input into a fixed buffer?",
+   "options": {
+    "A": "strcpy(buf, user_input)",
+    "B": "snprintf(buf, sizeof(buf), \"%s\", user_input)",
+    "C": "strlcpy(buf, user_input, sizeof(buf))",
+    "D": "fgets(buf, sizeof(buf), stdin)"
+   },
+   "answer": "A",
+   "explanation": "strcpy copies until a terminator without checking the destination size.",
+   "why": {
+    "A": "Correct: strcpy copies until a terminator without checking the destination size.",
+    "B": "snprintf limits the number of bytes written to the size given, so it is a safer alternative.",
+    "C": "strlcpy takes the destination size and truncates, so it does not overflow.",
+    "D": "fgets reads at most size-1 characters, so it respects the buffer bound."
+   },
+   "topic": "Common Vulnerabilities: Buffer Overflow, Format Strings, SQLi, XSS, CSRF, Sessions"
+  },
+  {
+   "id": "vul-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is the vulnerability in this code?",
+   "code": "void log_msg(char *input) {\n    printf(input);\n}",
+   "lang": "c",
+   "options": {
+    "A": "Format string bug: user input is used as the format specifier",
+    "B": "Integer overflow in the loop counter",
+    "C": "Use-after-free of the buffer",
+    "D": "Missing null terminator on the string"
+   },
+   "answer": "A",
+   "explanation": "Using printf(\"%s\", input) fixes it; with %x an attacker reads the stack and with %n writes memory.",
+   "why": {
+    "A": "Correct: Using printf(\"%s\", input) fixes it; with %x an attacker reads the stack and with %n writes memory.",
+    "B": "No loop or arithmetic is involved; the problem is the format argument.",
+    "C": "Nothing is freed; the issue arises from untrusted data controlling the format.",
+    "D": "The string comes from the caller and the problem is not its termination."
+   },
+   "topic": "Common Vulnerabilities: Buffer Overflow, Format Strings, SQLi, XSS, CSRF, Sessions"
+  },
+  {
+   "id": "vul-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Input of ' OR '1'='1' -- into a login query built by string concatenation will most likely",
+   "options": {
+    "A": "Make the WHERE clause always true and bypass authentication",
+    "B": "Encrypt the password column",
+    "C": "Cause a compile error",
+    "D": "Delete the log files"
+   },
+   "answer": "A",
+   "explanation": "Parameterised queries stop user input being interpreted as SQL.",
+   "why": {
+    "A": "Correct: Parameterised queries stop user input being interpreted as SQL.",
+    "B": "Injection changes query logic and does not perform encryption.",
+    "C": "The query is parsed at runtime by the database, not compiled in the application.",
+    "D": "Choosing \"Delete the log files\" fails because this payload alters the query condition, not files on disk."
+   },
+   "topic": "Common Vulnerabilities: Buffer Overflow, Format Strings, SQLi, XSS, CSRF, Sessions"
+  },
+  {
+   "id": "vul-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which is the primary defence against SQL injection?",
+   "options": {
+    "A": "Parameterised queries (prepared statements)",
+    "B": "Hiding error messages only",
+    "C": "Using longer database passwords",
+    "D": "Client-side JavaScript validation only"
+   },
+   "answer": "A",
+   "explanation": "Placeholders keep data separate from SQL structure.",
+   "why": {
+    "A": "Correct: Placeholders keep data separate from SQL structure.",
+    "B": "Hiding errors only removes feedback; injection can still work blindly.",
+    "C": "Choosing \"Using longer database passwords\" is wrong here: Password length does not affect query parsing.",
+    "D": "Choosing \"Client-side JavaScript validation only\" is wrong here: Attackers bypass the client and send direct requests."
+   },
+   "topic": "Common Vulnerabilities: Buffer Overflow, Format Strings, SQLi, XSS, CSRF, Sessions"
+  },
+  {
+   "id": "vul-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the difference between stored and reflected XSS?",
+   "options": {
+    "A": "Stored XSS persists on the server, for example in a comment, while reflected XSS is echoed from the request in the response",
+    "B": "Stored XSS only happens in databases without SQL",
+    "C": "Reflected XSS requires the attacker to have admin rights",
+    "D": "They are the same attack with different names"
+   },
+   "answer": "A",
+   "explanation": "Stored XSS can affect every visitor who views the page; reflected needs a crafted link.",
+   "why": {
+    "A": "Correct: Stored XSS can affect every visitor who views the page; reflected needs a crafted link.",
+    "B": "Storage type is not the criterion; persistence of the payload is.",
+    "C": "No privileged access is needed; the victim clicks a crafted link.",
+    "D": "They differ in where the payload lives and how victims are reached."
+   },
+   "topic": "Common Vulnerabilities: Buffer Overflow, Format Strings, SQLi, XSS, CSRF, Sessions"
+  },
+  {
+   "id": "vul-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which control best prevents XSS in pages that display user-supplied text?",
+   "options": {
+    "A": "Context-aware output encoding, with a Content Security Policy as extra defence",
+    "B": "Encrypting the database",
+    "C": "Using a longer session ID",
+    "D": "Disabling TLS"
+   },
+   "answer": "A",
+   "explanation": "Encoding turns special characters into harmless text for the output context.",
+   "why": {
+    "A": "Correct: Encoding turns special characters into harmless text for the output context.",
+    "B": "Database encryption does not alter how data is rendered in a browser.",
+    "C": "Session ID length does not stop scripts from being injected.",
+    "D": "Disabling TLS would weaken security and not affect script injection."
+   },
+   "topic": "Common Vulnerabilities: Buffer Overflow, Format Strings, SQLi, XSS, CSRF, Sessions"
+  },
+  {
+   "id": "vul-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "How does CSRF differ from XSS in terms of trust?",
+   "options": {
+    "A": "CSRF exploits the site trust in the user browser, while XSS exploits the user trust in a site",
+    "B": "CSRF exploits servers memory while XSS exploits clients memory",
+    "C": "CSRF requires physical access",
+    "D": "They exploit the same trust"
+   },
+   "answer": "A",
+   "explanation": "Anti-CSRF tokens and SameSite cookies prevent forged cross-site requests.",
+   "why": {
+    "A": "Correct: Anti-CSRF tokens and SameSite cookies prevent forged cross-site requests.",
+    "B": "Both are web-level attacks and neither is about memory corruption.",
+    "C": "Choosing \"CSRF requires physical access\" is wrong here: CSRF works remotely through the victim browser.",
+    "D": "The trust relationships are opposite, which is the key distinction."
+   },
+   "topic": "Common Vulnerabilities: Buffer Overflow, Format Strings, SQLi, XSS, CSRF, Sessions"
+  },
+  {
+   "id": "vul-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which defence prevents session fixation?",
+   "options": {
+    "A": "Regenerating the session ID after successful login",
+    "B": "Placing the session ID in the URL",
+    "C": "Using short numeric session IDs",
+    "D": "Never expiring sessions"
+   },
+   "answer": "A",
+   "explanation": "A new ID after authentication invalidates any ID set by an attacker beforehand.",
+   "why": {
+    "A": "Correct: A new ID after authentication invalidates any ID set by an attacker beforehand.",
+    "B": "IDs in URLs leak through logs and referrers and make fixation easier.",
+    "C": "Choosing \"Using short numeric session IDs\" is wrong here: Short predictable IDs are easier to guess.",
+    "D": "Missing expiry gives attackers more time to use stolen or fixed IDs."
+   },
+   "topic": "Common Vulnerabilities: Buffer Overflow, Format Strings, SQLi, XSS, CSRF, Sessions"
+  },
+  {
+   "id": "vul-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "Which cookie flag stops client-side scripts from reading a session cookie, limiting the impact of XSS?",
+   "options": {
+    "A": "HttpOnly",
+    "B": "Secure",
+    "C": "SameSite",
+    "D": "Path"
+   },
+   "answer": "A",
+   "explanation": "HttpOnly cookies are not accessible through document.cookie.",
+   "why": {
+    "A": "Correct: HttpOnly cookies are not accessible through document.cookie.",
+    "B": "Secure only ensures the cookie is sent over HTTPS, not that scripts cannot read it.",
+    "C": "Choosing \"SameSite\" is wrong here: SameSite restricts cross-site sending, mainly against CSRF.",
+    "D": "Path limits which URLs receive the cookie and does not hide it from scripts."
+   },
+   "topic": "Common Vulnerabilities: Buffer Overflow, Format Strings, SQLi, XSS, CSRF, Sessions"
+  },
+  {
+   "id": "vul-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the purpose of a stack canary?",
+   "options": {
+    "A": "To detect an overwritten return address before the function returns",
+    "B": "To encrypt the stack contents",
+    "C": "To randomise library addresses",
+    "D": "To mark memory as non-executable"
+   },
+   "answer": "A",
+   "explanation": "A changed canary value aborts the program before control flow is hijacked.",
+   "why": {
+    "A": "Correct: A changed canary value aborts the program before control flow is hijacked.",
+    "B": "Choosing \"To encrypt the stack contents\" is wrong here: Canaries do not encrypt anything.",
+    "C": "Choosing \"To randomise library addresses\" fails because that is ASLR.",
+    "D": "Choosing \"To mark memory as non-executable\" fails because that is DEP/NX."
+   },
+   "topic": "Common Vulnerabilities: Buffer Overflow, Format Strings, SQLi, XSS, CSRF, Sessions"
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "course": "NSEC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ids-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "What is the key difference between an IDS and an IPS?",
+   "options": {
+    "A": "An IPS sits inline and can block traffic, while an IDS detects and alerts",
+    "B": "An IDS blocks traffic and an IPS only logs it",
+    "C": "An IDS works only on hosts and an IPS only on networks",
+    "D": "There is no difference between them"
+   },
+   "answer": "A",
+   "explanation": "IDS is out-of-band and alerts; IPS is in-path and actively drops or resets malicious flows.",
+   "why": {
+    "A": "Correct: IDS is out-of-band and alerts; IPS is in-path and actively drops or resets malicious flows.",
+    "B": "This reverses the roles; the inline prevention system is the one that can drop packets.",
+    "C": "Both IDS and IPS exist in network-based and host-based forms.",
+    "D": "They differ in placement and action: passive detection versus inline prevention."
+   },
+   "topic": "Intrusion Detection and Prevention, Antivirus Filtering and Honeypots"
+  },
+  {
+   "id": "ids-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A signature-based IDS is most effective against",
+   "options": {
+    "A": "Known attacks with a matching pattern",
+    "B": "Zero-day attacks with no existing signature",
+    "C": "All new variants of unknown malware",
+    "D": "Only insider misuse of valid credentials"
+   },
+   "answer": "A",
+   "explanation": "Signatures give accurate detection with few false positives for known attacks but cannot see novel ones.",
+   "why": {
+    "A": "Correct: Signatures give accurate detection with few false positives for known attacks but cannot see novel ones.",
+    "B": "Signature matching needs an existing pattern, so unknown attacks pass unnoticed.",
+    "C": "Variants that change the pattern can evade signature rules, which is a known weakness.",
+    "D": "Valid credential misuse seldom matches an attack signature and is better found by anomaly or behaviour analysis."
+   },
+   "topic": "Intrusion Detection and Prevention, Antivirus Filtering and Honeypots"
+  },
+  {
+   "id": "ids-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "An anomaly-based IDS builds a profile of normal behaviour. What is its main weakness?",
+   "options": {
+    "A": "High false positive rate and difficulty defining normal",
+    "B": "It cannot detect new attacks",
+    "C": "It needs a signature database updated daily",
+    "D": "It only works with encrypted traffic"
+   },
+   "answer": "A",
+   "explanation": "Legitimate changes in behaviour can look like anomalies, leading to false alarms and tuning effort.",
+   "why": {
+    "A": "Correct: Legitimate changes in behaviour can look like anomalies, leading to false alarms and tuning effort.",
+    "B": "Detecting novel attacks is its main strength, since deviations from normal behaviour are flagged without a signature.",
+    "C": "Signature updating is characteristic of signature-based systems, not behavioural profiling.",
+    "D": "Encryption is not a requirement; anomaly detection works on traffic statistics and behaviour."
+   },
+   "topic": "Intrusion Detection and Prevention, Antivirus Filtering and Honeypots"
+  },
+  {
+   "id": "ids-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "An IDS raises an alert for harmless traffic. This is a",
+   "options": {
+    "A": "False positive",
+    "B": "False negative",
+    "C": "True positive",
+    "D": "True negative"
+   },
+   "answer": "A",
+   "explanation": "A false positive wastes analyst time; a false negative is more dangerous because an attack is missed.",
+   "why": {
+    "A": "Correct: A false positive wastes analyst time; a false negative is more dangerous because an attack is missed.",
+    "B": "A false negative is a real attack that goes undetected, the opposite of alerting on harmless traffic.",
+    "C": "A true positive is an alert raised on genuinely malicious activity, whereas this alert fired on harmless traffic.",
+    "D": "A true negative is correct silence on benign traffic, so no alert would be raised."
+   },
+   "topic": "Intrusion Detection and Prevention, Antivirus Filtering and Honeypots"
+  },
+  {
+   "id": "ids-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "What is a honeypot?",
+   "options": {
+    "A": "A decoy system designed to attract attackers and record their activity",
+    "B": "A firewall rule that blocks all traffic",
+    "C": "A backup server for disaster recovery",
+    "D": "An encrypted tunnel between sites"
+   },
+   "answer": "A",
+   "explanation": "Honeypots have no legitimate users, so any interaction is suspicious, and they reveal attacker tools and methods.",
+   "why": {
+    "A": "Correct: Honeypots have no legitimate users, so any interaction is suspicious, and they reveal attacker tools and methods.",
+    "B": "A blocking rule is a filter and does not lure attackers or collect intelligence.",
+    "C": "A backup server preserves data and has no decoy or monitoring purpose.",
+    "D": "An encrypted tunnel is a VPN function that protects traffic and is not a decoy meant to be attacked and monitored."
+   },
+   "topic": "Intrusion Detection and Prevention, Antivirus Filtering and Honeypots"
+  },
+  {
+   "id": "ids-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Why should a honeypot be isolated from the production network?",
+   "options": {
+    "A": "So a compromised honeypot cannot be used as a stepping stone to attack real systems",
+    "B": "So it can use more bandwidth",
+    "C": "Because honeypots cannot connect to networks",
+    "D": "To make it easier for users to log in"
+   },
+   "answer": "A",
+   "explanation": "A honeynet is monitored and contained, with outbound traffic limited so it cannot be used to attack others.",
+   "why": {
+    "A": "Correct: A honeynet is monitored and contained, with outbound traffic limited so it cannot be used to attack others.",
+    "B": "Bandwidth is not the reason; isolation prevents the attacker from pivoting.",
+    "C": "Honeypots must be reachable to attract attackers, but through a controlled path.",
+    "D": "Legitimate users have no reason to use a honeypot, and the real reason for isolation is to contain a compromised decoy."
+   },
+   "topic": "Intrusion Detection and Prevention, Antivirus Filtering and Honeypots"
+  },
+  {
+   "id": "ids-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Where would a network-based IDS sensor normally be fed copies of traffic from?",
+   "options": {
+    "A": "A SPAN or mirror port or network tap",
+    "B": "The hard disk of each workstation",
+    "C": "The DNS cache of the resolver",
+    "D": "The printer queue"
+   },
+   "answer": "A",
+   "explanation": "Port mirroring or taps give the sensor a passive copy of traffic so it does not disturb the live path.",
+   "why": {
+    "A": "Correct: Port mirroring or taps give the sensor a passive copy of traffic so it does not disturb the live path.",
+    "B": "Reading disks is host-level activity, whereas a network sensor needs a copy of packets on the wire.",
+    "C": "The DNS cache holds only name records and cannot show full network traffic.",
+    "D": "The printer queue has no relation to network traffic inspection."
+   },
+   "topic": "Intrusion Detection and Prevention, Antivirus Filtering and Honeypots"
+  },
+  {
+   "id": "ids-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A SIEM mainly helps a security team by",
+   "options": {
+    "A": "Collecting and correlating logs from many sources to detect and investigate incidents",
+    "B": "Encrypting traffic between branches",
+    "C": "Replacing the need for IDS sensors",
+    "D": "Assigning IP addresses to hosts"
+   },
+   "answer": "A",
+   "explanation": "Centralised log correlation highlights patterns across firewalls, servers and IDS that single logs would miss.",
+   "why": {
+    "A": "Correct: Centralised log correlation highlights patterns across firewalls, servers and IDS that single logs would miss.",
+    "B": "Encrypting inter-site traffic is a VPN task, not what a SIEM does.",
+    "C": "SIEM consumes events from IDS and other sensors rather than replacing them.",
+    "D": "Address assignment is performed by DHCP and has no relationship to SIEM."
+   },
+   "topic": "Intrusion Detection and Prevention, Antivirus Filtering and Honeypots"
+  },
+  {
+   "id": "ids-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Out of 1000 malicious events, an IDS detects 900. What are its true positive rate (detection rate) and number of false negatives?",
+   "options": {
+    "A": "90% detection rate and 100 false negatives",
+    "B": "10% detection rate and 900 false negatives",
+    "C": "100% detection rate and 0 false negatives",
+    "D": "90% detection rate and 900 false negatives"
+   },
+   "answer": "A",
+   "explanation": "Detection rate is 900/1000 = 90%; the 100 missed attacks are false negatives.",
+   "why": {
+    "A": "Correct: Detection rate is 900/1000 = 90%; the 100 missed attacks are false negatives.",
+    "B": "This swaps the numbers; 900 of the 1000 attacks were detected, so the detection rate is 90 percent.",
+    "C": "Missing 100 attacks means the detection rate is below 100 percent and there are false negatives.",
+    "D": "Only 100 attacks went unnoticed; 900 are the number detected, not missed."
+   },
+   "topic": "Intrusion Detection and Prevention, Antivirus Filtering and Honeypots"
+  },
+  {
+   "id": "ids-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Antivirus using heuristic or behavioural analysis can detect",
+   "options": {
+    "A": "Previously unseen malware that behaves like malicious code",
+    "B": "Only malware whose hash is in the signature list",
+    "C": "Only physical theft of laptops",
+    "D": "Network latency problems"
+   },
+   "answer": "A",
+   "explanation": "Heuristics and sandboxing look at what code does, catching new variants that have no signature yet.",
+   "why": {
+    "A": "Correct: Heuristics and sandboxing look at what code does, catching new variants that have no signature yet.",
+    "B": "Hash matching is the signature method, which is exactly what heuristics extend beyond.",
+    "C": "Physical theft has nothing to do with malware behaviour analysis.",
+    "D": "Latency is a performance matter and is not detected by antivirus engines."
+   },
+   "topic": "Intrusion Detection and Prevention, Antivirus Filtering and Honeypots"
+  }
+ ]
+}

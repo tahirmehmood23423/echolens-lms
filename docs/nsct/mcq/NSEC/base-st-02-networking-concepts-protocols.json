@@ -1,0 +1,246 @@
+{
+ "course": "NSEC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ncp-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "At which OSI layer does IPsec primarily operate?",
+   "options": {
+    "A": "Network layer (layer 3)",
+    "B": "Application layer (layer 7)",
+    "C": "Data link layer (layer 2)",
+    "D": "Transport layer (layer 4)"
+   },
+   "answer": "A",
+   "explanation": "IPsec encapsulates and authenticates IP packets, so it is a layer-3 security protocol that is transparent to applications.",
+   "why": {
+    "A": "Correct: IPsec encapsulates and authenticates IP packets, so it is a layer-3 security protocol that is transparent to applications.",
+    "B": "Application-layer protection is provided by things like HTTPS, S/MIME or PGP; IPsec instead protects IP packets themselves beneath the applications.",
+    "C": "Layer 2 protection examples are 802.1X, WPA2 and MACsec; IPsec works above this, on IP datagrams.",
+    "D": "TLS and DTLS protect at the transport/session boundary; IPsec sits lower and secures IP packets regardless of the transport protocol."
+   },
+   "topic": "Networking Concepts and Protocols for Security"
+  },
+  {
+   "id": "ncp-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which TCP port is used by SSH?",
+   "options": {
+    "A": "22",
+    "B": "23",
+    "C": "25",
+    "D": "3389"
+   },
+   "answer": "A",
+   "explanation": "SSH uses TCP port 22 and provides encrypted remote login, file transfer and tunnelling in place of Telnet and FTP.",
+   "why": {
+    "A": "Correct: SSH uses TCP port 22 and provides encrypted remote login, file transfer and tunnelling in place of Telnet and FTP.",
+    "B": "Port 23 is Telnet, an older plaintext remote login protocol that SSH was designed to replace.",
+    "C": "Port 25 is SMTP used for mail transfer between servers, not for remote shell sessions.",
+    "D": "Port 3389 is the Microsoft Remote Desktop Protocol, a graphical remote access service rather than SSH."
+   },
+   "topic": "Networking Concepts and Protocols for Security"
+  },
+  {
+   "id": "ncp-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which attack exploits the fact that TCP requires a three-way handshake and keeps state for half-open connections?",
+   "options": {
+    "A": "SYN flood",
+    "B": "Smurf attack",
+    "C": "ARP poisoning",
+    "D": "DNS cache poisoning"
+   },
+   "answer": "A",
+   "explanation": "A SYN flood sends many SYNs without completing the ACK, filling the backlog of half-open connections so legitimate clients are refused.",
+   "why": {
+    "A": "Correct: A SYN flood sends many SYNs without completing the ACK, filling the backlog of half-open connections so legitimate clients are refused.",
+    "B": "A smurf attack abuses ICMP echo replies sent to a broadcast address to amplify traffic at a victim; it does not target TCP half-open state.",
+    "C": "ARP poisoning corrupts IP to MAC mappings on a LAN and has nothing to do with exhausting TCP connection tables.",
+    "D": "Cache poisoning inserts forged DNS answers into a resolver; it does not involve unfinished TCP handshakes."
+   },
+   "topic": "Networking Concepts and Protocols for Security"
+  },
+  {
+   "id": "ncp-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Why is ARP vulnerable to spoofing?",
+   "options": {
+    "A": "It has no authentication, so any host can send a reply claiming an IP to MAC mapping",
+    "B": "It uses strong encryption that can be broken offline",
+    "C": "It only works across routers, which can be compromised",
+    "D": "It relies on TCP sequence numbers that are predictable"
+   },
+   "answer": "A",
+   "explanation": "Hosts accept unsolicited ARP replies and cache them, allowing an attacker to redirect traffic by poisoning the cache.",
+   "why": {
+    "A": "Correct: Hosts accept unsolicited ARP replies and cache them, allowing an attacker to redirect traffic by poisoning the cache.",
+    "B": "ARP uses no encryption at all; the weakness is the lack of authentication, not a broken cipher.",
+    "C": "ARP works within a single broadcast domain and is not routed; its weakness is local and does not depend on routers.",
+    "D": "ARP is a link-layer protocol carried directly in Ethernet frames and has no TCP sequence numbers at all."
+   },
+   "topic": "Networking Concepts and Protocols for Security"
+  },
+  {
+   "id": "ncp-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which of these protocols sends credentials in clear text and should be replaced by a secure alternative?",
+   "options": {
+    "A": "Telnet",
+    "B": "SSH",
+    "C": "HTTPS",
+    "D": "SFTP"
+   },
+   "answer": "A",
+   "explanation": "Telnet transmits usernames and passwords unencrypted, so anyone sniffing the path can read them.",
+   "why": {
+    "A": "Correct: Telnet transmits usernames and passwords unencrypted, so anyone sniffing the path can read them.",
+    "B": "SSH encrypts the session and authentication exchange, so it is the secure replacement for Telnet rather than a clear-text problem.",
+    "C": "HTTPS wraps HTTP inside TLS and therefore protects credentials in transit; it is the secure version of plain HTTP.",
+    "D": "SFTP runs inside an SSH channel and encrypts both commands and data, so it is a secure alternative to FTP."
+   },
+   "topic": "Networking Concepts and Protocols for Security"
+  },
+  {
+   "id": "ncp-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which pair of network components best matches a DMZ design?",
+   "options": {
+    "A": "Public-facing servers placed in a buffer network between the internet and the internal LAN",
+    "B": "A switch that blocks all VLAN traffic",
+    "C": "A hub that mirrors traffic to the IDS",
+    "D": "An internal database placed directly on the internet edge"
+   },
+   "answer": "A",
+   "explanation": "A DMZ isolates exposed services so that a compromise there does not give direct access to internal hosts.",
+   "why": {
+    "A": "Correct: A DMZ isolates exposed services so that a compromise there does not give direct access to internal hosts.",
+    "B": "A DMZ is a network zone, not a switch feature, and blocking all VLAN traffic would stop legitimate internal communication.",
+    "C": "A hub broadcasts every frame and is not a security zone; mirroring traffic to an IDS is sensor placement, not a DMZ.",
+    "D": "Placing a database at the edge exposes the most sensitive asset; a DMZ is meant to hold public servers while internal data stays behind another firewall."
+   },
+   "topic": "Networking Concepts and Protocols for Security"
+  },
+  {
+   "id": "ncp-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which UDP port does IKE (used to set up IPsec) listen on?",
+   "options": {
+    "A": "500",
+    "B": "443",
+    "C": "161",
+    "D": "123"
+   },
+   "answer": "A",
+   "explanation": "IKE runs over UDP 500 (and 4500 when NAT traversal is used) to negotiate IPsec security associations.",
+   "why": {
+    "A": "Correct: IKE runs over UDP 500 (and 4500 when NAT traversal is used) to negotiate IPsec security associations.",
+    "B": "Port 443 carries HTTPS over TCP and is unrelated to the IKE key exchange used by IPsec.",
+    "C": "Port 161 is used by SNMP for device management, not for IPsec key negotiation.",
+    "D": "Port 123 is used by NTP for time synchronisation and has no role in IKE."
+   },
+   "topic": "Networking Concepts and Protocols for Security"
+  },
+  {
+   "id": "ncp-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which device operates at layer 2 and uses a MAC address table to forward frames only to the correct port?",
+   "options": {
+    "A": "Switch",
+    "B": "Hub",
+    "C": "Router",
+    "D": "Proxy server"
+   },
+   "answer": "A",
+   "explanation": "A switch learns source MACs per port and forwards unicast frames only where needed, limiting casual sniffing.",
+   "why": {
+    "A": "Correct: A switch learns source MACs per port and forwards unicast frames only where needed, limiting casual sniffing.",
+    "B": "A hub is a layer-1 repeater that broadcasts every incoming signal to all ports, which makes sniffing easier.",
+    "C": "A router forwards packets between networks using IP addresses at layer 3 rather than MAC addresses within one segment.",
+    "D": "A proxy mediates application requests on behalf of clients at higher layers and does not forward frames using a MAC table."
+   },
+   "topic": "Networking Concepts and Protocols for Security"
+  },
+  {
+   "id": "ncp-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A host in a VLAN sends a frame to a host in another VLAN. What is required for them to communicate?",
+   "options": {
+    "A": "A layer-3 device such as a router or L3 switch to route between VLANs",
+    "B": "Nothing, VLANs only affect broadcast storms",
+    "C": "A hub connecting the two VLAN ports",
+    "D": "Duplicate MAC addresses on both hosts"
+   },
+   "answer": "A",
+   "explanation": "Each VLAN is its own broadcast domain and subnet, so traffic between them must pass through a router where ACLs can be applied.",
+   "why": {
+    "A": "Correct: Each VLAN is its own broadcast domain and subnet, so traffic between them must pass through a router where ACLs can be applied.",
+    "B": "VLANs separate broadcast domains, so hosts in different VLANs cannot exchange frames directly without routing between them.",
+    "C": "A hub would merge the segments physically and defeat VLAN separation; inter-VLAN communication should be routed and filterable.",
+    "D": "Duplicate MAC addresses cause conflicts and do not enable inter-VLAN communication, which requires layer-3 forwarding."
+   },
+   "topic": "Networking Concepts and Protocols for Security"
+  },
+  {
+   "id": "ncp-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What weakness of IP makes IP spoofing possible?",
+   "options": {
+    "A": "IP provides no source address authentication",
+    "B": "IP always encrypts the header so it cannot be inspected",
+    "C": "IP requires a three-way handshake before delivery",
+    "D": "IP uses fixed port numbers that attackers can guess"
+   },
+   "answer": "A",
+   "explanation": "Because routers forward packets based on destination and do not verify the source, attackers can forge source addresses.",
+   "why": {
+    "A": "Correct: Because routers forward packets based on destination and do not verify the source, attackers can forge source addresses.",
+    "B": "IP headers are sent in clear text; the issue is that the source address is trusted without verification, not that the header is encrypted.",
+    "C": "The three-way handshake belongs to TCP; IP is connectionless and sends datagrams without any handshake or sender check.",
+    "D": "Port numbers belong to the transport layer, not IP; spoofing arises because the source address field can be set to anything."
+   },
+   "topic": "Networking Concepts and Protocols for Security"
+  }
+ ]
+}

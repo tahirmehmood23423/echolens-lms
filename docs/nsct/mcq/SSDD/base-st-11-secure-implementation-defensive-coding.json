@@ -1,0 +1,246 @@
+{
+ "course": "SSDD",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "imp-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "Why should input validation be performed on the server side even if the browser validates it too?",
+   "options": {
+    "A": "Client-side checks can be bypassed by an attacker who sends requests directly",
+    "B": "Browsers cannot run any validation code",
+    "C": "Server-side validation is faster than client-side validation",
+    "D": "Servers never receive input from browsers"
+   },
+   "answer": "A",
+   "explanation": "Client-side validation improves usability only; the server must treat all input as untrusted.",
+   "why": {
+    "A": "Correct: Client-side validation improves usability only; the server must treat all input as untrusted.",
+    "B": "Browsers can run validation, but the checks are under user control and give no security guarantee.",
+    "C": "Speed is not the reason; the reason is that only server checks are trustworthy.",
+    "D": "Servers receive all input from clients, which is exactly why it must be validated."
+   },
+   "topic": "Secure Implementation and Defensive Coding"
+  },
+  {
+   "id": "imp-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Why are allow-lists (whitelists) preferred over deny-lists for input validation?",
+   "options": {
+    "A": "Attackers can find encodings or variants that a deny-list did not anticipate, whereas an allow-list accepts only known good input",
+    "B": "Deny-lists are impossible to implement",
+    "C": "Allow-lists accept all input by default",
+    "D": "Allow-lists remove the need for output encoding"
+   },
+   "answer": "A",
+   "explanation": "Defining exactly what is valid is more robust than enumerating what is bad.",
+   "why": {
+    "A": "Correct: Defining exactly what is valid is more robust than enumerating what is bad.",
+    "B": "Deny-lists can be implemented, but they are incomplete by nature.",
+    "C": "Allow-lists reject everything that is not explicitly permitted.",
+    "D": "Choosing \"Allow-lists remove the need for output encoding\" is wrong here: Output encoding is still needed in addition to validation."
+   },
+   "topic": "Secure Implementation and Defensive Coding"
+  },
+  {
+   "id": "imp-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which is the recommended way to store user passwords?",
+   "options": {
+    "A": "Hash with a slow salted algorithm such as bcrypt, scrypt, Argon2 or PBKDF2",
+    "B": "Encrypt them with a reversible key stored next to the database",
+    "C": "Store them as unsalted MD5 hashes",
+    "D": "Store them in plain text with strong database permissions"
+   },
+   "answer": "A",
+   "explanation": "Slow, salted hashing makes offline cracking expensive for attackers.",
+   "why": {
+    "A": "Correct: Slow, salted hashing makes offline cracking expensive for attackers.",
+    "B": "If the key is stolen along with the database, all passwords are exposed, so reversible storage is not recommended.",
+    "C": "MD5 is fast and unsalted hashes fall quickly to rainbow tables and GPU cracking.",
+    "D": "Plain-text storage exposes every password if the database is leaked or read by an insider."
+   },
+   "topic": "Secure Implementation and Defensive Coding"
+  },
+  {
+   "id": "imp-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is a TOCTOU vulnerability?",
+   "options": {
+    "A": "A race condition where a resource changes between the time it is checked and the time it is used",
+    "B": "A type of SQL injection",
+    "C": "A buffer overflow in the stack",
+    "D": "A weak password policy"
+   },
+   "answer": "A",
+   "explanation": "Using atomic operations or locks and operating on handles rather than names avoids the gap.",
+   "why": {
+    "A": "Correct: Using atomic operations or locks and operating on handles rather than names avoids the gap.",
+    "B": "TOCTOU is a timing flaw and does not involve changing the structure of a database query.",
+    "C": "Overflows concern bounds on memory writes, not timing between check and use.",
+    "D": "Password policy is an authentication matter, not a race condition."
+   },
+   "topic": "Secure Implementation and Defensive Coding"
+  },
+  {
+   "id": "imp-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which practice is part of secure error handling?",
+   "options": {
+    "A": "Show a generic message to the user and log detailed information internally",
+    "B": "Display the full stack trace to help users",
+    "C": "Silently ignore all exceptions",
+    "D": "Write passwords to the error log"
+   },
+   "answer": "A",
+   "explanation": "Fail securely and keep diagnostic detail in protected logs.",
+   "why": {
+    "A": "Correct: Fail securely and keep diagnostic detail in protected logs.",
+    "B": "Stack traces reveal internal structure that helps attackers.",
+    "C": "Ignoring errors can leave the system in an insecure or inconsistent state without any record.",
+    "D": "Sensitive data must not be logged because logs are often widely readable."
+   },
+   "topic": "Secure Implementation and Defensive Coding"
+  },
+  {
+   "id": "imp-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which defence reduces damage when a web application database account is compromised?",
+   "options": {
+    "A": "Use a least-privilege database account that cannot drop tables or read unrelated data",
+    "B": "Use the database administrator account for convenience",
+    "C": "Share one account across all applications",
+    "D": "Store credentials in the source code"
+   },
+   "answer": "A",
+   "explanation": "Least privilege contains the impact of injection and credential theft.",
+   "why": {
+    "A": "Correct: Least privilege contains the impact of injection and credential theft.",
+    "B": "An administrator account gives an attacker full control after a compromise.",
+    "C": "Choosing \"Share one account across all applications\" is wrong here: Shared accounts spread the impact of a single compromise.",
+    "D": "Hard-coded credentials leak through the repository and are hard to rotate."
+   },
+   "topic": "Secure Implementation and Defensive Coding"
+  },
+  {
+   "id": "imp-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "Which memory protection makes the addresses of stack, heap and libraries unpredictable to an attacker?",
+   "options": {
+    "A": "ASLR",
+    "B": "DEP/NX",
+    "C": "Stack canaries",
+    "D": "Code signing"
+   },
+   "answer": "A",
+   "explanation": "ASLR randomises layout so exploits cannot rely on fixed addresses.",
+   "why": {
+    "A": "Correct: ASLR randomises layout so exploits cannot rely on fixed addresses.",
+    "B": "DEP/NX marks memory non-executable and does not randomise addresses.",
+    "C": "Canaries detect overwritten return addresses and do not randomise layout.",
+    "D": "Code signing verifies origin and integrity of binaries, not layout of memory."
+   },
+   "topic": "Secure Implementation and Defensive Coding"
+  },
+  {
+   "id": "imp-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is polymorphic malware?",
+   "options": {
+    "A": "Malware that changes its code each time it spreads (for example with a varying encryption key) to evade signatures",
+    "B": "Malware that cannot be executed",
+    "C": "Malware that only runs on one operating system",
+    "D": "Malware that deletes itself immediately"
+   },
+   "answer": "A",
+   "explanation": "Behaviour-based detection, allow-listing and code signing help against it.",
+   "why": {
+    "A": "Correct: Behaviour-based detection, allow-listing and code signing help against it.",
+    "B": "Choosing \"Malware that cannot be executed\" is wrong here: Polymorphic malware is executable code, merely varied.",
+    "C": "Choosing \"Malware that only runs on one operating system\" fails because the term concerns mutation of appearance, not platform.",
+    "D": "Choosing \"Malware that deletes itself immediately\" is wrong here: Self-deletion is a different behaviour."
+   },
+   "topic": "Secure Implementation and Defensive Coding"
+  },
+  {
+   "id": "imp-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which language property helps avoid many memory-corruption vulnerabilities?",
+   "options": {
+    "A": "Memory safety, as in Rust, Java, C# or Go",
+    "B": "Dynamic typing alone",
+    "C": "Short variable names",
+    "D": "Single-threaded design"
+   },
+   "answer": "A",
+   "explanation": "Memory-safe languages check bounds and manage memory automatically.",
+   "why": {
+    "A": "Correct: Memory-safe languages check bounds and manage memory automatically.",
+    "B": "Choosing \"Dynamic typing alone\" is wrong here: Dynamic typing does not guarantee memory safety.",
+    "C": "Choosing \"Short variable names\" is wrong here: Naming has no effect on memory safety.",
+    "D": "Choosing \"Single-threaded design\" is wrong here: Single-threading does not prevent out-of-bounds writes."
+   },
+   "topic": "Secure Implementation and Defensive Coding"
+  },
+  {
+   "id": "imp-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which agile practice helps incorporate security into each sprint?",
+   "options": {
+    "A": "Evil user stories and security items in the Definition of Done",
+    "B": "Skipping retrospectives",
+    "C": "Doing security review only after the final release",
+    "D": "Removing acceptance criteria"
+   },
+   "answer": "A",
+   "explanation": "Security becomes part of every iteration rather than a final phase.",
+   "why": {
+    "A": "Correct: Security becomes part of every iteration rather than a final phase.",
+    "B": "Retrospectives are a source of improvement and skipping them does not help security.",
+    "C": "Choosing \"Doing security review only after the final release\" fails because this delays security to the most expensive time.",
+    "D": "Choosing \"Removing acceptance criteria\" is wrong here: Acceptance criteria should include security conditions."
+   },
+   "topic": "Secure Implementation and Defensive Coding"
+  }
+ ]
+}

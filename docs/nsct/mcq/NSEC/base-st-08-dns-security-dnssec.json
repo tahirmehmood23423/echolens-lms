@@ -1,0 +1,246 @@
+{
+ "course": "NSEC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "dns-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "What does DNS cache poisoning achieve?",
+   "options": {
+    "A": "It makes a resolver store a forged record so users are sent to the attacker address",
+    "B": "It deletes the DNS root zone",
+    "C": "It encrypts DNS queries",
+    "D": "It speeds up name resolution for everyone"
+   },
+   "answer": "A",
+   "explanation": "A resolver that accepts a forged response caches it, redirecting all its clients until the TTL expires.",
+   "why": {
+    "A": "Correct: A resolver that accepts a forged response caches it, redirecting all its clients until the TTL expires.",
+    "B": "Cache poisoning only affects a resolver cache and does not delete or alter the root zone itself.",
+    "C": "Poisoning is an attack and encryption of queries is a defence such as DoT or DoH.",
+    "D": "Any speed gain is irrelevant; the effect is redirecting users to wrong addresses."
+   },
+   "topic": "DNS Security and DNSSEC"
+  },
+  {
+   "id": "dns-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which property does DNSSEC provide?",
+   "options": {
+    "A": "Origin authentication and integrity of DNS data through digital signatures",
+    "B": "Confidentiality of DNS queries",
+    "C": "Protection against DDoS floods",
+    "D": "Anonymity for the client"
+   },
+   "answer": "A",
+   "explanation": "Resolvers validate signatures up a chain of trust from the root, rejecting forged or modified answers.",
+   "why": {
+    "A": "Correct: Resolvers validate signatures up a chain of trust from the root, rejecting forged or modified answers.",
+    "B": "DNSSEC signs records but does not encrypt queries; DoT and DoH provide privacy.",
+    "C": "DNSSEC does not limit traffic volume and can even enlarge responses.",
+    "D": "DNSSEC has nothing to do with hiding the identity of the client."
+   },
+   "topic": "DNS Security and DNSSEC"
+  },
+  {
+   "id": "dns-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which DNSSEC record holds the digital signature over a record set?",
+   "options": {
+    "A": "RRSIG",
+    "B": "DNSKEY",
+    "C": "DS",
+    "D": "NSEC"
+   },
+   "answer": "A",
+   "explanation": "RRSIG carries the signature that a validator checks with the zone DNSKEY.",
+   "why": {
+    "A": "Correct: RRSIG carries the signature that a validator checks with the zone DNSKEY.",
+    "B": "DNSKEY holds the public key used to verify signatures, not the signature itself.",
+    "C": "The DS record is a hash of a child DNSKEY stored in the parent zone to link the chain of trust.",
+    "D": "NSEC proves that a name does not exist by pointing to the next name, rather than signing a record set."
+   },
+   "topic": "DNS Security and DNSSEC"
+  },
+  {
+   "id": "dns-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Why was the Kaminsky attack effective against resolvers without randomisation?",
+   "options": {
+    "A": "Attackers could guess the 16-bit transaction ID and flood forged replies, poisoning the cache",
+    "B": "It broke the RSA keys of the root servers",
+    "C": "It used buffer overflows in the browser",
+    "D": "It relied on rogue DHCP servers"
+   },
+   "answer": "A",
+   "explanation": "Source port randomisation and random IDs increase the guessing space, and DNSSEC removes the problem by signing data.",
+   "why": {
+    "A": "Correct: Source port randomisation and random IDs increase the guessing space, and DNSSEC removes the problem by signing data.",
+    "B": "The attack did not break any cryptographic keys; it exploited predictable query parameters.",
+    "C": "It targeted resolver behaviour and predictable query fields, not memory corruption in the browser on the user machine.",
+    "D": "It poisoned DNS caches remotely over the network and did not depend on any rogue DHCP server being present."
+   },
+   "topic": "DNS Security and DNSSEC"
+  },
+  {
+   "id": "dns-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is DNS tunnelling?",
+   "options": {
+    "A": "Encoding other protocols inside DNS queries and responses to exfiltrate data or bypass controls",
+    "B": "Encrypting DNS using a VPN only",
+    "C": "Splitting a zone between two servers",
+    "D": "Caching DNS responses on a proxy"
+   },
+   "answer": "A",
+   "explanation": "Because DNS is usually permitted outbound, attackers hide data in long query names; monitoring query length and volume helps detect it.",
+   "why": {
+    "A": "Correct: Because DNS is usually permitted outbound, attackers hide data in long query names; monitoring query length and volume helps detect it.",
+    "B": "Encrypting DNS with a VPN is a privacy measure and is not an attack.",
+    "C": "Zone splitting is an administrative arrangement unrelated to covert channels.",
+    "D": "Caching is a normal performance feature and not data smuggling."
+   },
+   "topic": "DNS Security and DNSSEC"
+  },
+  {
+   "id": "dns-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which protocol encrypts DNS queries between client and resolver over TLS on port 853?",
+   "options": {
+    "A": "DNS over TLS (DoT)",
+    "B": "DNSSEC",
+    "C": "DHCP",
+    "D": "ARP"
+   },
+   "answer": "A",
+   "explanation": "DoT and DoH protect confidentiality of lookups from on-path eavesdroppers.",
+   "why": {
+    "A": "Correct: DoT and DoH protect confidentiality of lookups from on-path eavesdroppers.",
+    "B": "DNSSEC signs records for authenticity but does not encrypt the queries between client and resolver.",
+    "C": "DHCP assigns addresses and has no relation to protecting DNS queries.",
+    "D": "ARP resolves IP to MAC on a LAN and is unrelated to DNS privacy."
+   },
+   "topic": "DNS Security and DNSSEC"
+  },
+  {
+   "id": "dns-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A DNS reflection or amplification attack is mitigated by",
+   "options": {
+    "A": "Closing open resolvers and applying response rate limiting",
+    "B": "Enabling more recursion for everyone",
+    "C": "Disabling DNSSEC validation",
+    "D": "Using longer zone names"
+   },
+   "answer": "A",
+   "explanation": "Restricting recursion to trusted clients and rate limiting responses stops resolvers from being used as amplifiers.",
+   "why": {
+    "A": "Correct: Restricting recursion to trusted clients and rate limiting responses stops resolvers from being used as amplifiers.",
+    "B": "Open recursion is precisely what attackers abuse for amplification.",
+    "C": "Disabling validation does not prevent reflection and reduces integrity checks.",
+    "D": "Name length has no effect on amplification; the abuse relies on open recursion and spoofed source addresses."
+   },
+   "topic": "DNS Security and DNSSEC"
+  },
+  {
+   "id": "dns-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "The DS record in a parent zone plays what role in the DNSSEC chain of trust?",
+   "options": {
+    "A": "It holds a hash of the child zone DNSKEY, linking the child to the parent signature",
+    "B": "It contains the private key of the child zone",
+    "C": "It stores the IP address of the child name server",
+    "D": "It encrypts queries to the child zone"
+   },
+   "answer": "A",
+   "explanation": "Validation proceeds from the root trust anchor through DS and DNSKEY records down to the signed record.",
+   "why": {
+    "A": "Correct: Validation proceeds from the root trust anchor through DS and DNSKEY records down to the signed record.",
+    "B": "Private keys never appear in DNS data; they stay with the signer.",
+    "C": "Name server addresses are in NS and glue records, not in DS.",
+    "D": "The DS record provides trust linkage between zones and does not encrypt anything, nor does it hold private keys."
+   },
+   "topic": "DNS Security and DNSSEC"
+  },
+  {
+   "id": "dns-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which attack redirects users by modifying the local hosts file or resolver settings on their machine rather than the DNS server?",
+   "options": {
+    "A": "Pharming via local DNS configuration changes",
+    "B": "DNSSEC validation",
+    "C": "SYN flood",
+    "D": "Smurf attack"
+   },
+   "answer": "A",
+   "explanation": "Local malware can change resolver settings or hosts entries so that legitimate names resolve to attacker addresses.",
+   "why": {
+    "A": "Correct: Local malware can change resolver settings or hosts entries so that legitimate names resolve to attacker addresses.",
+    "B": "DNSSEC is a defence that signs records so forged data is rejected; it is not a method of redirecting users.",
+    "C": "A SYN flood targets TCP connection state and does not redirect name resolution.",
+    "D": "Smurf uses ICMP amplification and does not change name resolution."
+   },
+   "topic": "DNS Security and DNSSEC"
+  },
+  {
+   "id": "dns-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "A recursive resolver returns SERVFAIL for a signed domain whose signature has expired. What does this show?",
+   "options": {
+    "A": "DNSSEC validation is working and refusing data it cannot verify",
+    "B": "The domain has been deleted",
+    "C": "The resolver has been poisoned",
+    "D": "The client is using DoH"
+   },
+   "answer": "A",
+   "explanation": "Failing closed on bad signatures protects users from forged answers but needs careful key and signature maintenance.",
+   "why": {
+    "A": "Correct: Failing closed on bad signatures protects users from forged answers but needs careful key and signature maintenance.",
+    "B": "A deleted domain would normally return NXDOMAIN, not a validation failure.",
+    "C": "Poisoning gives forged answers; here the resolver is refusing data it cannot validate.",
+    "D": "DoH is irrelevant; the failure results from invalid signatures at the validating resolver."
+   },
+   "topic": "DNS Security and DNSSEC"
+  }
+ ]
+}

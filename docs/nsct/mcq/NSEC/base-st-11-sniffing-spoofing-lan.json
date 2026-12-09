@@ -1,0 +1,246 @@
+{
+ "course": "NSEC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "lan-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Why does a hub make packet sniffing easier than a switch?",
+   "options": {
+    "A": "A hub repeats every frame to all ports, so any host can see all traffic",
+    "B": "A hub encrypts frames with a weak key",
+    "C": "A hub requires user passwords",
+    "D": "A hub only forwards broadcast traffic"
+   },
+   "answer": "A",
+   "explanation": "On a switch frames go only to the port of the destination MAC unless an attacker changes that behaviour.",
+   "why": {
+    "A": "Correct: On a switch frames go only to the port of the destination MAC unless an attacker changes that behaviour.",
+    "B": "Hubs do not encrypt anything; they are layer-1 repeaters that simply copy electrical signals to every other port.",
+    "C": "Hubs have no authentication features at all, so any connected device can see all the traffic that they repeat.",
+    "D": "Hubs forward all traffic, not only broadcasts, which is exactly why every attached host can sniff every frame."
+   },
+   "topic": "Packet Sniffing, Spoofing and Ethernet (LAN) Security"
+  },
+  {
+   "id": "lan-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which attack fills the switch CAM table with fake MAC addresses so that it floods frames out of all ports?",
+   "options": {
+    "A": "MAC flooding",
+    "B": "ARP poisoning",
+    "C": "VLAN hopping",
+    "D": "DHCP starvation"
+   },
+   "answer": "A",
+   "explanation": "After CAM overflow the switch fails open and acts like a hub, which enables sniffing; port security limits MACs per port.",
+   "why": {
+    "A": "Correct: After CAM overflow the switch fails open and acts like a hub, which enables sniffing; port security limits MACs per port.",
+    "B": "ARP poisoning corrupts host ARP caches rather than overflowing the switch address table.",
+    "C": "VLAN hopping crosses VLAN boundaries using tagging tricks and is not about the CAM table.",
+    "D": "DHCP starvation exhausts the address pool of the DHCP server, not the switch CAM table."
+   },
+   "topic": "Packet Sniffing, Spoofing and Ethernet (LAN) Security"
+  },
+  {
+   "id": "lan-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which switch feature limits the number of MAC addresses on a port and can shut it down on violation?",
+   "options": {
+    "A": "Port security",
+    "B": "Port mirroring",
+    "C": "Spanning tree",
+    "D": "Trunking"
+   },
+   "answer": "A",
+   "explanation": "Port security binds allowed MACs to ports and defends against MAC flooding and unauthorised devices.",
+   "why": {
+    "A": "Correct: Port security binds allowed MACs to ports and defends against MAC flooding and unauthorised devices.",
+    "B": "Port mirroring copies traffic to a monitoring port and does not restrict MAC addresses.",
+    "C": "Spanning tree prevents loops and does not enforce MAC limits.",
+    "D": "Trunking carries many VLANs on one link and is not a MAC-limiting control."
+   },
+   "topic": "Packet Sniffing, Spoofing and Ethernet (LAN) Security"
+  },
+  {
+   "id": "lan-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Dynamic ARP Inspection (DAI) defends against ARP spoofing by",
+   "options": {
+    "A": "Validating ARP packets against a trusted DHCP snooping binding table",
+    "B": "Encrypting ARP requests",
+    "C": "Blocking all broadcast traffic",
+    "D": "Assigning static routes"
+   },
+   "answer": "A",
+   "explanation": "DAI drops ARP replies whose IP to MAC mapping does not match the snooping database.",
+   "why": {
+    "A": "Correct: DAI drops ARP replies whose IP to MAC mapping does not match the snooping database.",
+    "B": "ARP messages remain unencrypted and unauthenticated; DAI works by validating them against the binding table instead.",
+    "C": "Blocking all broadcasts would break ordinary operation; DAI only checks ARP.",
+    "D": "Static routes only influence layer-3 forwarding decisions and do not validate ARP replies seen on the local segment."
+   },
+   "topic": "Packet Sniffing, Spoofing and Ethernet (LAN) Security"
+  },
+  {
+   "id": "lan-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which attack involves sending forged IP packets with a trusted source address to bypass address-based trust?",
+   "options": {
+    "A": "IP spoofing",
+    "B": "Eavesdropping",
+    "C": "Shoulder surfing",
+    "D": "Directory traversal"
+   },
+   "answer": "A",
+   "explanation": "Spoofed sources let attackers exploit hosts that trust by IP and hide the real origin in floods.",
+   "why": {
+    "A": "Correct: Spoofed sources let attackers exploit hosts that trust by IP and hide the real origin in floods.",
+    "B": "Eavesdropping is passive observation and does not forge source addresses.",
+    "C": "Shoulder surfing is visually observing someone entering secrets, not forging packets.",
+    "D": "Directory traversal is a web file path attack and is not a network address forgery."
+   },
+   "topic": "Packet Sniffing, Spoofing and Ethernet (LAN) Security"
+  },
+  {
+   "id": "lan-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Which tool-independent technique detects a sniffer running in promiscuous mode on a LAN?",
+   "options": {
+    "A": "Sending probes that a normal NIC would ignore but a promiscuous NIC would answer",
+    "B": "Checking the monitor brightness",
+    "C": "Restarting the router",
+    "D": "Changing the SSID"
+   },
+   "answer": "A",
+   "explanation": "Promiscuous-mode detection sends frames with wrong MAC addresses and looks for responses from hosts that should have discarded them.",
+   "why": {
+    "A": "Correct: Promiscuous-mode detection sends frames with wrong MAC addresses and looks for responses from hosts that should have discarded them.",
+    "B": "Display settings have no connection to a NIC being in promiscuous mode.",
+    "C": "Restarting a router does not reveal sniffer hosts; a passive sniffer sends nothing and would simply reconnect afterwards.",
+    "D": "The SSID concerns wireless naming and is not a sniffer detection method."
+   },
+   "topic": "Packet Sniffing, Spoofing and Ethernet (LAN) Security"
+  },
+  {
+   "id": "lan-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What does DHCP snooping do?",
+   "options": {
+    "A": "It blocks DHCP replies from untrusted ports, stopping rogue DHCP servers",
+    "B": "It encrypts DHCP leases",
+    "C": "It increases the lease time to infinity",
+    "D": "It assigns static IPs to servers only"
+   },
+   "answer": "A",
+   "explanation": "Only trusted ports may send server messages; the binding table feeds DAI and IP source guard.",
+   "why": {
+    "A": "Correct: Only trusted ports may send server messages; the binding table feeds DAI and IP source guard.",
+    "B": "DHCP snooping filters server messages by port trust level; it does not encrypt leases or any DHCP exchange.",
+    "C": "Lease time is a DHCP server setting, not a snooping function; snooping decides which ports may send server replies.",
+    "D": "Snooping builds a binding table and does not assign addresses itself."
+   },
+   "topic": "Packet Sniffing, Spoofing and Ethernet (LAN) Security"
+  },
+  {
+   "id": "lan-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What does 802.1X provide on a LAN?",
+   "options": {
+    "A": "Port-based network access control that authenticates devices or users before granting access",
+    "B": "Encryption of all backbone traffic",
+    "C": "Load balancing across links",
+    "D": "Removal of the need for VLANs"
+   },
+   "answer": "A",
+   "explanation": "A supplicant authenticates through the switch to a RADIUS server, and the port opens only on success.",
+   "why": {
+    "A": "Correct: A supplicant authenticates through the switch to a RADIUS server, and the port opens only on success.",
+    "B": "802.1X authenticates endpoints and does not itself encrypt the backbone.",
+    "C": "Load balancing across several links is provided by link aggregation, which is a different feature from 802.1X port access control.",
+    "D": "VLANs are still used for segmentation; 802.1X can even assign them."
+   },
+   "topic": "Packet Sniffing, Spoofing and Ethernet (LAN) Security"
+  },
+  {
+   "id": "lan-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which is the best countermeasure against sniffing of sensitive data on an untrusted LAN?",
+   "options": {
+    "A": "End-to-end encryption such as TLS or SSH",
+    "B": "Using longer cables",
+    "C": "Renaming the host",
+    "D": "Increasing the MTU"
+   },
+   "answer": "A",
+   "explanation": "Encrypted payloads are useless to a sniffer even if captured.",
+   "why": {
+    "A": "Correct: Encrypted payloads are useless to a sniffer even if captured.",
+    "B": "Cable length has no effect on whether captured data is readable.",
+    "C": "Hostname changes do not protect packet contents, because a sniffer reads the payload bytes regardless of what the host is called.",
+    "D": "MTU affects fragmentation and does not hide data from sniffers."
+   },
+   "topic": "Packet Sniffing, Spoofing and Ethernet (LAN) Security"
+  },
+  {
+   "id": "lan-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "In VLAN hopping by double tagging, why does the attack work only in one direction?",
+   "options": {
+    "A": "The outer tag is stripped by the first switch so frames reach the target VLAN, but replies cannot return the same way",
+    "B": "Because VLAN tags are encrypted",
+    "C": "Because the attacker must be on a different continent",
+    "D": "Because the target VLAN blocks all frames"
+   },
+   "answer": "A",
+   "explanation": "Mitigations include changing the native VLAN to an unused one and disabling dynamic trunk negotiation.",
+   "why": {
+    "A": "Correct: Mitigations include changing the native VLAN to an unused one and disabling dynamic trunk negotiation.",
+    "B": "VLAN tags are plain 802.1Q header fields and are not encrypted; the one-way limitation comes from how tags are stripped.",
+    "C": "Geography is irrelevant; the attack depends on the native VLAN behaviour of trunks.",
+    "D": "If it blocked all frames the attack would fail in both directions."
+   },
+   "topic": "Packet Sniffing, Spoofing and Ethernet (LAN) Security"
+  }
+ ]
+}

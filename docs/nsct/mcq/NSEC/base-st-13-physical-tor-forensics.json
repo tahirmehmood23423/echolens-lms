@@ -1,0 +1,246 @@
+{
+ "course": "NSEC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "pht-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "Which is a physical security control?",
+   "options": {
+    "A": "Mantrap or access-controlled door with badge reader",
+    "B": "TLS certificate",
+    "C": "Firewall rule",
+    "D": "Password policy"
+   },
+   "answer": "A",
+   "explanation": "Physical controls such as locks, guards, CCTV and mantraps restrict physical access to equipment.",
+   "why": {
+    "A": "Correct: Physical controls such as locks, guards, CCTV and mantraps restrict physical access to equipment.",
+    "B": "A TLS certificate is a technical cryptographic control, not a physical one.",
+    "C": "A firewall rule is a technical network control that filters traffic and cannot stop someone physically walking into a room.",
+    "D": "A password policy is an administrative control on accounts and does not physically restrict access to equipment or rooms."
+   },
+   "topic": "Physical Security, Tor and Network Forensics"
+  },
+  {
+   "id": "pht-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is tailgating?",
+   "options": {
+    "A": "Following an authorised person through a secured door without authenticating",
+    "B": "Sending a packet with a spoofed source",
+    "C": "Sniffing a wireless network",
+    "D": "Intercepting email"
+   },
+   "answer": "A",
+   "explanation": "Mantraps, badge-per-person rules and awareness reduce tailgating.",
+   "why": {
+    "A": "Correct: Mantraps, badge-per-person rules and awareness reduce tailgating.",
+    "B": "Sending packets with a forged source describes IP spoofing, which is a network attack and not a physical entry technique.",
+    "C": "Sniffing a wireless network is capturing traffic and is not about getting through a physical door without authenticating.",
+    "D": "Intercepting email is a network or application attack and does not involve physically bypassing a secured entrance."
+   },
+   "topic": "Physical Security, Tor and Network Forensics"
+  },
+  {
+   "id": "pht-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "How does Tor provide anonymity?",
+   "options": {
+    "A": "It routes traffic through several relays using layered encryption so no single relay knows both source and destination",
+    "B": "It uses a single proxy that logs everything",
+    "C": "It encrypts only the destination address",
+    "D": "It removes the need for HTTPS"
+   },
+   "answer": "A",
+   "explanation": "Each relay peels one layer: the guard knows the client, the exit knows the destination, none know both.",
+   "why": {
+    "A": "Correct: Each relay peels one layer: the guard knows the client, the exit knows the destination, none know both.",
+    "B": "A single trusted proxy would be a single point of exposure, unlike the multi-hop onion design.",
+    "C": "Tor wraps the data in multiple encryption layers, one per relay, so encrypting only the destination address is not how it works.",
+    "D": "End-to-end encryption to the destination is still needed once traffic leaves the exit relay."
+   },
+   "topic": "Physical Security, Tor and Network Forensics"
+  },
+  {
+   "id": "pht-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What can a Tor exit node operator see?",
+   "options": {
+    "A": "The destination and, if not encrypted, the content of the traffic, but not the original client address",
+    "B": "The client real IP and the content",
+    "C": "Nothing at all",
+    "D": "The private keys of the destination"
+   },
+   "answer": "A",
+   "explanation": "Use HTTPS over Tor to protect the content from exit nodes.",
+   "why": {
+    "A": "Correct: Use HTTPS over Tor to protect the content from exit nodes.",
+    "B": "The exit sees only the previous relay address, not the client.",
+    "C": "Unencrypted traffic leaving the exit is visible to the exit operator.",
+    "D": "Exit nodes cannot obtain the destination server private keys; they simply see unencrypted traffic that leaves the Tor network."
+   },
+   "topic": "Physical Security, Tor and Network Forensics"
+  },
+  {
+   "id": "pht-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "What is the goal of network forensics?",
+   "options": {
+    "A": "Capturing and analysing network traffic and logs to investigate incidents",
+    "B": "Increasing network speed",
+    "C": "Replacing firewalls",
+    "D": "Creating new VLANs"
+   },
+   "answer": "A",
+   "explanation": "Packet captures, NetFlow and logs help reconstruct what happened.",
+   "why": {
+    "A": "Correct: Packet captures, NetFlow and logs help reconstruct what happened.",
+    "B": "Increasing network speed is performance tuning, which is a different discipline from collecting and analysing evidence.",
+    "C": "Forensics analyses recorded events after the fact and does not filter live traffic, which is the job of a firewall.",
+    "D": "Creating VLANs is network engineering and segmentation design, not an investigative activity of network forensics."
+   },
+   "topic": "Physical Security, Tor and Network Forensics"
+  },
+  {
+   "id": "pht-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which data source records metadata of conversations (source, destination, ports, bytes) without full payload?",
+   "options": {
+    "A": "NetFlow or flow records",
+    "B": "Full packet capture (pcap)",
+    "C": "A memory dump",
+    "D": "A printer log"
+   },
+   "answer": "A",
+   "explanation": "Flow data is smaller and longer-retained than pcap, useful for spotting exfiltration or scanning.",
+   "why": {
+    "A": "Correct: Flow data is smaller and longer-retained than pcap, useful for spotting exfiltration or scanning.",
+    "B": "Full packet capture stores entire packets including payloads.",
+    "C": "A memory dump stores RAM contents of a host, not network conversation metadata.",
+    "D": "A printer log records print jobs and does not record network conversations with source, destination, ports and byte counts."
+   },
+   "topic": "Physical Security, Tor and Network Forensics"
+  },
+  {
+   "id": "pht-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Why is time synchronisation (NTP) important for network forensics?",
+   "options": {
+    "A": "So logs from different devices can be correlated reliably in a timeline",
+    "B": "To increase bandwidth",
+    "C": "To encrypt logs",
+    "D": "To block DDoS"
+   },
+   "answer": "A",
+   "explanation": "Without consistent timestamps events from firewalls, servers and IDS cannot be ordered correctly.",
+   "why": {
+    "A": "Correct: Without consistent timestamps events from firewalls, servers and IDS cannot be ordered correctly.",
+    "B": "NTP only synchronises clocks and does not change the available bandwidth of any link in the network.",
+    "C": "Time synchronisation does not encrypt anything; its value for forensics is consistent timestamps across devices.",
+    "D": "NTP is not a DDoS defence, and an unsecured NTP server can even be abused for amplification attacks."
+   },
+   "topic": "Physical Security, Tor and Network Forensics"
+  },
+  {
+   "id": "pht-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "What is the best practice to preserve the integrity of a captured packet file used as evidence?",
+   "options": {
+    "A": "Compute and record a cryptographic hash and work on copies",
+    "B": "Edit the file to remove irrelevant packets",
+    "C": "Store the only copy on the suspect machine",
+    "D": "Rename the file regularly"
+   },
+   "answer": "A",
+   "explanation": "A hash such as SHA-256 taken at acquisition shows later that the evidence is unchanged.",
+   "why": {
+    "A": "Correct: A hash such as SHA-256 taken at acquisition shows later that the evidence is unchanged.",
+    "B": "Editing the original capture to remove packets destroys its evidentiary value and would be hard to defend in court.",
+    "C": "Keeping the only copy on the suspect system risks tampering or loss, so evidence should be stored securely and copied.",
+    "D": "Renaming a file does not prove integrity, because a name says nothing about whether the content was changed."
+   },
+   "topic": "Physical Security, Tor and Network Forensics"
+  },
+  {
+   "id": "pht-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which control best protects against theft of data from a decommissioned hard disk?",
+   "options": {
+    "A": "Secure wipe or physical destruction, or full-disk encryption from the start",
+    "B": "Deleting files via the recycle bin",
+    "C": "Formatting quickly",
+    "D": "Renaming the disk"
+   },
+   "answer": "A",
+   "explanation": "Sanitisation per standards such as NIST SP 800-88 ensures data cannot be recovered.",
+   "why": {
+    "A": "Correct: Sanitisation per standards such as NIST SP 800-88 ensures data cannot be recovered.",
+    "B": "Deleted files in the recycle bin or after simple deletion remain recoverable with common forensic tools.",
+    "C": "A quick format only rewrites file system structures and leaves the underlying data intact and recoverable.",
+    "D": "Renaming the disk label has no effect on stored data, so the information remains fully readable."
+   },
+   "topic": "Physical Security, Tor and Network Forensics"
+  },
+  {
+   "id": "pht-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is shoulder surfing?",
+   "options": {
+    "A": "Watching someone enter a password or read a screen to obtain information",
+    "B": "Using a replay attack",
+    "C": "Cloning an RFID badge",
+    "D": "Jamming wireless signals"
+   },
+   "answer": "A",
+   "explanation": "Privacy screens, awareness and screen locks reduce this risk.",
+   "why": {
+    "A": "Correct: Privacy screens, awareness and screen locks reduce this risk.",
+    "B": "A replay attack is a network attack that re-sends captured messages and does not involve watching someone type.",
+    "C": "Cloning an RFID badge is a different physical attack that copies credentials rather than observing a person typing.",
+    "D": "Jamming is a denial of service on radio frequencies and does not involve looking at a victim screen or keyboard."
+   },
+   "topic": "Physical Security, Tor and Network Forensics"
+  }
+ ]
+}

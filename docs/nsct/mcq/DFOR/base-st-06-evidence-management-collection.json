@@ -1,0 +1,246 @@
+{
+ "course": "DFOR",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "evd-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "What does a chain of custody document?",
+   "options": {
+    "A": "Who collected, handled, transferred and stored the evidence, when, where and why",
+    "B": "The market value of the seized device",
+    "C": "The list of programs installed on the device",
+    "D": "The expected verdict of the case"
+   },
+   "answer": "A",
+   "explanation": "A documented chain shows the evidence was not altered or swapped, and a gap in it can make the evidence inadmissible.",
+   "why": {
+    "A": "Correct: A documented chain shows the evidence was not altered or swapped, and a gap in it can make the evidence inadmissible.",
+    "B": "Value is not recorded in custody logs; the record is about handling and integrity of the item, not its price.",
+    "C": "Installed programs are findings from analysis, not part of the custody record that tracks who held the item.",
+    "D": "Custody records are factual handling logs and say nothing about the likely outcome of a trial."
+   },
+   "topic": "Digital Evidence Management and Collecting Evidence"
+  },
+  {
+   "id": "evd-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "According to the order of volatility (RFC 3227), which item should be collected first?",
+   "options": {
+    "A": "CPU registers, cache and other RAM-resident state",
+    "B": "Archival backup tapes",
+    "C": "Hard disk contents",
+    "D": "Network topology documents"
+   },
+   "answer": "A",
+   "explanation": "Evidence that disappears fastest, such as registers, cache and RAM, is collected first.",
+   "why": {
+    "A": "Correct: Evidence that disappears fastest, such as registers, cache and RAM, is collected first.",
+    "B": "Backups are the least volatile category and can safely be collected last because they persist without power.",
+    "C": "Disk contents persist after power-off and are collected after the more volatile memory data has been captured.",
+    "D": "Physical configuration and topology are stable and sit near the bottom of the volatility list."
+   },
+   "topic": "Digital Evidence Management and Collecting Evidence"
+  },
+  {
+   "id": "evd-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "What is the purpose of a hardware write blocker during imaging?",
+   "options": {
+    "A": "To prevent any write to the original media while it is read",
+    "B": "To speed up the imaging process",
+    "C": "To encrypt the resulting image",
+    "D": "To delete the original after copying"
+   },
+   "answer": "A",
+   "explanation": "Allowing reads but blocking writes keeps timestamps and data on the original unchanged.",
+   "why": {
+    "A": "Correct: Allowing reads but blocking writes keeps timestamps and data on the original unchanged.",
+    "B": "A write blocker protects the source and does not make the copy faster; it can even add small overhead.",
+    "C": "Write blockers do not encrypt data; encryption of an image would be a separate step if required.",
+    "D": "Originals must be preserved intact, so deleting them after copying would destroy the primary evidence."
+   },
+   "topic": "Digital Evidence Management and Collecting Evidence"
+  },
+  {
+   "id": "evd-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "How is a forensic image normally verified after acquisition?",
+   "options": {
+    "A": "By hashing the source and the image and comparing the two values",
+    "B": "By renaming both files identically",
+    "C": "By comparing the file sizes only",
+    "D": "By opening the image in a text editor"
+   },
+   "answer": "A",
+   "explanation": "Identical MD5, SHA-1 or SHA-256 hashes show that the copy equals the source bit for bit.",
+   "why": {
+    "A": "Correct: Identical MD5, SHA-1 or SHA-256 hashes show that the copy equals the source bit for bit.",
+    "B": "File names carry no information about content, so identical names prove nothing about integrity.",
+    "C": "Two files can have exactly the same size and still differ in content, so size is not proof of identity.",
+    "D": "Opening it by hand does not prove equality and a careless save could alter the image."
+   },
+   "topic": "Digital Evidence Management and Collecting Evidence"
+  },
+  {
+   "id": "evd-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which feature is true of the E01 (EnCase Expert Witness) image format?",
+   "options": {
+    "A": "It supports compression and stores case metadata and checksums",
+    "B": "It can only store logical files, never unallocated space",
+    "C": "It cannot store any hash values",
+    "D": "It is a ransomware encryption format"
+   },
+   "answer": "A",
+   "explanation": "A raw dd image has no metadata or compression, while E01 adds both plus integrity data.",
+   "why": {
+    "A": "Correct: A raw dd image has no metadata or compression, while E01 adds both plus integrity data.",
+    "B": "E01 is usually a physical bit-stream container including unallocated space; AD1 is the logical-only format.",
+    "C": "E01 embeds checksums and acquisition hashes, which is one reason it is popular in forensics.",
+    "D": "E01 is a forensic evidence container and has no connection with malicious encryption."
+   },
+   "topic": "Digital Evidence Management and Collecting Evidence"
+  },
+  {
+   "id": "evd-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Why might an examiner choose live acquisition on a running machine that uses full-disk encryption and is currently unlocked?",
+   "options": {
+    "A": "The encryption keys and decrypted data may be lost once the machine is shut down",
+    "B": "Live acquisition is always required by law",
+    "C": "Shutting down increases disk speed",
+    "D": "It makes chain of custody unnecessary"
+   },
+   "answer": "A",
+   "explanation": "RAM may hold keys and the volume is accessible while mounted, so it is captured before power-off.",
+   "why": {
+    "A": "Correct: RAM may hold keys and the volume is accessible while mounted, so it is captured before power-off.",
+    "B": "No law demands live acquisition in every case; it is a judgement based on the circumstances and the risk to evidence.",
+    "C": "Disk speed is irrelevant to the decision; the concern is losing volatile keys and mounted data.",
+    "D": "Chain of custody is still required, and live actions must be documented because they change the system slightly."
+   },
+   "topic": "Digital Evidence Management and Collecting Evidence"
+  },
+  {
+   "id": "evd-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "What is a bit-stream (physical) image?",
+   "options": {
+    "A": "A sector-by-sector copy that includes unallocated and slack space",
+    "B": "A copy of only the visible files and folders",
+    "C": "A list of file names and sizes",
+    "D": "A compressed archive of selected documents"
+   },
+   "answer": "A",
+   "explanation": "Bit-stream images preserve deleted data, hidden areas and file system metadata.",
+   "why": {
+    "A": "Correct: Bit-stream images preserve deleted data, hidden areas and file system metadata.",
+    "B": "That describes a logical acquisition, which misses deleted data in unallocated space and slack.",
+    "C": "A directory listing records names and sizes only and cannot reproduce file contents or hidden areas.",
+    "D": "An archive of chosen documents does not capture unallocated space, slack or the file system structures."
+   },
+   "topic": "Digital Evidence Management and Collecting Evidence"
+  },
+  {
+   "id": "evd-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "A 500 GB disk is imaged at a sustained 125 MB/s (take 1 GB = 1000 MB). Approximately how long does the acquisition take?",
+   "options": {
+    "A": "4,000 seconds (about 67 minutes)",
+    "B": "400 seconds",
+    "C": "40,000 seconds",
+    "D": "125 seconds"
+   },
+   "answer": "A",
+   "explanation": "500 GB = 500,000 MB; 500,000 / 125 = 4,000 s, which is about 66.7 minutes.",
+   "why": {
+    "A": "Correct: 500 GB = 500,000 MB; 500,000 / 125 = 4,000 s, which is about 66.7 minutes.",
+    "B": "500,000 MB divided by 125 MB/s is 4,000 s; 400 s would require a rate ten times higher than stated.",
+    "C": "That is ten times too large, a decimal slip; the correct division 500,000/125 gives 4,000 seconds.",
+    "D": "125 s is just the rate figure reused as a time and is not the result of dividing the size by the speed."
+   },
+   "topic": "Digital Evidence Management and Collecting Evidence"
+  },
+  {
+   "id": "evd-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which is a legally sound way to obtain digital evidence held by an internet service provider?",
+   "options": {
+    "A": "A legal request such as a warrant, subpoena or preservation order",
+    "B": "Guessing the account password",
+    "C": "Buying the data from a hacker",
+    "D": "Asking a friend at the provider for an informal copy"
+   },
+   "answer": "A",
+   "explanation": "Preservation orders can freeze data while the formal process continues.",
+   "why": {
+    "A": "Correct: Preservation orders can freeze data while the formal process continues.",
+    "B": "Guessing passwords is unauthorised access, which is itself a crime and would taint any evidence gained.",
+    "C": "Evidence bought from criminals is unlawfully obtained and would likely be excluded and expose the buyer to prosecution.",
+    "D": "Informal disclosure bypasses legal process and privacy law, so the evidence could be challenged and the friend prosecuted."
+   },
+   "topic": "Digital Evidence Management and Collecting Evidence"
+  },
+  {
+   "id": "evd-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Why are evidence items labelled and sealed in tamper-evident bags?",
+   "options": {
+    "A": "To identify them uniquely and to show whether they have been opened",
+    "B": "To make the items easier to carry",
+    "C": "To avoid having to take hash values",
+    "D": "To hide the items from the defence"
+   },
+   "answer": "A",
+   "explanation": "Labels and seals support the chain of custody by showing integrity of the physical item.",
+   "why": {
+    "A": "Correct: Labels and seals support the chain of custody by showing integrity of the physical item.",
+    "B": "Bags are not about carrying convenience; their purpose is identification and showing any tampering.",
+    "C": "Seals do not replace hashing, which is still needed to prove the data itself is unchanged.",
+    "D": "Evidence must be disclosed and available to the court and the defence, so concealment is not a purpose."
+   },
+   "topic": "Digital Evidence Management and Collecting Evidence"
+  }
+ ]
+}

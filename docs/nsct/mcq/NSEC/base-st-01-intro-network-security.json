@@ -1,0 +1,246 @@
+{
+ "course": "NSEC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "ins-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "Which security goal is violated when an attacker silently modifies the amount in a bank transfer while it is in transit?",
+   "options": {
+    "A": "Integrity",
+    "B": "Confidentiality",
+    "C": "Availability",
+    "D": "Non-repudiation"
+   },
+   "answer": "A",
+   "explanation": "Integrity means data is not altered undetectably; hashes, MACs and signatures are used to detect exactly this kind of tampering.",
+   "why": {
+    "A": "Correct: Integrity means data is not altered undetectably; hashes, MACs and signatures are used to detect exactly this kind of tampering.",
+    "B": "Confidentiality concerns unauthorised reading of data; here the attacker altered the data rather than merely reading it, so the primary goal broken is not secrecy.",
+    "C": "Availability concerns whether the service stays usable; the transfer still completes, so the service was not denied, only its content was tampered with.",
+    "D": "Non-repudiation is about a party being unable to deny an action; it is not the property broken by undetected alteration of message contents in transit."
+   },
+   "topic": "Introduction to Network Security"
+  },
+  {
+   "id": "ins-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "Which of the following is a PASSIVE attack?",
+   "options": {
+    "A": "Traffic analysis",
+    "B": "Replay of a captured login message",
+    "C": "Masquerade as a legitimate user",
+    "D": "SYN flood against a web server"
+   },
+   "answer": "A",
+   "explanation": "Passive attacks such as eavesdropping and traffic analysis only observe; they are hard to detect, so the defence is prevention such as encryption.",
+   "why": {
+    "A": "Correct: Passive attacks such as eavesdropping and traffic analysis only observe; they are hard to detect, so the defence is prevention such as encryption.",
+    "B": "Replay is an active attack because the attacker re-injects previously captured traffic into the network to gain an effect on the target.",
+    "C": "Masquerading is active because the attacker sends traffic pretending to be another entity, which changes what the target receives.",
+    "D": "A SYN flood is an active denial-of-service attack that sends large volumes of packets to exhaust the server connection table."
+   },
+   "topic": "Introduction to Network Security"
+  },
+  {
+   "id": "ins-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Risk in network security is best expressed as which relationship?",
+   "options": {
+    "A": "Likelihood of a threat exploiting a vulnerability multiplied by its impact",
+    "B": "Number of assets divided by number of firewalls",
+    "C": "The sum of all known vulnerabilities in a system",
+    "D": "The difference between attack surface and bandwidth"
+   },
+   "answer": "A",
+   "explanation": "Risk combines how likely an exploit is with the harm it would cause; controls aim to lower one or both factors.",
+   "why": {
+    "A": "Correct: Risk combines how likely an exploit is with the harm it would cause; controls aim to lower one or both factors.",
+    "B": "Risk is not a ratio of assets to firewalls; the count of controls alone says nothing about how likely or how damaging an incident is.",
+    "C": "Counting vulnerabilities ignores whether a threat actor can exploit them and how costly the loss would be, so it is not a measure of risk.",
+    "D": "Attack surface and bandwidth are unrelated quantities, and subtracting them does not give likelihood or impact, the two factors of risk."
+   },
+   "topic": "Introduction to Network Security"
+  },
+  {
+   "id": "ins-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which principle states that an organisation should deploy several independent layers of controls so that failure of one does not expose the asset?",
+   "options": {
+    "A": "Defence in depth",
+    "B": "Least privilege",
+    "C": "Separation of duties",
+    "D": "Security through obscurity"
+   },
+   "answer": "A",
+   "explanation": "Defence in depth layers firewalls, IDS, host hardening, encryption and policy so that one failure is not fatal.",
+   "why": {
+    "A": "Correct: Defence in depth layers firewalls, IDS, host hardening, encryption and policy so that one failure is not fatal.",
+    "B": "Least privilege limits what each account can do; it restricts rights rather than stacking multiple independent layers of protective controls.",
+    "C": "Separation of duties splits a critical task between people to prevent fraud; it is not the idea of layering different technical controls.",
+    "D": "Security through obscurity relies on keeping design details secret and is regarded as weak, the opposite of layered, openly reviewed controls."
+   },
+   "topic": "Introduction to Network Security"
+  },
+  {
+   "id": "ins-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Under a zero-trust architecture, what happens to a request that comes from inside the corporate LAN?",
+   "options": {
+    "A": "It is still authenticated and authorised before access is granted",
+    "B": "It is trusted automatically because it is on the internal network",
+    "C": "It is allowed if the source IP address is on the private range",
+    "D": "It is logged but never blocked"
+   },
+   "answer": "A",
+   "explanation": "Zero trust means never trust, always verify: every request is authenticated and authorised regardless of where it originates.",
+   "why": {
+    "A": "Correct: Zero trust means never trust, always verify: every request is authenticated and authorised regardless of where it originates.",
+    "B": "Automatic trust based on network location is exactly the perimeter assumption that zero trust rejects; internal requests are verified too.",
+    "C": "Private source addresses are easy to spoof or reach through a compromised host, so IP range alone is never treated as proof of identity in zero trust.",
+    "D": "Zero trust requires enforcement decisions on every request, not passive logging; unauthenticated requests should be denied rather than merely recorded."
+   },
+   "topic": "Introduction to Network Security"
+  },
+  {
+   "id": "ins-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A digital signature is created by",
+   "options": {
+    "A": "Encrypting a hash of the message with the sender private key",
+    "B": "Encrypting the whole message with the receiver public key",
+    "C": "Hashing the message with a shared secret and sending only the hash",
+    "D": "Encrypting the message with a symmetric session key"
+   },
+   "answer": "A",
+   "explanation": "Signing a hash with the private key lets anyone verify it with the public key, giving integrity, authentication and non-repudiation.",
+   "why": {
+    "A": "Correct: Signing a hash with the private key lets anyone verify it with the public key, giving integrity, authentication and non-repudiation.",
+    "B": "That operation provides confidentiality for the receiver, not authentication of the sender, because anyone can use a public key to encrypt.",
+    "C": "A keyed hash with a shared secret is an HMAC; it authenticates between key holders but does not give non-repudiation because both sides know the key.",
+    "D": "Symmetric encryption protects secrecy and uses a shared key, so it cannot prove which single party produced the message."
+   },
+   "topic": "Introduction to Network Security"
+  },
+  {
+   "id": "ins-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "Which algorithm is a symmetric cipher?",
+   "options": {
+    "A": "AES",
+    "B": "RSA",
+    "C": "Diffie-Hellman",
+    "D": "SHA-256"
+   },
+   "answer": "A",
+   "explanation": "AES uses the same key to encrypt and decrypt and is fast, so it is used for bulk data protection.",
+   "why": {
+    "A": "Correct: AES uses the same key to encrypt and decrypt and is fast, so it is used for bulk data protection.",
+    "B": "RSA is an asymmetric algorithm that uses a public and private key pair, usually for key transport and signatures rather than bulk encryption.",
+    "C": "Diffie-Hellman is an asymmetric key-agreement protocol that lets two parties derive a shared secret; it does not itself encrypt data with one shared key.",
+    "D": "SHA-256 is a hash function that produces a fixed-length digest and is not reversible, so it is not a cipher that can be decrypted."
+   },
+   "topic": "Introduction to Network Security"
+  },
+  {
+   "id": "ins-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does HMAC add compared with a plain hash such as SHA-256?",
+   "options": {
+    "A": "A secret key so the receiver can verify both integrity and authenticity",
+    "B": "Reversibility so the original message can be recovered",
+    "C": "Confidentiality of the message contents",
+    "D": "Non-repudiation of the sender"
+   },
+   "answer": "A",
+   "explanation": "HMAC mixes a shared secret into the hash so an attacker without the key cannot forge a valid tag.",
+   "why": {
+    "A": "Correct: HMAC mixes a shared secret into the hash so an attacker without the key cannot forge a valid tag.",
+    "B": "Hash and HMAC outputs are one-way digests; neither can be reversed to recover the original message.",
+    "C": "HMAC does not encrypt anything; the message remains readable and only a tag is added to prove it came from a key holder unchanged.",
+    "D": "Because both parties share the HMAC key, either could have produced the tag, so it cannot prove to a third party who actually sent the message."
+   },
+   "topic": "Introduction to Network Security"
+  },
+  {
+   "id": "ins-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "A CA issues an X.509 certificate to a web server. What does the certificate primarily bind together?",
+   "options": {
+    "A": "The server identity and its public key, vouched for by the CA signature",
+    "B": "The server private key and the client session key",
+    "C": "The server IP address and its MAC address",
+    "D": "The client browser version and the cipher suite"
+   },
+   "answer": "A",
+   "explanation": "PKI relies on CAs signing certificates that link an identity to a public key so clients can trust the key belongs to that name.",
+   "why": {
+    "A": "Correct: PKI relies on CAs signing certificates that link an identity to a public key so clients can trust the key belongs to that name.",
+    "B": "The private key never appears in a certificate and the session key is negotiated later; the certificate holds only public information.",
+    "C": "Certificates bind names to keys, not network addresses to hardware addresses; MAC to IP mapping is handled by ARP, which is unauthenticated.",
+    "D": "Browser version and cipher suite are negotiated in the handshake, and neither is the subject of an X.509 certificate issued by a CA."
+   },
+   "topic": "Introduction to Network Security"
+  },
+  {
+   "id": "ins-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which term describes the sum of all points at which an attacker could try to enter or extract data from a system?",
+   "options": {
+    "A": "Attack surface",
+    "B": "Threat model",
+    "C": "Exploit chain",
+    "D": "Control baseline"
+   },
+   "answer": "A",
+   "explanation": "Reducing attack surface by closing ports, removing services and limiting interfaces lowers the number of ways in.",
+   "why": {
+    "A": "Correct: Reducing attack surface by closing ports, removing services and limiting interfaces lowers the number of ways in.",
+    "B": "A threat model is the analysis of what threats exist and how they are handled; the set of entry points itself is called the attack surface.",
+    "C": "An exploit chain is a sequence of vulnerabilities used together in one attack, not the whole set of exposed entry points.",
+    "D": "A control baseline is a minimum set of safeguards for a system and is a defensive concept rather than a description of attacker entry points."
+   },
+   "topic": "Introduction to Network Security"
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "course": "DFOR",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "anf-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "What is steganography?",
+   "options": {
+    "A": "Hiding data inside another file such as an image or audio file",
+    "B": "Encrypting a hard disk",
+    "C": "Wiping a drive with random data",
+    "D": "Compressing files into an archive"
+   },
+   "answer": "A",
+   "explanation": "Steganography conceals that a message exists at all, not only its content.",
+   "why": {
+    "A": "Correct: Steganography conceals that a message exists at all, not only its content.",
+    "B": "Disk encryption protects content but does not conceal that data exists, which is the point of steganography.",
+    "C": "Wiping destroys data rather than concealing it inside another carrier file.",
+    "D": "Compression reduces size and does not hide the existence of a message in a carrier."
+   },
+   "topic": "Anti-Forensics"
+  },
+  {
+   "id": "anf-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is timestomping?",
+   "options": {
+    "A": "Altering file timestamps to mislead investigators",
+    "B": "Scheduling backups at fixed times",
+    "C": "Synchronising clocks with NTP",
+    "D": "Compressing old log files"
+   },
+   "answer": "A",
+   "explanation": "Comparing the $STANDARD_INFORMATION and $FILE_NAME times in NTFS can reveal it.",
+   "why": {
+    "A": "Correct: Comparing the $STANDARD_INFORMATION and $FILE_NAME times in NTFS can reveal it.",
+    "B": "Scheduling backups is an ordinary administrative task and does not manipulate file times to deceive.",
+    "C": "NTP synchronisation keeps clocks accurate and is the opposite of falsifying timestamps.",
+    "D": "Compression of logs changes storage size, not the recorded times used in a timeline."
+   },
+   "topic": "Anti-Forensics"
+  },
+  {
+   "id": "anf-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which method helps detect that a file is encrypted or compressed when it has no recognisable structure?",
+   "options": {
+    "A": "Entropy analysis, because encrypted data looks statistically random",
+    "B": "Checking the length of the file name",
+    "C": "Looking at the file icon",
+    "D": "Counting the files in the folder"
+   },
+   "answer": "A",
+   "explanation": "High-entropy blocks suggest encryption or compression, prompting further investigation.",
+   "why": {
+    "A": "Correct: High-entropy blocks suggest encryption or compression, prompting further investigation.",
+    "B": "Name length says nothing about the randomness of the content.",
+    "C": "Icons depend on the extension and are not a reliable indicator of encrypted content.",
+    "D": "The number of files has no relationship to whether one file is encrypted."
+   },
+   "topic": "Anti-Forensics"
+  },
+  {
+   "id": "anf-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which is an example of data destruction as an anti-forensic technique?",
+   "options": {
+    "A": "Overwriting files with a secure deletion tool such as sdelete or DBAN",
+    "B": "Using steganography to embed a file in an image",
+    "C": "Timestomping a document",
+    "D": "Storing data in an NTFS alternate data stream"
+   },
+   "answer": "A",
+   "explanation": "Wiping tools can leave their own artefacts such as Prefetch entries that show they were run.",
+   "why": {
+    "A": "Correct: Wiping tools can leave their own artefacts such as Prefetch entries that show they were run.",
+    "B": "That is data hiding, because the data still exists but is concealed.",
+    "C": "That is trail obfuscation, which changes metadata rather than destroying data.",
+    "D": "That is data hiding, since the data is retained in a hidden stream."
+   },
+   "topic": "Anti-Forensics"
+  },
+  {
+   "id": "anf-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Why do examiners check NTFS Alternate Data Streams (ADS)?",
+   "options": {
+    "A": "They can attach hidden data to a file without changing its visible size",
+    "B": "They speed up access to files",
+    "C": "They encrypt the whole disk",
+    "D": "They list deleted files"
+   },
+   "answer": "A",
+   "explanation": "ADS are a known hiding place used by attackers.",
+   "why": {
+    "A": "Correct: ADS are a known hiding place used by attackers.",
+    "B": "ADS are an NTFS feature for extra data and give no performance benefit to the examiner.",
+    "C": "ADS do not encrypt anything; they simply store additional named streams.",
+    "D": "Deleted files are found in unallocated space or MFT entries, not in alternate data streams."
+   },
+   "topic": "Anti-Forensics"
+  },
+  {
+   "id": "anf-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "Which is an amnesic live operating system used to avoid leaving traces on the host disk?",
+   "options": {
+    "A": "Tails",
+    "B": "Autopsy",
+    "C": "Wireshark",
+    "D": "FTK Imager"
+   },
+   "answer": "A",
+   "explanation": "Tails runs from removable media in RAM and writes nothing to the internal disk by default.",
+   "why": {
+    "A": "Correct: Tails runs from removable media in RAM and writes nothing to the internal disk by default.",
+    "B": "Autopsy is a forensic analysis suite used by examiners, not an anti-forensic operating system.",
+    "C": "Choosing \"Wireshark\" is wrong here: Wireshark is a packet analyser and not an operating system.",
+    "D": "Choosing \"FTK Imager\" is wrong here: FTK Imager is a disk imaging tool used by investigators."
+   },
+   "topic": "Anti-Forensics"
+  },
+  {
+   "id": "anf-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which sign suggests possible log tampering?",
+   "options": {
+    "A": "Gaps or missing sequence numbers in the log entries",
+    "B": "Continuous entries with regular timestamps",
+    "C": "Logs forwarded to a central server",
+    "D": "A log file with a large size"
+   },
+   "answer": "A",
+   "explanation": "Missing intervals should be compared with remote or SIEM copies.",
+   "why": {
+    "A": "Correct: Missing intervals should be compared with remote or SIEM copies.",
+    "B": "Continuous entries are the expected pattern and are not by themselves a sign of tampering.",
+    "C": "Central log storage improves integrity and is a defence against tampering.",
+    "D": "Size alone is not evidence of tampering since busy systems create large logs."
+   },
+   "topic": "Anti-Forensics"
+  },
+  {
+   "id": "anf-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "Which scenario is an anti-forensic attack on the forensic tool itself?",
+   "options": {
+    "A": "A crafted compressed file designed to crash or exhaust the analysis software",
+    "B": "Overwriting free space with zeros",
+    "C": "Renaming an extension from jpg to txt",
+    "D": "Clearing the browser history"
+   },
+   "answer": "A",
+   "explanation": "Zip bombs and exploits of parser bugs aim to disrupt or mislead the examiner tools.",
+   "why": {
+    "A": "Correct: Zip bombs and exploits of parser bugs aim to disrupt or mislead the examiner tools.",
+    "B": "That is data destruction aimed at the evidence rather than at the tool.",
+    "C": "Choosing \"Renaming an extension from jpg to txt\" fails because that is data hiding, which signature analysis defeats.",
+    "D": "That is artefact wiping and does not attack the analysis software."
+   },
+   "topic": "Anti-Forensics"
+  },
+  {
+   "id": "anf-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "How is a JPEG renamed to .txt to hide it detected?",
+   "options": {
+    "A": "Signature (magic number) analysis comparing header bytes with the extension",
+    "B": "Checking the disk capacity",
+    "C": "Rebooting the machine",
+    "D": "Hash filtering against known-good files"
+   },
+   "answer": "A",
+   "explanation": "The header bytes FF D8 FF still identify it as a JPEG regardless of the name.",
+   "why": {
+    "A": "Correct: The header bytes FF D8 FF still identify it as a JPEG regardless of the name.",
+    "B": "Choosing \"Checking the disk capacity\" is wrong here: Capacity says nothing about the type of an individual file.",
+    "C": "Rebooting does not reveal the true format of a file and alters volatile evidence.",
+    "D": "A hash set only recognises exact known files and would not reveal a renamed unknown picture."
+   },
+   "topic": "Anti-Forensics"
+  },
+  {
+   "id": "anf-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which is an example of artefact wiping?",
+   "options": {
+    "A": "Using a registry cleaner and clearing browser history and event logs",
+    "B": "Full-disk encryption",
+    "C": "Steganography",
+    "D": "Browsing through Tor"
+   },
+   "answer": "A",
+   "explanation": "Missing expected artefacts can themselves indicate anti-forensic activity.",
+   "why": {
+    "A": "Correct: Missing expected artefacts can themselves indicate anti-forensic activity.",
+    "B": "Encryption protects content from reading; it is a different category from erasing traces of activity.",
+    "C": "Steganography hides data in carriers and does not remove existing activity traces.",
+    "D": "Tor obfuscates the network trail but does not delete artefacts on the local machine."
+   },
+   "topic": "Anti-Forensics"
+  }
+ ]
+}

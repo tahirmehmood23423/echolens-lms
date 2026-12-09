@@ -1,0 +1,246 @@
+{
+ "course": "SSDD",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "mod-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "In the Bell-LaPadula model, what does the simple security property state?",
+   "options": {
+    "A": "No read up: a subject cannot read an object at a higher classification",
+    "B": "No write down: a subject cannot write to a lower level",
+    "C": "No read down: a subject cannot read lower integrity data",
+    "D": "Subjects may read anything they can write"
+   },
+   "answer": "A",
+   "explanation": "BLP protects confidentiality, so users cannot read above their clearance.",
+   "why": {
+    "A": "Correct: BLP protects confidentiality, so users cannot read above their clearance.",
+    "B": "That is the star property, not the simple security property.",
+    "C": "Choosing \"No read down: a subject cannot read lower integrity data\" fails because that is the Biba simple integrity property.",
+    "D": "Choosing \"Subjects may read anything they can write\" fails because no such rule exists in Bell-LaPadula."
+   },
+   "topic": "Security Models and Trusted Computing"
+  },
+  {
+   "id": "mod-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A Secret-cleared user in a Bell-LaPadula system tries to write a file to the Unclassified level. What happens?",
+   "options": {
+    "A": "It is denied by the star property to prevent leaking information downward",
+    "B": "It is allowed because Unclassified is lower risk",
+    "C": "It is allowed if the user is an administrator",
+    "D": "It is denied because Secret users cannot write at all"
+   },
+   "answer": "A",
+   "explanation": "No write down stops a subject from copying secrets to less protected objects.",
+   "why": {
+    "A": "Correct: No write down stops a subject from copying secrets to less protected objects.",
+    "B": "Writing down could leak Secret information into a lower level, so it is blocked.",
+    "C": "Choosing \"It is allowed if the user is an administrator\" is wrong here: BLP rules apply regardless of the role of the user.",
+    "D": "Choosing \"It is denied because Secret users cannot write at all\" is wrong here: Secret users can write at their own level or above."
+   },
+   "topic": "Security Models and Trusted Computing"
+  },
+  {
+   "id": "mod-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "The Biba model is the dual of Bell-LaPadula. Which rule pair does it enforce?",
+   "options": {
+    "A": "No read down and no write up",
+    "B": "No read up and no write down",
+    "C": "Read and write at all levels",
+    "D": "No read and no write"
+   },
+   "answer": "A",
+   "explanation": "Biba protects integrity so low-integrity data cannot contaminate high-integrity data.",
+   "why": {
+    "A": "Correct: Biba protects integrity so low-integrity data cannot contaminate high-integrity data.",
+    "B": "Choosing \"No read up and no write down\" fails because these are the Bell-LaPadula rules for confidentiality.",
+    "C": "Choosing \"Read and write at all levels\" is wrong here: Biba restricts, rather than permits, cross-level flows.",
+    "D": "Choosing \"No read and no write\" fails because this would block all access and not describe Biba."
+   },
+   "topic": "Security Models and Trusted Computing"
+  },
+  {
+   "id": "mod-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "In Clark-Wilson, what is the access triple?",
+   "options": {
+    "A": "Subject, transformation procedure, constrained data item",
+    "B": "Subject, object, clearance",
+    "C": "User, password, role",
+    "D": "Process, thread, file"
+   },
+   "answer": "A",
+   "explanation": "Users act on CDIs only through certified TPs, enforcing well-formed transactions and separation of duties.",
+   "why": {
+    "A": "Correct: Users act on CDIs only through certified TPs, enforcing well-formed transactions and separation of duties.",
+    "B": "This is not the Clark-Wilson triple; it resembles label-based comparisons.",
+    "C": "This is an authentication detail and not a Clark-Wilson triple.",
+    "D": "These are operating system entities and not the model triple."
+   },
+   "topic": "Security Models and Trusted Computing"
+  },
+  {
+   "id": "mod-05",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "Which model prevents conflicts of interest, for example a consultant accessing competing clients data?",
+   "options": {
+    "A": "Brewer-Nash (Chinese Wall)",
+    "B": "Bell-LaPadula",
+    "C": "Biba",
+    "D": "Zachman"
+   },
+   "answer": "A",
+   "explanation": "Access rights change dynamically depending on what the subject has already accessed.",
+   "why": {
+    "A": "Correct: Access rights change dynamically depending on what the subject has already accessed.",
+    "B": "BLP uses fixed classification levels and does not model dynamic conflicts of interest.",
+    "C": "Biba enforces integrity levels, not conflict-of-interest classes.",
+    "D": "Zachman is an architecture taxonomy and not an access control model."
+   },
+   "topic": "Security Models and Trusted Computing"
+  },
+  {
+   "id": "mod-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What must a reference monitor be?",
+   "options": {
+    "A": "Tamper-proof, always invoked and small enough to be verified",
+    "B": "Large and flexible to support all features",
+    "C": "Optional so performance is maintained",
+    "D": "Hidden from the administrators"
+   },
+   "answer": "A",
+   "explanation": "The security kernel implements the reference monitor as part of the TCB.",
+   "why": {
+    "A": "Correct: The security kernel implements the reference monitor as part of the TCB.",
+    "B": "A large mechanism is hard to verify, which contradicts the requirement.",
+    "C": "Bypassing mediation is not allowed; it must be always invoked.",
+    "D": "Choosing \"Hidden from the administrators\" is wrong here: Concealment is not a requirement."
+   },
+   "topic": "Security Models and Trusted Computing"
+  },
+  {
+   "id": "mod-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the Trusted Computing Base (TCB)?",
+   "options": {
+    "A": "All hardware, firmware and software components critical to enforcing security",
+    "B": "Only the antivirus program",
+    "C": "The backup storage system",
+    "D": "The user interface layer"
+   },
+   "answer": "A",
+   "explanation": "Keeping the TCB small makes it easier to verify.",
+   "why": {
+    "A": "Correct: Keeping the TCB small makes it easier to verify.",
+    "B": "The TCB includes all security-critical components, not a single program.",
+    "C": "Choosing \"The backup storage system\" is wrong here: Backup storage is not by itself the TCB.",
+    "D": "Choosing \"The user interface layer\" fails because the interface is not necessarily security-critical."
+   },
+   "topic": "Security Models and Trusted Computing"
+  },
+  {
+   "id": "mod-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does a TPM provide?",
+   "options": {
+    "A": "Hardware-based secure key storage and platform integrity measurement",
+    "B": "Unlimited network bandwidth",
+    "C": "Automatic software patching",
+    "D": "Replacement of passwords for all web logins"
+   },
+   "answer": "A",
+   "explanation": "It supports measured boot, remote attestation and sealing data to a platform state.",
+   "why": {
+    "A": "Correct: It supports measured boot, remote attestation and sealing data to a platform state.",
+    "B": "Choosing \"Unlimited network bandwidth\" fails because a TPM does not influence bandwidth.",
+    "C": "Choosing \"Automatic software patching\" fails because a TPM does not apply patches.",
+    "D": "A TPM can protect keys but does not replace all authentication."
+   },
+   "topic": "Security Models and Trusted Computing"
+  },
+  {
+   "id": "mod-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "secure engineering",
+   "difficulty": "hard",
+   "stem": "A military system must prevent a Top Secret analyst from copying data into an Unclassified report. Which property is directly relevant?",
+   "options": {
+    "A": "The star (*) property of Bell-LaPadula",
+    "B": "The simple integrity property of Biba",
+    "C": "The access triple of Clark-Wilson",
+    "D": "The discretionary property only"
+   },
+   "answer": "A",
+   "explanation": "The star property prevents high-level information flowing to low-level objects.",
+   "why": {
+    "A": "Correct: The star property prevents high-level information flowing to low-level objects.",
+    "B": "Choosing \"The simple integrity property of Biba\" is wrong here: Biba concerns integrity, not leaking secrets downward.",
+    "C": "Choosing \"The access triple of Clark-Wilson\" is wrong here: Clark-Wilson governs commercial integrity transactions.",
+    "D": "The discretionary property uses an access matrix and does not stop write-down."
+   },
+   "topic": "Security Models and Trusted Computing"
+  },
+  {
+   "id": "mod-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Common Criteria (ISO/IEC 15408) rates products using",
+   "options": {
+    "A": "Evaluation Assurance Levels EAL1 to EAL7",
+    "B": "Levels 1 to 4 for cryptographic modules",
+    "C": "Classes D to A1",
+    "D": "High, moderate and low impact"
+   },
+   "answer": "A",
+   "explanation": "A higher EAL means more rigorous evaluation, not necessarily more features.",
+   "why": {
+    "A": "Correct: A higher EAL means more rigorous evaluation, not necessarily more features.",
+    "B": "Choosing \"Levels 1 to 4 for cryptographic modules\" is wrong here: Four levels are used by FIPS 140.",
+    "C": "Choosing \"Classes D to A1\" fails because those are the old Orange Book TCSEC classes.",
+    "D": "Choosing \"High, moderate and low impact\" fails because these are FIPS 199 categories for systems."
+   },
+   "topic": "Security Models and Trusted Computing"
+  }
+ ]
+}

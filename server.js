@@ -219,6 +219,7 @@ if (demo.enabled) {
 } else {
   require('./demo/proxy').register(app);
 }
+app.use(require('compression')()); // gzip HTML/JS/CSS/JSON: nsct-app.js alone is ~100 KB raw
 app.use(express.json({ limit: '1mb' })); // cap request bodies to blunt large-payload DoS
 app.use(cookieParser());
 

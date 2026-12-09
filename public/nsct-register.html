@@ -26,16 +26,13 @@
 <nav class="nsct-nav">
   <div class="container">
     <a href="/nsct" class="nsct-nav-brand">
-      <svg class="brand-wave" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/>
-        <path d="M8.5 8.5a5 5 0 0 0 0 7"/>
-        <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
-        <path d="M5 5a10 10 0 0 0 0 14"/>
-        <path d="M19 5a10 10 0 0 1 0 14"/>
+      <svg class="brand-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
       </svg>
-      <span class="brand-name">ECHOLENS</span>
+      <span>EchoLens</span>
       <span class="brand-sep">|</span>
-      <span class="brand-sub">NSCT Prep</span>
+      <span class="brand-nsct">NSCT Prep</span>
     </a>
     <div class="nsct-nav-links" id="navLinks">
       <a href="/nsct#pricing">Pricing</a>
@@ -50,38 +47,7 @@
     <p style="color:var(--gray-500);margin-bottom:20px">Choose your plan below. Our Admissions Office will email you a fee challan - pay by bank deposit, send us the payment record, and Finance will confirm your access.</p>
 
     <form id="regForm">
-      <div class="plan-pick" id="planPick">
-        <label class="plan-option" data-slug="mock_pass">
-          <input type="radio" name="product_slug" value="mock_pass" style="display:none">
-          <div class="plan-tag">Mock Pass</div>
-          <h4 style="margin:0 0 2px">Rs 999</h4>
-          <p style="margin:4px 0 0;font-size:0.82rem;color:var(--gray-500)">6 full-length mocks with detailed reports</p>
-        </label>
-        <label class="plan-option" data-slug="single_course">
-          <input type="radio" name="product_slug" value="single_course" style="display:none">
-          <div class="plan-tag">Single Course</div>
-          <h4 style="margin:0 0 2px">Rs 399</h4>
-          <p style="margin:4px 0 0;font-size:0.82rem;color:var(--gray-500)">One course: full notes, 3 course mocks and 3 tests per subtopic</p>
-        </label>
-        <label class="plan-option hidden" data-slug="bundle_5" id="bundlePlan" style="display:none">
-          <input type="radio" name="product_slug" value="bundle_5" style="display:none">
-          <div class="plan-tag">Bundle of 5</div>
-          <h4 style="margin:0 0 2px" id="bundlePrice"></h4>
-          <p style="margin:4px 0 0;font-size:0.82rem;color:var(--gray-500)">Any 5 courses: full notes, course mocks and subtopic tests</p>
-        </label>
-        <label class="plan-option" data-slug="complete_pack">
-          <input type="radio" name="product_slug" value="complete_pack" style="display:none">
-          <div class="plan-tag">Standard</div>
-          <h4 style="margin:0 0 2px">Rs 2,499</h4>
-          <p style="margin:4px 0 0;font-size:0.82rem;color:var(--gray-500)">All courses and their tests, 3 full NSCT mocks, 5 Part B gradings</p>
-        </label>
-        <label class="plan-option" data-slug="pro">
-          <input type="radio" name="product_slug" value="pro" style="display:none">
-          <div class="plan-tag">Premium</div>
-          <h4 style="margin:0 0 2px">Rs 3,999</h4>
-          <p style="margin:4px 0 0;font-size:0.82rem;color:var(--gray-500)">Standard + hard extras: 10 full mocks, 10 course mocks, 10 tests per subtopic; unlimited Part B, live sessions</p>
-        </label>
-      </div>
+      <div class="plan-pick" id="planPick"><p style="color:var(--gray-500)">Loading plans...</p></div>
 
       <!-- Course picker: shown for Single Course (pick 1) and Bundle of 5 (pick 5) -->
       <div class="form-group" id="coursePickWrap" style="display:none">
@@ -124,7 +90,7 @@
 <script>
 'use strict';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const VALID_SLUGS = ['mock_pass', 'single_course', 'bundle_5', 'complete_pack', 'pro'];
+const VALID_SLUGS = ['single_course', 'bundle_5', 'complete_pack'];
 const PICK_COUNT = { single_course: 1, bundle_5: 5 };
 const PROGRAMME_NAMES = { AI: 'BS Artificial Intelligence', CS: 'BS Computer Science', SE: 'BS Software Engineering', DS: 'BS Data Science', CY: 'BS Cyber Security', BI: 'BS Bioinformatics', ISY: 'BS Information Systems', MG: 'BS Multimedia & Gaming', IT: 'BS Information Technology', CE: 'BS Computer Engineering' };
 const params = new URLSearchParams(location.search);
@@ -168,29 +134,37 @@ async function loadCourses() {
   } catch { /* the form still works for full packages */ }
 }
 
-async function loadBundle() {
-  try {
-    const d = await (await fetch('/api/nsct/products')).json();
-    const b = d.products.find((p) => p.slug === 'bundle_5');
-    if (!b) return;
-    document.getElementById('bundlePrice').textContent = 'Rs ' + Number(b.price_pkr).toLocaleString('en-PK');
-    const el = document.getElementById('bundlePlan');
-    el.style.display = ''; el.classList.remove('hidden');
-  } catch { /* bundle stays hidden */ }
+function bindPlans() {
+  document.querySelectorAll('.plan-option').forEach((el) => {
+    if (el.dataset.slug === preselect) { el.classList.add('selected'); el.querySelector('input').checked = true; }
+    el.addEventListener('click', () => {
+      document.querySelectorAll('.plan-option').forEach((o) => o.classList.remove('selected'));
+      el.classList.add('selected');
+      el.querySelector('input').checked = true;
+      updateCoursePicker(el.dataset.slug);
+    });
+  });
+  updateCoursePicker(preselect);
 }
 
-document.querySelectorAll('.plan-option').forEach((el) => {
-  if (el.dataset.slug === preselect) { el.classList.add('selected'); el.querySelector('input').checked = true; }
-  el.addEventListener('click', () => {
-    document.querySelectorAll('.plan-option').forEach((o) => o.classList.remove('selected'));
-    el.classList.add('selected');
-    el.querySelector('input').checked = true;
-    updateCoursePicker(el.dataset.slug);
-  });
-});
-updateCoursePicker(preselect);
+async function loadPlans() {
+  const box = document.getElementById('planPick');
+  try {
+    const d = await (await fetch('/api/nsct/plans')).json();
+    const paid = d.plans.filter((p) => VALID_SLUGS.includes(p.slug));
+    box.innerHTML = paid.map((p) =>
+      '<label class="plan-option" data-slug="' + esc(p.slug) + '">' +
+      '<input type="radio" name="product_slug" value="' + esc(p.slug) + '" style="display:none">' +
+      '<div class="plan-tag">' + esc(p.name) + '</div>' +
+      '<h4 style="margin:0 0 2px">Rs ' + Number(p.price_pkr).toLocaleString('en-PK') + '</h4>' +
+      '<ul style="margin:6px 0 0;padding-left:16px;font-size:0.82rem;color:var(--gray-500)">' + p.details.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></label>'
+    ).join('') + '<p style="grid-column:1/-1;font-size:0.85rem;color:var(--gray-500);margin:4px 0 0">Registering a whole batch? <a href="mailto:info@echolens.digital">Contact us</a> for University / Batch pricing.</p>';
+  } catch { box.innerHTML = '<p style="color:#b91c1c">Plans could not load. Please refresh.</p>'; return; }
+  bindPlans();
+}
+loadPlans();
 loadCourses();
-loadBundle();
+
 
 document.getElementById('regForm').addEventListener('submit', async (e) => {
   e.preventDefault();

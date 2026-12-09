@@ -1,0 +1,852 @@
+{
+ "course": "DS",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-001",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A phone book app must check whether a number is already stored among 5 million entries before inserting. Which structure gives the fastest average check?",
+   "options": {
+    "A": "A hash set",
+    "B": "An unsorted array",
+    "C": "A linked list",
+    "D": "A stack"
+   },
+   "answer": "A",
+   "explanation": "A hash set tests membership in O(1) on average.",
+   "why": {
+    "A": "Correct: A hash set tests membership in O(1) on average.",
+    "B": "An unsorted array needs a linear scan.",
+    "C": "A linked list needs a linear scan.",
+    "D": "A stack cannot search quickly."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "cm-002",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this code print?",
+   "code": "def mystery(a):\n    seen = set()\n    for x in a:\n        if x in seen:\n            return x\n        seen.add(x)\n    return None\n\nprint(mystery([3, 1, 4, 1, 5]))",
+   "lang": "python",
+   "options": {
+    "A": "1",
+    "B": "3",
+    "C": "None",
+    "D": "5"
+   },
+   "answer": "A",
+   "explanation": "The set sees 1 a second time before any other repeat.",
+   "why": {
+    "A": "Correct: The set sees 1 a second time before any other repeat.",
+    "B": "3 appears only once.",
+    "C": "A duplicate exists.",
+    "D": "5 appears once."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "cm-003",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "A hash table with chaining has 8 buckets and holds 40 entries with uniform hashing. What is the expected cost of an unsuccessful lookup in comparisons?",
+   "options": {
+    "A": "About 5",
+    "B": "About 1",
+    "C": "About 40",
+    "D": "About 8"
+   },
+   "answer": "A",
+   "explanation": "The load factor is 40/8 = 5, so a chain has about 5 entries to scan.",
+   "why": {
+    "A": "Correct: The load factor is 40/8 = 5, so a chain has about 5 entries to scan.",
+    "B": "That is the load factor for 8 entries.",
+    "C": "That is the whole table.",
+    "D": "That is the bucket count."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "cm-004",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this code return for count(16)?",
+   "code": "def count(n):\n    c = 0\n    i = n\n    while i > 0:\n        c += 1\n        i //= 2\n    return c\n\nprint(count(16))",
+   "lang": "python",
+   "options": {
+    "A": "5",
+    "B": "4",
+    "C": "16",
+    "D": "8"
+   },
+   "answer": "A",
+   "explanation": "The loop halves 16 → 8 → 4 → 2 → 1 → 0, running 5 times.",
+   "why": {
+    "A": "Correct: The loop halves 16 → 8 → 4 → 2 → 1 → 0, running 5 times.",
+    "B": "That misses the last halving to 0.",
+    "C": "That is the number of halvings to 1.",
+    "D": "That is n."
+   },
+   "topic": "Complexity and Big O"
+  },
+  {
+   "id": "cm-005",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A function takes 2 ms for n = 1,000 and is O(n²). Estimate the time for n = 10,000.",
+   "options": {
+    "A": "About 200 ms",
+    "B": "About 20 ms",
+    "C": "About 2 s",
+    "D": "About 4 ms"
+   },
+   "answer": "A",
+   "explanation": "n grows 10×, so n² grows 100×.",
+   "why": {
+    "A": "Correct: n grows 10×, so n² grows 100×.",
+    "B": "That would be linear growth.",
+    "C": "That would be cubic growth (1000×).",
+    "D": "That is far too small."
+   },
+   "topic": "Complexity and Big O"
+  },
+  {
+   "id": "cm-006",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which pair is correctly ordered from slowest-growing to fastest-growing?",
+   "options": {
+    "A": "n log n, n², 2ⁿ",
+    "B": "n², n log n, 2ⁿ",
+    "C": "2ⁿ, n², n log n",
+    "D": "n log n, 2ⁿ, n²"
+   },
+   "answer": "A",
+   "explanation": "Linearithmic < quadratic < exponential.",
+   "why": {
+    "A": "Correct: Linearithmic < quadratic < exponential.",
+    "B": "n log n is slower-growing than n².",
+    "C": "2ⁿ is the fastest.",
+    "D": "n² is slower-growing than 2ⁿ."
+   },
+   "topic": "Complexity and Big O"
+  },
+  {
+   "id": "cm-007",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A music player keeps a playlist and users often remove a song they are currently on, then move to the next. Which structure supports this removal in O(1) given the current node?",
+   "options": {
+    "A": "A doubly linked list",
+    "B": "An array",
+    "C": "A sorted array",
+    "D": "A hash table"
+   },
+   "answer": "A",
+   "explanation": "The current node has both neighbours to relink.",
+   "why": {
+    "A": "Correct: The current node has both neighbours to relink.",
+    "B": "Arrays shift elements.",
+    "C": "Sorted arrays shift elements.",
+    "D": "Hash tables keep no order."
+   },
+   "topic": "Arrays and linked lists"
+  },
+  {
+   "id": "cm-008",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Appending to a dynamic array that doubles its capacity costs O(n) when it is full. What is the amortised cost of n appends?",
+   "options": {
+    "A": "O(1) per append",
+    "B": "O(n) per append",
+    "C": "O(log n) per append",
+    "D": "O(n²) per append"
+   },
+   "answer": "A",
+   "explanation": "Copy costs 1 + 2 + 4 + … < 2n spread over n appends.",
+   "why": {
+    "A": "Correct: Copy costs 1 + 2 + 4 + … < 2n spread over n appends.",
+    "B": "Only occasional appends are O(n).",
+    "C": "No halving is involved.",
+    "D": "Not quadratic."
+   },
+   "topic": "Arrays and linked lists"
+  },
+  {
+   "id": "cm-009",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does this code print?",
+   "code": "s = []\nfor ch in \"abc\":\n    s.append(ch)\nout = \"\"\nwhile s:\n    out += s.pop()\nprint(out)",
+   "lang": "python",
+   "options": {
+    "A": "cba",
+    "B": "abc",
+    "C": "a",
+    "D": "c"
+   },
+   "answer": "A",
+   "explanation": "Characters are pushed in order a, b, c and popped in reverse.",
+   "why": {
+    "A": "Correct: Characters are pushed in order a, b, c and popped in reverse.",
+    "B": "That would be a queue.",
+    "C": "That prints the first only.",
+    "D": "That prints the last only."
+   },
+   "topic": "Stacks"
+  },
+  {
+   "id": "cm-010",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which input makes a bracket checker fail at the very first closing bracket?",
+   "options": {
+    "A": ")(",
+    "B": "(())",
+    "C": "[()]",
+    "D": "{}"
+   },
+   "answer": "A",
+   "explanation": "A closer arrives with an empty stack.",
+   "why": {
+    "A": "Correct: A closer arrives with an empty stack.",
+    "B": "That nests properly.",
+    "C": "That nests properly.",
+    "D": "That nests properly."
+   },
+   "topic": "Stacks"
+  },
+  {
+   "id": "cm-011",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A web page undo history keeps the last 50 actions. Which structure is the best fit?",
+   "options": {
+    "A": "A stack with a size limit",
+    "B": "A queue",
+    "C": "A heap",
+    "D": "A hash table"
+   },
+   "answer": "A",
+   "explanation": "The most recent action is undone first.",
+   "why": {
+    "A": "Correct: The most recent action is undone first.",
+    "B": "A queue would undo the oldest.",
+    "C": "A heap orders by priority.",
+    "D": "Hash tables are unordered."
+   },
+   "topic": "Stacks"
+  },
+  {
+   "id": "cm-012",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Customers at a support desk must be served in arrival order, but a VIP should jump ahead. Which structure fits?",
+   "options": {
+    "A": "A priority queue",
+    "B": "A stack",
+    "C": "A plain queue",
+    "D": "A sorted array only"
+   },
+   "answer": "A",
+   "explanation": "Priority replaces arrival order for VIPs.",
+   "why": {
+    "A": "Correct: Priority replaces arrival order for VIPs.",
+    "B": "A stack serves the latest first.",
+    "C": "A plain queue cannot reorder.",
+    "D": "Sorted arrays make inserts slow."
+   },
+   "topic": "Queues and deques"
+  },
+  {
+   "id": "cm-013",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A circular queue with capacity 6 has front = 4. After enqueuing 3 items into an empty queue, what is the next rear index?",
+   "options": {
+    "A": "1",
+    "B": "7",
+    "C": "0",
+    "D": "3"
+   },
+   "answer": "A",
+   "explanation": "With indexes 0 to 5, items fill 4, 5, 0, so the next free slot is 1.",
+   "why": {
+    "A": "Correct: With indexes 0 to 5, items fill 4, 5, 0, so the next free slot is 1.",
+    "B": "7 is outside the array.",
+    "C": "0 is already used.",
+    "D": "3 is not reached."
+   },
+   "topic": "Queues and deques"
+  },
+  {
+   "id": "cm-014",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "A recursive function makes two calls on n − 1 each time, with O(1) work per call. What is its time complexity?",
+   "options": {
+    "A": "O(2ⁿ)",
+    "B": "O(n)",
+    "C": "O(n²)",
+    "D": "O(log n)"
+   },
+   "answer": "A",
+   "explanation": "The recursion tree doubles at each level.",
+   "why": {
+    "A": "Correct: The recursion tree doubles at each level.",
+    "B": "That would be one call per level.",
+    "C": "Not quadratic.",
+    "D": "No halving."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "cm-015",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which change fixes infinite recursion in def f(n): return n * f(n − 1)?",
+   "options": {
+    "A": "Add a base case such as if n <= 1: return 1",
+    "B": "Change * to +",
+    "C": "Add a loop",
+    "D": "Rename the function"
+   },
+   "answer": "A",
+   "explanation": "The recursion needs a stopping condition.",
+   "why": {
+    "A": "Correct: The recursion needs a stopping condition.",
+    "B": "The operator is not the issue.",
+    "C": "A loop does not stop the recursion.",
+    "D": "Names are irrelevant."
+   },
+   "topic": "Recursion"
+  },
+  {
+   "id": "cm-016",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A school must sort 20 million exam scores between 0 and 100. Which algorithm is the best choice?",
+   "options": {
+    "A": "Counting sort",
+    "B": "Bubble sort",
+    "C": "Insertion sort",
+    "D": "Selection sort"
+   },
+   "answer": "A",
+   "explanation": "The key range is tiny, so O(n + k) beats comparison sorts.",
+   "why": {
+    "A": "Correct: The key range is tiny, so O(n + k) beats comparison sorts.",
+    "B": "That is O(n²).",
+    "C": "That is O(n²) on random data.",
+    "D": "That is O(n²)."
+   },
+   "topic": "Sorting algorithms"
+  },
+  {
+   "id": "cm-017",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "You must keep records sorted by name while preserving the earlier order of equal names. Which property do you need?",
+   "options": {
+    "A": "Stability",
+    "B": "In-place sorting",
+    "C": "Recursion",
+    "D": "Constant space"
+   },
+   "answer": "A",
+   "explanation": "Stable sorts keep equal items in their original order.",
+   "why": {
+    "A": "Correct: Stable sorts keep equal items in their original order.",
+    "B": "Space is a different property.",
+    "C": "Recursion is an implementation choice.",
+    "D": "Memory is a different property."
+   },
+   "topic": "Sorting algorithms"
+  },
+  {
+   "id": "cm-018",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Quick sort with the first element as pivot is run on an already sorted array of n items. What is its time?",
+   "options": {
+    "A": "O(n²)",
+    "B": "O(n log n)",
+    "C": "O(n)",
+    "D": "O(log n)"
+   },
+   "answer": "A",
+   "explanation": "Each partition removes only one element.",
+   "why": {
+    "A": "Correct: Each partition removes only one element.",
+    "B": "That is the average case.",
+    "C": "That cannot sort.",
+    "D": "No halving occurs."
+   },
+   "topic": "Sorting algorithms"
+  },
+  {
+   "id": "cm-019",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A sorted array has 2,000,000 items. At most how many comparisons does binary search need?",
+   "options": {
+    "A": "About 21",
+    "B": "About 2,000,000",
+    "C": "About 1,000,000",
+    "D": "About 200"
+   },
+   "answer": "A",
+   "explanation": "log₂ 2,000,000 is a little over 20.",
+   "why": {
+    "A": "Correct: log₂ 2,000,000 is a little over 20.",
+    "B": "That is linear search.",
+    "C": "That is half of linear.",
+    "D": "That is far too few."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "cm-020",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which is the first mid index checked by binary search on a 9-element array with 0-based indexes, using mid = (lo + hi) // 2?",
+   "options": {
+    "A": "4",
+    "B": "5",
+    "C": "3",
+    "D": "9"
+   },
+   "answer": "A",
+   "explanation": "With lo = 0 and hi = 8, the first mid is (0 + 8) // 2 = 4.",
+   "why": {
+    "A": "Correct: With lo = 0 and hi = 8, the first mid is (0 + 8) // 2 = 4.",
+    "B": "That would be rounding up.",
+    "C": "That is not the middle.",
+    "D": "That is out of range."
+   },
+   "topic": "Searching"
+  },
+  {
+   "id": "cm-021",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Insert 8, 3, 10, 1, 6 into an empty BST. What is the right child of 3?",
+   "options": {
+    "A": "6",
+    "B": "10",
+    "C": "1",
+    "D": "None"
+   },
+   "answer": "A",
+   "explanation": "6 > 3 goes to the right of 3.",
+   "why": {
+    "A": "Correct: 6 > 3 goes to the right of 3.",
+    "B": "10 is the right child of 8.",
+    "C": "1 is the left child of 3.",
+    "D": "3 has a right child."
+   },
+   "topic": "Trees and BSTs"
+  },
+  {
+   "id": "cm-022",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the inorder traversal of the BST built by inserting 8, 3, 10, 1, 6?",
+   "options": {
+    "A": "1 3 6 8 10",
+    "B": "8 3 1 6 10",
+    "C": "1 6 3 10 8",
+    "D": "8 3 10 1 6"
+   },
+   "answer": "A",
+   "explanation": "Inorder on a BST gives sorted order.",
+   "why": {
+    "A": "Correct: Inorder on a BST gives sorted order.",
+    "B": "That is preorder.",
+    "C": "That is postorder.",
+    "D": "That is insertion order."
+   },
+   "topic": "Trees and BSTs"
+  },
+  {
+   "id": "cm-023",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A hospital must always treat the most critical patient first among arriving patients. Which structure fits?",
+   "options": {
+    "A": "A max-heap priority queue",
+    "B": "A stack",
+    "C": "A plain queue",
+    "D": "A sorted linked list rebuilt after every arrival"
+   },
+   "answer": "A",
+   "explanation": "Insert and extract-max are O(log n).",
+   "why": {
+    "A": "Correct: Insert and extract-max are O(log n).",
+    "B": "A stack serves the latest.",
+    "C": "A plain queue ignores severity.",
+    "D": "Rebuilding is slow."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "cm-024",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "After building a min-heap by inserting 7, 4, 9, 2, what does the array look like?",
+   "options": {
+    "A": "[2, 4, 9, 7]",
+    "B": "[2, 4, 7, 9]",
+    "C": "[7, 4, 9, 2]",
+    "D": "[4, 2, 9, 7]"
+   },
+   "answer": "A",
+   "explanation": "2 sifts up to the root, pushing 4 and 7 down: [2, 4, 9, 7].",
+   "why": {
+    "A": "Correct: 2 sifts up to the root, pushing 4 and 7 down: [2, 4, 9, 7].",
+    "B": "The array is not fully sorted by heapify.",
+    "C": "That is the insertion order.",
+    "D": "The root must be the minimum."
+   },
+   "topic": "Heaps and priority queues"
+  },
+  {
+   "id": "cm-025",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "An AVL tree node has a left subtree of height 3 and a right subtree of height 1. What is the balance factor and what is needed?",
+   "options": {
+    "A": "+2: the node needs a rotation",
+    "B": "+2: no action",
+    "C": "0: balanced",
+    "D": "−2: a left rotation"
+   },
+   "answer": "A",
+   "explanation": "A balance factor of ±2 breaks the AVL rule.",
+   "why": {
+    "A": "Correct: A balance factor of ±2 breaks the AVL rule.",
+    "B": "Imbalance must be fixed.",
+    "C": "The factor is not zero.",
+    "D": "The left subtree is taller, so the factor is positive."
+   },
+   "topic": "Balanced trees"
+  },
+  {
+   "id": "cm-026",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Why is a B+ tree preferred over a binary search tree for a database index on disk?",
+   "options": {
+    "A": "Wide nodes mean fewer disk reads per lookup",
+    "B": "It has fewer keys",
+    "C": "It stores no data",
+    "D": "It needs no ordering"
+   },
+   "answer": "A",
+   "explanation": "Each node fits a disk page.",
+   "why": {
+    "A": "Correct: Each node fits a disk page.",
+    "B": "It holds the same number of keys.",
+    "C": "Leaves hold the data.",
+    "D": "It is ordered."
+   },
+   "topic": "Balanced trees"
+  },
+  {
+   "id": "cm-027",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A road network has 1,000 junctions and 1,500 roads. Which representation is more memory-efficient?",
+   "options": {
+    "A": "An adjacency list",
+    "B": "An adjacency matrix",
+    "C": "They are equal",
+    "D": "Neither works"
+   },
+   "answer": "A",
+   "explanation": "The matrix needs 1,000,000 cells for only 3,000 directed entries.",
+   "why": {
+    "A": "Correct: The matrix needs 1,000,000 cells for only 3,000 directed entries.",
+    "B": "The matrix wastes space.",
+    "C": "They differ a lot.",
+    "D": "The list works well."
+   },
+   "topic": "Graphs and traversals"
+  },
+  {
+   "id": "cm-028",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "You need the fewest number of connections between two users in a social network. Which algorithm fits?",
+   "options": {
+    "A": "Breadth-first search",
+    "B": "Kruskal's algorithm",
+    "C": "Heap sort",
+    "D": "Binary search"
+   },
+   "answer": "A",
+   "explanation": "BFS finds shortest paths in unweighted graphs.",
+   "why": {
+    "A": "Correct: BFS finds shortest paths in unweighted graphs.",
+    "B": "That builds a spanning tree.",
+    "C": "That sorts.",
+    "D": "That searches arrays."
+   },
+   "topic": "Graphs and traversals"
+  },
+  {
+   "id": "cm-029",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Tasks A, B, C have dependencies A → B and B → C. Which order is a valid topological order?",
+   "options": {
+    "A": "A, B, C",
+    "B": "C, B, A",
+    "C": "B, A, C",
+    "D": "A, C, B"
+   },
+   "answer": "A",
+   "explanation": "Each prerequisite comes before its dependent.",
+   "why": {
+    "A": "Correct: Each prerequisite comes before its dependent.",
+    "B": "That reverses the dependencies.",
+    "C": "B must follow A.",
+    "D": "C must follow B."
+   },
+   "topic": "Graphs and traversals"
+  },
+  {
+   "id": "cm-030",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Why is using a mutable list as a Python dict key not allowed?",
+   "options": {
+    "A": "Its hash could change after insertion, making the entry unreachable",
+    "B": "Lists cannot be compared",
+    "C": "Lists are too long",
+    "D": "Dicts accept only integers"
+   },
+   "answer": "A",
+   "explanation": "Unhashable types protect the table.",
+   "why": {
+    "A": "Correct: Unhashable types protect the table.",
+    "B": "Lists can be compared.",
+    "C": "Length is not the issue.",
+    "D": "Keys can be strings and tuples."
+   },
+   "topic": "Hash Tables"
+  },
+  {
+   "id": "cm-031",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which expression gives the middle element of a Python list a with an odd length?",
+   "options": {
+    "A": "a[len(a) // 2]",
+    "B": "a[len(a) / 2]",
+    "C": "a[len(a) - 2]",
+    "D": "a[2]"
+   },
+   "answer": "A",
+   "explanation": "Integer division gives a valid index.",
+   "why": {
+    "A": "Correct: Integer division gives a valid index.",
+    "B": "Division yields a float, which is an invalid index.",
+    "C": "That is the second from the end.",
+    "D": "That is a fixed position."
+   },
+   "topic": "Arrays and linked lists"
+  },
+  {
+   "id": "cm-032",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A postfix calculator pops two operands for each operator. Evaluate 6 2 / 3 +.",
+   "options": {
+    "A": "6",
+    "B": "5",
+    "C": "9",
+    "D": "2"
+   },
+   "answer": "A",
+   "explanation": "6 / 2 = 3, then 3 + 3 = 6.",
+   "why": {
+    "A": "Correct: 6 / 2 = 3, then 3 + 3 = 6.",
+    "B": "Check the division.",
+    "C": "Check the final addition.",
+    "D": "Check the order."
+   },
+   "topic": "Stacks"
+  },
+  {
+   "id": "cm-033",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which statement about a deque is TRUE?",
+   "options": {
+    "A": "It supports insertion and removal at both ends in O(1)",
+    "B": "It supports only removal at the front",
+    "C": "It is always sorted",
+    "D": "It is implemented only as a tree"
+   },
+   "answer": "A",
+   "explanation": "Python's collections.deque is a doubly linked block structure.",
+   "why": {
+    "A": "Correct: Python's collections.deque is a doubly linked block structure.",
+    "B": "That is a plain queue.",
+    "C": "Order is by insertion.",
+    "D": "It is not a tree."
+   },
+   "topic": "Queues and deques"
+  },
+  {
+   "id": "cm-034",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Merge sort on 8 items splits into how many levels of halving before size-1 pieces?",
+   "options": {
+    "A": "3",
+    "B": "8",
+    "C": "4",
+    "D": "2"
+   },
+   "answer": "A",
+   "explanation": "8 → 4 → 2 → 1 is three halvings.",
+   "why": {
+    "A": "Correct: 8 → 4 → 2 → 1 is three halvings.",
+    "B": "That is the number of items.",
+    "C": "That is one too many.",
+    "D": "That is too few."
+   },
+   "topic": "Sorting algorithms"
+  },
+  {
+   "id": "cm-035",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Searching an unsorted array of 1,000 items for a value known to be absent takes how many comparisons with linear search?",
+   "options": {
+    "A": "1,000",
+    "B": "500",
+    "C": "10",
+    "D": "1"
+   },
+   "answer": "A",
+   "explanation": "Absent values require checking every item.",
+   "why": {
+    "A": "Correct: Absent values require checking every item.",
+    "B": "That is the average for present items.",
+    "C": "That is binary-search magnitude.",
+    "D": "That is the best case."
+   },
+   "topic": "Searching"
+  }
+ ]
+}

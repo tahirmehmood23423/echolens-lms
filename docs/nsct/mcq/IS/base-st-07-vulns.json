@@ -1,0 +1,730 @@
+{
+ "course": "IS",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "sv-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "easy",
+   "stem": "What is a buffer overflow?",
+   "options": {
+    "A": "Writing more data to a buffer than it can hold, overwriting adjacent memory",
+    "B": "A full hard disk",
+    "C": "A slow network",
+    "D": "A long password"
+   },
+   "answer": "A",
+   "explanation": "It can let an attacker change the program's control flow.",
+   "why": {
+    "A": "Correct: It can let an attacker change the program's control flow.",
+    "B": "That is a disk-space issue.",
+    "C": "That is a performance issue.",
+    "D": "That is a policy issue."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which languages are most exposed to classic buffer overflows?",
+   "options": {
+    "A": "C and C++",
+    "B": "Python",
+    "C": "Java",
+    "D": "JavaScript"
+   },
+   "answer": "A",
+   "explanation": "They lack automatic bounds checking.",
+   "why": {
+    "A": "Correct: They lack automatic bounds checking.",
+    "B": "Python checks bounds.",
+    "C": "Java checks bounds.",
+    "D": "JavaScript checks bounds."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which C function is notoriously unsafe because it does not check length?",
+   "options": {
+    "A": "gets",
+    "B": "fgets",
+    "C": "strncpy with correct size",
+    "D": "snprintf"
+   },
+   "answer": "A",
+   "explanation": "gets was removed from the C standard.",
+   "why": {
+    "A": "Correct: gets was removed from the C standard.",
+    "B": "fgets takes a size.",
+    "C": "It limits the copy.",
+    "D": "It limits the output."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the purpose of a stack canary?",
+   "options": {
+    "A": "A random value that detects stack buffer overflow before a function returns",
+    "B": "A firewall rule",
+    "C": "A password",
+    "D": "A hash"
+   },
+   "answer": "A",
+   "explanation": "If it changes, the program aborts.",
+   "why": {
+    "A": "Correct: If it changes, the program aborts.",
+    "B": "Not a rule in this situation.",
+    "C": "Not a password.",
+    "D": "Not a hash in this situation."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does ASLR do?",
+   "options": {
+    "A": "Randomises memory layout so attackers cannot predict addresses",
+    "B": "Encrypts memory",
+    "C": "Compresses memory",
+    "D": "Speeds up the CPU"
+   },
+   "answer": "A",
+   "explanation": "It makes exploits less reliable.",
+   "why": {
+    "A": "Correct: It makes exploits less reliable.",
+    "B": "Not encryption.",
+    "C": "Not compression.",
+    "D": "Not speed in this situation."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does DEP / NX (non-executable stack) do?",
+   "options": {
+    "A": "Prevents data pages from being executed as code",
+    "B": "Blocks all network traffic",
+    "C": "Encrypts the disk",
+    "D": "Hashes the code"
+   },
+   "answer": "A",
+   "explanation": "Injected shellcode cannot run directly.",
+   "why": {
+    "A": "Correct: Injected shellcode cannot run directly.",
+    "B": "Not a firewall.",
+    "C": "Not disk encryption.",
+    "D": "Not hashing."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is SQL injection?",
+   "options": {
+    "A": "Inserting SQL fragments through input so the database runs unintended commands",
+    "B": "Sending too many queries",
+    "C": "A slow database",
+    "D": "A backup attack"
+   },
+   "answer": "A",
+   "explanation": "Caused by building queries from untrusted strings.",
+   "why": {
+    "A": "Correct: Caused by building queries from untrusted strings.",
+    "B": "That is DoS.",
+    "C": "That is performance.",
+    "D": "That is unrelated."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is wrong with this code?",
+   "code": "query = \"SELECT * FROM users WHERE name = '\" + name + \"'\"\ncursor.execute(query)",
+   "lang": "python",
+   "options": {
+    "A": "It builds the SQL from user input, allowing SQL injection",
+    "B": "It uses the wrong table",
+    "C": "It uses cursor",
+    "D": "It has no loop"
+   },
+   "answer": "A",
+   "explanation": "A name like ' OR '1'='1 changes the query.",
+   "why": {
+    "A": "Correct: A name like ' OR '1'='1 changes the query.",
+    "B": "The table is fine.",
+    "C": "Cursors are fine.",
+    "D": "A loop is not needed."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the best fix for the SQL injection above?",
+   "options": {
+    "A": "Use parameterised queries",
+    "B": "Remove all quotes manually",
+    "C": "Rename the table",
+    "D": "Hide the error"
+   },
+   "answer": "A",
+   "explanation": "Parameters keep data separate from code.",
+   "why": {
+    "A": "Correct: Parameters keep data separate from code.",
+    "B": "Manual escaping is error-prone.",
+    "C": "Renaming does not help.",
+    "D": "Hiding errors does not stop injection."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which is a correct use of parameterised queries?",
+   "code": "cursor.execute(\n    \"SELECT * FROM users WHERE name = %s\", (name,)\n)",
+   "lang": "python",
+   "options": {
+    "A": "Pass user values as parameters, as in the safe snippet",
+    "B": "Concatenate strings with plus",
+    "C": "Use f-strings with user input",
+    "D": "Disable validation"
+   },
+   "answer": "A",
+   "explanation": "The driver treats the value as data only.",
+   "why": {
+    "A": "Correct: The driver treats the value as data only.",
+    "B": "That is the vulnerable style.",
+    "C": "That is the vulnerable style.",
+    "D": "Validation still helps."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-11",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is cross-site scripting (XSS)?",
+   "options": {
+    "A": "Injecting script into a page that other users' browsers then run",
+    "B": "Sending email from other sites",
+    "C": "Scanning ports",
+    "D": "Cracking passwords"
+   },
+   "answer": "A",
+   "explanation": "Escape output to prevent it.",
+   "why": {
+    "A": "Correct: Escape output to prevent it.",
+    "B": "Not email in this situation.",
+    "C": "Not scanning.",
+    "D": "Not cracking."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-12",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is stored XSS?",
+   "options": {
+    "A": "A malicious script saved on the server and served to every viewer",
+    "B": "A script that runs only on the attacker's PC",
+    "C": "A script in a local file only",
+    "D": "A script that is encrypted"
+   },
+   "answer": "A",
+   "explanation": "Comments and profiles are typical vectors.",
+   "why": {
+    "A": "Correct: Comments and profiles are typical vectors.",
+    "B": "It affects other users.",
+    "C": "It is on the server.",
+    "D": "It is not encrypted."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-13",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which defence mainly stops XSS?",
+   "options": {
+    "A": "Escaping output and using a content security policy",
+    "B": "Faster hashing",
+    "C": "Longer passwords",
+    "D": "More backups"
+   },
+   "answer": "A",
+   "explanation": "Treat user input as text, not markup.",
+   "why": {
+    "A": "Correct: Treat user input as text, not markup.",
+    "B": "Hashing is unrelated.",
+    "C": "Passwords are unrelated.",
+    "D": "Backups do not prevent it."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-14",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is a cross-site request forgery (CSRF) attack?",
+   "options": {
+    "A": "Tricking a logged-in user's browser into sending an unwanted request to a site",
+    "B": "Stealing the server's private key",
+    "C": "Cracking a hash",
+    "D": "Overflowing a buffer"
+   },
+   "answer": "A",
+   "explanation": "Use anti-CSRF tokens and SameSite cookies.",
+   "why": {
+    "A": "Correct: Use anti-CSRF tokens and SameSite cookies.",
+    "B": "Not key theft.",
+    "C": "Not cracking.",
+    "D": "Not overflow."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-15",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Why does CSRF work?",
+   "options": {
+    "A": "Browsers automatically attach cookies to requests to the site",
+    "B": "Servers do not use HTTPS",
+    "C": "Passwords are short",
+    "D": "Databases are slow"
+   },
+   "answer": "A",
+   "explanation": "The server cannot tell who initiated the request.",
+   "why": {
+    "A": "Correct: The server cannot tell who initiated the request.",
+    "B": "HTTPS does not stop it.",
+    "C": "Not about password length.",
+    "D": "Not about speed."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-16",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is a path traversal attack?",
+   "options": {
+    "A": "Using ../ sequences to access files outside the intended folder",
+    "B": "Finding the shortest route in a graph",
+    "C": "Scanning a network",
+    "D": "Sniffing packets"
+   },
+   "answer": "A",
+   "explanation": "Validate and normalise file paths.",
+   "why": {
+    "A": "Correct: Validate and normalise file paths.",
+    "B": "Not graph theory.",
+    "C": "Not scanning.",
+    "D": "Not sniffing."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-17",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is a race condition vulnerability?",
+   "options": {
+    "A": "Behaviour depends on the timing of operations, which an attacker can exploit",
+    "B": "A program that runs too fast",
+    "C": "A competition",
+    "D": "A slow query"
+   },
+   "answer": "A",
+   "explanation": "Time-of-check to time-of-use (TOCTOU) is an example.",
+   "why": {
+    "A": "Correct: Time-of-check to time-of-use (TOCTOU) is an example.",
+    "B": "Speed is not the issue.",
+    "C": "Not literal.",
+    "D": "Not performance."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-18",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is an integer overflow?",
+   "options": {
+    "A": "An arithmetic result exceeds the type's range and wraps around",
+    "B": "A very long number input",
+    "C": "A network delay",
+    "D": "A database error"
+   },
+   "answer": "A",
+   "explanation": "It can lead to undersized buffers.",
+   "why": {
+    "A": "Correct: It can lead to undersized buffers.",
+    "B": "Length alone is not overflow.",
+    "C": "Not a delay.",
+    "D": "Not a DB error."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-19",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does the principle of input validation say?",
+   "options": {
+    "A": "Never trust input; check type, length, range and format",
+    "B": "Trust authenticated users",
+    "C": "Validate only on the client",
+    "D": "Validate once a year"
+   },
+   "answer": "A",
+   "explanation": "Validate on the server, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: Validate on the server, which is why this is the right answer.",
+    "B": "Authenticated users can be malicious.",
+    "C": "Clients can be bypassed.",
+    "D": "Validation is continuous."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-20",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Why is client-side validation alone insufficient?",
+   "options": {
+    "A": "Attackers can bypass the browser and send requests directly",
+    "B": "Browsers are slow",
+    "C": "Servers do not accept input",
+    "D": "It uses too much memory"
+   },
+   "answer": "A",
+   "explanation": "Repeat checks on the server.",
+   "why": {
+    "A": "Correct: Repeat checks on the server.",
+    "B": "Speed is not the issue.",
+    "C": "Servers accept input.",
+    "D": "Memory is not the issue."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-21",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the OWASP Top 10?",
+   "options": {
+    "A": "A list of the most critical web application security risks",
+    "B": "A list of programming languages",
+    "C": "A list of antivirus products",
+    "D": "A list of cloud providers"
+   },
+   "answer": "A",
+   "explanation": "It guides secure development.",
+   "why": {
+    "A": "Correct: It guides secure development.",
+    "B": "Not languages.",
+    "C": "Not products.",
+    "D": "Not providers."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-22",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does \"broken access control\" mean?",
+   "options": {
+    "A": "Users can act outside their intended permissions",
+    "B": "A password is weak",
+    "C": "A cable is cut",
+    "D": "A key is lost"
+   },
+   "answer": "A",
+   "explanation": "For example, changing an id in a URL to see another user's data.",
+   "why": {
+    "A": "Correct: For example, changing an id in a URL to see another user's data.",
+    "B": "That is authentication weakness.",
+    "C": "Not hardware.",
+    "D": "Not key loss."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-23",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is an insecure direct object reference (IDOR)?",
+   "options": {
+    "A": "Exposing internal ids so users can access others' objects by changing them",
+    "B": "A broken link",
+    "C": "A slow page",
+    "D": "A weak cipher"
+   },
+   "answer": "A",
+   "explanation": "Check authorisation on every object access.",
+   "why": {
+    "A": "Correct: Check authorisation on every object access.",
+    "B": "Not about links.",
+    "C": "Not about speed.",
+    "D": "Not about ciphers."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-24",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Why is patching important?",
+   "options": {
+    "A": "Known vulnerabilities are exploited by attackers soon after disclosure",
+    "B": "Patches slow systems down",
+    "C": "Patches change colours",
+    "D": "Patches delete data"
+   },
+   "answer": "A",
+   "explanation": "Unpatched systems are easy targets.",
+   "why": {
+    "A": "Correct: Unpatched systems are easy targets.",
+    "B": "They usually fix problems.",
+    "C": "Not cosmetics.",
+    "D": "Not deletion."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-25",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the principle of \"secure by default\"?",
+   "options": {
+    "A": "Ship with safe settings so users must opt in to risk",
+    "B": "Ship with all features enabled",
+    "C": "Ship without documentation",
+    "D": "Ship with default passwords"
+   },
+   "answer": "A",
+   "explanation": "Weak defaults get left in place.",
+   "why": {
+    "A": "Correct: Weak defaults get left in place.",
+    "B": "That expands attack surface.",
+    "C": "Docs help in this situation.",
+    "D": "Default passwords are a common flaw."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-26",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is fuzzing?",
+   "options": {
+    "A": "Feeding random or malformed inputs to a program to find crashes and bugs",
+    "B": "Writing documentation",
+    "C": "Encrypting inputs",
+    "D": "Scanning ports"
+   },
+   "answer": "A",
+   "explanation": "It finds many memory-safety bugs.",
+   "why": {
+    "A": "Correct: It finds many memory-safety bugs.",
+    "B": "Not documentation.",
+    "C": "Not encryption.",
+    "D": "Not scanning."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-27",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does static analysis do?",
+   "options": {
+    "A": "Examines source code without running it to find likely defects",
+    "B": "Runs the program with attack traffic",
+    "C": "Monitors a live network",
+    "D": "Measures CPU speed"
+   },
+   "answer": "A",
+   "explanation": "It can find tainted data flows.",
+   "why": {
+    "A": "Correct: It can find tainted data flows.",
+    "B": "That is dynamic testing.",
+    "C": "That is monitoring.",
+    "D": "Not performance."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-28",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is a software supply chain attack?",
+   "options": {
+    "A": "Compromising a dependency or build tool so many users receive malicious code",
+    "B": "Stealing a delivery truck",
+    "C": "Hacking one user's PC only",
+    "D": "Phishing an admin"
+   },
+   "answer": "A",
+   "explanation": "Pin versions and verify signatures.",
+   "why": {
+    "A": "Correct: Pin versions and verify signatures.",
+    "B": "Not literal.",
+    "C": "It affects many users.",
+    "D": "That is a different attack."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-29",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the main idea of \"least privilege\" for a web app's database account?",
+   "options": {
+    "A": "Give it only the permissions it needs, limiting damage from injection",
+    "B": "Give it admin rights",
+    "C": "Share it with all users",
+    "D": "Disable the password"
+   },
+   "answer": "A",
+   "explanation": "A read-only account cannot drop tables.",
+   "why": {
+    "A": "Correct: A read-only account cannot drop tables.",
+    "B": "Admin rights maximise damage.",
+    "C": "Sharing is unsafe.",
+    "D": "Passwords are needed."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "sv-30",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is a use-after-free bug?",
+   "options": {
+    "A": "Using memory after it has been freed, which can be exploited",
+    "B": "Freeing memory twice",
+    "C": "Allocating too little",
+    "D": "A full heap"
+   },
+   "answer": "A",
+   "explanation": "The memory may be reused by an attacker.",
+   "why": {
+    "A": "Correct: The memory may be reused by an attacker.",
+    "B": "That is a double free.",
+    "C": "That is a different bug.",
+    "D": "That is exhaustion."
+   },
+   "topic": "Software vulnerabilities"
+  }
+ ]
+}

@@ -898,7 +898,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
                   WHERE a.user_id = $1 AND a.submitted_at IS NULL AND t.kind IS NOT NULL AND t.tier <> 'retired'`, [userId]),
         userAccessSummary(userId),
       ]);
-      res.json({ diagnostic_attempts: att.rows[0].n, open_tests: open.rows[0].n, access: { products: access.products || [] } });
+      res.json({ diagnostic_attempts: att.rows[0].n, open_tests: open.rows[0].n, access: { products: access.products || [], has_paid: !!access.has_paid } });
     } catch (err) {
       console.error('NSCT summary error:', err);
       res.status(500).json({ error: 'Something went wrong.' });

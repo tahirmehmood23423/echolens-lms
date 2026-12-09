@@ -80,7 +80,7 @@
         const products = (nsct.access && nsct.access.products) || [];
         const attempts = nsct.diagnostic_attempts || 0;
         const pending = nsct.open_tests || 0;
-        const plan = products.length ? products.join(', ').replace(/_/g, ' ') : 'free';
+        const plan = products.length ? products.join(', ').replace(/_/g, ' ') : (nsct.access && nsct.access.has_paid ? 'enrolled' : 'free');
         return section('NSCT prep', 'Practice MCQs, tests and mock exams.',
           ['Plan: ' + plan, attempts + ' diagnostic attempt' + (attempts === 1 ? '' : 's')],
           [item('NSCT practice portal', pending ? 'You have an unfinished test' : 'Open your tests, notes and results', null, '/nsct/app', pending ? 'Resume' : 'Open NSCT')], { text: '' }, 'nsct');

@@ -121,6 +121,7 @@ function updateNav() {
     dash.classList.remove('hidden');
     leaderboard.classList.remove('hidden');
     logoutBtn.classList.remove('hidden');
+    const acct = document.getElementById('navAccount'); if (acct) acct.classList.remove('hidden');
     signIn.classList.add('hidden');
     signUp.classList.add('hidden');
     if (currentUser.role === 'admin') {
@@ -140,6 +141,7 @@ function updateNav() {
     logoutBtn.classList.add('hidden');
     signIn.classList.remove('hidden');
     signUp.classList.remove('hidden');
+    const acct2 = document.getElementById('navAccount'); if (acct2) acct2.classList.add('hidden');
     if (avatar) avatar.classList.add('hidden');
   }
 }

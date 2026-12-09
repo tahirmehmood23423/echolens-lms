@@ -1,0 +1,246 @@
+{
+ "course": "BIOI",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "pa-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Which algorithm computes an optimal global alignment by dynamic programming?",
+   "options": {
+    "A": "Needleman-Wunsch",
+    "B": "Smith-Waterman",
+    "C": "BLAST",
+    "D": "Neighbour-joining"
+   },
+   "answer": "A",
+   "explanation": "Needleman-Wunsch (1970) aligns sequences end to end using a filled score matrix and traceback.",
+   "why": {
+    "A": "Correct: Needleman-Wunsch (1970) aligns sequences end to end using a filled score matrix and traceback.",
+    "B": "Smith-Waterman gives the best local alignment, not an end-to-end alignment.",
+    "C": "BLAST is a heuristic seed-and-extend search tool and is not a guaranteed optimal DP method.",
+    "D": "Neighbour-joining is a tree-building algorithm from a distance matrix."
+   },
+   "topic": "Pairwise Alignment and Dynamic Programming"
+  },
+  {
+   "id": "pa-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Which algorithm finds the best local alignment between two sequences?",
+   "options": {
+    "A": "Smith-Waterman",
+    "B": "Needleman-Wunsch",
+    "C": "UPGMA",
+    "D": "Clustal"
+   },
+   "answer": "A",
+   "explanation": "Smith-Waterman allows scores to reset to zero, so it finds the best-scoring matching sub-regions.",
+   "why": {
+    "A": "Correct: Smith-Waterman allows scores to reset to zero, so it finds the best-scoring matching sub-regions.",
+    "B": "Needleman-Wunsch aligns the entire length of both sequences.",
+    "C": "UPGMA clusters sequences into a tree and does not align pairs.",
+    "D": "Clustal is a multiple sequence alignment program, not a pairwise local DP algorithm."
+   },
+   "topic": "Pairwise Alignment and Dynamic Programming"
+  },
+  {
+   "id": "pa-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "In the Needleman-Wunsch matrix, F(i,j) is the maximum of:",
+   "options": {
+    "A": "Diagonal + score, up + gap, left + gap",
+    "B": "Diagonal + score, up + gap, left + gap, and 0",
+    "C": "Only the diagonal cell",
+    "D": "The sum of all neighbouring cells"
+   },
+   "answer": "A",
+   "explanation": "The three moves are match/mismatch, gap in one sequence and gap in the other, with no zero option for global alignment.",
+   "why": {
+    "A": "Correct: The three moves are match/mismatch, gap in one sequence and gap in the other, with no zero option for global alignment.",
+    "B": "Adding 0 as a fourth option is the Smith-Waterman rule, which lets alignments restart anywhere.",
+    "C": "Using only the diagonal would never introduce gaps, so indels could not be modelled.",
+    "D": "The recurrence takes a maximum over three candidate moves, not a sum of neighbours."
+   },
+   "topic": "Pairwise Alignment and Dynamic Programming"
+  },
+  {
+   "id": "pa-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Align GA with GCA using match +1, mismatch -1, gap -2. What is the optimal global alignment score?",
+   "options": {
+    "A": "0",
+    "B": "1",
+    "C": "-2",
+    "D": "2"
+   },
+   "answer": "A",
+   "explanation": "The best alignment G-A over GCA has two matches (+2) and one gap (-2), for a total of 0, which is the bottom-right cell.",
+   "why": {
+    "A": "Correct: The best alignment G-A over GCA has two matches (+2) and one gap (-2), for a total of 0, which is the bottom-right cell.",
+    "B": "A score of 1 is the value after aligning only the first G with G, not the final cell.",
+    "C": "A score of -2 would be one gap only without the compensating matches.",
+    "D": "A score of 2 ignores the gap penalty, which is required because the sequences differ in length."
+   },
+   "topic": "Pairwise Alignment and Dynamic Programming"
+  },
+  {
+   "id": "pa-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "For Smith-Waterman, where does the traceback begin?",
+   "options": {
+    "A": "At the highest scoring cell anywhere in the matrix",
+    "B": "At the bottom-right cell",
+    "C": "At the top-left cell",
+    "D": "At the cell with the lowest value"
+   },
+   "answer": "A",
+   "explanation": "Local alignment starts from the maximum cell and stops when the score falls to 0.",
+   "why": {
+    "A": "Correct: Local alignment starts from the maximum cell and stops when the score falls to 0.",
+    "B": "The bottom-right cell is the starting point for global alignment, not local alignment.",
+    "C": "The top-left cell is where the matrix is initialised and not where traceback starts.",
+    "D": "The lowest cell cannot be negative in SW, because scores are floored at zero."
+   },
+   "topic": "Pairwise Alignment and Dynamic Programming"
+  },
+  {
+   "id": "pa-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "The time and space complexity of pairwise dynamic programming for sequences of lengths m and n is:",
+   "options": {
+    "A": "O(mn)",
+    "B": "O(m + n)",
+    "C": "O(2^n)",
+    "D": "O(log n)"
+   },
+   "answer": "A",
+   "explanation": "The matrix has (m+1)(n+1) cells and each cell is computed in constant time.",
+   "why": {
+    "A": "Correct: The matrix has (m+1)(n+1) cells and each cell is computed in constant time.",
+    "B": "O(m + n) is the size of the input, but the DP matrix has m × n cells.",
+    "C": "Exponential time would arise from checking all possible alignments, which DP avoids.",
+    "D": "Logarithmic time would be too fast to even read the sequences."
+   },
+   "topic": "Pairwise Alignment and Dynamic Programming"
+  },
+  {
+   "id": "pa-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which substitution matrix is the default for BLAST protein searches?",
+   "options": {
+    "A": "BLOSUM62",
+    "B": "PAM250",
+    "C": "PAM1",
+    "D": "BLOSUM100"
+   },
+   "answer": "A",
+   "explanation": "BLOSUM62 is a general-purpose matrix built from blocks clustered at 62% identity.",
+   "why": {
+    "A": "Correct: BLOSUM62 is a general-purpose matrix built from blocks clustered at 62% identity.",
+    "B": "PAM250 is designed for very distant sequences and is not the BLAST default.",
+    "C": "PAM1 corresponds to very closely related sequences with 1% accepted mutations.",
+    "D": "No standard BLOSUM100 matrix is used by default; BLOSUM80 is used for close relatives."
+   },
+   "topic": "Pairwise Alignment and Dynamic Programming"
+  },
+  {
+   "id": "pa-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which statement about PAM and BLOSUM numbering is correct?",
+   "options": {
+    "A": "A higher PAM number but a lower BLOSUM number indicates more divergent sequences",
+    "B": "A higher BLOSUM number means more distant sequences",
+    "C": "PAM and BLOSUM numbers are identical in meaning",
+    "D": "Both are used only for DNA"
+   },
+   "answer": "A",
+   "explanation": "PAM250 is for distant sequences, while BLOSUM45 is for distant sequences and BLOSUM80 for close ones.",
+   "why": {
+    "A": "Correct: PAM250 is for distant sequences, while BLOSUM45 is for distant sequences and BLOSUM80 for close ones.",
+    "B": "The reverse holds for BLOSUM: higher numbers like BLOSUM80 suit closely related sequences.",
+    "C": "The numbers run in opposite directions in terms of divergence, so they are not equivalent.",
+    "D": "PAM and BLOSUM are protein substitution matrices; DNA uses simple match and mismatch scores."
+   },
+   "topic": "Pairwise Alignment and Dynamic Programming"
+  },
+  {
+   "id": "pa-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "An affine gap penalty is given by:",
+   "options": {
+    "A": "Gap opening + gap extension × (length - 1)",
+    "B": "A constant for every gap position",
+    "C": "Zero for gaps longer than one",
+    "D": "Gap length squared"
+   },
+   "answer": "A",
+   "explanation": "Opening is penalised more than extension, so one long gap is cheaper than many short gaps.",
+   "why": {
+    "A": "Correct: Opening is penalised more than extension, so one long gap is cheaper than many short gaps.",
+    "B": "A constant penalty per position is the linear gap model, not the affine one.",
+    "C": "Affine penalties still penalise long gaps through the extension term, so they never cost zero.",
+    "D": "Squaring gap length is not the affine model; affine scoring grows linearly after the opening penalty."
+   },
+   "topic": "Pairwise Alignment and Dynamic Programming"
+  },
+  {
+   "id": "pa-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "What does a dot plot show when a diagonal line appears parallel and offset from the main diagonal?",
+   "options": {
+    "A": "Repeated segments within the sequence",
+    "B": "An inversion",
+    "C": "Complete lack of similarity",
+    "D": "A frameshift mutation"
+   },
+   "answer": "A",
+   "explanation": "Parallel off-main diagonals reveal internal repeats, where one segment matches another part of the sequence.",
+   "why": {
+    "A": "Correct: Parallel off-main diagonals reveal internal repeats, where one segment matches another part of the sequence.",
+    "B": "Inversions appear as diagonals running perpendicular to the main diagonal direction when one sequence is reverse complemented.",
+    "C": "A lack of similarity gives scattered noise with no long diagonals.",
+    "D": "Frameshifts are coding changes and do not appear as simple parallel diagonals in a dot plot."
+   },
+   "topic": "Pairwise Alignment and Dynamic Programming"
+  }
+ ]
+}

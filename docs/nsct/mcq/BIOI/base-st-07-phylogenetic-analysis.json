@@ -1,0 +1,246 @@
+{
+ "course": "BIOI",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "pn-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Which method builds a tree from a pairwise distance matrix and does not assume a molecular clock?",
+   "options": {
+    "A": "Neighbour-joining",
+    "B": "UPGMA",
+    "C": "Maximum parsimony",
+    "D": "Bayesian inference"
+   },
+   "answer": "A",
+   "explanation": "Neighbour-joining minimises total tree length, gives an unrooted tree and allows unequal rates among lineages.",
+   "why": {
+    "A": "Correct: Neighbour-joining minimises total tree length, gives an unrooted tree and allows unequal rates among lineages.",
+    "B": "UPGMA assumes a constant molecular clock and produces a rooted ultrametric tree, so it does fail this requirement.",
+    "C": "Maximum parsimony works directly on character states and does not use a distance matrix at all.",
+    "D": "Bayesian inference is a model-based character method using MCMC and does not start from a distance matrix."
+   },
+   "topic": "Phylogenetic Analysis"
+  },
+  {
+   "id": "pn-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Which format is a plain-text representation of phylogenetic trees using nested parentheses?",
+   "options": {
+    "A": "Newick",
+    "B": "FASTQ",
+    "C": "BED",
+    "D": "mmCIF"
+   },
+   "answer": "A",
+   "explanation": "Newick writes trees as nested parentheses, for example ((A:0.1,B:0.2):0.3,C:0.4);.",
+   "why": {
+    "A": "Correct: Newick writes trees as nested parentheses, for example ((A:0.1,B:0.2):0.3,C:0.4);.",
+    "B": "FASTQ is the format of sequencing reads with quality scores and has no tree structure.",
+    "C": "BED lists genomic intervals with chromosome, start and end coordinates, not tree topologies.",
+    "D": "mmCIF stores atomic coordinates of macromolecular 3-D structures and is not used for trees."
+   },
+   "topic": "Phylogenetic Analysis"
+  },
+  {
+   "id": "pn-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the correct order of steps for a phylogenetic analysis?",
+   "options": {
+    "A": "Select sequences, align, choose model, build tree, bootstrap",
+    "B": "Bootstrap, build tree, align, select sequences",
+    "C": "Build tree, select model, align, choose sequences",
+    "D": "Choose model, bootstrap, select sequences, align"
+   },
+   "answer": "A",
+   "explanation": "Homologous sequences are collected and aligned, a substitution model is selected, the tree is built and then support is assessed.",
+   "why": {
+    "A": "Correct: Homologous sequences are collected and aligned, a substitution model is selected, the tree is built and then support is assessed.",
+    "B": "Bootstrapping resamples an alignment to test a tree, so it cannot precede the alignment and tree building.",
+    "C": "A tree cannot be built before the sequences are collected and aligned, because it depends on the alignment.",
+    "D": "A model is chosen using the alignment, so selecting it before the data exist is not possible."
+   },
+   "topic": "Phylogenetic Analysis"
+  },
+  {
+   "id": "pn-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which software package is commonly used to select the best substitution model by AIC or BIC?",
+   "options": {
+    "A": "ModelTest or ModelFinder",
+    "B": "Primer3",
+    "C": "FastQC",
+    "D": "AutoDock"
+   },
+   "answer": "A",
+   "explanation": "ModelTest-NG, jModelTest and ModelFinder (IQ-TREE) compare models by information criteria.",
+   "why": {
+    "A": "Correct: ModelTest-NG, jModelTest and ModelFinder (IQ-TREE) compare models by information criteria.",
+    "B": "Primer3 designs PCR primers and does not compare substitution models for phylogenetics.",
+    "C": "FastQC summarises the quality of raw sequencing reads, which is a different stage of analysis.",
+    "D": "AutoDock performs molecular docking of ligands to proteins and has no role in substitution model selection."
+   },
+   "topic": "Phylogenetic Analysis"
+  },
+  {
+   "id": "pn-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Why is a Jukes-Cantor correction applied to p-distances?",
+   "options": {
+    "A": "Observed differences underestimate true substitutions because of multiple hits",
+    "B": "Observed differences overestimate substitutions because of gaps",
+    "C": "To convert DNA into protein",
+    "D": "To root the tree"
+   },
+   "answer": "A",
+   "explanation": "Several changes at one site are seen as one difference or none, so d = -(3/4) ln(1 - 4p/3) corrects the distance upward.",
+   "why": {
+    "A": "Correct: Several changes at one site are seen as one difference or none, so d = -(3/4) ln(1 - 4p/3) corrects the distance upward.",
+    "B": "Gaps are handled separately in alignment and the correction does not reduce observed differences.",
+    "C": "Conversion of DNA into protein is translation, which is not what a distance correction does.",
+    "D": "Rooting depends on an outgroup or a clock assumption and is not accomplished by correcting distances."
+   },
+   "topic": "Phylogenetic Analysis"
+  },
+  {
+   "id": "pn-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which statement describes maximum likelihood tree inference?",
+   "options": {
+    "A": "It picks the tree that maximises the probability of the data under a substitution model",
+    "B": "It picks the tree with fewest changes without any model",
+    "C": "It clusters sequences by averaging distances",
+    "D": "It samples trees by MCMC to compute posterior probabilities"
+   },
+   "answer": "A",
+   "explanation": "ML evaluates the probability of the alignment given a tree and model and searches for the highest value, as in RAxML or IQ-TREE.",
+   "why": {
+    "A": "Correct: ML evaluates the probability of the alignment given a tree and model and searches for the highest value, as in RAxML or IQ-TREE.",
+    "B": "Choosing the tree with the fewest changes and no model is maximum parsimony.",
+    "C": "Averaging distances during clustering describes UPGMA, a distance method.",
+    "D": "Sampling trees by MCMC to estimate posterior probabilities is Bayesian inference, as in MrBayes or BEAST."
+   },
+   "topic": "Phylogenetic Analysis"
+  },
+  {
+   "id": "pn-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which application of phylogenetic analysis is illustrated by Nextstrain?",
+   "options": {
+    "A": "Tracking the spread and lineages of viral outbreaks",
+    "B": "Predicting protein secondary structure",
+    "C": "Counting RNA-seq reads",
+    "D": "Designing PCR primers"
+   },
+   "answer": "A",
+   "explanation": "Nextstrain places SARS-CoV-2 genomes on trees to track lineages and transmission.",
+   "why": {
+    "A": "Correct: Nextstrain places SARS-CoV-2 genomes on trees to track lineages and transmission.",
+    "B": "Secondary structure prediction uses tools such as PSIPRED and works on single protein sequences.",
+    "C": "Read counting is a step in RNA-seq pipelines and is not what Nextstrain provides.",
+    "D": "Primer design is a molecular biology task and has no connection with outbreak phylogenies."
+   },
+   "topic": "Phylogenetic Analysis"
+  },
+  {
+   "id": "pn-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which trimming step is often applied to an alignment before tree building?",
+   "options": {
+    "A": "Removing poorly aligned or gap-rich columns with Gblocks or trimAl",
+    "B": "Adding random gaps",
+    "C": "Converting bases to quality scores",
+    "D": "Sorting by BAM index"
+   },
+   "answer": "A",
+   "explanation": "Unreliable columns add noise, so trimming tools remove regions with ambiguous homology.",
+   "why": {
+    "A": "Correct: Unreliable columns add noise, so trimming tools remove regions with ambiguous homology.",
+    "B": "Adding random gaps would damage the alignment and introduce errors.",
+    "C": "Quality scores belong to sequencing reads in FASTQ and are not part of tree building from alignments.",
+    "D": "BAM indexing relates to read alignments to a reference and is not an alignment trimming step."
+   },
+   "topic": "Phylogenetic Analysis"
+  },
+  {
+   "id": "pn-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "A node in a tree supported by a bootstrap value of 40% is best regarded as:",
+   "options": {
+    "A": "Weakly supported and unreliable",
+    "B": "Strongly supported",
+    "C": "Proven correct",
+    "D": "Supported as 40% likely true"
+   },
+   "answer": "A",
+   "explanation": "Values below about 70% are usually considered weak, so the grouping should be treated cautiously.",
+   "why": {
+    "A": "Correct: Values below about 70% are usually considered weak, so the grouping should be treated cautiously.",
+    "B": "Strong support is generally above 70% or 95% depending on the convention, so 40% is not strong.",
+    "C": "No bootstrap value can prove a clade is correct; it only measures how consistent the signal is.",
+    "D": "The bootstrap is not literally the probability of the clade being true, so describing it as 40% likely is a misreading."
+   },
+   "topic": "Phylogenetic Analysis"
+  },
+  {
+   "id": "pn-10",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "In a rooted phylogenetic tree, the root represents:",
+   "options": {
+    "A": "The most recent common ancestor of all taxa in the tree",
+    "B": "The most recently evolved species",
+    "C": "The longest branch",
+    "D": "The sequence with the most gaps"
+   },
+   "answer": "A",
+   "explanation": "The root is the common ancestor from which all included taxa descend, usually placed with an outgroup.",
+   "why": {
+    "A": "Correct: The root is the common ancestor from which all included taxa descend, usually placed with an outgroup.",
+    "B": "Recently evolved species are tips, not the root, which sits at the base of the tree.",
+    "C": "The longest branch is just a lineage with many changes and has no special relation to the root.",
+    "D": "The number of gaps in a sequence has no connection with its position as a root in a tree."
+   },
+   "topic": "Phylogenetic Analysis"
+  }
+ ]
+}

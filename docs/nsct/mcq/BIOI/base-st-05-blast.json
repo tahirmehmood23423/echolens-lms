@@ -1,0 +1,246 @@
+{
+ "course": "BIOI",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "bl-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "BLAST stands for:",
+   "options": {
+    "A": "Basic Local Alignment Search Tool",
+    "B": "Binary Linear Alignment Sorting Tool",
+    "C": "Biological Large Annotation Search Table",
+    "D": "Base Level Alignment Scoring Technique"
+   },
+   "answer": "A",
+   "explanation": "BLAST was published by Altschul and colleagues in 1990 as a fast heuristic local alignment search tool.",
+   "why": {
+    "A": "Correct: BLAST was published by Altschul and colleagues in 1990 as a fast heuristic local alignment search tool.",
+    "B": "This is a made-up expansion; BLAST finds local rather than binary linear alignments.",
+    "C": "BLAST is a search algorithm for sequence similarity and is not an annotation table or a scoring technique alone.",
+    "D": "BLAST is not a scoring technique alone; it is a full search tool using seeds and extension."
+   },
+   "topic": "BLAST and Database Searching"
+  },
+  {
+   "id": "bl-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "Which program searches a protein database using a nucleotide query translated in six frames?",
+   "options": {
+    "A": "blastx",
+    "B": "blastn",
+    "C": "tblastn",
+    "D": "blastp"
+   },
+   "answer": "A",
+   "explanation": "blastx translates the query in all six frames and compares each with a protein database.",
+   "why": {
+    "A": "Correct: blastx translates the query in all six frames and compares each with a protein database.",
+    "B": "blastn compares a nucleotide query with a nucleotide database and does no translation.",
+    "C": "tblastn searches a translated nucleotide database with a protein query, the reverse of blastx.",
+    "D": "blastp compares a protein query with a protein database and needs no translation."
+   },
+   "topic": "BLAST and Database Searching"
+  },
+  {
+   "id": "bl-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "The E-value in BLAST represents:",
+   "options": {
+    "A": "The number of hits expected by chance with at least that score",
+    "B": "The percentage identity of the alignment",
+    "C": "The probability that the hit is homologous",
+    "D": "The length of the alignment"
+   },
+   "answer": "A",
+   "explanation": "E = K m n e^(-λS), the expected number of random matches with a score as good in a database of that size.",
+   "why": {
+    "A": "Correct: E = K m n e^(-λS), the expected number of random matches with a score as good in a database of that size.",
+    "B": "Percent identity is a separate output measuring identical positions.",
+    "C": "The E-value is not the probability of homology; a low E-value only suggests that chance is an unlikely explanation.",
+    "D": "Alignment length is reported separately; the E-value depends on score and search space."
+   },
+   "topic": "BLAST and Database Searching"
+  },
+  {
+   "id": "bl-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "If a database doubles in size and the same hit score is kept, the E-value will:",
+   "options": {
+    "A": "Roughly double",
+    "B": "Be halved",
+    "C": "Stay the same",
+    "D": "Become zero"
+   },
+   "answer": "A",
+   "explanation": "E is proportional to the search space (m × n), so doubling the database doubles the expected chance hits.",
+   "why": {
+    "A": "Correct: E is proportional to the search space (m × n), so doubling the database doubles the expected chance hits.",
+    "B": "E-values rise with larger databases, so halving would be the opposite effect.",
+    "C": "The bit score stays the same, but the E-value changes with database size.",
+    "D": "The E-value does not become zero from a larger database; a bigger database makes chance matches more likely."
+   },
+   "topic": "BLAST and Database Searching"
+  },
+  {
+   "id": "bl-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "Which BLAST step comes first?",
+   "options": {
+    "A": "Break the query into short words and find neighbourhood words",
+    "B": "Extend hits into HSPs",
+    "C": "Report E-values",
+    "D": "Fill a full DP matrix against each database entry"
+   },
+   "answer": "A",
+   "explanation": "BLAST first lists words and high-scoring neighbourhood words, then scans the database for exact word seeds.",
+   "why": {
+    "A": "Correct: BLAST first lists words and high-scoring neighbourhood words, then scans the database for exact word seeds.",
+    "B": "Extension happens after seeds have been found in the database.",
+    "C": "Significance statistics such as E-values are calculated and reported at the end of the pipeline, after hits are extended.",
+    "D": "BLAST avoids full DP matrices for every entry; that is why it is much faster than Smith-Waterman."
+   },
+   "topic": "BLAST and Database Searching"
+  },
+  {
+   "id": "bl-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "PSI-BLAST is mainly used to:",
+   "options": {
+    "A": "Detect distant homologues using an iteratively built profile",
+    "B": "Align DNA reads to a reference genome",
+    "C": "Design primers",
+    "D": "Predict transmembrane helices"
+   },
+   "answer": "A",
+   "explanation": "PSI-BLAST builds a position-specific scoring matrix from the hits and repeats the search to find distant relatives.",
+   "why": {
+    "A": "Correct: PSI-BLAST builds a position-specific scoring matrix from the hits and repeats the search to find distant relatives.",
+    "B": "Mapping short reads to a reference genome uses aligners such as BWA and Bowtie2 and is not what PSI-BLAST is designed for.",
+    "C": "Primer design is done with tools such as Primer3 that check melting temperature and specificity, not with PSI-BLAST.",
+    "D": "Transmembrane helix predictions are made by dedicated tools such as TMHMM and not by iterative profile searches."
+   },
+   "topic": "BLAST and Database Searching"
+  },
+  {
+   "id": "bl-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "The default word size for blastp is typically:",
+   "options": {
+    "A": "3",
+    "B": "11",
+    "C": "28",
+    "D": "100"
+   },
+   "answer": "A",
+   "explanation": "Protein searches use short words of three residues, because the amino acid alphabet is large.",
+   "why": {
+    "A": "Correct: Protein searches use short words of three residues, because the amino acid alphabet is large.",
+    "B": "Eleven is the default word size for blastn nucleotide searches.",
+    "C": "Twenty-eight is the word size for megablast on highly similar nucleotide sequences.",
+    "D": "One hundred is far too large for a seed length in standard searches."
+   },
+   "topic": "BLAST and Database Searching"
+  },
+  {
+   "id": "bl-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "Why are low-complexity regions masked in BLAST searches?",
+   "options": {
+    "A": "They give spurious high-scoring hits",
+    "B": "They always indicate homology",
+    "C": "They increase the bit score",
+    "D": "They shorten the query"
+   },
+   "answer": "A",
+   "explanation": "Repetitive regions such as poly-A or poly-Q match many unrelated sequences, so filters like SEG and DUST mask them.",
+   "why": {
+    "A": "Correct: Repetitive regions such as poly-A or poly-Q match many unrelated sequences, so filters like SEG and DUST mask them.",
+    "B": "Low-complexity matches do not indicate homology, because they arise from composition bias.",
+    "C": "Masking removes artificial scores; it does not deliberately inflate bit scores.",
+    "D": "The query length is not shortened by masking; the masked regions are only ignored in seeding."
+   },
+   "topic": "BLAST and Database Searching"
+  },
+  {
+   "id": "bl-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "process, testing and tooling",
+   "difficulty": "hard",
+   "stem": "Which program would you use to compare a protein query against a nucleotide database translated in all six frames?",
+   "options": {
+    "A": "tblastn",
+    "B": "blastx",
+    "C": "blastn",
+    "D": "megablast"
+   },
+   "answer": "A",
+   "explanation": "tblastn translates every database entry in six frames and searches with the protein query.",
+   "why": {
+    "A": "Correct: tblastn translates every database entry in six frames and searches with the protein query.",
+    "B": "blastx translates the nucleotide query rather than the database, so it cannot search a database of nucleotide sequences translated on the fly.",
+    "C": "blastn needs a nucleotide query and compares nucleotides directly.",
+    "D": "megablast is optimised for highly similar nucleotide sequences and does not use protein queries."
+   },
+   "topic": "BLAST and Database Searching"
+  },
+  {
+   "id": "bl-10",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "easy",
+   "stem": "A high bit score indicates:",
+   "options": {
+    "A": "A better alignment, independent of database size",
+    "B": "A worse alignment",
+    "C": "A larger database",
+    "D": "A longer query"
+   },
+   "answer": "A",
+   "explanation": "Bit scores are normalised so that higher values mean more significant alignments regardless of database size.",
+   "why": {
+    "A": "Correct: Bit scores are normalised so that higher values mean more significant alignments regardless of database size.",
+    "B": "A higher bit score means a better, more significant alignment, so a high value cannot indicate a worse alignment.",
+    "C": "The bit score is independent of database size, unlike the E-value.",
+    "D": "Query length is unrelated to this property of the bit score."
+   },
+   "topic": "BLAST and Database Searching"
+  }
+ ]
+}

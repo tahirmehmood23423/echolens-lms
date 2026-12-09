@@ -1,0 +1,252 @@
+{
+ "course": "BIOI",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "sc-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What is the GC content (in percent) of the sequence ATGCGCATTA?",
+   "options": {
+    "A": "40.0",
+    "B": "60.0",
+    "C": "50.0",
+    "D": "4.0"
+   },
+   "answer": "A",
+   "explanation": "The sequence has two G and two C out of 10 bases, so GC = 4/10 = 40%.",
+   "why": {
+    "A": "Correct: The sequence has two G and two C out of 10 bases, so GC = 4/10 = 40%.",
+    "B": "60% would be the fraction of A and T bases (6 of 10), not G and C.",
+    "C": "50% would require five G or C bases, but there are only four.",
+    "D": "4.0 is the raw count of G and C bases and was not converted to a percentage of the length."
+   },
+   "topic": "Scripting for Biological Data with Python and Biopython"
+  },
+  {
+   "id": "sc-02",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "In Biopython, which function reads sequence records from a FASTA file one at a time?",
+   "options": {
+    "A": "SeqIO.parse",
+    "B": "Entrez.efetch",
+    "C": "Align.PairwiseAligner",
+    "D": "Phylo.draw_ascii"
+   },
+   "answer": "A",
+   "explanation": "SeqIO.parse(filename, \"fasta\") yields SeqRecord objects from a multi-sequence file.",
+   "why": {
+    "A": "Correct: SeqIO.parse(filename, \"fasta\") yields SeqRecord objects from a multi-sequence file.",
+    "B": "Entrez.efetch downloads records from NCBI instead of reading a local file.",
+    "C": "PairwiseAligner aligns two sequences and does not read files.",
+    "D": "Phylo.draw_ascii prints a tree and does not read FASTA records."
+   },
+   "topic": "Scripting for Biological Data with Python and Biopython"
+  },
+  {
+   "id": "sc-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "What does this Biopython snippet print?",
+   "code": "from Bio.Seq import Seq\ns = Seq(\"ATGGCCATTGTAATGGGCCGCTGA\")\nprint(s.translate())",
+   "lang": "python",
+   "options": {
+    "A": "MAIVMGR*",
+    "B": "MAIVMGR",
+    "C": "ATGGCC",
+    "D": "GCCGGC"
+   },
+   "answer": "A",
+   "explanation": "translate() converts codons ATG GCC ATT GTA ATG GGC CGC TGA into M A I V M G R and a stop symbol *.",
+   "why": {
+    "A": "Correct: translate() converts codons ATG GCC ATT GTA ATG GGC CGC TGA into M A I V M G R and a stop symbol *.",
+    "B": "Leaving out the asterisk misses the final TGA codon, which translate() reports as a stop symbol.",
+    "C": "This begins with the DNA sequence and not the translation, since translate() converts to protein.",
+    "D": "This would be an unrelated DNA string and not the output of translation."
+   },
+   "topic": "Scripting for Biological Data with Python and Biopython"
+  },
+  {
+   "id": "sc-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "What is the output of this reverse-complement code?",
+   "code": "from Bio.Seq import Seq\nprint(Seq(\"ATGCGCATTA\").reverse_complement())",
+   "lang": "python",
+   "options": {
+    "A": "TAATGCGCAT",
+    "B": "ATGCGCATTA",
+    "C": "TACGCGTAAT",
+    "D": "AUGCGCAUUA"
+   },
+   "answer": "A",
+   "explanation": "The reverse complement reverses the sequence ATGCGCATTA to ATTACGCGTA and complements it, giving TAATGCGCAT.",
+   "why": {
+    "A": "Correct: The reverse complement reverses the sequence ATGCGCATTA to ATTACGCGTA and complements it, giving TAATGCGCAT.",
+    "B": "This is the unchanged input; reverse_complement() reverses and complements it.",
+    "C": "This is the complement only (without reversing), which is a different operation.",
+    "D": "This replaces T with U (transcription of the same strand) and does not complement or reverse."
+   },
+   "topic": "Scripting for Biological Data with Python and Biopython"
+  },
+  {
+   "id": "sc-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Why does NCBI require setting Entrez.email in Biopython?",
+   "options": {
+    "A": "So NCBI can contact you if your requests overload the service",
+    "B": "To encrypt the downloaded sequences",
+    "C": "To choose the database",
+    "D": "To authenticate to GenBank for submitting sequences"
+   },
+   "answer": "A",
+   "explanation": "NCBI asks for a contact address for usage monitoring and may block heavy users.",
+   "why": {
+    "A": "Correct: NCBI asks for a contact address for usage monitoring and may block heavy users.",
+    "B": "Downloaded data are not encrypted by the email address, which is only a contact detail sent with the request.",
+    "C": "The database is chosen with the db argument, such as db=\"nucleotide\".",
+    "D": "Submissions to GenBank use other tools; Entrez e-mail is not an authentication credential."
+   },
+   "topic": "Scripting for Biological Data with Python and Biopython"
+  },
+  {
+   "id": "sc-06",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which call converts a GenBank file into FASTA with Biopython?",
+   "options": {
+    "A": "SeqIO.convert(\"in.gbk\",\"genbank\",\"out.fasta\",\"fasta\")",
+    "B": "SeqIO.read(\"in.gbk\")",
+    "C": "Entrez.email = \"in.gbk\"",
+    "D": "Phylo.read(\"in.gbk\",\"genbank\")"
+   },
+   "answer": "A",
+   "explanation": "SeqIO.convert takes input and output filenames and formats and writes the converted records.",
+   "why": {
+    "A": "Correct: SeqIO.convert takes input and output filenames and formats and writes the converted records.",
+    "B": "SeqIO.read needs a format argument and returns one record without writing a new file.",
+    "C": "Entrez.email only stores the contact e-mail for NCBI requests.",
+    "D": "Phylo reads phylogenetic trees and does not parse GenBank sequence records."
+   },
+   "topic": "Scripting for Biological Data with Python and Biopython"
+  },
+  {
+   "id": "sc-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "process, testing and tooling",
+   "difficulty": "medium",
+   "stem": "What is the result of this expression?",
+   "code": "seq = \"ATGCGCATTA\"\nprint([seq[i:i+3] for i in range(0, len(seq) - 2, 3)])",
+   "lang": "python",
+   "options": {
+    "A": "['ATG', 'CGC', 'ATT']",
+    "B": "['ATG', 'TGC', 'GCA']",
+    "C": "['A', 'T', 'G']",
+    "D": "['ATGCGC', 'ATT']"
+   },
+   "answer": "A",
+   "explanation": "range(0, 8, 3) takes starts 0, 3 and 6, so the slices are ATG, CGC and ATT.",
+   "why": {
+    "A": "Correct: range(0, 8, 3) takes starts 0, 3 and 6, so the slices are ATG, CGC and ATT.",
+    "B": "Shifting the start by one base each time would require a step of 1 and not 3.",
+    "C": "These are single bases, which would result from a slice length of 1.",
+    "D": "The slices are length 3 and there are three of them, not two unequal pieces."
+   },
+   "topic": "Scripting for Biological Data with Python and Biopython"
+  },
+  {
+   "id": "sc-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Which Python tool is commonly used to read and manipulate BAM files?",
+   "options": {
+    "A": "pysam",
+    "B": "pandas.read_fasta",
+    "C": "Bio.Phylo",
+    "D": "NumPy only"
+   },
+   "answer": "A",
+   "explanation": "pysam provides an interface to SAM/BAM/VCF files and wraps SAMtools functions.",
+   "why": {
+    "A": "Correct: pysam provides an interface to SAM/BAM/VCF files and wraps SAMtools functions.",
+    "B": "pandas has no read_fasta function, and it handles tabular data such as expression matrices.",
+    "C": "Bio.Phylo handles phylogenetic trees and not read alignments.",
+    "D": "NumPy provides arrays and does not parse the BAM format by itself."
+   },
+   "topic": "Scripting for Biological Data with Python and Biopython"
+  },
+  {
+   "id": "sc-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Which workflow managers are used to build reproducible bioinformatics pipelines?",
+   "options": {
+    "A": "Snakemake and Nextflow",
+    "B": "Jalview and FigTree",
+    "C": "PyMOL and Chimera",
+    "D": "PROSITE and Pfam"
+   },
+   "answer": "A",
+   "explanation": "Snakemake and Nextflow define pipelines as rules or processes that run reproducibly across systems.",
+   "why": {
+    "A": "Correct: Snakemake and Nextflow define pipelines as rules or processes that run reproducibly across systems.",
+    "B": "Jalview and FigTree are viewers for alignments and trees and they do not run or schedule pipeline steps.",
+    "C": "PyMOL and Chimera are molecular visualisation programs for structures and do not manage workflows.",
+    "D": "PROSITE and Pfam are databases of protein motifs and domains."
+   },
+   "topic": "Scripting for Biological Data with Python and Biopython"
+  },
+  {
+   "id": "sc-10",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "Which Bioconductor package is used for differential expression of RNA-seq counts in R?",
+   "options": {
+    "A": "DESeq2",
+    "B": "Biopython",
+    "C": "pysam",
+    "D": "Snakemake"
+   },
+   "answer": "A",
+   "explanation": "DESeq2, along with edgeR and limma, is a Bioconductor package for expression analysis.",
+   "why": {
+    "A": "Correct: DESeq2, along with edgeR and limma, is a Bioconductor package for expression analysis.",
+    "B": "Biopython is a Python library for sequence and structure handling, not an R package for count-based testing.",
+    "C": "pysam is a Python interface to SAM/BAM files and is not an R package for differential expression.",
+    "D": "Snakemake is a workflow manager written in Python and not an R differential expression package."
+   },
+   "topic": "Scripting for Biological Data with Python and Biopython"
+  }
+ ]
+}

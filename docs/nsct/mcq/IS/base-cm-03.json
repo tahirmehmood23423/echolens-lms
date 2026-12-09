@@ -1,0 +1,730 @@
+{
+ "course": "IS",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-201",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the main flaw in this function?",
+   "code": "def login(db, user, pw):\n    q = f\"SELECT * FROM users WHERE name='{user}' AND pw='{pw}'\"\n    return db.execute(q).fetchone()",
+   "lang": "python",
+   "options": {
+    "A": "The SQL string is built from user input, allowing injection",
+    "B": "It uses a function",
+    "C": "It returns a row",
+    "D": "It uses f-strings correctly"
+   },
+   "answer": "A",
+   "explanation": "Use parameters instead of string formatting.",
+   "why": {
+    "A": "Correct: Use parameters instead of string formatting.",
+    "B": "Functions are fine.",
+    "C": "Returning a row is fine.",
+    "D": "f-strings here are the problem."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "cm-202",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which input to the user field would bypass the password check in the code above?",
+   "code": "def login(db, user, pw):\n    q = f\"SELECT * FROM users WHERE name='{user}' AND pw='{pw}'\"\n    return db.execute(q).fetchone()",
+   "lang": "python",
+   "options": {
+    "A": "' OR '1'='1' --",
+    "B": "alice",
+    "C": "12345",
+    "D": "alice123"
+   },
+   "answer": "A",
+   "explanation": "The injected condition is always true and the rest is commented out.",
+   "why": {
+    "A": "Correct: The injected condition is always true and the rest is commented out.",
+    "B": "A normal name does not change the logic.",
+    "C": "A number is not injection.",
+    "D": "Normal text is not injection."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "cm-203",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which header or policy limits which scripts a browser will run on a page, reducing XSS impact?",
+   "options": {
+    "A": "Content-Security-Policy",
+    "B": "Content-Length",
+    "C": "Accept-Language",
+    "D": "Cache-Control"
+   },
+   "answer": "A",
+   "explanation": "CSP restricts script sources.",
+   "why": {
+    "A": "Correct: CSP restricts script sources.",
+    "B": "Length is size.",
+    "C": "Language is locale.",
+    "D": "Caching is storage."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "cm-204",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Why should file upload features check type and size and store files outside the web root?",
+   "options": {
+    "A": "To stop malicious scripts being uploaded and executed",
+    "B": "To make uploads faster",
+    "C": "To save colours",
+    "D": "To avoid backups"
+   },
+   "answer": "A",
+   "explanation": "Uploaded files are untrusted.",
+   "why": {
+    "A": "Correct: Uploaded files are untrusted.",
+    "B": "Speed is not the aim.",
+    "C": "Cosmetic in this situation.",
+    "D": "Backups are separate."
+   },
+   "topic": "Software vulnerabilities"
+  },
+  {
+   "id": "cm-205",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Why is comparing password hashes with a normal string compare potentially risky?",
+   "options": {
+    "A": "It can leak timing information about how many bytes matched",
+    "B": "It is too slow",
+    "C": "It changes the salt",
+    "D": "It breaks Unicode"
+   },
+   "answer": "A",
+   "explanation": "Use constant-time comparison.",
+   "why": {
+    "A": "Correct: Use constant-time comparison.",
+    "B": "It is fast in this situation.",
+    "C": "Salts are unchanged.",
+    "D": "Unicode is separate."
+   },
+   "topic": "Storing Passwords Safely"
+  },
+  {
+   "id": "cm-206",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which password policy is recommended by modern guidance?",
+   "options": {
+    "A": "Long passphrases, no forced frequent changes, and breach checks",
+    "B": "Change every 30 days and 8 characters",
+    "C": "Only numbers",
+    "D": "No policy"
+   },
+   "answer": "A",
+   "explanation": "Length and uniqueness matter most.",
+   "why": {
+    "A": "Correct: Length and uniqueness matter most.",
+    "B": "Frequent changes cause weak patterns.",
+    "C": "Numbers only are weak.",
+    "D": "No policy invites weak passwords."
+   },
+   "topic": "Storing Passwords Safely"
+  },
+  {
+   "id": "cm-207",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What problem do secure random IVs solve in CBC mode?",
+   "options": {
+    "A": "They prevent identical messages from producing identical ciphertext",
+    "B": "They remove the need for a key",
+    "C": "They compress data",
+    "D": "They sign data"
+   },
+   "answer": "A",
+   "explanation": "Unique IVs randomise encryption.",
+   "why": {
+    "A": "Correct: Unique IVs randomise encryption.",
+    "B": "A key is still needed.",
+    "C": "Not compression.",
+    "D": "Not signing."
+   },
+   "topic": "Symmetric cryptography"
+  },
+  {
+   "id": "cm-208",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the effect of reusing a one-time pad key?",
+   "options": {
+    "A": "Two ciphertexts XOR to the XOR of plaintexts, leaking information",
+    "B": "Nothing",
+    "C": "It becomes stronger",
+    "D": "It becomes public key"
+   },
+   "answer": "A",
+   "explanation": "A pad must never be reused.",
+   "why": {
+    "A": "Correct: A pad must never be reused.",
+    "B": "It breaks security.",
+    "C": "It weakens in this situation.",
+    "D": "It stays symmetric."
+   },
+   "topic": "Symmetric cryptography"
+  },
+  {
+   "id": "cm-209",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does a digital envelope do?",
+   "options": {
+    "A": "Encrypts data with a random symmetric key and that key with the recipient's public key",
+    "B": "Hashes a message",
+    "C": "Signs a message",
+    "D": "Compresses a message"
+   },
+   "answer": "A",
+   "explanation": "It combines both types of crypto.",
+   "why": {
+    "A": "Correct: It combines both types of crypto.",
+    "B": "Not a hash in this situation.",
+    "C": "Not signing alone.",
+    "D": "Not compression."
+   },
+   "topic": "Asymmetric cryptography"
+  },
+  {
+   "id": "cm-210",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Why is RSA without padding insecure?",
+   "options": {
+    "A": "It is deterministic, so equal plaintexts give equal ciphertexts and attacks become possible",
+    "B": "It is too slow",
+    "C": "It uses symmetric keys",
+    "D": "It cannot decrypt"
+   },
+   "answer": "A",
+   "explanation": "OAEP adds randomness, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: OAEP adds randomness, which is why this is the right answer.",
+    "B": "Speed is not the weakness.",
+    "C": "It uses public keys.",
+    "D": "It can decrypt."
+   },
+   "topic": "Asymmetric cryptography"
+  },
+  {
+   "id": "cm-211",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A developer signs releases with a code-signing key. What does a user gain?",
+   "options": {
+    "A": "Confidence the code is from the developer and unmodified",
+    "B": "Faster downloads",
+    "C": "A free licence",
+    "D": "Encrypted code"
+   },
+   "answer": "A",
+   "explanation": "Signatures give origin and integrity.",
+   "why": {
+    "A": "Correct: Signatures give origin and integrity.",
+    "B": "Speed is unrelated.",
+    "C": "Licensing is unrelated.",
+    "D": "Signing does not encrypt."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "cm-212",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does a root CA certificate do?",
+   "options": {
+    "A": "It is the trust anchor, self-signed and preinstalled in trust stores",
+    "B": "It encrypts all data",
+    "C": "It stores passwords",
+    "D": "It blocks malware"
+   },
+   "answer": "A",
+   "explanation": "All chains end at a root.",
+   "why": {
+    "A": "Correct: All chains end at a root.",
+    "B": "It does not encrypt data.",
+    "C": "Not a password store.",
+    "D": "Not antivirus."
+   },
+   "topic": "Digital signatures and certificates"
+  },
+  {
+   "id": "cm-213",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the benefit of FIDO2 security keys over SMS codes?",
+   "options": {
+    "A": "They resist phishing because the key checks the real website",
+    "B": "They are cheaper",
+    "C": "They need no battery or hardware",
+    "D": "They store passwords"
+   },
+   "answer": "A",
+   "explanation": "They are origin-bound, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: They are origin-bound, which is why this is the right answer.",
+    "B": "Cost varies.",
+    "C": "They are hardware.",
+    "D": "They do not store passwords."
+   },
+   "topic": "Authentication and access control"
+  },
+  {
+   "id": "cm-214",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "In which model does a central policy with security labels decide access, regardless of what the owner wants?",
+   "options": {
+    "A": "Mandatory access control",
+    "B": "Discretionary access control",
+    "C": "Role-based access control with no policy",
+    "D": "Open access"
+   },
+   "answer": "A",
+   "explanation": "Used in high-security systems.",
+   "why": {
+    "A": "Correct: Used in high-security systems.",
+    "B": "The owner decides in DAC.",
+    "C": "RBAC assigns roles.",
+    "D": "Open access has no controls."
+   },
+   "topic": "Authentication and access control"
+  },
+  {
+   "id": "cm-215",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A user logs in and the site keeps the same session id as before login. What attack does this allow?",
+   "options": {
+    "A": "Session fixation",
+    "B": "XSS",
+    "C": "Port scanning",
+    "D": "DNS poisoning"
+   },
+   "answer": "A",
+   "explanation": "Regenerate the id after login.",
+   "why": {
+    "A": "Correct: Regenerate the id after login.",
+    "B": "XSS is script injection.",
+    "C": "Scanning probes ports.",
+    "D": "DNS poisoning corrupts caches."
+   },
+   "topic": "Authentication and access control"
+  },
+  {
+   "id": "cm-216",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which malware encrypts files and demands payment?",
+   "options": {
+    "A": "Ransomware",
+    "B": "Adware",
+    "C": "Spyware",
+    "D": "Rootkit"
+   },
+   "answer": "A",
+   "explanation": "It targets availability.",
+   "why": {
+    "A": "Correct: It targets availability.",
+    "B": "Adware shows ads.",
+    "C": "Spyware watches.",
+    "D": "Rootkits hide."
+   },
+   "topic": "Malware"
+  },
+  {
+   "id": "cm-217",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the purpose of a sandbox for malware analysis?",
+   "options": {
+    "A": "Safely run suspicious code in isolation",
+    "B": "Speed up scans",
+    "C": "Store passwords",
+    "D": "Replace antivirus"
+   },
+   "answer": "A",
+   "explanation": "Observe behaviour without harming the host.",
+   "why": {
+    "A": "Correct: Observe behaviour without harming the host.",
+    "B": "Not about speed.",
+    "C": "Not storage.",
+    "D": "They complement antivirus."
+   },
+   "topic": "Malware"
+  },
+  {
+   "id": "cm-218",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which is the first containment step for a malware outbreak on one PC?",
+   "options": {
+    "A": "Disconnect it from the network",
+    "B": "Open more files",
+    "C": "Share the files",
+    "D": "Ignore it"
+   },
+   "answer": "A",
+   "explanation": "Stop the spread, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: Stop the spread, which is why this is the right answer.",
+    "B": "That worsens it.",
+    "C": "That spreads malware.",
+    "D": "That risks spread."
+   },
+   "topic": "Malware"
+  },
+  {
+   "id": "cm-219",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the main benefit of a VPN on public Wi-Fi?",
+   "options": {
+    "A": "Traffic is encrypted between the device and the VPN endpoint",
+    "B": "The Wi-Fi gets faster",
+    "C": "Passwords are not needed",
+    "D": "Viruses are removed"
+   },
+   "answer": "A",
+   "explanation": "It protects against local eavesdropping.",
+   "why": {
+    "A": "Correct: It protects against local eavesdropping.",
+    "B": "Speed does not rise.",
+    "C": "Passwords still matter.",
+    "D": "VPNs do not clean malware."
+   },
+   "topic": "Network security and firewalls"
+  },
+  {
+   "id": "cm-220",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which attack associates an attacker's MAC address with a victim's IP address on a LAN?",
+   "options": {
+    "A": "ARP spoofing",
+    "B": "DNS spoofing",
+    "C": "SQL injection",
+    "D": "Buffer overflow"
+   },
+   "answer": "A",
+   "explanation": "Traffic is redirected through the attacker.",
+   "why": {
+    "A": "Correct: Traffic is redirected through the attacker.",
+    "B": "DNS spoofing poisons names.",
+    "C": "Injection targets databases.",
+    "D": "Overflow targets memory."
+   },
+   "topic": "Network security and firewalls"
+  },
+  {
+   "id": "cm-221",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which Wi-Fi mode should replace WEP?",
+   "options": {
+    "A": "WPA2 or WPA3",
+    "B": "Open Wi-Fi",
+    "C": "WEP with a long key",
+    "D": "MAC filtering only"
+   },
+   "answer": "A",
+   "explanation": "WEP is broken, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: WEP is broken, which is why this is the right answer.",
+    "B": "No protection.",
+    "C": "WEP remains broken.",
+    "D": "MAC filtering is easy to bypass."
+   },
+   "topic": "Network security and firewalls"
+  },
+  {
+   "id": "cm-222",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which statement about an IPS is true?",
+   "options": {
+    "A": "It sits inline and can block malicious traffic",
+    "B": "It only logs after the fact",
+    "C": "It cannot detect anything",
+    "D": "It replaces all antivirus"
+   },
+   "answer": "A",
+   "explanation": "A failure could disrupt traffic.",
+   "why": {
+    "A": "Correct: A failure could disrupt traffic.",
+    "B": "That is an IDS.",
+    "C": "It does detect.",
+    "D": "It complements antivirus."
+   },
+   "topic": "Intrusion detection"
+  },
+  {
+   "id": "cm-223",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does a honeypot provide?",
+   "options": {
+    "A": "Early warning and insight into attacker methods",
+    "B": "A faster network",
+    "C": "Encryption",
+    "D": "Backups"
+   },
+   "answer": "A",
+   "explanation": "It has no legitimate users.",
+   "why": {
+    "A": "Correct: It has no legitimate users.",
+    "B": "Not speed in this situation.",
+    "C": "Not encryption.",
+    "D": "Not backup in this situation."
+   },
+   "topic": "Intrusion detection"
+  },
+  {
+   "id": "cm-224",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "A control costing Rs 80,000 a year reduces ALE by Rs 50,000. What should the manager conclude?",
+   "options": {
+    "A": "It is not cost-effective on these numbers",
+    "B": "It is clearly worth it",
+    "C": "It removes all risk",
+    "D": "Cost does not matter"
+   },
+   "answer": "A",
+   "explanation": "Cost exceeds the benefit.",
+   "why": {
+    "A": "Correct: Cost exceeds the benefit.",
+    "B": "The benefit is smaller than the cost.",
+    "C": "Risk remains.",
+    "D": "Cost is key."
+   },
+   "topic": "Risk assessment"
+  },
+  {
+   "id": "cm-225",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the role of a business impact analysis?",
+   "options": {
+    "A": "Identify critical functions and how long they can be down",
+    "B": "Write code",
+    "C": "Hire guards",
+    "D": "Test passwords"
+   },
+   "answer": "A",
+   "explanation": "It sets recovery priorities.",
+   "why": {
+    "A": "Correct: It sets recovery priorities.",
+    "B": "Not coding in this situation.",
+    "C": "Not guarding.",
+    "D": "Not password testing."
+   },
+   "topic": "Risk assessment"
+  },
+  {
+   "id": "cm-226",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which standard describes an information security management system?",
+   "options": {
+    "A": "ISO/IEC 27001",
+    "B": "IEEE 802.11",
+    "C": "RFC 791",
+    "D": "POSIX"
+   },
+   "answer": "A",
+   "explanation": "It is certifiable, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: It is certifiable, which is why this is the right answer.",
+    "B": "Wi-Fi standard.",
+    "C": "IPv4 spec in this situation.",
+    "D": "Unix API in this situation."
+   },
+   "topic": "Risk assessment"
+  },
+  {
+   "id": "cm-227",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What is the ethical issue in selling users' browsing data without consent?",
+   "options": {
+    "A": "It violates privacy and trust",
+    "B": "It increases security",
+    "C": "It is always legal",
+    "D": "It improves anonymity"
+   },
+   "answer": "A",
+   "explanation": "Consent is required, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: Consent is required, which is why this is the right answer.",
+    "B": "It reduces security.",
+    "C": "Laws often forbid it.",
+    "D": "It reduces anonymity."
+   },
+   "topic": "Law, ethics and privacy"
+  },
+  {
+   "id": "cm-228",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which licence type lets you view, modify and share source code under stated conditions?",
+   "options": {
+    "A": "Open-source licence",
+    "B": "Proprietary licence",
+    "C": "Trial licence",
+    "D": "Pirated licence"
+   },
+   "answer": "A",
+   "explanation": "GPL and MIT are examples.",
+   "why": {
+    "A": "Correct: GPL and MIT are examples.",
+    "B": "Proprietary restricts.",
+    "C": "Trial limits time.",
+    "D": "Pirated is unlawful."
+   },
+   "topic": "Law, ethics and privacy"
+  },
+  {
+   "id": "cm-229",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "What does anonymisation try to achieve?",
+   "options": {
+    "A": "Prevent linking data to a person",
+    "B": "Encrypt with a key",
+    "C": "Make data public",
+    "D": "Delete all backups"
+   },
+   "answer": "A",
+   "explanation": "Weak anonymisation can be reversed.",
+   "why": {
+    "A": "Correct: Weak anonymisation can be reversed.",
+    "B": "Encryption is reversible.",
+    "C": "Public data is a different goal.",
+    "D": "Deletion is different."
+   },
+   "topic": "Law, ethics and privacy"
+  },
+  {
+   "id": "cm-230",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "secure engineering",
+   "difficulty": "medium",
+   "stem": "Which principle says no single person should be able to complete a sensitive task alone?",
+   "options": {
+    "A": "Separation of duties",
+    "B": "Least privilege",
+    "C": "Fail-safe defaults",
+    "D": "Obscurity"
+   },
+   "answer": "A",
+   "explanation": "It reduces fraud, which is why this is the right answer.",
+   "why": {
+    "A": "Correct: It reduces fraud, which is why this is the right answer.",
+    "B": "Least privilege limits rights.",
+    "C": "Fail-safe denies by default.",
+    "D": "Obscurity hides."
+   },
+   "topic": "Security principles and the CIA triad"
+  }
+ ]
+}

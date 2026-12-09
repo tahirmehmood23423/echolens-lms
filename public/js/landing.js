@@ -17,8 +17,7 @@ async function api(path, opts) {
   try {
     const me = await api('/api/auth/me');
     const b = $('signinBtn');
-    if (me.role === 'free') { b.textContent = 'Open Portal'; b.href = '/open'; }
-    else { b.textContent = 'My Portal'; b.href = '/dashboard'; }
+    b.textContent = 'My Account'; b.href = '/home';
   } catch {}
 
   // Live counts, so the page never shows stale numbers.

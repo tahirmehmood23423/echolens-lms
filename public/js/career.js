@@ -563,7 +563,7 @@
   (async () => {
     await loadMe();
     const signin = document.querySelector('[data-public-login]');
-    if (ME && signin) { signin.textContent = ME.role === 'free' ? 'Open Portal' : 'My Portal'; signin.href = ME.role === 'free' ? '/open' : '/dashboard'; }
+    if (ME && signin) { signin.textContent = 'My Account'; signin.href = '/home'; }
     route();
   })();
 })();

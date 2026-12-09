@@ -71,14 +71,13 @@
       }),
       run('nsct', '/api/nsct/me/dashboard', (nsct) => {
         if (nsct && nsct._error) return errorCard('NSCT prep');
-        const cp = nsct.course_progress || [];
-        const started = cp.filter((c) => Number(c.practice_done) > 0 || Number(c.diag_total) > 0).length;
         const products = (nsct.access && nsct.access.products) || [];
-        const rows = []; const open = (nsct.open_tests || [])[0];
-        if (open) rows.push(item('Resume: ' + open.title, 'Test in progress', null, '/nsct/app', 'Resume'));
-        rows.push(item('NSCT practice portal', cp.length ? started + ' of ' + cp.length + ' courses started' : 'Diagnostic test, practice MCQs and mock exams', cp.length ? pct(started, cp.length) : null, '/nsct/app', 'Open NSCT'));
+        const attempts = (nsct.attempts || []).length;
+        const pending = (nsct.open_tests || []).length;
+        const plan = products.length ? products.join(', ').replace(/_/g, ' ') : 'free';
         return section('NSCT prep', 'Practice MCQs, tests and mock exams.',
-          [(nsct.attempts || []).length + ' diagnostic attempt' + ((nsct.attempts || []).length === 1 ? '' : 's'), products.length ? 'Plan: ' + products.join(', ').replace(/_/g, ' ') : 'Free plan'], rows, { text: '' });
+          ['Plan: ' + plan, attempts + ' diagnostic attempt' + (attempts === 1 ? '' : 's')],
+          [item('NSCT practice portal', pending ? 'You have an unfinished test' : 'Open your tests, notes and results', null, '/nsct/app', pending ? 'Resume' : 'Open NSCT')], { text: '' });
       }),
     ]);
     if (!out.querySelector('.card')) out.replaceChildren(el('p', { class: 'empty' }, 'Nothing to show yet.'));

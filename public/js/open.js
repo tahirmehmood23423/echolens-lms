@@ -307,14 +307,24 @@ function backToCatalogue() {
 
 function drawUserBox() {
   const profLink = $('profileNavLink'); if (profLink) profLink.style.display = ME ? '' : 'none'; // one login: portal accounts get their open-web profile too
-  $('userBox').innerHTML = ME
-    ? `<span class="av-sm" style="width:30px;height:30px;margin-right:9px;cursor:pointer" onclick="openProfileTab()">${ME.avatar ? `<img src="${esc(ME.avatar)}" alt="">` : esc((ME.name || '?').charAt(0).toUpperCase())}</span>
-       <span class="s" style="color:var(--muted);margin-right:10px">${esc(ME.name)}${ME.reg_no ? ' · <span class="mono">' + esc(ME.reg_no) + '</span>' : ''}</span>
-       <a class="btn btn-teal btn-sm" href="${['free','student'].includes(ME.role) ? '/career#me' : '/dashboard'}" style="margin-right:8px">${['free','student'].includes(ME.role) ? 'My learning' : 'LMS Portal'}</a>
-       <button class="btn btn-ghost btn-sm" onclick="logout()">Sign out</button>`
-    : `<a class="btn btn-ghost btn-sm" data-open-login href="${esc(openLoginURL())}" style="margin-right:8px" title="For enrolled students and staff">LMS Portal</a>
-       <button class="btn btn-ghost btn-sm" style="margin-right:8px" onclick="gate()" title="Free account - for the compiler, free courses, events and hackathons">Sign in free</button>
-       <button class="btn btn-primary btn-sm" onclick="openRegister()" title="Join a paid course - no account needed to register">Register for a course</button>`;
+  const box = $('userBox');
+  const mk = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    kids.forEach(k => n.append(k)); return n; };
+  const btn = (cls, label, onclick, extra = {}) => { const n = mk('button', { class: cls, type: 'button', ...extra }, label); n.addEventListener('click', onclick); return n; };
+  if (ME) {
+    const av = mk('span', { class: 'av-sm', style: 'width:30px;height:30px;margin-right:9px;cursor:pointer' });
+    if (ME.avatar) av.append(mk('img', { src: ME.avatar, alt: '' })); else av.append((ME.name || '?').charAt(0).toUpperCase());
+    av.addEventListener('click', () => openProfileTab());
+    const nameEl = mk('span', { class: 's', style: 'color:var(--muted);margin-right:10px' }, ME.name || '');
+    if (ME.reg_no) nameEl.append(' · ', mk('span', { class: 'mono' }, ME.reg_no));
+    box.replaceChildren(av, nameEl, mk('a', { class: 'btn btn-teal btn-sm', href: '/home', style: 'margin-right:8px' }, 'My Account'), btn('btn btn-ghost btn-sm', 'Sign out', () => logout()));
+  } else {
+    box.replaceChildren(
+      mk('a', { class: 'btn btn-ghost btn-sm', 'data-open-login': '', href: openLoginURL(), style: 'margin-right:8px', title: 'For enrolled students and staff' }, 'LMS Portal'),
+      btn('btn btn-ghost btn-sm', 'Sign in free', () => gate(), { style: 'margin-right:8px', title: 'Free account - for the compiler, free courses, events and hackathons' }),
+      btn('btn btn-primary btn-sm', 'Register for a course', () => openRegister(), { title: 'Join a paid course - no account needed to register' }));
+  }
 }
 async function logout() { EL.drafts.flushAll(); EL.drafts.setAccount(null); try { await api('/api/auth/logout', { method: 'POST' }); } catch {} location.reload(); }
 

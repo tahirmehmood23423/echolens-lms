@@ -1,0 +1,246 @@
+{
+ "course": "TAFL",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "fa-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "How many states does a minimal DFA need for the language of all binary strings with an even number of 1s?",
+   "options": {
+    "A": "2",
+    "B": "1",
+    "C": "3",
+    "D": "4"
+   },
+   "answer": "A",
+   "explanation": "Only the parity of the 1s count must be remembered: an even-state (accepting) and an odd-state.",
+   "why": {
+    "A": "Correct: Only the parity of the 1s count must be remembered: an even-state (accepting) and an odd-state.",
+    "B": "One state cannot distinguish even from odd parities, so it would accept all or no strings.",
+    "C": "Three states are redundant: the two parity classes are the only distinguishable behaviours.",
+    "D": "Four would be more than needed; states that behave identically are merged in minimisation, leaving two."
+   },
+   "topic": "Finite Automata: DFA, NFA, Conversions and Minimisation"
+  },
+  {
+   "id": "fa-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "The subset construction converts an NFA with n states into a DFA with at most how many states?",
+   "options": {
+    "A": "2^n",
+    "B": "n^2",
+    "C": "n!",
+    "D": "2n"
+   },
+   "answer": "A",
+   "explanation": "DFA states correspond to subsets of NFA states, and a set of n elements has 2^n subsets.",
+   "why": {
+    "A": "Correct: DFA states correspond to subsets of NFA states, and a set of n elements has 2^n subsets.",
+    "B": "n^2 does not describe the subsets of an n-element set; subsets grow exponentially in n.",
+    "C": "n! counts permutations, but the subset construction cares about which states are present, not their order.",
+    "D": "2n is linear, but the worst case reaches exponential blow-up in some NFAs, so 2n is not an upper bound."
+   },
+   "topic": "Finite Automata: DFA, NFA, Conversions and Minimisation"
+  },
+  {
+   "id": "fa-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the key difference between a DFA and an NFA in terms of the transition function?",
+   "options": {
+    "A": "A DFA gives exactly one next state; an NFA gives a set of next states",
+    "B": "A DFA allows ε-moves; an NFA does not",
+    "C": "A DFA can recognise non-regular languages; an NFA cannot",
+    "D": "A DFA has no accepting states"
+   },
+   "answer": "A",
+   "explanation": "δ for a DFA maps (state, symbol) to one state, whereas an NFA maps it to a set that may be empty or contain several states.",
+   "why": {
+    "A": "Correct: δ for a DFA maps (state, symbol) to one state, whereas an NFA maps it to a set that may be empty or contain several states.",
+    "B": "ε-transitions belong to ε-NFAs, not DFAs; a DFA has none, so the roles are reversed in this option.",
+    "C": "Both recognise exactly the regular languages, so neither can accept a non-regular language.",
+    "D": "A DFA has a set of accepting states F, so the claim that it has none is not true."
+   },
+   "topic": "Finite Automata: DFA, NFA, Conversions and Minimisation"
+  },
+  {
+   "id": "fa-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "In DFA minimisation by table filling, which pair of states is initially marked as distinguishable?",
+   "options": {
+    "A": "One accepting state and one non-accepting state",
+    "B": "Two accepting states",
+    "C": "Two non-accepting states",
+    "D": "Any two states with the same transitions"
+   },
+   "answer": "A",
+   "explanation": "An accepting and a non-accepting state are distinguished by the empty string, so they start out marked.",
+   "why": {
+    "A": "Correct: An accepting and a non-accepting state are distinguished by the empty string, so they start out marked.",
+    "B": "Two accepting states may behave identically and are merged unless a later symbol separates them.",
+    "C": "Two non-accepting states are not distinguished by ε; they could become equivalent after further comparison.",
+    "D": "States with identical transitions are exactly the ones that end up equivalent, so they are not marked."
+   },
+   "topic": "Finite Automata: DFA, NFA, Conversions and Minimisation"
+  },
+  {
+   "id": "fa-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which DFA over {0,1} accepts binary numbers divisible by 3 (reading MSB first)?",
+   "options": {
+    "A": "A DFA with three states tracking the remainder mod 3",
+    "B": "A DFA with two states",
+    "C": "A DFA with infinitely many states",
+    "D": "A DFA with six states, one for each pair of remainders"
+   },
+   "answer": "A",
+   "explanation": "The remainder after each bit is (2r + bit) mod 3, giving three states 0,1,2 with 0 accepting.",
+   "why": {
+    "A": "Correct: The remainder after each bit is (2r + bit) mod 3, giving three states 0,1,2 with 0 accepting.",
+    "B": "Two states can only track one bit of information, not three remainders, so they cannot decide divisibility by 3.",
+    "C": "A DFA must be finite; divisibility by 3 needs only finitely many remainders anyway.",
+    "D": "Six states would duplicate remainder information; only three distinct remainder classes exist."
+   },
+   "topic": "Finite Automata: DFA, NFA, Conversions and Minimisation"
+  },
+  {
+   "id": "fa-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "An NFA with n states accepts a language L. Which is true?",
+   "options": {
+    "A": "L is regular",
+    "B": "L may be non-regular if n is large",
+    "C": "L is context-free but not regular",
+    "D": "L is accepted only by a PDA"
+   },
+   "answer": "A",
+   "explanation": "NFAs and DFAs have equal power, so any NFA language is regular regardless of its size.",
+   "why": {
+    "A": "Correct: NFAs and DFAs have equal power, so any NFA language is regular regardless of its size.",
+    "B": "The state count does not change expressive power; a larger NFA still converts into a (larger) DFA.",
+    "C": "Every regular language is also context-free, but NFAs accept only regular ones; \"not regular\" is wrong.",
+    "D": "A PDA is more powerful and accepts regular languages too, but an NFA is already sufficient here."
+   },
+   "topic": "Finite Automata: DFA, NFA, Conversions and Minimisation"
+  },
+  {
+   "id": "fa-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What is the role of ε-transitions in an ε-NFA?",
+   "options": {
+    "A": "They let the machine change state without consuming any input symbol",
+    "B": "They consume the empty alphabet",
+    "C": "They mark the accepting states",
+    "D": "They reset the input to its start"
+   },
+   "answer": "A",
+   "explanation": "An ε-move changes state spontaneously, consuming no symbol, and can be eliminated using ε-closures.",
+   "why": {
+    "A": "Correct: An ε-move changes state spontaneously, consuming no symbol, and can be eliminated using ε-closures.",
+    "B": "ε is not a symbol of the alphabet; the move consumes nothing, rather than consuming \"the empty alphabet\".",
+    "C": "Accepting states are the set F and are not defined by ε-transitions.",
+    "D": "The input head never moves back; ε-moves leave the position unchanged but do not reset the tape."
+   },
+   "topic": "Finite Automata: DFA, NFA, Conversions and Minimisation"
+  },
+  {
+   "id": "fa-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which pair is a Moore machine and a Mealy machine difference?",
+   "options": {
+    "A": "Moore outputs depend on the state; Mealy outputs depend on state and input",
+    "B": "Moore outputs depend on input only; Mealy on state only",
+    "C": "Both are acceptors with final states",
+    "D": "Moore has no output alphabet"
+   },
+   "answer": "A",
+   "explanation": "In a Moore machine each state carries an output; in a Mealy machine outputs label transitions so depend on both the state and the input.",
+   "why": {
+    "A": "Correct: In a Moore machine each state carries an output; in a Mealy machine outputs label transitions so depend on both the state and the input.",
+    "B": "This swaps the definitions: Moore ties output to states, not to the input alone.",
+    "C": "Both are transducers that produce output rather than accepting by final states.",
+    "D": "A Moore machine has an output alphabet by definition; its output is just tied to states."
+   },
+   "topic": "Finite Automata: DFA, NFA, Conversions and Minimisation"
+  },
+  {
+   "id": "fa-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A minimal DFA is obtained by merging which states?",
+   "options": {
+    "A": "Equivalent states that no string can distinguish",
+    "B": "States with the same name",
+    "C": "All accepting states",
+    "D": "All unreachable and reachable states together"
+   },
+   "answer": "A",
+   "explanation": "Minimisation merges states for which every suffix gives the same accept/reject result; unreachable states are removed first.",
+   "why": {
+    "A": "Correct: Minimisation merges states for which every suffix gives the same accept/reject result; unreachable states are removed first.",
+    "B": "Names are arbitrary labels; equivalence depends on behaviour on all suffixes rather than naming.",
+    "C": "Accepting states can differ in what follows them, so merging all of them would change the language.",
+    "D": "Reachable states must stay; only unreachable ones are dropped, so merging both groups is incorrect."
+   },
+   "topic": "Finite Automata: DFA, NFA, Conversions and Minimisation"
+  },
+  {
+   "id": "fa-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "For the NFA with states {q0,q1}, start q0, accepting q1, δ(q0,a)={q0,q1}, δ(q1,a)=∅, which strings are accepted?",
+   "options": {
+    "A": "Strings of one or more a",
+    "B": "Only the string a",
+    "C": "Only the empty string",
+    "D": "No strings"
+   },
+   "answer": "A",
+   "explanation": "On a^n, q0 can loop n−1 times and then go to q1 at the last a, so every a^n with n ≥ 1 is accepted.",
+   "why": {
+    "A": "Correct: On a^n, q0 can loop n−1 times and then go to q1 at the last a, so every a^n with n ≥ 1 is accepted.",
+    "B": "\"a\" alone is accepted, but so is aa (q0 loops then moves to q1), so the language is larger than one string.",
+    "C": "ε leaves the machine in q0, which is not accepting, so ε is rejected.",
+    "D": "The path q0 –a→ q1 reaches an accepting state, so at least \"a\" is accepted."
+   },
+   "topic": "Finite Automata: DFA, NFA, Conversions and Minimisation"
+  }
+ ]
+}

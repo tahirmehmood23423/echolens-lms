@@ -1,0 +1,246 @@
+{
+ "course": "CARCH",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "tlp-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "easy",
+   "stem": "What is the cache coherence problem?",
+   "options": {
+    "A": "Multiple caches may hold different values for the same memory location",
+    "B": "Caches are too small",
+    "C": "Memory is too slow",
+    "D": "Pages are not aligned"
+   },
+   "answer": "A",
+   "explanation": "With private caches, a write by one core can leave stale copies in other cores' caches.",
+   "why": {
+    "A": "Correct: With private caches, a write by one core can leave stale copies in other cores' caches.",
+    "B": "Cache size is a capacity issue, not coherence. The right reasoning here: with private caches, a write by one core can leave stale copies in other cores' caches.",
+    "C": "Slow memory is a latency problem, separate from consistency across caches.",
+    "D": "Page alignment relates to virtual memory and not coherence. The right reasoning here: with private caches, a write by one core can leave stale copies in other cores' caches."
+   },
+   "topic": "Thread-Level Parallelism: Multicore and Cache Coherence"
+  },
+  {
+   "id": "tlp-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "In a write-invalidate snooping protocol, what happens when a core writes to a shared block?",
+   "options": {
+    "A": "Other copies are invalidated",
+    "B": "Other copies are updated immediately with the new value",
+    "C": "The block is moved to memory only",
+    "D": "All caches are flushed"
+   },
+   "answer": "A",
+   "explanation": "The writer broadcasts an invalidate, making other copies invalid so later reads miss and fetch the new value.",
+   "why": {
+    "A": "Correct: The writer broadcasts an invalidate, making other copies invalid so later reads miss and fetch the new value.",
+    "B": "Updating all copies is the write-update protocol, which is a different design.",
+    "C": "Writing only to memory would leave stale cache copies, violating coherence.",
+    "D": "Flushing every cache is excessive and not part of the protocol."
+   },
+   "topic": "Thread-Level Parallelism: Multicore and Cache Coherence"
+  },
+  {
+   "id": "tlp-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "In the MESI protocol, what does the \"E\" state mean?",
+   "options": {
+    "A": "Exclusive: the only cached copy, and it matches memory",
+    "B": "Evicted",
+    "C": "Error",
+    "D": "Empty"
+   },
+   "answer": "A",
+   "explanation": "E means this cache holds the sole copy, clean, so a write can proceed without a bus transaction.",
+   "why": {
+    "A": "Correct: E means this cache holds the sole copy, clean, so a write can proceed without a bus transaction.",
+    "B": "Evicted blocks are no longer in the cache and have no state. The right reasoning here: e means this cache holds the sole copy, clean, so a write can proceed without a bus transaction.",
+    "C": "MESI has no error state; E is a valid, readable state. The right reasoning here: e means this cache holds the sole copy, clean, so a write can proceed without a bus transaction.",
+    "D": "An empty line is described by the Invalid state, not E. The right reasoning here: e means this cache holds the sole copy, clean, so a write can proceed without a bus transaction."
+   },
+   "topic": "Thread-Level Parallelism: Multicore and Cache Coherence"
+  },
+  {
+   "id": "tlp-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is false sharing?",
+   "options": {
+    "A": "Two cores write different variables that lie in the same cache block, causing needless invalidations",
+    "B": "Two cores read the same variable",
+    "C": "A bug in the compiler",
+    "D": "Sharing a lock"
+   },
+   "answer": "A",
+   "explanation": "The coherence protocol works per block, so independent variables in one block bounce between caches.",
+   "why": {
+    "A": "Correct: The coherence protocol works per block, so independent variables in one block bounce between caches.",
+    "B": "Read-only sharing does not cause invalidations and is harmless.",
+    "C": "False sharing is a performance effect of cache block granularity, not a compiler bug.",
+    "D": "Sharing a lock is true sharing since the same variable is accessed."
+   },
+   "topic": "Thread-Level Parallelism: Multicore and Cache Coherence"
+  },
+  {
+   "id": "tlp-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "Using Amdahl's law, what speedup does a program that is 90% parallelisable get on 8 cores (to two decimals)?",
+   "options": {
+    "A": "4.71",
+    "B": "7.2",
+    "C": "8",
+    "D": "5.0"
+   },
+   "answer": "A",
+   "explanation": "Speedup = 1 / (0.1 + 0.9/8) = 1 / 0.2125 = 4.71.",
+   "why": {
+    "A": "Correct: Speedup = 1 / (0.1 + 0.9/8) = 1 / 0.2125 = 4.71.",
+    "B": "7.2 is 0.9 × 8, which wrongly multiplies the fraction and core count.",
+    "C": "8 would require a fully parallel program. The right reasoning here: speedup = 1 / (0.1 + 0.9/8) = 1 / 0.2125 = 4.71.",
+    "D": "5.0 does not follow from the formula; the correct sum in the denominator is 0.2125."
+   },
+   "topic": "Thread-Level Parallelism: Multicore and Cache Coherence"
+  },
+  {
+   "id": "tlp-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "Which hardware primitive supports building locks on multiprocessors?",
+   "options": {
+    "A": "Atomic read-modify-write (e.g. swap, test-and-set, LR/SC)",
+    "B": "Cache flush",
+    "C": "Branch prediction",
+    "D": "Pipelining"
+   },
+   "answer": "A",
+   "explanation": "Locks need an indivisible read and write, which atomic instructions provide.",
+   "why": {
+    "A": "Correct: Locks need an indivisible read and write, which atomic instructions provide.",
+    "B": "A cache flush does not make a read-modify-write indivisible. The right reasoning here: locks need an indivisible read and write, which atomic instructions provide.",
+    "C": "Branch prediction affects control flow speed, not mutual exclusion.",
+    "D": "Pipelining overlaps stages and gives no atomicity. The right reasoning here: locks need an indivisible read and write, which atomic instructions provide."
+   },
+   "topic": "Thread-Level Parallelism: Multicore and Cache Coherence"
+  },
+  {
+   "id": "tlp-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What distinguishes snooping from directory-based coherence?",
+   "options": {
+    "A": "Snooping broadcasts on a shared bus; directories track sharers and send point-to-point messages",
+    "B": "Snooping uses a disk",
+    "C": "Directories need a bus",
+    "D": "They are identical"
+   },
+   "answer": "A",
+   "explanation": "Directories scale better because they avoid broadcasting to all caches.",
+   "why": {
+    "A": "Correct: Directories scale better because they avoid broadcasting to all caches.",
+    "B": "Disks are not part of either coherence scheme. The right reasoning here: directories scale better because they avoid broadcasting to all caches.",
+    "C": "Directory schemes avoid a shared bus and use point-to-point messages.",
+    "D": "They differ in how they locate copies, so they are not identical."
+   },
+   "topic": "Thread-Level Parallelism: Multicore and Cache Coherence"
+  },
+  {
+   "id": "tlp-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "easy",
+   "stem": "What is simultaneous multithreading (SMT)?",
+   "options": {
+    "A": "Issuing instructions from several threads in the same cycle on one core",
+    "B": "Running two OSes",
+    "C": "Having two caches",
+    "D": "Duplicating the memory"
+   },
+   "answer": "A",
+   "explanation": "SMT lets a superscalar core fill idle issue slots with instructions from different threads.",
+   "why": {
+    "A": "Correct: SMT lets a superscalar core fill idle issue slots with instructions from different threads.",
+    "B": "Running two operating systems is virtualisation, not SMT. The right reasoning here: sMT lets a superscalar core fill idle issue slots with instructions from different threads.",
+    "C": "Having two caches is unrelated to thread-level issue. The right reasoning here: sMT lets a superscalar core fill idle issue slots with instructions from different threads.",
+    "D": "Duplicating memory has nothing to do with sharing the issue slots."
+   },
+   "topic": "Thread-Level Parallelism: Multicore and Cache Coherence"
+  },
+  {
+   "id": "tlp-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "What does a sequentially consistent memory model guarantee?",
+   "options": {
+    "A": "All operations appear in a single global order that respects each thread's program order",
+    "B": "Writes never reach memory",
+    "C": "Reads may be reordered freely",
+    "D": "Every read returns zero"
+   },
+   "answer": "A",
+   "explanation": "Sequential consistency makes the result as if operations were interleaved in one order that keeps per-thread order.",
+   "why": {
+    "A": "Correct: Sequential consistency makes the result as if operations were interleaved in one order that keeps per-thread order.",
+    "B": "Writes do reach memory, and the model constrains their visible order.",
+    "C": "Free reordering of reads is allowed under weaker models, not sequential consistency.",
+    "D": "Reads return the last written value, not always zero. The right reasoning here: sequential consistency makes the result as if operations were interleaved in one order that keeps per-thread order."
+   },
+   "topic": "Thread-Level Parallelism: Multicore and Cache Coherence"
+  },
+  {
+   "id": "tlp-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "In MESI, a core holds a block in the M state and another core reads it. What must happen?",
+   "options": {
+    "A": "The M core supplies or writes back the data and moves to Shared",
+    "B": "Nothing, the reader reads stale memory",
+    "C": "The block becomes Invalid in the reader",
+    "D": "The M core crashes"
+   },
+   "answer": "A",
+   "explanation": "Memory is stale while a block is Modified, so the owner must provide data and downgrade to Shared.",
+   "why": {
+    "A": "Correct: Memory is stale while a block is Modified, so the owner must provide data and downgrade to Shared.",
+    "B": "Reading stale memory would violate coherence. The right reasoning here: memory is stale while a block is Modified, so the owner must provide data and downgrade to Shared.",
+    "C": "The reader receives the block in Shared state, not Invalid. The right reasoning here: memory is stale while a block is Modified, so the owner must provide data and downgrade to Shared.",
+    "D": "A read request does not crash the owner; it just triggers a state transition."
+   },
+   "topic": "Thread-Level Parallelism: Multicore and Cache Coherence"
+  }
+ ]
+}

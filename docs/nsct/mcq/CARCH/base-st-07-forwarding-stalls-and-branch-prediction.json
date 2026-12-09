@@ -1,0 +1,246 @@
+{
+ "course": "CARCH",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "fwd-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "What does forwarding (bypassing) do?",
+   "options": {
+    "A": "Passes ALU results directly to later instructions without waiting for write-back",
+    "B": "Stores values in the cache",
+    "C": "Predicts branches",
+    "D": "Increases register count"
+   },
+   "answer": "A",
+   "explanation": "Forwarding paths route a result from EX/MEM or MEM/WB straight to the ALU inputs, avoiding stalls.",
+   "why": {
+    "A": "Correct: Forwarding paths route a result from EX/MEM or MEM/WB straight to the ALU inputs, avoiding stalls.",
+    "B": "Caches store memory blocks and are unrelated to bypass paths. The right reasoning here: forwarding paths route a result from EX/MEM or MEM/WB straight to the ALU inputs, avoiding stalls.",
+    "C": "Branch prediction guesses control flow outcomes and is a different mechanism.",
+    "D": "The number of registers is architectural and unchanged by forwarding."
+   },
+   "topic": "Forwarding, Stalls and Branch Prediction"
+  },
+  {
+   "id": "fwd-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Which hazard cannot be fully eliminated by forwarding?",
+   "options": {
+    "A": "Load-use hazard",
+    "B": "ALU result used by next ALU instruction",
+    "C": "ALU result used two instructions later",
+    "D": "Result from MEM/WB"
+   },
+   "answer": "A",
+   "explanation": "The loaded value is only available after MEM, so an instruction right after the load must stall one cycle even with forwarding.",
+   "why": {
+    "A": "Correct: The loaded value is only available after MEM, so an instruction right after the load must stall one cycle even with forwarding.",
+    "B": "Back-to-back ALU dependencies are resolved by forwarding from EX/MEM at no cost.",
+    "C": "A result needed two instructions later is forwarded from MEM/WB or written back in time.",
+    "D": "Forwarding from MEM/WB is exactly what is used to cover such dependencies."
+   },
+   "topic": "Forwarding, Stalls and Branch Prediction"
+  },
+  {
+   "id": "fwd-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "How many stall cycles does the pair \"lw x1, 0(x2)\" followed by \"add x3, x1, x4\" need with forwarding?",
+   "options": {
+    "A": "1",
+    "B": "0",
+    "C": "2",
+    "D": "3"
+   },
+   "answer": "A",
+   "explanation": "The add needs x1 in EX, but the load delivers it only at the end of MEM, so a bubble is inserted before forwarding from MEM/WB.",
+   "why": {
+    "A": "Correct: The add needs x1 in EX, but the load delivers it only at the end of MEM, so a bubble is inserted before forwarding from MEM/WB.",
+    "B": "Zero would be right for ALU-to-ALU dependencies but not for a load immediately followed by its user.",
+    "C": "Two stalls would be needed without forwarding (and with split register file timing), not with it.",
+    "D": "Three stalls exceed any case in a standard 5-stage pipeline with this dependency."
+   },
+   "topic": "Forwarding, Stalls and Branch Prediction"
+  },
+  {
+   "id": "fwd-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Without forwarding but with register write/read in the same cycle, how many stalls separate \"add x1, x2, x3\" immediately followed by \"sub x4, x1, x5\"?",
+   "options": {
+    "A": "2",
+    "B": "1",
+    "C": "0",
+    "D": "3"
+   },
+   "answer": "A",
+   "explanation": "The sub must wait until add finishes WB, which delays its ID by two cycles.",
+   "why": {
+    "A": "Correct: The sub must wait until add finishes WB, which delays its ID by two cycles.",
+    "B": "One stall would only work if the result were available a stage earlier.",
+    "C": "Zero stalls require forwarding, which is assumed absent here. The right reasoning here: the sub must wait until add finishes WB, which delays its ID by two cycles.",
+    "D": "Three stalls would be necessary if the register file write and read could not overlap in one cycle."
+   },
+   "topic": "Forwarding, Stalls and Branch Prediction"
+  },
+  {
+   "id": "fwd-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A branch predictor is correct 90% of the time. 20% of instructions are branches and a misprediction costs 3 cycles. What is the CPI (otherwise 1)?",
+   "options": {
+    "A": "1.06",
+    "B": "1.6",
+    "C": "1.02",
+    "D": "1.3"
+   },
+   "answer": "A",
+   "explanation": "Only 20% × 10% of instructions are mispredicted branches costing 3 cycles each, so CPI = 1 + 0.2 × 0.1 × 3 = 1.06.",
+   "why": {
+    "A": "Correct: Only 20% × 10% of instructions are mispredicted branches costing 3 cycles each, so CPI = 1 + 0.2 × 0.1 × 3 = 1.06.",
+    "B": "1.6 assumes every branch is mispredicted (1 + 0.2 × 3), but only 10% of branches are, so this badly overcounts the penalty.",
+    "C": "1.02 would result from a penalty of 1 cycle (0.2 × 0.1 × 1 = 0.02), not 3.",
+    "D": "1.3 would result if every branch cost 1.5 cycles, which does not match the data."
+   },
+   "topic": "Forwarding, Stalls and Branch Prediction"
+  },
+  {
+   "id": "fwd-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A loop branch is taken 9 times then not taken once, repeatedly. A 1-bit predictor starts in the correct state. How many mispredictions per loop execution (steady state)?",
+   "options": {
+    "A": "2",
+    "B": "1",
+    "C": "10",
+    "D": "0"
+   },
+   "answer": "A",
+   "explanation": "It mispredicts at the exit (not taken) and again on the first branch of the next execution since the bit flipped.",
+   "why": {
+    "A": "Correct: It mispredicts at the exit (not taken) and again on the first branch of the next execution since the bit flipped.",
+    "B": "One misprediction would be the 2-bit predictor's steady state, since it tolerates a single deviation.",
+    "C": "Ten would mean it mispredicts every branch, but it predicts the repeated taken branches well.",
+    "D": "Zero would require the predictor to know the exit iteration, which a 1-bit history cannot."
+   },
+   "topic": "Forwarding, Stalls and Branch Prediction"
+  },
+  {
+   "id": "fwd-07",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What does a branch target buffer (BTB) store?",
+   "options": {
+    "A": "Predicted target addresses of recently executed branches",
+    "B": "Cache lines of data",
+    "C": "Register values",
+    "D": "Page table entries"
+   },
+   "answer": "A",
+   "explanation": "The BTB maps a branch PC to its target so the fetch stage can redirect with no delay.",
+   "why": {
+    "A": "Correct: The BTB maps a branch PC to its target so the fetch stage can redirect with no delay.",
+    "B": "Data cache lines hold memory data, not branch targets. The right reasoning here: the BTB maps a branch PC to its target so the fetch stage can redirect with no delay.",
+    "C": "Register values live in the register file. The right reasoning here: the BTB maps a branch PC to its target so the fetch stage can redirect with no delay.",
+    "D": "Page table entries are held by the TLB and memory management. The right reasoning here: the BTB maps a branch PC to its target so the fetch stage can redirect with no delay."
+   },
+   "topic": "Forwarding, Stalls and Branch Prediction"
+  },
+  {
+   "id": "fwd-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "What is \"predict not taken\" static prediction?",
+   "options": {
+    "A": "Fetch sequentially and flush if the branch turns out to be taken",
+    "B": "Always fetch from the branch target",
+    "C": "Stall until the branch resolves",
+    "D": "Use the branch history"
+   },
+   "answer": "A",
+   "explanation": "The pipeline keeps fetching the next instructions and discards them only on a taken branch.",
+   "why": {
+    "A": "Correct: The pipeline keeps fetching the next instructions and discards them only on a taken branch.",
+    "B": "Always fetching the target is \"predict taken\", the opposite policy.",
+    "C": "Waiting until resolution is the stall approach, which wastes cycles on every branch.",
+    "D": "Using history is dynamic prediction, not a static policy. The right reasoning here: the pipeline keeps fetching the next instructions and discards them only on a taken branch."
+   },
+   "topic": "Forwarding, Stalls and Branch Prediction"
+  },
+  {
+   "id": "fwd-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A 2-bit saturating counter predicts taken when in states 10 or 11. After a long run of taken branches (state 11) one not-taken branch occurs. What is the next prediction?",
+   "options": {
+    "A": "Taken",
+    "B": "Not taken",
+    "C": "Random",
+    "D": "Depends on the PC"
+   },
+   "answer": "A",
+   "explanation": "The counter drops from 11 to 10, which still predicts taken.",
+   "why": {
+    "A": "Correct: The counter drops from 11 to 10, which still predicts taken.",
+    "B": "One deviation moves it only to 10, which is still in the taken range, so it predicts taken.",
+    "C": "A random outcome is not part of the saturating counter scheme.",
+    "D": "The prediction depends on the counter state, and the PC only selects which counter is used."
+   },
+   "topic": "Forwarding, Stalls and Branch Prediction"
+  },
+  {
+   "id": "fwd-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A pipeline computes the branch outcome in EX (stage 3). On a misprediction, how many instructions are flushed in a standard 5-stage pipeline?",
+   "options": {
+    "A": "2",
+    "B": "1",
+    "C": "3",
+    "D": "5"
+   },
+   "answer": "A",
+   "explanation": "The two instructions fetched after the branch (in IF and ID) are discarded when the branch resolves in EX.",
+   "why": {
+    "A": "Correct: The two instructions fetched after the branch (in IF and ID) are discarded when the branch resolves in EX.",
+    "B": "One would only apply if the branch resolved in ID. The right reasoning here: the two instructions fetched after the branch (in IF and ID) are discarded when the branch resolves in EX.",
+    "C": "Three would imply resolution in MEM, which is the slower design.",
+    "D": "Five would flush the entire pipeline, which includes older correct instructions."
+   },
+   "topic": "Forwarding, Stalls and Branch Prediction"
+  }
+ ]
+}

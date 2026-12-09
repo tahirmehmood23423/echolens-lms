@@ -1,0 +1,351 @@
+{
+ "course": "CARCH",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A processor executes 40% ALU instructions (CPI 1), 30% loads (CPI 2), 20% stores (CPI 2), 10% branches (CPI 3). What is the average CPI?",
+   "options": {
+    "A": "1.7",
+    "B": "2.0",
+    "C": "1.5",
+    "D": "1.9"
+   },
+   "answer": "A",
+   "explanation": "CPI = 0.4×1 + 0.3×2 + 0.2×2 + 0.1×3 = 0.4 + 0.6 + 0.4 + 0.3 = 1.7.",
+   "why": {
+    "A": "Correct: CPI = 0.4×1 + 0.3×2 + 0.2×2 + 0.1×3 = 0.4 + 0.6 + 0.4 + 0.3 = 1.7.",
+    "B": "2.0 is the simple arithmetic mean-like guess that ignores the class frequencies.",
+    "C": "1.5 undercounts by leaving out part of the weighted contributions, for example the 0.3 from branches.",
+    "D": "1.9 would arise if branches were 20% of instructions, but they are only 10%."
+   },
+   "topic": "Fundamentals, Performance and Energy"
+  },
+  {
+   "id": "sf-002",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "Dynamic power is proportional to C × V² × f. A design lowers V by 10% and f by 10%. By what factor does dynamic power change?",
+   "options": {
+    "A": "0.729",
+    "B": "0.81",
+    "C": "0.9",
+    "D": "0.72"
+   },
+   "answer": "A",
+   "explanation": "Power scales by 0.9² × 0.9 = 0.729, about a 27% reduction.",
+   "why": {
+    "A": "Correct: Power scales by 0.9² × 0.9 = 0.729, about a 27% reduction.",
+    "B": "0.81 accounts for the voltage squared only and forgets the frequency reduction.",
+    "C": "0.9 treats power as linear in a single variable. The right reasoning here: power scales by 0.9² × 0.9 = 0.729, about a 27% reduction.",
+    "D": "0.72 is a rounded value that does not match the exact product 0.9³ = 0.729."
+   },
+   "topic": "Fundamentals, Performance and Energy"
+  },
+  {
+   "id": "sf-003",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "What decimal number does the single-precision bit pattern 0xC1200000 represent?",
+   "options": {
+    "A": "−10.0",
+    "B": "−5.0",
+    "C": "−2.5",
+    "D": "−20.0"
+   },
+   "answer": "A",
+   "explanation": "Sign 1, exponent 10000010 = 130, so 2^(130−127) = 8; fraction 0x200000 gives 1.25; value = −1.25 × 8 = −10.0.",
+   "why": {
+    "A": "Correct: Sign 1, exponent 10000010 = 130, so 2^(130−127) = 8; fraction 0x200000 gives 1.25; value = −1.25 × 8 = −10.0.",
+    "B": "−5.0 would require exponent 129 for a fraction of 1.25. The right reasoning here: sign 1, exponent 10000010 = 130, so 2^(130−127) = 8; fraction 0x200000 gives 1.25; value = −1.25 × 8 = −10.0.",
+    "C": "−2.5 would require exponent 128 for a fraction of 1.25. The right reasoning here: sign 1, exponent 10000010 = 130, so 2^(130−127) = 8; fraction 0x200000 gives 1.25; value = −1.25 × 8 = −10.0.",
+    "D": "−20.0 would require exponent 131 for a fraction of 1.25. The right reasoning here: sign 1, exponent 10000010 = 130, so 2^(130−127) = 8; fraction 0x200000 gives 1.25; value = −1.25 × 8 = −10.0."
+   },
+   "topic": "Computer Arithmetic and IEEE 754 Floating Point"
+  },
+  {
+   "id": "sf-004",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "In IEEE 754 single precision, what is the approximate range of the smallest positive normalised number?",
+   "options": {
+    "A": "2^−126",
+    "B": "2^−127",
+    "C": "2^−149",
+    "D": "2^−23"
+   },
+   "answer": "A",
+   "explanation": "The smallest normal number has exponent field 1 (unbiased −126) and fraction zero, so 2^−126.",
+   "why": {
+    "A": "Correct: The smallest normal number has exponent field 1 (unbiased −126) and fraction zero, so 2^−126.",
+    "B": "2^−127 would need an exponent field of 0, which denotes denormals and zero.",
+    "C": "2^−149 is the smallest positive denormal, not the smallest normal number.",
+    "D": "2^−23 is the machine epsilon (spacing at 1.0), not the smallest representable number."
+   },
+   "topic": "Computer Arithmetic and IEEE 754 Floating Point"
+  },
+  {
+   "id": "sf-005",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A single-cycle design has a 800 ps clock. A multi-cycle design has a 200 ps clock; the average CPI is 4.5. How many times faster (or slower) is the multi-cycle one?",
+   "options": {
+    "A": "0.89 times: it is slower (900 ps per instruction)",
+    "B": "4 times faster",
+    "C": "2 times faster",
+    "D": "1.25 times faster"
+   },
+   "answer": "A",
+   "explanation": "Multi-cycle time per instruction = 4.5 × 200 = 900 ps versus 800 ps, so it is about 0.89 of the speed, i.e. slower.",
+   "why": {
+    "A": "Correct: Multi-cycle time per instruction = 4.5 × 200 = 900 ps versus 800 ps, so it is about 0.89 of the speed, i.e. slower.",
+    "B": "4 times faster assumes CPI 1 for the multi-cycle design, which is not the case.",
+    "C": "2 times faster would need an average CPI of 2. The right reasoning here: multi-cycle time per instruction = 4.5 × 200 = 900 ps versus 800 ps, so it is about 0.89 of the speed, i.e. slower.",
+    "D": "1.25 times faster would need an average of 3.2 cycles, but the mix needs 4.5."
+   },
+   "topic": "Datapath and Control: Single-Cycle and Multi-Cycle"
+  },
+  {
+   "id": "sf-006",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "What is the speedup of a 5-stage pipeline over a non-pipelined design for 1000 instructions with equal 1 ns stages and no stalls?",
+   "options": {
+    "A": "4.98",
+    "B": "5.00",
+    "C": "1.00",
+    "D": "4.00"
+   },
+   "answer": "A",
+   "explanation": "Unpipelined: 1000 × 5 = 5000 ns; pipelined: (5 + 999) × 1 = 1004 ns; speedup ≈ 4.98.",
+   "why": {
+    "A": "Correct: Unpipelined: 1000 × 5 = 5000 ns; pipelined: (5 + 999) × 1 = 1004 ns; speedup ≈ 4.98.",
+    "B": "5.00 is the asymptotic value that is reached only for infinitely many instructions.",
+    "C": "1.00 would mean no benefit from overlapping stages. The right reasoning here: unpipelined: 1000 × 5 = 5000 ns; pipelined: (5 + 999) × 1 = 1004 ns; speedup ≈ 4.98.",
+    "D": "4.00 would correspond to a four-stage pipeline. The right reasoning here: unpipelined: 1000 × 5 = 5000 ns; pipelined: (5 + 999) × 1 = 1004 ns; speedup ≈ 4.98."
+   },
+   "topic": "Pipelining and Hazards"
+  },
+  {
+   "id": "sf-007",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Code: lw x1,0(x2); add x3,x1,x4; sub x5,x3,x6; with forwarding in a classic 5-stage pipeline. How many stall cycles in total?",
+   "options": {
+    "A": "1",
+    "B": "0",
+    "C": "2",
+    "D": "3"
+   },
+   "answer": "A",
+   "explanation": "Only the load-use dependence needs a bubble; the add-to-sub dependence is forwarded without delay.",
+   "why": {
+    "A": "Correct: Only the load-use dependence needs a bubble; the add-to-sub dependence is forwarded without delay.",
+    "B": "Zero ignores that the add needs the load's result one stage before it is available.",
+    "C": "Two stalls would be needed if the add-to-sub dependence also stalled, but ALU forwarding avoids it.",
+    "D": "Three would imply no forwarding at all with separate register write timing."
+   },
+   "topic": "Forwarding, Stalls and Branch Prediction"
+  },
+  {
+   "id": "sf-008",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A cache has a 1-cycle hit time and a 20-cycle miss penalty with a 4% miss rate. A redesign lowers the miss rate to 3% but raises the hit time to 1.1 cycles. What are the two AMATs, old then new?",
+   "options": {
+    "A": "1.8 and 1.7 cycles, so the redesign is better",
+    "B": "1.8 and 1.8 cycles, so they tie",
+    "C": "1.8 and 2.3 cycles, so the redesign is worse",
+    "D": "0.8 and 0.7 cycles, so the redesign is better"
+   },
+   "answer": "A",
+   "explanation": "Old AMAT = 1 + 0.04 × 20 = 1.8; new AMAT = 1.1 + 0.03 × 20 = 1.7, which is lower.",
+   "why": {
+    "A": "Correct: Old AMAT = 1 + 0.04 × 20 = 1.8; new AMAT = 1.1 + 0.03 × 20 = 1.7, which is lower.",
+    "B": "The new AMAT is 1.1 + 0.6 = 1.7, not 1.8, so the designs do not tie.",
+    "C": "2.3 would result from adding the 0.6 miss term to 1.7 twice; the correct new value is 1.7.",
+    "D": "0.8 and 0.7 omit the hit time and count only the miss contribution."
+   },
+   "topic": "Memory Hierarchy and Caches"
+  },
+  {
+   "id": "sf-009",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A direct-mapped cache holds 4 blocks. The block-address sequence 0, 4, 1, 5, 0, 4 is accessed. How many of these 6 accesses are hits (cache initially empty)?",
+   "options": {
+    "A": "0",
+    "B": "1",
+    "C": "2",
+    "D": "3"
+   },
+   "answer": "A",
+   "explanation": "Blocks 0 and 4 map to index 0 and blocks 1 and 5 map to index 1, so each access evicts the previous resident of its index; there are no hits.",
+   "why": {
+    "A": "Correct: Blocks 0 and 4 map to index 0 and blocks 1 and 5 map to index 1, so each access evicts the previous resident of its index; there are no hits.",
+    "B": "One hit would need an access to find its block still present, but each repeat follows a conflicting block.",
+    "C": "Two hits would require the repeated 0 and 4 to survive, but 4 evicted 0 and 0 evicted 4.",
+    "D": "Three hits would imply most re-references find their data, which these conflicting pairs prevent."
+   },
+   "topic": "Memory Hierarchy and Caches"
+  },
+  {
+   "id": "sf-010",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A process uses 4 KB pages and a two-level page table where each level indexes 10 bits of a 32-bit address. How many memory accesses does a TLB-miss translation need before the data access?",
+   "options": {
+    "A": "2",
+    "B": "1",
+    "C": "3",
+    "D": "4"
+   },
+   "answer": "A",
+   "explanation": "Two page-table levels require two memory reads to reach the final frame number, after which the data access occurs.",
+   "why": {
+    "A": "Correct: Two page-table levels require two memory reads to reach the final frame number, after which the data access occurs.",
+    "B": "One access would suffice only for a single-level page table. The right reasoning here: two page-table levels require two memory reads to reach the final frame number, after which the data access occurs.",
+    "C": "Three counts the data access as well, but the question asks about the access before the data.",
+    "D": "Four would apply to a four-level table such as on 48-bit address spaces."
+   },
+   "topic": "Virtual Memory, Page Tables and TLBs"
+  },
+  {
+   "id": "sf-011",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "A processor renames registers. Which hazard pair is eliminated, leaving only true dependences?",
+   "options": {
+    "A": "WAR and WAW",
+    "B": "RAW and WAR",
+    "C": "RAW and WAW",
+    "D": "RAW only"
+   },
+   "answer": "A",
+   "explanation": "Name dependences (WAR, WAW) vanish when each write gets a fresh physical register; RAW remains.",
+   "why": {
+    "A": "Correct: Name dependences (WAR, WAW) vanish when each write gets a fresh physical register; RAW remains.",
+    "B": "RAW is a true data dependence and cannot be removed by renaming.",
+    "C": "Including RAW as eliminated is wrong because producers still must precede consumers.",
+    "D": "RAW stays in effect, so it cannot be one of the eliminated hazards."
+   },
+   "topic": "Instruction-Level Parallelism: Superscalar and Out-of-Order"
+  },
+  {
+   "id": "sf-012",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "A GPU warp of 32 threads executes if (tid % 2 == 0) A(); else B();, where A and B each take 10 cycles. How many cycles does the warp need?",
+   "options": {
+    "A": "20",
+    "B": "10",
+    "C": "32",
+    "D": "5"
+   },
+   "answer": "A",
+   "explanation": "Even and odd threads diverge, so A runs with half the threads masked, then B runs with the other half: 10 + 10 = 20 cycles.",
+   "why": {
+    "A": "Correct: Even and odd threads diverge, so A runs with half the threads masked, then B runs with the other half: 10 + 10 = 20 cycles.",
+    "B": "10 cycles would hold if all threads took the same path, which does not happen here.",
+    "C": "32 is the thread count in the warp, not a cycle count. The right reasoning here: even and odd threads diverge, so A runs with half the threads masked, then B runs with the other half: 10 + 10 = 20 cycles.",
+    "D": "5 would imply the two paths run in parallel at half cost, which SIMT lock-step execution does not do."
+   },
+   "topic": "Data-Level Parallelism: Vector, SIMD and GPU"
+  },
+  {
+   "id": "sf-013",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "Two cores increment different counters in the same cache block in a loop of 10^6 iterations each. What is the most likely performance problem?",
+   "options": {
+    "A": "False sharing causes the block to ping-pong between caches",
+    "B": "A deadlock",
+    "C": "A page fault each iteration",
+    "D": "TLB thrashing"
+   },
+   "answer": "A",
+   "explanation": "Each write invalidates the other core's copy of the same block, causing a coherence miss on nearly every iteration.",
+   "why": {
+    "A": "Correct: Each write invalidates the other core's copy of the same block, causing a coherence miss on nearly every iteration.",
+    "B": "No locks are involved so no deadlock is possible. The right reasoning here: each write invalidates the other core's copy of the same block, causing a coherence miss on nearly every iteration.",
+    "C": "Page faults arise from non-resident pages and occur at most once per page.",
+    "D": "The TLB maps pages and is not affected by the two counters sharing one cache block."
+   },
+   "topic": "Thread-Level Parallelism: Multicore and Cache Coherence"
+  },
+  {
+   "id": "sf-014",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A system has two disks in RAID 1 each with 100 MB/s read speed. What is the ideal read throughput for a large sequential read split across both disks?",
+   "options": {
+    "A": "200 MB/s",
+    "B": "100 MB/s",
+    "C": "50 MB/s",
+    "D": "400 MB/s"
+   },
+   "answer": "A",
+   "explanation": "RAID 1 can serve different blocks from each mirror, so ideal read throughput approaches the sum, 200 MB/s.",
+   "why": {
+    "A": "Correct: RAID 1 can serve different blocks from each mirror, so ideal read throughput approaches the sum, 200 MB/s.",
+    "B": "100 MB/s is a single disk and ignores that both copies can serve reads.",
+    "C": "50 MB/s would halve the throughput, which is not what mirroring does for reads.",
+    "D": "400 MB/s exceeds the combined capability of two 100 MB/s disks."
+   },
+   "topic": "I/O, Buses and Storage"
+  },
+  {
+   "id": "sf-015",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "Using DMA, a device transfers 1 MB. The CPU spends 2000 cycles to set up and 1000 cycles to handle the completion interrupt. A programmed I/O copy would spend 2 cycles per 4-byte word. Roughly how many CPU cycles does DMA save?",
+   "options": {
+    "A": "About 521,000 cycles",
+    "B": "About 1,000 cycles",
+    "C": "About 2,000,000 cycles",
+    "D": "About 3,000 cycles"
+   },
+   "answer": "A",
+   "explanation": "PIO needs 2^20 / 4 = 262,144 words × 2 = 524,288 cycles; DMA costs 3,000, saving about 521,000 cycles.",
+   "why": {
+    "A": "Correct: PIO needs 2^20 / 4 = 262,144 words × 2 = 524,288 cycles; DMA costs 3,000, saving about 521,000 cycles.",
+    "B": "1,000 cycles is only the interrupt handling and ignores the large copy cost.",
+    "C": "2,000,000 cycles would assume more than 7 cycles per word, which the data do not support.",
+    "D": "3,000 cycles is the total DMA overhead, not the amount saved. The right reasoning here: pIO needs 2^20 / 4 = 262,144 words × 2 = 524,288 cycles; DMA costs 3,000, saving about 521,000 cycles."
+   },
+   "topic": "I/O, Buses and Storage"
+  }
+ ]
+}

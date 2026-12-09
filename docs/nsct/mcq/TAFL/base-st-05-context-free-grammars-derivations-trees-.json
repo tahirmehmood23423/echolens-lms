@@ -1,0 +1,246 @@
+{
+ "course": "TAFL",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cfg-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "A grammar is context-free if every production has which form?",
+   "options": {
+    "A": "A single non-terminal on the left-hand side",
+    "B": "A terminal on the left-hand side",
+    "C": "Two non-terminals on the left-hand side",
+    "D": "Left-hand side longer than right-hand side"
+   },
+   "answer": "A",
+   "explanation": "CFG productions are of the form A → α with exactly one variable on the left, regardless of context.",
+   "why": {
+    "A": "Correct: CFG productions are of the form A → α with exactly one variable on the left, regardless of context.",
+    "B": "Terminals cannot be rewritten, so a terminal on the left makes no sense for generating strings.",
+    "C": "Several symbols on the left (such as AB → ...) define context-sensitive or unrestricted grammars.",
+    "D": "Length conditions on left and right sides relate to context-sensitive grammars and not to context-free ones."
+   },
+   "topic": "Context-Free Grammars, Derivations, Trees and Ambiguity"
+  },
+  {
+   "id": "cfg-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which CFG generates {a^n b^n | n ≥ 0}?",
+   "options": {
+    "A": "S → aSb | ε",
+    "B": "S → aS | bS | ε",
+    "C": "S → SS | a | b",
+    "D": "S → aSa | bSb | ε"
+   },
+   "answer": "A",
+   "explanation": "Each use of S → aSb adds one a on the left and one b on the right, keeping counts equal, and ε ends the recursion.",
+   "why": {
+    "A": "Correct: Each use of S → aSb adds one a on the left and one b on the right, keeping counts equal, and ε ends the recursion.",
+    "B": "S → aS | bS | ε generates every string over {a,b}, not just the balanced ones.",
+    "C": "S → SS | a | b creates arbitrary non-empty concatenations of single symbols with no balance.",
+    "D": "S → aSa | bSb | ε generates even-length palindromes over {a,b}, a different language."
+   },
+   "topic": "Context-Free Grammars, Derivations, Trees and Ambiguity"
+  },
+  {
+   "id": "cfg-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What does it mean for a CFG to be ambiguous?",
+   "options": {
+    "A": "Some string has two or more distinct parse trees",
+    "B": "Some string cannot be derived",
+    "C": "The grammar has no start symbol",
+    "D": "Some production has no terminal"
+   },
+   "answer": "A",
+   "explanation": "Ambiguity is defined by a string having two different leftmost derivations or parse trees.",
+   "why": {
+    "A": "Correct: Ambiguity is defined by a string having two different leftmost derivations or parse trees.",
+    "B": "A string that cannot be derived is simply not in the language; it says nothing about ambiguity.",
+    "C": "Every CFG has a start symbol by definition, so it is not related to ambiguity.",
+    "D": "Productions without terminals are common (e.g., S → AB) and do not create multiple parse trees."
+   },
+   "topic": "Context-Free Grammars, Derivations, Trees and Ambiguity"
+  },
+  {
+   "id": "cfg-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which grammar is ambiguous?",
+   "options": {
+    "A": "E → E + E | E * E | id",
+    "B": "E → E + T | T, T → T * F | F, F → id",
+    "C": "S → aSb | ε",
+    "D": "S → aS | a"
+   },
+   "answer": "A",
+   "explanation": "With the flat rule E → E + E | E * E, the string id + id * id has two parse trees, with different precedence.",
+   "why": {
+    "A": "Correct: With the flat rule E → E + E | E * E, the string id + id * id has two parse trees, with different precedence.",
+    "B": "The layered E/T/F grammar encodes precedence and associativity and produces exactly one tree.",
+    "C": "S → aSb | ε has a unique derivation for every a^n b^n, so it is unambiguous.",
+    "D": "S → aS | a allows only one derivation for each a^n and is unambiguous."
+   },
+   "topic": "Context-Free Grammars, Derivations, Trees and Ambiguity"
+  },
+  {
+   "id": "cfg-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "In a leftmost derivation, which non-terminal is replaced at every step?",
+   "options": {
+    "A": "The leftmost non-terminal in the sentential form",
+    "B": "The rightmost non-terminal",
+    "C": "The non-terminal with the longest production",
+    "D": "A randomly chosen non-terminal"
+   },
+   "answer": "A",
+   "explanation": "A leftmost derivation always expands the leftmost variable, which defines a canonical derivation order.",
+   "why": {
+    "A": "Correct: A leftmost derivation always expands the leftmost variable, which defines a canonical derivation order.",
+    "B": "Replacing the rightmost variable each step gives a rightmost derivation, which is a different notion.",
+    "C": "Production length plays no role in choosing which variable is expanded.",
+    "D": "The choice is fixed by the definition, not random; randomness would not define a derivation type."
+   },
+   "topic": "Context-Free Grammars, Derivations, Trees and Ambiguity"
+  },
+  {
+   "id": "cfg-06",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What do the leaves of a derivation tree (read left to right) form?",
+   "options": {
+    "A": "The derived string (the yield)",
+    "B": "The set of variables",
+    "C": "The start symbol",
+    "D": "The production list"
+   },
+   "answer": "A",
+   "explanation": "Reading leaves left to right gives the terminal string derived from the root.",
+   "why": {
+    "A": "Correct: Reading leaves left to right gives the terminal string derived from the root.",
+    "B": "Variables appear as interior nodes, not as leaves of a complete tree.",
+    "C": "The start symbol labels the root at the top of the tree, not the leaves, which are terminals at the bottom.",
+    "D": "Productions label internal expansions and are not what the leaves collectively spell."
+   },
+   "topic": "Context-Free Grammars, Derivations, Trees and Ambiguity"
+  },
+  {
+   "id": "cfg-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "For the grammar S → aSb | SS | ε, which string is generated?",
+   "options": {
+    "A": "aabbab",
+    "B": "abba",
+    "C": "ba",
+    "D": "aab"
+   },
+   "answer": "A",
+   "explanation": "aabbab = aabb·ab, so S → SS and each part comes from nested aSb, giving a balanced string.",
+   "why": {
+    "A": "Correct: aabbab = aabb·ab, so S → SS and each part comes from nested aSb, giving a balanced string.",
+    "B": "abba has a b before the last a that would need the grammar to nest b and a in the opposite order, which is not available.",
+    "C": "ba starts with b, but every non-empty string must begin with a since productions start with a or are ε.",
+    "D": "aab has unequal numbers of a and b, but each aSb adds one of each, so counts stay equal."
+   },
+   "topic": "Context-Free Grammars, Derivations, Trees and Ambiguity"
+  },
+  {
+   "id": "cfg-08",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which statement about ambiguity is true?",
+   "options": {
+    "A": "Some context-free languages are inherently ambiguous",
+    "B": "Every CFL has an unambiguous grammar",
+    "C": "Ambiguity can be decided for any CFG by an algorithm",
+    "D": "Ambiguous grammars cannot generate regular languages"
+   },
+   "answer": "A",
+   "explanation": "Languages such as {a^i b^j c^k | i=j or j=k} are inherently ambiguous: all their grammars are ambiguous.",
+   "why": {
+    "A": "Correct: Languages such as {a^i b^j c^k | i=j or j=k} are inherently ambiguous: all their grammars are ambiguous.",
+    "B": "Inherent ambiguity exists, so the claim that every CFL has an unambiguous grammar is false.",
+    "C": "Ambiguity of a general CFG is undecidable, so no algorithm decides it for all grammars.",
+    "D": "Ambiguous grammars can generate regular languages, e.g. S → SS | a | ε-style grammars for a*."
+   },
+   "topic": "Context-Free Grammars, Derivations, Trees and Ambiguity"
+  },
+  {
+   "id": "cfg-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "How can an ambiguous expression grammar typically be fixed?",
+   "options": {
+    "A": "Rewrite with separate levels for precedence and force associativity",
+    "B": "Add more terminals",
+    "C": "Remove the start symbol",
+    "D": "Use a finite automaton"
+   },
+   "answer": "A",
+   "explanation": "Layered non-terminals (E, T, F) fix operator precedence and left-recursion fixes associativity, removing alternative trees.",
+   "why": {
+    "A": "Correct: Layered non-terminals (E, T, F) fix operator precedence and left-recursion fixes associativity, removing alternative trees.",
+    "B": "New terminals do not change how operators group, so the ambiguity remains.",
+    "C": "Without a start symbol the grammar generates nothing, which is not a fix.",
+    "D": "A finite automaton recognises regular languages only; expressions with nesting are not regular."
+   },
+   "topic": "Context-Free Grammars, Derivations, Trees and Ambiguity"
+  },
+  {
+   "id": "cfg-10",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "How many derivation trees does an unambiguous grammar give for each string in its language?",
+   "options": {
+    "A": "Exactly one",
+    "B": "At least two",
+    "C": "Zero",
+    "D": "Infinitely many"
+   },
+   "answer": "A",
+   "explanation": "Unambiguous means every string in the language has a single parse tree and thus a single leftmost derivation.",
+   "why": {
+    "A": "Correct: Unambiguous means every string in the language has a single parse tree and thus a single leftmost derivation.",
+    "B": "Two or more trees for some string is exactly the definition of ambiguity.",
+    "C": "Zero would mean the string is not generated and thus not in the language.",
+    "D": "A single string has finite derivation trees; infinitely many is not possible for non-cyclic grammars, nor typical."
+   },
+   "topic": "Context-Free Grammars, Derivations, Trees and Ambiguity"
+  }
+ ]
+}

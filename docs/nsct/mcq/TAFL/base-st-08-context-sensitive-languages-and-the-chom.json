@@ -1,0 +1,246 @@
+{
+ "course": "TAFL",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "chs-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Which is the correct order of the Chomsky hierarchy from smallest to largest class?",
+   "options": {
+    "A": "Regular ⊂ Context-free ⊂ Context-sensitive ⊂ Recursive ⊂ Recursively enumerable",
+    "B": "Context-free ⊂ Regular ⊂ Context-sensitive",
+    "C": "Regular ⊂ Context-sensitive ⊂ Context-free",
+    "D": "Recursively enumerable ⊂ Recursive ⊂ Regular"
+   },
+   "answer": "A",
+   "explanation": "Each class strictly contains the previous one: Type 3 ⊂ Type 2 ⊂ Type 1 ⊂ recursive ⊂ Type 0.",
+   "why": {
+    "A": "Correct: Each class strictly contains the previous one: Type 3 ⊂ Type 2 ⊂ Type 1 ⊂ recursive ⊂ Type 0.",
+    "B": "Regular languages are a subset of context-free ones, not the other way round.",
+    "C": "Every context-free language is context-sensitive, so the nesting order of CFL and CSL is reversed here.",
+    "D": "Recursively enumerable is the largest class, not the smallest."
+   },
+   "topic": "Context-Sensitive Languages and the Chomsky Hierarchy"
+  },
+  {
+   "id": "chs-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which automaton recognises the context-sensitive languages?",
+   "options": {
+    "A": "Linear bounded automaton",
+    "B": "Pushdown automaton",
+    "C": "Finite automaton",
+    "D": "Two-way finite automaton"
+   },
+   "answer": "A",
+   "explanation": "An LBA is a Turing machine whose tape is limited to the input length, and it accepts exactly the CSLs.",
+   "why": {
+    "A": "Correct: An LBA is a Turing machine whose tape is limited to the input length, and it accepts exactly the CSLs.",
+    "B": "PDAs accept context-free languages, a strictly smaller class. The right reasoning here: an LBA is a Turing machine whose tape is limited to the input length, and it accepts exactly the CSLs.",
+    "C": "Finite automata accept only regular languages (Type 3), which is a much smaller class than the context-sensitive languages.",
+    "D": "Two-way finite automata still accept only regular languages. The right reasoning here: an LBA is a Turing machine whose tape is limited to the input length, and it accepts exactly the CSLs."
+   },
+   "topic": "Context-Sensitive Languages and the Chomsky Hierarchy"
+  },
+  {
+   "id": "chs-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What production form defines a context-sensitive grammar?",
+   "options": {
+    "A": "αAβ → αγβ with |γ| ≥ 1, i.e. non-contracting",
+    "B": "A → α with A a single variable",
+    "C": "A → aB or A → a",
+    "D": "Any α → β with α non-empty"
+   },
+   "answer": "A",
+   "explanation": "In a CSG, a rule never shortens a sentential form (|left| ≤ |right|), and so replaces a variable only in context.",
+   "why": {
+    "A": "Correct: In a CSG, a rule never shortens a sentential form (|left| ≤ |right|), and so replaces a variable only in context.",
+    "B": "A → α with a single variable on the left is the context-free form (Type 2).",
+    "C": "The shape A → aB | a is the right-linear form of a regular (Type 3) grammar, far more restricted than context-sensitive rules.",
+    "D": "Arbitrary α → β is an unrestricted (Type 0) grammar that need not be non-contracting."
+   },
+   "topic": "Context-Sensitive Languages and the Chomsky Hierarchy"
+  },
+  {
+   "id": "chs-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which language is context-sensitive but not context-free?",
+   "options": {
+    "A": "{a^n b^n c^n | n ≥ 1}",
+    "B": "{a^n b^n | n ≥ 1}",
+    "C": "a*b*c*",
+    "D": "{ww^R}"
+   },
+   "answer": "A",
+   "explanation": "a^n b^n c^n needs three coordinated counts, so it is not context-free, yet an LBA can decide it.",
+   "why": {
+    "A": "Correct: a^n b^n c^n needs three coordinated counts, so it is not context-free, yet an LBA can decide it.",
+    "B": "The language a^n b^n is already context-free, so it cannot separate the context-sensitive class from the context-free class.",
+    "C": "a*b*c* is regular, hence also context-free and context-sensitive.",
+    "D": "ww^R is context-free; a PDA accepts it by guessing the midpoint."
+   },
+   "topic": "Context-Sensitive Languages and the Chomsky Hierarchy"
+  },
+  {
+   "id": "chs-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which grammar type corresponds to Type 0?",
+   "options": {
+    "A": "Unrestricted grammar, equivalent to Turing machines",
+    "B": "Regular grammar",
+    "C": "Context-free grammar",
+    "D": "Context-sensitive grammar"
+   },
+   "answer": "A",
+   "explanation": "Type 0 places no restriction on productions and generates exactly the recursively enumerable languages.",
+   "why": {
+    "A": "Correct: Type 0 places no restriction on productions and generates exactly the recursively enumerable languages.",
+    "B": "Regular grammars are Type 3, the most restricted class, and they generate only regular languages, not unrestricted ones.",
+    "C": "Context-free grammars are Type 2 in the hierarchy; they have a single variable on the left, unlike unrestricted Type 0 rules.",
+    "D": "Context-sensitive grammars are Type 1, which require non-contracting rules."
+   },
+   "topic": "Context-Sensitive Languages and the Chomsky Hierarchy"
+  },
+  {
+   "id": "chs-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Is the membership problem for context-sensitive languages decidable?",
+   "options": {
+    "A": "Yes, since an LBA has finitely many configurations",
+    "B": "No, it is undecidable",
+    "C": "Only for regular subsets",
+    "D": "Only for deterministic LBAs"
+   },
+   "answer": "A",
+   "explanation": "An LBA on input of length n has a bounded number of configurations, so one can search them all and halt.",
+   "why": {
+    "A": "Correct: An LBA on input of length n has a bounded number of configurations, so one can search them all and halt.",
+    "B": "Undecidability applies to unrestricted grammars, not to CSLs, because their derivations are non-contracting.",
+    "C": "The decidability is not restricted to regular subsets; it covers all CSLs.",
+    "D": "The result holds for any LBA, deterministic or not, since the configuration space is finite."
+   },
+   "topic": "Context-Sensitive Languages and the Chomsky Hierarchy"
+  },
+  {
+   "id": "chs-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which closure property does hold for context-free languages?",
+   "options": {
+    "A": "Union",
+    "B": "Intersection",
+    "C": "Complement",
+    "D": "Difference with another CFL"
+   },
+   "answer": "A",
+   "explanation": "Union is obtained with S → S1 | S2; intersection and complement of CFLs are not guaranteed to remain context-free.",
+   "why": {
+    "A": "Correct: Union is obtained with S → S1 | S2; intersection and complement of CFLs are not guaranteed to remain context-free.",
+    "B": "Intersection of {a^n b^n c^m} and {a^m b^n c^n} gives a^n b^n c^n, which is not context-free.",
+    "C": "Complement closure fails, since closure under complement plus union would give intersection by De Morgan.",
+    "D": "Difference L1 − L2 = L1 ∩ complement(L2) inherits the failure of intersection and complement."
+   },
+   "topic": "Context-Sensitive Languages and the Chomsky Hierarchy"
+  },
+  {
+   "id": "chs-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Which class is the smallest in the Chomsky hierarchy?",
+   "options": {
+    "A": "Regular (Type 3)",
+    "B": "Context-free (Type 2)",
+    "C": "Context-sensitive (Type 1)",
+    "D": "Unrestricted (Type 0)"
+   },
+   "answer": "A",
+   "explanation": "Regular languages are the most restricted class, accepted by finite automata and contained in all the others.",
+   "why": {
+    "A": "Correct: Regular languages are the most restricted class, accepted by finite automata and contained in all the others.",
+    "B": "Context-free languages properly contain the regular languages.",
+    "C": "Context-sensitive languages contain the context-free languages.",
+    "D": "Unrestricted grammars generate the largest class, so they are the top of the hierarchy and not the smallest class."
+   },
+   "topic": "Context-Sensitive Languages and the Chomsky Hierarchy"
+  },
+  {
+   "id": "chs-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Every context-sensitive language is also which of the following?",
+   "options": {
+    "A": "Recursive (decidable)",
+    "B": "Regular",
+    "C": "Context-free",
+    "D": "Finite"
+   },
+   "answer": "A",
+   "explanation": "Since an LBA has a bounded configuration space, its membership problem is decidable, so every CSL is recursive.",
+   "why": {
+    "A": "Correct: Since an LBA has a bounded configuration space, its membership problem is decidable, so every CSL is recursive.",
+    "B": "Not every CSL is regular; a^n b^n c^n is context-sensitive but not even context-free, so it cannot be regular.",
+    "C": "Not every CSL is context-free, for the same reason: a^n b^n c^n.",
+    "D": "CSLs include infinite languages, so they are not all finite. The right reasoning here: since an LBA has a bounded configuration space, its membership problem is decidable, so every CSL is recursive."
+   },
+   "topic": "Context-Sensitive Languages and the Chomsky Hierarchy"
+  },
+  {
+   "id": "chs-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which statement about the inclusion of recursive languages in recursively enumerable languages is correct?",
+   "options": {
+    "A": "Recursive is a proper subset of recursively enumerable",
+    "B": "They are equal",
+    "C": "Recursively enumerable is a subset of recursive",
+    "D": "They are disjoint"
+   },
+   "answer": "A",
+   "explanation": "The halting language is recursively enumerable but not recursive, proving the inclusion is proper.",
+   "why": {
+    "A": "Correct: The halting language is recursively enumerable but not recursive, proving the inclusion is proper.",
+    "B": "They are not equal, since the halting problem language is r.e. but not recursive.",
+    "C": "The inclusion goes the other way: every recursive language is r.e.; the reverse fails.",
+    "D": "They overlap fully on the recursive part, so they are not disjoint."
+   },
+   "topic": "Context-Sensitive Languages and the Chomsky Hierarchy"
+  }
+ ]
+}

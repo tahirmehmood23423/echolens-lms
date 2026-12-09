@@ -1,0 +1,246 @@
+{
+ "course": "PDC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "prf-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "How is parallel efficiency defined?",
+   "options": {
+    "A": "Speedup divided by the number of processors",
+    "B": "Number of processors divided by speedup",
+    "C": "Parallel time minus serial time",
+    "D": "Serial time times processors"
+   },
+   "answer": "A",
+   "explanation": "E = S/p, the fraction of ideal linear speedup achieved.",
+   "why": {
+    "A": "Correct: E = S/p, the fraction of ideal linear speedup achieved.",
+    "B": "This inverts the ratio and would give values above 1 for good speedups.",
+    "C": "A difference of times does not describe efficiency. The right reasoning here: e = S/p, the fraction of ideal linear speedup achieved.",
+    "D": "A product of serial time and processors is not a measure of efficiency."
+   },
+   "topic": "Performance Analysis, Scalability and Power"
+  },
+  {
+   "id": "prf-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Amdahl's law: a program has a 10% serial fraction. What is the speedup on 16 processors?",
+   "options": {
+    "A": "6.4",
+    "B": "16",
+    "C": "10",
+    "D": "1.6"
+   },
+   "answer": "A",
+   "explanation": "S = 1 / (0.1 + 0.9/16) = 1 / 0.15625 = 6.4.",
+   "why": {
+    "A": "Correct: S = 1 / (0.1 + 0.9/16) = 1 / 0.15625 = 6.4.",
+    "B": "16 would require a fully parallel program. The right reasoning here: s = 1 / (0.1 + 0.9/16) = 1 / 0.15625 = 6.4.",
+    "C": "10 is the asymptotic limit 1/0.1 reached only with infinite processors.",
+    "D": "1.6 uses 16 × 0.1 incorrectly and has no basis in the formula."
+   },
+   "topic": "Performance Analysis, Scalability and Power"
+  },
+  {
+   "id": "prf-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Gustafson's law with serial fraction s = 0.1 on p = 16 processors gives scaled speedup:",
+   "options": {
+    "A": "14.5",
+    "B": "6.4",
+    "C": "16",
+    "D": "1.6"
+   },
+   "answer": "A",
+   "explanation": "S = p − s (p − 1) = 16 − 0.1 × 15 = 14.5.",
+   "why": {
+    "A": "Correct: S = p − s (p − 1) = 16 − 0.1 × 15 = 14.5.",
+    "B": "6.4 is the Amdahl fixed-size speedup for the same fraction. The right reasoning here: s = p − s (p − 1) = 16 − 0.1 × 15 = 14.5.",
+    "C": "16 would be ideal speedup with no serial part. The right reasoning here: s = p − s (p − 1) = 16 − 0.1 × 15 = 14.5.",
+    "D": "1.6 is the serial contribution only (0.1 × 16). The right reasoning here: s = p − s (p − 1) = 16 − 0.1 × 15 = 14.5."
+   },
+   "topic": "Performance Analysis, Scalability and Power"
+  },
+  {
+   "id": "prf-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A program takes 100 s serially and 20 s on 8 processors. What is the efficiency?",
+   "options": {
+    "A": "62.5%",
+    "B": "40%",
+    "C": "5%",
+    "D": "100%"
+   },
+   "answer": "A",
+   "explanation": "Speedup = 100/20 = 5 and efficiency = 5/8 = 62.5%.",
+   "why": {
+    "A": "Correct: Speedup = 100/20 = 5 and efficiency = 5/8 = 62.5%.",
+    "B": "40% would divide 100 by 250 and has no basis in the data. The right reasoning here: speedup = 100/20 = 5 and efficiency = 5/8 = 62.5%.",
+    "C": "5% mixes up the ratio; 5 is the speedup, not a percentage. The right reasoning here: speedup = 100/20 = 5 and efficiency = 5/8 = 62.5%.",
+    "D": "100% would require a speedup of 8, i.e. 12.5 s. The right reasoning here: speedup = 100/20 = 5 and efficiency = 5/8 = 62.5%."
+   },
+   "topic": "Performance Analysis, Scalability and Power"
+  },
+  {
+   "id": "prf-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "What is strong scaling?",
+   "options": {
+    "A": "Fixed total problem size while processors increase",
+    "B": "Problem size grows with processors",
+    "C": "Fixed number of processors",
+    "D": "Constant time for any size"
+   },
+   "answer": "A",
+   "explanation": "Strong scaling measures how run time shrinks for the same problem as more processors are added.",
+   "why": {
+    "A": "Correct: Strong scaling measures how run time shrinks for the same problem as more processors are added.",
+    "B": "Growing the problem with processors is weak scaling. The right reasoning here: strong scaling measures how run time shrinks for the same problem as more processors are added.",
+    "C": "Fixing processors is not a scaling study. The right reasoning here: strong scaling measures how run time shrinks for the same problem as more processors are added.",
+    "D": "Time cannot stay constant for arbitrary sizes without growing resources."
+   },
+   "topic": "Performance Analysis, Scalability and Power"
+  },
+  {
+   "id": "prf-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "Which relationship explains why dynamic power grows quickly with frequency in practice?",
+   "options": {
+    "A": "P ∝ C V² f and higher f typically needs higher V",
+    "B": "P ∝ 1/f",
+    "C": "P is independent of voltage",
+    "D": "P ∝ number of files"
+   },
+   "answer": "A",
+   "explanation": "Raising frequency usually requires a higher voltage, so power rises faster than linearly.",
+   "why": {
+    "A": "Correct: Raising frequency usually requires a higher voltage, so power rises faster than linearly.",
+    "B": "Power does not fall with frequency. The right reasoning here: raising frequency usually requires a higher voltage, so power rises faster than linearly.",
+    "C": "Voltage squared appears in the formula, so power depends on it.",
+    "D": "Files are unrelated to dynamic CPU power. The right reasoning here: raising frequency usually requires a higher voltage, so power rises faster than linearly."
+   },
+   "topic": "Performance Analysis, Scalability and Power"
+  },
+  {
+   "id": "prf-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "What is speedup?",
+   "options": {
+    "A": "Serial execution time divided by parallel execution time",
+    "B": "Parallel time divided by serial time",
+    "C": "Number of cores",
+    "D": "Clock frequency ratio"
+   },
+   "answer": "A",
+   "explanation": "S = T1 / Tp, how many times faster the parallel run is.",
+   "why": {
+    "A": "Correct: S = T1 / Tp, how many times faster the parallel run is.",
+    "B": "This inverted ratio gives values below 1 for faster parallel runs.",
+    "C": "Core count is only the ideal limit of speedup. The right reasoning here: s = T1 / Tp, how many times faster the parallel run is.",
+    "D": "Frequency ratios may differ from speedup due to overheads. The right reasoning here: s = T1 / Tp, how many times faster the parallel run is."
+   },
+   "topic": "Performance Analysis, Scalability and Power"
+  },
+  {
+   "id": "prf-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A job on 4 processors has speedup 3.2. Which overhead likely explains efficiency of 80%?",
+   "options": {
+    "A": "Communication and load imbalance",
+    "B": "Faster clock",
+    "C": "More cache",
+    "D": "Larger memory"
+   },
+   "answer": "A",
+   "explanation": "Efficiency = 3.2/4 = 0.8; the lost 20% comes from overheads like communication, synchronisation and imbalance.",
+   "why": {
+    "A": "Correct: Efficiency = 3.2/4 = 0.8; the lost 20% comes from overheads like communication, synchronisation and imbalance.",
+    "B": "A faster clock would help the single-processor run equally. The right reasoning here: efficiency = 3.2/4 = 0.8; the lost 20% comes from overheads like communication, synchronisation and imbalance.",
+    "C": "More cache is not an overhead. The right reasoning here: efficiency = 3.2/4 = 0.8; the lost 20% comes from overheads like communication, synchronisation and imbalance.",
+    "D": "Larger memory is not an overhead of parallel execution. The right reasoning here: efficiency = 3.2/4 = 0.8; the lost 20% comes from overheads like communication, synchronisation and imbalance."
+   },
+   "topic": "Performance Analysis, Scalability and Power"
+  },
+  {
+   "id": "prf-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "If a program's serial fraction is 5%, what is the maximum speedup by Amdahl's law regardless of processors?",
+   "options": {
+    "A": "20",
+    "B": "5",
+    "C": "95",
+    "D": "Infinite"
+   },
+   "answer": "A",
+   "explanation": "The limit is 1/0.05 = 20 as p grows without bound.",
+   "why": {
+    "A": "Correct: The limit is 1/0.05 = 20 as p grows without bound.",
+    "B": "5 is the serial percentage, not the speedup bound. The right reasoning here: the limit is 1/0.05 = 20 as p grows without bound.",
+    "C": "95 is the parallel percentage. The right reasoning here: the limit is 1/0.05 = 20 as p grows without bound.",
+    "D": "Infinite speedup would require no serial part. The right reasoning here: the limit is 1/0.05 = 20 as p grows without bound."
+   },
+   "topic": "Performance Analysis, Scalability and Power"
+  },
+  {
+   "id": "prf-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "Isoefficiency analysis tells us:",
+   "options": {
+    "A": "How the problem size must grow with processors to keep efficiency constant",
+    "B": "The clock speed needed",
+    "C": "The number of cache misses",
+    "D": "The power consumed"
+   },
+   "answer": "A",
+   "explanation": "It relates problem size to processor count to maintain constant efficiency, indicating scalability.",
+   "why": {
+    "A": "Correct: It relates problem size to processor count to maintain constant efficiency, indicating scalability.",
+    "B": "Clock speed is not an output of isoefficiency analysis. The right reasoning here: it relates problem size to processor count to maintain constant efficiency, indicating scalability.",
+    "C": "Cache misses are counted by profilers. The right reasoning here: it relates problem size to processor count to maintain constant efficiency, indicating scalability.",
+    "D": "Power is measured separately. The right reasoning here: it relates problem size to processor count to maintain constant efficiency, indicating scalability."
+   },
+   "topic": "Performance Analysis, Scalability and Power"
+  }
+ ]
+}

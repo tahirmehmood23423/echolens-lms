@@ -1,0 +1,366 @@
+{
+ "course": "CARCH",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "cm-001",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Machine A runs a program in 10 s with a 2 GHz clock and CPI 2. Machine B has CPI 1.5 and runs the same instruction count in 10 s. What is B's clock rate?",
+   "options": {
+    "A": "1.5 GHz",
+    "B": "2 GHz",
+    "C": "3 GHz",
+    "D": "2.67 GHz"
+   },
+   "answer": "A",
+   "explanation": "Equal time and IC mean CPI/f is equal: 2/2 GHz = 1.5/f, so f = 1.5 GHz.",
+   "why": {
+    "A": "Correct: Equal time and IC mean CPI/f is equal: 2/2 GHz = 1.5/f, so f = 1.5 GHz.",
+    "B": "2 GHz is A's clock; B has a lower CPI, so it needs a lower clock to take the same time.",
+    "C": "3 GHz would make B faster than A, but both take 10 s. The right reasoning here: equal time and IC mean CPI/f is equal: 2/2 GHz = 1.5/f, so f = 1.5 GHz.",
+    "D": "2.67 GHz comes from inverting the ratio (2/1.5 × 2), which is the wrong direction for lower CPI."
+   },
+   "topic": "Fundamentals, Performance and Energy"
+  },
+  {
+   "id": "cm-002",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A program spends 25% of its time in a part that is made 5× faster. What is the overall speedup (two decimals)?",
+   "options": {
+    "A": "1.25",
+    "B": "1.20",
+    "C": "5.00",
+    "D": "1.33"
+   },
+   "answer": "A",
+   "explanation": "Speedup = 1 / (0.75 + 0.25/5) = 1 / 0.8 = 1.25.",
+   "why": {
+    "A": "Correct: Speedup = 1 / (0.75 + 0.25/5) = 1 / 0.8 = 1.25.",
+    "B": "1.20 results from 1/(0.75+0.25/... ) with a different denominator and does not match 0.8.",
+    "C": "5.00 would apply to the whole program, but only a quarter of the time is improved.",
+    "D": "1.33 would correspond to a 50% share improved by a larger factor, not this case."
+   },
+   "topic": "Fundamentals, Performance and Energy"
+  },
+  {
+   "id": "cm-003",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does the RISC-V instruction \"slli x5, x6, 3\" compute?",
+   "options": {
+    "A": "x5 = x6 × 8",
+    "B": "x5 = x6 + 3",
+    "C": "x5 = x6 / 8",
+    "D": "x5 = x6 × 3"
+   },
+   "answer": "A",
+   "explanation": "Shifting left by 3 multiplies by 2^3 = 8.",
+   "why": {
+    "A": "Correct: Shifting left by 3 multiplies by 2^3 = 8.",
+    "B": "Adding 3 would be addi, not a shift. The right reasoning here: shifting left by 3 multiplies by 2^3 = 8.",
+    "C": "Division by 8 would be a right shift (srli or srai). The right reasoning here: shifting left by 3 multiplies by 2^3 = 8.",
+    "D": "Multiplying by 3 is not a power-of-two shift and would need a multiply or add sequence."
+   },
+   "topic": "Instruction Set Architecture (RISC-V / MIPS)"
+  },
+  {
+   "id": "cm-004",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A leaf function modifies only temporary registers t0–t2 and does not call other functions. What does it need to save on the stack?",
+   "options": {
+    "A": "Nothing",
+    "B": "ra and all t registers",
+    "C": "s0 to s11",
+    "D": "The stack pointer"
+   },
+   "answer": "A",
+   "explanation": "Temporaries are caller-saved, and a leaf function never overwrites ra, so no spill is required.",
+   "why": {
+    "A": "Correct: Temporaries are caller-saved, and a leaf function never overwrites ra, so no spill is required.",
+    "B": "ra is only overwritten when the function itself makes calls, which a leaf function does not.",
+    "C": "Saved registers s0–s11 need saving only if the function uses them, and it does not.",
+    "D": "The stack pointer is restored by the epilogue only if it was modified, and no frame is needed here."
+   },
+   "topic": "Instruction Set Architecture (RISC-V / MIPS)"
+  },
+  {
+   "id": "cm-005",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which format would RISC-V use for sw x5, 12(x6)?",
+   "options": {
+    "A": "S-type",
+    "B": "I-type",
+    "C": "R-type",
+    "D": "B-type"
+   },
+   "answer": "A",
+   "explanation": "Stores have a base register, a source register and a split 12-bit offset, which is the S-type layout.",
+   "why": {
+    "A": "Correct: Stores have a base register, a source register and a split 12-bit offset, which is the S-type layout.",
+    "B": "I-type has an rd field, which a store does not need, and is used for loads.",
+    "C": "R-type uses three registers and no immediate. The right reasoning here: stores have a base register, a source register and a split 12-bit offset, which is the S-type layout.",
+    "D": "B-type is for conditional branches and encodes a branch offset in multiples of 2."
+   },
+   "topic": "Instruction Formats, Addressing Modes, RISC vs CISC"
+  },
+  {
+   "id": "cm-006",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which of these is typically associated with CISC rather than RISC?",
+   "options": {
+    "A": "Memory operands in arithmetic instructions",
+    "B": "Fixed 32-bit instruction length",
+    "C": "Large uniform register file with load/store only",
+    "D": "Simple, regular decoding"
+   },
+   "answer": "A",
+   "explanation": "CISC ISAs such as x86 allow ALU instructions to read or write memory directly.",
+   "why": {
+    "A": "Correct: CISC ISAs such as x86 allow ALU instructions to read or write memory directly.",
+    "B": "Fixed 32-bit length is a hallmark of classic RISC designs. The right reasoning here: cISC ISAs such as x86 allow ALU instructions to read or write memory directly.",
+    "C": "A load/store architecture with a large uniform register file is typical of RISC.",
+    "D": "Simple, regular decoding follows from fixed formats in RISC. The right reasoning here: cISC ISAs such as x86 allow ALU instructions to read or write memory directly."
+   },
+   "topic": "Instruction Formats, Addressing Modes, RISC vs CISC"
+  },
+  {
+   "id": "cm-007",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the single-precision representation of the value −1.0?",
+   "options": {
+    "A": "0xBF800000",
+    "B": "0x3F800000",
+    "C": "0xC0000000",
+    "D": "0x80000000"
+   },
+   "answer": "A",
+   "explanation": "Sign 1, exponent 127 (01111111), fraction 0 gives 1 011 1111 1000... = 0xBF800000.",
+   "why": {
+    "A": "Correct: Sign 1, exponent 127 (01111111), fraction 0 gives 1 011 1111 1000... = 0xBF800000.",
+    "B": "0x3F800000 is +1.0 because the sign bit is 0. The right reasoning here: sign 1, exponent 127 (01111111), fraction 0 gives 1 011 1111 1000... = 0xBF800000.",
+    "C": "0xC0000000 is −2.0, since the exponent is 128. The right reasoning here: sign 1, exponent 127 (01111111), fraction 0 gives 1 011 1111 1000... = 0xBF800000.",
+    "D": "0x80000000 is −0.0 as exponent and fraction are zero. The right reasoning here: sign 1, exponent 127 (01111111), fraction 0 gives 1 011 1111 1000... = 0xBF800000."
+   },
+   "topic": "Computer Arithmetic and IEEE 754 Floating Point"
+  },
+  {
+   "id": "cm-008",
+   "slot": "mock",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Adding two 8-bit two's complement numbers 01100100 (100) and 01100100 (100) gives 11001000. What does this indicate?",
+   "options": {
+    "A": "Signed overflow",
+    "B": "A correct result of 200",
+    "C": "A carry that proves the sum is right",
+    "D": "Underflow"
+   },
+   "answer": "A",
+   "explanation": "The sum 200 exceeds 127, so the result wraps to −56 (11001000), which is signed overflow.",
+   "why": {
+    "A": "Correct: The sum 200 exceeds 127, so the result wraps to −56 (11001000), which is signed overflow.",
+    "B": "200 is not representable in 8-bit two's complement and the pattern is read as −56.",
+    "C": "There is no carry out here, and a carry would not prove a signed result correct anyway.",
+    "D": "Underflow refers to results too small to represent in magnitude or too negative, not a positive sum that wraps."
+   },
+   "topic": "Computer Arithmetic and IEEE 754 Floating Point"
+  },
+  {
+   "id": "cm-009",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which instruction type uses all five stages (IF, ID, EX, MEM, WB) in a classic pipeline?",
+   "options": {
+    "A": "lw",
+    "B": "sw",
+    "C": "beq",
+    "D": "j"
+   },
+   "answer": "A",
+   "explanation": "A load fetches, decodes, computes its address, reads memory and writes the register.",
+   "why": {
+    "A": "Correct: A load fetches, decodes, computes its address, reads memory and writes the register.",
+    "B": "A store has no register write-back, so it does not need the WB stage.",
+    "C": "A branch does not access data memory or write a register. The right reasoning here: a load fetches, decodes, computes its address, reads memory and writes the register.",
+    "D": "A jump does not use data memory or write a register in the same way."
+   },
+   "topic": "Datapath and Control: Single-Cycle and Multi-Cycle"
+  },
+  {
+   "id": "cm-010",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A 4-stage pipeline has stage delays 150, 100, 200 and 120 ps. What is the maximum clock rate, ignoring register overhead?",
+   "options": {
+    "A": "5 GHz",
+    "B": "8.3 GHz",
+    "C": "6.7 GHz",
+    "D": "2.1 GHz"
+   },
+   "answer": "A",
+   "explanation": "The clock period is set by the slowest stage, 200 ps, so f = 1/200 ps = 5 GHz.",
+   "why": {
+    "A": "Correct: The clock period is set by the slowest stage, 200 ps, so f = 1/200 ps = 5 GHz.",
+    "B": "8.3 GHz would correspond to the 120 ps stage and ignores the 200 ps stage.",
+    "C": "6.7 GHz would correspond to a 150 ps period, which the 200 ps stage cannot meet.",
+    "D": "2.1 GHz corresponds to the sum of the stage delays (570 ps), the unpipelined period."
+   },
+   "topic": "Pipelining and Hazards"
+  },
+  {
+   "id": "cm-011",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which of these removes a RAW hazard between two consecutive ALU instructions in a pipeline?",
+   "options": {
+    "A": "Forwarding from EX/MEM to the ALU input",
+    "B": "Increasing the cache size",
+    "C": "Using a bigger register file",
+    "D": "Predicting the branch"
+   },
+   "answer": "A",
+   "explanation": "The first result is passed straight from the EX/MEM register to the ALU input of the following instruction.",
+   "why": {
+    "A": "Correct: The first result is passed straight from the EX/MEM register to the ALU input of the following instruction.",
+    "B": "Cache size does not affect register dependences. The right reasoning here: the first result is passed straight from the EX/MEM register to the ALU input of the following instruction.",
+    "C": "A bigger register file does not make results arrive earlier. The right reasoning here: the first result is passed straight from the EX/MEM register to the ALU input of the following instruction.",
+    "D": "Branch prediction handles control hazards, not data hazards. The right reasoning here: the first result is passed straight from the EX/MEM register to the ALU input of the following instruction."
+   },
+   "topic": "Forwarding, Stalls and Branch Prediction"
+  },
+  {
+   "id": "cm-012",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "A 2-way set-associative cache has 4 sets. Memory block address 13 maps to which set?",
+   "options": {
+    "A": "1",
+    "B": "0",
+    "C": "2",
+    "D": "3"
+   },
+   "answer": "A",
+   "explanation": "The set index is block address mod number of sets: 13 mod 4 = 1.",
+   "why": {
+    "A": "Correct: The set index is block address mod number of sets: 13 mod 4 = 1.",
+    "B": "Set 0 would be chosen for addresses divisible by 4, but 13 mod 4 = 1.",
+    "C": "Set 2 would hold block addresses like 10 or 14. The right reasoning here: the set index is block address mod number of sets: 13 mod 4 = 1.",
+    "D": "Set 3 would hold block addresses like 11 or 15. The right reasoning here: the set index is block address mod number of sets: 13 mod 4 = 1."
+   },
+   "topic": "Memory Hierarchy and Caches"
+  },
+  {
+   "id": "cm-013",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Why is a TLB miss cheaper than a page fault?",
+   "options": {
+    "A": "A TLB miss needs only a page-table walk in memory, while a page fault needs disk access",
+    "B": "They cost the same",
+    "C": "A page fault never involves the OS",
+    "D": "A TLB miss always crashes the program"
+   },
+   "answer": "A",
+   "explanation": "A page-table walk takes a few memory accesses (nanoseconds), while fetching a page from disk takes milliseconds.",
+   "why": {
+    "A": "Correct: A page-table walk takes a few memory accesses (nanoseconds), while fetching a page from disk takes milliseconds.",
+    "B": "They differ by orders of magnitude in cost, so the same-cost claim is wrong.",
+    "C": "The OS handles page faults, so excluding it contradicts how faults are serviced.",
+    "D": "A TLB miss is a normal event and just triggers a translation lookup in the page table."
+   },
+   "topic": "Virtual Memory, Page Tables and TLBs"
+  },
+  {
+   "id": "cm-014",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "In a write-invalidate snooping protocol, a core holds a block in the Shared state and then writes to it. Which state does the block move to in that core?",
+   "options": {
+    "A": "Modified",
+    "B": "Exclusive",
+    "C": "Shared",
+    "D": "Invalid"
+   },
+   "answer": "A",
+   "explanation": "After broadcasting an invalidate, the writer holds the only copy and it differs from memory, so the state becomes Modified.",
+   "why": {
+    "A": "Correct: After broadcasting an invalidate, the writer holds the only copy and it differs from memory, so the state becomes Modified.",
+    "B": "Exclusive means the copy is the only one but still clean, and a written block is dirty.",
+    "C": "Staying Shared would leave other caches with stale copies, which the invalidate prevents.",
+    "D": "The writer's own copy stays valid; the other caches' copies are the ones that become Invalid."
+   },
+   "topic": "Thread-Level Parallelism: Multicore and Cache Coherence"
+  },
+  {
+   "id": "cm-015",
+   "slot": "mock",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which structure ensures that instructions finish in program order even though they execute out of order?",
+   "options": {
+    "A": "Reorder buffer",
+    "B": "Branch target buffer",
+    "C": "Translation lookaside buffer",
+    "D": "Victim cache"
+   },
+   "answer": "A",
+   "explanation": "Completed results wait in the ROB until all older instructions finish, then commit in order.",
+   "why": {
+    "A": "Correct: Completed results wait in the ROB until all older instructions finish, then commit in order.",
+    "B": "The BTB caches branch targets, not completion order. The right reasoning here: completed results wait in the ROB until all older instructions finish, then commit in order.",
+    "C": "The TLB caches address translations. The right reasoning here: completed results wait in the ROB until all older instructions finish, then commit in order.",
+    "D": "A victim cache holds blocks evicted from a cache and does not control instruction ordering."
+   },
+   "topic": "Data-Level Parallelism: Vector, SIMD and GPU"
+  }
+ ]
+}

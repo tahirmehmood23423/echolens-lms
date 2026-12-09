@@ -1,0 +1,246 @@
+{
+ "course": "TAFL",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "utm-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What does a Universal Turing Machine do?",
+   "options": {
+    "A": "Simulates any TM given its encoding and input",
+    "B": "Solves the halting problem",
+    "C": "Accepts every language",
+    "D": "Runs only on empty input"
+   },
+   "answer": "A",
+   "explanation": "The UTM takes <M, w> and simulates M on w, serving as a model of a stored-program computer.",
+   "why": {
+    "A": "Correct: The UTM takes <M, w> and simulates M on w, serving as a model of a stored-program computer.",
+    "B": "The halting problem is undecidable; a UTM can only simulate, and may run forever.",
+    "C": "No machine accepts every language; the UTM accepts only a particular language of accepted pairs.",
+    "D": "The UTM takes a machine description and input; it is not restricted to empty input."
+   },
+   "topic": "TM Encoding, the Universal Turing Machine and Decidability"
+  },
+  {
+   "id": "utm-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is the halting problem?",
+   "options": {
+    "A": "Decide whether a given TM halts on a given input",
+    "B": "Decide whether a TM has more than one state",
+    "C": "Decide whether a string is in a regular language",
+    "D": "Decide whether a program compiles"
+   },
+   "answer": "A",
+   "explanation": "HALT = {<M,w> | M halts on w}; it is r.e. but undecidable.",
+   "why": {
+    "A": "Correct: HALT = {<M,w> | M halts on w}; it is r.e. but undecidable.",
+    "B": "Counting states is trivial by inspecting the description and is not the halting question.",
+    "C": "Membership in a regular language is decidable by simply running a DFA on the input, so it is both recognisable and decidable.",
+    "D": "Compilation is a syntactic check, not about whether execution terminates."
+   },
+   "topic": "TM Encoding, the Universal Turing Machine and Decidability"
+  },
+  {
+   "id": "utm-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which proof technique shows the halting problem is undecidable?",
+   "options": {
+    "A": "Diagonalisation (contradiction)",
+    "B": "Pumping lemma",
+    "C": "Induction on grammar size",
+    "D": "Subset construction"
+   },
+   "answer": "A",
+   "explanation": "Assuming a halting decider H, build D that does the opposite of H(D,D) and so reach a contradiction.",
+   "why": {
+    "A": "Correct: Assuming a halting decider H, build D that does the opposite of H(D,D) and so reach a contradiction.",
+    "B": "The pumping lemma proves non-regularity of languages, not undecidability.",
+    "C": "Induction on grammars establishes properties of derivations, not undecidability.",
+    "D": "Subset construction converts NFAs to DFAs and is irrelevant to Turing machines."
+   },
+   "topic": "TM Encoding, the Universal Turing Machine and Decidability"
+  },
+  {
+   "id": "utm-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "If problem A reduces to problem B (A ≤ B) and A is undecidable, what follows?",
+   "options": {
+    "A": "B is undecidable",
+    "B": "B is decidable",
+    "C": "A is decidable",
+    "D": "Nothing can be said"
+   },
+   "answer": "A",
+   "explanation": "A decider for B would give a decider for A through the reduction, contradicting A's undecidability.",
+   "why": {
+    "A": "Correct: A decider for B would give a decider for A through the reduction, contradicting A's undecidability.",
+    "B": "A decidable B would imply decidable A by composing the reduction with the decider, a contradiction.",
+    "C": "A is given as undecidable in the premise, so concluding that A is decidable contradicts what is assumed.",
+    "D": "The reduction direction forces the conclusion, so \"nothing\" misses the standard inference."
+   },
+   "topic": "TM Encoding, the Universal Turing Machine and Decidability"
+  },
+  {
+   "id": "utm-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which of the following is undecidable?",
+   "options": {
+    "A": "Whether a TM accepts the empty string",
+    "B": "Whether a DFA accepts the empty string",
+    "C": "Whether a CFG generates any string",
+    "D": "Whether two DFAs are equivalent"
+   },
+   "answer": "A",
+   "explanation": "Acceptance for TMs reduces from halting and is undecidable, and such a property of the language of a TM follows Rice's theorem.",
+   "why": {
+    "A": "Correct: Acceptance for TMs reduces from halting and is undecidable, and such a property of the language of a TM follows Rice's theorem.",
+    "B": "A DFA accepts ε iff its start state is accepting, which is checked instantly.",
+    "C": "CFG emptiness is decidable by checking whether the start symbol is generating.",
+    "D": "DFA equivalence is decidable by minimisation or by testing the symmetric difference for emptiness."
+   },
+   "topic": "TM Encoding, the Universal Turing Machine and Decidability"
+  },
+  {
+   "id": "utm-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "What does Rice's theorem say?",
+   "options": {
+    "A": "Every non-trivial semantic property of TM languages is undecidable",
+    "B": "Every property of TMs is decidable",
+    "C": "Only trivial properties are undecidable",
+    "D": "All TM properties are r.e."
+   },
+   "answer": "A",
+   "explanation": "Any property of the language a TM accepts that some but not all TMs have is undecidable.",
+   "why": {
+    "A": "Correct: Any property of the language a TM accepts that some but not all TMs have is undecidable.",
+    "B": "Many properties are undecidable, so \"every property is decidable\" is false.",
+    "C": "Trivial properties (true for all or none) are decidable; the theorem is about non-trivial ones.",
+    "D": "Not all properties are even recursively enumerable; the complement of the halting problem is not r.e."
+   },
+   "topic": "TM Encoding, the Universal Turing Machine and Decidability"
+  },
+  {
+   "id": "utm-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "A language is recursively enumerable but not recursive. What can we say about its complement?",
+   "options": {
+    "A": "The complement is not recursively enumerable",
+    "B": "The complement is recursive",
+    "C": "The complement is regular",
+    "D": "The complement is finite"
+   },
+   "answer": "A",
+   "explanation": "If both L and complement were r.e., L would be recursive, so the complement cannot be r.e.",
+   "why": {
+    "A": "Correct: If both L and complement were r.e., L would be recursive, so the complement cannot be r.e.",
+    "B": "If the complement were recursive then L would be recursive as well, contradicting the premise.",
+    "C": "A non-recursive language has an unbounded and complex complement, so it cannot be regular.",
+    "D": "Finite languages are recursive, so the complement being finite would make L recursive too."
+   },
+   "topic": "TM Encoding, the Universal Turing Machine and Decidability"
+  },
+  {
+   "id": "utm-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "How is a TM typically encoded so that a UTM can read it?",
+   "options": {
+    "A": "As a string over a fixed alphabet such as binary",
+    "B": "As a drawing",
+    "C": "As a diagram only",
+    "D": "As an infinite tape"
+   },
+   "answer": "A",
+   "explanation": "States, symbols and transitions are written as a finite string so the machine is itself valid input to another machine.",
+   "why": {
+    "A": "Correct: States, symbols and transitions are written as a finite string so the machine is itself valid input to another machine.",
+    "B": "A UTM works with strings on its tape, not images or drawings. The right reasoning here: states, symbols and transitions are written as a finite string so the machine is itself valid input to another machine.",
+    "C": "Diagrams are not input strings; the encoding must be textual. The right reasoning here: states, symbols and transitions are written as a finite string so the machine is itself valid input to another machine.",
+    "D": "A finite description is needed; an infinite tape is not an encoding."
+   },
+   "topic": "TM Encoding, the Universal Turing Machine and Decidability"
+  },
+  {
+   "id": "utm-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Why can there be only countably many Turing machines?",
+   "options": {
+    "A": "Each TM has a finite string encoding, and finite strings are countable",
+    "B": "TMs are always finite",
+    "C": "There are uncountably many alphabets",
+    "D": "Because the tape is infinite"
+   },
+   "answer": "A",
+   "explanation": "Every TM description is a finite string over a finite alphabet, and the set of all finite strings is countably infinite.",
+   "why": {
+    "A": "Correct: Every TM description is a finite string over a finite alphabet, and the set of all finite strings is countably infinite.",
+    "B": "Being \"finite\" is false, as there are infinitely many different TMs.",
+    "C": "The encoding alphabet is fixed, so alphabets do not add uncountability.",
+    "D": "Tape length is irrelevant to counting descriptions; machines are counted by their finite descriptions."
+   },
+   "topic": "TM Encoding, the Universal Turing Machine and Decidability"
+  },
+  {
+   "id": "utm-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which language is Turing-recognisable but not decidable?",
+   "options": {
+    "A": "The halting language HALT",
+    "B": "Any regular language",
+    "C": "Any context-free language",
+    "D": "The empty language"
+   },
+   "answer": "A",
+   "explanation": "HALT is accepted by simulating the machine, but no TM always halts to decide it.",
+   "why": {
+    "A": "Correct: HALT is accepted by simulating the machine, but no TM always halts to decide it.",
+    "B": "Regular languages are decidable because a DFA always halts after reading the input, so they are not merely recognisable.",
+    "C": "Context-free languages are decidable using CYK or a PDA simulation.",
+    "D": "The empty language is decidable; a TM can reject every input immediately."
+   },
+   "topic": "TM Encoding, the Universal Turing Machine and Decidability"
+  }
+ ]
+}

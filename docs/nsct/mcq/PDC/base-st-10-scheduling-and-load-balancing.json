@@ -1,0 +1,246 @@
+{
+ "course": "PDC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "sch-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What is the aim of load balancing?",
+   "options": {
+    "A": "Distribute work so all processors finish at about the same time",
+    "B": "Increase memory",
+    "C": "Reduce threads",
+    "D": "Avoid communication entirely"
+   },
+   "answer": "A",
+   "explanation": "Balanced load reduces idle time, shortening the makespan.",
+   "why": {
+    "A": "Correct: Balanced load reduces idle time, shortening the makespan.",
+    "B": "Memory size is a hardware property. The right reasoning here: balanced load reduces idle time, shortening the makespan.",
+    "C": "Fewer threads does not by itself balance work. The right reasoning here: balanced load reduces idle time, shortening the makespan.",
+    "D": "Communication cannot be avoided entirely in most parallel programs."
+   },
+   "topic": "Scheduling and Load Balancing"
+  },
+  {
+   "id": "sch-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "When is dynamic load balancing preferred over static?",
+   "options": {
+    "A": "When task costs are unpredictable or vary at run time",
+    "B": "When all tasks cost the same",
+    "C": "When there is one processor",
+    "D": "When there are no tasks"
+   },
+   "answer": "A",
+   "explanation": "Dynamic schemes adapt by assigning work on demand.",
+   "why": {
+    "A": "Correct: Dynamic schemes adapt by assigning work on demand.",
+    "B": "Uniform costs suit static partitioning. The right reasoning here: dynamic schemes adapt by assigning work on demand.",
+    "C": "One processor needs no balancing. The right reasoning here: dynamic schemes adapt by assigning work on demand.",
+    "D": "Without tasks there is nothing to balance. The right reasoning here: dynamic schemes adapt by assigning work on demand."
+   },
+   "topic": "Scheduling and Load Balancing"
+  },
+  {
+   "id": "sch-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Four tasks with times 7, 5, 4, 2 are assigned to 2 identical processors to minimise makespan. What is the best makespan?",
+   "options": {
+    "A": "9",
+    "B": "11",
+    "C": "10",
+    "D": "8"
+   },
+   "answer": "A",
+   "explanation": "Assign {7,2} and {5,4}: both sums are 9, and total 18/2 = 9 is the lower bound.",
+   "why": {
+    "A": "Correct: Assign {7,2} and {5,4}: both sums are 9, and total 18/2 = 9 is the lower bound.",
+    "B": "11 would come from {7,4} and {5,2}, which is unbalanced. The right reasoning here: assign {7,2} and {5,4}: both sums are 9, and total 18/2 = 9 is the lower bound.",
+    "C": "10 is not optimal when a 9/9 split exists. The right reasoning here: assign {7,2} and {5,4}: both sums are 9, and total 18/2 = 9 is the lower bound.",
+    "D": "8 is below the lower bound 18/2 = 9, which is impossible. The right reasoning here: assign {7,2} and {5,4}: both sums are 9, and total 18/2 = 9 is the lower bound."
+   },
+   "topic": "Scheduling and Load Balancing"
+  },
+  {
+   "id": "sch-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What does work stealing do?",
+   "options": {
+    "A": "Idle processors take tasks from busy processors' queues",
+    "B": "Processors share a single global lock",
+    "C": "Tasks are sorted by size",
+    "D": "The OS removes work"
+   },
+   "answer": "A",
+   "explanation": "It balances load dynamically with low overhead, since stealing happens only when a worker is idle.",
+   "why": {
+    "A": "Correct: It balances load dynamically with low overhead, since stealing happens only when a worker is idle.",
+    "B": "A global lock is a bottleneck and is not how stealing works. The right reasoning here: it balances load dynamically with low overhead, since stealing happens only when a worker is idle.",
+    "C": "Sorting is a separate heuristic and not stealing. The right reasoning here: it balances load dynamically with low overhead, since stealing happens only when a worker is idle.",
+    "D": "The OS does not delete tasks. The right reasoning here: it balances load dynamically with low overhead, since stealing happens only when a worker is idle."
+   },
+   "topic": "Scheduling and Load Balancing"
+  },
+  {
+   "id": "sch-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which OpenMP schedule suits iterations with highly uneven costs?",
+   "options": {
+    "A": "dynamic",
+    "B": "static with default chunk",
+    "C": "Always serial",
+    "D": "Reverse"
+   },
+   "answer": "A",
+   "explanation": "Dynamic scheduling lets free threads take the next chunk, balancing uneven iterations.",
+   "why": {
+    "A": "Correct: Dynamic scheduling lets free threads take the next chunk, balancing uneven iterations.",
+    "B": "Static assigns fixed blocks and can leave some threads with all the expensive iterations.",
+    "C": "Serial execution gives no parallel benefit. The right reasoning here: dynamic scheduling lets free threads take the next chunk, balancing uneven iterations.",
+    "D": "Reverse is not an OpenMP schedule kind. The right reasoning here: dynamic scheduling lets free threads take the next chunk, balancing uneven iterations."
+   },
+   "topic": "Scheduling and Load Balancing"
+  },
+  {
+   "id": "sch-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "List scheduling (greedy) assigns each next task to the:",
+   "options": {
+    "A": "Currently least loaded processor",
+    "B": "Most loaded processor",
+    "C": "Random processor",
+    "D": "First processor always"
+   },
+   "answer": "A",
+   "explanation": "Graham's list scheduling gives a makespan within 2 − 1/p of optimal.",
+   "why": {
+    "A": "Correct: Graham's list scheduling gives a makespan within 2 − 1/p of optimal.",
+    "B": "Assigning to the most loaded one increases imbalance. The right reasoning here: graham's list scheduling gives a makespan within 2 − 1/p of optimal.",
+    "C": "Random placement offers no bound. The right reasoning here: graham's list scheduling gives a makespan within 2 − 1/p of optimal.",
+    "D": "Always using the first processor serialises the work. The right reasoning here: graham's list scheduling gives a makespan within 2 − 1/p of optimal."
+   },
+   "topic": "Scheduling and Load Balancing"
+  },
+  {
+   "id": "sch-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Round-robin scheduling of tasks to processors is an example of:",
+   "options": {
+    "A": "Static assignment in cyclic order",
+    "B": "Dynamic balancing",
+    "C": "Work stealing",
+    "D": "Gang scheduling"
+   },
+   "answer": "A",
+   "explanation": "Task i goes to processor i mod p, fixed in advance.",
+   "why": {
+    "A": "Correct: Task i goes to processor i mod p, fixed in advance.",
+    "B": "Dynamic balancing reacts to runtime load. The right reasoning here: task i goes to processor i mod p, fixed in advance.",
+    "C": "Work stealing moves tasks only when idle. The right reasoning here: task i goes to processor i mod p, fixed in advance.",
+    "D": "Gang scheduling runs related threads at the same time. The right reasoning here: task i goes to processor i mod p, fixed in advance."
+   },
+   "topic": "Scheduling and Load Balancing"
+  },
+  {
+   "id": "sch-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is makespan?",
+   "options": {
+    "A": "Total time from start until the last task finishes",
+    "B": "Average task time",
+    "C": "CPU idle time",
+    "D": "Number of tasks"
+   },
+   "answer": "A",
+   "explanation": "It measures completion time of the whole schedule.",
+   "why": {
+    "A": "Correct: It measures completion time of the whole schedule.",
+    "B": "Average task time ignores how tasks are distributed. The right reasoning here: it measures completion time of the whole schedule.",
+    "C": "Idle time is part of the cause, not the definition. The right reasoning here: it measures completion time of the whole schedule.",
+    "D": "The number of tasks is a count, not a time. The right reasoning here: it measures completion time of the whole schedule."
+   },
+   "topic": "Scheduling and Load Balancing"
+  },
+  {
+   "id": "sch-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Why can a centralised task queue become a bottleneck?",
+   "options": {
+    "A": "All processors contend for the same queue lock",
+    "B": "It uses too much disk",
+    "C": "It cannot hold tasks",
+    "D": "It forbids parallelism"
+   },
+   "answer": "A",
+   "explanation": "Contention grows with processor count, motivating distributed queues and stealing.",
+   "why": {
+    "A": "Correct: Contention grows with processor count, motivating distributed queues and stealing.",
+    "B": "Queues are in memory, not disk. The right reasoning here: contention grows with processor count, motivating distributed queues and stealing.",
+    "C": "A queue can hold many tasks. The right reasoning here: contention grows with processor count, motivating distributed queues and stealing.",
+    "D": "Parallel workers can still run; only access is serialised. The right reasoning here: contention grows with processor count, motivating distributed queues and stealing."
+   },
+   "topic": "Scheduling and Load Balancing"
+  },
+  {
+   "id": "sch-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Graham's bound says list scheduling on p processors is within what factor of optimal makespan?",
+   "options": {
+    "A": "2 − 1/p",
+    "B": "p",
+    "C": "1/p",
+    "D": "Exactly optimal"
+   },
+   "answer": "A",
+   "explanation": "The greedy schedule is at most (2 − 1/p) times optimal.",
+   "why": {
+    "A": "Correct: The greedy schedule is at most (2 − 1/p) times optimal.",
+    "B": "p would be a very weak bound. The right reasoning here: the greedy schedule is at most (2 − 1/p) times optimal.",
+    "C": "1/p is below 1 and impossible for a makespan ratio. The right reasoning here: the greedy schedule is at most (2 − 1/p) times optimal.",
+    "D": "The greedy method is not always optimal (the problem is NP-hard)."
+   },
+   "topic": "Scheduling and Load Balancing"
+  }
+ ]
+}

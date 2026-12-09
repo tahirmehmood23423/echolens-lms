@@ -1,0 +1,246 @@
+{
+ "course": "CARCH",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "pip-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "What does pipelining improve?",
+   "options": {
+    "A": "Instruction throughput",
+    "B": "Latency of a single instruction",
+    "C": "Instruction count",
+    "D": "Memory capacity"
+   },
+   "answer": "A",
+   "explanation": "Overlapping stages lets one instruction complete per cycle, though each still takes the full pipeline latency.",
+   "why": {
+    "A": "Correct: Overlapping stages lets one instruction complete per cycle, though each still takes the full pipeline latency.",
+    "B": "The latency of one instruction stays the same or slightly increases due to pipeline register overhead.",
+    "C": "Instruction count depends on the program and ISA, not on the pipeline.",
+    "D": "Memory capacity is a hardware size parameter that pipelining does not alter."
+   },
+   "topic": "Pipelining and Hazards"
+  },
+  {
+   "id": "pip-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "How many cycles does a 5-stage pipeline need to complete 100 instructions with no stalls?",
+   "options": {
+    "A": "104",
+    "B": "500",
+    "C": "100",
+    "D": "105"
+   },
+   "answer": "A",
+   "explanation": "The first instruction takes 5 cycles and each following one completes one cycle later: 5 + 99 = 104.",
+   "why": {
+    "A": "Correct: The first instruction takes 5 cycles and each following one completes one cycle later: 5 + 99 = 104.",
+    "B": "500 would be the time without overlap, five cycles per instruction.",
+    "C": "100 ignores the 4 extra cycles needed to fill the pipeline. The right reasoning here: the first instruction takes 5 cycles and each following one completes one cycle later: 5 + 99 = 104.",
+    "D": "105 adds an extra cycle; the formula is stages + (n − 1) = 5 + 99."
+   },
+   "topic": "Pipelining and Hazards"
+  },
+  {
+   "id": "pip-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Unpipelined stage times total 800 ps; the pipelined design has a slowest stage of 250 ps. For a long program, what is the speedup?",
+   "options": {
+    "A": "3.2",
+    "B": "5",
+    "C": "4",
+    "D": "0.8"
+   },
+   "answer": "A",
+   "explanation": "Steady-state speedup = 800 / 250 = 3.2, limited by the slowest stage rather than the stage count.",
+   "why": {
+    "A": "Correct: Steady-state speedup = 800 / 250 = 3.2, limited by the slowest stage rather than the stage count.",
+    "B": "5 would be the ideal speedup for five equal stages, but the stages are unbalanced.",
+    "C": "4 would apply if the slowest stage were 200 ps, but here it is 250 ps.",
+    "D": "0.8 would be a slowdown, while the pipelined clock is much shorter than the unpipelined one."
+   },
+   "topic": "Pipelining and Hazards"
+  },
+  {
+   "id": "pip-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Which is an example of a structural hazard?",
+   "options": {
+    "A": "Instruction fetch and data memory access using a single shared memory",
+    "B": "A branch whose outcome is unknown",
+    "C": "An instruction using a result from an earlier load",
+    "D": "Two instructions writing the same register"
+   },
+   "answer": "A",
+   "explanation": "A structural hazard happens when two instructions need the same hardware resource in the same cycle.",
+   "why": {
+    "A": "Correct: A structural hazard happens when two instructions need the same hardware resource in the same cycle.",
+    "B": "An unknown branch outcome is a control hazard. The right reasoning here: a structural hazard happens when two instructions need the same hardware resource in the same cycle.",
+    "C": "Using a result from a prior instruction is a data hazard. The right reasoning here: a structural hazard happens when two instructions need the same hardware resource in the same cycle.",
+    "D": "Two writes to the same register is a WAW hazard, a type of data hazard that in-order pipelines avoid."
+   },
+   "topic": "Pipelining and Hazards"
+  },
+  {
+   "id": "pip-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Which sequence has a RAW (read after write) hazard?",
+   "options": {
+    "A": "add x1, x2, x3 followed by sub x4, x1, x5",
+    "B": "add x1, x2, x3 followed by sub x4, x6, x5",
+    "C": "lw x1, 0(x2) followed by sw x7, 0(x8)",
+    "D": "add x1, x2, x3 followed by add x1, x4, x5 only"
+   },
+   "answer": "A",
+   "explanation": "The second instruction reads x1, which the first instruction has not yet written back.",
+   "why": {
+    "A": "Correct: The second instruction reads x1, which the first instruction has not yet written back.",
+    "B": "The second instruction uses x6 and x5, not x1, so it does not depend on the first result.",
+    "C": "The store uses x7 and x8, neither of which is the loaded x1, so there is no dependence.",
+    "D": "Writing the same register twice is WAW, not RAW; no read of x1 occurs."
+   },
+   "topic": "Pipelining and Hazards"
+  },
+  {
+   "id": "pip-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "20% of instructions are loads that stall 1 cycle each; everything else has CPI 1. What is the pipeline CPI?",
+   "options": {
+    "A": "1.2",
+    "B": "1.1",
+    "C": "2.0",
+    "D": "1.02"
+   },
+   "answer": "A",
+   "explanation": "Each load adds 0.2 × 1 stall cycles on average, so CPI = 1 + 0.2 × 1 = 1.2.",
+   "why": {
+    "A": "Correct: Each load adds 0.2 × 1 stall cycles on average, so CPI = 1 + 0.2 × 1 = 1.2.",
+    "B": "1.1 would result from only 10% stalling instructions. The right reasoning here: each load adds 0.2 × 1 stall cycles on average, so CPI = 1 + 0.2 × 1 = 1.2.",
+    "C": "2.0 would need every instruction to stall one cycle. The right reasoning here: each load adds 0.2 × 1 stall cycles on average, so CPI = 1 + 0.2 × 1 = 1.2.",
+    "D": "1.02 would need only 2% of instructions to stall, but the load share is 20%."
+   },
+   "topic": "Pipelining and Hazards"
+  },
+  {
+   "id": "pip-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "20% of instructions are branches with a 2-cycle penalty each time; CPI otherwise 1. What is the CPI if every branch pays the penalty?",
+   "options": {
+    "A": "1.4",
+    "B": "1.2",
+    "C": "2.2",
+    "D": "1.04"
+   },
+   "answer": "A",
+   "explanation": "Branches add 0.2 × 2 penalty cycles on average, so CPI = 1 + 0.2 × 2 = 1.4.",
+   "why": {
+    "A": "Correct: Branches add 0.2 × 2 penalty cycles on average, so CPI = 1 + 0.2 × 2 = 1.4.",
+    "B": "1.2 would correspond to a 1-cycle penalty. The right reasoning here: branches add 0.2 × 2 penalty cycles on average, so CPI = 1 + 0.2 × 2 = 1.4.",
+    "C": "2.2 adds the full penalty to the base CPI as though every instruction were a branch.",
+    "D": "1.04 would result from a 20% share with a 0.2-cycle penalty, not 2 cycles."
+   },
+   "topic": "Pipelining and Hazards"
+  },
+  {
+   "id": "pip-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "easy",
+   "stem": "What are the five classic stages of the RISC pipeline in order?",
+   "options": {
+    "A": "IF, ID, EX, MEM, WB",
+    "B": "ID, IF, EX, MEM, WB",
+    "C": "IF, EX, ID, WB, MEM",
+    "D": "EX, IF, ID, MEM, WB"
+   },
+   "answer": "A",
+   "explanation": "Fetch, decode/register read, execute, memory access and write-back are the standard order.",
+   "why": {
+    "A": "Correct: Fetch, decode/register read, execute, memory access and write-back are the standard order.",
+    "B": "Decode cannot precede fetch, as the instruction must be fetched first.",
+    "C": "Execute needs the register operands read during decode, so EX cannot come before ID.",
+    "D": "Execution cannot begin before fetch and decode, so EX is not first."
+   },
+   "topic": "Pipelining and Hazards"
+  },
+  {
+   "id": "pip-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "performance and capacity estimation",
+   "difficulty": "medium",
+   "stem": "Why do pipeline designers register-file-write in the first half and read in the second half of a cycle?",
+   "options": {
+    "A": "To avoid a hazard between WB and ID in the same cycle",
+    "B": "To double the clock rate",
+    "C": "To save power",
+    "D": "To eliminate the load-use hazard"
+   },
+   "answer": "A",
+   "explanation": "It lets an instruction in ID read a value written by an instruction in WB during the same cycle.",
+   "why": {
+    "A": "Correct: It lets an instruction in ID read a value written by an instruction in WB during the same cycle.",
+    "B": "The trick does not change the clock rate; it only resolves one specific hazard.",
+    "C": "Power is not the objective of this timing choice. The right reasoning here: it lets an instruction in ID read a value written by an instruction in WB during the same cycle.",
+    "D": "Load-use hazards still occur between the load in MEM and a following instruction in EX."
+   },
+   "topic": "Pipelining and Hazards"
+  },
+  {
+   "id": "pip-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "Which type of hazard can NOT occur in a simple in-order 5-stage pipeline?",
+   "options": {
+    "A": "WAR (write after read)",
+    "B": "RAW",
+    "C": "Structural",
+    "D": "Control"
+   },
+   "answer": "A",
+   "explanation": "Reads happen in ID, early, and writes in WB, late, so a later write cannot overtake an earlier read in order.",
+   "why": {
+    "A": "Correct: Reads happen in ID, early, and writes in WB, late, so a later write cannot overtake an earlier read in order.",
+    "B": "RAW hazards occur whenever a result is needed before write-back.",
+    "C": "Structural hazards occur if a resource is shared, such as a single memory port.",
+    "D": "Control hazards happen on branches, since the next instruction address is unknown."
+   },
+   "topic": "Pipelining and Hazards"
+  }
+ ]
+}

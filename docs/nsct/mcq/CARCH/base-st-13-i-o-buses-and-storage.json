@@ -1,0 +1,246 @@
+{
+ "course": "CARCH",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "io-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which I/O method has the CPU repeatedly check a device status register?",
+   "options": {
+    "A": "Polling",
+    "B": "Interrupt-driven I/O",
+    "C": "DMA",
+    "D": "Memory-mapped paging"
+   },
+   "answer": "A",
+   "explanation": "Polling continually reads status, wasting CPU cycles but being simple and predictable.",
+   "why": {
+    "A": "Correct: Polling continually reads status, wasting CPU cycles but being simple and predictable.",
+    "B": "Interrupt-driven I/O lets the device signal the CPU, avoiding repeated checks.",
+    "C": "DMA moves data without the CPU involved in each transfer. The right reasoning here: polling continually reads status, wasting CPU cycles but being simple and predictable.",
+    "D": "Paging is a memory-management mechanism and not an I/O notification method."
+   },
+   "topic": "I/O, Buses and Storage"
+  },
+  {
+   "id": "io-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the main benefit of DMA?",
+   "options": {
+    "A": "Data moves between device and memory without CPU copying each word",
+    "B": "Faster CPU clock",
+    "C": "Larger cache",
+    "D": "No need for an operating system"
+   },
+   "answer": "A",
+   "explanation": "The DMA controller transfers blocks directly to memory, interrupting the CPU only on completion.",
+   "why": {
+    "A": "Correct: The DMA controller transfers blocks directly to memory, interrupting the CPU only on completion.",
+    "B": "DMA does not affect the CPU clock rate. The right reasoning here: the DMA controller transfers blocks directly to memory, interrupting the CPU only on completion.",
+    "C": "Cache size is unaffected by DMA. The right reasoning here: the DMA controller transfers blocks directly to memory, interrupting the CPU only on completion.",
+    "D": "The OS still sets up the transfer and handles interrupts. The right reasoning here: the DMA controller transfers blocks directly to memory, interrupting the CPU only on completion."
+   },
+   "topic": "I/O, Buses and Storage"
+  },
+  {
+   "id": "io-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Average disk access time: seek 4 ms, 7200 RPM, 4 KB at 100 MB/s, controller 0.2 ms. What is the approximate total?",
+   "options": {
+    "A": "8.4 ms",
+    "B": "4.2 ms",
+    "C": "12.6 ms",
+    "D": "16.7 ms"
+   },
+   "answer": "A",
+   "explanation": "Rotational latency = 0.5 × 60000/7200 = 4.17 ms; total = 4 + 4.17 + 0.04 + 0.2 ≈ 8.4 ms.",
+   "why": {
+    "A": "Correct: Rotational latency = 0.5 × 60000/7200 = 4.17 ms; total = 4 + 4.17 + 0.04 + 0.2 ≈ 8.4 ms.",
+    "B": "4.2 ms is only the rotational latency and omits seek time. The right reasoning here: rotational latency = 0.5 × 60000/7200 = 4.17 ms; total = 4 + 4.17 + 0.04 + 0.2 ≈ 8.4 ms.",
+    "C": "12.6 ms would double the rotational delay or add another seek unrelated to the data.",
+    "D": "16.7 ms is the full rotation time (60000/7200), not the average latency plus other terms."
+   },
+   "topic": "I/O, Buses and Storage"
+  },
+  {
+   "id": "io-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Which RAID level mirrors data across two disks?",
+   "options": {
+    "A": "RAID 1",
+    "B": "RAID 0",
+    "C": "RAID 5",
+    "D": "RAID 6"
+   },
+   "answer": "A",
+   "explanation": "RAID 1 writes identical copies to two disks, giving redundancy at 50% capacity efficiency.",
+   "why": {
+    "A": "Correct: RAID 1 writes identical copies to two disks, giving redundancy at 50% capacity efficiency.",
+    "B": "RAID 0 stripes data with no redundancy. The right reasoning here: rAID 1 writes identical copies to two disks, giving redundancy at 50% capacity efficiency.",
+    "C": "RAID 5 uses distributed parity, not mirroring. The right reasoning here: rAID 1 writes identical copies to two disks, giving redundancy at 50% capacity efficiency.",
+    "D": "RAID 6 uses double parity to survive two failures. The right reasoning here: rAID 1 writes identical copies to two disks, giving redundancy at 50% capacity efficiency."
+   },
+   "topic": "I/O, Buses and Storage"
+  },
+  {
+   "id": "io-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "Four 1 TB disks are used in RAID 5. What is the usable capacity?",
+   "options": {
+    "A": "3 TB",
+    "B": "4 TB",
+    "C": "2 TB",
+    "D": "1 TB"
+   },
+   "answer": "A",
+   "explanation": "One disk's worth of capacity holds parity, so usable capacity is (n − 1) × 1 TB = 3 TB.",
+   "why": {
+    "A": "Correct: One disk's worth of capacity holds parity, so usable capacity is (n − 1) × 1 TB = 3 TB.",
+    "B": "4 TB would ignore the parity overhead. The right reasoning here: one disk's worth of capacity holds parity, so usable capacity is (n − 1) × 1 TB = 3 TB.",
+    "C": "2 TB is the capacity for RAID 1 or RAID 10 of four disks. The right reasoning here: one disk's worth of capacity holds parity, so usable capacity is (n − 1) × 1 TB = 3 TB.",
+    "D": "1 TB would be the capacity of a single disk. The right reasoning here: one disk's worth of capacity holds parity, so usable capacity is (n − 1) × 1 TB = 3 TB."
+   },
+   "topic": "I/O, Buses and Storage"
+  },
+  {
+   "id": "io-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "With memory-mapped I/O, how are device registers accessed?",
+   "options": {
+    "A": "With ordinary load and store instructions to special addresses",
+    "B": "With dedicated in/out instructions only",
+    "C": "Only through DMA",
+    "D": "Through the TLB"
+   },
+   "answer": "A",
+   "explanation": "Device registers occupy part of the address space, so normal loads and stores access them.",
+   "why": {
+    "A": "Correct: Device registers occupy part of the address space, so normal loads and stores access them.",
+    "B": "Dedicated in/out instructions describe port-mapped I/O, the alternative.",
+    "C": "DMA moves bulk data but programming the device still uses register accesses.",
+    "D": "The TLB translates addresses and does not define how device registers are accessed."
+   },
+   "topic": "I/O, Buses and Storage"
+  },
+  {
+   "id": "io-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "easy",
+   "stem": "Which storage technology has no moving parts?",
+   "options": {
+    "A": "SSD (flash)",
+    "B": "Hard disk drive",
+    "C": "Magnetic tape",
+    "D": "Optical disc"
+   },
+   "answer": "A",
+   "explanation": "SSDs store data in flash cells with no spinning platters or seeking heads.",
+   "why": {
+    "A": "Correct: SSDs store data in flash cells with no spinning platters or seeking heads.",
+    "B": "A hard disk drive spins platters and moves a head. The right reasoning here: sSDs store data in flash cells with no spinning platters or seeking heads.",
+    "C": "Tape moves physically past a head. The right reasoning here: sSDs store data in flash cells with no spinning platters or seeking heads.",
+    "D": "Optical discs spin and are read by a laser pickup. The right reasoning here: sSDs store data in flash cells with no spinning platters or seeking heads."
+   },
+   "topic": "I/O, Buses and Storage"
+  },
+  {
+   "id": "io-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "networking and operations",
+   "difficulty": "medium",
+   "stem": "What is the purpose of bus arbitration?",
+   "options": {
+    "A": "Decide which device gets the bus when several request it",
+    "B": "Increase bus width",
+    "C": "Encrypt data",
+    "D": "Detect bit errors"
+   },
+   "answer": "A",
+   "explanation": "Arbitration grants bus mastership to one requester at a time, avoiding collisions.",
+   "why": {
+    "A": "Correct: Arbitration grants bus mastership to one requester at a time, avoiding collisions.",
+    "B": "Bus width is a physical design parameter. The right reasoning here: arbitration grants bus mastership to one requester at a time, avoiding collisions.",
+    "C": "Encryption is not a function of arbitration. The right reasoning here: arbitration grants bus mastership to one requester at a time, avoiding collisions.",
+    "D": "Error detection is done by parity or CRC, separate from arbitration."
+   },
+   "topic": "I/O, Buses and Storage"
+  },
+  {
+   "id": "io-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A system has 10 disks, each with MTTF of 1,000,000 hours and failures are independent. What is the approximate MTTF of the array if any one failure counts?",
+   "options": {
+    "A": "100,000 hours",
+    "B": "1,000,000 hours",
+    "C": "10,000,000 hours",
+    "D": "10,000 hours"
+   },
+   "answer": "A",
+   "explanation": "The failure rates add: 10 × 1/1,000,000, so MTTF ≈ 1,000,000/10 = 100,000 hours.",
+   "why": {
+    "A": "Correct: The failure rates add: 10 × 1/1,000,000, so MTTF ≈ 1,000,000/10 = 100,000 hours.",
+    "B": "1,000,000 hours is the MTTF of a single disk, not the array. The right reasoning here: the failure rates add: 10 × 1/1,000,000, so MTTF ≈ 1,000,000/10 = 100,000 hours.",
+    "C": "10,000,000 hours would multiply instead of dividing by the disk count.",
+    "D": "10,000 hours divides by 100, which does not follow from 10 disks."
+   },
+   "topic": "I/O, Buses and Storage"
+  },
+  {
+   "id": "io-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Why is interrupt-driven I/O preferable to polling for slow, infrequent devices?",
+   "options": {
+    "A": "The CPU does useful work between events instead of spinning",
+    "B": "Interrupts are always faster for every device",
+    "C": "It requires no OS",
+    "D": "It removes device latency"
+   },
+   "answer": "A",
+   "explanation": "A slow device might be polled many times in vain; interrupts free the CPU until the device needs attention.",
+   "why": {
+    "A": "Correct: A slow device might be polled many times in vain; interrupts free the CPU until the device needs attention.",
+    "B": "For very fast, frequent devices polling can be cheaper, so interrupts are not always faster.",
+    "C": "Interrupt handlers are part of the operating system, so the OS is needed.",
+    "D": "Device latency is a property of the device, not of the notification method."
+   },
+   "topic": "I/O, Buses and Storage"
+  }
+ ]
+}

@@ -1,0 +1,246 @@
+{
+ "course": "TAFL",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "pda-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What memory structure does a pushdown automaton add to a finite automaton?",
+   "options": {
+    "A": "A stack",
+    "B": "A queue",
+    "C": "Two counters",
+    "D": "An infinite tape"
+   },
+   "answer": "A",
+   "explanation": "A PDA is an NFA plus a stack that it can push to and pop from, which gives it context-free power.",
+   "why": {
+    "A": "Correct: A PDA is an NFA plus a stack that it can push to and pop from, which gives it context-free power.",
+    "B": "A queue gives more power and describes a different machine that is equivalent to a Turing machine.",
+    "C": "Two counters can simulate a Turing machine, which is far more powerful than a PDA.",
+    "D": "An unbounded tape with a movable head is the Turing machine model, not the PDA."
+   },
+   "topic": "Pushdown Automata"
+  },
+  {
+   "id": "pda-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which language is accepted by a PDA but not by any finite automaton?",
+   "options": {
+    "A": "{a^n b^n | n ≥ 0}",
+    "B": "a*b*",
+    "C": "Strings of even length",
+    "D": "Strings ending with ab"
+   },
+   "answer": "A",
+   "explanation": "The stack counts the a symbols and matches them against b symbols, which no finite automaton can do.",
+   "why": {
+    "A": "Correct: The stack counts the a symbols and matches them against b symbols, which no finite automaton can do.",
+    "B": "The language a*b* is regular and needs no stack at all, so a plain DFA already accepts it without any pushdown power.",
+    "C": "Even length needs only a two-state parity DFA, so it is regular and does not require a stack for recognition.",
+    "D": "Ending with ab is recognised by a small DFA that tracks the last two symbols."
+   },
+   "topic": "Pushdown Automata"
+  },
+  {
+   "id": "pda-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Are deterministic and non-deterministic PDAs equivalent in power?",
+   "options": {
+    "A": "No: NPDAs accept all CFLs, DPDAs accept only a proper subset",
+    "B": "Yes, exactly like DFA and NFA",
+    "C": "No: DPDAs are more powerful",
+    "D": "Yes, but only for regular languages"
+   },
+   "answer": "A",
+   "explanation": "DPDAs accept the deterministic CFLs only; for example, even-length palindromes need non-determinism.",
+   "why": {
+    "A": "Correct: DPDAs accept the deterministic CFLs only; for example, even-length palindromes need non-determinism.",
+    "B": "Unlike finite automata, the power differs for pushdown automata, so the DFA/NFA analogy fails.",
+    "C": "DPDAs are a restriction of NPDAs and cannot be more powerful. The right reasoning here: dPDAs accept the deterministic CFLs only; for example, even-length palindromes need non-determinism.",
+    "D": "The difference shows up for non-regular context-free languages, not for regular ones."
+   },
+   "topic": "Pushdown Automata"
+  },
+  {
+   "id": "pda-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "A PDA configuration (instantaneous description) contains which components?",
+   "options": {
+    "A": "Current state, remaining input, and stack contents",
+    "B": "Only the current state",
+    "C": "Only the stack contents",
+    "D": "Tape contents and head position"
+   },
+   "answer": "A",
+   "explanation": "An ID is the triple (q, w, γ) capturing everything needed to predict the next move.",
+   "why": {
+    "A": "Correct: An ID is the triple (q, w, γ) capturing everything needed to predict the next move.",
+    "B": "State alone omits the input and stack, which also affect the transition.",
+    "C": "The stack contents alone omit the control state and the unread input, both of which determine the next move of the PDA.",
+    "D": "Tape and head position describe Turing machine configurations, not PDAs."
+   },
+   "topic": "Pushdown Automata"
+  },
+  {
+   "id": "pda-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which equivalence holds between PDAs and grammars?",
+   "options": {
+    "A": "A language is context-free iff some PDA accepts it",
+    "B": "A language is regular iff some PDA accepts it",
+    "C": "A language is context-free iff some DFA accepts it",
+    "D": "PDAs accept exactly the recursive languages"
+   },
+   "answer": "A",
+   "explanation": "Both constructions exist: CFG → PDA by simulating leftmost derivations on the stack and PDA → CFG by triple variables.",
+   "why": {
+    "A": "Correct: Both constructions exist: CFG → PDA by simulating leftmost derivations on the stack and PDA → CFG by triple variables.",
+    "B": "PDAs also accept non-regular languages like a^n b^n, so \"regular iff PDA\" is false.",
+    "C": "DFAs accept only regular languages, which are a proper subset of CFLs.",
+    "D": "Recursive languages include far more than CFLs; PDAs accept only context-free languages."
+   },
+   "topic": "Pushdown Automata"
+  },
+  {
+   "id": "pda-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which language needs a non-deterministic PDA?",
+   "options": {
+    "A": "{ww^R | w ∈ {a,b}*}",
+    "B": "{a^n b^n | n ≥ 0}",
+    "C": "{a^n b^n c^m | n,m ≥ 0}",
+    "D": "{w c w^R | w ∈ {a,b}*}"
+   },
+   "answer": "A",
+   "explanation": "A PDA cannot know where the middle of ww^R is, so it must guess; the marker c in the last option removes the need to guess.",
+   "why": {
+    "A": "Correct: A PDA cannot know where the middle of ww^R is, so it must guess; the marker c in the last option removes the need to guess.",
+    "B": "a^n b^n is accepted by a DPDA that pushes a and pops on b without guessing.",
+    "C": "a^n b^n c^m is also deterministic: it matches b with a and then ignores any c.",
+    "D": "w c w^R has a middle marker c, which lets a DPDA switch from pushing to popping deterministically."
+   },
+   "topic": "Pushdown Automata"
+  },
+  {
+   "id": "pda-07",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "How does a PDA accept strings, according to the two standard modes?",
+   "options": {
+    "A": "By final state or by empty stack, and the two are equivalent in power",
+    "B": "Only by final state",
+    "C": "Only by empty stack",
+    "D": "By reaching the end of the stack tape"
+   },
+   "answer": "A",
+   "explanation": "The two acceptance modes can be converted into each other, so they define the same class of languages.",
+   "why": {
+    "A": "Correct: The two acceptance modes can be converted into each other, so they define the same class of languages.",
+    "B": "Final state is one valid mode, but empty-stack acceptance is also standard and equivalent.",
+    "C": "Empty stack alone is one mode only; final-state acceptance is equally valid.",
+    "D": "There is no end-of-stack tape; the stack is unbounded and acceptance does not depend on such a marker."
+   },
+   "topic": "Pushdown Automata"
+  },
+  {
+   "id": "pda-08",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Which transition notation is typical for a PDA?",
+   "options": {
+    "A": "δ(q, a, X) = {(p, γ)}",
+    "B": "δ(q, a) = p",
+    "C": "δ(q, X) = a",
+    "D": "δ(q) = X"
+   },
+   "answer": "A",
+   "explanation": "A PDA transition reads input symbol a and stack top X in state q and moves to p while replacing X with string γ.",
+   "why": {
+    "A": "Correct: A PDA transition reads input symbol a and stack top X in state q and moves to p while replacing X with string γ.",
+    "B": "The form δ(q,a) = p is a DFA transition with no stack component, so it cannot describe how a PDA pushes or pops symbols.",
+    "C": "δ(q,X) = a places an output symbol, which does not fit the PDA definition.",
+    "D": "δ(q) = X leaves out both the input and the stack top, so it lacks the information needed."
+   },
+   "topic": "Pushdown Automata"
+  },
+  {
+   "id": "pda-09",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "In a PDA for {a^n b^n}, what happens on reading a b?",
+   "options": {
+    "A": "Pop one symbol from the stack for each b",
+    "B": "Push one more symbol",
+    "C": "Clear the stack at once",
+    "D": "Skip the stack and just change state"
+   },
+   "answer": "A",
+   "explanation": "Each b cancels one earlier a by popping, and the string is accepted when the stack returns to its bottom marker at the end of input.",
+   "why": {
+    "A": "Correct: Each b cancels one earlier a by popping, and the string is accepted when the stack returns to its bottom marker at the end of input.",
+    "B": "Pushing on b would make the count of unmatched symbols grow, preventing the matching of a with b.",
+    "C": "Clearing the stack on the first b would accept strings like a^3 b, which have unequal counts.",
+    "D": "Ignoring the stack means the counts are never compared, so the language would be a*b*."
+   },
+   "topic": "Pushdown Automata"
+  },
+  {
+   "id": "pda-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which language is NOT accepted by any PDA?",
+   "options": {
+    "A": "{a^n b^n c^n | n ≥ 0}",
+    "B": "{a^n b^n | n ≥ 0}",
+    "C": "{ww^R}",
+    "D": "{a^i b^j c^k | i = j or j = k}"
+   },
+   "answer": "A",
+   "explanation": "Comparing three counts at once needs more than one stack, so a^n b^n c^n is not context-free.",
+   "why": {
+    "A": "Correct: Comparing three counts at once needs more than one stack, so a^n b^n c^n is not context-free.",
+    "B": "a^n b^n is the standard example of a PDA language, using the stack to count.",
+    "C": "ww^R is context-free and an NPDA accepts it by guessing the middle.",
+    "D": "Here one pair of counts is compared at a time, giving a non-deterministic PDA; it is context-free."
+   },
+   "topic": "Pushdown Automata"
+  }
+ ]
+}

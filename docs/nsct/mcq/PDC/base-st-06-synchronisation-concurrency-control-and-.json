@@ -1,0 +1,246 @@
+{
+ "course": "PDC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "syn-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "easy",
+   "stem": "What is a race condition?",
+   "options": {
+    "A": "The result depends on the timing of unsynchronised accesses to shared data",
+    "B": "A fast program",
+    "C": "A deadlock",
+    "D": "A network failure"
+   },
+   "answer": "A",
+   "explanation": "If two threads access shared data with at least one write and no ordering, outcomes vary between runs.",
+   "why": {
+    "A": "Correct: If two threads access shared data with at least one write and no ordering, outcomes vary between runs.",
+    "B": "Speed is unrelated to races. The right reasoning here: if two threads access shared data with at least one write and no ordering, outcomes vary between runs.",
+    "C": "Deadlock is mutual waiting, not unsynchronised access. The right reasoning here: if two threads access shared data with at least one write and no ordering, outcomes vary between runs.",
+    "D": "Network failure is an environment fault, not a data race. The right reasoning here: if two threads access shared data with at least one write and no ordering, outcomes vary between runs."
+   },
+   "topic": "Synchronisation, Concurrency Control and Memory Consistency"
+  },
+  {
+   "id": "syn-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "Which four conditions must hold simultaneously for deadlock?",
+   "options": {
+    "A": "Mutual exclusion, hold and wait, no preemption, circular wait",
+    "B": "Starvation, aging, priority, timeout",
+    "C": "Race, lock, fork, join",
+    "D": "Cache, TLB, page, frame"
+   },
+   "answer": "A",
+   "explanation": "These Coffman conditions together allow processes to wait forever for each other.",
+   "why": {
+    "A": "Correct: These Coffman conditions together allow processes to wait forever for each other.",
+    "B": "Starvation and aging concern scheduling fairness. The right reasoning here: these Coffman conditions together allow processes to wait forever for each other.",
+    "C": "Race, lock, fork and join are not the deadlock conditions. The right reasoning here: these Coffman conditions together allow processes to wait forever for each other.",
+    "D": "Cache, TLB, page and frame are memory-system terms. The right reasoning here: these Coffman conditions together allow processes to wait forever for each other."
+   },
+   "topic": "Synchronisation, Concurrency Control and Memory Consistency"
+  },
+  {
+   "id": "syn-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "How does acquiring locks in a fixed global order prevent deadlock?",
+   "options": {
+    "A": "It breaks the circular wait condition",
+    "B": "It removes mutual exclusion",
+    "C": "It allows preemption",
+    "D": "It makes locks faster"
+   },
+   "answer": "A",
+   "explanation": "If all threads request locks in the same order, no cycle of waiting can form.",
+   "why": {
+    "A": "Correct: If all threads request locks in the same order, no cycle of waiting can form.",
+    "B": "Mutual exclusion is still needed for locks. The right reasoning here: if all threads request locks in the same order, no cycle of waiting can form.",
+    "C": "Preemption of locks is not introduced by ordering. The right reasoning here: if all threads request locks in the same order, no cycle of waiting can form.",
+    "D": "Ordering does not change lock speed. The right reasoning here: if all threads request locks in the same order, no cycle of waiting can form."
+   },
+   "topic": "Synchronisation, Concurrency Control and Memory Consistency"
+  },
+  {
+   "id": "syn-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What is a semaphore initialised to 1 typically used for?",
+   "options": {
+    "A": "Mutual exclusion (binary semaphore)",
+    "B": "Counting 10 resources",
+    "C": "Barrier synchronisation among 8 threads",
+    "D": "Message passing"
+   },
+   "answer": "A",
+   "explanation": "A binary semaphore allows one holder at a time, behaving like a lock.",
+   "why": {
+    "A": "Correct: A binary semaphore allows one holder at a time, behaving like a lock.",
+    "B": "A counting semaphore would start at the number of resources. The right reasoning here: a binary semaphore allows one holder at a time, behaving like a lock.",
+    "C": "Barriers use a count of waiting threads, not a semaphore initialised to 1 alone.",
+    "D": "Semaphores synchronise threads rather than carry messages. The right reasoning here: a binary semaphore allows one holder at a time, behaving like a lock."
+   },
+   "topic": "Synchronisation, Concurrency Control and Memory Consistency"
+  },
+  {
+   "id": "syn-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "In the dining philosophers problem, which solution avoids deadlock?",
+   "options": {
+    "A": "Allow at most four philosophers to sit at the table at once",
+    "B": "Let all philosophers pick up the left fork first",
+    "C": "Remove all forks",
+    "D": "Make every philosopher eat forever"
+   },
+   "answer": "A",
+   "explanation": "With one fewer diner than forks, at least one can always obtain both forks.",
+   "why": {
+    "A": "Correct: With one fewer diner than forks, at least one can always obtain both forks.",
+    "B": "All picking left first can create a circular wait, which is the classic deadlock.",
+    "C": "Without forks nobody eats, so the problem is avoided only by giving up progress.",
+    "D": "Eating forever leaves others starved and does not address deadlock."
+   },
+   "topic": "Synchronisation, Concurrency Control and Memory Consistency"
+  },
+  {
+   "id": "syn-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "Under sequential consistency, which outcome is impossible for: P1: x=1; r1=y. P2: y=1; r2=x with initially x=y=0?",
+   "options": {
+    "A": "r1 = 0 and r2 = 0",
+    "B": "r1 = 1 and r2 = 1",
+    "C": "r1 = 0 and r2 = 1",
+    "D": "r1 = 1 and r2 = 0"
+   },
+   "answer": "A",
+   "explanation": "Some write must come first in the global order, so at least one read sees 1.",
+   "why": {
+    "A": "Correct: Some write must come first in the global order, so at least one read sees 1.",
+    "B": "Both reads returning 1 happens when both writes precede both reads.",
+    "C": "r1 = 0 with r2 = 1 occurs if P1 runs completely first. The right reasoning here: some write must come first in the global order, so at least one read sees 1.",
+    "D": "r1 = 1 with r2 = 0 occurs if P2 runs completely first. The right reasoning here: some write must come first in the global order, so at least one read sees 1."
+   },
+   "topic": "Synchronisation, Concurrency Control and Memory Consistency"
+  },
+  {
+   "id": "syn-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "easy",
+   "stem": "What is a critical section?",
+   "options": {
+    "A": "Code accessing shared resources that must not be executed by more than one thread at once",
+    "B": "The fastest part of a program",
+    "C": "Code with no variables",
+    "D": "The main function"
+   },
+   "answer": "A",
+   "explanation": "Mutual exclusion protects such regions so shared state stays consistent.",
+   "why": {
+    "A": "Correct: Mutual exclusion protects such regions so shared state stays consistent.",
+    "B": "Speed is not what defines a critical section. The right reasoning here: mutual exclusion protects such regions so shared state stays consistent.",
+    "C": "Critical sections typically do contain shared variable accesses.",
+    "D": "main is the entry point and need not access shared state. The right reasoning here: mutual exclusion protects such regions so shared state stays consistent."
+   },
+   "topic": "Synchronisation, Concurrency Control and Memory Consistency"
+  },
+  {
+   "id": "syn-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "medium",
+   "stem": "What does a barrier do?",
+   "options": {
+    "A": "Blocks threads until all have reached it",
+    "B": "Locks a mutex",
+    "C": "Terminates threads",
+    "D": "Copies memory"
+   },
+   "answer": "A",
+   "explanation": "No thread passes the barrier until every participant has arrived.",
+   "why": {
+    "A": "Correct: No thread passes the barrier until every participant has arrived.",
+    "B": "Mutex locking protects a resource and is not a collective wait.",
+    "C": "Termination is not part of the barrier function. The right reasoning here: no thread passes the barrier until every participant has arrived.",
+    "D": "Memory copying is unrelated to barriers. The right reasoning here: no thread passes the barrier until every participant has arrived."
+   },
+   "topic": "Synchronisation, Concurrency Control and Memory Consistency"
+  },
+  {
+   "id": "syn-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "In two-phase locking (2PL), what is the rule?",
+   "options": {
+    "A": "A transaction acquires all its locks before releasing any",
+    "B": "Locks are released at once after each read",
+    "C": "Locks are never used",
+    "D": "Transactions run in reverse"
+   },
+   "answer": "A",
+   "explanation": "The growing phase followed by the shrinking phase ensures serialisable schedules.",
+   "why": {
+    "A": "Correct: The growing phase followed by the shrinking phase ensures serialisable schedules.",
+    "B": "Releasing after each read can break serialisability. The right reasoning here: the growing phase followed by the shrinking phase ensures serialisable schedules.",
+    "C": "Locking is the central mechanism of 2PL. The right reasoning here: the growing phase followed by the shrinking phase ensures serialisable schedules.",
+    "D": "Reverse execution is not a concurrency-control rule. The right reasoning here: the growing phase followed by the shrinking phase ensures serialisable schedules."
+   },
+   "topic": "Synchronisation, Concurrency Control and Memory Consistency"
+  },
+  {
+   "id": "syn-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "Weak memory consistency models differ from sequential consistency in that they:",
+   "options": {
+    "A": "Allow reordering of memory operations unless fences or synchronisation are used",
+    "B": "Forbid all caching",
+    "C": "Require every access to hit memory",
+    "D": "Only work with one thread"
+   },
+   "answer": "A",
+   "explanation": "They permit hardware and compilers more optimisation, requiring explicit barriers for ordering.",
+   "why": {
+    "A": "Correct: They permit hardware and compilers more optimisation, requiring explicit barriers for ordering.",
+    "B": "Caches are used in weak models. The right reasoning here: they permit hardware and compilers more optimisation, requiring explicit barriers for ordering.",
+    "C": "Not every access goes to main memory. The right reasoning here: they permit hardware and compilers more optimisation, requiring explicit barriers for ordering.",
+    "D": "Weak models are designed for multiprocessors, so multiple threads are central."
+   },
+   "topic": "Synchronisation, Concurrency Control and Memory Consistency"
+  }
+ ]
+}

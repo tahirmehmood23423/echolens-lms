@@ -1,0 +1,351 @@
+{
+ "course": "PDC",
+ "pool": "standard_full",
+ "questions": [
+  {
+   "id": "sf-001",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "Compare a 64-node 2-D mesh (8 × 8) and a 64-node hypercube. Which statement is correct?",
+   "options": {
+    "A": "The hypercube has diameter 6 and the mesh has diameter 14",
+    "B": "Both have diameter 8",
+    "C": "The mesh has smaller diameter than the hypercube",
+    "D": "The hypercube has diameter 64"
+   },
+   "answer": "A",
+   "explanation": "Hypercube: log2 64 = 6; mesh: 2(8 − 1) = 14.",
+   "why": {
+    "A": "Correct: Hypercube: log2 64 = 6; mesh: 2(8 − 1) = 14.",
+    "B": "A diameter of 8 matches neither topology; the mesh is 14 and the hypercube 6.",
+    "C": "The mesh diameter (14) is larger than the hypercube diameter (6).",
+    "D": "64 is the number of nodes, not the longest shortest path in the hypercube."
+   },
+   "topic": "Interconnection Topologies"
+  },
+  {
+   "id": "sf-002",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "Sending m = 1000 words using store-and-forward routing over l = 4 links with t_s = 20, t_h = 1 and t_w = 0.1 (all in µs, cost = t_s + (t_h + t_w m) × l) costs how much?",
+   "options": {
+    "A": "424 µs",
+    "B": "120 µs",
+    "C": "100 µs",
+    "D": "2020 µs"
+   },
+   "answer": "A",
+   "explanation": "Cost = 20 + (1 + 0.1 × 1000) × 4 = 20 + 101 × 4 = 424 µs.",
+   "why": {
+    "A": "Correct: Cost = 20 + (1 + 0.1 × 1000) × 4 = 20 + 101 × 4 = 424 µs.",
+    "B": "120 µs would apply if the message were sent once over all links as in cut-through routing, ignoring the repeated word cost per link.",
+    "C": "100 µs counts only the transfer for one link without startup or hop cost.",
+    "D": "2020 µs would multiply the startup by the links and use a much larger word cost."
+   },
+   "topic": "Interconnection Topologies"
+  },
+  {
+   "id": "sf-003",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Which decomposition gives the least communication for a 2-D stencil computation on an n × n grid with p processors?",
+   "options": {
+    "A": "2-D blocks",
+    "B": "1-D rows",
+    "C": "Single processor",
+    "D": "Random cell assignment"
+   },
+   "answer": "A",
+   "explanation": "Block decomposition minimises the boundary (halo) perimeter per processor compared with strips.",
+   "why": {
+    "A": "Correct: Block decomposition minimises the boundary (halo) perimeter per processor compared with strips.",
+    "B": "Strips have a longer boundary, 2n elements per processor, versus about 4n/√p for blocks.",
+    "C": "Using one processor means no parallelism. The right reasoning here: block decomposition minimises the boundary (halo) perimeter per processor compared with strips.",
+    "D": "Random assignment makes almost every neighbour remote. The right reasoning here: block decomposition minimises the boundary (halo) perimeter per processor compared with strips."
+   },
+   "topic": "Programming Models and Parallel Algorithm Design"
+  },
+  {
+   "id": "sf-004",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "Which OpenMP construct ensures that only one thread at a time executes a block that updates shared state?",
+   "options": {
+    "A": "#pragma omp critical",
+    "B": "#pragma omp parallel",
+    "C": "#pragma omp for nowait",
+    "D": "#pragma omp master"
+   },
+   "answer": "A",
+   "explanation": "A critical section provides mutual exclusion for the enclosed block.",
+   "why": {
+    "A": "Correct: A critical section provides mutual exclusion for the enclosed block.",
+    "B": "parallel only creates the thread team. The right reasoning here: a critical section provides mutual exclusion for the enclosed block.",
+    "C": "nowait removes the implicit barrier and gives no exclusion. The right reasoning here: a critical section provides mutual exclusion for the enclosed block.",
+    "D": "master runs a block on the master thread only, but does not protect against other threads updating the same data elsewhere."
+   },
+   "topic": "Multithreaded and Shared-Memory Programming (Pthreads, OpenMP, Cilk)"
+  },
+  {
+   "id": "sf-005",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A Cilk program has work T1 = 2400 and span T∞ = 30. Using T_p ≈ T1/p + T∞, what is the estimated time on 8 processors?",
+   "options": {
+    "A": "330",
+    "B": "300",
+    "C": "80",
+    "D": "2430"
+   },
+   "answer": "A",
+   "explanation": "Using T_p ≈ T1/p + T∞ gives 2400/8 + 30 = 300 + 30 = 330 time units on 8 processors.",
+   "why": {
+    "A": "Correct: Using T_p ≈ T1/p + T∞ gives 2400/8 + 30 = 300 + 30 = 330 time units on 8 processors.",
+    "B": "300 omits the span term T∞. The right reasoning here: using T_p ≈ T1/p + T∞ gives 2400/8 + 30 = 300 + 30 = 330 time units on 8 processors.",
+    "C": "80 is the parallelism 2400/30, not a time. The right reasoning here: using T_p ≈ T1/p + T∞ gives 2400/8 + 30 = 300 + 30 = 330 time units on 8 processors.",
+    "D": "2430 adds the span to the serial work without dividing by p. The right reasoning here: using T_p ≈ T1/p + T∞ gives 2400/8 + 30 = 300 + 30 = 330 time units on 8 processors."
+   },
+   "topic": "Multithreaded and Shared-Memory Programming (Pthreads, OpenMP, Cilk)"
+  },
+  {
+   "id": "sf-006",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "Threads A and B lock mutexes in opposite orders (A: m1 then m2; B: m2 then m1). What problem can occur and what is the simplest fix?",
+   "options": {
+    "A": "Deadlock; acquire locks in the same global order",
+    "B": "Starvation; use more threads",
+    "C": "Race condition; remove the locks",
+    "D": "Livelock; add sleep to all threads"
+   },
+   "answer": "A",
+   "explanation": "Circular wait is possible, and a consistent lock order breaks it.",
+   "why": {
+    "A": "Correct: Circular wait is possible, and a consistent lock order breaks it.",
+    "B": "More threads do not resolve circular waiting. The right reasoning here: circular wait is possible, and a consistent lock order breaks it.",
+    "C": "Removing locks would create real data races on shared data. The right reasoning here: circular wait is possible, and a consistent lock order breaks it.",
+    "D": "Sleeping may only change timing and does not eliminate the circular wait."
+   },
+   "topic": "Synchronisation, Concurrency Control and Memory Consistency"
+  },
+  {
+   "id": "sf-007",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "concurrency and synchronisation",
+   "difficulty": "hard",
+   "stem": "Which operation in a DB-style concurrency control allows high concurrency when conflicts are rare by validating at commit?",
+   "options": {
+    "A": "Optimistic concurrency control",
+    "B": "Two-phase locking with exclusive locks on all reads",
+    "C": "Serial execution",
+    "D": "Coarse global lock"
+   },
+   "answer": "A",
+   "explanation": "Transactions run without locks and are validated before commit, aborting on conflicts.",
+   "why": {
+    "A": "Correct: Transactions run without locks and are validated before commit, aborting on conflicts.",
+    "B": "2PL takes locks up front, which blocks even when conflicts would not occur.",
+    "C": "Serial execution allows no concurrency at all. The right reasoning here: transactions run without locks and are validated before commit, aborting on conflicts.",
+    "D": "A global lock serialises all transactions. The right reasoning here: transactions run without locks and are validated before commit, aborting on conflicts."
+   },
+   "topic": "Synchronisation, Concurrency Control and Memory Consistency"
+  },
+  {
+   "id": "sf-008",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Eight MPI processes each compute a partial sum and every process needs the global total. Which single call is best?",
+   "options": {
+    "A": "MPI_Allreduce",
+    "B": "MPI_Reduce followed by nothing",
+    "C": "MPI_Send to rank 0 only",
+    "D": "MPI_Scatter"
+   },
+   "answer": "A",
+   "explanation": "Allreduce combines the values and returns the sum to all processes in one operation.",
+   "why": {
+    "A": "Correct: Allreduce combines the values and returns the sum to all processes in one operation.",
+    "B": "Reduce leaves the result only at the root. The right reasoning here: allreduce combines the values and returns the sum to all processes in one operation.",
+    "C": "Sending to rank 0 leaves other ranks without the result. The right reasoning here: allreduce combines the values and returns the sum to all processes in one operation.",
+    "D": "Scatter distributes distinct pieces and does not sum anything."
+   },
+   "topic": "Message Passing with MPI"
+  },
+  {
+   "id": "sf-009",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A kernel launched as kernel<<<10, 128>>> processes how many threads in total, and which thread has global index 300?",
+   "options": {
+    "A": "1280 threads; block 2, thread 44",
+    "B": "1280 threads; block 3, thread 44",
+    "C": "128 threads; block 10",
+    "D": "1280 threads; block 2, thread 300"
+   },
+   "answer": "A",
+   "explanation": "Total = 10 × 128 = 1280; index 300 = 2 × 128 + 44, so block 2, thread 44.",
+   "why": {
+    "A": "Correct: Total = 10 × 128 = 1280; index 300 = 2 × 128 + 44, so block 2, thread 44.",
+    "B": "Block 3 would start at index 384, so index 300 is not in it. The right reasoning here: total = 10 × 128 = 1280; index 300 = 2 × 128 + 44, so block 2, thread 44.",
+    "C": "128 is the block size; total threads are 10 blocks times 128. The right reasoning here: total = 10 × 128 = 1280; index 300 = 2 × 128 + 44, so block 2, thread 44.",
+    "D": "Thread index within a block cannot be 300 because blocks have only 128 threads."
+   },
+   "topic": "GPU Architecture and CUDA Programming"
+  },
+  {
+   "id": "sf-010",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "performance and capacity estimation",
+   "difficulty": "hard",
+   "stem": "A program with 10% serial fraction runs on a fixed problem size. Which statement is true about 100 processors vs 1000?",
+   "options": {
+    "A": "Speedup rises only from about 9.2 to 9.9",
+    "B": "Speedup rises tenfold",
+    "C": "Speedup stays exactly 1",
+    "D": "Speedup exceeds 100 on 1000 processors"
+   },
+   "answer": "A",
+   "explanation": "Amdahl: 1/(0.1+0.9/100)=9.17 and 1/(0.1+0.9/1000)=9.91, a tiny gain.",
+   "why": {
+    "A": "Correct: Amdahl: 1/(0.1+0.9/100)=9.17 and 1/(0.1+0.9/1000)=9.91, a tiny gain.",
+    "B": "A tenfold increase would need a negligible serial fraction. The right reasoning here: amdahl: 1/(0.1+0.9/100)=9.17 and 1/(0.1+0.9/1000)=9.91, a tiny gain.",
+    "C": "Speedup is clearly above 1 with parallel work. The right reasoning here: amdahl: 1/(0.1+0.9/100)=9.17 and 1/(0.1+0.9/1000)=9.91, a tiny gain.",
+    "D": "Speedup is bounded by 10, so it cannot exceed 100. The right reasoning here: amdahl: 1/(0.1+0.9/100)=9.17 and 1/(0.1+0.9/1000)=9.91, a tiny gain."
+   },
+   "topic": "Performance Analysis, Scalability and Power"
+  },
+  {
+   "id": "sf-011",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Five tasks of lengths 8, 7, 6, 5 and 4 are list-scheduled in that order onto 2 processors, each task going to the currently least loaded processor. What is the makespan?",
+   "options": {
+    "A": "17",
+    "B": "15",
+    "C": "16",
+    "D": "18"
+   },
+   "answer": "A",
+   "explanation": "P1 gets 8 and P2 gets 7; 6 goes to P2 (13); 5 goes to P1 (13); 4 then goes to either, giving a maximum load of 17.",
+   "why": {
+    "A": "Correct: P1 gets 8 and P2 gets 7; 6 goes to P2 (13); 5 goes to P1 (13); 4 then goes to either, giving a maximum load of 17.",
+    "B": "15 is below what this greedy order yields, since the final task of length 4 lands on a processor already loaded with 13.",
+    "C": "16 does not arise: both processors have load 13 before the last task of 4 is added.",
+    "D": "18 overstates the result, because the highest load is 13 + 4 = 17."
+   },
+   "topic": "Scheduling and Load Balancing"
+  },
+  {
+   "id": "sf-012",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "Why can a distributed system not simply rely on synchronised wall clocks to order events?",
+   "options": {
+    "A": "Clocks drift and message delays vary, so logical clocks are used",
+    "B": "Clocks never drift",
+    "C": "Messages arrive instantly",
+    "D": "Ordering is not needed"
+   },
+   "answer": "A",
+   "explanation": "Without a perfect global clock, causality is tracked with Lamport or vector clocks.",
+   "why": {
+    "A": "Correct: Without a perfect global clock, causality is tracked with Lamport or vector clocks.",
+    "B": "Physical clocks drift, so equal readings across machines cannot be assumed.",
+    "C": "Messages take non-zero and variable time. The right reasoning here: without a perfect global clock, causality is tracked with Lamport or vector clocks.",
+    "D": "Ordering matters for consistency and replication. The right reasoning here: without a perfect global clock, causality is tracked with Lamport or vector clocks."
+   },
+   "topic": "Distributed Systems: Communication, Fault Tolerance and Consensus"
+  },
+  {
+   "id": "sf-013",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "In MapReduce word count over 3 mappers, which stage guarantees all pairs for a given word reach the same reducer?",
+   "options": {
+    "A": "Partition by key during shuffle",
+    "B": "Input splitting",
+    "C": "Mapper local sort only",
+    "D": "Output writing"
+   },
+   "answer": "A",
+   "explanation": "The partitioner hashes the key so identical words go to one reducer.",
+   "why": {
+    "A": "Correct: The partitioner hashes the key so identical words go to one reducer.",
+    "B": "Input splitting decides which mapper reads which block. The right reasoning here: the partitioner hashes the key so identical words go to one reducer.",
+    "C": "A mapper-local sort does not move data across nodes. The right reasoning here: the partitioner hashes the key so identical words go to one reducer.",
+    "D": "Output writing happens after reduce. The right reasoning here: the partitioner hashes the key so identical words go to one reducer."
+   },
+   "topic": "Parallel I/O, Storage Systems and Big Data (Hadoop, FUSE)"
+  },
+  {
+   "id": "sf-014",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "networking and operations",
+   "difficulty": "hard",
+   "stem": "A grid user wants to run 10,000 independent short jobs on idle desktop PCs across a campus. Which tool fits best?",
+   "options": {
+    "A": "HTCondor",
+    "B": "MPICH",
+    "C": "CUDA",
+    "D": "OpenMP"
+   },
+   "answer": "A",
+   "explanation": "Condor is designed for high-throughput jobs on harvested idle machines.",
+   "why": {
+    "A": "Correct: Condor is designed for high-throughput jobs on harvested idle machines.",
+    "B": "MPICH supports tightly coupled MPI jobs on clusters. The right reasoning here: condor is designed for high-throughput jobs on harvested idle machines.",
+    "C": "CUDA targets NVIDIA GPU programming. The right reasoning here: condor is designed for high-throughput jobs on harvested idle machines.",
+    "D": "OpenMP is for shared-memory threading within one machine. The right reasoning here: condor is designed for high-throughput jobs on harvested idle machines."
+   },
+   "topic": "Cloud, Grid and Tools"
+  },
+  {
+   "id": "sf-015",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "Which scenario is best suited to a GPU rather than a multicore CPU?",
+   "options": {
+    "A": "Applying the same filter to millions of pixels",
+    "B": "Running a database transaction with many branches",
+    "C": "Parsing a small config file",
+    "D": "Running an interactive shell"
+   },
+   "answer": "A",
+   "explanation": "Massive data parallelism with uniform operations maps well to thousands of GPU threads.",
+   "why": {
+    "A": "Correct: Massive data parallelism with uniform operations maps well to thousands of GPU threads.",
+    "B": "Branch-heavy transactional code diverges and uses irregular memory.",
+    "C": "A tiny file offers too little parallel work. The right reasoning here: massive data parallelism with uniform operations maps well to thousands of GPU threads.",
+    "D": "Interactive shells are latency-bound and serial. The right reasoning here: massive data parallelism with uniform operations maps well to thousands of GPU threads."
+   },
+   "topic": "Parallel Architectures: Flynn, MIMD/SIMD, Memory Hierarchies, Heterogeneity"
+  }
+ ]
+}

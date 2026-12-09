@@ -1,0 +1,246 @@
+{
+ "course": "PDC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "arc-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which Flynn category is a typical multicore CPU running different threads on different data?",
+   "options": {
+    "A": "MIMD",
+    "B": "SISD",
+    "C": "SIMD",
+    "D": "MISD"
+   },
+   "answer": "A",
+   "explanation": "Multiple independent instruction streams operate on multiple data streams, which is MIMD.",
+   "why": {
+    "A": "Correct: Multiple independent instruction streams operate on multiple data streams, which is MIMD.",
+    "B": "SISD is a single-core sequential machine. The right reasoning here: multiple independent instruction streams operate on multiple data streams, which is MIMD.",
+    "C": "SIMD applies one instruction stream to many data elements in lock step.",
+    "D": "MISD is rare and describes multiple instruction streams on a single data stream."
+   },
+   "topic": "Parallel Architectures: Flynn, MIMD/SIMD, Memory Hierarchies, Heterogeneity"
+  },
+  {
+   "id": "arc-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is the key feature of NUMA architectures?",
+   "options": {
+    "A": "Memory access time depends on which memory bank is accessed relative to the processor",
+    "B": "All memory accesses have the same latency",
+    "C": "There is no shared address space",
+    "D": "Only one processor exists"
+   },
+   "answer": "A",
+   "explanation": "In NUMA, local memory is faster than remote memory, but all memory is addressable.",
+   "why": {
+    "A": "Correct: In NUMA, local memory is faster than remote memory, but all memory is addressable.",
+    "B": "Equal access latency describes UMA (uniform memory access). The right reasoning here: in NUMA, local memory is faster than remote memory, but all memory is addressable.",
+    "C": "NUMA systems provide a single shared address space. The right reasoning here: in NUMA, local memory is faster than remote memory, but all memory is addressable.",
+    "D": "NUMA machines have many processors, grouped in nodes. The right reasoning here: in NUMA, local memory is faster than remote memory, but all memory is addressable."
+   },
+   "topic": "Parallel Architectures: Flynn, MIMD/SIMD, Memory Hierarchies, Heterogeneity"
+  },
+  {
+   "id": "arc-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which description fits distributed-memory machines?",
+   "options": {
+    "A": "Each processor has its own private memory and communicates by messages",
+    "B": "All processors share a single memory with a common address space",
+    "C": "There is no communication between nodes",
+    "D": "They have only one memory bank"
+   },
+   "answer": "A",
+   "explanation": "Distributed-memory systems such as clusters need explicit message passing to exchange data.",
+   "why": {
+    "A": "Correct: Distributed-memory systems such as clusters need explicit message passing to exchange data.",
+    "B": "A single shared address space describes shared-memory systems.",
+    "C": "Without communication nodes could not cooperate on a single problem.",
+    "D": "One memory bank means shared memory, not distributed memory. The right reasoning here: distributed-memory systems such as clusters need explicit message passing to exchange data."
+   },
+   "topic": "Parallel Architectures: Flynn, MIMD/SIMD, Memory Hierarchies, Heterogeneity"
+  },
+  {
+   "id": "arc-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Why is SIMD hardware efficient for image processing?",
+   "options": {
+    "A": "The same operation is applied to many pixels simultaneously",
+    "B": "Each pixel needs a different program",
+    "C": "It avoids memory",
+    "D": "It uses recursion"
+   },
+   "answer": "A",
+   "explanation": "Pixel operations are uniform across data, matching one instruction on many elements.",
+   "why": {
+    "A": "Correct: Pixel operations are uniform across data, matching one instruction on many elements.",
+    "B": "Different programs per pixel would be MIMD or inefficient for SIMD.",
+    "C": "SIMD still needs memory access for pixels, so avoiding memory is wrong.",
+    "D": "Recursion is not a feature of SIMD hardware. The right reasoning here: pixel operations are uniform across data, matching one instruction on many elements."
+   },
+   "topic": "Parallel Architectures: Flynn, MIMD/SIMD, Memory Hierarchies, Heterogeneity"
+  },
+  {
+   "id": "arc-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What is a heterogeneous parallel system?",
+   "options": {
+    "A": "A system combining different types of processors, such as CPUs with GPUs",
+    "B": "A system with identical cores only",
+    "C": "A system with no processors",
+    "D": "A system with only one memory"
+   },
+   "answer": "A",
+   "explanation": "Heterogeneous systems use specialised units to run the part of the work that suits them best.",
+   "why": {
+    "A": "Correct: Heterogeneous systems use specialised units to run the part of the work that suits them best.",
+    "B": "Identical cores describe a homogeneous system. The right reasoning here: heterogeneous systems use specialised units to run the part of the work that suits them best.",
+    "C": "A system without processors cannot compute. The right reasoning here: heterogeneous systems use specialised units to run the part of the work that suits them best.",
+    "D": "A single memory says nothing about processor diversity. The right reasoning here: heterogeneous systems use specialised units to run the part of the work that suits them best."
+   },
+   "topic": "Parallel Architectures: Flynn, MIMD/SIMD, Memory Hierarchies, Heterogeneity"
+  },
+  {
+   "id": "arc-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "In a cache-coherent NUMA (ccNUMA) system, what does cache coherence guarantee?",
+   "options": {
+    "A": "All processors see a consistent view of shared data in their caches",
+    "B": "Memory is faster",
+    "C": "Every access is local",
+    "D": "No need for synchronisation"
+   },
+   "answer": "A",
+   "explanation": "Hardware protocols keep cached copies of the same block consistent across nodes.",
+   "why": {
+    "A": "Correct: Hardware protocols keep cached copies of the same block consistent across nodes.",
+    "B": "Coherence does not make memory faster. The right reasoning here: hardware protocols keep cached copies of the same block consistent across nodes.",
+    "C": "Remote accesses still exist in NUMA; they are just coherent. The right reasoning here: hardware protocols keep cached copies of the same block consistent across nodes.",
+    "D": "Programs still need synchronisation to avoid races. The right reasoning here: hardware protocols keep cached copies of the same block consistent across nodes."
+   },
+   "topic": "Parallel Architectures: Flynn, MIMD/SIMD, Memory Hierarchies, Heterogeneity"
+  },
+  {
+   "id": "arc-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "easy",
+   "stem": "Which memory model has all processors accessing memory with the same latency?",
+   "options": {
+    "A": "UMA (uniform memory access)",
+    "B": "NUMA",
+    "C": "Distributed memory",
+    "D": "COMA"
+   },
+   "answer": "A",
+   "explanation": "In UMA every processor sees equal access time to shared memory, as in small SMPs.",
+   "why": {
+    "A": "Correct: In UMA every processor sees equal access time to shared memory, as in small SMPs.",
+    "B": "NUMA has different latencies for local and remote memory. The right reasoning here: in UMA every processor sees equal access time to shared memory, as in small SMPs.",
+    "C": "Distributed memory uses message passing instead of shared access.",
+    "D": "COMA turns memory into caches, with attraction memory, and is not defined by uniform latency."
+   },
+   "topic": "Parallel Architectures: Flynn, MIMD/SIMD, Memory Hierarchies, Heterogeneity"
+  },
+  {
+   "id": "arc-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "Which Flynn class is MISD?",
+   "options": {
+    "A": "Multiple instruction streams on a single data stream",
+    "B": "Single instruction on multiple data",
+    "C": "Single instruction on single data",
+    "D": "Multiple instructions on multiple data"
+   },
+   "answer": "A",
+   "explanation": "MISD applies several operations to the same data stream, such as in some fault-tolerant designs.",
+   "why": {
+    "A": "Correct: MISD applies several operations to the same data stream, such as in some fault-tolerant designs.",
+    "B": "SIMD is single instruction, multiple data. The right reasoning here: mISD applies several operations to the same data stream, such as in some fault-tolerant designs.",
+    "C": "SISD is single instruction, single data. The right reasoning here: mISD applies several operations to the same data stream, such as in some fault-tolerant designs.",
+    "D": "MIMD is multiple instructions, multiple data. The right reasoning here: mISD applies several operations to the same data stream, such as in some fault-tolerant designs."
+   },
+   "topic": "Parallel Architectures: Flynn, MIMD/SIMD, Memory Hierarchies, Heterogeneity"
+  },
+  {
+   "id": "arc-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "software and system design",
+   "difficulty": "hard",
+   "stem": "Why do GPUs sit on a separate memory from the CPU in many systems?",
+   "options": {
+    "A": "Discrete GPUs have their own high-bandwidth memory, requiring explicit data transfers",
+    "B": "GPUs have no memory",
+    "C": "GPUs share the CPU registers",
+    "D": "Data is never copied"
+   },
+   "answer": "A",
+   "explanation": "Data typically moves over PCIe between host and device memories in a heterogeneous node.",
+   "why": {
+    "A": "Correct: Data typically moves over PCIe between host and device memories in a heterogeneous node.",
+    "B": "GPUs include large, fast memory of their own. The right reasoning here: data typically moves over PCIe between host and device memories in a heterogeneous node.",
+    "C": "Registers are private to each processor and are not shared across devices.",
+    "D": "Copying data between host and device is a major cost to consider in design."
+   },
+   "topic": "Parallel Architectures: Flynn, MIMD/SIMD, Memory Hierarchies, Heterogeneity"
+  },
+  {
+   "id": "arc-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "software and system design",
+   "difficulty": "medium",
+   "stem": "What does a symmetric multiprocessor (SMP) have?",
+   "options": {
+    "A": "Identical processors sharing one memory and I/O under one OS",
+    "B": "Processors with private memories only",
+    "C": "One processor",
+    "D": "Different ISAs per processor"
+   },
+   "answer": "A",
+   "explanation": "SMPs connect similar processors to a common memory, treated equally by the OS.",
+   "why": {
+    "A": "Correct: SMPs connect similar processors to a common memory, treated equally by the OS.",
+    "B": "Private memories only is distributed memory. The right reasoning here: sMPs connect similar processors to a common memory, treated equally by the OS.",
+    "C": "An SMP by definition has multiple processors. The right reasoning here: sMPs connect similar processors to a common memory, treated equally by the OS.",
+    "D": "Different ISAs would not be symmetric. The right reasoning here: sMPs connect similar processors to a common memory, treated equally by the OS."
+   },
+   "topic": "Parallel Architectures: Flynn, MIMD/SIMD, Memory Hierarchies, Heterogeneity"
+  }
+ ]
+}

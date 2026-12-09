@@ -1,0 +1,246 @@
+{
+ "course": "PDC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "pm-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "What does the \"P\" in Foster's PCAM stand for?",
+   "options": {
+    "A": "Partitioning",
+    "B": "Parallelism",
+    "C": "Processing",
+    "D": "Pipelining"
+   },
+   "answer": "A",
+   "explanation": "PCAM stands for Partitioning, Communication, Agglomeration and Mapping.",
+   "why": {
+    "A": "Correct: PCAM stands for Partitioning, Communication, Agglomeration and Mapping.",
+    "B": "Parallelism is the overall goal, not the first step name. The right reasoning here: pCAM stands for Partitioning, Communication, Agglomeration and Mapping.",
+    "C": "Processing is not one of the PCAM steps. The right reasoning here: pCAM stands for Partitioning, Communication, Agglomeration and Mapping.",
+    "D": "Pipelining is a technique, not a methodology step. The right reasoning here: pCAM stands for Partitioning, Communication, Agglomeration and Mapping."
+   },
+   "topic": "Programming Models and Parallel Algorithm Design"
+  },
+  {
+   "id": "pm-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "In PCAM, what is the purpose of agglomeration?",
+   "options": {
+    "A": "Combine tasks into larger ones to reduce communication and overhead",
+    "B": "Split tasks into smaller ones",
+    "C": "Assign tasks to processors",
+    "D": "Measure performance"
+   },
+   "answer": "A",
+   "explanation": "Agglomeration groups fine-grained tasks to cut communication cost and match the target machine.",
+   "why": {
+    "A": "Correct: Agglomeration groups fine-grained tasks to cut communication cost and match the target machine.",
+    "B": "Splitting is the job of partitioning. The right reasoning here: agglomeration groups fine-grained tasks to cut communication cost and match the target machine.",
+    "C": "Assigning to processors is the mapping step. The right reasoning here: agglomeration groups fine-grained tasks to cut communication cost and match the target machine.",
+    "D": "Measurement happens after implementation and is not an agglomeration activity."
+   },
+   "topic": "Programming Models and Parallel Algorithm Design"
+  },
+  {
+   "id": "pm-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "How many steps does a parallel reduction of n = 1024 values need using a binary tree of processors?",
+   "options": {
+    "A": "10",
+    "B": "1024",
+    "C": "512",
+    "D": "32"
+   },
+   "answer": "A",
+   "explanation": "Each step halves the number of partial results, so log2 1024 = 10 steps are needed.",
+   "why": {
+    "A": "Correct: Each step halves the number of partial results, so log2 1024 = 10 steps are needed.",
+    "B": "1024 is the serial number of additions, not the tree depth. The right reasoning here: each step halves the number of partial results, so log2 1024 = 10 steps are needed.",
+    "C": "512 is the number of parallel additions in the first step, not the total steps.",
+    "D": "32 is the square root and has no role in the tree depth. The right reasoning here: each step halves the number of partial results, so log2 1024 = 10 steps are needed."
+   },
+   "topic": "Programming Models and Parallel Algorithm Design"
+  },
+  {
+   "id": "pm-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which decomposition suits a divide-and-conquer algorithm such as quicksort?",
+   "options": {
+    "A": "Recursive decomposition",
+    "B": "Data decomposition of the output only",
+    "C": "Exploratory decomposition",
+    "D": "Speculative decomposition"
+   },
+   "answer": "A",
+   "explanation": "The problem splits into independent subproblems recursively, matching a task tree.",
+   "why": {
+    "A": "Correct: The problem splits into independent subproblems recursively, matching a task tree.",
+    "B": "Output-data decomposition partitions results, as in matrix multiply, not recursive splits.",
+    "C": "Exploratory decomposition applies to search problems like puzzles.",
+    "D": "Speculative decomposition guesses dependencies, which is unrelated to quicksort's partitioning."
+   },
+   "topic": "Programming Models and Parallel Algorithm Design"
+  },
+  {
+   "id": "pm-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "In a shared-address-space programming model, how do threads exchange data?",
+   "options": {
+    "A": "By reading and writing shared variables",
+    "B": "Only by sending messages",
+    "C": "By copying files",
+    "D": "By never communicating"
+   },
+   "answer": "A",
+   "explanation": "Threads in one address space communicate through shared memory and synchronise to avoid races.",
+   "why": {
+    "A": "Correct: Threads in one address space communicate through shared memory and synchronise to avoid races.",
+    "B": "Message passing is the model of distributed-memory programs. The right reasoning here: threads in one address space communicate through shared memory and synchronise to avoid races.",
+    "C": "File copying is far slower and not the model's basic mechanism.",
+    "D": "Threads cooperating on one task must communicate in some way. The right reasoning here: threads in one address space communicate through shared memory and synchronise to avoid races."
+   },
+   "topic": "Programming Models and Parallel Algorithm Design"
+  },
+  {
+   "id": "pm-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "The prefix sum (scan) of [1,2,3,4] is (inclusive):",
+   "options": {
+    "A": "[1,3,6,10]",
+    "B": "[1,2,3,4]",
+    "C": "[10,9,7,4]",
+    "D": "[0,1,3,6]"
+   },
+   "answer": "A",
+   "explanation": "An inclusive scan gives running totals: 1, 1+2, 1+2+3, 1+2+3+4.",
+   "why": {
+    "A": "Correct: An inclusive scan gives running totals: 1, 1+2, 1+2+3, 1+2+3+4.",
+    "B": "[1,2,3,4] is the input itself, with no accumulation. The right reasoning here: an inclusive scan gives running totals: 1, 1+2, 1+2+3, 1+2+3+4.",
+    "C": "[10,9,7,4] is a suffix sum (running totals from the right). The right reasoning here: an inclusive scan gives running totals: 1, 1+2, 1+2+3, 1+2+3+4.",
+    "D": "[0,1,3,6] is the exclusive scan, which shifts values and starts at 0."
+   },
+   "topic": "Programming Models and Parallel Algorithm Design"
+  },
+  {
+   "id": "pm-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "easy",
+   "stem": "Which model describes the master-worker pattern?",
+   "options": {
+    "A": "A master distributes tasks to workers and collects results",
+    "B": "All processes are equal and have no coordination",
+    "C": "A pipeline of identical stages",
+    "D": "A single thread"
+   },
+   "answer": "A",
+   "explanation": "The master handles assignment and gathering while workers compute the tasks.",
+   "why": {
+    "A": "Correct: The master handles assignment and gathering while workers compute the tasks.",
+    "B": "Equal peers without coordination are not a master-worker design.",
+    "C": "A pipeline passes data through stages and has no central distributor.",
+    "D": "A single thread has no workers. The right reasoning here: the master handles assignment and gathering while workers compute the tasks."
+   },
+   "topic": "Programming Models and Parallel Algorithm Design"
+  },
+  {
+   "id": "pm-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "What is task granularity?",
+   "options": {
+    "A": "The size of the computation units relative to communication costs",
+    "B": "The number of cores",
+    "C": "The clock rate",
+    "D": "The memory size"
+   },
+   "answer": "A",
+   "explanation": "Fine granularity gives flexibility but increases communication overhead; coarse reduces overhead but may hurt balance.",
+   "why": {
+    "A": "Correct: Fine granularity gives flexibility but increases communication overhead; coarse reduces overhead but may hurt balance.",
+    "B": "Core count is a machine property. The right reasoning here: fine granularity gives flexibility but increases communication overhead; coarse reduces overhead but may hurt balance.",
+    "C": "Clock rate is a hardware speed. The right reasoning here: fine granularity gives flexibility but increases communication overhead; coarse reduces overhead but may hurt balance.",
+    "D": "Memory size is a capacity measure, unrelated to task size. The right reasoning here: fine granularity gives flexibility but increases communication overhead; coarse reduces overhead but may hurt balance."
+   },
+   "topic": "Programming Models and Parallel Algorithm Design"
+  },
+  {
+   "id": "pm-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "algorithmic problem solving",
+   "difficulty": "hard",
+   "stem": "Multiplying two n × n matrices with a 2-D block decomposition on p = 16 processors assigns each processor a block of size:",
+   "options": {
+    "A": "(n/4) × (n/4)",
+    "B": "(n/16) × (n/16)",
+    "C": "n × (n/16)",
+    "D": "n × n"
+   },
+   "answer": "A",
+   "explanation": "A 4 × 4 processor grid divides each dimension by √16 = 4.",
+   "why": {
+    "A": "Correct: A 4 × 4 processor grid divides each dimension by √16 = 4.",
+    "B": "(n/16)×(n/16) would need 256 processors. The right reasoning here: a 4 × 4 processor grid divides each dimension by √16 = 4.",
+    "C": "n × (n/16) is a 1-D strip decomposition, not a 2-D block one. The right reasoning here: a 4 × 4 processor grid divides each dimension by √16 = 4.",
+    "D": "n × n would give each processor the entire matrix. The right reasoning here: a 4 × 4 processor grid divides each dimension by √16 = 4."
+   },
+   "topic": "Programming Models and Parallel Algorithm Design"
+  },
+  {
+   "id": "pm-10",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "algorithmic problem solving",
+   "difficulty": "medium",
+   "stem": "Which pattern describes the stages of an assembly line where each stage works on a different item at once?",
+   "options": {
+    "A": "Pipeline parallelism",
+    "B": "Data decomposition",
+    "C": "Speculation",
+    "D": "Bag of tasks"
+   },
+   "answer": "A",
+   "explanation": "Items flow through stages processed concurrently by different units.",
+   "why": {
+    "A": "Correct: Items flow through stages processed concurrently by different units.",
+    "B": "Data decomposition splits one data set among workers rather than flowing it through stages.",
+    "C": "Speculation executes work that may be discarded. The right reasoning here: items flow through stages processed concurrently by different units.",
+    "D": "A bag of tasks distributes independent tasks without stage ordering."
+   },
+   "topic": "Programming Models and Parallel Algorithm Design"
+  }
+ ]
+}

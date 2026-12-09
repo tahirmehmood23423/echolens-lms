@@ -1,0 +1,246 @@
+{
+ "course": "PDC",
+ "pool": "base",
+ "questions": [
+  {
+   "id": "gpu-01",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "In CUDA, what is the global index of a thread in a 1-D grid?",
+   "options": {
+    "A": "blockIdx.x * blockDim.x + threadIdx.x",
+    "B": "threadIdx.x + gridDim.x",
+    "C": "blockDim.x * threadIdx.x",
+    "D": "blockIdx.x + threadIdx.x"
+   },
+   "answer": "A",
+   "explanation": "The block offset (blockIdx.x × blockDim.x) plus the thread's index in its block yields a unique global index.",
+   "why": {
+    "A": "Correct: The block offset (blockIdx.x × blockDim.x) plus the thread's index in its block yields a unique global index.",
+    "B": "Adding gridDim.x mixes the grid size into the index and does not give a unique thread ID.",
+    "C": "Multiplying blockDim.x by threadIdx.x does not locate a block's starting offset.",
+    "D": "blockIdx.x + threadIdx.x overlaps indices between blocks as it skips multiplying by the block size."
+   },
+   "topic": "GPU Architecture and CUDA Programming"
+  },
+  {
+   "id": "gpu-02",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "A kernel processes N = 1000 elements with 256 threads per block. How many blocks must be launched so that each element has a thread?",
+   "options": {
+    "A": "4",
+    "B": "3",
+    "C": "1000",
+    "D": "256"
+   },
+   "answer": "A",
+   "explanation": "ceil(1000/256) = 4 blocks give 1024 threads, with a bounds check for the extras.",
+   "why": {
+    "A": "Correct: ceil(1000/256) = 4 blocks give 1024 threads, with a bounds check for the extras.",
+    "B": "3 blocks give only 768 threads, leaving 232 elements unprocessed.",
+    "C": "1000 blocks would create 256000 threads, far more than needed.",
+    "D": "256 is the block size and not the number of blocks. The right reasoning here: ceil(1000/256) = 4 blocks give 1024 threads, with a bounds check for the extras."
+   },
+   "topic": "GPU Architecture and CUDA Programming"
+  },
+  {
+   "id": "gpu-03",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does __syncthreads() synchronise?",
+   "options": {
+    "A": "All threads within one block",
+    "B": "All threads in the grid",
+    "C": "Only one warp",
+    "D": "Host and device"
+   },
+   "answer": "A",
+   "explanation": "It is a barrier at block scope; threads of different blocks are not synchronised by it.",
+   "why": {
+    "A": "Correct: It is a barrier at block scope; threads of different blocks are not synchronised by it.",
+    "B": "Grid-wide synchronisation needs separate kernel launches or cooperative groups.",
+    "C": "It covers the whole block, not only one warp. The right reasoning here: it is a barrier at block scope; threads of different blocks are not synchronised by it.",
+    "D": "Host-device synchronisation uses cudaDeviceSynchronize. The right reasoning here: it is a barrier at block scope; threads of different blocks are not synchronised by it."
+   },
+   "topic": "GPU Architecture and CUDA Programming"
+  },
+  {
+   "id": "gpu-04",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "Which memory is shared by all threads in a block and is much faster than global memory?",
+   "options": {
+    "A": "Shared memory",
+    "B": "Constant memory",
+    "C": "Host memory",
+    "D": "Local memory in global"
+   },
+   "answer": "A",
+   "explanation": "Shared memory is on-chip, programmer-managed scratchpad visible to threads of the same block.",
+   "why": {
+    "A": "Correct: Shared memory is on-chip, programmer-managed scratchpad visible to threads of the same block.",
+    "B": "Constant memory is read-only and cached, not for block communication.",
+    "C": "Host memory is on the CPU side and reached over PCIe. The right reasoning here: shared memory is on-chip, programmer-managed scratchpad visible to threads of the same block.",
+    "D": "Local memory is private to a thread and physically resides in slow global memory."
+   },
+   "topic": "GPU Architecture and CUDA Programming"
+  },
+  {
+   "id": "gpu-05",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What is memory coalescing?",
+   "options": {
+    "A": "Consecutive threads of a warp accessing consecutive addresses, so accesses combine into few transactions",
+    "B": "Compressing data",
+    "C": "Copying to the host",
+    "D": "Removing unused variables"
+   },
+   "answer": "A",
+   "explanation": "Coalesced access maximises global memory bandwidth usage.",
+   "why": {
+    "A": "Correct: Coalesced access maximises global memory bandwidth usage.",
+    "B": "Compression is not what coalescing means. The right reasoning here: coalesced access maximises global memory bandwidth usage.",
+    "C": "Copying to the host is a transfer and not the same as combining accesses.",
+    "D": "Removing variables is a compiler optimisation. The right reasoning here: coalesced access maximises global memory bandwidth usage."
+   },
+   "topic": "GPU Architecture and CUDA Programming"
+  },
+  {
+   "id": "gpu-06",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "A kernel contains if (threadIdx.x < 16) A(); else B(); within warps of 32. What is the effect?",
+   "options": {
+    "A": "The warp diverges and executes both paths serially",
+    "B": "Both paths run in parallel with no cost",
+    "C": "The kernel fails to compile",
+    "D": "Only A runs"
+   },
+   "answer": "A",
+   "explanation": "Threads in the same warp taking different paths cause serial execution with masking.",
+   "why": {
+    "A": "Correct: Threads in the same warp taking different paths cause serial execution with masking.",
+    "B": "SIMT hardware cannot run both paths simultaneously within a warp.",
+    "C": "The code is valid CUDA and compiles. The right reasoning here: threads in the same warp taking different paths cause serial execution with masking.",
+    "D": "Threads 16–31 take B, so both paths are used. The right reasoning here: threads in the same warp taking different paths cause serial execution with masking."
+   },
+   "topic": "GPU Architecture and CUDA Programming"
+  },
+  {
+   "id": "gpu-07",
+   "slot": "subtopic",
+   "level": "Understand",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "easy",
+   "stem": "What qualifier marks a function that runs on the GPU and is called from the host?",
+   "options": {
+    "A": "__global__",
+    "B": "__host__",
+    "C": "__shared__",
+    "D": "__constant__"
+   },
+   "answer": "A",
+   "explanation": "A __global__ function is a kernel launched from the CPU and executed on the device.",
+   "why": {
+    "A": "Correct: A __global__ function is a kernel launched from the CPU and executed on the device.",
+    "B": "__host__ marks functions executing on the CPU. The right reasoning here: a __global__ function is a kernel launched from the CPU and executed on the device.",
+    "C": "__shared__ declares block-shared variables. The right reasoning here: a __global__ function is a kernel launched from the CPU and executed on the device.",
+    "D": "__constant__ declares variables in constant memory. The right reasoning here: a __global__ function is a kernel launched from the CPU and executed on the device."
+   },
+   "topic": "GPU Architecture and CUDA Programming"
+  },
+  {
+   "id": "gpu-08",
+   "slot": "subtopic",
+   "level": "Apply",
+   "ga": "GA2",
+   "competency": "code reading and debugging",
+   "difficulty": "medium",
+   "stem": "What does cudaMemcpy(d_a, h_a, size, cudaMemcpyHostToDevice) do?",
+   "options": {
+    "A": "Copies data from host memory to device memory",
+    "B": "Copies from device to host",
+    "C": "Allocates device memory",
+    "D": "Launches a kernel"
+   },
+   "answer": "A",
+   "explanation": "The destination is d_a (device) and the source h_a (host), as the direction flag states.",
+   "why": {
+    "A": "Correct: The destination is d_a (device) and the source h_a (host), as the direction flag states.",
+    "B": "Device-to-host copy uses cudaMemcpyDeviceToHost. The right reasoning here: the destination is d_a (device) and the source h_a (host), as the direction flag states.",
+    "C": "Allocation is done by cudaMalloc. The right reasoning here: the destination is d_a (device) and the source h_a (host), as the direction flag states.",
+    "D": "Kernels are launched with the <<<grid, block>>> syntax. The right reasoning here: the destination is d_a (device) and the source h_a (host), as the direction flag states."
+   },
+   "topic": "GPU Architecture and CUDA Programming"
+  },
+  {
+   "id": "gpu-09",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "How many warps does a block of 200 threads contain?",
+   "options": {
+    "A": "7",
+    "B": "6",
+    "C": "200",
+    "D": "8"
+   },
+   "answer": "A",
+   "explanation": "Threads are grouped into warps of 32, so ceil(200/32) = 7 warps (the last one partially filled).",
+   "why": {
+    "A": "Correct: Threads are grouped into warps of 32, so ceil(200/32) = 7 warps (the last one partially filled).",
+    "B": "6 warps cover only 192 threads, leaving 8 threads without a warp.",
+    "C": "200 is the thread count, not the number of warps. The right reasoning here: threads are grouped into warps of 32, so ceil(200/32) = 7 warps (the last one partially filled).",
+    "D": "8 would be the warp count for 225 to 256 threads. The right reasoning here: threads are grouped into warps of 32, so ceil(200/32) = 7 warps (the last one partially filled)."
+   },
+   "topic": "GPU Architecture and CUDA Programming"
+  },
+  {
+   "id": "gpu-10",
+   "slot": "subtopic",
+   "level": "Analyze",
+   "ga": "GA3",
+   "competency": "code reading and debugging",
+   "difficulty": "hard",
+   "stem": "Why can a small number of threads per block lead to poor GPU performance?",
+   "options": {
+    "A": "Not enough warps to hide memory latency and fill the multiprocessor",
+    "B": "The GPU cannot run small blocks",
+    "C": "Memory is full",
+    "D": "Kernel launches fail"
+   },
+   "answer": "A",
+   "explanation": "Low occupancy means stalls from memory latency cannot be overlapped with other work.",
+   "why": {
+    "A": "Correct: Low occupancy means stalls from memory latency cannot be overlapped with other work.",
+    "B": "Small blocks are allowed, though they may underuse resources. The right reasoning here: low occupancy means stalls from memory latency cannot be overlapped with other work.",
+    "C": "Memory capacity is not the issue in this case. The right reasoning here: low occupancy means stalls from memory latency cannot be overlapped with other work.",
+    "D": "Launches succeed; the cost is lower efficiency. The right reasoning here: low occupancy means stalls from memory latency cannot be overlapped with other work."
+   },
+   "topic": "GPU Architecture and CUDA Programming"
+  }
+ ]
+}

@@ -78,6 +78,10 @@
           <label for="discount_code">Discount code (optional)</label>
           <input id="discount_code" name="discount_code" placeholder="e.g. NSCT10">
         </div>
+        <div class="form-group">
+          <label for="ambassador_code">Ambassador code (optional)</label>
+          <input id="ambassador_code" name="ambassador_code" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="4-digit code, e.g. 4821">
+        </div>
       </div>
       <input type="text" name="company" style="position:absolute;left:-9999px" tabindex="-1" autocomplete="off">
       <p class="form-error" id="formErr" style="display:none"></p>
@@ -87,8 +91,11 @@
   </div>
 </div>
 
+<script src="/js/ambassador-check.js?v1"></script>
 <script>
 'use strict';
+attachAmbassadorCheck(document.getElementById('ambassador_code'));
+{ const q = new URLSearchParams(location.search).get('amb'); if (q && /^\d{4}$/.test(q)) { const i = document.getElementById('ambassador_code'); i.value = q; i.dispatchEvent(new Event('input')); } }
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const VALID_SLUGS = ['single_course', 'bundle_5', 'complete_pack'];
 const PICK_COUNT = { single_course: 1, bundle_5: 5 };
@@ -183,7 +190,7 @@ document.getElementById('regForm').addEventListener('submit', async (e) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name: f.name.value.trim(), email: f.email.value.trim(), whatsapp: f.whatsapp.value.trim(),
-        city: f.city.value.trim(), discount_code: f.discount_code.value.trim(),
+        city: f.city.value.trim(), discount_code: f.discount_code.value.trim(), ambassador_code: f.ambassador_code.value.trim(),
         product_slug: f.product_slug.value, company: f.company.value,
         course_codes: courses,
       }),

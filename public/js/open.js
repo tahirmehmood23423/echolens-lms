@@ -1032,11 +1032,12 @@ function openRegister(code, title) {
         <label class="field"><span>WhatsApp</span><input name="whatsapp" required placeholder="03XX-XXXXXXX" inputmode="tel" value="${ME && ME.profile && ME.profile.phone ? esc(ME.profile.phone) : ''}"></label>
       </div>
       <label class="field"><span>Course you want to enrol in</span><select name="course">${code === 'PATH' ? `<option value="PATH|${esc(title)}" selected>${esc(title)} (bundle - PKR 43,500)</option>` : ''}${options}</select></label>
-      <label class="field"><span>Ambassador code (optional) - a valid 4-digit code gets you 10% off</span><input name="ambassador_code" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="e.g. 4821" value="${esc(AMBASSADOR_REF_CODE || '')}"${AMBASSADOR_REF_CODE ? ' readonly' : ''}></label>
+      <label class="field"><span>Ambassador code (optional) - a valid 4-digit code gets you a discount</span><input name="ambassador_code" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="e.g. 4821" value="${esc(AMBASSADOR_REF_CODE || '')}"${AMBASSADOR_REF_CODE ? ' readonly' : ''}></label>
       <button class="btn btn-primary btn-block">Submit registration</button>
     </form>`);
   const registrationForm = $('regInterest');
   EL.deferForm(registrationForm, ME?.id || 'visitor', 'Register for a course');
+  if (window.attachAmbassadorCheck) attachAmbassadorCheck(registrationForm.ambassador_code);
   if (code) { const selected = Array.from(registrationForm.course.options).find(o=>o.value.split('|')[0]===code); if (selected) registrationForm.course.value=selected.value; }
   $('regInterest').addEventListener('submit', async (e) => {
     e.preventDefault(); const f = e.target; const btn = f.querySelector('button'); btn.disabled = true; modalMsg('');

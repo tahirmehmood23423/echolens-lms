@@ -37,6 +37,7 @@ const NSCT_MIGRATIONS = Object.freeze([
   '0015_nsct_practice_tests.sql',
   '0016_nsct_five_plans.sql',
   '0017_nsct_practice_answers_idx.sql',
+  '0018_nsct_ambassador_codes.sql',
 ]);
 
 function pendingFiles() {

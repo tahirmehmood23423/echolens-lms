@@ -3041,6 +3041,23 @@ const Ambassadors = {
     a.active = !!active; save();
     return a;
   },
+  // HR changes an ambassador's 4-digit code. Codes stay unique across ALL
+  // ambassadors (inactive ones too, so a retired code never silently collides
+  // with history). Existing registrations carrying the old code move to the
+  // new one, so referral counts and payouts stay with the same ambassador.
+  // Returns { ambassador, old_code } or { error }.
+  setCode(id, newCode) {
+    const a = Ambassadors.byId(id); if (!a) return { error: 'Ambassador not found.' };
+    const c = String(newCode || '').trim();
+    if (!/^\d{4}$/.test(c)) return { error: 'A referral code must be exactly 4 digits.' };
+    if (data.ambassadors.some((x) => x.id !== a.id && x.code === c)) return { error: 'That code already belongs to another ambassador.' };
+    const old_code = a.code;
+    if (old_code === c) return { ambassador: a, old_code };
+    a.code = c;
+    for (const r of data.registrations) if (r.ambassador_code === old_code) r.ambassador_code = c;
+    save();
+    return { ambassador: a, old_code };
+  },
   usesFor(code) { return data.registrations.filter((r) => r.ambassador_code === code).length; },
   addGems(id, amount, meta = {}) {
     const a = Ambassadors.byId(id); if (!a || !amount) return a;
@@ -3070,7 +3087,9 @@ const Ambassadors = {
   },
   // Every paid challan for a student this ambassador referred, whose payment
   // was confirmed within the given 'YYYY-MM' period - the factual basis for
-  // the monthly commission report (10% of what the student actually paid).
+  // the monthly commission report. Rows carry what the student actually paid;
+  // the commission rate (and the >threshold bonus) is applied afterwards by
+  // computePayout() in ambassador-payout.js, which also needs NSCT rows.
   monthlyRows(code, period) {
     return data.challans
       .filter((c) => c.status === 'paid' && String(c.paid_confirmed_at || '').slice(0, 7) === period)
@@ -3079,7 +3098,7 @@ const Ambassadors = {
       .map(({ c, r }) => ({
         student_name: c.student_name, course_title: c.course_title,
         enrolled: r.payment_stage === 'enrolled', amount_paid: c.net_fee,
-        commission: Math.round(c.net_fee * 0.10), paid_at: c.paid_confirmed_at,
+        source: 'Course', paid_at: c.paid_confirmed_at,
       }))
       .sort((a, b) => String(a.paid_at).localeCompare(String(b.paid_at)));
   },

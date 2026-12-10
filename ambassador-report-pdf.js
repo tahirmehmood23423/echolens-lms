@@ -3,8 +3,8 @@
 /**
  * EchoLens LMS - ambassador monthly commission report
  * Renders one PDF per ambassador per calendar month, listing every student
- * they referred whose payment was confirmed that month, with a 10% commission
- * on the amount actually paid. Every page is the real company letterhead
+ * they referred whose payment was confirmed that month, with the commission
+ * (ambassador-payout.js) on the amount actually paid. Every page is the real company letterhead
  * (assets/letterhead.pdf) with the report content drawn directly on top -
  * not a redrawn approximation of it.
  */
@@ -42,7 +42,7 @@ function templateBytes() {
   return templateBytesCache;
 }
 
-async function ambassadorReportPdf({ ambassador, period, rows, signoff = {} }) {
+async function ambassadorReportPdf({ ambassador, period, rows, signoff = {}, payout = null, rules = null }) {
   const templateDoc = await PDFDocument.load(templateBytes());
   const outDoc = await PDFDocument.create();
   const font = await outDoc.embedFont(StandardFonts.Helvetica);
@@ -124,7 +124,8 @@ async function ambassadorReportPdf({ ambassador, period, rows, signoff = {} }) {
       page.drawText('TOTAL COMMISSION DUE', { x: LEFT, y, size: 11, font: bold, color: NAVY });
       page.drawText(money(totalCommission), { x: cols[4].x, y, size: 12, font: bold, color: NAVY });
       y -= 16;
-      page.drawText(`${rows.length} referral${rows.length === 1 ? '' : 's'} paid · ${money(totalPaid)} total collected`, { x: LEFT, y, size: 9, font, color: MUTED });
+      const rateNote = payout ? ` · ${payout.rate_pct}% commission${payout.bonus && rules ? ` (bonus rate: more than ${rules.BONUS_THRESHOLD_STUDENTS} students)` : ''}` : '';
+      page.drawText(`${rows.length} referral${rows.length === 1 ? '' : 's'} paid · ${money(totalPaid)} total collected${rateNote}`, { x: LEFT, y, size: 9, font, color: MUTED });
 
       // Two sign-offs, department head then CEO - fixed position regardless
       // of table length (ROWS_PER_PAGE is sized so the table above never

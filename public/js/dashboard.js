@@ -964,7 +964,7 @@ async function renderAdminEnrollments() {
       <tr><th>Name</th><th>Email</th><th>WhatsApp</th><th>Course</th><th>Stage</th><th>Received</th></tr>
       ${regs.map((r) => `<tr>
         <td>${esc(r.name)}</td><td class="s">${esc(r.email)}</td><td class="mono">${esc(r.whatsapp || '—')}</td>
-        <td>${esc(r.course_title || r.course_code || '—')}${r.ambassador_code ? ` <span class="s" style="color:var(--ok);font-weight:700">10% off · amb ${esc(r.ambassador_code)}</span>` : ''}</td>
+        <td>${esc(r.course_title || r.course_code || '—')}${r.ambassador_code ? ` <span class="s" style="color:var(--ok);font-weight:700">ambassador discount · amb ${esc(r.ambassador_code)}</span>` : ''}</td>
         <td>${pipelineBadge(r.payment_stage)}</td>
         <td class="s">${esc((r.created_at || '').slice(0, 10))}</td>
       </tr>`).join('') || '<tr><td colspan="6" class="empty">No pending enrollment requests - new website registrations appear here.</td></tr>'}
@@ -3469,7 +3469,7 @@ function finRegRow(r) {
   return `<div class="card" style="margin-bottom:10px"><div class="card-body" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
     <div>
       <div style="font-weight:700">${esc(r.name)} <span class="s" style="color:var(--muted);font-weight:400">&middot; ${esc(r.email)}</span></div>
-      <div class="s" style="color:var(--muted)">${esc(r.course_title || r.course_code || '-')}${r.ambassador_code ? ` &middot; <span style="color:var(--ok);font-weight:700">10% ambassador (${esc(r.ambassador_code)})</span>` : ''} &nbsp;${pipelineBadge(r.payment_stage)}</div>
+      <div class="s" style="color:var(--muted)">${esc(r.course_title || r.course_code || '-')}${r.ambassador_code ? ` &middot; <span style="color:var(--ok);font-weight:700">ambassador discount (${esc(r.ambassador_code)})</span>` : ''} &nbsp;${pipelineBadge(r.payment_stage)}</div>
     </div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${action}</div>
   </div></div>`;
@@ -3593,7 +3593,7 @@ async function nsctSearchRun(e, scope) {
 
 /* -------------------------------- Admissions Office portal --------------------------------
  * v18: formerly the Student Coordinator portal. Every registration lands
- * here; admissions generates the fee challan (ambassador 10% auto-applied,
+ * here; admissions generates the fee challan (ambassador discount auto-applied,
  * any other discount picked here), mails it to the student, and manages the
  * discount categories and bank details printed on every challan. */
 let COORD_TAB = 'registrations';
@@ -3729,6 +3729,7 @@ async function coordOpenManualRegForm() {
       <label class="field"><span>Discount, if applicable (optional)</span><select name="discount_category_id">${discOpts}</select></label>
       <label class="field"><span>Note (optional)</span><input name="note" placeholder="e.g. Filled the Google Form on 3 Aug"></label>
       <button class="btn btn-primary btn-block">Add registration</button></form>`);
+  attachAmbassadorCheck($('f').ambassador_code);
   $('f').addEventListener('submit', async (e) => {
     e.preventDefault(); const f = e.target; const btn = f.querySelector('button'); btn.disabled = true; modalMsg('');
     const [course_code, course_title] = (f.course.value || '').split('|');
@@ -3771,7 +3772,7 @@ function coordRegRow(r) {
     action = `<span class="s" style="color:var(--ok)">Enrolled</span>`;
   }
   const amb = r.ambassador_code
-    ? `<div class="s" style="margin-top:4px;color:var(--ok);font-weight:600">Ambassador referral - ${esc(r.ambassador_name || 'ambassador')} (code ${esc(r.ambassador_code)}) verified automatically: a straight 10% discount is applied to the challan.</div>`
+    ? `<div class="s" style="margin-top:4px;color:var(--ok);font-weight:600">Ambassador referral - ${esc(r.ambassador_name || 'ambassador')} (code ${esc(r.ambassador_code)}) verified automatically: the ambassador discount is applied to the challan.</div>`
     : '';
   return `<div class="card" style="margin-bottom:10px"><div class="card-body" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
     <div>
@@ -3794,7 +3795,7 @@ async function coordOpenChallanForm(regId) {
       <div class="s" style="margin-bottom:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)">
         <strong>${esc(r.name || '')}</strong> &middot; ${esc(r.course_title || r.course_code || '-')}<br>
         Course fee: <strong>${money(r.course_fee)}</strong> (split into tuition, portal &amp; LMS, and examination &amp; certification fees on the challan)
-        ${r.ambassador_code ? `<br><span style="color:var(--ok);font-weight:600">Ambassador referral (${esc(r.ambassador_name || '')}, code ${esc(r.ambassador_code)}): 10% off is applied automatically.</span>` : ''}
+        ${r.ambassador_code ? `<br><span style="color:var(--ok);font-weight:600">Ambassador referral (${esc(r.ambassador_name || '')}, code ${esc(r.ambassador_code)}): the ambassador discount is applied automatically.</span>` : ''}
       </div>
       <label class="field"><span>Any other discount</span><select name="discount_category_id">${opts}</select></label>
       <label class="field"><span>Payment deadline</span><input name="deadline" type="date" required></label>
@@ -4174,7 +4175,7 @@ async function renderDepartmentDetail(containerId, deptId, { hrView = false } = 
         <button class="btn btn-ghost btn-sm" onclick="renameDepartment('${containerId}')">Rename</button>
         <button class="btn btn-danger btn-sm" onclick="delDepartment('${containerId}')">Delete</button>` : ''}
     </div></div>
-    ${dep.name === 'Ambassadors' && hrView ? `<div id="ambGemRatesWrap" style="margin-bottom:16px"></div><div id="ambRemovedWrap" style="margin-bottom:16px"></div>` : ''}
+    ${dep.name === 'Ambassadors' && hrView ? `<div id="ambPayoutsWrap" style="margin-bottom:16px"></div><div id="ambGemRatesWrap" style="margin-bottom:16px"></div><div id="ambRemovedWrap" style="margin-bottom:16px"></div>` : ''}
     <div class="card" style="margin-bottom:16px"><div class="card-head"><h3>Members</h3>
       <div style="display:flex;gap:8px">
         ${dep.name === 'Ambassadors' && hrView ? `<button class="btn btn-primary btn-sm" onclick="formNewAmbassador('${containerId}')">Add ambassador</button>` : ''}
@@ -4208,12 +4209,53 @@ async function renderDepartmentDetail(containerId, deptId, { hrView = false } = 
       <div class="card-body">
         ${dep.announcements.map((a) => `<div class="s" style="padding:9px 0;border-bottom:1px solid var(--line)"><strong>${esc(a.title)}</strong> &middot; ${esc((a.created_at || '').slice(0, 10))}<br>${esc(a.body)}</div>`).join('') || '<div class="s" style="color:var(--muted)">Nothing posted yet.</div>'}
       </div></div>`;
-  if (dep.name === 'Ambassadors' && hrView) { renderAmbGemRates(); renderAmbRemoved(containerId); }
+  if (dep.name === 'Ambassadors' && hrView) { renderAmbPayouts(containerId); renderAmbGemRates(); renderAmbRemoved(containerId); }
 }
 /* -------- Ambassadors are a department too, but creating one issues a real
  * portal login + 4-digit referral code + QR (not just roster membership),
  * and gem rates are a setting of their own - both live here as a special
  * case of the Ambassadors department view. -------- */
+const AMB_PERIOD_DEFAULT = () => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+// Per-ambassador code management + automatic payable amount and student count
+// (main-LMS and NSCT enrollments together), for one calendar month.
+async function renderAmbPayouts(containerId, period) {
+  const box = $('ambPayoutsWrap'); if (!box) return;
+  period = period || box.dataset.period || AMB_PERIOD_DEFAULT();
+  box.dataset.period = period;
+  let d;
+  try { d = await api('/api/hr/ambassadors/payouts?period=' + encodeURIComponent(period)); }
+  catch (e) { box.innerHTML = `<div class="card"><div class="card-body empty" style="color:var(--danger)">Could not load ambassador payouts: ${esc(e.message)}</div></div>`; return; }
+  const r = d.rules;
+  box.innerHTML = `<div class="card"><div class="card-head"><h3>Referral codes &amp; payouts</h3>
+      <label class="s" style="display:flex;gap:6px;align-items:center">Month <input id="ambPeriod" type="month" value="${esc(d.period)}" style="width:auto"></label></div>
+    <div class="card-body" style="padding:0;overflow-x:auto"><table class="tbl">
+      <tr><th>Ambassador</th><th>Code</th><th>Students paid</th><th>of which NSCT</th><th>Collected</th><th>Rate</th><th>Payable</th><th></th></tr>
+      ${d.ambassadors.map((a) => `<tr${a.active ? '' : ' style="opacity:.6"'}>
+        <td>${esc(a.name)}${a.active ? '' : ' <span class="s">(removed)</span>'}<div class="s" style="color:var(--muted)">${esc(a.university || '')}</div></td>
+        <td class="mono">${esc(a.code)}</td><td>${a.student_count}</td><td>${a.nsct_students}</td>
+        <td>PKR ${Number(a.total_paid).toLocaleString('en-US')}</td>
+        <td>${a.rate_pct}%${a.bonus ? ' <span class="s" style="color:var(--ok);font-weight:700">bonus</span>' : ''}</td>
+        <td style="font-weight:700">PKR ${Number(a.payable).toLocaleString('en-US')}</td>
+        <td>${a.active ? `<button class="btn btn-ghost btn-sm" onclick="formAmbassadorCode('${containerId}', ${a.id}, '${esc(a.name)}', '${esc(a.code)}')">Change code</button>` : ''}</td>
+      </tr>`).join('') || '<tr><td colspan="8" class="empty">No ambassadors yet.</td></tr>'}
+      <tr><td colspan="2" style="font-weight:700">Total due at end of month</td><td style="font-weight:700">${d.total_students}</td><td colspan="3"></td><td style="font-weight:700">PKR ${Number(d.total_payable).toLocaleString('en-US')}</td><td></td></tr>
+    </table></div>
+    <p class="hint" style="padding:0 14px 12px">Students get <strong>${r.DISCOUNT_PCT}% off</strong> with a valid ambassador code (course or NSCT). The ambassador earns <strong>${r.COMMISSION_PCT}%</strong> of the discounted bill actually paid; in a month with <strong>more than ${r.BONUS_THRESHOLD_STUDENTS}</strong> paid students the rate is <strong>${r.BONUS_COMMISSION_PCT}%</strong> on all of that month's payments. Removed ambassadors' codes are rejected at registration, but payments already made still accrue.</p></div>`;
+  $('ambPeriod').addEventListener('change', (e) => { if (e.target.value) renderAmbPayouts(containerId, e.target.value); });
+}
+function formAmbassadorCode(containerId, id, name, current) {
+  openModal('Change referral code', `<form id="f">
+    <p class="s">${esc(name)} - current code <strong class="mono">${esc(current)}</strong>. Students already registered with the old code stay linked to this ambassador. Share the new code (or QR) from now on.</p>
+    <label class="field"><span>New 4-digit code (leave empty for a random one)</span><input name="code" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="e.g. 4821"></label>
+    <button class="btn btn-primary btn-block">Save code</button></form>`);
+  $('f').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.target; f.querySelector('button').disabled = true;
+    try {
+      const d = await api(`/api/hr/ambassadors/${id}/code`, { method: 'PUT', body: JSON.stringify({ code: f.code.value.trim() }) });
+      closeModal(); toast(`Code is now ${d.ambassador.code}.`); refreshDeptDetail(containerId);
+    } catch (err) { toast(err.message, true); f.querySelector('button').disabled = false; }
+  });
+}
 const AMBASSADOR_TIERS = ['Micro Course', 'Bootcamp', 'Short Course', 'Specialist Track'];
 async function renderAmbGemRates() {
   const box = $('ambGemRatesWrap'); if (!box) return;
@@ -4667,7 +4709,7 @@ async function renderAmbReports() {
         <td><a class="btn btn-ghost btn-sm" href="/api/ambassador/reports/${r.id}/download">Download</a></td>
       </tr>`).join('') || '<tr><td colspan="6" class="empty">No reports yet - your first one lands on the 5th of next month, on EchoLens\' official letterhead.</td></tr>'}
     </table></div>
-    <p class="hint" style="padding:0 14px 12px">Each report covers the previous month's confirmed payments and pays 10% commission on the amount your referrals actually paid.</p></div>`;
+    <p class="hint" style="padding:0 14px 12px">Each report covers the previous month's confirmed payments and pays ${d.rules.COMMISSION_PCT}% commission on the amount your referrals actually paid (${d.rules.BONUS_COMMISSION_PCT}% in a month where more than ${d.rules.BONUS_THRESHOLD_STUDENTS} students pay) - NSCT enrollments included, transferred at the end of the month.</p></div>`;
 }
 async function renderAmbLeaderboard() {
   const box = $('ambTabBody');

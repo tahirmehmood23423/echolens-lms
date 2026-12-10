@@ -21,6 +21,7 @@ const express = require('express');
 const crypto = require('crypto');
 const db = require('../db');
 const { challanPdf } = require('../challan-pdf');
+const { AMBASSADOR_RULES, ambassadorDiscount } = require('../ambassador-payout');
 
 const REGISTERABLE_PRODUCTS = ['single_course', 'bundle_5', 'complete_pack'];
 // Packages scoped to courses the buyer picks, and how many they pick.
@@ -29,7 +30,7 @@ const COURSE_PICKS = { single_course: 1, bundle_5: 5 };
 module.exports = function createNsctRegistrationRouter({
   authRequired, admissionsOnly, financeOnly, currentUser, asyncRoute,
   Users, Settings, mailer, isEmail, emailDomainExists, hi, limitLead,
-  APP_URL, ADMISSIONS_EMAIL, FINANCE_EMAIL,
+  APP_URL, ADMISSIONS_EMAIL, FINANCE_EMAIL, Ambassadors,
 }) {
   const router = express.Router();
 
@@ -65,6 +66,41 @@ module.exports = function createNsctRegistrationRouter({
     const amount = codeRow.type === 'flat' ? Math.min(gross, codeRow.value) : Math.round(gross * (codeRow.value / 100));
     const label = `${codeRow.code} (${codeRow.type === 'flat' ? money(codeRow.value) : codeRow.value + '%'})`;
     return { label, amount };
+  }
+
+  // Migration 0018 adds the ambassador columns. It is also applied here, once
+  // per process and idempotently, so a deploy that lands before
+  // `node migrations/run.js --nsct` has been run can never break registration.
+  let ambassadorColumns = null;
+  function ensureAmbassadorColumns() {
+    if (!ambassadorColumns) {
+      ambassadorColumns = db.query('ALTER TABLE nsct_registrations ADD COLUMN IF NOT EXISTS ambassador_code TEXT, ADD COLUMN IF NOT EXISTS ambassador_name TEXT')
+        .catch((e) => { ambassadorColumns = null; throw e; });
+    }
+    return ambassadorColumns;
+  }
+
+  // Ambassador referral: a flat AMBASSADOR_RULES.DISCOUNT_PCT off the plan
+  // price. Only an active ambassador's code is accepted (deactivated ones are
+  // rejected by Ambassadors.byCode).
+  function findAmbassador(rawCode) {
+    const code = String(rawCode || '').trim();
+    if (!code) return { ambassador: null, error: null };
+    if (!/^\d{4}$/.test(code)) return { ambassador: null, error: 'Ambassador codes are 4 digits - check the code or leave the field empty.' };
+    const amb = Ambassadors.byCode(code);
+    if (!amb) return { ambassador: null, error: 'That ambassador code is not recognised - check it with your ambassador or leave the field empty.' };
+    return { ambassador: amb, error: null };
+  }
+  // The discount a registration gets: its ambassador code, else its discount code.
+  async function discountForRegistration(r, gross) {
+    if (r.ambassador_code) {
+      return { label: `Ambassador referral ${r.ambassador_code} (${AMBASSADOR_RULES.DISCOUNT_PCT}%)`, amount: ambassadorDiscount(gross).amount, discountCodeId: null };
+    }
+    if (r.discount_code_id) {
+      const { rows } = await db.query('SELECT * FROM nsct_discount_codes WHERE id = $1', [r.discount_code_id]);
+      return { ...(await applyDiscountCode(rows[0], gross)), discountCodeId: r.discount_code_id };
+    }
+    return { label: null, amount: 0, discountCodeId: null };
   }
 
   async function findDiscountCode(rawCode) {
@@ -147,15 +183,20 @@ module.exports = function createNsctRegistrationRouter({
 
     const { code: discountCode, error: discountError } = await findDiscountCode(b.discount_code);
     if (discountError) return res.status(400).json({ error: discountError });
+    await ensureAmbassadorColumns();
+    const { ambassador, error: ambassadorError } = findAmbassador(b.ambassador_code);
+    if (ambassadorError) return res.status(400).json({ error: ambassadorError });
+    if (ambassador && discountCode) return res.status(400).json({ error: 'Use either an ambassador code or a discount code, not both.' });
 
     const existingUser = Users.allByLogin(email).find((u) => ['student', 'free'].includes(u.role)) || null;
     const receiptToken = crypto.randomBytes(32).toString('hex');
 
     const { rows } = await db.query(
-      `INSERT INTO nsct_registrations (name, email, whatsapp, city, product_slug, discount_code_id, existing_user_id, note, receipt_token, course_codes)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING *`,
+      `INSERT INTO nsct_registrations (name, email, whatsapp, city, product_slug, discount_code_id, existing_user_id, note, receipt_token, course_codes, ambassador_code, ambassador_name)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING *`,
       [String(b.name).trim().slice(0, 120), email, String(b.whatsapp).trim().slice(0, 40), b.city ? String(b.city).trim().slice(0, 80) : null,
-        product.slug, discountCode ? discountCode.id : null, existingUser ? existingUser.id : null, b.note ? String(b.note).trim().slice(0, 600) : null, receiptToken, courseCodes]
+        product.slug, discountCode ? discountCode.id : null, existingUser ? existingUser.id : null, b.note ? String(b.note).trim().slice(0, 600) : null, receiptToken, courseCodes,
+        ambassador ? ambassador.code : null, ambassador ? ambassador.name : null]
     );
     const r = rows[0];
     if (discountCode) await db.query('UPDATE nsct_discount_codes SET used_count = used_count + 1 WHERE id = $1', [discountCode.id]);
@@ -164,7 +205,7 @@ module.exports = function createNsctRegistrationRouter({
     let challanSent = false;
     try {
       const gross = product.price_pkr;
-      const discount = discountCode ? await applyDiscountCode(discountCode, gross) : { label: null, amount: 0 };
+      const discount = await discountForRegistration(r, gross);
       const net = Math.max(0, gross - discount.amount);
       const studentId = existingUser && existingUser.reg_no ? existingUser.reg_no : 'NSCT-REG-' + String(r.id).padStart(5, '0');
 
@@ -177,7 +218,7 @@ module.exports = function createNsctRegistrationRouter({
         serial: await serial(), registration_id: r.id, product_slug: r.product_slug, product_name: product.name,
         student_name: r.name, student_email: r.email, student_id: studentId,
         gross_fee: gross, fee_parts: JSON.stringify(splitFee(gross)),
-        discount_code_id: discountCode ? discountCode.id : null, discount_label: discount.label,
+        discount_code_id: discount.discountCodeId, discount_label: discount.label,
         discount_amount: discount.amount, net_fee: net,
         deadline, bank_snapshot: JSON.stringify(Settings.bank()), generated_by: null,
       };
@@ -209,7 +250,7 @@ module.exports = function createNsctRegistrationRouter({
 
     const admins = Users.all().filter((u) => u.role === 'admin' && u.email).map((u) => u.email);
     mailer.notify([ADMISSIONS_EMAIL, ...admins], `New NSCT registration - ${r.name}`,
-      `${r.name} registered for NSCT Prep (${product.name}).\nEmail: ${r.email}\nWhatsApp: ${r.whatsapp}${r.city ? `\nCity: ${r.city}` : ''}${discountCode ? `\nDiscount code applied: ${discountCode.code}` : ''}\n\n${challanSent ? 'The fee challan has been automatically generated and emailed to the student.' : 'Auto-challan delivery failed — please generate and send the challan manually from the Admissions portal (NSCT tab).'}`);
+      `${r.name} registered for NSCT Prep (${product.name}).\nEmail: ${r.email}\nWhatsApp: ${r.whatsapp}${r.city ? `\nCity: ${r.city}` : ''}${discountCode ? `\nDiscount code applied: ${discountCode.code}` : ''}${ambassador ? `\nAmbassador referral: code ${ambassador.code} (${ambassador.name}) - ${AMBASSADOR_RULES.DISCOUNT_PCT}% off applied to the challan.` : ''}\n\n${challanSent ? 'The fee challan has been automatically generated and emailed to the student.' : 'Auto-challan delivery failed — please generate and send the challan manually from the Admissions portal (NSCT tab).'}`);
 
     if (!challanSent) {
       mailer.notify(r.email, 'EchoLens NSCT Prep - registration received',
@@ -292,11 +333,7 @@ module.exports = function createNsctRegistrationRouter({
       if (rows[0]) return res.json({ ok: true, existing: true, challan: challanView(rows[0]) });
     }
     const gross = r.price_pkr;
-    let discount = { label: null, amount: 0 };
-    if (r.discount_code_id) {
-      const { rows } = await db.query('SELECT * FROM nsct_discount_codes WHERE id = $1', [r.discount_code_id]);
-      discount = await applyDiscountCode(rows[0], gross);
-    }
+    const discount = await discountForRegistration(r, gross);
     const net = Math.max(0, gross - discount.amount);
     const existingUser = r.existing_user_id ? Users.byId(r.existing_user_id) : null;
     const studentId = existingUser && existingUser.reg_no ? existingUser.reg_no : 'NSCT-REG-' + String(r.id).padStart(5, '0');
@@ -304,7 +341,7 @@ module.exports = function createNsctRegistrationRouter({
       serial: await serial(), registration_id: r.id, product_slug: r.product_slug, product_name: r.product_name,
       student_name: r.name, student_email: r.email, student_id: studentId,
       gross_fee: gross, fee_parts: JSON.stringify(splitFee(gross)),
-      discount_code_id: r.discount_code_id, discount_label: discount.label, discount_amount: discount.amount, net_fee: net,
+      discount_code_id: discount.discountCodeId, discount_label: discount.label, discount_amount: discount.amount, net_fee: net,
       deadline, bank_snapshot: JSON.stringify(Settings.bank()), generated_by: req.user.id,
     };
     const { rows: inserted } = await db.query(

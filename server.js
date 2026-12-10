@@ -30,6 +30,7 @@ const { registrationsReportPdf } = require('./registrations-report-pdf');
 const { certificatePng } = require('./cert-image');
 const { graderContext } = require('./problem-rubric');
 const { ambassadorReportPdf } = require('./ambassador-report-pdf');
+const { AMBASSADOR_RULES, computePayout } = require('./ambassador-payout');
 const { analyticsReportPdf } = require('./analytics-report-pdf');
 const { generateContractPdf } = require('./contract-pdf');
 const { generateOfferLetterPdf } = require('./offer-letter-pdf');
@@ -1033,11 +1034,56 @@ for (const [role, path_] of Object.entries(DEPT_ROLE_ENDPOINTS)) {
   });
 }
 
+/* ---- ambassador discount + payout wiring (rules live in ambassador-payout.js) ---- */
+// The category HR/Admissions see on the challan: "Ambassador referral" at the
+// configured percentage. Created on first use; an older category at a different
+// percentage (e.g. the former 10%) is left alone so existing challans keep theirs.
+function ambassadorDiscountCategory() {
+  const pctValue = AMBASSADOR_RULES.DISCOUNT_PCT;
+  let cat = DiscountCategories.all().find((c) => c.active && c.type === 'percent' && c.value === pctValue && /ambassador/i.test(c.name));
+  if (!cat) cat = DiscountCategories.create({ name: 'Ambassador referral', type: 'percent', value: pctValue }, null);
+  return cat;
+}
+// Paid NSCT enrollments for a code within a 'YYYY-MM' period (UTC, matching
+// the main-LMS rows). Returns [] if the NSCT tables are unavailable.
+async function nsctMonthlyRows(code, period) {
+  try {
+    const { rows } = await db.query(
+      `SELECT c.student_name, c.product_name, c.net_fee, c.paid_confirmed_at, r.payment_stage
+       FROM nsct_challans c JOIN nsct_registrations r ON r.id = c.registration_id
+       WHERE c.status = 'paid' AND r.ambassador_code = $1
+         AND to_char(c.paid_confirmed_at AT TIME ZONE 'UTC', 'YYYY-MM') = $2
+       ORDER BY c.paid_confirmed_at`, [code, period]);
+    return rows.map((c) => ({
+      student_name: c.student_name, course_title: `NSCT - ${c.product_name}`,
+      enrolled: c.payment_stage === 'enrolled', amount_paid: c.net_fee, source: 'NSCT',
+      paid_at: c.paid_confirmed_at instanceof Date ? c.paid_confirmed_at.toISOString() : c.paid_confirmed_at,
+    }));
+  } catch (e) { console.error('NSCT ambassador rows unavailable:', e.message); return []; }
+}
+// One ambassador's statement for a month: main-LMS + NSCT paid enrollments
+// combined, with the rate decided on the combined student count.
+async function ambassadorStatement(code, period) {
+  const rows = [...Ambassadors.monthlyRows(code, period), ...(await nsctMonthlyRows(code, period))]
+    .sort((a, b) => String(a.paid_at).localeCompare(String(b.paid_at)));
+  return computePayout(rows);
+}
+const limitAmbassadorCheck = rateLimit('ambassador-check', { max: 60, windowMs: 10 * 60 * 1000, message: 'Too many code checks from this network. Please try again in a few minutes.' });
+// Live validation for the registration forms (main web, NSCT, admissions). It
+// confirms validity only - no ambassador details - and inactive/unknown codes
+// answer identically so codes can't be probed for status.
+app.get('/api/public/ambassador-code/:code', limitAmbassadorCheck, (req, res) => {
+  const code = String(req.params.code || '').trim();
+  if (!/^\d{4}$/.test(code)) return res.json({ valid: false, error: 'Ambassador codes are 4 digits.' });
+  if (!Ambassadors.byCode(code)) return res.json({ valid: false, error: 'That ambassador code is not recognised.' });
+  res.json({ valid: true, discount_pct: AMBASSADOR_RULES.DISCOUNT_PCT });
+});
+
 /* ------------------------------- ambassadors -------------------------------
  * HR creates ambassadors from a name + email (+ their university); a real
  * portal login is issued alongside a unique 4-digit referral code, and both
  * are emailed together with a QR code that pre-fills the code on the
- * open-web registration form. Students entering the code get 10% off,
+ * open-web registration form. Students entering the code get the ambassador discount (ambassador-payout.js),
  * verified automatically, and the ambassador earns gems once that student is
  * actually enrolled (see enrollRegistrationIntoBatch), weighted by how hard
  * that course category is to sell (Settings.ambassadorGemRates). */
@@ -1059,7 +1105,7 @@ app.post('/api/hr/ambassadors', authRequired, hrOnly, async (req, res) => {
   let attachments;
   try { attachments = [await ambassadorQrAttachment(a.code)]; } catch { attachments = undefined; }
   mailCredentials('ambassador account', a.email, 'Your EchoLens ambassador account',
-    `${hi(a.name)},\n\nWelcome aboard - you are now an EchoLens ambassador. Your portal account is ready:\n\nUsername: ${user.username}\nEmail: ${user.email}\nPassword: ${password}\n\nSign in at ${APP_URL}/login to see your duties, referrals and leaderboard rank.\n\nYour personal referral code is:\n\n    ${a.code}\n\nShare it (or the attached QR code, which opens the registration form with your code already filled in) with students: anyone who registers with it gets 10% off their course fee, and once they're enrolled you earn gems.\n\nEchoLens Digital`,
+    `${hi(a.name)},\n\nWelcome aboard - you are now an EchoLens ambassador. Your portal account is ready:\n\nUsername: ${user.username}\nEmail: ${user.email}\nPassword: ${password}\n\nSign in at ${APP_URL}/login to see your duties, referrals and leaderboard rank.\n\nYour personal referral code is:\n\n    ${a.code}\n\nShare it (or the attached QR code, which opens the registration form with your code already filled in) with students: anyone who registers with it gets ${AMBASSADOR_RULES.DISCOUNT_PCT}% off their course fee. You earn ${AMBASSADOR_RULES.COMMISSION_PCT}% of what each student pays (${AMBASSADOR_RULES.BONUS_COMMISSION_PCT}% in any month where more than ${AMBASSADOR_RULES.BONUS_THRESHOLD_STUDENTS} students pay), transferred at the end of the month, and you earn gems once they're enrolled.\n\nEchoLens Digital`,
     attachments);
   res.json({ ok: true, ambassador: a, credentials: { name: user.name, username: user.username, password } });
 });
@@ -1081,6 +1127,45 @@ app.post('/api/hr/ambassadors/:id/reactivate', authRequired, hrOnly, (req, res) 
   if (!a) return res.status(404).json({ error: 'Ambassador not found.' });
   res.json({ ok: true, ambassador: a });
 });
+// Per-ambassador code management. HR can set a specific 4-digit code (or omit
+// `code` to have a fresh random one issued); registrations already made with
+// the old code follow the ambassador to the new one.
+app.put('/api/hr/ambassadors/:id/code', authRequired, hrOnly, asyncRoute(async (req, res) => {
+  const a = Ambassadors.byId(req.params.id);
+  if (!a) return res.status(404).json({ error: 'Ambassador not found.' });
+  let wanted = String((req.body || {}).code || '').trim();
+  if (!wanted) {
+    const taken = new Set(Ambassadors.all().map((x) => x.code));
+    do { wanted = String(Math.floor(1000 + Math.random() * 9000)); } while (taken.has(wanted));
+  }
+  const out = Ambassadors.setCode(a.id, wanted);
+  if (out.error) return res.status(400).json({ error: out.error });
+  if (out.old_code !== wanted) {
+    try { await db.query('UPDATE nsct_registrations SET ambassador_code = $1 WHERE ambassador_code = $2', [wanted, out.old_code]); }
+    catch (e) { console.error('NSCT ambassador code move failed:', e.message); }
+  }
+  res.json({ ok: true, ambassador: out.ambassador, old_code: out.old_code });
+}));
+// Payable amount + student count per ambassador for a month (default: the
+// month just ended, i.e. what is due at the end-of-month transfer), covering
+// main-LMS and NSCT enrollments together.
+app.get('/api/hr/ambassadors/payouts', authRequired, hrOnly, asyncRoute(async (req, res) => {
+  const period = /^\d{4}-\d{2}$/.test(String(req.query.period || '')) ? String(req.query.period) : previousPeriod(new Date());
+  const list = [];
+  for (const a of Ambassadors.all()) {
+    const p = await ambassadorStatement(a.code, period);
+    if (!a.active && !p.student_count) continue;
+    list.push({
+      id: a.id, name: a.name, email: a.email, university: a.university, code: a.code, active: a.active,
+      student_count: p.student_count, nsct_students: p.rows.filter((r) => r.source === 'NSCT').length,
+      total_paid: p.total_paid, rate_pct: p.rate_pct, bonus: p.bonus, payable: p.total_commission,
+    });
+  }
+  res.json({
+    period, rules: AMBASSADOR_RULES, ambassadors: list,
+    total_payable: list.reduce((s, x) => s + x.payable, 0), total_students: list.reduce((s, x) => s + x.student_count, 0),
+  });
+}));
 app.get('/api/hr/ambassadors/gem-rates', authRequired, hrOnly, (req, res) => res.json({ rates: Settings.ambassadorGemRates() }));
 app.put('/api/hr/ambassadors/gem-rates', authRequired, hrOnly, (req, res) => res.json({ ok: true, rates: Settings.setAmbassadorGemRates(req.body || {}) }));
 // Ambassador duty/task assignment now lives in the generic Departments
@@ -1150,8 +1235,9 @@ async function generateAmbassadorReports(period, { force = false } = {}) {
   const signoff = { ...Settings.ambassadorReportSignoff(), ceo_name: Settings.cert().ceo_name };
   for (const a of Ambassadors.all().filter((x) => x.active)) {
     if (!force && AmbassadorReports.existsFor(a.id, period)) continue;
-    const rows = Ambassadors.monthlyRows(a.code, period);
-    const buf = await ambassadorReportPdf({ ambassador: a, period, rows, signoff });
+    const payout = await ambassadorStatement(a.code, period);
+    const rows = payout.rows;
+    const buf = await ambassadorReportPdf({ ambassador: a, period, rows, signoff, payout, rules: AMBASSADOR_RULES });
     const filename = `ambassador-${a.id}-${period}.pdf`;
     fs.writeFileSync(path.join(AMBASSADOR_REPORTS_DIR, filename), buf);
     if (force) AmbassadorReports.removeExisting(a.id, period);
@@ -1537,19 +1623,23 @@ app.get('/api/ambassador/qr', authRequired, ambassadorOnly, async (req, res) => 
   } catch { res.status(500).json({ error: 'Could not generate the QR code - try again.' }); }
 });
 // Ambassador tasks now come from /api/my-departments (the "Ambassadors" department).
-app.get('/api/ambassador/referrals', authRequired, ambassadorOnly, (req, res) => {
+app.get('/api/ambassador/referrals', authRequired, ambassadorOnly, asyncRoute(async (req, res) => {
   const a = Ambassadors.byUserId(req.user.id);
   if (!a) return res.status(404).json({ error: 'Ambassador record not found.' });
   const rows = Registrations.all().filter((r) => r.ambassador_code === a.code)
     .map((r) => ({ name: r.name, email: r.email, course_title: r.course_title, payment_stage: r.payment_stage, created_at: r.created_at }));
+  try {
+    const { rows: n } = await db.query(`SELECT r.name, r.email, p.name AS product_name, r.payment_stage, r.created_at FROM nsct_registrations r JOIN nsct_products p ON p.slug = r.product_slug WHERE r.ambassador_code = $1`, [a.code]);
+    for (const r of n) rows.push({ name: r.name, email: r.email, course_title: `NSCT - ${r.product_name}`, payment_stage: r.payment_stage, created_at: r.created_at });
+  } catch (e) { console.error('NSCT referrals unavailable:', e.message); }
   res.json({ referrals: rows });
-});
+}));
 app.get('/api/ambassador/leaderboard', authRequired, ambassadorOnly, (req, res) => res.json({ leaderboard: Ambassadors.leaderboard() }));
 app.get('/api/ambassador/leaderboard/universities', authRequired, ambassadorOnly, (req, res) => res.json({ leaderboard: Ambassadors.universityLeaderboard() }));
 app.get('/api/ambassador/reports', authRequired, ambassadorOnly, (req, res) => {
   const a = Ambassadors.byUserId(req.user.id);
   if (!a) return res.status(404).json({ error: 'Ambassador record not found.' });
-  res.json({ reports: AmbassadorReports.forAmbassador(a.id) });
+  res.json({ reports: AmbassadorReports.forAmbassador(a.id), rules: AMBASSADOR_RULES });
 });
 app.get('/api/ambassador/reports/:id/download', authRequired, ambassadorOnly, (req, res) => {
   const a = Ambassadors.byUserId(req.user.id);
@@ -4377,7 +4467,7 @@ app.post('/api/public/register-interest', limitLead, asyncRoute(async (req, res)
   if (!(await emailDomainExists(b.email))) return res.status(400).json({ error: 'That email domain does not receive mail - check the spelling.' });
   if (!b.whatsapp || String(b.whatsapp).replace(/\D/g, '').length < 10) return res.status(400).json({ error: 'Enter your WhatsApp number (e.g. 03XX-XXXXXXX).' });
   // Optional ambassador referral code: 4 digits, checked automatically. A
-  // valid code attaches the ambassador plus the 10% discount category, which
+  // valid code attaches the ambassador plus the ambassador discount category (AMBASSADOR_RULES.DISCOUNT_PCT), which
   // then flows through to the fee challan on its own.
   const rawCode = String(b.ambassador_code || '').trim();
   if (rawCode) {
@@ -4386,9 +4476,7 @@ app.post('/api/public/register-interest', limitLead, asyncRoute(async (req, res)
     if (!amb) return res.status(400).json({ error: 'That ambassador code is not recognised - check it with your ambassador or leave the field empty.' });
     b.ambassador_code = amb.code;
     b.ambassador_name = amb.name;
-    let cat = DiscountCategories.all().find((c) => c.active && c.type === 'percent' && c.value === 10 && /ambassador/i.test(c.name));
-    if (!cat) cat = DiscountCategories.create({ name: 'Ambassador referral', type: 'percent', value: 10 }, null);
-    b.discount_category_id = cat.id;
+    b.discount_category_id = ambassadorDiscountCategory().id;
   } else { delete b.ambassador_code; }
   const previous = Registrations.find(b.email, b.course_code);
   if (previous) {
@@ -4400,7 +4488,7 @@ app.post('/api/public/register-interest', limitLead, asyncRoute(async (req, res)
   // Every registration lands in the Admissions Office inbox (plus the admins)
   // so admissions can generate and send the fee challan from their portal.
   const admins = store.allData().users.filter((u) => u.role === 'admin' && u.email).map((u) => u.email);
-  mailer.notify([ADMISSIONS_EMAIL, ...admins], `New course registration - ${r.name}`, `${r.name} registered${r.course_title ? ` for ${r.course_code} ${r.course_title}` : ''}.\nEmail: ${r.email}\nWhatsApp: ${r.whatsapp}${r.city ? `\nCity: ${r.city}` : ''}${r.note ? `\nNote: ${r.note}` : ''}${r.ambassador_code ? `\n\nAMBASSADOR REFERRAL: code ${r.ambassador_code} from ambassador ${r.ambassador_name} was verified automatically - a straight 10% discount applies to this student's challan.` : ''}\n\nGenerate and send the fee challan from the Admissions Office portal.`);
+  mailer.notify([ADMISSIONS_EMAIL, ...admins], `New course registration - ${r.name}`, `${r.name} registered${r.course_title ? ` for ${r.course_code} ${r.course_title}` : ''}.\nEmail: ${r.email}\nWhatsApp: ${r.whatsapp}${r.city ? `\nCity: ${r.city}` : ''}${r.note ? `\nNote: ${r.note}` : ''}${r.ambassador_code ? `\n\nAMBASSADOR REFERRAL: code ${r.ambassador_code} from ambassador ${r.ambassador_name} was verified automatically - a straight ${AMBASSADOR_RULES.DISCOUNT_PCT}% discount applies to this student's challan.` : ''}\n\nGenerate and send the fee challan from the Admissions Office portal.`);
   await deliverRegistrationMail(store, mailer, r, { to: r.email, subject: 'EchoLens - registration received', text: 'Your registration for ' + r.course_title + ' is saved. Keep this private receipt to check your next step: ' + APP_URL + '/registration-status#' + Registrations.receiptToken(r) }, { kind: 'confirmation', reference: String(r.id) });
   res.json({ ok: true, reference: `EL-R-${r.id}`, receipt_url: `/registration-status#${Registrations.receiptToken(r)}`, message: 'Registration saved. Keep your private receipt link to check the next step.' });
 }));
@@ -4843,9 +4931,7 @@ app.post('/api/admissions/registrations', authRequired, admissionsOnly, asyncRou
     if (!amb) return res.status(400).json({ error: 'That ambassador code is not recognised - check it with the ambassador or leave the field empty.' });
     b.ambassador_code = amb.code;
     b.ambassador_name = amb.name;
-    let cat = DiscountCategories.all().find((c) => c.active && c.type === 'percent' && c.value === 10 && /ambassador/i.test(c.name));
-    if (!cat) cat = DiscountCategories.create({ name: 'Ambassador referral', type: 'percent', value: 10 }, null);
-    b.discount_category_id = cat.id;
+    b.discount_category_id = ambassadorDiscountCategory().id;
   } else {
     delete b.ambassador_code;
     // No ambassador code: Admissions may still pick a discount directly (the
@@ -4856,7 +4942,7 @@ app.post('/api/admissions/registrations', authRequired, admissionsOnly, asyncRou
   b.note = ['Registered manually by Admissions Office (e.g. via an external form).', b.note ? String(b.note).trim() : ''].filter(Boolean).join(' ');
   const r = Registrations.create(b);
 
-  mailer.notify(r.email, 'EchoLens - registration received', `${hi(r.name)},\n\nWe have you down for registration${r.course_title ? ` for ${r.course_title}` : ''}.${r.ambassador_code ? ' Your ambassador code was accepted - a 10% discount will be applied to your fee challan.' : ''} Our Admissions Office will email you the fee challan with the payment details and next steps shortly.\n\nEchoLens Digital`);
+  mailer.notify(r.email, 'EchoLens - registration received', `${hi(r.name)},\n\nWe have you down for registration${r.course_title ? ` for ${r.course_title}` : ''}.${r.ambassador_code ? ' Your ambassador code was accepted - a ${AMBASSADOR_RULES.DISCOUNT_PCT}% discount will be applied to your fee challan.' : ''} Our Admissions Office will email you the fee challan with the payment details and next steps shortly.\n\nEchoLens Digital`);
   res.json({ ok: true, registration: r });
 }));
 app.get('/api/admissions/registrations', authRequired, admissionsOnly, (req, res) => {
@@ -5643,7 +5729,7 @@ app.use('/api/nsct/admin', require('./nsct/admin-routes')({ currentUser, authReq
 app.use('/api/nsct', require('./nsct/registration-routes')({
   authRequired, admissionsOnly, financeOnly, currentUser, asyncRoute,
   Users, Settings, mailer, isEmail, emailDomainExists, hi, limitLead,
-  APP_URL, ADMISSIONS_EMAIL, FINANCE_EMAIL,
+  APP_URL, ADMISSIONS_EMAIL, FINANCE_EMAIL, Ambassadors,
 }));
 app.get('/api/verify-nsct-challan/:serial', asyncRoute(async (req, res) => {
   const { rows } = await db.query('SELECT * FROM nsct_challans WHERE serial = $1', [req.params.serial]);

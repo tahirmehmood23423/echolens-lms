@@ -119,3 +119,46 @@ test('the MCQ validator rejects missing why-texts, bad tags, easy premium items 
   has('[b]: same question as');
   has('[e]: premium questions must be hard');
 });
+
+test('practice pool: 3 tests of 20 per written subtopic, base tier, no repeats in a package', () => {
+  // Only the first topic of each course is written so far: the second is skipped, not reported.
+  const courses = catalogue({ perPool: { ...FULL, practice: (c, t) => perTopic(60, [t[0]], 'subtopic') } });
+  const { tests, report } = planAllTests(courses);
+  assert.deepStrictEqual(report, []);
+  const practice = tests.filter((t) => t.kind === 'practice_test');
+  assert.strictEqual(practice.length, courses.length * 3);
+  const topicOf = new Map(courses.flatMap((c) => c.questions.map((q) => [q.id, q.topic_id])));
+  practice.forEach((t) => {
+    assert.strictEqual(t.tier, 'base');
+    assert.strictEqual(t.question_ids.length, 20, t.code);
+    assert.strictEqual(t.duration_minutes, 40);
+    assert.match(t.code, /^NSCT-PT-/);
+    t.question_ids.forEach((id) => assert.strictEqual(topicOf.get(id), t.topic_id));
+  });
+  ['single', 'standard', 'premium'].forEach((pkg) => PROGRAMMES.forEach((p) => {
+    assert.deepStrictEqual(duplicatesInPackage(packageTests(tests, pkg, p.code)), [], `${pkg}/${p.code}`);
+  }));
+  // A subtopic with fewer than 60 practice questions reports the missing tests.
+  const short = catalogue({ perPool: { practice: (c, t) => (c.code === 'PF' ? perTopic(45, [t[0]], 'subtopic') : []) } });
+  const r = planAllTests(short).report.filter((x) => x.includes('practice'));
+  assert.deepStrictEqual(r, ['PF practice "PF topic 1" test 3: 5/20']);
+});
+
+test('the practice MCQ files in the repo pass the validator', () => {
+  const { readFiles, validate: check } = require('../nsct/import-mcq');
+  const files = readFiles().filter((f) => f.data.pool === 'practice');
+  assert.ok(files.length > 0);
+  const topics = new Map();
+  readFiles().forEach(({ data }) => {
+    if (!topics.has(data.course)) topics.set(data.course, new Map());
+    (data.questions || []).forEach((q, i) => topics.get(data.course).set(require('../nsct/import-mcq').norm(q.topic), i + 1));
+  });
+  const { errors, questions } = check(readFiles(), topics);
+  assert.deepStrictEqual(errors, []);
+  files.forEach(({ data }) => {
+    const mine = questions.filter((q) => q.pool === 'practice' && q.course === data.course);
+    const perTopicCount = new Map();
+    mine.forEach((q) => perTopicCount.set(q.topic_id, (perTopicCount.get(q.topic_id) || 0) + 1));
+    perTopicCount.forEach((n) => assert.strictEqual(n % 20, 0));
+  });
+});

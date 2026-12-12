@@ -41,53 +41,99 @@ int main() {                // execution starts here
 # 1. Integer Division and Type Conversion
 
 ## 1.1 The Big Idea
-A computer stores every value with a **type**. When types mix in one expression, or when you divide integers, the result may **not** be what a calculator gives. Understanding this avoids the most common beginner bugs.
+A computer stores every value with a **type**: `int` for whole numbers, `double` for numbers with a decimal point, `char` for single characters, and so on. The type decides **how much memory** the value takes and **which rules** apply to it.
+
+Two things surprise almost every beginner:
+1. When you divide **two integers**, the answer is an **integer**. The decimal part is simply thrown away.
+2. When an expression **mixes types** (for example `int` and `double`), the computer quietly converts one of them first, and *when* that conversion happens changes the answer.
+
+If you can predict these two things by hand, you can answer most NSCT questions on this topic in seconds. The rest of this chapter shows you how, step by step.
+
+> **How to study this chapter:** for each code box, cover the comment, work out the output on paper, then check. Tracing by hand is the skill the test measures.
 
 ## 1.2 Integer Division
-When **both operands are integers**, `/` gives an **integer result**: the fractional part is **thrown away (truncated toward zero)**, *not rounded*.
+When **both operands are integers**, `/` gives an **integer result**: the fractional part is **thrown away (truncated toward zero)**. It is *not* rounded.
 
 ```cpp
 cout << 7 / 2;      // 3    (not 3.5, not 4)
-cout << 9 / 10;     // 0
+cout << 9 / 10;     // 0    (0.9 loses its decimal part)
+cout << 19 / 5;     // 3    (3.8 is NOT rounded up to 4)
 cout << -7 / 2;     // -3   (truncates toward zero, not -4)
-cout << 7 / 2.0;    // 3.5  (one operand is double → real division)
+cout << 7 / 2.0;    // 3.5  (one operand is double, so real division)
 cout << 7.0 / 2;    // 3.5
 ```
 
+### Why does it work like this?
+The CPU has a separate instruction for whole-number division. It produces two whole numbers: the **quotient** (what `/` gives) and the **remainder** (what `%` gives). There is simply no place for a fraction in that answer.
+
 ### Analogy: Sharing sweets
-7 sweets shared among 2 children: each child gets **3** whole sweets and **1** is left over. Integer division gives the **quotient (3)**; the **modulus** gives the **leftover (1)**.
+7 sweets shared among 2 children: each child gets **3** whole sweets and **1** is left over. You cannot hand out half a sweet. Integer division gives the **quotient (3)**; the modulus gives the **leftover (1)**.
+
+### Worked example: the average that came out wrong
+```cpp
+int a = 7, b = 8, c = 8;
+double avg = (a + b + c) / 3;
+cout << avg;        // prints 7, not 7.66667
+```
+Trace it step by step:
+1. `a + b + c` = `23` (an `int`).
+2. `23 / 3`: both operands are `int`, so integer division gives `7`.
+3. Only now is `7` stored in the `double` variable, so `avg` holds `7.0`, which `cout` prints as `7`.
+
+The variable being `double` does **not** help, because the division already happened in integers. Fix: `(a + b + c) / 3.0`.
 
 ## 1.3 The Modulus (Remainder) Operator `%`
-`a % b` = remainder after dividing a by b. **Works on integers only.**
+`a % b` = the remainder after dividing `a` by `b`. In C and C++ it **works on integers only** (`7.5 % 2` does not compile; use `fmod` from `<cmath>` for doubles).
+
 ```cpp
 7 % 2     // 1
-10 % 5    // 0
-2 % 7     // 2   (smaller % bigger = the smaller number itself)
--7 % 2    // -1  (sign follows the LEFT operand, the dividend)
+10 % 5    // 0    (divides exactly)
+2 % 7     // 2    (smaller % bigger = the smaller number itself)
+-7 % 2    // -1   (sign follows the LEFT operand, the dividend)
 7 % -2    // 1
 ```
-**Relationship:** `a == (a / b) * b + (a % b)` always holds (for b ≠ 0).
+**The rule that always holds (for b ≠ 0):**
+
+`a == (a / b) * b + (a % b)`
+
+Use it to check any answer. For `-7 / 2` and `-7 % 2`: (−3) × 2 + (−1) = −7. ✔
 
 ### Everyday uses of `/` and `%`
-| Task | Code |
-|------|------|
-| Check even/odd | `n % 2 == 0` → even |
-| Last digit of a number | `n % 10` (1234 → 4) |
-| Remove last digit | `n / 10` (1234 → 123) |
-| Divisibility | `n % 7 == 0` |
-| Wrap around (clock) | `(hour + 5) % 12` |
-| Convert minutes → hours & minutes | `h = m / 60; r = m % 60;` (135 → 2 h 15 min) |
-| Convert seconds → h:m:s | `h = s/3600; m = (s%3600)/60; sec = s%60;` |
-| Rupees → notes (greedy) | `n5000 = amt / 5000; amt = amt % 5000;` |
+| Task | Code | Example |
+|------|------|---------|
+| Check even/odd | `n % 2 == 0` → even | 14 % 2 = 0 → even |
+| Last digit of a number | `n % 10` | 1234 → 4 |
+| Remove last digit | `n / 10` | 1234 → 123 |
+| Divisibility | `n % 7 == 0` | 49 % 7 = 0 → divisible |
+| Wrap around (clock) | `(hour + 5) % 12` | (10 + 5) % 12 = 3 |
+| Minutes → hours and minutes | `h = m / 60; r = m % 60;` | 135 → 2 h 15 min |
+| Seconds → h:m:s | `h = s/3600; m = (s%3600)/60; sec = s%60;` | 3725 → 1:2:5 |
+| Rupees → notes (greedy) | `n5000 = amt / 5000; amt = amt % 5000;` | 12,000 → 2 notes, 2,000 left |
+| Round up a division | `(n + k - 1) / k` | 41 students, 10 per row → 5 rows |
+
+### Worked example: digits of a number
+```cpp
+int n = 472, sum = 0;
+while (n > 0) {
+    sum += n % 10;   // take the last digit
+    n = n / 10;      // drop the last digit
+}
+cout << sum;         // 13
+```
+| Pass | n % 10 | sum | n / 10 |
+|------|--------|-----|--------|
+| 1 | 2 | 2 | 47 |
+| 2 | 7 | 9 | 4 |
+| 3 | 4 | 13 | 0 → loop stops |
 
 ## 1.4 Division by Zero
-- **Integer** `x / 0` or `x % 0` → **runtime error/crash** (undefined behaviour).
-- **Floating** `1.0 / 0` → `inf` (infinity); `0.0 / 0` → `nan` (not a number).
+- **Integer** `x / 0` or `x % 0` → **undefined behaviour** (usually the program crashes at run time). The compiler may warn, but it is not a syntax error.
+- **Floating point** `1.0 / 0` → `inf` (infinity); `-1.0 / 0` → `-inf`; `0.0 / 0` → `nan` (not a number).
 - Always check `if (b != 0)` before dividing.
 
 ## 1.5 Type Conversion: Two Kinds
 ### (a) Implicit Conversion (automatic, done by the compiler)
-When types differ, the compiler **promotes the smaller/"narrower" type to the larger** so no information is lost:
+When types differ, the compiler **promotes the narrower type to the wider type** so no information is lost. This is also called **promotion** or **widening**.
 
 `char → short → int → unsigned → long → long long → float → double → long double`
 
@@ -99,37 +145,45 @@ cout << 5 / 2.0;      // 5 → 5.0, result 2.5
 char ch = 'a';
 cout << ch + 1;       // 98 (char promoted to int, 'a' is ASCII 97)
 ```
-Rule: in `a op b`, if either is `double`, the other becomes `double`; else if either is `float`, float; else integers (`char`/`short` are first promoted to `int`).
+**The rule for `a op b`:** if either operand is `double`, the other becomes `double`; else if either is `float`, both become `float`; else both are integers (`char`, `short` and `bool` are first promoted to `int`).
+
+**Important:** the conversion is decided **one operator at a time**, not for the whole line. That is why the position of the decimal point matters (see 1.7).
 
 ### (b) Explicit Conversion (Type Casting, done by *you*)
 ```cpp
 int a = 7, b = 2;
-double r1 = (double)a / b;        // C-style cast  → 3.5
-double r2 = static_cast<double>(a) / b;   // C++ style → 3.5
-double r3 = (double)(a / b);      // 3.0  ← cast AFTER integer division, too late!
-double r4 = a / b;                // 3.0  (int division, then stored as double)
+double r1 = (double)a / b;                 // C-style cast  → 3.5
+double r2 = static_cast<double>(a) / b;    // C++ style     → 3.5
+double r3 = (double)(a / b);               // 3.0  ← cast AFTER integer division, too late!
+double r4 = a / b;                         // 3.0  (int division, then stored as double)
 ```
-> **Golden rule:** Cast **before** the division, to at least one operand.
+Why is `r3` wrong? The brackets force `a / b` to run first, in integers, giving `3`. Casting `3` to `double` gives `3.0`. The lost `.5` cannot come back.
+
+> **Golden rule:** Cast **before** the division, and cast at least one operand.
 
 *Analogy: pouring water from a big jug into a small cup (narrowing) may spill; pouring from a small cup into a big jug (widening) is safe.*
 
 ## 1.6 Narrowing: Where Data Gets Lost
-Assigning a larger type to a smaller one **loses information**:
+Assigning a wider type to a narrower one **loses information**:
 ```cpp
 int x = 3.99;          // x = 3   (fraction truncated, NOT rounded)
-int y = -3.99;         // y = -3
-double d = 10;         // d = 10.0  (safe)
+int y = -3.99;         // y = -3  (toward zero, not -4)
+double d = 10;         // d = 10.0  (widening, safe)
 char c = 65;           // c = 'A'
 int big = 300;
-char small = big;      // wraps around: 300 - 256 = 44 (',')   [implementation-dependent]
+char small = big;      // keeps only the low 8 bits: 300 - 256 = 44 (',') on typical systems
 ```
+C++11 brace initialisation **refuses** narrowing: `int z{3.99};` is a compile error, while `int z = 3.99;` compiles (with a warning at most).
 
 ### Rounding properly
 ```cpp
 #include <cmath>
-round(3.5)  // 4          floor(3.9) // 3          ceil(3.1) // 4
-int r = (int)(x + 0.5);  // rounds positive x to nearest integer
+round(3.5)   // 4      round(2.5) // 3 (halves go away from zero in C++)
+floor(3.9)   // 3      floor(-3.1) // -4 (always down)
+ceil(3.1)    // 4      ceil(-3.9)  // -3 (always up)
+int r = (int)(x + 0.5);  // rounds a POSITIVE x to the nearest integer
 ```
+Remember the three different behaviours: **truncate** (toward zero), **floor** (down), **ceil** (up). For positive numbers truncate and floor agree; for negative numbers they differ.
 
 ## 1.7 More Conversion Facts
 | Fact | Example |
@@ -138,40 +192,88 @@ int r = (int)(x + 0.5);  // rounds positive x to nearest integer
 | Digit to char | `char c = 5 + '0';` → `'5'` |
 | Lowercase → uppercase | `'a' - 32` or `'a' - 'a' + 'A'` → `'A'` |
 | Bool → int | `true` = 1, `false` = 0 |
-| Int → bool | **0 = false**, **any non-zero = true** |
+| Int → bool | **0 = false**, **any non-zero = true** (even −5) |
 | Mixed in expression | `int * double` → double |
 
 ### Order of evaluation matters
+Operators of equal precedence (`*`, `/`, `%`) run **left to right**, and each one picks its own type:
 ```cpp
 double avg = (3 + 4) / 2;        // 7/2 = 3  → avg = 3.0   (WRONG)
 double avg2 = (3 + 4) / 2.0;     // 3.5   (RIGHT)
 double r = 1 / 2 * 5.0;          // (1/2)=0 → 0 * 5.0 = 0.0
-double r2 = 5.0 * 1 / 2;         // 5.0/2 = 2.5
+double r2 = 5.0 * 1 / 2;         // 5.0*1 = 5.0, then 5.0/2 = 2.5
+int pct1 = 45 / 60 * 100;        // 0 * 100 = 0   (WRONG)
+int pct2 = 45 * 100 / 60;        // 4500 / 60 = 75 (RIGHT: multiply first)
 ```
-Evaluation is **left to right** for operators of equal precedence, so *where* the decimal appears matters.
+Trace `1 / 2 * 5.0` slowly: `1 / 2` is int ÷ int = `0`. Then `0 * 5.0` = `0.0`. The `5.0` arrives too late to save the division.
 
 ## 1.8 Overflow
 Each integer type has a fixed range. Going past it **overflows**.
-- `int` (32-bit): **−2,147,483,648 to 2,147,483,647**.
+- `int` (32-bit): **−2,147,483,648 to 2,147,483,647** (about ±2.1 billion).
+- `unsigned int` (32-bit): **0 to 4,294,967,295**.
+- `long long` (64-bit): about ±9.2 × 10¹⁸.
 - Signed overflow is **undefined behaviour**; **unsigned** wraps around (modulo 2ⁿ).
 ```cpp
 unsigned int u = 0;
 u = u - 1;               // 4294967295 (wraps)
 int m = 2147483647;
 m = m + 1;               // overflow: typically -2147483648
+long long ok = 50000LL * 50000;   // 2500000000, fits in 64 bits
 ```
 *Analogy: a car's odometer rolling from 99999 back to 00000.*
-Use `long long` (64-bit) for big values like factorials of 15+.
+
+**Trap:** `long long x = 50000 * 50000;` still overflows, because both literals are `int`, so the multiplication happens in `int` *before* the result is stored. Make one operand `long long` (`50000LL`).
 
 ### Pitfall: mixing signed and unsigned
-`-1 < 0u` is **false** because −1 is converted to a huge unsigned number.
+`-1 < 0u` is **false** because −1 is converted to a huge unsigned number (4,294,967,295) before the comparison.
 
-## 1.9 Quick Revision Box
+## 1.9 How Other Languages Differ (read this for language-neutral questions)
+NSCT questions may show C, C++, Java or Python. The ideas are the same; these are the differences that change answers:
+
+| Expression | C, C++, Java | Python 3 |
+|------------|--------------|----------|
+| `7 / 2` | `3` (int division) | `3.5` (`/` is always true division) |
+| `7 // 2` | not an operator (`//` starts a comment) | `3` (floor division) |
+| `-7 / 2` (ints) | `-3` (truncate toward zero) | `-3.5` |
+| `-7 // 2` | — | `-4` (floor goes down) |
+| `-7 % 2` | `-1` (sign of the dividend) | `1` (sign of the divisor) |
+| Integer overflow | wraps or is undefined | never: Python ints grow as needed |
+
+Java follows the C++ rules for `/`, `%` and casts, but it refuses narrowing without a cast (`int x = 3.5;` is a compile error in Java).
+
+## 1.10 Common Mistakes to Avoid
+1. **Storing in a double and expecting a decimal:** `double r = 7 / 2;` is `3.0`. The type of the variable does not change the division.
+2. **Casting too late:** `(double)(a / b)` casts the already-truncated answer.
+3. **Thinking truncation rounds:** `(int)3.99` is `3`, never `4`.
+4. **Forgetting negatives truncate toward zero:** `-7 / 2` is `-3` in C/C++/Java.
+5. **Percentages in the wrong order:** `marks / total * 100` is `0` for marks < total; multiply first.
+6. **Overflow before storing:** `long long x = 100000 * 100000;` overflows in `int` first.
+7. **Comparing signed with unsigned:** `-1 < 1u` is false.
+
+## 1.11 Check Yourself (answers below)
+1. What is `17 / 5` and `17 % 5` in C++?
+2. What is printed: `double d = 10 / 4; cout << d;`
+3. What is `(int)-2.8`?
+4. What is `2 + 7 / 2 * 2.0`?
+5. Write the expression for the number of 12-egg trays needed for `n` eggs, with no tray half-empty left out.
+
+**Answers:**
+
+1. `3` and `2` (3 × 5 + 2 = 17).
+2. `2` (10 / 4 = 2 in integers, stored as 2.0).
+3. `-2` (truncate toward zero).
+4. `8` (7 / 2 = 3, then 3 * 2.0 = 6.0, then 2 + 6.0 = 8.0).
+5. `(n + 11) / 12`.
+
+## 1.12 Quick Revision Box
 - int / int → int (truncates toward zero). Use a `double` operand for real division.
-- `%` is for integers; sign follows the dividend.
-- Implicit conversion promotes to the wider type; explicit cast: `(double)a / b`.
+- `%` is for integers; sign follows the dividend; `a == (a/b)*b + a%b`.
+- Implicit conversion promotes to the wider type, **one operator at a time**.
+- Explicit cast: `(double)a / b` or `static_cast<double>(a) / b`. Cast **before** dividing.
 - Assigning double to int truncates. `char` is a small integer (ASCII).
-- Cast **before** dividing.
+- Integer division by zero crashes; floating division by zero gives `inf` or `nan`.
+- Signed overflow is undefined; unsigned wraps around. Use `long long` for big values.
+- Python: `/` always gives a float, `//` floors, and `%` takes the sign of the divisor.
 
 ---
 

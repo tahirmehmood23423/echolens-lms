@@ -5,7 +5,7 @@
  * nsct_questions, then rebuilds the practice tests.
  *
  * File format:
- *   { "course": "OS", "pool": "base", "questions": [ {
+ *   { "course": "OS", "pool": "base", "questions": [ {      pool: base | standard_full | premium | premium_full | practice
  *       "id": "ps-001",                  unique inside course + pool
  *       "topic": "Process scheduling",   portal topic title (case-insensitive)
  *       "slot": "subtopic" | "mock",     optional; which test type it is written for
@@ -26,7 +26,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const MCQ_DIR = path.join(__dirname, '..', 'docs', 'nsct', 'mcq');
-const POOLS = ['base', 'standard_full', 'premium', 'premium_full'];
+const POOLS = ['base', 'standard_full', 'premium', 'premium_full', 'practice'];
 const LEVELS = ['Understand', 'Apply', 'Analyze', 'Evaluate'];
 const GAS = ['GA2', 'GA3', 'GA4', 'GA5'];
 const DIFFICULTIES = ['easy', 'medium', 'hard'];
@@ -174,7 +174,7 @@ async function importMcqs(db, { check = false, strict = true, log = console.log 
   // questions have other code patterns and are never touched here.
   const { rowCount: retired } = await db.query(
     `UPDATE nsct_questions SET status = 'retired'
-     WHERE code ~ '^[A-Z0-9]+-(BASE|STANDARD_FULL|PREMIUM|PREMIUM_FULL)-' AND status <> 'retired' AND NOT (code = ANY($1))`,
+     WHERE code ~ '^[A-Z0-9]+-(BASE|STANDARD_FULL|PREMIUM|PREMIUM_FULL|PRACTICE)-' AND status <> 'retired' AND NOT (code = ANY($1))`,
     [errors.length ? [...questions.map((q) => q.code), ...skippedCodes(files)] : questions.map((q) => q.code)]);
   log(`MCQs: ${written} new or changed, ${questions.length - written} unchanged, ${retired} retired`);
   return { questions };

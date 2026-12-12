@@ -114,6 +114,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
         count(distinct tq.question_id) FILTER (WHERE t.kind = 'subtopic_test' AND c.section = 'I') AS core_stq,
         count(distinct t.id) FILTER (WHERE t.kind = 'subtopic_test' AND c.section = 'II') AS dom_st,
         count(distinct tq.question_id) FILTER (WHERE t.kind = 'subtopic_test' AND c.section = 'II') AS dom_stq,
+        count(distinct t.id) FILTER (WHERE t.kind = 'practice_test') AS practice_tests,
         count(distinct t.id) FILTER (WHERE t.kind = 'course_mock') AS course_mocks,
         count(distinct t.id) FILTER (WHERE t.kind = 'domain_test') AS domain_tests,
         count(distinct t.id) FILTER (WHERE t.kind = 'full_mock') AS full_mocks,
@@ -150,6 +151,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
         `About ${n('mcqs').toLocaleString('en-US')} unique MCQs`,
         `${n('course_mocks')} course mocks of 50 MCQs and ${n('core_st') + n('dom_st')} subtopic tests`,
         `${n('domain_tests')} programme domain tests (one for your degree)`,
+        ...(n('practice_tests') ? [`${n('practice_tests')} practice tests of 20 MCQs with fuller explanations`] : []),
         `${n('full_mocks') / 10 || 3} full NSCT mocks (60 MCQs each, 2 hours)`,
       ],
       university_licence: [
@@ -159,7 +161,7 @@ module.exports = function createNsctRouter({ currentUser, authRequired, adminReq
       ],
     };
     return {
-      stats: { courses: n('courses'), mcqs: n('mcqs'), subtopic_tests: n('core_st') + n('dom_st'), course_mocks: n('course_mocks'), full_mocks: n('full_mocks'), domain_tests: n('domain_tests') },
+      stats: { courses: n('courses'), mcqs: n('mcqs'), subtopic_tests: n('core_st') + n('dom_st'), practice_tests: n('practice_tests'), course_mocks: n('course_mocks'), full_mocks: n('full_mocks'), domain_tests: n('domain_tests') },
       plans: products.map((p) => ({ ...p, details: details[p.slug] || [] })),
     };
   }

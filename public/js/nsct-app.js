@@ -647,6 +647,21 @@ function courseTestsHtml(data, opts) {
     });
     html += '</div>';
   }
+  const practice = data.tests.filter(t => t.kind === 'practice_test');
+  if (practice.length) {
+    const byTopic = new Map();
+    practice.forEach(t => {
+      if (!byTopic.has(t.topic_id)) byTopic.set(t.topic_id, { title: t.topic_title, sort: t.topic_sort, tests: [] });
+      byTopic.get(t.topic_id).tests.push(t);
+    });
+    html += '<div class="course-tests-group"><div class="course-tests-label">Practice tests · 20 MCQs · 40 min · every option explained</div>';
+    [...byTopic.values()].sort((a, b) => a.sort - b.sort).forEach(g => {
+      html += '<div class="subtopic-test-row"><div class="subtopic-test-title">' + esc(g.title) + '</div><div class="test-chip-row">';
+      g.tests.sort((a, b) => a.seq - b.seq).forEach(t => { html += testButton(t, 'Practice ' + t.seq); });
+      html += '</div></div>';
+    });
+    html += '</div>';
+  }
   if (data.tests.some(t => t.tier === 'premium')) html += '<p class="course-tests-note">★ Premium tests use hard questions.</p>';
   html += '</div>';
   return html;

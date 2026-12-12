@@ -1,0 +1,1466 @@
+{
+  "course": "AOA",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s13-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A connected weighted graph has 9 vertices and 15 edges. After an MST is built, how many of the 15 edges are left out of the tree?",
+      "options": {
+        "A": "7",
+        "B": "8",
+        "C": "6",
+        "D": "9"
+      },
+      "answer": "A",
+      "explanation": "Any spanning tree on V = 9 vertices has exactly V - 1 = 8 edges. The graph has 15 edges, so 15 - 8 = 7 edges are not used. Every one of those 7 would close a cycle if it were added to the tree.",
+      "why": {
+        "A": "Correct: the tree keeps 9 - 1 = 8 edges, so 15 - 8 = 7 are left out.",
+        "B": "8 is the number of edges the tree keeps, not the number it leaves out.",
+        "C": "6 uses V edges in the tree (15 - 9); a tree on V vertices has V - 1 edges.",
+        "D": "9 is the vertex count; the question asks about edges outside the tree."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A subgraph of a 5-vertex graph uses all 5 vertices and exactly 4 edges, but those 4 edges contain a cycle. Why can it not be a spanning tree?",
+      "options": {
+        "A": "A spanning tree on 5 vertices needs 5 edges, so 4 edges are too few",
+        "B": "A cycle wastes an edge, so 4 edges cannot also reach all 5 vertices",
+        "C": "It can be a spanning tree, because the edge count V - 1 is all that matters",
+        "D": "Spanning trees may contain cycles, but only if the cycle is the lightest one"
+      },
+      "answer": "B",
+      "explanation": "A connected graph on 5 vertices needs at least 4 edges, and with exactly 4 it has no room for a cycle. If one edge is spent closing a cycle, only 3 edges are doing the joining, so at least one vertex is cut off. A spanning tree must be connected and acyclic at the same time.",
+      "why": {
+        "A": "A spanning tree on V vertices has V - 1 = 4 edges, not 5.",
+        "B": "Correct: an edge inside a cycle joins nothing new, so the 4 edges leave some vertex unreached.",
+        "C": "Having V - 1 edges is necessary but not enough; the edges must also be acyclic and connected.",
+        "D": "A tree has no cycles at all; weight has nothing to do with it."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Kruskal's algorithm runs on edges P-Q 7, Q-R 3, P-R 5, R-S 3, Q-S 9. Equal weights are taken in the order the edges are listed. In what order are edges accepted?",
+      "options": {
+        "A": "P-R, Q-R, R-S",
+        "B": "Q-R, R-S, P-Q",
+        "C": "Q-R, R-S, P-R",
+        "D": "Q-R, P-R, R-S"
+      },
+      "answer": "C",
+      "explanation": "Sorted by weight (ties in listed order): Q-R 3, R-S 3, P-R 5, P-Q 7, Q-S 9. Q-R joins Q and R; R-S joins S; P-R joins P. That is 3 = V - 1 edges, so Kruskal stops. Total weight 3 + 3 + 5 = 11.",
+      "why": {
+        "A": "This starts with P-R 5, ignoring that Kruskal always takes the lightest edge first.",
+        "B": "P-Q 7 is heavier than P-R 5, which already connects P more cheaply.",
+        "C": "Correct: lightest first, Q-R 3 before R-S 3 by listed order, then P-R 5.",
+        "D": "R-S 3 is lighter than P-R 5, so it must be accepted before P-R."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Prim's algorithm starts at vertex A on edges A-B 6, A-C 4, B-C 1, C-D 2, B-D 5. Which edge does it add first?",
+      "options": {
+        "A": "B-C 1",
+        "B": "C-D 2",
+        "C": "A-B 6",
+        "D": "A-C 4"
+      },
+      "answer": "D",
+      "explanation": "Prim grows one tree from the start vertex. At the start the tree is just {A}, so only edges touching A can be chosen: A-B 6 and A-C 4. The cheaper is A-C 4. B-C 1 is the lightest edge in the whole graph, but it does not touch the tree yet; it is added next.",
+      "why": {
+        "A": "B-C 1 is the global minimum, which Kruskal would take first; Prim may only use edges touching its tree.",
+        "B": "C-D 2 does not touch A, so it cannot be Prim's first edge from A.",
+        "C": "A-B 6 does leave A, but A-C 4 is cheaper.",
+        "D": "Correct: of the edges leaving {A}, A-C 4 is the cheapest."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "During Kruskal's algorithm, the next edge in sorted order is G-K. The union-find structure returns find(G) = 3 and find(K) = 3. What does Kruskal do with G-K?",
+      "options": {
+        "A": "Rejects it, because G and K are already joined and it would close a cycle",
+        "B": "Accepts it, because equal roots mean the edge is safe to add to the tree",
+        "C": "Accepts it and then calls union(G, K) to merge their two sets into one",
+        "D": "Puts it back in the list to try again after the other edges are processed"
+      },
+      "answer": "A",
+      "explanation": "find returns the representative (root) of a vertex's component. Equal roots mean G and K are already in the same component, so a path between them already exists in the forest. Adding G-K would close a cycle, so it is skipped for good.",
+      "why": {
+        "A": "Correct: same root means same component, so G-K would form a cycle.",
+        "B": "It is the opposite: different roots mean the edge is safe.",
+        "C": "union is only called when the roots differ; here they are equal.",
+        "D": "A rejected edge never becomes useful later, because components only grow."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In Prim's algorithm with a min-priority queue, what does key[v] hold for a vertex v that is not yet in the tree?",
+      "options": {
+        "A": "The total weight of the shortest path from the start vertex to v so far",
+        "B": "The weight of the cheapest single edge from v to any vertex in the tree",
+        "C": "The number of edges between v and the start vertex in the current tree",
+        "D": "The weight of the heaviest edge that touches v anywhere in the graph"
+      },
+      "answer": "B",
+      "explanation": "Prim only cares about the one edge that would attach v to the tree. key[v] = min weight of an edge (u, v) with u already in the tree. Dijkstra looks similar but stores a path total, dist[u] + w. Mixing the two up is the most common Prim bug.",
+      "why": {
+        "A": "That is Dijkstra's dist[v]; Prim does not add up path lengths.",
+        "B": "Correct: Prim's key is one edge weight, the cheapest link to the tree.",
+        "C": "Prim's key is a weight, not a hop count.",
+        "D": "Prim tracks the cheapest connecting edge, not the heaviest edge."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A 4-vertex graph has edges A-B 2, B-C 3, C-D 2, D-A 4 and the diagonal A-C 1. What is the weight of its minimum spanning tree?",
+      "options": {
+        "A": "7",
+        "B": "6",
+        "C": "5",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": "Kruskal: A-C 1 (accept), A-B 2 (accept), C-D 2 (accept). That is 3 = V - 1 edges, so stop. Total 1 + 2 + 2 = 5. B-C 3 and D-A 4 would each close a cycle.",
+      "why": {
+        "A": "7 = 2 + 3 + 2 uses the outer square and ignores the cheap diagonal A-C 1.",
+        "B": "6 = 1 + 2 + 3 swaps C-D 2 for B-C 3, but B-C would close the cycle A-B-C.",
+        "C": "Correct: A-C 1 + A-B 2 + C-D 2 = 5.",
+        "D": "8 is the outer square minus D-A, 2 + 3 + 2 + 1, which counts four edges for 4 vertices."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A graph has edges X-Y 4, Y-Z 9, X-Z 6, Z-W 2, Y-W 7, all weights different. Looking only at the cycle X-Y-Z, which edge can be ruled out of every MST?",
+      "options": {
+        "A": "X-Y 4",
+        "B": "X-Z 6",
+        "C": "Z-W 2",
+        "D": "Y-Z 9"
+      },
+      "answer": "D",
+      "explanation": "Cycle property: the unique heaviest edge on any cycle is in no MST. On cycle X-Y-Z the weights are 4, 6 and 9, so Y-Z 9 is out. Check: the MST is Z-W 2, X-Y 4, X-Z 6 with total 12, and Y-Z is not in it.",
+      "why": {
+        "A": "X-Y 4 is the lightest edge on that cycle, the opposite of what the cycle property removes.",
+        "B": "X-Z 6 is the middle weight on the cycle; the property only rules out the heaviest.",
+        "C": "Z-W 2 is not on the cycle X-Y-Z at all.",
+        "D": "Correct: Y-Z 9 is the heaviest edge on the cycle X-Y-Z."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Edges: A-B 1, A-C 7, B-C 5, B-D 8, C-D 2, D-E 3, A-E 6 (all different). Take the cut S = {A, B} versus {C, D, E}. Which edge must be in the MST?",
+      "options": {
+        "A": "B-C 5",
+        "B": "A-B 1",
+        "C": "C-D 2",
+        "D": "A-E 6"
+      },
+      "answer": "A",
+      "explanation": "The edges crossing the cut (one end in S, one end outside) are A-C 7, B-C 5, B-D 8 and A-E 6. Cut property: the lightest crossing edge, B-C 5, is in every MST when weights are distinct. Kruskal confirms: A-B 1, C-D 2, D-E 3, B-C 5, total 11.",
+      "why": {
+        "A": "Correct: B-C 5 is the lightest of the four edges crossing the cut.",
+        "B": "A-B 1 is inside S, so it does not cross the cut.",
+        "C": "C-D 2 is inside {C, D, E}, so it does not cross the cut either.",
+        "D": "A-E 6 crosses the cut but B-C 5 is lighter."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A square graph has edges A-B 1, B-C 1, C-D 1, D-A 1 and nothing else. How many different minimum spanning trees does it have?",
+      "options": {
+        "A": "1",
+        "B": "4",
+        "C": "3",
+        "D": "6"
+      },
+      "answer": "B",
+      "explanation": "A spanning tree needs 3 of the 4 edges. Dropping any one edge breaks the only cycle and leaves a path through all 4 vertices, so there are 4 spanning trees, each of weight 3. All have the minimum weight, so there are 4 MSTs. Equal weights are why the MST is not unique.",
+      "why": {
+        "A": "1 would be true only if the weights were all different.",
+        "B": "Correct: drop any one of the 4 equal edges, giving 4 trees of weight 3.",
+        "C": "3 counts the edges in one tree, not the number of different trees.",
+        "D": "6 is the number of ways to choose 2 edges, C(4, 2), not 3-edge trees."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Kruskal's time is written as O(E log E) in some books and O(E log V) in others. Why are these the same bound for a simple graph?",
+      "options": {
+        "A": "E is always smaller than V, so log E is less than log V",
+        "B": "Union-find makes the sorting step cost only O(E log V)",
+        "C": "E is at most V squared, so log E is at most 2 log V",
+        "D": "The log factor comes from the heap, which holds V items"
+      },
+      "answer": "C",
+      "explanation": "A simple graph has at most V(V - 1)/2 < V^2 edges. So log E < log(V^2) = 2 log V, and constants vanish in big-O. Also, a connected graph has E >= V - 1, so log V is at most about log E. Each is within a constant of the other.",
+      "why": {
+        "A": "E can be much larger than V (up to about V^2/2); a connected graph has E >= V - 1.",
+        "B": "Sorting E edges costs O(E log E) whatever union-find does afterwards.",
+        "C": "Correct: log E <= log V^2 = 2 log V, a constant factor.",
+        "D": "Kruskal's log factor comes from sorting the edges; the heap belongs to Prim."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ union-find code has no union by rank and no path compression. What does it print?",
+      "code": "int parent[6];\nfor (int i = 0; i < 6; i++) parent[i] = i;\nauto find = [&](int x) { while (parent[x] != x) x = parent[x]; return x; };\nauto unite = [&](int a, int b) { parent[find(a)] = find(b); };\nunite(0, 1); unite(2, 3); unite(1, 3); unite(4, 5);\ncout << find(0) << \" \" << find(2) << \" \" << find(4);",
+      "lang": "cpp",
+      "options": {
+        "A": "1 3 5",
+        "B": "0 2 4",
+        "C": "3 3 4",
+        "D": "3 3 5"
+      },
+      "answer": "D",
+      "explanation": "unite(0,1) sets parent[0] = 1. unite(2,3) sets parent[2] = 3. unite(1,3): find(1) = 1 and find(3) = 3, so parent[1] = 3. unite(4,5) sets parent[4] = 5. Now find(0) follows 0 -> 1 -> 3, find(2) follows 2 -> 3, find(4) follows 4 -> 5. Output 3 3 5.",
+      "why": {
+        "A": "1 is only 0's direct parent; find keeps climbing to the root 3.",
+        "B": "These are the starting values; every unite changed a parent.",
+        "C": "unite(a, b) makes b's root the new root, so 4 hangs under 5, not the other way.",
+        "D": "Correct: 0 and 2 share root 3, and 4 has root 5."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "The complete graph K4 has 4 vertices and an edge between every pair. How many different spanning trees does it have?",
+      "options": {
+        "A": "16",
+        "B": "6",
+        "C": "4",
+        "D": "24"
+      },
+      "answer": "A",
+      "explanation": "Cayley's formula gives n^(n - 2) labelled spanning trees on n vertices: 4^2 = 16. Check another way: choose 3 of the 6 edges (C(6,3) = 20 ways) and remove the 4 choices that form a triangle (one per missing vertex): 20 - 4 = 16.",
+      "why": {
+        "A": "Correct: 4^(4 - 2) = 16.",
+        "B": "6 is the number of edges in K4, not the number of spanning trees.",
+        "C": "4 counts only the star-shaped trees (one centre each) and misses the paths.",
+        "D": "24 is 4!, the number of orderings of the vertices; paths are counted twice and stars missed."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A town wants every house's road route to the hospital to be as short as possible. A planner suggests building the road network's MST. Which structure does the town actually need?",
+      "options": {
+        "A": "The MST, because it minimises every path length as well as the total weight",
+        "B": "A shortest-path tree rooted at the hospital, found with Dijkstra's algorithm",
+        "C": "A maximum spanning tree, so that the main roads to the hospital are the widest",
+        "D": "Any spanning tree from a BFS, because BFS always gives the shortest road routes"
+      },
+      "answer": "B",
+      "explanation": "An MST minimises the total weight of all chosen roads, not the distance from one source. A path through the MST can be much longer than the direct road. The goal 'shortest route from each house to one place' is single-source shortest paths, which Dijkstra solves for non-negative road lengths.",
+      "why": {
+        "A": "The MST minimises the sum of edges; individual paths in it can be long.",
+        "B": "Correct: distances from one source are minimised by Dijkstra's shortest-path tree.",
+        "C": "A maximum spanning tree maximises total weight, which makes routes longer, not shorter.",
+        "D": "BFS minimises the number of roads, not the total road length, when lengths differ."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Every edge weight in a graph is positive. A student replaces each weight w with w squared. What happens to the set of edges in the MST?",
+      "options": {
+        "A": "It changes, because squaring makes the heavy edges grow faster than the light ones",
+        "B": "It stays the same only if every weight is an integer and none of them repeat",
+        "C": "It stays the same, because squaring keeps the sorted order of positive weights",
+        "D": "It becomes a maximum spanning tree, because the large weights now dominate"
+      },
+      "answer": "C",
+      "explanation": "Kruskal only compares weights; it never adds them while choosing. For positive numbers, a < b exactly when a^2 < b^2, so the sorted order is unchanged and Kruskal makes the same choices. The total weight changes, but the edge set does not.",
+      "why": {
+        "A": "The gaps grow, but MST choices depend only on the order, not on the gaps.",
+        "B": "Integer values do not matter; any order-preserving change keeps the same MST.",
+        "C": "Correct: the order is unchanged, so every greedy choice is the same.",
+        "D": "A maximum spanning tree needs the order reversed; squaring positive weights keeps it."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A graph has two separate parts: {A, B, C} joined by edges, and {D, E} joined by one edge, with no edge between the parts. What does Prim's algorithm return when started at A?",
+      "options": {
+        "A": "A spanning forest that covers both parts, like Kruskal would",
+        "B": "A spanning tree of all five vertices using one imaginary edge",
+        "C": "Nothing at all, because Prim refuses to start on such a graph",
+        "D": "A spanning tree of {A, B, C} only; D and E are never reached"
+      },
+      "answer": "D",
+      "explanation": "Prim only adds edges that leave its current tree. Once A, B and C are in, no edge leaves the tree, so the loop ends with 2 edges. Kruskal, which looks at all edges, would build a spanning forest of both parts. To get a forest with Prim you must restart it in each part.",
+      "why": {
+        "A": "Kruskal gives a forest because it scans all edges; Prim does not.",
+        "B": "No algorithm invents edges; a disconnected graph has no spanning tree.",
+        "C": "Prim runs normally; it just stops when no edge leaves the tree.",
+        "D": "Correct: Prim grows from A and can never cross to the other part."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which pairing of MST algorithm and its main helper data structure is correct?",
+      "options": {
+        "A": "Kruskal uses a disjoint-set structure; Prim uses a min-priority queue",
+        "B": "Kruskal uses a min-priority queue; Prim uses a disjoint-set structure",
+        "C": "Kruskal uses a stack for its edges; Prim uses a plain FIFO queue",
+        "D": "Kruskal uses a hash table of edges; Prim uses a stack of vertices"
+      },
+      "answer": "A",
+      "explanation": "Kruskal processes edges in sorted order and must ask 'are these two ends already connected?', which union-find (disjoint set) answers in near-constant time. Prim repeatedly asks 'which outside vertex has the cheapest link to the tree?', which a min-priority queue answers.",
+      "why": {
+        "A": "Correct: union-find for Kruskal's cycle test, min-heap for Prim's cheapest link.",
+        "B": "This swaps the two; Prim never needs to test whether two vertices are connected.",
+        "C": "A stack and a FIFO queue give DFS and BFS order, not weight order.",
+        "D": "Neither algorithm depends on hashing or a stack to make its greedy choice."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Kruskal's algorithm runs on a graph with 12 vertices that falls into 3 separate connected parts. How many edges does the resulting minimum spanning forest contain?",
+      "options": {
+        "A": "11",
+        "B": "9",
+        "C": "12",
+        "D": "8"
+      },
+      "answer": "B",
+      "explanation": "A part with k vertices needs k - 1 edges. Adding over all parts: (k1 - 1) + (k2 - 1) + (k3 - 1) = 12 - 3 = 9. In general a spanning forest has V - c edges, where c is the number of parts.",
+      "why": {
+        "A": "11 = V - 1 is for a connected graph; each extra part saves one edge.",
+        "B": "Correct: V - c = 12 - 3 = 9.",
+        "C": "12 = V would need a cycle somewhere, which a forest never has.",
+        "D": "8 subtracts 4; there are 3 parts, so subtract 3."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Prim's algorithm starts at A on edges A-B 3, A-E 1, B-C 5, B-E 4, C-D 2, C-E 6, D-E 7. In what order do the vertices join the tree?",
+      "options": {
+        "A": "A E D C B",
+        "B": "A E C D B",
+        "C": "A E B C D",
+        "D": "A B E C D"
+      },
+      "answer": "C",
+      "explanation": "Tree {A}: cheapest edge out is A-E 1, add E. Tree {A, E}: A-B 3, E-B 4, E-C 6, E-D 7, so add B by A-B 3. Tree {A, E, B}: B-C 5, E-C 6, E-D 7, so add C by B-C 5. Then C-D 2 adds D. Order A E B C D, total 1 + 3 + 5 + 2 = 11.",
+      "why": {
+        "A": "D cannot join early: its only links to {A, E} cost 7, while A-B costs 3.",
+        "B": "C-E 6 is not the cheapest edge out of {A, E}; A-B 3 is.",
+        "C": "Correct: A-E 1, A-B 3, B-C 5, C-D 2.",
+        "D": "A-E 1 is cheaper than A-B 3, so E joins before B."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Kruskal's algorithm runs on edges A-B 1, B-C 2, A-C 3, C-D 4, B-D 5, D-E 6, A-E 8, C-E 9. It stops as soon as it has V - 1 edges. How many edges does it examine, counting rejected ones?",
+      "options": {
+        "A": "4",
+        "B": "8",
+        "C": "5",
+        "D": "6"
+      },
+      "answer": "D",
+      "explanation": "A-B 1 accept, B-C 2 accept, A-C 3 reject (cycle A-B-C), C-D 4 accept, B-D 5 reject (cycle B-C-D), D-E 6 accept. Now there are 4 = V - 1 edges, so it stops. It examined 6 edges; A-E 8 and C-E 9 are never looked at.",
+      "why": {
+        "A": "4 is the number of accepted edges; the 2 rejected ones were also examined.",
+        "B": "8 assumes Kruskal always scans every edge, but it stops after V - 1 acceptances.",
+        "C": "5 counts only one of the two rejected edges, A-C 3 and B-D 5.",
+        "D": "Correct: 4 accepted plus 2 rejected = 6 examined."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Edges: A-B 4, A-F 2, B-C 6, B-F 5, C-D 3, C-F 1, D-E 2, E-F 4, D-F 5. Kruskal takes equal weights in listed order. Which edges does it accept, and what is the total?",
+      "options": {
+        "A": "C-F, A-F, D-E, C-D, A-B; total 12",
+        "B": "C-F, A-F, D-E, C-D, E-F; total 12",
+        "C": "C-F, A-F, D-E, A-B, E-F; total 13",
+        "D": "C-F, A-F, C-D, A-B, B-F; total 15"
+      },
+      "answer": "A",
+      "explanation": "Sorted: C-F 1, A-F 2, D-E 2, C-D 3, A-B 4, E-F 4, B-F 5, D-F 5, B-C 6. Accept C-F, A-F, D-E, C-D (joins {D, E} to {A, C, F}). A-B 4 comes before E-F 4 in the list and joins B. Now 5 = V - 1 edges, so stop. Total 1 + 2 + 2 + 3 + 4 = 12. E-F would have closed the cycle C-D-E-F.",
+      "why": {
+        "A": "Correct: the five accepted edges sum to 1 + 2 + 2 + 3 + 4 = 12.",
+        "B": "E-F closes the cycle C-D-E-F, and vertex B is never joined; the sum only looks right.",
+        "C": "This skips C-D 3, which is lighter than both weight-4 edges and joins two components.",
+        "D": "D-E 2 is skipped although it is among the lightest edges, and B-F 5 creates a cycle with A-B and A-F."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Edges: A-B 5, A-C 6, B-C 2, B-D 7, C-D 3, C-E 8, D-E 4, D-F 6, E-F 1, B-F 9. Prim's algorithm starts at C; ties go to the alphabetically first vertex. In what order do the vertices join?",
+      "options": {
+        "A": "C B A D E F",
+        "B": "C B D E F A",
+        "C": "C D E F B A",
+        "D": "C B D A E F"
+      },
+      "answer": "B",
+      "explanation": "{C}: C-B 2 is cheapest, add B. {C, B}: C-D 3 beats A-B 5, add D. {C, B, D}: D-E 4 beats A-B 5, add E. Then E-F 1 adds F. Last, A-B 5 adds A. Order C B D E F A, total 2 + 3 + 4 + 1 + 5 = 15.",
+      "why": {
+        "A": "A-B 5 is not the cheapest edge out of {C, B}; C-D 3 is cheaper.",
+        "B": "Correct: C-B 2, C-D 3, D-E 4, E-F 1, A-B 5.",
+        "C": "C-B 2 is cheaper than C-D 3, so B joins first.",
+        "D": "After D joins, D-E 4 is cheaper than A-B 5, so E comes before A."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Edges: A-B 4, A-F 2, B-C 6, B-F 5, C-D 3, C-F 1, D-E 2, E-F 4, D-F 5. Prim starts at A and adds F first. After the keys are updated for F, what are key[B], key[C], key[D], key[E]?",
+      "options": {
+        "A": "4, 3, 7, 6",
+        "B": "5, 1, 5, 4",
+        "C": "4, 1, 5, 4",
+        "D": "4, 1, 7, 6"
+      },
+      "answer": "C",
+      "explanation": "Before F: key[B] = 4 (A-B), key[F] = 2, others infinity. F joins. For each neighbour v of F set key[v] = min(key[v], w(F, v)): B = min(4, 5) = 4, C = min(inf, 1) = 1, D = min(inf, 5) = 5, E = min(inf, 4) = 4. Prim uses the single edge weight, not key[F] + w.",
+      "why": {
+        "A": "These are Dijkstra distances (2 + w); Prim does not add key[F] to the edge weight.",
+        "B": "key[B] stays 4 because A-B 4 is cheaper than F-B 5; the min keeps the old value.",
+        "C": "Correct: each key is the cheapest single edge to the tree {A, F}.",
+        "D": "C is right, but D and E use the Dijkstra sums 2 + 5 and 2 + 4."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ union-find uses union by rank (the root of higher rank stays the root). What does it print?",
+      "code": "int parent[6], rnk[6];\nfor (int i = 0; i < 6; i++) { parent[i] = i; rnk[i] = 0; }\nauto find = [&](int x) { while (parent[x] != x) x = parent[x]; return x; };\nauto unite = [&](int a, int b) {\n    a = find(a); b = find(b);\n    if (a == b) return;\n    if (rnk[a] < rnk[b]) swap(a, b);\n    parent[b] = a;\n    if (rnk[a] == rnk[b]) rnk[a]++;\n};\nunite(0, 1); unite(2, 3); unite(1, 3); unite(4, 0);\nfor (int i = 0; i < 6; i++) cout << parent[i] << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "0 0 0 2 4 5",
+        "B": "1 3 3 3 0 5",
+        "C": "0 0 0 0 0 5",
+        "D": "0 0 0 2 0 5"
+      },
+      "answer": "D",
+      "explanation": "unite(0,1): equal ranks, parent[1] = 0, rank[0] = 1. unite(2,3): parent[3] = 2, rank[2] = 1. unite(1,3): roots 0 and 2, both rank 1, so parent[2] = 0 and rank[0] = 2. unite(4,0): root 4 has rank 0 < 2, so they swap and parent[4] = 0. Vertex 3 still points to 2, and 5 is alone.",
+      "why": {
+        "A": "With union by rank the lower-rank root 4 goes under 0, not the other way round.",
+        "B": "This is plain 'first under second' linking; the rank rule keeps 0 as the root.",
+        "C": "Union by rank does not compress paths, so 3 keeps its parent 2.",
+        "D": "Correct: 1, 2 and 4 point to 0; 3 still points to 2; 5 is its own root."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ find() uses full path compression on the chain 5 -> 4 -> 3 -> 2 -> 1 -> 0. What does it print after find(4)?",
+      "code": "int parent[] = {0, 0, 1, 2, 3, 4};\nauto find = [&](int x) {\n    int root = x;\n    while (parent[root] != root) root = parent[root];\n    while (parent[x] != root) { int next = parent[x]; parent[x] = root; x = next; }\n    return root;\n};\nfind(4);\nfor (int i = 0; i < 6; i++) cout << parent[i] << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "0 0 0 0 0 4",
+        "B": "0 0 0 0 0 0",
+        "C": "0 0 1 2 0 4",
+        "D": "0 0 1 2 3 4"
+      },
+      "answer": "A",
+      "explanation": "The first loop finds the root 0. The second loop walks from 4 again and points each node on the way straight at 0: parent[4] = 0, parent[3] = 0, parent[2] = 0, then stops at 1, which already points to 0. Vertex 5 was not on the path from 4, so it still points to 4.",
+      "why": {
+        "A": "Correct: 4, 3 and 2 now point to 0; 5 was not on the path and keeps parent 4.",
+        "B": "Only nodes on the path from 4 to the root are compressed; 5 is above 4, not on that path.",
+        "C": "Full compression changes every node on the path, not just the starting node 4.",
+        "D": "This is the array before find; path compression rewrites parents as it climbs."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Kruskal's algorithm runs on edges A-B 3, A-C 1, B-C 2, B-D 4, C-D 6, C-E 5, D-E 2, D-F 7, E-F 3, taking equal weights in listed order. Which edge is the first one rejected, and what is the MST weight?",
+      "options": {
+        "A": "E-F 3 is rejected first; MST weight 15",
+        "B": "A-B 3 is rejected first; MST weight 12",
+        "C": "B-D 4 is rejected first; MST weight 11",
+        "D": "A-B 3 is rejected first; MST weight 13"
+      },
+      "answer": "B",
+      "explanation": "Sorted: A-C 1, B-C 2, D-E 2, A-B 3, E-F 3, B-D 4, C-E 5, C-D 6, D-F 7. Accept A-C, B-C, D-E. A-B 3: A and B are already joined through C, so it is the first rejection. E-F 3 accept, B-D 4 accept (joins {A, B, C} to {D, E, F}). Five edges: 1 + 2 + 2 + 3 + 4 = 12.",
+      "why": {
+        "A": "E-F 3 joins the new vertex F, so it is accepted, not rejected.",
+        "B": "Correct: A-B closes the cycle A-B-C; the tree weighs 1 + 2 + 2 + 3 + 4 = 12.",
+        "C": "B-D 4 is the edge that links the two groups, so it is accepted.",
+        "D": "The rejection is right, but 13 uses C-E 5 instead of B-D 4 to link the two groups."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Find the MST weight of this 7-vertex graph: A-B 6, A-C 3, B-C 4, B-D 2, C-D 7, C-E 8, D-E 5, D-F 9, E-F 1, E-G 6, F-G 4.",
+      "options": {
+        "A": "21",
+        "B": "14",
+        "C": "19",
+        "D": "20"
+      },
+      "answer": "C",
+      "explanation": "Kruskal: E-F 1, B-D 2, A-C 3, B-C 4 (joins {A, C} with {B, D}), F-G 4, D-E 5 (joins the two groups). That is 6 = V - 1 edges: 1 + 2 + 3 + 4 + 4 + 5 = 19. A-B 6 and E-G 6 would close cycles.",
+      "why": {
+        "A": "21 uses E-G 6 instead of F-G 4, but F-G is lighter and joins G just as well.",
+        "B": "14 stops after 5 edges and leaves out D-E 5; 7 vertices need 6 edges.",
+        "C": "Correct: 1 + 2 + 3 + 4 + 4 + 5 = 19.",
+        "D": "20 uses A-B 6 in place of D-E 5, which leaves the two groups apart."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A 6-vertex graph (edges A-B 4, A-F 2, B-C 6, B-F 5, C-D 3, C-F 1, D-E 2, E-F 4, D-F 5) has MST weight 12. Every edge weight is increased by 10. What is the new MST weight?",
+      "options": {
+        "A": "22",
+        "B": "102",
+        "C": "12",
+        "D": "62"
+      },
+      "answer": "D",
+      "explanation": "Adding the same constant to every edge keeps the sorted order, so the same 5 edges form the MST. Each of the V - 1 = 5 tree edges gains 10, so the total becomes 12 + 5 x 10 = 62.",
+      "why": {
+        "A": "22 adds 10 only once; every one of the 5 tree edges gains 10.",
+        "B": "102 adds 10 to all 9 edges of the graph, but only tree edges count.",
+        "C": "The edges stay the same but their weights changed, so the total cannot stay 12.",
+        "D": "Correct: 12 + (V - 1) x 10 = 12 + 50 = 62."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Run Kruskal in descending order to get the maximum spanning tree of edges A-B 4, A-F 2, B-C 6, B-F 5, C-D 3, C-F 1, D-E 2, E-F 4, D-F 5 (ties in listed order). What is its weight?",
+      "options": {
+        "A": "24",
+        "B": "25",
+        "C": "23",
+        "D": "12"
+      },
+      "answer": "A",
+      "explanation": "Descending: B-C 6, B-F 5, D-F 5, A-B 4, E-F 4, C-D 3, ... Accept B-C, B-F, D-F, A-B (joins A), E-F (joins E). Five edges: 6 + 5 + 5 + 4 + 4 = 24. C-D 3 is not needed; C and D are already joined through B and F.",
+      "why": {
+        "A": "Correct: 6 + 5 + 5 + 4 + 4 = 24.",
+        "B": "25 would need another weight-5 edge; there are only two, and both are used.",
+        "C": "23 replaces a weight-4 edge with C-D 3, but heavier edges come first in descending order.",
+        "D": "12 is the minimum spanning tree weight, from ascending order."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A graph has 2,000 vertices and an edge between almost every pair (about 2 million edges), stored as an adjacency matrix. Which MST approach costs fewer basic steps, roughly?",
+      "options": {
+        "A": "Kruskal, about 4 million steps against roughly 42 million for Prim",
+        "B": "Array-based Prim, about 4 million steps against roughly 42 million",
+        "C": "Heap-based Prim, about 2 million steps because each edge is seen once",
+        "D": "Kruskal, because sorting 2 million edges takes only linear time here"
+      },
+      "answer": "B",
+      "explanation": "Array Prim is O(V^2) = 2000^2 = 4,000,000. Kruskal sorts E = 1,999,000 edges: E log2 E is about 1,999,000 x 21 = 42 million. On dense graphs O(V^2) beats O(E log E) because E is close to V^2.",
+      "why": {
+        "A": "The numbers are swapped: 4 million is Prim's V^2, not Kruskal's cost.",
+        "B": "Correct: V^2 = 4 million is about ten times less than E log E = 42 million.",
+        "C": "Heap Prim costs O(E log V), about 2 million x 11 = 22 million, not 2 million.",
+        "D": "Comparison sorting needs E log E steps; nothing here makes it linear."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A student codes Kruskal but tests each edge for a cycle by running a DFS over the tree built so far. With V = 1,000 and E = 10,000, about how many steps does the cycle testing cost?",
+      "options": {
+        "A": "About 130,000, the same O(E log E) as normal Kruskal",
+        "B": "About 10,000, because each DFS takes constant time",
+        "C": "About 10 million, O(E x V), much more than union-find needs",
+        "D": "About 1 million, O(V^2), because the tree has V vertices"
+      },
+      "answer": "C",
+      "explanation": "The forest has at most V - 1 edges, so one DFS costs O(V). Doing it for each of E edges gives O(E x V) = 10,000 x 1,000 = 10 million steps. Union-find makes each test nearly O(1), so Kruskal stays at O(E log E), about 10,000 x 13.3 = 133,000 steps.",
+      "why": {
+        "A": "133,000 is normal Kruskal with union-find; DFS tests cost far more.",
+        "B": "A DFS visits up to V vertices, so it is not constant time.",
+        "C": "Correct: E tests x O(V) per DFS = 10^4 x 10^3 = 10^7.",
+        "D": "The DFS runs once per edge, so the count is E x V, not V x V."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Graph: A-B 4, A-F 2, B-C 6, B-F 5, C-D 3, C-F 1, D-E 2, E-F 4, D-F 5. Its MST is C-F, A-F, D-E, C-D, A-B (weight 12). If C-D is raised from 3 to 9, what is the new MST weight?",
+      "options": {
+        "A": "18",
+        "B": "12",
+        "C": "14",
+        "D": "13"
+      },
+      "answer": "D",
+      "explanation": "Removing C-D from the tree splits it into {D, E} and {A, B, C, F}. The cheapest edge crossing that cut is now E-F 4 (others: D-F 5, C-D 9). So E-F replaces C-D: 12 - 3 + 4 = 13.",
+      "why": {
+        "A": "18 keeps C-D at its new weight 9, but E-F 4 crosses the same cut more cheaply.",
+        "B": "The old tree used C-D at weight 3, so the total must change.",
+        "C": "14 swaps in D-F 5, but E-F 4 is the cheapest edge across the cut.",
+        "D": "Correct: E-F 4 replaces C-D, so 12 - 3 + 4 = 13."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Graph: A-B 5, A-C 6, B-C 2, B-D 7, C-D 3, C-E 8, D-E 4, D-F 6, E-F 1, B-F 9. Its MST is the path A-B-C-D-E-F (weight 15). If B-F drops from 9 to 3, what is the new MST weight?",
+      "options": {
+        "A": "14",
+        "B": "13",
+        "C": "15",
+        "D": "11"
+      },
+      "answer": "A",
+      "explanation": "Adding B-F to the tree makes the cycle B-C-D-E-F-B. Its tree edges weigh 2, 3, 4, 1, and B-F now weighs 3. The heaviest edge on the cycle is D-E 4, so it leaves: 15 - 4 + 3 = 14.",
+      "why": {
+        "A": "Correct: drop D-E 4 from the cycle and add B-F 3, giving 14.",
+        "B": "13 removes A-B 5, but A-B is not on the cycle formed by B-F.",
+        "C": "The new B-F 3 is lighter than D-E 4 on the same cycle, so the tree improves.",
+        "D": "11 removes D-E 4 but forgets to add the new edge B-F 3."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Graph: A-B 5, A-C 6, B-C 2, B-D 7, C-D 3, C-E 8, D-E 4, D-F 6, E-F 1, B-F 9. A truck wants a B-to-F route whose heaviest edge is as light as possible. What is that smallest possible heaviest edge?",
+      "options": {
+        "A": "9",
+        "B": "4",
+        "C": "3",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "The path between two vertices in an MST minimises the largest edge (minimax path). The MST is the path A-B-C-D-E-F, so B to F goes B-C 2, C-D 3, D-E 4, E-F 1; its heaviest edge is 4. Using only edges of weight <= 3, B and F are not connected, so 4 is the best.",
+      "why": {
+        "A": "9 is the direct edge B-F, a single heavy edge.",
+        "B": "Correct: the MST path B-C-D-E-F has largest edge D-E 4.",
+        "C": "With edges of weight 3 or less, F cannot be reached from B.",
+        "D": "5 is A-B, which is not on any good B-to-F route."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ Kruskal stores edges as {weight, u, v}; sort orders by weight, then u, then v. What does it print?",
+      "code": "int n = 5;\nvector<vector<int>> edges = {{4,0,1}, {1,1,2}, {3,0,2}, {2,2,3}, {5,3,4}, {6,1,4}, {2,2,4}};\nsort(edges.begin(), edges.end());\nvector<int> parent(n);\nfor (int i = 0; i < n; i++) parent[i] = i;\nauto find = [&](int x) { while (parent[x] != x) x = parent[x]; return x; };\nint total = 0, used = 0;\nfor (auto &e : edges) {\n    int a = find(e[1]), b = find(e[2]);\n    if (a != b) { parent[a] = b; total += e[0]; used++; }\n}\ncout << used << \" \" << total;",
+      "lang": "cpp",
+      "options": {
+        "A": "4 10",
+        "B": "7 23",
+        "C": "4 8",
+        "D": "5 13"
+      },
+      "answer": "C",
+      "explanation": "Sorted: (1,1,2), (2,2,3), (2,2,4), (3,0,2), (4,0,1), (5,3,4), (6,1,4). Accept 1-2 (1), 2-3 (2), 2-4 (2), 0-2 (3). Every later edge has both ends in one set and is skipped. used = 4, total = 1 + 2 + 2 + 3 = 8.",
+      "why": {
+        "A": "10 uses 0-1 (4) instead of 2-4 (2), forgetting that 2-4 is lighter.",
+        "B": "7 and 23 count every edge; the find test skips edges inside one set.",
+        "C": "Correct: four edges of weight 1, 2, 2 and 3.",
+        "D": "A tree on 5 vertices has 4 edges, never 5."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A student's C++ Kruskal sorts with rbegin()/rend() by mistake. Edges are {weight, u, v}. What does it print?",
+      "code": "int n = 4;\nvector<vector<int>> edges = {{5,0,1}, {2,0,2}, {4,1,2}, {1,1,3}, {3,2,3}};\nsort(edges.rbegin(), edges.rend());\nvector<int> parent(n);\nfor (int i = 0; i < n; i++) parent[i] = i;\nauto find = [&](int x) { while (parent[x] != x) x = parent[x]; return x; };\nint total = 0;\nfor (auto &e : edges) {\n    int a = find(e[1]), b = find(e[2]);\n    if (a != b) { parent[a] = b; total += e[0]; }\n}\ncout << total;",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "15",
+        "C": "9",
+        "D": "12"
+      },
+      "answer": "D",
+      "explanation": "Sorting through reverse iterators puts the edges in descending order: 5, 4, 3, 2, 1. Accept 0-1 (5), 1-2 (4), 2-3 (3); then 0-2 and 1-3 close cycles. Total 12, the maximum spanning tree. The true MST is 1-3 (1), 0-2 (2), 2-3 (3) = 6.",
+      "why": {
+        "A": "6 is the true MST, which needs ascending order.",
+        "B": "15 adds every edge; the find test still rejects edges that close cycles.",
+        "C": "9 = 5 + 4 stops one edge early; a tree on 4 vertices needs 3 edges.",
+        "D": "Correct: descending order builds the maximum spanning tree, 5 + 4 + 3 = 12."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Edges: A-B 1, B-C 2, A-C 2, C-D 3, B-D 3, D-E 1. How many different minimum spanning trees does this graph have?",
+      "options": {
+        "A": "4",
+        "B": "2",
+        "C": "1",
+        "D": "6"
+      },
+      "answer": "A",
+      "explanation": "A-B 1 and D-E 1 are always taken. Among the weight-2 edges, B-C and A-C form a cycle with A-B, so exactly one is used (2 ways). Among the weight-3 edges, C-D and B-D form a cycle with B-C or A-B-C, so exactly one is used (2 ways). 2 x 2 = 4 MSTs, each of weight 7.",
+      "why": {
+        "A": "Correct: 2 choices at weight 2 times 2 choices at weight 3 = 4.",
+        "B": "2 counts only one of the two tie groups.",
+        "C": "1 would need distinct weights; ties here allow swaps.",
+        "D": "6 counts pairs of tied edges, not valid trees."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Union-find starts with 8 single vertices 1 to 8. It runs union(1,2), union(3,4), union(2,4), union(5,6), union(1,3). How many sets remain?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "5",
+        "D": "6"
+      },
+      "answer": "B",
+      "explanation": "union(1,2): 7 sets. union(3,4): 6. union(2,4): joins {1,2} and {3,4}, 5. union(5,6): 4. union(1,3): 1 and 3 are already in one set, so nothing changes. Sets: {1,2,3,4}, {5,6}, {7}, {8} = 4.",
+      "why": {
+        "A": "3 counts union(1,3) as a merge, but 1 and 3 were already together.",
+        "B": "Correct: four unions succeed, so 8 - 4 = 4 sets.",
+        "C": "5 forgets that union(2,4) merges two sets of two.",
+        "D": "6 counts only the first two unions."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Graph: A-B 5, A-C 6, B-C 2, B-D 7, C-D 3, C-E 8, D-E 4, D-F 6, E-F 1, B-F 9. Which edge set is a minimum spanning tree?",
+      "options": {
+        "A": "E-F, B-C, C-D, D-E, A-C",
+        "B": "E-F, B-C, C-D, D-E, D-F",
+        "C": "E-F, B-C, C-D, D-E, A-B",
+        "D": "E-F, B-C, C-D, D-F, A-B"
+      },
+      "answer": "C",
+      "explanation": "Kruskal: E-F 1, B-C 2, C-D 3, D-E 4, then A-B 5 joins A; total 15. The set with A-C is a spanning tree of weight 16. The set with D-E and D-F has the cycle D-E-F and never reaches A. The set with D-F in place of D-E spans but weighs 17.",
+      "why": {
+        "A": "A spanning tree, but A-C 6 costs more than A-B 5 (total 16).",
+        "B": "D-E, E-F and D-F form a cycle, and A is not reached.",
+        "C": "Correct: Kruskal's tree, weight 1 + 2 + 3 + 4 + 5 = 15.",
+        "D": "A spanning tree, but D-F 6 costs more than D-E 4 (total 17)."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "All edge weights in a graph are different. Prim's algorithm started at A gives tree T. What does Prim give when started at a different vertex E?",
+      "options": {
+        "A": "A different tree with the same total weight as tree T",
+        "B": "A tree that is optimal only for paths that start at E",
+        "C": "A tree that may be heavier, since the start was not A",
+        "D": "Exactly the same edge set T, maybe added in a different order"
+      },
+      "answer": "D",
+      "explanation": "With distinct weights the MST is unique. Prim always returns an MST, so from any start it returns that one tree T. Only the order of adding edges changes. For example, on A-B 5, B-C 2, C-D 3, D-E 4, E-F 1 Prim from A adds A-B first, from F it adds E-F first, and both end with the same 5 edges.",
+      "why": {
+        "A": "A different tree of equal weight needs tied weights, which this graph does not have.",
+        "B": "That describes a shortest-path tree; Prim's result does not depend on a source.",
+        "C": "Prim is optimal from every start vertex, so it cannot return a heavier tree.",
+        "D": "Correct: distinct weights give one unique MST, whatever the start vertex."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-01",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A student claims: 'The heaviest edge of a graph is never in its MST.' Test it on A-B 2, B-C 3, A-C 4, C-D 10. What is true?",
+      "options": {
+        "A": "The claim fails: C-D 10 is the only edge to D, so every MST has it",
+        "B": "The claim holds: C-D 10 is dropped, and the MST weighs only 5",
+        "C": "The claim holds here, because A-C 4 is the heaviest edge on the cycle",
+        "D": "The claim fails only when two edges share the largest weight value"
+      },
+      "answer": "A",
+      "explanation": "The cycle property removes the heaviest edge of a cycle, not of the whole graph. C-D is on no cycle; it is a bridge and the only way to reach D, so every spanning tree needs it. MST: A-B 2, B-C 3, C-D 10, total 15. A-C 4 is the edge left out.",
+      "why": {
+        "A": "Correct: a bridge is in every spanning tree, however heavy.",
+        "B": "Without C-D, vertex D is unreachable; 5 is not a spanning tree weight.",
+        "C": "A-C 4 is the heaviest edge on the cycle, but C-D 10 is the heaviest in the graph and stays.",
+        "D": "Ties do not matter; a unique heaviest edge can still be a bridge."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code was meant to be array-based Prim from vertex 0, but its key update uses key[u] + g[u][v]. What does it print (0 in g means no edge)?",
+      "code": "const int INF = 1000000, n = 4;\nint g[4][4] = {{0, 2, 3, 0}, {2, 0, 2, 5}, {3, 2, 0, 1}, {0, 5, 1, 0}};\nint key[4], parentOf[4]; bool in[4] = {false, false, false, false};\nfor (int i = 0; i < n; i++) key[i] = INF;\nkey[0] = 0; parentOf[0] = -1;\nfor (int k = 0; k < n; k++) {\n    int u = -1;\n    for (int v = 0; v < n; v++) if (!in[v] && (u == -1 || key[v] < key[u])) u = v;\n    in[u] = true;\n    for (int v = 0; v < n; v++)\n        if (g[u][v] && !in[v] && key[u] + g[u][v] < key[v]) { key[v] = key[u] + g[u][v]; parentOf[v] = u; }\n}\nint total = 0;\nfor (int v = 1; v < n; v++) total += g[v][parentOf[v]];\ncout << total;",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "6",
+        "C": "4",
+        "D": "9"
+      },
+      "answer": "B",
+      "explanation": "With key[u] + w the code is Dijkstra, so it builds a shortest-path tree from 0. dist: 1 = 2 (from 0), 2 = 3 (direct 0-2; via 1 is 4), 3 = 4 (via 2). Parent edges 0-1 (2), 0-2 (3), 2-3 (1) sum to 6. The real MST is 2-3 (1), 0-1 (2), 1-2 (2) = 5.",
+      "why": {
+        "A": "5 is the true MST, which needs key[v] = g[u][v] without adding key[u].",
+        "B": "Correct: the shortest-path tree's edges weigh 2 + 3 + 1 = 6.",
+        "C": "4 is dist[3], one path length, not the sum of tree edges.",
+        "D": "9 adds the distances 2 + 3 + 4 instead of the parent edge weights."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Graph: A-B 2, B-C 2, C-E 2, A-D 3, D-E 4, A-E 5. Compare the D-to-E path inside the MST with the true shortest D-to-E path. What are their lengths?",
+      "options": {
+        "A": "MST path 4; shortest path 4",
+        "B": "MST path 8; shortest path 4",
+        "C": "MST path 9; shortest path 4",
+        "D": "MST path 9; shortest path 7"
+      },
+      "answer": "C",
+      "explanation": "Kruskal: A-B 2, B-C 2, C-E 2, A-D 3 (total 9); D-E 4 and A-E 5 close cycles. In the tree, D to E goes D-A-B-C-E = 3 + 2 + 2 + 2 = 9. The direct edge D-E is 4, the true shortest path. The MST minimises total weight, not each path.",
+      "why": {
+        "A": "D-E 4 is not in the MST, because it closes the cycle D-A-B-C-E.",
+        "B": "8 drops one of the weight-2 edges on the tree path D-A-B-C-E.",
+        "C": "Correct: the tree path is 3 + 2 + 2 + 2 = 9, while D-E alone is 4.",
+        "D": "7 = 3 + 4 is not a real route; the direct edge D-E 4 is shorter."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "The edges arrive already sorted by weight. Kruskal then only needs its union-find loop (union by rank plus path compression). What is its running time?",
+      "options": {
+        "A": "O(E log E), the same as before",
+        "B": "O(V^2), from scanning all vertex pairs",
+        "C": "O(E log V), from the heap operations",
+        "D": "O(E alpha(V)), nearly linear in E"
+      },
+      "answer": "D",
+      "explanation": "Normally the O(E log E) sort dominates. Without it, Kruskal does up to 2E finds and V - 1 unions. With both union-find heuristics each costs O(alpha(V)), the inverse Ackermann function, which is at most 4 for any real input. So the loop is O(E alpha(V)).",
+      "why": {
+        "A": "The log factor came from sorting, which is no longer needed.",
+        "B": "Kruskal never scans all vertex pairs; it looks only at the E given edges.",
+        "C": "Kruskal uses no heap; that bound belongs to heap-based Prim.",
+        "D": "Correct: about 2E finds at O(alpha(V)) each."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A road graph has V = 100,000 junctions and E = 200,000 roads. Roughly how do heap-based Prim (adjacency lists) and array-based Prim compare?",
+      "options": {
+        "A": "Heap Prim takes about 3.3 million steps; array Prim about 10 billion",
+        "B": "Array Prim takes about 3.3 million steps; heap Prim about 10 billion",
+        "C": "Both take about 200,000 steps, since each road is checked once",
+        "D": "Heap Prim takes about 20 billion steps, as E x V = 2 x 10^10"
+      },
+      "answer": "A",
+      "explanation": "Heap Prim is O(E log V): 200,000 x log2(100,000) = 200,000 x 16.6, about 3.3 million. Array Prim is O(V^2) = (10^5)^2 = 10^10. On a sparse graph like this the heap version is thousands of times faster.",
+      "why": {
+        "A": "Correct: E log V is about 3.3 x 10^6, while V^2 is 10^10.",
+        "B": "The two costs are swapped; V^2 is the array version.",
+        "C": "Each road is checked once, but each check may cost a log V heap update.",
+        "D": "E x V is not the cost of either Prim version."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code always hangs the first root under the second, with no rank and no compression. How many parent links does the final find(0) follow?",
+      "code": "int parent[8];\nfor (int i = 0; i < 8; i++) parent[i] = i;\nauto find = [&](int x, int &steps) { while (parent[x] != x) { x = parent[x]; steps++; } return x; };\nint s = 0;\nfor (int i = 0; i < 7; i++) { int a = find(i, s), b = find(i + 1, s); parent[a] = b; }\nint steps = 0;\nfind(0, steps);\ncout << steps;",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "7",
+        "C": "3",
+        "D": "8"
+      },
+      "answer": "B",
+      "explanation": "Each union puts the root of i under i + 1: parent[0] = 1, parent[1] = 2, ..., parent[6] = 7. That is a chain 0 -> 1 -> ... -> 7 of height 7. find(0) follows 7 links. With union by rank or size the height would stay about log2 8 = 3, and with path compression later finds would be about 1 step.",
+      "why": {
+        "A": "1 step would need path compression, which this code does not do.",
+        "B": "Correct: the unions build a chain of 7 links from 0 to 7.",
+        "C": "3 = log2 8 is the height union by rank would give, not this naive linking.",
+        "D": "8 counts vertices; a chain of 8 vertices has 7 links."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Why is the edge Kruskal accepts at each step always safe to keep in some MST?",
+      "options": {
+        "A": "It is the heaviest edge on the cycle that it would otherwise complete",
+        "B": "It lies on the shortest path between its two endpoints in the graph",
+        "C": "It is the lightest edge crossing the cut around one endpoint's component",
+        "D": "It touches the vertex that has the smallest degree in the remaining graph"
+      },
+      "answer": "C",
+      "explanation": "When Kruskal accepts (u, v), u and v are in different components. Take the cut between u's component and everything else. Every lighter edge was already processed and either accepted or found to lie inside a component, so none crosses this cut. So (u, v) is a lightest crossing edge, and the cut property says it belongs to some MST.",
+      "why": {
+        "A": "The heaviest edge on a cycle is the one the cycle property excludes, not the one kept.",
+        "B": "Kruskal never computes shortest paths, and MST edges need not be on them.",
+        "C": "Correct: the cut property applied to u's component proves the choice is safe.",
+        "D": "Vertex degree plays no part in Kruskal's choice or its proof."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "The reverse-delete algorithm removes edges from heaviest to lightest, deleting an edge only if the graph stays connected. On A-B 1, A-C 4, B-C 2, B-D 6, C-D 3, C-E 5, D-E 7, which edges are deleted, in order?",
+      "options": {
+        "A": "D-E 7, B-D 6, C-E 5",
+        "B": "D-E 7, C-E 5, A-C 4",
+        "C": "B-D 6, A-C 4, C-D 3",
+        "D": "D-E 7, B-D 6, A-C 4"
+      },
+      "answer": "D",
+      "explanation": "D-E 7: E is still reached by C-E, so delete. B-D 6: D is still reached by C-D, so delete. C-E 5: now E's only edge, so keep. A-C 4: A-B-C still connects them, so delete. C-D 3, B-C 2, A-B 1 are bridges by now and stay. Left: A-B, B-C, C-D, C-E, weight 11, the same as Kruskal's MST.",
+      "why": {
+        "A": "Deleting C-E 5 after D-E 7 would cut off vertex E.",
+        "B": "C-E 5 is E's last edge once D-E is gone, so it cannot be deleted.",
+        "C": "Reverse-delete starts with the heaviest edge D-E 7, and C-D 3 is a bridge.",
+        "D": "Correct: these three deletions keep the graph connected; the rest are bridges."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Boruvka's algorithm: in each round every component picks its cheapest outgoing edge. On A-B 1, B-C 5, C-D 2, D-E 6, E-F 3, F-A 7, B-E 4, A-D 8, how many components remain after round 1?",
+      "options": {
+        "A": "3",
+        "B": "6",
+        "C": "2",
+        "D": "1"
+      },
+      "answer": "A",
+      "explanation": "Each vertex picks its cheapest edge: A and B pick A-B 1, C and D pick C-D 2, E and F pick E-F 3. Only three distinct edges are added, giving components {A, B}, {C, D}, {E, F}. Round 2 adds B-E 4 and B-C 5, finishing the MST of weight 15.",
+      "why": {
+        "A": "Correct: three distinct cheapest edges pair the six vertices into 3 components.",
+        "B": "6 is the number of picks; pairs of vertices pick the same edge.",
+        "C": "2 would need four distinct edges in round 1; only three are chosen.",
+        "D": "Merging everything takes a second round with B-E 4 and B-C 5."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Graph A-B 3, B-C 4, A-C 6, C-D 2, B-D 5 has MST weight 9. A new vertex X is added with edges X-A 1, X-D 3, X-C 7. What is the new MST weight?",
+      "options": {
+        "A": "10",
+        "B": "9",
+        "C": "13",
+        "D": "12"
+      },
+      "answer": "B",
+      "explanation": "Kruskal on the new graph: X-A 1, C-D 2, A-B 3, X-D 3 (joins {X, A, B} with {C, D}). Five vertices need 4 edges, so stop: 1 + 2 + 3 + 3 = 9. B-C 4 is no longer needed because the route through X is cheaper.",
+      "why": {
+        "A": "10 keeps the old tree and adds X-A 1, but X-D 3 now replaces B-C 4.",
+        "B": "Correct: X-A 1, C-D 2, A-B 3, X-D 3 sum to 9.",
+        "C": "13 adds both X-A 1 and X-D 3 to the old tree, which creates a cycle.",
+        "D": "12 adds X-D 3 to the old tree, ignoring the cheaper X-A 1."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Single-link clustering of 7 sites uses an MST whose edge weights are 2, 3, 3, 5, 8, 12. To get 3 clusters you delete the heaviest MST edges. What is the spacing (smallest gap) between the clusters?",
+      "options": {
+        "A": "12",
+        "B": "5",
+        "C": "8",
+        "D": "3"
+      },
+      "answer": "C",
+      "explanation": "k clusters need k - 1 = 2 deleted edges: the two heaviest, 12 and 8. The spacing is the smallest edge that would join two clusters, which is the lighter of the deleted ones, 8. The remaining edges 2, 3, 3, 5 stay inside clusters.",
+      "why": {
+        "A": "12 is the largest gap, not the smallest between the three clusters.",
+        "B": "5 stays inside a cluster; only 12 and 8 are deleted.",
+        "C": "Correct: delete 12 and 8; the closest clusters are 8 apart.",
+        "D": "3 is an edge within a cluster, not a gap between clusters."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ array-based Prim starts at vertex 0; on equal keys the lowest index wins (0 in g means no edge). What does it print?",
+      "code": "const int INF = 1000000, n = 5;\nint g[5][5] = {{0, 3, 0, 6, 0}, {3, 0, 5, 4, 0}, {0, 5, 0, 2, 7}, {6, 4, 2, 0, 8}, {0, 0, 7, 8, 0}};\nint key[5]; bool in[5] = {false, false, false, false, false};\nfor (int i = 0; i < n; i++) key[i] = INF;\nkey[0] = 0; int total = 0;\nfor (int k = 0; k < n; k++) {\n    int u = -1;\n    for (int v = 0; v < n; v++) if (!in[v] && (u == -1 || key[v] < key[u])) u = v;\n    in[u] = true; total += key[u]; cout << u << \" \";\n    for (int v = 0; v < n; v++) if (g[u][v] && !in[v] && g[u][v] < key[v]) key[v] = g[u][v];\n}\ncout << \"| \" << total;",
+      "lang": "cpp",
+      "options": {
+        "A": "0 1 2 3 4 | 17",
+        "B": "0 1 3 2 4 | 17",
+        "C": "0 3 2 1 4 | 18",
+        "D": "0 1 3 2 4 | 16"
+      },
+      "answer": "D",
+      "explanation": "Start 0: keys 1 = 3, 3 = 6. Pick 1 (3): keys 2 = 5, 3 = min(6, 4) = 4. Pick 3 (4): keys 2 = min(5, 2) = 2, 4 = 8. Pick 2 (2): key 4 = min(8, 7) = 7. Pick 4 (7). Order 0 1 3 2 4, total 3 + 4 + 2 + 7 = 16.",
+      "why": {
+        "A": "Vertex 2's key is 5 after step 2, but vertex 3's key 4 is smaller.",
+        "B": "The order is right, but vertex 4 joins with 7 (via 2), not 8 (via 3).",
+        "C": "Vertex 1's key 3 is smaller than vertex 3's key 6 at the start.",
+        "D": "Correct: the keys added are 3, 4, 2 and 7."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ Kruskal loop has edges already sorted as {weight, u, v} and stops once it has n - 1 edges. What does it print?",
+      "code": "int n = 6;\nvector<vector<int>> edges = {{1,0,1}, {1,2,3}, {2,0,2}, {2,1,3}, {3,1,2}, {3,4,5}, {4,3,4}, {5,0,5}, {6,2,5}};\nvector<int> parent(n);\nfor (int i = 0; i < n; i++) parent[i] = i;\nauto find = [&](int x) { while (parent[x] != x) x = parent[x]; return x; };\nint used = 0, examined = 0, total = 0;\nfor (size_t i = 0; i < edges.size() && used < n - 1; i++) {\n    examined++;\n    int a = find(edges[i][1]), b = find(edges[i][2]);\n    if (a != b) { parent[a] = b; used++; total += edges[i][0]; }\n}\ncout << examined << \" \" << total;",
+      "lang": "cpp",
+      "options": {
+        "A": "7 11",
+        "B": "5 11",
+        "C": "9 11",
+        "D": "7 13"
+      },
+      "answer": "A",
+      "explanation": "Accept 0-1 (1) and 2-3 (1). Accept 0-2 (2), which merges {0,1} and {2,3}. Reject 1-3 (2) and 1-2 (3): same set. Accept 4-5 (3) and 3-4 (4). used reaches 5, so the loop stops after 7 edges. Total 1 + 1 + 2 + 3 + 4 = 11.",
+      "why": {
+        "A": "Correct: 7 edges examined (5 accepted, 2 rejected), total 11.",
+        "B": "5 counts only the accepted edges; the two rejected ones were examined too.",
+        "C": "The loop stops when used = n - 1, so the last two edges are never examined.",
+        "D": "13 adds a rejected edge's weight; rejected edges add nothing to total."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A connected graph has 7 vertices and 15 edges, and every edge weighs 5. What is the best way to get an MST, and what does it weigh?",
+      "options": {
+        "A": "Kruskal is required to break the ties properly; weight 30",
+        "B": "Any BFS or DFS spanning tree works in O(V + E); weight 30",
+        "C": "Any BFS or DFS spanning tree works in O(V + E); weight 35",
+        "D": "Prim is required because every edge is tied; weight 75"
+      },
+      "answer": "B",
+      "explanation": "When all weights are equal, every spanning tree has weight 5 x (V - 1) = 5 x 6 = 30, so every spanning tree is an MST. A plain BFS or DFS builds one in O(V + E) with no sorting or heap.",
+      "why": {
+        "A": "Kruskal works but is not needed; there is nothing to sort when all weights tie.",
+        "B": "Correct: every spanning tree is minimal, and 6 edges x 5 = 30.",
+        "C": "35 uses 7 edges; a tree on 7 vertices has 6 edges.",
+        "D": "75 adds all 15 edges; a tree keeps only V - 1 of them."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Two students run Kruskal on the same graph with some tied weights. One breaks ties by listed order, the other alphabetically. What can you say about their results?",
+      "options": {
+        "A": "The edge sets must match, because Kruskal's output is always unique",
+        "B": "The totals may differ, so one student's tree is not an MST",
+        "C": "The edge sets may differ, but both totals are the same minimum",
+        "D": "Only the student using listed order is sure to get an MST"
+      },
+      "answer": "C",
+      "explanation": "Kruskal is correct for any order of equal-weight edges, because each accepted edge is still a lightest edge crossing some cut. Different tie orders can pick different edges (for example on a square of four weight-1 edges), but every result is an MST, so the totals match.",
+      "why": {
+        "A": "Uniqueness is guaranteed only when weights are distinct; ties allow different trees.",
+        "B": "Every result is an MST, so the totals must be equal.",
+        "C": "Correct: any tie order gives an MST, and all MSTs share the minimum weight.",
+        "D": "Kruskal's proof works for any tie-breaking rule, not one special order."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Directed edges R->A 3, R->B 5, B->A 1, A->B 4. You need the cheapest set of edges so every vertex can be reached from R. A student ignores the arrows and builds an undirected MST. What is the true minimum cost?",
+      "options": {
+        "A": "4",
+        "B": "7",
+        "C": "8",
+        "D": "6"
+      },
+      "answer": "D",
+      "explanation": "Ignoring direction, the MST is B-A 1 + R-A 3 = 4, but R cannot reach B along the arrows with those edges. Valid choices give each of A and B one incoming edge reachable from R: R->A + R->B = 8, R->A + A->B = 7, R->B + B->A = 6. The minimum is 6. Directed graphs need a minimum arborescence algorithm (Chu-Liu/Edmonds), not Prim or Kruskal.",
+      "why": {
+        "A": "4 is the undirected MST, which uses B->A without any way to reach B.",
+        "B": "7 (R->A then A->B) is valid but not the cheapest.",
+        "C": "8 uses both edges out of R, which is valid but costs more than 6.",
+        "D": "Correct: R->B 5 then B->A 1 reaches everything for 6."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "For a connected weighted undirected graph, which of these statements is always true?",
+      "options": {
+        "A": "If one edge is strictly lighter than all others, every MST contains it",
+        "B": "The heaviest edge in the whole graph is never part of any MST",
+        "C": "The MST contains a shortest path between every pair of vertices",
+        "D": "If the MST is unique, then all the edge weights must be distinct"
+      },
+      "answer": "A",
+      "explanation": "A unique lightest edge e = (u, v) is the lightest edge crossing any cut that separates u from v, so the cut property puts it in every MST. A heaviest edge can be a bridge and must stay. MST paths are not shortest paths in general. A graph can have a unique MST with tied weights (for example a tree with two equal edges), so the last statement is false.",
+      "why": {
+        "A": "Correct: by the cut property a unique lightest edge is in every MST.",
+        "B": "A heaviest edge that is a bridge must be in every spanning tree.",
+        "C": "The MST minimises total weight; its paths can be far longer than shortest paths.",
+        "D": "Distinct weights imply uniqueness, but not the reverse; a tree with tied weights is its own unique MST."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A connected graph has at least 4 vertices and distinct edge weights. You know only the sorted list of weights, not which vertices each edge joins. Which edges are certain to be in the MST?",
+      "options": {
+        "A": "Only the single lightest edge",
+        "B": "The two lightest edges of the graph",
+        "C": "The three lightest edges of the graph",
+        "D": "The V - 1 lightest edges of the graph"
+      },
+      "answer": "B",
+      "explanation": "Kruskal accepts the lightest edge. The second lightest cannot close a cycle, because a cycle needs at least 3 edges, so it is accepted too. The third lightest can close a triangle with the first two (for example A-B 1, B-C 2, A-C 3) and be rejected, so nothing beyond the first two is certain.",
+      "why": {
+        "A": "The second lightest edge is also safe, since two edges cannot make a cycle.",
+        "B": "Correct: two edges can never form a cycle, so Kruskal accepts both.",
+        "C": "The third lightest may close a triangle with the first two and be rejected.",
+        "D": "The V - 1 lightest edges may contain a cycle, so Kruskal can reject some of them."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A dense graph with V = 4,000 is stored as an adjacency matrix. A student uses binary-heap Prim, scanning a full matrix row for each vertex. Roughly how does it compare with array-based Prim?",
+      "options": {
+        "A": "About 16 million steps, O(V^2), the same as the array-based version",
+        "B": "About 48,000 steps, O(V log V), far faster than the array-based version",
+        "C": "About 190 million steps, O(V^2 log V), against 16 million for the array",
+        "D": "About 64 billion steps, O(V^3), since each row scan touches every vertex"
+      },
+      "answer": "C",
+      "explanation": "Scanning rows costs V^2 = 16 million either way. With a dense graph almost every edge may cause a heap decrease-key costing log V, about 12: 16 million x 12 = 192 million. Array Prim needs only the O(V^2) = 16 million. On dense matrices the heap adds cost instead of saving it.",
+      "why": {
+        "A": "The heap updates add a log V factor on top of the V^2 row scans.",
+        "B": "Every matrix row has V entries to scan, so the cost is at least V^2.",
+        "C": "Correct: up to V^2 heap updates of log V each, about 1.9 x 10^8.",
+        "D": "Each of the V rows is scanned once, giving V^2, not V^3."
+      },
+      "topic": "Minimum spanning trees"
+    },
+    {
+      "id": "s13-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A student's C++ Kruskal loops with i < n - 1 over the sorted edges {weight, u, v}. What does it print, and what is the bug?",
+      "code": "int n = 5;\nvector<vector<int>> edges = {{1,0,1}, {2,0,2}, {3,1,2}, {4,2,3}, {5,3,4}, {6,1,4}};\nvector<int> parent(n);\nfor (int i = 0; i < n; i++) parent[i] = i;\nauto find = [&](int x) { while (parent[x] != x) x = parent[x]; return x; };\nint used = 0, total = 0;\nfor (int i = 0; i < n - 1; i++) {\n    int a = find(edges[i][1]), b = find(edges[i][2]);\n    if (a != b) { parent[a] = b; used++; total += edges[i][0]; }\n}\ncout << used << \" \" << total;",
+      "lang": "cpp",
+      "options": {
+        "A": "4 12: it is correct, since a tree on 5 vertices has 4 edges",
+        "B": "4 10: it adds the rejected edge 1-2 when it closes a cycle",
+        "C": "2 3: it stops at the first cycle, so 2-3 is never reached",
+        "D": "3 7: it examines only n - 1 edges instead of accepting n - 1"
+      },
+      "answer": "D",
+      "explanation": "The loop runs for i = 0..3, so only the first 4 edges are examined. 0-1 (1) and 0-2 (2) are accepted, 1-2 (3) is rejected, 2-3 (4) is accepted: used = 3, total = 7. Vertex 4 is never joined. The fix is to loop over all edges until used == n - 1; then 3-4 (5) is added for the true MST weight 12.",
+      "why": {
+        "A": "12 is the true MST, which needs the loop to continue past the rejected edge.",
+        "B": "The find test skips 1-2, so its weight 3 is never added.",
+        "C": "The loop does not stop at a cycle; it goes on and accepts 2-3.",
+        "D": "Correct: one rejection uses up a loop turn, so only 3 edges are accepted."
+      },
+      "topic": "Minimum spanning trees"
+    }
+  ]
+}

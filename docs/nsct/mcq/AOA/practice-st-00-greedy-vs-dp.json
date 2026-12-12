@@ -1,0 +1,1458 @@
+{
+  "course": "AOA",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s00-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A shop gives change with coins and notes of 1, 2, 5, 10, 20 and 50 rupees. Using largest-first greedy for Rs 87, how many pieces are given, and is that the minimum?",
+      "options": {
+        "A": "5 pieces (50+20+10+5+2), and it is the minimum",
+        "B": "5 pieces (50+20+10+5+2), but 4 pieces is possible",
+        "C": "6 pieces (50+20+10+5+1+1), and it is the minimum",
+        "D": "4 pieces (50+20+10+7), and it is the minimum"
+      },
+      "answer": "A",
+      "explanation": "Greedy takes 50 (37 left), 20 (17 left), 10 (7 left), 5 (2 left), 2 (0 left): 5 pieces. A DP over all amounts 0..87 also gives 5, because 1-2-5-10-20-50 is a canonical system where largest-first is always optimal.",
+      "why": {
+        "A": "Correct: greedy gives 5 pieces and DP confirms 5 is the minimum.",
+        "B": "No 4-piece combination makes 87 with these values; DP also returns 5.",
+        "C": "After the 5 there are 2 rupees left, and a single 2 coin covers it.",
+        "D": "There is no 7 rupee coin; 7 must be paid as 5 + 2."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Coins are 1, 7 and 10. For amount 14, how many coins do largest-first greedy and the optimal method use?",
+      "options": {
+        "A": "Greedy 2 coins, optimal 2 coins",
+        "B": "Greedy 5 coins, optimal 2 coins",
+        "C": "Greedy 5 coins, optimal 5 coins",
+        "D": "Greedy 4 coins, optimal 2 coins"
+      },
+      "answer": "B",
+      "explanation": "Greedy grabs 10 first, leaving 4, which needs four 1s: 10+1+1+1+1 = 5 coins. The optimum is 7+7 = 2 coins. Taking the biggest coin first left a remainder that only 1s can pay.",
+      "why": {
+        "A": "Greedy never picks 7 first because 10 is larger and still fits.",
+        "B": "Correct: 10 plus four 1s is 5 coins, while 7 + 7 is 2.",
+        "C": "The optimum is not 5; two 7 coins make 14 exactly.",
+        "D": "After taking 10 the remainder is 4, which costs four 1s, not three."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Drawing the recursion tree for a problem, you see the same subproblem, such as f(3), solved many separate times. What does this show, and which paradigm uses it?",
+      "options": {
+        "A": "The greedy choice property, which greedy exploits by never looking back",
+        "B": "Optimal substructure alone, which divide and conquer exploits by splitting",
+        "C": "Overlapping subproblems, which DP exploits by storing each answer once",
+        "D": "Exponential output size, which no algorithm can reduce below 2^n steps"
+      },
+      "answer": "C",
+      "explanation": "Repeated identical subproblems are what 'overlapping subproblems' means. DP solves each one once and stores it, so a tree with an exponential number of calls shrinks to one call per distinct subproblem.",
+      "why": {
+        "A": "The greedy choice property is about one safe local choice, not repeats.",
+        "B": "Divide and conquer assumes subproblems do not overlap, so it recomputes them.",
+        "C": "Correct: repeats mean overlap, and DP saves time by caching them.",
+        "D": "Repeated work is a property of the method, not of the answer's size."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Fractional knapsack, capacity 15 kg. Items (weight, value): A (6, 18), B (5, 20), C (8, 40). What is the maximum value?",
+      "options": {
+        "A": "60",
+        "B": "58",
+        "C": "78",
+        "D": "66"
+      },
+      "answer": "D",
+      "explanation": "Ratios: A 3, B 4, C 5. Take all of C (8 kg, 40), all of B (5 kg, 20): 13 kg used, value 60. The last 2 kg come from A: 2/6 of 18 = 6. Total 40 + 20 + 6 = 66.",
+      "why": {
+        "A": "60 stops after C and B and wastes the last 2 kg; splitting is allowed.",
+        "B": "58 is C plus all of A, skipping the better-ratio B and wasting space.",
+        "C": "78 adds all of A, but A does not fit whole in the 2 kg left.",
+        "D": "Correct: C and B whole plus 2/6 of A gives 40 + 20 + 6 = 66."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A truck can carry 900 kg. Each crate has a weight and a profit, and a crate must go whole or not at all. Which method guarantees the most profit?",
+      "options": {
+        "A": "DP over capacity, as in 0/1 knapsack",
+        "B": "Greedy by profit per kilogram, highest first",
+        "C": "Greedy by profit, most profitable crate first",
+        "D": "Greedy by weight, lightest crate first"
+      },
+      "answer": "A",
+      "explanation": "Crates cannot be split, so this is 0/1 knapsack. Every greedy rule (ratio, profit or weight) has small counterexamples here. DP with dp[w] = best profit using capacity w is exact in O(n x 900).",
+      "why": {
+        "A": "Correct: whole items make it 0/1 knapsack, which needs DP.",
+        "B": "Ratio greedy is optimal only when crates can be split (fractional).",
+        "C": "A single heavy profitable crate can block two smaller ones worth more.",
+        "D": "Many light, cheap crates can fill the truck and leave out valuable ones."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A spice trader has 30 kg of bag space. He may take any fraction of each sack (saffron, pepper, cumin), each with a price per kilogram. Which method is optimal and simplest?",
+      "options": {
+        "A": "DP table over every kilogram of capacity",
+        "B": "Greedy: fill with the highest price per kg first",
+        "C": "Greedy: take the heaviest sack first",
+        "D": "Brute force over all subsets of sacks"
+      },
+      "answer": "B",
+      "explanation": "Any fraction can be taken, so this is fractional knapsack. Filling from the highest value per kg downwards is provably optimal and costs only a sort, O(n log n). A DP or a subset search does extra work for no gain.",
+      "why": {
+        "A": "A capacity DP is meant for whole items; here it adds cost without gain.",
+        "B": "Correct: fractional items make ratio-first greedy optimal.",
+        "C": "Weight says nothing about value; a heavy cheap sack wastes space.",
+        "D": "Subsets ignore that fractions are allowed and take 2^n time."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Activities (start, finish): (1, 5), (4, 7), (6, 10). A student picks the shortest activity first, then any that do not clash. How many does this pick, and what is the true maximum?",
+      "options": {
+        "A": "Shortest-first picks 2; the maximum is 2",
+        "B": "Shortest-first picks 1; the maximum is 3",
+        "C": "Shortest-first picks 1; the maximum is 2",
+        "D": "Shortest-first picks 2; the maximum is 3"
+      },
+      "answer": "C",
+      "explanation": "Durations are 4, 3, 4, so (4, 7) is chosen first. It overlaps (1, 5) and (6, 10), so nothing else fits: 1 activity. Earliest-finish greedy picks (1, 5) then (6, 10): 2 activities, which is the maximum.",
+      "why": {
+        "A": "The short middle activity clashes with both others, so only 1 is picked.",
+        "B": "All three cannot run: (1, 5) and (4, 7) overlap.",
+        "C": "Correct: (4, 7) blocks both others; (1, 5) and (6, 10) give 2.",
+        "D": "Shortest-first gets stuck at 1, and 3 activities is impossible here."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Activities (start, finish): (0, 10), (1, 3), (4, 6). Greedy by earliest start time picks how many, compared with the maximum possible?",
+      "options": {
+        "A": "Earliest start picks 2; the maximum is 2",
+        "B": "Earliest start picks 3; the maximum is 3",
+        "C": "Earliest start picks 1; the maximum is 1",
+        "D": "Earliest start picks 1; the maximum is 2"
+      },
+      "answer": "D",
+      "explanation": "(0, 10) starts first, so it is chosen, and it overlaps both others: 1 activity. Sorting by finish picks (1, 3) and then (4, 6): 2 activities. Starting early does not mean finishing early.",
+      "why": {
+        "A": "Only earliest-finish greedy reaches 2 here; start-time order gets 1.",
+        "B": "(0, 10) overlaps both others, so 3 together is impossible.",
+        "C": "(1, 3) and (4, 6) do not overlap, so 2 is achievable.",
+        "D": "Correct: the long early activity blocks the other two."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "With US coins 1, 5, 10 and 25 cents, largest-first greedy pays 63 cents with how many coins?",
+      "options": {
+        "A": "6, which is optimal",
+        "B": "6, but 5 is optimal",
+        "C": "7, which is optimal",
+        "D": "5, which is optimal"
+      },
+      "answer": "A",
+      "explanation": "25 + 25 = 50 (13 left), then 10 (3 left), then 1 + 1 + 1: 6 coins. The system 1, 5, 10, 25 is canonical, so greedy matches the DP minimum of 6 for every amount.",
+      "why": {
+        "A": "Correct: 25, 25, 10, 1, 1, 1 is 6 coins and DP agrees.",
+        "B": "No 5-coin way exists; DP over 0..63 also returns 6.",
+        "C": "Greedy uses 6 coins here; counting 7 adds a coin that is never taken.",
+        "D": "Five coins cannot reach 63 cents with these values."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "0/1 knapsack, capacity 10. Items (weight, value): (10, 50), (5, 30), (5, 30). Greedy picks the highest value item first. What does greedy get, and what is optimal?",
+      "options": {
+        "A": "Greedy 60, optimal 60",
+        "B": "Greedy 50, optimal 60",
+        "C": "Greedy 50, optimal 50",
+        "D": "Greedy 30, optimal 60"
+      },
+      "answer": "B",
+      "explanation": "Greedy takes (10, 50) and the bag is full: 50. The two 5 kg items together weigh 10 and are worth 60. The single big item had the highest value but a worse value per kg (5 vs 6).",
+      "why": {
+        "A": "Value-first greedy takes the 50 item first and cannot fit anything else.",
+        "B": "Correct: the 50 item fills the bag; the two smaller ones give 60.",
+        "C": "The two 5 kg items fit together and give 60, more than 50.",
+        "D": "Greedy by value starts with the 50 item, not a 30 item."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "0/1 knapsack, capacity 10. Items (weight, value): (1, 1), (2, 2), (9, 20). Greedy picks the lightest item first. What does greedy get, and what is optimal?",
+      "options": {
+        "A": "Greedy 21, optimal 21",
+        "B": "Greedy 3, optimal 22",
+        "C": "Greedy 3, optimal 21",
+        "D": "Greedy 20, optimal 21"
+      },
+      "answer": "C",
+      "explanation": "Greedy takes weight 1 and weight 2 (3 kg, value 3); 7 kg are left, so the 9 kg item does not fit: value 3. Optimal is (9, 20) + (1, 1) = 10 kg, value 21. All three weigh 12, which is too much.",
+      "why": {
+        "A": "Lightest-first never reaches 21 because the 9 kg item no longer fits.",
+        "B": "22 needs all three items, but they weigh 12 kg, over the capacity.",
+        "C": "Correct: light items block the 9 kg item; 9 + 1 kg gives 21.",
+        "D": "Greedy by weight starts with the 1 kg item, not the 9 kg one."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A country uses coins 1, 5, 10, 20 and 25. For 40, how many coins does largest-first greedy use, and how many does DP find?",
+      "options": {
+        "A": "Greedy 2 (20+20), DP 2 (20+20)",
+        "B": "Greedy 3 (25+10+5), DP 3 (25+10+5)",
+        "C": "Greedy 4 (25+5+5+5), DP 2 (20+20)",
+        "D": "Greedy 3 (25+10+5), DP 2 (20+20)"
+      },
+      "answer": "D",
+      "explanation": "Greedy takes 25 (15 left), 10 (5 left), 5: 3 coins. DP finds 20 + 20 = 2 coins. Adding the 20 coin made the system non-canonical; 40 is the smallest amount where greedy now fails.",
+      "why": {
+        "A": "Greedy cannot choose 20 first because 25 is larger and fits.",
+        "B": "DP checks every coin at every amount and finds the 2-coin answer.",
+        "C": "After 25, greedy takes the 10 before any 5, so it uses 3 coins.",
+        "D": "Correct: greedy uses 3 coins while 20 + 20 uses 2."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In plain words, what does it mean that a problem has the greedy choice property?",
+      "options": {
+        "A": "Some optimal solution starts with the locally best choice",
+        "B": "Every subproblem is solved many times by plain recursion",
+        "C": "The answer can be found by trying every possible order",
+        "D": "Its optimal solution always contains the largest item"
+      },
+      "answer": "A",
+      "explanation": "The greedy choice property says the locally best first move can be extended to a global optimum, so committing to it loses nothing. Then only one subproblem remains. It must be proved, usually with an exchange argument.",
+      "why": {
+        "A": "Correct: the local best first move is part of some optimal answer.",
+        "B": "Repeated subproblems describe overlap, the property DP uses.",
+        "C": "Trying every order is brute force, the opposite of one quick choice.",
+        "D": "Largest-first is just one greedy rule, and it fails in 0/1 knapsack."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A weighted undirected graph has some negative edge weights. What happens if you run Kruskal's greedy MST algorithm on it?",
+      "options": {
+        "A": "It fails, just as Dijkstra can fail",
+        "B": "It still finds a minimum spanning tree",
+        "C": "It loops forever on the negative edges",
+        "D": "It needs Bellman-Ford to run first"
+      },
+      "answer": "B",
+      "explanation": "Kruskal sorts edges and adds the cheapest one that does not form a cycle. Its proof (the cut property) only compares edge weights, so negative values are fine. Negative edges hurt Dijkstra because it adds weights along paths.",
+      "why": {
+        "A": "Dijkstra adds path lengths; Kruskal only compares single edges.",
+        "B": "Correct: the cut property works for any real edge weights.",
+        "C": "Kruskal looks at each edge once in sorted order; it always stops.",
+        "D": "No re-weighting is needed for MST; that idea belongs to Johnson's algorithm."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which of these greedy algorithms is NOT always optimal for its problem?",
+      "options": {
+        "A": "Earliest finish first for activity selection",
+        "B": "Best value per kg first for fractional knapsack",
+        "C": "Largest coin first with coins 1, 10, 25",
+        "D": "Merge the two smallest weights in Huffman coding"
+      },
+      "answer": "C",
+      "explanation": "With 1, 10, 25, greedy pays 30 as 25 + 1+1+1+1+1 = 6 coins, while 10+10+10 = 3. The other three are classic greedy algorithms with exchange-argument proofs.",
+      "why": {
+        "A": "Earliest finish is proved optimal: it leaves the most time free.",
+        "B": "Ratio-first is proved optimal when items can be split.",
+        "C": "Correct: amount 30 breaks it (6 coins against 3).",
+        "D": "Huffman's two-smallest merge has a standard optimality proof."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Weighted jobs (start, finish, profit): P (0, 10, 10), Q (0, 5, 7), R (5, 10, 7). A job may start when another ends. Greedy picks the most profitable job first. Greedy total vs optimal?",
+      "options": {
+        "A": "Greedy 14, optimal 14",
+        "B": "Greedy 10, optimal 10",
+        "C": "Greedy 7, optimal 14",
+        "D": "Greedy 10, optimal 14"
+      },
+      "answer": "D",
+      "explanation": "Greedy takes P (10), which overlaps both Q and R: total 10. Q ends at 5 and R starts at 5, so they fit together: 7 + 7 = 14. Weighted interval scheduling needs DP.",
+      "why": {
+        "A": "Heaviest-first takes P first and then nothing else fits.",
+        "B": "Q and R are compatible and beat P alone.",
+        "C": "Greedy by profit starts with P (10), not with a 7 job.",
+        "D": "Correct: P blocks both; Q + R gives 14."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A 0/1 knapsack DP uses a table dp[i][w] for i = 0..n and w = 0..W. With n = 5 items and W = 12, how many cells does the table have?",
+      "options": {
+        "A": "78",
+        "B": "60",
+        "C": "72",
+        "D": "65"
+      },
+      "answer": "A",
+      "explanation": "Rows run i = 0..5 (6 rows) and columns w = 0..12 (13 columns). 6 x 13 = 78 cells. Greedy needs no table at all, which is part of its memory advantage.",
+      "why": {
+        "A": "Correct: (5 + 1) x (12 + 1) = 78.",
+        "B": "5 x 12 forgets the row for 0 items and the column for capacity 0.",
+        "C": "6 x 12 forgets the column for capacity 0.",
+        "D": "5 x 13 forgets the base row for 0 items."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "The min-coins DP fills dp[x] for x = 1..100 and, for each x, checks every coin. With 4 coin types, about how many coin checks does it make?",
+      "options": {
+        "A": "104",
+        "B": "400",
+        "C": "4",
+        "D": "10,000"
+      },
+      "answer": "B",
+      "explanation": "Work = number of subproblems x work per subproblem = 100 amounts x 4 coins = 400 checks, i.e. O(A x k). Greedy with sorted coins needs only about k = 4 steps, but it is correct only for canonical systems.",
+      "why": {
+        "A": "Adding 100 + 4 confuses nested loops with sequential ones.",
+        "B": "Correct: 100 amounts times 4 checks each is 400.",
+        "C": "4 is the greedy cost, not the DP cost.",
+        "D": "10,000 squares the amount; the inner loop runs over coins, not amounts."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "One machine runs jobs of length 3, 1 and 2 minutes, one at a time. To minimise the total of completion times, greedy runs the shortest job first. What total does it give?",
+      "options": {
+        "A": "13 minutes",
+        "B": "6 minutes",
+        "C": "10 minutes",
+        "D": "14 minutes"
+      },
+      "answer": "C",
+      "explanation": "Shortest first: lengths 1, 2, 3 finish at 1, 3 and 6. Total = 1 + 3 + 6 = 10. The given order 3, 1, 2 finishes at 3, 4, 6, total 13. Shortest-first is a greedy rule that is provably optimal here.",
+      "why": {
+        "A": "13 is the total for the original order 3, 1, 2.",
+        "B": "6 is only the finish time of the last job (the total length).",
+        "C": "Correct: completion times 1, 3, 6 add to 10.",
+        "D": "14 is the longest-first order 3, 2, 1: completions 3, 5, 6."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Huffman coding for symbols with frequencies 2, 3, 4 and 6. How many bits does the encoded message take in total?",
+      "options": {
+        "A": "30",
+        "B": "28",
+        "C": "38",
+        "D": "29"
+      },
+      "answer": "D",
+      "explanation": "Merge 2 + 3 = 5, then 4 + 5 = 9, then 6 + 9 = 15. Code lengths: 6 -> 1 bit, 4 -> 2 bits, 2 and 3 -> 3 bits. Total = 6x1 + 4x2 + 2x3 + 3x3 = 6 + 8 + 6 + 9 = 29 bits. A fixed 2-bit code needs 15 x 2 = 30.",
+      "why": {
+        "A": "30 is the fixed-length 2-bit code, which Huffman beats.",
+        "B": "28 would need a shorter code for a symbol than the tree allows.",
+        "C": "38 swaps the code lengths, giving the long codes to frequent symbols.",
+        "D": "Correct: the greedy merges give 29 bits."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? It runs greedy and DP coin change for 30.",
+      "code": "vector<int> coins = {25, 10, 1};\nint amount = 30, g = 0, rem = amount;\nfor (int c : coins) { g += rem / c; rem %= c; }\nvector<int> dp(amount + 1, 1000);\ndp[0] = 0;\nfor (int x = 1; x <= amount; x++)\n    for (int c : coins)\n        if (c <= x) dp[x] = min(dp[x], dp[x - c] + 1);\ncout << g << \" \" << dp[amount];",
+      "lang": "cpp",
+      "options": {
+        "A": "6 3",
+        "B": "3 3",
+        "C": "6 6",
+        "D": "2 3"
+      },
+      "answer": "A",
+      "explanation": "Greedy: 30 / 25 = 1 (5 left), 5 / 10 = 0, 5 / 1 = 5, so g = 6. DP tries every coin at every amount and finds 10 + 10 + 10, so dp[30] = 3. There is no 5 coin, so greedy's first choice is a trap.",
+      "why": {
+        "A": "Correct: greedy pays 25 + five 1s; DP finds three 10s.",
+        "B": "Greedy cannot find three 10s; it takes the 25 first.",
+        "C": "DP checks the 10 coin at every amount, so it finds 3.",
+        "D": "No 5 coin exists here, so 25 + 5 (2 coins) is impossible."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? Items are already sorted by value/weight, highest first.",
+      "code": "int W = 9;\nvector<int> w = {5, 3, 4}, v = {7, 4, 5};   // ratios 1.40, 1.33, 1.25\nint cap = W, greedy = 0;\nfor (int i = 0; i < 3; i++)\n    if (w[i] <= cap) { cap -= w[i]; greedy += v[i]; }\nvector<int> dp(W + 1, 0);\nfor (int i = 0; i < 3; i++)\n    for (int c = W; c >= w[i]; c--)\n        dp[c] = max(dp[c], dp[c - w[i]] + v[i]);\ncout << greedy << \" \" << dp[W];",
+      "lang": "cpp",
+      "options": {
+        "A": "12 12",
+        "B": "11 12",
+        "C": "11 11",
+        "D": "16 12"
+      },
+      "answer": "B",
+      "explanation": "Greedy takes weight 5 (value 7, 4 left), then weight 3 (value 4, 1 left); weight 4 no longer fits: 11. The 1-D DP loops capacity downwards (true 0/1) and finds weights 5 + 4 = 9, value 7 + 5 = 12.",
+      "why": {
+        "A": "Greedy takes the 3 kg item second and then the 4 kg item cannot fit.",
+        "B": "Correct: ratio greedy gets 11; DP finds 5 + 4 kg for 12.",
+        "C": "DP tries every subset that fits and finds 12 from items 1 and 3.",
+        "D": "16 would need all three items, but they weigh 12 kg, over 9."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? It counts non-clashing activities after two different sorts.",
+      "code": "vector<pair<int,int>> a = {{0, 9}, {1, 3}, {4, 6}, {7, 10}};  // {start, finish}\nauto pick = [](const vector<pair<int,int>>& v) {\n    int n = 0, last = -1;\n    for (auto [s, f] : v) if (s >= last) { n++; last = f; }\n    return n;\n};\nsort(a.begin(), a.end());                       // by start\nint byStart = pick(a);\nsort(a.begin(), a.end(), [](auto x, auto y) { return x.second < y.second; });\nint byFinish = pick(a);\ncout << byStart << \" \" << byFinish;",
+      "lang": "cpp",
+      "options": {
+        "A": "3 3",
+        "B": "1 1",
+        "C": "1 3",
+        "D": "2 3"
+      },
+      "answer": "C",
+      "explanation": "By start: (0, 9) comes first and is picked; every other activity starts before 9, so the count is 1. By finish: (1, 3), then (4, 6), then (7, 10) are all compatible: 3. Only finish-time order is the safe greedy rule.",
+      "why": {
+        "A": "Start-time order picks the long (0, 9) first and then nothing fits.",
+        "B": "Finish order picks (1, 3), (4, 6) and (7, 10), which do not clash.",
+        "C": "Correct: start order gets stuck on (0, 9); finish order picks 3.",
+        "D": "After (0, 9) no activity starts at 9 or later, so start order stops at 1."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print? It solves a fractional knapsack with items sorted by ratio.",
+      "code": "vector<double> w = {4, 5, 6}, v = {28, 30, 24};   // ratios 7, 6, 4\ndouble cap = 12, total = 0;\nfor (int i = 0; i < 3 && cap > 0; i++) {\n    double take = min(w[i], cap);\n    total += v[i] * take / w[i];\n    cap -= take;\n}\ncout << total;",
+      "lang": "cpp",
+      "options": {
+        "A": "58",
+        "B": "82",
+        "C": "64",
+        "D": "70"
+      },
+      "answer": "D",
+      "explanation": "Take all of item 1 (4 kg, 28) and item 2 (5 kg, 30): 9 kg, value 58. Three kg remain, so take 3/6 of item 3: 24 x 0.5 = 12. Total 58 + 12 = 70, printed as 70.",
+      "why": {
+        "A": "58 stops before using the last 3 kg of capacity.",
+        "B": "82 takes all of item 3, but only 3 of its 6 kg fit.",
+        "C": "64 adds 6 instead of 12, taking a quarter of item 3 rather than half.",
+        "D": "Correct: 28 + 30 + half of 24 = 70."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "For [3, 10, 2, 3, 4, 5], a greedy rule keeps the first element and then takes each next element that is larger than the last one kept. What length does it get, and what is the true LIS length?",
+      "options": {
+        "A": "Greedy 2, LIS 4",
+        "B": "Greedy 4, LIS 4",
+        "C": "Greedy 2, LIS 3",
+        "D": "Greedy 3, LIS 4"
+      },
+      "answer": "A",
+      "explanation": "Greedy keeps 3, then 10, and nothing after is larger than 10: length 2. The LIS DP (dp[i] = 1 + max dp[j] with j < i and a[j] < a[i]) finds 2, 3, 4, 5: length 4. Taking 10 early ruined the rest.",
+      "why": {
+        "A": "Correct: greedy stops at 3, 10; DP finds 2, 3, 4, 5.",
+        "B": "Greedy is stuck after 10 because no later value is larger.",
+        "C": "3, 4, 5 has length 3, but 2, 3, 4, 5 is longer.",
+        "D": "Greedy keeps the 10, so it never collects 3, 4, 5 after the start."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Triangle rows: [1], [2, 3], [9, 1, 1]. From the top, each step moves to one of the two numbers below. Greedy always moves to the larger child. Greedy sum vs maximum path sum?",
+      "options": {
+        "A": "Greedy 12, maximum 12",
+        "B": "Greedy 5, maximum 12",
+        "C": "Greedy 5, maximum 5",
+        "D": "Greedy 13, maximum 13"
+      },
+      "answer": "B",
+      "explanation": "Greedy: 1, then 3 (larger than 2), then 1 (its children are 1 and 1): 5. DP from the bottom: row 2 becomes [2 + 9, 3 + 1] = [11, 4], top 1 + 11 = 12, the path 1, 2, 9. The 9 hides under the smaller child.",
+      "why": {
+        "A": "Greedy moves to 3 and can no longer reach the 9.",
+        "B": "Correct: greedy gets 1+3+1; DP finds 1+2+9 = 12.",
+        "C": "The path 1, 2, 9 is allowed and is much larger.",
+        "D": "13 would need 3 and 9 on one path, but 9 is not below 3."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Rod pieces sell at length 1: Rs 1, length 2: Rs 5, length 3: Rs 8, length 4: Rs 9. A rod of length 4 is cut greedily, best price per unit length first. Greedy revenue vs optimal?",
+      "options": {
+        "A": "Greedy 10, optimal 10",
+        "B": "Greedy 9, optimal 9",
+        "C": "Greedy 9, optimal 10",
+        "D": "Greedy 8, optimal 10"
+      },
+      "answer": "C",
+      "explanation": "Prices per unit: 1, 2.5, 2.67, 2.25. Greedy cuts length 3 (Rs 8) and the leftover 1 sells for Rs 1: Rs 9. The DP r(4) = max over first cut gives 2 + 2 = Rs 10.",
+      "why": {
+        "A": "Greedy takes the length 3 piece first, so it cannot make 2 + 2.",
+        "B": "Two pieces of length 2 earn Rs 10, more than 9.",
+        "C": "Correct: 3 + 1 gives Rs 9, while 2 + 2 gives Rs 10.",
+        "D": "Greedy also sells the leftover length 1 piece for Rs 1, giving 9."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Numbers {6, 5, 5}, target sum 10. Greedy adds the largest number that still fits. What sum does greedy reach, and is 10 reachable?",
+      "options": {
+        "A": "Greedy reaches 10; 10 is reachable as 5 + 5",
+        "B": "Greedy reaches 6; 10 is not reachable at all",
+        "C": "Greedy reaches 11; 10 is reachable as 6 + 5",
+        "D": "Greedy reaches 6; 10 is reachable as 5 + 5"
+      },
+      "answer": "D",
+      "explanation": "Greedy takes 6, then 6 + 5 = 11 is too big, and so is the other 5: it stops at 6. The subset-sum DP (can[s] for s = 0..10) marks 10 as reachable through 5 + 5.",
+      "why": {
+        "A": "After taking 6, greedy can never add a 5 without passing 10.",
+        "B": "The two 5s add to exactly 10, so it is reachable.",
+        "C": "6 + 5 = 11 exceeds the target, so greedy never adds it.",
+        "D": "Correct: 6 blocks both 5s; DP finds 5 + 5 = 10."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Fractional knapsack, capacity 10. Items (weight, value): (10, 60), (5, 40), (5, 40). A student fills by highest total value first instead of value per kg. What does the student get, and what is optimal?",
+      "options": {
+        "A": "Student 60, optimal 80",
+        "B": "Student 80, optimal 80",
+        "C": "Student 60, optimal 60",
+        "D": "Student 70, optimal 80"
+      },
+      "answer": "A",
+      "explanation": "By value, the 60 item (10 kg) goes in first and fills the bag: 60. By ratio, the two 5 kg items (8 per kg) beat the big one (6 per kg): 40 + 40 = 80. Even fractional knapsack needs the right greedy key.",
+      "why": {
+        "A": "Correct: value-first fills up with 60; ratio-first gives 80.",
+        "B": "The bag is full after the 60 item, so the 40 items never enter.",
+        "C": "The two 5 kg items at 8 per kg give 80, more than 60.",
+        "D": "70 mixes half of the 60 item with one 40 item, which is still not best."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Directed edges: A->B 4, A->C 2, B->C -3. Textbook Dijkstra from A never updates a vertex once it is finalised. What distance does it report for C, and what is the true shortest distance?",
+      "options": {
+        "A": "Reports 1; true distance is 1",
+        "B": "Reports 2; true distance is 1",
+        "C": "Reports 2; true distance is 2",
+        "D": "Reports -3; true distance is 1"
+      },
+      "answer": "B",
+      "explanation": "Dijkstra finalises C at 2 because it is the closest unvisited vertex. Later it finalises B at 4, but C is already done, so 4 + (-3) = 1 is ignored. The true shortest path is A->B->C = 1. Bellman-Ford finds it.",
+      "why": {
+        "A": "Textbook Dijkstra never revisits a finalised vertex, so 1 is missed.",
+        "B": "Correct: C is fixed at 2 before the cheaper path via B is seen.",
+        "C": "The path A->B->C costs 4 - 3 = 1, which is shorter than 2.",
+        "D": "-3 is one edge weight, not the length of a path from A."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Undirected triangle: A-B weight 2, B-C weight 2, A-C weight 3. A student uses the MST to get shortest paths from A. What does the MST path give for A to C, compared with the true shortest path?",
+      "options": {
+        "A": "MST path 3; shortest path 3",
+        "B": "MST path 4; shortest path 4",
+        "C": "MST path 4; shortest path 3",
+        "D": "MST path 5; shortest path 3"
+      },
+      "answer": "C",
+      "explanation": "The MST keeps the two cheapest edges, A-B and B-C (total 4), and drops A-C. In the tree, A to C goes A-B-C = 4, but the direct edge costs 3. An MST minimises total edge weight, not each path.",
+      "why": {
+        "A": "The MST drops edge A-C (weight 3), so the tree cannot use it.",
+        "B": "The direct edge A-C costs 3, which is shorter than 4.",
+        "C": "Correct: the tree route is 2 + 2 = 4, the direct edge is 3.",
+        "D": "5 uses A-B and A-C, but that tree weighs 5, more than the MST's 4."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Stamp values are 1, 5 and 8. In the min-stamps DP, dp[9] = 2, dp[5] = 1 and dp[2] = 2. Using dp[x] = 1 + min(dp[x - c]), what is dp[10], and what does largest-first greedy use?",
+      "options": {
+        "A": "dp[10] = 3; greedy uses 3",
+        "B": "dp[10] = 2; greedy uses 2",
+        "C": "dp[10] = 1; greedy uses 3",
+        "D": "dp[10] = 2; greedy uses 3"
+      },
+      "answer": "D",
+      "explanation": "dp[10] = 1 + min(dp[9], dp[5], dp[2]) = 1 + min(2, 1, 2) = 2, meaning 5 + 5. Greedy takes 8 and then 1 + 1: 3 stamps. 10 is the smallest amount where greedy fails for {1, 5, 8}.",
+      "why": {
+        "A": "The minimum is taken over the three options; dp[5] = 1 gives 2.",
+        "B": "Greedy takes the 8 first and then needs two 1 stamps.",
+        "C": "No single stamp is worth 10, so dp[10] cannot be 1.",
+        "D": "Correct: 1 + dp[5] = 2 (5 + 5); greedy pays 8 + 1 + 1."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Coins are 1, 4 and 6. What is the smallest amount for which largest-first greedy uses more coins than the optimum?",
+      "options": {
+        "A": "8",
+        "B": "6",
+        "C": "9",
+        "D": "12"
+      },
+      "answer": "A",
+      "explanation": "Check upwards: 5 = 4+1 and 7 = 6+1 are optimal. For 8, greedy takes 6 + 1 + 1 = 3 coins, but 4 + 4 = 2 coins. So 8 is the first failure. (9 = 6+1+1+1 vs 4+4+1 also fails, but it is larger.)",
+      "why": {
+        "A": "Correct: 8 is the first amount where 4 + 4 beats 6 + 1 + 1.",
+        "B": "6 is one coin, which greedy finds at once.",
+        "C": "9 also fails (4 coins against 3), but 8 comes first.",
+        "D": "12 = 6 + 6 is handled perfectly by greedy."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Weighted jobs (start, finish, profit): A (0, 4, 2), B (1, 6, 9), C (5, 8, 3), D (7, 10, 8). Greedy picks by earliest finish and ignores profit. Greedy profit vs the DP optimum?",
+      "options": {
+        "A": "Greedy 17, optimum 17",
+        "B": "Greedy 5, optimum 17",
+        "C": "Greedy 5, optimum 13",
+        "D": "Greedy 11, optimum 17"
+      },
+      "answer": "B",
+      "explanation": "Earliest finish: A (ends 4), then C (starts 5, ends 8); D starts at 7, which is before 8, so stop: 2 + 3 = 5. DP over jobs sorted by finish finds B (ends 6) + D (starts 7) = 9 + 8 = 17. Most jobs is not most profit.",
+      "why": {
+        "A": "Earliest finish ignores profit and takes the cheap jobs A and C.",
+        "B": "Correct: A + C = 5, while B + D = 17.",
+        "C": "13 is not reachable; B and D are compatible and give 17.",
+        "D": "11 is A + B, but they overlap: B starts at 1, before A ends at 4."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Unit-time jobs (profit, deadline): (60, 2), (40, 1), (30, 2), (20, 3), (10, 3). Greedy takes jobs by highest profit, each in the latest free slot by its deadline. What total profit does it earn?",
+      "options": {
+        "A": "130",
+        "B": "150",
+        "C": "120",
+        "D": "110"
+      },
+      "answer": "C",
+      "explanation": "60 -> slot 2; 40 -> slot 1; 30 (deadline 2) finds slots 1 and 2 full, skip; 20 -> slot 3; 10 finds no free slot. Total 60 + 40 + 20 = 120. A brute force over all orders also gives 120: this greedy is provably optimal.",
+      "why": {
+        "A": "130 needs 60, 40 and 30, but only two slots end by deadline 2.",
+        "B": "150 would run four jobs in three time slots.",
+        "C": "Correct: jobs worth 60, 40 and 20 fill the three slots.",
+        "D": "110 keeps 60 + 30 + 20 and wrongly skips the 40 job."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Bellman-Ford (a DP method) relaxes every edge in V - 1 rounds. For V = 6 vertices and E = 10 edges, how many edge relaxations does it do?",
+      "options": {
+        "A": "60",
+        "B": "16",
+        "C": "36",
+        "D": "50"
+      },
+      "answer": "D",
+      "explanation": "Rounds = V - 1 = 5, each relaxing all 10 edges: 5 x 10 = 50. That is O(VE). Greedy Dijkstra with a heap is about O((V + E) log V) but cannot handle negative edges.",
+      "why": {
+        "A": "60 uses V rounds instead of V - 1.",
+        "B": "16 adds V and E instead of multiplying rounds by edges.",
+        "C": "36 is V squared, which is not how Bellman-Ford counts work.",
+        "D": "Correct: (6 - 1) x 10 = 50."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Matrices A (10x2), B (2x40), C (40x20). Greedy does the cheapest single multiplication first. What total scalar multiplications does greedy need, and what is optimal?",
+      "options": {
+        "A": "Greedy 8,800, optimal 2,000",
+        "B": "Greedy 2,000, optimal 2,000",
+        "C": "Greedy 8,800, optimal 8,800",
+        "D": "Greedy 1,600, optimal 1,200"
+      },
+      "answer": "A",
+      "explanation": "Options first: AB = 10x2x40 = 800, BC = 2x40x20 = 1,600. Greedy does AB (800), then (AB)C = 10x40x20 = 8,000: total 8,800. A(BC) = 1,600 + 10x2x20 = 400, total 2,000. The cheap first step made a big 10x40 matrix.",
+      "why": {
+        "A": "Correct: (AB)C costs 8,800; A(BC) costs 2,000.",
+        "B": "Greedy picks AB because 800 < 1,600, so it ends at 8,800.",
+        "C": "The matrix-chain DP also tries A(BC) and finds 2,000.",
+        "D": "These count only one product each and miss the second multiplication."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "X = \"ABCB\", Y = \"BCBA\". A greedy LCS scans X and matches each letter to its earliest occurrence in Y after the last match. What length does it get, and what is the true LCS length?",
+      "options": {
+        "A": "Greedy 3, LCS 3",
+        "B": "Greedy 1, LCS 3",
+        "C": "Greedy 2, LCS 3",
+        "D": "Greedy 1, LCS 4"
+      },
+      "answer": "B",
+      "explanation": "X[0] = 'A' matches Y[3], the last letter of Y, so no later letter can match: length 1. The LCS DP (dp[i][j] from dp[i-1][j-1] + 1 or the max of its neighbours) finds \"BCB\": length 3.",
+      "why": {
+        "A": "Greedy never finds BCB because its first match uses up all of Y.",
+        "B": "Correct: matching A at the end of Y blocks everything; DP finds BCB.",
+        "C": "After A matches Y's last letter there is nothing left to match.",
+        "D": "ABCB and BCBA are not equal, and no common subsequence has length 4."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A cashier has one 25 coin, three 10 coins, no 5 coins and plenty of 1 coins. Greedy (largest available first) pays 30. How many coins does greedy use, and what is the minimum?",
+      "options": {
+        "A": "Greedy 3, minimum 3",
+        "B": "Greedy 2, minimum 2",
+        "C": "Greedy 6, minimum 3",
+        "D": "Greedy 6, minimum 6"
+      },
+      "answer": "C",
+      "explanation": "Greedy takes the 25 and then five 1s (no 5 coin): 6 coins. Three 10s make 30: 3 coins. A limited supply breaks greedy even for a usually canonical system; a DP over amount and coins used solves it.",
+      "why": {
+        "A": "Greedy grabs the 25 first, so it never uses the three 10s.",
+        "B": "25 + 5 is impossible because the cashier has no 5 coin.",
+        "C": "Correct: 25 + five 1s against 10 + 10 + 10.",
+        "D": "Three 10s are available and make 30 with only 3 coins."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A memoised min-coins function solve(x) uses coins 1, 10 and 25 and is called as solve(30). At most how many distinct subproblems does it compute?",
+      "options": {
+        "A": "30",
+        "B": "3",
+        "C": "90",
+        "D": "31"
+      },
+      "answer": "D",
+      "explanation": "Every value from 30 down to 0 can be reached by subtracting 1s, so the distinct states are x = 0, 1, ..., 30: 31 states. Memoisation computes each once (3 coin checks each, about 93 steps) instead of exponentially many calls.",
+      "why": {
+        "A": "30 forgets the base case solve(0).",
+        "B": "3 is the number of coins, not the number of states.",
+        "C": "90 is 30 x 3 coin checks, the work, not the number of subproblems.",
+        "D": "Correct: the states are 0..30, which is 31 values."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "For which coin system does largest-first greedy give the minimum number of coins for every amount?",
+      "options": {
+        "A": "{1, 2, 5, 10}",
+        "B": "{1, 7, 10}",
+        "C": "{1, 10, 25}",
+        "D": "{1, 4, 6}"
+      },
+      "answer": "A",
+      "explanation": "A DP check of every amount shows {1, 2, 5, 10} never fails. The others have counterexamples: {1, 7, 10} at 14 (10+1+1+1+1 vs 7+7), {1, 10, 25} at 30 (25 + five 1s vs 10+10+10), {1, 4, 6} at 8 (6+1+1 vs 4+4).",
+      "why": {
+        "A": "Correct: {1, 2, 5, 10} is canonical, so greedy is always optimal.",
+        "B": "Fails at 14: greedy uses 5 coins, 7 + 7 uses 2.",
+        "C": "Fails at 30: greedy uses 6 coins, three 10s use 3.",
+        "D": "Fails at 8: greedy uses 3 coins, 4 + 4 uses 2."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "To show that largest-first greedy is NOT optimal for coins {1, 6, 9}, what is enough?",
+      "options": {
+        "A": "Running greedy on many random amounts and finding no problem",
+        "B": "One amount, e.g. 12, where greedy uses more coins than the best",
+        "C": "Showing that the problem has optimal substructure",
+        "D": "Showing that the greedy algorithm runs in O(k) time"
+      },
+      "answer": "B",
+      "explanation": "A single counterexample disproves a 'greedy is always optimal' claim. For 12, greedy gives 9 + 1 + 1 + 1 = 4 coins, while 6 + 6 = 2 coins. Tests that pass prove nothing, and substructure or speed say nothing about correctness.",
+      "why": {
+        "A": "Passing tests can never prove or disprove optimality for all inputs.",
+        "B": "Correct: one counterexample (12: 4 coins vs 2) disproves it.",
+        "C": "Coin change does have optimal substructure; DP depends on it.",
+        "D": "Speed is not correctness; a fast algorithm can still be wrong."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-03",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Why is it safe for activity selection to commit to the activity that finishes earliest?",
+      "options": {
+        "A": "It is the shortest activity, so it always wastes the least amount of time",
+        "B": "It starts first, so no other activity can be scheduled before it begins",
+        "C": "Swapping it in for the first activity of any optimal plan keeps the plan valid and the same size",
+        "D": "DP proves it by trying every activity as the first choice and storing results"
+      },
+      "answer": "C",
+      "explanation": "Exchange argument: take any optimal plan and replace its first activity with the earliest-finishing one. That activity ends no later, so it clashes with nothing that followed. The plan stays valid and equally large, so the greedy choice loses nothing.",
+      "why": {
+        "A": "Shortest-first is a different rule, and it fails on (1,5), (4,7), (6,10).",
+        "B": "Earliest start is a different rule, and a long early activity breaks it.",
+        "C": "Correct: this exchange argument is the standard proof.",
+        "D": "The greedy rule's proof does not need DP; it uses one exchange step."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Which argument proves that ratio-first greedy is optimal for fractional knapsack?",
+      "options": {
+        "A": "Taking the most valuable item first always leaves the best remaining items for later",
+        "B": "The DP table over capacities has the same values as greedy for whole items",
+        "C": "Sorting by ratio puts the items in the order that also solves 0/1 knapsack",
+        "D": "Swapping some low-ratio weight for the same weight of a higher-ratio item never lowers the value"
+      },
+      "answer": "D",
+      "explanation": "If a solution holds some weight of a lower-ratio item while a higher-ratio item is not fully used, moving that weight to the higher-ratio item raises (or keeps) the value. Repeat until greedy's choice is reached. Splitting items is what makes the swap possible.",
+      "why": {
+        "A": "Value-first is a different rule; it fails on (10, 60) vs two (5, 40).",
+        "B": "For whole items the DP and greedy differ; that is the 0/1 case.",
+        "C": "Ratio order fails for 0/1 knapsack, so it cannot be the proof.",
+        "D": "Correct: an exchange of equal weight from low to high ratio never hurts."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Why is Dijkstra's greedy step (finalise the closest unvisited vertex) correct when all edge weights are non-negative?",
+      "options": {
+        "A": "Any other route to that vertex passes a vertex at least as far, and adding edges cannot shorten it",
+        "B": "Every vertex is relaxed V - 1 times, so all paths are compared before finishing",
+        "C": "The closest vertex always has the fewest edges on its path from the source",
+        "D": "A min-heap sorts all paths by length before the search begins"
+      },
+      "answer": "A",
+      "explanation": "When u is the closest unvisited vertex, any other path to u must leave the visited set through some vertex x with dist(x) >= dist(u). Non-negative edges after x can only add length, so no path can beat dist(u). One negative edge breaks this argument.",
+      "why": {
+        "A": "Correct: non-negative edges mean a detour cannot become shorter.",
+        "B": "Relaxing everything V - 1 times is Bellman-Ford, the DP method.",
+        "C": "Fewest edges is BFS's measure; a 1-edge path can be long.",
+        "D": "The heap holds tentative distances only; it does not list all paths."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A directed acyclic graph (DAG) has some negative edge weights and no cycles. Which method finds single-source shortest paths correctly and fastest?",
+      "options": {
+        "A": "Dijkstra with a binary heap, since there are no cycles",
+        "B": "DP in topological order, relaxing each edge once: O(V + E)",
+        "C": "Bellman-Ford with V - 1 rounds, the only safe method: O(VE)",
+        "D": "Greedy: follow the cheapest outgoing edge from each vertex"
+      },
+      "answer": "B",
+      "explanation": "In a DAG, processing vertices in topological order means every predecessor is final before its edges are used, so negative edges are fine. Each edge is relaxed once: O(V + E). Bellman-Ford is also correct but slower; Dijkstra may fail with negative edges.",
+      "why": {
+        "A": "No cycles does not save Dijkstra; a negative edge can still fool it.",
+        "B": "Correct: topological-order DP handles negatives in linear time.",
+        "C": "Bellman-Ford is correct, but it is not the fastest choice on a DAG.",
+        "D": "Following the cheapest edge locally can miss a cheaper full path."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code was meant to solve 0/1 knapsack (each item at most once) with a 1-D table. What does it print?",
+      "code": "int W = 6;\nint w[] = {2, 3}, v[] = {3, 5};\nint dp[7] = {0};\nfor (int i = 0; i < 2; i++)\n    for (int c = w[i]; c <= W; c++)        // capacity loop goes upward\n        dp[c] = max(dp[c], dp[c - w[i]] + v[i]);\ncout << dp[W];",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "9",
+        "C": "10",
+        "D": "Compilation error"
+      },
+      "answer": "C",
+      "explanation": "With an upward loop, dp[c - w[i]] may already include item i, so items are reused (unbounded knapsack). After item 1: dp = 0,0,3,3,6,6,9. Item 2: dp[3] = 5, dp[5] = 8, dp[6] = max(9, dp[3] + 5) = 10, i.e. item 2 twice. The true 0/1 answer is 8.",
+      "why": {
+        "A": "8 is the true 0/1 answer, which needs the loop to run downwards.",
+        "B": "9 is item 1 three times, but item 2 then improves dp[6] to 10.",
+        "C": "Correct: the upward loop reuses item 2 twice (5 + 5).",
+        "D": "int dp[7] = {0}; is legal and zero-fills all seven cells."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "0/1 knapsack, capacity 100. Items (weight, value): (1, 2) and (100, 100). Ratio-first greedy gets what value, and what is optimal?",
+      "options": {
+        "A": "Greedy 100, optimal 100",
+        "B": "Greedy 102, optimal 102",
+        "C": "Greedy 2, optimal 102",
+        "D": "Greedy 2, optimal 100"
+      },
+      "answer": "D",
+      "explanation": "Ratios: 2 and 1, so greedy takes (1, 2) first. Then 99 is left and the 100 kg item does not fit: value 2. Taking only the big item gives 100. Making the big item larger makes greedy arbitrarily bad for 0/1 knapsack.",
+      "why": {
+        "A": "Ratio-first takes the ratio-2 item before the ratio-1 item.",
+        "B": "Both items weigh 101, over the capacity of 100.",
+        "C": "102 needs both items, which do not fit together.",
+        "D": "Correct: the small item blocks the big one; the big one alone is 100."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "For 0/1 knapsack, a modified greedy returns the better of (a) the ratio-first greedy answer and (b) the single most valuable item that fits. What can be guaranteed?",
+      "options": {
+        "A": "At least half of the optimal value, but not always the optimum",
+        "B": "Always the optimum, since it fixes the case where greedy fails",
+        "C": "No guarantee at all, since greedy can be arbitrarily bad",
+        "D": "Exactly the fractional knapsack value for the same items"
+      },
+      "answer": "A",
+      "explanation": "The fractional optimum is at least the 0/1 optimum, and it is at most greedy's whole items plus the first item that did not fit. Each part is at most max(a, b), so 2 x max(a, b) >= OPT. It is a 2-approximation, not exact; for the exact answer use the O(nW) DP.",
+      "why": {
+        "A": "Correct: it is a classic 2-approximation, not an exact method.",
+        "B": "It can still miss the optimum, e.g. when two mid-ratio items are best.",
+        "C": "Plain greedy has no guarantee; adding option (b) gives the bound.",
+        "D": "The fractional value may use part of an item, which 0/1 cannot."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A 0/1 knapsack has n = 50 items and capacity W = 2^40 (about 1.1 x 10^12). Roughly how many cells does the O(nW) DP table need, and what does that show?",
+      "options": {
+        "A": "About 2,000 cells: 50 x 40 bits, so the DP is quick here",
+        "B": "About 5.5 x 10^13: pseudo-polynomial DP is impractical here",
+        "C": "About 1.1 x 10^12: the table size does not depend on n",
+        "D": "About 2,500 cells: it grows as n squared, so it is fine"
+      },
+      "answer": "B",
+      "explanation": "Cells = n x W = 50 x 2^40 = 50 x 1.0995 x 10^12, about 5.5 x 10^13. O(nW) is polynomial in the value of W but exponential in its 40-bit length, so this DP is pseudo-polynomial and too big here.",
+      "why": {
+        "A": "The table needs one column per capacity value, not per bit of W.",
+        "B": "Correct: 50 x 1.1 x 10^12 is about 5.5 x 10^13 cells.",
+        "C": "Each item adds a row, so the size is n times W, not W alone.",
+        "D": "The size is n x W; nothing in it is n squared."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Capacity 8. Items (weight, value): (5, 10), (4, 7), (4, 7). Give the fractional optimum, the 0/1 ratio-first greedy value and the 0/1 optimum, in that order.",
+      "options": {
+        "A": "15.25, 14, 14",
+        "B": "14, 10, 14",
+        "C": "15.25, 10, 14",
+        "D": "15.25, 10, 10"
+      },
+      "answer": "C",
+      "explanation": "Ratios 2, 1.75, 1.75. Fractional: all of (5, 10), then 3/4 of a (4, 7) = 5.25: 15.25. 0/1 greedy takes (5, 10), and 3 kg left cannot fit a 4 kg item: 10. 0/1 optimum: both 4 kg items = 8 kg, value 14.",
+      "why": {
+        "A": "Greedy takes the ratio-2 item first and cannot fit either 4 kg item.",
+        "B": "The fractional answer can use 3/4 of an item, so it beats 14.",
+        "C": "Correct: 15.25 fractional, 10 for greedy, 14 for the true 0/1 best.",
+        "D": "The two 4 kg items fit together, so the 0/1 optimum is 14, not 10."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 0/1 knapsack has n = 100 whole items and capacity W = 1,000. About how many cells does the (n + 1) x (W + 1) DP table have, and is DP practical?",
+      "options": {
+        "A": "About 10^3 cells (1,100): DP is trivial",
+        "B": "About 2^100 cells: DP is impossible here",
+        "C": "About 10^8 cells (10^5 x 10^3): DP is too slow",
+        "D": "About 10^5 cells (101,101): DP is practical"
+      },
+      "answer": "D",
+      "explanation": "(100 + 1) x (1,000 + 1) = 101 x 1,001 = 101,101 cells, about 10^5, each filled in O(1). That runs in milliseconds, so DP is the right exact method when W is a small number.",
+      "why": {
+        "A": "1,100 adds n and W instead of multiplying them.",
+        "B": "2^100 is brute force over subsets, which DP avoids.",
+        "C": "This multiplies the cell count by W again; each cell is O(1).",
+        "D": "Correct: 101 x 1,001 = 101,101, which is small."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A new greedy rule matches a DP solution on 1,000 random test inputs. What can you conclude?",
+      "options": {
+        "A": "Nothing certain: greedy needs a proof, or a search for a counterexample",
+        "B": "Greedy is proved optimal, since 1,000 inputs cover every case",
+        "C": "The problem has no overlapping subproblems at all",
+        "D": "The DP must be wrong, because it is slower than greedy"
+      },
+      "answer": "A",
+      "explanation": "Random tests can miss the rare inputs where greedy fails (coins {1, 5, 10, 20, 25} fail first at 40). Correctness needs an exchange-argument proof, or you keep the DP. Matching results say nothing about overlap or about DP being wrong.",
+      "why": {
+        "A": "Correct: tests can only find counterexamples, not prove optimality.",
+        "B": "Finite tests never cover all inputs; rare counterexamples can hide.",
+        "C": "Agreement on outputs says nothing about the subproblem structure.",
+        "D": "Being slower does not make DP wrong; a correct recurrence is exact."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Weighted jobs sorted by finish (start, finish, profit): 1 (0, 3, 4), 2 (2, 5, 6), 3 (4, 7, 5), 4 (6, 9, 7). With dp[j] = max(dp[j-1], profit[j] + dp[p(j)]), where p(j) is the last job ending by job j's start, what is dp[4]?",
+      "options": {
+        "A": "11",
+        "B": "13",
+        "C": "9",
+        "D": "16"
+      },
+      "answer": "B",
+      "explanation": "p(1) = 0, p(2) = 0, p(3) = 1, p(4) = 2. dp[1] = 4; dp[2] = max(4, 6) = 6; dp[3] = max(6, 5 + 4) = 9; dp[4] = max(9, 7 + dp[2]) = 13, i.e. jobs 2 and 4.",
+      "why": {
+        "A": "11 is jobs 1 and 4, but job 2 is the better partner for job 4.",
+        "B": "Correct: 7 + dp[2] = 7 + 6 = 13 (jobs 2 and 4).",
+        "C": "9 is dp[3]; it skips job 4, which adds 7 on top of dp[2].",
+        "D": "16 is jobs 1, 3 and 4, but job 4 starts at 6, before job 3 ends at 7."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Coins are 1, 2 and 5. You must count the number of different ways (order does not matter) to make 6. Which method fits, and what is the count?",
+      "options": {
+        "A": "Greedy, largest coin first; 1 way",
+        "B": "DP over coins and amounts; 4 ways",
+        "C": "DP over coins and amounts; 5 ways",
+        "D": "Greedy, largest coin first; 2 ways"
+      },
+      "answer": "C",
+      "explanation": "Counting needs all choices, so greedy (which builds one answer) cannot do it. ways[x] += ways[x - c] for each coin gives 5: 5+1, 2+2+2, 2+2+1+1, 2+1+1+1+1, 1x6.",
+      "why": {
+        "A": "Greedy builds only one combination; it cannot count them.",
+        "B": "4 misses one combination, such as 2+1+1+1+1.",
+        "C": "Correct: DP counts 5 ways for amount 6.",
+        "D": "Greedy has no way to list or count alternative combinations."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print? It compares greedy with DP for every amount from 1 to 12.",
+      "code": "int coins[] = {8, 5, 1};\nint dp[13] = {0};\nfor (int x = 1; x <= 12; x++) {\n    dp[x] = 100;\n    for (int c : coins) if (c <= x) dp[x] = min(dp[x], dp[x - c] + 1);\n}\nint worse = 0;\nfor (int x = 1; x <= 12; x++) {\n    int g = 0, r = x;\n    for (int c : coins) { g += r / c; r %= c; }\n    if (g > dp[x]) worse++;\n}\ncout << worse;",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "0",
+        "C": "4",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "Greedy fails at 10 (8+1+1 = 3 vs 5+5 = 2), 11 (8+1+1+1 = 4 vs 5+5+1 = 3) and 12 (8+1+1+1+1 = 5 vs 5+5+1+1 = 4). Amounts 1-9 match. So worse = 3.",
+      "why": {
+        "A": "10 is only the first failure; 11 and 12 fail too.",
+        "B": "{1, 5, 8} is not canonical, so some amounts must fail.",
+        "C": "9 = 8 + 1 is optimal for greedy, so it does not count.",
+        "D": "Correct: greedy is beaten at 10, 11 and 12."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Ratio-first fractional knapsack spends almost all its time sorting. For n = 1,024 items, about how many comparisons does an n log2 n sort make?",
+      "options": {
+        "A": "About 10,240",
+        "B": "About 1,024",
+        "C": "About 1,048,576",
+        "D": "About 2,048"
+      },
+      "answer": "A",
+      "explanation": "log2 1,024 = 10, so n log2 n = 1,024 x 10 = 10,240. The greedy pass after sorting is only O(n). That is why greedy is O(n log n), while 0/1 knapsack DP is O(nW).",
+      "why": {
+        "A": "Correct: 1,024 x 10 = 10,240.",
+        "B": "1,024 is just n, the cost of the greedy pass after sorting.",
+        "C": "1,048,576 is n squared, the cost of a simple quadratic sort.",
+        "D": "2,048 is 2n; the log factor is 10, not 2."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A problem has optimal substructure and overlapping subproblems, and a small counterexample breaks every greedy rule you tried. What should you use?",
+      "options": {
+        "A": "Greedy, with a better tie-breaking rule to fix the counterexample",
+        "B": "DP, because it tries every choice and reuses stored sub-answers",
+        "C": "Divide and conquer, because the problem has optimal substructure",
+        "D": "Brute force only, because greedy failed and DP must fail too"
+      },
+      "answer": "B",
+      "explanation": "A counterexample means the greedy choice property is missing, so committing early can be wrong. Overlapping subproblems plus optimal substructure is exactly when DP is both correct and efficient. Plain divide and conquer would recompute shared subproblems.",
+      "why": {
+        "A": "Tie-breaking cannot repair a rule whose choice is wrong, not tied.",
+        "B": "Correct: no greedy choice property, but overlap and substructure: DP.",
+        "C": "Divide and conquer would solve overlapping subproblems again and again.",
+        "D": "DP does not need the greedy choice property, so greedy failing is irrelevant to it."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "DAG edges: S->A 5, S->B 1, A->T 1, B->T 10. To find the longest path from S to T, greedy follows the heaviest outgoing edge. Greedy length vs the DP longest path?",
+      "options": {
+        "A": "Greedy 11, longest 11",
+        "B": "Greedy 6, longest 6",
+        "C": "Greedy 6, longest 11",
+        "D": "Greedy 5, longest 11"
+      },
+      "answer": "C",
+      "explanation": "Greedy takes S->A (5 > 1), then A->T (1): 6. DP in topological order: best(A) = 5, best(B) = 1, best(T) = max(5 + 1, 1 + 10) = 11, via S->B->T.",
+      "why": {
+        "A": "Greedy takes the 5 edge first and never sees the 10 edge after B.",
+        "B": "The path S->B->T = 11 is longer than 6.",
+        "C": "Correct: S-A-T is 6; S-B-T is 11.",
+        "D": "Greedy also adds the A->T edge, so its path length is 6, not 5."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    },
+    {
+      "id": "s00-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In an exam you meet a new optimisation problem. Which plan best decides between greedy and DP?",
+      "options": {
+        "A": "Always use greedy first, because it is faster, and switch to DP only if it is too slow",
+        "B": "Always use DP, because greedy is never guaranteed to be correct on any problem",
+        "C": "Use greedy when the input is sorted and DP whenever the input is unsorted",
+        "D": "Try small counterexamples on the greedy rule; if none and an exchange proof works, use greedy, else DP"
+      },
+      "answer": "D",
+      "explanation": "Greedy is right only with the greedy choice property, which needs a proof. Small hand-made counterexamples (like coins {1, 7, 10} at 14) quickly expose bad rules. If greedy survives and can be proved, it is simpler and faster; otherwise DP is the safe exact method.",
+      "why": {
+        "A": "Speed is not the issue; a fast greedy can give wrong answers.",
+        "B": "Greedy is provably optimal for many problems, such as activity selection.",
+        "C": "Sorted input has nothing to do with whether greedy is correct.",
+        "D": "Correct: test for counterexamples, prove, then pick."
+      },
+      "topic": "Greedy Algorithms versus Dynamic Programming"
+    }
+  ]
+}

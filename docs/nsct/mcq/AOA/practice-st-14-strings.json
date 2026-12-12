@@ -1,0 +1,1464 @@
+{
+  "course": "AOA",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s14-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Text T = \"ABCABCAB\" and pattern P = \"CAB\". Using 0-based shifts, at which shifts does P occur in T?",
+      "options": {
+        "A": "Shifts 2 and 5",
+        "B": "Shifts 3 and 6",
+        "C": "Shift 2 only",
+        "D": "Shifts 2, 5 and 8"
+      },
+      "answer": "A",
+      "explanation": "Number the text A0 B1 C2 A3 B4 C5 A6 B7. The window starting at 2 is C A B and the window starting at 5 is C A B, so P occurs at shifts 2 and 5. The last legal shift is n - m = 8 - 3 = 5, so a shift of 8 cannot exist.",
+      "why": {
+        "A": "Correct: T[2..4] and T[5..7] are both \"CAB\".",
+        "B": "3 and 6 are the 1-based positions of the same matches; the stem asks for 0-based shifts.",
+        "C": "Stopping after the first match misses the second window at shift 5; matching must report every occurrence.",
+        "D": "Shift 8 is past n - m = 5, so fewer than 3 characters would remain for the pattern."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "For the KMP prefix function, which string is the longest PROPER prefix of \"ABAB\" that is also a suffix of \"ABAB\"?",
+      "options": {
+        "A": "ABAB",
+        "B": "AB",
+        "C": "ABA",
+        "D": "B"
+      },
+      "answer": "B",
+      "explanation": "Proper prefixes of ABAB are A, AB and ABA (the whole string is not proper). Suffixes are B, AB, BAB and ABAB. The longest string on both lists is AB, so pi[3] = 2 for this pattern.",
+      "why": {
+        "A": "ABAB is the whole string; a proper prefix must be shorter than the string itself.",
+        "B": "Correct: AB is a proper prefix and also the last two characters.",
+        "C": "ABA is a prefix but the string ends in B, so ABA is not a suffix.",
+        "D": "B is a suffix, but the string starts with A, so B is not a prefix."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What is the KMP prefix (failure) table pi for P = \"AABAAB\"? pi[i] is the length of the longest proper prefix of P[0..i] that is also a suffix of it (0-based).",
+      "options": {
+        "A": "0 0 1 0 1 2",
+        "B": "1 2 0 1 2 3",
+        "C": "0 1 0 1 2 3",
+        "D": "0 1 0 1 2 2"
+      },
+      "answer": "C",
+      "explanation": "pi[0] = 0 always. AA -> 1 (A). AAB -> 0 (no prefix ends in B). AABA -> 1 (A). AABAA -> 2 (AA). AABAAB -> 3 (AAB is both a prefix and a suffix). So pi = 0 1 0 1 2 3.",
+      "why": {
+        "A": "This is the correct table moved one place right, a different 'next' array convention, not pi as defined.",
+        "B": "This counts the whole prefix at positions 0 and 1; pi uses proper prefixes only, so pi[0] is always 0.",
+        "C": "Correct: the values grow 1, 2, 3 once the second AAB starts to repeat the first.",
+        "D": "At i = 5 the next character B extends the match AA to AAB, so the value rises to 3 instead of staying at 2."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which string matching algorithm compares the pattern with the current text window starting from the LAST pattern character and moving left?",
+      "options": {
+        "A": "Knuth-Morris-Pratt (KMP)",
+        "B": "Rabin-Karp",
+        "C": "Naive (brute force)",
+        "D": "Boyer-Moore"
+      },
+      "answer": "D",
+      "explanation": "Boyer-Moore checks P[m-1] first and moves leftwards. A mismatch near the right end tells it about a text character it can use to jump the pattern far ahead. KMP, Rabin-Karp and the naive method all scan left to right.",
+      "why": {
+        "A": "KMP scans left to right and uses the prefix table when a mismatch happens.",
+        "B": "Rabin-Karp compares hash values, then checks characters left to right on a hash match.",
+        "C": "The naive method scans each window left to right and moves by one.",
+        "D": "Correct: right-to-left scanning is what lets Boyer-Moore skip text."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In Rabin-Karp, the hash of the current text window equals the hash of the pattern. What must the algorithm do before it reports a match?",
+      "options": {
+        "A": "Compare the window and the pattern character by character",
+        "B": "Nothing, because equal hash values always mean equal strings",
+        "C": "Recompute the hash with the next window and see if it repeats",
+        "D": "Shift the pattern by m, because a match was just confirmed"
+      },
+      "answer": "A",
+      "explanation": "Many different strings share the same value mod q, so equal hashes only suggest a match. Rabin-Karp verifies by comparing the m characters. If they differ, the hash match was a spurious hit and the scan continues.",
+      "why": {
+        "A": "Correct: verification separates real matches from spurious hits.",
+        "B": "Hashing maps many strings to the same remainder mod q, so equal hashes can come from different strings.",
+        "C": "The next window's hash says nothing about whether the current window equals P.",
+        "D": "Nothing is confirmed yet, and jumping by m could also skip overlapping matches."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "T = \"AAAAAAAA\" (n = 8) and P = \"AAAB\" (m = 4). The naive matcher tries shifts s = 0, 1, ..., n - m and compares P[0], P[1], ... with the text left to right, stopping at the first mismatch; every character comparison counts, including the one that fails. How many character comparisons are made in total?",
+      "options": {
+        "A": "32",
+        "B": "20",
+        "C": "5",
+        "D": "16"
+      },
+      "answer": "B",
+      "explanation": "There are n - m + 1 = 5 shifts. At every shift the first three A's match and the fourth comparison (A against B) fails, so each shift costs 4 comparisons. Total = 5 x 4 = 20.",
+      "why": {
+        "A": "32 is n x m; it assumes the pattern is tried at all 8 positions.",
+        "B": "Correct: 5 shifts x 4 comparisons = 20.",
+        "C": "5 is the number of shifts, not the number of comparisons.",
+        "D": "16 uses n - m = 4 shifts and forgets the final shift at s = 4."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A text of 20 characters contains no letter A. The pattern is P = \"ABCDE\". The naive matcher tries shifts s = 0, 1, ..., n - m and compares P[0], P[1], ... with the text left to right, stopping at the first mismatch; every character comparison counts, including the one that fails. How many comparisons are made?",
+      "options": {
+        "A": "20",
+        "B": "80",
+        "C": "16",
+        "D": "5"
+      },
+      "answer": "C",
+      "explanation": "There are n - m + 1 = 20 - 5 + 1 = 16 shifts. At each shift the very first comparison (text character against A) fails, so each shift costs only 1 comparison. Total = 16, the best case for the naive method.",
+      "why": {
+        "A": "20 counts one comparison for every text character, but the last 4 positions are not legal shifts.",
+        "B": "80 is 16 x 5, the cost if every shift compared all 5 characters.",
+        "C": "Correct: 16 shifts, one failing comparison each.",
+        "D": "5 is the pattern length, not the number of comparisons."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "During KMP's matching phase, the text index is i and the pattern index is j. Which statement is true?",
+      "options": {
+        "A": "j never decreases; after a mismatch i moves back to the window start",
+        "B": "Both move back, because KMP restarts at the next shift like naive search",
+        "C": "Neither moves back; after a mismatch both jump forward by m positions",
+        "D": "i never decreases; after a mismatch only j falls back using pi"
+      },
+      "answer": "D",
+      "explanation": "The prefix table tells KMP how much of the pattern is still matched after a mismatch, so it sets j = pi[j - 1] and keeps i where it is. Because i only moves forward, the text is read once and matching takes O(n).",
+      "why": {
+        "A": "This swaps the roles: moving i back is exactly what the naive method does and KMP avoids.",
+        "B": "Restarting at the next shift is the naive method's behaviour, which costs O(nm).",
+        "C": "Jumping by m could skip a match that overlaps the current window.",
+        "D": "Correct: KMP never re-reads text; only j falls back."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Rabin-Karp treats a digit string as a base d = 10 number and takes it modulo q = 7 (each digit's value is the digit itself). What is the hash of \"253\"?",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "2",
+        "D": "36"
+      },
+      "answer": "A",
+      "explanation": "The string is the number 253. 7 x 36 = 252, so 253 mod 7 = 253 - 252 = 1. Horner's rule with mod at each step gives the same: 2 -> (2x10 + 5) mod 7 = 4 -> (4x10 + 3) mod 7 = 43 mod 7 = 1.",
+      "why": {
+        "A": "Correct: 253 mod 7 = 1.",
+        "B": "3 comes from adding the digits (2 + 5 + 3 = 10, 10 mod 7 = 3); a base-d hash weights each digit by its place.",
+        "C": "2 is 352 mod 7, which reads the digits in reverse order.",
+        "D": "36 is the quotient 253 / 7, not the remainder."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Rabin-Karp with d = 10, q = 11 and digit values on T = \"1234\", m = 3. The first window \"123\" has hash 123 mod 11 = 2. Using h_next = (d(h - T[s] d^(m-1)) + T[s+m]) mod q, what is the hash of the window \"234\"?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "234"
+      },
+      "answer": "B",
+      "explanation": "d^(m-1) = 100. h_next = (10 x (2 - 1 x 100) + 4) mod 11 = (-980 + 4) mod 11 = -976 mod 11 = 3 (taking the non-negative remainder). Check directly: 234 = 11 x 21 + 3.",
+      "why": {
+        "A": "(10 x 2 + 4) mod 11 = 2 forgets to remove the leading digit 1 before shifting.",
+        "B": "Correct: the rolled value matches 234 mod 11 = 3.",
+        "C": "4 is just the new digit; the hash must include all three digits of the window.",
+        "D": "234 is the window's value before taking it modulo q."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A fixed 50 MB genome must answer thousands of different pattern queries per day. Which approach fits best?",
+      "options": {
+        "A": "Run KMP for each query, because O(n + m) per query is the best that is possible",
+        "B": "Run Rabin-Karp with a very large modulus, so each query costs only O(m) time",
+        "C": "Index the text once with a suffix array or suffix tree, then answer each query fast",
+        "D": "Build one KMP prefix table for the genome and reuse it for every new query"
+      },
+      "answer": "C",
+      "explanation": "KMP or Rabin-Karp pay O(n) per query, so thousands of queries mean thousands of full scans. A suffix tree (O(n) to build) or suffix array (O(n log n)) is built once; each query then costs about O(m) (tree) or O(m log n) (array), independent of how many queries come.",
+      "why": {
+        "A": "O(n + m) is optimal for one query, but repeating a full text scan per query wastes the fixed text.",
+        "B": "A large modulus cuts spurious hits but every query must still roll over all n windows.",
+        "C": "Correct: preprocessing the text pays off when the text is fixed and queries are many.",
+        "D": "The KMP table is built from the pattern, so a table of the genome does not help new patterns."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A finite-automaton string matcher is built for a pattern of length m = 5. How many states does its automaton have?",
+      "options": {
+        "A": "5",
+        "B": "25",
+        "C": "32",
+        "D": "6"
+      },
+      "answer": "D",
+      "explanation": "State k means 'the last k text characters match the first k pattern characters', for k = 0, 1, ..., m. That gives m + 1 = 6 states, and state 5 is the accepting state.",
+      "why": {
+        "A": "5 forgets state 0, the start state where nothing is matched yet.",
+        "B": "25 is m squared; the state count grows linearly with m.",
+        "C": "32 is 2^5, the subset-construction bound for an NFA, not this matcher's DFA.",
+        "D": "Correct: states 0 through 5, so m + 1 = 6."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Boyer-Moore searches for P = \"CODE\" (m = 4). Use the bad-character rule only: when P[j] mismatches text character c, shift by max(1, j - last(c)), where last(c) is the index of the last occurrence of c in P (or -1 if c is not in P). Indices start at 0. The first comparison is P[3] = 'E' against text character 'X'. How far does the pattern shift?",
+      "options": {
+        "A": "4",
+        "B": "1",
+        "C": "3",
+        "D": "5"
+      },
+      "answer": "A",
+      "explanation": "X does not occur in CODE, so last('X') = -1. The mismatch is at j = 3, so the shift is max(1, 3 - (-1)) = 4. The whole pattern jumps past the X, because no alignment covering X can match.",
+      "why": {
+        "A": "Correct: 3 - (-1) = 4, the full pattern length.",
+        "B": "1 is the naive shift; it ignores that X appears nowhere in the pattern.",
+        "C": "3 uses j - 0, treating the missing character as if it sat at index 0.",
+        "D": "5 is m + 1, which would skip one alignment that has not been checked."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What is the KMP prefix table pi for P = \"ABCD\" (all characters different)?",
+      "options": {
+        "A": "0 1 2 3",
+        "B": "0 0 0 0",
+        "C": "1 1 1 1",
+        "D": "1 2 3 4"
+      },
+      "answer": "B",
+      "explanation": "For any i > 0, every proper prefix of P[0..i] starts with A, while every suffix of it starts with a later letter (B, C or D). So no prefix can equal a suffix, and with all characters different every pi value is 0.",
+      "why": {
+        "A": "0 1 2 3 is the table for \"AAAA\", where every prefix repeats.",
+        "B": "Correct: no proper prefix is ever also a suffix.",
+        "C": "1 1 1 1 counts each single character as matching itself, which is not a prefix-suffix match.",
+        "D": "1 2 3 4 counts the whole prefix; pi only counts proper prefixes."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Counting overlapping occurrences, how many times does P = \"AA\" occur in T = \"AAAAA\"?",
+      "options": {
+        "A": "2",
+        "B": "5",
+        "C": "4",
+        "D": "3"
+      },
+      "answer": "C",
+      "explanation": "Valid shifts run from 0 to n - m = 3, and every window of two characters is AA. So P occurs at shifts 0, 1, 2 and 3: four times. Occurrences may share characters.",
+      "why": {
+        "A": "2 counts only non-overlapping occurrences (shifts 0 and 2).",
+        "B": "5 is the text length; only n - m + 1 = 4 shifts exist.",
+        "C": "Correct: shifts 0, 1, 2 and 3 all match.",
+        "D": "3 is n - m and forgets the shift at 0 or at 3."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A text has n = 10^6 characters and a pattern has m = 10^3 characters. Roughly how many basic steps do KMP and the naive matcher need in the worst case?",
+      "options": {
+        "A": "KMP about 10^9 (n x m); naive about 10^6 (n + m) steps",
+        "B": "Both about 10^6, because both read every character once",
+        "C": "KMP about 10^3 (only m); naive about 10^6 (only n) steps",
+        "D": "KMP about 10^6 (n + m); naive about 10^9 (about n x m)"
+      },
+      "answer": "D",
+      "explanation": "KMP is O(n + m) = about 1,001,000, so about 10^6. The naive worst case is (n - m + 1) x m = 999,001 x 1,000, which is about 10^9. That factor of about 1000 is why KMP matters for long patterns.",
+      "why": {
+        "A": "This swaps the two bounds; the naive method is the quadratic one.",
+        "B": "The naive method re-reads text after each mismatch, so it can read a character up to m times.",
+        "C": "KMP must still read the whole text; it cannot be faster than O(n).",
+        "D": "Correct: O(n + m) against O((n - m + 1)m)."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A programmer runs Rabin-Karp with modulus q = 2 on a long random text. What is the main effect?",
+      "options": {
+        "A": "About half of the windows become spurious hits, so time drifts toward O(nm)",
+        "B": "No effect on time, because verification is always run on every window anyway",
+        "C": "Real matches are missed, because a tiny modulus throws away needed information",
+        "D": "The rolling update stops working, because it needs q to be larger than d"
+      },
+      "answer": "A",
+      "explanation": "With q = 2 every hash is 0 or 1, so about half of the n - m + 1 windows collide with the pattern hash and each needs a character check. Correctness is kept, because every match is verified, but the work approaches the naive bound. A large prime q keeps spurious hits near (n - m + 1)/q.",
+      "why": {
+        "A": "Correct: a tiny q floods the algorithm with spurious hits to verify.",
+        "B": "Verification runs only on hash matches; that is where Rabin-Karp saves time.",
+        "C": "A real match always has equal hashes, so it can never be missed, whatever q is.",
+        "D": "Modular arithmetic works for any q of 2 or more; a small q only adds collisions."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "In a bad Rabin-Karp run, the window hash equals the pattern hash at every one of the n - m + 1 shifts, and every verification compares all m characters. What is the total running time?",
+      "options": {
+        "A": "Theta(n + m), because hashing never needs extra work",
+        "B": "Theta((n - m + 1) m), the same as the naive worst case",
+        "C": "Theta(n log m), because each check is binary search",
+        "D": "Theta(m^2), because only the pattern is rechecked"
+      },
+      "answer": "B",
+      "explanation": "Rolling the hash costs O(1) per window, O(n) in total, but each of the n - m + 1 verifications costs m comparisons. The sum is (n - m + 1) x m, which is why Rabin-Karp's worst case is O(nm).",
+      "why": {
+        "A": "O(n + m) is only the expected time when hash matches are rare.",
+        "B": "Correct: n - m + 1 verifications of m characters each.",
+        "C": "Verification is a plain character-by-character comparison, not a binary search.",
+        "D": "Each verification is against a different text window, so the cost grows with n."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A plagiarism checker must find any of 500 known 8-word phrases (all the same length) inside long essays. Which choice from the chapter fits best?",
+      "options": {
+        "A": "KMP once per phrase, since a single KMP pass is linear and never backs up in the text",
+        "B": "Boyer-Moore with a single bad-character table that merges all 500 different phrases",
+        "C": "Rabin-Karp: hash each window once and look it up in a set of the 500 phrase hashes",
+        "D": "Naive matching, since 500 short phrases make any preprocessing a waste of time"
+      },
+      "answer": "C",
+      "explanation": "Rabin-Karp's rolling hash gives one hash per window in O(1). Putting the 500 pattern hashes in a hash set lets each window be checked against all phrases at once, so the essay is scanned once (expected O(n + total pattern length)). KMP or Boyer-Moore would scan the essay 500 times.",
+      "why": {
+        "A": "500 separate KMP passes cost about 500 x n; each pass is linear but the total is not.",
+        "B": "Bad-character tables belong to one pattern; merging 500 makes shifts tiny and wrong.",
+        "C": "Correct: one rolling pass plus a set lookup covers all equal-length patterns.",
+        "D": "Naive matching costs about 500 x n x m; the preprocessing is far cheaper than that."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ naive matcher print?",
+      "code": "string T = \"BANANAS\", P = \"ANA\";\nint n = T.size(), m = P.size();\nfor (int s = 0; s <= n - m; s++) {\n    int j = 0;\n    while (j < m && T[s + j] == P[j]) j++;\n    if (j == m) cout << s << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "2 4",
+        "C": "1 3 5",
+        "D": "1 3"
+      },
+      "answer": "D",
+      "explanation": "n = 7, m = 3, so s runs 0 to 4. s = 1 gives ANA and s = 3 gives ANA (they share the middle A). s = 0 (BAN), 2 (NAN) and 4 (NAS) fail. The loop prints 1 3.",
+      "why": {
+        "A": "The naive loop checks every shift, so it also finds the overlapping match at 3.",
+        "B": "2 and 4 are 1-based positions; C++ string indices start at 0.",
+        "C": "s stops at n - m = 4, and T[5..] = \"AS\" is too short anyway.",
+        "D": "Correct: ANA starts at index 1 and again at index 3."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What is the KMP prefix table pi for P = \"ABACABAB\" (0-based, proper prefixes)?",
+      "options": {
+        "A": "0 0 1 0 1 2 3 2",
+        "B": "0 0 1 0 1 2 3 4",
+        "C": "0 0 1 0 1 2 3 0",
+        "D": "0 0 1 0 1 2 3 1"
+      },
+      "answer": "A",
+      "explanation": "Up to i = 6 the values are 0 0 1 0 1 2 3 (ABA is matched again). At i = 7, k = 3 and P[7] = B differs from P[3] = C, so k falls back to pi[2] = 1. Now P[7] = B equals P[1] = B, so k becomes 2. pi[7] = 2 (AB).",
+      "why": {
+        "A": "Correct: fall back to k = 1, then extend to 2.",
+        "B": "4 assumes B matches P[3], but P[3] is C, so the match ABAC cannot continue.",
+        "C": "0 drops straight to zero instead of trying the shorter border via pi[2] = 1.",
+        "D": "1 is the fallback value of k before the extension check; B then matches P[1], giving 2."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What is the KMP prefix table pi for P = \"AABAACAABAA\"?",
+      "options": {
+        "A": "0 1 0 1 2 1 2 3 4 5 6",
+        "B": "0 1 0 1 2 0 1 2 3 4 5",
+        "C": "0 1 0 1 2 0 1 2 1 2 3",
+        "D": "0 1 0 1 2 0 1 2 3 4 4"
+      },
+      "answer": "B",
+      "explanation": "AABAA gives 0 1 0 1 2. At C (i = 5) k falls 2 -> pi[1] = 1 -> pi[0] = 0 and nothing matches C, so pi[5] = 0. Then A, A, B, A, A repeat the start of the pattern: 1, 2, 3, 4, 5.",
+      "why": {
+        "A": "This stops falling back at k = 1 at the C; but P[1] = A is not C, so the value must reach 0.",
+        "B": "Correct: zero at C, then the prefix AABAA is matched again.",
+        "C": "After C the text AAB matches the prefix AAB, so the values keep growing instead of restarting.",
+        "D": "The last A extends the border AABA to AABAA, so the final value is 5, not 4."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "T = \"ABABABCABABC\" (n = 12) and P = \"ABABC\" (m = 5). The naive matcher tries shifts s = 0, 1, ..., n - m and compares P[0], P[1], ... with the text left to right, stopping at the first mismatch; every character comparison counts, including the one that fails. How many comparisons are made in total?",
+      "options": {
+        "A": "40",
+        "B": "16",
+        "C": "22",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": "There are 8 shifts. Costs: s0: ABAB match, A vs C fails = 5; s1: 1; s2: full match = 5; s3: 1; s4: ABC vs ABA fails at the 3rd = 3; s5: 1; s6: 1 (C vs A); s7: full match = 5. Total 5+1+5+1+3+1+1+5 = 22, with matches at 2 and 7.",
+      "why": {
+        "A": "40 is 8 shifts x 5 comparisons, the worst case, not this text.",
+        "B": "16 counts only successful comparisons and leaves out the 6 failing ones.",
+        "C": "Correct: adding the per-shift costs gives 22.",
+        "D": "8 is the number of shifts tried, not the number of comparisons."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "KMP searches for P = \"ABABCABAB\" with pi = 0 0 1 2 0 1 2 3 4. It has matched P[0..3] = \"ABAB\" and then P[4] = 'C' mismatches the text. What does it set j to before comparing the same text character again?",
+      "options": {
+        "A": "0",
+        "B": "3",
+        "C": "4",
+        "D": "2"
+      },
+      "answer": "D",
+      "explanation": "After a mismatch at j = 4, KMP sets j = pi[j - 1] = pi[3] = 2. The last two matched text characters are AB, which is also P[0..1], so those two do not need to be checked again.",
+      "why": {
+        "A": "0 restarts the pattern and throws away the known AB, which is the naive method's waste.",
+        "B": "3 is pi[7], read from the wrong position in the table.",
+        "C": "4 keeps j unchanged, which would compare against C again and loop forever.",
+        "D": "Correct: j = pi[3] = 2 keeps the matched border AB."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ KMP matcher print? cmp counts every text-pattern character comparison.",
+      "code": "string T = \"ABABABCABABC\", P = \"ABABC\";\nint pi[] = {0, 0, 1, 2, 0};   // prefix table of P\nint j = 0, cmp = 0;\nfor (int i = 0; i < (int)T.size(); i++) {\n    while (true) {\n        cmp++;\n        if (T[i] == P[j]) { j++; break; }\n        if (j == 0) break;\n        j = pi[j - 1];\n    }\n    if (j == 5) { cout << i - 4 << \" \"; j = pi[4]; }\n}\ncout << cmp;",
+      "lang": "cpp",
+      "options": {
+        "A": "2 7 13",
+        "B": "2 7 22",
+        "C": "3 8 13",
+        "D": "2 7 12"
+      },
+      "answer": "A",
+      "explanation": "Matches end at i = 6 and i = 11, so it prints shifts 6 - 4 = 2 and 11 - 4 = 7. Each of the 12 text characters is compared once when it matches, plus one extra comparison at i = 4 (A vs C fails, j falls to 2, then A vs A succeeds): 12 + 1 = 13.",
+      "why": {
+        "A": "Correct: matches at 2 and 7, with 13 comparisons.",
+        "B": "22 is the naive count for the same strings; KMP never re-reads text characters.",
+        "C": "3 and 8 are 1-based start positions; the code prints i - 4, which is 0-based.",
+        "D": "12 forgets the second comparison made at i = 4 after the fallback."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Rabin-Karp with d = 10, q = 13 and digit values searches T = \"2359023141526739921\" for P = \"31415\" (hash 7). Which window gives a SPURIOUS hit?",
+      "options": {
+        "A": "31415",
+        "B": "67399",
+        "C": "23590",
+        "D": "73992"
+      },
+      "answer": "B",
+      "explanation": "31415 mod 13 = 7. The windows with hash 7 are 31415 (shift 6, a real match) and 67399 (shift 12): 67399 = 13 x 5184 + 7. The characters of 67399 differ from 31415, so it is a spurious hit. 23590 mod 13 = 8 and 73992 mod 13 = 9.",
+      "why": {
+        "A": "31415 is the real match at shift 6; a spurious hit is a hash match whose characters differ.",
+        "B": "Correct: 67399 mod 13 = 7 but 67399 is not 31415.",
+        "C": "23590 mod 13 = 8, so its hash does not even match.",
+        "D": "73992 mod 13 = 9; this is the window just after the spurious one."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Rabin-Karp on DNA uses A = 0, C = 1, G = 2, T = 3, base d = 4 and modulus q = 5. Text \"GATTACA\", pattern \"TAC\" (hash 3x16 + 0x4 + 1 = 49 mod 5 = 4). Which 0-based shift gives a spurious hit?",
+      "options": {
+        "A": "Shift 3 (window TAC)",
+        "B": "Shift 0 (window GAT)",
+        "C": "Shift 4 (window ACA)",
+        "D": "Shift 2 (window TTA)"
+      },
+      "answer": "C",
+      "explanation": "Window hashes: GAT = 35 mod 5 = 0, ATT = 15 mod 5 = 0, TTA = 60 mod 5 = 0, TAC = 49 mod 5 = 4, ACA = 0x16 + 1x4 + 0 = 4. Shift 3 is the real match; shift 4 also has hash 4 but ACA is not TAC, so it is spurious.",
+      "why": {
+        "A": "TAC at shift 3 is the true occurrence, confirmed by verification.",
+        "B": "GAT hashes to 0, so no verification is triggered there.",
+        "C": "Correct: ACA hashes to 4 but its letters differ from TAC.",
+        "D": "TTA hashes to 60 mod 5 = 0, which differs from the pattern's 4."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Rabin-Karp with d = 10, q = 7 and digit values searches T = \"1428571\" for P = \"57\". How many spurious hits occur?",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "0",
+        "D": "2"
+      },
+      "answer": "D",
+      "explanation": "57 mod 7 = 1. Windows: 14 -> 0, 42 -> 0, 28 -> 0, 85 -> 1, 57 -> 1, 71 -> 1. Hash 1 occurs at 85, 57 and 71. Only 57 is a real match, so 85 and 71 are 2 spurious hits.",
+      "why": {
+        "A": "1 counts only one of the two false windows; both 85 and 71 leave remainder 1.",
+        "B": "3 counts every hash match, including the real match 57.",
+        "C": "0 assumes only the real match shares the hash, but 85 = 7 x 12 + 1 and 71 = 7 x 10 + 1.",
+        "D": "Correct: 85 and 71 both hash to 1 but are not 57."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Boyer-Moore searches T = \"HERE IS A SIMPLE EXAMPLE\" for P = \"EXAMPLE\". Use the bad-character rule only: when P[j] mismatches text character c, shift by max(1, j - last(c)), where last(c) is the index of the last occurrence of c in P (or -1 if c is not in P). Indices start at 0. At shift 0, P[6] = 'E' is compared with T[6] = 'S'. How far does the pattern shift?",
+      "options": {
+        "A": "7",
+        "B": "1",
+        "C": "6",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": "S does not occur in EXAMPLE, so last('S') = -1. The mismatch is at j = 6: shift = max(1, 6 - (-1)) = 7. The pattern jumps completely past the S, skipping 6 alignments the naive method would try.",
+      "why": {
+        "A": "Correct: 6 - (-1) = 7, a full pattern length.",
+        "B": "1 is the naive shift; the bad-character rule uses the fact that S is absent.",
+        "C": "6 uses j alone and forgets that last('S') = -1 adds one more position.",
+        "D": "A shift of 0 would test the same alignment again and never progress."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Boyer-Moore with P = \"GCAGAGAG\" (m = 8). Use the bad-character rule only: when P[j] mismatches text character c, shift by max(1, j - last(c)), where last(c) is the index of the last occurrence of c in P (or -1 if c is not in P). Indices start at 0. At some alignment the first comparison, P[7] = 'G', mismatches text character 'C'. What is the shift?",
+      "options": {
+        "A": "8",
+        "B": "6",
+        "C": "1",
+        "D": "7"
+      },
+      "answer": "B",
+      "explanation": "The last C in GCAGAGAG is at index 1, so last('C') = 1. The mismatch is at j = 7: shift = max(1, 7 - 1) = 6. This lines up the pattern's only C under the text's C.",
+      "why": {
+        "A": "8 treats C as absent from the pattern, but C is at index 1.",
+        "B": "Correct: 7 - 1 = 6 aligns P[1] = 'C' with the text C.",
+        "C": "1 ignores the rule and moves like the naive method.",
+        "D": "7 uses j alone and forgets to subtract C's position in the pattern."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Boyer-Moore with P = \"ABAB\". Use the bad-character rule only: when P[j] mismatches text character c, shift by max(1, j - last(c)), where last(c) is the index of the last occurrence of c in P (or -1 if c is not in P). Indices start at 0. P[3] and P[2] matched; then P[1] = 'B' mismatches text character 'A'. What is the shift?",
+      "options": {
+        "A": "-1",
+        "B": "2",
+        "C": "1",
+        "D": "4"
+      },
+      "answer": "C",
+      "explanation": "last('A') = 2 (the A at index 2). j - last('A') = 1 - 2 = -1, a backward move. The max(1, ...) guard turns this into a shift of 1. This is why practical Boyer-Moore also uses the good-suffix rule.",
+      "why": {
+        "A": "-1 would move the pattern backwards; the max(1, ...) guard exists to prevent that.",
+        "B": "2 uses the first A at index 0 (1 - (-1)); the rule uses the LAST occurrence.",
+        "C": "Correct: max(1, -1) = 1, so the pattern moves by one.",
+        "D": "4 treats A as absent, but A appears twice in ABAB."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Horspool's variant of Boyer-Moore builds its shift table from P[0..m-2]: shift(c) = m - 1 - (last index of c in P[0..m-2]), or m if c is not there. For P = \"BARBER\" (m = 6), what is shift('R')?",
+      "options": {
+        "A": "0",
+        "B": "6",
+        "C": "1",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "Only P[0..4] = BARBE is used. The last R there is at index 2, so shift('R') = 6 - 1 - 2 = 3. The final R (index 5) is ignored on purpose; otherwise the shift would be 0.",
+      "why": {
+        "A": "0 uses the R in the last position, which Horspool's table leaves out so the pattern always moves.",
+        "B": "6 treats R as absent from the pattern, but it appears at index 2.",
+        "C": "1 is shift('E'), the letter in the second-to-last position.",
+        "D": "Correct: 5 - 2 = 3."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Boyer-Moore searches T = \"HERE IS A SIMPLE EXAMPLE\" (n = 24) for P = \"EXAMPLE\" (m = 7). Use the bad-character rule only: when P[j] mismatches text character c, shift by max(1, j - last(c)), where last(c) is the index of the last occurrence of c in P (or -1 if c is not in P). Indices start at 0. The alignments tried start at shifts 0, 7, 9, 12 and 17, where the match is found. How many alignments does the naive method try to reach the same match at shift 17?",
+      "options": {
+        "A": "18",
+        "B": "5",
+        "C": "17",
+        "D": "24"
+      },
+      "answer": "A",
+      "explanation": "The naive method tries every shift 0, 1, ..., 17 before it reaches the match: 18 alignments. Boyer-Moore needs only 5 because the bad-character rule skips many shifts at once.",
+      "why": {
+        "A": "Correct: shifts 0 through 17 make 18 alignments.",
+        "B": "5 is Boyer-Moore's own count, not the naive method's.",
+        "C": "17 forgets that shift 0 is also an alignment.",
+        "D": "24 is the text length; the last legal shift is n - m = 17."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ prefix-function code print?",
+      "code": "string P = \"ABAABA\";\nint m = P.size();\nvector<int> pi(m, 0);\nint k = 0;\nfor (int i = 1; i < m; i++) {\n    while (k > 0 && P[i] != P[k]) k = pi[k - 1];\n    if (P[i] == P[k]) k++;\n    pi[i] = k;\n}\nfor (int x : pi) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "0 0 1 2 2 3",
+        "B": "0 0 1 1 2 3",
+        "C": "0 0 1 0 1 2",
+        "D": "0 1 1 2 2 3"
+      },
+      "answer": "B",
+      "explanation": "i=1: B vs A, k=0. i=2: A=A, k=1. i=3: A vs P[1]=B fails, k=pi[0]=0, then A=A, k=1. i=4: B=P[1], k=2. i=5: A=P[2], k=3. Output 0 0 1 1 2 3.",
+      "why": {
+        "A": "2 at i = 3 assumes the match ABA extends to ABAA, but P[1] = B is not A.",
+        "B": "Correct: the fallback at i = 3 gives 1, then ABA grows to 3.",
+        "C": "0 at i = 3 forgets that after falling back to 0, A still matches P[0].",
+        "D": "1 at i = 1 compares B with A as if they matched; pi[1] is 0."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ Rabin-Karp code uses base d = 10 and q = 11 on digit strings. What does it print?",
+      "code": "string T = \"31415926\", P = \"26\";\nint d = 10, q = 11, m = 2, n = 8, h = d % q;   // h = d^(m-1) mod q\nint p = 0, t = 0, valid = 0, spurious = 0;\nfor (int i = 0; i < m; i++) {\n    p = (d * p + (P[i] - '0')) % q;\n    t = (d * t + (T[i] - '0')) % q;\n}\nfor (int s = 0; s <= n - m; s++) {\n    if (p == t) {\n        if (T.compare(s, m, P) == 0) valid++; else spurious++;\n    }\n    if (s < n - m)\n        t = ((d * (t - (T[s] - '0') * h) + (T[s + m] - '0')) % q + q) % q;\n}\ncout << valid << \" \" << spurious;",
+      "lang": "cpp",
+      "options": {
+        "A": "1 0",
+        "B": "4 0",
+        "C": "1 3",
+        "D": "1 2"
+      },
+      "answer": "C",
+      "explanation": "26 mod 11 = 4. Windows: 31->9, 14->3, 41->8, 15->4, 59->4, 92->4, 26->4. Hash 4 appears at 15, 59, 92 and 26. Only 26 is a real match, so valid = 1 and spurious = 3. The '+ q) % q' keeps the rolled hash non-negative.",
+      "why": {
+        "A": "Spurious hits happen whenever a different window leaves the same remainder; 15, 59 and 92 all do.",
+        "B": "4 counts every hash match as valid, but the code checks the characters with compare.",
+        "C": "Correct: one real match and three false hash matches.",
+        "D": "2 misses one of 15, 59 and 92; all three are 4 mod 11."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A string-matching automaton for P = \"ABA\" over the alphabet {A, B} has states 0-3 (state k = the first k pattern characters are matched). It is in state 3 (a full match) and reads B. Which state does it go to?",
+      "options": {
+        "A": "0",
+        "B": "3",
+        "C": "1",
+        "D": "2"
+      },
+      "answer": "D",
+      "explanation": "The last characters read are ABA followed by B, ending in ...ABAB. The longest prefix of ABA that is a suffix of ABAB is AB, length 2. So delta(3, B) = 2, which is how the automaton finds overlapping matches.",
+      "why": {
+        "A": "0 restarts from scratch and would miss an overlapping match like ABABA.",
+        "B": "Staying in 3 would report a match that the B just broke.",
+        "C": "1 would mean only A is matched, but the input ends in AB, which is longer.",
+        "D": "Correct: AB is the longest prefix of the pattern ending the input."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "The naive matcher is run with pattern length m = n/2 on its worst-case input (every shift compares all m characters). What is its running time in terms of n?",
+      "options": {
+        "A": "Theta(n^2)",
+        "B": "Theta(n)",
+        "C": "Theta(n log n)",
+        "D": "Theta(n^3)"
+      },
+      "answer": "A",
+      "explanation": "The cost is (n - m + 1) x m = (n/2 + 1)(n/2), which is about n^2/4. Constant factors drop, so the time is Theta(n^2). The O((n - m + 1)m) bound is worst when m is about half of n.",
+      "why": {
+        "A": "Correct: (n/2 + 1)(n/2) grows like n^2/4.",
+        "B": "Theta(n) would need each shift to cost O(1), not O(m) = O(n).",
+        "C": "No halving happens; n log n has no source in this count.",
+        "D": "Only two factors of n appear: shifts times characters per shift."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "To search P = \"ABA\" in T = \"ABABA\", you compute the prefix function of S = P + \"#\" + T = \"ABA#ABABA\". In how many positions does pi equal m = 3?",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "pi(ABA#ABABA) = 0 0 1 0 1 2 3 2 3. The value 3 appears at indices 6 and 8, so P occurs twice in T (ending at text positions 2 and 4, i.e. shifts 0 and 2). The # never appears in P or T, so pi can never exceed m.",
+      "why": {
+        "A": "1 counts only non-overlapping matches; the second ABA shares an A with the first.",
+        "B": "Correct: two 3s mean two (overlapping) occurrences.",
+        "C": "3 also counts pi[2] = 1 or the pattern part itself, which is not inside the text.",
+        "D": "5 is the text length, not the number of full-length borders."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "print(\"ABABA\".count(\"ABA\"))",
+      "lang": "python",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "1",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "Python's str.count counts NON-overlapping occurrences. It finds ABA at index 0, then resumes searching at index 3, where only BA is left. So it prints 1, even though ABA occurs twice with overlap (shifts 0 and 2).",
+      "why": {
+        "A": "2 is the true overlapping count; str.count does not count overlaps.",
+        "B": "3 counts every A or every start position, not occurrences of ABA.",
+        "C": "Correct: count skips past each match, so the overlapping one is not counted.",
+        "D": "ABA clearly occurs at index 0, so the count is at least 1."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "string T = \"AAAAA\", P = \"AAA\";\nint count = 0;\nsize_t pos = T.find(P);\nwhile (pos != string::npos) {\n    count++;\n    pos = T.find(P, pos + 1);\n}\ncout << count;",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "5",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "find returns 0, then searching from 1 finds 1, then from 2 finds 2, and from 3 nothing fits (only AA is left). Because the next search starts at pos + 1, overlapping occurrences are counted: 3 (shifts 0, 1, 2).",
+      "why": {
+        "A": "1 would need the next search to start at pos + P.size() (non-overlapping).",
+        "B": "2 forgets the match at shift 2, which still has three characters AAA.",
+        "C": "5 is the text length; only n - m + 1 = 3 shifts are possible.",
+        "D": "Correct: restarting at pos + 1 finds the overlapping matches at 0, 1 and 2."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What is the KMP prefix table pi for P = \"ABCABDABCABC\"?",
+      "options": {
+        "A": "0 0 0 1 2 0 1 2 3 4 5 3",
+        "B": "0 0 0 1 2 0 1 2 3 4 5 6",
+        "C": "0 0 0 1 2 0 1 2 3 4 5 0",
+        "D": "0 0 0 1 2 0 1 2 3 4 5 2"
+      },
+      "answer": "A",
+      "explanation": "ABCAB gives 0 0 0 1 2; D gives 0; ABCAB again gives 1 2 3 4 5. At the last C, k = 5 and P[5] = D is not C, so k = pi[4] = 2. P[2] = C matches, so k = 3. pi[11] = 3 (ABC).",
+      "why": {
+        "A": "Correct: fall back from 5 to 2, then C extends it to 3.",
+        "B": "6 assumes C matches P[5], but P[5] is D.",
+        "C": "0 drops to zero without trying the shorter border AB from pi[4] = 2.",
+        "D": "2 is the fallback value before checking that C matches P[2]."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Which pattern has the KMP prefix table pi = 0 1 0 1 2 2?",
+      "options": {
+        "A": "AABAAB",
+        "B": "AABAAA",
+        "C": "ABAABA",
+        "D": "AABAAC"
+      },
+      "answer": "B",
+      "explanation": "pi[1] = 1 needs P[1] = P[0], and pi[2] = 0 needs P[2] to differ, so the pattern starts AAB (ruling out ABAABA, whose pi starts 0 0 1). AABAA gives ... 1 2. A last character A keeps a border of length 2 (AA), giving 2. A last B gives 3 and a last C gives 0.",
+      "why": {
+        "A": "AABAAB ends with the border AAB, so its last value is 3.",
+        "B": "Correct: AABAAA ends with the border AA, so pi[5] = 2.",
+        "C": "ABAABA has pi = 0 0 1 1 2 3; its second character is not A.",
+        "D": "C matches no earlier character, so the last value would be 0."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "T = \"AAAAAAAAAB\" (n = 10), P = \"AAAB\" (pi = 0 1 2 0). The naive method makes 28 comparisons. KMP compares text and pattern characters, falling back with j = pi[j - 1] on a mismatch and counting every comparison. How many comparisons does KMP make?",
+      "options": {
+        "A": "28",
+        "B": "10",
+        "C": "16",
+        "D": "19"
+      },
+      "answer": "C",
+      "explanation": "i = 0, 1, 2 match (3 comparisons, j = 3). For each of i = 3 to 8: A vs B fails, j = pi[2] = 2, then A vs A matches: 2 comparisons each, 12 in total. i = 9: B matches P[3]: 1. Total 3 + 12 + 1 = 16.",
+      "why": {
+        "A": "28 is the naive count given in the stem; KMP never rechecks the matched AA.",
+        "B": "10 assumes one comparison per text character, but each failed B check costs an extra comparison.",
+        "C": "Correct: 3 + 6 x 2 + 1 = 16.",
+        "D": "19 counts 3 comparisons per mismatch, as if j fell back to 0 instead of 2."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "KMP scans a text of n = 1000 characters. Over the whole scan, at most how many times can the fallback step j = pi[j - 1] run, and why?",
+      "options": {
+        "A": "At most 1000 x m: each character can fall back through the whole pattern again",
+        "B": "At most m: the prefix table has only m entries, so there are only m fallbacks",
+        "C": "Exactly 1000 - m + 1: KMP performs one fallback for each possible pattern shift",
+        "D": "At most 1000: each fallback lowers j, and j rises at most once per text character"
+      },
+      "answer": "D",
+      "explanation": "j starts at 0, never goes below 0, and goes up by 1 at most once per text character, so it rises at most n = 1000 times in total. Each fallback lowers j by at least 1, so there cannot be more fallbacks than rises. This amortised argument gives KMP its O(n) matching time.",
+      "why": {
+        "A": "One character can trigger several fallbacks, but the total over the scan is still bounded by n.",
+        "B": "The table size limits one chain of fallbacks, not the total across the whole text.",
+        "C": "A text with no mismatches makes no fallbacks at all, so the count is not fixed.",
+        "D": "Correct: total decreases cannot exceed total increases, which are at most n."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Rabin-Karp on DNA with A = 0, C = 1, G = 2, T = 3, d = 4 and q = 5 searches T = \"CATTAGACT\" for P = \"TAG\" (hash 3x16 + 0x4 + 2 = 50 mod 5 = 0). At which 0-based shifts does the window hash equal the pattern hash?",
+      "options": {
+        "A": "1, 2 and 3 (only 3 is a real match)",
+        "B": "3 only (the real match TAG)",
+        "C": "1 and 2 (both spurious hits)",
+        "D": "0, 1, 2 and 3 (0 is the first)"
+      },
+      "answer": "A",
+      "explanation": "Window hashes mod 5: CAT = 19 -> 4, ATT = 15 -> 0, TTA = 60 -> 0, TAG = 50 -> 0, AGA = 8 -> 3, GAC = 33 -> 3, ACT = 7 -> 2. Hash 0 occurs at shifts 1, 2 and 3. Verification confirms only shift 3 (TAG); shifts 1 and 2 are spurious hits.",
+      "why": {
+        "A": "Correct: three hash matches, one of them real.",
+        "B": "This lists only the verified match; the question asks where the hashes are equal.",
+        "C": "This forgets the real match at shift 3, which of course also has an equal hash.",
+        "D": "CAT has hash 19 mod 5 = 4, not 0."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Rabin-Karp hashes text with base d = 256 and modulus q = 101, using ASCII values ('h' = 104, 'i' = 105). What is the hash of \"hi\"?",
+      "options": {
+        "A": "7",
+        "B": "65",
+        "C": "26729",
+        "D": "209"
+      },
+      "answer": "B",
+      "explanation": "hash = (104 x 256 + 105) mod 101 = (26624 + 105) mod 101 = 26729 mod 101. 101 x 264 = 26664 and 26729 - 26664 = 65. So the hash is 65.",
+      "why": {
+        "A": "7 is (104 + 105) mod 101, which adds the codes without the base-256 place value.",
+        "B": "Correct: 26729 mod 101 = 65.",
+        "C": "26729 is the base-256 value before reducing it modulo 101.",
+        "D": "209 is just 104 + 105, with neither place value nor modulus."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Rabin-Karp precomputes h = d^(m-1) mod q to remove the leading character when rolling. For d = 10, m = 5 and q = 13, what is h?",
+      "options": {
+        "A": "4",
+        "B": "12",
+        "C": "3",
+        "D": "10000"
+      },
+      "answer": "C",
+      "explanation": "d^(m-1) = 10^4 = 10000. 13 x 769 = 9997, so 10000 mod 13 = 3. The leading digit of a 5-digit window carries place value 10^4, so this is the factor to subtract it with.",
+      "why": {
+        "A": "4 is 10^5 mod 13, which uses m instead of m - 1 as the power.",
+        "B": "12 is 10^3 mod 13, one power too low.",
+        "C": "Correct: 10^4 mod 13 = 3.",
+        "D": "10000 is d^(m-1) before reducing modulo 13, which may overflow for larger m."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code rolls a Rabin-Karp hash (d = 10, q = 11) from the window \"817\" (hash 3) to \"172\". What does it print?",
+      "code": "int d = 10, q = 11;\nint h = 1;          // d^(m-1) mod q = 100 mod 11\nint t = 3;          // hash of \"817\"\nt = (d * (t - 8 * h) + 2) % q;\ncout << t;",
+      "lang": "cpp",
+      "options": {
+        "A": "7: the correct hash of the new window \"172\", since 172 mod 11 = 7",
+        "B": "4: C++ % always returns the absolute value of the remainder",
+        "C": "-48: in C++, the % operator is applied before the subtraction",
+        "D": "-4: in C++, % of a negative number gives a negative result"
+      },
+      "answer": "D",
+      "explanation": "t - 8h = 3 - 8 = -5, so d x (-5) + 2 = -48. In C++ the result of % has the sign of the left operand, so -48 % 11 = -4 (since -48 = -4 x 11 - 4). The true hash is 172 mod 11 = 7 = -4 + 11, so real code writes ((...) % q + q) % q.",
+      "why": {
+        "A": "7 is what the hash should be, but the code needs + q to get there.",
+        "B": "C++ keeps the sign of the dividend; it does not take an absolute value.",
+        "C": "The brackets force the subtraction first; % then turns -48 into -4.",
+        "D": "Correct: -48 % 11 is -4 in C++, a bug unless q is added back."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Boyer-Moore searches T = \"FINDINAHAYSTACKNEEDLE\" (n = 21) for P = \"NEEDLE\" (m = 6). Use the bad-character rule only: when P[j] mismatches text character c, shift by max(1, j - last(c)), where last(c) is the index of the last occurrence of c in P (or -1 if c is not in P). Indices start at 0. How many alignments are tried up to and including the one that finds the match at shift 15?",
+      "options": {
+        "A": "4",
+        "B": "16",
+        "C": "5",
+        "D": "3"
+      },
+      "answer": "A",
+      "explanation": "s = 0: E vs N (T[5]), last(N) = 0, shift 5 - 0 = 5. s = 5: E vs S, S absent, shift 6. s = 11: E = E, then L vs N at j = 4, shift 4 - 0 = 4. s = 15: NEEDLE matches. Alignments: 0, 5, 11, 15, so 4.",
+      "why": {
+        "A": "Correct: shifts 0, 5, 11 and 15.",
+        "B": "16 is the naive count (shifts 0 to 15).",
+        "C": "5 adds an extra alignment, as if the mismatch at s = 11 shifted by only 1 or 3.",
+        "D": "3 forgets to count the first alignment at shift 0."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Full Boyer-Moore searches with P = \"ABCAB\" and applies both rules, taking the larger shift. P[4] and P[3] (the suffix \"AB\") matched; then P[2] = 'C' mismatches text 'A'. The bad-character rule gives max(1, 2 - last('A')) = max(1, 2 - 3) = 1. The good-suffix rule aligns the matched \"AB\" with its other occurrence at P[0..1]. What shift is used?",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "5",
+        "D": "2"
+      },
+      "answer": "B",
+      "explanation": "The matched suffix AB occurs again at P[0..1]. Moving the pattern so that P[0..1] sits under the text's AB needs a shift of 3 (from index 3 to index 0). Boyer-Moore takes max(bad character, good suffix) = max(1, 3) = 3.",
+      "why": {
+        "A": "1 is only the bad-character shift; Boyer-Moore uses the larger of the two rules.",
+        "B": "Correct: max(1, 3) = 3.",
+        "C": "5 is a full pattern length, which would skip the alignment where AB lines up with P[0..1].",
+        "D": "2 has no source in either rule; it would put B under the text's A."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A network monitor must spot a signature in a stream of packet bytes that arrive one at a time and cannot be stored or read again. Which algorithm fits best?",
+      "options": {
+        "A": "Boyer-Moore, because it starts comparing at the right end of the current window",
+        "B": "Naive matching, because it uses no extra memory and so suits a byte stream best",
+        "C": "KMP, because it reads each text character once and never moves back in the text",
+        "D": "Suffix array, because it indexes the text once and then answers in O(m log n)"
+      },
+      "answer": "C",
+      "explanation": "KMP (or the matching automaton) keeps only the current state j and moves forward one character at a time, so it works on a stream with O(m) memory and O(n) time. Boyer-Moore needs the window to the right, the naive method moves back in the text, and a suffix array needs the whole text stored first.",
+      "why": {
+        "A": "Right-to-left checking needs characters that have not arrived yet.",
+        "B": "After a mismatch the naive method re-reads earlier characters, which a stream cannot give back.",
+        "C": "Correct: forward-only scanning is exactly what a stream allows.",
+        "D": "A suffix array must store and sort the whole text before any query."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "T = \"AAAAAAAAAA\" (n = 10) and P = \"BAAA\" (m = 4). Boyer-Moore compares right to left. Use the bad-character rule only: when P[j] mismatches text character c, shift by max(1, j - last(c)), where last(c) is the index of the last occurrence of c in P (or -1 if c is not in P). Indices start at 0. How many character comparisons are made in total?",
+      "options": {
+        "A": "7",
+        "B": "40",
+        "C": "10",
+        "D": "28"
+      },
+      "answer": "D",
+      "explanation": "At each alignment A, A, A match and B vs A fails at j = 0. last('A') = 3, so the shift is max(1, 0 - 3) = 1. All 7 shifts (0 to 6) are tried at 4 comparisons each: 7 x 4 = 28. This is the bad-character rule's O(nm) worst case.",
+      "why": {
+        "A": "7 is the number of alignments, not comparisons.",
+        "B": "40 is n x m, assuming 10 alignments.",
+        "C": "10 assumes one comparison per text character, which only happens in good cases.",
+        "D": "Correct: 7 alignments x 4 comparisons = 28."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A finite-automaton matcher is built for a pattern of length m = 10 over the 26 lowercase letters. How many entries does its transition table hold?",
+      "options": {
+        "A": "286",
+        "B": "260",
+        "C": "26",
+        "D": "100"
+      },
+      "answer": "A",
+      "explanation": "The table has one row per state, (m + 1) = 11 rows, and one column per letter, 26 columns: 11 x 26 = 286 entries. This is why its preprocessing is O(m |Sigma|).",
+      "why": {
+        "A": "Correct: 11 states x 26 letters = 286.",
+        "B": "260 uses m = 10 states and forgets state 0.",
+        "C": "26 is just the alphabet size, one row of the table.",
+        "D": "100 is m squared, which has nothing to do with the alphabet."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "KMP searches T = \"ABABAB\" for P = \"ABAB\" (pi = 0 0 1 2). After the first match ends at i = 3, what does KMP set j to, and where is the next match found?",
+      "options": {
+        "A": "j = 0; the next match starts at shift 4",
+        "B": "j = pi[3] = 2; the next match starts at shift 2",
+        "C": "j = 4; no further match can be found",
+        "D": "j = 1; the next match starts at shift 1"
+      },
+      "answer": "B",
+      "explanation": "After a full match KMP sets j = pi[m - 1] = pi[3] = 2, because the last two matched characters AB are also the start of P. Continuing, T[4] = A and T[5] = B match P[2..3], giving a second match ending at i = 5, which is shift 2.",
+      "why": {
+        "A": "Resetting j to 0 loses the overlap; shift 4 has only 2 characters left anyway.",
+        "B": "Correct: keeping the border AB finds the overlapping match at shift 2.",
+        "C": "j = 4 is past the end of P; KMP must fall back before reading on.",
+        "D": "j = 1 uses the wrong table entry, and shift 1 (BABA) is not a match."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A student writes the prefix function with if instead of while in the fallback line. What does this buggy C++ code print?",
+      "code": "string P = \"AAAAB\";\nint m = P.size();\nvector<int> pi(m, 0);\nint k = 0;\nfor (int i = 1; i < m; i++) {\n    if (k > 0 && P[i] != P[k]) k = pi[k - 1];   // should be while\n    if (P[i] == P[k]) k++;\n    pi[i] = k;\n}\nfor (int x : pi) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "0 1 2 3 0",
+        "B": "0 1 2 3 3",
+        "C": "0 1 2 3 2",
+        "D": "0 1 2 3 4"
+      },
+      "answer": "C",
+      "explanation": "i = 1..3 give 1, 2, 3. At i = 4, B vs P[3] = A fails, so k = pi[2] = 2 once. With if, it does not check again; B vs P[2] = A also fails, so k stays 2 and pi[4] = 2. The correct while loop would keep falling back to 0, giving 0.",
+      "why": {
+        "A": "0 is the correct table, which only the while version produces.",
+        "B": "3 assumes no fallback at all, as if the if line were skipped.",
+        "C": "Correct: one fallback leaves k = 2, a wrong value.",
+        "D": "4 assumes B matches P[3], but P[3] is A."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What is the suffix array of \"banana\" (start indices of its suffixes in sorted order, 0-based)?",
+      "options": {
+        "A": "0 1 2 3 4 5",
+        "B": "5 4 3 2 1 0",
+        "C": "1 3 5 0 2 4",
+        "D": "5 3 1 0 4 2"
+      },
+      "answer": "D",
+      "explanation": "Suffixes sorted: a (5), ana (3), anana (1), banana (0), na (4), nana (2). So the suffix array is 5 3 1 0 4 2. A pattern search is then a binary search over these sorted suffixes, O(m log n).",
+      "why": {
+        "A": "0 1 2 3 4 5 is the suffixes in text order, before sorting.",
+        "B": "5 4 3 2 1 0 sorts by length (shortest first), not alphabetically.",
+        "C": "1 3 5 0 2 4 groups positions by letter but not in sorted suffix order.",
+        "D": "Correct: a < ana < anana < banana < na < nana."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Rabin-Karp runs on random text with n = 10,004 and m = 5, using a prime modulus q = 1,000. If hashes behave like random values, about how many spurious hits are expected?",
+      "options": {
+        "A": "About 10",
+        "B": "About 1,000",
+        "C": "About 2",
+        "D": "About 0.01"
+      },
+      "answer": "A",
+      "explanation": "There are n - m + 1 = 10,000 windows, and each matches the pattern hash by chance with probability about 1/q = 1/1000. Expected spurious hits = 10,000 / 1,000 = 10. A larger q makes this smaller.",
+      "why": {
+        "A": "Correct: (n - m + 1)/q = 10,000/1,000 = 10.",
+        "B": "1,000 is q itself, not the expected number of collisions.",
+        "C": "2 divides the 10 again by m; verification cost is m per hit, but the hit count is not divided by m.",
+        "D": "0.01 is 10/1,000, dividing by q twice."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C program print?",
+      "code": "const char *T = \"MISSISSIPPI\", *P = \"SSI\";\nconst char *p = strstr(T, P);\nwhile (p) {\n    printf(\"%ld \", (long)(p - T));\n    p = strstr(p + 1, P);\n}",
+      "lang": "c",
+      "options": {
+        "A": "3 6",
+        "B": "2 5",
+        "C": "2",
+        "D": "2 5 8"
+      },
+      "answer": "B",
+      "explanation": "strstr returns a pointer to the first SSI, at index 2 (M0 I1 S2 S3 I4). Searching again from index 3 finds SSI at index 5 (S5 S6 I7). From index 6 there is no more SSI (SIPPI). Pointer minus T gives the 0-based index: 2 5.",
+      "why": {
+        "A": "3 and 6 are 1-based positions; pointer subtraction gives 0-based offsets.",
+        "B": "Correct: SSI starts at indices 2 and 5.",
+        "C": "The loop continues from p + 1, so the second SSI is also found.",
+        "D": "Index 8 starts PPI, not SSI."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An editor's Find box searches a 2 MB English document, held in memory, for one 40-character phrase. Which algorithm usually inspects the fewest text characters?",
+      "options": {
+        "A": "KMP, because it guarantees each text character is compared at least once",
+        "B": "Rabin-Karp, because hashing every window means it never compares any text",
+        "C": "Boyer-Moore, because long patterns over a large alphabet allow long jumps",
+        "D": "Naive matching, because English text rarely causes long partial matches"
+      },
+      "answer": "C",
+      "explanation": "With a 40-character pattern and many distinct letters, most mismatching text characters are absent from (or far back in) the pattern, so Boyer-Moore often jumps about m positions and reads only about n/m characters: sub-linear in practice. KMP and Rabin-Karp always read every character.",
+      "why": {
+        "A": "Reading every character at least once is exactly what Boyer-Moore avoids; KMP cannot be sub-linear.",
+        "B": "Rabin-Karp reads every character to roll the hash, and still verifies on hash matches.",
+        "C": "Correct: right-to-left checks plus bad-character jumps skip most of the text.",
+        "D": "Even with few partial matches, the naive method still reads at least one character per shift."
+      },
+      "topic": "String matching"
+    },
+    {
+      "id": "s14-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "For n = 8 and m = 3, which text/pattern pair makes the naive matcher (left-to-right, stop at first mismatch) do the MOST character comparisons?",
+      "options": {
+        "A": "T = ABABABAB, P = ABC",
+        "B": "T = AAAAAAAA, P = BAA",
+        "C": "T = ABCDEFGH, P = XYZ",
+        "D": "T = AAAAAAAA, P = AAB"
+      },
+      "answer": "D",
+      "explanation": "With P = AAB every one of the 6 shifts matches AA and fails on the third character: 6 x 3 = 18. ABABABAB/ABC costs 3 + 1 + 3 + 1 + 3 + 1 = 12. BAA and XYZ fail on the first character of every shift: 6 each.",
+      "why": {
+        "A": "Only every second shift goes deep, so this gives 12.",
+        "B": "The mismatch is on the first character, so each shift costs 1 (6 in total).",
+        "C": "No text letter matches X, so each shift costs 1 (6 in total).",
+        "D": "Correct: 18 comparisons, the full m at every shift."
+      },
+      "topic": "String matching"
+    }
+  ]
+}

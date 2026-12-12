@@ -1,0 +1,1488 @@
+{
+  "course": "AOA",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s08-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A student adds a memo table to merge sort, storing the sorted result of every subarray it sorts. Will this make merge sort asymptotically faster?",
+      "options": {
+        "A": "No: merge sort never sorts the same subarray twice, so nothing is reused",
+        "B": "Yes: storing answers always turns a slow recursion into a fast one",
+        "C": "Yes: the memo cuts merge sort from O(n log n) down to O(n) time",
+        "D": "No: memo tables only help on string problems, never on arrays"
+      },
+      "answer": "A",
+      "explanation": "A memo only saves time when the same sub problem comes back. Merge sort splits the array into halves that never overlap, so each subarray is sorted exactly once. The memo adds memory and lookups but removes no work, so the time stays Θ(n log n). This is the key difference between divide and conquer (non overlapping) and DP (overlapping).",
+      "why": {
+        "A": "Correct: the halves never overlap, so a cache never gets a hit.",
+        "B": "Caching helps only when sub problems repeat; here none repeat.",
+        "C": "No cache can beat the n log n comparisons merge sort really needs.",
+        "D": "DP works on arrays, grids and graphs too; overlap is what matters."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "The naive recursive fib(n) = fib(n-1) + fib(n-2), with fib(0) = 0 and fib(1) = 1, uses no memo. How many calls in total (including the first) does fib(6) make?",
+      "options": {
+        "A": "13",
+        "B": "25",
+        "C": "15",
+        "D": "7"
+      },
+      "answer": "B",
+      "explanation": "Let C(n) be the number of calls. C(0) = C(1) = 1 and C(n) = 1 + C(n-1) + C(n-2). So C(2) = 3, C(3) = 5, C(4) = 9, C(5) = 15, C(6) = 1 + 15 + 9 = 25. Only 7 of these calls are different (fib(0) to fib(6)); the rest are repeats that DP would avoid.",
+      "why": {
+        "A": "13 counts only the leaf calls fib(1) and fib(0), not the inner calls.",
+        "B": "Correct: C(6) = 1 + C(5) + C(4) = 1 + 15 + 9 = 25.",
+        "C": "15 is the number of calls for fib(5), one level too low.",
+        "D": "7 is the number of distinct calls, which is what the DP version makes."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In the same naive (no memo) computation of fib(6), how many separate times is fib(2) computed?",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "5",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": "Count downwards: fib(6) calls fib(5) once and fib(4) once. fib(4) is called 2 times in all, fib(3) 3 times, fib(2) 5 times and fib(1) 8 times. The counts themselves follow the Fibonacci numbers. With memoisation fib(2) would be computed only once.",
+      "why": {
+        "A": "1 is the count with a memo table; the naive version repeats it.",
+        "B": "3 is how often fib(2) appears inside fib(5), not fib(6).",
+        "C": "Correct: fib(2) appears 5 times in the recursion tree of fib(6).",
+        "D": "8 is how often fib(1) is called, one level further down."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print? It counts the ways to climb 5 stairs taking 1, 2 or 3 steps at a time.",
+      "code": "int n = 5;\nvector<int> ways(n + 1, 0);\nways[0] = 1;\nfor (int i = 1; i <= n; i++)\n    for (int step = 1; step <= 3; step++)\n        if (i - step >= 0) ways[i] += ways[i - step];\ncout << ways[n];",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "7",
+        "C": "16",
+        "D": "13"
+      },
+      "answer": "D",
+      "explanation": "ways[i] = ways[i-1] + ways[i-2] + ways[i-3], because the last move was 1, 2 or 3 steps. Table: ways[0] = 1, ways[1] = 1, ways[2] = 2, ways[3] = 4, ways[4] = 1 + 2 + 4 = 7, ways[5] = 2 + 4 + 7 = 13.",
+      "why": {
+        "A": "8 is the answer when only 1 or 2 steps are allowed (Fibonacci).",
+        "B": "7 is ways[4]; the loop goes up to i = 5.",
+        "C": "16 = 2^4 is the count when any step size from 1 to 5 is allowed.",
+        "D": "Correct: ways[5] = ways[4] + ways[3] + ways[2] = 7 + 4 + 2 = 13."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A puzzle has about 10^12 possible states, but the recursion from the starting position only ever reaches about 5,000 of them, many of them several times. Which DP style fits best?",
+      "options": {
+        "A": "Top-down memoisation, since it computes only the states the recursion reaches",
+        "B": "Bottom-up tabulation over all 10^12 states, since it avoids any recursion",
+        "C": "Plain recursion with no cache, since only 5,000 states are ever reached",
+        "D": "Greedy search, since DP tables cannot be used past about a million states"
+      },
+      "answer": "A",
+      "explanation": "Bottom-up tabulation usually fills every cell of the table, which here means 10^12 cells: far too much time and memory. Top-down memoisation follows the recursion and fills only the states it meets, about 5,000. A cache is still needed because those states are reached many times.",
+      "why": {
+        "A": "Correct: memoisation solves only the reachable states, each once.",
+        "B": "Filling 10^12 cells would take far too long and need too much memory.",
+        "C": "Without a cache the repeated visits make the recursion exponential.",
+        "D": "Table size is limited by memory, not a fixed rule; and greedy may be wrong."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In a 0/1 knapsack table, item i has weight 3 and value 5. In row i-1, dp[i-1][7] = 9 and dp[i-1][4] = 6. What is dp[i][7]?",
+      "options": {
+        "A": "9",
+        "B": "11",
+        "C": "14",
+        "D": "15"
+      },
+      "answer": "B",
+      "explanation": "dp[i][7] = max(skip, take). Skip: dp[i-1][7] = 9. Take: 5 + dp[i-1][7 - 3] = 5 + dp[i-1][4] = 5 + 6 = 11. The maximum is 11.",
+      "why": {
+        "A": "9 is only the skip option; taking the item is better here.",
+        "B": "Correct: max(9, 5 + 6) = 11.",
+        "C": "14 adds the value to dp[i-1][7], forgetting to free 3 units of space.",
+        "D": "15 adds the two old cells 9 + 6, which does not use item i at all."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "While filling an LCS table, X[i] and Y[j] are the same letter. The cell up-left (dp[i-1][j-1]) is 2, the cell above is 3 and the cell to the left is 3. What is dp[i][j]?",
+      "options": {
+        "A": "4",
+        "B": "2",
+        "C": "3",
+        "D": "6"
+      },
+      "answer": "C",
+      "explanation": "When the letters match, the rule is dp[i][j] = dp[i-1][j-1] + 1 = 2 + 1 = 3. The matching pair extends the best common subsequence of the two shorter prefixes. The cells above and to the left are used only when the letters differ.",
+      "why": {
+        "A": "4 adds 1 to max(up, left); the +1 belongs to the up-left cell only.",
+        "B": "2 copies the up-left cell and forgets the +1 for the match.",
+        "C": "Correct: a match takes the up-left cell plus 1: 2 + 1 = 3.",
+        "D": "6 adds up and left; LCS never sums two neighbouring cells."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What is the edit distance (insert, delete, substitute, each costing 1) between \"abc\" and \"abcxyz\"?",
+      "options": {
+        "A": "6",
+        "B": "1",
+        "C": "0",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "\"abc\" is a prefix of \"abcxyz\", so the first three letters already match. The cheapest script inserts x, y and z: 3 operations. Each inserted character is its own operation, so the distance is at least the length difference, 6 - 3 = 3.",
+      "why": {
+        "A": "6 is the length of the longer string, as if nothing matched.",
+        "B": "Inserting \"xyz\" is three separate operations, one per character.",
+        "C": "Matching prefixes only means the extra letters still have to be added.",
+        "D": "Correct: three single-character insertions (x, y, z) are needed."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Multiplying a 4 x 6 matrix by a 6 x 3 matrix in the usual way needs how many scalar multiplications, and what size is the result?",
+      "options": {
+        "A": "72 multiplications, giving a 4 x 3 matrix",
+        "B": "72 multiplications, giving a 6 x 6 matrix",
+        "C": "13 multiplications, giving a 4 x 3 matrix",
+        "D": "24 multiplications, giving a 4 x 3 matrix"
+      },
+      "answer": "A",
+      "explanation": "A (p x q) times (q x r) product has p x r entries, and each entry is a dot product of length q. So the cost is p·q·r = 4·6·3 = 72, and the result is 4 x 3. The shared dimension 6 disappears from the result.",
+      "why": {
+        "A": "Correct: 4 x 6 x 3 = 72, and the outer sizes give 4 x 3.",
+        "B": "The result keeps the outer sizes (4 and 3), not the shared size 6.",
+        "C": "13 adds the sizes; each of the 12 entries needs 6 multiplications.",
+        "D": "24 = 4 x 6 forgets that there are 3 columns to compute."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Coins are 1, 4 and 5, with an unlimited supply of each. What is the minimum number of coins that make 8?",
+      "options": {
+        "A": "4",
+        "B": "2",
+        "C": "3",
+        "D": "8"
+      },
+      "answer": "B",
+      "explanation": "DP: dp[x] = 1 + min(dp[x-1], dp[x-4], dp[x-5]). dp = 0, 1, 2, 3, 1, 1, 2, 3, 2 for x = 0..8, so dp[8] = 1 + dp[4] = 2 (4 + 4). Largest-first greedy would take 5 and then 1 + 1 + 1, which is 4 coins.",
+      "why": {
+        "A": "4 is the greedy answer 5 + 1 + 1 + 1, which is not optimal.",
+        "B": "Correct: 4 + 4 uses 2 coins, and no single coin is worth 8.",
+        "C": "No 3-coin mix makes 8: 5 needs 1 + 1 + 1, and 4 + 4 already uses 2.",
+        "D": "8 is using only 1s, the worst choice, not the minimum."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In the basic O(n^2) DP for the longest increasing subsequence (LIS), what does dp[i] store?",
+      "options": {
+        "A": "The length of the longest increasing subsequence starting exactly at index i",
+        "B": "The number of different increasing subsequences found among the first i items",
+        "C": "The length of the longest increasing subsequence ending exactly at index i",
+        "D": "The largest value seen so far in the increasing run that reaches up to index i"
+      },
+      "answer": "C",
+      "explanation": "dp[i] = 1 + max(dp[j]) over j < i with a[j] < a[i]. Fixing the end at i is what makes the recurrence work: a[i] can be appended to any increasing subsequence that ends at a smaller value before it. The final answer is the maximum dp[i].",
+      "why": {
+        "A": "A 'starting at i' table needs a right-to-left fill and a different rule.",
+        "B": "Counting subsequences is a different DP; LIS stores lengths.",
+        "C": "Correct: dp[i] is the best length for a subsequence that ends at a[i].",
+        "D": "LIS stores lengths, not values, and allows gaps, not only runs."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What is the length of the longest increasing subsequence of [3, 1, 8, 2, 5]?",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "5",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "dp values (ending at each index): 3 → 1, 1 → 1, 8 → 2 (3, 8 or 1, 8), 2 → 2 (1, 2), 5 → 3 (1, 2, 5). The maximum is 3, for example 1, 2, 5.",
+      "why": {
+        "A": "2 is the longest contiguous increasing run; a subsequence may skip items.",
+        "B": "No 4 items increase in order; 8 cannot be followed by 2 or 5.",
+        "C": "The whole array is not increasing (3 > 1, 8 > 2).",
+        "D": "Correct: 1, 2, 5 is increasing, and no 4 items are."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Rod pieces sell at length 1: Rs 3, length 2: Rs 5, length 3: Rs 8. What is the most money you can get from a rod of length 3?",
+      "options": {
+        "A": "9",
+        "B": "8",
+        "C": "6",
+        "D": "11"
+      },
+      "answer": "A",
+      "explanation": "r[1] = 3, r[2] = max(3 + 3, 5) = 6, r[3] = max(3 + r[2], 5 + r[1], 8) = max(9, 8, 8) = 9. Three pieces of length 1 earn 9, more than selling the whole rod for 8.",
+      "why": {
+        "A": "Correct: three pieces of length 1 give 3 + 3 + 3 = 9.",
+        "B": "8 sells the rod whole; cutting it can earn more.",
+        "C": "6 is the best for a rod of length 2, not length 3.",
+        "D": "11 = 3 + 8 needs a rod of length 4."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 0/1 knapsack DP runs with n = 20 items. Capacity W changes from 100 to 1,000,000. Roughly how does the work of the O(nW) table change?",
+      "options": {
+        "A": "About 2.3 times more, since W grew from 3 to 7 digits",
+        "B": "About 10,000 times more cells to fill",
+        "C": "No change, since the number of items n stayed the same",
+        "D": "About 20 times more, since n multiplies the change in W"
+      },
+      "answer": "B",
+      "explanation": "The table has (n + 1) x (W + 1) cells. n stays 21 rows; the columns grow from 101 to 1,000,001, about 10,000 times more. This is why O(nW) is called pseudo polynomial: the input only grew by a few digits, but the work grew with the value of W.",
+      "why": {
+        "A": "Digits measure input size; the table grows with W's value, not its digits.",
+        "B": "Correct: W grows by a factor of 10,000, and so does the table.",
+        "C": "W is a factor in O(nW), so the work changes even with fixed n.",
+        "D": "n is fixed, so the growth factor comes from W alone."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Floyd Warshall runs on a graph with V = 10 vertices. How many times does the innermost update d[i][j] = min(d[i][j], d[i][k] + d[k][j]) run?",
+      "options": {
+        "A": "100",
+        "B": "45",
+        "C": "1,000",
+        "D": "3,628,800"
+      },
+      "answer": "C",
+      "explanation": "There are three nested loops over k, i and j, each running V = 10 times: 10 x 10 x 10 = 1,000 updates. This is the Θ(V^3) cost of Floyd Warshall.",
+      "why": {
+        "A": "100 = V^2 is the size of the distance table, done once per k.",
+        "B": "45 is the number of unordered vertex pairs, not loop steps.",
+        "C": "Correct: three nested loops of 10 give 10^3 = 1,000.",
+        "D": "10! counts all vertex orderings, as brute force would."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Bellman Ford relaxes every edge in each round. After round 2 has finished on a 5-vertex graph, which distances are guaranteed to be correct?",
+      "options": {
+        "A": "Only the two vertices that are closest to the source by weight",
+        "B": "All of them, since 2 rounds are enough for any 5-vertex graph",
+        "C": "Only the vertices joined to the source directly by a single edge",
+        "D": "Those whose shortest path from the source uses at most 2 edges"
+      },
+      "answer": "D",
+      "explanation": "Each round extends correct shortest paths by one more edge, so after round r every vertex whose shortest path uses at most r edges is correct. A shortest path can use up to V - 1 = 4 edges here, which is why Bellman Ford runs V - 1 rounds.",
+      "why": {
+        "A": "Correctness depends on the number of edges, not on closeness by weight.",
+        "B": "A path in a 5-vertex graph may need 4 edges, so 4 rounds are needed.",
+        "C": "Two-edge paths are also correct after round 2, not just one-edge ones.",
+        "D": "Correct: after r rounds, all shortest paths of at most r edges are final."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which of these algorithms is a dynamic programming algorithm rather than a divide and conquer one?",
+      "options": {
+        "A": "Floyd Warshall all-pairs shortest paths",
+        "B": "Merge sort on an array of n items",
+        "C": "Binary search in a sorted array",
+        "D": "Quick sort with a random pivot"
+      },
+      "answer": "A",
+      "explanation": "Floyd Warshall stores d[i][j] and reuses it for every k: overlapping sub problems kept in a table. Merge sort, binary search and quick sort split the input into parts that never overlap, so they are divide and conquer.",
+      "why": {
+        "A": "Correct: it reuses the stored table d[i][j] across all values of k.",
+        "B": "Merge sort's halves never overlap, so it stores nothing for reuse.",
+        "C": "Binary search solves one non-overlapping half each step.",
+        "D": "Quick sort's two partitions are disjoint; no answer is reused."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What is the length of the longest common subsequence of \"ACBDB\" and \"ABDCB\"?",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "3",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "Fill the LCS table: the last row ends with dp[5][5] = 4. One LCS is \"ABDB\": A (1st, 1st), B (3rd, 2nd), D (4th, 3rd), B (5th, 5th). Length 5 is impossible because C and D appear in opposite orders in the two strings, so one of them must be dropped.",
+      "why": {
+        "A": "2 is the longest common substring (for example \"BD\"); LCS may skip letters.",
+        "B": "Correct: \"ABDB\" appears in order in both strings, and 5 is impossible.",
+        "C": "3 is a common subsequence like \"ACB\", but \"ABDB\" is longer.",
+        "D": "5 would need the strings to be equal; C and D appear in different orders."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "An LCS table for strings of lengths 6 and 8 includes a row and a column for the empty prefix. How many cells does it have?",
+      "options": {
+        "A": "48",
+        "B": "56",
+        "C": "63",
+        "D": "15"
+      },
+      "answer": "C",
+      "explanation": "Rows run i = 0..6 (7 rows) and columns j = 0..8 (9 columns), so the table has 7 x 9 = 63 cells. The extra row and column hold the base case 0.",
+      "why": {
+        "A": "48 = 6 x 8 leaves out the base row and base column.",
+        "B": "56 = 7 x 8 adds the base row but forgets the base column.",
+        "C": "Correct: (6 + 1) x (8 + 1) = 63.",
+        "D": "15 adds the lengths; a 2-D table multiplies them."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? It is the minimum-coins DP with coins 2 and 5.",
+      "code": "const int INF = 1000000;\nint coins[] = {2, 5};\nint dp[12];\ndp[0] = 0;\nfor (int x = 1; x <= 11; x++) {\n    dp[x] = INF;\n    for (int c : coins)\n        if (c <= x && dp[x - c] + 1 < dp[x]) dp[x] = dp[x - c] + 1;\n}\ncout << (dp[3] >= INF ? -1 : dp[3]) << \" \" << dp[11];",
+      "lang": "cpp",
+      "options": {
+        "A": "1000000 4",
+        "B": "-1 3",
+        "C": "2 4",
+        "D": "-1 4"
+      },
+      "answer": "D",
+      "explanation": "3 cannot be made from 2s and 5s, so dp[3] stays INF and the check prints -1. For 11: dp[11] = 1 + min(dp[9], dp[6]) where dp[9] = 3 (5 + 2 + 2) and dp[6] = 3 (2 + 2 + 2), so dp[11] = 4 (5 + 2 + 2 + 2).",
+      "why": {
+        "A": "The ternary replaces INF with -1 before printing.",
+        "B": "5 + 5 leaves 1, which cannot be paid, so 3 coins is not possible.",
+        "C": "dp[3] would need 2 + 1, but there is no 1 coin.",
+        "D": "Correct: 3 is impossible (-1) and 11 = 5 + 2 + 2 + 2 needs 4 coins."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? It fills the LCS table for \"ABCDGH\" and \"AEDFHR\".",
+      "code": "string X = \"ABCDGH\", Y = \"AEDFHR\";\nint m = X.size(), n = Y.size();\nvector<vector<int>> dp(m + 1, vector<int>(n + 1, 0));\nfor (int i = 1; i <= m; i++)\n    for (int j = 1; j <= n; j++)\n        dp[i][j] = (X[i-1] == Y[j-1]) ? dp[i-1][j-1] + 1\n                                    : max(dp[i-1][j], dp[i][j-1]);\ncout << dp[m][n];",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "1",
+        "C": "2",
+        "D": "6"
+      },
+      "answer": "A",
+      "explanation": "This is the LCS table. The common letters in the same order are A, D, H, so the LCS is \"ADH\" with length 3. E, F and R are not in X, and B, C, G are not in Y, so nothing longer is possible.",
+      "why": {
+        "A": "Correct: \"ADH\" is the longest common subsequence, length 3.",
+        "B": "1 is the longest common substring; LCS can skip letters between matches.",
+        "C": "2 stops at \"AD\" and misses that H comes after D in both strings.",
+        "D": "6 is the string length; the strings are not the same."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? It fills the edit distance table from \"intention\" to \"execution\".",
+      "code": "string a = \"intention\", b = \"execution\";\nint m = a.size(), n = b.size();\nvector<vector<int>> d(m + 1, vector<int>(n + 1));\nfor (int i = 0; i <= m; i++) d[i][0] = i;\nfor (int j = 0; j <= n; j++) d[0][j] = j;\nfor (int i = 1; i <= m; i++)\n    for (int j = 1; j <= n; j++)\n        d[i][j] = min({d[i-1][j] + 1, d[i][j-1] + 1,\n                       d[i-1][j-1] + (a[i-1] != b[j-1])});\ncout << d[m][n];",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "5",
+        "C": "9",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "The table gives 5. One script: delete i (ntention), replace n → e (etention), replace t → x (exention), insert u (exenution), replace n → c (execution). Using only inserts and deletes would cost 9 + 9 - 2 x 5 = 8, because a substitution is cheaper than delete + insert.",
+      "why": {
+        "A": "8 is the insert/delete-only distance; substitutions make it cheaper.",
+        "B": "Correct: the Levenshtein table ends at 5.",
+        "C": "9 rewrites every letter, ignoring the shared \"tion\" ending.",
+        "D": "No 4-step script exists; the DP gives the true minimum, 5."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? It is a 0/1 knapsack DP with capacity 10 and four items.",
+      "code": "int W = 10;\nint wt[] = {5, 4, 6, 3}, val[] = {10, 40, 30, 50};\nint n = 4;\nvector<vector<int>> dp(n + 1, vector<int>(W + 1, 0));\nfor (int i = 1; i <= n; i++)\n    for (int w = 0; w <= W; w++) {\n        dp[i][w] = dp[i-1][w];\n        if (wt[i-1] <= w)\n            dp[i][w] = max(dp[i][w], val[i-1] + dp[i-1][w - wt[i-1]]);\n    }\ncout << dp[n][W];",
+      "lang": "cpp",
+      "options": {
+        "A": "80",
+        "B": "100",
+        "C": "90",
+        "D": "130"
+      },
+      "answer": "C",
+      "explanation": "The best set is the items with (weight, value) (4, 40) and (3, 50): weight 7, value 90. Adding (5, 10) would make weight 12 > 10. Other choices such as (6, 30) + (3, 50) = 80 or (6, 30) + (4, 40) = 70 are worse.",
+      "why": {
+        "A": "80 takes (6, 30) and (3, 50), which leaves out the better (4, 40).",
+        "B": "100 adds (5, 10) to 90, but that needs weight 12, over capacity.",
+        "C": "Correct: items (4, 40) and (3, 50) fit in weight 7 for value 90.",
+        "D": "130 is the sum of all values, ignoring the capacity of 10."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ matrix chain code print? The four matrices are 40x20, 20x30, 30x10 and 10x30.",
+      "code": "int p[] = {40, 20, 30, 10, 30};\nint n = 4;\nlong long m[5][5] = {0};\nfor (int len = 2; len <= n; len++)\n    for (int i = 1; i + len - 1 <= n; i++) {\n        int j = i + len - 1;\n        m[i][j] = LLONG_MAX;\n        for (int k = i; k < j; k++)\n            m[i][j] = min(m[i][j], m[i][k] + m[k+1][j] + (long long)p[i-1]*p[k]*p[j]);\n    }\ncout << m[1][n];",
+      "lang": "cpp",
+      "options": {
+        "A": "48000",
+        "B": "51000",
+        "C": "69000",
+        "D": "26000"
+      },
+      "answer": "D",
+      "explanation": "The best order is (A(BC))D. BC costs 20·30·10 = 6,000 (result 20x10); A(BC) adds 40·20·10 = 8,000 (result 40x10); multiplying by D adds 40·10·30 = 12,000. Total 6,000 + 8,000 + 12,000 = 26,000.",
+      "why": {
+        "A": "48,000 is plain left-to-right ((AB)C)D, which is not optimal.",
+        "B": "51,000 is right-to-left A(B(CD)), also not optimal.",
+        "C": "69,000 is (AB)(CD), which builds a big 40x30 matrix in the last step.",
+        "D": "Correct: (A(BC))D costs 6,000 + 8,000 + 12,000 = 26,000."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? It is the O(n^2) longest increasing subsequence DP.",
+      "code": "vector<int> a = {0, 8, 4, 12, 2, 10, 6, 14, 1, 9};\nint n = a.size(), best = 0;\nvector<int> dp(n, 1);\nfor (int i = 0; i < n; i++) {\n    for (int j = 0; j < i; j++)\n        if (a[j] < a[i]) dp[i] = max(dp[i], dp[j] + 1);\n    best = max(best, dp[i]);\n}\ncout << best;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "3",
+        "C": "5",
+        "D": "6"
+      },
+      "answer": "A",
+      "explanation": "dp = 1, 2, 2, 3, 2, 3, 3, 4, 2, 4. The maximum is 4, for example 0, 4, 10, 14 or 0, 8, 12, 14 or 0, 2, 6, 9. No increasing subsequence of length 5 exists.",
+      "why": {
+        "A": "Correct: the largest dp value is 4 (e.g. 0, 4, 10, 14).",
+        "B": "3 stops too early; 0, 8, 12, 14 already has four items.",
+        "C": "5 would need another value between the chosen ones; none fits.",
+        "D": "6 counts the even numbers in order, but 8 is not below 4 or 2."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? It counts the ways to make an amount from coins, where order does not matter.",
+      "code": "int coins[] = {2, 3, 5};\nint A = 10;\nvector<long long> ways(A + 1, 0);\nways[0] = 1;\nfor (int c : coins)\n    for (int x = c; x <= A; x++)\n        ways[x] += ways[x - c];\ncout << ways[A];",
+      "lang": "cpp",
+      "options": {
+        "A": "14",
+        "B": "4",
+        "C": "3",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "With coins in the outer loop, each combination is counted once. The combinations for 10 are 2+2+2+2+2, 2+2+3+3, 2+3+5 and 5+5: 4 ways. Counting ordered sequences instead (amounts in the outer loop) would give 14.",
+      "why": {
+        "A": "14 counts ordered sequences, e.g. 2+3+5 and 5+3+2 as different.",
+        "B": "Correct: there are exactly 4 combinations of 2, 3 and 5 that make 10.",
+        "C": "3 misses 2+2+3+3, which mixes two coin types.",
+        "D": "No fifth combination exists; 3+3+... cannot reach 10 without 2s."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? The two loops differ only in which loop is on the outside.",
+      "code": "int coins[] = {1, 2};\nint A = 4;\nvector<int> p(A + 1, 0), q(A + 1, 0);\np[0] = q[0] = 1;\nfor (int c : coins)              // coins outside\n    for (int x = c; x <= A; x++) p[x] += p[x - c];\nfor (int x = 1; x <= A; x++)     // amounts outside\n    for (int c : coins)\n        if (c <= x) q[x] += q[x - c];\ncout << p[A] << \" \" << q[A];",
+      "lang": "cpp",
+      "options": {
+        "A": "5 3",
+        "B": "3 3",
+        "C": "3 5",
+        "D": "5 5"
+      },
+      "answer": "C",
+      "explanation": "Coins outside counts combinations: 1+1+1+1, 1+1+2, 2+2 = 3. Amounts outside counts ordered sequences: 1111, 112, 121, 211, 22 = 5. The loop order decides whether 1+2 and 2+1 are the same or different.",
+      "why": {
+        "A": "This swaps them; the coins-outside loop is the one that ignores order.",
+        "B": "The amounts-outside loop counts 112, 121 and 211 separately.",
+        "C": "Correct: 3 combinations, but 5 ordered sequences.",
+        "D": "The coins-outside loop counts 1+1+2 only once."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? It counts every call of a memoised Fibonacci function.",
+      "code": "int calls = 0;\nvector<long long> memo(11, -1);\nfunction<long long(int)> fib = [&](int n) -> long long {\n    calls++;\n    if (n < 2) return n;\n    if (memo[n] != -1) return memo[n];\n    return memo[n] = fib(n - 1) + fib(n - 2);\n};\ncout << fib(10) << \" \" << calls;",
+      "lang": "cpp",
+      "options": {
+        "A": "55 177",
+        "B": "55 11",
+        "C": "55 10",
+        "D": "55 19"
+      },
+      "answer": "D",
+      "explanation": "The first branch fib(10) → fib(9) → ... → fib(1) makes 10 calls, and each of fib(10) down to fib(2) also calls its second child once (9 more calls), which is either a base case or a memo hit. Total 10 + 9 = 19 calls, against 177 for the naive version.",
+      "why": {
+        "A": "177 is the call count of naive fib(10) without a memo.",
+        "B": "11 counts the distinct values fib(0)..fib(10), but memo hits are calls too.",
+        "C": "10 counts only the first chain of calls down the left side.",
+        "D": "Correct: 2n - 1 = 19 calls, each later call hits the memo."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? A robot moves only right or down on a 3x3 grid; the centre cell is blocked.",
+      "code": "int g[3][3] = {{0,0,0},{0,1,0},{0,0,0}};   // 1 = blocked\nint dp[3][3] = {0};\nfor (int i = 0; i < 3; i++)\n    for (int j = 0; j < 3; j++) {\n        if (g[i][j] == 1) { dp[i][j] = 0; continue; }\n        if (i == 0 && j == 0) { dp[i][j] = 1; continue; }\n        dp[i][j] = (i > 0 ? dp[i-1][j] : 0) + (j > 0 ? dp[i][j-1] : 0);\n    }\ncout << dp[2][2];",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "6",
+        "C": "4",
+        "D": "3"
+      },
+      "answer": "A",
+      "explanation": "Without the block there are 6 paths. The DP sets the centre to 0, so dp = [[1,1,1],[1,0,1],[1,1,2]]. Only the two paths around the edge remain (right-right-down-down and down-down-right-right).",
+      "why": {
+        "A": "Correct: only the two edge paths avoid the centre.",
+        "B": "6 is the count for an empty 3x3 grid, ignoring the block.",
+        "C": "4 is the number of paths that pass through the centre, the ones removed.",
+        "D": "3 would need a path through the blocked cell or a diagonal move."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "0/1 knapsack with capacity 6. Items (weight, value): 1 (1, 2), 2 (2, 3), 3 (3, 5), 4 (4, 6). Tracing back through the DP table, which items form the optimal set?",
+      "options": {
+        "A": "Items 2 and 4, value 9",
+        "B": "Items 1, 2 and 3, value 10",
+        "C": "Items 3 and 4, value 11",
+        "D": "Items 1 and 4, value 8"
+      },
+      "answer": "B",
+      "explanation": "dp[4][6] = 10. Trace back: dp[4][6] = dp[3][6] = 10, so item 4 is not used. dp[3][6] = 10 > dp[2][6] = 5, so item 3 is used; move to w = 3. dp[2][3] = 5 > dp[1][3] = 2, so item 2 is used; move to w = 1. dp[1][1] = 2 > 0, so item 1 is used. Weight 1 + 2 + 3 = 6, value 10.",
+      "why": {
+        "A": "Items 2 and 4 fit (weight 6) but give only 9.",
+        "B": "Correct: the three lighter items fill weight 6 exactly for value 10.",
+        "C": "Items 3 and 4 weigh 7, which is over the capacity of 6.",
+        "D": "Items 1 and 4 leave 1 unit unused and give only 8."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A text-diff tool allows only insertions and deletions (no substitution), each costing 1. What is the distance from \"sit\" to \"sat\"?",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "2",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "Without substitution, changing i into a costs a delete plus an insert: 2. In general the insert/delete distance is m + n - 2·LCS. Here LCS(\"sit\", \"sat\") = 2 (\"st\"), so 3 + 3 - 4 = 2. Normal Levenshtein distance would be 1.",
+      "why": {
+        "A": "1 is the Levenshtein answer, which needs the banned substitution.",
+        "B": "3 rewrites the whole word; s and t can stay.",
+        "C": "Correct: delete i and insert a, which equals 3 + 3 - 2 x 2 = 2.",
+        "D": "The strings differ in the middle letter, so at least one change is needed."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Matrices A (2x3), B (3x4) and C (4x5) must be multiplied as A·B·C. Which order needs fewer scalar multiplications, and how many?",
+      "options": {
+        "A": "A(BC) with 90 multiplications",
+        "B": "(AB)C with 120 multiplications",
+        "C": "A(BC) with 64 multiplications",
+        "D": "(AB)C with 64 multiplications"
+      },
+      "answer": "D",
+      "explanation": "(AB)C: AB costs 2·3·4 = 24 and gives 2x4; then (2x4)(4x5) costs 2·4·5 = 40. Total 64. A(BC): BC costs 3·4·5 = 60 and gives 3x5; then (2x3)(3x5) costs 2·3·5 = 30. Total 90. So (AB)C is cheaper.",
+      "why": {
+        "A": "A(BC) is a valid order but costs 60 + 30 = 90, more than 64.",
+        "B": "120 = 2·3·4·5 multiplies all sizes; the cost is summed per product.",
+        "C": "64 belongs to (AB)C; A(BC) costs 90.",
+        "D": "Correct: 24 + 40 = 64, less than 90."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Subset sum: numbers {3, 34, 4, 12, 5, 2}, each used at most once. A DP marks which targets can be reached. Which of these targets can NOT be reached?",
+      "options": {
+        "A": "13",
+        "B": "9",
+        "C": "20",
+        "D": "24"
+      },
+      "answer": "A",
+      "explanation": "9 = 4 + 5, 20 = 3 + 12 + 5, 24 = 3 + 4 + 12 + 5. For 13: 34 is too big. Without 12, the subsets of {3, 4, 5, 2} reach every sum from 0 to 14 except 1 and 13 (13 would mean leaving out a 1 from the total 14). With 12 you need exactly 1 more, which is impossible. So 13 cannot be reached.",
+      "why": {
+        "A": "Correct: no subset adds up to 13; the DP column for 13 stays false.",
+        "B": "9 is reachable as 4 + 5.",
+        "C": "20 is reachable as 3 + 12 + 5.",
+        "D": "24 is reachable as 3 + 4 + 12 + 5."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What is the length of the longest palindromic subsequence of \"BBABCBCAB\"?",
+      "options": {
+        "A": "3",
+        "B": "7",
+        "C": "9",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "The longest palindromic subsequence equals the LCS of the string and its reverse \"BACBCBABB\", which is 7. One answer is \"BABCBAB\". The longest palindromic substring (no gaps) is only 3, for example \"BCB\".",
+      "why": {
+        "A": "3 is the longest palindromic substring; a subsequence may skip letters.",
+        "B": "Correct: \"BABCBAB\" is a palindromic subsequence of length 7.",
+        "C": "The whole string is not a palindrome (it starts BB and ends AB).",
+        "D": "5 (e.g. \"BCBCB\") is a palindrome, but a longer one exists."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ edit distance code forgets to fill row 0 and column 0 with 0, 1, 2, .... What does it print for \"house\" → \"use\", and what is the true distance?",
+      "code": "string a = \"house\", b = \"use\";\nint m = a.size(), n = b.size();\nvector<vector<int>> d(m + 1, vector<int>(n + 1, 0));   // base cases missing\nfor (int i = 1; i <= m; i++)\n    for (int j = 1; j <= n; j++)\n        d[i][j] = min({d[i-1][j] + 1, d[i][j-1] + 1,\n                       d[i-1][j-1] + (a[i-1] != b[j-1])});\ncout << d[m][n];",
+      "lang": "cpp",
+      "options": {
+        "A": "Prints 2; the true distance is 2",
+        "B": "Prints 0; the true distance is 0",
+        "C": "Prints 0; the true distance is 2",
+        "D": "Prints 3; the true distance is 2"
+      },
+      "answer": "C",
+      "explanation": "With column 0 all zeros, the table treats deleting any prefix of \"house\" as free. \"use\" matches the end of \"house\", so the diagonal of matches gives 0. The true distance deletes h and o: 2. Base cases d[i][0] = i and d[0][j] = j are what charge for those deletions.",
+      "why": {
+        "A": "The missing base cases change the result; it does not print 2.",
+        "B": "The strings differ, so the true distance cannot be 0.",
+        "C": "Correct: free prefix deletions give 0, but deleting h and o really costs 2.",
+        "D": "3 is the length of \"use\", not what the faulty table produces."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ Floyd Warshall code print? Edges: 0→1 (3), 1→2 (-2), 2→3 (2), 0→3 (5), 0→2 (4). There is no negative cycle.",
+      "code": "const int INF = 1000000;\nint d[4][4];\nfor (int i = 0; i < 4; i++)\n    for (int j = 0; j < 4; j++) d[i][j] = (i == j) ? 0 : INF;\nd[0][1] = 3; d[1][2] = -2; d[2][3] = 2; d[0][3] = 5; d[0][2] = 4;\nfor (int k = 0; k < 4; k++)\n    for (int i = 0; i < 4; i++)\n        for (int j = 0; j < 4; j++)\n            if (d[i][k] < INF && d[k][j] < INF && d[i][k] + d[k][j] < d[i][j])\n                d[i][j] = d[i][k] + d[k][j];\ncout << d[0][3];",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "6",
+        "C": "1",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "Paths from 0 to 3: direct 5; 0→2→3 = 4 + 2 = 6; 0→1→2→3 = 3 - 2 + 2 = 3. After k = 1, d[0][2] becomes 1; after k = 2, d[0][3] becomes 1 + 2 = 3. Floyd Warshall handles negative edges as long as there is no negative cycle.",
+      "why": {
+        "A": "5 is the direct edge, before any intermediate vertex is tried.",
+        "B": "6 goes 0→2→3 using the direct edge 0→2 of weight 4.",
+        "C": "1 is the shortest distance from 0 to vertex 2, not to vertex 3.",
+        "D": "Correct: 0→1→2→3 costs 3 + (-2) + 2 = 3."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Bellman Ford from A relaxes edges in this order each round: A→B (4), A→C (1), C→B (2), B→D (1). All distances start at infinity except dist[A] = 0. After exactly one round, what is dist[D]?",
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "Still infinity",
+        "D": "3"
+      },
+      "answer": "A",
+      "explanation": "Round 1 in order: A→B sets B = 4; A→C sets C = 1; C→B improves B to 1 + 2 = 3; B→D sets D = 3 + 1 = 4. Because B→D comes after C→B in the order, D already gets the final value 4 in round 1.",
+      "why": {
+        "A": "Correct: B is improved to 3 before B→D is relaxed, so D = 4.",
+        "B": "5 uses B = 4, but B was already improved to 3 earlier in the round.",
+        "C": "B→D is relaxed after B has a finite value, so D is updated.",
+        "D": "3 is dist[B]; D is one more edge (weight 1) further."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An LCS length is computed for two DNA strings of 10,000 characters each, with 4-byte int cells. About how much memory does the full table need, and how much with the two-row trick?",
+      "options": {
+        "A": "About 40 KB for the full table; about 8 KB with two rows",
+        "B": "About 400 MB for the full table; about 80 KB with two rows",
+        "C": "About 400 MB for the full table; still 400 MB with two rows",
+        "D": "About 4 GB for the full table; about 800 KB with two rows"
+      },
+      "answer": "B",
+      "explanation": "The full table has 10,001 x 10,001 ≈ 10^8 cells; x 4 bytes ≈ 400 MB. The length only needs the previous row, so two rows of 10,001 cells use 2 x 10,001 x 4 ≈ 80 KB. (To print the LCS itself you need the full table or a smarter method.)",
+      "why": {
+        "A": "40 KB is only one row's size; the full table is 10^4 rows of that.",
+        "B": "Correct: 10^8 x 4 B ≈ 400 MB, and 2 x 10^4 x 4 B ≈ 80 KB.",
+        "C": "The two-row trick keeps only the previous row, cutting memory hugely.",
+        "D": "4 GB is ten times too much; 10^8 cells of 4 bytes is 400 MB."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A memoised recursive fib(n) (mod 1,000,000,007) crashes for n = 100,000, while a bottom-up loop with the same recurrence works. What is the most likely cause?",
+      "options": {
+        "A": "A memo array of 100,000 entries is too large to fit in any computer's memory",
+        "B": "Memoisation makes the running time exponential once n goes past about 50,000",
+        "C": "Each call waits on fib(n-1), so about 100,000 nested calls overflow the call stack",
+        "D": "The loop version uses a different, faster recurrence that needs fewer additions"
+      },
+      "answer": "C",
+      "explanation": "The first call to fib(100000) calls fib(99999), which calls fib(99998), and so on: the recursion is about n frames deep before any memo entry is filled. That depth overflows the default call stack. The loop has the same O(n) time but no recursion depth. 100,000 long longs is only about 800 KB.",
+      "why": {
+        "A": "100,000 entries of 8 bytes is about 800 KB, which is small.",
+        "B": "With a memo the time is still linear; each value is computed once.",
+        "C": "Correct: the recursion depth is about n, which overflows the stack.",
+        "D": "Both versions use the same recurrence and the same O(n) additions."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? It finds the largest sum of chosen elements when no two chosen elements are next to each other.",
+      "code": "int a[] = {6, 7, 1, 30, 8, 2, 4};\nint n = 7;\nvector<int> dp(n);\ndp[0] = a[0];\ndp[1] = max(a[0], a[1]);\nfor (int i = 2; i < n; i++)\n    dp[i] = max(dp[i-1], dp[i-2] + a[i]);\ncout << dp[n-1];",
+      "lang": "cpp",
+      "options": {
+        "A": "39",
+        "B": "19",
+        "C": "58",
+        "D": "41"
+      },
+      "answer": "D",
+      "explanation": "dp = 6, 7, 7, 37, 37, 39, 41. The best choice is 7 + 30 + 4 = 41 (indices 1, 3, 6, none adjacent). Each dp[i] either skips a[i] (dp[i-1]) or takes it and jumps back two (dp[i-2] + a[i]).",
+      "why": {
+        "A": "39 takes every odd position (7 + 30 + 2); taking 4 instead of 2 is better.",
+        "B": "19 takes every even position (6 + 1 + 8 + 4) and misses 30.",
+        "C": "58 adds every element, ignoring the no-neighbours rule.",
+        "D": "Correct: 7 + 30 + 4 = 41, with no two chosen items adjacent."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Capacity 9. Item types (weight, value): P (4, 6) and Q (3, 4). What is the best value for 0/1 knapsack (each item once) and for unbounded knapsack (unlimited copies)?",
+      "options": {
+        "A": "0/1 gives 10; unbounded gives 12",
+        "B": "0/1 gives 10; unbounded gives 10",
+        "C": "0/1 gives 12; unbounded gives 12",
+        "D": "0/1 gives 6; unbounded gives 12"
+      },
+      "answer": "A",
+      "explanation": "0/1: P + Q weighs 7 and is worth 10; nothing else fits better. Unbounded: three copies of Q weigh 9 and are worth 12, and two copies of P weigh 8 and are also worth 12; no mix does better. The unbounded DP reads from the same row (dp[w - wᵢ] already including item i), which allows repeats.",
+      "why": {
+        "A": "Correct: 0/1 is 6 + 4 = 10; unbounded reaches 12 (Q x 3 or P x 2).",
+        "B": "Unbounded may reuse items, so 3 x Q = 12 beats 10.",
+        "C": "12 needs a second copy of P or Q, which 0/1 does not allow.",
+        "D": "0/1 can take both P and Q (weight 7), not just P."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "In how many different ways can a chain of 5 matrices A·B·C·D·E be fully parenthesised? (This is why trying every order is too slow.)",
+      "options": {
+        "A": "15",
+        "B": "14",
+        "C": "24",
+        "D": "120"
+      },
+      "answer": "B",
+      "explanation": "The count is the Catalan number C(n-1) = C(4) = 14 (it follows P(n) = sum of P(k)·P(n-k) for k = 1..n-1: P(1..5) = 1, 1, 2, 5, 14). Catalan numbers grow exponentially, while the DP only fills about n²/2 cells, each in O(n) time.",
+      "why": {
+        "A": "15 is the number of (i, j) cells in the DP table for 5 matrices.",
+        "B": "Correct: P(5) = P(1)P(4) + P(2)P(3) + P(3)P(2) + P(4)P(1) = 5 + 2 + 2 + 5 = 14.",
+        "C": "24 = 4! counts orders of 4 multiplications, many of which repeat.",
+        "D": "120 = 5! counts orderings of the matrices, which cannot be reordered."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "n piles of stones stand in a row. Merging two adjacent piles costs their total size. With prefix sums, dp[i][j] = min over i <= k < j of (dp[i][k] + dp[k+1][j]) + sum(i..j). What is the running time of this DP?",
+      "options": {
+        "A": "O(n^2)",
+        "B": "O(n log n)",
+        "C": "O(n^3)",
+        "D": "O(2^n)"
+      },
+      "answer": "C",
+      "explanation": "There are about n²/2 intervals (i, j), and each tries up to n - 1 split points k, with O(1) work per split thanks to prefix sums. So the time is O(n²) x O(n) = O(n³), the same shape as matrix chain multiplication.",
+      "why": {
+        "A": "O(n²) counts the cells but forgets the loop over k inside each cell.",
+        "B": "Sorting-like n log n does not fit; every interval and split is checked.",
+        "C": "Correct: O(n²) intervals x O(n) splits each = O(n³).",
+        "D": "The DP avoids trying all 2^n merge orders by reusing interval answers."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Held Karp solves TSP in O(n^2 · 2^n). About how many basic steps is that for n = 20 cities?",
+      "options": {
+        "A": "About 8 x 10^3",
+        "B": "About 2.4 x 10^18",
+        "C": "About 1 x 10^6",
+        "D": "About 4 x 10^8"
+      },
+      "answer": "D",
+      "explanation": "n² · 2^n = 400 x 1,048,576 ≈ 4.2 x 10^8. That is feasible on a PC in seconds. Brute force over orderings (about 20! ≈ 2.4 x 10^18) is not.",
+      "why": {
+        "A": "8,000 = 20^3 is a polynomial count; Held Karp is exponential in n.",
+        "B": "2.4 x 10^18 is 20!, the brute-force count that Held Karp avoids.",
+        "C": "10^6 is about 2^20 alone, forgetting the n² factor.",
+        "D": "Correct: 400 x 2^20 ≈ 4.2 x 10^8."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "You need the longest common subsequence of THREE strings, each of length n. What is the standard DP and its time?",
+      "options": {
+        "A": "A 3-D table dp[i][j][k], taking O(n^3) time",
+        "B": "Two-string LCS run twice in a row, taking O(n^2)",
+        "C": "One pass along each of the strings, taking O(3n)",
+        "D": "Pairwise LCS results merged, taking O(n^2 log n)"
+      },
+      "answer": "A",
+      "explanation": "A sub problem is a triple of prefix lengths (i, j, k): if all three last letters match, add 1 to dp[i-1][j-1][k-1]; otherwise take the best of dropping one letter. That is (n + 1)³ cells with O(1) work each, O(n³). Running LCS(A, B) and then LCS(result, C) can miss the true answer, because the first LCS chosen may not be the one that fits C best.",
+      "why": {
+        "A": "Correct: one cell per (i, j, k) triple, O(1) each, gives O(n³).",
+        "B": "Chaining two LCS runs can choose the wrong middle string and lose matches.",
+        "C": "A single pass cannot compare all alignments of three strings.",
+        "D": "Merging pairwise answers has the same flaw as chaining them."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print? It computes edit distance with substitution cost 1, then with substitution cost 2.",
+      "code": "auto dist = [](string a, string b, int sub) {\n    int m = a.size(), n = b.size();\n    vector<vector<int>> d(m + 1, vector<int>(n + 1));\n    for (int i = 0; i <= m; i++) d[i][0] = i;\n    for (int j = 0; j <= n; j++) d[0][j] = j;\n    for (int i = 1; i <= m; i++)\n        for (int j = 1; j <= n; j++)\n            d[i][j] = min({d[i-1][j] + 1, d[i][j-1] + 1,\n                           d[i-1][j-1] + (a[i-1] == b[j-1] ? 0 : sub)});\n    return d[m][n];\n};\ncout << dist(\"cart\", \"cast\", 1) << \" \" << dist(\"cart\", \"cast\", 2);",
+      "lang": "cpp",
+      "options": {
+        "A": "1 1",
+        "B": "1 2",
+        "C": "2 2",
+        "D": "1 3"
+      },
+      "answer": "B",
+      "explanation": "With cost 1, replacing r → s is one operation: distance 1. With cost 2, a substitution costs the same as delete + insert, so the answer is 2 either way. With substitution cost 2 the distance always equals m + n - 2·LCS = 4 + 4 - 2 x 3 = 2.",
+      "why": {
+        "A": "The second call charges 2 for a substitution, so it cannot stay at 1.",
+        "B": "Correct: 1 substitution, then cost 2 (one substitution or delete + insert).",
+        "C": "The first call allows a substitution of cost 1, so it is 1, not 2.",
+        "D": "3 would need extra steps; delete r and insert s already costs only 2."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code is meant to print the length of the longest increasing subsequence. What does it actually print?",
+      "code": "vector<int> a = {2, 6, 3, 8, 1};\nint n = a.size();\nvector<int> dp(n, 1);\nfor (int i = 1; i < n; i++)\n    for (int j = 0; j < i; j++)\n        if (a[j] < a[i]) dp[i] = max(dp[i], dp[j] + 1);\ncout << dp[n - 1];",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "1",
+        "D": "2"
+      },
+      "answer": "C",
+      "explanation": "dp = 1, 2, 2, 3, 1. dp[i] is the best length for a subsequence that ENDS at a[i]. The last value 1 has nothing smaller before it, so dp[4] = 1. The real LIS length is the maximum of dp, 3 (for example 2, 6, 8). The bug is printing dp[n-1] instead of the maximum.",
+      "why": {
+        "A": "3 is the true LIS, which needs max(dp), not dp[n-1].",
+        "B": "No increasing subsequence of length 4 exists in this array.",
+        "C": "Correct: dp[4] = 1 because nothing before 1 is smaller.",
+        "D": "2 is dp[1] or dp[2], not the last entry that is printed."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? It computes an LCS length keeping only two rows.",
+      "code": "string X = \"ABAZDC\", Y = \"BACBAD\";\nint n = Y.size();\nvector<int> prev(n + 1, 0), cur(n + 1, 0);\nfor (char x : X) {\n    for (int j = 1; j <= n; j++)\n        cur[j] = (x == Y[j-1]) ? prev[j-1] + 1 : max(prev[j], cur[j-1]);\n    prev = cur;\n}\ncout << prev[n];",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "5",
+        "C": "2",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "The two-row version computes the same values as the full table. One LCS is \"ABAD\": A, B, A, D appear in this order in \"ABAZDC\" and in \"BACBAD\". The answer is 4; no common subsequence of length 5 exists.",
+      "why": {
+        "A": "3 (e.g. \"BAD\") is common, but \"ABAD\" is one longer.",
+        "B": "5 would need Z or C in the right place in Y; the order breaks.",
+        "C": "2 is the longest common substring here (e.g. \"BA\"), not the LCS.",
+        "D": "Correct: \"ABAD\" is a longest common subsequence, length 4."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A 0/1 knapsack has n = 1,000 items and W = 100,000, with 4-byte int cells. Which estimate of time and memory is right?",
+      "options": {
+        "A": "About 10^8 cell updates; the 2-D table needs about 400 MB, one row about 400 KB",
+        "B": "About 10^5 cell updates; the 2-D table needs about 400 KB, one row about 4 KB",
+        "C": "About 10^8 cell updates; the 2-D table needs about 400 MB, and one row the same",
+        "D": "About 2^1000 cell updates; no table size makes this DP practical at these sizes"
+      },
+      "answer": "A",
+      "explanation": "n x W = 1,000 x 100,000 = 10^8 updates, fine in about a second. The full table has about 10^8 ints x 4 bytes ≈ 400 MB. Looping w downwards lets one row of 100,001 ints (≈ 400 KB) do the job if only the best value is needed.",
+      "why": {
+        "A": "Correct: 10^8 updates; 400 MB in 2-D, about 400 KB with one row.",
+        "B": "This counts only the W columns and forgets the 1,000 rows.",
+        "C": "One row needs only W + 1 cells, so memory drops by a factor of n.",
+        "D": "2^n is brute force over subsets; DP is O(nW) = 10^8 here."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Shortest simple paths are built from shortest sub-paths, so DP works for them. Why does the same idea fail for the LONGEST simple path in a general graph with cycles?",
+      "options": {
+        "A": "The longest path is always infinite, so there is never a finite answer to store",
+        "B": "Two longest sub-paths may share a vertex, so joining them breaks the simple-path rule",
+        "C": "DP needs only non-negative weights, and the longest-path problem uses negative ones",
+        "D": "The DP table would need V^3 cells, which is more than the memory of any computer"
+      },
+      "answer": "B",
+      "explanation": "Longest simple path lacks optimal substructure: the longest path from u to w and from w to v can overlap, so their union is not a simple path. Sub problems are not independent, and no polynomial DP is known (the problem is NP-hard). In a DAG there are no cycles, so the longest path DP does work there.",
+      "why": {
+        "A": "Simple paths cannot repeat vertices, so the longest one is finite.",
+        "B": "Correct: overlapping sub-paths break optimal substructure for longest simple paths.",
+        "C": "DP methods like Bellman Ford handle negative weights; that is not the issue.",
+        "D": "V^3 cells is small for Floyd Warshall; table size is not the problem."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? It is Kadane's maximum subarray algorithm, a one-dimensional DP.",
+      "code": "int a[] = {-2, 1, -3, 4, -1, 2, 1, -5, 4};\nint best = a[0], cur = a[0];\nfor (int i = 1; i < 9; i++) {\n    cur = max(a[i], cur + a[i]);   // best sum ending at i\n    best = max(best, cur);\n}\ncout << best;",
+      "lang": "cpp",
+      "options": {
+        "A": "7",
+        "B": "1",
+        "C": "6",
+        "D": "4"
+      },
+      "answer": "C",
+      "explanation": "cur is the best sum of a subarray ending at i: -2, 1, -2, 4, 3, 5, 6, 1, 5. The maximum is 6, from the subarray 4, -1, 2, 1. It is DP because each step reuses the best answer ending at the previous index.",
+      "why": {
+        "A": "7 = 4 + 2 + 1 skips the -1, but a subarray must be contiguous.",
+        "B": "1 is the sum of the whole array, which is not the best part.",
+        "C": "Correct: 4 - 1 + 2 + 1 = 6 is the best contiguous sum.",
+        "D": "4 is the largest single element; extending it to 4, -1, 2, 1 gives more."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "After Floyd Warshall finishes, the diagonal entry d[2][2] is -3. What does this tell you?",
+      "options": {
+        "A": "The shortest path from vertex 2 back to itself uses exactly 3 edges",
+        "B": "The code has a bug, since Floyd Warshall always keeps d[i][i] at 0",
+        "C": "Vertex 2 cannot be reached from any of the other vertices at all",
+        "D": "Vertex 2 is on a negative cycle, so some shortest paths are undefined"
+      },
+      "answer": "D",
+      "explanation": "d[i][i] starts at 0. It can only drop below 0 if some cycle through i has negative total weight. Going round that cycle again lowers the cost further, so shortest paths through it have no minimum. Checking the diagonal for negative values is the standard negative-cycle test.",
+      "why": {
+        "A": "The value is a total weight, not a count of edges.",
+        "B": "d[i][i] can fall below 0 exactly when a negative cycle exists; that is not a bug.",
+        "C": "Reachability is shown by finite entries, not by the diagonal value.",
+        "D": "Correct: a negative d[i][i] means a negative cycle passes through i."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Why does the matrix chain DP fill m[i][j] in order of increasing chain length (j - i), rather than row by row with i = 1, 2, 3, ...?",
+      "options": {
+        "A": "m[i][j] needs m[i][k] and m[k+1][j], shorter chains that must already be filled",
+        "B": "Filling by length uses fewer table cells, which lowers the running time to O(n^2)",
+        "C": "Row order gives the same values but prints the parenthesisation in reverse order",
+        "D": "Length order lets the loop stop at the first split k that beats the previous one"
+      },
+      "answer": "A",
+      "explanation": "Every m[i][j] combines two strictly shorter chains. Row by row from i = 1 would ask for m[2][j] (row 2) before row 2 is filled. Increasing length guarantees that all shorter chains are ready. The table and the O(n³) time are the same; only the order changes.",
+      "why": {
+        "A": "Correct: both parts are shorter chains, so they must be computed first.",
+        "B": "The number of cells and the O(n³) time do not depend on the fill order.",
+        "C": "Row order from i = 1 reads cells that are not filled yet, giving wrong values.",
+        "D": "The minimum needs every split k checked; there is no early stop."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? It finds the cheapest path from the top-left to the bottom-right cell, moving only right or down.",
+      "code": "int g[3][3] = {{1, 3, 1}, {1, 5, 1}, {4, 2, 1}};\nint dp[3][3];\nfor (int i = 0; i < 3; i++)\n    for (int j = 0; j < 3; j++) {\n        if (i == 0 && j == 0) dp[i][j] = g[0][0];\n        else if (i == 0) dp[i][j] = dp[i][j-1] + g[i][j];\n        else if (j == 0) dp[i][j] = dp[i-1][j] + g[i][j];\n        else dp[i][j] = min(dp[i-1][j], dp[i][j-1]) + g[i][j];\n    }\ncout << dp[2][2];",
+      "lang": "cpp",
+      "options": {
+        "A": "9",
+        "B": "7",
+        "C": "19",
+        "D": "6"
+      },
+      "answer": "B",
+      "explanation": "dp row by row: [1, 4, 5], [2, 7, 6], [6, 8, 7]. The best path is 1 → 3 → 1 → 1 → 1 = 7 (right, right, down, down). A greedy walk that always steps to the cheaper neighbour goes 1 → 1 → 4 → 2 → 1 = 9.",
+      "why": {
+        "A": "9 is the greedy path that takes the cheaper next cell each time.",
+        "B": "Correct: 1 + 3 + 1 + 1 + 1 = 7 is the cheapest right/down path.",
+        "C": "19 is the sum of every cell in the grid, not of one path.",
+        "D": "6 leaves out the starting cell, which is part of every path."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? (Note: Python ints have no fixed size, unlike C++ long long.)",
+      "code": "a, b = 0, 1\nfor _ in range(100):\n    a, b = b, a + b\nprint(a)",
+      "lang": "python",
+      "options": {
+        "A": "3736710778780434371",
+        "B": "218922995834555169026",
+        "C": "354224848179261915075",
+        "D": "OverflowError: int too large"
+      },
+      "answer": "C",
+      "explanation": "After k iterations a = F(k), so the loop prints F(100) = 354224848179261915075. Python integers grow as needed, so there is no overflow. The same loop in C++ with long long would overflow after F(92), because F(93) is larger than 2^63 - 1.",
+      "why": {
+        "A": "This is F(100) wrapped modulo 2^64, what a 64-bit C++ variable would show.",
+        "B": "This is F(99); after 100 iterations a holds F(100).",
+        "C": "Correct: Python prints F(100) exactly, with no overflow.",
+        "D": "Python ints are unbounded, so adding them never raises OverflowError."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Keys 10, 12, 20 are searched with frequencies 34, 8, 50. The cost of a BST is the sum of (frequency x depth), with the root at depth 1. What is the cost of the optimal BST?",
+      "options": {
+        "A": "158",
+        "B": "176",
+        "C": "92",
+        "D": "142"
+      },
+      "answer": "D",
+      "explanation": "Try root 20: left subtree {10, 12} is best with 10 as its root, giving 50·1 + 34·2 + 8·3 = 50 + 68 + 24 = 142. Root 12 gives 8 + 2(34 + 50) = 176; root 10 gives at best 34 + 2·50 + 3·8 = 158. The optimal BST DP (like matrix chain, O(n³)) returns 142.",
+      "why": {
+        "A": "158 puts 10 at the root, but 20 is searched more often.",
+        "B": "176 puts the balanced choice 12 at the root, ignoring frequencies.",
+        "C": "92 is the sum of frequencies, as if every key were at depth 1.",
+        "D": "Correct: root 20, then 10, then 12 costs 50 + 68 + 24 = 142."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A dense directed graph has V = 400 vertices (about V^2 edges), some negative edges and no negative cycle. You need all-pairs shortest paths. Which choice and estimate are right?",
+      "options": {
+        "A": "Floyd Warshall, about 6.4 x 10^7 steps",
+        "B": "Bellman Ford from every vertex, about 6.4 x 10^7 steps",
+        "C": "Dijkstra from every vertex, since it handles negative edges",
+        "D": "Floyd Warshall, about 1.6 x 10^5 steps"
+      },
+      "answer": "A",
+      "explanation": "Floyd Warshall costs V³ = 400³ = 6.4 x 10^7 and handles negative edges. Bellman Ford from every vertex costs V · (V · E) ≈ V^4 = 2.56 x 10^10 on a dense graph. Plain Dijkstra can give wrong answers with negative edges.",
+      "why": {
+        "A": "Correct: V^3 = 6.4 x 10^7, and negative edges are allowed.",
+        "B": "V runs of O(VE) with E ≈ V^2 is about V^4 = 2.56 x 10^10, not V^3.",
+        "C": "Dijkstra's greedy finalising can be wrong when edges are negative.",
+        "D": "1.6 x 10^5 is V^2, the table size, not the number of updates."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print? It counts the ways to split a string into dictionary words.",
+      "code": "string s = \"catsanddog\";\nvector<string> dict = {\"cat\", \"cats\", \"and\", \"sand\", \"dog\"};\nint n = s.size();\nvector<int> ways(n + 1, 0);\nways[0] = 1;\nfor (int i = 1; i <= n; i++)\n    for (const string& w : dict) {\n        int L = w.size();\n        if (L <= i && s.substr(i - L, L) == w) ways[i] += ways[i - L];\n    }\ncout << ways[n];",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "0",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "ways[i] counts splits of the first i letters. ways[3] = 1 (cat), ways[4] = 1 (cats), ways[7] = ways[4] (and) + ways[3] (sand) = 2, ways[10] = ways[7] (dog) = 2. The two splits are \"cats and dog\" and \"cat sand dog\".",
+      "why": {
+        "A": "1 finds only one split, as a greedy longest-word-first scan would.",
+        "B": "Correct: \"cats and dog\" and \"cat sand dog\" give 2.",
+        "C": "0 would mean no split exists, but \"cats and dog\" works.",
+        "D": "3 counts a split that does not exist; only cat/cats branch at the start."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Bellman Ford runs its V - 1 = 4 rounds on a 5-vertex graph. An extra 5th round still lowers dist[C] from 4 to 2. What does this prove?",
+      "options": {
+        "A": "dist[C] is now final at 2, and one more round would leave it at that value",
+        "B": "The edges were relaxed in a bad order, and one more round would finish the job",
+        "C": "A negative cycle can be reached from the source, so shortest paths are undefined",
+        "D": "Vertex C cannot be reached from the source, so its distance should be infinity"
+      },
+      "answer": "C",
+      "explanation": "With no negative cycle, every shortest path has at most V - 1 edges, so all distances are final after V - 1 rounds. Any improvement in round V means a path keeps getting cheaper by going round a cycle, which must have negative total weight. That is exactly the Bellman Ford negative-cycle check.",
+      "why": {
+        "A": "Around a negative cycle the value keeps dropping in every extra round.",
+        "B": "Edge order only changes how fast values settle; V - 1 rounds always suffice.",
+        "C": "Correct: an improvement after V - 1 rounds reveals a reachable negative cycle.",
+        "D": "C has a finite distance, so it is reachable from the source."
+      },
+      "topic": "Dynamic Programming"
+    },
+    {
+      "id": "s08-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Subset sum: n = 30 numbers, each up to 10^6, with target S = 3 x 10^7. Compare the O(nS) DP with brute force over all 2^n subsets.",
+      "options": {
+        "A": "The DP needs about 9 x 10^5 steps, far fewer than the 10^9 subsets",
+        "B": "The DP is polynomial, so it always beats the 2^n brute force",
+        "C": "Brute force needs about 3 x 10^7 steps, fewer than the DP needs",
+        "D": "Both are about 10^9 steps, since a huge S makes the DP lose its edge"
+      },
+      "answer": "D",
+      "explanation": "DP: n x S = 30 x 3 x 10^7 = 9 x 10^8. Brute force: 2^30 ≈ 1.07 x 10^9. They are about the same. O(nS) is pseudo polynomial: it is fast only when S is small; with big numbers the table grows with their value.",
+      "why": {
+        "A": "This drops the factor 10^3; 30 x 3 x 10^7 is 9 x 10^8.",
+        "B": "O(nS) depends on the value of S, so it is pseudo polynomial, not polynomial.",
+        "C": "3 x 10^7 is the target value, not the number of subsets (2^30).",
+        "D": "Correct: 9 x 10^8 vs about 1.07 x 10^9, about the same order."
+      },
+      "topic": "Dynamic Programming"
+    }
+  ]
+}

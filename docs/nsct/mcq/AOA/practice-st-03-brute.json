@@ -1,0 +1,1480 @@
+{
+  "course": "AOA",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s03-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Naive string matching slides a pattern of length 3 along a text of length 10. How many shifts (starting positions) does it try?",
+      "options": {
+        "A": "8",
+        "B": "10",
+        "C": "7",
+        "D": "30"
+      },
+      "answer": "A",
+      "explanation": "The pattern can start at positions 0, 1, ..., n - m. That is n - m + 1 = 10 - 3 + 1 = 8 shifts. A start at position 8 or 9 is impossible because fewer than 3 characters would be left.",
+      "why": {
+        "A": "Correct: n - m + 1 = 10 - 3 + 1 = 8.",
+        "B": "10 assumes the pattern can start at every text position, but the last two positions leave no room for 3 characters.",
+        "C": "7 is n - m and forgets the + 1, so the final shift at position 7 is lost.",
+        "D": "30 is n x m, a bound on comparisons, not the number of shifts."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Selection sort runs on an array of 6 numbers. At most how many swaps does it make?",
+      "options": {
+        "A": "15",
+        "B": "5",
+        "C": "6",
+        "D": "36"
+      },
+      "answer": "B",
+      "explanation": "Selection sort makes one swap at the end of each pass, and there are n - 1 = 5 passes (the last item is in place automatically). So it makes at most 5 swaps, even though it makes 6 x 5 / 2 = 15 comparisons.",
+      "why": {
+        "A": "15 is the number of comparisons n(n - 1)/2, not the number of swaps.",
+        "B": "Correct: one swap per pass and n - 1 = 5 passes.",
+        "C": "6 counts a pass for the last element, which is already in place after 5 passes.",
+        "D": "36 is n squared, the rough bubble sort bound, not selection sort's swap count."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A brute-force closest-pair algorithm is given 8 points in the plane. How many distances does it compute if it checks each pair exactly once?",
+      "options": {
+        "A": "64",
+        "B": "56",
+        "C": "28",
+        "D": "16"
+      },
+      "answer": "C",
+      "explanation": "Each point is paired with every later point: 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28. This is n(n - 1)/2 = 8 x 7 / 2 = 28. The pair (P, Q) is the same as (Q, P), so it is counted once.",
+      "why": {
+        "A": "64 is 8 x 8 and includes each point paired with itself plus every pair twice.",
+        "B": "56 is 8 x 7, which counts (P, Q) and (Q, P) as two different pairs.",
+        "C": "Correct: 8 x 7 / 2 = 28 unordered pairs.",
+        "D": "16 is 2 x 8, which treats the work as linear rather than pairwise."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Why is an exhaustive (brute-force) search guaranteed to find the optimal answer to an optimisation problem?",
+      "options": {
+        "A": "It always picks the locally best choice at each step, which leads to the global best",
+        "B": "It splits the problem into halves and combines the best answer from each of them",
+        "C": "It reuses stored answers to overlapping subproblems so that no case is repeated",
+        "D": "It evaluates every candidate in the search space, so the best one cannot be skipped"
+      },
+      "answer": "D",
+      "explanation": "Exhaustive search lists every candidate the problem allows and keeps the best one seen. Because nothing is skipped, the true optimum must be among the candidates checked. The price is time: the number of candidates is often 2^n or n!.",
+      "why": {
+        "A": "That describes greedy algorithms, which can miss the optimum because they never reconsider a choice.",
+        "B": "That describes divide and conquer; its correctness depends on how the halves are combined.",
+        "C": "That describes dynamic programming, which avoids repeated work instead of trying everything.",
+        "D": "Correct: checking all candidates means the optimum is always examined."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A brute-force knapsack solver lists every subset of 5 items, including the empty subset. How many subsets does it list?",
+      "options": {
+        "A": "32",
+        "B": "31",
+        "C": "25",
+        "D": "120"
+      },
+      "answer": "A",
+      "explanation": "Each item is either taken or left: 2 choices per item, so 2 x 2 x 2 x 2 x 2 = 2^5 = 32 subsets. The empty subset and the full subset are both included.",
+      "why": {
+        "A": "Correct: 2^5 = 32 subsets, empty one included.",
+        "B": "31 is 2^5 - 1, which drops the empty subset even though the stem includes it.",
+        "C": "25 is 5^2, which squares n instead of raising 2 to the power n.",
+        "D": "120 is 5!, the number of orderings, not the number of subsets."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A courier must visit 4 shops, in any order, starting from the depot. A brute-force planner lists every possible order of the 4 shops. How many orders does it list?",
+      "options": {
+        "A": "16",
+        "B": "24",
+        "C": "12",
+        "D": "256"
+      },
+      "answer": "B",
+      "explanation": "The first shop can be any of 4, the second any of the remaining 3, then 2, then 1: 4 x 3 x 2 x 1 = 4! = 24 orders. Order matters here, so we count permutations, not subsets.",
+      "why": {
+        "A": "16 is 2^4, the number of subsets, which ignores the order of visits.",
+        "B": "Correct: 4! = 24 permutations of the shops.",
+        "C": "12 is 4!/2, which merges each route with its reverse; the stem lists every order.",
+        "D": "256 is 4^4, which allows the same shop to be visited more than once."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Why does the brute-force convex hull algorithm take O(n^3) time?",
+      "options": {
+        "A": "Every one of the 2^n subsets of points is tested to see whether it forms a convex polygon",
+        "B": "The points are sorted n times, and each sort takes O(n^2) time with a simple sorting method",
+        "C": "About n^2/2 point pairs are possible edges, and each is tested against the other n - 2 points",
+        "D": "Each point is compared with every other point once, and all pairs alone take O(n^3) steps"
+      },
+      "answer": "C",
+      "explanation": "For each pair (P, Q) the algorithm checks whether all other points lie on one side of line PQ. There are n(n - 1)/2 pairs and each check looks at n - 2 points, giving about n^3/2 side tests, which is O(n^3).",
+      "why": {
+        "A": "Testing all subsets would be exponential, O(2^n), not cubic.",
+        "B": "Brute-force hull does not sort the points at all; sorting belongs to faster hull methods.",
+        "C": "Correct: n(n - 1)/2 candidate edges times n - 2 side tests is O(n^3).",
+        "D": "All pairs is only about n^2/2 steps; the third factor of n comes from testing each pair against the other points."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Linear search looks for a key that is NOT in an array of 50 elements. How many element comparisons does it make?",
+      "options": {
+        "A": "49",
+        "B": "25",
+        "C": "6",
+        "D": "50"
+      },
+      "answer": "D",
+      "explanation": "To be sure the key is absent, linear search must compare it with every element, so it makes 50 comparisons. This is the worst case, O(n).",
+      "why": {
+        "A": "49 is the n - 1 count for finding a maximum; a missing key still needs all 50 checks.",
+        "B": "25 is the rough average for a key that IS present, not for an absent key.",
+        "C": "6 is about log2 50, which is binary search on a sorted array, not linear search.",
+        "D": "Correct: every one of the 50 elements must be checked."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A brute-force scheduler must choose the order in which 7 jobs run on one machine to minimise the total waiting time. Which candidate set should it generate?",
+      "options": {
+        "A": "All 7! permutations of the jobs, because the order of jobs is the decision",
+        "B": "All 2^7 subsets of the jobs, because each job is either chosen or not chosen",
+        "C": "All 7 x 6 / 2 pairs of jobs, because each pair can be compared for priority",
+        "D": "All 7 single jobs, because the job that should go first decides the rest"
+      },
+      "answer": "A",
+      "explanation": "Every job must run, so nothing is chosen or left out: the only decision is the order. The candidates are therefore the 7! = 5040 orderings. Subsets fit problems like knapsack, where the decision is which items to take.",
+      "why": {
+        "A": "Correct: an ordering decision means enumerating permutations.",
+        "B": "Subsets fit take-or-leave problems; here every job must run, so subsets do not describe a schedule.",
+        "C": "Comparing pairs is how a sort works, but brute force must evaluate whole schedules.",
+        "D": "Choosing only the first job leaves the order of the other 6 undecided."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Solving 4-queens by backtracking, the solver has placed queens in rows 1 and 2, and they attack each other diagonally. What does backtracking do next?",
+      "options": {
+        "A": "Places queens in rows 3 and 4 anyway and rejects the board only when it is full",
+        "B": "Abandons this partial placement and tries the next column for the row 2 queen",
+        "C": "Restarts the whole search from an empty board with the row 1 queen moved",
+        "D": "Swaps the two attacking queens so the conflict disappears, then carries on"
+      },
+      "answer": "B",
+      "explanation": "Backtracking checks each partial solution. Once two queens attack each other, no way of filling rows 3 and 4 can fix it, so the solver drops this branch at once and moves the row 2 queen to its next column. Skipping all those completions is what makes backtracking faster than brute force.",
+      "why": {
+        "A": "Filling the board first is plain brute force; backtracking prunes as soon as a conflict appears.",
+        "B": "Correct: an infeasible partial solution is abandoned immediately and the last choice is changed.",
+        "C": "Backtracking undoes only the most recent choice; it does not throw away the row 1 decision yet.",
+        "D": "Swapping keeps both queens in rows 1 and 2 with the same columns, so the diagonal attack remains."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Branch and bound is maximising the value of a 0/1 knapsack. The best complete solution found so far has value 40. A new node has an upper bound of 38. What should happen to the node?",
+      "options": {
+        "A": "Expand it, since 38 is close to 40 and might still turn out to be better",
+        "B": "Replace the best solution with it, since its bound is a new valid answer",
+        "C": "Prune it, since no solution under it can beat the 40 already found",
+        "D": "Keep it for later, since a bound only matters once the node is a leaf"
+      },
+      "answer": "C",
+      "explanation": "The upper bound is an optimistic estimate: no solution in that branch can be worth more than 38. Since 38 < 40, nothing below the node can improve on the best so far, so the whole branch is pruned without being explored.",
+      "why": {
+        "A": "The bound is a ceiling, not a guess; a branch capped at 38 can never exceed 40.",
+        "B": "A bound is not a real solution, and 38 is worse than 40 anyway.",
+        "C": "Correct: bound 38 cannot beat the incumbent 40, so the branch is cut.",
+        "D": "Pruning by bound is done at inner nodes; that is the whole point of computing bounds early."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Bubble sort with no early-exit flag sorts 5 numbers. How many comparisons does it make in total?",
+      "options": {
+        "A": "20",
+        "B": "25",
+        "C": "4",
+        "D": "10"
+      },
+      "answer": "D",
+      "explanation": "Pass 1 compares 4 neighbouring pairs, pass 2 compares 3, pass 3 compares 2 and pass 4 compares 1, because each pass fixes one more item at the end. Total = 4 + 3 + 2 + 1 = 10 = 5 x 4 / 2.",
+      "why": {
+        "A": "20 is 5 x 4, as if every pass compared all 4 pairs even after the end is sorted.",
+        "B": "25 is n^2, the rough Big-O size, not the exact count.",
+        "C": "4 is the comparisons of one pass only; there are four passes.",
+        "D": "Correct: 4 + 3 + 2 + 1 = 10."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print? (Note where the inner loop starts.)",
+      "code": "int n = 6, count = 0;\nfor (int i = 0; i < n; i++)\n    for (int j = i; j < n; j++)\n        count++;\ncout << count;",
+      "lang": "cpp",
+      "options": {
+        "A": "21",
+        "B": "15",
+        "C": "36",
+        "D": "30"
+      },
+      "answer": "A",
+      "explanation": "The inner loop starts at j = i, so it runs n - i times: 6 + 5 + 4 + 3 + 2 + 1 = 21. That is n(n + 1)/2 = 6 x 7 / 2. Starting at j = i + 1 would give the 15 distinct pairs.",
+      "why": {
+        "A": "Correct: 6 + 5 + 4 + 3 + 2 + 1 = 21.",
+        "B": "15 is the count when j starts at i + 1; here each i is also paired with itself.",
+        "C": "36 is 6 x 6, which would need j to start at 0 every time.",
+        "D": "30 is 6 x 5, the count of ordered pairs of different items."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ linear search print?",
+      "code": "int a[] = {7, 3, 9, 3, 5};\nint key = 3, pos = -1, checks = 0;\nfor (int i = 0; i < 5; i++) {\n    checks++;\n    if (a[i] == key) { pos = i; break; }\n}\ncout << pos << \" \" << checks;",
+      "lang": "cpp",
+      "options": {
+        "A": "3 4",
+        "B": "1 2",
+        "C": "2 2",
+        "D": "1 5"
+      },
+      "answer": "B",
+      "explanation": "i = 0: checks = 1, 7 is not 3. i = 1: checks = 2, a[1] is 3, so pos = 1 and break stops the loop. It prints 1 2. The second 3 at index 3 is never reached.",
+      "why": {
+        "A": "3 4 is the last occurrence; break stops the search at the first one.",
+        "B": "Correct: the first 3 is at index 1, found on the second check.",
+        "C": "2 2 counts positions from 1, but C++ array indexes start at 0.",
+        "D": "1 5 ignores the break, which ends the loop as soon as the key is found."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A brute-force maximum-subarray algorithm checks every contiguous subarray (non-empty) of an array of 5 elements. How many subarrays does it check?",
+      "options": {
+        "A": "25",
+        "B": "10",
+        "C": "15",
+        "D": "31"
+      },
+      "answer": "C",
+      "explanation": "A subarray is fixed by its start i and end j with i <= j. There are 5 subarrays of length 1, 4 of length 2, 3 of length 3, 2 of length 4 and 1 of length 5: 5 + 4 + 3 + 2 + 1 = 15 = n(n + 1)/2.",
+      "why": {
+        "A": "25 is n^2 and counts pairs (i, j) with i > j, which are not valid subarrays.",
+        "B": "10 counts pairs with i < j only, leaving out the 5 one-element subarrays.",
+        "C": "Correct: 5 + 4 + 3 + 2 + 1 = 15.",
+        "D": "31 is 2^5 - 1, the non-empty subsets; subsets need not be contiguous."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "To check whether an array of 100 numbers has any duplicate, a brute-force method compares every pair of positions once. How many comparisons does it make when there is no duplicate?",
+      "options": {
+        "A": "10,000",
+        "B": "9,900",
+        "C": "5,050",
+        "D": "4,950"
+      },
+      "answer": "D",
+      "explanation": "With no duplicate the method never stops early, so it compares all pairs: 100 x 99 / 2 = 4,950. Each unordered pair of positions is compared once.",
+      "why": {
+        "A": "10,000 is 100 x 100, which includes comparing each element with itself and every pair twice.",
+        "B": "9,900 is 100 x 99, which compares each pair in both orders.",
+        "C": "5,050 is 100 x 101 / 2, which also counts each element paired with itself.",
+        "D": "Correct: 100 x 99 / 2 = 4,950 pairs."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print? It counts the triples a brute-force 3-sum check would test.",
+      "code": "int n = 6, c = 0;\nfor (int i = 0; i < n; i++)\n    for (int j = i + 1; j < n; j++)\n        for (int k = j + 1; k < n; k++)\n            c++;\nSystem.out.println(c);",
+      "lang": "java",
+      "options": {
+        "A": "20",
+        "B": "216",
+        "C": "120",
+        "D": "56"
+      },
+      "answer": "A",
+      "explanation": "i < j < k picks each set of three different positions exactly once, so the count is C(6, 3) = 6 x 5 x 4 / 6 = 20. The loops never repeat a triple in another order.",
+      "why": {
+        "A": "Correct: C(6, 3) = 20 unordered triples.",
+        "B": "216 is 6^3, which would need all three loops to run from 0 to n - 1.",
+        "C": "120 is 6 x 5 x 4, which counts every order of each triple separately.",
+        "D": "56 is C(8, 3), the count for 8 positions instead of 6."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Naive string matching runs on the text \"aaaaaaaaaa\" (10 letters a) with the pattern \"aaab\". It stops comparing at a shift on the first mismatch. How many character comparisons does it make?",
+      "options": {
+        "A": "40",
+        "B": "28",
+        "C": "7",
+        "D": "24"
+      },
+      "answer": "B",
+      "explanation": "There are 10 - 4 + 1 = 7 shifts. At every shift the first three a's match and the fourth comparison (a against b) fails, so each shift costs 4 comparisons. Total = 7 x 4 = 28, the worst case (n - m + 1) x m.",
+      "why": {
+        "A": "40 is n x m = 10 x 4, which counts shifts that would run past the end of the text.",
+        "B": "Correct: 7 shifts x 4 comparisons = 28.",
+        "C": "7 counts shifts, as if each shift failed on its first character.",
+        "D": "24 is 6 x 4, which forgets the + 1 in n - m + 1."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "For n = 10, which list puts these candidate counts in increasing order: n^2 (all pairs, roughly), 2^n (all subsets) and n! (all orders)?",
+      "options": {
+        "A": "2^n = 1,024, then n^2 = 100, then n! = 3,628,800",
+        "B": "n^2 = 100, then n! = 3,628,800, then 2^n = 1,024",
+        "C": "n^2 = 100, then 2^n = 1,024, then n! = 3,628,800",
+        "D": "n! = 3,628,800, then 2^n = 1,024, then n^2 = 100"
+      },
+      "answer": "C",
+      "explanation": "Work each out: 10^2 = 100, 2^10 = 1,024 and 10! = 3,628,800. So n^2 < 2^n < n!. For large n the order is always polynomial < exponential < factorial, which is why permutation searches become hopeless first.",
+      "why": {
+        "A": "The values are right but 1,024 is not smaller than 100.",
+        "B": "n! is far larger than 2^n here, so it cannot sit in the middle.",
+        "C": "Correct: 100 < 1,024 < 3,628,800.",
+        "D": "This is decreasing order, the reverse of what was asked."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "An attacker brute-forces a 4-digit PIN (each digit 0-9) at 100 guesses per second. What is the worst-case time to find the PIN?",
+      "options": {
+        "A": "40 seconds",
+        "B": "10 seconds",
+        "C": "1,000 seconds",
+        "D": "100 seconds"
+      },
+      "answer": "D",
+      "explanation": "There are 10^4 = 10,000 possible PINs. At 100 guesses per second the worst case is 10,000 / 100 = 100 seconds. This is why systems lock the account after a few wrong tries.",
+      "why": {
+        "A": "40 seconds comes from 4 x 10 = 40 guesses, which adds the choices instead of multiplying them.",
+        "B": "10 seconds uses 1,000 PINs, the count for 3 digits rather than 4.",
+        "C": "1,000 seconds uses 100,000 PINs, the count for 5 digits rather than 4.",
+        "D": "Correct: 10,000 PINs / 100 per second = 100 seconds."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Knapsack capacity 7. Items (weight, value): A (3, 4), B (4, 5), C (2, 3), D (5, 8). Trying every subset, what is the best total value that fits?",
+      "options": {
+        "A": "11",
+        "B": "12",
+        "C": "9",
+        "D": "8"
+      },
+      "answer": "A",
+      "explanation": "Check the subsets that fit: {C, D} weighs 7 and is worth 3 + 8 = 11; {A, B} weighs 7 and is worth 9; {B, C} weighs 6 and is worth 8; {D} alone is worth 8. {A, D} would be worth 12 but weighs 8, which is too heavy. Best = {C, D}, value 11.",
+      "why": {
+        "A": "Correct: {C, D} weighs 7 and gives 11, the best that fits.",
+        "B": "12 is {A, D}, but its weight 3 + 5 = 8 exceeds the capacity 7.",
+        "C": "9 is {A, B}, which fills the bag exactly but is worth less than {C, D}.",
+        "D": "8 is D alone (or B with C); adding C to D still fits and is worth more."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Brute-force TSP on 4 cities starting at A, with symmetric distances AB = 10, AC = 15, AD = 20, BC = 35, BD = 25, CD = 30. What is the length of the shortest tour?",
+      "options": {
+        "A": "95",
+        "B": "80",
+        "C": "75",
+        "D": "85"
+      },
+      "answer": "B",
+      "explanation": "With A fixed there are 3! = 6 orders, which pair up into 3 tours and their reverses: A-B-C-D-A = 10 + 35 + 30 + 20 = 95; A-B-D-C-A = 10 + 25 + 30 + 15 = 80; A-C-B-D-A = 15 + 35 + 25 + 20 = 95. The shortest is 80.",
+      "why": {
+        "A": "95 is the length of the other two distinct tours, not the shortest.",
+        "B": "Correct: A-B-D-C-A = 10 + 25 + 30 + 15 = 80.",
+        "C": "75 is the sum of the four shortest edges (10 + 15 + 20 + 30), which do not form one tour.",
+        "D": "85 adds the wrong return edge: A-B-D-C needs C-A (15) to close the tour, not D-A."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Brute-force TSP on 5 cities with symmetric distances fixes the start city and counts a tour and its reverse only once. How many distinct tours does it evaluate?",
+      "options": {
+        "A": "24",
+        "B": "120",
+        "C": "12",
+        "D": "60"
+      },
+      "answer": "C",
+      "explanation": "Fixing the start leaves (5 - 1)! = 24 orders of the other cities. With symmetric distances each tour has the same length as its reverse, so only 24 / 2 = 12 are distinct.",
+      "why": {
+        "A": "24 is (n - 1)!, which still counts each tour once in each direction.",
+        "B": "120 is 5!, which does not fix the start city.",
+        "C": "Correct: (5 - 1)! / 2 = 24 / 2 = 12.",
+        "D": "60 is 5!/2, which removes reverses but still treats rotations of a tour as different."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Assign 3 workers to 3 jobs, one job each. Cost W1: J1 9, J2 2, J3 7; W2: J1 6, J2 4, J3 3; W3: J1 5, J2 8, J3 1. Trying all permutations, what is the minimum total cost?",
+      "options": {
+        "A": "10",
+        "B": "6",
+        "C": "14",
+        "D": "9"
+      },
+      "answer": "D",
+      "explanation": "There are 3! = 6 assignments. The cheapest is W1-J2, W2-J1, W3-J3 = 2 + 6 + 1 = 9. The greedy plan (W1 takes J2, W2 takes its cheapest free job J3, W3 is left with J1) costs 2 + 3 + 5 = 10, so greedy misses the optimum here.",
+      "why": {
+        "A": "10 is the greedy result 2 + 3 + 5; brute force finds a cheaper assignment.",
+        "B": "6 is 2 + 3 + 1, each worker's own cheapest job, but W2 and W3 would then both take J3, which is not allowed.",
+        "C": "14 is the diagonal assignment 9 + 4 + 1, just one of the six permutations.",
+        "D": "Correct: W1-J2, W2-J1, W3-J3 gives 2 + 6 + 1 = 9."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ brute-force pair count print?",
+      "code": "vector<int> a = {1, 5, 7, -1, 5};\nint target = 6, cnt = 0;\nfor (int i = 0; i < (int)a.size(); i++)\n    for (int j = i + 1; j < (int)a.size(); j++)\n        if (a[i] + a[j] == target) cnt++;\ncout << cnt;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "2",
+        "C": "6",
+        "D": "4"
+      },
+      "answer": "A",
+      "explanation": "Check the pairs of positions that sum to 6: (1, 5) at positions 0 and 1, (1, 5) at positions 0 and 4, and (7, -1) at positions 2 and 3. That is 3 pairs. j starts at i + 1, so no pair is counted twice.",
+      "why": {
+        "A": "Correct: three pairs of positions sum to 6.",
+        "B": "2 counts distinct value pairs {1, 5} and {7, -1}, but the two 5s are at different positions.",
+        "C": "6 counts each pair in both orders, which j = i + 1 prevents.",
+        "D": "4 wrongly adds 5 + 5 = 10 or another non-matching pair."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ naive string matcher print?",
+      "code": "string t = \"abababa\", p = \"aba\";\nint n = t.size(), m = p.size();\nfor (int s = 0; s <= n - m; s++) {\n    int j = 0;\n    while (j < m && t[s + j] == p[j]) j++;\n    if (j == m) cout << s << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 4",
+        "B": "0 2 4",
+        "C": "1 3 5",
+        "D": "0 2"
+      },
+      "answer": "B",
+      "explanation": "Shifts 0 to 4 are tried. \"aba\" matches at shift 0 (aba), shift 2 (aba) and shift 4 (aba); shifts 1 and 3 start with b and fail at once. Naive matching tries every shift, so overlapping matches are all reported.",
+      "why": {
+        "A": "0 4 skips overlapping matches, but every shift is tried, including 2.",
+        "B": "Correct: matches start at 0, 2 and 4.",
+        "C": "1 3 5 counts positions from 1; C++ string indexes start at 0.",
+        "D": "0 2 misses the last shift; the loop runs while s <= n - m, so s = 4 is tried."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Naive string matching (stopping at the first mismatch in each shift) runs on text \"ABCDEFGH\" with pattern \"XYZ\". How many character comparisons does it make?",
+      "options": {
+        "A": "24",
+        "B": "18",
+        "C": "6",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": "There are 8 - 3 + 1 = 6 shifts. X does not occur in the text, so every shift fails on its very first comparison. Total = 6 x 1 = 6. This is the best case: about n - m + 1 comparisons.",
+      "why": {
+        "A": "24 is n x m = 8 x 3, which ignores that each shift stops at the first mismatch.",
+        "B": "18 is the worst case 6 x 3, where each shift would compare all 3 characters.",
+        "C": "Correct: 6 shifts, one failed comparison each.",
+        "D": "8 counts a shift for every text position, but only 6 shifts fit."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A brute-force subset search checks all 2^40 subsets of 40 items, at 10^9 subsets per second. About how long does it take?",
+      "options": {
+        "A": "About 1.1 seconds",
+        "B": "About 40 nanoseconds",
+        "C": "About 13 days",
+        "D": "About 18 minutes"
+      },
+      "answer": "D",
+      "explanation": "2^40 = 1,099,511,627,776, about 1.1 x 10^12. Divide by 10^9 per second: about 1,100 seconds, which is about 18 minutes.",
+      "why": {
+        "A": "1.1 seconds divides by 10^12 instead of 10^9, an error of a factor of 1,000.",
+        "B": "40 nanoseconds treats the work as 40 steps, linear instead of exponential.",
+        "C": "13 days is about 2^50 subsets, ten more items than the stem has.",
+        "D": "Correct: 1.1 x 10^12 / 10^9 = 1,100 s, about 18 minutes."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Brute-force TSP on 15 cities fixes the start city and checks every order of the other 14, counting a tour and its reverse separately. At 10^9 tours per second, about how long does it take?",
+      "options": {
+        "A": "About 87 seconds",
+        "B": "About 22 minutes",
+        "C": "About 44 seconds",
+        "D": "About 6 seconds"
+      },
+      "answer": "A",
+      "explanation": "With the start fixed there are 14! = 87,178,291,200 orders, about 8.7 x 10^10. At 10^9 per second that is about 87 seconds.",
+      "why": {
+        "A": "Correct: 14! / 10^9 is about 87 seconds.",
+        "B": "22 minutes uses 15!, which forgets that the start city is fixed.",
+        "C": "44 seconds halves 14! for reverses, but the stem counts both directions.",
+        "D": "6 seconds uses 13!, one factor too few."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print after two passes of selection sort?",
+      "code": "int a[] = {29, 10, 14, 37, 13};\nint n = 5;\nfor (int i = 0; i < 2; i++) {\n    int mn = i;\n    for (int j = i + 1; j < n; j++)\n        if (a[j] < a[mn]) mn = j;\n    swap(a[i], a[mn]);\n}\nfor (int i = 0; i < n; i++) cout << a[i] << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "10 13 14 29 37",
+        "B": "10 13 14 37 29",
+        "C": "10 29 14 37 13",
+        "D": "10 14 29 37 13"
+      },
+      "answer": "B",
+      "explanation": "Pass 1: the minimum of the whole array is 10 (index 1); swap with a[0] to get 10 29 14 37 13. Pass 2: the minimum of 29 14 37 13 is 13 (index 4); swap with a[1] to get 10 13 14 37 29. Only two passes run, so 37 and 29 stay out of order.",
+      "why": {
+        "A": "This is the fully sorted array, which needs a fourth pass to swap 37 and 29.",
+        "B": "Correct: after two passes the array is 10 13 14 37 29.",
+        "C": "This is the array after only one pass.",
+        "D": "This shifts items right as insertion sort would; selection sort swaps instead."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print after one pass of bubble sort?",
+      "code": "int a[] = {5, 1, 4, 2, 8};\nint n = 5;\nfor (int j = 0; j < n - 1; j++)\n    if (a[j] > a[j + 1]) swap(a[j], a[j + 1]);\nfor (int i = 0; i < n; i++) cout << a[i] << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "1 2 4 5 8",
+        "B": "1 5 4 2 8",
+        "C": "1 4 2 5 8",
+        "D": "1 4 5 2 8"
+      },
+      "answer": "C",
+      "explanation": "Compare neighbours left to right: (5, 1) swap gives 1 5 4 2 8; (5, 4) swap gives 1 4 5 2 8; (5, 2) swap gives 1 4 2 5 8; (5, 8) no swap. The 5 bubbles along until it meets the larger 8.",
+      "why": {
+        "A": "This is fully sorted; 4 and 2 still need a second pass.",
+        "B": "This stops after the first swap; the pass continues to the end of the array.",
+        "C": "Correct: after one pass the array is 1 4 2 5 8.",
+        "D": "This stops after two swaps; 5 and 2 are also compared and swapped in this pass."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ brute-force subset-sum count print?",
+      "code": "int s[] = {3, 34, 4, 12, 5, 2};\nint n = 6, target = 9, ways = 0;\nfor (int mask = 0; mask < (1 << n); mask++) {\n    int sum = 0;\n    for (int i = 0; i < n; i++)\n        if (mask & (1 << i)) sum += s[i];\n    if (sum == target) ways++;\n}\ncout << ways;",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "64",
+        "D": "2"
+      },
+      "answer": "D",
+      "explanation": "The masks 0 to 63 cover all 2^6 subsets. Exactly two subsets sum to 9: {4, 5} and {3, 4, 2}. So ways = 2.",
+      "why": {
+        "A": "1 stops after finding one subset, but the loop counts every subset with sum 9.",
+        "B": "3 counts a subset such as {3, 5} = 8 or {2, 5} = 7 that does not reach 9.",
+        "C": "64 is the number of subsets examined, not the number that match.",
+        "D": "Correct: {4, 5} and {3, 4, 2} both sum to 9."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A backtracking solver finds every solution of the 4-queens puzzle (no two queens share a row, column or diagonal). How many solutions does it find?",
+      "options": {
+        "A": "2",
+        "B": "1",
+        "C": "4",
+        "D": "24"
+      },
+      "answer": "A",
+      "explanation": "With one queen per row, the only safe column orders are (2, 4, 1, 3) and its mirror (3, 1, 4, 2). Every other arrangement has two queens on a diagonal or column. So 4-queens has exactly 2 solutions.",
+      "why": {
+        "A": "Correct: (2, 4, 1, 3) and its mirror image (3, 1, 4, 2).",
+        "B": "1 forgets the mirror image, which is a different board.",
+        "C": "4 counts the rotations and reflections as extra boards, but there are only two distinct solutions.",
+        "D": "24 is 4!, the number of column orders tested, not the number that are safe."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A brute-force 4-queens solver places exactly one queen in each row, in any column, and then checks the board. How many complete boards does it check?",
+      "options": {
+        "A": "24",
+        "B": "256",
+        "C": "1,820",
+        "D": "16"
+      },
+      "answer": "B",
+      "explanation": "Each of the 4 rows has 4 column choices, chosen independently, so there are 4 x 4 x 4 x 4 = 4^4 = 256 boards. Also requiring different columns would cut this to 4! = 24.",
+      "why": {
+        "A": "24 is 4!, which also forces different columns; the stem allows any column.",
+        "B": "Correct: 4 choices in each of 4 rows gives 4^4 = 256.",
+        "C": "1,820 is C(16, 4), placing 4 queens on any 4 of the 16 cells with no row rule.",
+        "D": "16 is 4 x 4, the number of cells, not the number of boards."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Passwords use only lowercase letters a-z. How many times more guesses does a brute-force attacker need, in the worst case, for an 8-letter password than for a 6-letter one?",
+      "options": {
+        "A": "52 times as many",
+        "B": "2 times as many",
+        "C": "676 times as many",
+        "D": "1.33 times as many"
+      },
+      "answer": "C",
+      "explanation": "An 8-letter password has 26^8 possibilities and a 6-letter one has 26^6. The ratio is 26^8 / 26^6 = 26^2 = 676. Each extra character multiplies the work by 26, which is why length matters so much.",
+      "why": {
+        "A": "52 adds 26 per extra letter instead of multiplying by 26.",
+        "B": "2 counts the extra letters, as if the work grew linearly with length.",
+        "C": "Correct: 26^8 / 26^6 = 26^2 = 676.",
+        "D": "1.33 is 8 / 6, which treats the search space as proportional to length."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code is meant to count the subsets of {1, 2, 3} whose sum is 6. What does it print?",
+      "code": "int s[] = {1, 2, 3};\nint n = 3, ways = 0;\nfor (int mask = 0; mask < (1 << n) - 1; mask++) {\n    int sum = 0;\n    for (int i = 0; i < n; i++)\n        if (mask & (1 << i)) sum += s[i];\n    if (sum == 6) ways++;\n}\ncout << ways;",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "7",
+        "D": "0"
+      },
+      "answer": "D",
+      "explanation": "(1 << 3) - 1 = 7, so the loop runs mask = 0 to 6 and never tries mask 7 (binary 111), the full set {1, 2, 3}. That full set is the only subset with sum 6, so ways stays 0. The bound should be mask < (1 << n).",
+      "why": {
+        "A": "1 is the intended answer, but the loop stops before mask 7.",
+        "B": "2 wrongly counts {3} or {1, 2}, which sum to 3, not 6.",
+        "C": "7 is the number of masks visited, not the count of matches.",
+        "D": "Correct: the off-by-one bound skips mask 7, the only subset that sums to 6."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ brute-force closest-pair code print? (It prints the smallest squared distance.)",
+      "code": "int x[] = {0, 5, 1, 8};\nint y[] = {0, 4, 3, 8};\nint best = INT_MAX;\nfor (int i = 0; i < 4; i++)\n    for (int j = i + 1; j < 4; j++) {\n        int dx = x[i] - x[j], dy = y[i] - y[j];\n        best = min(best, dx * dx + dy * dy);\n    }\ncout << best;",
+      "lang": "cpp",
+      "options": {
+        "A": "10",
+        "B": "17",
+        "C": "41",
+        "D": "25"
+      },
+      "answer": "A",
+      "explanation": "Squared distances: (0,0)-(5,4) = 41; (0,0)-(1,3) = 1 + 9 = 10; (0,0)-(8,8) = 128; (5,4)-(1,3) = 16 + 1 = 17; (5,4)-(8,8) = 9 + 16 = 25; (1,3)-(8,8) = 49 + 25 = 74. The smallest is 10.",
+      "why": {
+        "A": "Correct: (0,0) and (1,3) give 1 + 9 = 10.",
+        "B": "17 is the pair (5,4)-(1,3), the second closest.",
+        "C": "41 is only the first pair checked, as if best were never updated.",
+        "D": "25 is the pair (5,4)-(8,8), which is farther than (0,0)-(1,3)."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "from itertools import permutations\nprint(len(list(permutations('abcd', 2))))",
+      "lang": "python",
+      "options": {
+        "A": "6",
+        "B": "12",
+        "C": "16",
+        "D": "24"
+      },
+      "answer": "B",
+      "explanation": "permutations('abcd', 2) lists ordered pairs of different letters: 4 choices for the first and 3 for the second, so 4 x 3 = 12. ('a', 'b') and ('b', 'a') are both included.",
+      "why": {
+        "A": "6 is combinations('abcd', 2), which treats ('a', 'b') and ('b', 'a') as one.",
+        "B": "Correct: 4 x 3 = 12 ordered pairs.",
+        "C": "16 is product('abcd', repeat=2), which also allows ('a', 'a').",
+        "D": "24 is 4!, the number of full-length permutations."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python brute-force count print?",
+      "code": "from itertools import product\nprint(sum(1 for b in product('01', repeat=4) if b.count('1') == 2))",
+      "lang": "python",
+      "options": {
+        "A": "16",
+        "B": "4",
+        "C": "6",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": "product('01', repeat=4) generates all 2^4 = 16 bit strings of length 4. Those with exactly two 1s are 0011, 0101, 0110, 1001, 1010, 1100: C(4, 2) = 6.",
+      "why": {
+        "A": "16 is the total number of strings generated before the filter.",
+        "B": "4 counts strings with exactly one 1 (or three 1s), not two.",
+        "C": "Correct: C(4, 2) = 6 strings have exactly two 1s.",
+        "D": "8 is half of 16, a guess that half the strings pass the filter."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Linear search runs on an array of 9 distinct elements, and the key is always present, equally likely at each position. What is the average number of comparisons?",
+      "options": {
+        "A": "4.5",
+        "B": "9",
+        "C": "4",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "If the key is at position k (1 to 9) the search makes k comparisons. The average is (1 + 2 + ... + 9) / 9 = 45 / 9 = 5, which is (n + 1) / 2.",
+      "why": {
+        "A": "4.5 is n / 2; the average of 1..n is (n + 1) / 2, not n / 2.",
+        "B": "9 is the worst case, when the key is in the last position.",
+        "C": "4 counts positions from 0 when averaging, but finding position 0 still takes one comparison.",
+        "D": "Correct: (1 + 2 + ... + 9) / 9 = 45 / 9 = 5."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? It counts character comparisons in naive string matching.",
+      "code": "string t = \"AAAAAB\", p = \"AAB\";\nint n = t.size(), m = p.size(), comps = 0;\nfor (int s = 0; s <= n - m; s++) {\n    int j = 0;\n    while (j < m) {\n        comps++;\n        if (t[s + j] != p[j]) break;\n        j++;\n    }\n}\ncout << comps;",
+      "lang": "cpp",
+      "options": {
+        "A": "12",
+        "B": "18",
+        "C": "4",
+        "D": "9"
+      },
+      "answer": "A",
+      "explanation": "There are 6 - 3 + 1 = 4 shifts. Shifts 0, 1 and 2 each match A, A and then fail on A against B: 3 comparisons each. Shift 3 matches all three letters: 3 comparisons. Total = 4 x 3 = 12, the worst case (n - m + 1) x m.",
+      "why": {
+        "A": "Correct: 4 shifts x 3 comparisons each = 12.",
+        "B": "18 is n x m = 6 x 3, which counts shifts that do not fit in the text.",
+        "C": "4 counts shifts, not character comparisons.",
+        "D": "9 leaves out the 3 comparisons at the successful final shift."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Knapsack capacity 7. Items (weight, value): A (3, 4), B (4, 5), C (2, 3), D (5, 8). Of the 16 subsets a brute-force solver examines, how many are feasible (total weight at most 7)?",
+      "options": {
+        "A": "8",
+        "B": "9",
+        "C": "16",
+        "D": "6"
+      },
+      "answer": "B",
+      "explanation": "Feasible: {} (0), {A} (3), {B} (4), {C} (2), {D} (5), {A, B} (7), {A, C} (5), {B, C} (6), {C, D} (7). That is 9. Every other subset weighs 8 or more, for example {A, D} = 8 and {A, B, C} = 9.",
+      "why": {
+        "A": "8 forgets the empty subset, which weighs 0 and is feasible.",
+        "B": "Correct: 9 subsets weigh 7 or less, counting the empty one.",
+        "C": "16 is the number of subsets examined, not the number that fit.",
+        "D": "6 leaves out subsets that fill the bag exactly, such as {A, B} and {C, D}."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-03",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Symmetric TSP on cities A, B, C, D: AB = 6, AC = 11, AD = 1, BC = 5, BD = 10, CD = 11. Nearest-neighbour from A builds A-D-B-C-A. What does brute force find?",
+      "options": {
+        "A": "Tour A-D-B-C-A of length 27, so nearest neighbour was already optimal",
+        "B": "Tour A-C-B-D-A of length 27, a different tour tied with nearest neighbour",
+        "C": "Tour A-B-C-D-A of length 23, which beats the nearest-neighbour tour of 27",
+        "D": "Tour A-B-D-C-A of length 23, which beats the nearest-neighbour tour of 27"
+      },
+      "answer": "C",
+      "explanation": "The three distinct tours are A-B-C-D-A = 6 + 5 + 11 + 1 = 23, A-B-D-C-A = 6 + 10 + 11 + 11 = 38 and A-C-B-D-A = 11 + 5 + 10 + 1 = 27. Nearest neighbour gives A-D (1), D-B (10), B-C (5), C-A (11) = 27. Brute force finds 23, so the greedy tour is 4 longer.",
+      "why": {
+        "A": "Taking the cheapest edge first (A-D) forces the costly D-B edge; brute force finds a shorter tour.",
+        "B": "A-C-B-D-A is just the reverse of the nearest-neighbour tour, so it is the same tour, not the optimum.",
+        "C": "Correct: A-B-C-D-A = 23 is the shortest of the three distinct tours.",
+        "D": "A-B-D-C-A actually costs 6 + 10 + 11 + 11 = 38; the 23 belongs to A-B-C-D-A."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A brute-force algorithm checks 2^n subsets and takes 1 second for n = 20. About how long does it take for n = 30 on the same machine?",
+      "options": {
+        "A": "About 1.5 seconds",
+        "B": "About 10 seconds",
+        "C": "About 12 days",
+        "D": "About 17 minutes"
+      },
+      "answer": "D",
+      "explanation": "Each extra item doubles the work, so 10 more items multiply it by 2^10 = 1,024. 1,024 seconds is about 17 minutes.",
+      "why": {
+        "A": "1.5 seconds scales by 30 / 20, as if the time grew linearly with n.",
+        "B": "10 seconds adds 1 second per extra item instead of doubling.",
+        "C": "12 days is about 2^20 seconds, which scales by 2^20 instead of 2^10.",
+        "D": "Correct: 2^30 / 2^20 = 1,024 times longer, about 1,024 s = 17 minutes."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A brute-force permutation search takes about n! steps and needs 1 second for n = 10. About how long does it take for n = 12?",
+      "options": {
+        "A": "About 132 seconds",
+        "B": "About 4 seconds",
+        "C": "About 1.2 seconds",
+        "D": "About 2 hours"
+      },
+      "answer": "A",
+      "explanation": "12! / 10! = 12 x 11 = 132, so the work grows 132 times: about 132 seconds, a little over 2 minutes.",
+      "why": {
+        "A": "Correct: 12! / 10! = 12 x 11 = 132.",
+        "B": "4 seconds treats the growth as 2^n (two more items, doubled twice).",
+        "C": "1.2 seconds scales by 12 / 10, as if n! grew linearly.",
+        "D": "2 hours multiplies by far too much; only the two new factors 11 and 12 are added."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A machine checks 10^9 subsets per second, and a brute-force search over all 2^n subsets must finish within 1 minute. What is the largest n that fits?",
+      "options": {
+        "A": "36",
+        "B": "35",
+        "C": "60",
+        "D": "30"
+      },
+      "answer": "B",
+      "explanation": "One minute allows 60 x 10^9 = 6 x 10^10 subsets. 2^35 = 34,359,738,368 (about 3.4 x 10^10) fits, but 2^36 = 68,719,476,736 (about 6.9 x 10^10) does not. So n = 35.",
+      "why": {
+        "A": "2^36 is about 6.9 x 10^10, just over the 6 x 10^10 budget.",
+        "B": "Correct: 2^35 is about 3.4 x 10^10, under the 6 x 10^10 limit.",
+        "C": "60 confuses the 60 seconds with n; 2^60 is about 10^18.",
+        "D": "30 is the 1-second limit (2^30 is about 10^9), not the 1-minute one."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A machine checks 10^9 permutations per second, and a brute-force search over all n! permutations must finish within 1 minute. What is the largest n that fits?",
+      "options": {
+        "A": "14",
+        "B": "12",
+        "C": "13",
+        "D": "35"
+      },
+      "answer": "C",
+      "explanation": "The budget is 6 x 10^10 permutations. 13! = 6,227,020,800 (about 6.2 x 10^9) fits; 14! = 87,178,291,200 (about 8.7 x 10^10) is too many. So n = 13.",
+      "why": {
+        "A": "14! is about 8.7 x 10^10, above 6 x 10^10.",
+        "B": "12! also fits, but 13! fits too, so 12 is not the largest.",
+        "C": "Correct: 13! is about 6.2 x 10^9, inside the budget.",
+        "D": "35 is the answer for 2^n; n! grows much faster than 2^n."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Branch and bound, 0/1 knapsack, capacity 10. Items sorted by value/weight: 1 (w 4, v 40), 2 (w 7, v 42), 3 (w 5, v 25), 4 (w 3, v 12). The bound fills the bag greedily by ratio, taking a fraction of the first item that does not fit. What is the root's bound?",
+      "options": {
+        "A": "100",
+        "B": "82",
+        "C": "65",
+        "D": "76"
+      },
+      "answer": "D",
+      "explanation": "Take item 1 whole (w 4, v 40). 6 units of space remain and item 2 weighs 7, so take 6/7 of it: 42 x 6/7 = 36. Bound = 40 + 36 = 76. No real solution can be worth more than 76.",
+      "why": {
+        "A": "100 is capacity x best ratio (10 x 10), a looser bound than the fractional one asked for.",
+        "B": "82 takes items 1 and 2 whole (40 + 42), ignoring that their weight 11 exceeds 10.",
+        "C": "65 is the true best answer (items 1 and 3), not the optimistic root bound.",
+        "D": "Correct: 40 + 42 x 6/7 = 40 + 36 = 76."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Backtracking for subset sum: items {3, 5, 6, 7}, target 15. It tries \"include\" before \"exclude\" and prunes when the sum would go over 15. Which solution does it find first?",
+      "options": {
+        "A": "{3, 5, 7}",
+        "B": "{3, 5, 6}",
+        "C": "{5, 6, 7}",
+        "D": "{3, 6, 7}"
+      },
+      "answer": "A",
+      "explanation": "Include 3 (3), include 5 (8), include 6 (14). Adding 7 gives 21 > 15, so prune; 14 is not 15 and no items remain, so back up. Exclude 6 and include 7: 3 + 5 + 7 = 15. The first solution found is {3, 5, 7}.",
+      "why": {
+        "A": "Correct: after 3 + 5 + 6 fails, swapping 6 for 7 reaches exactly 15.",
+        "B": "{3, 5, 6} sums to 14, not 15; it is the first branch explored, not a solution.",
+        "C": "{5, 6, 7} sums to 18, which is over the target.",
+        "D": "{3, 6, 7} sums to 16, which is over the target."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Selection sort runs on an array of 8 numbers that is ALREADY sorted. How many element comparisons does it make?",
+      "options": {
+        "A": "7",
+        "B": "28",
+        "C": "0",
+        "D": "64"
+      },
+      "answer": "B",
+      "explanation": "Selection sort always scans the whole unsorted part to find its minimum, whatever the input order: 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28 = 8 x 7 / 2. Being sorted does not let it stop early.",
+      "why": {
+        "A": "7 is bubble sort with an early-exit flag on sorted input; selection sort has no such shortcut.",
+        "B": "Correct: 8 x 7 / 2 = 28, the same for every input order.",
+        "C": "0 assumes sorted input needs no checks, but selection sort cannot know it is sorted without comparing.",
+        "D": "64 is 8 x 8, the rough n^2 bound, not the exact count."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ bubble sort with an early-exit flag print?",
+      "code": "int a[] = {2, 1, 3, 4, 5, 6};\nint n = 6, comps = 0;\nfor (int pass = 0; pass < n - 1; pass++) {\n    bool swapped = false;\n    for (int j = 0; j < n - 1 - pass; j++) {\n        comps++;\n        if (a[j] > a[j + 1]) { swap(a[j], a[j + 1]); swapped = true; }\n    }\n    if (!swapped) break;\n}\ncout << comps;",
+      "lang": "cpp",
+      "options": {
+        "A": "15",
+        "B": "5",
+        "C": "9",
+        "D": "10"
+      },
+      "answer": "C",
+      "explanation": "Pass 0 makes 5 comparisons and swaps 2 and 1, so swapped is true. Pass 1 makes 4 comparisons and swaps nothing, so the loop breaks. Total = 5 + 4 = 9.",
+      "why": {
+        "A": "15 is n(n - 1)/2, the count with no early exit.",
+        "B": "5 stops after the first pass, but the flag can only see the array is sorted after a pass with no swaps.",
+        "C": "Correct: 5 comparisons in pass 0 plus 4 in pass 1 = 9.",
+        "D": "10 assumes pass 1 also compares 5 pairs, but each pass compares one pair fewer."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Text and pattern lengths are fixed at n = 1,000 and m = 10. Which input makes naive string matching do the most character comparisons?",
+      "options": {
+        "A": "Text of 1,000 a's, pattern of one b followed by nine a's",
+        "B": "Random letters in the text and a random pattern of 10 letters",
+        "C": "Text of 1,000 a's, pattern of ten a's, stopping at the first match",
+        "D": "Text of 1,000 a's, pattern of nine a's followed by one b"
+      },
+      "answer": "D",
+      "explanation": "With 9 a's then b, every one of the 991 shifts matches 9 characters before failing on the 10th, so each shift costs the full m = 10 comparisons: 9,910 in total, the worst case. With b first, each shift fails at once (991 comparisons). Random text usually fails within one or two characters.",
+      "why": {
+        "A": "Putting b first makes every shift fail on its first comparison, the best case.",
+        "B": "Random strings usually mismatch on the first or second character, so the cost is near n.",
+        "C": "Stopping at the first match ends the search at shift 0 after only 10 comparisons.",
+        "D": "Correct: every shift compares all 10 characters before the mismatch at the end."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code is meant to print the smallest squared distance between two of the three points. What does it actually print?",
+      "code": "int x[] = {2, 7, 4};\nint y[] = {1, 1, 5};\nint best = INT_MAX;\nfor (int i = 0; i < 3; i++)\n    for (int j = 0; j < 3; j++) {\n        int dx = x[i] - x[j], dy = y[i] - y[j];\n        best = min(best, dx * dx + dy * dy);\n    }\ncout << best;",
+      "lang": "cpp",
+      "options": {
+        "A": "0",
+        "B": "20",
+        "C": "25",
+        "D": "4"
+      },
+      "answer": "A",
+      "explanation": "The inner loop starts at j = 0, so when j == i a point is compared with itself and the squared distance is 0. best becomes 0 and can never rise again. The intended answer is 20 (points (2,1) and (4,5): 4 + 16). The fix is to start j at i + 1.",
+      "why": {
+        "A": "Correct: comparing a point with itself gives distance 0, which becomes the minimum.",
+        "B": "20 is the intended answer, but the self-comparison bug overrides it.",
+        "C": "25 is the distance between (2,1) and (7,1), which is not even the true minimum.",
+        "D": "4 is only the dx squared part of the (2,1)-(4,5) pair, without the dy squared part."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A student uses next_permutation to count all orders of three items. What does this C++ code print?",
+      "code": "int a[] = {2, 1, 3};\nint count = 0;\ndo {\n    count++;\n} while (next_permutation(a, a + 3));\ncout << count;",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "4",
+        "C": "3",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "next_permutation steps to the next order in dictionary order and returns false after the last one (3 2 1). Starting from 2 1 3, the orders visited are 213, 231, 312, 321: 4 in all. To enumerate all 3! = 6, the array must be sorted first.",
+      "why": {
+        "A": "6 = 3! would need the array to start sorted as 1 2 3.",
+        "B": "Correct: 213, 231, 312, 321 are visited, so count = 4.",
+        "C": "3 forgets that the do-while counts the starting order before the first call.",
+        "D": "5 counts one order too many; nothing comes after 3 2 1."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ brute-force knapsack print?",
+      "code": "int w[] = {2, 3, 4, 5}, v[] = {3, 4, 5, 6};\nint n = 4, cap = 6, feasible = 0, best = 0;\nfor (int mask = 0; mask < (1 << n); mask++) {\n    int tw = 0, tv = 0;\n    for (int i = 0; i < n; i++)\n        if (mask & (1 << i)) { tw += w[i]; tv += v[i]; }\n    if (tw <= cap) { feasible++; best = max(best, tv); }\n}\ncout << feasible << \" \" << best;",
+      "lang": "cpp",
+      "options": {
+        "A": "16 8",
+        "B": "7 9",
+        "C": "7 8",
+        "D": "6 8"
+      },
+      "answer": "C",
+      "explanation": "Subsets with weight <= 6: {} (0), {2}, {3}, {4}, {5}, {2, 3} (5) and {2, 4} (6), so feasible = 7. Their values are 0, 3, 4, 5, 6, 7 and 8, so best = 8 from weights {2, 4}.",
+      "why": {
+        "A": "16 is the number of masks tried, but only feasible subsets are counted.",
+        "B": "9 is weights {3, 4} (values 4 + 5), whose weight 7 exceeds the capacity 6.",
+        "C": "Correct: 7 subsets fit and the best of them, weights {2, 4}, is worth 8.",
+        "D": "6 leaves out the empty subset, which mask 0 counts as feasible."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Input size n = 1,000 and the machine does about 10^9 simple steps per second. Which brute-force method is still practical?",
+      "options": {
+        "A": "Knapsack by checking every subset of the 1,000 items",
+        "B": "Sorting by trying every order until one is sorted",
+        "C": "TSP by checking every tour through the 1,000 cities",
+        "D": "Closest pair by checking all pairs of the 1,000 points"
+      },
+      "answer": "D",
+      "explanation": "All pairs is 1,000 x 999 / 2 = 499,500 distance checks, done in well under a second. Every subset is 2^1000, and every order or tour is about 1,000!, both astronomically large, so those searches can never finish.",
+      "why": {
+        "A": "2^1000 is about 10^301 subsets, far beyond any computer.",
+        "B": "There are 1,000! orders, so permutation sort is hopeless even though sorting itself is easy.",
+        "C": "999! tours is even larger than 2^1000, so exhaustive TSP is impossible here.",
+        "D": "Correct: about 5 x 10^5 pair checks take under a millisecond."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A team has written a fast, clever algorithm for a scheduling problem. They also have a slow brute-force solver for it. What is the best use of the brute-force solver?",
+      "options": {
+        "A": "Run both on many small random inputs and check that their answers always agree",
+        "B": "Delete it, because a slower algorithm has no value once a faster one exists",
+        "C": "Ship it as the main solver, because brute force is correct for every input size",
+        "D": "Use it only on the largest inputs, where the clever method is most likely wrong"
+      },
+      "answer": "A",
+      "explanation": "Brute force is always correct but slow, so it makes a perfect test oracle on small inputs. Any mismatch with the clever algorithm reveals a bug in the clever one. It should not be shipped for large inputs, where it would never finish.",
+      "why": {
+        "A": "Correct: brute force is a trusted reference answer for small test cases.",
+        "B": "The slow solver still has value as a correctness check for the fast one.",
+        "C": "Being correct does not make it usable: its running time explodes on large inputs.",
+        "D": "On the largest inputs brute force is the method that cannot finish, so it cannot check anything there."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Brute force for the assignment problem gives 4 workers to 4 jobs in every possible way. Adding up the 4 costs of one assignment takes 3 additions. How many additions does the whole search make?",
+      "options": {
+        "A": "96",
+        "B": "72",
+        "C": "48",
+        "D": "12"
+      },
+      "answer": "B",
+      "explanation": "There are 4! = 24 assignments. Each total of 4 costs needs 3 additions, so the search makes 24 x 3 = 72 additions.",
+      "why": {
+        "A": "96 is 24 x 4, one addition per cost instead of 3 per total.",
+        "B": "Correct: 4! x 3 = 24 x 3 = 72.",
+        "C": "48 is 16 x 3, using 4^2 cells instead of the 24 permutations.",
+        "D": "12 is 4 x 3, as if only one assignment per worker were tried."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Naive string matching costs (n - m + 1) x m comparisons in the worst case. If the pattern length is m = n/2, what is the worst-case growth?",
+      "options": {
+        "A": "Theta(n)",
+        "B": "Theta(n log n)",
+        "C": "Theta(n^2)",
+        "D": "Theta(n^3)"
+      },
+      "answer": "C",
+      "explanation": "Substitute m = n/2: (n - n/2 + 1) x n/2 = (n/2 + 1) x n/2, which is about n^2/4. Dropping the constant 1/4 gives Theta(n^2).",
+      "why": {
+        "A": "Theta(n) would need m to be a constant; here m grows with n.",
+        "B": "No halving or tree structure appears, so there is no log n factor.",
+        "C": "Correct: (n/2 + 1) x n/2 is about n^2/4, which is Theta(n^2).",
+        "D": "The formula multiplies only two terms that grow like n, not three."
+      },
+      "topic": "Brute force"
+    },
+    {
+      "id": "s03-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Brute-force convex hull on 6 points tests each pair as a possible edge, checking which side of the line each of the other 4 points lies on. How many side tests does it make?",
+      "options": {
+        "A": "120",
+        "B": "90",
+        "C": "36",
+        "D": "60"
+      },
+      "answer": "D",
+      "explanation": "There are 6 x 5 / 2 = 15 pairs. For each pair the other 6 - 2 = 4 points are tested, so 15 x 4 = 60 side tests.",
+      "why": {
+        "A": "120 is 30 x 4, counting each pair in both directions.",
+        "B": "90 is 15 x 6, which also tests the two endpoints of the line against it.",
+        "C": "36 is 6 x 6, which counts points against points with no pairs involved.",
+        "D": "Correct: 15 pairs x 4 other points = 60."
+      },
+      "topic": "Brute force"
+    }
+  ]
+}

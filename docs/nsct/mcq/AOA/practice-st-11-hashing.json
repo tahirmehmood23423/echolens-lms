@@ -1,0 +1,1474 @@
+{
+  "course": "AOA",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s11-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A separate-chaining hash table has m = 16 slots and holds 12 keys. Six more distinct keys are inserted and the table is not resized. What is the new load factor?",
+      "options": {
+        "A": "1.125",
+        "B": "0.75",
+        "C": "1.0, since α is capped at 1",
+        "D": "0.889"
+      },
+      "answer": "A",
+      "explanation": "The load factor is α = n / m. After the inserts n = 12 + 6 = 18 and m is still 16, so α = 18 / 16 = 1.125. With chaining this is allowed: it just means the lists hold 1.125 keys on average.",
+      "why": {
+        "A": "Correct: 18 keys over 16 slots gives 18 / 16 = 1.125.",
+        "B": "0.75 is the old value 12 / 16, before the six new keys arrived.",
+        "C": "Only open addressing is capped at 1; chaining lists can hold any number of keys.",
+        "D": "0.889 is 16 / 18, the fraction turned upside down (m / n instead of n / m)."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "The expected search cost for separate chaining is written Θ(1 + α), not Θ(α). What does the '1' stand for?",
+      "options": {
+        "A": "The cost of resizing the table, which is spread over all of the searches as one unit",
+        "B": "Computing h(k) and reaching the slot, paid even when the table is nearly empty",
+        "C": "The first key in each list, which is always the key being searched for",
+        "D": "A correction that matters only when α is larger than 1"
+      },
+      "answer": "B",
+      "explanation": "Even if a list is empty, a search still has to compute h(k) and look at slot h(k). That fixed step is the '1'. The α part is the average list length that is walked. Without the 1, Θ(α) would wrongly claim that a search in an almost empty table (α near 0) costs almost nothing.",
+      "why": {
+        "A": "Resizing is an insert cost, analysed separately as amortised work, not part of the search bound.",
+        "B": "Correct: hashing and jumping to the slot is a fixed cost independent of α.",
+        "C": "The searched key can be anywhere in its list, or absent; it is not always first.",
+        "D": "The 1 matters most when α is small; for large α the α term dominates."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Keys are 6-digit numbers from 000000 to 999999. A hash table has 500 slots and uses some fixed hash function h. What is guaranteed, whatever h is?",
+      "options": {
+        "A": "Some slot is the home of at least 500 of the possible keys",
+        "B": "A well-designed h can give every possible key its own slot",
+        "C": "Some slot is the home of at least 2,000 of the possible keys",
+        "D": "Collisions can only happen once more than 500 keys are stored"
+      },
+      "answer": "C",
+      "explanation": "There are 10^6 possible keys and only 500 slots. By the pigeonhole principle at least one slot receives at least 10^6 / 500 = 2,000 of them. So for any fixed h there is a set of 2,000 keys that all collide, and an attacker who knows h can use exactly those keys.",
+      "why": {
+        "A": "500 is the table size, not the number of keys per slot; the count is 10^6 / 500.",
+        "B": "With far more possible keys than slots, no function can avoid sharing (pigeonhole).",
+        "C": "Correct: 1,000,000 / 500 = 2,000 keys must share some slot.",
+        "D": "Two stored keys can collide at any time; even the second insert can collide."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ program inserts keys with linear probing into a table of size 8 (-1 means empty). What does it print?",
+      "code": "int main() {\n    int m = 8;\n    vector<int> t(m, -1);\n    int keys[] = {16, 24, 9, 31, 7};\n    for (int k : keys) {\n        int i = k % m;\n        while (t[i] != -1) i = (i + 1) % m;\n        t[i] = k;\n    }\n    for (int x : t) cout << x << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "16 24 9 -1 -1 -1 -1 31",
+        "B": "24 9 -1 -1 -1 -1 -1 7",
+        "C": "7 16 24 9 -1 -1 -1 31",
+        "D": "16 24 9 7 -1 -1 -1 31"
+      },
+      "answer": "D",
+      "explanation": "16 % 8 = 0 goes to slot 0. 24 % 8 = 0 is taken, so it goes to slot 1. 9 % 8 = 1 is taken, so slot 2. 31 % 8 = 7 goes to slot 7. 7 % 8 = 7 is taken; (7 + 1) % 8 wraps to 0, then 1 and 2 are taken too, so 7 lands in slot 3 after 5 probes.",
+      "why": {
+        "A": "This loses 7, as if probing stopped at the end of the array instead of wrapping to slot 0.",
+        "B": "This overwrites a full slot instead of probing, so 24 replaces 16 and 7 replaces 31.",
+        "C": "This shifts every key right instead of probing; existing keys never move.",
+        "D": "Correct: 7 wraps from slot 7 to 0, then walks 0, 1, 2 and stops at slot 3."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A separate-chaining table holds n = 900 keys in m = 300 slots and satisfies simple uniform hashing. On average, how many list nodes does an unsuccessful search compare against?",
+      "options": {
+        "A": "3",
+        "B": "1.5",
+        "C": "4",
+        "D": "0.33"
+      },
+      "answer": "A",
+      "explanation": "α = 900 / 300 = 3. An unsuccessful search must walk the entire list in the key's slot, and under simple uniform hashing the average list length is α = 3. The total cost is Θ(1 + α), about 4 steps, but only 3 of those steps are comparisons with list nodes.",
+      "why": {
+        "A": "Correct: a miss walks the whole list, whose average length is α = 3.",
+        "B": "1.5 is α / 2, which is the rough extra cost of a successful search, not a miss.",
+        "C": "4 adds the hashing step, which is not a comparison with a list node.",
+        "D": "0.33 is m / n, the load factor turned upside down."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "An open-addressing table follows the uniform hashing assumption and has load factor α = 0.6. About how many probes does an unsuccessful search take?",
+      "options": {
+        "A": "1.67",
+        "B": "2.5",
+        "C": "1.53",
+        "D": "3.63"
+      },
+      "answer": "B",
+      "explanation": "Under uniform hashing an unsuccessful search expects about 1 / (1 − α) probes: every probe finds a full slot with probability about α, so the count is 1 + α + α² + … = 1 / (1 − α) = 1 / 0.4 = 2.5.",
+      "why": {
+        "A": "1.67 is 1 / α; the formula divides by the fraction of empty slots, 1 − α.",
+        "B": "Correct: 1 / (1 − 0.6) = 1 / 0.4 = 2.5 probes.",
+        "C": "1.53 is the successful-search value (1/α) ln(1/(1 − α)), which is cheaper.",
+        "D": "3.63 is Knuth's linear probing estimate ½(1 + 1/(1 − α)²), not uniform hashing."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A chaining table uses the fixed function h(k) = k mod 100. An attacker inserts n keys 100, 200, 300, …, 100n, and each insert first scans its list to reject duplicates. What is the total cost of the n inserts?",
+      "options": {
+        "A": "Θ(n), since chaining puts each new key at the head of its list",
+        "B": "Θ(n log n), since each list is kept sorted for binary search",
+        "C": "Θ(n²), since all keys share slot 0 and each insert scans the growing list",
+        "D": "Θ(n), since the table can resize and spread the keys out"
+      },
+      "answer": "C",
+      "explanation": "Every key is a multiple of 100, so k mod 100 = 0 for all of them. The i-th insert compares against the i − 1 keys already in slot 0, giving 0 + 1 + … + (n − 1) = n(n − 1)/2 = Θ(n²). Inserting at the head is O(1) only when the duplicate check is skipped.",
+      "why": {
+        "A": "Head insertion is O(1) only without the duplicate check described in the stem.",
+        "B": "Plain chained lists are not sorted, and binary search does not work on a linked list.",
+        "C": "Correct: one list of growing length gives n(n − 1)/2 comparisons in total.",
+        "D": "h is fixed at k mod 100, so even a bigger array still puts every key in slot 0."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A service stores 10^6 integer keys and must answer: 'given x, return the smallest stored key greater than x'. What does this query cost in a hash table and in a balanced BST?",
+      "options": {
+        "A": "Hash table O(1) by hashing x + 1; balanced BST O(log n)",
+        "B": "Both O(log n), since hashing keeps the keys roughly in sorted order",
+        "C": "Hash table O(log n) with probing; balanced BST O(n)",
+        "D": "Hash table O(n) by scanning all keys; balanced BST O(log n)"
+      },
+      "answer": "D",
+      "explanation": "A good hash function scatters neighbouring keys to unrelated slots on purpose, so the table holds no order information and a successor query must check every key: O(n). A balanced BST walks one root-to-leaf path to find the successor: O(log n).",
+      "why": {
+        "A": "Hashing x + 1 only finds x + 1 itself; the successor might be x + 500.",
+        "B": "Hashing deliberately scatters keys; it keeps no sorted order at all.",
+        "C": "Probing does not give logarithmic order queries, and a balanced BST is O(log n).",
+        "D": "Correct: hashing destroys order, while a BST finds the successor along one path."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Double hashing uses m = 11, h1(k) = k mod 11, h2(k) = 1 + (k mod 10), and probe i at (h1(k) + i·h2(k)) mod 11. What are the first four slots probed for key 37?",
+      "options": {
+        "A": "4, 1, 9, 6",
+        "B": "4, 5, 6, 7",
+        "C": "4, 12, 20, 28",
+        "D": "4, 5, 8, 2"
+      },
+      "answer": "A",
+      "explanation": "h1(37) = 37 mod 11 = 4 and h2(37) = 1 + 7 = 8. The probes are 4, (4 + 8) mod 11 = 1, (4 + 16) mod 11 = 9, (4 + 24) mod 11 = 6. Each key gets its own step size, which breaks up clusters.",
+      "why": {
+        "A": "Correct: start at 4 and jump by 8 each time, wrapping mod 11.",
+        "B": "4, 5, 6, 7 uses step 1, which is linear probing, not the step h2(37) = 8.",
+        "C": "These are 4 + 8i without the mod 11; slots 12 to 28 do not exist.",
+        "D": "4, 5, 8, 2 adds i² each time, which is quadratic probing."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Quadratic probing uses m = 13 and probe i at (h(k) + i²) mod 13. A key has home slot 9. Which slot is probed at i = 3?",
+      "options": {
+        "A": "Slot 12",
+        "B": "Slot 5",
+        "C": "Slot 18",
+        "D": "Slot 0"
+      },
+      "answer": "B",
+      "explanation": "The probes are i = 0: 9; i = 1: 10; i = 2: 13 mod 13 = 0; i = 3: (9 + 9) mod 13 = 18 mod 13 = 5. Quadratic probing jumps further each time and wraps around the table.",
+      "why": {
+        "A": "12 is 9 + 3, the linear probing step, not 9 + 3².",
+        "B": "Correct: (9 + 3²) mod 13 = 18 mod 13 = 5.",
+        "C": "18 forgets to wrap with mod 13; the table only has slots 0 to 12.",
+        "D": "0 is the probe for i = 2, one step too early."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Keys are hashed uniformly into a table of 4,000,000 slots. About how many keys are needed before the chance of at least one collision reaches 50%?",
+      "options": {
+        "A": "About 2,000,000",
+        "B": "About 2,772,589",
+        "C": "About 2,355",
+        "D": "About 40,000"
+      },
+      "answer": "C",
+      "explanation": "By the birthday bound, the 50% point is near n ≈ √(2 m ln 2) ≈ 1.18 √m. Here √(4,000,000) = 2,000, so n ≈ 1.18 × 2,000 ≈ 2,355. That is less than 0.06% of the table, so collisions appear long before the table is full.",
+      "why": {
+        "A": "Half the table is the intuitive guess, but pairs of keys grow like n², so collisions come far sooner.",
+        "B": "2,772,589 is m ln 2, which forgets the square root in the birthday bound.",
+        "C": "Correct: √(2 × 4,000,000 × ln 2) ≈ 2,355 keys.",
+        "D": "40,000 is 1% of the slots; the threshold grows like √m, not like a fixed fraction of m."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "H is a universal family of hash functions into m = 50 slots. Two different fixed keys x and y are chosen in advance. What is the most that Pr[h(x) = h(y)] can be?",
+      "options": {
+        "A": "0, because universal hashing never collides",
+        "B": "1/2, since the keys either collide or they do not",
+        "C": "1/2500, since each key picks its slot separately",
+        "D": "1/50, over the random choice of h from H"
+      },
+      "answer": "D",
+      "explanation": "The definition of a universal family is: for any two distinct keys x and y, at most a 1/m fraction of the functions in H make them collide. With m = 50 that is 1/50 = 0.02. The probability is over the random choice of h, not over the keys.",
+      "why": {
+        "A": "Collisions still happen; universality only bounds how often, at 1/m.",
+        "B": "Two outcomes are not equally likely; the bound comes from the family, not from counting outcomes.",
+        "C": "1/2500 is the chance both keys land in one particular slot; any shared slot counts.",
+        "D": "Correct: universality means Pr[h(x) = h(y)] ≤ 1/m = 1/50."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "60 keys are hashed uniformly and independently into 500 slots. What is the expected number of pairs of keys that collide?",
+      "options": {
+        "A": "3.54",
+        "B": "0.12",
+        "C": "7.08",
+        "D": "1,770"
+      },
+      "answer": "A",
+      "explanation": "There are C(60, 2) = 60 × 59 / 2 = 1,770 pairs of keys. Each pair lands in the same slot with probability 1/500. By linearity of expectation the expected number of colliding pairs is 1,770 / 500 = 3.54, even though α is only 0.12.",
+      "why": {
+        "A": "Correct: 1,770 pairs × 1/500 = 3.54 expected colliding pairs.",
+        "B": "0.12 is the load factor 60 / 500, not a count of colliding pairs.",
+        "C": "7.08 uses 60 × 59 without halving, counting every pair twice.",
+        "D": "1,770 is the number of pairs; it must still be multiplied by the 1/500 chance."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ program counts the probes used by each linear-probing insert (table size 10, -1 means empty). What does it print?",
+      "code": "int main() {\n    int m = 10, total = 0;\n    vector<int> t(m, -1);\n    int keys[] = {41, 51, 61, 2, 72};\n    for (int k : keys) {\n        int i = k % m, probes = 1;\n        while (t[i] != -1) { i = (i + 1) % m; probes++; }\n        t[i] = k;\n        total += probes;\n    }\n    cout << total << \" \" << (double)total / 5;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "9 1.8",
+        "B": "13 2.6",
+        "C": "8 1.6",
+        "D": "13 2"
+      },
+      "answer": "B",
+      "explanation": "41 goes to slot 1 (1 probe). 51 tries 1, then 2 (2 probes). 61 tries 1, 2, 3 (3 probes). 2 has home 2, which is taken, so 2, 3, 4 (3 probes). 72 has home 2 and tries 2, 3, 4, 5 (4 probes). Total 1 + 2 + 3 + 3 + 4 = 13, average 13 / 5 = 2.6. Key 2 never shared a home with 41, yet it paid for the cluster: primary clustering.",
+      "why": {
+        "A": "9 counts only clashes with keys of the same home, but 2 also has to pass 51 and 61 in the cluster.",
+        "B": "Correct: probes 1, 2, 3, 3, 4 add up to 13, and 13 / 5 = 2.6.",
+        "C": "8 gives 2 and 72 one probe each, as if slot 2 were free; 51 already took it.",
+        "D": "The cast to double happens before the division, so 13 / 5 prints 2.6, not 2."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A table using h(k) = k mod m grows from m = 8 to m = 16. Why must every key be re-inserted instead of copied to the same index in the new array?",
+      "options": {
+        "A": "The old array is freed, so its index numbers are no longer valid places in memory",
+        "B": "Copying keeps the keys in sorted order, which a hash table must avoid",
+        "C": "The home slot k mod m depends on m, so many keys now belong in different slots",
+        "D": "Re-inserting is only needed when the table uses chaining, not open addressing"
+      },
+      "answer": "C",
+      "explanation": "With m = 8, key 13 lives in slot 13 mod 8 = 5. With m = 16 a search for 13 looks in 13 mod 16 = 13. If 13 had been copied to index 5, the search would miss it. So each key's home is recomputed with the new m, which is why one resize costs Θ(n).",
+      "why": {
+        "A": "Index positions are not tied to the old memory block; the issue is the hash formula.",
+        "B": "Copying by index would not sort anything; hash tables never store keys in sorted order.",
+        "C": "Correct: h depends on m, so homes change and searches would look in the wrong place.",
+        "D": "Both methods compute homes with k mod m, so both must recompute after a resize."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A chaining table starts with m = 2 and doubles m just before an insert that would make n exceed m; every key is moved on each resize. 20 keys are inserted. How many key moves happen in total?",
+      "options": {
+        "A": "62",
+        "B": "20",
+        "C": "16",
+        "D": "30"
+      },
+      "answer": "D",
+      "explanation": "Resizes happen before the 3rd insert (move 2 keys, m becomes 4), the 5th (move 4, m = 8), the 9th (move 8, m = 16) and the 17th (move 16, m = 32). Total moves = 2 + 4 + 8 + 16 = 30, which is less than 2 per key: doubling makes resizing O(1) amortised.",
+      "why": {
+        "A": "62 also adds a move of 32 keys, but m = 32 is never outgrown with only 20 keys.",
+        "B": "20 counts each key once, but early keys are moved several times.",
+        "C": "16 counts only the largest resize and forgets the earlier ones.",
+        "D": "Correct: 2 + 4 + 8 + 16 = 30 moves."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A linear-probing table has m = 12 slots. Slots 4, 5 and 6 are full and all the others are empty. A new key's home slot is uniformly random. What is the probability that it ends up in slot 7?",
+      "options": {
+        "A": "1/3",
+        "B": "1/12",
+        "C": "1/9",
+        "D": "1/4"
+      },
+      "answer": "A",
+      "explanation": "The key lands in slot 7 if its home is 4, 5 or 6 (it walks to the end of the cluster) or 7 itself. That is 4 of the 12 homes, so the probability is 4/12 = 1/3. A slot far from any cluster gets only 1/12. A cluster of length L grows with probability (L + 1)/m: this is primary clustering.",
+      "why": {
+        "A": "Correct: homes 4, 5, 6 and 7 all end in slot 7: 4/12 = 1/3.",
+        "B": "1/12 is right only for an empty slot that is not just after a cluster.",
+        "C": "1/9 shares the chance among the 9 empty slots, ignoring that the cluster funnels keys to slot 7.",
+        "D": "1/4 counts the 4 homes but divides by 16, not by the 12 slots."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which open-addressing method can produce about m² different probe sequences in a table of size m, which is why it comes closest to uniform hashing?",
+      "options": {
+        "A": "Linear probing, since every key can start from any of the m slots",
+        "B": "Double hashing, since each pair h1(k), h2(k) gives its own sequence",
+        "C": "Quadratic probing, since the squares give a brand new jump size at every step",
+        "D": "Separate chaining, since each slot keeps its own list of keys"
+      },
+      "answer": "B",
+      "explanation": "In linear and quadratic probing the whole sequence is fixed by the home slot, so there are only m sequences. In double hashing the start h1(k) (m choices) and the step h2(k) (about m choices) are independent, so there are about m² sequences, and keys with the same home usually take different paths.",
+      "why": {
+        "A": "The start alone fixes the whole linear sequence, so there are only m sequences.",
+        "B": "Correct: start and step are chosen independently, giving about m × m sequences.",
+        "C": "The jumps are the same squares for every key, so the home again fixes the sequence: m choices.",
+        "D": "Chaining does not probe at all; keys stay in their home slot's list."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ program counts how many different slots the keys 4, 8, 12, …, 48 use with h(k) = k % m, for m = 16 and for m = 17. What does it print?",
+      "code": "int main() {\n    for (int m : {16, 17}) {\n        vector<bool> used(m, false);\n        int distinct = 0;\n        for (int k = 4; k <= 48; k += 4) {\n            if (!used[k % m]) { used[k % m] = true; distinct++; }\n        }\n        cout << distinct << \" \";\n    }\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "12 12",
+        "B": "4 4",
+        "C": "4 12",
+        "D": "16 17"
+      },
+      "answer": "C",
+      "explanation": "All 12 keys are multiples of 4. With m = 16, k % 16 is always a multiple of 4, so only slots 0, 4, 8 and 12 are used: 4 slots for 12 keys. 17 is prime and shares no factor with 4, so the 12 keys get 12 different slots. This is why the division method prefers a prime m.",
+      "why": {
+        "A": "With m = 16 the remainders of multiples of 4 repeat every 4 keys, so they cannot all differ.",
+        "B": "17 is prime, so multiples of 4 do not fall into a pattern of only 4 slots.",
+        "C": "Correct: m = 16 leaves only slots 0, 4, 8, 12; m = 17 spreads all 12 keys.",
+        "D": "The program counts slots that are actually used, not the table size."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Why do open-addressing hash tables usually resize when α passes about 0.75 instead of waiting until the table is full?",
+      "options": {
+        "A": "Above α = 0.75 no further key can be inserted, so resizing is required",
+        "B": "Resizing at 0.75 makes the worst-case search time O(1) instead of O(n)",
+        "C": "The hash function stops producing uniform values once α passes 0.75",
+        "D": "Expected miss cost 1/(1 − α) climbs steeply: 4 probes at 0.75 but 100 at 0.99"
+      },
+      "answer": "D",
+      "explanation": "The cost of a miss under uniform hashing is about 1/(1 − α): 2 at 0.5, 4 at 0.75, 10 at 0.9 and 100 at 0.99. The curve shoots up near 1, so waiting until the table is almost full makes every insert and failed search slow. Resizing early keeps the average cost a small constant.",
+      "why": {
+        "A": "Inserts still work above 0.75 until every slot is full; they just get slower.",
+        "B": "Resizing keeps the average small; the worst case of hashing is still O(n).",
+        "C": "The hash function does not change with α; only the chance of hitting full slots does.",
+        "D": "Correct: the probe count grows like 1/(1 − α) and explodes as α nears 1."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "You must store 4,200 keys in an open-addressing table with α ≤ 0.7, and the table size must be prime. What is the smallest table size you can use?",
+      "options": {
+        "A": "6,007",
+        "B": "6,000",
+        "C": "2,940",
+        "D": "5,987"
+      },
+      "answer": "A",
+      "explanation": "α = n / m ≤ 0.7 means m ≥ 4,200 / 0.7 = 6,000. 6,000 is not prime; the next prime is 6,007. A prime below 6,000 such as 5,987 would push α above 0.7 (4,200 / 5,987 ≈ 0.7015).",
+      "why": {
+        "A": "Correct: m ≥ 6,000 and the first prime at or above it is 6,007.",
+        "B": "6,000 meets the load limit but is not prime (it is divisible by 2, 3 and 5).",
+        "C": "2,940 is 4,200 × 0.7; the load factor divides by m, it does not multiply n.",
+        "D": "5,987 is prime but too small: 4,200 / 5,987 is just over 0.7."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An open-addressing table follows uniform hashing and will hold 900 keys. Unsuccessful searches must expect at most 4 probes. What is the smallest table size that meets this?",
+      "options": {
+        "A": "3,600",
+        "B": "1,200",
+        "C": "675",
+        "D": "900"
+      },
+      "answer": "B",
+      "explanation": "A miss expects about 1/(1 − α) probes. Setting 1/(1 − α) ≤ 4 gives 1 − α ≥ 0.25, so α ≤ 0.75. Then m ≥ 900 / 0.75 = 1,200.",
+      "why": {
+        "A": "3,600 is 900 × 4, as if each probe needed its own slot per key.",
+        "B": "Correct: α ≤ 0.75 and m ≥ 900 / 0.75 = 1,200.",
+        "C": "675 is 900 × 0.75, which puts α above 1: impossible for open addressing.",
+        "D": "900 slots for 900 keys gives α = 1 and an unbounded miss cost."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Using Knuth's estimate ½(1 + 1/(1 − α)²) for unsuccessful search with linear probing, what is the largest α that keeps the expected miss cost at most 2.5 probes?",
+      "options": {
+        "A": "0.6",
+        "B": "0.4",
+        "C": "0.5",
+        "D": "0.75"
+      },
+      "answer": "C",
+      "explanation": "Set ½(1 + 1/(1 − α)²) ≤ 2.5, so 1 + 1/(1 − α)² ≤ 5 and 1/(1 − α)² ≤ 4. Then 1 − α ≥ 1/2, so α ≤ 0.5. Under uniform hashing 1/(1 − α) ≤ 2.5 would allow α up to 0.6: clustering costs linear probing that extra room.",
+      "why": {
+        "A": "0.6 comes from the uniform hashing formula 1/(1 − α), which ignores primary clustering.",
+        "B": "0.4 meets the budget but is not the largest α that does.",
+        "C": "Correct: (1 − α)² ≥ 1/4 gives α ≤ 0.5.",
+        "D": "At α = 0.75 linear probing expects ½(1 + 16) = 8.5 probes, far over 2.5."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "At load factor α = 0.9, compare the expected unsuccessful-search probes for linear probing (Knuth's estimate) and for ideal uniform hashing.",
+      "options": {
+        "A": "About 10 versus 10",
+        "B": "About 5.5 versus 2.56",
+        "C": "About 100 versus 10",
+        "D": "About 50.5 versus 10"
+      },
+      "answer": "D",
+      "explanation": "Linear probing: ½(1 + 1/(1 − 0.9)²) = ½(1 + 100) = 50.5. Uniform hashing: 1/(1 − 0.9) = 10. Primary clustering makes a miss about five times more expensive at this load, which is why linear-probing tables keep α lower.",
+      "why": {
+        "A": "Linear probing is not ideal; clustering squares the 1/(1 − α) term.",
+        "B": "5.5 and 2.56 are the successful-search figures, not the unsuccessful ones.",
+        "C": "100 is 1/(1 − α)² without the ½(1 + …) around it.",
+        "D": "Correct: ½(1 + 100) = 50.5 for linear probing, 1/0.1 = 10 for uniform hashing."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ program uses double hashing with m = 7, h1(k) = k % 7 and h2(k) = 5 - k % 5 (-1 means empty). What does it print?",
+      "code": "int main() {\n    int m = 7;\n    vector<int> t(m, -1);\n    int keys[] = {10, 17, 24, 3};\n    for (int k : keys) {\n        int h1 = k % m, h2 = 5 - k % 5, i = 0;\n        while (t[(h1 + i * h2) % m] != -1) i++;\n        t[(h1 + i * h2) % m] = k;\n    }\n    for (int x : t) cout << x << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "-1 -1 -1 10 24 3 17",
+        "B": "-1 -1 -1 10 17 24 3",
+        "C": "24 -1 -1 10 -1 17 3",
+        "D": "-1 -1 -1 3 24 17 10"
+      },
+      "answer": "A",
+      "explanation": "All four keys have home 3. 10 takes slot 3. 17: step 5 − 2 = 3, so it tries 3, then 6: slot 6. 24: step 5 − 4 = 1, tries 3, then 4: slot 4. 3: step 5 − 3 = 2, tries 3, then 5: slot 5. Same home, different steps, so every key settles after at most 2 probes.",
+      "why": {
+        "A": "Correct: 10 → 3, 17 → 6, 24 → 4, 3 → 5.",
+        "B": "This is linear probing (step 1 for every key); double hashing uses h2(k).",
+        "C": "This uses step k % 5 instead of 5 - k % 5, so the steps are 2, 4 and 3.",
+        "D": "Later keys never push out earlier ones; 10 stays in its home slot 3."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ program builds a chained table (new keys at the end of each list), then adds up the comparisons needed to find every stored key once, and prints that total and the longest list. What does it print?",
+      "code": "int main() {\n    int m = 6;\n    vector<vector<int>> t(m);\n    int keys[] = {3, 9, 15, 4, 10, 16, 22};\n    for (int k : keys) t[k % m].push_back(k);\n    int total = 0, longest = 0;\n    for (auto &list : t) {\n        for (int pos = 0; pos < (int)list.size(); pos++) total += pos + 1;\n        if ((int)list.size() > longest) longest = list.size();\n    }\n    cout << total << \" \" << longest;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "7 4",
+        "B": "16 4",
+        "C": "16 3",
+        "D": "9 4"
+      },
+      "answer": "B",
+      "explanation": "3, 9, 15 go to slot 3 and 4, 10, 16, 22 go to slot 4. Finding the keys in slot 3 costs 1 + 2 + 3 = 6 comparisons; in slot 4 it costs 1 + 2 + 3 + 4 = 10. Total 16, longest list 4. The average 16/7 ≈ 2.29 is worse than 1 + α/2 ≈ 1.58 because only 2 of the 6 slots are used.",
+      "why": {
+        "A": "7 counts one comparison per key, as if every key were at the front of its list.",
+        "B": "Correct: 6 + 10 = 16 comparisons, and slot 4 holds 4 keys.",
+        "C": "Slot 4 holds 4, 10, 16 and 22, so the longest list has 4 keys, not 3.",
+        "D": "9 counts positions from 0, so the first key of each list seems to cost nothing."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "2,000 keys are hashed uniformly into a chaining table of 1,000 slots (α = 2). About how many slots are expected to stay empty?",
+      "options": {
+        "A": "None, since α = 2 fills every slot",
+        "B": "About 368",
+        "C": "About 135",
+        "D": "About 500"
+      },
+      "answer": "C",
+      "explanation": "A given slot is missed by one key with probability 1 − 1/m, and by all n keys with probability (1 − 1/m)^n ≈ e^(−n/m) = e^(−2) ≈ 0.135. So about 1,000 × 0.135 ≈ 135 slots are empty, while others hold several keys. A high α does not mean every slot is used.",
+      "why": {
+        "A": "Random placement leaves gaps; α = 2 is an average, not two keys in every slot.",
+        "B": "368 is 1,000 / e, the answer for n = m (α = 1), not α = 2.",
+        "C": "Correct: 1,000 × e^(−2) ≈ 135 empty slots.",
+        "D": "500 assumes half the slots get all the keys; the chance of a slot being empty is e^(−α)."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A table starts with capacity 100 and grows by adding 100 slots whenever it is full, moving every key. About how many key moves happen while 10,000 keys are inserted?",
+      "options": {
+        "A": "12,700",
+        "B": "10,000",
+        "C": "990,000",
+        "D": "495,000"
+      },
+      "answer": "D",
+      "explanation": "Resizes happen at 100, 200, …, 9,900 keys, moving that many keys each time: 100 × (1 + 2 + … + 99) = 100 × 4,950 = 495,000 moves. Doubling from 100 would move only 100 + 200 + 400 + … + 6,400 = 12,700. Growing by a constant makes the total Θ(n²), so each insert costs Θ(n) amortised.",
+      "why": {
+        "A": "12,700 is the total for doubling, not for growing by a fixed 100 slots.",
+        "B": "10,000 counts each key once, but each key is moved again at every later resize.",
+        "C": "990,000 uses 1 + 2 + … + 99 = 9,900, doubling the true sum of 4,950.",
+        "D": "Correct: 100 × (1 + 2 + … + 99) = 495,000 moves."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A hash table multiplies its capacity by 1.5 (instead of 2) whenever it is full. In the long run, about how many key moves does each insert cause on average?",
+      "options": {
+        "A": "Between 2 and 3, so the amortised cost is still O(1)",
+        "B": "About log₁.₅ n, so the amortised cost becomes O(log n)",
+        "C": "About n / 1.5, so the amortised cost becomes O(n)",
+        "D": "Under 1, so growing by 1.5 is cheaper than doubling"
+      },
+      "answer": "A",
+      "explanation": "The moves form a geometric series. If the last resize moved C keys, all resizes together moved C + C/1.5 + C/1.5² + … = 3C. Since n is between C and 1.5C, moves per insert lie between 2 and 3. Any growth factor c > 1 gives a constant (about 1/(c − 1) to c/(c − 1)), so O(1) amortised.",
+      "why": {
+        "A": "Correct: total moves are about 3C for n between C and 1.5C, so 2 to 3 per insert.",
+        "B": "Each key is not moved log n times on average; the geometric series sums to a constant.",
+        "C": "Linear amortised cost comes from growing by a constant amount, not by a factor.",
+        "D": "A smaller factor means more frequent resizes, so more moves per insert than doubling (1 to 2)."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A table doubles when α reaches 1. A developer also wants to halve it when α drops below 1/2. Why do textbooks halve at α = 1/4 instead?",
+      "options": {
+        "A": "Halving at 1/2 wastes memory, since the table could be four times smaller",
+        "B": "Halving at 1/2 lets alternate inserts and deletes trigger a Θ(n) resize every time",
+        "C": "Halving at 1/4 makes every delete O(1) in the worst case, not just on average",
+        "D": "Halving at 1/2 breaks the hash function, since m must stay a power of 4"
+      },
+      "answer": "B",
+      "explanation": "With thresholds 1 and 1/2: a full table of n keys doubles on the next insert (α becomes just over 1/2); one delete drops α below 1/2 and it halves again; one insert fills it and it doubles. Each operation costs Θ(n). With a gap (double at 1, halve at 1/4) the table is half full after any resize, so Θ(m) cheap operations must happen before the next one.",
+      "why": {
+        "A": "Memory is not the reason; the problem is repeated rebuilding near the boundary.",
+        "B": "Correct: thresholds 1 and 1/2 let a user bounce across them, rebuilding every time.",
+        "C": "A delete that triggers a shrink is still Θ(n); only the amortised cost is O(1).",
+        "D": "The thresholds have nothing to do with m being a power of 4."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "The universal family h_ab(k) = ((a·k + b) mod p) mod m uses the prime p = 13, with a in {1, …, 12} and b in {0, …, 12}. How many functions are in the family?",
+      "options": {
+        "A": "169",
+        "B": "144",
+        "C": "156",
+        "D": "13"
+      },
+      "answer": "C",
+      "explanation": "a has 12 choices (0 is excluded) and b has 13 choices, so there are 12 × 13 = 156 functions. When the table is created one of them is picked at random and kept for the table's life.",
+      "why": {
+        "A": "169 = 13 × 13 lets a be 0, which would send every key to the same slot.",
+        "B": "144 = 12 × 12 wrongly drops b = 0, which is allowed.",
+        "C": "Correct: 12 choices of a times 13 choices of b = 156.",
+        "D": "13 counts only the choices of b, as if a were fixed."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ program evaluates one function from the universal family h_ab(k) = ((a·k + b) mod p) mod m. What does it print?",
+      "code": "int main() {\n    int p = 17, a = 5, b = 2, m = 7;\n    int keys[] = {3, 10, 16};\n    for (int k : keys) cout << ((a * k + b) % p) % m << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3 3 5",
+        "B": "0 1 14",
+        "C": "17 52 82",
+        "D": "0 1 0"
+      },
+      "answer": "D",
+      "explanation": "k = 3: 5·3 + 2 = 17, 17 mod 17 = 0, 0 mod 7 = 0. k = 10: 52 mod 17 = 1, 1 mod 7 = 1. k = 16: 82 mod 17 = 14, 14 mod 7 = 0. So keys 3 and 16 collide under this h; a different random (a, b) would probably separate them.",
+      "why": {
+        "A": "3 3 5 is just k mod 7, skipping the a·k + b and mod p steps.",
+        "B": "14 is the value before the final mod 7; it is not a valid slot in a size-7 table.",
+        "C": "17, 52 and 82 are a·k + b before any mod is applied.",
+        "D": "Correct: the values are 0, 1 and 0."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "In h_ab(k) = ((a·k + b) mod p) mod m, why must the prime p be larger than every possible key?",
+      "options": {
+        "A": "Keys that differ by a multiple of p, like 5 and 5 + p, would collide for every a and b",
+        "B": "A smaller p makes a·k + b overflow, so the results become random garbage",
+        "C": "The family needs at least m functions, and that requires p to exceed the keys",
+        "D": "With a smaller p the function would no longer be computable in O(1) time"
+      },
+      "answer": "A",
+      "explanation": "If k and l = k + p are both keys, then a·l + b = a·k + b + a·p, which is the same value mod p for every a and b. So no choice from the family separates them, and the guarantee Pr[collision] ≤ 1/m fails for that pair. With p larger than every key, distinct keys stay distinct mod p.",
+      "why": {
+        "A": "Correct: k and k + p are equal mod p, so every function in the family maps them together.",
+        "B": "Overflow is an implementation detail; the real problem is keys that are equal mod p.",
+        "C": "The family size p(p − 1) is unrelated to the size of the keys.",
+        "D": "Each h_ab is a few arithmetic operations, O(1) whatever p is."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A chaining table uses a hash function picked at random from a universal family. It holds n = 301 keys in m = 100 slots, and x is one of the stored keys. What can you say about the expected length of the list that contains x?",
+      "options": {
+        "A": "At most 3",
+        "B": "At most 4",
+        "C": "Exactly 3.01",
+        "D": "At most 301"
+      },
+      "answer": "B",
+      "explanation": "Each of the other 300 keys shares x's slot with probability at most 1/100, so by linearity of expectation the expected number of other keys in x's list is at most 300/100 = 3. Adding x itself, the expected list length is at most 1 + 3 = 4. This holds for every key set, not just random ones.",
+      "why": {
+        "A": "3 counts only the other keys and forgets x itself.",
+        "B": "Correct: x itself plus at most (n − 1)/m = 3 others on average gives at most 4.",
+        "C": "Universal hashing gives an upper bound, not an exact value, and the count includes x.",
+        "D": "301 is the worst case for one bad function; the expectation over the family is small."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "200 keys are hashed uniformly into 100,000 slots. Using P(no collision) ≈ e^(−n(n−1)/(2m)), about what is the chance of at least one collision?",
+      "options": {
+        "A": "About 0.002",
+        "B": "About 0.199",
+        "C": "About 0.18",
+        "D": "About 0.5"
+      },
+      "answer": "C",
+      "explanation": "n(n − 1)/(2m) = 200 × 199 / 200,000 = 0.199, the expected number of colliding pairs. The chance of at least one collision is about 1 − e^(−0.199) ≈ 0.18. The table is only 0.2% full, but there is already almost a 1 in 5 chance of a collision.",
+      "why": {
+        "A": "0.002 is the load factor 200 / 100,000; collisions depend on pairs, not on α directly.",
+        "B": "0.199 is the expected number of colliding pairs, which is slightly above the probability.",
+        "C": "Correct: 1 − e^(−0.199) ≈ 0.18.",
+        "D": "0.5 is reached only near 1.18 √m ≈ 372 keys, not at 200."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A backup tool marks two files as identical when their 32-bit hashes match. Assuming the hash values behave randomly, after about how many different files does the chance of a false match reach 50%?",
+      "options": {
+        "A": "About 2.1 billion",
+        "B": "About 4.3 billion",
+        "C": "About 16.8 million",
+        "D": "About 77,000"
+      },
+      "answer": "D",
+      "explanation": "There are m = 2^32 ≈ 4.3 × 10^9 hash values. The birthday bound puts the 50% point at √(2 m ln 2) ≈ 1.18 × 65,536 ≈ 77,000 files. A 32-bit hash is far too short for this job; 64-bit or longer hashes push the point to billions.",
+      "why": {
+        "A": "2.1 billion is half of 2^32; collisions arrive near the square root, not half the range.",
+        "B": "4.3 billion is 2^32 itself, when a collision becomes certain, not 50% likely.",
+        "C": "16.8 million is 2^24; the 50% point depends on √m, which is 2^16 times 1.18.",
+        "D": "Correct: 1.18 × √(2^32) ≈ 77,000 files."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ program inserts the keys 100, 200, …, 5000 into a chaining table with m = 100, scanning the list for a duplicate before each insert. What does it print?",
+      "code": "int main() {\n    int m = 100;\n    vector<vector<int>> t(m);\n    long long comps = 0;\n    for (int k = 100; k <= 5000; k += 100) {\n        vector<int> &list = t[k % m];\n        bool dup = false;\n        for (int x : list) { comps++; if (x == k) dup = true; }\n        if (!dup) list.push_back(k);\n    }\n    size_t longest = 0;\n    for (auto &list : t) longest = max(longest, list.size());\n    cout << comps << \" \" << longest;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1225 50",
+        "B": "50 50",
+        "C": "1275 50",
+        "D": "1225 1"
+      },
+      "answer": "A",
+      "explanation": "Every key is a multiple of 100, so k % 100 = 0 and all 50 keys go to slot 0. The i-th insert compares against the i − 1 keys already there: 0 + 1 + … + 49 = 49 × 50 / 2 = 1,225. The list grows to 50. This is the Θ(n²) worst case of a fixed hash function.",
+      "why": {
+        "A": "Correct: 0 + 1 + … + 49 = 1,225 comparisons and one list of 50 keys.",
+        "B": "50 assumes one comparison per insert, but each insert scans the whole growing list.",
+        "C": "1,275 is 1 + 2 + … + 50; the first insert finds an empty list and compares with nothing.",
+        "D": "A list length of 1 would need the keys spread over 50 slots, but k % 100 is always 0."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In this C++ linear-probing table, -1 means EMPTY and -2 means DELETED (a tombstone). The program searches for the absent key 51 and counts probes. What does it print?",
+      "code": "int main() {\n    int m = 10;\n    int t[10] = {-1, 11, -2, 31, 41, -1, -1, -1, -1, -1};\n    int key = 51, i = key % m, probes = 0;\n    bool found = false;\n    while (true) {\n        probes++;\n        if (t[i] == -1) break;\n        if (t[i] == key) { found = true; break; }\n        i = (i + 1) % m;\n    }\n    cout << (found ? \"found \" : \"not found \") << probes;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "not found 2",
+        "B": "not found 5",
+        "C": "not found 4",
+        "D": "found 5"
+      },
+      "answer": "B",
+      "explanation": "51 has home 1. Probes: slot 1 (11), slot 2 (tombstone, keep going), slot 3 (31), slot 4 (41), slot 5 (EMPTY, stop). That is 5 probes and the key is not found. The tombstone counts as occupied for a search, so deleted keys still lengthen misses until the table is rebuilt.",
+      "why": {
+        "A": "Stopping at the tombstone is the bug tombstones exist to prevent; only -1 stops the loop.",
+        "B": "Correct: the search passes 11, the tombstone, 31 and 41, and stops at empty slot 5.",
+        "C": "4 forgets that the probe of the empty slot 5 is also counted.",
+        "D": "No slot holds 51, so the search can only end at an empty slot."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "The multiplication method computes h(k) = floor(m × frac(k × A)) with A = 0.618034 and m = 64. What is h(200)?",
+      "options": {
+        "A": "39",
+        "B": "8",
+        "C": "38",
+        "D": "123"
+      },
+      "answer": "C",
+      "explanation": "200 × 0.618034 = 123.6068. Its fractional part is 0.6068. Then 64 × 0.6068 = 38.835, and the floor is 38. Unlike the division method, this works well even when m is a power of 2.",
+      "why": {
+        "A": "39 rounds 38.835 up; the method takes the floor.",
+        "B": "8 is 200 mod 64, the division method, not the multiplication method.",
+        "C": "Correct: floor(64 × 0.6068) = floor(38.835) = 38.",
+        "D": "123 is the integer part of k × A; the method uses the fractional part."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Double hashing uses probe i at (h1(k) + i·h2(k)) mod m with 1 ≤ h2(k) ≤ m − 1. For which table size is every probe sequence guaranteed to visit all m slots, whatever h2(k) is?",
+      "options": {
+        "A": "m = 12",
+        "B": "m = 16",
+        "C": "m = 15",
+        "D": "m = 13"
+      },
+      "answer": "D",
+      "explanation": "A sequence with step s visits m / gcd(s, m) slots. It covers the whole table only if gcd(s, m) = 1. For a prime m like 13, every step from 1 to 12 is coprime with m. For m = 12 a step of 4 visits only 3 slots; for 16 a step of 2 visits 8; for 15 a step of 5 visits 3.",
+      "why": {
+        "A": "A step such as 4 or 6 shares a factor with 12, so only part of the table is visited.",
+        "B": "A power of 2 works only if h2(k) is forced to be odd; an even step misses slots.",
+        "C": "Steps 3, 5, 6, 9, 10 or 12 share a factor with 15 and skip slots.",
+        "D": "Correct: 13 is prime, so every step 1 to 12 shares no factor with it."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "An open-addressing table (uniform hashing) has m = 200 slots holding 80 live keys and 70 tombstones. About how many probes does an unsuccessful search expect?",
+      "options": {
+        "A": "About 4",
+        "B": "About 1.67",
+        "C": "About 1.85",
+        "D": "About 1.54"
+      },
+      "answer": "A",
+      "explanation": "A search for an absent key stops only at an EMPTY slot, so tombstones count as occupied. The effective load is (80 + 70) / 200 = 0.75, giving 1/(1 − 0.75) = 4 probes. Using live keys only (α = 0.4) would predict 1.67. Rebuilding the table clears the tombstones and brings the cost back down.",
+      "why": {
+        "A": "Correct: tombstones block a miss, so α_eff = 150/200 = 0.75 and 1/(1 − 0.75) = 4.",
+        "B": "1.67 uses only the 80 live keys; a miss cannot stop at a tombstone.",
+        "C": "1.85 is the successful-search value at α = 0.75, not the unsuccessful one.",
+        "D": "1.54 is 1/(1 − 0.35), treating the tombstones as the only occupied slots."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A router loads 10 million fixed prefixes once at startup and then only looks them up. Each lookup must finish in a guaranteed constant time, not just on average. Which design fits best?",
+      "options": {
+        "A": "Chaining with a universal hash function, resized whenever α passes 1",
+        "B": "Two-level perfect hashing (FKS) built once for the fixed key set",
+        "C": "Linear probing at α = 0.5 with a fast multiplicative hash",
+        "D": "A balanced BST, since its lookup bound holds in the worst case"
+      },
+      "answer": "B",
+      "explanation": "The key set never changes, so perfect hashing can be built once: hash into n buckets, then give each bucket of n_j keys its own collision-free table of n_j² slots. Every lookup is then two hash computations and two array reads: O(1) worst case, using O(n) expected space. Universal chaining and linear probing are O(1) only on average; a BST is O(log n) ≈ 23 comparisons.",
+      "why": {
+        "A": "Universal hashing bounds the expected cost; an unlucky list can still be long.",
+        "B": "Correct: for a static set, FKS gives O(1) worst-case lookups in O(n) space.",
+        "C": "Linear probing's cost is an average; a long cluster can make one lookup slow.",
+        "D": "A BST's worst case is O(log n), which is about 23 steps here, not constant."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "In FKS perfect hashing, a first-level bucket receives 5 keys and gets a second-level table of 25 slots with a function chosen from a universal family. What is the expected number of colliding pairs in that table, and why does it matter?",
+      "options": {
+        "A": "0.2, so on average one key in five collides and must be rehashed",
+        "B": "1, so every second-level table needs exactly one retry on average",
+        "C": "0.4, so a random function is collision free with probability at least 0.6",
+        "D": "10, so the second-level table must be made larger than 25 slots"
+      },
+      "answer": "C",
+      "explanation": "There are C(5, 2) = 10 pairs, and each collides with probability at most 1/25, so the expected number of colliding pairs is at most 10/25 = 0.4. By Markov's inequality the chance of one or more collisions is at most 0.4, so a random choice works with probability at least 0.6, and only a couple of tries are needed.",
+      "why": {
+        "A": "0.2 is 5/25, which counts keys instead of pairs of keys.",
+        "B": "Expected pairs are 0.4, and the number of retries is a random amount, not exactly one.",
+        "C": "Correct: 10 pairs × 1/25 = 0.4 < 1/2, so most random choices have no collision.",
+        "D": "10 is the number of pairs before multiplying by the 1/25 collision chance."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ program builds a linear-probing table of size 10, then for every possible home slot counts the probes an unsuccessful search would make. What does it print?",
+      "code": "int main() {\n    int m = 10;\n    vector<int> t(m, -1);\n    int keys[] = {1, 11, 2, 6, 16};\n    for (int k : keys) {\n        int i = k % m;\n        while (t[i] != -1) i = (i + 1) % m;\n        t[i] = k;\n    }\n    int sum = 0;\n    for (int h = 0; h < m; h++) {\n        int i = h, probes = 1;\n        while (t[i] != -1) { i = (i + 1) % m; probes++; }\n        sum += probes;\n    }\n    cout << sum << \" \" << sum / (double)m;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "15 1.5",
+        "B": "20 2",
+        "C": "25 2.5",
+        "D": "19 1.9"
+      },
+      "answer": "D",
+      "explanation": "The keys fill slots 1, 2, 3 (1, 11, then 2 pushed to 3) and 6, 7 (6, then 16 pushed to 7). Miss costs by home: 0:1, 1:4, 2:3, 3:2, 4:1, 5:1, 6:3, 7:2, 8:1, 9:1. Sum 19, average 1.9 at α = 0.5. Uniform hashing predicts 2 and Knuth's linear probing estimate predicts 2.5; one small table can land either side.",
+      "why": {
+        "A": "15 is 10 × 1.5, the chaining estimate 1 + α, not the probes in this table.",
+        "B": "20 is 10 × 2, the uniform hashing estimate 1/(1 − α), not the actual count.",
+        "C": "25 is 10 × 2.5, Knuth's average; this particular table does slightly better.",
+        "D": "Correct: the per-home costs 1, 4, 3, 2, 1, 1, 3, 2, 1, 1 add up to 19."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A chaining table uses h(k) = k mod m with m a power of 2, starting at 16 and doubling whenever α passes 0.75. An attacker knows all this. Which keys keep landing in one slot even after many resizes?",
+      "options": {
+        "A": "Multiples of 1,048,576 (2^20), until m grows past 2^20",
+        "B": "Consecutive integers 1, 2, 3, …, since they are close together",
+        "C": "Prime numbers, since they have no factors in common with m",
+        "D": "Keys drawn at random from 0 to 10^9, which defeat any fixed h"
+      },
+      "answer": "A",
+      "explanation": "When m = 2^e, k mod m keeps only the low e bits of k. A multiple of 2^20 has its low 20 bits all 0, so it maps to slot 0 for every m = 16, 32, …, 2^20. Resizing does not help until m exceeds 2^20, and the attacker can pick multiples of 2^30 to go further. The real fix is to pick the hash function at random, not to resize.",
+      "why": {
+        "A": "Correct: low 20 bits are 0, so k mod 2^e = 0 for every e ≤ 20.",
+        "B": "Consecutive keys spread perfectly under k mod m: each lands in a different slot.",
+        "C": "Odd primes spread over the odd slots; they are not forced into one slot.",
+        "D": "Random keys are the easy case for a fixed h; an attacker chooses keys, not randomness."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Quadratic probing uses m = 11 and probe i at (h + i²) mod 11 for i = 0, 1, 2, … How many different slots can one key's probe sequence ever reach?",
+      "options": {
+        "A": "11",
+        "B": "6",
+        "C": "5",
+        "D": "10"
+      },
+      "answer": "B",
+      "explanation": "The offsets i² mod 11 for i = 0 to 10 are 0, 1, 4, 9, 5, 3, 3, 5, 9, 4, 1: only 6 distinct values {0, 1, 3, 4, 5, 9}. For a prime m, exactly (m + 1)/2 slots are reachable, and the first (m + 1)/2 probes are all different. That is why quadratic probing is guaranteed to find a free slot only when α ≤ 1/2.",
+      "why": {
+        "A": "Squares repeat mod 11 (i and 11 − i give the same offset), so not all 11 slots appear.",
+        "B": "Correct: i² mod 11 takes only the 6 values 0, 1, 3, 4, 5, 9.",
+        "C": "5 forgets offset 0, the home slot itself, which is probe i = 0.",
+        "D": "10 is m − 1, as if every non-home slot were reachable; half of them are not."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ program uses double hashing with m = 10, h1(k) = k % 10 and h2(k) = 1 + k % 9, and counts how many different slots key 23 can probe. What does it print?",
+      "code": "int main() {\n    int m = 10, k = 23;\n    int h1 = k % m, h2 = 1 + k % 9;\n    vector<bool> seen(m, false);\n    int distinct = 0;\n    for (int i = 0; i < m; i++) {\n        int s = (h1 + i * h2) % m;\n        if (!seen[s]) { seen[s] = true; distinct++; }\n    }\n    cout << distinct;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "10",
+        "B": "6",
+        "C": "5",
+        "D": "2"
+      },
+      "answer": "C",
+      "explanation": "h1 = 3 and h2 = 1 + 23 % 9 = 1 + 5 = 6. gcd(6, 10) = 2, so the sequence visits only 10 / 2 = 5 slots: 3, 9, 5, 1, 7, then repeats. Key 23 can never be stored in an even slot. A prime m, or an odd step with m a power of 2, avoids this.",
+      "why": {
+        "A": "Full coverage needs gcd(h2, m) = 1, but gcd(6, 10) = 2.",
+        "B": "6 is the step size h2, not the number of slots visited.",
+        "C": "Correct: step 6 shares the factor 2 with 10, so only the 5 odd slots are reached.",
+        "D": "2 is gcd(6, 10); the number of slots visited is 10 / 2 = 5."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "This C++ program simulates a table that starts with capacity 1 and doubles when full, counting key moves over 1,000 inserts. What does it print?",
+      "code": "int main() {\n    long long cap = 1, n = 0, moves = 0;\n    for (int i = 0; i < 1000; i++) {\n        if (n == cap) { moves += n; cap *= 2; }\n        n++;\n    }\n    cout << moves << \" \" << cap;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1000 1024",
+        "B": "2047 2048",
+        "C": "1023 1000",
+        "D": "1023 1024"
+      },
+      "answer": "D",
+      "explanation": "Resizes happen when n = 1, 2, 4, …, 512, moving that many keys: 1 + 2 + … + 512 = 1,023, and the capacity becomes 1,024 (enough for 1,000 keys). 1,023 moves for 1,000 inserts is about 1 move per insert, so doubling is O(1) amortised even though the last single resize moved 512 keys.",
+      "why": {
+        "A": "Moves follow the resize sizes (powers of 2), not the number of inserts.",
+        "B": "A resize to 2,048 would need a 1,025th key; 1,000 keys fit in 1,024.",
+        "C": "Capacity only takes powers of 2 here, so it cannot be exactly 1,000.",
+        "D": "Correct: 1 + 2 + 4 + … + 512 = 1,023 moves, final capacity 1,024."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A game server keeps 8 million player sessions in a hash table. Doubling causes a visible freeze of several hundred milliseconds about once an hour. What is the best fix, and what does it change?",
+      "options": {
+        "A": "Rehash incrementally, moving a few buckets per operation: same total work, no long pause",
+        "B": "Grow by a fixed 1,000 slots each time, so each resize moves fewer keys at once",
+        "C": "Raise the load threshold to 0.95, so resizes happen less often and the freezes go away",
+        "D": "Switch to universal hashing, which removes the need to resize the table at all"
+      },
+      "answer": "A",
+      "explanation": "Doubling is O(1) amortised but one resize still moves all 8 million keys at once. Incremental rehashing keeps the old and new tables side by side and moves a few buckets on each operation until the old table is empty. Total work stays O(n) per doubling, but no single operation pays for it all.",
+      "why": {
+        "A": "Correct: spreading the moves bounds the worst single operation without adding total work.",
+        "B": "Fixed growth makes total moves Θ(n²): resizes become far more frequent and costlier overall.",
+        "C": "A higher threshold still moves every key when it resizes, and makes searches slower meanwhile.",
+        "D": "Universal hashing protects against bad key sets; the table still needs to grow as n grows."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "1,000 keys are hashed uniformly. Using P(at least one collision) ≈ n(n − 1)/(2m) for small values, about how many slots m are needed to keep that chance near 1%?",
+      "options": {
+        "A": "About 100 million",
+        "B": "About 50 million",
+        "C": "About 1 million",
+        "D": "About 500,000"
+      },
+      "answer": "B",
+      "explanation": "n(n − 1)/2 = 1,000 × 999 / 2 = 499,500 pairs. For the chance 499,500 / m to be about 0.01, m ≈ 499,500 / 0.01 ≈ 5 × 10^7. Avoiding collisions entirely needs a table roughly n² in size, which is why practical tables handle collisions instead.",
+      "why": {
+        "A": "100 million is n² / 0.01, forgetting that there are only about n²/2 pairs.",
+        "B": "Correct: 499,500 / 0.01 ≈ 50 million slots.",
+        "C": "1 million is n², which gives about a 39% chance, not 1%.",
+        "D": "500,000 is the number of pairs; with that many slots the chance is about 63%."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "With m = 1,000,000 slots, about 1,177 random keys give a 50% chance of a collision. By what factor must m grow to double that number of keys (to about 2,355)?",
+      "options": {
+        "A": "2",
+        "B": "1.41",
+        "C": "4",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": "The 50% point is n ≈ √(2 m ln 2), which grows like √m. To double n you need √m to double, so m must grow by 2² = 4. Check: √(2 × 4,000,000 × ln 2) ≈ 2,355.",
+      "why": {
+        "A": "Doubling m only multiplies n by √2 ≈ 1.41, to about 1,665 keys.",
+        "B": "1.41 is how much n grows when m doubles, the reverse question.",
+        "C": "Correct: n grows like √m, so doubling n needs 4 times as many slots.",
+        "D": "8 would multiply n by √8 ≈ 2.83, more than needed."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "An embedded system must store a varying number of keys, and memory limits force the table to run at α ≈ 0.95 most of the time. Comparing expected unsuccessful-search costs, which collision method should it use?",
+      "options": {
+        "A": "Linear probing: about 1.95 probes, thanks to its excellent cache locality at high load",
+        "B": "Double hashing: about 1.95 probes, since it behaves like uniform hashing at any load",
+        "C": "Quadratic probing: about 20 probes, since it removes all clustering at high load",
+        "D": "Separate chaining: about 1.95 steps, against 20 for uniform hashing and about 200 for linear probing"
+      },
+      "answer": "D",
+      "explanation": "Chaining costs about 1 + α = 1.95. Open addressing explodes near α = 1: uniform hashing (the best double hashing can do) gives 1/(1 − 0.95) = 20, and linear probing ½(1 + 1/0.05²) = 200.5. Quadratic probing may not even find a free slot above α = 1/2. Chaining's pointer overhead is the price of steady cost.",
+      "why": {
+        "A": "Locality helps at low load; at α = 0.95 linear probing expects about 200 probes per miss.",
+        "B": "Double hashing's best case is uniform hashing, which still needs 1/(1 − α) = 20 probes.",
+        "C": "Quadratic probing still has secondary clustering and may miss free slots above α = 1/2.",
+        "D": "Correct: 1 + α grows slowly, while open addressing blows up as α nears 1."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "At α = 0.9 under uniform hashing, a successful search expects about 2.56 probes but an unsuccessful one about 10. Why are hits so much cheaper?",
+      "options": {
+        "A": "A hit retraces its key's insert probes, and most keys went in while the table was emptier",
+        "B": "A hit can stop at a tombstone, while a miss must walk to the very end of the table",
+        "C": "Hits use the second hash function directly, so they skip the first probe sequence",
+        "D": "Successful searches are cached by the hardware, so repeated probes cost nothing"
+      },
+      "answer": "A",
+      "explanation": "Searching for a stored key follows exactly the probes made when it was inserted. The key inserted when the table held i keys needed about 1/(1 − i/m) probes. Averaging over all keys, most of which went in at lower load, gives (1/α) ln(1/(1 − α)) ≈ 2.56 at α = 0.9. A miss pays the current load, 1/(1 − 0.9) = 10.",
+      "why": {
+        "A": "Correct: a hit costs what its insert cost, averaged over loads from 0 up to α.",
+        "B": "Searches do not stop at tombstones, and a miss stops at the first empty slot, not the table's end.",
+        "C": "Hits and misses use the same probe sequence; neither skips any probes.",
+        "D": "The formulas count probes in an abstract model, with no hardware caching."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "Java's String.hashCode() is a fixed, publicly documented formula. What does this Java code print?",
+      "code": "String a = \"Aa\", b = \"BB\";\nSystem.out.println((a.hashCode() == b.hashCode()) + \" \" + a.hashCode());",
+      "lang": "java",
+      "options": {
+        "A": "false 2112",
+        "B": "true 2112",
+        "C": "true 131",
+        "D": "false 97"
+      },
+      "answer": "B",
+      "explanation": "hashCode is s[0]·31 + s[1] for two characters. 'A' = 65, 'a' = 97: 65·31 + 97 = 2,112. 'B' = 66: 66·31 + 66 = 2,112. They collide, and so do all strings built from these blocks (AaAa, AaBB, BBAa, BBBB, …): 2^k colliding strings of length 2k. An attacker can flood a table with them, the HashDoS attack.",
+      "why": {
+        "A": "The two different strings do collide: both formulas give 2,112.",
+        "B": "Correct: 65·31 + 97 = 66·31 + 66 = 2,112, so the hashes are equal.",
+        "C": "131 adds the codes 65 + 66; Java multiplies the first character by 31 first.",
+        "D": "97 is just the code of 'a', and the comparison is true, not false."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "This Python program finds the first number of keys n for which the chance of at least one collision in m = 1000 slots reaches 50%. What does it print?",
+      "code": "m = 1000\np, n = 1.0, 0\nwhile 1 - p < 0.5:\n    p *= (m - n) / m\n    n += 1\nprint(n)",
+      "lang": "python",
+      "options": {
+        "A": "32",
+        "B": "500",
+        "C": "38",
+        "D": "45"
+      },
+      "answer": "C",
+      "explanation": "p is the probability that the first n keys all land in different slots: (1000/1000)(999/1000)(998/1000)… The loop stops at the first n where 1 − p ≥ 0.5, which is n = 38. The formula √(2 m ln 2) ≈ 37.2 agrees: about 1.18 √m.",
+      "why": {
+        "A": "32 is √1000 ≈ 31.6 without the √(2 ln 2) ≈ 1.18 factor.",
+        "B": "500 is half the table; collisions appear after about √m keys, not m/2.",
+        "C": "Correct: the product drops below 0.5 when n reaches 38.",
+        "D": "45 overshoots; the chance of a collision is already above 50% at 38 keys."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ program computes the expected number of empty slots after n keys are hashed uniformly into m slots. What does it print?",
+      "code": "int main() {\n    int m = 10, n = 10;\n    double empty = m * pow(1.0 - 1.0 / m, n);\n    printf(\"%.2f\", empty);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0.00",
+        "B": "3.68",
+        "C": "1.00",
+        "D": "3.49"
+      },
+      "answer": "D",
+      "explanation": "Each slot stays empty with probability (1 − 1/10)^10 = 0.9^10 ≈ 0.3487, so the expected number of empty slots is 10 × 0.3487 ≈ 3.49. The large-m approximation m/e ≈ 3.68 is close but the program uses the exact formula. Even at α = 1, about a third of the slots are empty.",
+      "why": {
+        "A": "Ten keys in ten slots would fill all of them only with a perfect hash; random placement leaves gaps.",
+        "B": "3.68 is the approximation m/e; the exact (1 − 1/m)^n is slightly smaller for m = 10.",
+        "C": "1.00 is the expected number of keys per slot (α), not the number of empty slots.",
+        "D": "Correct: 10 × 0.9^10 ≈ 3.49."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A leaderboard must look up a player's score by player ID in O(1) average time and also list the top 10 scores in O(log n + 10) time. Which design meets both needs?",
+      "options": {
+        "A": "A hash map from player ID to a node in a balanced BST ordered by score",
+        "B": "One hash table keyed by score, scanned from the highest bucket down",
+        "C": "One balanced BST keyed by player ID, sorted again for each top-10 query",
+        "D": "One hash table keyed by player ID with a larger table to reduce collisions"
+      },
+      "answer": "A",
+      "explanation": "Hashing gives O(1) average lookup but no order; a balanced BST keeps order and returns the top 10 by walking from the maximum in O(log n + 10). Combining them, the hash map finds a player's node in O(1), and score updates are O(log n) delete-and-insert in the BST. No single structure gives both bounds.",
+      "why": {
+        "A": "Correct: hashing handles lookup by ID; the BST handles the ordered top-10 query.",
+        "B": "Hash buckets are not in score order, so 'the highest bucket' does not exist.",
+        "C": "Lookup by ID would be O(log n), and sorting for each query costs O(n log n).",
+        "D": "A bigger table speeds up lookups but still keeps no order for top-10 queries."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A linear-probing table has m = 20 slots. Slots 3 to 7 are full, slots 12 and 13 are full, and all others are empty. A new key has a uniformly random home. What is the probability that it ends up in slot 8?",
+      "options": {
+        "A": "0.05",
+        "B": "0.30",
+        "C": "0.25",
+        "D": "0.077"
+      },
+      "answer": "B",
+      "explanation": "The key lands in slot 8 if its home is 3, 4, 5, 6, 7 (it walks past the cluster) or 8 itself: 6 of 20 homes, so 0.30. Slot 14, after the shorter cluster, gets only (2 + 1)/20 = 0.15. A cluster of length L grows with probability (L + 1)/m, so long clusters grow faster: primary clustering.",
+      "why": {
+        "A": "0.05 = 1/20 is only right for an empty slot that no cluster feeds into.",
+        "B": "Correct: homes 3 to 8 all end in slot 8: 6/20 = 0.30.",
+        "C": "0.25 counts the 5 cluster homes but forgets home 8 itself.",
+        "D": "0.077 = 1/13 shares the chance equally among the 13 empty slots."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "In the accounting method for a table that doubles when full (start capacity 1), each insert is charged a fixed number of units: one pays for the insert, the rest are saved to pay for future key moves. What is the smallest whole charge that always keeps the savings from going negative?",
+      "options": {
+        "A": "2",
+        "B": "log₂ n",
+        "C": "3",
+        "D": "1"
+      },
+      "answer": "C",
+      "explanation": "Right after the table grows from capacity C to 2C, the C keys just moved must be paid for by the inserts since the last resize. Total cost after n inserts is n plus the moves, and just after a resize at n = C + 1 that is (C + 1) + (2C − 1) = 3C, nearly 3n. A charge of 2 per insert falls short at that point; a charge of 3 always covers it.",
+      "why": {
+        "A": "With 2 per insert, the savings run out just after a resize, when the total is close to 3n.",
+        "B": "The charge must be a constant; a growing charge would mean O(log n) amortised, which overstates the cost.",
+        "C": "Correct: total cost stays below 3n, and 3 per insert is the smallest charge that covers it.",
+        "D": "1 unit only pays for the insert itself, leaving nothing for the moves."
+      },
+      "topic": "Hashing analysis"
+    },
+    {
+      "id": "s11-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "Which statement correctly describes the guarantee that universal hashing gives for a chaining table?",
+      "options": {
+        "A": "For keys that arrive in random order, the search cost is O(1 + α), whatever function is used",
+        "B": "For every key set, every search costs O(1 + α) in the worst case, with no averaging involved",
+        "C": "For an average key set drawn at random from all possible keys, the expected search cost is O(1 + α)",
+        "D": "For every fixed key set, the expected search cost is O(1 + α), averaged over the random choice of h"
+      },
+      "answer": "D",
+      "explanation": "The function h is drawn at random from the family when the table is made, after the attacker has fixed the keys. Because Pr[h(x) = h(y)] ≤ 1/m for any pair, the expected list length is at most 1 + α for every key set. The randomness is in h, not in the keys, and it is an expectation, not a worst-case promise.",
+      "why": {
+        "A": "Arrival order does not matter; a fixed bad function fails whatever the order.",
+        "B": "An unlucky h can still give a long list; universal hashing bounds the expectation only.",
+        "C": "That is the weaker average-case claim of simple uniform hashing over random keys.",
+        "D": "Correct: the bound holds for any keys, in expectation over the choice of h."
+      },
+      "topic": "Hashing analysis"
+    }
+  ]
+}

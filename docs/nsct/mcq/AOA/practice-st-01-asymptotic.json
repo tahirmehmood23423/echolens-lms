@@ -1,0 +1,1484 @@
+{
+  "course": "AOA",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s01-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A report says an algorithm's worst-case running time is O(n²). What does this tell you for certain?",
+      "options": {
+        "A": "For large n it never needs more than c·n² steps",
+        "B": "Every input of size n takes about n² steps",
+        "C": "Some input forces at least n² steps to finish",
+        "D": "It beats any O(n³) algorithm at every input size"
+      },
+      "answer": "A",
+      "explanation": "Big O is an upper bound: there is a fixed constant c and a starting size n0 such that, for every n >= n0, the worst-case step count is at most c·n². It says nothing about a lower bound, so the algorithm might even be much faster (an O(n) algorithm is also O(n²)). It also ignores constants and small n, so it does not promise to beat an O(n³) algorithm everywhere.",
+      "why": {
+        "A": "Correct: O(n²) is a ceiling of c·n² that holds for all large n.",
+        "B": "Big O is not 'about equal'; the real count may be far below n², e.g. Θ(n).",
+        "C": "A guaranteed minimum is an Ω(n²) statement, not an O(n²) one.",
+        "D": "Big O ignores constants and small inputs, so a slower class can still win for small n."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "To prove 4n + 9 = O(n) using the constant c = 5, what is the smallest whole-number n₀ that works?",
+      "options": {
+        "A": "1",
+        "B": "9",
+        "C": "5",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "We need 4n + 9 <= 5n for every n >= n0. Subtract 4n from both sides: 9 <= n. So the inequality first holds at n = 9 (4·9 + 9 = 45 = 5·9) and stays true after that. At n = 8 it fails: 41 > 40.",
+      "why": {
+        "A": "At n = 1 the left side is 13 and the right side is 5, so the bound fails.",
+        "B": "Correct: 4n + 9 <= 5n simplifies to n >= 9.",
+        "C": "At n = 5 the left side is 29 and the right side is 25, still too small.",
+        "D": "4 is the coefficient of n in f(n), not the point where the inequality starts to hold."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which statement about little-o notation is true?",
+      "options": {
+        "A": "5n = o(n)",
+        "B": "n² + n = o(n²)",
+        "C": "n = o(n log n)",
+        "D": "log(n²) = o(log n)"
+      },
+      "answer": "C",
+      "explanation": "f = o(g) means f/g tends to 0. For n / (n log n) = 1 / log n, which tends to 0, so n = o(n log n). The other ratios tend to positive constants: 5n / n = 5, (n² + n) / n² tends to 1, and log(n²) / log n = 2. A constant limit means Θ, not little-o.",
+      "why": {
+        "A": "5n / n is always 5; a constant factor gives Θ(n), not o(n).",
+        "B": "(n² + n) / n² tends to 1, so the two are Θ of each other.",
+        "C": "Correct: n / (n log n) = 1 / log n tends to 0.",
+        "D": "log(n²) = 2 log n, so the ratio is 2 and they are in the same Θ class."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "For two positive functions, the limit of f(n) / g(n) as n → ∞ equals 7. Which conclusion is correct?",
+      "options": {
+        "A": "f(n) = o(g(n))",
+        "B": "f(n) = ω(g(n))",
+        "C": "f(n) = O(g(n)) but not Ω(g(n))",
+        "D": "f(n) = Θ(g(n))"
+      },
+      "answer": "D",
+      "explanation": "By the limit test, a limit that is a positive constant (here 7) means f and g grow at the same rate up to a constant factor, so f = Θ(g). A limit of 0 would give o, and a limit of infinity would give ω. Since f is about 7·g for large n, it is both O(g) and Ω(g).",
+      "why": {
+        "A": "Little-o needs the ratio to go to 0, not to settle at 7.",
+        "B": "Little-omega needs the ratio to grow without limit; 7 is finite.",
+        "C": "With f about 7·g, g is also a lower bound (c = 1 works), so f is Ω(g) too.",
+        "D": "Correct: a finite, positive limit means f = Θ(g)."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Linear search scans 9 items from the left. The target is present and equally likely to be at any of the 9 positions. What is the average number of comparisons?",
+      "options": {
+        "A": "5",
+        "B": "4.5",
+        "C": "9",
+        "D": "4"
+      },
+      "answer": "A",
+      "explanation": "If the target is at position k (counting from 1), linear search makes k comparisons. Each position has probability 1/9, so the average is (1 + 2 + ... + 9) / 9 = 45 / 9 = 5. The general formula is (n + 1) / 2, which is still Θ(n).",
+      "why": {
+        "A": "Correct: (1 + 2 + ... + 9) / 9 = 45 / 9 = 5.",
+        "B": "4.5 is n / 2; it forgets that finding the item at position k costs k, not k - 1, comparisons.",
+        "C": "9 is the worst case (target last or absent), not the average.",
+        "D": "4 is (n - 1) / 2, an off-by-one in the average formula (n + 1) / 2."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0, n = 20;\nfor (int i = 1; i <= n; i += 3) c++;\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "7",
+        "C": "20",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "i takes the values 1, 4, 7, 10, 13, 16 and 19, which are all <= 20, so the body runs 7 times; the next value 22 fails the test. A step of 3 gives about n / 3 passes, which is still Θ(n): a constant step size only changes the constant factor.",
+      "why": {
+        "A": "6 is 20 / 3 truncated; it misses the pass that starts at i = 1.",
+        "B": "Correct: i = 1, 4, 7, 10, 13, 16, 19 gives 7 passes.",
+        "C": "20 would be the count for i++; the loop steps by 3.",
+        "D": "3 treats i += 3 like i *= 3 (1, 3, 9 are the values up to 20), which would be logarithmic."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A procedure for testing whether n is prime says: 'try dividing n by a few numbers that seem likely'. Which property of an algorithm does this step break?",
+      "options": {
+        "A": "Finiteness",
+        "B": "Output",
+        "C": "Definiteness",
+        "D": "Input"
+      },
+      "answer": "C",
+      "explanation": "Definiteness means every step is precise and unambiguous, so two people following it do exactly the same thing. 'A few numbers that seem likely' does not say which numbers or how many, so the step is not well defined. A definite version would be: try every divisor d from 2 up to the square root of n.",
+      "why": {
+        "A": "Finiteness is about stopping; trying 'a few' numbers would stop, it is just vague.",
+        "B": "The procedure still aims to answer prime or not prime, so it has an output.",
+        "C": "Correct: 'a few numbers that seem likely' is ambiguous, so definiteness fails.",
+        "D": "It does take an input, the number n."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Which property of an algorithm does this C++ fragment break when it runs?",
+      "code": "int x = 7;\nwhile (x != 0)\n    x = x - 2;",
+      "lang": "cpp",
+      "options": {
+        "A": "Definiteness",
+        "B": "Effectiveness",
+        "C": "Output",
+        "D": "Finiteness"
+      },
+      "answer": "D",
+      "explanation": "x takes the values 7, 5, 3, 1, -1, -3, ... Because x starts odd and goes down by 2, it is always odd and never equals 0, so the loop never stops. An algorithm must finish after a finite number of steps. Every step here is precise and simple, so definiteness and effectiveness hold; the fix is a test such as x > 0.",
+      "why": {
+        "A": "Each step (subtract 2, compare with 0) is exact and unambiguous.",
+        "B": "Each step is a basic operation a computer can carry out at once.",
+        "C": "Output is missing only as a result of the endless loop; the property that fails is finiteness.",
+        "D": "Correct: x is always odd, never 0, so the loop never ends."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which function grows faster than n log n but slower than n²?",
+      "options": {
+        "A": "n√n",
+        "B": "n log(n²)",
+        "C": "2^(log₂ n)",
+        "D": "n² / 1000"
+      },
+      "answer": "A",
+      "explanation": "n√n = n^1.5. Compared with n log n, the ratio n^1.5 / (n log n) = √n / log n tends to infinity, so it grows faster. Compared with n², the ratio n^1.5 / n² = 1 / √n tends to 0, so it grows slower. The other options simplify: n log(n²) = 2n log n, 2^(log₂ n) = n, and n² / 1000 is still Θ(n²).",
+      "why": {
+        "A": "Correct: n^1.5 sits strictly between n log n and n².",
+        "B": "n log(n²) = 2n log n, which is the same Θ class as n log n.",
+        "C": "2^(log₂ n) is just n, which is slower than n log n.",
+        "D": "Dividing by 1000 is a constant factor; n² / 1000 is still Θ(n²)."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What is the simplest Θ form of log₂(n³)?",
+      "options": {
+        "A": "Θ((log n)³)",
+        "B": "Θ(log n)",
+        "C": "Θ(n³)",
+        "D": "Θ(n log n)"
+      },
+      "answer": "B",
+      "explanation": "By the log rule log(a^k) = k·log a, log₂(n³) = 3·log₂ n. The 3 is a constant factor, so it is dropped, leaving Θ(log n). The cube is inside the logarithm, so it becomes a multiplier, not a power of the log.",
+      "why": {
+        "A": "(log n)³ cubes the logarithm; here the cube is inside the log and comes out as a factor 3.",
+        "B": "Correct: log₂(n³) = 3 log₂ n, which is Θ(log n).",
+        "C": "The logarithm shrinks n³ enormously; it does not stay n³.",
+        "D": "n log n would need a factor of n outside the log; there is none."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A program sorts n names with merge sort (Θ(n log n)), then scans the sorted list once (Θ(n)), then does one binary search (Θ(log n)). What is its total time?",
+      "options": {
+        "A": "Θ(n² log² n)",
+        "B": "Θ(n)",
+        "C": "Θ(n log n)",
+        "D": "Θ(n log n + n + log n), no simpler"
+      },
+      "answer": "C",
+      "explanation": "The three phases run one after another, so their costs add: n log n + n + log n. By the sum rule the total is Θ of the largest term, which is n log n. Multiplying the costs is only right when one phase runs inside another.",
+      "why": {
+        "A": "Multiplying the three costs would be right only for nested phases.",
+        "B": "The scan is linear, but the sorting phase costs more than linear time.",
+        "C": "Correct: sequential phases add, and n log n dominates n and log n.",
+        "D": "Lower-order terms can always be dropped; the sum simplifies to Θ(n log n)."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A loop runs n times, and each pass does a primality test by trial division up to the square root, costing O(√n). What is the total time?",
+      "options": {
+        "A": "O(n + √n)",
+        "B": "O(√n)",
+        "C": "O(n)",
+        "D": "O(n√n)"
+      },
+      "answer": "D",
+      "explanation": "The test runs inside the loop, once per pass, so the costs multiply (product rule): n passes times O(√n) each gives O(n·√n) = O(n^1.5). Adding the costs would be right only if the test ran once, after the loop.",
+      "why": {
+        "A": "Adding is for steps done one after another; this test is inside the loop.",
+        "B": "O(√n) is the cost of a single test, not of all n of them.",
+        "C": "O(n) treats the test as constant time, but trial division up to √n is not O(1).",
+        "D": "Correct: n passes times O(√n) per pass is O(n√n)."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "How does amortised analysis differ from average-case analysis?",
+      "options": {
+        "A": "Amortised averages over a sequence of operations with no probabilities",
+        "B": "Amortised averages over random inputs drawn from a known distribution",
+        "C": "Amortised looks only at the single cheapest operation in the sequence",
+        "D": "Amortised and average case are two names for exactly the same analysis"
+      },
+      "answer": "A",
+      "explanation": "Average-case analysis takes the expected cost over all inputs, so it needs a probability model of the inputs. Amortised analysis takes the total cost of a whole sequence of operations, even on the worst input, and divides by the number of operations. No probability is involved, so an amortised bound is still a guarantee (for example, n appends to a doubling array always cost O(n) in total).",
+      "why": {
+        "A": "Correct: amortised spreads a sequence's total cost; no probability is used.",
+        "B": "Averaging over random inputs is average-case analysis, not amortised analysis.",
+        "C": "Amortised analysis counts every operation, expensive ones included, not the cheapest one.",
+        "D": "They differ: only average case needs a probability model, and only amortised is a guarantee."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "An algorithm does n² basic steps. A computer runs 10⁹ steps per second. About how long does it take for n = 10⁶?",
+      "options": {
+        "A": "About 1 second",
+        "B": "About 1,000 seconds (17 minutes)",
+        "C": "About 1 millisecond",
+        "D": "About 1,000,000 seconds (12 days)"
+      },
+      "answer": "B",
+      "explanation": "n² = (10⁶)² = 10¹² steps. At 10⁹ steps per second that is 10¹² / 10⁹ = 10³ = 1,000 seconds, about 16.7 minutes. A linear algorithm on the same input would need only 10⁶ / 10⁹ = 1 millisecond.",
+      "why": {
+        "A": "1 second is 10⁹ steps; it treats n² as if n were about 31,600, not 10⁶.",
+        "B": "Correct: 10¹² / 10⁹ = 1,000 seconds.",
+        "C": "1 millisecond is the time for n = 10⁶ steps, i.e. a linear algorithm.",
+        "D": "10⁶ seconds divides by 10⁶ instead of by 10⁹."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "What is the value of n log₂ n when n = 1,024?",
+      "options": {
+        "A": "1,024",
+        "B": "2,048",
+        "C": "10,240",
+        "D": "1,048,576"
+      },
+      "answer": "C",
+      "explanation": "1,024 = 2¹⁰, so log₂ 1,024 = 10. Then n log₂ n = 1,024 × 10 = 10,240. Compare n² = 1,048,576, about 100 times more; this gap is why n log n sorts beat n² sorts on large inputs.",
+      "why": {
+        "A": "1,024 is just n; it forgets to multiply by log₂ n = 10.",
+        "B": "2,048 is 2n; log₂ 1,024 is 10, not 2.",
+        "C": "Correct: log₂ 1,024 = 10, and 1,024 × 10 = 10,240.",
+        "D": "1,048,576 is n², not n log₂ n."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Merge sort's running time is Θ(n log n) on every input. Which statement is ALSO true?",
+      "options": {
+        "A": "Merge sort is Θ(n²)",
+        "B": "Merge sort is Ω(n²)",
+        "C": "Merge sort is o(n log n)",
+        "D": "Merge sort is O(n²)"
+      },
+      "answer": "D",
+      "explanation": "Θ(n log n) means the time is both O(n log n) and Ω(n log n). Since n log n = O(n²), transitivity gives that the time is also O(n²): a ceiling can be loose. But n² is not a lower bound, so Θ(n²) and Ω(n²) are false, and a function is never o of itself.",
+      "why": {
+        "A": "Θ(n²) would also need n² as a lower bound, which n log n does not meet.",
+        "B": "Ω(n²) claims at least about n² steps; merge sort uses far fewer.",
+        "C": "A function is never strictly smaller than itself; f/f tends to 1, not 0.",
+        "D": "Correct: n log n <= n² for n >= 1, so the loose upper bound O(n²) holds."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Why do algorithm books usually quote the worst-case running time?",
+      "options": {
+        "A": "It holds as a promise for every input of size n",
+        "B": "It is the case that happens most often in practice",
+        "C": "It is the only case that can be written in Big O",
+        "D": "It averages the cost over all inputs of size n"
+      },
+      "answer": "A",
+      "explanation": "The worst case is the largest cost over all inputs of size n, so it is a guarantee: no input of that size can take longer. The best case promises almost nothing, and the average case needs a probability model of inputs. Big O, Ω and Θ can describe any of the cases.",
+      "why": {
+        "A": "Correct: no input of size n can do worse, so it is a guarantee.",
+        "B": "The worst case is often rare; it is quoted because it is safe, not common.",
+        "C": "Big O can describe best, average or worst case alike.",
+        "D": "Averaging over inputs describes the average case, not the worst case."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ loop counts the digits of a positive int n. What is its running time as a function of the value of n?",
+      "code": "int d = 0;\nwhile (n > 0) {\n    n = n / 10;\n    d++;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Θ(n)",
+        "B": "Θ(log n)",
+        "C": "Θ(n / 10)",
+        "D": "Θ(√n)"
+      },
+      "answer": "B",
+      "explanation": "Each pass divides n by 10, so the loop runs once per digit: floor(log₁₀ n) + 1 times (6 passes for 123456). log₁₀ n differs from log₂ n only by a constant factor, so the time is Θ(log n). Dividing the value shrinks it geometrically; subtracting would be linear.",
+      "why": {
+        "A": "Θ(n) would need n to drop by a constant each pass, not to be divided by 10.",
+        "B": "Correct: the number of digits is about log₁₀ n, which is Θ(log n).",
+        "C": "n / 10 is the value after one pass, not the number of passes; it is also just Θ(n).",
+        "D": "√n would come from a test like i * i <= n, not from repeated division."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Which statement is a loop invariant that holds at the start of every pass of this C++ loop (before the test i < n is checked)?",
+      "code": "int s = 0;\nfor (int i = 0; i < n; i++)\n    s += a[i];",
+      "lang": "cpp",
+      "options": {
+        "A": "s equals a[0] + a[1] + ... + a[i]",
+        "B": "s equals the sum of the whole array",
+        "C": "s equals a[0] + a[1] + ... + a[i-1]",
+        "D": "s is at least as large as a[i]"
+      },
+      "answer": "C",
+      "explanation": "Before the first pass i = 0 and s = 0, the sum of no elements, so 's is the sum of a[0..i-1]' holds. Each pass adds a[i] and then increases i, so the statement is true again. When the loop stops at i = n, it says s is the sum of a[0..n-1], which proves the loop correct.",
+      "why": {
+        "A": "a[i] has not been added yet at the start of the pass; this is off by one.",
+        "B": "This is only true when the loop ends, not at the start of every pass.",
+        "C": "Correct: it is true at i = 0 (empty sum), kept by each pass, and gives the answer at i = n.",
+        "D": "Negative numbers can make s smaller than a[i], so this is not always true."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which of these running times is NOT polynomial?",
+      "options": {
+        "A": "n¹⁰⁰",
+        "B": "1000n²",
+        "C": "n^2.5",
+        "D": "1.01ⁿ"
+      },
+      "answer": "D",
+      "explanation": "A polynomial running time has the form n^k for a fixed constant k (constant factors allowed). n^100, 1000n² and n^2.5 all fit. 1.01ⁿ has n in the exponent, so it is exponential: it grows slowly at first, but eventually overtakes every n^k.",
+      "why": {
+        "A": "n¹⁰⁰ is huge but still n to a fixed power, so it is polynomial.",
+        "B": "A constant factor of 1000 does not change the class; it is n².",
+        "C": "A fixed power need not be a whole number; n^2.5 is polynomial.",
+        "D": "Correct: n is in the exponent, so 1.01ⁿ is exponential."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0, n = 10;\nfor (int i = 0; i < n; i++)\n    for (int j = i; j < n; j++)\n        c++;\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "55",
+        "B": "45",
+        "C": "100",
+        "D": "50"
+      },
+      "answer": "A",
+      "explanation": "For each i the inner loop runs from j = i to n - 1, which is n - i passes: 10, 9, 8, ..., 1. The total is 10 + 9 + ... + 1 = 10 × 11 / 2 = 55. In general n(n + 1) / 2, which is Θ(n²): doing about half of a square is still quadratic.",
+      "why": {
+        "A": "Correct: 10 + 9 + ... + 1 = 55.",
+        "B": "45 = 9 + 8 + ... + 0 would need j to start at i + 1.",
+        "C": "100 = 10 × 10 ignores that the inner loop starts at i and gets shorter.",
+        "D": "50 is n² / 2; the exact count n(n + 1) / 2 adds another n / 2."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0, n = 50;\nfor (int i = 1; i * i <= n; i++)\n    for (int j = 0; j < n; j++)\n        c++;\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "400",
+        "B": "350",
+        "C": "2500",
+        "D": "7"
+      },
+      "answer": "B",
+      "explanation": "The outer loop runs while i * i <= 50: i = 1 to 7 (49 <= 50, but 64 > 50), so 7 passes. Each pass runs the inner loop 50 times, so c = 7 × 50 = 350. In general this is about √n × n = Θ(n√n).",
+      "why": {
+        "A": "400 uses 8 outer passes, but i = 8 gives 64 > 50 and is not run.",
+        "B": "Correct: 7 outer passes times 50 inner passes is 350.",
+        "C": "2500 = 50 × 50 treats the outer loop as running n times.",
+        "D": "7 counts only the outer loop and forgets the 50 inner passes each time."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which choice of constants proves n² − 10n = Ω(n²)?",
+      "options": {
+        "A": "c = 1 and n₀ = 1",
+        "B": "c = 1/2 and n₀ = 10",
+        "C": "c = 1/2 and n₀ = 20",
+        "D": "c = 2 and n₀ = 20"
+      },
+      "answer": "C",
+      "explanation": "We need n² - 10n >= c·n² for all n >= n0. With c = 1/2 this becomes n²/2 >= 10n, i.e. n >= 20. At n = 20: 400 - 200 = 200 = (1/2)·400, and it stays true for larger n. With c = 1 we would need -10n >= 0, which never holds; c = 2 is impossible because n² - 10n is below n².",
+      "why": {
+        "A": "With c = 1 the bound needs n² - 10n >= n², which is false for every n >= 1.",
+        "B": "At n = 10 the left side is 0 but (1/2)·100 = 50, so n0 = 10 is too early.",
+        "C": "Correct: n² - 10n >= n²/2 holds exactly when n >= 20.",
+        "D": "n² - 10n is always less than n², so it can never be at least 2n²."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "At n = 1,024, (log₂ n)³ = 1,000 while √n = 32. What is the correct asymptotic relationship between (log n)³ and √n?",
+      "options": {
+        "A": "(log n)³ = ω(√n)",
+        "B": "(log n)³ = Θ(√n)",
+        "C": "√n = O((log n)³)",
+        "D": "(log n)³ = o(√n)"
+      },
+      "answer": "D",
+      "explanation": "Any power of log n grows slower than any positive power of n, so (log n)³ / √n tends to 0 and (log n)³ = o(√n). Small n is misleading: (log₂ n)³ stays larger until about n = 2³⁰ (27,000 against 32,768), and after that √n pulls away for good.",
+      "why": {
+        "A": "It judges growth from n = 1,024; asymptotics is about n → ∞, where √n wins.",
+        "B": "Θ needs the ratio to settle at a positive constant; here it tends to 0.",
+        "C": "√n eventually exceeds every constant times (log n)³, so it is not O of it.",
+        "D": "Correct: polylog over a power of n tends to 0, however large it looks early on."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which statement about n! and nⁿ is correct?",
+      "options": {
+        "A": "n! = O(nⁿ), but nⁿ is not O(n!)",
+        "B": "n! = Θ(nⁿ), as both multiply n numbers",
+        "C": "nⁿ = O(n!), as n! has more factors",
+        "D": "They cannot be compared using Big O"
+      },
+      "answer": "A",
+      "explanation": "n! = 1·2·...·n and nⁿ = n·n·...·n, both with n factors, but each factor of n! is at most n, so n! <= nⁿ (c = 1, n0 = 1). The ratio n!/nⁿ shrinks towards 0 (0.0384 at n = 5, about 3.6 × 10⁻⁴ at n = 10), so nⁿ grows strictly faster and n! = o(nⁿ).",
+      "why": {
+        "A": "Correct: n! <= nⁿ always, and the ratio n!/nⁿ tends to 0.",
+        "B": "Same number of factors does not mean same growth; most factors of n! are smaller than n.",
+        "C": "Both have exactly n factors, and every factor of nⁿ is the biggest possible, so nⁿ is larger.",
+        "D": "Both are positive functions with a clear limit of their ratio, so they compare."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What is the tightest bound for log₂(n!)?",
+      "options": {
+        "A": "Θ(log n)",
+        "B": "Θ(n log n)",
+        "C": "Θ(n)",
+        "D": "Θ(n!)"
+      },
+      "answer": "B",
+      "explanation": "log(n!) = log 1 + log 2 + ... + log n. Each term is at most log n, so the sum is at most n log n. The largest n/2 terms are each at least log(n/2), so the sum is at least (n/2) log(n/2), which is Ω(n log n). Hence Θ(n log n). This is why comparison sorting needs Ω(n log n) comparisons.",
+      "why": {
+        "A": "log(n!) is a sum of n logs, not a single log of n.",
+        "B": "Correct: the sum of log i is between (n/2) log(n/2) and n log n.",
+        "C": "Most terms are near log n, not constants, so the sum is more than linear.",
+        "D": "Taking the logarithm shrinks n! enormously; it does not stay n!."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0, n = 16;\nfor (int i = 1; i <= n; i *= 2)\n    for (int j = 1; j <= i; j *= 2)\n        c++;\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "25",
+        "B": "31",
+        "C": "15",
+        "D": "10"
+      },
+      "answer": "C",
+      "explanation": "The outer loop takes i = 1, 2, 4, 8, 16. For each i, the inner loop doubles j from 1 while j <= i, giving log₂ i + 1 passes: 1, 2, 3, 4, 5. The total is 1 + 2 + 3 + 4 + 5 = 15. The inner count depends on i, so we add instead of multiplying.",
+      "why": {
+        "A": "25 = 5 × 5 multiplies the loop counts, but the inner loop is shorter for small i.",
+        "B": "31 = 1 + 2 + 4 + 8 + 16 treats j *= 2 as j++.",
+        "C": "Correct: 1 + 2 + 3 + 4 + 5 = 15.",
+        "D": "10 = 0 + 1 + 2 + 3 + 4 is what j < i would give; the test is j <= i."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "work() takes O(1) time. What is the time complexity of this C++ code for general n?",
+      "code": "for (int i = 1; i <= n; i *= 2)\n    for (int j = 1; j <= i; j *= 2)\n        work();",
+      "lang": "cpp",
+      "options": {
+        "A": "Θ(n log n)",
+        "B": "Θ(log n)",
+        "C": "Θ(n)",
+        "D": "Θ(log² n)"
+      },
+      "answer": "D",
+      "explanation": "The outer loop runs about log n times, with i = 2^k for k = 0, 1, ..., log n. For i = 2^k the inner loop runs k + 1 times. The total is 1 + 2 + ... + (log n + 1), about (log n)² / 2, which is Θ(log² n). (For n = 16 this is 15.)",
+      "why": {
+        "A": "n log n would need the inner loop to run up to i one step at a time, or the outer loop to run n times.",
+        "B": "Θ(log n) counts only the outer loop and forgets the growing inner loop.",
+        "C": "Θ(n) is the answer if the inner loop were j++ up to i (1 + 2 + 4 + ... + n).",
+        "D": "Correct: adding 1 + 2 + ... + log n gives about (log n)² / 2."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print? (Note that / in Python 3 always gives a float.)",
+      "code": "n = 10\ni = n\nc = 0\nwhile i > 1:\n    i = i / 2\n    c += 1\nprint(c)",
+      "lang": "python",
+      "options": {
+        "A": "4",
+        "B": "3",
+        "C": "5",
+        "D": "10"
+      },
+      "answer": "A",
+      "explanation": "In Python 3, / is true division, so i takes the values 10, 5.0, 2.5, 1.25, 0.625. The test i > 1 is true for 10, 5.0, 2.5 and 1.25, so the loop runs 4 times. In C++ with int, 5 / 2 would be 2, giving 10, 5, 2, 1 and only 3 passes. Either way the count is about log₂ n.",
+      "why": {
+        "A": "Correct: 10, 5.0, 2.5, 1.25 all pass the test i > 1, so c = 4.",
+        "B": "3 is the C++ int answer (10, 5, 2, 1); Python's / keeps the fraction.",
+        "C": "5 also counts 0.625, but 0.625 > 1 is false.",
+        "D": "10 treats the loop as running n times; halving makes it logarithmic."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code adds 1 to a binary counter eight times and counts every bit that changes. What does it print?",
+      "code": "int bits[8] = {0}, flips = 0;\nfor (int k = 0; k < 8; k++) {\n    int i = 0;\n    while (bits[i] == 1) { bits[i] = 0; flips++; i++; }\n    bits[i] = 1; flips++;\n}\ncout << flips;",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "15",
+        "C": "24",
+        "D": "64"
+      },
+      "answer": "B",
+      "explanation": "The eight increments flip 1, 2, 1, 3, 1, 2, 1 and 4 bits (the trailing 1s turn to 0 and one 0 turns to 1). The total is 15. Bit 0 flips every time, bit 1 every second time, bit 2 every fourth time, and so on, so the total is less than 2n. That is why one increment can cost O(log n) but the amortised cost is O(1).",
+      "why": {
+        "A": "8 counts one flip per increment, ignoring the carries.",
+        "B": "Correct: 1 + 2 + 1 + 3 + 1 + 2 + 1 + 4 = 15.",
+        "C": "24 = 8 × log₂ 8 is the worst-case bound per increment, multiplied out; real increments are usually cheap.",
+        "D": "64 = 8 × 8 assumes every increment touches all 8 bits."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A stack starts empty. Each operation is either push (O(1)) or multipop(k), which pops min(k, size) items. What is the worst-case total time of any sequence of n operations?",
+      "options": {
+        "A": "O(n²), since each multipop can pop up to n items",
+        "B": "O(n log n), since the stack halves on average",
+        "C": "O(n), since each item is popped at most once",
+        "D": "O(1), since every push is O(1)"
+      },
+      "answer": "C",
+      "explanation": "An item can be popped only after it was pushed, and at most once. A sequence of n operations pushes at most n items, so all the multipops together pop at most n items. The total is O(n), i.e. O(1) amortised per operation. The O(n²) bound multiplies a worst single multipop by n, but expensive multipops cannot happen often.",
+      "why": {
+        "A": "One multipop can cost n, but then the stack is empty; n such costly multipops cannot all happen.",
+        "B": "Nothing halves the stack; this guesses a log factor with no reason.",
+        "C": "Correct: total pops <= total pushes <= n, so the whole sequence is O(n).",
+        "D": "The total over n operations cannot be constant; even n pushes cost Θ(n)."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A Θ(2ⁿ) algorithm solves inputs up to n = 30 in one second. On a computer 1,000 times faster, about what n can it solve in one second?",
+      "options": {
+        "A": "About 30,000",
+        "B": "About 949",
+        "C": "About 33",
+        "D": "About 40"
+      },
+      "answer": "D",
+      "explanation": "The new computer does 1,000 times more steps: 1,000 × 2³⁰. Since 1,000 is about 2¹⁰, that is about 2⁴⁰ steps, so n grows from 30 to about 40. For exponential algorithms, faster hardware only adds a little to n; a better algorithm is the real fix.",
+      "why": {
+        "A": "30,000 = 30 × 1,000 is what a linear algorithm would gain.",
+        "B": "949 ≈ 30 × √1000 is the gain for an n² algorithm.",
+        "C": "33 adds log₁₀ 1000 = 3; the exponent is base 2, so it adds log₂ 1000 ≈ 10.",
+        "D": "Correct: 1,000 ≈ 2¹⁰, so 2³⁰ × 1,000 ≈ 2⁴⁰."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A Θ(n²) algorithm handles n = 10,000 in one second. On a computer 100 times faster, about what n fits in one second?",
+      "options": {
+        "A": "About 100,000",
+        "B": "About 1,000,000",
+        "C": "About 46,000",
+        "D": "About 20,000"
+      },
+      "answer": "A",
+      "explanation": "The steps available grow 100 times: 100 × (10,000)². If n² = 100 × 10⁸ = 10¹⁰, then n = 10⁵ = 100,000. For an n² algorithm, k times more speed gives √k times larger n; here √100 = 10.",
+      "why": {
+        "A": "Correct: n² = 100 × 10⁸ gives n = 10⁵.",
+        "B": "1,000,000 = 100 × 10,000 is the linear-time gain, not the quadratic one.",
+        "C": "46,000 ≈ 10,000 × ∛100 is the gain for an n³ algorithm.",
+        "D": "20,000 only doubles n, which would need just 4 times more speed."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Computer A does 10¹⁰ steps per second and runs insertion sort (2n² steps). Computer B does 10⁷ steps per second and runs merge sort (50 n log₂ n steps). Both sort n = 10⁶ numbers. Which finishes first?",
+      "options": {
+        "A": "A, in about 200 s against B's 1,000 s",
+        "B": "B, in about 100 s against A's 200 s",
+        "C": "A, since its computer is 1,000 times faster",
+        "D": "B, in about 10 s against A's 2,000 s"
+      },
+      "answer": "B",
+      "explanation": "A: 2 × (10⁶)² = 2 × 10¹² steps; 2 × 10¹² / 10¹⁰ = 200 s. B: log₂ 10⁶ ≈ 19.93, so 50 × 10⁶ × 19.93 ≈ 9.97 × 10⁸ steps; divided by 10⁷ that is about 100 s. Merge sort wins even on a computer 1,000 times slower, and the gap widens as n grows.",
+      "why": {
+        "A": "B's step count is about 10⁹, not 10¹⁰; this overestimates log₂ 10⁶ or the constant.",
+        "B": "Correct: A needs 200 s, B about 100 s.",
+        "C": "Hardware speed is a constant factor; n² against n log n overtakes it at this size.",
+        "D": "A needs 2 × 10¹² / 10¹⁰ = 200 s, not 2,000 s, and B is not 10 s."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What are the best-case and worst-case running times of this C++ function?",
+      "code": "bool hasDup(int a[], int n) {\n    for (int i = 0; i < n; i++)\n        for (int j = i + 1; j < n; j++)\n            if (a[i] == a[j]) return true;\n    return false;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Best Θ(n), worst Θ(n²)",
+        "B": "Best Θ(n²), worst Θ(n²)",
+        "C": "Best Θ(1), worst Θ(n²)",
+        "D": "Best Θ(1), worst Θ(n)"
+      },
+      "answer": "C",
+      "explanation": "Best case: a[0] == a[1], so the very first comparison returns true: constant time. Worst case: no duplicate, so every pair is compared: n(n - 1)/2 comparisons, which is Θ(n²). The early return is what makes the best case so different from the worst.",
+      "why": {
+        "A": "The function can return after the first comparison; it does not have to scan the whole array.",
+        "B": "This ignores the early return, which lets lucky inputs finish at once.",
+        "C": "Correct: one comparison when a[0] == a[1]; all n(n-1)/2 pairs when there is no duplicate.",
+        "D": "With no duplicate every pair is checked, which is quadratic, not linear."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A student writes: 'Insertion sort is Ω(n²).' Is the claim correct?",
+      "options": {
+        "A": "Yes: Ω describes its worst case, which is Θ(n²)",
+        "B": "Yes: every comparison sort is Ω(n²) on all inputs",
+        "C": "No: it is O(n log n), so it cannot be Ω(n²)",
+        "D": "No: on sorted input it takes only Θ(n) steps"
+      },
+      "answer": "D",
+      "explanation": "A plain 'insertion sort is Ω(n²)' claims that every input of size n needs about n² steps. On already sorted input insertion sort makes only n - 1 comparisons, Θ(n), so the claim is false. The correct statement is 'the WORST case of insertion sort is Ω(n²)' (in fact Θ(n²)). Ω is a lower bound, not a name for the worst case.",
+      "why": {
+        "A": "Ω means lower bound, not worst case; the claim needs the words 'worst case' to be true.",
+        "B": "The comparison-sort lower bound is Ω(n log n) in the worst case, not Ω(n²) on every input.",
+        "C": "Insertion sort's worst case is Θ(n²), so it is not O(n log n).",
+        "D": "Correct: sorted input needs only Θ(n), so n² is not a lower bound for every input."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which statement correctly separates bounds (O, Ω, Θ) from cases (best, worst)?",
+      "options": {
+        "A": "The worst case of linear search is both O(n) and Ω(n)",
+        "B": "Big O may only be used to describe a worst case",
+        "C": "Ω may only be used to describe an algorithm's best case",
+        "D": "The best case of linear search is Ω(n)"
+      },
+      "answer": "A",
+      "explanation": "Cases pick which inputs you look at; bounds describe how the cost for those inputs grows. The worst case of linear search makes exactly n comparisons, so it is O(n), Ω(n) and Θ(n) all at once. Any bound can be applied to any case: the best case of linear search is Θ(1).",
+      "why": {
+        "A": "Correct: the worst case is exactly n comparisons, so both bounds hold.",
+        "B": "Big O is a bound on a function; you can give an O for best, average or worst case.",
+        "C": "Ω is a lower bound, not a synonym for best case; it can describe the worst case too.",
+        "D": "The best case finds the target first, in 1 comparison, so it is Θ(1), not Ω(n)."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "f(n) = O(g(n)) for positive functions f and g. Which statement must also be true?",
+      "options": {
+        "A": "g(n) = O(f(n))",
+        "B": "g(n) = Ω(f(n))",
+        "C": "f(n) = Ω(g(n))",
+        "D": "f(n) = Θ(g(n))"
+      },
+      "answer": "B",
+      "explanation": "f(n) <= c·g(n) for n >= n0 can be rewritten as g(n) >= (1/c)·f(n), which is exactly g = Ω(f). Nothing forces the reverse: f = n and g = n² satisfy f = O(g), yet g is not O(f), f is not Ω(g), and they are not Θ of each other.",
+      "why": {
+        "A": "With f = n and g = n², g = O(f) is false.",
+        "B": "Correct: f <= c·g is the same as g >= (1/c)·f.",
+        "C": "With f = n and g = n², n is not at least a constant times n².",
+        "D": "Θ needs bounds in both directions; f = O(g) gives only one."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which pair of functions is NOT in the same Θ class?",
+      "options": {
+        "A": "log n and log(n⁵)",
+        "B": "n² and (n + 100)²",
+        "C": "2ⁿ and 2^(n/2)",
+        "D": "n and n + √n"
+      },
+      "answer": "C",
+      "explanation": "2^(n/2) / 2ⁿ = 2^(-n/2), which tends to 0, so 2^(n/2) = o(2ⁿ): halving the exponent is not a constant factor. The others differ by constants: log(n⁵) = 5 log n, (n + 100)² / n² tends to 1, and (n + √n) / n tends to 1.",
+      "why": {
+        "A": "log(n⁵) = 5 log n, just a constant factor away from log n.",
+        "B": "(n + 100)² = n² + 200n + 10,000, whose leading term is n².",
+        "C": "Correct: 2^(n/2) = √(2ⁿ), so the ratio 2^(-n/2) tends to 0.",
+        "D": "√n is a lower-order term next to n, so n + √n is still Θ(n)."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0, n = 100;\nfor (int i = 1; i < n; i *= 3)\n    for (int j = 0; j < i; j++)\n        c++;\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "500",
+        "B": "364",
+        "C": "100",
+        "D": "121"
+      },
+      "answer": "D",
+      "explanation": "i takes the values 1, 3, 9, 27, 81 (243 fails i < 100). The inner loop runs i times, so c = 1 + 3 + 9 + 27 + 81 = 121. The terms grow geometrically, so the sum is less than 1.5 × the last term: the code is Θ(n), not Θ(n log n).",
+      "why": {
+        "A": "500 = 5 × 100 assumes the inner loop always runs n times.",
+        "B": "364 also adds 243, but i = 243 fails the test i < 100.",
+        "C": "100 assumes exactly n inner passes in total; the geometric sum is 121.",
+        "D": "Correct: 1 + 3 + 9 + 27 + 81 = 121."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Which pair of functions can NOT be compared with Big O in either direction?",
+      "options": {
+        "A": "n and n^(1 + sin n)",
+        "B": "n² and 2ⁿ",
+        "C": "log n and (log n)²",
+        "D": "n! and nⁿ"
+      },
+      "answer": "A",
+      "explanation": "n^(1 + sin n) / n = n^(sin n). Because sin n keeps swinging between about +1 and -1, this ratio is sometimes close to n and sometimes close to 1/n, forever. So neither function stays below a constant times the other. The other pairs have clear limits: n² = o(2ⁿ), log n = o((log n)²) and n! = o(nⁿ).",
+      "why": {
+        "A": "Correct: the exponent 1 + sin n swings between 0 and 2, so neither bound holds for all large n.",
+        "B": "n² / 2ⁿ tends to 0, so n² = O(2ⁿ).",
+        "C": "log n / (log n)² = 1 / log n tends to 0, so log n = O((log n)²).",
+        "D": "n! <= nⁿ for every n, so n! = O(nⁿ)."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Which grows faster as n → ∞: n^(log₂ n) or 2ⁿ?",
+      "options": {
+        "A": "n^(log₂ n), since its exponent grows with n",
+        "B": "2ⁿ, since n^(log₂ n) = 2^((log₂ n)²)",
+        "C": "Neither: both are exponential, so Θ",
+        "D": "n^(log₂ n), since it is larger at n = 8"
+      },
+      "answer": "B",
+      "explanation": "Write n = 2^(log₂ n). Then n^(log₂ n) = 2^((log₂ n)·(log₂ n)) = 2^((log₂ n)²). Comparing exponents, (log₂ n)² grows much slower than n, so 2ⁿ wins. At n = 8, 8³ = 512 beats 2⁸ = 256, and at n = 16 both are 65,536, but at n = 32 it is 2²⁵ against 2³², and the gap keeps growing.",
+      "why": {
+        "A": "Its exponent log₂ n grows, but far more slowly than the exponent n of 2ⁿ.",
+        "B": "Correct: compare exponents (log₂ n)² and n; n wins.",
+        "C": "n^(log n) is quasi-polynomial, not exponential, and the ratio tends to 0, not a constant.",
+        "D": "Small n proves nothing; from n = 17 onwards 2ⁿ is larger and pulls away."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0, n = 10;\nfor (int i = 0; i < n; i++)\n    for (int j = 0; j < i; j++)\n        for (int k = 0; k < j; k++)\n            c++;\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "1000",
+        "B": "165",
+        "C": "120",
+        "D": "45"
+      },
+      "answer": "C",
+      "explanation": "The body runs once for every choice k < j < i of three different values from 0 to 9, which is C(10, 3) = 10 × 9 × 8 / 6 = 120. In general n(n - 1)(n - 2)/6, which is Θ(n³): the shrinking inner loops only change the constant from 1 to 1/6.",
+      "why": {
+        "A": "1000 = 10³ ignores that j < i and k < j shorten the inner loops.",
+        "B": "165 = C(11, 3) is what j <= i and k <= j would give.",
+        "C": "Correct: one pass per triple k < j < i, so C(10, 3) = 120.",
+        "D": "45 = C(10, 2) counts only two nested levels."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0, n = 16;\nfor (int i = 1; i <= n; i++)\n    for (int j = 1; j < i; j *= 2)\n        c++;\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "54",
+        "B": "64",
+        "C": "80",
+        "D": "49"
+      },
+      "answer": "D",
+      "explanation": "For each i the inner loop counts the powers of 2 below i, which is ceil(log₂ i): 0 for i = 1, 1 for i = 2, 2 for i = 3..4, 3 for i = 5..8 and 4 for i = 9..16. Total = 0 + 1 + 2·2 + 3·4 + 4·8 = 49. Adding log i for i = 1..n gives log(n!), which is Θ(n log n).",
+      "why": {
+        "A": "54 is what j <= i would give (one extra pass whenever i is a power of 2).",
+        "B": "64 = 16 × log₂ 16 uses the largest inner count for every i.",
+        "C": "80 = 16 × 5 uses log₂ 16 + 1 inner passes for every i.",
+        "D": "Correct: 0 + 1 + 4 + 12 + 32 = 49."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "work() takes O(1) time. What is the time complexity of this C++ code?",
+      "code": "for (int i = n; i >= 1; i /= 2)\n    for (int j = 0; j < n; j++)\n        work();",
+      "lang": "cpp",
+      "options": {
+        "A": "Θ(n log n)",
+        "B": "Θ(n)",
+        "C": "Θ(n²)",
+        "D": "Θ(log n)"
+      },
+      "answer": "A",
+      "explanation": "The outer loop halves i, so it runs about log₂ n + 1 times. The inner loop always runs n times; it does not depend on i. So the total is n × (log n + 1) = Θ(n log n). The famous Θ(n) answer applies only when the inner loop runs to i, giving n + n/2 + n/4 + ... = 2n.",
+      "why": {
+        "A": "Correct: about log n outer passes, each doing n units of work.",
+        "B": "Θ(n) is for the inner bound j < i (a geometric sum); here the bound is n.",
+        "C": "The outer loop halves i, so it runs log n times, not n times.",
+        "D": "Θ(log n) counts only the outer loop and drops the n inner passes."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Using the limit test, how does f(n) = 100n + log n compare with g(n) = n?",
+      "options": {
+        "A": "f = o(g), since (log n)/n tends to 0",
+        "B": "f = Θ(g), since f/g tends to 100",
+        "C": "f = ω(g), since 100 is bigger than 1",
+        "D": "f = O(g) only, as f is always the larger"
+      },
+      "answer": "B",
+      "explanation": "f/g = (100n + log n)/n = 100 + (log n)/n. The second part tends to 0, so the limit is 100, a positive constant. By the limit test that means f = Θ(g): f is both O(n) and Ω(n). Being 100 times larger is only a constant factor.",
+      "why": {
+        "A": "(log n)/n tends to 0, but the whole ratio is 100 + (log n)/n, not (log n)/n.",
+        "B": "Correct: the limit is 100 + 0 = 100, a positive constant.",
+        "C": "Little-omega needs the ratio to go to infinity; a limit of 100 is finite.",
+        "D": "Being larger by a constant factor still allows g as a lower bound, so f is Ω(g) too."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "For positive functions that grow without bound, which claim is FALSE in general?",
+      "options": {
+        "A": "If f = O(g), then f + g = Θ(g)",
+        "B": "If f = O(g) and g = O(h), then f = O(h)",
+        "C": "If f = O(g), then 2^f = O(2^g)",
+        "D": "If f = Θ(g), then g = Θ(f)"
+      },
+      "answer": "C",
+      "explanation": "Counterexample: f = 2n and g = n. Then f = O(g), but 2^f = 4ⁿ and 2^g = 2ⁿ, and 4ⁿ / 2ⁿ = 2ⁿ tends to infinity, so 2^f is not O(2^g). A constant factor in the exponent becomes a whole extra exponential. The other claims are standard: f + g lies between g and (c + 1)g, Big O is transitive, and Θ is symmetric.",
+      "why": {
+        "A": "True: g <= f + g <= (c + 1)·g for large n.",
+        "B": "True: chaining f <= c1·g and g <= c2·h gives f <= c1·c2·h.",
+        "C": "Correct: f = 2n, g = n gives 4ⁿ against 2ⁿ, which is not O(2ⁿ).",
+        "D": "True: if c1·g <= f <= c2·g, then f/c2 <= g <= f/c1."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A dynamic array doubles its capacity when full and halves it as soon as it becomes half full. A user alternates push and pop right at the boundary. What goes wrong, and what is the usual fix?",
+      "options": {
+        "A": "Nothing; doubling keeps every step O(1) amortised",
+        "B": "Memory leaks; never shrink the array at all",
+        "C": "Each step costs Θ(log n); halve at one-third full",
+        "D": "Each step can cost Θ(n); shrink only at quarter full"
+      },
+      "answer": "D",
+      "explanation": "Say the array is full with n items. A push doubles it (copy n items); a pop makes it exactly half full, so it halves (copy n items); the next push doubles again. Every operation copies Θ(n) items, so amortisation breaks. Shrinking only when the array is a quarter full leaves room on both sides, so Θ(n) cheap operations happen between resizes and the cost is O(1) amortised again.",
+      "why": {
+        "A": "Doubling alone is fine, but the halve-at-half rule lets every step trigger a resize.",
+        "B": "Shrinking is not a leak; the problem is the time spent copying, and never shrinking wastes memory.",
+        "C": "Each resize copies all n items, not log n, and a one-third rule is not the standard fix.",
+        "D": "Correct: grow and shrink alternate, each copying n items; a quarter-full rule stops this."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A computer does 10⁸ steps per second. What is the largest n for which an algorithm doing exactly n³ steps finishes within one second?",
+      "options": {
+        "A": "About 460",
+        "B": "About 10,000",
+        "C": "About 33,000,000",
+        "D": "About 100"
+      },
+      "answer": "A",
+      "explanation": "We need n³ <= 10⁸, so n <= ∛(10⁸) = 10^(8/3) ≈ 464. Check: 464³ ≈ 9.99 × 10⁷ (fits) while 465³ ≈ 1.006 × 10⁸ (just too many). Cubic algorithms are practical only for n in the hundreds under such a limit.",
+      "why": {
+        "A": "Correct: ∛(10⁸) ≈ 464.",
+        "B": "10,000 = √(10⁸) is the limit for an n² algorithm.",
+        "C": "33,000,000 = 10⁸ / 3 treats n³ as 3n.",
+        "D": "100 = 10⁸ to the power 1/4 is the limit for n⁴; 100³ is only 10⁶."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An algorithm does n log₂ n steps. When n doubles from 1,000 to 2,000, the number of steps is multiplied by about how much?",
+      "options": {
+        "A": "2",
+        "B": "2.2",
+        "C": "4",
+        "D": "1.1"
+      },
+      "answer": "B",
+      "explanation": "Steps at 1,000: 1,000 × log₂ 1,000 ≈ 1,000 × 9.97 = 9,966. Steps at 2,000: 2,000 × log₂ 2,000 ≈ 2,000 × 10.97 = 21,932. The ratio is 21,932 / 9,966 ≈ 2.2. Doubling n doubles the n part and adds 1 to the log, so n log n grows only a little faster than linear.",
+      "why": {
+        "A": "2 is the factor for a linear algorithm; the log part also grows a little.",
+        "B": "Correct: 2 × (10.97 / 9.97) ≈ 2.2.",
+        "C": "4 is the factor for an n² algorithm.",
+        "D": "1.1 is only the growth of log₂ n; the n part also doubles."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0, n = 20, i = 0, j = n - 1;\nwhile (i < j) {\n    if ((i + j) % 3 == 0) i++;\n    else j--;\n    c++;\n}\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "20",
+        "B": "10",
+        "C": "19",
+        "D": "190"
+      },
+      "answer": "C",
+      "explanation": "Whichever branch runs, the gap j - i shrinks by exactly 1 each pass. It starts at 19 - 0 = 19 and the loop stops when the gap reaches 0, so there are 19 passes, whatever the if decides. This two-pointer pattern is Θ(n), even though the path the pointers take is irregular.",
+      "why": {
+        "A": "20 is n; the gap starts at n - 1 = 19, not n.",
+        "B": "10 assumes both pointers move every pass, but only one moves.",
+        "C": "Correct: the gap starts at 19 and drops by 1 each pass.",
+        "D": "190 = C(20, 2) treats the loop like a nested pair of loops."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0, n = 20;\nfor (int i = 1; i <= n; i++) {\n    int j = i;\n    while (j % 2 == 0) { j /= 2; c++; }\n}\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "20",
+        "B": "86",
+        "C": "10",
+        "D": "18"
+      },
+      "answer": "D",
+      "explanation": "The inner loop runs once per factor of 2 in i. Ten numbers up to 20 are even, five are multiples of 4, two are multiples of 8 and one is a multiple of 16: 10 + 5 + 2 + 1 = 18. One pass can take about log n steps (i = 16 takes 4), but the total stays under n, so the whole code is Θ(n): an amortised argument.",
+      "why": {
+        "A": "20 assumes exactly one halving per i, but odd i need none and some even i need several.",
+        "B": "86 ≈ 20 × log₂ 20 uses the worst inner count for every i.",
+        "C": "10 counts each even number once, missing extra halvings for 4, 8, 12, 16 and 20.",
+        "D": "Correct: 10 + 5 + 2 + 1 = 18 halvings in total."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "f(n) = ω(g(n)) for positive functions f and g. Which statement must be true?",
+      "options": {
+        "A": "g(n) = o(f(n))",
+        "B": "f(n) = O(g(n))",
+        "C": "f(n) = Θ(g(n))",
+        "D": "g(n) = ω(f(n))"
+      },
+      "answer": "A",
+      "explanation": "f = ω(g) means f/g tends to infinity. Then g/f tends to 0, which is exactly g = o(f). Strictly faster growth rules out f = O(g) and f = Θ(g), and g cannot also grow strictly faster than f.",
+      "why": {
+        "A": "Correct: f/g → ∞ is the same as g/f → 0.",
+        "B": "f grows strictly faster, so g times any constant is eventually below f.",
+        "C": "Θ needs the ratio to stay between two constants, but it tends to infinity.",
+        "D": "This reverses the relationship; g grows slower, not faster."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "An algorithm's worst case is Θ(n²) and its best case is Θ(n). Which statement about its running time T(n) over all inputs of size n is correct?",
+      "options": {
+        "A": "T(n) is Θ(n²), because the worst case is quoted",
+        "B": "T(n) is O(n²) and Ω(n), with no single Θ",
+        "C": "T(n) is Θ(n), because the best case is its floor",
+        "D": "T(n) is Θ(n^1.5), between the two bounds"
+      },
+      "answer": "B",
+      "explanation": "Every input takes at most about n² steps (the worst case), so T(n) = O(n²); every input takes at least about n steps (the best case), so T(n) = Ω(n). Since different inputs of the same size behave differently, no single Θ describes all of them; Θ can be given only per case (worst Θ(n²), best Θ(n)). Insertion sort is the standard example.",
+      "why": {
+        "A": "Θ(n²) would claim even the best inputs need about n² steps, which is false.",
+        "B": "Correct: the worst case gives the ceiling and the best case gives the floor.",
+        "C": "Θ(n) would claim the worst inputs finish in about n steps, which is false.",
+        "D": "Averaging the exponents has no meaning; no input class need take n^1.5."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Algorithm A does 100 · n · log₂ n steps and algorithm B does n² steps. Roughly up to what n is B the faster one?",
+      "options": {
+        "A": "About 100",
+        "B": "About 10,000",
+        "C": "About 1,000",
+        "D": "B is never faster than A"
+      },
+      "answer": "C",
+      "explanation": "B is faster while n² < 100 n log₂ n, i.e. while n < 100 log₂ n. At n = 1,000: 100 × 9.97 = 997, so the two are almost equal; checking each n shows A becomes faster from n = 997. Below that, A's large constant 100 outweighs its better growth. Big O tells you who wins eventually, not for small n.",
+      "why": {
+        "A": "At n = 100, 100 log₂ 100 ≈ 664 is still above 100, so B is still faster beyond 100.",
+        "B": "At n = 10,000, B needs 10⁸ steps against A's 1.3 × 10⁷; A has long since won.",
+        "C": "Correct: n = 100 log₂ n near n ≈ 997.",
+        "D": "A's constant of 100 makes B faster for every n below about 997."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Linear search is proved correct with the invariant 'x is not in a[0..i-1]'. Which part of the proof shows that returning -1 after the loop ends at i = n is correct?",
+      "options": {
+        "A": "Initialisation",
+        "B": "Maintenance",
+        "C": "Definiteness",
+        "D": "Termination"
+      },
+      "answer": "D",
+      "explanation": "Termination is the step that plugs the final value of i into the invariant. When the loop ends without finding x, i = n, so the invariant says x is not in a[0..n-1], the whole array: returning -1 is correct. Initialisation shows the invariant is true at i = 0 (an empty range), and maintenance shows each pass keeps it true.",
+      "why": {
+        "A": "Initialisation only shows the claim is true before the first pass (empty range).",
+        "B": "Maintenance shows each pass keeps the claim true; it does not reach the final answer.",
+        "C": "Definiteness is a property of algorithm steps, not a part of an invariant proof.",
+        "D": "Correct: at i = n the invariant covers the whole array."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which statement holds for all positive functions f and g?",
+      "options": {
+        "A": "max(f, g) = Θ(f + g)",
+        "B": "f · g = Θ(f + g)",
+        "C": "f + g = Θ(min(f, g))",
+        "D": "max(f, g) = o(f + g)"
+      },
+      "answer": "A",
+      "explanation": "For positive values, max(f, g) <= f + g <= 2·max(f, g). So f + g is squeezed between max and twice the max, which means max(f, g) = Θ(f + g). This is the reason the sum rule lets you keep only the largest term.",
+      "why": {
+        "A": "Correct: max <= f + g <= 2·max for positive functions.",
+        "B": "With f = g = n, f · g = n² but f + g = 2n, which are different classes.",
+        "C": "With f = n and g = 1, f + g ≈ n but min = 1.",
+        "D": "max is at least half of f + g, so the ratio cannot tend to 0."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "work() takes O(1) time. What is the time complexity of this C++ code for large n?",
+      "code": "for (int i = 0; i < n; i++)\n    if (i % 100 == 0)\n        for (int j = 0; j < n; j++)\n            work();",
+      "lang": "cpp",
+      "options": {
+        "A": "Θ(n)",
+        "B": "Θ(n²)",
+        "C": "Θ(n log n)",
+        "D": "Θ(n² / log n)"
+      },
+      "answer": "B",
+      "explanation": "The if lets the inner loop run only when i is a multiple of 100, which is about n/100 times. Each time it does n units of work, so the inner work totals (n/100)·n = n²/100, plus n cheap if tests. The 1/100 is a constant factor, so the total is Θ(n²). For n = 1,000 the inner work runs 10 × 1,000 = 10,000 times.",
+      "why": {
+        "A": "The if skips most i, but it skips a constant fraction, not all but a constant number.",
+        "B": "Correct: about n/100 inner loops of n steps each is n²/100.",
+        "C": "No step halves or doubles anything, so no log factor appears.",
+        "D": "The fraction skipped is the fixed 99/100, which does not grow like log n."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "n is Integer.MAX_VALUE (2,147,483,647). What happens when this Java code runs?",
+      "code": "int c = 0;\nfor (int i = 1; i < n; i *= 2)\n    c++;\nSystem.out.println(c);",
+      "lang": "java",
+      "options": {
+        "A": "It prints 31, one pass for each power 2⁰ to 2³⁰",
+        "B": "It prints 30, because 2³⁰ is the last power of 2 below n",
+        "C": "It never ends; i wraps negative and then sticks at 0",
+        "D": "It throws an ArithmeticException on overflow"
+      },
+      "answer": "C",
+      "explanation": "i runs through 1, 2, 4, ..., 2³⁰, all below n. Then 2³⁰ × 2 overflows: Java int arithmetic wraps, giving -2,147,483,648, which is still < n. Doubling that wraps to 0, and 0 × 2 = 0 forever, so the loop never ends. The 'log n' loop silently becomes infinite because no int can reach n. (In C++ the signed overflow would be undefined behaviour.)",
+      "why": {
+        "A": "31 passes would be right only if i could reach 2³¹, but that value does not fit in an int.",
+        "B": "2³⁰ is a pass that runs; this also ignores what the overflow does afterwards.",
+        "C": "Correct: 2³¹ wraps to a negative value, then doubling gives 0, which is always < n.",
+        "D": "Java int overflow wraps around silently; it does not throw an exception."
+      },
+      "topic": "Asymptotic notation"
+    },
+    {
+      "id": "s01-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Linear search over n items: the target is present with probability 1/2, and when present it is equally likely to be at any position. What is the expected number of comparisons?",
+      "options": {
+        "A": "(n + 1) / 2",
+        "B": "n / 2",
+        "C": "(n + 1) / 4",
+        "D": "(3n + 1) / 4"
+      },
+      "answer": "D",
+      "explanation": "If present (probability 1/2), the average is (n + 1)/2 comparisons; if absent (probability 1/2), all n items are checked. Expected value = (1/2)·(n + 1)/2 + (1/2)·n = (n + 1)/4 + n/2 = (3n + 1)/4. For n = 100 that is 75.25, still Θ(n).",
+      "why": {
+        "A": "(n + 1)/2 is the average only when the target is surely present.",
+        "B": "n/2 ignores both the off-by-one and the absent case, which costs n.",
+        "C": "(n + 1)/4 counts the present half only and forgets the absent case's n/2.",
+        "D": "Correct: (1/2)(n + 1)/2 + (1/2)n = (3n + 1)/4."
+      },
+      "topic": "Asymptotic notation"
+    }
+  ]
+}

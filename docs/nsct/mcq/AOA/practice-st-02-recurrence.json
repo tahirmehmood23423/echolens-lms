@@ -1,0 +1,1478 @@
+{
+  "course": "AOA",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s02-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A recursive function does a fixed amount of work and then calls itself once on an input that is one element smaller. Which recurrence describes its running time?",
+      "options": {
+        "A": "T(n) = T(n - 1) + c",
+        "B": "T(n) = T(n / 2) + c",
+        "C": "T(n) = 2T(n - 1) + c",
+        "D": "T(n) = T(n - 1) + n"
+      },
+      "answer": "A",
+      "explanation": "Write one term per piece of the function. The single recursive call on a problem one smaller gives T(n - 1). The fixed work outside the call gives a constant c. So T(n) = T(n - 1) + c, which unrolls to c + c + ... + c (n times) = Theta(n), like recursive factorial.",
+      "why": {
+        "A": "Correct: one call on size n - 1 plus constant work.",
+        "B": "T(n / 2) would mean the input is halved, not reduced by one element.",
+        "C": "2T(n - 1) would need two recursive calls; the function makes only one.",
+        "D": "Adding n would need a loop over all n items in each call; the work here is fixed."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print? (It counts the calls of a halving recursion.)",
+      "code": "int calls = 0;\nvoid f(int n) {\n    calls++;\n    if (n <= 1) return;\n    f(n / 2);\n}\nint main() {\n    f(64);\n    cout << calls;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "7",
+        "C": "64",
+        "D": "32"
+      },
+      "answer": "B",
+      "explanation": "f is called with n = 64, 32, 16, 8, 4, 2 and 1. That is 7 calls; the call with n = 1 stops. The recurrence is T(n) = T(n/2) + 1, so the number of calls is log2(64) + 1 = 6 + 1 = 7, which is Theta(log n).",
+      "why": {
+        "A": "6 is log2 64; it forgets the last call with n = 1, which is still counted.",
+        "B": "Correct: 64, 32, 16, 8, 4, 2, 1 are seven calls.",
+        "C": "64 would be the count for f(n - 1), which shrinks by one each time.",
+        "D": "32 is n / 2, a guess that confuses halving the size with half the calls."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In the merge sort recurrence T(n) = 2T(n/2) + n, what does the final term n stand for?",
+      "options": {
+        "A": "The number of recursive calls made by one call",
+        "B": "The depth of the recursion tree for an input of size n",
+        "C": "The work done outside the recursive calls, such as merging",
+        "D": "The cost of solving one base case of size 1"
+      },
+      "answer": "C",
+      "explanation": "A recurrence has two parts: the recursive terms and the non-recursive work. 2T(n/2) is the time for the two half-size calls. The extra n is the work one call does itself: for merge sort, merging two sorted halves of total length n takes about n steps.",
+      "why": {
+        "A": "The number of calls is the coefficient a = 2 in front of T(n/2).",
+        "B": "The depth (log2 n) is worked out from the recurrence; it is not a term in it.",
+        "C": "Correct: f(n) = n is the divide and combine work of one call.",
+        "D": "The base case cost is given separately, for example T(1) = 1."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A recurrence is defined by T(1) = 3 and T(n) = T(n - 1) + 2 for n > 1. What is T(10)?",
+      "options": {
+        "A": "23",
+        "B": "20",
+        "C": "19",
+        "D": "21"
+      },
+      "answer": "D",
+      "explanation": "Each step from T(1) up to T(10) adds 2, and there are 10 - 1 = 9 steps. So T(10) = 3 + 9 x 2 = 21. Closed form: T(n) = 3 + 2(n - 1) = 2n + 1, which is linear, Theta(n).",
+      "why": {
+        "A": "23 adds 2 ten times; there are only nine steps between T(1) and T(10).",
+        "B": "20 is 2 x 10; it drops the starting value T(1) = 3.",
+        "C": "19 is 2 x 10 - 1, a guess that mixes up the start value and the step count.",
+        "D": "Correct: 3 + 2 x 9 = 21."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Recursive binary search compares the key with the middle element, then searches only one half. Which recurrence and solution describe it?",
+      "options": {
+        "A": "T(n) = T(n/2) + 1, so Theta(log n)",
+        "B": "T(n) = 2T(n/2) + 1, so Theta(n)",
+        "C": "T(n) = T(n/2) + n, so Theta(n)",
+        "D": "T(n) = T(n - 1) + 1, so Theta(n)"
+      },
+      "answer": "A",
+      "explanation": "Binary search does one comparison (constant work) and then recurses on ONE half, so T(n) = T(n/2) + 1. Halving reaches size 1 after log2 n steps, so T(n) = Theta(log n). With the simplified Master Theorem: a = 1, b = 2, d = 0, and b^d = 1 = a, so Theta(n^0 log n) = Theta(log n).",
+      "why": {
+        "A": "Correct: one call on half the input plus one comparison.",
+        "B": "2T(n/2) would search both halves; then every element is visited, giving Theta(n).",
+        "C": "Adding n would mean scanning the whole range each call; binary search only looks at the middle.",
+        "D": "T(n - 1) shrinks the range by one, which is linear search, not binary search."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "For the recurrence T(n) = 27T(n/3) + n^2, what is the leaf work term n^(log_b a) that the Master Theorem compares with f(n)?",
+      "options": {
+        "A": "n^9",
+        "B": "n^3",
+        "C": "n^2",
+        "D": "n^(1/3)"
+      },
+      "answer": "B",
+      "explanation": "Here a = 27 and b = 3. log base 3 of 27 is 3, because 3^3 = 27. So n^(log_b a) = n^3. Since f(n) = n^2 is polynomially smaller than n^3, this is case 1 and T(n) = Theta(n^3).",
+      "why": {
+        "A": "n^9 uses 27 / 3 = 9 as the exponent; the exponent is a logarithm, not a quotient.",
+        "B": "Correct: log_3 27 = 3, so the leaf work is n^3.",
+        "C": "n^2 is f(n), the work outside the calls, not the leaf work term.",
+        "D": "n^(1/3) uses log_27 3, which swaps a and b."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Use the simplified Master Theorem (compare a with b^d) to solve T(n) = 3T(n/3) + 1.",
+      "options": {
+        "A": "Theta(log n)",
+        "B": "Theta(n log n)",
+        "C": "Theta(n)",
+        "D": "Theta(1)"
+      },
+      "answer": "C",
+      "explanation": "a = 3, b = 3 and f(n) = 1 = n^0, so d = 0 and b^d = 3^0 = 1. Since a = 3 > 1, the leaves win: T(n) = Theta(n^(log_3 3)) = Theta(n). Check: there are n leaves, each costing 1, and the levels above add only about n/2 more.",
+      "why": {
+        "A": "Theta(log n) would need only one recursive call (a = 1), as in binary search.",
+        "B": "Theta(n log n) needs every level to cost the same n; here the top levels cost far less.",
+        "C": "Correct: a > b^d, so T(n) = Theta(n^(log_3 3)) = Theta(n).",
+        "D": "Theta(1) ignores the recursion; with 3 calls per level the work grows with n."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print? (It counts Towers of Hanoi moves.)",
+      "code": "long long moves(int n) {\n    if (n == 0) return 0;\n    return 2 * moves(n - 1) + 1;\n}\nint main() {\n    cout << moves(6);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "64",
+        "B": "12",
+        "C": "32",
+        "D": "63"
+      },
+      "answer": "D",
+      "explanation": "This is T(n) = 2T(n - 1) + 1 with T(0) = 0. The values are 0, 1, 3, 7, 15, 31, 63 for n = 0 to 6. Each value is one less than a power of two: T(n) = 2^n - 1, so T(6) = 64 - 1 = 63. The growth is Theta(2^n).",
+      "why": {
+        "A": "64 is 2^6; it forgets the - 1 from the base case T(0) = 0.",
+        "B": "12 is 2 x 6, as if each disk needed only two moves.",
+        "C": "32 is 2^5; it stops one level early.",
+        "D": "Correct: 2^6 - 1 = 63 moves."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Back substitution on T(n) = T(n - 1) + n with T(1) = 1 gives which exact closed form?",
+      "options": {
+        "A": "n(n + 1)/2",
+        "B": "n(n - 1)/2",
+        "C": "n^2",
+        "D": "2^n - 1"
+      },
+      "answer": "A",
+      "explanation": "Unroll it: T(n) = n + T(n - 1) = n + (n - 1) + T(n - 2) = ... = n + (n - 1) + ... + 2 + T(1) = 1 + 2 + ... + n. Gauss's sum gives n(n + 1)/2. Check n = 3: T(3) = 3 + 2 + 1 = 6 and 3 x 4 / 2 = 6. So T(n) = Theta(n^2).",
+      "why": {
+        "A": "Correct: the sum 1 + 2 + ... + n equals n(n + 1)/2.",
+        "B": "n(n - 1)/2 is the sum 1 + ... + (n - 1); with T(1) = 1 it gives T(1) = 0, which is wrong.",
+        "C": "n^2 has the right growth, but the question asks for the exact value; T(3) is 6, not 9.",
+        "D": "2^n - 1 is the Hanoi recurrence with two calls; here there is only one call."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In the recursion tree of T(n) = 2T(n/2) + n, the root is level 0. What is the total cost of all nodes at level 3?",
+      "options": {
+        "A": "n/8",
+        "B": "n",
+        "C": "8n",
+        "D": "3n"
+      },
+      "answer": "B",
+      "explanation": "Level i has 2^i nodes and each works on a problem of size n/2^i. At level 3 there are 2^3 = 8 nodes, each costing n/8. Total: 8 x n/8 = n. Every level costs n, and with log2 n levels the total is n log n.",
+      "why": {
+        "A": "n/8 is the cost of ONE node at level 3; there are 8 of them.",
+        "B": "Correct: 8 nodes x n/8 each = n.",
+        "C": "8n counts 8 nodes but forgets that each works on only n/8 items.",
+        "D": "3n multiplies by the level number; the level cost does not grow with depth."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which of these recurrences can the basic Master Theorem solve directly?",
+      "options": {
+        "A": "T(n) = T(n - 1) + n",
+        "B": "T(n) = n T(n/2) + n",
+        "C": "T(n) = 3T(n/4) + n",
+        "D": "T(n) = T(n/3) + T(2n/3) + n"
+      },
+      "answer": "C",
+      "explanation": "The Master Theorem needs the exact form a T(n/b) + f(n) with constant a >= 1 and b > 1. 3T(n/4) + n fits: a = 3, b = 4, f(n) = n. Here n^(log_4 3) is about n^0.79, f is bigger and regular, so T(n) = Theta(n). The others break the form.",
+      "why": {
+        "A": "T(n - 1) subtracts instead of dividing; use back substitution instead.",
+        "B": "The number of calls a = n is not a constant, so the theorem does not apply.",
+        "C": "Correct: a = 3, b = 4 are constants and the subproblems are equal size.",
+        "D": "The two subproblems have unequal sizes; use a recursion tree (Theta(n log n))."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print? (It counts calls of the naive Fibonacci recursion.)",
+      "code": "int calls = 0;\nint fib(int n) {\n    calls++;\n    if (n < 2) return n;\n    return fib(n - 1) + fib(n - 2);\n}\nint main() {\n    fib(5);\n    cout << calls;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "8",
+        "C": "9",
+        "D": "15"
+      },
+      "answer": "D",
+      "explanation": "The call count C(n) follows C(n) = C(n - 1) + C(n - 2) + 1 with C(0) = C(1) = 1. So C(2) = 3, C(3) = 5, C(4) = 9 and C(5) = 9 + 5 + 1 = 15. The same small values are recomputed again and again, which is why the time grows like 1.618^n.",
+      "why": {
+        "A": "5 is the returned Fibonacci value fib(5), not the number of calls.",
+        "B": "8 is fib(6); the call count is a different sequence.",
+        "C": "9 is C(4); it stops one level too early.",
+        "D": "Correct: C(5) = C(4) + C(3) + 1 = 9 + 5 + 1 = 15."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Take T(n) = 2T(n/2) + n with T(1) = 0. Using the recursion tree, what is T(1024)?",
+      "options": {
+        "A": "10240",
+        "B": "11264",
+        "C": "1024",
+        "D": "2048"
+      },
+      "answer": "A",
+      "explanation": "Each level of the tree costs n = 1024. Sizes go 1024, 512, ..., 2, which is log2 1024 = 10 levels that do work; the leaves (size 1) cost 0. Total = 10 x 1024 = 10240, which is n log2 n.",
+      "why": {
+        "A": "Correct: 10 working levels x 1024 = 10240.",
+        "B": "11264 counts 11 levels; the leaf level costs 0 because T(1) = 0.",
+        "C": "1024 is the cost of a single level, not the whole tree.",
+        "D": "2048 is 2n, the answer for a recurrence with only one call such as T(n/2) + n."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "To prove T(n) = 2T(n/2) + n is O(n log n) by the substitution method, what do you assume in the inductive step?",
+      "options": {
+        "A": "T(n) <= c n log n for the same n you are proving",
+        "B": "T(n/2) <= c(n/2) log(n/2) for the smaller input",
+        "C": "T(n/2) = n/2 exactly, so that the step is easy",
+        "D": "T(1) <= c for every input size n at once"
+      },
+      "answer": "B",
+      "explanation": "Substitution is induction. You assume the guess holds for smaller inputs, here T(n/2) <= c(n/2)log(n/2), and put it into the recurrence: T(n) <= 2c(n/2)log(n/2) + n = cn log n - cn + n <= cn log n when c >= 1. Assuming the claim for n itself would be circular.",
+      "why": {
+        "A": "Assuming the result for the same n is circular reasoning, not induction.",
+        "B": "Correct: the hypothesis is applied to the smaller input n/2.",
+        "C": "T(n/2) is not n/2; that would make the whole recurrence linear by assumption.",
+        "D": "The base case is checked once for small n; it is not the inductive hypothesis."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Karatsuba multiplication replaces four half-size products with three, giving T(n) = 3T(n/2) + n. What is its running time?",
+      "options": {
+        "A": "Theta(n^1.5)",
+        "B": "Theta(n^2)",
+        "C": "Theta(n^1.585)",
+        "D": "Theta(n log n)"
+      },
+      "answer": "C",
+      "explanation": "a = 3, b = 2, d = 1, so b^d = 2 < a = 3: the leaves win. T(n) = Theta(n^(log_2 3)), and log2 3 is about 1.585. With four products, 4T(n/2) + n would give Theta(n^2), so saving one product lowers the exponent.",
+      "why": {
+        "A": "n^1.5 treats log2 3 as 3/2; 2^1.5 is about 2.83, not 3.",
+        "B": "Theta(n^2) is the schoolbook method with four half-size products.",
+        "C": "Correct: log2 3 is about 1.585.",
+        "D": "Theta(n log n) needs a = b^d = 2; here a = 3 is bigger."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print? (It evaluates a divide and conquer recurrence.)",
+      "code": "int T(int n) {\n    if (n == 1) return 1;\n    return 2 * T(n / 2) + 1;\n}\nint main() {\n    cout << T(16);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "16",
+        "B": "32",
+        "C": "5",
+        "D": "31"
+      },
+      "answer": "D",
+      "explanation": "Work up from the base: T(1) = 1, T(2) = 3, T(4) = 7, T(8) = 15, T(16) = 2 x 15 + 1 = 31. The pattern is T(n) = 2n - 1, the number of nodes in a full binary tree with n leaves, so the recurrence is Theta(n).",
+      "why": {
+        "A": "16 counts only the leaves of the tree, not the inner nodes.",
+        "B": "32 is 2n; it misses the - 1 in 2n - 1.",
+        "C": "5 is log2 16 + 1, the depth, as if there were only one call.",
+        "D": "Correct: T(16) = 2 x 15 + 1 = 31."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which Master Theorem case applies to T(n) = 2T(n/4) + sqrt(n), and what is the result?",
+      "options": {
+        "A": "Case 2: Theta(sqrt(n) log n)",
+        "B": "Case 1: Theta(sqrt(n))",
+        "C": "Case 3: Theta(sqrt(n))",
+        "D": "Case 1: Theta(n)"
+      },
+      "answer": "A",
+      "explanation": "a = 2, b = 4, so n^(log_4 2) = n^(1/2) = sqrt(n). f(n) = sqrt(n) is the same order, so this is case 2 and T(n) = Theta(sqrt(n) log n). Simplified check: d = 1/2, b^d = 4^(1/2) = 2 = a, so it is the equal case.",
+      "why": {
+        "A": "Correct: f(n) equals n^(log_4 2), so case 2 adds a log factor.",
+        "B": "Case 1 needs f to be polynomially smaller than sqrt(n); here they are equal.",
+        "C": "Case 3 needs f to be polynomially bigger than sqrt(n); here they are equal.",
+        "D": "n is n^(log_2 2); the base of the log is b = 4, not 2."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Why does T(n) = T(n - 1) + 1 solve to Theta(n) while T(n) = T(n/2) + 1 solves to Theta(log n)?",
+      "options": {
+        "A": "The first recurrence does more work in each call than the second one does",
+        "B": "Subtracting 1 takes about n steps to reach the base case; halving takes about log2 n",
+        "C": "The second recurrence makes two recursive calls at every level instead of one",
+        "D": "The first recurrence has no base case, so it keeps going for about n steps"
+      },
+      "answer": "B",
+      "explanation": "Both do 1 unit of work per call, so the answer is just the number of calls. Going n, n - 1, n - 2, ... reaches 1 after about n calls. Going n, n/2, n/4, ... reaches 1 after about log2 n calls. For n = 1024 that is 1024 calls versus 11.",
+      "why": {
+        "A": "Both add exactly 1 per call, so the work per call is equal.",
+        "B": "Correct: the work per call is the same, only the number of calls differs.",
+        "C": "T(n/2) appears once, so there is one call, not two.",
+        "D": "Both have a base case; without one neither would terminate."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A recursive selection sort scans all n items to find the minimum, swaps it to the front, then sorts the other n - 1 items. Which recurrence and solution fit?",
+      "options": {
+        "A": "T(n) = T(n - 1) + 1, so Theta(n)",
+        "B": "T(n) = 2T(n/2) + n, so Theta(n log n)",
+        "C": "T(n) = T(n - 1) + n, so Theta(n^2)",
+        "D": "T(n) = T(n - 1) + n, so Theta(n log n)"
+      },
+      "answer": "C",
+      "explanation": "The scan costs about n, and one recursive call handles n - 1 items: T(n) = T(n - 1) + n. Unrolling gives n + (n - 1) + ... + 1 = n(n + 1)/2 = Theta(n^2). The input shrinks by one, not by half, so it is not n log n.",
+      "why": {
+        "A": "This forgets the scan; finding the minimum costs n, not 1.",
+        "B": "Selection sort does not split the array into two halves like merge sort.",
+        "C": "Correct: scan n, then recurse on n - 1, which sums to n(n + 1)/2.",
+        "D": "The recurrence is right but the sum n + (n - 1) + ... + 1 is quadratic, not n log n."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt1-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Strassen's method uses 7 half-size matrix products instead of the 8 of the simple method. What do 8T(n/2) + n^2 and 7T(n/2) + n^2 solve to?",
+      "options": {
+        "A": "Theta(n^3) and Theta(n^3)",
+        "B": "Theta(n^2 log n) and Theta(n^2.81)",
+        "C": "Theta(n^2.81) and Theta(n^2)",
+        "D": "Theta(n^3) and Theta(n^2.81)"
+      },
+      "answer": "D",
+      "explanation": "For 8T(n/2) + n^2: log2 8 = 3 and f = n^2 is smaller, so Theta(n^3). For 7T(n/2) + n^2: log2 7 is about 2.807, and f = n^2 is still smaller, so Theta(n^2.81). One fewer product lowers the exponent from 3 to 2.81.",
+      "why": {
+        "A": "Dropping one product changes a, and a sets the exponent log2 a.",
+        "B": "8T(n/2) + n^2 is not case 2: n^(log2 8) = n^3 is bigger than n^2.",
+        "C": "This shifts both answers by one product: 8 products already give n^3.",
+        "D": "Correct: log2 8 = 3 and log2 7 is about 2.81; the leaves dominate both."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Solve T(n) = 16T(n/4) + n^2 with the Master Theorem.",
+      "options": {
+        "A": "Theta(n^2 log n)",
+        "B": "Theta(n^2)",
+        "C": "Theta(n^4)",
+        "D": "Theta(n log n)"
+      },
+      "answer": "A",
+      "explanation": "a = 16, b = 4, d = 2. b^d = 4^2 = 16 = a, so it is the equal case (case 2): T(n) = Theta(n^2 log n). Equivalently n^(log_4 16) = n^2 matches f(n) = n^2, and every level of the tree costs n^2.",
+      "why": {
+        "A": "Correct: a = b^d = 16, so Theta(n^d log n) = Theta(n^2 log n).",
+        "B": "Theta(n^2) forgets the extra log factor that case 2 adds.",
+        "C": "n^4 uses 16 / 4 = 4 as the exponent; the exponent is log_4 16 = 2.",
+        "D": "n log n is the merge sort answer; here d = 2, not 1."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Solve T(n) = 3T(n/2) + n^2 with the simplified Master Theorem.",
+      "options": {
+        "A": "Theta(n^1.585)",
+        "B": "Theta(n^2)",
+        "C": "Theta(n^2 log n)",
+        "D": "Theta(n^3)"
+      },
+      "answer": "B",
+      "explanation": "a = 3, b = 2, d = 2, so b^d = 4. Since a = 3 < 4, the root's work dominates (case 3): T(n) = Theta(n^2). The regularity check holds: 3(n/2)^2 = 0.75 n^2 <= c n^2 with c = 0.75 < 1.",
+      "why": {
+        "A": "n^1.585 is n^(log2 3), the leaf work; it is smaller than f(n) = n^2 here.",
+        "B": "Correct: a < b^d, so f(n) = n^2 wins.",
+        "C": "A log factor appears only when a = b^d; here 3 is not 4.",
+        "D": "n^3 adds 1 to the exponent for the three calls; that is not how a enters."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Solve T(n) = 5T(n/2) + n^2.",
+      "options": {
+        "A": "Theta(n^2)",
+        "B": "Theta(n^2 log n)",
+        "C": "Theta(n^2.32)",
+        "D": "Theta(n^2.5)"
+      },
+      "answer": "C",
+      "explanation": "a = 5, b = 2, d = 2, so b^d = 4 < a = 5: the leaves dominate. T(n) = Theta(n^(log2 5)), and log2 5 is about 2.32. Compare: with 4 calls the answer would be Theta(n^2 log n); one more call tips it to the leaves.",
+      "why": {
+        "A": "n^2 would need a < 4; with a = 5 the leaf work n^2.32 is bigger.",
+        "B": "The log factor is for a = b^d exactly; 5 is not equal to 4.",
+        "C": "Correct: log2 5 is about 2.32, and the leaves dominate.",
+        "D": "n^2.5 is 5/2 used as the exponent instead of log2 5."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A search keeps two thirds of the range after each constant-time step: T(n) = T(2n/3) + 1. What is its running time?",
+      "options": {
+        "A": "Theta(n)",
+        "B": "Theta(n^(2/3))",
+        "C": "Theta(1)",
+        "D": "Theta(log n)"
+      },
+      "answer": "D",
+      "explanation": "This is a T(n/b) + f(n) with a = 1, b = 3/2 and f(n) = 1, so d = 0 and b^d = 1 = a: case 2 gives Theta(log n). The size goes n, 2n/3, 4n/9, ..., reaching 1 after log base 3/2 of n steps; a different log base is only a constant factor.",
+      "why": {
+        "A": "Linear time needs the size to drop by a constant amount, not a constant fraction.",
+        "B": "n^(2/3) mistakes the shrink factor 2/3 for an exponent.",
+        "C": "The range shrinks but must still be divided about log n times, so it is not constant.",
+        "D": "Correct: the size shrinks by a constant factor, so there are Theta(log n) steps."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Solve T(n) = T(n - 1) + n^2 by back substitution.",
+      "options": {
+        "A": "Theta(n^3)",
+        "B": "Theta(n^2)",
+        "C": "Theta(n^2 log n)",
+        "D": "Theta(2^n)"
+      },
+      "answer": "A",
+      "explanation": "Unrolling gives T(n) = n^2 + (n - 1)^2 + ... + 1^2 = n(n + 1)(2n + 1)/6, which is about n^3/3. So T(n) = Theta(n^3). Each of the n calls adds up to n^2 work.",
+      "why": {
+        "A": "Correct: the sum of the first n squares is about n^3/3.",
+        "B": "Theta(n^2) is only the cost of the top call; there are n calls.",
+        "C": "A log factor comes from halving; here the size drops by 1.",
+        "D": "Exponential growth needs two or more calls per level; here there is one."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Solve T(n) = T(n - 1) + 2^n with T(0) = 1.",
+      "options": {
+        "A": "Theta(n 2^n)",
+        "B": "Theta(2^n)",
+        "C": "Theta(4^n)",
+        "D": "Theta(n^2)"
+      },
+      "answer": "B",
+      "explanation": "Unrolling gives T(n) = 2^n + 2^(n-1) + ... + 2^1 + 1 = 2^(n+1) - 1. A geometric sum is dominated by its largest term, so T(n) = Theta(2^n), only twice the top term.",
+      "why": {
+        "A": "n 2^n assumes all n terms are as big as 2^n; most are much smaller.",
+        "B": "Correct: the geometric sum is 2^(n+1) - 1, a constant times 2^n.",
+        "C": "4^n would need the terms to multiply together, not add.",
+        "D": "The added term is 2^n, not n, so the total cannot be polynomial."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Solve T(n) = 2T(n - 1) + n with T(0) = 0.",
+      "options": {
+        "A": "Theta(n 2^n)",
+        "B": "Theta(n^2)",
+        "C": "Theta(2^n)",
+        "D": "Theta(n log n)"
+      },
+      "answer": "C",
+      "explanation": "The exact solution is T(n) = 2^(n+1) - n - 2 (check: T(1) = 1, T(2) = 4, T(3) = 11). Doubling at every level gives 2^n leaves, and the extra n per call adds only a constant factor, so T(n) = Theta(2^n).",
+      "why": {
+        "A": "n 2^n overestimates: the n term shrinks by one each level while the count of calls doubles.",
+        "B": "Two calls on n - 1 double the work each level, so the total is exponential.",
+        "C": "Correct: 2^(n+1) - n - 2 is Theta(2^n).",
+        "D": "n log n comes from halving the size; here the size drops by only 1."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A recursive generator calls itself three times on n - 1 and does constant work: T(n) = 3T(n - 1) + 1. What is its growth?",
+      "options": {
+        "A": "Theta(2^n)",
+        "B": "Theta(n^3)",
+        "C": "Theta(3n)",
+        "D": "Theta(3^n)"
+      },
+      "answer": "D",
+      "explanation": "Each level has three times as many calls as the one above: 1, 3, 9, ..., 3^n. The total is (3^(n+1) - 1)/2 = Theta(3^n). The base of the exponential is the number of calls.",
+      "why": {
+        "A": "2^n is the answer for two calls per level, as in Towers of Hanoi.",
+        "B": "n^3 treats the 3 calls as an exponent on n; the depth is n, so 3 is the base.",
+        "C": "3n would be three calls in total at each of n levels, not three per call.",
+        "D": "Correct: the number of calls triples at every level."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print? (The loop work shrinks by one per call.)",
+      "code": "int c = 0;\nvoid g(int n) {\n    if (n == 0) return;\n    for (int i = 0; i < n; i++) c++;\n    g(n - 1);\n}\nint main() {\n    g(20);\n    cout << c;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "210",
+        "B": "400",
+        "C": "200",
+        "D": "20"
+      },
+      "answer": "A",
+      "explanation": "g(20) adds 20, g(19) adds 19, and so on down to g(1) adding 1. Total = 20 + 19 + ... + 1 = 20 x 21 / 2 = 210. This is T(n) = T(n - 1) + n, which is Theta(n^2).",
+      "why": {
+        "A": "Correct: 1 + 2 + ... + 20 = 210.",
+        "B": "400 = 20^2 assumes every call loops 20 times; the loop shrinks each call.",
+        "C": "200 = 20 x 20 / 2 uses n^2/2 and drops the + n/2 part of n(n + 1)/2.",
+        "D": "20 counts only the first call's loop."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print? (Two half-size calls plus a full loop.)",
+      "code": "long long work = 0;\nvoid h(int n) {\n    if (n <= 1) return;\n    for (int i = 0; i < n; i++) work++;\n    h(n / 2);\n    h(n / 2);\n}\nint main() {\n    h(256);\n    cout << work;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "2304",
+        "B": "2048",
+        "C": "256",
+        "D": "65536"
+      },
+      "answer": "B",
+      "explanation": "This is T(n) = 2T(n/2) + n with T(1) = 0. Every level of the recursion tree adds 256 to work, and the sizes 256, 128, ..., 2 give log2 256 = 8 working levels. Total = 8 x 256 = 2048 = n log2 n.",
+      "why": {
+        "A": "2304 counts 9 levels; calls with n = 1 return before the loop.",
+        "B": "Correct: 8 levels x 256 = 2048.",
+        "C": "256 is the work of the first call only.",
+        "D": "65536 = 256^2 treats the two calls as a nested loop."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print? (One half-size call plus a full loop.)",
+      "code": "long long work = 0;\nvoid h1(int n) {\n    if (n <= 1) return;\n    for (int i = 0; i < n; i++) work++;\n    h1(n / 2);\n}\nint main() {\n    h1(256);\n    cout << work;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "511",
+        "B": "2048",
+        "C": "510",
+        "D": "256"
+      },
+      "answer": "C",
+      "explanation": "This is T(n) = T(n/2) + n with T(1) = 0. work = 256 + 128 + 64 + 32 + 16 + 8 + 4 + 2 = 510. The halving sum is less than 2n, so the recurrence is Theta(n), not n log n.",
+      "why": {
+        "A": "511 also adds 1 for n = 1, but that call returns before the loop.",
+        "B": "2048 is n log2 n, the answer when there are two calls per level.",
+        "C": "Correct: 256 + 128 + ... + 2 = 510.",
+        "D": "256 counts only the top call; the smaller calls still add 254."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In the recursion tree of T(n) = T(n/3) + T(2n/3) + n, which root-to-leaf path is the longest, and about how long is it?",
+      "options": {
+        "A": "The path that keeps the n/3 part: about log base 3 of n levels",
+        "B": "All paths are equal: exactly log base 2 of n levels in every case",
+        "C": "The path that keeps the 2n/3 part: about n/3 levels in total",
+        "D": "The path that keeps the 2n/3 part: about log base 3/2 of n levels"
+      },
+      "answer": "D",
+      "explanation": "The larger piece shrinks slowest. Following 2n/3 each time, the size is n(2/3)^k, which reaches 1 when k = log base 3/2 of n. Each full level costs at most n, so the total is at most n log_(3/2) n = Theta(n log n).",
+      "why": {
+        "A": "The n/3 branch shrinks fastest, so it is the shortest path, not the longest.",
+        "B": "The split is unequal, so different paths have different lengths.",
+        "C": "The size is multiplied by 2/3, not reduced by a fixed amount, so the depth is logarithmic.",
+        "D": "Correct: the 2n/3 branch shrinks slowest, giving log_(3/2) n levels."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Why does the basic Master Theorem not solve T(n) = 2T(n/2) + n/log n?",
+      "options": {
+        "A": "n/log n is below n^(log_2 2) = n, but not by a factor of n^epsilon",
+        "B": "The number of subproblems a = 2 is too small for the theorem",
+        "C": "The two subproblems have unequal sizes, so the form does not match",
+        "D": "n/log n is above n, so the regularity condition cannot hold"
+      },
+      "answer": "A",
+      "explanation": "The leaf work is n^(log_2 2) = n. Case 1 needs f(n) = O(n^(1 - epsilon)) for some epsilon > 0. But n / n^(1 - epsilon) = n^epsilon, and n / (n/log n) = log n, which grows slower than any n^epsilon. So f falls in the gap between case 1 and case 2. (A finer analysis gives Theta(n log log n).)",
+      "why": {
+        "A": "Correct: f is smaller only by a log factor, which is not polynomial.",
+        "B": "a = 2 is fine; the theorem needs only a >= 1.",
+        "C": "Both subproblems are n/2, so they are equal in size.",
+        "D": "n/log n is smaller than n, so case 3 and its regularity check are not involved."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "For T(n) = 2T(n/2) + n^2, which constant c shows that the case 3 regularity condition a f(n/b) <= c f(n) holds?",
+      "options": {
+        "A": "c = 2",
+        "B": "c = 1/2",
+        "C": "c = 1/4",
+        "D": "c = 1"
+      },
+      "answer": "B",
+      "explanation": "a f(n/b) = 2 (n/2)^2 = 2 n^2/4 = n^2/2. So a f(n/b) = (1/2) f(n), and c = 1/2 works because it is less than 1. Case 3 then gives T(n) = Theta(n^2).",
+      "why": {
+        "A": "Regularity needs c < 1; c = 2 would allow f to grow down the tree.",
+        "B": "Correct: 2(n/2)^2 = n^2/2, so c = 1/2 < 1.",
+        "C": "c = 1/4 is (1/2)^2 without the factor a = 2; n^2/2 is not <= n^2/4.",
+        "D": "c must be strictly less than 1; c = 1 proves nothing."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print? (A three-call recurrence evaluated exactly.)",
+      "code": "int T3(int n) {\n    if (n == 1) return 1;\n    return 3 * T3(n / 2) + n;\n}\nint main() {\n    cout << T3(8);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "57",
+        "B": "27",
+        "C": "65",
+        "D": "24"
+      },
+      "answer": "C",
+      "explanation": "Work up: T(1) = 1, T(2) = 3 x 1 + 2 = 5, T(4) = 3 x 5 + 4 = 19, T(8) = 3 x 19 + 8 = 65. This is the Karatsuba-style recurrence 3T(n/2) + n, which grows as Theta(n^1.585).",
+      "why": {
+        "A": "57 is 3 x 19; it forgets to add n = 8 at the top.",
+        "B": "27 is 3^3, the number of leaves only; it ignores the + n work.",
+        "C": "Correct: T(8) = 3 x 19 + 8 = 65.",
+        "D": "24 is 3 x 8, as if T(n) = 3n."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A divide and conquer algorithm makes 4 calls on halves and combines in Theta(n): T(n) = 4T(n/2) + n. Which change gives the biggest asymptotic speed-up?",
+      "options": {
+        "A": "Make the combine step Theta(1): the time drops to Theta(n)",
+        "B": "Make the combine step Theta(log n): Theta(n log n)",
+        "C": "Use 8 half-size calls with a free combine: Theta(n^2)",
+        "D": "Cut the work to 3 half-size calls: Theta(n^1.585)"
+      },
+      "answer": "D",
+      "explanation": "T(n) = 4T(n/2) + n is Theta(n^2) because the leaves (n^(log2 4) = n^2) dominate. Changing f(n) does not help while the leaves dominate: 4T(n/2) + 1 and 4T(n/2) + log n are still Theta(n^2). Only reducing a helps: 3T(n/2) + n is Theta(n^(log2 3)) = Theta(n^1.585).",
+      "why": {
+        "A": "4T(n/2) + 1 is still Theta(n^2); the n^2 leaves dominate, not the combine step.",
+        "B": "4T(n/2) + log n is also still Theta(n^2) for the same reason.",
+        "C": "8 half-size calls give n^(log2 8) = n^3, which is slower, not Theta(n^2).",
+        "D": "Correct: lowering a lowers the leaf exponent from 2 to 1.585."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "With T(1) = 1 and n a power of 2, T(n) = 2T(n/2) + n has the exact solution n log2 n + n. What is T(32)?",
+      "options": {
+        "A": "192",
+        "B": "160",
+        "C": "224",
+        "D": "64"
+      },
+      "answer": "A",
+      "explanation": "log2 32 = 5, so T(32) = 32 x 5 + 32 = 160 + 32 = 192. Check by working up: T(2) = 4, T(4) = 12, T(8) = 32, T(16) = 80, T(32) = 2 x 80 + 32 = 192.",
+      "why": {
+        "A": "Correct: 32 x 5 + 32 = 192.",
+        "B": "160 is n log2 n only; it drops the + n from T(1) = 1 at the leaves.",
+        "C": "224 uses 6 levels (32 x 6 + 32); log2 32 is 5.",
+        "D": "64 is 2n, the solution of a one-call recurrence like T(n/2) + n."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Which recurrence and solution describe the running time of this C++ function?",
+      "code": "int f(int n) {\n    if (n <= 1) return 1;\n    int s = 0;\n    for (int i = 0; i < n; i++) s += i;\n    return f(n / 2) + f(n / 2) + f(n / 2) + s;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "T(n) = T(n/2) + n, so Theta(n)",
+        "B": "T(n) = 3T(n/2) + n, so Theta(n^1.585)",
+        "C": "T(n) = 3T(n/2) + n, so Theta(n log n)",
+        "D": "T(n) = 2T(n/2) + n, so Theta(n log n)"
+      },
+      "answer": "B",
+      "explanation": "The return line makes three separate calls on n/2 (nothing is saved and reused), and the loop does n steps: T(n) = 3T(n/2) + n. Then a = 3 > b^d = 2, so T(n) = Theta(n^(log2 3)) = Theta(n^1.585). Storing f(n/2) in a variable once would make it T(n/2) + n = Theta(n).",
+      "why": {
+        "A": "This would be true only if f(n/2) were computed once and reused.",
+        "B": "Correct: three calls on n/2 plus an n-step loop; the leaves dominate.",
+        "C": "The recurrence is right, but n log n needs a = b^d; here 3 > 2.",
+        "D": "There are three calls in the return line, not two."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print? (Fibonacci with a memo table counts its calls.)",
+      "code": "int calls = 0;\nlong long memo[50];\nlong long fib(int n) {\n    calls++;\n    if (n < 2) return n;\n    if (memo[n] != 0) return memo[n];\n    return memo[n] = fib(n - 1) + fib(n - 2);\n}\nint main() {\n    fib(10);\n    cout << calls;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "177",
+        "B": "10",
+        "C": "19",
+        "D": "11"
+      },
+      "answer": "C",
+      "explanation": "fib(10) calls fib(9), which calls fib(8), and so on down to fib(1). Each of fib(10) ... fib(2) makes two calls: fib(n - 1) does real work, and fib(n - 2) is then a base case or a memo hit. So calls = 1 + 2 x 9 = 19. The memo turns the exponential recurrence into T(n) = T(n - 1) + c = Theta(n).",
+      "why": {
+        "A": "177 is the call count of naive Fibonacci for n = 10; the memo removes the repeats.",
+        "B": "10 counts one call per value of n; the second call of each pair is still a call.",
+        "C": "Correct: 1 + 2 x 9 = 19 calls.",
+        "D": "11 counts each value 0 to 10 once; fib(n - 2) is called even when it is a memo hit."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print? (A split-in-half maximum counts its comparisons.)",
+      "code": "int cmp = 0;\nint mx(int a[], int lo, int hi) {\n    if (lo == hi) return a[lo];\n    int mid = (lo + hi) / 2;\n    int L = mx(a, lo, mid), R = mx(a, mid + 1, hi);\n    cmp++;\n    return L > R ? L : R;\n}\nint main() {\n    int a[64];\n    for (int i = 0; i < 64; i++) a[i] = (i * 7) % 64;\n    mx(a, 0, 63);\n    cout << cmp;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "64",
+        "B": "6",
+        "C": "384",
+        "D": "63"
+      },
+      "answer": "D",
+      "explanation": "C(n) = 2C(n/2) + 1 with C(1) = 0. Every comparison knocks one element out of the running, and 63 of the 64 must be knocked out, so C(64) = 63 = n - 1. Working up: C(2) = 1, C(4) = 3, C(8) = 7, ..., C(64) = 63. The recurrence 2T(n/2) + 1 is Theta(n).",
+      "why": {
+        "A": "64 = n counts a comparison at each leaf, but leaves return without comparing.",
+        "B": "6 = log2 64 is the depth of the tree, not the number of comparisons.",
+        "C": "384 = 64 x 6 is n log n, the cost of 2T(n/2) + n, not 2T(n/2) + 1.",
+        "D": "Correct: n - 1 = 63 comparisons."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Solve T(n) = 7T(n/3) + n^2.",
+      "options": {
+        "A": "Theta(n^2)",
+        "B": "Theta(n^1.77)",
+        "C": "Theta(n^2 log n)",
+        "D": "Theta(n^2.81)"
+      },
+      "answer": "A",
+      "explanation": "a = 7, b = 3, d = 2, so b^d = 9. Since 7 < 9, f(n) = n^2 dominates (case 3) and T(n) = Theta(n^2). The leaf work is n^(log_3 7), about n^1.77, which is smaller. Regularity: 7(n/3)^2 = (7/9)n^2, so c = 7/9 < 1.",
+      "why": {
+        "A": "Correct: a = 7 < b^d = 9, so the root's n^2 wins.",
+        "B": "n^1.77 is the leaf work n^(log_3 7); it loses to f(n) = n^2.",
+        "C": "A log factor needs a = b^d exactly; 7 is not 9.",
+        "D": "n^2.81 is Strassen's 7T(n/2); here the size is divided by 3, not 2."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Solve T(n) = 2T(sqrt(n)) + log n by substituting m = log n.",
+      "options": {
+        "A": "Theta(log log n)",
+        "B": "Theta(log n log log n)",
+        "C": "Theta(log n)",
+        "D": "Theta(sqrt(n) log n)"
+      },
+      "answer": "B",
+      "explanation": "Let n = 2^m, so sqrt(n) = 2^(m/2) and log n = m. Define S(m) = T(2^m). Then S(m) = 2S(m/2) + m, the merge sort recurrence, so S(m) = Theta(m log m). Putting m = log n back: T(n) = Theta(log n log log n).",
+      "why": {
+        "A": "Theta(log log n) is T(sqrt n) + 1; here there are two calls and log n extra work.",
+        "B": "Correct: S(m) = 2S(m/2) + m = Theta(m log m) with m = log n.",
+        "C": "Theta(log n) counts only the top call's work and ignores the log log n levels.",
+        "D": "sqrt(n) is the argument of the recursive call, not a cost term."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Use a recursion tree to solve T(n) = T(n/2) + T(n/4) + n.",
+      "options": {
+        "A": "Theta(n log n)",
+        "B": "Theta(n^2)",
+        "C": "Theta(n)",
+        "D": "Theta(log n)"
+      },
+      "answer": "C",
+      "explanation": "Level 0 costs n. Level 1 costs n/2 + n/4 = (3/4)n. Level 2 costs (3/4)^2 n, and so on. The level costs form a shrinking geometric series: n(1 + 3/4 + 9/16 + ...) = 4n. So T(n) = Theta(n); the pieces add up to less than the whole, so the root dominates.",
+      "why": {
+        "A": "n log n needs the pieces to add up to the whole n at every level (1/2 + 1/2).",
+        "B": "n^2 would need the level costs to grow, but they shrink.",
+        "C": "Correct: level costs shrink by 3/4, so the sum is at most 4n.",
+        "D": "The root alone already costs n, so the total cannot be log n."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "The median-of-medians selection algorithm satisfies T(n) = T(n/5) + T(7n/10) + n. What is its running time?",
+      "options": {
+        "A": "Theta(n log n)",
+        "B": "Theta(n^0.9)",
+        "C": "Theta(n^2)",
+        "D": "Theta(n)"
+      },
+      "answer": "D",
+      "explanation": "The subproblem sizes add to n/5 + 7n/10 = 9n/10, less than n. So level costs are n, (9/10)n, (81/100)n, ..., a geometric series summing to 10n. T(n) = Theta(n): this is why selection can find the median in linear worst-case time.",
+      "why": {
+        "A": "n log n needs the fractions to sum to exactly 1, as in T(n/3) + T(2n/3) + n.",
+        "B": "0.9 is the shrink factor of the level costs, not an exponent on n.",
+        "C": "Quadratic time is quick select's worst case without the median-of-medians pivot.",
+        "D": "Correct: 1/5 + 7/10 = 9/10 < 1, so level costs shrink geometrically."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A quick sort pivot always splits the array 1 : 9, giving T(n) = T(n/10) + T(9n/10) + n. Which statement is right?",
+      "options": {
+        "A": "Theta(n log n): each level costs at most n, over log_(10/9) n levels",
+        "B": "Theta(n^2): any unbalanced split gives the quick sort worst case",
+        "C": "Theta(n log^2 n): the lopsided split adds an extra log factor",
+        "D": "Theta(n): the small part of size n/10 finishes almost at once"
+      },
+      "answer": "A",
+      "explanation": "Every full level costs n (the two parts add up to n), and the deepest path shrinks by 9/10 each time, so there are log base 10/9 of n levels, about 6.6 log2 n. Total <= n log_(10/9) n = Theta(n log n), only a bigger constant. The Theta(n^2) worst case needs splits of 0 and n - 1.",
+      "why": {
+        "A": "Correct: a constant-ratio split keeps the depth logarithmic.",
+        "B": "Quadratic time needs a split like (n - 1, 0) every time, not a constant ratio.",
+        "C": "The depth is a constant times log n, so no extra log factor appears.",
+        "D": "The big part of size 9n/10 still has to be sorted, so the total is not linear."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print? (Quick sort with the last element as pivot runs on already sorted input.)",
+      "code": "long long cmp = 0;\nint part(vector<int>& a, int lo, int hi) {\n    int p = a[hi], i = lo;\n    for (int j = lo; j < hi; j++) {\n        cmp++;\n        if (a[j] < p) swap(a[i++], a[j]);\n    }\n    swap(a[i], a[hi]);\n    return i;\n}\nvoid qs(vector<int>& a, int lo, int hi) {\n    if (lo >= hi) return;\n    int m = part(a, lo, hi);\n    qs(a, lo, m - 1);\n    qs(a, m + 1, hi);\n}\nint main() {\n    vector<int> a(100);\n    for (int i = 0; i < 100; i++) a[i] = i;\n    qs(a, 0, 99);\n    cout << cmp;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5050",
+        "B": "4950",
+        "C": "664",
+        "D": "100"
+      },
+      "answer": "B",
+      "explanation": "On sorted input the last element is the largest, so each partition puts the pivot at the end and leaves n - 1 items on one side: C(n) = C(n - 1) + (n - 1). Total = 99 + 98 + ... + 1 = 99 x 100 / 2 = 4950. This is the worst case T(n) = T(n - 1) + T(0) + n = Theta(n^2).",
+      "why": {
+        "A": "5050 is 1 + ... + 100; a partition of n items makes n - 1 comparisons, not n.",
+        "B": "Correct: 99 + 98 + ... + 1 = 4950.",
+        "C": "664 is about n log2 n, the balanced-split cost; sorted input is unbalanced here.",
+        "D": "100 counts one comparison per element, as if one pass were enough."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Which recurrence falls in the gap between Master Theorem cases 1 and 2, so the basic theorem cannot solve it?",
+      "options": {
+        "A": "T(n) = 4T(n/2) + n^1.5",
+        "B": "T(n) = 4T(n/2) + n^3",
+        "C": "T(n) = 4T(n/2) + n^2 / log n",
+        "D": "T(n) = 4T(n/2) + n^2"
+      },
+      "answer": "C",
+      "explanation": "The leaf work for 4T(n/2) is n^(log2 4) = n^2. n^2/log n is smaller than n^2, but only by a log factor, not by n^epsilon, so case 1 fails and case 2 fails. n^1.5 is polynomially smaller (case 1, Theta(n^2)), n^3 is bigger (case 3, Theta(n^3)), and n^2 is equal (case 2, Theta(n^2 log n)).",
+      "why": {
+        "A": "n^1.5 is smaller than n^2 by n^0.5, so case 1 applies: Theta(n^2).",
+        "B": "n^3 is polynomially bigger and regular, so case 3 gives Theta(n^3).",
+        "C": "Correct: f is below n^2 by only a log factor, which is not polynomial.",
+        "D": "n^2 equals the leaf work, so case 2 gives Theta(n^2 log n)."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A program follows T(n) = 2T(n/2) + n and takes 1 second for n = 2^20. About how long will it take for n = 2^21?",
+      "options": {
+        "A": "About 2.0 seconds",
+        "B": "About 4.0 seconds",
+        "C": "About 1.05 seconds",
+        "D": "About 2.1 seconds"
+      },
+      "answer": "D",
+      "explanation": "T(n) is about c n log2 n. The ratio is (2^21 x 21) / (2^20 x 20) = 2 x 21/20 = 2.1. So doubling n slightly more than doubles the time: about 2.1 seconds. Linear time would give exactly 2, quadratic would give 4.",
+      "why": {
+        "A": "2.0 is the linear-time answer; it ignores the log n factor growing from 20 to 21.",
+        "B": "4.0 is the quadratic answer; n log n grows much slower than n^2.",
+        "C": "1.05 is only the change in log n (21/20); it forgets that n itself doubled.",
+        "D": "Correct: 2 x (21/20) = 2.1."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An algorithm with T(n) = 8T(n/2) + n^2 takes 2 seconds for n = 1000. About how long for n = 2000?",
+      "options": {
+        "A": "About 16 seconds",
+        "B": "About 8 seconds",
+        "C": "About 4 seconds",
+        "D": "About 32 seconds"
+      },
+      "answer": "A",
+      "explanation": "a = 8, b^d = 2^2 = 4 < 8, so T(n) = Theta(n^(log2 8)) = Theta(n^3). Doubling n multiplies the time by 2^3 = 8: 2 x 8 = 16 seconds. You can also see it from the recurrence: T(2000) = 8 T(1000) + (2000)^2, and the 8T term dominates.",
+      "why": {
+        "A": "Correct: Theta(n^3), so the time grows by 2^3 = 8.",
+        "B": "8 seconds assumes Theta(n^2), reading the n^2 term as the answer.",
+        "C": "4 seconds assumes linear growth (double n, double time).",
+        "D": "32 seconds assumes Theta(n^4); the exponent is log2 8 = 3."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Towers of Hanoi needs T(n) = 2T(n - 1) + 1 moves. If one move takes 1 microsecond, about how long does n = 30 take?",
+      "options": {
+        "A": "About 30 microseconds",
+        "B": "About 18 minutes",
+        "C": "About 1 second",
+        "D": "About 12 days"
+      },
+      "answer": "B",
+      "explanation": "T(30) = 2^30 - 1 = 1,073,741,823 moves. At 1 microsecond each that is about 1,074 seconds, which is about 17.9 minutes. Each extra disk doubles it: 40 disks would take about 12.7 days.",
+      "why": {
+        "A": "30 microseconds treats the moves as linear in n; the count is 2^n - 1.",
+        "B": "Correct: 2^30 microseconds is about 1074 s, near 18 minutes.",
+        "C": "1 second is about 2^20 microseconds, the time for only 20 disks.",
+        "D": "About 12 days is the time for 40 disks (2^40 microseconds)."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print? (Three calls on one third of the input.)",
+      "code": "long long cnt = 0;\nvoid r(int n) {\n    cnt++;\n    if (n < 3) return;\n    r(n / 3);\n    r(n / 3);\n    r(n / 3);\n}\nint main() {\n    r(243);\n    cout << cnt;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "243",
+        "B": "6",
+        "C": "364",
+        "D": "729"
+      },
+      "answer": "C",
+      "explanation": "243 = 3^5. Sizes go 243, 81, 27, 9, 3, 1, and calls with n = 1 stop. Level k has 3^k calls, so cnt = 1 + 3 + 9 + 27 + 81 + 243 = 364 = (3^6 - 1)/2. The recurrence T(n) = 3T(n/3) + 1 is Theta(n).",
+      "why": {
+        "A": "243 counts only the leaves, not the 121 inner calls.",
+        "B": "6 is the number of levels (the depth plus one), not the number of calls.",
+        "C": "Correct: 1 + 3 + 9 + 27 + 81 + 243 = 364.",
+        "D": "729 = 3^6 counts one level too many."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print? (Four half-size calls plus a full loop.)",
+      "code": "long long w = 0;\nvoid q(int n) {\n    if (n <= 1) return;\n    for (int i = 0; i < n; i++) w++;\n    q(n / 2); q(n / 2);\n    q(n / 2); q(n / 2);\n}\nint main() {\n    q(32);\n    cout << w;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1024",
+        "B": "160",
+        "C": "5120",
+        "D": "992"
+      },
+      "answer": "D",
+      "explanation": "This is T(n) = 4T(n/2) + n with T(1) = 0. Level k has 4^k calls of size 32/2^k, so it costs 32 x 2^k. Levels k = 0..4 cost 32, 64, 128, 256, 512, total 992 = n(n - 1). The level costs double each time, so the leaves dominate: Theta(n^2).",
+      "why": {
+        "A": "1024 = 32^2 is the Theta(n^2) estimate, not the exact count; T(1) = 0 removes 32.",
+        "B": "160 = 32 x 5 assumes each level costs n, as in 2T(n/2) + n.",
+        "C": "5120 = 1024 x 5 multiplies n^2 by the depth, which overcounts.",
+        "D": "Correct: 32 + 64 + 128 + 256 + 512 = 992."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Design A runs in T(n) = 2T(n/2) + n^2 and design B runs in T(n) = 4T(n/2) + n. How do they compare?",
+      "options": {
+        "A": "Both are Theta(n^2): A's root work wins, B's leaf work wins",
+        "B": "A is Theta(n^2) and B is Theta(n log n), so B is faster",
+        "C": "A is Theta(n^2 log n) and B is Theta(n^2), so B is faster",
+        "D": "A is Theta(n log n) and B is Theta(n^2), so A is faster"
+      },
+      "answer": "A",
+      "explanation": "A: a = 2, b^d = 4, a < b^d, so case 3 gives Theta(n^2). B: a = 4, b^d = 2, a > b^d, so case 1 gives Theta(n^(log2 4)) = Theta(n^2). Same growth, for different reasons: in A the top call does most of the work, in B the many leaves do.",
+      "why": {
+        "A": "Correct: both are Theta(n^2), from case 3 and case 1.",
+        "B": "B has n^2 leaves (4^(log2 n)), so it cannot be n log n.",
+        "C": "A is case 3, not case 2, so it has no extra log factor.",
+        "D": "A's root alone costs n^2, so A cannot be n log n."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A student 'proves' T(n) = 2T(n/2) + n is O(n): assume T(n/2) <= c(n/2), then T(n) <= cn + n = O(n). What is wrong?",
+      "options": {
+        "A": "Only the base case was skipped; adding it makes the proof correct",
+        "B": "cn + n is not <= cn for any constant c, so the step fails",
+        "C": "Nothing is wrong: the recurrence really is O(n) by this argument",
+        "D": "The hypothesis must be T(n) <= cn, not T(n/2) <= c(n/2)"
+      },
+      "answer": "B",
+      "explanation": "Substitution must prove exactly the guessed bound, T(n) <= cn, with the SAME constant c. The step gives T(n) <= cn + n, which is bigger than cn for every n >= 1. Writing 'cn + n = O(n)' quietly changes the constant at every level, and over log n levels that adds up to n log n, the true answer.",
+      "why": {
+        "A": "The base case is not the problem; the inductive step itself fails.",
+        "B": "Correct: the step must give T(n) <= cn with the same c, and it does not.",
+        "C": "The recurrence is Theta(n log n), so no correct proof of O(n) exists.",
+        "D": "Assuming the bound for n itself would be circular; using n/2 is right."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Using the characteristic equation, solve T(n) = T(n - 1) + 2T(n - 2) with T(0) = 0 and T(1) = 1.",
+      "options": {
+        "A": "Theta(1.618^n)",
+        "B": "Theta(3^n)",
+        "C": "Theta(2^n)",
+        "D": "Theta(n^2)"
+      },
+      "answer": "C",
+      "explanation": "Try T(n) = r^n: r^2 = r + 2, so r^2 - r - 2 = 0 and (r - 2)(r + 1) = 0. The roots are 2 and -1. The exact solution is T(n) = (2^n - (-1)^n)/3 (values 0, 1, 1, 3, 5, 11, 21), so the largest root gives Theta(2^n).",
+      "why": {
+        "A": "1.618 is the golden ratio, the root of r^2 = r + 1 (plain Fibonacci); the 2T(n - 2) changes it.",
+        "B": "3^n adds the coefficients 1 + 2; the base comes from the root, not the sum.",
+        "C": "Correct: the dominant root of r^2 = r + 2 is 2.",
+        "D": "Two recursive terms on n - 1 and n - 2 grow exponentially, not polynomially."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What is the running time of p(n) in this C++ code? (The loop runs while i * i <= n.)",
+      "code": "long long work = 0;\nvoid p(int n) {\n    if (n <= 1) return;\n    for (int i = 1; i * i <= n; i++) work++;\n    p(n - 1);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Theta(n)",
+        "B": "Theta(sqrt(n))",
+        "C": "Theta(n^2)",
+        "D": "Theta(n^1.5)"
+      },
+      "answer": "D",
+      "explanation": "The loop runs about sqrt(n) times, and there is one call on n - 1: T(n) = T(n - 1) + sqrt(n). Unrolling gives sqrt(n) + sqrt(n - 1) + ... + sqrt(2), which is about (2/3) n^1.5. So T(n) = Theta(n^1.5) = Theta(n sqrt n).",
+      "why": {
+        "A": "Theta(n) counts the n calls but treats each loop as constant.",
+        "B": "Theta(sqrt n) counts only the top call's loop.",
+        "C": "Theta(n^2) treats each loop as n steps; it stops at sqrt(n).",
+        "D": "Correct: the sum of sqrt(k) for k up to n is about (2/3) n^1.5."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which of these recurrences has the largest growth rate?",
+      "options": {
+        "A": "T(n) = 2T(n - 1) + 1",
+        "B": "T(n) = 16T(n/2) + n",
+        "C": "T(n) = 8T(n/2) + n^2",
+        "D": "T(n) = T(n - 1) + n^2"
+      },
+      "answer": "A",
+      "explanation": "Solve each: 2T(n - 1) + 1 is Theta(2^n). 16T(n/2) + n is Theta(n^(log2 16)) = Theta(n^4). 8T(n/2) + n^2 is Theta(n^3). T(n - 1) + n^2 is Theta(n^3). Any exponential beats every polynomial, so Theta(2^n) is the largest.",
+      "why": {
+        "A": "Correct: Theta(2^n) is exponential and beats every polynomial.",
+        "B": "Theta(n^4) is the biggest polynomial here, but 2^n still beats n^4.",
+        "C": "Theta(n^3): the 8 half-size calls give n^(log2 8) = n^3.",
+        "D": "Theta(n^3): the sum of the squares 1^2 + ... + n^2 is about n^3/3."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ function is meant to follow T(n) = T(n/2) + 1. For which call does it never reach its base case?",
+      "code": "int depth(int n) {\n    if (n == 1) return 0;\n    return depth(n / 2) + 1;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "depth(1)",
+        "B": "depth(0)",
+        "C": "depth(7)",
+        "D": "depth(1024)"
+      },
+      "answer": "B",
+      "explanation": "For any n >= 1, halving with integer division eventually gives exactly 1 (for example 7, 3, 1). But depth(0) calls depth(0 / 2) = depth(0) again and again, so the recursion never stops until the stack overflows. A safer base case is if (n <= 1).",
+      "why": {
+        "A": "depth(1) hits the base case at once and returns 0.",
+        "B": "Correct: 0 / 2 is 0, so the call repeats itself forever.",
+        "C": "7 halves to 3 and then 1 with integer division, so it stops.",
+        "D": "1024 halves ten times down to 1, so it stops and returns 10."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A team changes merge sort to split into 4 parts: T(n) = 4T(n/4) + n. What is the asymptotic effect compared with 2-way merge sort?",
+      "options": {
+        "A": "It becomes Theta(n), because the tree is only half as deep",
+        "B": "It becomes Theta(n^2), because there are four times the calls",
+        "C": "No change: both are Theta(n log n), only the constant differs",
+        "D": "It becomes Theta(n log^2 n), because each merge handles four lists"
+      },
+      "answer": "C",
+      "explanation": "a = 4, b = 4, d = 1, so b^d = 4 = a: case 2, Theta(n log n), the same as 2T(n/2) + n. The tree has log_4 n = (log2 n)/2 levels, each costing n, so the depth halves but stays logarithmic. (If a 4-way merge costs more than n per level, only the constant changes.)",
+      "why": {
+        "A": "A shallower tree still has log_4 n levels, which is Theta(log n), not constant.",
+        "B": "The subproblems are also four times smaller, so the leaf work stays n^(log_4 4) = n.",
+        "C": "Correct: a = b^d in both versions, giving Theta(n log n).",
+        "D": "With f(n) = n the recurrence is plain case 2; no second log factor appears."
+      },
+      "topic": "Recurrence relations"
+    },
+    {
+      "id": "s02-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Solve T(n) = T(n/2) + log2 n by back substitution.",
+      "options": {
+        "A": "Theta(log n)",
+        "B": "Theta(n)",
+        "C": "Theta(log log n)",
+        "D": "Theta((log n)^2)"
+      },
+      "answer": "D",
+      "explanation": "Let k = log2 n. Unrolling gives log n + log(n/2) + log(n/4) + ... = k + (k - 1) + ... + 1 = k(k + 1)/2. So T(n) = Theta(k^2) = Theta((log n)^2). For n = 1024: 10 + 9 + ... + 1 = 55.",
+      "why": {
+        "A": "Theta(log n) is T(n/2) + 1; here each step adds log n, not 1.",
+        "B": "Theta(n) is T(n/2) + n; the added term here is only log n.",
+        "C": "Theta(log log n) is T(sqrt n) + 1, a different shrinking rule.",
+        "D": "Correct: the sum k + (k - 1) + ... + 1 with k = log2 n is about k^2/2."
+      },
+      "topic": "Recurrence relations"
+    }
+  ]
+}

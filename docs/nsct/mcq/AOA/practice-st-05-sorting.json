@@ -1,0 +1,1488 @@
+{
+  "course": "AOA",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s05-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which three sorts in the master table are not pure comparison sorts, because they use the key values themselves to decide where an item goes?",
+      "options": {
+        "A": "Counting, radix and bucket sort",
+        "B": "Heap, merge and quick sort",
+        "C": "Insertion, selection and bubble sort",
+        "D": "Counting, radix and heap sort"
+      },
+      "answer": "A",
+      "explanation": "Counting sort uses each key as an index into a count array, radix sort does that one digit at a time, and bucket sort uses the key's value to pick a bucket. None of them decides the order only by asking 'is a < b?'. Heap, merge, quick, insertion, selection and bubble sort all work only by comparing pairs of keys, so the Ω(n log n) lower bound applies to them.",
+      "why": {
+        "A": "Correct: all three use the key's value as an index or a bucket number.",
+        "B": "These three order items only by comparing keys, so they are comparison sorts.",
+        "C": "These simple sorts compare neighbouring or chosen pairs of keys; they are comparison sorts.",
+        "D": "Heap sort compares a parent's key with its children's keys, so it is a comparison sort."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Merge sort on an array is not called an in-place sort. What is the reason?",
+      "options": {
+        "A": "Its recursion goes about log2 n calls deep on the stack",
+        "B": "Its merge step copies items into an extra array of size n",
+        "C": "It keeps items with equal keys in their original order",
+        "D": "It moves some items very far from where they started"
+      },
+      "answer": "B",
+      "explanation": "In place means only O(1), or at most O(log n), extra memory. Merge sort's merge writes the two halves into a temporary array of up to n items and then copies them back, so it needs Θ(n) extra space. The O(log n) recursion stack alone would still count as in place (quick sort is called in place for that reason).",
+      "why": {
+        "A": "An O(log n) stack is allowed; quick sort uses one and is still called in place.",
+        "B": "Correct: the Θ(n) temporary array is what breaks the in-place rule.",
+        "C": "Keeping equal keys in order is stability, a separate property from in place.",
+        "D": "Heap sort also moves items far, yet it is in place; distance moved is not the test."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ code runs only the first two passes of selection sort. What does it print?",
+      "code": "int a[] = {64, 25, 12, 22, 11}, n = 5;\nfor (int i = 0; i < 2; i++) {\n    int m = i;\n    for (int j = i + 1; j < n; j++)\n        if (a[j] < a[m]) m = j;\n    swap(a[i], a[m]);\n}\nfor (int x : a) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "11 12 22 25 64",
+        "B": "25 12 22 11 64",
+        "C": "11 12 25 22 64",
+        "D": "11 25 12 22 64"
+      },
+      "answer": "C",
+      "explanation": "Pass 1 (i = 0): the minimum of the whole array is 11 at index 4; swapping it with a[0] gives 11 25 12 22 64. Pass 2 (i = 1): the minimum of 25 12 22 64 is 12 at index 2; swapping it with a[1] gives 11 12 25 22 64. The loop stops after two passes, so 25 and 22 are still out of order.",
+      "why": {
+        "A": "This is the array after a third pass, which would also place 22.",
+        "B": "This is one pass of bubble sort, which pushes 64 to the end by adjacent swaps.",
+        "C": "Correct: two minimums (11, then 12) have been swapped into place.",
+        "D": "This is the array after only the first pass; the second pass also places 12."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ insertion sort counts how many times an element is shifted right. What does it print?",
+      "code": "int a[] = {8, 4, 6, 2}, n = 4, shifts = 0;\nfor (int i = 1; i < n; i++) {\n    int key = a[i], j = i - 1;\n    while (j >= 0 && a[j] > key) {\n        a[j + 1] = a[j];\n        j--;\n        shifts++;\n    }\n    a[j + 1] = key;\n}\ncout << shifts;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "6",
+        "C": "4",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "Each shift fixes exactly one inversion. Trace: key 4 shifts 8 (1 shift); key 6 shifts 8 (1 more, total 2); key 2 shifts 8, 6 and 4 (3 more, total 5). Check: the inversions are (8,4), (8,6), (8,2), (4,2), (6,2), which is 5.",
+      "why": {
+        "A": "3 is one shift per pass; the last key 2 alone needs three shifts.",
+        "B": "6 is n(n − 1)/2, the count for a reverse-sorted array; 4 before 6 is already in order.",
+        "C": "4 misses one inversion; the pair (8, 6) also needs a shift.",
+        "D": "Correct: 1 + 1 + 3 = 5 shifts, one per inversion."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Selection sort is run on an array of 1,000 numbers that is already sorted. How many key comparisons does it make?",
+      "options": {
+        "A": "499,500",
+        "B": "999",
+        "C": "1,000,000",
+        "D": "9,966"
+      },
+      "answer": "A",
+      "explanation": "Selection sort cannot know the minimum without looking at every item in the unsorted part, whatever the order. Pass 1 compares 999 times, pass 2 998 times, and so on down to 1: 999 + 998 + ... + 1 = n(n − 1)/2 = 1000 × 999 / 2 = 499,500. Sorted input does not help it at all.",
+      "why": {
+        "A": "Correct: n(n − 1)/2 = 499,500 comparisons on any input.",
+        "B": "999 is insertion sort's best case; selection sort has no early stop.",
+        "C": "n² = 1,000,000 overcounts; each pass compares only with the unsorted remainder.",
+        "D": "About n log2 n is merge sort's scale, not a quadratic simple sort."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which input makes insertion sort do the most work on n distinct values?",
+      "options": {
+        "A": "Sorted order, so each key is checked one extra time",
+        "B": "Reverse order, so each key slides to the front",
+        "C": "Random order, so keys land in unpredictable places",
+        "D": "Largest value first, with the rest in sorted order"
+      },
+      "answer": "B",
+      "explanation": "Insertion sort's work equals the number of inversions plus about n. A reverse-sorted array has every pair inverted, n(n − 1)/2 inversions, so key i must slide past all i items before it. Random input has about half that many on average, and sorted input has none (the Θ(n) best case).",
+      "why": {
+        "A": "Sorted input is the best case: one comparison per key, Θ(n) in total.",
+        "B": "Correct: reverse order has the maximum n(n − 1)/2 inversions.",
+        "C": "Random input averages n(n − 1)/4 inversions, half of the worst case.",
+        "D": "Only n − 1 inversions here (the big value with each other); that is close to linear."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Plain bubble sort (no early exit) is run on {2, 4, 1, 3, 5}. How many swaps does it make in total?",
+      "options": {
+        "A": "10",
+        "B": "4",
+        "C": "3",
+        "D": "2"
+      },
+      "answer": "C",
+      "explanation": "Each adjacent swap in bubble sort removes exactly one inversion, so the number of swaps equals the number of inversions. The inversions are (2,1), (4,1) and (4,3): 3. Trace: pass 1 swaps 4/1 and 4/3 giving 2 1 3 4 5; pass 2 swaps 2/1 giving 1 2 3 4 5; later passes swap nothing.",
+      "why": {
+        "A": "10 = n(n − 1)/2 is the number of comparisons, not swaps.",
+        "B": "4 is the number of passes (n − 1), not the number of swaps.",
+        "C": "Correct: 3 inversions, so 3 adjacent swaps.",
+        "D": "2 counts only the pairs with 1; the pair (4, 3) is also inverted."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Counting sort runs in Θ(n + k), which beats the Ω(n log n) lower bound when k is small. Why is this not a contradiction?",
+      "options": {
+        "A": "The bound is only for the average case; Θ(n + k) is counting sort's best case",
+        "B": "Counting sort is really Θ(n log n), as each count update costs log n steps",
+        "C": "The bound is only for linked lists; on arrays any sort can run in linear time",
+        "D": "The bound is only for comparison sorts; counting sort uses keys as indexes"
+      },
+      "answer": "D",
+      "explanation": "The decision tree argument assumes the algorithm learns about the input only by comparing two keys. Counting sort never compares keys: it writes count[key]++ and reads the counts back. Using key values as array indexes gives more information per step than a yes/no comparison, so the bound simply does not apply. Its Θ(n + k) holds in every case.",
+      "why": {
+        "A": "Counting sort is Θ(n + k) in every case, and the bound is about the worst case.",
+        "B": "Each count update is O(1) array indexing; there is no log n factor.",
+        "C": "The bound is about comparison sorts on any structure, arrays included.",
+        "D": "Correct: the lower bound covers only algorithms that compare keys."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Using the decision tree argument, what is the smallest worst-case number of comparisons that any comparison sort needs for 5 distinct items?",
+      "options": {
+        "A": "7",
+        "B": "5",
+        "C": "10",
+        "D": "12"
+      },
+      "answer": "A",
+      "explanation": "5 items can be in 5! = 120 orders, and the decision tree needs one leaf per order. A binary tree of height h has at most 2^h leaves, so 2^h ≥ 120. 2^6 = 64 is too small and 2^7 = 128 is enough, so h ≥ ⌈log2 120⌉ = 7 comparisons in the worst case.",
+      "why": {
+        "A": "Correct: ⌈log2 5!⌉ = ⌈log2 120⌉ = 7.",
+        "B": "5 comparisons give at most 2^5 = 32 outcomes, too few for 120 orders.",
+        "C": "10 = n(n − 1)/2 compares every pair; that is an upper bound for simple sorts, not a lower bound.",
+        "D": "12 rounds n log2 n ≈ 11.6; log2(n!) is smaller than n log2 n."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code is heap sort's build-heap phase (bottom-up, max-heap). What does it print?",
+      "code": "int a[] = {4, 10, 3, 5, 1}, n = 5;\nfor (int s = n / 2 - 1; s >= 0; s--) {\n    int i = s;\n    while (true) {\n        int big = i, l = 2 * i + 1, r = 2 * i + 2;\n        if (l < n && a[l] > a[big]) big = l;\n        if (r < n && a[r] > a[big]) big = r;\n        if (big == i) break;\n        swap(a[i], a[big]);\n        i = big;\n    }\n}\nfor (int x : a) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "10 4 3 5 1",
+        "B": "10 5 3 4 1",
+        "C": "1 3 4 5 10",
+        "D": "10 5 4 3 1"
+      },
+      "answer": "B",
+      "explanation": "n / 2 − 1 = 1, so sift-down runs at index 1, then 0. Index 1 holds 10, bigger than its children 5 and 1: no change. Index 0 holds 4; its larger child is 10, so swap: 10 4 3 5 1. The 4 is now at index 1 with children 5 and 1; 5 is larger, so swap again: 10 5 3 4 1. Index 3 is a leaf, so it stops.",
+      "why": {
+        "A": "This stops after one swap; sift-down continues while a child is larger (5 > 4).",
+        "B": "Correct: 4 sinks two levels until both its children are smaller.",
+        "C": "Build-heap does not sort; it only makes every parent at least as big as its children.",
+        "D": "A heap needs no full order; 3 and 4 do not have to be in descending order."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ bubble sort stops after a pass with no swaps and counts its comparisons. What does it print?",
+      "code": "int a[] = {2, 1, 3, 4, 5, 6}, n = 6, comps = 0;\nfor (int i = 0; i < n - 1; i++) {\n    bool swapped = false;\n    for (int j = 0; j < n - 1 - i; j++) {\n        comps++;\n        if (a[j] > a[j + 1]) { swap(a[j], a[j + 1]); swapped = true; }\n    }\n    if (!swapped) break;\n}\ncout << comps;",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "15",
+        "C": "9",
+        "D": "10"
+      },
+      "answer": "C",
+      "explanation": "Pass 1 (i = 0) makes 5 comparisons and swaps 2 and 1, so swapped is true and the loop goes on. Pass 2 (i = 1) makes 4 comparisons and swaps nothing, so it breaks. Total 5 + 4 = 9. The sort can only know the array is sorted after one full pass with no swaps.",
+      "why": {
+        "A": "Pass 1 made a swap, so the flag cannot end the sort yet; a second, clean pass is needed.",
+        "B": "15 = n(n − 1)/2 is plain bubble sort with no early exit.",
+        "C": "Correct: 5 comparisons in pass 1 and 4 in pass 2.",
+        "D": "10 counts 5 comparisons in both passes; the inner loop shrinks by one each pass."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Heap sort builds a max-heap in a 0-based array of n = 10 items, calling sift-down from the last parent back to the root. At which index does it start?",
+      "options": {
+        "A": "5",
+        "B": "9",
+        "C": "0",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "In a 0-based heap the children of index i are 2i + 1 and 2i + 2, so the parent of the last index 9 is (9 − 1) / 2 = 4. That is n / 2 − 1 = 4. Indexes 5 to 9 are leaves, and a leaf is already a heap of one item, so there is nothing to sift there.",
+      "why": {
+        "A": "Index 5 is the first leaf (2 × 5 + 1 = 11 is past the end).",
+        "B": "Index 9 is the last leaf; it has no children to compare with.",
+        "C": "The root is where build-heap ends; starting there breaks the bottom-up order.",
+        "D": "Correct: the last parent is n / 2 − 1 = 4, the parent of index 9."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Quick sort's worst case is Θ(n²), but heap sort is Θ(n log n) on every input. What guarantees this for heap sort?",
+      "options": {
+        "A": "The heap's height is always about log2 n, so each removal costs O(log n)",
+        "B": "Heap sort picks its pivot at random, so a bad split is very unlikely",
+        "C": "Heap sort first checks whether the input is sorted and then stops early",
+        "D": "Heap sort copies items into an extra array, so no item moves twice"
+      },
+      "answer": "A",
+      "explanation": "A heap is a complete binary tree, so its height is ⌊log2 n⌋ no matter what values it holds. Each of the n removals swaps the root with the last item and sifts it down at most that height: O(log n) each, O(n log n) in total. Building the heap costs only O(n). Unlike quick sort, there is no split that can go badly.",
+      "why": {
+        "A": "Correct: the tree shape, not the data, fixes the cost of each step.",
+        "B": "Heap sort has no pivot; random pivots belong to randomised quick sort.",
+        "C": "Heap sort has no early exit; it does the same steps on sorted input.",
+        "D": "Heap sort is in place with O(1) extra space; it uses no extra array."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A census office sorts 5,000,000 ages, each a whole number from 0 to 120. Roughly how many basic steps does counting sort take, compared with merge sort's n log2 n?",
+      "options": {
+        "A": "About 5 million against about 33 million",
+        "B": "About 5 million against about 111 million",
+        "C": "About 605 million against about 111 million",
+        "D": "About 25 trillion against about 111 million"
+      },
+      "answer": "B",
+      "explanation": "Counting sort costs n + k = 5,000,000 + 121 ≈ 5 million steps. log2(5,000,000) ≈ 22.3, so merge sort costs about 5,000,000 × 22.3 ≈ 111 million comparisons. Counting sort is roughly 22 times cheaper because k = 121 is tiny compared with n.",
+      "why": {
+        "A": "33 million uses log10 n ≈ 6.7; the n log n count uses log base 2.",
+        "B": "Correct: n + k ≈ 5 million versus n log2 n ≈ 111 million.",
+        "C": "605 million multiplies n by k; counting sort adds them (n + k).",
+        "D": "25 trillion is n², the scale of a simple quadratic sort, not counting sort."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "LSD radix sort sorts by the last digit first and moves one digit left per pass. Why must the sort it uses for each digit be stable?",
+      "options": {
+        "A": "A stable sort is needed so that each pass runs in Θ(n log n) time",
+        "B": "Stability lets each pass skip the keys that are already in place",
+        "C": "Keys with the same current digit must keep the order set by earlier digits",
+        "D": "Without stability the count array would need n² slots instead of k"
+      },
+      "answer": "C",
+      "explanation": "After the pass on the units digit, 21 comes before 25. The tens pass sees both as '2'. A stable sort keeps 21 before 25, so the units order survives; an unstable one may put 25 first and the final list is wrong. Stability is what lets each pass build on the passes before it.",
+      "why": {
+        "A": "Each pass is a counting sort costing Θ(n + k); stability is not about speed.",
+        "B": "No pass skips keys; every key is placed again in every pass.",
+        "C": "Correct: ties on the current digit are broken by the earlier passes only if the sort is stable.",
+        "D": "The count array size depends on the base k, not on stability."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "An array holds 8 distinct values and has the largest possible number of inversions. What does it look like, and how many inversions does it have?",
+      "options": {
+        "A": "Reverse sorted, with 64 inversions",
+        "B": "Reverse sorted, with 56 inversions",
+        "C": "High and low values alternating, with 28",
+        "D": "Reverse sorted, with 28 inversions"
+      },
+      "answer": "D",
+      "explanation": "An inversion is a pair i < j with A[i] > A[j]. There are 8 × 7 / 2 = 28 pairs in total, and in a reverse-sorted array every one of them is inverted. So the maximum is n(n − 1)/2 = 28, reached only by the reverse order.",
+      "why": {
+        "A": "64 = n² counts pairs of an item with itself and both orders of each pair.",
+        "B": "56 = n(n − 1) counts each pair twice; a pair i < j is counted once.",
+        "C": "8 1 7 2 6 3 5 4 has only 16 inversions; small values early are not inverted with later ones.",
+        "D": "Correct: all C(8, 2) = 28 pairs are inverted."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print? Notice the reverse=True.",
+      "code": "data = [(\"Ali\", 2), (\"Sara\", 3), (\"Omar\", 2), (\"Hina\", 3)]\nprint([n for n, g in sorted(data, key=lambda t: t[1], reverse=True)])",
+      "lang": "python",
+      "options": {
+        "A": "['Sara', 'Hina', 'Ali', 'Omar']",
+        "B": "['Hina', 'Sara', 'Omar', 'Ali']",
+        "C": "['Sara', 'Hina', 'Omar', 'Ali']",
+        "D": "['Ali', 'Omar', 'Sara', 'Hina']"
+      },
+      "answer": "A",
+      "explanation": "sorted() orders by the key t[1] from high to low, so the 3s come before the 2s. Python's sort stays stable with reverse=True: records with equal keys keep their original order. Sara came before Hina, and Ali before Omar, so the result is Sara, Hina, Ali, Omar.",
+      "why": {
+        "A": "Correct: 3s first, and each tie keeps its original order.",
+        "B": "This reverses the whole stable ascending list; reverse=True does not flip the ties.",
+        "C": "This keeps the 3s in order but flips the 2s; ties are treated the same in both groups.",
+        "D": "This is the ascending order; reverse=True puts the larger key first."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? It compares only the numbers.",
+      "code": "vector<pair<int, char>> v = {{3, 'a'}, {1, 'b'}, {3, 'c'}, {2, 'd'}, {1, 'e'}};\nstable_sort(v.begin(), v.end(),\n    [](const pair<int, char>& x, const pair<int, char>& y) { return x.first < y.first; });\nfor (auto& p : v) cout << p.second;",
+      "lang": "cpp",
+      "options": {
+        "A": "ebdca",
+        "B": "bedac",
+        "C": "bedca",
+        "D": "ebdac"
+      },
+      "answer": "B",
+      "explanation": "std::stable_sort sorts by the number and keeps equal numbers in their original order. The 1s are b then e, the 2 is d, and the 3s are a then c. So the letters come out b, e, d, a, c. std::sort gives no such promise for the ties.",
+      "why": {
+        "A": "This flips both pairs of ties; stable_sort keeps them as they were.",
+        "B": "Correct: 1s (b, e), then 2 (d), then 3s (a, c), ties in original order.",
+        "C": "This flips the 3s only; a then c must stay in that order.",
+        "D": "This flips the 1s only; b came before e in the input."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Quick sort keeps choosing the smallest remaining item as its pivot. Which recurrence describes its running time?",
+      "options": {
+        "A": "T(n) = 2T(n/2) + Θ(n)",
+        "B": "T(n) = T(n/2) + Θ(1)",
+        "C": "T(n) = T(n − 1) + Θ(n)",
+        "D": "T(n) = T(n − 1) + Θ(1)"
+      },
+      "answer": "C",
+      "explanation": "With the smallest item as pivot, the partition still scans all n items (Θ(n)) but leaves an empty left part and n − 1 items on the right. So T(n) = T(n − 1) + Θ(n), which sums to n + (n − 1) + ... + 1 = Θ(n²): the worst case.",
+      "why": {
+        "A": "2T(n/2) + Θ(n) is the balanced split, quick sort's best case.",
+        "B": "T(n/2) + Θ(1) is binary search: one half, constant work.",
+        "C": "Correct: a full Θ(n) scan that removes only one item each time.",
+        "D": "This forgets that each partition scans the whole range; it would give only Θ(n)."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Quick sort always uses the middle element of the current range as its pivot. It is given an array that is already sorted. What is its running time?",
+      "options": {
+        "A": "Θ(n²), as sorted input is always quick sort's worst case",
+        "B": "Θ(n), as no item has to move during the partitions",
+        "C": "Θ(log n), as each partition halves the work left to do",
+        "D": "Θ(n log n), as the middle item splits each range in half"
+      },
+      "answer": "D",
+      "explanation": "In a sorted range the middle element is exactly the median. Partitioning around it gives two halves of about n/2, so T(n) = 2T(n/2) + Θ(n) = Θ(n log n). Sorted input is the worst case only for a first- or last-element pivot.",
+      "why": {
+        "A": "Sorted input hurts only a first- or last-element pivot, not a middle one.",
+        "B": "Each partition still compares every item with the pivot, Θ(n) per level.",
+        "C": "Halving the range does not halve the work; both halves must still be sorted.",
+        "D": "Correct: on sorted data the middle element is the median, the ideal pivot."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "a already holds a max-heap. This C++ code does the first removal step of heap sort. What does it print?",
+      "code": "int a[] = {10, 5, 3, 4, 1}, n = 5;\nswap(a[0], a[n - 1]);              // move the max to the end\nint size = n - 1, i = 0;\nwhile (true) {\n    int big = i, l = 2 * i + 1, r = 2 * i + 2;\n    if (l < size && a[l] > a[big]) big = l;\n    if (r < size && a[r] > a[big]) big = r;\n    if (big == i) break;\n    swap(a[i], a[big]);\n    i = big;\n}\nfor (int x : a) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "5 4 3 1 10",
+        "B": "1 5 3 4 10",
+        "C": "5 1 3 4 10",
+        "D": "5 10 3 4 1"
+      },
+      "answer": "A",
+      "explanation": "The swap gives 1 5 3 4 10, and the heap now has size 4. Sift 1 down: its children are 5 and 3, so swap with 5: 5 1 3 4 10. At index 1 its only child inside the heap is 4 (index 3), so swap: 5 4 3 1 10. Index 3 has no children inside size 4, so it stops. 10 is now in its final place.",
+      "why": {
+        "A": "Correct: 1 sinks two levels inside the shrunken heap of 4 items.",
+        "B": "This is right after the swap; the sift-down step has not run yet.",
+        "C": "This stops after one swap, but 1 is still smaller than its child 4.",
+        "D": "This forgets to shrink the heap, so 10 is pulled back up into it."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code runs one Hoare partition with the first element (5) as pivot. What does it print?",
+      "code": "int a[] = {5, 3, 8, 4, 2, 7, 1, 10};\nint p = a[0], i = -1, j = 8;\nwhile (true) {\n    do i++; while (a[i] < p);\n    do j--; while (a[j] > p);\n    if (i >= j) break;\n    swap(a[i], a[j]);\n}\nfor (int x : a) cout << x << \" \";\ncout << \"| \" << j;",
+      "lang": "cpp",
+      "options": {
+        "A": "1 3 2 4 5 7 8 10 | 4",
+        "B": "1 3 2 4 8 7 5 10 | 3",
+        "C": "3 4 2 1 5 8 7 10 | 4",
+        "D": "1 3 2 4 8 7 5 10 | 4"
+      },
+      "answer": "B",
+      "explanation": "i stops at 5 (index 0) and j stops at 1 (index 6): swap, giving 1 3 8 4 2 7 5 10. Next i stops at 8 (index 2) and j at 2 (index 4): swap, giving 1 3 2 4 8 7 5 10. Then i stops at 8 (index 4) and j at 4 (index 3); now i ≥ j, so it returns j = 3. Everything in 0..3 is ≤ 5 and everything in 4..7 is ≥ 5, but the pivot 5 is not in its final place: that is how Hoare differs from Lomuto.",
+      "why": {
+        "A": "Hoare does not put the pivot at the split; that is Lomuto's behaviour.",
+        "B": "Correct: two swaps, then the pointers cross and j = 3 is the split point.",
+        "C": "This is a Lomuto-style result; Hoare swaps pairs from both ends instead.",
+        "D": "This prints i (4) instead of j; Hoare returns j as the end of the left part."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Counting sort must handle negative values here, so it shifts every key by the minimum. What does this C++ code print?",
+      "code": "int a[] = {3, -2, 0, -2, 1}, n = 5;\nint lo = -2;\nint count[6] = {0};          // one slot per value from -2 to 3\nfor (int k = 0; k < n; k++) count[a[k] - lo]++;\nfor (int c : count) cout << c << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "1 0 1 1 0 2",
+        "B": "2 1 1 1",
+        "C": "2 0 1 1 0 1",
+        "D": "0 0 1 1 0 1"
+      },
+      "answer": "C",
+      "explanation": "Slot a[k] − lo = a[k] + 2 holds the value a[k]. Slot 0 is value −2 (it appears twice), slot 1 is −1 (none), slot 2 is 0 (once), slot 3 is 1 (once), slot 4 is 2 (none) and slot 5 is 3 (once). So it prints 2 0 1 1 0 1. The offset lets the count array start at the smallest key instead of at 0.",
+      "why": {
+        "A": "This is the count array read backwards, as if the slot were hi − value.",
+        "B": "Empty slots still print; the array keeps a 0 for −1 and for 2.",
+        "C": "Correct: value v is counted in slot v + 2.",
+        "D": "This drops the two −2 values, as if negative keys were skipped."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ counting sort places items with a FORWARD loop instead of the usual backward loop. What does it print?",
+      "code": "int key[] = {2, 1, 2, 1, 2};\nchar tag[] = {'a', 'b', 'c', 'd', 'e'};\nint c[3] = {0}, n = 5;\nchar out[5];\nfor (int i = 0; i < n; i++) c[key[i]]++;\nfor (int v = 1; v < 3; v++) c[v] += c[v - 1];\nfor (int i = 0; i < n; i++)          // forward loop\n    out[--c[key[i]]] = tag[i];\nfor (int i = 0; i < n; i++) cout << out[i];",
+      "lang": "cpp",
+      "options": {
+        "A": "bdace",
+        "B": "bdeca",
+        "C": "dbace",
+        "D": "dbeca"
+      },
+      "answer": "D",
+      "explanation": "The cumulative counts are c[1] = 2 and c[2] = 5. Going forward: a (key 2) goes to slot 4, b (key 1) to slot 1, c to slot 3, d to slot 0, e to slot 2. So out is d b e c a. The keys come out sorted (1, 1, 2, 2, 2), but each group of equal keys is reversed. The backward loop would give the stable result b d a c e.",
+      "why": {
+        "A": "This is the stable result that the backward placement loop gives.",
+        "B": "This reverses only the 2s; the forward loop reverses the 1s too.",
+        "C": "This reverses only the 1s; the 2s are reversed in the same way.",
+        "D": "Correct: sorted by key, but equal keys fill their slots from the back in input order, so they reverse."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code was meant to be selection sort, but it swaps every time it finds a smaller value instead of remembering the minimum's index. What does it print?",
+      "code": "int a[] = {4, 3, 2, 1}, n = 4, swaps = 0;\nfor (int i = 0; i < n - 1; i++)\n    for (int j = i + 1; j < n; j++)\n        if (a[j] < a[i]) { swap(a[i], a[j]); swaps++; }\nfor (int x : a) cout << x << \" \";\ncout << \"| \" << swaps;",
+      "lang": "cpp",
+      "options": {
+        "A": "1 2 3 4 | 6",
+        "B": "1 2 3 4 | 2",
+        "C": "1 2 3 4 | 3",
+        "D": "1 3 2 4 | 4"
+      },
+      "answer": "A",
+      "explanation": "It still sorts, because after pass i the smallest remaining value has ended up in a[i]. But it swaps on every new smaller value. Pass 0: 4/3, 3/2, 2/1 (3 swaps). Pass 1 on 4 3 2: 4/3, 3/2 (2 swaps). Pass 2 on 4 3: 1 swap. Total 6. Real selection sort would make only 2 swaps here (4 with 1, and 3 with 2).",
+      "why": {
+        "A": "Correct: it sorts, but with 3 + 2 + 1 = 6 swaps.",
+        "B": "2 is what true selection sort makes; this version swaps far more often.",
+        "C": "3 is n − 1, the most true selection sort can make; this version can make more.",
+        "D": "Later swaps do not undo earlier ones; each pass leaves its minimum in a[i]."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ insertion sort uses j > 0 instead of j >= 0 in its inner loop. What does it print?",
+      "code": "int a[] = {3, 1, 4, 2};\nfor (int i = 1; i < 4; i++) {\n    int key = a[i], j = i - 1;\n    while (j > 0 && a[j] > key) {\n        a[j + 1] = a[j];\n        j--;\n    }\n    a[j + 1] = key;\n}\nfor (int x : a) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "1 2 3 4",
+        "B": "3 1 2 4",
+        "C": "1 3 2 4",
+        "D": "3 1 4 2"
+      },
+      "answer": "B",
+      "explanation": "With j > 0 the loop never compares the key with a[0]. i = 1: key 1, j = 0, so the loop does not run and 1 stays after 3. i = 2: key 4 is not smaller than 1, so nothing moves. i = 3: key 2 shifts 4 right, then stops at 1 (index 1), giving 3 1 2 4. The first element is never moved, so the result is not sorted.",
+      "why": {
+        "A": "A full sort needs the key compared with a[0]; j > 0 skips that comparison.",
+        "B": "Correct: the first element 3 is never compared, so it stays in front.",
+        "C": "This assumes 1 moves to the front; the loop stops before index 0.",
+        "D": "Key 2 is still compared with 4 at index 2, so it does move left once."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Selection sort (swap only when the minimum is not already in place) and plain bubble sort are both run on {5, 4, 3, 2, 1}. How many swaps does each make?",
+      "options": {
+        "A": "Selection 4, bubble 10",
+        "B": "Selection 2, bubble 4",
+        "C": "Selection 2, bubble 10",
+        "D": "Selection 10, bubble 10"
+      },
+      "answer": "C",
+      "explanation": "Selection sort: pass 1 swaps 5 and 1 giving 1 4 3 2 5; pass 2 swaps 4 and 2 giving 1 2 3 4 5; passes 3 and 4 find the minimum already in place. That is 2 swaps. Bubble sort swaps once per inversion, and reverse order has 5 × 4 / 2 = 10 inversions. This is why selection sort is chosen when writes are expensive.",
+      "why": {
+        "A": "4 = n − 1 is selection's maximum; passes 3 and 4 find 3 and 4 already in place.",
+        "B": "Bubble sort swaps once per inversion, and this array has 10, not n − 1.",
+        "C": "Correct: selection fixes two items per swap here; bubble needs one swap per inversion.",
+        "D": "Selection sort makes at most one swap per pass, never one per inversion."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "On average, how many inversions does a random ordering of 20 distinct values have? (This is also the average number of shifts insertion sort makes.)",
+      "options": {
+        "A": "190",
+        "B": "400",
+        "C": "86",
+        "D": "95"
+      },
+      "answer": "D",
+      "explanation": "There are 20 × 19 / 2 = 190 pairs. In a random order each pair is equally likely to be in order or inverted, so on average half are inverted: 190 / 2 = 95, which is n(n − 1)/4. This is why insertion sort's average case is still Θ(n²): about n²/4 shifts.",
+      "why": {
+        "A": "190 is the maximum (reverse order), not the average.",
+        "B": "400 = n² counts ordered pairs and pairs of an item with itself.",
+        "C": "86 ≈ n log2 n; random input gives quadratically many inversions, not n log n.",
+        "D": "Correct: half of the 190 pairs, n(n − 1)/4 = 95."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "LSD radix sort is run on the words dog, cat, bat, cot, ant, dig, using a stable sort on one letter per pass, last letter first. What is the order after the SECOND pass?",
+      "options": {
+        "A": "cat, bat, dig, ant, dog, cot",
+        "B": "bat, cat, dig, ant, cot, dog",
+        "C": "dog, dig, cat, bat, cot, ant",
+        "D": "ant, bat, cat, cot, dig, dog"
+      },
+      "answer": "A",
+      "explanation": "Pass 1 (last letter, g before t, ties kept): dog, dig, cat, bat, cot, ant. Pass 2 (middle letter a < i < n < o, ties kept from pass 1): cat, bat (both 'a', in pass-1 order), dig, ant, dog, cot (both 'o', dog came first). Pass 3 would give the final ant, bat, cat, cot, dig, dog.",
+      "why": {
+        "A": "Correct: sorted by middle letter, ties in the order pass 1 left them.",
+        "B": "This breaks the ties alphabetically; a stable pass keeps the pass-1 order instead.",
+        "C": "This is the order after the first pass only (last letter).",
+        "D": "This is the final order, after the third pass on the first letter."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Merge sort's merge step combines a sorted list of 5 items with a sorted list of 3 items. What are the fewest and the most key comparisons it can need?",
+      "options": {
+        "A": "Fewest 5, most 8",
+        "B": "Fewest 3, most 7",
+        "C": "Fewest 1, most 7",
+        "D": "Fewest 3, most 15"
+      },
+      "answer": "B",
+      "explanation": "Fewest: if all 3 items of the short list are smaller than everything in the long list, each takes one comparison and then the long list is copied without comparing: 3 = min(m, n). Most: when the lists interleave until the very end, every output item except the last needs a comparison: m + n − 1 = 7.",
+      "why": {
+        "A": "The shorter list sets the minimum, and the last item never needs a comparison.",
+        "B": "Correct: min(5, 3) = 3 and 5 + 3 − 1 = 7.",
+        "C": "Each of the 3 short-list items must be compared at least once, so 1 is too few.",
+        "D": "15 = 5 × 3 compares every pair; merging never compares items already passed."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A hospital sorts 2,000,000 patient records by blood group, which has only 8 possible values, using a Lomuto quick sort. It is very slow because of the many equal keys. The team wants to keep quick sort. Which change fixes this best?",
+      "options": {
+        "A": "Pick each pivot at random so that the equal keys are spread evenly",
+        "B": "Use median-of-three pivots so that every partition is balanced again",
+        "C": "Use 3-way partitioning so keys equal to the pivot are done in one pass",
+        "D": "Switch the inner loop to insertion sort since the data is nearly sorted"
+      },
+      "answer": "C",
+      "explanation": "With Lomuto, every key equal to the pivot goes to the left side, so a group of equal keys keeps splitting off one item at a time: Θ(m²) for a group of m. 3-way partitioning splits the range into < pivot, = pivot and > pivot, and never touches the middle part again. With only 8 distinct values, the sort finishes in about 8 partition levels of Θ(n) work.",
+      "why": {
+        "A": "Any pivot from a block of equal keys still leaves the whole block on one side.",
+        "B": "The median of three equal keys is the same key, so the split stays lopsided.",
+        "C": "Correct: the equal block is finished at once, so duplicates cost nothing extra.",
+        "D": "Nothing says the records are nearly sorted; insertion sort would be Θ(n²) here."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ heap sort compares only the numbers of the pairs. What letters does it print?",
+      "code": "pair<int, char> a[] = {{2, 'a'}, {2, 'b'}, {1, 'c'}};\nint n = 3;\nauto sift = [&](int i, int size) {\n    while (true) {\n        int big = i, l = 2 * i + 1, r = 2 * i + 2;\n        if (l < size && a[l].first > a[big].first) big = l;\n        if (r < size && a[r].first > a[big].first) big = r;\n        if (big == i) return;\n        swap(a[i], a[big]);\n        i = big;\n    }\n};\nfor (int i = n / 2 - 1; i >= 0; i--) sift(i, n);\nfor (int end = n - 1; end > 0; end--) {\n    swap(a[0], a[end]);\n    sift(0, end);\n}\nfor (auto& p : a) cout << p.second;",
+      "lang": "cpp",
+      "options": {
+        "A": "cab",
+        "B": "abc",
+        "C": "bac",
+        "D": "cba"
+      },
+      "answer": "D",
+      "explanation": "Build-heap: the root 2a is not smaller than 2b or 1c, so nothing moves. Removal 1: swap root and last, giving 1c 2b 2a; sift 1c down inside size 2, giving 2b 1c 2a. Removal 2: swap, giving 1c 2b 2a. So it prints c b a: sorted by number, but 2b now comes before 2a. Heap sort is not stable.",
+      "why": {
+        "A": "This is the stable order; heap sort's swaps do not preserve it.",
+        "B": "This is the input order; the 1 must move to the front.",
+        "C": "This puts 1c between the 2s; the 1 is the smallest key and comes first.",
+        "D": "Correct: the long-distance swap to the end flips the two 2s."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print? (Arrays.sort on an array of objects is guaranteed to be stable.)",
+      "code": "int[][] r = {{2, 1}, {1, 2}, {2, 3}, {1, 4}};\njava.util.Arrays.sort(r, (x, y) -> x[0] - y[0]);\nfor (int[] t : r) System.out.print(t[1] + \" \");",
+      "lang": "java",
+      "options": {
+        "A": "2 4 1 3",
+        "B": "4 2 3 1",
+        "C": "2 4 3 1",
+        "D": "1 2 3 4"
+      },
+      "answer": "A",
+      "explanation": "The rows are sorted by their first number. The rows starting with 1 are {1, 2} then {1, 4}, and the rows starting with 2 are {2, 1} then {2, 3}, each pair in input order because the sort is stable. Printing the second numbers gives 2 4 1 3. (For primitive arrays like int[] Java uses a quick sort, where stability does not matter.)",
+      "why": {
+        "A": "Correct: 1-rows (2, 4) then 2-rows (1, 3), ties in input order.",
+        "B": "This reverses both groups of ties; a stable sort keeps them.",
+        "C": "This keeps the 1-rows in order but flips the 2-rows; both keep input order.",
+        "D": "This sorts by the second number; the comparator uses x[0] only."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ quick sort counts how many times qs is called, including calls on empty or one-item ranges. What does it print for a sorted array of 6 values?",
+      "code": "int calls = 0;\nvoid qs(int a[], int lo, int hi) {\n    calls++;\n    if (lo >= hi) return;\n    int p = a[hi], i = lo - 1;           // Lomuto, last element as pivot\n    for (int j = lo; j < hi; j++)\n        if (a[j] <= p) swap(a[++i], a[j]);\n    swap(a[i + 1], a[hi]);\n    qs(a, lo, i);                         // left part\n    qs(a, i + 2, hi);                     // right part\n}\n// in main:\nint a[] = {1, 2, 3, 4, 5, 6};\nqs(a, 0, 5);\ncout << calls;",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "11",
+        "C": "5",
+        "D": "21"
+      },
+      "answer": "B",
+      "explanation": "On sorted input the last element is the largest, so each partition leaves m − 1 items on the left and an empty range on the right. A call on m items makes one call on m − 1 items and one on 0 items: C(m) = 1 + C(m − 1) + 1, with C(1) = 1. So C(6) = 2 × 6 − 1 = 11. The 5 real partitions sit on a chain 6 levels deep, which is why the stack can overflow on large sorted inputs.",
+      "why": {
+        "A": "6 counts only the chain of calls and forgets the empty right-hand calls.",
+        "B": "Correct: 6 calls down the chain plus 5 calls on empty right parts.",
+        "C": "5 counts only the calls that partition; the base-case calls are counted too.",
+        "D": "21 = 6 × 7 / 2 is a sum of range sizes, not a number of calls."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A small sensor board must sort 4,096 readings with only a few bytes of spare memory, and it must never miss a fixed deadline. Stability does not matter. Which sort fits best?",
+      "options": {
+        "A": "Quick sort: the fastest on average and it sorts in place",
+        "B": "Merge sort: Θ(n log n) worst case, and it is stable too",
+        "C": "Heap sort: Θ(n log n) worst case and O(1) extra space",
+        "D": "Insertion sort: very short code and O(1) extra space"
+      },
+      "answer": "C",
+      "explanation": "The deadline needs a guaranteed worst case, and the memory limit needs O(1) extra space. Heap sort gives both: Θ(n log n) on every input and no extra array. Quick sort can hit Θ(n²) and uses a recursion stack; merge sort needs Θ(n) extra memory; insertion sort is Θ(n²) in the worst case (about 8 million shifts for 4,096 items).",
+      "why": {
+        "A": "Its Θ(n²) worst case can miss the deadline, and its stack needs memory too.",
+        "B": "Its merge needs an extra array of n items, which the board does not have.",
+        "C": "Correct: it is the only choice with both a Θ(n log n) worst case and O(1) space.",
+        "D": "Its worst case is Θ(n²), which a fixed deadline cannot accept."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ insertion sort counts every key comparison, including the one that stops the inner loop. What does it print?",
+      "code": "int a[] = {6, 2, 5, 1, 4, 3}, n = 6, comps = 0;\nfor (int i = 1; i < n; i++) {\n    int key = a[i], j = i - 1;\n    while (j >= 0) {\n        comps++;\n        if (a[j] <= key) break;\n        a[j + 1] = a[j];\n        j--;\n    }\n    a[j + 1] = key;\n}\ncout << comps;",
+      "lang": "cpp",
+      "options": {
+        "A": "10",
+        "B": "15",
+        "C": "5",
+        "D": "13"
+      },
+      "answer": "D",
+      "explanation": "Key 2: shifts 6 and reaches the front (1 comparison). Key 5: shifts 6, stops at 2 (2). Key 1: shifts 6, 5, 2 and reaches the front (3). Key 4: shifts 6, 5, stops at 2 (3). Key 3: shifts 6, 5, 4, stops at 2 (4). Total 1 + 2 + 3 + 3 + 4 = 13: the 10 inversions plus 3 stopping comparisons.",
+      "why": {
+        "A": "10 is the number of shifts (inversions); the stopping comparisons also count.",
+        "B": "15 = n(n − 1)/2 is the reverse-sorted worst case.",
+        "C": "5 = n − 1 is the best case on sorted input.",
+        "D": "Correct: 10 shifting comparisons plus 3 that stop the loop."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Bottom-up build-heap runs on 15 items, which form a full tree of 4 levels. An item can sift down at most to the bottom level. At most how many swaps can building the heap take in total?",
+      "options": {
+        "A": "11",
+        "B": "45",
+        "C": "7",
+        "D": "14"
+      },
+      "answer": "A",
+      "explanation": "The 8 leaves need 0 swaps. The 4 nodes one level up can sink at most 1 level, the 2 nodes above them at most 2, and the root at most 3. Total 4 × 1 + 2 × 2 + 1 × 3 = 11, fewer than n = 15. This sum of heights stays below n for any size, which is why build-heap is O(n), not O(n log n).",
+      "why": {
+        "A": "Correct: 4 × 1 + 2 × 2 + 1 × 3 = 11.",
+        "B": "45 = 15 × 3 assumes every item sinks the full height, the loose n log n estimate.",
+        "C": "7 allows one swap per parent; the root and its children can sink more than one level.",
+        "D": "14 = n − 1 gives one swap per non-root item; leaves never sift down at all."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Binary insertion sort finds each key's place with binary search instead of a linear scan, then shifts items to make room. What is its worst-case running time?",
+      "options": {
+        "A": "Θ(n log n), since each place is found in log n steps",
+        "B": "Θ(n²), since the shifts still cost up to n per key",
+        "C": "Θ(n), since binary search skips over most of the items",
+        "D": "Θ(n log² n), since each search and shift is log n"
+      },
+      "answer": "B",
+      "explanation": "Binary search cuts the comparisons to O(log n) per key, O(n log n) in total. But to insert the key, every larger item before it must still move one place right. On reverse-sorted input that is 1 + 2 + ... + (n − 1) = Θ(n²) moves. The moves, not the comparisons, decide the running time.",
+      "why": {
+        "A": "This counts only the comparisons; shifting the items still costs Θ(n²).",
+        "B": "Correct: comparisons drop to n log n, but the moves stay quadratic.",
+        "C": "Binary search finds the place quickly but does not make room for the key.",
+        "D": "A shift is a block move of up to n items, not log n; arrays cannot insert in log n."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "nums = [-3, 2, 3, -2, 1]\nprint(sorted(nums, key=abs))",
+      "lang": "python",
+      "options": {
+        "A": "[1, -2, 2, -3, 3]",
+        "B": "[-3, -2, 1, 2, 3]",
+        "C": "[1, 2, -2, -3, 3]",
+        "D": "[1, 2, -2, 3, -3]"
+      },
+      "answer": "C",
+      "explanation": "The key is the absolute value: 3, 2, 3, 2, 1. Sorting by it gives 1 first, then the two items with key 2, then the two with key 3. Python's sort is stable, so ties keep their input order: 2 came before −2, and −3 before 3. Result [1, 2, -2, -3, 3].",
+      "why": {
+        "A": "This breaks the tie 2/−2 by value; a stable sort keeps 2 first, as in the input.",
+        "B": "This sorts by the values themselves; key=abs compares absolute values.",
+        "C": "Correct: sorted by |x|, ties kept in input order.",
+        "D": "This flips the tie between −3 and 3; −3 came first in the input."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Insertion sort (counting every key comparison, including the one that stops the inner loop) is run on 2, 3, 4, ..., 1000, 1: the values 2 to 1000 in order, then 1. How many shifts and comparisons does it make?",
+      "options": {
+        "A": "999 shifts and 999 comparisons",
+        "B": "1 shift and 999 comparisons",
+        "C": "999 shifts and 499,500 comparisons",
+        "D": "999 shifts and 1,997 comparisons"
+      },
+      "answer": "D",
+      "explanation": "The first 998 keys (3 to 1000) each need one comparison and no shift: 998 comparisons. The last key, 1, is smaller than all 999 items before it, so it shifts each of them right: 999 comparisons and 999 shifts, ending at the front with no extra stopping comparison. Total 998 + 999 = 1,997 comparisons.",
+      "why": {
+        "A": "This forgets the one comparison each of the first 998 keys makes.",
+        "B": "Insertion sort moves the 1 by shifting items one at a time, not in one jump.",
+        "C": "499,500 is the reverse-sorted worst case; here only one key is out of place.",
+        "D": "Correct: 998 cheap steps, then 999 comparisons and shifts for the 1."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-01",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A vendor claims its comparison sort sorts any 10 distinct items with at most 20 comparisons (2n). Is this possible?",
+      "options": {
+        "A": "No: 10! orders need at least ⌈log2 10!⌉ = 22 comparisons",
+        "B": "Yes: 2n is linear, and a linear count fits under n log n",
+        "C": "Yes: the Ω(n log n) bound holds only for very large n",
+        "D": "No: every comparison sort needs n(n − 1)/2 = 45 of them"
+      },
+      "answer": "A",
+      "explanation": "10 items have 10! = 3,628,800 possible orders. 20 comparisons give at most 2^20 = 1,048,576 different outcomes, too few to tell all the orders apart. log2(3,628,800) ≈ 21.8, so at least 22 comparisons are needed in the worst case. The claim breaks the decision tree bound at this exact n.",
+      "why": {
+        "A": "Correct: 2^20 ≈ 1 million outcomes cannot separate 3.6 million orders.",
+        "B": "The bound is a minimum; a linear count is below it, which is exactly what it forbids.",
+        "C": "log2(n!) is an exact count of leaves; it applies to every n, small ones included.",
+        "D": "45 is what simple sorts use; merge sort needs far fewer, so this is not a minimum."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "LSD radix sort must sort n = 100,000 keys, each a whole number below 10^12. Each pass is a counting sort costing about n + b steps for base b. Which base gives the fewest total steps?",
+      "options": {
+        "A": "Base 1,000,000 (2 passes, about 2.2 million steps)",
+        "B": "Base 10,000 (3 passes, about 330,000 steps)",
+        "C": "Base 10 (12 passes, about 1.2 million steps)",
+        "D": "Base 1,000 (4 passes, about 404,000 steps)"
+      },
+      "answer": "B",
+      "explanation": "12 decimal digits need d = 12 / (digits per pass) passes, and the total is d(n + b). Base 10: 12 × 100,010 ≈ 1.2 million. Base 1,000: 4 × 101,000 = 404,000. Base 10,000: 3 × 110,000 = 330,000. Base 1,000,000: 2 × 1,100,000 = 2.2 million. A bigger base means fewer passes, but once b passes n the count array dominates.",
+      "why": {
+        "A": "Fewest passes is not cheapest: each pass now pays for a count array of 10^6.",
+        "B": "Correct: 3 × (100,000 + 10,000) = 330,000 is the smallest total.",
+        "C": "Small base means 12 passes over all n keys, which adds up.",
+        "D": "Close, but 4 × 101,000 = 404,000 is more than 330,000."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "In an array of n items, every item is at most k positions away from its sorted position, with k much smaller than n. Which method has the best worst-case bound?",
+      "options": {
+        "A": "Insertion sort: O(n log k), since no item moves more than k places",
+        "B": "Heap sort on the whole array: O(n log k), since k is small",
+        "C": "A min-heap of k + 1 items slid along the array: O(n log k)",
+        "D": "Merge sort: O(n log k), since it adapts to nearly sorted input"
+      },
+      "answer": "C",
+      "explanation": "The smallest remaining item must be among the next k + 1 items, so keep those in a min-heap: remove the minimum, output it, add the next item. Each step costs O(log k), so the total is O(n log k). Insertion sort is O(nk), because each item may pass up to about k others. Heap sort and merge sort ignore the structure and stay O(n log n).",
+      "why": {
+        "A": "Each item can shift past up to about k others, so insertion sort is O(nk), not O(n log k).",
+        "B": "Heap sort builds a heap of all n items, so each removal is O(log n).",
+        "C": "Correct: each of the n steps works on a heap of only k + 1 items.",
+        "D": "Standard merge sort always does all log n levels, Θ(n log n) on any input."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Many library merge sorts switch to insertion sort when a sub-array has fewer than about 16 items. Why does this make the sort faster?",
+      "options": {
+        "A": "Insertion sort is Θ(n log n) on small arrays, so it matches merge sort",
+        "B": "It removes the need for merge sort's extra array of n items entirely",
+        "C": "Insertion sort makes merge sort stable, which it is not on its own",
+        "D": "On tiny inputs insertion sort's low overhead beats extra recursion calls"
+      },
+      "answer": "D",
+      "explanation": "Big-O hides constant factors. For a handful of items, insertion sort's tight loop with no function calls and no copying to a temporary array beats the overhead of recursing down to single items and merging them. The asymptotic cost stays Θ(n log n), because the cutoff size is a constant.",
+      "why": {
+        "A": "Insertion sort is still Θ(n²) in the worst case; it just has a small constant.",
+        "B": "The merges above the cutoff still need the temporary array.",
+        "C": "Merge sort with <= in the merge is already stable; the cutoff is for speed.",
+        "D": "Correct: for small n, constant factors matter more than the growth rate."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Java comparator is meant to sort in ascending order. What is the real problem with it?",
+      "code": "Integer[] a = {2_000_000_000, -2_000_000_000, 0};\nArrays.sort(a, (x, y) -> x - y);",
+      "lang": "java",
+      "options": {
+        "A": "x - y can overflow int, so the sign is wrong and the order can be wrong",
+        "B": "Arrays.sort cannot sort Integer objects, so the code does not compile",
+        "C": "x - y returns 0 for equal values, which makes Arrays.sort unstable",
+        "D": "The comparator sorts in descending order, because x - y is reversed"
+      },
+      "answer": "A",
+      "explanation": "A comparator must return a negative number when x < y. For x = 2,000,000,000 and y = −2,000,000,000 the true difference is 4,000,000,000, which does not fit in a 32-bit int and wraps to −294,967,296. The sort is told that 2 billion is smaller than −2 billion. Integer.compare(x, y) avoids the overflow.",
+      "why": {
+        "A": "Correct: 4,000,000,000 wraps to a negative int, so the comparison lies.",
+        "B": "Arrays.sort with a comparator works on Integer[]; the code compiles.",
+        "C": "Returning 0 for equal values is required; Arrays.sort on objects stays stable.",
+        "D": "x - y < 0 when x < y means ascending; the direction is right, the arithmetic is not."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ build-heap loop runs its sift-downs from the root DOWN instead of from the last parent up. What does it print?",
+      "code": "int a[] = {1, 2, 3, 4, 5, 6, 7}, n = 7;\nfor (int s = 0; s <= n / 2 - 1; s++) {      // root first: wrong order\n    int i = s;\n    while (true) {\n        int big = i, l = 2 * i + 1, r = 2 * i + 2;\n        if (l < n && a[l] > a[big]) big = l;\n        if (r < n && a[r] > a[big]) big = r;\n        if (big == i) break;\n        swap(a[i], a[big]);\n        i = big;\n    }\n}\nfor (int x : a) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "7 5 6 4 2 1 3",
+        "B": "3 5 7 4 2 6 1",
+        "C": "7 6 5 4 3 2 1",
+        "D": "1 2 3 4 5 6 7"
+      },
+      "answer": "B",
+      "explanation": "s = 0: 1 swaps with its larger child 3, then with 7: 3 2 7 4 5 6 1. s = 1: 2 swaps with 5: 3 5 7 4 2 6 1. s = 2: 7 is bigger than 6 and 1, so no change. The root 3 is smaller than its children 5 and 7, so this is not a max-heap. Bottom-up order (s = 2, 1, 0) gives the valid heap 7 5 6 4 2 1 3.",
+      "why": {
+        "A": "This is the correct bottom-up result; the top-down order cannot lift 7 to the root.",
+        "B": "Correct: the largest value 7 never reaches the root, so the result is not a heap.",
+        "C": "A heap does not need full descending order, and this loop does not produce it.",
+        "D": "The loop does swap items; 1 at the root sinks on the very first sift-down."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A sort runs on {3, 1, 4, 2}. After its first pass the array is {1, 3, 4, 2}; after its second pass it is {1, 2, 4, 3}. Which algorithm is it?",
+      "options": {
+        "A": "Insertion sort",
+        "B": "Bubble sort",
+        "C": "Selection sort",
+        "D": "Heap sort"
+      },
+      "answer": "C",
+      "explanation": "Selection sort swaps the minimum into the front: pass 1 swaps 3 and 1 (1 3 4 2), pass 2 swaps 3 and the minimum 2 (1 2 4 3). Insertion sort gives the same first array but its second pass inserts 4, which stays put (1 3 4 2). Bubble sort's first pass gives 1 3 2 4, and heap sort first builds a max-heap with 4 at the front.",
+      "why": {
+        "A": "Insertion sort's second pass inserts 4, which is already in place, so nothing changes.",
+        "B": "Bubble sort pushes the largest to the end first: 1 3 2 4 after pass 1.",
+        "C": "Correct: each pass swaps the next minimum into place, moving 3 far to the right.",
+        "D": "Heap sort's first phase puts the maximum 4 at index 0, not 1."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "An array of 1,000 values is sorted except that 10 adjacent pairs, none at the very front, are swapped. Plain bubble sort (no early exit) and insertion sort both fix it. Counting every comparison, including the one that stops insertion sort's inner loop, how many does each make?",
+      "options": {
+        "A": "Bubble 1,009; insertion 1,009",
+        "B": "Bubble 499,500; insertion 499,500",
+        "C": "Bubble 999; insertion 10",
+        "D": "Bubble 499,500; insertion 1,009"
+      },
+      "answer": "D",
+      "explanation": "Plain bubble sort always does (n − 1) + (n − 2) + ... + 1 = 999 × 1000 / 2 = 499,500 comparisons. Insertion sort makes one comparison per key (999) plus one extra for each of the 10 inversions: the moved key shifts once, then one more comparison stops it. So 1,009. Both do the same 10 swaps or shifts, but only insertion sort adapts.",
+      "why": {
+        "A": "Without an early exit bubble sort cannot use the near-sorted order.",
+        "B": "Insertion sort stops each inner loop as soon as it meets a smaller item.",
+        "C": "999 is a single bubble pass, and 10 counts only the shifts, not the comparisons.",
+        "D": "Correct: bubble's count is fixed at n(n − 1)/2; insertion's is n − 1 plus the inversions."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which statement about quick sort with a randomly chosen pivot is correct?",
+      "options": {
+        "A": "Expected time is Θ(n log n) on every input; Θ(n²) is possible but very rare",
+        "B": "Its worst case becomes Θ(n log n), as random pivots can never all be bad",
+        "C": "It runs in Θ(n log n) only when the input itself is in random order",
+        "D": "Random pivots make quick sort stable as well as faster on average"
+      },
+      "answer": "A",
+      "explanation": "Randomisation moves the luck from the input to the algorithm's own coin flips. For any fixed input the expected running time is Θ(n log n), so no input (sorted, reverse, adversarial) is reliably bad. The worst case is still Θ(n²), if the random choices happen to be the extremes every time, but that has a vanishingly small probability.",
+      "why": {
+        "A": "Correct: expected Θ(n log n) for every input, worst case still Θ(n²).",
+        "B": "Every pivot could still be the minimum by bad luck; the worst case stays Θ(n²).",
+        "C": "That describes a fixed pivot rule; randomising the pivot removes the need for random input.",
+        "D": "Partitioning still swaps items over long distances, so it stays unstable."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A team wants a sort from the master table that is stable, uses O(1) extra space and is Θ(n log n) in the worst case. Which statement is true?",
+      "options": {
+        "A": "Heap sort has all three, which is why it is the usual choice in embedded systems",
+        "B": "None of the table's sorts has all three; merge lacks O(1) space, heap lacks stability",
+        "C": "Merge sort has all three when it is run on an array held entirely in memory",
+        "D": "Insertion sort has all three as long as the input is nearly sorted already"
+      },
+      "answer": "B",
+      "explanation": "Check the table row by row. Merge sort is stable and Θ(n log n) but needs O(n) extra. Heap sort is in place and Θ(n log n) but not stable. Quick sort is neither stable nor Θ(n log n) in the worst case. Insertion sort is stable and in place but Θ(n²) in the worst case. So the team must give up one property, or use a more complex algorithm outside the table.",
+      "why": {
+        "A": "Heap sort's long swaps break stability, as with equal keys at the root and the end.",
+        "B": "Correct: each candidate misses exactly one of the three properties.",
+        "C": "On an array, merge sort's merge needs an extra buffer of n items.",
+        "D": "Its worst case is still Θ(n²); the property must hold for every input."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python 3 code (CPython) counts how many comparisons sorted() makes on 1,000 items that are already in order. What does it print?",
+      "code": "class K:\n    count = 0\n    def __init__(self, v): self.v = v\n    def __lt__(self, other):\n        K.count += 1\n        return self.v < other.v\n\nsorted([K(i) for i in range(1000)])\nprint(K.count)",
+      "lang": "python",
+      "options": {
+        "A": "499500",
+        "B": "9966",
+        "C": "999",
+        "D": "4932"
+      },
+      "answer": "C",
+      "explanation": "Python's sort (Timsort) first scans for runs: stretches that are already in order. On sorted input the whole list is one run, found with one comparison per neighbouring pair: n − 1 = 999. Nothing is left to merge, so it stops. That is why Timsort is Θ(n) on sorted data, like insertion sort, but Θ(n log n) in the worst case.",
+      "why": {
+        "A": "499,500 = n(n − 1)/2 is a quadratic sort; Timsort never does that on sorted data.",
+        "B": "9,966 ≈ n log2 n is plain merge sort; Timsort spots the run and skips merging.",
+        "C": "Correct: one comparison per adjacent pair finds a single run of 1,000.",
+        "D": "4,932 is plain top-down merge sort's count on sorted input; Timsort skips the merging."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Insertion sort made exactly 1,000 shifts while sorting an array of 100 distinct values. How many inversions did the array have?",
+      "options": {
+        "A": "1,099",
+        "B": "4,950",
+        "C": "901",
+        "D": "1,000"
+      },
+      "answer": "D",
+      "explanation": "Each shift moves a larger item one place right past a smaller key, which removes exactly one inversion, and insertion sort shifts only while an inversion remains. So shifts = inversions = 1,000. The comparison count is between 1,000 and 1,000 + 99, depending on how many keys stop before the front.",
+      "why": {
+        "A": "1,099 adds n − 1; that is an upper bound on the comparisons, not the inversions.",
+        "B": "4,950 is the maximum for 100 items (reverse order), not this array's count.",
+        "C": "901 subtracts n − 1; shifts and inversions match one for one.",
+        "D": "Correct: one shift per inversion, so 1,000."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A game sorts 10,000,000 scores, each a whole number from 0 to 1,000,000. Players with equal scores must stay in the order they finished. Which choice is fastest while meeting the rule?",
+      "options": {
+        "A": "Counting sort: Θ(n + k), about 11 million steps, and stable",
+        "B": "Quick sort: about n log2 n, roughly 230 million steps",
+        "C": "Heap sort: Θ(n log n) worst case with O(1) extra space",
+        "D": "Merge sort: stable, about n log2 n, roughly 230 million"
+      },
+      "answer": "A",
+      "explanation": "k = 1,000,001 is smaller than n, so counting sort costs about n + k = 11 million steps and, with the backward placement loop, keeps ties in finishing order. Merge sort is also stable but needs about 10^7 × 23.3 ≈ 230 million comparisons. Quick sort and heap sort are not stable, so they break the tie rule.",
+      "why": {
+        "A": "Correct: k < n, so n + k ≈ 11 million, and the placement keeps ties in order.",
+        "B": "Quick sort is not stable, so tied players could swap places.",
+        "C": "Heap sort is not stable, so it fails the tie rule despite its guarantees.",
+        "D": "It meets the rule, but about 20 times more steps than counting sort."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A shop must sort 100,000 prices between 0.00 and 999.99, each with exactly two decimal places. How can it sort them in linear time?",
+      "options": {
+        "A": "Use counting sort directly on the prices, with one slot per real value",
+        "B": "Multiply by 100 to get whole numbers 0 to 99,999, then use counting sort",
+        "C": "Use bucket sort with 2 buckets, one for each of the two decimal places",
+        "D": "Use radix sort on the two digits after the decimal point only"
+      },
+      "answer": "B",
+      "explanation": "Two decimal places means every price is a whole number of cents (or paisa). 999.99 × 100 = 99,999, so k = 100,000 and counting sort costs n + k = 200,000 steps, linear in n. Store the cents as integers to avoid floating-point rounding.",
+      "why": {
+        "A": "Real numbers cannot index an array; the keys must be integers first.",
+        "B": "Correct: whole cents give integer keys with k = 100,000, about the size of n.",
+        "C": "Two buckets would hold about 50,000 items each and need slow sorting inside.",
+        "D": "Sorting by the cents digits alone ignores the rupee part, so 5.10 could come after 9.05."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code counts how many values bucket sort would put in each of 5 buckets (bucket = floor(5x)). What does it print?",
+      "code": "double v[] = {0.12, 0.91, 0.15, 0.18, 0.11, 0.95, 0.14};\nint size[5] = {0};\nfor (double x : v) size[(int)(5 * x)]++;\nfor (int s : size) cout << s << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "2 1 1 1 2",
+        "B": "0 5 0 0 2",
+        "C": "5 0 0 0 2",
+        "D": "7 0 0 0 0"
+      },
+      "answer": "C",
+      "explanation": "5x for the five values near 0.1 lies between 0.55 and 0.9, so (int) truncates each to bucket 0. 5 × 0.91 = 4.55 and 5 × 0.95 = 4.75 go to bucket 4. So the sizes are 5 0 0 0 2. The data is not uniform, so one bucket gets most items and bucket sort loses its Θ(n) average.",
+      "why": {
+        "A": "This assumes the values are spread evenly; they are bunched near 0.1 and 0.9.",
+        "B": "(int) truncates; 0.6 to 0.9 become 0, not 1.",
+        "C": "Correct: five values land in bucket 0 and two in bucket 4.",
+        "D": "(int)(5 * x) multiplies first; only (int)x * 5 would put everything in bucket 0."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A machine does 10^8 comparisons per second. Selection sort makes n(n − 1)/2 comparisons and merge sort about n log2 n. Roughly how long does each take for n = 100,000?",
+      "options": {
+        "A": "About 100 s versus about 0.017 s",
+        "B": "About 50 s versus about 0.005 s",
+        "C": "About 0.001 s versus about 0.017 s",
+        "D": "About 50 s versus about 0.017 s"
+      },
+      "answer": "D",
+      "explanation": "Selection sort: 100,000 × 99,999 / 2 ≈ 5 × 10^9 comparisons, and 5 × 10^9 / 10^8 = 50 s. Merge sort: log2(100,000) ≈ 16.6, so 100,000 × 16.6 ≈ 1.66 × 10^6 comparisons, about 0.017 s. The quadratic sort is roughly 3,000 times slower at this size.",
+      "why": {
+        "A": "100 s uses n² = 10^10; selection sort makes about half of that.",
+        "B": "0.005 s uses log10 n = 5; the count n log n uses log base 2 (about 16.6).",
+        "C": "0.001 s counts only n comparisons for selection sort; it needs about n²/2.",
+        "D": "Correct: 5 × 10^9 and 1.66 × 10^6 comparisons at 10^8 per second."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Merge sort needs Θ(n) extra memory on an array. How much extra memory does top-down merge sort need on a singly linked list?",
+      "options": {
+        "A": "O(log n), only for the recursion, since merging just relinks nodes",
+        "B": "O(n), since every merge still copies its nodes into a new list",
+        "C": "O(1), since splitting a linked list needs no recursion at all",
+        "D": "O(n log n), since each of the log n levels allocates n nodes"
+      },
+      "answer": "A",
+      "explanation": "Merging two sorted linked lists only changes next pointers: take the smaller head, link it on, move forward. No temporary array is needed. The only extra memory is the recursion stack, which is about log2 n frames deep because the list is halved each time. That is one reason merge sort is the standard choice for linked lists.",
+      "why": {
+        "A": "Correct: relinking needs no buffer; only the log n stack remains.",
+        "B": "Nodes are relinked, not copied, so no second list is built.",
+        "C": "The top-down version still recurses about log n levels deep.",
+        "D": "Nothing is allocated per level; the same nodes are relinked."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 64 GB log file is sorted on a machine with 4 GB of RAM. Phase 1 writes 16 sorted runs of 4 GB each. How many merge passes over the data does phase 2 need with a 16-way merge, and with a 2-way merge?",
+      "options": {
+        "A": "16-way: 1 pass; 2-way: 8 passes",
+        "B": "16-way: 1 pass; 2-way: 4 passes",
+        "C": "16-way: 4 passes; 2-way: 16 passes",
+        "D": "16-way: 16 passes; 2-way: 4 passes"
+      },
+      "answer": "B",
+      "explanation": "A k-way merge cuts the number of runs by a factor of k per pass, so it needs ⌈log_k 16⌉ passes. With k = 16 all runs merge in one pass. With k = 2 the runs go 16 → 8 → 4 → 2 → 1: log2 16 = 4 passes, each reading and writing all 64 GB. Disk passes dominate the cost, which is why external sorts use a large k.",
+      "why": {
+        "A": "8 is 16 / 2, the number of merges in the first 2-way pass, not the number of passes.",
+        "B": "Correct: log16 16 = 1 and log2 16 = 4.",
+        "C": "This mixes up runs and passes; 16 runs merged 16 at a time take one pass.",
+        "D": "This swaps the two answers; a wider merge needs fewer passes, not more."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Heap sort and quick sort are both Θ(n log n) on typical input, and heap sort even has the better worst case. Why is quick sort usually faster in practice?",
+      "options": {
+        "A": "Heap sort needs an extra array of n items, so it copies all of the data twice",
+        "B": "Quick sort makes no comparisons in its partition step, only a few swaps",
+        "C": "Quick sort scans memory in order, while heap sort jumps between distant indexes",
+        "D": "Heap sort must first sort the input with insertion sort to build the heap"
+      },
+      "answer": "C",
+      "explanation": "Quick sort's partition walks through the array from the ends or from the left, so the CPU cache serves most reads. Heap sort's sift-down jumps from index i to 2i + 1, far apart in memory for large heaps, causing many cache misses. Heap sort also makes about twice as many comparisons per item.",
+      "why": {
+        "A": "Heap sort is in place with O(1) extra space; it copies nothing.",
+        "B": "Partition compares every item with the pivot; that is where its Θ(n) work goes.",
+        "C": "Correct: sequential scans are cache friendly; parent-to-child jumps are not.",
+        "D": "Build-heap uses sift-down in O(n); no insertion sort is involved."
+      },
+      "topic": "Sorting analysis"
+    },
+    {
+      "id": "s05-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "You must sort n integers whose values lie in the range 0 to n² − 1. Which approach sorts them in Θ(n) time?",
+      "options": {
+        "A": "Counting sort with one slot per possible value, costing Θ(n) in all",
+        "B": "Merge sort, since n² values give only 2 log n levels of recursion",
+        "C": "Bucket sort with n² buckets, so that every value gets its own bucket",
+        "D": "Radix sort in base n: 2 passes, each a counting sort costing Θ(n)"
+      },
+      "answer": "D",
+      "explanation": "Write each value in base n: it has 2 digits, because n² − 1 = (n − 1)·n + (n − 1). Each pass is a counting sort over n keys with k = n, costing Θ(n + n) = Θ(n), so 2 passes cost Θ(n). Plain counting sort would need k = n² slots and Θ(n²) time.",
+      "why": {
+        "A": "k = n², so plain counting sort costs Θ(n + n²) = Θ(n²).",
+        "B": "Merge sort's depth depends on n, not the values: log2 n levels, Θ(n log n).",
+        "C": "Creating and scanning n² buckets alone costs Θ(n²).",
+        "D": "Correct: 2 digits in base n, each pass Θ(n + n)."
+      },
+      "topic": "Sorting analysis"
+    }
+  ]
+}

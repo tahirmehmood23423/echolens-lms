@@ -1,0 +1,1478 @@
+{
+  "course": "AOA",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s15-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A classmate says: \"NP problems are the problems that cannot be solved in polynomial time.\" What is wrong with this statement?",
+      "options": {
+        "A": "NP means a yes-certificate can be checked in polynomial time, and every P problem is in NP",
+        "B": "Nothing is wrong: NP stands for non-polynomial, so no NP problem has any fast algorithm at all",
+        "C": "NP problems can be solved fast, but only if their input is already sorted beforehand",
+        "D": "It should say NP problems cannot even be checked in polynomial time, only solved"
+      },
+      "answer": "A",
+      "explanation": "NP stands for non-deterministic polynomial time. A problem is in NP when a proposed answer (certificate) for a yes-instance can be verified in polynomial time. Any problem we can solve in polynomial time can also be verified in polynomial time (just solve it and ignore the certificate), so P is inside NP. Sorting and shortest path are in NP and are easy.",
+      "why": {
+        "A": "Correct: NP is about fast checking, and it contains all of P.",
+        "B": "N means non-deterministic, not non; P problems such as sorting are in NP.",
+        "C": "Sorted input has nothing to do with the definition of NP.",
+        "D": "It is the reverse: fast checking is the defining property of NP."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ verifier checks proposed vertex covers. What does the program print?",
+      "code": "bool verify(const vector<pair<int,int>>& e, vector<int> cover, int k, int n) {\n    if ((int)cover.size() > k) return false;\n    vector<bool> in(n, false);\n    for (int v : cover) in[v] = true;\n    for (auto [u, v] : e)\n        if (!in[u] && !in[v]) return false;\n    return true;\n}\nint main() {\n    vector<pair<int,int>> e = {{0,1},{1,2},{2,0},{2,3},{3,4}};\n    cout << verify(e, {1,2,3}, 3, 5) << \" \"\n         << verify(e, {0,3}, 2, 5) << \" \"\n         << verify(e, {1,2,3}, 2, 5);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1 1 0",
+        "B": "1 0 0",
+        "C": "1 0 1",
+        "D": "0 0 0"
+      },
+      "answer": "B",
+      "explanation": "{1, 2, 3}, k = 3: size is fine; 0-1 has 1, 1-2 and 2-0 have 2, 2-3 and 3-4 have 3, so 1. {0, 3}, k = 2: edge 1-2 has neither end in the set, so 0. {1, 2, 3}, k = 2: the set has 3 vertices, more than k, so the first check returns 0. The verifier runs in O(n + m): checking is easy even though finding a cover is hard.",
+      "why": {
+        "A": "Edge 1-2 is not touched by 0 or 3, so the second cover fails.",
+        "B": "Correct: valid cover, uncovered edge 1-2, then too many vertices.",
+        "C": "A cover of 3 vertices cannot answer a question that allows only k = 2.",
+        "D": "{1, 2, 3} touches every one of the five edges and has size 3 = k."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "To show that decision Clique (\"Does G have a clique of size k?\") is in NP, what certificate is given to the verifier, and how long does checking it take?",
+      "options": {
+        "A": "The whole graph again; rebuild it and compare it edge by edge, O(n!) time",
+        "B": "The number k only; check that k is at most n, which takes just O(1) time",
+        "C": "A list of k vertices; check that all k(k - 1)/2 pairs are edges, O(k²) time",
+        "D": "Every subset of k vertices; test each one in turn, O(C(n, k) · k²) time"
+      },
+      "answer": "C",
+      "explanation": "A certificate is evidence for a yes answer. For Clique it is the k vertices that are claimed to form a clique. The verifier checks every pair among them, k(k - 1)/2 pairs; with an adjacency matrix each check is O(1), so the total is O(k²), which is polynomial. Trying every subset is the search, not the verification.",
+      "why": {
+        "A": "The graph is the input, not the certificate, and n! is not polynomial.",
+        "B": "Knowing k ≤ n says nothing about whether a clique of size k exists.",
+        "C": "Correct: the k vertices are the evidence; checking pairs is polynomial.",
+        "D": "Testing all C(n, k) subsets is brute-force solving, not checking one answer."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ program checks one assignment for a CNF formula (literal +i means xi, -i means NOT xi). It prints the number of satisfied clauses and whether the whole formula is true. What does it print?",
+      "code": "int main() {\n    vector<vector<int>> f = {{1,2},{-1,3},{-2,-3},{1,-3}};\n    vector<bool> val = {false, false, true, true};   // val[1..3]\n    int sat = 0;\n    for (auto& cl : f) {\n        bool ok = false;\n        for (int lit : cl) {\n            bool x = val[abs(lit)];\n            if ((lit > 0 && x) || (lit < 0 && !x)) ok = true;\n        }\n        if (ok) sat++;\n    }\n    cout << sat << \" \" << (sat == (int)f.size());\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "2 1",
+        "B": "3 0",
+        "C": "4 1",
+        "D": "2 0"
+      },
+      "answer": "D",
+      "explanation": "x1 = F, x2 = T, x3 = T. (x1 ∨ x2): x2 is true, satisfied. (¬x1 ∨ x3): ¬x1 is true, satisfied. (¬x2 ∨ ¬x3): both false, not satisfied. (x1 ∨ ¬x3): both false, not satisfied. 2 clauses hold; a CNF formula needs all 4, so it is false and the program prints 2 0.",
+      "why": {
+        "A": "A CNF formula is an AND of clauses, so 2 out of 4 makes it false.",
+        "B": "Clause (x1 ∨ ¬x3) has x1 false and x3 true, so it is not satisfied.",
+        "C": "val[0] is unused; x1 is val[1] = false, not true.",
+        "D": "Correct: clauses 1 and 2 hold, clauses 3 and 4 fail."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A map-colouring office wants the fewest colours so that neighbouring districts differ. Which is the matching decision problem used in complexity theory?",
+      "options": {
+        "A": "Given the graph and a number k, can it be coloured with at most k colours?",
+        "B": "Given the graph, output a colouring that uses the fewest possible colours",
+        "C": "Given the graph and k, how many different colourings with k colours exist?",
+        "D": "Given the graph, colour it greedily and report how many colours were used"
+      },
+      "answer": "A",
+      "explanation": "Complexity classes are defined for yes / no questions. The optimisation question \"fewest colours\" becomes \"is k colours enough?\". Producing the colouring is a search or optimisation task, counting colourings is a counting problem, and greedy colouring is just one algorithm whose answer may not be optimal.",
+      "why": {
+        "A": "Correct: a yes / no question with the number k as part of the input.",
+        "B": "This asks for an output object, which is the optimisation version.",
+        "C": "Counting colourings asks for a number, not a yes / no answer.",
+        "D": "This describes running a heuristic, not stating a decision problem."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A team proves that their warehouse-routing decision problem X can be solved by a deterministic O(n³) algorithm. Which classification follows for X?",
+      "options": {
+        "A": "X is in P, and therefore not in NP",
+        "B": "X is in P, and therefore also in NP",
+        "C": "X is NP-complete, since it is in NP",
+        "D": "X is NP-hard, since n³ grows quickly"
+      },
+      "answer": "B",
+      "explanation": "A deterministic polynomial algorithm puts X in P. Since P ⊆ NP (a solver can also act as a verifier), X is in NP as well. Being in NP does not make a problem NP-complete; that needs NP-hardness too, which would imply P = NP here.",
+      "why": {
+        "A": "NP is not the opposite of P; every P problem is in NP.",
+        "B": "Correct: P is a subset of NP, so X is in both.",
+        "C": "NP-complete needs NP-hard as well, which no proof here gives.",
+        "D": "n³ is polynomial; NP-hardness is about reductions, not growth rate."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A textbook lists \"find the cheapest tour (optimisation TSP)\" as NP-hard but not as NP-complete. Why?",
+      "options": {
+        "A": "It is in P, because the cheapest tour can always be found by Dijkstra's shortest path algorithm",
+        "B": "It is undecidable, because the number of possible tours grows faster than any polynomial does",
+        "C": "It asks for a tour, not yes / no, so it is not in NP, yet it is at least as hard as decision TSP",
+        "D": "It is in NP but no reduction to it is known, so it cannot be called NP-hard or complete"
+      },
+      "answer": "C",
+      "explanation": "NP is a class of decision problems, so an optimisation problem is not in NP. It is NP-hard because decision TSP (NP-complete) reduces to it: find the cheapest tour and compare its cost with k. NP-complete needs both NP-hard and in NP, so optimisation TSP is only NP-hard.",
+      "why": {
+        "A": "Dijkstra finds a shortest path between two points, not a tour through all cities.",
+        "B": "A huge search space is not undecidable; brute force always finishes.",
+        "C": "Correct: not a decision problem, but solving it solves decision TSP.",
+        "D": "The book does call it NP-hard; the missing part is membership in NP."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A street-sweeping truck must drive along every street exactly once and return to the depot. A tourist must visit every landmark exactly once and return to the hotel. Which route question is known to be in P?",
+      "options": {
+        "A": "The tourist's route: a Hamiltonian cycle, decided by checking degrees",
+        "B": "Both routes, because each one is solved by breadth-first search",
+        "C": "Neither route, because both are versions of the NP-complete TSP",
+        "D": "The truck's route: an Euler circuit, decided by an even-degree test"
+      },
+      "answer": "D",
+      "explanation": "Every street once is an Euler circuit: a connected graph has one exactly when every vertex has even degree, which is an O(n + m) check. Every landmark once is a Hamiltonian cycle, which is NP-complete; no simple degree test decides it.",
+      "why": {
+        "A": "Vertices once is Hamiltonian cycle, which is NP-complete.",
+        "B": "BFS does not decide Hamiltonian cycle; only the Euler question is easy.",
+        "C": "The Euler question is in P; it is not a disguised TSP.",
+        "D": "Correct: edges once is Euler, which has a polynomial test."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ program counts odd-degree vertices to decide what kind of Euler route the connected graph has. What does it print?",
+      "code": "int main() {\n    int n = 4;\n    vector<pair<int,int>> e = {{0,1},{1,2},{2,3},{3,0},{0,2}};\n    vector<int> deg(n, 0);\n    for (auto [u, v] : e) { deg[u]++; deg[v]++; }\n    int odd = 0;\n    for (int d : deg) if (d % 2) odd++;\n    cout << odd << \" \";\n    if (odd == 0) cout << \"circuit\";\n    else if (odd == 2) cout << \"path\";\n    else cout << \"none\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "2 path",
+        "B": "0 circuit",
+        "C": "2 circuit",
+        "D": "4 none"
+      },
+      "answer": "A",
+      "explanation": "Degrees: vertex 0 is in edges 0-1, 3-0, 0-2, so 3. Vertex 1: 2. Vertex 2: 1-2, 2-3, 0-2, so 3. Vertex 3: 2. Two odd vertices (0 and 2), so there is an Euler path from 0 to 2 but no Euler circuit.",
+      "why": {
+        "A": "Correct: vertices 0 and 2 have degree 3, so path only.",
+        "B": "The diagonal 0-2 makes vertices 0 and 2 odd.",
+        "C": "A circuit needs zero odd vertices; two odd vertices give only a path.",
+        "D": "Vertices 1 and 3 have degree 2, which is even."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Ayesha gives a polynomial-time reduction from her new scheduling problem X to SAT (X ≤p SAT). What has she shown?",
+      "options": {
+        "A": "X is NP-hard: SAT is NP-complete, so X inherits SAT's hardness",
+        "B": "X is in NP: it is no harder than SAT, but X may still be easy",
+        "C": "X is NP-complete: any reduction involving SAT gives both parts",
+        "D": "X is in P: SAT can be solved quickly for the instances she builds"
+      },
+      "answer": "B",
+      "explanation": "X ≤p SAT means a SAT solver can solve X, so X is at most as hard as SAT; since SAT is in NP, X is in NP. Hardness flows the other way: to show X is NP-hard she must reduce a known NP-complete problem to X (SAT ≤p X).",
+      "why": {
+        "A": "Hardness needs SAT ≤p X; this reduction points the wrong way.",
+        "B": "Correct: reducing X to SAT gives an upper bound, X ∈ NP.",
+        "C": "Only one direction was shown, and it gives membership, not hardness.",
+        "D": "No polynomial SAT algorithm is known, so nothing puts X in P."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A graph has 9 vertices and its largest independent set has 4 vertices. What is the size of its smallest vertex cover?",
+      "options": {
+        "A": "4",
+        "B": "9",
+        "C": "5",
+        "D": "13"
+      },
+      "answer": "C",
+      "explanation": "S is independent exactly when V - S is a vertex cover. So the largest independent set and the smallest vertex cover are complements: minimum cover = n - maximum independent set = 9 - 4 = 5.",
+      "why": {
+        "A": "The two sets are complements, not equal in size.",
+        "B": "All 9 vertices always cover the graph, but that is not the smallest cover.",
+        "C": "Correct: 9 - 4 = 5.",
+        "D": "13 adds instead of subtracting; a cover cannot exceed n."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Reducing Clique to Independent set builds the complement graph. This C++ program counts the complement's edges for an 8-vertex graph. What does it print?",
+      "code": "int main() {\n    int n = 8;\n    vector<pair<int,int>> e = {{0,1},{0,2},{1,2},{2,3},{3,4},\n                               {4,5},{5,6},{6,7},{7,0},{1,5}};\n    vector<vector<bool>> adj(n, vector<bool>(n, false));\n    for (auto [u, v] : e) adj[u][v] = adj[v][u] = true;\n    int cnt = 0;\n    for (int i = 0; i < n; i++)\n        for (int j = i + 1; j < n; j++)\n            if (!adj[i][j]) cnt++;\n    cout << cnt;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "46",
+        "B": "28",
+        "C": "10",
+        "D": "18"
+      },
+      "answer": "D",
+      "explanation": "An 8-vertex graph has 8 × 7 / 2 = 28 possible pairs. The loop counts the pairs i < j that are not edges: 28 - 10 = 18. Building the complement is O(n²), so the reduction is polynomial.",
+      "why": {
+        "A": "46 = 56 - 10 counts ordered pairs; the loop uses j > i only.",
+        "B": "28 is the number of all pairs, before removing the 10 edges.",
+        "C": "10 is the number of edges in the original graph, not the complement.",
+        "D": "Correct: 28 pairs minus 10 edges = 18."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which statement about the halting problem is correct?",
+      "options": {
+        "A": "It is NP-hard but not in NP, because no algorithm decides it at all",
+        "B": "It is NP-complete, because every problem in NP reduces to it",
+        "C": "It is in NP, because a run that halts can be checked step by step",
+        "D": "It is not NP-hard, because undecidable problems lie outside NP"
+      },
+      "answer": "A",
+      "explanation": "Any NP problem can be reduced to halting: build a program that searches all certificates and halts exactly when one is accepted. So halting is NP-hard. It is undecidable, so it has no polynomial verifier and is not in NP; therefore it is not NP-complete.",
+      "why": {
+        "A": "Correct: NP-hard by reduction, outside NP because undecidable.",
+        "B": "NP-complete also needs membership in NP, which halting lacks.",
+        "C": "A program that never halts gives no finite run to check.",
+        "D": "NP-hard problems may lie outside NP; halting is the classic example."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ BFS decides 2-colourability. It is run on a 5-cycle and then on a 6-cycle. What does it print?",
+      "code": "bool twoColour(int n, const vector<vector<int>>& adj) {\n    vector<int> col(n, -1);\n    col[0] = 0; queue<int> q; q.push(0);\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        for (int v : adj[u]) {\n            if (col[v] == -1) { col[v] = 1 - col[u]; q.push(v); }\n            else if (col[v] == col[u]) return false;\n        }\n    }\n    return true;\n}\nvector<vector<int>> cycle(int n) {\n    vector<vector<int>> a(n);\n    for (int i = 0; i < n; i++) {\n        a[i].push_back((i + 1) % n);\n        a[(i + 1) % n].push_back(i);\n    }\n    return a;\n}\nint main() {\n    cout << twoColour(5, cycle(5)) << \" \" << twoColour(6, cycle(6));\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1 1",
+        "B": "0 1",
+        "C": "1 0",
+        "D": "0 0"
+      },
+      "answer": "B",
+      "explanation": "Colours alternate around a cycle. In a 6-cycle the colours go 0, 1, 0, 1, 0, 1 and the last vertex (colour 1) meets vertex 0 (colour 0): fine, so 1. In a 5-cycle the two sides of the BFS meet at vertices 2 and 3, which both get colour 0, so it returns 0. A graph is 2-colourable exactly when it has no odd cycle, an O(n + m) check: 2-colouring is in P.",
+      "why": {
+        "A": "A 5-cycle is odd, so two colours must clash somewhere.",
+        "B": "Correct: the odd cycle fails and the even cycle passes.",
+        "C": "This swaps the cases; even cycles are bipartite.",
+        "D": "A 6-cycle alternates colours with no clash."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A brute-force SAT solver tries every assignment and checks 10^9 assignments per second. About how long does it take in the worst case for a formula with 30 variables?",
+      "options": {
+        "A": "About 30 nanoseconds",
+        "B": "About 1 microsecond",
+        "C": "About 1 second",
+        "D": "About 36 years"
+      },
+      "answer": "C",
+      "explanation": "30 variables give 2^30 = 1,073,741,824 ≈ 1.07 × 10^9 assignments. At 10^9 per second that is about 1.07 seconds. Doubling the variables to 60 gives 2^60 / 10^9 ≈ 1.15 × 10^9 seconds ≈ 36.5 years: each extra variable doubles the work.",
+      "why": {
+        "A": "30 checks would be linear in the variables; brute force is 2^n.",
+        "B": "1 microsecond is 2^10 ≈ 10^3 checks, which fits 10 variables.",
+        "C": "Correct: 2^30 ≈ 1.07 × 10^9 checks take about 1 second.",
+        "D": "36 years is 2^60 checks, the time for 60 variables."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Suppose a researcher truly proves that no polynomial-time algorithm can exist for 3-SAT. What would follow?",
+      "options": {
+        "A": "P = NP, because a lower bound settles all NP problems at once",
+        "B": "Only 3-SAT is hard; 2-SAT and vertex cover could still turn out easy",
+        "C": "Nothing about P vs NP, because 3-SAT is NP-hard but not in NP",
+        "D": "P ≠ NP, because 3-SAT is in NP but would not be in P"
+      },
+      "answer": "D",
+      "explanation": "3-SAT is in NP (an assignment is checked in linear time). If it is provably not in P, then NP contains a problem outside P, so P ≠ NP. Every NP-complete problem, such as vertex cover, would also be outside P, since each one reduces to the others. 2-SAT stays in P.",
+      "why": {
+        "A": "A lower bound shows the classes differ; it cannot make them equal.",
+        "B": "Vertex cover is NP-complete, so 3-SAT reduces to it; it would be hard too.",
+        "C": "3-SAT is in NP: a proposed assignment is checked in linear time.",
+        "D": "Correct: an NP problem outside P separates the two classes."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which of these questions is still open (not proved either way)?",
+      "options": {
+        "A": "Whether 3-colouring can be decided in polynomial time",
+        "B": "Whether 2-SAT can be decided in polynomial time at all",
+        "C": "Whether some algorithm can decide the halting problem",
+        "D": "Whether every problem in P is also inside NP"
+      },
+      "answer": "A",
+      "explanation": "3-colouring is NP-complete, so a polynomial algorithm for it exists exactly when P = NP, which is open. 2-SAT is known to be in P (linear time with an implication graph). Halting is proved undecidable (Turing, 1936). P ⊆ NP is proved: a solver can serve as a verifier.",
+      "why": {
+        "A": "Correct: it is equivalent to P = NP, which nobody has settled.",
+        "B": "2-SAT has a known linear-time algorithm.",
+        "C": "Turing proved that no algorithm decides halting.",
+        "D": "P ⊆ NP has a one-line proof; it is not open."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A spice trader may sell any fraction of each sack; a laptop shop must take whole laptops. Both want the most value within a weight limit. Which statement is correct?",
+      "options": {
+        "A": "The laptop problem is in P (greedy by value per kg); the spice one is NP-complete",
+        "B": "The spice problem is in P (greedy by value per kg); the laptop one is NP-complete",
+        "C": "Both are NP-complete, because any knapsack problem needs dynamic programming",
+        "D": "Both are in P, because greedy by value per kg is optimal for every knapsack"
+      },
+      "answer": "B",
+      "explanation": "Fractional knapsack is solved optimally by sorting items by value / weight and filling greedily, O(n log n). The 0/1 version (whole items) is NP-complete in its decision form; greedy can fail because a high-ratio item may waste capacity.",
+      "why": {
+        "A": "This swaps the two; cutting items is what makes greedy work.",
+        "B": "Correct: fractional is greedy and polynomial; 0/1 is NP-complete.",
+        "C": "Fractional knapsack needs no DP; greedy is optimal there.",
+        "D": "Greedy fails for 0/1 items, e.g. when one big item fills the bag badly."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ brute-force subset sum checks every subset with a bitmask. What does it print?",
+      "code": "int main() {\n    vector<int> a = {3, 34, 4, 12, 5, 2};\n    int n = a.size(), target = 9, checked = 0, found = 0;\n    for (int mask = 0; mask < (1 << n); mask++) {\n        checked++;\n        int s = 0;\n        for (int i = 0; i < n; i++)\n            if (mask & (1 << i)) s += a[i];\n        if (s == target) found++;\n    }\n    cout << checked << \" \" << found;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "63 2",
+        "B": "64 1",
+        "C": "64 2",
+        "D": "6 2"
+      },
+      "answer": "C",
+      "explanation": "The loop runs over masks 0 to 2^6 - 1, so 64 subsets (including the empty one) are checked. Subsets with sum 9: {4, 5} and {3, 4, 2}; no other set works (34 and 12 are too large). The 2^n loop is why brute force is exponential, while checking one subset is only O(n).",
+      "why": {
+        "A": "The empty set (mask 0) is also counted, giving 64, not 63.",
+        "B": "{3, 4, 2} also adds to 9, not only {4, 5}.",
+        "C": "Correct: 2^6 = 64 subsets, two of them add to 9.",
+        "D": "6 is the number of items; the loop runs over subsets, 2^6 of them."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Why did the Cook-Levin theorem make later NP-completeness proofs much shorter?",
+      "options": {
+        "A": "It proved that SAT has no polynomial algorithm, so all problems that resemble SAT are hard too",
+        "B": "It gave a polynomial algorithm for SAT, so other problems could then be reduced to it quickly",
+        "C": "It showed every NP problem reduces to 2-SAT, which became the base of all proofs",
+        "D": "After SAT was NP-complete, a new proof needs only one reduction from a known NPC problem"
+      },
+      "answer": "D",
+      "explanation": "Cook-Levin (1971) showed directly that every NP problem reduces to SAT. Because reductions chain (A ≤p SAT and SAT ≤p X give A ≤p X), anyone can now prove X NP-hard by reducing SAT, or any other known NP-complete problem, to X, instead of handling every NP problem.",
+      "why": {
+        "A": "No lower bound for SAT has been proved; P vs NP is still open.",
+        "B": "No polynomial algorithm for SAT is known.",
+        "C": "2-SAT is in P; reducing everything to it would mean P = NP.",
+        "D": "Correct: reductions chain, so one reduction from SAT is enough."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Problem A reduces to problem B in polynomial time (A ≤p B), and B is known to be in NP. What can you conclude about A?",
+      "options": {
+        "A": "A is in NP",
+        "B": "A is NP-hard",
+        "C": "A is NP-complete",
+        "D": "A is not in P"
+      },
+      "answer": "A",
+      "explanation": "To check a yes-instance of A, transform it into B (polynomial) and run B's polynomial verifier on the certificate. So A is in NP. Membership flows backwards along a reduction; hardness flows forwards. Nothing here makes A hard, and A could well be in P.",
+      "why": {
+        "A": "Correct: transform, then use B's verifier.",
+        "B": "Hardness would need a known hard problem reduced to A.",
+        "C": "NP-complete also needs NP-hardness, which is not given.",
+        "D": "A could be easy; an easy problem can reduce to an NP problem."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Someone shows that sorting reduces to a new problem Q in polynomial time (Sorting ≤p Q). What does this tell us about Q?",
+      "options": {
+        "A": "Q is in P, because it is at most as hard as sorting, which is in P",
+        "B": "Almost nothing: an easy problem can reduce to an easy or a hard one",
+        "C": "Q is NP-hard, because every reduction proves the target problem hard",
+        "D": "Q is in NP, because sorting is in NP and Q inherits that membership"
+      },
+      "answer": "B",
+      "explanation": "Sorting ≤p Q says Q is at least as hard as sorting, which is a very low bar. Q could be in P or NP-hard. To learn that Q is easy we would need Q ≤p (an easy problem); to learn that Q is hard we would need (a hard problem) ≤p Q.",
+      "why": {
+        "A": "That would need Q ≤p Sorting, the other direction.",
+        "B": "Correct: reducing an easy problem to Q gives no useful bound.",
+        "C": "Only a reduction from an NP-hard problem makes the target NP-hard.",
+        "D": "Membership flows backwards; Sorting ≤p Q puts nothing into NP."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Hamiltonian cycle reduces in polynomial time to a new problem R, but nobody knows a polynomial verifier for R. How should R be classified?",
+      "options": {
+        "A": "NP-complete, since a reduction from an NPC problem is enough",
+        "B": "In NP, since Hamiltonian cycle is in NP and R inherits that",
+        "C": "NP-hard; it is NP-complete only if R is also shown to be in NP",
+        "D": "In P, since a Hamiltonian cycle can be checked in linear time"
+      },
+      "answer": "C",
+      "explanation": "Hamiltonian cycle is NP-complete, so Hamiltonian cycle ≤p R makes R NP-hard. NP-completeness needs a second part: R ∈ NP, shown with a polynomial verifier. Until then R is only known to be NP-hard (it might even lie outside NP).",
+      "why": {
+        "A": "NP-complete needs both NP-hard and in NP.",
+        "B": "Membership in NP flows from the target back to the source, not forward.",
+        "C": "Correct: hard by reduction, but membership in NP is still missing.",
+        "D": "Fast checking of Hamiltonian cycle does not make R easy to solve."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A reduction turns an instance of A of size n into an instance of B of size n² in O(n²) time. B is solved in O(m³) time for input size m. What is the running time of the resulting algorithm for A?",
+      "options": {
+        "A": "O(n⁵)",
+        "B": "O(n³)",
+        "C": "O(n²)",
+        "D": "O(n⁶)"
+      },
+      "answer": "D",
+      "explanation": "The B instance has size m = n². Solving it costs O(m³) = O((n²)³) = O(n⁶), which dominates the O(n²) transform. A polynomial inside a polynomial is still a polynomial, so A ∈ P if B ∈ P. For n = 100 that is 10^4 for the transform and 10^12 for the solve.",
+      "why": {
+        "A": "n⁵ adds the exponents (2 + 3) instead of multiplying them.",
+        "B": "O(n³) uses the original size n instead of the new size n².",
+        "C": "O(n²) is only the transform; the B solver costs more.",
+        "D": "Correct: (n²)³ = n⁶."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ program counts the output of the SAT to 3-SAT reduction, where a clause with k > 3 literals becomes k - 2 clauses using k - 3 new variables. What does it print?",
+      "code": "int main() {\n    vector<int> len = {3, 5, 7, 4};   // literals in each clause\n    int clauses = 0, newVars = 0;\n    for (int k : len) {\n        if (k == 3) clauses += 1;\n        else { clauses += k - 2; newVars += k - 3; }\n    }\n    cout << clauses << \" \" << newVars;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "11 7",
+        "B": "15 11",
+        "C": "19 0",
+        "D": "4 7"
+      },
+      "answer": "A",
+      "explanation": "Length 3: 1 clause, 0 new. Length 5: 3 clauses, 2 new. Length 7: 5 clauses, 4 new. Length 4: 2 clauses, 1 new. Totals: 1 + 3 + 5 + 2 = 11 clauses, 0 + 2 + 4 + 1 = 7 new variables. The output is linear in the input, so the reduction is polynomial.",
+      "why": {
+        "A": "Correct: 11 clauses and 7 new variables.",
+        "B": "15 and 11 use k - 1 and k - 2 instead of k - 2 and k - 3.",
+        "C": "19 is the total number of literals; long clauses are split, not copied.",
+        "D": "4 is the original number of clauses; splitting adds clauses."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ program builds the 3-SAT to Independent set graph: one vertex per literal, triangle edges inside each clause, and an edge between opposite literals in different clauses. What does it print?",
+      "code": "int main() {\n    vector<vector<int>> f = {{1,2,3},{-1,-2,3},{1,-2,-3}};\n    vector<pair<int,int>> V;              // (clause, literal)\n    for (int c = 0; c < (int)f.size(); c++)\n        for (int lit : f[c]) V.push_back({c, lit});\n    int edges = 0;\n    for (int i = 0; i < (int)V.size(); i++)\n        for (int j = i + 1; j < (int)V.size(); j++)\n            if (V[i].first == V[j].first || V[i].second == -V[j].second)\n                edges++;\n    cout << V.size() << \" \" << edges << \" \" << f.size();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "9 9 3",
+        "B": "9 15 3",
+        "C": "9 12 3",
+        "D": "3 15 3"
+      },
+      "answer": "B",
+      "explanation": "3 clauses × 3 literals = 9 vertices. Triangle edges: 3 per clause = 9. Opposite pairs across clauses: x1/¬x1 (clauses 1-2, 2-3) = 2, x2/¬x2 (1-2, 1-3) = 2, x3/¬x3 (1-3, 2-3) = 2, so 6. Total 9 + 6 = 15 edges, and k = f.size() = 3. The formula is satisfiable exactly when the graph has an independent set of size 3.",
+      "why": {
+        "A": "9 counts only the triangle edges and forgets the conflict edges.",
+        "B": "Correct: 9 vertices, 9 + 6 = 15 edges, and k = 3.",
+        "C": "12 adds one conflict edge per variable instead of one per opposite pair.",
+        "D": "The graph has a vertex per literal occurrence, 9, not one per clause."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "To reduce Hamiltonian cycle on a 6-vertex graph G to decision TSP, edges of G get weight 1 and missing edges weight 2 in a complete graph. Which TSP question is asked, and what happens when G has no Hamiltonian cycle?",
+      "options": {
+        "A": "Ask for a tour of cost ≤ 12; every tour then costs at least 13",
+        "B": "Ask for a tour of cost ≤ 5; every tour then costs exactly 6",
+        "C": "Ask for a tour of cost ≤ 6; every tour then costs at least 7",
+        "D": "Ask for a tour of cost ≤ 6; every tour then costs exactly 12"
+      },
+      "answer": "C",
+      "explanation": "A tour of 6 vertices uses exactly 6 edges. Cost 6 is possible only if all 6 edges have weight 1, i.e. they are all edges of G: a Hamiltonian cycle. If G has none, every tour uses at least one weight-2 edge, so its cost is at least 5 × 1 + 2 = 7.",
+      "why": {
+        "A": "12 = 6 × 2 is the cost when every edge is missing; the bound must be n.",
+        "B": "A tour of 6 vertices has 6 edges, so its cost is at least 6, never 5.",
+        "C": "Correct: bound n = 6; any missing edge pushes the cost to 7 or more.",
+        "D": "Only one missing edge is needed to fail; the cost is 7 or more, not always 12."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ program builds the 1 / 2 weight matrix of the Hamiltonian cycle to TSP reduction and prices one tour. What does it print?",
+      "code": "int main() {\n    int n = 5;\n    vector<pair<int,int>> g = {{0,1},{1,2},{2,3},{3,4},{4,0},{0,2}};\n    vector<vector<int>> w(n, vector<int>(n, 2));\n    for (auto [u, v] : g) w[u][v] = w[v][u] = 1;\n    vector<int> tour = {0, 2, 1, 3, 4};\n    int cost = 0;\n    for (int i = 0; i < n; i++) cost += w[tour[i]][tour[(i + 1) % n]];\n    cout << cost;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "7",
+        "C": "10",
+        "D": "6"
+      },
+      "answer": "D",
+      "explanation": "Tour edges: 0-2 (in G, 1), 2-1 (1), 1-3 (not in G, 2), 3-4 (1), 4-0 (1). Cost = 1 + 1 + 2 + 1 + 1 = 6 > 5, so this order is not a Hamiltonian cycle of G. (G does have one, 0-1-2-3-4-0, of cost 5.)",
+      "why": {
+        "A": "5 would need every tour edge to be in G, but 1-3 is not.",
+        "B": "Only one pair, 1-3, is missing from G, not two.",
+        "C": "10 treats every pair as a non-edge of weight 2.",
+        "D": "Correct: one non-edge (1-3) adds 2, total 6."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Graph G has 10 vertices and 18 edges. To ask \"Does G have a clique of size 4?\" you build the complement graph and ask about an independent set. How many edges does the complement have, and what size is asked for?",
+      "options": {
+        "A": "27 edges; independent set of size 4",
+        "B": "27 edges; independent set of size 6",
+        "C": "72 edges; independent set of size 4",
+        "D": "18 edges; independent set of size 4"
+      },
+      "answer": "A",
+      "explanation": "Possible pairs: 10 × 9 / 2 = 45. The complement has 45 - 18 = 27 edges. A clique in G is an independent set of the same size in the complement, so k stays 4. The n - k rule (10 - 4 = 6) belongs to the independent set / vertex cover pair, not to the complement.",
+      "why": {
+        "A": "Correct: 45 - 18 = 27, and the size stays 4.",
+        "B": "n - k is the vertex cover link; a complement keeps the same k.",
+        "C": "72 = 90 - 18 forgets to halve the ordered pairs.",
+        "D": "18 is G itself; the complement swaps edges and non-edges."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A polynomial black box answers \"Is there a tour of cost ≤ k?\" for 12 cities whose road costs are whole numbers from 1 to 100. Using binary search on k, at most how many calls find the exact cheapest cost?",
+      "options": {
+        "A": "1,189",
+        "B": "11",
+        "C": "7",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "A tour uses 12 roads, so its cost lies between 12 and 1,200: 1,189 possible values. Each call halves the range, so ⌈log2 1189⌉ = 11 calls are enough (2^10 = 1024 < 1189 ≤ 2048 = 2^11). The number of calls is logarithmic in the cost range, so the optimum is found in polynomial time if the decision box is polynomial.",
+      "why": {
+        "A": "1,189 tries every value in turn instead of halving the range.",
+        "B": "Correct: ⌈log2 1189⌉ = 11.",
+        "C": "7 is log2 of a single road cost (100), not of the tour range.",
+        "D": "4 is about log2 of the number of cities, which is not what is searched."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ program runs the matching-based 2-approximation for vertex cover. What does it print?",
+      "code": "int main() {\n    int n = 6;\n    vector<pair<int,int>> e = {{0,1},{0,2},{0,3},{0,4},{0,5},{4,5}};\n    vector<bool> in(n, false);\n    int size = 0;\n    for (auto [u, v] : e)\n        if (!in[u] && !in[v]) { in[u] = in[v] = true; size += 2; }\n    cout << size;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "6"
+      },
+      "answer": "C",
+      "explanation": "Edge 0-1 is uncovered: add 0 and 1 (size 2). Edges 0-2, 0-3, 0-4, 0-5 are now covered by 0. Edge 4-5 is uncovered: add 4 and 5 (size 4). The optimum is {0, 4}, size 2, so the result is exactly twice optimal, the worst the guarantee allows.",
+      "why": {
+        "A": "2 is the optimum {0, 4}; this algorithm always adds both ends.",
+        "B": "The algorithm adds vertices in pairs, so its size is always even.",
+        "C": "Correct: picks 0-1 and 4-5, adding 4 vertices.",
+        "D": "Edges 0-2 to 0-5 are already covered by 0 and add nothing."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "The matching-based 2-approximation returns a vertex cover of 22 vertices for a network. What do we know for certain about the minimum vertex cover OPT?",
+      "options": {
+        "A": "22 ≤ OPT ≤ 44",
+        "B": "OPT = 11 exactly",
+        "C": "OPT ≤ 11",
+        "D": "11 ≤ OPT ≤ 22"
+      },
+      "answer": "D",
+      "explanation": "The algorithm picks 11 edges that share no vertex. Every cover needs one end of each, so OPT ≥ 11. The returned set is itself a valid cover, so OPT ≤ 22. Both bounds can be met, so nothing tighter is certain.",
+      "why": {
+        "A": "The algorithm's answer is at most twice OPT, so OPT cannot exceed 22.",
+        "B": "OPT may be anywhere in 11 to 22; the bound is not always tight.",
+        "C": "OPT is at least 11, since each picked edge needs a different vertex.",
+        "D": "Correct: 22 / 2 = 11 is the lower bound, 22 the upper."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "0/1 knapsack DP fills an n × W table. With n = 50, the capacity grows from 1,000,000 to 1,024,000,000, which is only 10 more bits in the input. By about what factor does the table grow, and what does that show?",
+      "options": {
+        "A": "About 1,024 times; the time is exponential in the bits of W",
+        "B": "About 10 times; the time grows linearly with the bits of W",
+        "C": "Not at all; the table size depends only on the 50 items",
+        "D": "About 2 times; each extra bit of W adds one table row"
+      },
+      "answer": "A",
+      "explanation": "W grows by 1,024,000,000 / 1,000,000 = 1,024 = 2^10, so the table (50 × W cells) grows about 1,024 times. The input grew by only 10 bits. Running time polynomial in the value of W but exponential in its length is called pseudo-polynomial, which is why O(nW) does not show knapsack is in P.",
+      "why": {
+        "A": "Correct: 2^10 = 1,024 more cells for 10 more bits.",
+        "B": "The table has W columns, so it follows W's value, not its bit count.",
+        "C": "Each extra unit of capacity adds a column; W matters.",
+        "D": "Each extra bit doubles W, so 10 bits give 2^10, not 2."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A project plan is a DAG of tasks with durations. The manager wants the longest path (the critical path). Longest simple path is NP-hard in general graphs. Which statement is correct here?",
+      "options": {
+        "A": "It is NP-hard: any longest path problem needs exponential search",
+        "B": "It is in P: process tasks in topological order with DP, O(n + m)",
+        "C": "It is in P only by negating weights and running Dijkstra's algorithm",
+        "D": "It is undecidable, because the DAG may contain cycles in later stages"
+      },
+      "answer": "B",
+      "explanation": "A DAG has no cycles, so every path is simple. Taking tasks in topological order, longest[v] = duration[v] + max over predecessors u of longest[u] gives the answer in O(n + m). NP-hardness of longest path applies to general graphs, not to every special case.",
+      "why": {
+        "A": "Special cases of hard problems can be easy; DAGs are one.",
+        "B": "Correct: no cycles, so topological-order DP solves it.",
+        "C": "Dijkstra fails on negative weights; the DAG method is the right tool.",
+        "D": "A DAG has no cycles by definition, and this problem is decidable."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Clique with a fixed k = 3 is checked by brute force in this C++ program. What does it print?",
+      "code": "int main() {\n    int n = 6;\n    vector<pair<int,int>> e = {{0,1},{1,2},{2,0},{2,3},{3,4},{4,2},{4,5}};\n    vector<vector<bool>> a(n, vector<bool>(n, false));\n    for (auto [u, v] : e) a[u][v] = a[v][u] = true;\n    int triples = 0, tri = 0;\n    for (int i = 0; i < n; i++)\n        for (int j = i + 1; j < n; j++)\n            for (int k = j + 1; k < n; k++) {\n                triples++;\n                if (a[i][j] && a[j][k] && a[i][k]) tri++;\n            }\n    cout << triples << \" \" << tri;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "216 2",
+        "B": "20 3",
+        "C": "20 2",
+        "D": "120 2"
+      },
+      "answer": "C",
+      "explanation": "The loops visit every set i < j < k: C(6, 3) = 20 triples. Triangles: {0, 1, 2} and {2, 3, 4}; 4-5 has no third vertex joined to both. For fixed k the work is O(n^k), polynomial, so \"is there a triangle?\" is in P; Clique is NP-complete only when k is part of the input.",
+      "why": {
+        "A": "216 = 6^3 counts ordered triples with repeats; the loops use i < j < k.",
+        "B": "Only two triangles exist; {2, 4, 5} lacks edge 2-5.",
+        "C": "Correct: 20 triples, triangles {0,1,2} and {2,3,4}.",
+        "D": "120 = 6 × 5 × 4 counts ordered triples; each set is visited once."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A start-up claims an exact O(n⁵) algorithm for Vertex Cover on all graphs. If the claim were correct, which problems would also become solvable in polynomial time?",
+      "options": {
+        "A": "Only vertex cover and independent set, which are complements",
+        "B": "Undecidable problems such as halting, because they are NP-hard",
+        "C": "Only optimisation problems; decision problems would stay hard",
+        "D": "Every problem in NP, such as Hamiltonian cycle and subset sum"
+      },
+      "answer": "D",
+      "explanation": "Vertex cover is NP-complete, so every NP problem reduces to it in polynomial time. A polynomial algorithm for it would put all of NP in P, i.e. P = NP. Halting stays undecidable: NP-hard problems outside NP are not affected.",
+      "why": {
+        "A": "Every NP problem reduces to vertex cover, not only its complement.",
+        "B": "Undecidable problems have no algorithm at all; P = NP does not change that.",
+        "C": "Decision versions are no harder than optimisation, so they would be easy too.",
+        "D": "Correct: an NPC problem in P pulls all of NP into P."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A subset sum instance has 40 numbers. Compare the work to verify one proposed subset with the work to try every subset.",
+      "options": {
+        "A": "At most 40 additions to verify; 2^40 ≈ 1.1 × 10^12 subsets to try",
+        "B": "At most 40 additions to verify; 40² = 1,600 subsets to try in all",
+        "C": "2^40 additions to verify; only 40 subsets to try, one per number",
+        "D": "40! additions to verify; 2^40 ≈ 1.1 × 10^12 subsets to try in all"
+      },
+      "answer": "A",
+      "explanation": "Verifying adds the chosen numbers (at most 40) and compares with the target: O(n). Brute force considers each number in or out: 2^40 = 1,099,511,627,776 ≈ 1.1 × 10^12 subsets. This gap between checking and searching is what NP captures.",
+      "why": {
+        "A": "Correct: linear check, exponential search.",
+        "B": "Each number is in or out, so there are 2^40 subsets, not 40².",
+        "C": "This swaps checking and searching.",
+        "D": "Checking needs no permutations; adding 40 numbers is linear."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A courier must find the exact cheapest round trip through 15 cities. Which approach fits best?",
+      "options": {
+        "A": "Christofides, since it returns the optimum tour on metric inputs",
+        "B": "Held-Karp DP, O(n² · 2ⁿ): about 7.4 million steps for n = 15",
+        "C": "Nearest-neighbour greedy, which is optimal whenever n ≤ 20",
+        "D": "Fractional relaxation by greedy, which gives the exact 0/1 tour"
+      },
+      "answer": "B",
+      "explanation": "Exactness rules out approximations and heuristics. Held-Karp needs about n² · 2ⁿ = 225 × 32,768 = 7,372,800 steps for n = 15: well under a second. Christofides only guarantees at most 1.5 × optimal, and nearest-neighbour has no guarantee at all.",
+      "why": {
+        "A": "Christofides guarantees 1.5 × optimal, not the optimum.",
+        "B": "Correct: exact, and 15² × 2^15 ≈ 7.4 million steps is fast.",
+        "C": "Greedy tours can be far from optimal even for small n.",
+        "D": "A fractional answer is not a tour; relaxing does not give the exact optimum."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A travel site's \"distances\" are airfares, and a direct flight is often dearer than two connecting flights. Can it rely on the MST-based 2-approximation guarantee for TSP?",
+      "options": {
+        "A": "Yes: the MST is always at most the optimal tour, so the factor 2 holds",
+        "B": "Yes: Christofides at 1.5 replaces it whenever the fares are not metric",
+        "C": "No: the factor 2 needs the triangle inequality, which these fares break",
+        "D": "No: an MST cannot be built when edge weights are prices instead of km"
+      },
+      "answer": "C",
+      "explanation": "The MST method doubles the tree and takes shortcuts; a shortcut is no longer than the detour only when the triangle inequality holds. Fares where A→C costs more than A→B→C break it, so the bound fails. Christofides also needs the triangle inequality, and general TSP has no constant-factor approximation unless P = NP.",
+      "why": {
+        "A": "MST ≤ OPT still holds, but the shortcut step can make the tour much longer.",
+        "B": "Christofides has the same metric requirement.",
+        "C": "Correct: the shortcut step, and so the bound, needs the triangle inequality.",
+        "D": "Any weights can be used for an MST; the problem is the guarantee."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Partition is reduced to subset sum by setting the target to half the total. This C++ program then decides subset sum with a DP. What does it print?",
+      "code": "int main() {\n    vector<int> a = {3, 5, 9, 13};\n    int total = 0;\n    for (int x : a) total += x;\n    int target = total / 2;\n    vector<bool> can(target + 1, false);\n    can[0] = true;\n    for (int x : a)\n        for (int s = target; s >= x; s--)\n            if (can[s - x]) can[s] = true;\n    cout << target << \" \" << (total % 2 == 0 && can[target] ? \"YES\" : \"NO\");\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "15 YES",
+        "B": "30 NO",
+        "C": "13 YES",
+        "D": "15 NO"
+      },
+      "answer": "D",
+      "explanation": "Total = 30, target = 15. Reachable sums: 0, 3, 5, 8, 9, 12, 13, 14 (and more above 15). 15 is never reached (3 + 13 = 16, 5 + 9 = 14, 3 + 5 + 9 = 17), so the numbers cannot be split into two equal halves: 15 NO. An even total is necessary but not enough.",
+      "why": {
+        "A": "An even total does not guarantee a split; no subset reaches 15.",
+        "B": "The target is half the total, 15, not the total itself.",
+        "C": "13 is one of the numbers; the target is total / 2 = 15.",
+        "D": "Correct: target 15, and no subset adds to 15."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-01",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "To prove that Exam Timetabling (X) is NP-complete, a student shows that a timetable can be checked in polynomial time and then reduces X to 3-colouring. What is wrong?",
+      "options": {
+        "A": "The reduction is backwards: 3-colouring must be reduced to X",
+        "B": "Nothing: X ∈ NP plus a reduction involving 3-colouring is enough",
+        "C": "The check is wrong: NP needs the timetable to be found in polynomial time",
+        "D": "3-colouring is in P, so a reduction to it would place X in P instead"
+      },
+      "answer": "A",
+      "explanation": "X ≤p 3-colouring shows only that X is no harder than 3-colouring, i.e. X ∈ NP, which the student already had. NP-hardness needs a known NP-complete problem reduced to X (3-colouring ≤p X or 3-SAT ≤p X).",
+      "why": {
+        "A": "Correct: hardness needs known NPC ≤p X.",
+        "B": "The direction matters; this one gives an upper bound only.",
+        "C": "NP needs fast checking, not fast finding; that part is fine.",
+        "D": "3-colouring is NP-complete; 2-colouring is the one in P."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Assume it is proved that P ≠ NP. Which statement is then guaranteed?",
+      "options": {
+        "A": "Every NP problem outside P is automatically NP-complete",
+        "B": "No NP-complete problem has a polynomial-time algorithm",
+        "C": "Every NP-hard problem is undecidable, like the halting problem",
+        "D": "NP-complete problems become solvable once n is below 1,000"
+      },
+      "answer": "B",
+      "explanation": "If any NP-complete problem were in P, every NP problem would be in P, so P = NP. Contrapositive: P ≠ NP means no NPC problem is in P. It does not follow that NP splits into only P and NPC (Ladner's theorem says intermediate problems would exist), and NP-hard problems such as SAT are decidable.",
+      "why": {
+        "A": "Ladner's theorem: if P ≠ NP, some NP problems are neither in P nor NPC.",
+        "B": "Correct: one NPC problem in P would force P = NP.",
+        "C": "SAT is NP-hard and decidable by brute force.",
+        "D": "Complexity is about growth as n grows; no cut-off makes problems easy."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "\"Does this 100-vertex graph contain a clique of exactly 5 vertices?\" Clique is NP-complete. How should this fixed-size question be classified?",
+      "options": {
+        "A": "NP-complete: every clique question inherits Clique's hardness",
+        "B": "In P only if P = NP, since 5 is part of the clique question",
+        "C": "In P: checking all C(100, 5) ≈ 7.5 × 10^7 sets is O(n⁵)",
+        "D": "Exponential: it needs 2^100 subsets, about 1.3 × 10^30 checks"
+      },
+      "answer": "C",
+      "explanation": "With k fixed at 5, brute force checks C(100, 5) = 75,287,520 sets, each with 10 pair tests: O(n⁵), a polynomial. Clique is NP-complete when k is part of the input (for example k = n/2), where C(n, k) is exponential.",
+      "why": {
+        "A": "NP-completeness needs k to vary with the input.",
+        "B": "A fixed k is a constant, not part of the input, so no P = NP is needed.",
+        "C": "Correct: fixed k gives O(n^k), here about 7.5 × 10^7 sets.",
+        "D": "Only 5-vertex subsets matter, not all 2^100 subsets."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "For a 2048-bit number N, compare \"Is N prime?\" with \"Find the prime factors of N\". Which statement is correct?",
+      "options": {
+        "A": "Both are NP-complete, and RSA is secure because each one is provably hard for a 2048-bit number",
+        "B": "Primality is NP-complete; factoring is in P because division is fast for 2048-bit numbers",
+        "C": "Both are in P, because trial division up to √N takes only a polynomial number of steps in N",
+        "D": "Primality is in P (AKS); no polynomial factoring method is known, and it is not known to be NPC"
+      },
+      "answer": "D",
+      "explanation": "AKS (2002) decides primality in time polynomial in the number of bits. No polynomial factoring algorithm is known, and factoring is believed not to be NP-complete (its decision version is in NP ∩ co-NP). Trial division needs about √N ≈ 2^1024 divisions: polynomial in the value of N but exponential in its 2048-bit length.",
+      "why": {
+        "A": "Primality is in P, and factoring is not known to be NP-complete.",
+        "B": "This swaps the two; primality is the easy one.",
+        "C": "√N ≈ 2^1024 steps is exponential in the input length (2048 bits).",
+        "D": "Correct: primality is easy; factoring is hard in practice but not known NPC."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ verifier checks a proposed 4-clique and reports the first missing pair. What does it print?",
+      "code": "int main() {\n    int n = 5;\n    vector<pair<int,int>> e = {{0,1},{0,3},{0,4},{1,3},{1,4},{2,3},{2,4}};\n    vector<vector<bool>> a(n, vector<bool>(n, false));\n    for (auto [u, v] : e) a[u][v] = a[v][u] = true;\n    vector<int> cert = {0, 1, 3, 4};\n    for (int i = 0; i < 4; i++)\n        for (int j = i + 1; j < 4; j++)\n            if (!a[cert[i]][cert[j]]) {\n                cout << cert[i] << \"-\" << cert[j];\n                return 0;\n            }\n    cout << \"clique\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3-4",
+        "B": "clique",
+        "C": "1-3",
+        "D": "2-3"
+      },
+      "answer": "A",
+      "explanation": "Pairs are checked in order: 0-1 yes, 0-3 yes, 0-4 yes, 1-3 yes, 1-4 yes, 3-4: not in the edge list. The verifier prints 3-4 after at most C(4, 2) = 6 checks: O(k²), polynomial.",
+      "why": {
+        "A": "Correct: 3-4 is the only missing pair and the last one checked.",
+        "B": "One missing pair is enough to reject the certificate.",
+        "C": "Edge 1-3 is in the list, so that check passes.",
+        "D": "Vertex 2 is not in the certificate, so 2-3 is never checked."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ Hamiltonian-cycle verifier is tested on the path 0-1-2-3 with the order {0, 1, 2, 3}. What does it print, and is that right?",
+      "code": "int main() {\n    int n = 4;\n    vector<vector<bool>> a(n, vector<bool>(n, false));\n    a[0][1] = a[1][0] = a[1][2] = a[2][1] = a[2][3] = a[3][2] = true;\n    vector<int> order = {0, 1, 2, 3};\n    vector<bool> seen(n, false);\n    bool ok = true;\n    for (int v : order) { if (seen[v]) ok = false; seen[v] = true; }\n    for (int i = 0; i + 1 < n; i++)\n        if (!a[order[i]][order[i + 1]]) ok = false;\n    cout << ok;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0, which is right: the edge from vertex 3 back to 0 is missing",
+        "B": "1, which is wrong: it never checks the closing edge 3-0",
+        "C": "1, which is right: every vertex appears once, joined in order",
+        "D": "0, which is wrong: it rejects the order because 0 is seen twice"
+      },
+      "answer": "B",
+      "explanation": "The second loop checks only i + 1 < n, i.e. edges 0-1, 1-2, 2-3, which all exist; every vertex appears once. So it prints 1. But a Hamiltonian cycle must also return from the last vertex to the first, and edge 3-0 does not exist. The fix is to check a[order[i]][order[(i + 1) % n]] for all i < n.",
+      "why": {
+        "A": "The code never looks at 3-0, so it cannot print 0.",
+        "B": "Correct: it accepts a Hamiltonian path that is not a cycle.",
+        "C": "A cycle also needs the edge from 3 back to 0, which is missing.",
+        "D": "Each vertex appears once in {0, 1, 2, 3}; nothing is seen twice."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Problem A is NP-complete. Problem B satisfies both A ≤p B and B ≤p A. What is B?",
+      "options": {
+        "A": "Only NP-hard: two-way reductions say nothing about B being in NP",
+        "B": "In P: two problems that reduce to each other must both be easy",
+        "C": "NP-complete: A ≤p B makes B NP-hard, and B ≤p A puts B in NP",
+        "D": "Only in NP: B ≤p A gives membership but A ≤p B gives nothing"
+      },
+      "answer": "C",
+      "explanation": "A ≤p B with A NP-hard makes B NP-hard. B ≤p A with A ∈ NP makes B ∈ NP (transform, then verify as for A). Both together: B is NP-complete. All NP-complete problems reduce to one another in this way.",
+      "why": {
+        "A": "B ≤p A with A in NP does put B in NP.",
+        "B": "Mutual reductions mean equal difficulty, not easiness.",
+        "C": "Correct: one direction gives hardness, the other membership.",
+        "D": "A ≤p B carries A's NP-hardness over to B."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "TAUTOLOGY asks: \"Is this Boolean formula true under every assignment?\" Which class is it naturally in, and why?",
+      "options": {
+        "A": "NP: one satisfying assignment is a short proof that the answer is yes",
+        "B": "P: evaluating the formula under one assignment settles the question",
+        "C": "Undecidable: a formula has too many assignments to examine them all",
+        "D": "co-NP: one falsifying assignment is a short proof that the answer is no"
+      },
+      "answer": "D",
+      "explanation": "A no-instance has a short certificate: an assignment that makes the formula false, checked in linear time. That is the definition of co-NP (the complement, \"is there a falsifying assignment?\", is in NP). One satisfying assignment does not show that all 2ⁿ assignments work, so no short yes-certificate is known.",
+      "why": {
+        "A": "One true assignment does not prove all assignments are true.",
+        "B": "One assignment says nothing about the other 2ⁿ - 1.",
+        "C": "Trying all 2ⁿ assignments always finishes, so it is decidable.",
+        "D": "Correct: no-answers have short checkable proofs, so co-NP."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A 3-SAT formula with 40 clauses is reduced to Independent set (one vertex per literal, k = number of clauses), and then to Vertex cover. Which Vertex cover question results?",
+      "options": {
+        "A": "A 120-vertex graph: is there a cover of size ≤ 80?",
+        "B": "A 120-vertex graph: is there a cover of size ≤ 40?",
+        "C": "A 40-vertex graph: is there a cover of size ≤ 80?",
+        "D": "A 120-vertex graph: is there a cover of size ≤ 120?"
+      },
+      "answer": "A",
+      "explanation": "3-SAT → IS: 3 × 40 = 120 vertices, k = 40. IS of size k ⇔ VC of size n - k, so the VC question is \"cover of size ≤ 120 - 40 = 80?\". Each step is polynomial, so the chain is polynomial.",
+      "why": {
+        "A": "Correct: n = 120 and n - k = 80.",
+        "B": "40 is the independent set size; the cover size is n - k.",
+        "C": "The graph has one vertex per literal, 120, not one per clause.",
+        "D": "All 120 vertices always form a cover, so that question is trivial."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A factory plans production with a linear program. A manager adds: \"machines can only be bought in whole numbers\". How does this change the problem's complexity?",
+      "options": {
+        "A": "Both are NP-hard, since LP already needs simplex",
+        "B": "LP is in P, but integer programming is NP-hard",
+        "C": "Both are in P, since rounding the LP answer is exact",
+        "D": "LP is NP-hard, but integer programming is in P"
+      },
+      "answer": "B",
+      "explanation": "Linear programming is solvable in polynomial time (ellipsoid and interior-point methods), even though simplex can be slow in the worst case. Requiring integer values gives integer programming, which is NP-hard (0/1 knapsack is a special case). Rounding an LP solution may be infeasible or far from optimal.",
+      "why": {
+        "A": "Simplex can be exponential, but other LP algorithms are polynomial.",
+        "B": "Correct: integrality turns an easy problem into an NP-hard one.",
+        "C": "Rounding can break constraints or lose optimality.",
+        "D": "This swaps the two; integers make it harder, not easier."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A network team asks two questions: (1) the fewest links to cut so server s cannot reach server t; (2) a split of the servers into two groups with as many links between groups as possible. Which statement is correct?",
+      "options": {
+        "A": "(1) is NP-hard (min cut); (2) is in P via max-flow",
+        "B": "Both are in P, because a cut is a cut in either case",
+        "C": "(1) is in P via max-flow; (2) is NP-hard (max cut)",
+        "D": "Both are NP-hard, because they search over subsets"
+      },
+      "answer": "C",
+      "explanation": "The minimum s-t cut equals the maximum flow (max-flow min-cut theorem) and is found in polynomial time. Maximising the edges across a partition is MAX-CUT, which is NP-hard. Like shortest vs longest path, flipping min to max changes the class.",
+      "why": {
+        "A": "This swaps them; max-flow solves the minimum cut.",
+        "B": "Minimising and maximising cuts behave very differently.",
+        "C": "Correct: min cut is easy, max cut is hard.",
+        "D": "Searching over subsets is only brute force; min cut has a polynomial method."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A subset sum instance has n = 1,000 numbers, each between 1 and 100. Is the O(n · S) DP (S = sum of the numbers) polynomial for such inputs?",
+      "options": {
+        "A": "No: O(n · S) is pseudo-polynomial, so it is always exponential",
+        "B": "No: subset sum is NP-complete, so no input family is easy",
+        "C": "Yes: but only because P = NP has been proved for subset sum",
+        "D": "Yes: S ≤ 100,000, so about 10^8 cells, polynomial in n"
+      },
+      "answer": "D",
+      "explanation": "When the numbers are bounded by a constant (here 100), S ≤ 100n = 100,000, and n · S ≤ 10^8: polynomial in n. Pseudo-polynomial means polynomial in the values; it becomes exponential only when values can be exponentially large in their bit length. Hard instances of subset sum need large numbers.",
+      "why": {
+        "A": "Pseudo-polynomial is exponential only for large values, not here.",
+        "B": "NP-complete problems often have easy special cases, such as small numbers.",
+        "C": "P = NP is not proved; bounded values alone explain the speed.",
+        "D": "Correct: bounded values keep S polynomial in n."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ brute-force TSP fixes city 0 first and tries every order of the rest with next_permutation. What does it print for 6 cities?",
+      "code": "int main() {\n    int n = 6, tried = 0;\n    vector<int> p;\n    for (int i = 1; i < n; i++) p.push_back(i);\n    do {\n        tried++;           // a real solver would price tour 0, p[0], ..., p[n-2], 0\n    } while (next_permutation(p.begin(), p.end()));\n    cout << tried;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "120",
+        "B": "60",
+        "C": "720",
+        "D": "30"
+      },
+      "answer": "A",
+      "explanation": "With city 0 fixed, the other 5 cities are permuted: 5! = 120 orders. Each tour appears twice (once in each direction), so there are (n - 1)!/2 = 60 distinct tours, but the program counts 120 orders. 6! = 720 would count the same cycle 6 times over by rotation.",
+      "why": {
+        "A": "Correct: 5! = 120 orders of cities 1 to 5.",
+        "B": "60 is the number of distinct tours; the loop visits both directions.",
+        "C": "720 = 6! would also permute city 0, which is fixed.",
+        "D": "30 = 6 × 5 is not a count of permutations."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "2-SAT is solved in linear time by turning each clause into two implications. Which pair does the clause (¬a ∨ b) produce?",
+      "options": {
+        "A": "¬a → b and ¬b → a",
+        "B": "a → b and ¬b → ¬a",
+        "C": "a → ¬b and b → ¬a",
+        "D": "b → a and ¬a → ¬b"
+      },
+      "answer": "B",
+      "explanation": "(p ∨ q) is equivalent to (¬p → q) and (¬q → p). Here p = ¬a and q = b: ¬(¬a) → b is a → b, and ¬b → ¬a. The two are contrapositives. The formula is unsatisfiable exactly when some x and ¬x lie in the same strongly connected component.",
+      "why": {
+        "A": "This treats the clause as (a ∨ b), dropping the negation on a.",
+        "B": "Correct: a → b and its contrapositive ¬b → ¬a.",
+        "C": "These encode (¬a ∨ ¬b), a different clause.",
+        "D": "b → a is the converse, which (¬a ∨ b) does not imply."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ program verifies a proposed 3-colouring by counting clashing edges. What does it print?",
+      "code": "int main() {\n    vector<pair<int,int>> e = {{0,1},{1,2},{2,0},{0,3},{3,4},{4,1},{2,4}};\n    vector<int> col = {0, 1, 2, 1, 2};\n    int clash = 0;\n    for (auto [u, v] : e)\n        if (col[u] == col[v]) clash++;\n    cout << clash << \" \" << (clash == 0 ? \"valid\" : \"invalid\");\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 valid",
+        "B": "2 invalid",
+        "C": "1 invalid",
+        "D": "3 invalid"
+      },
+      "answer": "C",
+      "explanation": "Colours: 0→0, 1→1, 2→2, 3→1, 4→2. Edges: 0-1, 1-2, 2-0 use different colours; 0-3 (0, 1) ok; 3-4 (1, 2) ok; 4-1 (2, 1) ok; 2-4 (2, 2) clash. One clash, so this certificate is rejected after O(m) work. (The graph is still 3-colourable: giving vertex 4 colour 0 works. A rejected certificate does not mean the answer is no.)",
+      "why": {
+        "A": "Vertices 2 and 4 both have colour 2 and are joined by an edge.",
+        "B": "Vertices 1 and 3 share colour 1 but are not joined, so no clash there.",
+        "C": "Correct: only edge 2-4 joins two vertices of colour 2.",
+        "D": "3 counts equal-colour pairs such as 1 and 3 that share no edge; only edges matter."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A delivery firm wants the exact optimal route through 500 stops every morning, computed within minutes. What is the best advice?",
+      "options": {
+        "A": "Use Held-Karp, since O(n² · 2ⁿ) counts as polynomial once n is fixed",
+        "B": "Buy a 1,000-times faster server, so that plain brute force can cover all 500 stops",
+        "C": "Reduce TSP to shortest path and solve each morning's case with Dijkstra's algorithm",
+        "D": "Use a heuristic or approximation, since exact TSP at n = 500 is out of reach"
+      },
+      "answer": "D",
+      "explanation": "Held-Karp at n = 500 needs about 500² × 2^500 steps, far beyond any computer. A 1,000-times speed-up adds only about 10 cities to an exponential method (2^10 ≈ 1,000). Practical systems use approximation (Christofides if distances are metric) or local search and accept near-optimal routes.",
+      "why": {
+        "A": "2ⁿ is exponential in n; fixing n for one run does not make it polynomial.",
+        "B": "Faster hardware adds only about log2(1000) ≈ 10 cities to a 2ⁿ method.",
+        "C": "Shortest path is in P; TSP does not reduce to it unless P = NP.",
+        "D": "Correct: near-optimal methods are the realistic choice at this size."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A student \"reduces\" SAT to problem X by listing all 2ⁿ assignments of the formula and building an X instance with one gadget per assignment. What does this prove about X?",
+      "options": {
+        "A": "Nothing about NP-hardness: the transform itself takes exponential time",
+        "B": "X is NP-hard: any correct transform from SAT is a valid reduction",
+        "C": "X is in NP: the transform shows X's answers can be checked quickly",
+        "D": "X is undecidable: an exponential-size instance cannot be processed"
+      },
+      "answer": "A",
+      "explanation": "A reduction used for NP-hardness must run in polynomial time; otherwise the reduction alone could solve SAT by brute force. With 2ⁿ gadgets, the transform is exponential, so the argument shows nothing about X's difficulty.",
+      "why": {
+        "A": "Correct: an exponential transform can hide all the work of solving SAT.",
+        "B": "The transform must be polynomial; this one is not.",
+        "C": "Reducing SAT to X says nothing about checking X's answers.",
+        "D": "A large but finite instance is still decidable."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Which statement best describes the status of graph isomorphism (\"Are these two graphs the same up to renaming vertices?\")?",
+      "options": {
+        "A": "It is NP-complete, like subgraph isomorphism and clique",
+        "B": "It is in NP; it is not known to be in P or to be NP-complete",
+        "C": "It is in P, because sorting vertex degrees settles it fast",
+        "D": "It is outside NP, because a renaming cannot be checked fast"
+      },
+      "answer": "B",
+      "explanation": "A certificate is the renaming (a bijection of vertices); checking that it maps edges to edges is polynomial, so the problem is in NP. No polynomial algorithm is known (the best known is quasi-polynomial), and it is not known to be NP-complete. It is a classic candidate for an NP-intermediate problem.",
+      "why": {
+        "A": "Subgraph isomorphism is NPC; plain isomorphism is not known to be.",
+        "B": "Correct: in NP, with its exact class still open.",
+        "C": "Equal degree sequences do not guarantee two graphs are isomorphic.",
+        "D": "A proposed renaming is checked in polynomial time."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 2ⁿ algorithm solves inputs up to n = 40 in one hour. On a computer 1,024 times faster, what is the largest n it can solve in one hour?",
+      "options": {
+        "A": "n = 40,960",
+        "B": "n = 1,280",
+        "C": "n = 50",
+        "D": "n = 400"
+      },
+      "answer": "C",
+      "explanation": "The new machine does 1,024 × 2^40 = 2^10 × 2^40 = 2^50 steps per hour, so n = 50. A linear algorithm would gain 1,024 times (40,960), and an n² algorithm √1024 = 32 times (1,280). Speed-ups help exponential algorithms only by an additive amount.",
+      "why": {
+        "A": "40,960 is the gain for a linear-time algorithm.",
+        "B": "1,280 = 40 × 32 is the gain for an n² algorithm.",
+        "C": "Correct: 2^10 × 2^40 = 2^50.",
+        "D": "400 = 40 × 10 treats the gain as ten times the size."
+      },
+      "topic": "Complexity classes"
+    },
+    {
+      "id": "s15-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A graph has 8 vertices and its minimum vertex cover has 5 vertices. What is the largest clique in its complement graph?",
+      "options": {
+        "A": "5",
+        "B": "8",
+        "C": "13",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "Maximum independent set = n - minimum vertex cover = 8 - 5 = 3. An independent set in G is a clique in the complement, so the complement's largest clique has 3 vertices.",
+      "why": {
+        "A": "5 is the cover size; the clique matches the independent set.",
+        "B": "8 is the number of vertices; the complement is not complete.",
+        "C": "13 adds instead of subtracting.",
+        "D": "Correct: 8 - 5 = 3, and independent sets become cliques."
+      },
+      "topic": "Complexity classes"
+    }
+  ]
+}

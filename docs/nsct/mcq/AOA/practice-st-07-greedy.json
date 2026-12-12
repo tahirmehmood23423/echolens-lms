@@ -1,0 +1,1470 @@
+{
+  "course": "AOA",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s07-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which pair of properties must a problem have before a greedy algorithm is guaranteed to give an optimal answer?",
+      "options": {
+        "A": "Greedy choice property and optimal substructure",
+        "B": "Overlapping subproblems and optimal substructure",
+        "C": "Overlapping subproblems and a sorted input",
+        "D": "Greedy choice property and overlapping subproblems"
+      },
+      "answer": "A",
+      "explanation": "Greedy needs two things: the first locally best choice must belong to some optimal solution (greedy choice property), and the problem left after that choice must be a smaller copy whose optimal answer completes the whole optimum (optimal substructure). Overlapping subproblems is the extra property that makes dynamic programming worthwhile, not greedy.",
+      "why": {
+        "A": "Correct: both properties together let greedy commit to each choice safely.",
+        "B": "This is the pair that signals dynamic programming, which reuses stored sub-answers.",
+        "C": "Sorting is often a step inside greedy, but it is not a property of the problem.",
+        "D": "Overlapping subproblems is a DP signal; greedy solves each subproblem only once."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Activities (start, finish): P (2, 4), Q (1, 5), R (4, 6), S (5, 8), T (6, 9), U (9, 11). An activity may start when the previous one ends. Which activities does earliest-finish greedy pick?",
+      "options": {
+        "A": "P, S, U",
+        "B": "P, R, T, U",
+        "C": "Q, S, U",
+        "D": "P, R, S, U"
+      },
+      "answer": "B",
+      "explanation": "In finish order: P (ends 4) is picked. Q starts at 1 < 4, skip. R starts at 4 >= 4, pick (last = 6). S starts at 5 < 6, skip. T starts at 6 >= 6, pick (last = 9). U starts at 9 >= 9, pick. Result P, R, T, U: 4 activities, which brute force confirms is the maximum.",
+      "why": {
+        "A": "This skips R, which starts exactly when P ends and is allowed.",
+        "B": "Correct: P, R, T and U each start at or after the last finish.",
+        "C": "Q finishes at 5, later than P at 4, so greedy never picks Q first.",
+        "D": "S starts at 5 while R runs until 6, so R and S clash."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Fractional knapsack, capacity 25 kg. Items (weight, value): (5, 30), (10, 40), (15, 45). What is the maximum total value?",
+      "options": {
+        "A": "115",
+        "B": "85",
+        "C": "100",
+        "D": "70"
+      },
+      "answer": "C",
+      "explanation": "Ratios are 6, 4 and 3. Take the 5 kg item (value 30, 20 kg left), then the 10 kg item (value 40, 10 kg left), then 10 of the 15 kg item: 45 x 10/15 = 30. Total 30 + 40 + 30 = 100.",
+      "why": {
+        "A": "115 adds all three items, but they weigh 30 kg, more than 25.",
+        "B": "85 takes the 10 and 15 kg items whole, skipping the best ratio item.",
+        "C": "Correct: 30 + 40 + two thirds of 45 = 100.",
+        "D": "70 stops after the two whole items and wastes the last 10 kg."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Huffman coding for symbols with frequencies a 10, b 15, c 30, d 45. How long is the code for a?",
+      "options": {
+        "A": "2 bits",
+        "B": "4 bits",
+        "C": "1 bit",
+        "D": "3 bits"
+      },
+      "answer": "D",
+      "explanation": "Merge the two smallest each time: 10 + 15 = 25, then 25 + 30 = 55, then 45 + 55 = 100. d hangs off the root (1 bit), c is one level down (2 bits), and a and b sit under the 25 node (3 bits each). Check: total = 10x3 + 15x3 + 30x2 + 45x1 = 180 bits.",
+      "why": {
+        "A": "2 bits is a fixed-length code for 4 symbols; Huffman gives rare a a longer code.",
+        "B": "There are only three merges, so no code can be longer than 3 bits here.",
+        "C": "Only the most frequent symbol, d, gets a 1-bit code.",
+        "D": "Correct: a was merged first, so it ends three levels below the root."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Unit-time jobs (profit, deadline): J1 (20, 2), J2 (15, 2), J3 (10, 1), J4 (5, 3), J5 (1, 3). Greedy takes jobs by highest profit and puts each in the latest free slot on or before its deadline. What total profit does it earn?",
+      "options": {
+        "A": "40",
+        "B": "45",
+        "C": "35",
+        "D": "51"
+      },
+      "answer": "A",
+      "explanation": "J1 goes in slot 2. J2 (deadline 2) finds slot 2 taken and goes in slot 1. J3 (deadline 1) finds slot 1 taken: rejected. J4 goes in slot 3. J5 finds slots 1 to 3 full: rejected. Profit 20 + 15 + 5 = 40, the best possible.",
+      "why": {
+        "A": "Correct: J1, J2 and J4 fit, giving 20 + 15 + 5.",
+        "B": "45 counts J3 too, but slots 1 and 2 are already used by J1 and J2.",
+        "C": "35 keeps J3 instead of J2, but J2 earns more and is placed first.",
+        "D": "51 adds every job; there are only 3 slots for 5 jobs."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Why can a Huffman-coded bit string be decoded without any separators between codewords?",
+      "options": {
+        "A": "Every codeword has the same length, so the string splits evenly",
+        "B": "Every symbol is a leaf, so no codeword is the start of another",
+        "C": "The most frequent symbol is always placed first in the string",
+        "D": "A 0 bit is added after each codeword to mark where it ends"
+      },
+      "answer": "B",
+      "explanation": "In a Huffman tree the symbols sit only at leaves. The path to one leaf never passes through another leaf, so no codeword is a prefix of another (a prefix code). While decoding, as soon as the bits read so far reach a leaf, that symbol is certain and the next bit starts a new codeword.",
+      "why": {
+        "A": "Huffman codes have different lengths; equal lengths describe a fixed-length code.",
+        "B": "Correct: symbols only at leaves give a prefix code, which decodes uniquely.",
+        "C": "The order of symbols in the text is not changed by the coding.",
+        "D": "No marker bits are added; the prefix property alone makes decoding unique."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In the ratio-first greedy solution of a fractional knapsack, at most how many items are taken only partly?",
+      "options": {
+        "A": "Two: the first and the last items",
+        "B": "Every item with a ratio below average",
+        "C": "One: the last item that is reached",
+        "D": "None, since every item goes in whole"
+      },
+      "answer": "C",
+      "explanation": "Greedy takes items whole in ratio order while they fit. The first item that does not fit fills the remaining space with a fraction, and then the knapsack is full, so the loop stops. Every earlier item was whole and every later item is not touched, so at most one item is split.",
+      "why": {
+        "A": "The first item is the best ratio and is taken whole unless it alone overfills.",
+        "B": "Low-ratio items are simply left out once the space is full, not split.",
+        "C": "Correct: only the item that meets the full knapsack is split.",
+        "D": "Splitting is allowed and is what fills the last bit of space exactly."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Pakistani notes of Rs 10, 20, 50, 100, 500, 1000 and 5000 are available. A cashier pays Rs 1,780 using largest-note-first greedy. How many notes are given?",
+      "options": {
+        "A": "6",
+        "B": "8",
+        "C": "5",
+        "D": "7"
+      },
+      "answer": "D",
+      "explanation": "1000 (780 left), 500 (280 left), 100 (180 left), 100 (80 left), 50 (30 left), 20 (10 left), 10 (0 left): 7 notes. This system is canonical, and a DP over all amounts confirms 7 is the minimum.",
+      "why": {
+        "A": "6 forgets that Rs 280 after the 500 needs two 100 notes.",
+        "B": "8 would mean paying the last Rs 30 as 10 + 10 + 10 instead of 20 + 10.",
+        "C": "5 would need a note between 100 and 500, such as 200, which is not in the list.",
+        "D": "Correct: 1000 + 500 + 100 + 100 + 50 + 20 + 10 = 1,780 with 7 notes."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Huffman coding is run on 8 different characters. How many merge steps does it perform to build the tree?",
+      "options": {
+        "A": "7",
+        "B": "8",
+        "C": "3",
+        "D": "15"
+      },
+      "answer": "A",
+      "explanation": "Each merge removes two nodes from the queue and puts one back, so the number of nodes drops by one each time. Going from 8 nodes to 1 root takes 8 - 1 = 7 merges. A full binary tree with 8 leaves has exactly 7 internal nodes.",
+      "why": {
+        "A": "Correct: 8 nodes shrink to 1 root after 8 - 1 merges.",
+        "B": "8 counts one merge per character, but the last merge joins two nodes at once.",
+        "C": "3 is log2 8, the fixed code length, not the number of merges.",
+        "D": "15 is the total number of nodes in the finished tree (2n - 1), not the merges."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In job sequencing with deadlines, why is each job placed in the LATEST free slot on or before its deadline rather than the earliest free slot?",
+      "options": {
+        "A": "It makes the most profitable jobs finish as early as possible",
+        "B": "It keeps early slots free for later jobs with tighter deadlines",
+        "C": "It lets the algorithm skip sorting the jobs by their profit",
+        "D": "It ensures every job is scheduled, whatever its deadline"
+      },
+      "answer": "B",
+      "explanation": "A slot near the deadline is useless to jobs with earlier deadlines, while an early slot can serve almost any job. Taking the latest possible slot uses the slot that is least valuable to the jobs still waiting. Example: jobs (100, deadline 2), (80, deadline 1): putting the 100 job in slot 1 would block the 80 job.",
+      "why": {
+        "A": "Profitable jobs may well finish late; only the total profit matters.",
+        "B": "Correct: the latest slot is the one other jobs need least.",
+        "C": "Jobs are still sorted by profit first; slot choice does not replace that.",
+        "D": "Some jobs are still rejected when no slot before their deadline is free."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Activities (start, finish): a (1, 3), b (3, 5), c (5, 7), d (2, 6). An activity may start exactly when the previous one ends. How many does earliest-finish greedy pick?",
+      "options": {
+        "A": "2",
+        "B": "1",
+        "C": "3",
+        "D": "4"
+      },
+      "answer": "C",
+      "explanation": "Finish order: a (3), b (5), d (6), c (7). Pick a (last = 3). b starts at 3 >= 3, pick (last = 5). d starts at 2 < 5, skip. c starts at 5 >= 5, pick. So a, b and c: 3 activities. Touching end points do not clash here.",
+      "why": {
+        "A": "2 treats touching activities as clashing, which the stem rules out.",
+        "B": "1 would mean d blocks everything, but d finishes after a and b.",
+        "C": "Correct: a, b and c touch end to start, which is allowed.",
+        "D": "d overlaps all of a, b and c, so all four cannot be chosen."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A prefix code is a = 0, b = 10, c = 110, d = 111. How many bits does the text \"abacad\" take?",
+      "options": {
+        "A": "12",
+        "B": "9",
+        "C": "14",
+        "D": "11"
+      },
+      "answer": "D",
+      "explanation": "Add the code length of each letter: a 1, b 2, a 1, c 3, a 1, d 3. Total 1 + 2 + 1 + 3 + 1 + 3 = 11 bits. A fixed 2-bit code would need 6 x 2 = 12 bits, so the variable code saves one bit here because a is common.",
+      "why": {
+        "A": "12 is the fixed-length cost, 6 letters x 2 bits.",
+        "B": "9 counts c and d as 2 bits each.",
+        "C": "14 counts b as 3 bits and a as 2 bits.",
+        "D": "Correct: 1 + 2 + 1 + 3 + 1 + 3 = 11."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which set of codewords is NOT a prefix code?",
+      "options": {
+        "A": "{0, 01, 11}",
+        "B": "{0, 10, 11}",
+        "C": "{00, 01, 1}",
+        "D": "{1, 01, 001, 000}"
+      },
+      "answer": "A",
+      "explanation": "A prefix code needs no codeword to be the beginning of another. In {0, 01, 11} the codeword 0 is the start of 01, so the bits 01 could mean '0 then something' or '01'. In each other set, no codeword begins another one.",
+      "why": {
+        "A": "Correct: 0 is a prefix of 01, so decoding is ambiguous.",
+        "B": "0, 10 and 11: no codeword begins another, so it is a valid prefix code.",
+        "C": "00, 01 and 1: the codes starting with 0 have two bits and 1 is alone.",
+        "D": "1, 01, 001, 000: each code ends where a branch ends, so it is prefix-free."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A file is 200 characters long and uses 5 different characters. How many bits does it take with a fixed-length binary code (the baseline that Huffman is compared with)?",
+      "options": {
+        "A": "400",
+        "B": "600",
+        "C": "1000",
+        "D": "1600"
+      },
+      "answer": "B",
+      "explanation": "A fixed-length code needs ceil(log2 5) = 3 bits per character, since 2 bits give only 4 patterns. 200 x 3 = 600 bits. Huffman can only do as well or better than this.",
+      "why": {
+        "A": "2 bits give only 4 different codes, not enough for 5 characters.",
+        "B": "Correct: 3 bits per character x 200 = 600.",
+        "C": "1000 uses 5 bits per character, one bit per possible character.",
+        "D": "1600 uses 8-bit bytes, which is plain ASCII, not the smallest fixed code."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "One machine has jobs of length 5, 2, 9 and 4 minutes. To minimise the average waiting time, greedy runs the shortest job first. What is the average waiting time?",
+      "options": {
+        "A": "7 minutes",
+        "B": "5 minutes",
+        "C": "4.75 minutes",
+        "D": "9.75 minutes"
+      },
+      "answer": "C",
+      "explanation": "Order 2, 4, 5, 9. Waiting times (time before each job starts): 0, 2, 2 + 4 = 6, 6 + 5 = 11. Total 19, average 19 / 4 = 4.75. In the given order 5, 2, 9, 4 the waits are 0, 5, 7, 16, total 28, average 7.",
+      "why": {
+        "A": "7 is the average for the original order 5, 2, 9, 4.",
+        "B": "5 is the average job length (20 / 4), not the average wait.",
+        "C": "Correct: waits 0, 2, 6 and 11 average to 4.75.",
+        "D": "9.75 is the average completion time (2, 6, 11, 20), not the wait."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which of these algorithms is NOT a greedy algorithm?",
+      "options": {
+        "A": "Prim's minimum spanning tree",
+        "B": "Huffman coding for prefix codes",
+        "C": "Kruskal's minimum spanning tree",
+        "D": "Floyd-Warshall all-pairs shortest paths"
+      },
+      "answer": "D",
+      "explanation": "Prim, Kruskal and Huffman each commit to one locally best choice per step (cheapest edge to the tree, cheapest edge overall, two smallest frequencies) and never undo it. Floyd-Warshall fills a table dist[i][j] through every intermediate vertex k, reusing stored results: that is dynamic programming.",
+      "why": {
+        "A": "Prim greedily adds the cheapest edge leaving the current tree.",
+        "B": "Huffman greedily merges the two smallest frequencies each step.",
+        "C": "Kruskal greedily adds the cheapest edge that makes no cycle.",
+        "D": "Correct: Floyd-Warshall builds a DP table over intermediate vertices."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Coins are 1, 5, 6 and 9. For amount 11, how many coins does largest-first greedy use, and what is the minimum possible?",
+      "options": {
+        "A": "Greedy 3, minimum 2",
+        "B": "Greedy 2, minimum 2",
+        "C": "Greedy 3, minimum 3",
+        "D": "Greedy 4, minimum 2"
+      },
+      "answer": "A",
+      "explanation": "Greedy takes 9 (2 left), then 1 and 1: 3 coins. But 5 + 6 = 11 uses only 2 coins. Taking the 9 first left an amount that only small coins can pay, so this coin system is not canonical.",
+      "why": {
+        "A": "Correct: greedy pays 9 + 1 + 1; the best is 5 + 6.",
+        "B": "Greedy cannot find 5 + 6 because it commits to the 9 first.",
+        "C": "5 + 6 = 11 shows that 2 coins are enough.",
+        "D": "After the 9 only 2 is left, which takes two 1 coins, not three."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "The n activities are ALREADY sorted by finish time. What is the running time of the remaining greedy activity-selection pass?",
+      "options": {
+        "A": "O(n log n)",
+        "B": "O(n)",
+        "C": "O(n^2)",
+        "D": "O(log n)"
+      },
+      "answer": "B",
+      "explanation": "With the sort done, greedy makes one pass: for each activity it compares its start with the last finish time and updates one variable. That is constant work per activity, so n activities cost O(n). The O(n log n) usually quoted comes from the sort.",
+      "why": {
+        "A": "n log n is the cost of the sort, which is already done here.",
+        "B": "Correct: one comparison per activity in a single pass.",
+        "C": "Greedy compares only with the last picked activity, not with all of them.",
+        "D": "Every activity must be looked at once, so it cannot be below n."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Fractional knapsack, capacity 12 kg. Items (weight, value): A (4, 20), B (6, 18), C (5, 30). Which item is split, and what is the maximum value?",
+      "options": {
+        "A": "C is split; total 50",
+        "B": "B is split; total 68",
+        "C": "B is split; total 59",
+        "D": "A is split; total 53"
+      },
+      "answer": "C",
+      "explanation": "Ratios: A 5, B 3, C 6. Take C whole (5 kg, value 30, 7 kg left), then A whole (4 kg, value 20, 3 kg left), then 3 of B's 6 kg: 18 x 3/6 = 9. B is split and the total is 30 + 20 + 9 = 59.",
+      "why": {
+        "A": "50 takes B whole before C, but B has the worst ratio; C is never split.",
+        "B": "68 adds all of B (18), but only 3 kg of space remains.",
+        "C": "Correct: C and A go in whole and half of B fills the rest.",
+        "D": "53 fills heaviest first: all of B, all of C, then 1 kg of A."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Huffman coding with a min-heap is run on 6 symbols. How many extract-min operations does it perform in total?",
+      "options": {
+        "A": "6",
+        "B": "5",
+        "C": "12",
+        "D": "10"
+      },
+      "answer": "D",
+      "explanation": "There are 6 - 1 = 5 merges, and each merge removes the two smallest nodes, so 2 x 5 = 10 extract-min operations. Each merge also inserts one new node, so there are 5 inserts as well.",
+      "why": {
+        "A": "6 counts one removal per symbol, ignoring removals of merged nodes.",
+        "B": "5 is the number of merges, but each merge removes two nodes.",
+        "C": "12 assumes 6 merges; n symbols need only n - 1 merges.",
+        "D": "Correct: 5 merges x 2 extract-min each = 10."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ activity-selection code print? Note the comparison in the if.",
+      "code": "vector<pair<int,int>> a = {{1,3}, {3,5}, {5,8}, {2,4}, {8,9}};   // {start, finish}\nsort(a.begin(), a.end(), [](auto x, auto y) { return x.second < y.second; });\nint count = 0, last = -1;\nfor (auto [s, f] : a)\n    if (s > last) { count++; last = f; }\ncout << count;",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "3",
+        "D": "5"
+      },
+      "answer": "A",
+      "explanation": "Finish order: (1,3), (2,4), (3,5), (5,8), (8,9). Pick (1,3), last = 3. (2,4): 2 > 3 is false. (3,5): 3 > 3 is false. (5,8): 5 > 3, pick, last = 8. (8,9): 8 > 8 is false. Count 2. With >= the touching activities (3,5) and (8,9) would also be picked, giving 4.",
+      "why": {
+        "A": "Correct: the strict > rejects activities that start exactly at the last finish.",
+        "B": "4 is the answer with >=, which allows touching activities.",
+        "C": "3 would need just one of the touching activities to be accepted.",
+        "D": "(2,4) overlaps (1,3) and (3,5), so all five can never be picked."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ fractional knapsack code print?",
+      "code": "vector<pair<double,double>> it = {{12, 24}, {3, 15}, {5, 20}};   // {weight, value}\nsort(it.begin(), it.end(), [](auto a, auto b) {\n    return a.second / a.first > b.second / b.first; });\ndouble cap = 15, total = 0;\nfor (auto [w, v] : it) {\n    double take = min(w, cap);\n    total += v * take / w;\n    cap -= take;\n}\ncout << total;",
+      "lang": "cpp",
+      "options": {
+        "A": "35",
+        "B": "49",
+        "C": "36",
+        "D": "59"
+      },
+      "answer": "B",
+      "explanation": "Ratios: 24/12 = 2, 15/3 = 5, 20/5 = 4, so the order is (3,15), (5,20), (12,24). Take 3 kg (value 15, cap 12), 5 kg (value 20, cap 7), then 7 of 12 kg: 24 x 7/12 = 14. Total 15 + 20 + 14 = 49.",
+      "why": {
+        "A": "35 stops after the whole items and wastes the last 7 kg.",
+        "B": "Correct: 15 + 20 + 7/12 of 24 = 49.",
+        "C": "36 sorts by value: all of (12,24) then 3/5 of (5,20) = 24 + 12.",
+        "D": "59 adds all three items, which weigh 20 kg, more than 15."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? It computes the total encoded length of a Huffman code.",
+      "code": "priority_queue<int, vector<int>, greater<int>> pq;\nfor (int f : {4, 7, 2, 9, 5}) pq.push(f);\nint total = 0;\nwhile (pq.size() > 1) {\n    int x = pq.top(); pq.pop();\n    int y = pq.top(); pq.pop();\n    total += x + y;\n    pq.push(x + y);\n}\ncout << total;",
+      "lang": "cpp",
+      "options": {
+        "A": "27",
+        "B": "81",
+        "C": "60",
+        "D": "33"
+      },
+      "answer": "C",
+      "explanation": "greater<int> makes a min-heap. Merges: 2 + 4 = 6; 5 + 6 = 11; 7 + 9 = 16; 11 + 16 = 27. total = 6 + 11 + 16 + 27 = 60. Each merge adds one bit to every symbol under it, so the sum of merged nodes equals the total encoded bits.",
+      "why": {
+        "A": "27 is only the root, the sum of all frequencies.",
+        "B": "81 is the fixed-length cost, 27 symbols x 3 bits.",
+        "C": "Correct: 6 + 11 + 16 + 27 = 60.",
+        "D": "33 leaves out the final merge of 11 and 16 at the root."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ job-sequencing code print? Jobs are unit-time and already sorted by profit, highest first.",
+      "code": "int profit[] = {35, 30, 25, 20, 15, 12, 5};\nint dead[]   = { 3,  4,  4,  2,  3,  1, 2};\nbool used[5] = {false};          // slots 1..4\nint total = 0;\nfor (int i = 0; i < 7; i++)\n    for (int t = dead[i]; t >= 1; t--)\n        if (!used[t]) { used[t] = true; total += profit[i]; break; }\ncout << total;",
+      "lang": "cpp",
+      "options": {
+        "A": "90",
+        "B": "142",
+        "C": "125",
+        "D": "110"
+      },
+      "answer": "D",
+      "explanation": "35 takes slot 3. 30 takes slot 4. 25 (deadline 4): slots 4 and 3 taken, so slot 2. 20 (deadline 2): slot 2 taken, slot 1 free. Now slots 1 to 4 are full, so 15, 12 and 5 are rejected. Total 35 + 30 + 25 + 20 = 110.",
+      "why": {
+        "A": "90 is what you get by searching from slot 1 upwards, which leaves slot 4 empty.",
+        "B": "142 adds every job, but there are only 4 slots.",
+        "C": "125 also counts the 15 job, but slots 1 to 4 are already full by then.",
+        "D": "Correct: the four most profitable jobs fill slots 1 to 4."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A student codes Huffman's total cost in C++ but forgets to make the heap a min-heap. What does the code print?",
+      "code": "priority_queue<int> pq;\nfor (int f : {1, 2, 3, 4}) pq.push(f);\nint total = 0;\nwhile (pq.size() > 1) {\n    int x = pq.top(); pq.pop();\n    int y = pq.top(); pq.pop();\n    total += x + y;\n    pq.push(x + y);\n}\ncout << total;",
+      "lang": "cpp",
+      "options": {
+        "A": "26",
+        "B": "19",
+        "C": "10",
+        "D": "20"
+      },
+      "answer": "A",
+      "explanation": "A default priority_queue is a max-heap, so it merges the two LARGEST: 4 + 3 = 7, 7 + 2 = 9, 9 + 1 = 10. total = 7 + 9 + 10 = 26. The correct min-heap merges 1 + 2 = 3, 3 + 3 = 6, 4 + 6 = 10, total 19. The bug makes the code worse than even a fixed 2-bit code (20).",
+      "why": {
+        "A": "Correct: the max-heap merges 4+3, 7+2, 9+1, totalling 26.",
+        "B": "19 is the true Huffman cost with a min-heap.",
+        "C": "10 is only the root value, the sum of the frequencies.",
+        "D": "20 is the fixed 2-bit code cost, 10 symbols x 2 bits."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print? It schedules jobs shortest first on one machine.",
+      "code": "vector<int> len = {7, 3, 5, 1};\nsort(len.begin(), len.end());\nint t = 0, waitSum = 0;\nfor (int L : len) { waitSum += t; t += L; }\ncout << (double)waitSum / len.size();",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "3.5",
+        "C": "7.5",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "Sorted order 1, 3, 5, 7. Waits: 0, 1, 1 + 3 = 4, 4 + 5 = 9. waitSum = 14 and the cast makes the division real: 14 / 4 = 3.5. Without sorting the waits would be 0, 7, 10, 15 = 32, average 8.",
+      "why": {
+        "A": "8 is the average wait in the unsorted order 7, 3, 5, 1.",
+        "B": "Correct: waits 0, 1, 4, 9 give 14 / 4 = 3.5.",
+        "C": "7.5 averages the completion times 1, 4, 9, 16, not the waits.",
+        "D": "3 would be integer division, but the cast to double keeps the .5."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code picks activities by SHORTEST duration first, skipping any that overlap a chosen one. What does it print?",
+      "code": "vector<pair<int,int>> a = {{0,4}, {3,6}, {5,9}, {9,12}};   // {start, finish}\nsort(a.begin(), a.end(), [](auto x, auto y) {\n    return x.second - x.first < y.second - y.first; });\nvector<pair<int,int>> chosen;\nfor (auto p : a) {\n    bool ok = true;\n    for (auto c : chosen)\n        if (p.first < c.second && c.first < p.second) ok = false;   // overlap\n    if (ok) chosen.push_back(p);\n}\ncout << chosen.size();",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "2",
+        "D": "1"
+      },
+      "answer": "C",
+      "explanation": "Durations: 4, 3, 4, 3. The two 3-long activities (3,6) and (9,12) come first and are both chosen. (0,4) overlaps (3,6) because 0 < 6 and 3 < 4. (5,9) overlaps (3,6) because 5 < 6 and 3 < 9. So 2 are chosen, but (0,4), (5,9), (9,12) is a valid set of 3: shortest-first is not optimal.",
+      "why": {
+        "A": "3 is the true maximum, found by earliest-finish greedy, not by this rule.",
+        "B": "(0,4) and (3,6) overlap, so all four can never be chosen.",
+        "C": "Correct: the short (3,6) blocks both (0,4) and (5,9).",
+        "D": "(9,12) does not overlap (3,6), so at least two are chosen."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Huffman coding for frequencies A 20, B 10, C 8, D 6, E 4, F 2 (50 symbols in all). What is the total encoded length, compared with a fixed 3-bit code?",
+      "options": {
+        "A": "124 bits vs 150 bits",
+        "B": "116 bits vs 100 bits",
+        "C": "110 bits vs 150 bits",
+        "D": "116 bits vs 150 bits"
+      },
+      "answer": "D",
+      "explanation": "Merges: 2 + 4 = 6; 6 + 6 = 12; 8 + 10 = 18; 12 + 18 = 30; 20 + 30 = 50. Sum of merged nodes = 6 + 12 + 18 + 30 + 50 = 116. By lengths: A 1, B 3, C 3, D 3, E 4, F 4 gives 20 + 30 + 24 + 18 + 16 + 8 = 116. Fixed: 50 x 3 = 150.",
+      "why": {
+        "A": "124 gives D 4 bits; D (6) is merged with the 6 node, ending at depth 3.",
+        "B": "100 assumes 2 bits each, but 6 symbols need 3-bit fixed codes.",
+        "C": "110 gives E and F 3 bits, but they are merged first and sit deepest.",
+        "D": "Correct: 116 bits with Huffman, 150 with 3 bits each."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Unit-time jobs (profit, deadline): A (60, 2), B (50, 4), C (45, 2), D (40, 1), E (30, 4), F (10, 3). Greedy job sequencing (profit first, latest free slot) rejects which jobs, and what profit does it earn?",
+      "options": {
+        "A": "D and F rejected; profit 185",
+        "B": "E and F rejected; profit 195",
+        "C": "D and E rejected; profit 165",
+        "D": "F only rejected; profit 225"
+      },
+      "answer": "A",
+      "explanation": "A takes slot 2. B takes slot 4. C (deadline 2): slot 2 taken, takes slot 1. D (deadline 1): slot 1 taken, rejected. E (deadline 4): slot 4 taken, takes slot 3. F (deadline 3): slots 3, 2, 1 taken, rejected. Profit 60 + 50 + 45 + 30 = 185.",
+      "why": {
+        "A": "Correct: A, B, C and E fill slots 1 to 4; D and F find no slot.",
+        "B": "195 keeps D (40) instead of E, but C has already taken slot 1.",
+        "C": "E still finds slot 3 free, since B used slot 4, not slot 3.",
+        "D": "225 keeps D as well, but only 4 slots exist for 5 jobs."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Activities (start, finish): A (0, 3), B (1, 2), C (3, 5), D (2, 6), E (4, 7), F (5, 8), G (7, 9), H (8, 10). Touching end points are allowed. Which set does earliest-finish greedy return?",
+      "options": {
+        "A": "A, C, F, H",
+        "B": "B, C, F, H",
+        "C": "B, D, G",
+        "D": "B, C, E, G"
+      },
+      "answer": "B",
+      "explanation": "Finish order: B 2, A 3, C 5, D 6, E 7, F 8, G 9, H 10. Pick B (last 2). A starts 0 < 2, skip. C starts 3, pick (last 5). D starts 2, skip. E starts 4 < 5, skip. F starts 5, pick (last 8). G starts 7 < 8, skip. H starts 8, pick. Result B, C, F, H.",
+      "why": {
+        "A": "A finishes at 3, after B at 2, so greedy picks B first.",
+        "B": "Correct: B, C, F and H, each starting at or after the last finish.",
+        "C": "D starts at 2 but finishes at 6, after C; greedy takes C instead.",
+        "D": "E starts at 4 while C runs until 5, so C and E clash."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Fractional knapsack, capacity 10. Items (weight, value): (2, 4), (3, 6), (5, 30), (4, 24). A student fills the bag lightest item first. What does the student get, and what is the optimum?",
+      "options": {
+        "A": "Student 34, optimum 56",
+        "B": "Student 40, optimum 54",
+        "C": "Student 40, optimum 56",
+        "D": "Student 46, optimum 60"
+      },
+      "answer": "C",
+      "explanation": "Lightest first: 2 kg (4), 3 kg (6), 4 kg (24), leaving 1 kg for 1/5 of the 5 kg item (6): 40. Ratio first: (5, 30) and (4, 24) both have ratio 6, taking 9 kg for 54, then 1 kg of a ratio-2 item adds 2: 56.",
+      "why": {
+        "A": "34 forgets to fill the last 1 kg with part of the 5 kg item.",
+        "B": "54 stops after the two ratio-6 items and wastes the last 1 kg.",
+        "C": "Correct: lightest-first gets 40; ratio-first gets 54 + 2 = 56.",
+        "D": "60 would need 30 + 24 + 6, which is 12 kg of items."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Lectures (start, end): (1, 4), (2, 5), (3, 6), (5, 7), (6, 8), (4, 9). A room becomes free at a lecture's end time. Using the greedy sweep over sorted start and end times, what is the minimum number of rooms needed?",
+      "options": {
+        "A": "4",
+        "B": "6",
+        "C": "2",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "The minimum number of rooms equals the largest number of lectures running at the same moment. At 3.5: (1,4), (2,5), (3,6). At 4.5: (2,5), (3,6), (4,9). At 5.5: (3,6), (5,7), (4,9). At 6.5: (5,7), (6,8), (4,9). Never more than 3, so 3 rooms.",
+      "why": {
+        "A": "4 counts (1,4) and (4,9) together, but the room is free at time 4.",
+        "B": "6 gives every lecture its own room, which wastes rooms.",
+        "C": "At time 3.5 three lectures are running, so 2 rooms are not enough.",
+        "D": "Correct: at most 3 lectures overlap at any moment."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Symbols have probabilities 0.4, 0.3, 0.2 and 0.1. What is the average code length of a Huffman code, in bits per symbol?",
+      "options": {
+        "A": "1.9",
+        "B": "2.0",
+        "C": "1.6",
+        "D": "2.2"
+      },
+      "answer": "A",
+      "explanation": "Merge 0.1 + 0.2 = 0.3, then 0.3 + 0.3 = 0.6, then 0.4 + 0.6 = 1.0. Lengths: 0.4 gets 1 bit, 0.3 gets 2 bits, 0.2 and 0.1 get 3 bits. Average = 0.4x1 + 0.3x2 + 0.2x3 + 0.1x3 = 0.4 + 0.6 + 0.6 + 0.3 = 1.9.",
+      "why": {
+        "A": "Correct: 0.4 + 0.6 + 0.6 + 0.3 = 1.9.",
+        "B": "2.0 is the fixed-length code for 4 symbols.",
+        "C": "1.6 gives the two rarest symbols 2 bits, but they are merged first and sit at depth 3.",
+        "D": "2.2 gives the 0.3 symbol 3 bits instead of 2."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? It decodes a bit string with a prefix code.",
+      "code": "map<string, char> code = {{\"0\",'a'}, {\"10\",'b'}, {\"110\",'c'}, {\"111\",'d'}};\nstring bits = \"1110100110\", cur = \"\", text = \"\";\nfor (char b : bits) {\n    cur += b;\n    if (code.count(cur)) { text += code[cur]; cur = \"\"; }\n}\ncout << text;",
+      "lang": "cpp",
+      "options": {
+        "A": "cabad",
+        "B": "dabac",
+        "C": "acabd",
+        "D": "dbac"
+      },
+      "answer": "B",
+      "explanation": "Read bits left to right and stop as soon as cur matches a codeword: 111 = d, 0 = a, 10 = b, 0 = a, 110 = c. Text: dabac. Because the code is prefix-free, the first match is always the right one.",
+      "why": {
+        "A": "cabad is the right letters written in reverse order.",
+        "B": "Correct: 111 | 0 | 10 | 0 | 110 decodes to d a b a c.",
+        "C": "acabd comes from reading the bits from right to left.",
+        "D": "dbac treats the 0 after 111 as a separator instead of the code for a."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Fractional knapsack, capacity 10. Items (weight, value): (4, 10), (6, 9), (5, 12). What is the maximum value?",
+      "options": {
+        "A": "22",
+        "B": "31",
+        "C": "23.5",
+        "D": "19"
+      },
+      "answer": "C",
+      "explanation": "Ratios: 2.5, 1.5, 2.4. Take (4, 10) whole (6 left), then (5, 12) whole (1 left), then 1 of the 6 kg item: 9 x 1/6 = 1.5. Total 10 + 12 + 1.5 = 23.5.",
+      "why": {
+        "A": "22 leaves the last 1 kg empty instead of filling it with a fraction.",
+        "B": "31 adds all three items whole, but they weigh 15 kg, more than 10.",
+        "C": "Correct: 10 + 12 + one sixth of 9 = 23.5.",
+        "D": "19 takes items in the given order (4 kg, then 6 kg) and skips the ratio sort."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Unit-time jobs (profit, deadline): A (9, 5), B (8, 1), C (7, 1), D (6, 2). Greedy job sequencing uses slots 1 to 5. What profit does it earn, and how many slots stay empty?",
+      "options": {
+        "A": "30, with 1 empty slot",
+        "B": "23, with 1 empty slot",
+        "C": "15, with 3 empty slots",
+        "D": "23, with 2 empty slots"
+      },
+      "answer": "D",
+      "explanation": "A (deadline 5) takes slot 5. B takes slot 1. C (deadline 1) finds slot 1 taken: rejected. D (deadline 2) takes slot 2. Profit 9 + 8 + 6 = 23. Slots 3 and 4 stay empty: no remaining job has a deadline that lets it use them.",
+      "why": {
+        "A": "30 includes C, but C and B both need slot 1.",
+        "B": "Three jobs fill 3 of the 5 slots, so 2 are empty, not 1.",
+        "C": "15 puts A in slot 1, the earliest free slot, which then blocks B and C.",
+        "D": "Correct: A, B and D earn 23; slots 3 and 4 are unused."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "For activity selection, a student sorts activities by start time, LATEST first, and picks each activity that ends no later than the start of the last one picked. Is this rule optimal?",
+      "options": {
+        "A": "Yes: it is earliest-finish greedy run backwards in time",
+        "B": "No: like earliest start, it gets stuck on long activities",
+        "C": "No: it is optimal only when all durations are equal",
+        "D": "Yes, but only when the activities do not overlap at all"
+      },
+      "answer": "A",
+      "explanation": "Reverse time: the activity that starts last becomes the one that finishes first. The exchange argument then works in mirror image: swap the last activity of any optimal plan for the latest-starting one, and nothing clashes. A brute-force check on thousands of random inputs agrees with the optimum every time.",
+      "why": {
+        "A": "Correct: latest start is the mirror image of earliest finish, so it is optimal.",
+        "B": "Earliest start fails, but latest start leaves the most room before it, like earliest finish after.",
+        "C": "No equal-duration condition is needed; the mirrored exchange argument always works.",
+        "D": "It is optimal on overlapping inputs too, which is the whole point of the problem."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Five symbols each have frequency 10 (50 symbols in all). How many bits does the Huffman code use, compared with a fixed 3-bit code?",
+      "options": {
+        "A": "150 bits vs 150 bits",
+        "B": "120 bits vs 150 bits",
+        "C": "100 bits vs 150 bits",
+        "D": "140 bits vs 150 bits"
+      },
+      "answer": "B",
+      "explanation": "Merges: 10 + 10 = 20, 10 + 10 = 20, 10 + 20 = 30, 20 + 30 = 50. Sum = 20 + 20 + 30 + 50 = 120. Code lengths are 2, 2, 2, 3, 3: 30 x 2 + 20 x 3 = 120. Even with equal frequencies, Huffman beats the 3-bit fixed code because 5 is not a power of 2.",
+      "why": {
+        "A": "Equal frequencies still gain, because 3 bits waste patterns when there are only 5 symbols.",
+        "B": "Correct: three 2-bit and two 3-bit codes give 120 bits.",
+        "C": "100 assumes 2 bits each, but 2 bits give only 4 codewords.",
+        "D": "140 gives four symbols 3 bits; only two symbols need 3 bits."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ fractional knapsack sorts by value instead of value per weight. What does it print?",
+      "code": "vector<pair<double,double>> it = {{10, 50}, {4, 40}, {6, 42}};   // {weight, value}\nsort(it.begin(), it.end(), [](auto a, auto b) { return a.second > b.second; });\ndouble cap = 10, total = 0;\nfor (auto [w, v] : it) {\n    double take = min(w, cap);\n    total += v * take / w;\n    cap -= take;\n}\ncout << total;",
+      "lang": "cpp",
+      "options": {
+        "A": "82",
+        "B": "92",
+        "C": "50",
+        "D": "90"
+      },
+      "answer": "C",
+      "explanation": "By value the order is (10, 50), (6, 42), (4, 40). The 10 kg item fills the whole bag: total 50, cap 0, and nothing else is added. Sorting by ratio (10, 7, 5) would take (4, 40) and (6, 42) for 82.",
+      "why": {
+        "A": "82 is the ratio-first answer, which this code does not compute.",
+        "B": "92 adds 50 and 42, but those weigh 16 kg.",
+        "C": "Correct: the heaviest, highest-value item uses all 10 kg for 50.",
+        "D": "90 adds 50 and 40, but the bag is already full after the 10 kg item."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Intervals [1, 4], [2, 5], [6, 8], [7, 10], [9, 11]. Greedy places a point at the END of the earliest-ending interval not yet covered, and repeats. How many points does it place to touch every interval?",
+      "options": {
+        "A": "2",
+        "B": "5",
+        "C": "4",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "By end: [1,4] ends first, place 4 (covers [1,4] and [2,5]). [6,8] is next uncovered, place 8 (covers [6,8] and [7,10]). [9,11] starts after 8, place 11. Three points; a brute-force search confirms 3 is the minimum.",
+      "why": {
+        "A": "[1,4] and [9,11] are too far apart for any two points to also cover the middle ones.",
+        "B": "5 places a point in every interval and ignores shared points.",
+        "C": "4 does not reuse the point 8 for both [6,8] and [7,10].",
+        "D": "Correct: points 4, 8 and 11 touch all five intervals."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Huffman coding for frequencies a 1, b 1, c 2, d 3, e 5, f 8. What is the longest code length, and the total number of bits?",
+      "options": {
+        "A": "Longest 5 bits; total 45",
+        "B": "Longest 3 bits; total 60",
+        "C": "Longest 5 bits; total 25",
+        "D": "Longest 6 bits; total 45"
+      },
+      "answer": "A",
+      "explanation": "Merges: 1 + 1 = 2; 2 + 2 = 4; 3 + 4 = 7; 5 + 7 = 12; 8 + 12 = 20. Each new node joins the next symbol, so the tree is a chain. Lengths: f 1, e 2, d 3, c 4, a 5, b 5. Total = sum of merged nodes = 2 + 4 + 7 + 12 + 20 = 45.",
+      "why": {
+        "A": "Correct: the Fibonacci-like frequencies give a chain, with a and b at depth 5.",
+        "B": "3 bits and 60 is the fixed-length code (20 x 3), not Huffman.",
+        "C": "25 leaves out the root merge (20), which adds one bit to every symbol.",
+        "D": "6 symbols give at most 5 merges, so no code can reach 6 bits."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Huffman coding is applied to 7 symbols. What is the longest code that can ever appear, whatever the frequencies?",
+      "options": {
+        "A": "3 bits",
+        "B": "6 bits",
+        "C": "7 bits",
+        "D": "4 bits"
+      },
+      "answer": "B",
+      "explanation": "7 symbols need 6 merges. The deepest tree is a chain where each merge joins the previous node with one more symbol (for example frequencies 1, 2, 4, 8, 16, 32, 64). The two rarest symbols then sit 6 levels down, so the longest code is n - 1 = 6 bits.",
+      "why": {
+        "A": "3 bits is ceil(log2 7), the fixed-length code, not the Huffman maximum.",
+        "B": "Correct: a chain-shaped tree puts the rarest symbols at depth n - 1 = 6.",
+        "C": "7 merges would be needed for depth 7, but 7 symbols need only 6.",
+        "D": "4 bits happens for some inputs, but skewed frequencies push codes deeper."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-03",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Why is shortest-job-first optimal for minimising the total waiting time on one machine?",
+      "options": {
+        "A": "Short jobs have earlier deadlines, so they must always be run first",
+        "B": "Running short jobs first reduces the total processing time needed",
+        "C": "Swapping a longer job placed just before a shorter one lowers the total",
+        "D": "The order is irrelevant, because every job eventually gets processed"
+      },
+      "answer": "C",
+      "explanation": "Exchange argument: if a job of length L runs immediately before a job of length S with L > S, then before the swap the two jobs wait w and w + L; after it they wait w and w + S. The total changes by S - L < 0, and no other job's wait changes. So any order with such an inversion can be improved, and the sorted order is optimal. Example: 5 then 2 gives waits 0 + 5; 2 then 5 gives 0 + 2.",
+      "why": {
+        "A": "Deadlines play no part in this problem; only lengths matter.",
+        "B": "Total processing time is the sum of lengths, the same in every order.",
+        "C": "Correct: removing each long-before-short inversion strictly lowers the total wait.",
+        "D": "Each job waits for all jobs before it, so the order changes the total."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "The proof that Huffman coding is optimal starts by showing that the two least frequent symbols can be siblings at the deepest level. Why is that true?",
+      "options": {
+        "A": "The two rarest symbols always have equal frequencies in practice",
+        "B": "The deepest level always holds exactly two leaves in any tree",
+        "C": "Rare symbols must get the shortest codes to keep the tree balanced",
+        "D": "Swapping them into the deepest leaves cannot raise the total cost"
+      },
+      "answer": "D",
+      "explanation": "Take any optimal tree and its deepest pair of sibling leaves. If x (rarest) is shallower than a leaf y at the bottom, swapping them changes the cost by (f(y) - f(x)) x (depth(x) - depth(y)), which is <= 0 because f(x) <= f(y) and x was shallower. So moving the two rarest symbols to the bottom never hurts, which justifies merging them first.",
+      "why": {
+        "A": "Their frequencies can differ; the argument only uses that they are the smallest.",
+        "B": "The deepest level may hold more than two leaves; the proof only needs one sibling pair.",
+        "C": "Rare symbols should get the longest codes; short codes go to frequent symbols.",
+        "D": "Correct: moving rarer symbols deeper never increases the frequency-weighted length."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Job sequencing with deadlines is coded with a profit sort, then for each job a backward search from its deadline for a free slot. With n jobs and deadlines up to n, what is the worst-case running time?",
+      "options": {
+        "A": "O(n^2)",
+        "B": "O(n log n)",
+        "C": "O(n)",
+        "D": "O(2^n)"
+      },
+      "answer": "A",
+      "explanation": "Sorting costs O(n log n). Each job may scan up to n slots backwards before finding a free one or giving up, so the slot search costs O(n) per job and O(n^2) in total, which dominates. A disjoint-set structure for free slots brings it down to about O(n log n).",
+      "why": {
+        "A": "Correct: up to n slots scanned for each of n jobs gives O(n^2).",
+        "B": "n log n is the sort alone, or the version with a disjoint-set slot finder.",
+        "C": "Even the sort alone is more than linear.",
+        "D": "Greedy never tries subsets of jobs, so it is far from exponential."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "The n symbol frequencies are given ALREADY sorted. Huffman's tree can then be built with two plain queues (one of leaves, one of merged nodes) instead of a heap. What running time does this give?",
+      "options": {
+        "A": "O(n log n)",
+        "B": "O(n)",
+        "C": "O(n^2)",
+        "D": "O(log n)"
+      },
+      "answer": "B",
+      "explanation": "Merged nodes are created in non-decreasing order of weight, so the second queue stays sorted by itself. Each step takes the two smallest from the fronts of the two queues in O(1), and there are n - 1 steps, so the build is O(n). The O(n log n) of the usual method comes from heap operations (or the initial sort).",
+      "why": {
+        "A": "n log n is the cost with a heap, which this method avoids.",
+        "B": "Correct: n - 1 merges, each found in O(1) at the queue fronts.",
+        "C": "No step scans all nodes, so it never reaches quadratic time.",
+        "D": "Every symbol must be read and merged once, so it cannot be below n."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print? It finds the minimum number of rooms for lectures that use a room during [start, end).",
+      "code": "vector<int> st = {0, 5, 15, 10, 25, 30};\nvector<int> en = {30, 10, 20, 25, 35, 40};\nsort(st.begin(), st.end());\nsort(en.begin(), en.end());\nint i = 0, j = 0, rooms = 0, best = 0;\nwhile (i < (int)st.size()) {\n    if (st[i] < en[j]) { rooms++; i++; }\n    else { rooms--; j++; }\n    best = max(best, rooms);\n}\ncout << best;",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "3",
+        "D": "6"
+      },
+      "answer": "C",
+      "explanation": "Sorted starts 0, 5, 10, 15, 25, 30; ends 10, 20, 25, 30, 35, 40. Sweep: 0 and 5 start (rooms 2); 10 is not < 10, so one ends (1); 10 starts (2); 15 starts (3); then ends at 20, 25 (1); 25 starts (2); end at 30 (1); 30 starts (2). The peak is 3.",
+      "why": {
+        "A": "At time 15 three lectures are running at once.",
+        "B": "4 would need a lecture that starts before another ends at 20, which does not happen.",
+        "C": "Correct: lectures [0,30), [10,25) and [15,20) all run at time 15.",
+        "D": "6 gives every lecture its own room, ignoring reuse."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Can the fractional knapsack be solved in less than O(n log n) time for n items?",
+      "options": {
+        "A": "No: every greedy algorithm needs a full sort, so n log n",
+        "B": "No: the problem is NP-hard, so it needs exponential time",
+        "C": "Yes: a hash table of ratios gives O(1) per query overall",
+        "D": "Yes: linear-time median selection on ratios gives O(n)"
+      },
+      "answer": "D",
+      "explanation": "Greedy only needs to know which items lie above the cut-off ratio, not the full order. Find the median ratio in O(n) with linear-time selection, see whether the higher half fits, and recurse into one half. The sizes go n, n/2, n/4, ..., so the total is O(n).",
+      "why": {
+        "A": "Sorting is one way, not the only way; selection avoids the full sort.",
+        "B": "The 0/1 version is NP-hard; the fractional version is easy.",
+        "C": "A hash table cannot order ratios, so it cannot find the cut-off.",
+        "D": "Correct: repeated median selection finds the cut-off ratio in O(n) total."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Unit-time jobs (profit, deadline): J1 (55, 4), J2 (50, 2), J3 (48, 4), J4 (40, 3), J5 (30, 1), J6 (25, 2), J7 (10, 4). After greedy job sequencing, which job is in slot 1, and what is the total profit?",
+      "options": {
+        "A": "J4 in slot 1; profit 193",
+        "B": "J5 in slot 1; profit 183",
+        "C": "J2 in slot 1; profit 193",
+        "D": "J4 in slot 1; profit 203"
+      },
+      "answer": "A",
+      "explanation": "J1 takes slot 4. J2 takes slot 2. J3 (deadline 4): slot 4 taken, takes slot 3. J4 (deadline 3): slots 3 and 2 taken, takes slot 1. Now all 4 slots are full, so J5, J6 and J7 are rejected. Profit 55 + 50 + 48 + 40 = 193.",
+      "why": {
+        "A": "Correct: J4 slides back to slot 1; total 55 + 50 + 48 + 40.",
+        "B": "J5 has deadline 1, but J4 earns more and is placed first.",
+        "C": "J2 goes into its latest slot, slot 2, not slot 1.",
+        "D": "203 adds J7's 10, but J7 finds no free slot."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Activities (start, finish): (4, 7), (0, 2), (1, 5), (6, 9), (3, 4), (8, 10), (10, 13), (9, 12), (2, 3), (12, 15). Touching end points are allowed. How many activities does earliest-finish greedy pick?",
+      "options": {
+        "A": "5",
+        "B": "6",
+        "C": "7",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "Finish order: (0,2), (2,3), (3,4), (1,5), (4,7), (6,9), (8,10), (9,12), (10,13), (12,15). Pick (0,2), (2,3), (3,4), (4,7) (last 7); (6,9) no; (8,10) yes (last 10); (9,12) no; (10,13) yes (last 13); (12,15) no. That is 6, and brute force confirms 6 is the maximum.",
+      "why": {
+        "A": "5 misses one touching pair, such as (3,4) followed by (4,7).",
+        "B": "Correct: (0,2), (2,3), (3,4), (4,7), (8,10), (10,13).",
+        "C": "(12,15) starts before 13, so a seventh activity does not fit.",
+        "D": "4 treats touching end points as clashes."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A Huffman tree is a full binary tree (every internal node has two children). Which list of code lengths could NOT come from a Huffman code?",
+      "options": {
+        "A": "2, 2, 2, 2",
+        "B": "1, 2, 3, 3",
+        "C": "1, 2, 3, 4",
+        "D": "1, 3, 3, 3, 3"
+      },
+      "answer": "C",
+      "explanation": "For a full binary tree the code lengths satisfy sum of 2^(-length) = 1 exactly. For 1, 2, 3, 4: 1/2 + 1/4 + 1/8 + 1/16 = 15/16 < 1, so some internal node has only one child and the deepest code could be shortened. The other lists sum to exactly 1.",
+      "why": {
+        "A": "4 x 1/4 = 1, the balanced tree for four equal frequencies.",
+        "B": "1/2 + 1/4 + 1/8 + 1/8 = 1, as for probabilities 0.4, 0.3, 0.2, 0.1.",
+        "C": "Correct: the sum 15/16 is below 1, so the tree is not full.",
+        "D": "1/2 + 4 x 1/8 = 1, a valid full tree with one short code."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Fractional knapsack items (weight, value): (5, 40), (10, 50), (20, 60). What is the smallest capacity for which the maximum value reaches 120?",
+      "options": {
+        "A": "24",
+        "B": "30",
+        "C": "35",
+        "D": "25"
+      },
+      "answer": "D",
+      "explanation": "Ratios 8, 5, 3. The first 5 kg give 40, the next 10 kg give 50 (90 at 15 kg), and after that each kg is worth 3. To get from 90 to 120 needs 30 / 3 = 10 more kg, so capacity 15 + 10 = 25.",
+      "why": {
+        "A": "At 24 kg the value is 90 + 27 = 117.",
+        "B": "At 30 kg the value is already 135.",
+        "C": "35 kg takes every item whole for 150.",
+        "D": "Correct: 90 at 15 kg, plus 10 kg x 3 = 120 at 25 kg."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ job-sequencing code searches for a free slot from slot 1 upwards. Jobs are unit-time and sorted by profit. What does it print?",
+      "code": "int profit[] = {100, 80, 30};\nint dead[]   = {2, 1, 3};\nbool used[4] = {false};\nint total = 0;\nfor (int i = 0; i < 3; i++)\n    for (int t = 1; t <= dead[i]; t++)\n        if (!used[t]) { used[t] = true; total += profit[i]; break; }\ncout << total;",
+      "lang": "cpp",
+      "options": {
+        "A": "130",
+        "B": "210",
+        "C": "180",
+        "D": "110"
+      },
+      "answer": "A",
+      "explanation": "The 100 job takes slot 1 (the earliest free slot). The 80 job (deadline 1) finds slot 1 taken: rejected. The 30 job takes slot 2. Total 130. The correct latest-slot rule puts 100 in slot 2, 80 in slot 1 and 30 in slot 3 for 210.",
+      "why": {
+        "A": "Correct: the 100 job steals slot 1, so the 80 job is lost.",
+        "B": "210 is the result of the correct latest-free-slot search.",
+        "C": "180 keeps the 80 job, but slot 1 is already used by the 100 job.",
+        "D": "110 loses the 100 job, but it is placed first and always fits."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "The word MISSISSIPPI (11 letters) is Huffman coded using its own letter counts. How many bits does it take, compared with a fixed 2-bit code?",
+      "options": {
+        "A": "22 bits vs 22 bits",
+        "B": "21 bits vs 22 bits",
+        "C": "19 bits vs 22 bits",
+        "D": "21 bits vs 33 bits"
+      },
+      "answer": "B",
+      "explanation": "Counts: I 4, S 4, P 2, M 1. Merges: 1 + 2 = 3; 3 + 4 = 7; 4 + 7 = 11. Total = 3 + 7 + 11 = 21 bits (lengths 1, 2, 3, 3 for S, I, P, M: 4 + 8 + 6 + 3 = 21). Four letters need 2 bits each with a fixed code: 11 x 2 = 22.",
+      "why": {
+        "A": "Huffman saves a bit here because I and S are much more common than M.",
+        "B": "Correct: 21 bits with Huffman; 22 with 2 bits per letter.",
+        "C": "19 gives both I and S 1-bit codes, which is impossible in a prefix code.",
+        "D": "33 uses 3 bits per letter, but 4 letters need only 2 bits."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Huffman coding with a binary heap runs on 1,024 symbols. Not counting building the first heap, how many heap operations (extract-min plus insert) does it perform?",
+      "options": {
+        "A": "2,046",
+        "B": "1,023",
+        "C": "3,069",
+        "D": "10,240"
+      },
+      "answer": "C",
+      "explanation": "1,024 symbols need 1,023 merges. Each merge does 2 extract-min and 1 insert, so 3 x 1,023 = 3,069 heap operations. Each costs O(log n), about 10 steps here, which is where O(n log n) comes from.",
+      "why": {
+        "A": "2,046 counts only the extract-min operations.",
+        "B": "1,023 is the number of merges, not operations.",
+        "C": "Correct: 3 operations for each of the 1,023 merges.",
+        "D": "10,240 is n log2 n, a step estimate, not the operation count."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Jobs now have different lengths (profit, length, deadline): A (10, 2, 2), B (7, 1, 1), C (7, 1, 2). Greedy keeps the most profitable job that still fits before its deadline. What do greedy and the optimum earn?",
+      "options": {
+        "A": "Greedy 14, optimum 14",
+        "B": "Greedy 17, optimum 17",
+        "C": "Greedy 7, optimum 14",
+        "D": "Greedy 10, optimum 14"
+      },
+      "answer": "D",
+      "explanation": "Greedy takes A (profit 10), which fills time 0 to 2. Then B (deadline 1) and C (deadline 2) can no longer finish in time. But B in [0,1) and C in [1,2) earn 7 + 7 = 14. With different lengths the problem behaves like a knapsack, so profit-first greedy is no longer optimal.",
+      "why": {
+        "A": "Greedy commits to A first and cannot later swap it for B and C.",
+        "B": "A, B and C need 4 time units before deadline 2, so 17 is impossible.",
+        "C": "Greedy starts with the highest profit, A (10), not B.",
+        "D": "Correct: A blocks both shorter jobs, which together earn 14."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Fractional knapsack, capacity 10. Items (weight, value): (20, 100) and (5, 20). What is the maximum value?",
+      "options": {
+        "A": "50",
+        "B": "20",
+        "C": "100",
+        "D": "70"
+      },
+      "answer": "A",
+      "explanation": "Ratios: 100/20 = 5 and 20/5 = 4. The 20 kg item has the best ratio, and even though it is heavier than the bag, fractions are allowed: take 10 of its 20 kg for 100 x 10/20 = 50. The bag is then full.",
+      "why": {
+        "A": "Correct: half of the 20 kg item fills the bag for 50.",
+        "B": "20 skips the big item because it does not fit whole, which is 0/1 thinking.",
+        "C": "100 needs the whole 20 kg item, twice the capacity.",
+        "D": "70 adds the 5 kg item on top of 10 kg, which is 15 kg."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ fractional knapsack computes ratios with int division and uses stable_sort. What does it print?",
+      "code": "vector<pair<int,int>> it = {{2, 7}, {10, 39}, {5, 15}};   // {weight, value}\nstable_sort(it.begin(), it.end(), [](auto a, auto b) {\n    return a.second / a.first > b.second / b.first; });   // int division!\ndouble cap = 10, total = 0;\nfor (auto [w, v] : it) {\n    double take = min((double)w, cap);\n    total += v * take / w;\n    cap -= take;\n}\ncout << total;",
+      "lang": "cpp",
+      "options": {
+        "A": "39",
+        "B": "38.2",
+        "C": "38",
+        "D": "31.2"
+      },
+      "answer": "B",
+      "explanation": "The real ratios are 3.5, 3.9 and 3.0, but int division makes them all 3, so stable_sort keeps the input order. Take (2, 7) whole (cap 8), then 8 of the 10 kg item: 39 x 8/10 = 31.2. Total 38.2. With real ratios the 10 kg item alone would fill the bag for 39.",
+      "why": {
+        "A": "39 is the correct answer with double ratios, which this code does not use.",
+        "B": "Correct: equal int ratios keep input order, giving 7 + 31.2.",
+        "C": "The total is a double, so the .2 is printed, not truncated.",
+        "D": "31.2 forgets the 7 from the first item."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "The frequencies a 5, b 9, c 12, d 13, e 16, f 45 give a Huffman code with 224 bits in total. If every frequency is doubled, what happens?",
+      "options": {
+        "A": "Every code gets one bit longer; total 648",
+        "B": "Same code lengths; the total stays 224",
+        "C": "Same code lengths; the total doubles to 448",
+        "D": "Code lengths halve; the total stays 224"
+      },
+      "answer": "C",
+      "explanation": "Doubling every frequency keeps their order, so every comparison in the heap and every merge happens in the same order (10 + 18, 24 + 26, ...). The tree and code lengths stay the same, and the total = sum of frequency x length doubles: 2 x 224 = 448.",
+      "why": {
+        "A": "Scaling does not add a level; the number of symbols, and so of merges, is the same.",
+        "B": "The lengths stay the same, but each is now multiplied by a doubled frequency.",
+        "C": "Correct: the merges keep their order, so lengths are unchanged and cost doubles.",
+        "D": "Lengths depend on relative frequencies, which do not change."
+      },
+      "topic": "Greedy Algorithms"
+    },
+    {
+      "id": "s07-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "One machine runs jobs (length, deadline): (3, 6), (2, 8), (1, 9), (4, 9), (3, 14), (2, 15), starting at time 0. Greedy runs them in earliest-deadline-first order. What is the maximum lateness (finish time minus deadline, or 0 if on time)?",
+      "options": {
+        "A": "0",
+        "B": "6",
+        "C": "10",
+        "D": "1"
+      },
+      "answer": "D",
+      "explanation": "EDF order is the order given. Finish times: 3, 5, 6, 10, 13, 15. Lateness: 3 - 6, 5 - 8, 6 - 9 are on time; 10 - 9 = 1; 13 - 14 and 15 - 15 are on time. Maximum lateness 1. Zero is impossible: the first four jobs need 10 time units but all have deadlines of 9 or less.",
+      "why": {
+        "A": "The first four jobs need 10 units by time 9, so some job must be late.",
+        "B": "6 comes from shortest-job-first, which ignores deadlines.",
+        "C": "10 is the finish time of the late job, not how late it is.",
+        "D": "Correct: only the job with deadline 9 that ends at 10 is late, by 1."
+      },
+      "topic": "Greedy Algorithms"
+    }
+  ]
+}

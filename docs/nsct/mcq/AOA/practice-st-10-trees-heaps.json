@@ -1,0 +1,1470 @@
+{
+  "course": "AOA",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s10-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "The keys 1, 2, 3, ..., 1023 are inserted in increasing order into a plain BST and, separately, into an AVL tree. A search is then made for 5000, which is not in either tree. How many key comparisons does each search make?",
+      "options": {
+        "A": "1,023 in the plain BST and 10 in the AVL tree",
+        "B": "10 in the plain BST and 10 in the AVL tree",
+        "C": "1,023 in the plain BST and 1,023 in the AVL tree",
+        "D": "512 in the plain BST and 10 in the AVL tree"
+      },
+      "answer": "A",
+      "explanation": "Sorted inserts make the plain BST a chain: every key hangs to the right of the one before, height 1022. A search for 5000 goes right at every node, so it compares with all 1,023 keys. The AVL tree rebalances after each insert; 1023 = 2^10 - 1 keys in increasing order end as a perfect tree of height 9, so the search compares with 9 + 1 = 10 keys.",
+      "why": {
+        "A": "Correct: the chain has 1,023 nodes on the path; the AVL path has 10.",
+        "B": "10 assumes the plain BST is balanced; sorted input makes it a chain.",
+        "C": "The AVL tree rotates after inserts, so it never becomes a chain.",
+        "D": "512 is half the keys, an average idea; the search for 5000 walks the whole chain."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A binary tree has 500 nodes. Counting height in edges (a single node has height 0), what is the smallest height it can have?",
+      "options": {
+        "A": "9",
+        "B": "8",
+        "C": "7",
+        "D": "499"
+      },
+      "answer": "B",
+      "explanation": "A tree of height h holds at most 2^(h+1) - 1 nodes. Height 7 holds at most 255, which is too few. Height 8 holds up to 511, which is enough for 500. The formula gives the same: ceil(log2 501) - 1 = 9 - 1 = 8, which equals floor(log2 500) = 8.",
+      "why": {
+        "A": "9 is the number of levels (8 + 1); the question counts edges.",
+        "B": "Correct: height 8 holds up to 511 nodes, height 7 only 255.",
+        "C": "Height 7 holds at most 2^8 - 1 = 255 nodes, fewer than 500.",
+        "D": "499 is the largest height (a chain), not the smallest."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In a binary tree (the root is at depth 0), what is the largest number of nodes depth 6 can hold, and the largest number a whole tree of height 6 can hold?",
+      "options": {
+        "A": "63 on depth 6, and 127 in the whole tree",
+        "B": "64 on depth 6, and 128 in the whole tree",
+        "C": "64 on depth 6, and 127 in the whole tree",
+        "D": "128 on depth 6, and 255 in the whole tree"
+      },
+      "answer": "C",
+      "explanation": "Each level can at most double the level above it, so depth d holds at most 2^d nodes: 2^6 = 64. The whole tree adds all levels: 1 + 2 + 4 + 8 + 16 + 32 + 64 = 127 = 2^7 - 1.",
+      "why": {
+        "A": "63 = 2^6 - 1 is the total of depths 0 to 5, not the nodes on depth 6.",
+        "B": "The sum 1 + 2 + ... + 64 is 127; the -1 in 2^(h+1) - 1 was dropped.",
+        "C": "Correct: 2^6 = 64 on one level, and 2^7 - 1 = 127 in total.",
+        "D": "These are the figures for depth 7 and height 7, one level too many."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A red-black tree holds 1,000,000 keys. Using the bound h <= 2 log2(n + 1), about how tall can it be at most?",
+      "options": {
+        "A": "About 20",
+        "B": "About 29",
+        "C": "About 1,000",
+        "D": "About 40"
+      },
+      "answer": "D",
+      "explanation": "log2(1,000,001) is about 19.93, so 2 log2(n + 1) is about 39.9: at most about 40. A perfect tree would need about 20 levels, and the AVL bound 1.44 log2 n is about 29. Red-black trees allow taller trees than AVL trees, but still logarithmic.",
+      "why": {
+        "A": "About 20 is log2 n, the height of a perfectly balanced tree, without the factor 2.",
+        "B": "About 29 is the AVL bound 1.44 log2 n, which is stricter than red-black.",
+        "C": "1,000 is the square root of n; red-black heights are logarithmic, not sqrt(n).",
+        "D": "Correct: 2 x 19.93 is about 39.9."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Why is the cost of searching a BST given as O(h), where h is the height, rather than simply O(log n)?",
+      "options": {
+        "A": "Each comparison moves one level down, so at most h + 1 nodes are visited; h is log n only when balanced",
+        "B": "Each comparison halves the keys that are left, so a search always takes about log2 n steps whatever the tree's shape",
+        "C": "A search checks every node on one whole level before it moves down, so the work grows with the height of the tree",
+        "D": "A search may visit every node of the tree, and in any binary tree the height h is the same as the node count n"
+      },
+      "answer": "A",
+      "explanation": "The search follows one root-to-leaf path and does one comparison per node on it, so the number of comparisons is at most h + 1. In a balanced tree h = Theta(log n), giving O(log n). In a skewed tree h can be n - 1, giving O(n). O(h) covers both cases.",
+      "why": {
+        "A": "Correct: the path length is the height, which depends on the shape.",
+        "B": "Halving happens only when the tree is balanced; a chain removes one key per step.",
+        "C": "A BST search takes one node per level, not a whole level of nodes.",
+        "D": "h equals n - 1 only for a chain; a balanced tree has h about log2 n."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "One access in a splay tree can take Theta(n) time, yet splay trees are said to run in O(log n). What does that claim mean?",
+      "options": {
+        "A": "Each single operation is O(log n) in the worst case, because splaying keeps the tree perfectly balanced always",
+        "B": "Any long sequence of m operations costs O(m log n) in total, so the cost per operation averages O(log n)",
+        "C": "Operations are O(log n) only on average over random inputs, the same idea as a randomly built plain BST",
+        "D": "Each operation is O(log n) because splaying rotates only the lower half of the path it has just walked"
+      },
+      "answer": "B",
+      "explanation": "This is an amortised bound. An expensive access rotates the accessed node to the root and roughly halves the depth of the nodes along its path, which makes later accesses cheaper. Over any sequence of m operations on an n-node tree (m >= n), the total is O(m log n), even though one operation alone can be Theta(n).",
+      "why": {
+        "A": "Splay trees are not kept balanced; a single access can still be Theta(n).",
+        "B": "Correct: amortised O(log n) is a bound on the total of any sequence.",
+        "C": "Amortised bounds hold for every sequence, with no assumption of random input.",
+        "D": "Splaying rotates the node all the way to the root, along the whole path."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A binary max-heap holds 1,000 elements in a 0-based array. One more value is inserted. At most how many swaps can its sift-up make?",
+      "options": {
+        "A": "10",
+        "B": "500",
+        "C": "9",
+        "D": "1,000"
+      },
+      "answer": "C",
+      "explanation": "The new value goes to index 1000. The heap now has 1001 elements, so its height is floor(log2 1001) = 9 and the new node is at depth 9 (indexes 511 to 1022 are depth 9). Sift-up makes at most one swap per level on the way to the root: 9 swaps.",
+      "why": {
+        "A": "10 is the number of levels; the number of swaps is the depth, one less.",
+        "B": "500 is about the number of leaves; sift-up climbs one path only.",
+        "C": "Correct: the new node is at depth 9, so at most 9 swaps reach the root.",
+        "D": "Sift-up never visits all elements; it follows the parent links upward."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which sum gives the tight O(n) bound for bottom-up build-heap on n elements?",
+      "options": {
+        "A": "The sum over the n / 2 internal nodes of log2 n each, which comes to (n / 2) log2 n swaps in total",
+        "B": "The sum over depths d of 2^d x d, which grows like n log2 n because most nodes are deep",
+        "C": "The sum over heights h of n / 2^(h+1), which is at most n no matter how far each node moves",
+        "D": "The sum over heights h of (n / 2^(h+1)) x h, which is at most n because the sum of h / 2^h is 2"
+      },
+      "answer": "D",
+      "explanation": "About n / 2^(h+1) nodes have height h, and a sift-down from height h makes at most h swaps. So the total is the sum of h x n / 2^(h+1) = (n / 2) x (sum of h / 2^h) = (n / 2) x 2 = n. The (n/2) log n bound is true but not tight. The 2^d x d sum is the cost of building by repeated inserts.",
+      "why": {
+        "A": "This charges every node the full height log2 n; true, but it gives n log n, not the tight bound.",
+        "B": "Summing depth x 2^d is the sift-up cost of building by n inserts.",
+        "C": "This counts the nodes but drops the factor h, the distance each one sifts.",
+        "D": "Correct: each node pays its height, and the weighted sum stays below n."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A binary heap holds 31 elements, so every level is full. How many of its nodes have height exactly 1 (one level above the leaves)?",
+      "options": {
+        "A": "8",
+        "B": "16",
+        "C": "4",
+        "D": "15"
+      },
+      "answer": "A",
+      "explanation": "31 = 2^5 - 1, so the heap has 5 full levels: 1, 2, 4, 8 and 16 nodes. The 16 nodes on the last level are leaves (height 0). The 8 nodes on the level above have height 1. This matches the bound ceil(n / 2^(h+1)) = ceil(31 / 4) = 8.",
+      "why": {
+        "A": "Correct: the level just above the 16 leaves holds 8 nodes.",
+        "B": "16 is the number of leaves, the nodes of height 0.",
+        "C": "4 nodes have height 2, two levels above the leaves.",
+        "D": "15 is the number of internal nodes, all heights 1 to 4 together."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Tree sort inserts n keys one by one into a plain (unbalanced) BST and then prints an inorder traversal. What is its worst-case time, and when does it happen?",
+      "options": {
+        "A": "Theta(n log n), since the inorder walk is only Theta(n)",
+        "B": "Theta(n^2), when the keys arrive already sorted",
+        "C": "Theta(n), since every node is visited exactly once",
+        "D": "Theta(n^2), when the keys arrive in random order"
+      },
+      "answer": "B",
+      "explanation": "Sorted input makes the BST a chain, so insert number i walks past i - 1 nodes: 0 + 1 + ... + (n - 1) = n(n - 1)/2 = Theta(n^2) comparisons. The inorder walk adds only Theta(n). Random input gives Theta(n log n) on average; a balanced BST gives Theta(n log n) in the worst case.",
+      "why": {
+        "A": "The walk is cheap, but the inserts before it dominate the total.",
+        "B": "Correct: the inserts into a chain cost n(n - 1)/2 comparisons.",
+        "C": "Theta(n) counts only the traversal and ignores the n inserts.",
+        "D": "Random order gives a fairly bushy tree, Theta(n log n) on average."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A student claims: 'After an O(n) build-heap, I can output all n keys in sorted order with only O(n) more work.' What is the best response?",
+      "options": {
+        "A": "Possible: after build-heap the array is already nearly sorted, so a quick scan is enough",
+        "B": "Possible for a max-heap only, since its root already holds the largest of the n keys",
+        "C": "Impossible: that would sort by comparisons in O(n), below the Omega(n log n) lower bound",
+        "D": "Impossible, but only because build-heap itself really takes Theta(n log n) time"
+      },
+      "answer": "C",
+      "explanation": "Build-heap uses comparisons and costs O(n). If O(n) more work could then list the keys in order, the whole thing would be a comparison sort in O(n), which contradicts the Omega(n log n) lower bound. In practice each of the n extract operations costs O(log n), giving heap sort's Theta(n log n).",
+      "why": {
+        "A": "A heap keeps only parent-child order; the array is far from sorted.",
+        "B": "Knowing the maximum gives one key, not the order of the other n - 1.",
+        "C": "Correct: an O(n) comparison sort cannot exist, so the claim is false.",
+        "D": "Build-heap really is O(n); the impossible part is the O(n) output."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What does one single rotation cost in a BST with n nodes, and why?",
+      "options": {
+        "A": "O(k), where k is the size of the rotated subtree, since every node moves",
+        "B": "O(log n): heights of all the ancestors are recomputed inside the rotation",
+        "C": "O(n): the inorder order of the keys must be rebuilt after the rotation",
+        "D": "O(1): it re-links a fixed number of pointers, whatever the subtree sizes"
+      },
+      "answer": "D",
+      "explanation": "A right rotation at y with left child x sets y->left = x->right, x->right = y, and points y's parent at x. That is three link changes and two height updates, the same work for a subtree of 3 nodes or 3 million. The subtrees move as whole blocks, and the inorder sequence does not change.",
+      "why": {
+        "A": "Whole subtrees move by one pointer change; their nodes are not touched.",
+        "B": "Only the two rotated nodes get new heights; ancestors are fixed by the caller.",
+        "C": "A rotation keeps the inorder sequence, so nothing has to be rebuilt.",
+        "D": "Correct: a constant number of links change, so a rotation is O(1)."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which of these balanced-tree operations can need Theta(log n) rotations in the worst case?",
+      "options": {
+        "A": "Deleting a key from an AVL tree",
+        "B": "Inserting a key into an AVL tree",
+        "C": "Inserting a key into a red-black tree",
+        "D": "Deleting a key from a red-black tree"
+      },
+      "answer": "A",
+      "explanation": "An AVL insert needs at most one single or one double rotation, because the rotated subtree gets back its old height. An AVL delete can leave the rotated subtree one level shorter, so the imbalance moves up and may need a rotation at each level: Theta(log n). Red-black insert needs at most 2 rotations and delete at most 3.",
+      "why": {
+        "A": "Correct: after an AVL delete the imbalance can climb all the way to the root.",
+        "B": "An AVL insert is fixed by one single or double rotation at the lowest unbalanced node.",
+        "C": "A red-black insert needs at most 2 rotations; the rest is recolouring.",
+        "D": "A red-black delete needs at most 3 rotations, a constant."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An index holds 500 million keys. Compare a perfectly balanced binary search tree with a B-tree whose nodes have up to 1,000 children (999 keys). How many levels does each need at best?",
+      "options": {
+        "A": "About 29 levels for the binary tree and 9 for the B-tree",
+        "B": "About 29 levels for the binary tree and 3 for the B-tree",
+        "C": "About 9 levels for the binary tree and 3 for the B-tree",
+        "D": "About 500 levels for the binary tree and 1 for the B-tree"
+      },
+      "answer": "B",
+      "explanation": "A binary tree with L levels holds at most 2^L - 1 keys: 2^28 - 1 is about 268 million (too few) and 2^29 - 1 is about 537 million, so 29 levels. A B-tree level multiplies the capacity by 1,000: 2 levels hold 999 x 1,001 = 999,999 keys, 3 levels hold 999 x 1,001,001 = 999,999,999. So 3 levels, about 3 disk reads instead of 29.",
+      "why": {
+        "A": "9 is log base 10 of the key count; the fan-out here is 1,000, not 10.",
+        "B": "Correct: 2^29 - 1 and 1000^3 - 1 are the first capacities above 500 million.",
+        "C": "9 levels of a binary tree hold only 511 keys.",
+        "D": "500 is the key count in millions; it has nothing to do with the height."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A trading system must insert prices, delete prices, and very often read both the lowest and the highest price. Which single structure fits best?",
+      "options": {
+        "A": "One max-heap: the maximum is read in O(1), and the minimum can also be read in O(1)",
+        "B": "A sorted array: min and max are read in O(1), and each insert or delete is also O(1)",
+        "C": "A balanced BST: min and max are at the ends of O(log n) paths, and updates are O(log n)",
+        "D": "One min-heap: deleting the maximum costs O(log n), the same as deleting the minimum"
+      },
+      "answer": "C",
+      "explanation": "A balanced BST keeps full order, so the minimum is the leftmost node and the maximum the rightmost, each O(log n) away, and insert and delete are O(log n). A max-heap knows only its maximum; the minimum is one of about n/2 leaves (O(n)). A sorted array needs O(n) shifting per update.",
+      "why": {
+        "A": "In a max-heap the minimum hides among the leaves, which costs O(n) to find.",
+        "B": "Inserting into a sorted array shifts elements, which costs O(n).",
+        "C": "Correct: full order gives both ends cheaply, and updates stay logarithmic.",
+        "D": "A min-heap knows only the minimum; finding the maximum costs O(n)."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Heap sort (max-heap version) is given n distinct keys that are already in descending order, so the array is already a valid max-heap. What is the running time?",
+      "options": {
+        "A": "Theta(n), since build-heap makes no swaps and every later pass stops after one comparison",
+        "B": "Theta(n^2), since sorted input is the worst case for heap sort, just as it is for quick sort",
+        "C": "Theta(log n), since the root already holds the maximum and nothing further needs to move",
+        "D": "Theta(n log n), since each of the n passes still sifts a new root down about log2 n levels"
+      },
+      "answer": "D",
+      "explanation": "Build-heap makes no swaps here, but the sorting passes still do the work: each pass swaps the root with the last element, and that small element sifts down about log2 of the remaining size levels. Over n passes this is Theta(n log n). Heap sort is not adaptive to sorted input.",
+      "why": {
+        "A": "Only build-heap is cheap; after each swap a small key sits at the root and must sink.",
+        "B": "Heap sort's worst case is Theta(n log n); the n^2 case belongs to quick sort.",
+        "C": "Theta(log n) is less than reading the n keys once.",
+        "D": "Correct: the n extract passes cost Theta(n log n) whatever the input order."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Dijkstra's algorithm runs in O(E + V log V) with a Fibonacci heap but O((V + E) log V) with a binary heap. Which Fibonacci heap costs explain this?",
+      "options": {
+        "A": "Decrease-key is O(1) amortised and extract-min is O(log n) amortised",
+        "B": "Decrease-key and extract-min are both O(1) amortised in a Fibonacci heap",
+        "C": "Decrease-key is O(log n) but extract-min is O(1) amortised in a Fibonacci heap",
+        "D": "Insert is O(log n) amortised and decrease-key is O(1) in the worst case"
+      },
+      "answer": "A",
+      "explanation": "Dijkstra does V extract-min operations and up to E decrease-key operations. A binary heap costs O(log V) for both: O((V + E) log V). A Fibonacci heap makes decrease-key O(1) amortised and keeps extract-min O(log V) amortised: O(E + V log V).",
+      "why": {
+        "A": "Correct: E cheap decrease-keys plus V logarithmic extract-mins.",
+        "B": "If extract-min were O(1) too, the total would be O(V + E), which no heap achieves.",
+        "C": "This swaps the two costs; extract-min is the logarithmic one.",
+        "D": "Fibonacci heap insert is O(1), and its decrease-key bound is amortised, not worst case."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which pair of red-black rules gives the height bound h <= 2 log2(n + 1)?",
+      "options": {
+        "A": "The heights of every node's two subtrees differ by at most one, and the root is black",
+        "B": "Every root-to-NIL path has the same number of black nodes, and no red node has a red child",
+        "C": "Every root-to-NIL path has the same number of red nodes, and every NIL leaf is coloured red",
+        "D": "Each insert recolours the new node black, and every insert ends with one rotation"
+      },
+      "answer": "B",
+      "explanation": "Equal black counts mean a subtree of black-height b holds at least 2^b - 1 keys, so b <= log2(n + 1). No two reds in a row means at least half of any path is black, so the height is at most 2b. Together: h <= 2 log2(n + 1). The height-difference rule belongs to AVL trees.",
+      "why": {
+        "A": "The 'differ by at most one' rule is the AVL rule, not a red-black rule.",
+        "B": "Correct: equal black heights plus no red-red edges give the factor 2.",
+        "C": "Red-black trees fix the number of black nodes, and NIL leaves are black.",
+        "D": "New nodes are coloured red, and many inserts need no rotation at all."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A plain BST was built by inserting n keys in increasing order, so it is a chain. What does a full inorder traversal of it cost?",
+      "options": {
+        "A": "Theta(n^2)",
+        "B": "Theta(n log n)",
+        "C": "Theta(n)",
+        "D": "Theta(log n)"
+      },
+      "answer": "C",
+      "explanation": "An inorder traversal visits each node once and walks each edge once down and once up, whatever the shape. A chain of n nodes has n - 1 edges, so the work is Theta(n). Only searches and inserts suffer from the bad shape; the traversal does not.",
+      "why": {
+        "A": "n^2 is the cost of building the chain by sorted inserts, not of walking it.",
+        "B": "n log n would mean a log n cost per node; the walk is O(1) per node.",
+        "C": "Correct: each of the n nodes is visited once.",
+        "D": "Theta(log n) is less than the n nodes the walk must print."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "The height of a binary heap with n elements is floor(log2 n). For which n does the height first reach 20?",
+      "options": {
+        "A": "n = 1,048,575",
+        "B": "n = 2,097,151",
+        "C": "n = 1,000,000",
+        "D": "n = 1,048,576"
+      },
+      "answer": "D",
+      "explanation": "floor(log2 n) = 20 first when n = 2^20 = 1,048,576. With n = 2^20 - 1 = 1,048,575 the heap has 20 full levels (depths 0 to 19), so its height is 19. The 1,048,576th element starts depth 20.",
+      "why": {
+        "A": "2^20 - 1 elements fill depths 0 to 19 exactly, so the height is still 19.",
+        "B": "2^21 - 1 is the largest n with height 20, not the first.",
+        "C": "log2 1,000,000 is about 19.93, so the height there is 19.",
+        "D": "Correct: 2^20 is the first n with floor(log2 n) = 20."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ program builds a plain BST and prints its height, then the total number of comparisons needed to find every key once (a key at depth d costs d + 1). What does it print?",
+      "code": "struct Node { int key; Node *l, *r; };\nNode* ins(Node* n, int k) {\n    if (!n) return new Node{k, nullptr, nullptr};\n    if (k < n->key) n->l = ins(n->l, k);\n    else n->r = ins(n->r, k);\n    return n;\n}\nint height(Node* n) { return n ? 1 + max(height(n->l), height(n->r)) : -1; }\nint cost(Node* n, int d) {\n    return n ? d + 1 + cost(n->l, d + 1) + cost(n->r, d + 1) : 0;\n}\nint main() {\n    Node* root = nullptr;\n    for (int k : {50, 30, 70, 20, 40, 60, 80, 35, 45, 65})\n        root = ins(root, k);\n    cout << height(root) << \" \" << cost(root, 0);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3 29",
+        "B": "4 29",
+        "C": "3 19",
+        "D": "3 40"
+      },
+      "answer": "A",
+      "explanation": "The tree: 50 at depth 0; 30, 70 at depth 1; 20, 40, 60, 80 at depth 2; 35, 45 (under 40) and 65 (under 60) at depth 3. Height = 3. Cost = 1x1 + 2x2 + 4x3 + 3x4 = 1 + 4 + 12 + 12 = 29, an average of 2.9 comparisons per successful search.",
+      "why": {
+        "A": "Correct: height 3, and 1 + 4 + 12 + 12 = 29 comparisons.",
+        "B": "4 is the number of levels; height() counts edges and returns -1 for empty.",
+        "C": "19 is the sum of depths; each search also compares with the key itself (d + 1).",
+        "D": "40 charges every key the deepest cost of 4; most keys are shallower."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ program tries all 24 insertion orders of the keys 1, 2, 3, 4 into an empty plain BST and counts the orders that give the worst possible height. What does it print?",
+      "code": "struct Node { int key; Node *l, *r; };\nNode* ins(Node* n, int k) {\n    if (!n) return new Node{k, nullptr, nullptr};\n    if (k < n->key) n->l = ins(n->l, k);\n    else n->r = ins(n->r, k);\n    return n;\n}\nint height(Node* n) { return n ? 1 + max(height(n->l), height(n->r)) : -1; }\nint main() {\n    int p[] = {1, 2, 3, 4}, worst = 0;\n    do {\n        Node* r = nullptr;\n        for (int k : p) r = ins(r, k);\n        if (height(r) == 3) worst++;\n    } while (next_permutation(p, p + 4));\n    cout << worst;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "8",
+        "C": "4",
+        "D": "6"
+      },
+      "answer": "B",
+      "explanation": "Height 3 with 4 nodes means a path. Each new key must be the smallest or largest of the keys still to come, otherwise it splits the rest into two sides. So the first three keys each have 2 choices and the last has 1: 2 x 2 x 2 = 8 = 2^(n-1). Examples: 1 2 3 4, 4 3 2 1, 1 4 2 3, 4 1 3 2.",
+      "why": {
+        "A": "2 counts only fully sorted and reverse-sorted orders; zig-zag orders like 1 4 2 3 also make paths.",
+        "B": "Correct: 2 choices for each of the first n - 1 keys, 2^3 = 8.",
+        "C": "4 assumes only the first key can choose; every key but the last has two choices.",
+        "D": "6 is 3!, the orders of three keys; the counting rule is 2^(n-1)."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ AVL insert counts single and double rotations. What does the program print (singles, doubles, final root)?",
+      "code": "struct Node { int key, h; Node *l, *r; };\nint singles = 0, doubles = 0;\nint ht(Node* n) { return n ? n->h : -1; }\nvoid fix(Node* n) { n->h = 1 + max(ht(n->l), ht(n->r)); }\nNode* rotR(Node* y) { Node* x = y->l; y->l = x->r; x->r = y; fix(y); fix(x); return x; }\nNode* rotL(Node* x) { Node* y = x->r; x->r = y->l; y->l = x; fix(x); fix(y); return y; }\nNode* ins(Node* n, int k) {\n    if (!n) return new Node{k, 0, nullptr, nullptr};\n    if (k < n->key) n->l = ins(n->l, k); else n->r = ins(n->r, k);\n    fix(n);\n    int bf = ht(n->l) - ht(n->r);\n    if (bf > 1) {\n        if (k < n->l->key) { singles++; return rotR(n); }\n        doubles++; n->l = rotL(n->l); return rotR(n);\n    }\n    if (bf < -1) {\n        if (k > n->r->key) { singles++; return rotL(n); }\n        doubles++; n->r = rotR(n->r); return rotL(n);\n    }\n    return n;\n}\nint main() {\n    Node* root = nullptr;\n    for (int k : {10, 20, 30, 25, 28, 27}) root = ins(root, k);\n    cout << singles << \" \" << doubles << \" \" << root->key;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3 0 25",
+        "B": "1 2 28",
+        "C": "1 2 25",
+        "D": "2 1 20"
+      },
+      "answer": "C",
+      "explanation": "10, 20, 30: right-right at 10, one single left rotation, root 20. 25 goes under 30's left. 28: under 25's right, so 30 is left-right heavy; a double rotation makes 28 the parent of 25 and 30. 27: goes under 25's right; root 20 is now right-left heavy (27 went into the left side of its right child 28), so a second double rotation makes 25 the root. Totals: 1 single, 2 doubles, root 25.",
+      "why": {
+        "A": "The zig-zag inserts (28, then 27) create LR and RL cases, which need double rotations.",
+        "B": "28 is the root of the right subtree after the last double rotation, not the whole tree.",
+        "C": "Correct: RR at 10, LR at 30, RL at 20; root 25.",
+        "D": "Only the first imbalance (10, 20, 30) is a straight line; the later two are zig-zags."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ program builds a max-heap from the keys 1 to 15 in two ways and counts swaps: first bottom-up build-heap, then 15 inserts with sift-up. What does it print?",
+      "code": "int swaps = 0;\nvoid siftDown(int a[], int i, int n) {          // max-heap\n    while (2 * i + 1 < n) {\n        int c = 2 * i + 1;\n        if (c + 1 < n && a[c + 1] > a[c]) c++;   // larger child\n        if (a[i] >= a[c]) break;\n        swap(a[i], a[c]); swaps++;\n        i = c;\n    }\n}\nint main() {\n    const int n = 15;\n    int a[n], b[n];\n    for (int i = 0; i < n; i++) a[i] = i + 1;\n    for (int i = n / 2 - 1; i >= 0; i--) siftDown(a, i, n);\n    int s1 = swaps; swaps = 0;\n    for (int m = 0; m < n; m++) {              // insert m + 1\n        b[m] = m + 1;\n        int i = m;\n        while (i > 0 && b[(i - 1) / 2] < b[i]) {\n            swap(b[i], b[(i - 1) / 2]); swaps++;\n            i = (i - 1) / 2;\n        }\n    }\n    cout << s1 << \" \" << swaps;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "34 11",
+        "B": "15 60",
+        "C": "11 11",
+        "D": "11 34"
+      },
+      "answer": "D",
+      "explanation": "Ascending keys are the worst case for both. Bottom-up: each node sinks to the bottom, costing its height: 4 nodes x 1 + 2 x 2 + 1 x 3 = 11 = n - log2(n + 1). Inserts: each new key is the largest so far and climbs to the root, costing its depth: 2 x 1 + 4 x 2 + 8 x 3 = 34. Height-weighted sums stay small; depth-weighted sums grow like n log n.",
+      "why": {
+        "A": "This swaps the two: sift-down from low nodes is the cheap method.",
+        "B": "15 x 4 = 60 charges every insert the full height; shallow nodes climb less.",
+        "C": "Bottom-up and insert-based building pay different distances (height vs depth).",
+        "D": "Correct: 11 swaps bottom-up and 34 by inserts."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A naive isBalanced(node) calls height(node->left) and height(node->right), compares them, then calls isBalanced on both children. Each height() call walks its whole subtree. What is the total cost on a perfectly balanced tree with n nodes?",
+      "options": {
+        "A": "Theta(n log n)",
+        "B": "Theta(n)",
+        "C": "Theta(n^2)",
+        "D": "Theta(log^2 n)"
+      },
+      "answer": "A",
+      "explanation": "At each node the two height() calls cost the size of its subtree. In a perfect tree each level's subtrees together hold about n nodes, and there are about log2 n levels, so the total is about n log2 n. Returning the height and the balance flag from one recursive call cuts this to Theta(n).",
+      "why": {
+        "A": "Correct: about n work per level, over log2 n levels.",
+        "B": "Theta(n) needs the height to be returned with the result, not recomputed.",
+        "C": "n^2 would need subtrees of size about n at many levels, as in a chain.",
+        "D": "log^2 n is less than the n nodes the first height() call alone visits."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A 3-ary heap (each node has up to 3 children) is stored in a 0-based array. What does this C++ code print?",
+      "code": "int d = 3, i = 9;\ncout << (i - 1) / d << \" \" << d * i + 1 << \" \" << d * i + d;",
+      "lang": "cpp",
+      "options": {
+        "A": "3 28 30",
+        "B": "2 28 30",
+        "C": "3 27 29",
+        "D": "4 18 19"
+      },
+      "answer": "B",
+      "explanation": "In a 0-based d-ary heap the children of i are d*i + 1 to d*i + d and the parent is (i - 1) / d. For i = 9: parent (9 - 1) / 3 = 2 (integer division), first child 28, last child 30. The tree is about log3 n tall instead of log2 n.",
+      "why": {
+        "A": "3 is 9 / 3, the 1-based style parent; 0-based needs (i - 1) / d.",
+        "B": "Correct: parent 2, children 28 to 30.",
+        "C": "27 and 29 use d*i and d*i + 2, the 1-based style child indexes.",
+        "D": "18 and 19 are binary-heap children 2i and 2i + 1."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A binary heap is replaced by a 4-ary heap (4 children per node). How do the worst-case costs of insert and extract-min change?",
+      "options": {
+        "A": "Both become O(log4 n), since the height is halved and nothing else changes",
+        "B": "Insert rises to O(4 log4 n); extract-min drops to O(log4 n) comparisons",
+        "C": "Insert drops to O(log4 n) levels; extract-min becomes O(4 log4 n) comparisons",
+        "D": "Both stay exactly O(log2 n) comparisons, because the array layout is unchanged"
+      },
+      "answer": "C",
+      "explanation": "The height becomes about log4 n = (log2 n)/2. Sift-up compares with one parent per level, so insert gets cheaper. Sift-down must find the smallest of 4 children per level (3 comparisons) plus one more, so extract-min costs about 4 log4 n = 2 log2 n comparisons. That trade suits algorithms with many inserts or decrease-keys.",
+      "why": {
+        "A": "Sift-down must still examine every child at each level, so extract does not shrink.",
+        "B": "This reverses the effect: sift-up compares one parent, sift-down several children.",
+        "C": "Correct: fewer levels for sift-up, but more children to check in sift-down.",
+        "D": "The fan-out changes both the height and the work per level."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "extract-max is run on a full max-heap of 1,023 elements. The sift-down uses 2 comparisons per level (pick the larger child, then compare it with the moving key). At most how many comparisons does it make?",
+      "options": {
+        "A": "9",
+        "B": "10",
+        "C": "20",
+        "D": "18"
+      },
+      "answer": "D",
+      "explanation": "After the root is removed, the last element moves to the root of a 1,022-element heap. Its height is floor(log2 1022) = 9, so the key can sink 9 levels. Along a worst path every node still has two children, so each level costs 2 comparisons: 9 x 2 = 18.",
+      "why": {
+        "A": "9 counts the swaps; each level also needs a comparison between the two children.",
+        "B": "10 is the number of levels, and it still counts one comparison per level.",
+        "C": "20 uses 10 levels; after the removal the heap's height is 9.",
+        "D": "Correct: 9 levels x 2 comparisons."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Two binary min-heaps with n and m elements must be merged into one heap. Which method is fastest in the worst case?",
+      "options": {
+        "A": "Join the two arrays and run bottom-up build-heap: O(n + m)",
+        "B": "Insert the m items into the larger heap one at a time: O(m)",
+        "C": "Make the smaller root a child of the larger root: O(1)",
+        "D": "Extract all items and insert them into a new heap: O(n + m)"
+      },
+      "answer": "A",
+      "explanation": "Concatenating takes O(n + m) and build-heap on n + m elements takes O(n + m). Inserting m items costs O(m log(n + m)). Linking roots breaks the complete-tree shape the array needs. Extracting everything costs O((n + m) log(n + m)). A heap with fast melds (binomial, leftist, Fibonacci) is needed for better than linear.",
+      "why": {
+        "A": "Correct: build-heap on the joined array is linear.",
+        "B": "Each insert costs O(log(n + m)), so m inserts are O(m log(n + m)), not O(m).",
+        "C": "A binary heap must stay a complete tree in an array; linking roots breaks that.",
+        "D": "Each extract is O(log), so this costs O((n + m) log(n + m)), not linear."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ program builds a BST from a sorted array of 100 keys by making the middle element the root and recursing on both halves. It counts every call to build, including calls on empty ranges. What does it print?",
+      "code": "struct Node { int key; Node *l, *r; };\nint calls = 0;\nNode* build(int a[], int lo, int hi) {\n    calls++;\n    if (lo > hi) return nullptr;\n    int mid = (lo + hi) / 2;\n    return new Node{a[mid], build(a, lo, mid - 1), build(a, mid + 1, hi)};\n}\nint height(Node* n) { return n ? 1 + max(height(n->l), height(n->r)) : -1; }\nint main() {\n    int a[100];\n    for (int i = 0; i < 100; i++) a[i] = i + 1;\n    Node* root = build(a, 0, 99);\n    cout << calls << \" \" << height(root);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "100 6",
+        "B": "201 6",
+        "C": "201 7",
+        "D": "664 6"
+      },
+      "answer": "B",
+      "explanation": "Each of the 100 keys gets one call that creates its node. Every node has two child slots, and the 101 empty slots each cost one more call: 100 + 101 = 201 calls, so the build is Theta(n). Halving gives the smallest possible height, floor(log2 100) = 6.",
+      "why": {
+        "A": "100 forgets the calls on empty ranges, one per empty child slot.",
+        "B": "Correct: 2n + 1 calls and height floor(log2 100) = 6.",
+        "C": "7 is the number of levels; height() counts edges.",
+        "D": "664 is about n log2 n; each key is handled once, so the build is linear."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ program counts how many nodes of a 20-element binary heap have each height 0 to 4. What does it print?",
+      "code": "int heightOf(int i, int n) {          // height of node i in an n-node heap\n    if (2 * i + 1 >= n) return 0;     // leaf\n    int h = heightOf(2 * i + 1, n);\n    if (2 * i + 2 < n) h = max(h, heightOf(2 * i + 2, n));\n    return h + 1;\n}\nint main() {\n    int n = 20, cnt[5] = {0};\n    for (int i = 0; i < n; i++) cnt[heightOf(i, n)]++;\n    for (int h = 0; h < 5; h++) cout << cnt[h] << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "10 5 3 2 1",
+        "B": "8 4 4 2 1",
+        "C": "10 5 3 1 1",
+        "D": "10 6 2 1 1"
+      },
+      "answer": "C",
+      "explanation": "Indexes 10 to 19 are leaves (10 nodes). Indexes 5 to 9 have only leaf children (height 1, 5 nodes). Indexes 2, 3, 4 have height 2. Index 1 has height 3 (its subtree reaches 15 to 19 at depth 4), and index 0 has height 4. The counts stay under ceil(n / 2^(h+1)) = 10, 5, 3, 2, 1, which is the bound used in the build-heap proof.",
+      "why": {
+        "A": "This is the bound ceil(n/2^(h+1)); index 2's subtree reaches only depth 3, so only index 1 has height 3.",
+        "B": "This fits a heap whose last level holds 8 nodes; with 20 nodes, indexes 10 to 19 (10 nodes) are leaves.",
+        "C": "Correct: 10 leaves, then 5, 3, 1 and the root.",
+        "D": "Index 4 has height 2 (path 4, 9, 19), so only indexes 5 to 9 have height 1."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A student writes build-heap with the loop running from the top down. What does this C++ program print (is_heap prints 1 for a valid max-heap, 0 otherwise)?",
+      "code": "int swaps = 0;\nvoid siftDown(int a[], int i, int n) {          // max-heap\n    while (2 * i + 1 < n) {\n        int c = 2 * i + 1;\n        if (c + 1 < n && a[c + 1] > a[c]) c++;   // larger child\n        if (a[i] >= a[c]) break;\n        swap(a[i], a[c]); swaps++;\n        i = c;\n    }\n}\nint main() {\n    int a[] = {1, 2, 3, 4, 5, 6, 7}, n = 7;\n    for (int i = 0; i <= n / 2 - 1; i++)   // top-down\n        siftDown(a, i, n);\n    for (int x : a) cout << x << \" \";\n    cout << is_heap(a, a + n);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "7 5 6 4 2 1 3 1",
+        "B": "3 5 7 4 2 6 1 1",
+        "C": "7 2 6 4 5 1 3 0",
+        "D": "3 5 7 4 2 6 1 0"
+      },
+      "answer": "D",
+      "explanation": "i = 0: 1 sinks below 3 and then below 7, giving [3, 2, 7, 4, 5, 6, 1]. i = 1: 2 swaps with 5: [3, 5, 7, 4, 2, 6, 1]. i = 2: 7 is larger than 6 and 1, no change. The root 3 is smaller than its children 5 and 7, so it is not a heap. Sift-down at i needs both subtrees to be heaps already, which only the bottom-up order guarantees.",
+      "why": {
+        "A": "This is the correct bottom-up result, from looping i from n/2 - 1 down to 0.",
+        "B": "The array is right, but 3 at the root is below 5 and 7, so is_heap gives 0.",
+        "C": "This assumes 7 still reaches the root; top-down sift-down never moves keys upward more than one level.",
+        "D": "Correct: the large keys rise only one level, and the root is left at 3."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A build-heap loop starts at i = n - 1 instead of i = n/2 - 1, still going down to 0. What is the effect?",
+      "options": {
+        "A": "Still correct and still O(n): the extra n/2 calls are on leaves and return at once",
+        "B": "Still correct, but now O(n log n), because twice as many nodes are sifted down",
+        "C": "Incorrect: leaves are sifted before their parents, so the order is broken",
+        "D": "Incorrect: index n - 1 has no parent, so the first call reads past the array"
+      },
+      "answer": "A",
+      "explanation": "Indexes n/2 to n - 1 are leaves. siftDown on a leaf finds no child and returns after one check, so the extra calls add only about n/2 x O(1). The internal nodes are still processed bottom-up, so the result is the same heap, built in O(n).",
+      "why": {
+        "A": "Correct: leaf calls are O(1) each and change nothing.",
+        "B": "Leaves sift zero levels, so doubling the calls adds only O(n).",
+        "C": "Bottom-up order still holds: every node is handled after all its descendants.",
+        "D": "siftDown looks at children, not parents, and a leaf has none, so nothing is read out of range."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "An AVL tree holds 100 keys. Counting height in edges, which heights are possible? (The fewest nodes in an AVL tree of height h are 1, 2, 4, 7, 12, 20, 33, 54, 88, 143 for h = 0 to 9.)",
+      "options": {
+        "A": "Any height from 6 to 9",
+        "B": "Any height from 6 to 8",
+        "C": "Any height from 7 to 8",
+        "D": "Any height from 6 to 99"
+      },
+      "answer": "B",
+      "explanation": "Smallest: a binary tree of height 5 holds at most 63 nodes, so the height is at least floor(log2 100) = 6. Largest: the tallest AVL tree with 100 nodes has the biggest h with N(h) <= 100. N(8) = 88 <= 100 but N(9) = 143 > 100, so at most 8.",
+      "why": {
+        "A": "Height 9 needs at least 143 nodes, more than 100.",
+        "B": "Correct: at least 6 (63 nodes are too few for height 5) and at most 8 (N(9) = 143).",
+        "C": "Height 6 is possible: 100 nodes fit in the 127 places of height 6.",
+        "D": "99 is a chain, which the AVL balance rule never allows."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In a max-heap of n elements, the key at a known index i is decreased. How is the heap repaired, and what does it cost?",
+      "options": {
+        "A": "Sift the key up, swapping with its parent: O(log n) in all",
+        "B": "Run build-heap on the whole array again: O(n) in all",
+        "C": "Sift the key down, swapping with its larger child: O(log n)",
+        "D": "Nothing is needed: a smaller key never breaks a max-heap"
+      },
+      "answer": "C",
+      "explanation": "A smaller key cannot be larger than its parent, so the link upward is still fine. It may now be smaller than a child, so it must sink: swap with the larger child until both children are smaller. That is at most one swap per level, O(log n). Increasing a key in a max-heap is the mirror case: sift up.",
+      "why": {
+        "A": "Sift-up fixes an increased key; a decreased key is still below its parent.",
+        "B": "Rebuilding works but costs O(n); only one path needs repair.",
+        "C": "Correct: the problem is below the key, so it sinks, one level per swap.",
+        "D": "The smaller key may now be below one of its children, which breaks the rule."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "n distinct keys are inserted into a plain BST in a random order. How does the average number of comparisons in a successful search grow?",
+      "options": {
+        "A": "Like n/2, the same as a linear search, because no rebalancing is done",
+        "B": "Like log2 n exactly, because random input always builds a perfect tree",
+        "C": "Like sqrt(n), because about half of the inserts go to each side",
+        "D": "Like 2 ln n, about 1.39 log2 n: roughly 39% more than a perfect tree"
+      },
+      "answer": "D",
+      "explanation": "For a random insertion order the average successful search costs about 2 ln n comparisons (more exactly 2(1 + 1/n)H_n - 3, where H_n is the harmonic number). Since 2 ln n = 2 ln 2 x log2 n, this is about 1.39 log2 n. Random BSTs are good on average; the danger is non-random, sorted input.",
+      "why": {
+        "A": "n/2 happens only for degenerate (sorted) orders, not for random ones.",
+        "B": "A random tree is not perfect; its average depth is about 39% larger.",
+        "C": "Even splits at each step lead to a logarithmic depth, not sqrt(n).",
+        "D": "Correct: 2 ln n = 1.386 log2 n on average."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ search in a min-heap skips any subtree whose root is already larger than the key. What does the program print?",
+      "code": "int visits = 0;\nbool find(int a[], int n, int i, int x) {\n    if (i >= n) return false;\n    visits++;\n    if (a[i] == x) return true;\n    if (a[i] > x) return false;        // whole subtree is larger: skip it\n    return find(a, n, 2 * i + 1, x) || find(a, n, 2 * i + 2, x);\n}\nint main() {\n    int a[15];\n    for (int i = 0; i < 15; i++) a[i] = i + 1;   // 1..15 is a valid min-heap\n    find(a, 15, 0, 99);\n    int v1 = visits; visits = 0;\n    find(a, 15, 0, 0);\n    cout << v1 << \" \" << visits;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "15 1",
+        "B": "4 1",
+        "C": "8 1",
+        "D": "15 15"
+      },
+      "answer": "A",
+      "explanation": "Searching for 99: every key is smaller than 99, so no subtree can be skipped and all 15 nodes are visited. Searching for 0: the root 1 is already larger than 0, so the whole heap is skipped after 1 visit. Pruning helps for small keys, but the worst case is still O(n).",
+      "why": {
+        "A": "Correct: no pruning for 99 (15 visits), instant pruning for 0 (1 visit).",
+        "B": "4 is one root-to-leaf path; heap order does not say which child to follow.",
+        "C": "8 is the number of leaves; the search must still pass through the internal nodes.",
+        "D": "For 0 the root is already larger, so its whole subtree is skipped."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Each node of this C++ BST stores the size of its subtree. select(root, k) returns the k-th smallest key and counts the nodes it visits. What does the program print?",
+      "code": "struct Node { int key, size; Node *l, *r; };\nint sz(Node* n) { return n ? n->size : 0; }\nNode* ins(Node* n, int k) {\n    if (!n) return new Node{k, 1, nullptr, nullptr};\n    if (k < n->key) n->l = ins(n->l, k); else n->r = ins(n->r, k);\n    n->size++;\n    return n;\n}\nint visited = 0;\nint select(Node* n, int k) {          // k-th smallest, k starts at 1\n    visited++;\n    int left = sz(n->l);\n    if (k <= left) return select(n->l, k);\n    if (k == left + 1) return n->key;\n    return select(n->r, k - left - 1);\n}\nint main() {\n    Node* root = nullptr;\n    for (int k : {50, 30, 70, 20, 40, 60, 80}) root = ins(root, k);\n    cout << select(root, 5) << \" \" << visited;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "60 5",
+        "B": "60 3",
+        "C": "70 2",
+        "D": "40 3"
+      },
+      "answer": "B",
+      "explanation": "At 50 the left subtree has 3 keys, so k = 5 > 3 + 1 and the search goes right with k = 5 - 4 = 1. At 70 the left subtree (60) has 1 key and k = 1 <= 1, so it goes left. At 60 the left size is 0 and k = 1 = 0 + 1, so 60 is the answer. 3 nodes visited: O(h), not O(k).",
+      "why": {
+        "A": "5 visits is an inorder walk counting keys; the sizes let select skip the left subtree.",
+        "B": "Correct: 50, 70, 60 are visited and 60 is the 5th smallest.",
+        "C": "70 forgets to subtract the 4 keys already skipped (3 on the left plus the root).",
+        "D": "40 is the 4th smallest; it is not even on the path select follows."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A B-tree of order 4 (each node has at most 3 keys and 4 children; each non-root node has at least 2 children) has exactly 3 levels. What are the largest and smallest numbers of keys it can hold?",
+      "options": {
+        "A": "64 and 8",
+        "B": "21 and 7",
+        "C": "63 and 7",
+        "D": "63 and 3"
+      },
+      "answer": "C",
+      "explanation": "Largest: 1 + 4 + 16 = 21 nodes, each full with 3 keys: 63 = 4^3 - 1. Smallest: the root needs only 1 key (2 children); each non-root node needs at least 2 children, so 1 key. That gives 1 + 2 + 4 = 7 nodes with 1 key each: 7 keys.",
+      "why": {
+        "A": "These count children slots (4^3 and 2^3); the key counts are one less.",
+        "B": "21 is the number of nodes in the full tree, not the number of keys.",
+        "C": "Correct: 21 full nodes give 63 keys; the thinnest tree has 7 one-key nodes.",
+        "D": "3 counts one key per level; the levels below the root have at least 2 and 4 nodes."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In a red-black tree, the black-height of a node counts the black nodes on any path from it down to a NIL leaf, not counting the node itself but counting the NIL. The root has black-height 5. What is the fewest number of keys the tree can hold?",
+      "options": {
+        "A": "32",
+        "B": "63",
+        "C": "5",
+        "D": "31"
+      },
+      "answer": "D",
+      "explanation": "A subtree whose root has black-height b holds at least 2^b - 1 keys (proved by induction: each child has black-height at least b - 1). For b = 5 that is 2^5 - 1 = 31, reached by a perfect all-black tree of height 4. This is the step that gives n >= 2^b - 1, so b <= log2(n + 1).",
+      "why": {
+        "A": "32 = 2^5 counts the NIL leaves of the all-black tree, not its keys.",
+        "B": "63 = 2^6 - 1 would be black-height 6, one too many.",
+        "C": "5 counts only the black nodes on one path, not the whole tree.",
+        "D": "Correct: at least 2^5 - 1 = 31 keys."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Bottom-up build-heap is O(n). Why does the same style of argument fail for building a heap by n inserts, which is Theta(n log n) in the worst case?",
+      "options": {
+        "A": "Sift-up costs a node's depth, and most nodes are deep: about n/2 sit on the last level",
+        "B": "Sift-up costs a node's height, and most nodes are tall: about n/2 sit near the root",
+        "C": "Each insert first copies the whole array to make room, so it costs O(n) every time",
+        "D": "Sift-up compares with both children at every level, doubling the work of sift-down"
+      },
+      "answer": "A",
+      "explanation": "Sift-down from a node costs at most its height, and most nodes have small height, so the sum is O(n). Sift-up from a new node costs at most its depth, and about half of all nodes are at depth floor(log2 n). In the worst case (each key larger than all before it) those n/2 inserts each climb about log2 n levels: Theta(n log n).",
+      "why": {
+        "A": "Correct: distance is depth for sift-up, and the deep level holds half the nodes.",
+        "B": "Few nodes are near the root; this reverses where the nodes are.",
+        "C": "A heap array grows by one slot at the end; no copy is needed per insert.",
+        "D": "Sift-up compares with one parent per level; sift-down is the one that checks children."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "The keys 1 to 1,023 arrive in increasing order. In the worst case, how many swaps does building a max-heap take by 1,023 inserts, compared with bottom-up build-heap on the same array?",
+      "options": {
+        "A": "1,013 by inserts and 8,194 bottom-up",
+        "B": "8,194 by inserts and 1,013 bottom-up",
+        "C": "10,230 by inserts and 1,013 bottom-up",
+        "D": "8,194 by inserts and 4,599 bottom-up"
+      },
+      "answer": "B",
+      "explanation": "Inserts: each key climbs to the root, so it pays its depth. Depth d holds 2^d nodes: 0x1 + 1x2 + 2x4 + ... + 9x512 = (10 - 2) x 2^10 + 2 = 8,194. Bottom-up: each node sinks to the bottom, paying its height: 512x0 + 256x1 + 128x2 + ... + 1x9 = n - log2(n + 1) = 1,023 - 10 = 1,013.",
+      "why": {
+        "A": "This swaps the methods; bottom-up is the cheaper one.",
+        "B": "Correct: depth-weighted 8,194 against height-weighted 1,013.",
+        "C": "10,230 charges all 1,023 inserts 10 swaps; shallow nodes climb less and depth 9 is the deepest.",
+        "D": "4,599 charges each of the 511 internal nodes the full height 9, the loose bound."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A balanced BST with parent pointers holds n keys. A loop starts at the minimum and calls successor() n - 1 times to visit every key in order. One successor() call can cost O(log n). What is the tightest bound for the whole loop?",
+      "options": {
+        "A": "Theta(n log n): each of the n - 1 calls costs up to log n, so the bound is tight",
+        "B": "Theta(n h): every call walks the full height h, so the total is n times h",
+        "C": "Theta(n): each edge is walked at most once down and once up over the whole loop",
+        "D": "Theta(log n): the loop just follows one path from the minimum to the maximum"
+      },
+      "answer": "C",
+      "explanation": "A successor call either goes down into a right subtree or climbs up past finished ancestors. Over the whole in-order walk, each edge is used once going down and once going up, so the total is at most 2(n - 1) moves: Theta(n). The expensive calls are paid for by the many cheap ones, so the amortised cost per call is O(1).",
+      "why": {
+        "A": "n log n multiplies the worst single call by n, but expensive calls are rare.",
+        "B": "Most successor calls take one step; only a few walk the full height.",
+        "C": "Correct: the aggregate count of edge moves is linear.",
+        "D": "The walk must reach all n keys, so it cannot be less than Theta(n)."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A min-heap holds n = 1,000,000 keys. The 10th smallest is needed and the heap must not be changed. Which method is fastest?",
+      "options": {
+        "A": "Call extract-min 10 times on the big heap and then insert the 10 keys back again afterwards: O(k log n)",
+        "B": "Read the element at index k - 1 = 9, since a heap keeps its first k elements in sorted order: O(1)",
+        "C": "Sort the first 2^k - 1 elements, since the k-th smallest is always within the top k levels: O(2^k)",
+        "D": "Pop k times from a small helper heap of candidates (the root first, then each popped node's children): O(k log k)"
+      },
+      "answer": "D",
+      "explanation": "The k-th smallest lies within depth k - 1, and a node can only be among the k smallest after its parent is. The helper heap starts with the root; each pop removes the next smallest and pushes its two children, so it never holds more than k + 1 candidates. k pops cost O(k log k), independent of n. Extracting from the big heap costs O(k log n) and changes it.",
+      "why": {
+        "A": "This works but costs O(k log n) and temporarily changes the heap.",
+        "B": "Heap order is only parent-child; index 9 can hold a much larger key.",
+        "C": "The top k levels hold up to 2^k - 1 elements; sorting them is far slower than O(k log k).",
+        "D": "Correct: candidates grow by at most one per pop, so each step is O(log k)."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ AVL insert counts single and double rotations. What does the program print (singles, doubles, final height)?",
+      "code": "struct Node { int key, h; Node *l, *r; };\nint singles = 0, doubles = 0;\nint ht(Node* n) { return n ? n->h : -1; }\nvoid fix(Node* n) { n->h = 1 + max(ht(n->l), ht(n->r)); }\nNode* rotR(Node* y) { Node* x = y->l; y->l = x->r; x->r = y; fix(y); fix(x); return x; }\nNode* rotL(Node* x) { Node* y = x->r; x->r = y->l; y->l = x; fix(x); fix(y); return y; }\nNode* ins(Node* n, int k) {\n    if (!n) return new Node{k, 0, nullptr, nullptr};\n    if (k < n->key) n->l = ins(n->l, k); else n->r = ins(n->r, k);\n    fix(n);\n    int bf = ht(n->l) - ht(n->r);\n    if (bf > 1) {\n        if (k < n->l->key) { singles++; return rotR(n); }\n        doubles++; n->l = rotL(n->l); return rotR(n);\n    }\n    if (bf < -1) {\n        if (k > n->r->key) { singles++; return rotL(n); }\n        doubles++; n->r = rotR(n->r); return rotL(n);\n    }\n    return n;\n}\nint main() {\n    Node* root = nullptr;\n    for (int k : {40, 20, 10, 30, 25, 35, 50, 60, 70}) root = ins(root, k);\n    cout << singles << \" \" << doubles << \" \" << ht(root);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "4 0 3",
+        "B": "2 2 3",
+        "C": "4 0 4",
+        "D": "3 1 3"
+      },
+      "answer": "A",
+      "explanation": "40, 20, 10: LL at 40, single right rotation, root 20. 30, 25: 25 goes left of 30 under 40, so 40 is LL heavy: single right rotation, 30 replaces 40. 35: lands in the right side of 20's right child 30, so 20 is RR heavy: single left rotation, root 30. 50, 60, 70: 70 makes 50 RR heavy: single left rotation. 4 single rotations, no doubles, height 3 for 9 nodes.",
+      "why": {
+        "A": "Correct: LL, LL, RR, RR; the tree ends with height 3.",
+        "B": "30 and 35 look like zig-zags, but each lands on the outer side of the unbalanced node's child.",
+        "C": "Height 4 is the plain-BST shape; the rotations keep this AVL tree at height 3.",
+        "D": "35 goes into the right subtree of 30, which is the right child of 20, so it is an RR case, not RL."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "The fewest nodes in an AVL tree of height h satisfy N(h) = N(h - 1) + N(h - 2) + 1 with N(0) = 1, N(1) = 2, which gives N(h) = F(h + 3) - 1 (F is Fibonacci, F(1) = F(2) = 1). What is the exact largest height of an AVL tree with 1,000,000 nodes?",
+      "options": {
+        "A": "28",
+        "B": "27",
+        "C": "19",
+        "D": "39"
+      },
+      "answer": "B",
+      "explanation": "We need the largest h with N(h) <= 1,000,000. F(30) = 832,040 and F(31) = 1,346,269. So N(27) = F(30) - 1 = 832,039 <= 1,000,000, but N(28) = F(31) - 1 = 1,346,268 > 1,000,000. The largest height is 27, a little under the 1.44 log2 n estimate of about 28.7.",
+      "why": {
+        "A": "28 rounds down the estimate 1.44 log2 n = 28.7; the exact recurrence gives 27.",
+        "B": "Correct: N(27) = 832,039 fits and N(28) = 1,346,268 does not.",
+        "C": "19 is floor(log2 n), the smallest height, not the largest.",
+        "D": "39 is the red-black bound 2 log2(n + 1); AVL trees are stricter."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Where does the constant 1.44 in the AVL height bound h <= 1.44 log2 n come from?",
+      "options": {
+        "A": "It is the square root of 2, from the at-most-one height difference between two siblings",
+        "B": "It is log2 3 - 0.14, from the three possible balance factors -1, 0 and +1 at each node",
+        "C": "It is 1 / log2 phi, where phi = 1.618 is the growth rate of the minimum node counts N(h)",
+        "D": "It is 2 ln 2, the ratio between a random BST's depth and the depth of a perfect tree"
+      },
+      "answer": "C",
+      "explanation": "The thinnest AVL tree of height h has N(h) = N(h - 1) + N(h - 2) + 1 nodes, which grows like phi^h with phi = (1 + sqrt 5)/2 = 1.618. So n >= phi^h, which gives h <= log_phi n = log2 n / log2 phi, and 1 / log2 1.618 = 1.4404.",
+      "why": {
+        "A": "sqrt(2) = 1.414 is close in value, but no square root appears in the proof.",
+        "B": "log2 3 = 1.585; the number of balance factors does not enter the bound.",
+        "C": "Correct: 1 / log2 1.618 = 1.44.",
+        "D": "2 ln 2 = 1.386 is the random-BST average-depth factor, a different result."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Bottom-up build-heap runs on 1,000,000 keys in increasing order, turning them into a max-heap. About how many swaps does it make?",
+      "options": {
+        "A": "About 10,000,000",
+        "B": "About 20,000,000",
+        "C": "Exactly 500,000",
+        "D": "Under 1,000,000"
+      },
+      "answer": "D",
+      "explanation": "Increasing order is the worst case: every internal node sinks to the bottom, paying its height. The total is the sum of heights, which is less than n; for n = 1,000,000 it is 999,988 swaps. The loose bound (n/2) log2 n is about 10 million, and n log2 n is about 20 million.",
+      "why": {
+        "A": "10 million is the loose bound (n/2) log2 n, not the actual count.",
+        "B": "20 million is n log2 n, the cost of building by inserts or of heap sort.",
+        "C": "500,000 is the number of internal nodes; many of them sink several levels.",
+        "D": "Correct: the sum of node heights stays below n (999,988 here)."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "An AVL tree is extended so that every node also stores the size of its subtree. Which statement about the extended tree is correct?",
+      "options": {
+        "A": "k-th smallest and rank queries take O(log n), and each rotation updates the sizes in O(1)",
+        "B": "k-th smallest takes O(k), because the k smallest keys must still be walked in order",
+        "C": "Rotations now take O(n), because every size in the rotated subtrees must be recomputed",
+        "D": "Rank queries take O(log n), but inserts become O(n) because all sizes change each time"
+      },
+      "answer": "A",
+      "explanation": "select and rank follow one root-to-leaf path, using the left subtree size to choose a side, so they are O(h) = O(log n). An insert adds 1 to the sizes on its path, O(log n). A rotation changes the subtrees of only the two rotated nodes, and their new sizes follow from their children's sizes in O(1).",
+      "why": {
+        "A": "Correct: one path for queries, two O(1) size fixes per rotation.",
+        "B": "The sizes let select skip whole subtrees, so it never walks k keys.",
+        "C": "Only the two rotated nodes get new subtrees; all other sizes stay the same.",
+        "D": "An insert changes only the sizes on the path it walked, O(log n) of them."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A scheduler often merges (melds) two priority queues of about n jobs each, and must do it in O(log n). Which structure supports this?",
+      "options": {
+        "A": "A binary heap, which melds by appending one array to the other in O(log n)",
+        "B": "A binomial or leftist heap, which melds in O(log n) along short right spines",
+        "C": "A sorted linked list, which melds in O(log n) by binary search on the nodes",
+        "D": "An AVL tree, which melds in O(log n) by linking one root under the other root"
+      },
+      "answer": "B",
+      "explanation": "Binomial heaps meld like adding binary numbers, and leftist heaps merge along right spines of length O(log n); both meld in O(log n). A binary heap must stay a complete array, so melding costs O(n). A linked list cannot be binary searched, and merging two sorted lists is O(n). Joining two AVL trees with overlapping keys is not a simple link.",
+      "why": {
+        "A": "A binary heap needs build-heap after appending, which is O(n).",
+        "B": "Correct: these heaps are designed for O(log n) melds.",
+        "C": "Linked lists have no random access, and merging them is linear.",
+        "D": "Linking roots breaks both the BST order and the AVL balance when key ranges overlap."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A B-tree has minimum degree t = 50: every node holds at most 99 keys (100 children), and every non-root node holds at least 49 keys (50 children). It stores 10,000,000 keys. How many levels can it have?",
+      "options": {
+        "A": "3 when full, and up to 5 when thin",
+        "B": "4 when full, and up to 6 when thin",
+        "C": "Exactly 4, however full the nodes are",
+        "D": "About 24, as for a balanced binary tree"
+      },
+      "answer": "C",
+      "explanation": "Fullest: L levels hold at most 100^L - 1 keys. 3 levels hold 999,999 (too few) and 4 levels hold 99,999,999, so at least 4. Thinnest: the root has 1 key and 2 children, each other node has 49 keys and 50 children, so L levels hold at least 2 x 50^(L-1) - 1 keys. 5 levels would need at least 12,499,999 keys, more than 10,000,000. So exactly 4 levels.",
+      "why": {
+        "A": "3 full levels hold only 999,999 keys.",
+        "B": "Even 5 thin levels already need 12,499,999 keys, more than are stored.",
+        "C": "Correct: at least 4 levels by capacity, at most 4 by the minimum fill.",
+        "D": "log2 of 10 million is about 23; a B-tree's fan-out of 50 to 100 makes it far shorter."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A binary heap is stored in a vector that doubles its capacity whenever it is full. What are the worst-case and amortised costs of one push?",
+      "options": {
+        "A": "Worst case O(log n), since copying is free; amortised O(log n) too",
+        "B": "Worst case O(n) when a resize copies the array; amortised O(1) only",
+        "C": "Worst case O(log n); amortised O(1), since sift-up rarely moves far",
+        "D": "Worst case O(n) when a resize copies the array; amortised O(log n)"
+      },
+      "answer": "D",
+      "explanation": "A push that triggers a resize copies all n elements: O(n). Doubling makes the total copying over n pushes at most 1 + 2 + 4 + ... < 2n, which is O(1) amortised. The sift-up still costs O(log n) in the worst case, so the amortised cost of a push is O(1) + O(log n) = O(log n).",
+      "why": {
+        "A": "A resize really copies every element, so one push can cost O(n).",
+        "B": "Copying averages O(1), but sift-up can still climb log2 n levels each time.",
+        "C": "A push that triggers a resize copies n elements, so the worst case is O(n).",
+        "D": "Correct: copying is O(1) amortised, sift-up stays O(log n)."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Building a heap from n unsorted keys takes O(n), but building a BST from n unsorted keys needs Omega(n log n) comparisons in the worst case. Why the difference?",
+      "options": {
+        "A": "A BST stores the full sorted order, which an inorder walk reads out; a heap stores only a partial order",
+        "B": "A BST needs pointers while a heap uses a plain array, and following pointers costs an extra factor of log n",
+        "C": "A BST must be rebalanced after every insert, and rebalancing costs log n even when nothing moves",
+        "D": "A heap is built bottom-up while a BST is built top-down, and top-down building is always slower"
+      },
+      "answer": "A",
+      "explanation": "An inorder walk of any BST lists its keys in sorted order in O(n). So if a BST could be built with o(n log n) comparisons, we could sort by comparisons in o(n log n), which is impossible. A heap fixes only parent-child order, which leaves many orders possible, so less information is needed and O(n) comparisons suffice.",
+      "why": {
+        "A": "Correct: full order costs Omega(n log n) comparisons; partial order does not.",
+        "B": "Pointers cost memory and time, but the bound counts comparisons, not pointer steps.",
+        "C": "The bound holds for any BST, including plain ones with no rebalancing at all.",
+        "D": "The direction of building is not the reason; the amount of order produced is."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Dijkstra's algorithm is run on a dense graph where E is about V^2. Which priority queue gives the best worst-case time?",
+      "options": {
+        "A": "A binary heap: O(V log V), since each of the V vertices is extracted once",
+        "B": "A plain array of distances: O(V^2), since extract-min is O(V) but decrease-key is O(1)",
+        "C": "A binary heap: O(E log V) = O(V^2 log V), which beats the plain array here",
+        "D": "A balanced BST: O(V log V), since its decrease-key and extract-min operations are both O(log V)"
+      },
+      "answer": "B",
+      "explanation": "A plain array costs V extract-mins at O(V) each plus E decrease-keys at O(1): O(V^2 + E) = O(V^2). A binary heap costs O((V + E) log V) = O(V^2 log V) when E is about V^2, which is worse. A BST has the same O(log V) per decrease-key. On sparse graphs the heap wins; on dense graphs the array wins.",
+      "why": {
+        "A": "This ignores the E decrease-key operations, about V^2 of them.",
+        "B": "Correct: V^2 + E = O(V^2) beats V^2 log V on a dense graph.",
+        "C": "V^2 log V is larger than V^2, so the heap loses on a dense graph.",
+        "D": "E decrease-keys at O(log V) each still give O(V^2 log V)."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ program tries all 5,040 insertion orders of the keys 1 to 7 into an empty plain BST and counts the orders that give a perfect tree (height 2). What does it print?",
+      "code": "struct Node { int key; Node *l, *r; };\nNode* ins(Node* n, int k) {\n    if (!n) return new Node{k, nullptr, nullptr};\n    if (k < n->key) n->l = ins(n->l, k);\n    else n->r = ins(n->r, k);\n    return n;\n}\nint height(Node* n) { return n ? 1 + max(height(n->l), height(n->r)) : -1; }\nint main() {\n    int p[] = {1, 2, 3, 4, 5, 6, 7}, perfect = 0;\n    do {\n        Node* r = nullptr;\n        for (int k : p) r = ins(r, k);\n        if (height(r) == 2) perfect++;\n    } while (next_permutation(p, p + 7));\n    cout << perfect;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "64",
+        "B": "48",
+        "C": "80",
+        "D": "16"
+      },
+      "answer": "C",
+      "explanation": "4 must come first (it is the root). Of {1, 2, 3}, 2 must come before 1 and 3: 2 orders. Likewise 6 before 5 and 7: 2 orders. The two groups of 3 can be interleaved in C(6, 3) = 20 ways. Total 20 x 2 x 2 = 80, so only 80 of 5,040 orders (about 1.6%) build the perfect tree.",
+      "why": {
+        "A": "64 = 2^6 treats each later key as a free left or right choice; the subtree roots must come first.",
+        "B": "48 forgets that the two groups can be interleaved in 20 different ways.",
+        "C": "Correct: 20 interleavings x 2 x 2 = 80.",
+        "D": "16 multiplies the within-group orders but uses too few interleavings."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "An AVL insert normally updates a stored height at each node on the way back up, so it costs O(log n). A student instead recomputes each ancestor's height with a full recursive height() call over its subtree. What does one insert cost now?",
+      "options": {
+        "A": "O(log n): there are still only log n ancestors to fix",
+        "B": "O(log^2 n): log n calls, each walking log n levels",
+        "C": "O(n log n): every node is recomputed at each ancestor",
+        "D": "O(n): the call at the root alone walks the whole tree"
+      },
+      "answer": "D",
+      "explanation": "A recursive height() call visits every node of its subtree. The ancestors' subtrees have sizes about 1, 3, 7, ..., n, so the total is about 2n = O(n), dominated by the call at the root. Storing heights makes each update O(1) because it reads only the two children's stored heights.",
+      "why": {
+        "A": "The number of ancestors is log n, but each height() call is not O(1).",
+        "B": "height() visits all nodes of a subtree, not one path through it.",
+        "C": "Subtree sizes along one path add up to O(n), not n log n.",
+        "D": "Correct: the subtree sizes along the path sum to about 2n."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A hard real-time controller must answer every single lookup within a fixed time limit. Why is a splay tree a poor choice even though it is amortised O(log n)?",
+      "options": {
+        "A": "One access can still cost Theta(n); the bound covers only the total of a sequence",
+        "B": "Splay trees need O(n) extra memory per node to record how often each key was used",
+        "C": "Splay trees are O(log n) only for random keys, and a controller's keys are not random",
+        "D": "Each splay rotates the whole tree, so every lookup costs Theta(n) in the worst case"
+      },
+      "answer": "A",
+      "explanation": "Amortised O(log n) guarantees that m operations cost O(m log n) together, but a single access to a deep node (for example after sorted inserts made a chain) costs Theta(n). A real-time system needs a per-operation worst-case bound, which AVL or red-black trees give: O(log n) every time.",
+      "why": {
+        "A": "Correct: amortised bounds allow occasional expensive operations.",
+        "B": "A splay tree stores no counters; it only moves accessed nodes to the root.",
+        "C": "Amortised bounds hold for every sequence, not just random ones.",
+        "D": "Most accesses are cheap; only some are Theta(n), which is the real problem."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Which statement about the cost of inserting into a red-black tree is correct?",
+      "options": {
+        "A": "At most 1 rotation; recolouring never goes further than the new node's grandparent",
+        "B": "At most 2 rotations; recolouring may climb O(log n) levels but is O(1) amortised",
+        "C": "Up to O(log n) rotations, one at each level, while recolouring always stays O(1)",
+        "D": "No rotations at all; red-black trees restore balance by recolouring nodes alone"
+      },
+      "answer": "B",
+      "explanation": "The red-uncle case recolours and moves the problem two levels up, which can repeat up to the root: O(log n) recolourings in the worst case, but O(1) amortised over a sequence of inserts. The black-uncle case ends the fix with one single or one double rotation, so an insert uses at most 2 rotations.",
+      "why": {
+        "A": "A double rotation counts as 2, and the red-uncle case can push recolouring up repeatedly.",
+        "B": "Correct: at most 2 rotations, with recolouring that can climb.",
+        "C": "The rotation case ends the fix, so there are never more than 2 rotations.",
+        "D": "Recolouring alone cannot fix a black-uncle case; a rotation is needed there."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A treap gives each key a random priority and keeps BST order on keys and heap order on priorities. Keys arrive in sorted order. What is the expected height, and why?",
+      "options": {
+        "A": "Theta(n): sorted keys still make a chain, because the BST order cannot change",
+        "B": "O(log n) always: the heap order forces the tree to be complete like a heap",
+        "C": "O(log n): its shape is that of a BST built by inserting keys in random order",
+        "D": "Theta(sqrt n): random priorities balance the tree only part of the way"
+      },
+      "answer": "C",
+      "explanation": "The node with the highest priority must be the root, the highest in each side becomes that side's root, and so on. That is exactly the BST you get by inserting the keys in decreasing priority order, a uniformly random order, whatever order the keys arrived in. A random BST has expected height O(log n). It is only expected: an unlucky draw can still be tall.",
+      "why": {
+        "A": "Rotations on priority keep BST order but change the shape, so no chain forms on average.",
+        "B": "The heap order is on priorities, not on shape; a treap is not a complete tree.",
+        "C": "Correct: random priorities make the shape a random BST.",
+        "D": "A random BST's expected height is logarithmic, not sqrt(n)."
+      },
+      "topic": "Search trees and heaps"
+    },
+    {
+      "id": "s10-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "The keys 1, 2, ..., n arrive already sorted and are inserted one by one into an empty AVL tree. What is the total time for all n inserts?",
+      "options": {
+        "A": "Theta(n): each new key goes to the far right end, so each insert costs O(1)",
+        "B": "Theta(n^2): sorted input is the worst case for a BST, so AVL trees suffer too",
+        "C": "Theta(n log^2 n): each insert walks log n levels and then rotates at each of those levels",
+        "D": "Theta(n log n): insert i walks about log2 i levels, and the logs sum to Theta(n log n)"
+      },
+      "answer": "D",
+      "explanation": "The AVL tree stays balanced, so insert number i walks a path of about log2 i nodes and does at most one rotation. The total is log 1 + log 2 + ... + log n = log(n!) = Theta(n log n). If the keys are known to be sorted in advance, building the tree directly from the middle element is faster: Theta(n).",
+      "why": {
+        "A": "Reaching the right end still means walking down from the root through about log i nodes.",
+        "B": "Rebalancing keeps the height logarithmic, so the n^2 chain never forms.",
+        "C": "An AVL insert does at most one single or double rotation, not one per level.",
+        "D": "Correct: log(n!) = Theta(n log n)."
+      },
+      "topic": "Search trees and heaps"
+    }
+  ]
+}

@@ -1,0 +1,1514 @@
+{
+  "course": "AOA",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s12-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "During a shortest-path run, d[u] = 6, d[v] = 10 and edge u -> v has weight 4. The relaxation rule is: if d[u] + w(u, v) < d[v], update d[v] and parent[v]. What happens when edge u -> v is relaxed?",
+      "options": {
+        "A": "Nothing changes: 6 + 4 = 10 is not less than 10",
+        "B": "d[v] stays 10 but parent[v] is changed to u",
+        "C": "d[v] becomes 6 + 4 = 10 again and is marked final",
+        "D": "d[v] becomes 4, the weight of the edge from u"
+      },
+      "answer": "A",
+      "explanation": "Relaxation compares the new route with the old one: d[u] + w = 6 + 4 = 10. The test is a strict <, and 10 < 10 is false, so neither d[v] nor parent[v] changes. An equally short route is not an improvement, so the first route found is kept.",
+      "why": {
+        "A": "Correct: the test is strict, and 10 is not less than 10.",
+        "B": "parent[v] changes only together with d[v], when the new route is strictly shorter.",
+        "C": "Relaxing an edge never marks a vertex final; in Dijkstra that happens when it is removed from the queue.",
+        "D": "d[v] is a total distance from the source, so the edge weight must be added to d[u]."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A trading app models currencies as vertices. Each edge weight is -log(exchange rate), so some weights are negative. A route that ends where it started with a total weight below 0 is a profit loop. Which algorithm should check for such a loop from one starting currency?",
+      "options": {
+        "A": "Dijkstra, since it is the fastest single-source shortest path method",
+        "B": "Bellman-Ford, since one extra pass after V - 1 passes reveals a negative cycle",
+        "C": "BFS, since a profit loop is the route with the fewest trades in it",
+        "D": "Prim's algorithm, since it links every currency at the lowest total weight"
+      },
+      "answer": "B",
+      "explanation": "A profit loop is a negative cycle. Bellman-Ford relaxes every edge V - 1 times and then checks once more: if any edge can still be relaxed, a negative cycle is reachable from the start. Dijkstra assumes no negative edges, BFS ignores weights, and Prim builds a spanning tree, which says nothing about cycles of negative total weight.",
+      "why": {
+        "A": "Dijkstra is fast only because it assumes non-negative weights; with negative edges its answers can be wrong.",
+        "B": "Correct: Bellman-Ford handles negative weights and its V-th pass detects negative cycles.",
+        "C": "BFS counts edges and ignores weights, so it cannot see whether a loop has a negative total.",
+        "D": "Prim finds a minimum spanning tree, which is a different problem from detecting negative cycles."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A graph with V = 1,000 vertices is stored as an adjacency matrix. Vertex 7 has exactly 3 neighbours. A loop lists the neighbours of vertex 7 by checking cells of the matrix. How many cells must it check?",
+      "options": {
+        "A": "3 cells, one for each neighbour of vertex 7",
+        "B": "1,000,000 cells, the whole matrix",
+        "C": "1,000 cells, the whole row for vertex 7",
+        "D": "6 cells, since each edge is stored twice"
+      },
+      "answer": "C",
+      "explanation": "A matrix has no list of neighbours; the only way to find them is to test m[7][j] for every j from 0 to 999. That is 1,000 checks however few neighbours there are, which is why listing neighbours costs O(V) with a matrix but O(degree) with adjacency lists.",
+      "why": {
+        "A": "Only an adjacency list can jump straight to the 3 neighbours; a matrix must scan the row.",
+        "B": "Only row 7 is needed, not all V x V cells.",
+        "C": "Correct: every column of row 7 must be tested, so the cost is V = 1,000.",
+        "D": "An undirected edge sits in two cells, m[7][j] and m[j][7], but only row 7 is read, and it still has 1,000 cells."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ code runs BFS from vertex 0 on an undirected graph and records each vertex's distance in edges. Neighbours are taken in the order the edges were added. What does it print?",
+      "code": "int main() {\n    int n = 6;\n    vector<vector<int>> adj(n);\n    auto add = [&](int u, int v) { adj[u].push_back(v); adj[v].push_back(u); };\n    add(0, 1); add(0, 2); add(1, 3); add(2, 3); add(3, 4); add(4, 5); add(2, 5);\n    vector<int> dist(n, -1);\n    queue<int> q;\n    dist[0] = 0; q.push(0);\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        for (int v : adj[u])\n            if (dist[v] == -1) { dist[v] = dist[u] + 1; q.push(v); }\n    }\n    for (int d : dist) cout << d << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 1 1 2 3 4",
+        "B": "0 1 2 2 3 3",
+        "C": "0 1 1 3 4 2",
+        "D": "0 1 1 2 3 2"
+      },
+      "answer": "D",
+      "explanation": "Level 0: vertex 0. Level 1: its neighbours 1 and 2. Level 2: vertex 3 (from 1) and vertex 5 (from 2, using edge 2-5). Level 3: vertex 4, a neighbour of both 3 and 5. So dist = 0 1 1 2 3 2.",
+      "why": {
+        "A": "This follows the chain 3-4-5 and forgets the short edge 2-5.",
+        "B": "Vertex 2 is a direct neighbour of 0, so its distance is 1, not 2.",
+        "C": "Vertex 3 is two edges away (0-1-3); BFS gives it distance 2 when 1 is processed.",
+        "D": "Correct: 5 is reached at level 2 through edge 2-5, and 4 at level 3."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ recursive DFS runs on a directed graph. Neighbours are visited in the order they appear in each adj list. What does it print?",
+      "code": "vector<vector<int>> adj = {{1, 4}, {2, 3}, {}, {2, 5}, {3}, {}};\nvector<bool> seen(6, false);\nvoid dfs(int u) {\n    seen[u] = true;\n    cout << u << \" \";\n    for (int v : adj[u])\n        if (!seen[v]) dfs(v);\n}\nint main() { dfs(0); }",
+      "lang": "cpp",
+      "options": {
+        "A": "0 1 2 3 5 4",
+        "B": "0 1 4 2 3 5",
+        "C": "0 4 3 5 2 1",
+        "D": "0 1 2 3 4 5"
+      },
+      "answer": "A",
+      "explanation": "dfs(0) prints 0 and goes to 1. dfs(1) prints 1, goes to 2 (no out-edges), then to 3. dfs(3) prints 3, skips 2 (seen) and goes to 5. Back in dfs(0), the next neighbour 4 is still unseen, so 4 is printed last. Order: 0 1 2 3 5 4.",
+      "why": {
+        "A": "Correct: DFS finishes the whole branch under 1 before it tries 4.",
+        "B": "This is BFS order: all neighbours of 0 (1 and 4) before going deeper.",
+        "C": "This takes each list from the back, but the loop reads adj[u] from front to back.",
+        "D": "This is just numeric order; DFS reaches 5 through 3 before it returns to try 4."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code runs Kahn's topological sort, but the ready vertices (in-degree 0) are kept in a min-heap, so the smallest ready vertex is always taken next. What does it print?",
+      "code": "int main() {\n    int n = 6;\n    vector<vector<int>> adj(n);\n    int edges[][2] = {{3, 1}, {3, 4}, {0, 1}, {1, 2}, {4, 2}, {5, 4}};\n    vector<int> indeg(n, 0);\n    for (auto &e : edges) { adj[e[0]].push_back(e[1]); indeg[e[1]]++; }\n    priority_queue<int, vector<int>, greater<int>> ready;\n    for (int v = 0; v < n; v++) if (indeg[v] == 0) ready.push(v);\n    while (!ready.empty()) {\n        int u = ready.top(); ready.pop();\n        cout << u << \" \";\n        for (int v : adj[u]) if (--indeg[v] == 0) ready.push(v);\n    }\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 3 5 1 4 2",
+        "B": "0 3 1 5 4 2",
+        "C": "5 3 4 0 1 2",
+        "D": "0 1 3 4 5 2"
+      },
+      "answer": "B",
+      "explanation": "Start: in-degrees 1:2, 2:2, 4:2; ready = {0, 3, 5}. Take 0: 1 drops to 1. Take 3: 1 drops to 0 (ready), 4 drops to 1. Ready = {1, 5}, take 1: 2 drops to 1. Take 5: 4 drops to 0. Take 4: 2 drops to 0. Take 2. Order: 0 3 1 5 4 2.",
+      "why": {
+        "A": "This is the plain FIFO queue order; the min-heap picks 1 before 5.",
+        "B": "Correct: after 3 is removed, 1 is ready and smaller than 5, so it goes next.",
+        "C": "This is what a max-heap would give, taking the largest ready vertex first.",
+        "D": "1 cannot come before 3, because edge 3 -> 1 keeps its in-degree above 0 until 3 is removed."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A DAG has the edges A -> B, A -> C, B -> D, C -> D, D -> E, C -> F and F -> E. Which sequence is a valid topological order?",
+      "options": {
+        "A": "A B D C F E",
+        "B": "A C B E D F",
+        "C": "A C F B D E",
+        "D": "A B C D E F"
+      },
+      "answer": "C",
+      "explanation": "Check every edge u -> v has u first. In A C F B D E: A before B and C, B and C before D, C before F, D and F before E. All seven edges agree. The other orders each break one edge: C -> D, D -> E, or F -> E.",
+      "why": {
+        "A": "D is placed before C, which breaks the edge C -> D.",
+        "B": "E is placed before D, which breaks the edge D -> E.",
+        "C": "Correct: every one of the seven edges points forward in this order.",
+        "D": "E is placed before F, which breaks the edge F -> E."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Dijkstra's algorithm runs from S on the directed edges S->A 7, S->B 2, S->C 6, B->A 3, B->D 8, A->D 1, A->C 2, C->D 2. When two vertices have the same distance, the one earlier in the alphabet is removed first. In what order are the vertices removed (finalised)?",
+      "options": {
+        "A": "S, B, C, A, D",
+        "B": "S, B, A, D, C",
+        "C": "S, A, B, C, D",
+        "D": "S, B, A, C, D"
+      },
+      "answer": "D",
+      "explanation": "Remove S: A = 7, B = 2, C = 6. Remove B (2): A = min(7, 2 + 3) = 5, D = 2 + 8 = 10. Remove A (5): D = min(10, 5 + 1) = 6, C stays min(6, 5 + 2) = 6. Now C and D are both 6; the tie rule takes C first, then D. Order: S, B, A, C, D.",
+      "why": {
+        "A": "This uses the first distances from S (C = 6, A = 7) and ignores that A improves to 5 through B.",
+        "B": "C and D tie at 6, and the stated rule removes C, the earlier letter, first.",
+        "C": "This is alphabetical order; Dijkstra removes the vertex with the smallest distance, which is B (2).",
+        "D": "Correct: A drops to 5 through B, and then the 6-6 tie goes to C."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code runs Dijkstra's algorithm with a min-priority queue from vertex 0 on a directed graph. What does it print?",
+      "code": "int main() {\n    int n = 5;\n    vector<vector<pair<int,int>>> adj(n);          // (to, weight)\n    adj[0] = {{1, 10}, {2, 3}};\n    adj[1] = {{3, 2}};\n    adj[2] = {{1, 4}, {3, 8}, {4, 2}};\n    adj[4] = {{3, 5}};\n    vector<int> d(n, INT_MAX);\n    priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;\n    d[0] = 0; pq.push({0, 0});\n    while (!pq.empty()) {\n        auto [du, u] = pq.top(); pq.pop();\n        if (du > d[u]) continue;                   // stale entry\n        for (auto [v, w] : adj[u])\n            if (du + w < d[v]) { d[v] = du + w; pq.push({d[v], v}); }\n    }\n    for (int x : d) cout << x << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 7 3 9 5",
+        "B": "0 10 3 11 5",
+        "C": "0 7 3 10 5",
+        "D": "0 7 3 11 5"
+      },
+      "answer": "A",
+      "explanation": "Remove 0: d1 = 10, d2 = 3. Remove 2 (3): d1 = 3 + 4 = 7, d3 = 3 + 8 = 11, d4 = 3 + 2 = 5. Remove 4 (5): d3 = min(11, 5 + 5) = 10. Remove 1 (7): d3 = min(10, 7 + 2) = 9. Remove 3. Result 0 7 3 9 5.",
+      "why": {
+        "A": "Correct: the best route to 3 is 0-2-1-3 = 3 + 4 + 2 = 9.",
+        "B": "These are the first values from direct edges only, before any relaxation through vertex 2.",
+        "C": "10 is the route 0-2-4-3; vertex 1 is removed later and improves it to 9.",
+        "D": "11 uses the direct edge 2 -> 3 and misses both cheaper routes to 3."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Bellman-Ford starts from S with d[S] = 0 and every other d = infinity. Each pass relaxes the edges in this fixed order: A->C 2, B->A -1, S->B 4, S->A 5, B->C 3. What are d[A], d[B] and d[C] after the first pass?",
+      "options": {
+        "A": "A 3, B 4, C 5",
+        "B": "A 5, B 4, C 7",
+        "C": "A 5, B 4, C infinity",
+        "D": "A 3, B 4, C 7"
+      },
+      "answer": "B",
+      "explanation": "A->C and B->A are skipped because A and B are still infinity. S->B sets B = 4, S->A sets A = 5, and B->C uses the new B to set C = 4 + 3 = 7. Pass 2 then gives A = 4 - 1 = 3, and pass 3 gives C = 3 + 2 = 5. Edge order decides how far one pass gets.",
+      "why": {
+        "A": "These are the final distances, reached only after pass 3.",
+        "B": "Correct: only the three edges after S's edges can use a finite d in pass 1.",
+        "C": "B->C comes after S->B in the same pass, so it already sees B = 4.",
+        "D": "B->A comes before S->B in the list, so A cannot drop to 3 until pass 2."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code does only the k = 0 round of Floyd-Warshall, so vertex 0 is the only allowed intermediate vertex. INF means no edge. What does it print?",
+      "code": "const int INF = 1000000;\nint main() {\n    int d[4][4] = {{0, 3, INF, 7},\n                   {8, 0, 2, INF},\n                   {5, INF, 0, 1},\n                   {2, INF, INF, 0}};\n    int k = 0;\n    for (int i = 0; i < 4; i++)\n        for (int j = 0; j < 4; j++)\n            if (d[i][k] + d[k][j] < d[i][j]) d[i][j] = d[i][k] + d[k][j];\n    cout << d[2][1] << \" \" << d[3][1] << \" \" << d[2][3];\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "6 5 1",
+        "B": "8 5 12",
+        "C": "8 5 1",
+        "D": "1000000 1000000 1"
+      },
+      "answer": "C",
+      "explanation": "With k = 0, d[i][j] may become d[i][0] + d[0][j]. d[2][1] = 5 + 3 = 8 (was INF). d[3][1] = 2 + 3 = 5 (was INF). d[2][3] stays 1, because 5 + 7 = 12 is longer. Later rounds would lower d[2][1] to 6 through 2-3-0-1, but this code stops after k = 0.",
+      "why": {
+        "A": "6 is the final value after all rounds (2-3-0-1); the round k = 0 cannot use vertex 3.",
+        "B": "The update happens only when the new route is shorter, and 12 is not shorter than 1.",
+        "C": "Correct: two INF entries are filled through vertex 0 and d[2][3] keeps its direct edge.",
+        "D": "Routes through vertex 0 exist for both pairs, so the INF values are replaced."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code finds shortest paths in a DAG by relaxing out-edges of each vertex in the topological order stored in topo. Some weights are negative. What does it print?",
+      "code": "struct E { int to, w; };\nint main() {\n    vector<vector<E>> adj(5);\n    adj[0] = {{1, 4}, {2, 2}};\n    adj[1] = {{3, -3}};\n    adj[2] = {{1, 1}, {3, 5}};\n    adj[3] = {{4, 2}};\n    int topo[] = {0, 2, 1, 3, 4};\n    vector<int> d(5, INT_MAX);\n    d[0] = 0;\n    for (int u : topo) {\n        if (d[u] == INT_MAX) continue;\n        for (E e : adj[u])\n            if (d[u] + e.w < d[e.to]) d[e.to] = d[u] + e.w;\n    }\n    for (int x : d) cout << x << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 3 2 1 3",
+        "B": "0 3 2 7 9",
+        "C": "0 4 2 0 2",
+        "D": "0 3 2 0 2"
+      },
+      "answer": "D",
+      "explanation": "Vertex 0: d1 = 4, d2 = 2. Vertex 2: d1 = min(4, 2 + 1) = 3, d3 = 2 + 5 = 7. Vertex 1: d3 = min(7, 3 - 3) = 0. Vertex 3: d4 = 0 + 2 = 2. Because every vertex is handled after all its predecessors, one sweep is enough even with negative edges.",
+      "why": {
+        "A": "This is the result of processing 1 before 2, which is not a topological order here (2 -> 1).",
+        "B": "This ignores the negative edge 1 -> 3 and keeps 2 -> 3 as the best way to 3.",
+        "C": "d1 improves from 4 to 3 through vertex 2 before vertex 1 is processed.",
+        "D": "Correct: 1 is processed after it improves to 3, so 3 gets 3 - 3 = 0."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A connected undirected graph has five vertices with degrees 2, 4, 3, 3 and 2. What can you say about an Euler path or Euler circuit (a walk using every edge exactly once)?",
+      "options": {
+        "A": "An Euler path exists but no Euler circuit; the walk starts at one degree-3 vertex and ends at the other",
+        "B": "An Euler circuit exists, because the degree sum 14 is even, so every edge can be used once",
+        "C": "Neither exists, because a connected graph with any odd-degree vertex has no Euler walk",
+        "D": "An Euler circuit exists if it starts at the degree-4 vertex, the one with the most edges"
+      },
+      "answer": "A",
+      "explanation": "Exactly two vertices have odd degree (the two 3s). A connected graph has an Euler circuit only when every degree is even, and an Euler path when exactly 0 or 2 degrees are odd. With 2 odd vertices, the path must start at one of them and end at the other. The degree sum 14 only tells you there are 7 edges.",
+      "why": {
+        "A": "Correct: exactly two odd vertices allow an Euler path between them, but no circuit.",
+        "B": "Every degree sum is even (it equals 2E); a circuit needs every single degree to be even.",
+        "C": "Two odd vertices are allowed for an Euler path; only more than two rule it out.",
+        "D": "The starting vertex cannot fix odd degrees; a circuit needs all degrees even wherever it starts."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A snow plough must drive along every street of a town exactly once and return to the depot. A tourist wants to visit every landmark exactly once and return to the hotel. Which statement is right?",
+      "options": {
+        "A": "Both are Euler circuit problems, since each covers the whole map once and returns to its start",
+        "B": "The plough's task is an Euler circuit, checkable in polynomial time; the tourist's is a Hamiltonian cycle, NP complete",
+        "C": "The plough's task is a Hamiltonian cycle, NP complete; the tourist's is an Euler circuit, solvable fast",
+        "D": "Both are Hamiltonian cycle problems, so both need trying every order of the streets or landmarks"
+      },
+      "answer": "B",
+      "explanation": "Streets are edges and landmarks are vertices. Using every edge once is an Euler circuit: it exists iff the graph is connected and every degree is even, and it can be built in O(V + E). Visiting every vertex once is a Hamiltonian cycle, which is NP complete, so no polynomial algorithm is known.",
+      "why": {
+        "A": "The tourist cares about vertices (landmarks), not edges, so that task is Hamiltonian.",
+        "B": "Correct: edges once is Euler (easy); vertices once is Hamiltonian (NP complete).",
+        "C": "This swaps the two: streets are edges (Euler) and landmarks are vertices (Hamiltonian).",
+        "D": "Covering every edge once is the Euler problem, which has a simple even-degree test."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code tries to 2-colour an undirected graph with BFS from vertex 0. Neighbours are taken in the order the edges were added. What does it print?",
+      "code": "int main() {\n    int n = 6;\n    vector<vector<int>> adj(n);\n    int edges[][2] = {{0, 1}, {1, 2}, {2, 3}, {3, 0}, {3, 4}, {4, 5}, {5, 3}};\n    for (auto &e : edges) { adj[e[0]].push_back(e[1]); adj[e[1]].push_back(e[0]); }\n    vector<int> color(n, -1);\n    queue<int> q;\n    color[0] = 0; q.push(0);\n    while (!q.empty()) {\n        int u = q.front(); q.pop();\n        for (int v : adj[u]) {\n            if (color[v] == -1) { color[v] = 1 - color[u]; q.push(v); }\n            else if (color[v] == color[u]) { cout << \"conflict \" << u << \"-\" << v; return 0; }\n        }\n    }\n    cout << \"bipartite\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "bipartite",
+        "B": "conflict 3-5",
+        "C": "conflict 4-5",
+        "D": "conflict 2-3"
+      },
+      "answer": "C",
+      "explanation": "0 gets colour 0; 1 and 3 get 1; 2 gets 0 (from 1); 4 and 5 both get 0 (from 3). The square 0-1-2-3 is fine, but the triangle 3-4-5 is an odd cycle. The clash is first seen when 4 is removed and its neighbour 5 has the same colour 0, so it prints conflict 4-5.",
+      "why": {
+        "A": "The 4-cycle is even, but the triangle 3-4-5 is an odd cycle, so the graph is not bipartite.",
+        "B": "When 5 is checked from 3, it has colour 0 and 3 has colour 1, so no clash shows there.",
+        "C": "Correct: 4 and 5 were both coloured 0 from vertex 3, and edge 4-5 joins them.",
+        "D": "2 has colour 0 and 3 has colour 1; the square 0-1-2-3 colours correctly."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "DFS starts at A on the directed edges A->B, A->D, B->C, C->A and D->C. Neighbours are taken in alphabetical order. How are the edges C->A and D->C classified?",
+      "options": {
+        "A": "C->A is a cross edge; D->C is a back edge (a cycle)",
+        "B": "C->A is a forward edge; D->C is a tree edge",
+        "C": "C->A is a back edge (a cycle); D->C is a forward edge",
+        "D": "C->A is a back edge (a cycle); D->C is a cross edge"
+      },
+      "answer": "D",
+      "explanation": "DFS goes A (discovered 1), B (2), C (3). From C, A is still open on the recursion stack, so C->A is a back edge and A-B-C-A is a cycle. C finishes (4), B finishes (5). Then A->D: D (6). D->C points to C, which is already finished and is not D's descendant, so it is a cross edge.",
+      "why": {
+        "A": "A is an ancestor of C that is still on the stack, which makes C->A a back edge, not a cross edge.",
+        "B": "A forward edge goes to a descendant; A is C's ancestor, and C was already visited before D reached it.",
+        "C": "C is not a descendant of D (it was finished before D started), so D->C is a cross edge.",
+        "D": "Correct: A is still open when C->A is seen; C is already finished when D->C is seen."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Dijkstra must run on a sparse road graph with V = 10,000 junctions and E = 20,000 roads. Compare the array version, O(V^2), with the binary-heap version, O((V + E) log V). Which is faster, and about how many steps does each take? (log2 10,000 is about 13.3.)",
+      "options": {
+        "A": "Heap: about 400,000 steps against 100,000,000 for the array",
+        "B": "Array: about 100,000 steps against 400,000 for the heap",
+        "C": "Heap: about 260,000 steps against 10,000,000 for the array",
+        "D": "Array: about 30,000 steps, since it is linear in V + E"
+      },
+      "answer": "A",
+      "explanation": "Array: V^2 = 10,000^2 = 100,000,000. Heap: (V + E) log2 V = 30,000 x 13.3 = about 400,000. On a sparse graph E is close to V, so the heap version wins by a factor of about 250. The array version wins only on dense graphs where E is close to V^2.",
+      "why": {
+        "A": "Correct: (10,000 + 20,000) x 13.3 is about 400,000, far below 10,000^2.",
+        "B": "10,000^2 is 100 million, not 100,000; the array version is the slow one here.",
+        "C": "This uses only E x log V (and V x 1,000); the heap cost counts V + E, and V^2 is 10^8.",
+        "D": "The array version scans all V vertices to find each minimum, so it is quadratic, not linear."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A flow network has capacities S->A 10, S->B 5, A->B 15, A->T 4 and B->T 9. What is the maximum flow from S to T?",
+      "options": {
+        "A": "15",
+        "B": "13",
+        "C": "19",
+        "D": "9"
+      },
+      "answer": "B",
+      "explanation": "Max flow equals the smallest cut. The cut around {S}: 10 + 5 = 15. The cut {S, A}: S->B 5 + A->B 15 + A->T 4 = 24. The cut {S, B}: S->A 10 + B->T 9 = 19. The cut {S, A, B}: A->T 4 + B->T 9 = 13. The smallest is 13, and it can be reached: 4 along S-A-T, 5 along S-B-T and 4 along S-A-B-T.",
+      "why": {
+        "A": "15 is all that can leave S, but only 13 can enter T.",
+        "B": "Correct: the two edges into T can carry only 4 + 9 = 13.",
+        "C": "19 is the cut {S, B}, which is not the smallest cut.",
+        "D": "9 is only the edge B->T; flow can also reach T directly through A->T."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "You need the shortest distance between every pair of cities in a directed graph of 200 cities. Some edge weights are negative, but there is no negative cycle. Which choice is correct and simple?",
+      "options": {
+        "A": "Dijkstra from every city, since V runs of it give all the pairs quickly",
+        "B": "One run of Bellman-Ford, since it already allows negative edge weights",
+        "C": "Floyd-Warshall, O(V^3), which allows negative edges when there is no negative cycle",
+        "D": "BFS from every city, since it finds shortest paths in O(V + E) each"
+      },
+      "answer": "C",
+      "explanation": "All pairs with negative edges and no negative cycle is exactly what Floyd-Warshall solves: 200^3 = 8,000,000 updates, easy for a computer. Dijkstra can give wrong answers with negative edges, one Bellman-Ford run covers only one source, and BFS ignores weights.",
+      "why": {
+        "A": "Dijkstra can finalise a vertex too early when an edge is negative, so its answers can be wrong.",
+        "B": "Bellman-Ford handles negatives, but one run gives distances from one source only.",
+        "C": "Correct: Floyd-Warshall is all-pairs and handles negative edges without negative cycles.",
+        "D": "BFS counts edges, so it gives wrong answers when the edges have different weights."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt1-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Dijkstra (a finalised vertex is never changed or reprocessed; ties go to the earlier letter) runs from S on the directed edges S->A 2, S->B 5, B->A -4 and A->C 3. What does it report for C, and what is the true shortest distance to C?",
+      "options": {
+        "A": "It reports 4; the true distance is 4",
+        "B": "It reports 5; the true distance is 5",
+        "C": "It reports 2; the true distance is 1",
+        "D": "It reports 5; the true distance is 4"
+      },
+      "answer": "D",
+      "explanation": "Remove S: A = 2, B = 5. Remove A (2): C = 2 + 3 = 5. B and C tie at 5 and B goes first; edge B->A would give 5 - 4 = 1, but A is already final, so nothing changes. C is removed with 5. The true best route is S-B-A-C = 5 - 4 + 3 = 4.",
+      "why": {
+        "A": "Dijkstra never revisits A, so the improvement to A never reaches C.",
+        "B": "The route S-B-A-C costs 5 - 4 + 3 = 4, so the true distance is 4, not 5.",
+        "C": "2 and 1 are the reported and true values for A, not for C.",
+        "D": "Correct: A was finalised at 2 before the cheaper route through B was seen."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 BFS print? Neighbours are taken in the order listed in g.",
+      "code": "from collections import deque\ng = {'A': ['B', 'C'], 'B': ['D'], 'C': ['D', 'E'], 'D': ['F'], 'E': ['F'], 'F': []}\nlevel = {'A': 0}\nq = deque(['A'])\nwhile q:\n    u = q.popleft()\n    for v in g[u]:\n        if v not in level:\n            level[v] = level[u] + 1\n            q.append(v)\nprint(level['F'], sum(1 for x in level.values() if x == 2))",
+      "lang": "python",
+      "options": {
+        "A": "3 2",
+        "B": "4 2",
+        "C": "3 1",
+        "D": "2 2"
+      },
+      "answer": "A",
+      "explanation": "Level 1: B and C. Level 2: D (from B) and E (from C). Level 3: F (from D). So level['F'] is 3, and two vertices (D and E) are at level 2. The answer is 3 2.",
+      "why": {
+        "A": "Correct: F is 3 edges from A, and D and E sit on level 2.",
+        "B": "4 counts the vertices on the path A-B-D-F; a level counts edges, which is 3.",
+        "C": "E is reached from C on level 1, so it is on level 2 too, along with D.",
+        "D": "F has no direct edge from B or C; it is one level below D and E."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code does an iterative DFS with an explicit stack. A vertex is printed when it is popped for the first time, and neighbours are pushed in the order listed in adj. What does it print?",
+      "code": "int main() {\n    vector<vector<int>> adj = {{1, 2, 3}, {4}, {4, 5}, {5}, {}, {}};\n    vector<bool> seen(6, false);\n    stack<int> st;\n    st.push(0);\n    while (!st.empty()) {\n        int u = st.top(); st.pop();\n        if (seen[u]) continue;\n        seen[u] = true;\n        cout << u << \" \";\n        for (int v : adj[u]) if (!seen[v]) st.push(v);\n    }\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 1 4 2 5 3",
+        "B": "0 3 5 2 4 1",
+        "C": "0 1 2 3 4 5",
+        "D": "0 3 2 1 5 4"
+      },
+      "answer": "B",
+      "explanation": "Pop 0, print it, push 1, 2, 3 (3 on top). Pop 3, print, push 5. Pop 5, print. Pop 2, print, push 4 (5 is seen). Pop 4, print. Pop 1, print (4 is seen). Output 0 3 5 2 4 1. The stack reverses the neighbour order, so the last neighbour is explored first.",
+      "why": {
+        "A": "This is the recursive DFS order; pushing in list order makes the stack visit 3 before 1.",
+        "B": "Correct: the last neighbour pushed (3) is popped first, and its branch is finished first.",
+        "C": "This is BFS (and numeric) order; a stack does not visit by levels.",
+        "D": "After 3 the stack top is 5 (pushed by 3), not 2, so 5 is printed next."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ DFS records a discovery time d and a finish time f for each vertex, using one clock that ticks at both events. Neighbours are taken in list order. What does it print?",
+      "code": "vector<vector<int>> adj = {{1, 3}, {2}, {}, {1, 4}, {}};\nint t = 0, d[5], f[5];\nbool seen[5];\nvoid dfs(int u) {\n    seen[u] = true;\n    d[u] = ++t;\n    for (int v : adj[u]) if (!seen[v]) dfs(v);\n    f[u] = ++t;\n}\nint main() {\n    dfs(0);\n    cout << d[3] << \"/\" << f[3] << \" \" << d[2] << \"/\" << f[2];\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "4/7 3/4",
+        "B": "6/9 2/3",
+        "C": "6/9 3/4",
+        "D": "6/10 3/4"
+      },
+      "answer": "C",
+      "explanation": "d0 = 1, d1 = 2, d2 = 3, f2 = 4, f1 = 5. Back at 0, go to 3: d3 = 6. 1 is already seen; go to 4: d4 = 7, f4 = 8. f3 = 9, f0 = 10. So 3 is 6/9 and 2 is 3/4.",
+      "why": {
+        "A": "This forgets that finishing 2 and 1 also ticks the clock, at times 4 and 5.",
+        "B": "Vertex 1 gets time 2, so vertex 2 is discovered at 3, not 2.",
+        "C": "Correct: 3 is discovered after the whole branch 1-2 has finished.",
+        "D": "10 is the finish time of 0, which finishes after 3; f3 is 9."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A project has tasks 0 to 4 with durations dur[]. Edges in next[] mean 'must finish before'. This C++ code computes each task's earliest start in topological order. What does it print (the earliest start of task 3, then the earliest finish of the whole project)?",
+      "code": "int main() {\n    int dur[] = {3, 2, 4, 1, 2};\n    vector<vector<int>> next = {{1, 2}, {3}, {3}, {4}, {}};\n    int topo[] = {0, 1, 2, 3, 4};\n    int start[5] = {0};\n    for (int u : topo)\n        for (int v : next[u])\n            start[v] = max(start[v], start[u] + dur[u]);\n    cout << start[3] << \" \" << start[4] + dur[4];\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5 8",
+        "B": "7 12",
+        "C": "8 10",
+        "D": "7 10"
+      },
+      "answer": "D",
+      "explanation": "start1 = 0 + 3 = 3, start2 = 3. Task 3 waits for both 1 (finishes 3 + 2 = 5) and 2 (finishes 3 + 4 = 7), so start3 = max(5, 7) = 7. start4 = 7 + 1 = 8, and the project ends at 8 + 2 = 10. This is the longest (critical) path 0-2-3-4 in the DAG.",
+      "why": {
+        "A": "This takes the shorter branch (through task 1); a task must wait for all its prerequisites.",
+        "B": "12 is the sum of all durations, but tasks 1 and 2 run at the same time.",
+        "C": "8 is task 3's finish time (7 + 1), not its start time.",
+        "D": "Correct: task 3 must wait for the slower task 2, giving 7 and an end time of 10."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ Dijkstra stores each vertex's parent and then rebuilds the path from 0 to 4. What does it print?",
+      "code": "int main() {\n    int n = 6;\n    vector<vector<pair<int,int>>> adj(n);          // directed (to, weight)\n    auto add = [&](int u, int v, int w) { adj[u].push_back({v, w}); };\n    add(0, 1, 7); add(0, 2, 9); add(0, 5, 14); add(1, 2, 10); add(1, 3, 15);\n    add(2, 3, 11); add(2, 5, 2); add(5, 4, 9); add(3, 4, 6);\n    vector<int> d(n, INT_MAX), par(n, -1);\n    priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;\n    d[0] = 0; pq.push({0, 0});\n    while (!pq.empty()) {\n        auto [du, u] = pq.top(); pq.pop();\n        if (du > d[u]) continue;\n        for (auto [v, w] : adj[u])\n            if (du + w < d[v]) { d[v] = du + w; par[v] = u; pq.push({d[v], v}); }\n    }\n    vector<int> path;\n    for (int v = 4; v != -1; v = par[v]) path.push_back(v);\n    reverse(path.begin(), path.end());\n    for (int v : path) cout << v << \" \";\n    cout << \"(\" << d[4] << \")\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 2 5 4 (20)",
+        "B": "0 5 4 (23)",
+        "C": "0 2 3 4 (26)",
+        "D": "4 5 2 0 (20)"
+      },
+      "answer": "A",
+      "explanation": "d1 = 7, d2 = 9, d5 = min(14, 9 + 2) = 11, d3 = min(7 + 15, 9 + 11) = 20, d4 = min(11 + 9, 20 + 6) = 20. Following parents back from 4 gives 4, 5, 2, 0, and reversing gives 0 2 5 4 with distance 20.",
+      "why": {
+        "A": "Correct: 0-2-5 costs 11, and 5-4 adds 9, for 20.",
+        "B": "The direct edge 0 -> 5 costs 14; going through 2 reaches 5 for only 11.",
+        "C": "Going through 3 costs 9 + 11 + 6 = 26, more than the route through 5.",
+        "D": "The parent chain gives the path backwards, but the code reverses it before printing."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "An undirected graph has edges A-B 4, A-C 1, B-C 2, B-D 5, C-D 8, D-E 3, C-E 9, E-F 1, D-F 6. Which edges form the shortest-path tree that Dijkstra builds from A (each vertex joined to its parent on its shortest path)?",
+      "options": {
+        "A": "A-C, B-C, B-D, D-E, E-F",
+        "B": "A-C, B-C, B-D, C-E, E-F",
+        "C": "A-B, A-C, B-D, D-E, E-F",
+        "D": "A-C, B-C, C-D, C-E, E-F"
+      },
+      "answer": "B",
+      "explanation": "Distances from A: C = 1, B = 1 + 2 = 3, D = min(3 + 5, 1 + 8) = 8, E = min(1 + 9, 8 + 3) = 10, F = min(10 + 1, 8 + 6) = 11. Parents: C from A, B from C, D from B, E from C, F from E. Note that E's best route uses C-E (10), not D-E (11).",
+      "why": {
+        "A": "This is the minimum spanning tree; it uses the cheap edge D-E, but A-to-E through D costs 11, not 10.",
+        "B": "Correct: E is reached more cheaply by C-E (10) than through D (11).",
+        "C": "A-B costs 4, but A-C-B costs only 3, so B's parent is C.",
+        "D": "C-D gives D a distance of 9, but A-C-B-D gives 8."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ Dijkstra counts in upd how many times some d[v] is lowered. What does it print (upd, then d[4])?",
+      "code": "int main() {\n    int n = 5, upd = 0;\n    vector<vector<pair<int,int>>> adj(n);          // directed (to, weight)\n    adj[0] = {{1, 5}, {2, 1}};\n    adj[1] = {{3, 1}};\n    adj[2] = {{1, 2}, {3, 6}, {4, 9}};\n    adj[3] = {{4, 1}};\n    vector<int> d(n, INT_MAX);\n    priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;\n    d[0] = 0; pq.push({0, 0});\n    while (!pq.empty()) {\n        auto [du, u] = pq.top(); pq.pop();\n        if (du > d[u]) continue;\n        for (auto [v, w] : adj[u])\n            if (du + w < d[v]) { d[v] = du + w; upd++; pq.push({d[v], v}); }\n    }\n    cout << upd << \" \" << d[4];\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "4 5",
+        "B": "7 10",
+        "C": "7 5",
+        "D": "5 5"
+      },
+      "answer": "C",
+      "explanation": "From 0: d1 = 5, d2 = 1 (2 updates). From 2: d1 = 3, d3 = 7, d4 = 10 (3 more, total 5). From 1 (3): d3 = 4 (6). From 3 (4): d4 = 5 (7). The stale entries (5, 1), (7, 3) and (10, 4) are skipped. So upd = 7 and d4 = 5.",
+      "why": {
+        "A": "4 assumes each non-source vertex is updated only once, but 1, 3 and 4 each improve twice.",
+        "B": "10 was a temporary value through 2 -> 4; the route 0-2-1-3-4 costs 1 + 2 + 1 + 1 = 5.",
+        "C": "Correct: some vertices are lowered more than once (1, 3 and 4 each twice).",
+        "D": "5 counts one update for every vertex including the source, which is never updated."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code runs Bellman-Ford from vertex 0 with V - 1 = 4 passes over the edge list in the order shown. What does it print?",
+      "code": "struct Edge { int u, v, w; };\nint main() {\n    int n = 5;\n    vector<Edge> edges = {{0,1,6}, {0,2,7}, {1,2,8}, {1,3,5}, {1,4,-4},\n                          {2,3,-3}, {2,4,9}, {3,1,-2}, {4,0,2}, {4,3,7}};\n    vector<int> d(n, INT_MAX);\n    d[0] = 0;\n    for (int i = 1; i <= n - 1; i++)\n        for (auto e : edges)\n            if (d[e.u] != INT_MAX && d[e.u] + e.w < d[e.v]) d[e.v] = d[e.u] + e.w;\n    for (int x : d) cout << x << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 6 7 4 2",
+        "B": "0 2 7 4 2",
+        "C": "0 6 7 11 2",
+        "D": "0 2 7 4 -2"
+      },
+      "answer": "D",
+      "explanation": "Pass 1: d1 = 6, d2 = 7, d3 = 11 then 4 (via 2 -> 3), d4 = 2, and 3 -> 1 gives d1 = 2. Pass 2: 1 -> 4 gives d4 = 2 - 4 = -2. Later passes change nothing. Final: 0 2 7 4 -2. The best route to 4 is 0-2-3-1-4 = 7 - 3 - 2 - 4 = -2.",
+      "why": {
+        "A": "This misses the negative edges 3 -> 1 and 1 -> 4, which lower both 1 and 4.",
+        "B": "d4 must be updated again after d1 drops to 2: 2 + (-4) = -2.",
+        "C": "These are values partway through pass 1, before 2 -> 3 and 3 -> 1 are relaxed.",
+        "D": "Correct: the chain of negative edges 2->3, 3->1, 1->4 brings 4 down to -2."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code runs V - 1 passes of Bellman-Ford and then one extra check pass. What does it print?",
+      "code": "struct Edge { int u, v, w; };\nint main() {\n    int n = 5;\n    vector<Edge> edges = {{0,1,1}, {1,2,2}, {2,3,-4}, {3,1,1}, {2,4,3}};\n    vector<int> d(n, INT_MAX);\n    d[0] = 0;\n    for (int i = 1; i <= n - 1; i++)\n        for (auto e : edges)\n            if (d[e.u] != INT_MAX && d[e.u] + e.w < d[e.v]) d[e.v] = d[e.u] + e.w;\n    bool neg = false;\n    for (auto e : edges)\n        if (d[e.u] != INT_MAX && d[e.u] + e.w < d[e.v]) neg = true;\n    if (neg) cout << \"NEG\";\n    else for (int x : d) cout << x << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "NEG",
+        "B": "0 1 3 -1 6",
+        "C": "0 0 2 -2 5",
+        "D": "0 -3 -1 -5 2"
+      },
+      "answer": "A",
+      "explanation": "The loop 1 -> 2 -> 3 -> 1 has weight 2 - 4 + 1 = -1, and it is reachable from 0. Every trip round the loop lowers d1, d2 and d3 by 1, so after V - 1 passes some edge on the loop can still be relaxed. The check pass finds it and prints NEG.",
+      "why": {
+        "A": "Correct: a reachable cycle of weight -1 can always be relaxed again.",
+        "B": "These are the distances after one pass; the loop keeps lowering them.",
+        "C": "These are values after one more trip round the loop; the loop never stops lowering them.",
+        "D": "With a negative cycle no finite distances are correct, so the code prints NEG instead of a list."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "This C++ Bellman-Ford stops early after a pass that changes nothing. It is run on the chain 0->1->2->3->4 (all weights 1), first with the edges listed in path order and then in reverse order. It prints the number of passes that changed something for each order. What does it print?",
+      "code": "struct Edge { int u, v, w; };\nint changingPasses(vector<Edge> edges, int n) {\n    vector<int> d(n, INT_MAX);\n    d[0] = 0;\n    int count = 0;\n    for (int i = 1; i <= n - 1; i++) {\n        bool changed = false;\n        for (auto e : edges)\n            if (d[e.u] != INT_MAX && d[e.u] + e.w < d[e.v]) { d[e.v] = d[e.u] + e.w; changed = true; }\n        if (!changed) break;\n        count++;\n    }\n    return count;\n}\nint main() {\n    vector<Edge> fwd = {{0,1,1}, {1,2,1}, {2,3,1}, {3,4,1}};\n    vector<Edge> rev = {{3,4,1}, {2,3,1}, {1,2,1}, {0,1,1}};\n    cout << changingPasses(fwd, 5) << \" \" << changingPasses(rev, 5);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "4 4",
+        "B": "1 4",
+        "C": "1 1",
+        "D": "2 5"
+      },
+      "answer": "B",
+      "explanation": "In path order, one pass sets d1, d2, d3 and d4 in turn, because each edge sees the value just set; pass 2 changes nothing. In reverse order, each pass can only move one step: pass 1 sets d1, pass 2 sets d2, pass 3 d3, pass 4 d4. So the counts are 1 and 4. V - 1 passes is the worst case, needed when the edge order is unlucky.",
+      "why": {
+        "A": "Edge order matters: in path order each edge already sees the value set just before it.",
+        "B": "Correct: good edge order finishes in one pass; reverse order needs all V - 1 = 4.",
+        "C": "In reverse order, 3 -> 4 is checked before d3 is known, so only one vertex is fixed per pass.",
+        "D": "The count does not include the final quiet pass, and at most V - 1 = 4 passes run."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code runs Floyd-Warshall with a next[][] table and then prints the path from 0 to 3, its length, and d[3][2]. What does it print?",
+      "code": "const int INF = 1000000;\nint main() {\n    int n = 4;\n    int d[4][4], nxt[4][4];\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++) { d[i][j] = (i == j) ? 0 : INF; nxt[i][j] = j; }\n    d[0][1] = 5; d[0][3] = 10; d[1][2] = 3; d[2][3] = 1; d[3][0] = 2;\n    for (int k = 0; k < n; k++)\n        for (int i = 0; i < n; i++)\n            for (int j = 0; j < n; j++)\n                if (d[i][k] + d[k][j] < d[i][j]) { d[i][j] = d[i][k] + d[k][j]; nxt[i][j] = nxt[i][k]; }\n    for (int u = 0; u != 3; u = nxt[u][3]) cout << u << \" \";\n    cout << \"3 | \" << d[0][3] << \" | \" << d[3][2];\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 3 | 10 | 10",
+        "B": "0 1 2 3 | 9 | 13",
+        "C": "0 1 2 3 | 9 | 10",
+        "D": "0 1 2 3 | 10 | 8"
+      },
+      "answer": "C",
+      "explanation": "0 to 3: the direct edge costs 10, but 0-1-2-3 costs 5 + 3 + 1 = 9, so nxt[0][3] becomes 1, nxt[1][3] becomes 2, nxt[2][3] stays 3. 3 to 2: 3-0-1-2 costs 2 + 5 + 3 = 10. Output: 0 1 2 3 | 9 | 10.",
+      "why": {
+        "A": "The direct edge 0 -> 3 (10) is longer than 0-1-2-3 (9), so the table replaces it.",
+        "B": "3 -> 2 goes 3-0-1-2 = 2 + 5 + 3 = 10; 13 adds the unused edge 0 -> 3.",
+        "C": "Correct: the 3-edge route beats the direct edge, and 3 reaches 2 through 0 and 1.",
+        "D": "The direct edge (10) is not the shortest, and d[3][2] is 10, not 8."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code runs Floyd-Warshall and then prints every vertex i with d[i][i] < 0. What does it print?",
+      "code": "const int INF = 1000000;\nint main() {\n    int n = 4, d[4][4];\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++) d[i][j] = (i == j) ? 0 : INF;\n    d[0][1] = 3; d[1][2] = -2; d[2][1] = 1; d[2][3] = 4;\n    for (int k = 0; k < n; k++)\n        for (int i = 0; i < n; i++)\n            for (int j = 0; j < n; j++)\n                if (d[i][k] < INF && d[k][j] < INF && d[i][k] + d[k][j] < d[i][j])\n                    d[i][j] = d[i][k] + d[k][j];\n    for (int i = 0; i < n; i++) if (d[i][i] < 0) cout << i << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 1 2 3",
+        "B": "1",
+        "C": "0 1 2",
+        "D": "1 2"
+      },
+      "answer": "D",
+      "explanation": "The loop 1 -> 2 -> 1 has weight -2 + 1 = -1. When k = 1 or k = 2, d[1][1] and d[2][2] drop below 0. Vertices 0 and 3 are not on the loop: 0 can reach it and 3 can be reached from it, but neither can come back to itself, so d[0][0] and d[3][3] stay 0.",
+      "why": {
+        "A": "d[i][i] goes negative only for vertices that lie on the cycle; 0 and 3 cannot return to themselves.",
+        "B": "Vertex 2 is on the same loop as 1, so d[2][2] becomes negative too.",
+        "C": "Vertex 0 can reach the loop but has no way back to 0, so d[0][0] stays 0.",
+        "D": "Correct: only vertices on the negative cycle get a negative diagonal entry."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code computes the transitive closure of a directed graph with Warshall's algorithm and counts the ordered pairs (i, j), i != j, where j is reachable from i. What does it print?",
+      "code": "int main() {\n    int n = 5;\n    bool r[5][5] = {};\n    int edges[][2] = {{0, 1}, {1, 2}, {2, 0}, {3, 2}};\n    for (auto &e : edges) r[e[0]][e[1]] = true;\n    for (int k = 0; k < n; k++)\n        for (int i = 0; i < n; i++)\n            for (int j = 0; j < n; j++)\n                r[i][j] = r[i][j] || (r[i][k] && r[k][j]);\n    int count = 0;\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++)\n            if (i != j && r[i][j]) count++;\n    cout << count;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "9",
+        "B": "4",
+        "C": "6",
+        "D": "12"
+      },
+      "answer": "A",
+      "explanation": "0, 1 and 2 form a cycle, so each reaches the other two: 3 x 2 = 6 pairs. Vertex 3 reaches 2 and, through it, 0 and 1: 3 more pairs. Nothing reaches 3 and vertex 4 has no edges. Total 6 + 3 = 9.",
+      "why": {
+        "A": "Correct: 6 pairs inside the cycle plus 3 pairs from vertex 3.",
+        "B": "4 counts only the direct edges; the closure adds every pair joined by a longer path.",
+        "C": "This counts only the cycle 0-1-2 and forgets that 3 reaches all three of its vertices.",
+        "D": "Nothing points into 3, so pairs such as (0, 3) are not reachable."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "All-pairs shortest paths are needed for a graph with V = 400 and E = 1,600, all weights non-negative. Compare Floyd-Warshall, V^3, with Dijkstra from every vertex using a binary heap, V x (V + E) log2 V. Which is faster, and about how many steps does each take? (log2 400 is about 8.6.)",
+      "options": {
+        "A": "Floyd-Warshall: about 64,000 steps against 7 million for Dijkstra",
+        "B": "Dijkstra from every vertex: about 7 million steps against 64 million",
+        "C": "Dijkstra from every vertex: about 17,000 steps against 160,000",
+        "D": "Both take about 64 million steps, since all-pairs always costs V^3"
+      },
+      "answer": "B",
+      "explanation": "Floyd-Warshall: 400^3 = 64,000,000. Dijkstra V times: 400 x (400 + 1,600) x 8.6 = 400 x 2,000 x 8.6, about 6,900,000. On a sparse graph with no negative edges, running Dijkstra from each vertex is about 9 times faster. Floyd-Warshall is still simpler and suits dense graphs or negative edges.",
+      "why": {
+        "A": "400^3 is 64 million, not 64,000; the cube was taken of 40 instead of 400.",
+        "B": "Correct: 400 x 2,000 x 8.6 is about 7 million, under 400^3 = 64 million.",
+        "C": "This is the cost of a single Dijkstra run; all pairs needs one run per vertex.",
+        "D": "Repeated Dijkstra costs depend on E; on a sparse graph they are well below V^3."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Johnson's algorithm re-weights each edge as w'(u, v) = w(u, v) + h(u) - h(v), where h comes from one Bellman-Ford run. Edge u -> v has w = -3, h(u) = 0 and h(v) = -5. What is w'(u, v)?",
+      "options": {
+        "A": "-8",
+        "B": "-3",
+        "C": "2",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": "w' = w + h(u) - h(v) = -3 + 0 - (-5) = -3 + 5 = 2. The new weight is never negative, because h(v) <= h(u) + w for every edge. Path lengths all shift by h(start) - h(end), so the shortest paths stay the same, and Dijkstra can then be used from every vertex.",
+      "why": {
+        "A": "This uses w - h(u) + h(v); the signs of the two h terms are swapped.",
+        "B": "The edge weight must change; leaving it negative would stop Dijkstra from being used.",
+        "C": "Correct: -3 + 0 + 5 = 2, which is non-negative as Johnson's method promises.",
+        "D": "This adds |w| instead of w: 3 + 5 = 8, but w is -3."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Six exams A to F must be put into two time slots. Two exams that share a student cannot be in the same slot. The clashes are A-B, A-D, B-C, C-F, D-E, E-F and B-E. Can it be done, and how?",
+      "options": {
+        "A": "No: the clash graph contains a cycle, so two slots are not enough",
+        "B": "Yes: {A, C, F} in one slot and {B, D, E} in the other",
+        "C": "No: exam B clashes with three exams, so it needs its own slot",
+        "D": "Yes: {A, C, E} in one slot and {B, D, F} in the other"
+      },
+      "answer": "D",
+      "explanation": "Two slots work exactly when the clash graph is bipartite (has no odd cycle). BFS colouring from A: A = 1, B and D = 2, C and E = 1, F = 2. Check every clash: A-B, A-D, B-C, C-F, D-E, E-F, B-E all join different groups. The cycles here (A-B-E-D, B-C-F-E, and the 6-cycle) are all even.",
+      "why": {
+        "A": "Only odd cycles prevent two colours; every cycle in this graph has even length.",
+        "B": "C and F clash, so they cannot share a slot.",
+        "C": "A vertex may have many neighbours in a bipartite graph; B's three are all in the other slot.",
+        "D": "Correct: every clash joins one exam from each group."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A connected road network has exactly 6 junctions with an odd number of roads. A road can be built between any two junctions. What is the smallest number of new roads needed so that a street sweeper can use every road exactly once and return to its start?",
+      "options": {
+        "A": "3",
+        "B": "6",
+        "C": "2",
+        "D": "1"
+      },
+      "answer": "A",
+      "explanation": "A closed walk using every edge once (an Euler circuit) needs every degree even. A new road raises the degree of both its ends by 1, so one road can fix two odd junctions. Pairing the 6 odd junctions needs 6 / 2 = 3 roads.",
+      "why": {
+        "A": "Correct: each new road makes two odd junctions even, so 6 / 2 = 3.",
+        "B": "One road fixes two junctions at once, so 6 roads would be twice too many.",
+        "C": "2 roads fix only 4 of the 6 odd junctions; leaving 2 odd gives an open path, not a circuit.",
+        "D": "One road fixes only 2 junctions; 4 odd junctions would remain."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code runs BFS over the squares of an 8 x 8 chessboard, where one edge is one knight move. What does it print (moves from (0,0) to (7,7), then to (1,1))?",
+      "code": "int main() {\n    int N = 8, dist[8][8];\n    for (auto &row : dist) for (int &x : row) x = -1;\n    int dr[] = {1, 2, 2, 1, -1, -2, -2, -1};\n    int dc[] = {2, 1, -1, -2, -2, -1, 1, 2};\n    queue<pair<int,int>> q;\n    dist[0][0] = 0; q.push({0, 0});\n    while (!q.empty()) {\n        auto [r, c] = q.front(); q.pop();\n        for (int k = 0; k < 8; k++) {\n            int nr = r + dr[k], nc = c + dc[k];\n            if (nr >= 0 && nr < N && nc >= 0 && nc < N && dist[nr][nc] == -1) {\n                dist[nr][nc] = dist[r][c] + 1;\n                q.push({nr, nc});\n            }\n        }\n    }\n    cout << dist[7][7] << \" \" << dist[1][1];\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "6 2",
+        "B": "6 4",
+        "C": "7 4",
+        "D": "5 2"
+      },
+      "answer": "B",
+      "explanation": "BFS on an unweighted graph gives the fewest moves. A knight needs 6 moves to cross from one corner to the opposite corner. (1,1) is only one diagonal step away, but the two squares that reach it in 2 moves would need room off the board. It takes 4 moves, for example (0,0)-(1,2)-(2,4)-(3,2)-(1,1). The BFS prints 6 4.",
+      "why": {
+        "A": "Two moves to (1,1) would need room off the board; near the corner it takes 4.",
+        "B": "Correct: 6 moves corner to corner, and the board edge forces 4 moves to (1,1).",
+        "C": "7 overcounts; the BFS finds a 6-move route between the corners.",
+        "D": "5 moves cannot cross the board diagonally, and (1,1) needs 4."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "This C++ code puts every hospital H into the BFS queue at the start (multi-source BFS) on a grid where # is a wall and moves are up, down, left, right. It prints the largest distance to the nearest hospital and the cell where it occurs (first such cell in queue order). What does it print?",
+      "code": "int main() {\n    vector<string> g = {\"H..#.\",\n                        \"...#.\",\n                        \"#..H.\",\n                        \".....\"};\n    int R = 4, Cn = 5;\n    vector<vector<int>> d(R, vector<int>(Cn, -1));\n    queue<pair<int,int>> q;\n    for (int r = 0; r < R; r++)\n        for (int c = 0; c < Cn; c++)\n            if (g[r][c] == 'H') { d[r][c] = 0; q.push({r, c}); }\n    int best = 0, br = 0, bc = 0;\n    int dr[] = {1, -1, 0, 0}, dc[] = {0, 0, 1, -1};\n    while (!q.empty()) {\n        auto [r, c] = q.front(); q.pop();\n        if (d[r][c] > best) { best = d[r][c]; br = r; bc = c; }\n        for (int k = 0; k < 4; k++) {\n            int nr = r + dr[k], nc = c + dc[k];\n            if (nr >= 0 && nr < R && nc >= 0 && nc < Cn && g[nr][nc] != '#' && d[nr][nc] == -1) {\n                d[nr][nc] = d[r][c] + 1;\n                q.push({nr, nc});\n            }\n        }\n    }\n    cout << best << \" (\" << br << \",\" << bc << \")\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "8 (0,4)",
+        "B": "5 (0,0)",
+        "C": "4 (3,0)",
+        "D": "4 (0,4)"
+      },
+      "answer": "C",
+      "explanation": "Both hospitals start at distance 0, so each cell gets the distance to its nearest hospital. (0,4) is 3 from the hospital at (2,3). (3,0) is blocked from (0,0) by the wall at (2,0): the route (0,0)-(1,0)-(1,1)-(2,1)-(3,1)-(3,0) is 5, but from (2,3) it is (3,3)-(3,2)-(3,1)-(3,0) = 4. The largest nearest distance is 4, at (3,0).",
+      "why": {
+        "A": "8 is the farthest cell from the hospital at (0,0) alone; the other hospital is much closer to (0,4).",
+        "B": "5 is the farthest cell from the hospital at (2,3) alone; (0,0) is itself a hospital.",
+        "C": "Correct: (3,0) is 4 steps from the hospital at (2,3), the farthest any cell is from both.",
+        "D": "(0,4) is only 3 steps from the hospital at (2,3), going round the right side."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt2-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In a campus map every path between two buildings is exactly 5 metres long. The route from Library to Lab with the fewest paths uses 4 paths. Which statement is correct?",
+      "options": {
+        "A": "Dijkstra is required, because the paths have a weight of 5 metres",
+        "B": "BFS gives 4, which is wrong, because the real distance is in metres",
+        "C": "Bellman-Ford is required, because every edge has the same weight",
+        "D": "BFS is enough: the shortest route is 4 x 5 = 20 m, found in O(V + E)"
+      },
+      "answer": "D",
+      "explanation": "When every edge has the same weight c, a route with fewer edges is always shorter, so the fewest-edge route found by BFS is also the shortest. Its length is 4 x 5 = 20 m. Dijkstra would give the same answer more slowly, in O((V + E) log V).",
+      "why": {
+        "A": "Dijkstra works, but equal weights mean BFS gives the same answer faster.",
+        "B": "BFS counts 4 edges; multiplying by 5 gives the correct length of 20 m.",
+        "C": "Bellman-Ford is for negative weights; equal positive weights need nothing special.",
+        "D": "Correct: equal weights make fewest edges the same as shortest length."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This buggy C++ Dijkstra fixes a vertex's distance the first time it is reached, instead of when it is removed from the queue. What does it print (d[1], then d[2])?",
+      "code": "int main() {\n    int n = 3;\n    vector<vector<pair<int,int>>> adj(n);          // directed (to, weight)\n    adj[0] = {{1, 10}, {2, 1}};\n    adj[2] = {{1, 2}};\n    vector<int> d(n, INT_MAX);\n    vector<bool> fixed(n, false);\n    priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;\n    d[0] = 0; fixed[0] = true; pq.push({0, 0});\n    while (!pq.empty()) {\n        auto [du, u] = pq.top(); pq.pop();\n        for (auto [v, w] : adj[u])\n            if (!fixed[v]) { fixed[v] = true; d[v] = du + w; pq.push({d[v], v}); }\n    }\n    cout << d[1] << \" \" << d[2];\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "10 1",
+        "B": "3 1",
+        "C": "12 1",
+        "D": "10 3"
+      },
+      "answer": "A",
+      "explanation": "From 0, both 1 and 2 are reached and fixed at once: d1 = 10 and d2 = 1. When 2 is removed, edge 2 -> 1 would give 1 + 2 = 3, but 1 is already fixed, so it is skipped. The correct d1 is 3. A vertex is safe to fix only when it has the smallest distance in the queue.",
+      "why": {
+        "A": "Correct: 1 was fixed at 10 through the first edge seen, before the route through 2.",
+        "B": "3 is the true distance, which correct Dijkstra finds by fixing 1 only when it is removed.",
+        "C": "12 would be 10 + 2, but the code never adds edge 2 -> 1 to anything once 1 is fixed.",
+        "D": "d2 is set to 0 + 1 = 1 when 0 is processed and never changes."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python 3 Dijkstra uses heapq with lazy deletion: an entry whose distance is larger than the current d[u] is counted as stale and skipped. Ties in heapq compare the vertex number second. What does it print?",
+      "code": "import heapq\ng = {0: [(1, 4), (2, 1)], 1: [(3, 1)], 2: [(1, 2), (3, 5)], 3: []}\nd = {v: float('inf') for v in g}\nd[0] = 0\npq = [(0, 0)]\npops = stale = 0\nwhile pq:\n    du, u = heapq.heappop(pq)\n    pops += 1\n    if du > d[u]:\n        stale += 1\n        continue\n    for v, w in g[u]:\n        if du + w < d[v]:\n            d[v] = du + w\n            heapq.heappush(pq, (d[v], v))\nprint(d[3], pops, stale)",
+      "lang": "python",
+      "options": {
+        "A": "4 4 0",
+        "B": "4 6 2",
+        "C": "6 6 2",
+        "D": "4 6 1"
+      },
+      "answer": "B",
+      "explanation": "Pop (0,0): push (4,1), (1,2). Pop (1,2): d1 = 3, d3 = 6, push (3,1), (6,3). Pop (3,1): d3 = 4, push (4,3). Pop (4,1): stale (d1 is 3). Pop (4,3): real, no edges. Pop (6,3): stale. Six pops, two stale, d[3] = 4.",
+      "why": {
+        "A": "Lazy deletion never removes old entries, so there are more pops than vertices.",
+        "B": "Correct: every push is popped once, and two of the six pushes were overtaken by better values.",
+        "C": "6 was only a temporary value for d[3]; the route 0-2-1-3 costs 4.",
+        "D": "Both (4, 1) and (6, 3) are out of date when popped, so two pops are stale."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-03",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Find the cheapest flight cost from city 0 to city 3 using at most K = 2 flights. This C++ code runs K Bellman-Ford passes twice: once reading from a copy of the previous pass, once updating d in place. What does it print?",
+      "code": "struct Edge { int u, v, w; };\nint cheapest(vector<Edge> &edges, int n, int K, bool useCopy) {\n    vector<int> d(n, INT_MAX);\n    d[0] = 0;\n    for (int i = 0; i < K; i++) {\n        vector<int> prev = d;\n        for (auto e : edges) {\n            int from = useCopy ? prev[e.u] : d[e.u];\n            if (from != INT_MAX && from + e.w < d[e.v]) d[e.v] = from + e.w;\n        }\n    }\n    return d[3];\n}\nint main() {\n    vector<Edge> edges = {{0,1,100}, {1,2,100}, {2,3,100}, {0,2,500}, {1,3,600}, {0,3,1000}};\n    cout << cheapest(edges, 4, 2, true) << \" \" << cheapest(edges, 4, 2, false);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "300 300",
+        "B": "600 600",
+        "C": "600 300",
+        "D": "700 300"
+      },
+      "answer": "C",
+      "explanation": "With the copy, pass i only extends routes from the previous pass, so after 2 passes d[3] is the best route with at most 2 flights: 0-2-3 = 500 + 100 = 600 (0-1-3 is 700). In place, the first pass already chains 0->1, 1->2 and 2->3 in list order and finds 300, a 3-flight route. Only the copy version respects the limit.",
+      "why": {
+        "A": "300 needs 3 flights (0-1-2-3), which breaks the limit of 2; only the in-place version reports it.",
+        "B": "In-place updates let later edges in the same pass use values set earlier in that pass.",
+        "C": "Correct: the copy limits each pass to one more flight; in-place updates can chain three flights in one pass.",
+        "D": "0-1-3 costs 700, but 0-2-3 costs only 600 with 2 flights."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ Floyd-Warshall puts the k loop innermost (i, then j, then k) by mistake. Directed edges: 0->3 1, 3->2 1, 2->1 1. What does it print (d[0][1], then d[0][2])?",
+      "code": "const int INF = 1000000;\nint main() {\n    int n = 4, d[4][4];\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++) d[i][j] = (i == j) ? 0 : INF;\n    d[0][3] = 1; d[3][2] = 1; d[2][1] = 1;\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++)\n            for (int k = 0; k < n; k++)\n                if (d[i][k] + d[k][j] < d[i][j]) d[i][j] = d[i][k] + d[k][j];\n    auto show = [](int x) { if (x >= INF) cout << \"INF\"; else cout << x; };\n    show(d[0][1]); cout << \" \"; show(d[0][2]);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3 2",
+        "B": "INF INF",
+        "C": "3 INF",
+        "D": "INF 2"
+      },
+      "answer": "D",
+      "explanation": "With i outermost, d[0][1] is settled before d[0][2] is ever improved: it tries d[0][k] + d[k][1] for each k, but d[0][2] and d[3][1] are still INF, so it stays INF. Later, d[0][2] = d[0][3] + d[3][2] = 2. The true d[0][1] is 3 (0-3-2-1). Floyd-Warshall needs k outermost so that every pair can use the intermediate vertices allowed so far.",
+      "why": {
+        "A": "3 is the correct distance, which the standard k-outer loop order finds.",
+        "B": "d[0][2] is found directly as d[0][3] + d[3][2] = 2 when j = 2 is reached.",
+        "C": "The two-edge route 0-3-2 is found; only the three-edge route to 1 is missed.",
+        "D": "Correct: d[0][1] is decided too early, while the pieces of the path are still INF."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A DFS of a directed graph gives these discovery/finish intervals: A [1, 10], B [2, 7], C [3, 4], D [5, 6], E [8, 9]. Which edge, if present, proves that the graph has a cycle?",
+      "options": {
+        "A": "D -> B",
+        "B": "E -> C",
+        "C": "A -> D",
+        "D": "B -> C"
+      },
+      "answer": "A",
+      "explanation": "An edge u -> v is a back edge (and closes a cycle) when v's interval contains u's interval, so v was still open when u was explored. B [2, 7] contains D [5, 6], so D -> B is a back edge. E -> C goes to an interval that ended before E began (cross edge), A -> D goes to a descendant (forward edge), and B -> C is a tree or forward edge.",
+      "why": {
+        "A": "Correct: B is an ancestor of D that is still open, so D -> B closes a cycle.",
+        "B": "C finished at 4, before E started at 8, so E -> C is a cross edge and closes no cycle.",
+        "C": "D's interval sits inside A's, so A -> D points down to a descendant (forward edge).",
+        "D": "C's interval sits inside B's, so B -> C points down the DFS tree, not back up."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code counts strongly connected components with Kosaraju's algorithm (DFS finish order, then DFS on the reversed graph). What does it print?",
+      "code": "int n = 8;\nvector<vector<int>> g(8), rg(8);\nvector<bool> seen(8);\nvector<int> order;\nvoid dfs1(int u) { seen[u] = true; for (int v : g[u]) if (!seen[v]) dfs1(v); order.push_back(u); }\nvoid dfs2(int u) { seen[u] = true; for (int v : rg[u]) if (!seen[v]) dfs2(v); }\nint main() {\n    int edges[][2] = {{0,1},{1,2},{2,0},{2,3},{3,4},{4,5},{5,3},{6,5},{6,7},{7,6}};\n    for (auto &e : edges) { g[e[0]].push_back(e[1]); rg[e[1]].push_back(e[0]); }\n    for (int v = 0; v < n; v++) if (!seen[v]) dfs1(v);\n    fill(seen.begin(), seen.end(), false);\n    int comps = 0;\n    for (int i = n - 1; i >= 0; i--) {\n        int v = order[i];\n        if (!seen[v]) { dfs2(v); comps++; }\n    }\n    cout << comps;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "2",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "The cycles 0-1-2, 3-4-5 and 6-7 are each strongly connected. Edges 2 -> 3 and 6 -> 5 only go one way between groups, so no two groups merge. Kosaraju finds the three groups {0, 1, 2}, {3, 4, 5} and {6, 7}.",
+      "why": {
+        "A": "The graph is weakly connected as one piece, but strong connectivity needs paths both ways.",
+        "B": "Correct: three cycles, joined only by one-way edges.",
+        "C": "{6, 7} cannot be reached from {3, 4, 5}, so it is a separate component.",
+        "D": "Every vertex lies on one of the three cycles, so there are no single-vertex components."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ Dijkstra also counts how many different shortest paths reach each vertex (cnt). What does it print (d[3], then cnt[3])?",
+      "code": "int main() {\n    int n = 4;\n    vector<vector<pair<int,int>>> adj(n);          // directed (to, weight)\n    adj[0] = {{1, 1}, {2, 2}, {3, 4}};\n    adj[1] = {{2, 1}, {3, 3}};\n    adj[2] = {{3, 2}};\n    vector<long long> d(n, LLONG_MAX), cnt(n, 0);\n    priority_queue<pair<long long,int>, vector<pair<long long,int>>, greater<pair<long long,int>>> pq;\n    d[0] = 0; cnt[0] = 1; pq.push({0, 0});\n    while (!pq.empty()) {\n        auto [du, u] = pq.top(); pq.pop();\n        if (du > d[u]) continue;\n        for (auto [v, w] : adj[u]) {\n            if (du + w < d[v]) { d[v] = du + w; cnt[v] = cnt[u]; pq.push({d[v], v}); }\n            else if (du + w == d[v]) cnt[v] += cnt[u];\n        }\n    }\n    cout << d[3] << \" \" << cnt[3];\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "4 1",
+        "B": "4 3",
+        "C": "4 4",
+        "D": "3 4"
+      },
+      "answer": "C",
+      "explanation": "d1 = 1, d2 = 2 (direct, and 0-1-2 = 2 too, so cnt2 = 2), d3 = 4. Routes to 3 of length 4: 0-3, 0-1-3, 0-2-3 and 0-1-2-3. When 2 is processed, cnt3 gains cnt2 = 2. Total cnt3 = 1 (direct) + 1 (via 1) + 2 (via 2) = 4.",
+      "why": {
+        "A": "1 keeps only the first route found; ties add the count of the vertex they come through.",
+        "B": "3 forgets that vertex 2 itself has two shortest routes (0-2 and 0-1-2).",
+        "C": "Correct: four different routes all cost 4.",
+        "D": "No route to 3 costs 3; the cheapest routes all cost 4."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A video server wants the route from 0 to 4 whose weakest link (smallest bandwidth on the route) is as large as possible. This C++ code changes Dijkstra to keep the best bottleneck b[v] and use a max-heap. What does it print?",
+      "code": "int main() {\n    int n = 5;\n    vector<vector<pair<int,int>>> adj(n);          // directed (to, bandwidth)\n    adj[0] = {{1, 5}, {2, 8}};\n    adj[1] = {{3, 7}, {4, 2}};\n    adj[2] = {{1, 9}, {3, 3}};\n    adj[3] = {{4, 6}};\n    vector<int> b(n, 0);\n    priority_queue<pair<int,int>> pq;              // max-heap on bottleneck\n    b[0] = INT_MAX; pq.push({INT_MAX, 0});\n    while (!pq.empty()) {\n        auto [bu, u] = pq.top(); pq.pop();\n        if (bu < b[u]) continue;\n        for (auto [v, cap] : adj[u]) {\n            int nb = min(bu, cap);\n            if (nb > b[v]) { b[v] = nb; pq.push({nb, v}); }\n        }\n    }\n    cout << b[4];\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "2",
+        "C": "3",
+        "D": "6"
+      },
+      "answer": "D",
+      "explanation": "The best route is 0-2-1-3-4 with links 8, 9, 7, 6, so its weakest link is 6. Other routes are worse: 0-1-3-4 has bottleneck 5, 0-2-3-4 has 3, 0-1-4 has 2. The change works because a route's bottleneck can only fall as it gets longer, just as a distance can only rise.",
+      "why": {
+        "A": "5 comes from 0-1-3-4; going through 2 first avoids the weak link 0->1.",
+        "B": "2 is the short route 0-1-4, which has the fewest links but the narrowest one.",
+        "C": "3 is the route 0-2-3-4, whose link 2->3 is narrow.",
+        "D": "Correct: 0-2-1-3-4 keeps every link at 6 or more."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Route 1 from A to B uses three roads of 2 minutes each. Route 2 is a single road of 7 minutes. A toll booth adds a 2-minute delay to every road. Which route is shortest before and after the change?",
+      "options": {
+        "A": "Route 1 before (6 against 7); Route 2 after (9 against 12)",
+        "B": "Route 1 both times, since adding the same 2 to every road keeps the order",
+        "C": "Route 2 both times, since it has fewer roads and so fewer tolls",
+        "D": "Route 1 before (6 against 7); both tie after, at 9 minutes each"
+      },
+      "answer": "A",
+      "explanation": "Before: Route 1 = 2 + 2 + 2 = 6, Route 2 = 7, so Route 1 wins. After: Route 1 = 3 x 4 = 12, Route 2 = 7 + 2 = 9, so Route 2 wins. Adding a constant to every edge penalises routes with many edges, so it can change the shortest path.",
+      "why": {
+        "A": "Correct: three tolls on Route 1 against one on Route 2 flip the answer.",
+        "B": "Adding c to each edge adds c times the number of edges, which differs between routes.",
+        "C": "Before the tolls Route 1 is shorter (6 against 7).",
+        "D": "Route 1 has three roads, so it gains 3 x 2 = 6 minutes and becomes 12, not 9."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "All edge weights of a graph are positive. Which change to every weight is guaranteed to keep the same shortest paths?",
+      "options": {
+        "A": "Adding 3 to every weight",
+        "B": "Multiplying every weight by 3",
+        "C": "Squaring every weight",
+        "D": "Replacing every weight w by 1 / w"
+      },
+      "answer": "B",
+      "explanation": "Multiplying by 3 multiplies every path's total by 3, so the order of paths does not change. Adding 3 adds 3 times the number of edges, which favours paths with fewer edges. Squaring can flip a comparison: a single edge of 2.5 beats three edges of 1 (2.5 < 3), but after squaring the three edges win (1 + 1 + 1 = 3 < 6.25). Taking 1 / w reverses which edges look cheap.",
+      "why": {
+        "A": "Paths with more edges gain more, so the shortest path can change.",
+        "B": "Correct: scaling every path by the same factor keeps their order.",
+        "C": "Squaring hurts long single edges more than many short ones, so the order can flip.",
+        "D": "1 / w makes heavy edges cheap and light edges dear, so it changes the answer."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code runs Edmonds-Karp (Ford-Fulkerson with BFS, neighbours tried in increasing vertex number) on a network with source 0 and sink 5. It prints the maximum flow and the number of augmenting paths used. What does it print?",
+      "code": "int cap[6][6];\nint main() {\n    int n = 6;\n    cap[0][1] = 16; cap[0][2] = 13; cap[2][1] = 4; cap[1][3] = 12; cap[3][2] = 9;\n    cap[2][4] = 14; cap[4][3] = 7; cap[3][5] = 20; cap[4][5] = 4;\n    int flow = 0, paths = 0;\n    while (true) {\n        vector<int> par(n, -1);\n        par[0] = 0;\n        queue<int> q; q.push(0);\n        while (!q.empty() && par[5] == -1) {\n            int u = q.front(); q.pop();\n            for (int v = 0; v < n; v++)\n                if (par[v] == -1 && cap[u][v] > 0) { par[v] = u; q.push(v); }\n        }\n        if (par[5] == -1) break;\n        int b = INT_MAX;\n        for (int v = 5; v != 0; v = par[v]) b = min(b, cap[par[v]][v]);\n        for (int v = 5; v != 0; v = par[v]) { cap[par[v]][v] -= b; cap[v][par[v]] += b; }\n        flow += b; paths++;\n    }\n    cout << flow << \" \" << paths;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "29 3",
+        "B": "23 4",
+        "C": "23 3",
+        "D": "24 2"
+      },
+      "answer": "C",
+      "explanation": "BFS finds 0-1-3-5 (bottleneck 12), then 0-2-4-5 (4), then 0-2-4-3-5 (7). After that no path from 0 to 5 has spare capacity. Flow = 12 + 4 + 7 = 23 in 3 augmenting paths. The cut {0, 1, 2, 4} has capacity 12 + 7 + 4 = 23, which confirms it.",
+      "why": {
+        "A": "29 is the total capacity out of the source (16 + 13), but the cut into 3 and 5 allows only 23.",
+        "B": "BFS takes the 7-unit path 0-2-4-3-5 in one go, so only 3 paths are needed.",
+        "C": "Correct: 12 + 4 + 7 = 23, matching the cut of capacity 23.",
+        "D": "No augmenting path can carry more than its smallest residual capacity; 24 exceeds the cut of 23."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A network has capacities S->A 9, S->B 8, A->C 3, A->B 2, B->D 4, D->C 2, C->T 7, D->T 10. Which set of edges is the minimum S-T cut, and what is the maximum flow?",
+      "options": {
+        "A": "S->A and S->B; maximum flow 17",
+        "B": "C->T and B->D; maximum flow 11",
+        "C": "A->C, B->D and D->C; maximum flow 9",
+        "D": "A->C and B->D; maximum flow 7"
+      },
+      "answer": "D",
+      "explanation": "Put S, A and B on the source side. The edges leaving that side are A->C (3) and B->D (4), total 7. A->B stays inside the side, and D->C lies wholly on the sink side, so neither counts. Every other cut is larger (for example 11 or 13), and a flow of 7 is achievable: 3 along S-A-C-T and 4 along S-B-D-T. So the max flow is 7.",
+      "why": {
+        "A": "17 is all the capacity leaving S, but the middle edges carry only 7.",
+        "B": "11 is the cut {S, A, B, C}, which is larger than 7.",
+        "C": "D->C joins two sink-side vertices, so it is not part of the cut.",
+        "D": "Correct: A->C and B->D are the only edges leaving {S, A, B}, with total 3 + 4 = 7."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code finds articulation points (vertices whose removal disconnects the graph) with DFS low-link values, starting at vertex 0. What does it print?",
+      "code": "int n = 7, timer = 0;\nvector<vector<int>> adj(7);\nvector<int> disc(7, -1), low(7);\nvector<bool> isAP(7, false);\nvoid dfs(int u, int parent) {\n    disc[u] = low[u] = timer++;\n    int children = 0;\n    for (int v : adj[u]) {\n        if (v == parent) continue;\n        if (disc[v] != -1) { low[u] = min(low[u], disc[v]); continue; }\n        dfs(v, u);\n        children++;\n        low[u] = min(low[u], low[v]);\n        if (parent != -1 && low[v] >= disc[u]) isAP[u] = true;\n    }\n    if (parent == -1 && children > 1) isAP[u] = true;\n}\nint main() {\n    int edges[][2] = {{0,1},{1,2},{2,0},{1,3},{3,4},{4,5},{5,3},{4,6}};\n    for (auto &e : edges) { adj[e[0]].push_back(e[1]); adj[e[1]].push_back(e[0]); }\n    dfs(0, -1);\n    for (int v = 0; v < n; v++) if (isAP[v]) cout << v << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1 3 4",
+        "B": "1 3",
+        "C": "1 4",
+        "D": "3 4 6"
+      },
+      "answer": "A",
+      "explanation": "Removing 1 cuts {0, 2} off from the rest. Removing 3 cuts {4, 5, 6} off from {0, 1, 2}. Removing 4 cuts vertex 6 off. Vertices 0, 2, 5 and 6 can be removed safely: 0 and 2 lie on a triangle, 5 lies on the triangle 3-4-5, and 6 is a leaf.",
+      "why": {
+        "A": "Correct: 1, 3 and 4 each join two parts that have no other link.",
+        "B": "4 is the only link to vertex 6, so 4 is an articulation point too.",
+        "C": "3 is the only link between the triangle 0-1-2 side and {4, 5, 6}.",
+        "D": "6 is a leaf; removing it leaves the rest connected, and 1 is missing."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Java Bellman-Ford forgets to skip vertices whose distance is still Integer.MAX_VALUE. Java int arithmetic wraps around on overflow. What does it print?",
+      "code": "int INF = Integer.MAX_VALUE;\nint[] d = {0, INF, INF, INF};\nint[][] edges = {{0, 1, 4}, {2, 3, 1}, {1, 3, 6}};   // {from, to, weight}\nfor (int pass = 1; pass <= 3; pass++)\n    for (int[] e : edges)\n        if (d[e[0]] + e[2] < d[e[1]]) d[e[1]] = d[e[0]] + e[2];\nSystem.out.println(d[3]);",
+      "lang": "java",
+      "options": {
+        "A": "10",
+        "B": "-2147483648",
+        "C": "2147483647",
+        "D": "An ArithmeticException is thrown"
+      },
+      "answer": "B",
+      "explanation": "Vertex 2 is never reached, so d[2] stays Integer.MAX_VALUE. For edge 2 -> 3, MAX_VALUE + 1 wraps to Integer.MIN_VALUE = -2147483648, which is less than d[3], so d[3] takes that value. The real route 0-1-3 = 10 can never beat it. The fix is to skip an edge when d[from] == INF.",
+      "why": {
+        "A": "10 is the correct answer, which the code would print only if it skipped unreached vertices.",
+        "B": "Correct: MAX_VALUE + 1 wraps to MIN_VALUE, and that bogus value wins every later comparison.",
+        "C": "d[3] does not stay at MAX_VALUE, because the wrapped sum is smaller than it.",
+        "D": "Java int overflow wraps silently; only integer division by zero throws ArithmeticException."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "All-pairs shortest paths are needed for a sparse graph with V = 10,000 and E = 50,000, with some negative edges but no negative cycle. Compare Floyd-Warshall (V^3) with Johnson's algorithm (about V x E x log2 V after one Bellman-Ford). Roughly how many steps does each take? (log2 10,000 is about 13.3.)",
+      "options": {
+        "A": "Johnson about 5 x 10^8; Floyd-Warshall 10^12",
+        "B": "Johnson about 7 x 10^9; Floyd-Warshall 10^8",
+        "C": "Johnson about 7 x 10^9; Floyd-Warshall 10^12",
+        "D": "Both about 10^12, since negative edges force V^3"
+      },
+      "answer": "C",
+      "explanation": "Floyd-Warshall: 10,000^3 = 10^12. Johnson: 10,000 x 50,000 x 13.3 = about 6.6 x 10^9 for the V Dijkstra runs, plus one Bellman-Ford of V x E = 5 x 10^8. So Johnson is over 100 times faster on this sparse graph, even with negative edges.",
+      "why": {
+        "A": "5 x 10^8 is only the single Bellman-Ford step; the V Dijkstra runs cost more.",
+        "B": "10,000^3 is 10^12, not 10^8; squaring instead of cubing gives 10^8.",
+        "C": "Correct: V x E x log V is about 6.6 x 10^9, far below 10^12.",
+        "D": "Johnson removes negative edges by re-weighting, so it can use fast Dijkstra runs."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ Bellman-Ford runs from vertex 0. The graph has a negative cycle 3 -> 4 -> 3, but no edge leads from {0, 1, 2} to it. What does it print?",
+      "code": "struct Edge { int u, v, w; };\nint main() {\n    int n = 5;\n    vector<Edge> edges = {{0,1,2}, {1,2,3}, {3,4,-2}, {4,3,1}};\n    vector<int> d(n, INT_MAX);\n    d[0] = 0;\n    for (int i = 1; i <= n - 1; i++)\n        for (auto e : edges)\n            if (d[e.u] != INT_MAX && d[e.u] + e.w < d[e.v]) d[e.v] = d[e.u] + e.w;\n    bool neg = false;\n    for (auto e : edges)\n        if (d[e.u] != INT_MAX && d[e.u] + e.w < d[e.v]) neg = true;\n    for (int x : d) { if (x == INT_MAX) cout << \"INF \"; else cout << x << \" \"; }\n    cout << (neg ? \"negative cycle\" : \"ok\");\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 2 5 INF INF negative cycle",
+        "B": "0 2 5 -1 -2 negative cycle",
+        "C": "0 2 5 0 -2 ok",
+        "D": "0 2 5 INF INF ok"
+      },
+      "answer": "D",
+      "explanation": "From 0 only 1 (2) and 2 (5) are reachable; 3 and 4 stay INF and their edges are skipped. The check pass also skips edges from INF vertices, so nothing can be relaxed and it prints ok. Bellman-Ford detects only negative cycles reachable from the source; to find any cycle, add a new source with 0-weight edges to every vertex.",
+      "why": {
+        "A": "The check skips edges that start at INF vertices, so this unreachable cycle is never seen.",
+        "B": "Vertices 3 and 4 are never given a finite distance from 0, so they stay INF.",
+        "C": "No path from 0 reaches 3 or 4, so they cannot get finite values.",
+        "D": "Correct: the cycle is unreachable, so its edges are never relaxed and nothing is reported."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A town wants to build a fire station at the junction whose farthest junction is as close as possible. This C++ code runs Floyd-Warshall on an undirected road graph, finds each vertex's eccentricity (largest shortest distance), and prints the diameter and the centre (smallest index on ties). What does it print?",
+      "code": "const int INF = 1000000;\nint main() {\n    int n = 5, d[5][5];\n    for (int i = 0; i < n; i++)\n        for (int j = 0; j < n; j++) d[i][j] = (i == j) ? 0 : INF;\n    int roads[][3] = {{0,1,4}, {0,2,1}, {2,1,2}, {1,3,5}, {2,3,8}, {3,4,3}};\n    for (auto &r : roads) { d[r[0]][r[1]] = r[2]; d[r[1]][r[0]] = r[2]; }\n    for (int k = 0; k < n; k++)\n        for (int i = 0; i < n; i++)\n            for (int j = 0; j < n; j++)\n                if (d[i][k] + d[k][j] < d[i][j]) d[i][j] = d[i][k] + d[k][j];\n    int diameter = 0, centre = 0, best = INF;\n    for (int i = 0; i < n; i++) {\n        int ecc = 0;\n        for (int j = 0; j < n; j++) ecc = max(ecc, d[i][j]);\n        diameter = max(diameter, ecc);\n        if (ecc < best) { best = ecc; centre = i; }\n    }\n    cout << diameter << \" \" << centre;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "11 1",
+        "B": "11 3",
+        "C": "8 1",
+        "D": "12 2"
+      },
+      "answer": "A",
+      "explanation": "Shortest distances: 0-4 = 1 + 2 + 5 + 3 = 11, the largest of all, so the diameter is 11. Eccentricities: vertex 0: 11, 1: 8, 2: 10, 3: 8, 4: 11. Vertices 1 and 3 tie at 8; the strict < keeps the first, vertex 1.",
+      "why": {
+        "A": "Correct: the farthest pair is 0 and 4 at 11, and vertex 1 is the first with eccentricity 8.",
+        "B": "Vertex 3 also has eccentricity 8, but the strict < keeps the earlier vertex 1.",
+        "C": "8 is the centre's eccentricity (the radius), not the diameter.",
+        "D": "12 uses the edge 2-3 (1 + 8 + 3); going 0-2-1-3-4 is shorter at 11."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A student finds the longest path in a weighted graph by negating every weight and running a shortest-path algorithm. When does this give a correct answer quickly?",
+      "options": {
+        "A": "On any graph, by running Dijkstra on the negated weights in O((V + E) log V)",
+        "B": "Only on a DAG: negate the weights and relax in topological order, O(V + E)",
+        "C": "On any graph, by running Bellman-Ford on the negated weights in O(VE)",
+        "D": "Only on undirected graphs, since every edge can then be used in both directions"
+      },
+      "answer": "B",
+      "explanation": "A DAG has no cycles, so negating weights cannot create a negative cycle, and the DAG shortest-path sweep works with negative weights in O(V + E). In a general graph, any positive cycle becomes a negative cycle after negation, so shortest paths are undefined; the longest simple path problem there is NP-hard.",
+      "why": {
+        "A": "Negated weights are negative, and Dijkstra gives wrong answers with negative edges.",
+        "B": "Correct: no cycles means no negative cycles after negation, so one topological sweep works.",
+        "C": "Bellman-Ford only reports the negative cycles created by negation; it cannot find the longest simple path.",
+        "D": "An undirected edge with weight w becomes a 2-edge negative cycle after negation, the worst case."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python 3 Bellman-Ford uses float('inf') for unreached vertices and does not check for infinity before adding. It relaxes the edges in the order listed. What does it print?",
+      "code": "INF = float('inf')\nedges = [(0, 1, 5), (2, 3, -3), (1, 3, 4), (0, 2, 2)]\nd = [0, INF, INF, INF]\nfor _ in range(3):\n    for u, v, w in edges:\n        if d[u] + w < d[v]:\n            d[v] = d[u] + w\nprint(d)",
+      "lang": "python",
+      "options": {
+        "A": "[0, 5, 2, 9]",
+        "B": "[0, 5, 2, inf]",
+        "C": "[0, 5, 2, -1]",
+        "D": "[0, 5, 2, -inf]"
+      },
+      "answer": "C",
+      "explanation": "In Python, inf + (-3) is still inf, and inf < inf is False, so an unreached vertex can never spoil a neighbour (unlike wrapping int overflow in Java or C++). Pass 1: d1 = 5, (2,3) is skipped, d3 = 9, d2 = 2. Pass 2: d3 = 2 - 3 = -1. Result [0, 5, 2, -1].",
+      "why": {
+        "A": "9 is d3 after one pass; the edge 2 -> 3 comes before d2 is set, so it is used in pass 2.",
+        "B": "d3 is set to 9 in the first pass, so it cannot still be inf.",
+        "C": "Correct: inf arithmetic is safe, and the second pass finds 0-2-3 = -1.",
+        "D": "inf - 3 stays inf in Python; nothing produces -inf here."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    },
+    {
+      "id": "s12-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A courier starts at the depot, must visit 9 shops exactly once each, and return to the depot (a Hamiltonian cycle on 10 places with every pair joined). A tour and its reverse count as the same tour. How many different tours would brute force have to check?",
+      "options": {
+        "A": "3,628,800",
+        "B": "362,880",
+        "C": "45",
+        "D": "181,440"
+      },
+      "answer": "D",
+      "explanation": "Fix the depot as the start. The other 9 places can be arranged in 9! = 362,880 orders. Each tour is counted twice (once in each direction), so there are 9! / 2 = 181,440 different tours. Finding the shortest Hamiltonian cycle (TSP) is NP hard, and no known algorithm is polynomial.",
+      "why": {
+        "A": "10! counts every starting point separately, but a cycle has no real start.",
+        "B": "9! still counts each tour twice, once forwards and once backwards.",
+        "C": "45 is the number of edges, 10 x 9 / 2, not the number of tours.",
+        "D": "Correct: (10 - 1)! / 2 = 362,880 / 2 = 181,440."
+      },
+      "topic": "Graph algorithms and shortest paths"
+    }
+  ]
+}

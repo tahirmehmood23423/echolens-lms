@@ -1,0 +1,1508 @@
+{
+  "course": "AOA",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s04-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In merge sort, which of the three divide and conquer steps does the real work of putting items in order?",
+      "options": {
+        "A": "Combine: merging two sorted halves in linear time",
+        "B": "Divide: rearranging items around a chosen pivot",
+        "C": "Conquer: sorting each one-element base case",
+        "D": "Divide: comparing items while splitting the array"
+      },
+      "answer": "A",
+      "explanation": "Merge sort's divide step only computes the middle index, mid = (lo + hi) / 2, which costs O(1) and looks at no values. The base case (one element) needs no work. All comparisons happen in the merge, which walks both sorted halves once: Θ(n) per level, giving T(n) = 2T(n/2) + n.",
+      "why": {
+        "A": "Correct: the merge is where every comparison and move happens.",
+        "B": "Partitioning around a pivot is quick sort's divide step, not merge sort's.",
+        "C": "A one-element list is already sorted; the base case does no ordering work.",
+        "D": "Merge sort splits by index only; it compares nothing while splitting."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which statement correctly describes the steps of quick sort?",
+      "options": {
+        "A": "The split is a simple middle index; a linear merge then combines the halves",
+        "B": "Partition does the work; after both recursive calls nothing is left to combine",
+        "C": "Partition does the work, and then a linear merge joins the two sorted parts",
+        "D": "Both halves are always equal in size, so a merge step is never needed"
+      },
+      "answer": "B",
+      "explanation": "Quick sort puts the pivot in its final position and moves smaller items left and larger items right. Once both sides are sorted in place, the whole array is sorted, so the combine step is empty. Merge sort is the opposite: trivial divide, real work in the merge.",
+      "why": {
+        "A": "This describes merge sort, which splits by index and merges afterwards.",
+        "B": "Correct: the partition does the work and there is no combine step.",
+        "C": "No merge is needed: items are already on the correct side of the pivot.",
+        "D": "Quick sort's parts are equal only with a lucky pivot; sizes depend on the pivot."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ binary search counts its comparisons in c. What does the program print when searching for 72?",
+      "code": "int bs(int a[], int n, int key, int &c) {\n    int lo = 0, hi = n - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        c++;\n        if (a[mid] == key) return mid;\n        if (a[mid] < key) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return -1;\n}\nint main() {\n    int a[] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};\n    int c = 0;\n    int pos = bs(a, 10, 72, c);\n    cout << pos << \" \" << c;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "8 2",
+        "B": "7 3",
+        "C": "8 3",
+        "D": "9 4"
+      },
+      "answer": "C",
+      "explanation": "lo = 0, hi = 9: mid = 4 (16), 72 > 16 so lo = 5. mid = 5 + (9 - 5) / 2 = 7 (56), 72 > 56 so lo = 8. mid = 8 + (9 - 8) / 2 = 8 (72), found. The function returns index 8 after 3 comparisons.",
+      "why": {
+        "A": "Every loop pass counts one comparison, including the one that finds 72.",
+        "B": "72 is the 9th value, so its 0-based index is 8, not 7.",
+        "C": "Correct: mids 4, 7, 8 are checked and 72 is at index 8.",
+        "D": "The search stops at index 8; it never needs to look at 91 at index 9."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Binary search is run by mistake on an unsorted array. What does this C++ program print?",
+      "code": "int bs(int a[], int n, int key, int &c) {\n    int lo = 0, hi = n - 1;\n    while (lo <= hi) {\n        int mid = lo + (hi - lo) / 2;\n        c++;\n        if (a[mid] == key) return mid;\n        if (a[mid] < key) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return -1;\n}\nint main() {\n    int a[] = {5, 1, 9, 3, 7};\n    int c = 0;\n    cout << bs(a, 5, 1, c);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "0",
+        "D": "-1"
+      },
+      "answer": "D",
+      "explanation": "lo = 0, hi = 4: mid = 2 (9). 1 < 9, so hi = 1. mid = 0 (5). 1 < 5, so hi = -1. Now lo > hi and the function returns -1, even though 1 is at index 1. Binary search assumes everything left of mid is smaller; on unsorted data that assumption is false and it silently gives a wrong answer.",
+      "why": {
+        "A": "1 is at index 1, but binary search never looks there on this data.",
+        "B": "Index 2 holds 9; the search compares with it and moves left, it does not stop.",
+        "C": "Index 0 holds 5, not 1, so the search moves left again and runs out of range.",
+        "D": "Correct: the search throws away the half that holds 1 and returns -1."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A sorted phone directory holds 4,000 names. At most how many name comparisons does binary search need to find a name or report that it is missing?",
+      "options": {
+        "A": "12",
+        "B": "11",
+        "C": "2,000",
+        "D": "64"
+      },
+      "answer": "A",
+      "explanation": "The worst case is floor(log2 n) + 1 comparisons. 2^11 = 2,048 and 2^12 = 4,096, so log2 4,000 is just under 12, floor gives 11, and adding 1 gives 12. Each comparison halves the range: 4,000, 2,000, 1,000, ... reaches 1 after 11 halvings, and one more comparison checks that last name.",
+      "why": {
+        "A": "Correct: floor(log2 4000) + 1 = 11 + 1 = 12.",
+        "B": "11 counts the halvings but forgets the last comparison on the one remaining name.",
+        "C": "2,000 is the average for linear search, not binary search.",
+        "D": "64 is about the square root of 4,000; binary search is logarithmic, not square root."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ function merges two sorted lists and returns the number of comparisons. What does the program print?",
+      "code": "int mergeCount(const vector<int>& L, const vector<int>& R) {\n    int i = 0, j = 0, c = 0;\n    vector<int> out;\n    while (i < L.size() && j < R.size()) {\n        c++;\n        if (L[i] <= R[j]) out.push_back(L[i++]);\n        else out.push_back(R[j++]);\n    }\n    while (i < L.size()) out.push_back(L[i++]);\n    while (j < R.size()) out.push_back(R[j++]);\n    return c;\n}\nint main() {\n    cout << mergeCount({1, 2, 3}, {4, 5, 6, 7});\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "3",
+        "C": "7",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "1 vs 4, 2 vs 4 and 3 vs 4 each send the left item out: 3 comparisons. Now L is empty, so the loop stops and 4, 5, 6, 7 are copied with no comparisons. When one list runs out early the merge needs only min(m, n) comparisons; m + n - 1 is the worst case, not every case.",
+      "why": {
+        "A": "6 is the worst case m + n - 1, which happens only when the lists interleave.",
+        "B": "Correct: L empties after 3 comparisons; R is copied for free.",
+        "C": "7 is the total number of items; copying the leftovers costs no comparisons.",
+        "D": "The fourth item, 4, is copied after L is empty; it is never compared."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A school sorts 2,000 student records by marks. Students with equal marks must stay in the alphabetical order they already have. Which divide and conquer sort fits?",
+      "options": {
+        "A": "Quick sort, because its partition keeps equal keys together",
+        "B": "Quick sort with a random pivot, because randomness stays fair",
+        "C": "Merge sort, because its merge keeps equal keys in input order",
+        "D": "Binary search, because the marks can be found in log n steps"
+      },
+      "answer": "C",
+      "explanation": "The requirement is a stable sort: records with equal keys keep their original relative order. Merge sort is stable when the merge takes from the left half on ties (a[i] <= a[j]). Quick sort's long-distance swaps can move an equal record past another, so it is not stable, and a random pivot does not change that.",
+      "why": {
+        "A": "Partition swaps items across long distances, which can reorder equal keys.",
+        "B": "A random pivot fixes the worst case, not the lack of stability.",
+        "C": "Correct: merge sort is stable, so ties stay alphabetical.",
+        "D": "Binary search finds an item in sorted data; it does not sort anything."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Strassen's method recurses all the way down to 1 x 1 blocks. How many scalar multiplications does it use for two 4 x 4 matrices?",
+      "options": {
+        "A": "64",
+        "B": "56",
+        "C": "28",
+        "D": "49"
+      },
+      "answer": "D",
+      "explanation": "Each level replaces one multiplication of size n by 7 multiplications of size n/2. 4 x 4 needs 7 products of 2 x 2 blocks, and each 2 x 2 product needs 7 scalar products: 7 x 7 = 7^2 = 49. The normal method needs 4^3 = 64.",
+      "why": {
+        "A": "64 = 4^3 is the ordinary method with 8 products per level.",
+        "B": "56 = 7 x 8 uses Strassen only at the top level, not at both levels.",
+        "C": "28 = 7 x 4 treats the second level as needing 4 products instead of 7.",
+        "D": "Correct: two levels of 7 products give 7 x 7 = 49."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Karatsuba multiplies 12 x 34 with a = 1, b = 2, c = 3, d = 4. What is the middle term (a + b)(c + d) - ac - bd?",
+      "options": {
+        "A": "10",
+        "B": "21",
+        "C": "11",
+        "D": "408"
+      },
+      "answer": "A",
+      "explanation": "ac = 1 x 3 = 3 and bd = 2 x 4 = 8. (a + b)(c + d) = 3 x 7 = 21. Middle term = 21 - 3 - 8 = 10, which equals ad + bc = 4 + 6. The product is 3 x 100 + 10 x 10 + 8 = 408. Only three multiplications were used (3, 8, 21).",
+      "why": {
+        "A": "Correct: 21 - 3 - 8 = 10, the same as ad + bc.",
+        "B": "21 is (a + b)(c + d) before ac and bd are subtracted.",
+        "C": "11 comes from subtracting only one of the two products and adding wrongly.",
+        "D": "408 is the final product 12 x 34, not the middle term."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ fast power function counts how many times it is called. What is printed for power(3, 10)?",
+      "code": "int calls = 0;\nlong long power(long long x, int n) {\n    calls++;\n    if (n == 0) return 1;\n    long long half = power(x, n / 2);\n    if (n % 2 == 0) return half * half;\n    return half * half * x;\n}\nint main() {\n    long long r = power(3, 10);\n    cout << r << \" \" << calls;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "59049 10",
+        "B": "59049 5",
+        "C": "59049 4",
+        "D": "177147 5"
+      },
+      "answer": "B",
+      "explanation": "n goes 10, 5, 2, 1, 0: five calls, because each call makes only ONE recursive call on n / 2. Coming back: 3^0 = 1, 3^1 = 1 x 1 x 3 = 3, 3^2 = 9, 3^5 = 9 x 9 x 3 = 243, 3^10 = 243 x 243 = 59049. T(n) = T(n/2) + 1 gives Θ(log n).",
+      "why": {
+        "A": "10 calls would be a simple loop multiplying by 3 ten times.",
+        "B": "Correct: 3^10 = 59049, reached in 5 calls (n = 10, 5, 2, 1, 0).",
+        "C": "The base call power(3, 0) also runs calls++, so there are 5, not 4.",
+        "D": "177147 is 3^11; the odd-n branch adds only one extra x at n = 5 and n = 1."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ binary search uses while (lo < hi). What does it print when searching for the last element, 91?",
+      "code": "int find(int a[], int n, int key) {\n    int lo = 0, hi = n - 1;\n    while (lo < hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] == key) return mid;\n        if (a[mid] < key) lo = mid + 1;\n        else hi = mid - 1;\n    }\n    return -1;\n}\nint main() {\n    int a[] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};\n    cout << find(a, 10, 91);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "9",
+        "B": "8",
+        "C": "-1",
+        "D": "It loops forever"
+      },
+      "answer": "C",
+      "explanation": "mid = 4 (16), lo = 5; mid = 7 (56), lo = 8; mid = 8 (72), lo = 9. Now lo = hi = 9, so lo < hi is false and the loop ends before index 9 is ever checked. The function returns -1. With hi = mid - 1 the condition must be lo <= hi so that a one-element range is still examined.",
+      "why": {
+        "A": "Index 9 is where 91 sits, but the loop exits before comparing it.",
+        "B": "Index 8 holds 72; the search moves past it to lo = 9.",
+        "C": "Correct: the last range [9, 9] is skipped, so 91 is reported missing.",
+        "D": "lo rises by at least 1 each pass, so the loop does end."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ skeleton of merge sort counts merges and calls on an 8-element array. What does it print?",
+      "code": "int calls = 0, merges = 0;\nvoid mergeSort(int a[], int lo, int hi) {\n    calls++;\n    if (lo >= hi) return;\n    int mid = (lo + hi) / 2;\n    mergeSort(a, lo, mid);\n    mergeSort(a, mid + 1, hi);\n    merges++;   // the merge step would run here\n}\nint main() {\n    int a[8] = {0};\n    mergeSort(a, 0, 7);\n    cout << merges << \" \" << calls;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "8 16",
+        "B": "3 8",
+        "C": "7 8",
+        "D": "7 15"
+      },
+      "answer": "D",
+      "explanation": "Every call on 2 or more items does one merge, and the calls form a full binary tree with 8 leaves (one per element). A binary tree with 8 leaves has 7 internal nodes, so 7 merges, and 8 + 7 = 15 calls in total. In general: n - 1 merges and 2n - 1 calls.",
+      "why": {
+        "A": "One-element calls return before merging, so there is no merge per element.",
+        "B": "3 is the number of merge levels (log2 8), not the number of merges.",
+        "C": "8 counts only the leaf calls; the 7 calls that split and merge also count.",
+        "D": "Correct: 7 internal calls merge, and 8 leaf calls return at once: 15 calls."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ Lomuto partition (last element as pivot) print for the array {3, 8, 2, 5, 1, 4, 7, 6}?",
+      "code": "int partition(int a[], int lo, int hi) {\n    int pivot = a[hi], i = lo - 1;\n    for (int j = lo; j < hi; j++)\n        if (a[j] <= pivot) { i++; swap(a[i], a[j]); }\n    swap(a[i + 1], a[hi]);\n    return i + 1;\n}\nint main() {\n    int a[] = {3, 8, 2, 5, 1, 4, 7, 6};\n    int p = partition(a, 0, 7);\n    for (int x : a) cout << x << \" \";\n    cout << \"| \" << p;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3 2 5 1 4 6 7 8 | 5",
+        "B": "1 2 3 4 5 6 7 8 | 5",
+        "C": "3 2 5 1 4 8 7 6 | 4",
+        "D": "2 1 3 8 5 4 7 6 | 2"
+      },
+      "answer": "A",
+      "explanation": "Pivot = 6. Items <= 6 are swapped forward in order: 3 (stays), 2 (swapped with 8), 5, 1, 4, giving 3 2 5 1 4 8 7 6 with i = 4. The final swap puts 6 at index 5: 3 2 5 1 4 6 7 8. Partition does not sort the sides; it only puts the pivot in its final place.",
+      "why": {
+        "A": "Correct: smaller items keep their relative order on the left and 6 lands at index 5.",
+        "B": "Partition only splits around the pivot; the two sides are sorted by later calls.",
+        "C": "This skips the final swap that moves the pivot from the end to index i + 1.",
+        "D": "This uses the first element 3 as pivot, but Lomuto here uses a[hi] = 6."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A student deletes the line if (lo >= hi) return; from the merge sort shown in the chapter and calls mergeSort(a, 0, 3). What happens?",
+      "options": {
+        "A": "The array is sorted, only a little more slowly than before",
+        "B": "The calls never stop, and the program crashes with a stack overflow",
+        "C": "Only the first half is sorted, because the right calls are skipped",
+        "D": "The compiler rejects the function because it has no base case"
+      },
+      "answer": "B",
+      "explanation": "Without the base case, a call with lo = hi computes mid = lo and calls mergeSort(a, lo, lo) again, which does the same thing forever. Each call adds a stack frame, so the program runs out of stack and crashes. Every recursive divide and conquer algorithm needs a base case that stops dividing.",
+      "why": {
+        "A": "The extra calls are infinite, not just a few; the merges are never reached.",
+        "B": "Correct: mergeSort(a, lo, lo) keeps calling itself until the stack overflows.",
+        "C": "The very first left call already recurses forever, so no half gets sorted.",
+        "D": "A missing base case is legal C++; the problem only appears at run time."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this divide and conquer maximum subarray program in C++ print?",
+      "code": "int maxCross(int a[], int lo, int mid, int hi) {\n    int s = 0, left = INT_MIN, right = INT_MIN;\n    for (int i = mid; i >= lo; i--) { s += a[i]; left = max(left, s); }\n    s = 0;\n    for (int i = mid + 1; i <= hi; i++) { s += a[i]; right = max(right, s); }\n    return left + right;\n}\nint maxSub(int a[], int lo, int hi) {\n    if (lo == hi) return a[lo];\n    int mid = (lo + hi) / 2;\n    return max({maxSub(a, lo, mid), maxSub(a, mid + 1, hi), maxCross(a, lo, mid, hi)});\n}\nint main() {\n    int a[] = {-2, 1, -3, 4, -1, 2, 1, -5, 4};\n    cout << maxSub(a, 0, 8);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "12",
+        "B": "4",
+        "C": "6",
+        "D": "5"
+      },
+      "answer": "C",
+      "explanation": "The best contiguous block is 4, -1, 2, 1 with sum 6. At the top level mid = 4, so the left half is indexes 0-4 and the crossing case walks left from index 4 (best suffix 4 - 1 = 3) and right from index 5 (best prefix 2 + 1 = 3): crossing sum 3 + 3 = 6. Neither half alone beats it (left best 4, right best 4).",
+      "why": {
+        "A": "12 adds every positive number, but a subarray must be contiguous.",
+        "B": "4 is the best inside one half; it misses the block that crosses the middle.",
+        "C": "Correct: the subarray 4, -1, 2, 1 sums to 6.",
+        "D": "5 is the partial block 4, -1, 2; adding the 1 that follows gives 6."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Simple quick sort (last element as pivot) is given an already sorted array of 1,000 numbers. About how deep does its recursion go?",
+      "options": {
+        "A": "About 10 levels",
+        "B": "About 500 levels",
+        "C": "About 32 levels",
+        "D": "About 1,000 levels"
+      },
+      "answer": "D",
+      "explanation": "On sorted input the last element is the largest, so every partition leaves n - 1 items on the left and 0 on the right. Each level removes only the pivot, so the depth is about n = 1,000 (a check program on 8 sorted items reaches depth 8). A balanced split would give only about log2 1000 = 10 levels.",
+      "why": {
+        "A": "10 levels (log2 1000) happen only when the pivot splits the array evenly.",
+        "B": "The split is n - 1 and 0, not two halves of a shrinking range, so it is not n / 2.",
+        "C": "32 is about the square root of 1,000, which no quick sort case gives.",
+        "D": "Correct: each call removes just one item, so the depth grows to about n."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "An app needs the median of 1,000,000 unsorted delivery times once, as fast as possible on average. Which divide and conquer method fits best?",
+      "options": {
+        "A": "Quick select, recursing only into the side that holds the median",
+        "B": "Merge sort, then reading the middle element of the sorted result",
+        "C": "Binary search for the median value directly in the unsorted list",
+        "D": "Quick sort, recursing into both sides and then picking the middle"
+      },
+      "answer": "A",
+      "explanation": "Quick select partitions like quick sort but continues in only one side, so the expected work is n + n/2 + n/4 + ... ≈ 2n, which is Θ(n) on average. Sorting first costs Θ(n log n) and does far more than needed. Binary search cannot be used because the data is not sorted.",
+      "why": {
+        "A": "Correct: one-sided recursion gives average Θ(n), faster than any full sort.",
+        "B": "Sorting gives the right answer but costs Θ(n log n), more than needed.",
+        "C": "Binary search needs sorted data; on unsorted data it gives wrong answers.",
+        "D": "Sorting both sides is Θ(n log n) on average; only one side holds the median."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Using repeated squaring (x, x^2, x^4, ...), how many multiplications are needed to compute x^16?",
+      "options": {
+        "A": "16",
+        "B": "4",
+        "C": "15",
+        "D": "8"
+      },
+      "answer": "B",
+      "explanation": "x^2 = x · x, x^4 = x^2 · x^2, x^8 = x^4 · x^4, x^16 = x^8 · x^8: four squarings. Since 16 = 2^4, log2 16 = 4. Multiplying x by itself in a loop would take 15 multiplications.",
+      "why": {
+        "A": "16 is the exponent itself, not the number of squarings.",
+        "B": "Correct: four squarings reach x^16 because 16 = 2^4.",
+        "C": "15 is the loop method x · x · ... · x, which repeated squaring avoids.",
+        "D": "8 is half the exponent; squaring doubles the power each time, it does not add 2."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Merge sort is given an array that is already sorted. What is its running time?",
+      "options": {
+        "A": "Θ(n), because each merge finishes early on sorted input data",
+        "B": "Θ(log n), because the array is already in the right order",
+        "C": "Θ(n log n), because it still splits and merges on every level",
+        "D": "Θ(n²), because sorted input is merge sort's worst case input"
+      },
+      "answer": "C",
+      "explanation": "Merge sort never checks whether the data is sorted. It always makes log2 n levels of splits, and each level merges all n items. On sorted input a merge may make fewer comparisons (about half), but it still moves every item, so each level costs Θ(n) and the total is Θ(n log n).",
+      "why": {
+        "A": "Fewer comparisons per merge change the constant, not the n log n order.",
+        "B": "Every item must still be visited at least once, so no sort can be Θ(log n).",
+        "C": "Correct: the split pattern does not depend on the values, so it is n log n.",
+        "D": "Sorted input is quick sort's bad case with an end pivot, not merge sort's."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt1-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Why is binary search a poor choice on a sorted singly linked list?",
+      "options": {
+        "A": "A linked list cannot be sorted, so the precondition always fails",
+        "B": "Each comparison on a linked list costs Θ(log n) instead of Θ(1)",
+        "C": "The recursion depth becomes n, so the stack will overflow quickly",
+        "D": "Reaching the middle node needs a walk of Θ(n) steps every time"
+      },
+      "answer": "D",
+      "explanation": "Binary search is fast because a[mid] is reached in O(1) by indexing. In a linked list you must follow next pointers from the head to reach the middle, which costs Θ(n). The total walking is n/2 + n/4 + ... ≈ n, so the search is Θ(n), no better than a simple linear scan.",
+      "why": {
+        "A": "Linked lists can be kept sorted; the issue is access, not order.",
+        "B": "Comparing two values costs the same; it is reaching the node that is slow.",
+        "C": "The number of halvings is still about log n; the cost is in the walking.",
+        "D": "Correct: there is no random access, so finding the middle is linear."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ loop prints every mid index it checks. What is printed when searching a 13-element array for 95?",
+      "code": "int main() {\n    int a[] = {3, 9, 14, 20, 27, 31, 40, 48, 55, 62, 70, 81, 95};\n    int lo = 0, hi = 12, key = 95;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        cout << mid << \" \";\n        if (a[mid] == key) break;\n        if (a[mid] < key) lo = mid + 1;\n        else hi = mid - 1;\n    }\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "6 9 11 12",
+        "B": "6 10 12",
+        "C": "6 9 11",
+        "D": "6 9 10 11 12"
+      },
+      "answer": "A",
+      "explanation": "(0 + 12) / 2 = 6 (40), lo = 7. (7 + 12) / 2 = 9 (62), lo = 10. (10 + 12) / 2 = 11 (81), lo = 12. (12 + 12) / 2 = 12 (95), found. Integer division rounds the middle down, so 19 / 2 is 9, not 10.",
+      "why": {
+        "A": "Correct: the mids are 6, 9, 11 and finally 12, where 95 is found.",
+        "B": "This rounds 19 / 2 up to 10; C++ integer division truncates to 9.",
+        "C": "This stops one step early; 81 at index 11 is not the key, so index 12 is checked.",
+        "D": "After index 9 the search jumps to 11; binary search never steps one by one."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "How many comparisons does this C++ merge sort count when the 8 values are already in increasing order?",
+      "code": "int comps = 0;\nvoid merge(int a[], int lo, int mid, int hi) {\n    int tmp[16], i = lo, j = mid + 1, k = 0;\n    while (i <= mid && j <= hi) {\n        comps++;\n        if (a[i] <= a[j]) tmp[k++] = a[i++];\n        else tmp[k++] = a[j++];\n    }\n    while (i <= mid) tmp[k++] = a[i++];\n    while (j <= hi) tmp[k++] = a[j++];\n    for (int t = 0; t < k; t++) a[lo + t] = tmp[t];\n}\nvoid mergeSort(int a[], int lo, int hi) {\n    if (lo >= hi) return;\n    int mid = (lo + hi) / 2;\n    mergeSort(a, lo, mid);\n    mergeSort(a, mid + 1, hi);\n    merge(a, lo, mid, hi);\n}\nint main() {\n    int a[] = {1, 2, 3, 4, 5, 6, 7, 8};\n    mergeSort(a, 0, 7);\n    cout << comps;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "24",
+        "B": "12",
+        "C": "17",
+        "D": "7"
+      },
+      "answer": "B",
+      "explanation": "On sorted input the whole left list always wins, so each merge of two lists of size m makes only m comparisons. Pairs: 4 merges x 1 = 4. Fours: 2 merges x 2 = 4. Final: 1 merge x 4 = 4. Total 12. The order is still Θ(n log n); only the constant drops.",
+      "why": {
+        "A": "24 = n log2 n is an estimate of the order, not the exact comparison count.",
+        "B": "Correct: 4 + 4 + 4 = 12, because the left list empties first every time.",
+        "C": "17 is the count for a mixed array such as 38, 27, 43, 3, 9, 82, 10, 15.",
+        "D": "7 is n - 1, the comparisons of one final merge only, not the whole sort."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ merge sort counts inversions (pairs i < j with a[i] > a[j]) while merging. What does it print for {3, 1, 2, 5, 4}?",
+      "code": "long long inv = 0;\nvoid mergeCount(int a[], int lo, int mid, int hi) {\n    int tmp[16], i = lo, j = mid + 1, k = 0;\n    while (i <= mid && j <= hi) {\n        if (a[i] <= a[j]) tmp[k++] = a[i++];\n        else { inv += mid - i + 1; tmp[k++] = a[j++]; }\n    }\n    while (i <= mid) tmp[k++] = a[i++];\n    while (j <= hi) tmp[k++] = a[j++];\n    for (int t = 0; t < k; t++) a[lo + t] = tmp[t];\n}\nvoid sortCount(int a[], int lo, int hi) {\n    if (lo >= hi) return;\n    int mid = (lo + hi) / 2;\n    sortCount(a, lo, mid);\n    sortCount(a, mid + 1, hi);\n    mergeCount(a, lo, mid, hi);\n}\nint main() {\n    int a[] = {3, 1, 2, 5, 4};\n    sortCount(a, 0, 4);\n    cout << inv;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "3",
+        "D": "5"
+      },
+      "answer": "C",
+      "explanation": "The inverted pairs are (3, 1), (3, 2) and (5, 4): 3 in total. The merge finds them in groups: when a right item is taken before the left items still waiting, it is smaller than all mid - i + 1 of them, so they are counted at once. This gives Θ(n log n) instead of checking all n(n - 1)/2 pairs.",
+      "why": {
+        "A": "This misses (3, 2), which is counted when 2 jumps ahead of 3 in a merge.",
+        "B": "4 would need another out-of-order pair; 1, 2 and 4, 5 are already in order.",
+        "C": "Correct: the pairs (3,1), (3,2) and (5,4) are the only inversions.",
+        "D": "5 is the array length, not the number of out-of-order pairs."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ Lomuto quick sort counts comparisons. What does it print for six equal values?",
+      "code": "int comps = 0;\nint partition(int a[], int lo, int hi) {\n    int pivot = a[hi], i = lo - 1;\n    for (int j = lo; j < hi; j++) {\n        comps++;\n        if (a[j] <= pivot) { i++; swap(a[i], a[j]); }\n    }\n    swap(a[i + 1], a[hi]);\n    return i + 1;\n}\nvoid quickSort(int a[], int lo, int hi) {\n    if (lo < hi) {\n        int p = partition(a, lo, hi);\n        quickSort(a, lo, p - 1);\n        quickSort(a, p + 1, hi);\n    }\n}\nint main() {\n    int a[] = {5, 5, 5, 5, 5, 5};\n    quickSort(a, 0, 5);\n    cout << comps;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "6",
+        "C": "21",
+        "D": "15"
+      },
+      "answer": "D",
+      "explanation": "Every item satisfies a[j] <= pivot, so each partition puts the pivot at the far right and leaves n - 1 items on the left. The comparisons are 5 + 4 + 3 + 2 + 1 = 15 = n(n - 1)/2. Equal keys are a worst case for Lomuto, just like sorted input.",
+      "why": {
+        "A": "5 is only the first partition; the left side of 5 items is sorted again and again.",
+        "B": "6 is the number of items; quick sort does not finish in one pass.",
+        "C": "21 = 6 x 7 / 2 counts 6 comparisons in the first pass; partition makes n - 1.",
+        "D": "Correct: 5 + 4 + 3 + 2 + 1 = 15, the quadratic worst case."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Using the same Lomuto quick sort with a comparison counter, how many comparisons are counted for ten values already in increasing order?",
+      "code": "int comps = 0;\nint partition(int a[], int lo, int hi) {\n    int pivot = a[hi], i = lo - 1;\n    for (int j = lo; j < hi; j++) {\n        comps++;\n        if (a[j] <= pivot) { i++; swap(a[i], a[j]); }\n    }\n    swap(a[i + 1], a[hi]);\n    return i + 1;\n}\nvoid quickSort(int a[], int lo, int hi) {\n    if (lo < hi) {\n        int p = partition(a, lo, hi);\n        quickSort(a, lo, p - 1);\n        quickSort(a, p + 1, hi);\n    }\n}\nint main() {\n    int a[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};\n    quickSort(a, 0, 9);\n    cout << comps;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "45",
+        "B": "33",
+        "C": "10",
+        "D": "55"
+      },
+      "answer": "A",
+      "explanation": "With the last element as pivot on sorted data, the pivot is always the largest, so the left side has n - 1 items. Comparisons: 9 + 8 + ... + 1 = 9 x 10 / 2 = 45. This is the Θ(n²) worst case.",
+      "why": {
+        "A": "Correct: 9 + 8 + ... + 1 = 45, the worst case n(n - 1)/2.",
+        "B": "33 is about n log2 n = 10 x 3.3, the average case, not this sorted case.",
+        "C": "10 assumes a sorted array is detected and finished in one pass; it is not.",
+        "D": "55 = 10 x 11 / 2 counts one comparison too many in every partition."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "What is the running time of this C++ function, where work() is O(1)?",
+      "code": "void solve(int n) {\n    if (n <= 1) return;\n    solve(n / 2);\n    solve(n / 2);\n    solve(n / 2);\n    for (int i = 0; i < n; i++) work();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Θ(n log n)",
+        "B": "Θ(n^1.585)",
+        "C": "Θ(n²)",
+        "D": "Θ(n^1.5)"
+      },
+      "answer": "B",
+      "explanation": "The recurrence is T(n) = 3T(n/2) + n, so a = 3, b = 2, f(n) = n. Compare f(n) with n^(log2 3) = n^1.585. The leaves do more work than the loop, so T(n) = Θ(n^1.585), the same as Karatsuba. Doubling n multiplies the work by about 3.",
+      "why": {
+        "A": "n log n is for TWO calls on n/2 with linear work, like merge sort.",
+        "B": "Correct: 3T(n/2) + n gives n^(log2 3) = n^1.585.",
+        "C": "n² would need FOUR calls on n/2 (log2 4 = 2).",
+        "D": "1.5 is 3/2 (a divided by b); the exponent is log2 3, not 3/2."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A student splits each n-digit number into halves and computes all four half-size products ac, ad, bc and bd recursively, plus linear-time additions. How fast is this?",
+      "options": {
+        "A": "Θ(n log n), like every halving method",
+        "B": "Θ(n^1.585), the same as Karatsuba's method",
+        "C": "Θ(n²), no better than schoolbook multiplication",
+        "D": "Θ(log n), since the digits halve each level"
+      },
+      "answer": "C",
+      "explanation": "T(n) = 4T(n/2) + n. n^(log2 4) = n² is bigger than n, so T(n) = Θ(n²). Splitting alone gives nothing: the gain in Karatsuba comes from using 3 products instead of 4, which lowers the exponent to log2 3 = 1.585.",
+      "why": {
+        "A": "n log n needs only 2 half-size calls; here there are 4.",
+        "B": "Karatsuba needs exactly 3 products; with 4 the exponent stays 2.",
+        "C": "Correct: 4T(n/2) + n solves to n², the schoolbook cost.",
+        "D": "Every digit must be read at least once, so the time cannot be Θ(log n)."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ function finds the maximum of 16 values by halves and counts its comparisons. What does it print?",
+      "code": "int comps = 0;\nint findMax(int a[], int lo, int hi) {\n    if (lo == hi) return a[lo];\n    int mid = (lo + hi) / 2;\n    int l = findMax(a, lo, mid), r = findMax(a, mid + 1, hi);\n    comps++;\n    return l > r ? l : r;\n}\nint main() {\n    int a[] = {4, 19, 7, 3, 25, 11, 8, 2, 14, 6, 21, 9, 17, 1, 10, 5};\n    cout << findMax(a, 0, 15) << \" \" << comps;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "25 31",
+        "B": "25 4",
+        "C": "25 8",
+        "D": "25 15"
+      },
+      "answer": "D",
+      "explanation": "Each comparison joins two answers into one, and 16 single answers must be joined into 1, so exactly 16 - 1 = 15 comparisons are made. The recurrence is T(n) = 2T(n/2) + 1 = Θ(n), the same as a simple loop. The maximum is 25.",
+      "why": {
+        "A": "31 is the number of calls (2n - 1); the 16 leaf calls compare nothing.",
+        "B": "4 is the depth log2 16; every level has comparisons, not just one.",
+        "C": "8 counts only the bottom level of pairs and forgets the levels above.",
+        "D": "Correct: joining 16 answers into one takes 15 comparisons."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "This C++ divide and conquer finds the minimum and maximum together. What does it print for these 16 values?",
+      "code": "int comps = 0;\nvoid minMax(int a[], int lo, int hi, int &mn, int &mx) {\n    if (lo == hi) { mn = mx = a[lo]; return; }\n    if (hi == lo + 1) {\n        comps++;\n        if (a[lo] < a[hi]) { mn = a[lo]; mx = a[hi]; }\n        else { mn = a[hi]; mx = a[lo]; }\n        return;\n    }\n    int mid = (lo + hi) / 2, mn1, mx1, mn2, mx2;\n    minMax(a, lo, mid, mn1, mx1);\n    minMax(a, mid + 1, hi, mn2, mx2);\n    comps += 2;\n    mn = min(mn1, mn2);\n    mx = max(mx1, mx2);\n}\nint main() {\n    int a[] = {12, 3, 30, 8, 17, 1, 26, 9, 14, 5, 22, 19, 7, 28, 2, 11};\n    int mn, mx;\n    minMax(a, 0, 15, mn, mx);\n    cout << mn << \" \" << mx << \" \" << comps;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1 30 22",
+        "B": "1 30 30",
+        "C": "1 30 24",
+        "D": "1 30 15"
+      },
+      "answer": "A",
+      "explanation": "There are 8 pairs, each costing 1 comparison: 8. Combining 8 pair answers into 1 takes 7 combines of 2 comparisons each: 14. Total 22 = 3n/2 - 2. A plain loop checking both min and max for every item needs 2(n - 1) = 30.",
+      "why": {
+        "A": "Correct: 8 pair comparisons + 7 combines x 2 = 22.",
+        "B": "30 = 2(n - 1) is the simple loop that tests min and max separately.",
+        "C": "24 charges 2 comparisons at 4 levels of 3 combines each; there are only 7 combines.",
+        "D": "15 is n - 1, enough for the maximum alone, not for both values."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Karatsuba multiplies 1234 x 5678 with a = 12, b = 34, c = 56, d = 78. What is the middle term z1 = (a + b)(c + d) - ac - bd?",
+      "options": {
+        "A": "6164",
+        "B": "2840",
+        "C": "3324",
+        "D": "2652"
+      },
+      "answer": "B",
+      "explanation": "ac = 12 x 56 = 672 and bd = 34 x 78 = 2652. (a + b)(c + d) = 46 x 134 = 6164. z1 = 6164 - 672 - 2652 = 2840, which equals ad + bc = 936 + 1904. Result = 672 x 10^4 + 2840 x 10^2 + 2652 = 7,006,652.",
+      "why": {
+        "A": "6164 is (a + b)(c + d) before ac and bd are subtracted.",
+        "B": "Correct: 6164 - 672 - 2652 = 2840.",
+        "C": "3324 is ac + bd, the amount that is subtracted, not the result.",
+        "D": "2652 is bd = 34 x 78, the low term z0."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Two 1,024-digit numbers are multiplied by Karatsuba, recursing down to single digits. How many single-digit multiplications are used?",
+      "options": {
+        "A": "1,048,576",
+        "B": "10,240",
+        "C": "59,049",
+        "D": "3,072"
+      },
+      "answer": "C",
+      "explanation": "1,024 = 2^10, so there are 10 halving levels and each level triples the number of products: 3^10 = 59,049. The schoolbook method needs 1,024² = 1,048,576, almost 18 times more. In general Karatsuba needs n^(log2 3) = n^1.585 products.",
+      "why": {
+        "A": "1,048,576 = 1024² is the schoolbook count with 4 products per level.",
+        "B": "10,240 = n log2 n is the cost of a halving method with 2 calls, not 3.",
+        "C": "Correct: 3^10 = 59,049 because each of the 10 levels makes 3 sub-products.",
+        "D": "3,072 = 3n counts 3 products for the top level only, as if no recursion followed."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Strassen's method takes 10 seconds to multiply two 2048 x 2048 matrices. About how long will two 4096 x 4096 matrices take?",
+      "options": {
+        "A": "About 80 seconds",
+        "B": "About 40 seconds",
+        "C": "About 20 seconds",
+        "D": "About 70 seconds"
+      },
+      "answer": "D",
+      "explanation": "Doubling n adds one more level of recursion, which multiplies the work by 7 (T(2n) = 7T(n) + O(n²)). Equivalently 2^(log2 7) = 2^2.81 = 7. So the time grows from 10 s to about 70 s. The ordinary Θ(n³) method would grow by 2³ = 8, to about 80 s.",
+      "why": {
+        "A": "80 s uses the factor 8 of the ordinary n³ method.",
+        "B": "40 s uses the factor 4 of an n² algorithm.",
+        "C": "20 s assumes linear growth; matrix multiplication grows much faster.",
+        "D": "Correct: doubling n multiplies Strassen's time by 7."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ power function calls itself twice instead of saving the half result. What does it print for power(2, 16)?",
+      "code": "int calls = 0;\nlong long power(long long x, int n) {\n    calls++;\n    if (n == 0) return 1;\n    if (n % 2 == 0) return power(x, n / 2) * power(x, n / 2);\n    return power(x, n / 2) * power(x, n / 2) * x;\n}\nint main() {\n    long long r = power(2, 16);\n    cout << r << \" \" << calls;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "65536 63",
+        "B": "65536 6",
+        "C": "65536 31",
+        "D": "65536 17"
+      },
+      "answer": "A",
+      "explanation": "The answer 2^16 = 65536 is still right, but every call makes two calls on n / 2. Calls: c(0) = 1, c(1) = 1 + 2 x 1 = 3, c(2) = 7, c(4) = 15, c(8) = 31, c(16) = 63. T(n) = 2T(n/2) + 1 is Θ(n), so the speed-up is lost. Storing half = power(x, n / 2) once gives only 6 calls.",
+      "why": {
+        "A": "Correct: c(16) = 1 + 2 x 31 = 63 calls.",
+        "B": "6 calls is the correct version that stores the half result in a variable.",
+        "C": "31 is c(8); the top call on 16 doubles it and adds itself.",
+        "D": "17 assumes one call per value of n from 0 to 16, like a loop."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ binary search variant returns the first index whose value is at least key. What does it print for keys 3 and 6?",
+      "code": "int firstAtLeast(int a[], int n, int key) {\n    int lo = 0, hi = n;\n    while (lo < hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] < key) lo = mid + 1;\n        else hi = mid;\n    }\n    return lo;\n}\nint main() {\n    int a[] = {1, 3, 3, 3, 5, 8};\n    cout << firstAtLeast(a, 6, 3) << \" \" << firstAtLeast(a, 6, 6);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "2 5",
+        "B": "1 5",
+        "C": "1 -1",
+        "D": "3 6"
+      },
+      "answer": "B",
+      "explanation": "Key 3: lo 0, hi 6, mid 3 (3, not < 3) hi = 3; mid 1 (3) hi = 1; mid 0 (1 < 3) lo = 1. Returns 1, the FIRST 3. Key 6: mid 3 (3) lo = 4; mid 5 (8) hi = 5; mid 4 (5) lo = 5. Returns 5, the index of 8, the first value >= 6. Because hi = mid keeps a candidate, the loop uses lo < hi.",
+      "why": {
+        "A": "Index 2 is where a plain binary search first hits a 3, not the first 3.",
+        "B": "Correct: the first 3 is at index 1, and the first value >= 6 is 8 at index 5.",
+        "C": "This variant never returns -1; for a missing key it returns where the key would go.",
+        "D": "Index 3 is the last 3 and 6 is past the end; this mixes up first and last."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This C++ program binary searches on the answer: the smallest x in 1..50 with x * x >= 50. What does it print?",
+      "code": "int main() {\n    int lo = 1, hi = 50, steps = 0;\n    while (lo < hi) {\n        int mid = (lo + hi) / 2;\n        steps++;\n        if (mid * mid >= 50) hi = mid;\n        else lo = mid + 1;\n    }\n    cout << lo << \" \" << steps;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "7 6",
+        "B": "8 8",
+        "C": "8 6",
+        "D": "8 50"
+      },
+      "answer": "C",
+      "explanation": "mid 25 (625 >= 50) hi = 25; mid 13 hi = 13; mid 7 (49 < 50) lo = 8; mid 10 hi = 10; mid 9 hi = 9; mid 8 (64 >= 50) hi = 8. lo = hi = 8 after 6 steps. The condition 'x * x >= 50' is false then true as x grows, so halving finds the first true value.",
+      "why": {
+        "A": "7² = 49 is still below 50, so 7 is the last false value, not the answer.",
+        "B": "8 steps would be a linear scan trying 1, 2, ..., 8.",
+        "C": "Correct: 8 is the first x with x² >= 50, found in 6 halving steps.",
+        "D": "The loop halves the range; it does not test all 50 values."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ merge uses < instead of <= when comparing keys. What does the program print after sorting the four tagged records?",
+      "code": "struct R { int key; char tag; };\nvoid merge(R a[], int lo, int mid, int hi) {\n    R tmp[8]; int i = lo, j = mid + 1, k = 0;\n    while (i <= mid && j <= hi) {\n        if (a[i].key < a[j].key) tmp[k++] = a[i++];\n        else tmp[k++] = a[j++];\n    }\n    while (i <= mid) tmp[k++] = a[i++];\n    while (j <= hi) tmp[k++] = a[j++];\n    for (int t = 0; t < k; t++) a[lo + t] = tmp[t];\n}\nvoid mergeSort(R a[], int lo, int hi) {\n    if (lo >= hi) return;\n    int mid = (lo + hi) / 2;\n    mergeSort(a, lo, mid);\n    mergeSort(a, mid + 1, hi);\n    merge(a, lo, mid, hi);\n}\nint main() {\n    R a[] = {{3, 'a'}, {1, 'b'}, {3, 'c'}, {2, 'd'}};\n    mergeSort(a, 0, 3);\n    for (R r : a) cout << r.tag;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "bdac",
+        "B": "dbca",
+        "C": "bcda",
+        "D": "bdca"
+      },
+      "answer": "D",
+      "explanation": "Left half: {3a, 1b} merges to 1b, 3a. Right half: {3c, 2d} merges to 2d, 3c. Final merge: 1b (1 < 2), then 2d (3 < 2 is false), then 3a vs 3c: 3 < 3 is false, so 3c from the RIGHT goes first, then 3a. Keys are sorted (1, 2, 3, 3) but 'c' jumped ahead of 'a', so the sort is no longer stable.",
+      "why": {
+        "A": "bdac is the stable order that <= would produce.",
+        "B": "1b has the smallest key, so it must come first; d has key 2.",
+        "C": "c has key 3, so it cannot come before d, which has key 2.",
+        "D": "Correct: on the tie the right record c is taken first, giving b d c a."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A program must sort a singly linked list of one million nodes. Which divide and conquer sort suits it best?",
+      "options": {
+        "A": "Merge sort, since merging only relinks nodes in sequence",
+        "B": "Quick sort, since partition needs no extra array space",
+        "C": "Binary search, since the nodes can then be found quickly",
+        "D": "Strassen's method, since it does fewer multiplications"
+      },
+      "answer": "A",
+      "explanation": "Merge sort reads both lists from front to back and relinks nodes, so it needs no random access and no extra array (only O(log n) stack for the recursion). Quick sort's classic partition swaps items by index from both ends, which is slow without random access. Merge sort also guarantees Θ(n log n).",
+      "why": {
+        "A": "Correct: merging is sequential and just changes next pointers.",
+        "B": "Partition by index needs random access, which a linked list lacks.",
+        "C": "Binary search finds items in sorted data; it does not sort.",
+        "D": "Strassen multiplies matrices; it has nothing to do with sorting."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A log file of 50 GB must be sorted on a server with 4 GB of RAM. Which approach is standard?",
+      "options": {
+        "A": "Load the whole file and quick sort it fully in memory",
+        "B": "Sort 4 GB chunks into runs on disk, then merge the runs",
+        "C": "Run binary search on the file to place each line in order",
+        "D": "Use quick select repeatedly to pick lines in sorted order"
+      },
+      "answer": "B",
+      "explanation": "External merge sort sorts chunks that fit in memory, writes each sorted run to disk, then merges the runs by reading them sequentially, which disks do well. The data never has to fit in RAM at once. The merge step is exactly the merge of merge sort, extended to many runs.",
+      "why": {
+        "A": "50 GB does not fit in 4 GB of RAM, so an in-memory sort is impossible.",
+        "B": "Correct: external merge sort works in RAM-sized pieces and merges them.",
+        "C": "Binary search needs data that is already sorted; it cannot build the order.",
+        "D": "Each quick select is Θ(n); using it for every position costs Θ(n²)."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ quick select uses a 0-based rank k. What does it print for k = 3 on {7, 10, 4, 3, 20, 15}?",
+      "code": "int comps = 0;\nint partition(int a[], int lo, int hi) {\n    int pivot = a[hi], i = lo - 1;\n    for (int j = lo; j < hi; j++) {\n        comps++;\n        if (a[j] <= pivot) { i++; swap(a[i], a[j]); }\n    }\n    swap(a[i + 1], a[hi]);\n    return i + 1;\n}\nint quickSelect(int a[], int lo, int hi, int k) {  // k = 0-based rank\n    if (lo == hi) return a[lo];\n    int p = partition(a, lo, hi);\n    if (k == p) return a[p];\n    if (k < p) return quickSelect(a, lo, p - 1, k);\n    return quickSelect(a, p + 1, hi, k);\n}\nint main() {\n    int a[] = {7, 10, 4, 3, 20, 15};\n    cout << quickSelect(a, 0, 5, 3);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "7",
+        "B": "3",
+        "C": "10",
+        "D": "15"
+      },
+      "answer": "C",
+      "explanation": "Rank 3 (0-based) is the 4th smallest. Sorted: 3, 4, 7, 10, 15, 20, so the answer is 10. Trace: pivot 15 lands at index 4; k = 3 < 4, so recurse left on {7, 10, 4, 3}. Pivot 3 lands at index 0; k > 0, so recurse right on {4, 10, 7} (indexes 1-3) with pivot 7 at index 2; k > 2, so the last range [3, 3] holds 10.",
+      "why": {
+        "A": "7 is the 3rd smallest; this treats k as a 1-based rank.",
+        "B": "3 is the original a[3], but quick select returns a rank, not a position.",
+        "C": "Correct: the 0-based rank 3 is the 4th smallest value, 10.",
+        "D": "15 is the first pivot; it lands at index 4, which is not k."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "In the closest pair algorithm the dividing line is x = 50. The left half's closest distance is 4 and the right half's is 3. Points P, Q, R, S have x = 45, 48, 51, 54. Which points go into the strip?",
+      "options": {
+        "A": "Q, R and S",
+        "B": "Only R",
+        "C": "All of P, Q, R, S",
+        "D": "Only Q and R"
+      },
+      "answer": "D",
+      "explanation": "d = min(4, 3) = 3. A crossing pair can beat d only if both points lie within d of the line, so the strip is 47 <= x <= 53. Q (48) and R (51) are inside; P (45) and S (54) are farther than 3 from x = 50 and are skipped.",
+      "why": {
+        "A": "This uses the larger distance 4; the strip uses the smaller one, d = 3.",
+        "B": "This uses a total width of d (1.5 each side); the strip is d on EACH side.",
+        "C": "P and S are more than 3 away from the line, so they cannot beat d.",
+        "D": "Correct: with d = 3 the strip is x from 47 to 53, which holds Q and R."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A binary search midpoint is computed in Java with 32-bit int indexes. What does this Java code print?",
+      "code": "int lo = 1500000000, hi = 2000000000;\nint mid = (lo + hi) / 2;\nSystem.out.println(mid);",
+      "lang": "java",
+      "options": {
+        "A": "-397483648",
+        "B": "1750000000",
+        "C": "Compilation error",
+        "D": "An ArithmeticException"
+      },
+      "answer": "A",
+      "explanation": "lo + hi = 3,500,000,000 is larger than the int maximum 2,147,483,647, so it wraps around to 3,500,000,000 - 2^32 = -794,967,296. Dividing by 2 gives -397,483,648. Java int overflow wraps silently. The safe form is lo + (hi - lo) / 2 = 1,750,000,000.",
+      "why": {
+        "A": "Correct: the sum wraps to -794967296, and half of that is -397483648.",
+        "B": "1750000000 is the true middle, which lo + (hi - lo) / 2 would give.",
+        "C": "Both values fit in an int, so the code compiles; the sum overflows at run time.",
+        "D": "Java throws ArithmeticException for division by zero, not for int overflow."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "The same midpoint is computed in Python 3. What does this Python code print?",
+      "code": "lo, hi = 1500000000, 2000000000\nmid = (lo + hi) // 2\nprint(mid)",
+      "lang": "python",
+      "options": {
+        "A": "-397483648",
+        "B": "1750000000",
+        "C": "1750000000.0",
+        "D": "An OverflowError"
+      },
+      "answer": "B",
+      "explanation": "Python integers grow as large as needed, so lo + hi = 3,500,000,000 is stored exactly and // 2 gives 1,750,000,000. The overflow bug of (lo + hi) / 2 exists only with fixed-size ints, as in C, C++ and Java. // is floor division, so the result is an int, not a float.",
+      "why": {
+        "A": "-397483648 is the Java/C++ 32-bit wrap-around; Python ints never wrap.",
+        "B": "Correct: Python ints do not overflow, so the true middle is printed.",
+        "C": "// returns an int for int operands; only / would give a float.",
+        "D": "Python raises no error for big ints; OverflowError is for some float operations."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ binary search moves lo to mid instead of mid + 1. What happens when it searches {10, 20, 30, 40} for 40?",
+      "code": "int search(int a[], int n, int key) {\n    int lo = 0, hi = n - 1;\n    while (lo <= hi) {\n        int mid = (lo + hi) / 2;\n        if (a[mid] == key) return mid;\n        if (a[mid] < key) lo = mid;\n        else hi = mid - 1;\n    }\n    return -1;\n}\nint main() {\n    int a[] = {10, 20, 30, 40};\n    cout << search(a, 4, 40);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 3",
+        "B": "It prints -1",
+        "C": "It loops forever",
+        "D": "It prints 2"
+      },
+      "answer": "C",
+      "explanation": "mid = 1 (20 < 40) lo = 1; mid = 2 (30 < 40) lo = 2; now lo = 2, hi = 3, mid = (2 + 3) / 2 = 2 again, 30 < 40, lo = 2 again. The range never shrinks, so the loop runs forever. With lo = mid, two adjacent indexes always give mid = lo; the fix is lo = mid + 1.",
+      "why": {
+        "A": "40 is at index 3, but mid can never reach 3 because it rounds down to 2.",
+        "B": "The loop never exits, so the return -1 line is never reached.",
+        "C": "Correct: with lo = 2 and hi = 3, mid stays 2 and nothing changes.",
+        "D": "Index 2 holds 30, which is not equal to 40, so it is not returned."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A matrix multiply splits each n x n matrix into four blocks and computes all 8 block products recursively, plus Θ(n²) additions. What is its running time?",
+      "options": {
+        "A": "Θ(n^2.81)",
+        "B": "Θ(n² log n)",
+        "C": "Θ(n²)",
+        "D": "Θ(n³)"
+      },
+      "answer": "D",
+      "explanation": "T(n) = 8T(n/2) + n². n^(log2 8) = n³ is bigger than n², so the leaves dominate and T(n) = Θ(n³), the same as the triple loop. Only cutting the 8 products to 7 (Strassen) lowers the exponent to log2 7 = 2.81.",
+      "why": {
+        "A": "2.81 is Strassen's exponent, which needs 7 products, not 8.",
+        "B": "n² log n would need the products to cost the same as the additions on every level.",
+        "C": "Θ(n²) is only the cost of the additions at the top level.",
+        "D": "Correct: 8 half-size products give n^(log2 8) = n³."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Which change to quick sort guarantees O(log n) extra stack space even when the pivot choice is always bad?",
+      "options": {
+        "A": "Recurse into the smaller side, and loop on the larger side",
+        "B": "Choose the pivot at random in every partition step",
+        "C": "Use the median of the first, middle and last elements",
+        "D": "Switch to insertion sort once a part has under 16 items"
+      },
+      "answer": "A",
+      "explanation": "If the recursive call always goes to the smaller part, each nested call handles at most half of its parent's items, so the nesting depth is at most log2 n. The larger part is handled by a loop that reuses the same stack frame. Random and median-of-three pivots only make bad splits unlikely; they do not guarantee anything.",
+      "why": {
+        "A": "Correct: the smaller side is at most half, so the depth is at most log2 n.",
+        "B": "A random pivot gives O(log n) depth only on average; bad luck is still possible.",
+        "C": "Median-of-three can still be fooled by specially built inputs.",
+        "D": "This only removes tiny calls at the bottom; the depth can still grow to about n."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Quick sort uses median-of-three: the median of the first, middle (index 3) and last elements. Which pivot is chosen for [9, 4, 7, 2, 8, 1, 3]?",
+      "options": {
+        "A": "4",
+        "B": "3",
+        "C": "2",
+        "D": "9"
+      },
+      "answer": "B",
+      "explanation": "The three candidates are a[0] = 9, a[3] = 2 and a[6] = 3. Their median (middle value when ordered 2, 3, 9) is 3. Median-of-three does not find the true median of the array (which is 4); it only avoids choosing the smallest or largest of the three samples.",
+      "why": {
+        "A": "4 is the median of the whole array, which median-of-three does not compute.",
+        "B": "Correct: the median of 9, 2 and 3 is 3.",
+        "C": "2 is the middle element itself, the smallest of the three samples.",
+        "D": "9 is the first element, the largest of the three samples."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A 2 GB array of integers must be sorted on a machine with 2.5 GB of free RAM. Stability does not matter. Which sort is the better choice?",
+      "options": {
+        "A": "Merge sort, because it is always Θ(n log n) on any input",
+        "B": "Merge sort, because it is stable and handles equal keys",
+        "C": "Quick sort with a random pivot, because it sorts in place",
+        "D": "Quick sort with the first element as the pivot for speed"
+      },
+      "answer": "C",
+      "explanation": "Array merge sort needs an O(n) temporary array, about another 2 GB, which does not fit in the 0.5 GB left. Quick sort partitions in place and needs only O(log n) stack on average. A random pivot makes the n² case very unlikely; a fixed first-element pivot risks n² on sorted input.",
+      "why": {
+        "A": "The guarantee is real, but the extra 2 GB array does not fit in memory.",
+        "B": "Stability was said not to matter, and the extra array still does not fit.",
+        "C": "Correct: in-place partitioning fits in memory, and a random pivot avoids bad cases.",
+        "D": "A first-element pivot is Θ(n²) on sorted or nearly sorted input."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Maximum subarray by divide and conquer on [-2, 1, -3, 4, -1, 2, 1, -5] splits after index 3. What is the best crossing sum?",
+      "options": {
+        "A": "7",
+        "B": "4",
+        "C": "-3",
+        "D": "6"
+      },
+      "answer": "D",
+      "explanation": "Walk left from index 3: sums 4, 1, 2, 0, so the best suffix is 4. Walk right from index 4: sums -1, 1, 2, -3, so the best prefix is 2. Crossing sum = 4 + 2 = 6 (the block 4, -1, 2, 1). The crossing part must end at index 3 and start at index 4, so it is not the best of each half added together.",
+      "why": {
+        "A": "7 adds the best subarray of the right half (2, 1 = 3); the crossing part must start at index 4.",
+        "B": "4 is only the left part; the crossing sum also includes a right part.",
+        "C": "-3 is the sum of the whole array, not the best crossing block.",
+        "D": "Correct: best suffix 4 plus best prefix 2 gives 6."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "For x = a·10^m + b and y = c·10^m + d, which three half-size products does Karatsuba compute?",
+      "options": {
+        "A": "ac, bd and (a + b)(c + d)",
+        "B": "ac, ad and bc only",
+        "C": "ad, bc and (a + b)(c + d)",
+        "D": "ac, bd and ad + bc"
+      },
+      "answer": "A",
+      "explanation": "xy = ac·10^(2m) + (ad + bc)·10^m + bd. Karatsuba computes ac and bd, then one more product (a + b)(c + d) = ac + ad + bc + bd. Subtracting ac and bd leaves ad + bc without computing ad and bc separately. Three products instead of four gives Θ(n^1.585).",
+      "why": {
+        "A": "Correct: ad + bc is recovered as (a + b)(c + d) - ac - bd.",
+        "B": "This misses bd, the low part, which the result always needs.",
+        "C": "Computing ad and bc separately is the 4-product method that Karatsuba avoids.",
+        "D": "ad + bc is a sum of two products; getting it needs a multiplication trick."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Why do practical libraries switch from Strassen's method to ordinary multiplication for small blocks?",
+      "options": {
+        "A": "It gives a wrong answer when the matrix size is not a power of 2",
+        "B": "Its 18 extra block additions cost more than one saved product",
+        "C": "Its time complexity is worse than n³ when matrices are small",
+        "D": "It needs 8 block products for small sizes instead of 7 products"
+      },
+      "answer": "B",
+      "explanation": "Strassen saves one block product per level (7 instead of 8) but needs 18 block additions/subtractions instead of 4, plus extra memory. For small blocks the saved multiplication is worth less than the added work, so libraries stop the recursion at a cutoff size. Its rounding behaviour is also slightly worse.",
+      "why": {
+        "A": "Odd sizes are handled by padding; the answer is still correct.",
+        "B": "Correct: the extra additions and memory outweigh the gain for small blocks.",
+        "C": "The exponent 2.81 is always below 3; constant factors are the problem.",
+        "D": "Strassen always uses 7 products per level, whatever the size."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "This C++ quick select (last element as pivot) looks for the smallest of 12 sorted values and counts comparisons. What does it print?",
+      "code": "int comps = 0;\nint partition(int a[], int lo, int hi) {\n    int pivot = a[hi], i = lo - 1;\n    for (int j = lo; j < hi; j++) {\n        comps++;\n        if (a[j] <= pivot) { i++; swap(a[i], a[j]); }\n    }\n    swap(a[i + 1], a[hi]);\n    return i + 1;\n}\nint quickSelect(int a[], int lo, int hi, int k) {  // k = 0-based rank\n    if (lo == hi) return a[lo];\n    int p = partition(a, lo, hi);\n    if (k == p) return a[p];\n    if (k < p) return quickSelect(a, lo, p - 1, k);\n    return quickSelect(a, p + 1, hi, k);\n}\nint main() {\n    int a[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};\n    int v = quickSelect(a, 0, 11, 0);\n    cout << v << \" \" << comps;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1 11",
+        "B": "1 23",
+        "C": "1 66",
+        "D": "1 78"
+      },
+      "answer": "C",
+      "explanation": "Each pivot is the largest remaining value, so it lands at the right end and the search continues in the other n - 1 items. Comparisons: 11 + 10 + ... + 1 = 66 = n(n - 1)/2. Quick select is Θ(n) only on average; with bad pivots it is Θ(n²).",
+      "why": {
+        "A": "11 is only the first partition; the search then continues on 11 values.",
+        "B": "23 is about 2n, the average case with good pivots.",
+        "C": "Correct: 11 + 10 + ... + 1 = 66, the quadratic worst case.",
+        "D": "78 = 12 x 13 / 2 counts n comparisons per partition instead of n - 1."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "This C++ function evaluates the merge sort recurrence T(n) = 2T(n/2) + n with T(1) = 0. What does it print for n = 1024?",
+      "code": "long long T(long long n) {\n    if (n == 1) return 0;\n    return 2 * T(n / 2) + n;\n}\nint main() {\n    cout << T(1024);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1024",
+        "B": "20480",
+        "C": "11264",
+        "D": "10240"
+      },
+      "answer": "D",
+      "explanation": "Every level of the recursion tree costs n = 1024 in total (1 x 1024, 2 x 512, 4 x 256, ...), and there are log2 1024 = 10 levels above the leaves, which cost 0. Total = 1024 x 10 = 10,240 = n log2 n.",
+      "why": {
+        "A": "1024 is the cost of the top level only.",
+        "B": "20480 doubles the work, as if each level cost 2n.",
+        "C": "11264 = 1024 x 11 counts an extra level for the leaves, which cost 0 here.",
+        "D": "Correct: 10 levels x 1024 per level = 10240."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Ternary search splits a sorted array into three parts using two comparisons per step. Does it beat binary search in worst-case comparisons?",
+      "options": {
+        "A": "No: it needs about 2·log₃ n, roughly 1.26·log₂ n comparisons",
+        "B": "Yes: it needs log₃ n comparisons, fewer than log₂ n comparisons",
+        "C": "No: it needs about 3·log₃ n, roughly 1.89·log₂ n comparisons",
+        "D": "Yes: three parts give Θ(1) comparisons per element searched"
+      },
+      "answer": "A",
+      "explanation": "Each step cuts the range to one third but costs 2 comparisons, so the worst case is 2·log₃ n = (2 / log₂ 3)·log₂ n ≈ 1.26·log₂ n. For n = 1,000,000: binary search needs 20, ternary search up to 2 x 13 = 26. Both are Θ(log n), but binary search uses fewer comparisons.",
+      "why": {
+        "A": "Correct: 2 / log₂ 3 ≈ 1.26, so ternary search makes more comparisons.",
+        "B": "This forgets that each ternary step needs two comparisons, not one.",
+        "C": "Each step costs 2 comparisons, not 3, so the factor is 1.26, not 1.89.",
+        "D": "Every halving or thirding method is still logarithmic, never constant."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A closest pair implementation sorts the strip points by y inside every recursive call instead of pre-sorting once. What is its running time?",
+      "options": {
+        "A": "Θ(n log n)",
+        "B": "Θ(n log² n)",
+        "C": "Θ(n²)",
+        "D": "Θ(n² log n)"
+      },
+      "answer": "B",
+      "explanation": "Sorting the strip costs Θ(n log n) in each call, so T(n) = 2T(n/2) + n log n. Every level of the recursion tree now costs about n log n, and there are log n levels, giving Θ(n log² n). Pre-sorting by y once and splitting that list keeps the combine step linear and the total Θ(n log n).",
+      "why": {
+        "A": "n log n needs a linear combine step, which the repeated sort breaks.",
+        "B": "Correct: n log n per level over log n levels gives n log² n.",
+        "C": "n² is the brute force check of every pair, which the strip avoids.",
+        "D": "This multiplies the brute force cost by the sort; the strip is never all pairs."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ Lomuto quick sort sorts three tagged records by key. What tags does it print, in order?",
+      "code": "struct R { int key; char tag; };\nint partition(R a[], int lo, int hi) {\n    int pivot = a[hi].key, i = lo - 1;\n    for (int j = lo; j < hi; j++)\n        if (a[j].key <= pivot) { i++; swap(a[i], a[j]); }\n    swap(a[i + 1], a[hi]);\n    return i + 1;\n}\nvoid quickSort(R a[], int lo, int hi) {\n    if (lo < hi) {\n        int p = partition(a, lo, hi);\n        quickSort(a, lo, p - 1);\n        quickSort(a, p + 1, hi);\n    }\n}\nint main() {\n    R a[] = {{2, 'a'}, {2, 'b'}, {1, 'c'}};\n    quickSort(a, 0, 2);\n    for (R r : a) cout << r.tag;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "cab",
+        "B": "abc",
+        "C": "cba",
+        "D": "bac"
+      },
+      "answer": "C",
+      "explanation": "First partition: pivot key 1; neither 2 is <= 1, so i stays -1 and the final swap exchanges a[0] and a[2]: {1c, 2b, 2a}. The right part {2b, 2a} is partitioned with pivot 2a: 2b <= 2 stays in place, and the pivot stays last. Result c b a: the two key-2 records swapped order, which shows quick sort is not stable.",
+      "why": {
+        "A": "cab is the stable order; Lomuto's long-distance swap breaks it.",
+        "B": "abc is the input order with c moved nowhere; c has the smallest key and goes first.",
+        "C": "Correct: the long swap sends 2a behind 2b, giving c b a.",
+        "D": "c has key 1 and must come first; bac puts a key-2 record before it."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ fast modular power keeps every value below m. What does it print for 3^13 mod 7?",
+      "code": "long long powMod(long long x, long long n, long long m) {\n    if (n == 0) return 1 % m;\n    long long half = powMod(x, n / 2, m);\n    long long r = half * half % m;\n    if (n % 2 == 1) r = r * x % m;\n    return r;\n}\nint main() {\n    cout << powMod(3, 13, 7);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "4",
+        "C": "0",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "n goes 13, 6, 3, 1, 0. Coming back: n = 1: 1 x 1 x 3 = 3. n = 3: 3 x 3 = 9 % 7 = 2, odd so 2 x 3 = 6. n = 6: 6 x 6 = 36 % 7 = 1. n = 13: 1 x 1 = 1, odd so 1 x 3 = 3. Check: 3^6 = 729 = 104 x 7 + 1, so 3^13 = (3^6)² x 3 leaves remainder 3.",
+      "why": {
+        "A": "1 is what you get if the odd-n line is forgotten; 3^13 needs the extra x.",
+        "B": "4 is 3 x 13 % 7, a product instead of a power.",
+        "C": "Taking % m at every step stops overflow, so nothing wraps to 0.",
+        "D": "Correct: 3^12 leaves remainder 1, and one more factor of 3 gives 3."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ bottom-up merge sort runs only the passes of width 1 and width 2. What array does it print?",
+      "code": "int comps = 0;\nvoid merge(int a[], int lo, int mid, int hi) {\n    int tmp[16], i = lo, j = mid + 1, k = 0;\n    while (i <= mid && j <= hi) {\n        comps++;\n        if (a[i] <= a[j]) tmp[k++] = a[i++];\n        else tmp[k++] = a[j++];\n    }\n    while (i <= mid) tmp[k++] = a[i++];\n    while (j <= hi) tmp[k++] = a[j++];\n    for (int t = 0; t < k; t++) a[lo + t] = tmp[t];\n}\nint main() {\n    int a[] = {5, 2, 4, 7, 1, 3, 2, 6};\n    int n = 8;\n    for (int width = 1; width <= 2; width *= 2)\n        for (int lo = 0; lo < n; lo += 2 * width)\n            merge(a, lo, lo + width - 1, lo + 2 * width - 1);\n    for (int x : a) cout << x << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "2 4 5 7 1 2 3 6",
+        "B": "2 5 4 7 1 3 2 6",
+        "C": "1 2 2 3 4 5 6 7",
+        "D": "2 4 5 7 1 3 2 6"
+      },
+      "answer": "A",
+      "explanation": "Width 1 merges neighbouring single items: (5,2) -> 2 5, (4,7) -> 4 7, (1,3) -> 1 3, (2,6) -> 2 6, giving 2 5 4 7 1 3 2 6. Width 2 merges neighbouring pairs: (2 5, 4 7) -> 2 4 5 7 and (1 3, 2 6) -> 1 2 3 6. One more pass (width 4) would be needed to sort fully.",
+      "why": {
+        "A": "Correct: two passes give sorted blocks of 4: 2 4 5 7 and 1 2 3 6.",
+        "B": "This is the array after the width 1 pass only.",
+        "C": "Full sorting needs a third pass of width 4, which the loop does not run.",
+        "D": "The width 2 pass merges BOTH halves; 1 3 and 2 6 are merged too."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Python's bisect module does binary search on a sorted list. What does this Python 3 code print?",
+      "code": "import bisect\na = [1, 3, 3, 3, 5]\nprint(bisect.bisect_left(a, 3), bisect.bisect_right(a, 3))",
+      "lang": "python",
+      "options": {
+        "A": "1 3",
+        "B": "1 4",
+        "C": "2 2",
+        "D": "0 4"
+      },
+      "answer": "B",
+      "explanation": "bisect_left returns the first position where 3 could be inserted while keeping order, which is before all the 3s: index 1. bisect_right returns the position after the last 3: index 4. Both run in O(log n). Their difference, 4 - 1 = 3, counts how many 3s there are.",
+      "why": {
+        "A": "3 is the index of the last 3; bisect_right returns the slot AFTER it.",
+        "B": "Correct: the 3s occupy indexes 1 to 3, so left is 1 and right is 4.",
+        "C": "2 is where a plain binary search first meets a 3; bisect finds the boundaries.",
+        "D": "Index 0 holds 1, which is smaller than 3, so 3 cannot be inserted before it."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Suppose every quick sort partition splits the items in a fixed 1 : 9 ratio. What is the running time?",
+      "options": {
+        "A": "Θ(n²)",
+        "B": "Θ(n)",
+        "C": "Θ(n log n)",
+        "D": "Θ(n^1.1)"
+      },
+      "answer": "C",
+      "explanation": "T(n) = T(n/10) + T(9n/10) + n. Each level of the recursion tree still costs at most n, and the longest path shrinks by 9/10 each level, so there are about log_(10/9) n levels, which is still Θ(log n). Total Θ(n log n). Any split by a constant fraction keeps quick sort at n log n; only splits like n - 1 and 0 make it n².",
+      "why": {
+        "A": "n² needs splits of n - 1 and 0; a fixed 1 : 9 ratio still shrinks geometrically.",
+        "B": "Θ(n) holds for quick select, which recurses into one side; quick sort sorts both sides.",
+        "C": "Correct: a constant-ratio split gives log n levels of at most n work each.",
+        "D": "The recurrence has no extra polynomial factor; the depth is logarithmic."
+      },
+      "topic": "Divide and conquer"
+    },
+    {
+      "id": "s04-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ maximum subarray code forgets the crossing case. What does it print for {-2, 1, -3, 4, -1, 2, 1, -5, 4}?",
+      "code": "int maxSub(int a[], int lo, int hi) {\n    if (lo == hi) return a[lo];\n    int mid = (lo + hi) / 2;\n    return max(maxSub(a, lo, mid), maxSub(a, mid + 1, hi));\n}\nint main() {\n    int a[] = {-2, 1, -3, 4, -1, 2, 1, -5, 4};\n    cout << maxSub(a, 0, 8);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "8",
+        "C": "Compilation error",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "Without the crossing case, every level just returns the larger of the two halves' answers, and the base case returns a single element. So the function returns the largest single element, 4. The true answer 6 (the block 4, -1, 2, 1) crosses a split point and is never considered.",
+      "why": {
+        "A": "6 needs the crossing case to join 4, -1, 2, 1 across the middle.",
+        "B": "8 adds the two halves' answers (4 + 4); the code takes the larger one, not the sum.",
+        "C": "max of two ints is valid C++; the bug is in the logic, not the syntax.",
+        "D": "Correct: it degenerates into 'largest single element', which is 4."
+      },
+      "topic": "Divide and conquer"
+    }
+  ]
+}

@@ -1,0 +1,1472 @@
+{
+  "course": "DB",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s01-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A clinic system stores the temperatures 98.6, 101.2 and 99.1 for patient P7. A report built from them says 'P7 had a fever on 1 of 3 days'. Which statement is right?",
+      "options": {
+        "A": "The readings are data; the report sentence is information",
+        "B": "The readings are information; the report sentence is data",
+        "C": "Both are metadata, because they describe a patient",
+        "D": "Both are schema, because they are kept in tables"
+      },
+      "answer": "A",
+      "explanation": "Data are raw facts with no interpretation: three numbers. Information is data that has been processed into something meaningful: comparing each reading with a fever threshold (about 100.4) and counting gives 1 fever day out of 3. So the numbers are data and the sentence is information.",
+      "why": {
+        "A": "Correct: raw numbers are data; the processed, meaningful summary is information.",
+        "B": "This reverses the terms: processing turns data into information, not the other way.",
+        "C": "Metadata describes the structure (column names, types), not the stored values.",
+        "D": "Schema is the table design; the values and report are not part of it."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Which action changes the schema of a university database, not just its instance?",
+      "options": {
+        "A": "Inserting 300 new student rows after admissions",
+        "B": "Adding a phone column to the students table",
+        "C": "Updating one student's CGPA from 3.1 to 3.4",
+        "D": "Deleting all the rows of students who graduated"
+      },
+      "answer": "B",
+      "explanation": "The schema is the design: tables, columns, types and constraints. The instance is the data stored at one moment. Adding a column changes the design (an ALTER TABLE, which is DDL). Inserting, updating and deleting rows change only the instance (DML).",
+      "why": {
+        "A": "New rows change the instance; the table design stays the same.",
+        "B": "Correct: a new column changes the table's structure, so the schema changes.",
+        "C": "Changing one value is an instance change made with UPDATE.",
+        "D": "Removing rows changes the contents; the columns and types are untouched."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Which of these is a DBMS rather than a database?",
+      "options": {
+        "A": "The file holding a shop's customer records",
+        "B": "A university's related student and course tables",
+        "C": "PostgreSQL",
+        "D": "The rows stored in an online shop's orders table"
+      },
+      "answer": "C",
+      "explanation": "A database is the organised collection of related data. A DBMS is the software that stores, protects and retrieves that data. PostgreSQL is software you install and run, so it is a DBMS. The other three are collections of data, so they are databases or parts of one.",
+      "why": {
+        "A": "A file of customer records is data, not the software that manages it.",
+        "B": "Related tables of data form a database; the DBMS is the program around them.",
+        "C": "Correct: PostgreSQL is software that manages databases, so it is a DBMS.",
+        "D": "Rows are the stored data (the instance), not management software."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A fees clerk uses a view that shows only student ID, name and dues. Which ANSI-SPARC level does that view belong to?",
+      "options": {
+        "A": "Conceptual (logical) level",
+        "B": "Internal (physical) level",
+        "C": "System catalog level",
+        "D": "External (view) level"
+      },
+      "answer": "D",
+      "explanation": "The external level describes what one user group sees. A view cut down to three columns for clerks is exactly that. The conceptual level is the full design of all tables, and the internal level is how the data sits on disk.",
+      "why": {
+        "A": "The conceptual level is the whole database design, not one group's slice.",
+        "B": "The internal level covers files, blocks and indexes, not user views.",
+        "C": "The catalog stores metadata; it is not one of the three schema levels.",
+        "D": "Correct: a per-user-group view is part of the external level."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Which ANSI-SPARC level describes every entity, relationship and constraint of the whole database, with no storage details?",
+      "options": {
+        "A": "Conceptual level",
+        "B": "External level",
+        "C": "Internal level",
+        "D": "Application level"
+      },
+      "answer": "A",
+      "explanation": "The three levels are external (what each user group sees), conceptual (the whole logical design: all tables, keys and constraints) and internal (files, indexes and blocks). A complete design without storage details is the conceptual level.",
+      "why": {
+        "A": "Correct: the conceptual level is the full logical design of the database.",
+        "B": "The external level shows only part of the data to one user group.",
+        "C": "The internal level is exactly where storage details live.",
+        "D": "There is no 'application level' in the three-schema architecture."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "TRUNCATE TABLE logs; belongs to which SQL language group?",
+      "options": {
+        "A": "DML",
+        "B": "DDL",
+        "C": "DCL",
+        "D": "TCL"
+      },
+      "answer": "B",
+      "explanation": "TRUNCATE empties a table by releasing its storage in one step, not by deleting rows one at a time, so it is grouped with CREATE, ALTER and DROP as DDL. DELETE, which removes rows one by one and can use WHERE, is the DML command.",
+      "why": {
+        "A": "It removes rows, but it is not row-by-row DML like DELETE.",
+        "B": "Correct: TRUNCATE is listed with CREATE, ALTER and DROP as DDL.",
+        "C": "DCL is for permissions: GRANT and REVOKE.",
+        "D": "TCL controls transactions: COMMIT, ROLLBACK, SAVEPOINT."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Which list contains only TCL (transaction control) commands?",
+      "options": {
+        "A": "GRANT, REVOKE, COMMIT",
+        "B": "CREATE, ALTER, ROLLBACK",
+        "C": "COMMIT, ROLLBACK, SAVEPOINT",
+        "D": "INSERT, UPDATE, SAVEPOINT, COMMIT"
+      },
+      "answer": "C",
+      "explanation": "TCL commands end or undo work inside a transaction: COMMIT makes changes permanent, ROLLBACK undoes them, and SAVEPOINT marks a point you can roll back to. GRANT and REVOKE are DCL, CREATE and ALTER are DDL, INSERT and UPDATE are DML.",
+      "why": {
+        "A": "GRANT and REVOKE are DCL (permissions); only COMMIT is TCL.",
+        "B": "CREATE and ALTER are DDL; only ROLLBACK is TCL.",
+        "C": "Correct: all three control transactions.",
+        "D": "INSERT and UPDATE are DML; only SAVEPOINT and COMMIT are TCL."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "The table student has 5 rows: 2 in dept 'CS', 2 in 'EE' and 1 in 'ME'. What does this SQL print?",
+      "code": "DELETE FROM student WHERE dept = 'CS';\nSELECT COUNT(*) FROM student;",
+      "lang": "sql",
+      "options": {
+        "A": "0",
+        "B": "2",
+        "C": "5",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "DELETE with a WHERE clause removes only the rows that match. The 2 CS rows go, so 5 - 2 = 3 rows remain. The change is visible straight away in the same session, so COUNT(*) gives 3.",
+      "why": {
+        "A": "0 would need DELETE without WHERE; the WHERE limits it to CS rows.",
+        "B": "2 is the number of rows deleted, not the number left.",
+        "C": "The session sees its own change at once; no COMMIT is needed to see it.",
+        "D": "Correct: 5 rows minus the 2 CS rows leaves 3."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "The table orders has 4 rows. What is the result of this SQL?",
+      "code": "DELETE FROM orders;\nSELECT COUNT(*) FROM orders;",
+      "lang": "sql",
+      "options": {
+        "A": "0, because the rows are gone but the table remains",
+        "B": "An error, because the orders table no longer exists",
+        "C": "4, because a DELETE without WHERE changes nothing",
+        "D": "1, because DELETE without WHERE removes one row only"
+      },
+      "answer": "A",
+      "explanation": "DELETE without WHERE removes every row, but it is DML: the table and its columns stay. So the SELECT runs and COUNT(*) on an empty table is 0. Only DROP removes the table itself.",
+      "why": {
+        "A": "Correct: all rows are deleted, the empty table still exists, so the count is 0.",
+        "B": "That is what DROP does; DELETE never removes the table's structure.",
+        "C": "No WHERE means no filter, so every row matches and is removed.",
+        "D": "DELETE has no 'first row only' rule; without WHERE every row goes."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "The table orders has 4 rows. What is the result of this SQL?",
+      "code": "DROP TABLE orders;\nSELECT COUNT(*) FROM orders;",
+      "lang": "sql",
+      "options": {
+        "A": "0, because DROP empties the table but keeps its columns",
+        "B": "An error: the table and its structure no longer exist",
+        "C": "4, because DROP only takes effect after a COMMIT",
+        "D": "0, because DROP marks the rows deleted until a VACUUM"
+      },
+      "answer": "B",
+      "explanation": "DROP TABLE deletes the whole table: its rows, its columns and its entry in the catalog. The next SELECT names a table that does not exist, so the DBMS raises an error such as 'no such table'.",
+      "why": {
+        "A": "Keeping the structure but removing rows is DELETE or TRUNCATE, not DROP.",
+        "B": "Correct: after DROP there is no table left to count, so the SELECT fails.",
+        "C": "The session sees its own DROP immediately; there is nothing left to count.",
+        "D": "VACUUM only reclaims space; the table itself is already gone from the catalog."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "The DBA changes the employees table from an unordered heap file to a hash file on emp_id. Which level's schema has changed?",
+      "options": {
+        "A": "Conceptual schema",
+        "B": "External schema",
+        "C": "Internal schema",
+        "D": "All three schemas"
+      },
+      "answer": "C",
+      "explanation": "How rows are organised in files (heap, hash, sorted) is a storage decision, which belongs to the internal level. The table's columns, keys and meaning are unchanged, so the conceptual and external schemas stay the same. That is physical data independence at work.",
+      "why": {
+        "A": "The table design (columns, keys) did not change, so the conceptual schema is the same.",
+        "B": "No user's view of the data changed, so the external schema is untouched.",
+        "C": "Correct: file organisation is a physical storage detail.",
+        "D": "Data independence exists so a storage change does not ripple up to the other levels."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Where does a DBMS record that the column cgpa in table student has type DECIMAL(3,2)?",
+      "options": {
+        "A": "Inside every single row of the student table",
+        "B": "Only in the buffer pool in memory",
+        "C": "Only in the transaction log on disk",
+        "D": "In the data dictionary (system catalog)"
+      },
+      "answer": "D",
+      "explanation": "A column's name and type are metadata: data about the data. The DBMS keeps metadata in its data dictionary, also called the system catalog, which it reads to check and run every query. Rows hold only values.",
+      "why": {
+        "A": "Rows store values only; repeating the type in each row would waste space.",
+        "B": "The buffer pool may cache catalog pages, but it is not where they are stored.",
+        "C": "The log records changes for recovery, not the permanent table definitions.",
+        "D": "Correct: table and column definitions are metadata kept in the catalog."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A college keeps its data in files and writes a new C program every time the principal asks a new question, such as 'students with fees due in BSCS'. Which DBMS feature removes this problem?",
+      "options": {
+        "A": "A declarative query language such as SQL",
+        "B": "Recovery from crashes using a transaction log",
+        "C": "Concurrency control using locks",
+        "D": "Authorisation with roles and privileges"
+      },
+      "answer": "A",
+      "explanation": "In a file system each new question needs a new program. A DBMS offers SQL, a declarative language: you state what you want (WHERE programme = 'BSCS' AND dues > 0) and the DBMS works out how to get it. Recovery, locking and authorisation solve other file-system problems.",
+      "why": {
+        "A": "Correct: SQL lets anyone ask a new question without writing a new program.",
+        "B": "Recovery fixes half-written data after a crash, not the effort of querying.",
+        "C": "Concurrency control stops users clashing; it does not make querying easier.",
+        "D": "Authorisation decides who may see data, not how easily it can be asked for."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A bank customer withdraws cash at an ATM, which runs prewritten, tested transactions on the bank's database. What kind of database user is the customer?",
+      "options": {
+        "A": "Sophisticated (analyst) end user",
+        "B": "Naive (parametric) end user",
+        "C": "Application programmer",
+        "D": "Database administrator"
+      },
+      "answer": "B",
+      "explanation": "Naive end users use the database only through ready-made screens that run canned transactions; they never write queries. The ATM customer presses buttons and the prewritten withdrawal transaction does the work, so the customer is a naive end user.",
+      "why": {
+        "A": "Sophisticated users write their own complex queries; the customer writes none.",
+        "B": "Correct: the customer uses canned transactions through a fixed interface.",
+        "C": "Programmers wrote the ATM software; the customer only uses it.",
+        "D": "The DBA manages security, tuning and backups, not cash withdrawals."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A user sends SELEC name FROM student; with a misspelled keyword. Which DBMS component rejects it first?",
+      "options": {
+        "A": "The optimiser in the query processor",
+        "B": "The buffer manager in the storage manager",
+        "C": "The parser in the query processor",
+        "D": "The recovery manager"
+      },
+      "answer": "C",
+      "explanation": "A query goes parser, then optimiser, then executor. The parser checks the syntax and names first; SELEC is not a keyword, so it fails there with a syntax error. The optimiser never sees a query that does not parse.",
+      "why": {
+        "A": "The optimiser only plans queries that have already parsed correctly.",
+        "B": "The buffer manager handles pages in memory; it never reads SQL text.",
+        "C": "Correct: the parser checks syntax before anything else runs.",
+        "D": "The recovery manager restores data after crashes, not query syntax."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "In which data model may each record have exactly one parent, so the data forms a tree?",
+      "options": {
+        "A": "Network (graph) model",
+        "B": "Relational model",
+        "C": "Document model",
+        "D": "Hierarchical model"
+      },
+      "answer": "D",
+      "explanation": "The hierarchical model (for example IBM's IMS) arranges records as parent-child trees, so each child has one parent. The network model relaxed this to a graph where a record can have several owners. The relational model uses tables linked by key values.",
+      "why": {
+        "A": "The network model allows several parents (owners), forming a graph.",
+        "B": "Relational tables are linked by keys, not by parent-child pointers.",
+        "C": "Documents can nest, but the model does not limit records to one parent.",
+        "D": "Correct: one parent per record gives a tree, which is the hierarchical model."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A student opens the university portal in a browser. The browser talks to a web server running PHP code, and that code queries a MySQL server. What is this architecture?",
+      "options": {
+        "A": "3-tier",
+        "B": "2-tier",
+        "C": "1-tier",
+        "D": "4-tier"
+      },
+      "answer": "A",
+      "explanation": "Count the layers of responsibility: presentation (browser), application logic (the web server running PHP) and data (MySQL). The client never talks to the database directly, so this is the classic 3-tier web architecture. The web server and PHP are one tier, not two.",
+      "why": {
+        "A": "Correct: browser, application server and database form three tiers.",
+        "B": "2-tier would need the browser to send SQL straight to MySQL.",
+        "C": "1-tier would put the app and database on one machine with no separate server.",
+        "D": "PHP runs inside the web server, so they make one application tier."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Which set makes up a database system?",
+      "options": {
+        "A": "Only the DBMS software installed on a server",
+        "B": "The database, the DBMS and the applications using them",
+        "C": "Only the tables and all of the rows they hold right now",
+        "D": "The schema and the metadata, but not the stored rows"
+      },
+      "answer": "B",
+      "explanation": "A database system is the whole package: the data (database), the software that manages it (DBMS) and the application programs that use it. The DBMS alone is just the software, and the tables alone are just the database.",
+      "why": {
+        "A": "The DBMS alone is one part; the system also includes data and applications.",
+        "B": "Correct: database + DBMS + applications = database system.",
+        "C": "Tables and rows are the database, only one part of the system.",
+        "D": "Schema and metadata describe the data; the system includes the data itself."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Why is physical data independence easier to achieve than logical data independence?",
+      "options": {
+        "A": "Physical changes are made by the DBA, logical ones by programmers",
+        "B": "The internal schema always has fewer tables than the conceptual one",
+        "C": "Programs depend on what the data means, not on how it is stored",
+        "D": "Disk storage is managed by the operating system, not the DBMS"
+      },
+      "answer": "C",
+      "explanation": "Applications are written against tables and columns (the logical structure). They never mention files or indexes, so storage can change freely. A logical change, such as splitting or removing a table, alters what the programs refer to, and a view can hide it only some of the time.",
+      "why": {
+        "A": "Who makes the change does not decide how far its effects spread.",
+        "B": "Table counts are not the reason; both levels describe the same data.",
+        "C": "Correct: programs refer to logical structure, so storage changes stay hidden.",
+        "D": "The DBMS manages its own storage structures such as pages and indexes."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Which standard SQL statement removes user clerk's permission to update the fees table?",
+      "options": {
+        "A": "DELETE UPDATE ON fees FROM clerk;",
+        "B": "DROP UPDATE ON fees FOR clerk;",
+        "C": "ROLLBACK UPDATE ON fees TO clerk;",
+        "D": "REVOKE UPDATE ON fees FROM clerk;"
+      },
+      "answer": "D",
+      "explanation": "Permissions are handled by DCL. GRANT gives a privilege (GRANT UPDATE ON fees TO clerk) and REVOKE takes it back with FROM: REVOKE UPDATE ON fees FROM clerk. DELETE and DROP act on rows and tables, and ROLLBACK undoes a transaction.",
+      "why": {
+        "A": "DELETE removes rows from a table; it cannot remove permissions.",
+        "B": "DROP removes database objects such as tables, not privileges.",
+        "C": "ROLLBACK undoes uncommitted changes; it does not manage permissions.",
+        "D": "Correct: REVOKE ... ON ... FROM is the DCL command that removes a privilege."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "The table accounts has 3 rows with balances 500, 800 and 5000. What does this SQL print?",
+      "code": "BEGIN;\nDELETE FROM accounts WHERE balance < 1000;\nROLLBACK;\nSELECT COUNT(*) FROM accounts;",
+      "lang": "sql",
+      "options": {
+        "A": "3",
+        "B": "1",
+        "C": "0",
+        "D": "2"
+      },
+      "answer": "A",
+      "explanation": "BEGIN starts a transaction. The DELETE removes the 2 rows below 1000 inside it, but ROLLBACK undoes everything since BEGIN. Both rows come back, so all 3 rows are counted. DELETE is DML, so it can be rolled back.",
+      "why": {
+        "A": "Correct: ROLLBACK undoes the DELETE, so all 3 rows remain.",
+        "B": "1 is the count before the ROLLBACK; the ROLLBACK brings the 2 rows back.",
+        "C": "Only rows below 1000 were deleted, and even that was undone.",
+        "D": "2 is the number of rows the DELETE removed, not the final count."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Table t starts with one row, id = 100. What ids does the final SELECT return?",
+      "code": "BEGIN;\nINSERT INTO t VALUES (101);\nSAVEPOINT s1;\nINSERT INTO t VALUES (102);\nINSERT INTO t VALUES (103);\nROLLBACK TO s1;\nINSERT INTO t VALUES (104);\nCOMMIT;\nSELECT id FROM t ORDER BY id;",
+      "lang": "sql",
+      "options": {
+        "A": "100, 104",
+        "B": "100, 101, 104",
+        "C": "100, 101, 102, 103, 104",
+        "D": "100"
+      },
+      "answer": "B",
+      "explanation": "Trace it: 101 is inserted, then savepoint s1 is set. 102 and 103 are inserted after s1, so ROLLBACK TO s1 undoes only those two. The transaction is still open, 104 is inserted, and COMMIT saves 101 and 104. Result: 100, 101, 104.",
+      "why": {
+        "A": "ROLLBACK TO s1 keeps work done before the savepoint, so 101 stays.",
+        "B": "Correct: only the work after s1 (102, 103) is undone; 101 and 104 are committed.",
+        "C": "ROLLBACK TO s1 does undo 102 and 103; they never get committed.",
+        "D": "ROLLBACK TO a savepoint does not end or cancel the whole transaction."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Table emp holds Sara (IT, 60000), Omar (IT, 80000), Zara (HR, 75000) and Ali (HR, 45000). What does this SQL print?",
+      "code": "CREATE VIEW it_staff AS SELECT name, salary FROM emp WHERE dept = 'IT';\nUPDATE emp SET salary = salary + 5000 WHERE name = 'Sara';\nSELECT salary FROM it_staff WHERE name = 'Sara';",
+      "lang": "sql",
+      "options": {
+        "A": "60000",
+        "B": "5000",
+        "C": "65000",
+        "D": "An error, because a view cannot be queried after an UPDATE"
+      },
+      "answer": "C",
+      "explanation": "A normal view stores only its query, not a copy of the rows. Each time it is read, the query runs against emp again. Sara's salary in emp is now 60000 + 5000 = 65000, so the view shows 65000.",
+      "why": {
+        "A": "60000 treats the view as a saved copy; that is a materialised view, not a normal one.",
+        "B": "The UPDATE adds 5000 to the old value; it does not set the salary to 5000.",
+        "C": "Correct: the view reads the base table each time, so it sees the new 65000.",
+        "D": "Base tables can change freely; views always reflect their current data."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Table emp has 4 rows. What does this SQL print, and which property does it show?",
+      "code": "CREATE VIEW staff_v AS SELECT name, dept FROM emp;\nALTER TABLE emp ADD COLUMN phone TEXT;\nSELECT COUNT(*) FROM staff_v;",
+      "lang": "sql",
+      "options": {
+        "A": "4; physical data independence, as only storage changed",
+        "B": "An error; the view must be recreated after ALTER TABLE",
+        "C": "0; the new column empties the view until it is refreshed",
+        "D": "4; logical data independence, as the view is unaffected"
+      },
+      "answer": "D",
+      "explanation": "Adding a column changes the conceptual schema. The view names only name and dept, so its definition is still valid and it still returns the 4 rows. A conceptual change that leaves an external view and its users untouched is logical data independence.",
+      "why": {
+        "A": "Adding a column is a change to the logical design, not to storage structures.",
+        "B": "The view does not use the new column, so nothing in it breaks.",
+        "C": "A normal view is never 'refreshed'; it reruns its query and finds 4 rows.",
+        "D": "Correct: the view still works after a conceptual change, which is logical independence."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "The registrar splits the student table into student_personal and student_academic, then redefines the view student as a join of the two so old reports run unchanged. Which property is this?",
+      "options": {
+        "A": "Logical data independence",
+        "B": "Physical data independence",
+        "C": "Referential integrity",
+        "D": "Controlled data redundancy"
+      },
+      "answer": "A",
+      "explanation": "Splitting a table changes the conceptual schema. Rewriting the view (the external/conceptual mapping) hides the change, so the reports see the same student view as before. Hiding a conceptual change from external users is logical data independence.",
+      "why": {
+        "A": "Correct: a conceptual change is hidden from the reports by remapping the view.",
+        "B": "No storage structure changed; the table design itself was split.",
+        "C": "Referential integrity is about foreign keys matching rows, not hiding changes.",
+        "D": "Redundancy control is about not storing facts twice, not about views."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "The column fax is dropped from the customers table, and an external view and two reports use that column. What is the best judgement?",
+      "options": {
+        "A": "Nothing changes; logical data independence hides every conceptual change",
+        "B": "The view and reports must change; no mapping can supply a removed fact",
+        "C": "Only the internal schema must change, since columns live in storage files",
+        "D": "The DBMS keeps a hidden copy of fax so that the view still returns values"
+      },
+      "answer": "B",
+      "explanation": "Logical independence works by changing the mapping so the view still returns the same columns. That is only possible if the data still exists somewhere. Once fax is removed, the view cannot produce it, so the view and anything using fax must be changed. This is why logical independence is harder than physical.",
+      "why": {
+        "A": "Logical independence hides changes that keep the data, not deletions of it.",
+        "B": "Correct: a view can be remapped only if the data still exists; removed data cannot be faked.",
+        "C": "Dropping a column is a conceptual change; it affects the logical design.",
+        "D": "A DBMS keeps no hidden copies of dropped columns for old views."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Which change is made at the internal (physical) level?",
+      "options": {
+        "A": "Adding a CHECK (qty > 0) constraint to orders",
+        "B": "Creating a view that hides the price column",
+        "C": "Creating a B+ tree index on orders(order_date)",
+        "D": "Adding a relationship between customers and orders"
+      },
+      "answer": "C",
+      "explanation": "The internal level covers how data is stored and found: files, blocks and indexes. An index only speeds up access; it adds no data and changes no meaning. Constraints and relationships are conceptual, and views are external.",
+      "why": {
+        "A": "A constraint is a rule in the logical design, so it is conceptual.",
+        "B": "A view that hides a column is what one user group sees: external.",
+        "C": "Correct: an index is a storage and access structure, which is internal.",
+        "D": "Relationships between entities belong to the conceptual design."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "The table result is created with marks INTEGER CHECK (marks BETWEEN 0 AND 100) and holds 2 rows. What happens when this SQL runs?",
+      "code": "INSERT INTO result VALUES (7, 105);\nSELECT COUNT(*) FROM result;",
+      "lang": "sql",
+      "options": {
+        "A": "3, and the new row is stored with its marks of 105",
+        "B": "3, and the new row is stored with marks 100",
+        "C": "2, because the bad row is skipped silently",
+        "D": "The INSERT fails with a CHECK constraint error"
+      },
+      "answer": "D",
+      "explanation": "A CHECK constraint is an integrity rule the DBMS enforces on every change. 105 is outside 0 to 100, so the DBMS rejects the INSERT with an error instead of storing bad data. In a file system, nothing would stop a program writing 105.",
+      "why": {
+        "A": "Storing 105 would mean the constraint is ignored; the DBMS enforces it.",
+        "B": "A DBMS never 'fixes' a value to fit a rule; it rejects the change.",
+        "C": "A violated constraint raises an error; it is not ignored without a word.",
+        "D": "Correct: the DBMS enforces the CHECK and raises an error for 105."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "A script runs, in order: CREATE TABLE fee(...); INSERT INTO fee ...; GRANT SELECT ON fee TO clerk; COMMIT; Which mapping of the four statements to SQL groups is right?",
+      "options": {
+        "A": "DDL, DML, DCL, TCL",
+        "B": "DDL, DML, TCL, DCL",
+        "C": "DML, DDL, DCL, TCL",
+        "D": "DDL, DQL, DCL, DML"
+      },
+      "answer": "A",
+      "explanation": "CREATE defines structure (DDL). INSERT changes data (DML). GRANT gives a permission (DCL). COMMIT ends a transaction (TCL). So the order is DDL, DML, DCL, TCL.",
+      "why": {
+        "A": "Correct: structure, data, permission, transaction.",
+        "B": "GRANT is DCL and COMMIT is TCL; this swaps them.",
+        "C": "CREATE is DDL and INSERT is DML; this swaps them.",
+        "D": "INSERT changes data (DML, not DQL), and COMMIT is TCL, not DML."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A logs table with 50 million rows must be emptied every night. The table structure must stay, no rows are kept, and speed matters most. Which command fits best?",
+      "options": {
+        "A": "DELETE FROM logs;",
+        "B": "TRUNCATE TABLE logs;",
+        "C": "DROP TABLE logs;",
+        "D": "DELETE FROM logs WHERE 1 = 0;"
+      },
+      "answer": "B",
+      "explanation": "TRUNCATE removes all rows at once by releasing the table's data pages, so it does not log 50 million separate row deletions. The table and its columns remain. DELETE would work but is far slower, and DROP would remove the table itself.",
+      "why": {
+        "A": "DELETE removes and logs rows one by one, which is slow for 50 million rows.",
+        "B": "Correct: TRUNCATE empties the table fast and keeps its structure.",
+        "C": "DROP deletes the structure too, so the table would have to be recreated.",
+        "D": "WHERE 1 = 0 is never true, so this deletes no rows at all."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Only orders placed before 2020 must be removed, and the DBA wants to be able to undo it if the row count looks wrong. Which approach fits best?",
+      "options": {
+        "A": "TRUNCATE TABLE orders, then insert all the newer orders back again",
+        "B": "DROP TABLE orders, then rebuild it from last night's backup",
+        "C": "DELETE ... WHERE order_date < '2020-01-01' inside a transaction",
+        "D": "ALTER TABLE orders DROP COLUMN order_date, then COMMIT"
+      },
+      "answer": "C",
+      "explanation": "Only DELETE can pick rows with a WHERE clause, and as DML it can run inside a transaction: check the count, then COMMIT or ROLLBACK. TRUNCATE has no WHERE, DROP removes the table, and dropping a column removes data from every row.",
+      "why": {
+        "A": "TRUNCATE cannot filter, so all orders would be lost and re-inserting is risky.",
+        "B": "DROP removes the whole table; a backup restore also loses today's orders.",
+        "C": "Correct: DELETE filters with WHERE and can be rolled back before COMMIT.",
+        "D": "Dropping a column removes one field from every row, not old rows."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A small pharmacy has one PC. Its billing program and the database file it uses are both on that PC, and nothing else connects to them. Which architecture is this?",
+      "options": {
+        "A": "2-tier (client-server)",
+        "B": "3-tier",
+        "C": "Distributed n-tier",
+        "D": "1-tier"
+      },
+      "answer": "D",
+      "explanation": "In a 1-tier system the user interface, the application and the database all run on the same machine, with no network server. That matches one PC running both the billing program and its database file.",
+      "why": {
+        "A": "2-tier needs a separate database server that clients connect to over a network.",
+        "B": "3-tier needs an application server between clients and the database.",
+        "C": "Nothing is spread across machines, so it is not distributed.",
+        "D": "Correct: application and database on one machine is 1-tier."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "In a 2-tier system, 400 desktop clients each keep one open connection to the database server. The system moves to 3-tier, where the application server shares a pool of 25 connections. How many connections does the database server now handle?",
+      "options": {
+        "A": "25 instead of 400",
+        "B": "425 instead of 400",
+        "C": "400 instead of 400",
+        "D": "16 instead of 400"
+      },
+      "answer": "A",
+      "explanation": "In 2-tier every client connects to the database, so it holds 400 connections. In 3-tier the clients talk to the application server, and only the application server talks to the database, through its pool of 25. So the database sees 25 connections.",
+      "why": {
+        "A": "Correct: only the application server's 25 pooled connections reach the database.",
+        "B": "The clients no longer connect to the database, so their 400 are not added on.",
+        "C": "The clients now connect to the application server, not the database.",
+        "D": "16 is 400 / 25, the number of clients per pooled connection, not the connection count."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Why is a 3-tier design usually safer than a 2-tier design where each desktop app logs in to the database itself?",
+      "options": {
+        "A": "3-tier encrypts every row on disk, which 2-tier systems cannot do",
+        "B": "Database credentials and rules stay on the server, away from clients",
+        "C": "3-tier removes the need to authenticate users of the application",
+        "D": "In 3-tier the database runs inside the browser, out of attackers' reach"
+      },
+      "answer": "B",
+      "explanation": "In 2-tier, every client holds a database login and can send any SQL its rights allow, so a stolen client exposes the database. In 3-tier only the application server connects; clients can only call the actions it offers, and the business rules are enforced in one place.",
+      "why": {
+        "A": "Encryption at rest is a separate feature available in either design.",
+        "B": "Correct: clients never hold database logins or send raw SQL in 3-tier.",
+        "C": "Users still have to log in; the middle tier checks them.",
+        "D": "The database runs on a server in both designs, never in the browser."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A report reads the same 200 data pages twice, one second apart. The second run finishes much faster and does no disk reads. Which DBMS component made this possible?",
+      "options": {
+        "A": "Query parser",
+        "B": "Lock manager",
+        "C": "Buffer manager",
+        "D": "Disk file manager"
+      },
+      "answer": "C",
+      "explanation": "The buffer manager keeps recently used pages in RAM (the buffer pool). On the second run all 200 pages are found there, so no disk read is needed. RAM access is many thousands of times faster than a disk read.",
+      "why": {
+        "A": "The parser only checks SQL syntax; it never caches data pages.",
+        "B": "The lock manager controls concurrent access, not caching.",
+        "C": "Correct: the buffer manager served the cached pages from RAM.",
+        "D": "The file manager allocates disk space and reads from disk, which was skipped."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Two clerks try to update the same seat-booking row at the same moment. The second clerk's update waits until the first clerk's transaction commits. Which DBMS component made it wait?",
+      "options": {
+        "A": "Recovery manager",
+        "B": "Query optimiser",
+        "C": "Buffer manager",
+        "D": "Lock manager"
+      },
+      "answer": "D",
+      "explanation": "The lock manager gives the first transaction a lock on the row. The second transaction asks for a conflicting lock and must wait until the first commits and releases it. This prevents a lost update.",
+      "why": {
+        "A": "The recovery manager undoes or redoes work after failures; it does not queue users.",
+        "B": "The optimiser picks a plan; it does not control who may change a row.",
+        "C": "The buffer manager caches pages; it does not decide who waits.",
+        "D": "Correct: the lock manager grants and queues locks on shared rows."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Power fails after a transfer has debited account A but before it credits account B. On restart the debit is undone. Which component did this, and using what?",
+      "options": {
+        "A": "Recovery manager, using the transaction log",
+        "B": "Query optimiser, using the catalog's statistics",
+        "C": "Buffer manager, using pages cached in RAM",
+        "D": "Lock manager, using its table of locks"
+      },
+      "answer": "A",
+      "explanation": "The transfer never committed, so it must be undone as a whole. The recovery manager reads the transaction log, which holds each change with its old value, and restores A's old balance. RAM contents were lost in the power failure, so the log on disk is what makes this possible.",
+      "why": {
+        "A": "Correct: the recovery manager undoes uncommitted work using the log.",
+        "B": "Statistics help choose query plans; they cannot restore old values.",
+        "C": "Pages in RAM are lost when power fails, so they cannot be used to recover.",
+        "D": "Locks are released on a crash; the lock table keeps no old values."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "An analyst writes complex SQL with joins and grouping directly against the company database to answer their own research questions. Which type of database user is this?",
+      "options": {
+        "A": "Naive (parametric) end user",
+        "B": "Sophisticated end user",
+        "C": "Database designer",
+        "D": "Application programmer"
+      },
+      "answer": "B",
+      "explanation": "Sophisticated end users, such as analysts, engineers and scientists, know the DBMS well and write their own queries to meet complex needs. Naive users only run canned transactions, and programmers build applications for other users.",
+      "why": {
+        "A": "Naive users never write SQL; they use fixed screens and canned transactions.",
+        "B": "Correct: writing your own complex queries makes you a sophisticated end user.",
+        "C": "Designers decide the tables and constraints before the system is built.",
+        "D": "Programmers write applications for others, not ad hoc queries for themselves."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "A legacy factory system stores a part used in many products and a product made of many parts, linking records with owner-member sets and pointers. Which data model is this?",
+      "options": {
+        "A": "Hierarchical (IMS) model",
+        "B": "Relational (SQL) model",
+        "C": "Network (CODASYL) model",
+        "D": "Document (JSON) model"
+      },
+      "answer": "C",
+      "explanation": "The network model links records with pointer-based owner-member sets, and a record can belong to several sets. That lets it model many-to-many links such as parts and products. The hierarchical model allows only one parent, and the relational model uses key values instead of pointers.",
+      "why": {
+        "A": "A tree allows one parent per record, so it cannot link a part to many products directly.",
+        "B": "Relational tables link rows by matching key values, not stored pointers.",
+        "C": "Correct: owner-member sets with pointers are the network model.",
+        "D": "Document stores nest data inside records; they do not use owner-member sets."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A college has 10,000 students. Each student's 120-byte address is stored in 3 separate files (admissions, fees, hostel). If the address is stored once in a DBMS table, how much duplicated address storage is removed?",
+      "options": {
+        "A": "3.6 MB",
+        "B": "1.2 MB",
+        "C": "0.4 MB",
+        "D": "2.4 MB"
+      },
+      "answer": "D",
+      "explanation": "Now: 3 x 10,000 x 120 = 3,600,000 bytes = 3.6 MB. One copy: 10,000 x 120 = 1,200,000 bytes = 1.2 MB. The duplicate storage removed is 3.6 - 1.2 = 2.4 MB (taking 1 MB = 1,000,000 bytes). Less copying also removes the chance of the copies disagreeing.",
+      "why": {
+        "A": "3.6 MB is the total stored now; one copy must still be kept.",
+        "B": "1.2 MB is the size of the one copy that remains, not the saving.",
+        "C": "0.4 MB is 1.2 / 3, which is not a meaningful part of this calculation.",
+        "D": "Correct: 3.6 MB now minus 1.2 MB for one copy leaves 2.4 MB removed."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In SQLite the system catalog is a table called sqlite_master, with a row per table, view and index. What does this SQLite script print?",
+      "code": "CREATE TABLE student(id INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE course(id INTEGER PRIMARY KEY, title TEXT);\nCREATE VIEW cs_course AS SELECT * FROM course WHERE title LIKE 'CS%';\nCREATE INDEX idx_name ON student(name);\nSELECT COUNT(*) FROM sqlite_master WHERE type = 'table';",
+      "lang": "sql",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": "Each CREATE adds a metadata row to the catalog, and the catalog can be queried like any table. Filtering on type = 'table' counts only student and course. The view is stored with type 'view' and the index with type 'index', so the answer is 2.",
+      "why": {
+        "A": "Correct: only the two base tables have type 'table'.",
+        "B": "3 counts the view, but a view is catalogued with type 'view'.",
+        "C": "4 counts every object; the WHERE keeps only type 'table'.",
+        "D": "The catalog is filled automatically by DDL, so it is not empty."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Table emp holds Sara (60000), Omar (80000), Zara (75000) and Ali (45000). What does this SQL print?",
+      "code": "CREATE VIEW high_paid AS SELECT name FROM emp WHERE salary > 70000;\nINSERT INTO emp VALUES (5, 'Hina', 'HR', 90000);\nINSERT INTO emp VALUES (6, 'Bilal', 'IT', 85000);\nUPDATE emp SET salary = 50000 WHERE name = 'Omar';\nSELECT COUNT(*) FROM high_paid;",
+      "lang": "sql",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": "When the view is created, Omar and Zara earn over 70000. The view is not a snapshot: when it is read, its query runs on the current emp. By then Hina (90000) and Bilal (85000) were added and Omar dropped to 50000, so the rows over 70000 are Zara, Hina and Bilal: 3.",
+      "why": {
+        "A": "2 is the count when the view was created; a view is not a stored snapshot.",
+        "B": "Correct: Zara, Hina and Bilal are over 70000 when the view is read.",
+        "C": "4 forgets that Omar's salary was cut to 50000.",
+        "D": "1 applies Omar's update but misses the two new rows."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-03",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "In Oracle, TRUNCATE is DDL and commits implicitly. A developer runs TRUNCATE TABLE audit_log; and then ROLLBACK; in the same session. What is the state of audit_log?",
+      "options": {
+        "A": "All its rows return, since ROLLBACK undoes any statement in the session",
+        "B": "It no longer exists, because TRUNCATE also removes the table structure",
+        "C": "It still exists but is empty; the TRUNCATE was already committed",
+        "D": "Half the rows return, because ROLLBACK restores only the cached pages"
+      },
+      "answer": "C",
+      "explanation": "In Oracle (and MySQL), DDL statements commit implicitly, so the TRUNCATE is permanent the moment it finishes. ROLLBACK has nothing left to undo. TRUNCATE keeps the table definition, so the table exists with zero rows. (PostgreSQL and SQL Server can roll back a TRUNCATE inside a transaction, which is why the stem names Oracle.)",
+      "why": {
+        "A": "ROLLBACK only undoes uncommitted work, and Oracle committed the TRUNCATE.",
+        "B": "Removing the structure is DROP; TRUNCATE keeps the table definition.",
+        "C": "Correct: the implicit commit makes the emptying permanent; the table remains.",
+        "D": "Rollback never restores part of a statement based on what is cached in memory."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A page read from the buffer pool takes 0.1 microseconds and a read from disk takes 10 milliseconds. 99% of page requests are found in the buffer pool. What is the average time per page request?",
+      "options": {
+        "A": "About 10 milliseconds",
+        "B": "About 0.1 microseconds",
+        "C": "About 1 millisecond",
+        "D": "About 100 microseconds"
+      },
+      "answer": "D",
+      "explanation": "Average = hit ratio x RAM time + miss ratio x disk time = 0.99 x 0.1 us + 0.01 x 10,000 us = 0.099 + 100 = about 100.1 us. The rare disk reads dominate, which is why even a small rise in the hit ratio matters a lot.",
+      "why": {
+        "A": "10 ms is the cost of a miss; 99% of requests avoid it.",
+        "B": "0.1 us ignores the 1% of requests that must go to disk.",
+        "C": "1 ms would be the average with a 90% hit ratio, not 99%.",
+        "D": "Correct: 0.01 x 10,000 us = 100 us dominates the tiny RAM part."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A table has 3,000,000 rows of 300 bytes each. Pages are 8 KB (8,192 bytes), page headers are ignored, and a row may not span two pages. How many pages does the table need?",
+      "options": {
+        "A": "111,112",
+        "B": "109,864",
+        "C": "112,500",
+        "D": "27"
+      },
+      "answer": "A",
+      "explanation": "Rows per page = floor(8192 / 300) = 27 (27 x 300 = 8,100 bytes; 92 bytes are wasted). Pages = 3,000,000 / 27 = 111,111.1, so 111,112 pages (rounded up). Dividing total bytes by 8,192 gives 109,864, but that wrongly splits rows across pages.",
+      "why": {
+        "A": "Correct: 27 whole rows per page, so ceil(3,000,000 / 27) = 111,112.",
+        "B": "This divides 900,000,000 bytes by 8,192, letting rows span pages.",
+        "C": "This uses 8,000-byte pages (8 KB taken as 8,000 bytes) and also splits rows.",
+        "D": "27 is the number of rows per page, not the number of pages."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A bus company keeps its seat count in a shared text file with no locking. The file says 5. Three agents each read 5 at the same time, each sells one seat, and each writes back 'seats - 1'. What does the file hold afterwards?",
+      "options": {
+        "A": "2, which is correct",
+        "B": "4, although it should be 2",
+        "C": "4, which is correct",
+        "D": "3, although it should be 2"
+      },
+      "answer": "B",
+      "explanation": "Each agent computed 5 - 1 = 4 from the same old value and wrote 4. The last write wins, so the file holds 4, but 3 seats were sold and it should be 5 - 3 = 2. Two updates were lost. A DBMS prevents this with concurrency control (locking the row while one agent updates it).",
+      "why": {
+        "A": "2 is only reached if each agent reads the value after the previous write.",
+        "B": "Correct: every agent writes 4, so two of the three sales are lost.",
+        "C": "Three seats were sold, so 4 cannot be correct.",
+        "D": "Every agent read 5 and wrote 4; nothing produces 3 here."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "The DBA moves a table to new storage with a different file organisation. To keep the conceptual schema unchanged, what must the DBMS update?",
+      "options": {
+        "A": "The external/conceptual mapping",
+        "B": "Every external view definition",
+        "C": "The conceptual/internal mapping",
+        "D": "The SQL in the application programs"
+      },
+      "answer": "C",
+      "explanation": "The three-schema architecture keeps two mappings: external/conceptual (views onto the logical design) and conceptual/internal (logical design onto storage). A storage change only needs the conceptual/internal mapping updated. Everything above it stays the same, which is physical data independence.",
+      "why": {
+        "A": "The external/conceptual mapping changes only when the logical design changes.",
+        "B": "Views refer to tables and columns, which did not change.",
+        "C": "Correct: the storage change is absorbed by the conceptual/internal mapping.",
+        "D": "Programs are protected from storage changes; that is the point of the mapping."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Table emp(id, name, salary) is split into emp_main(id, name) and emp_pay(id, salary). Which view definition lets old reports keep using emp_v(id, name, salary) with the same rows?",
+      "options": {
+        "A": "CREATE VIEW emp_v AS SELECT id, name FROM emp_main UNION ALL SELECT id, salary FROM emp_pay;",
+        "B": "CREATE VIEW emp_v AS SELECT m.id, m.name, p.salary FROM emp_main m, emp_pay p WHERE m.id > 0;",
+        "C": "CREATE VIEW emp_v AS SELECT id, name, NULL AS salary FROM emp_main;",
+        "D": "CREATE VIEW emp_v AS SELECT m.id, m.name, p.salary FROM emp_main m JOIN emp_pay p ON m.id = p.id;"
+      },
+      "answer": "D",
+      "explanation": "Each employee's name and salary now sit in two tables that share id. Joining on m.id = p.id puts each name back next to its own salary, giving one row per employee, exactly as before. This remapping is how logical data independence is achieved.",
+      "why": {
+        "A": "UNION ALL stacks rows, so names and salaries end up in separate rows of one column.",
+        "B": "m.id > 0 does not match ids, so this is a cross product: every name with every salary.",
+        "C": "Salaries would all show as NULL, so the reports would get the wrong data.",
+        "D": "Correct: the join on id rebuilds one row per employee with the right salary."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A student writes this SQL to remove the student with id 5. What happens?",
+      "code": "DELETE * FROM student WHERE id = 5;",
+      "lang": "sql",
+      "options": {
+        "A": "A syntax error: DELETE takes no column list, so * is not allowed",
+        "B": "Row 5 is removed; * simply means every column of that row",
+        "C": "Every row is removed, because * overrides the WHERE clause",
+        "D": "Only the values in row 5 are set to NULL; the row itself stays"
+      },
+      "answer": "A",
+      "explanation": "DELETE always removes whole rows, so its syntax is DELETE FROM table WHERE ...; with no column list. Writing * (as in SELECT *) is a syntax error and nothing is deleted. The fix is DELETE FROM student WHERE id = 5;",
+      "why": {
+        "A": "Correct: DELETE has no column list, so the * makes the statement invalid.",
+        "B": "DELETE always removes whole rows, so it takes no column list at all.",
+        "C": "* has no meaning in DELETE and cannot widen the WHERE clause.",
+        "D": "Setting values to NULL is an UPDATE; DELETE removes whole rows."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A DBA wants to remove only the EE students quickly and writes: TRUNCATE TABLE student WHERE dept = 'EE'; What is the right judgement?",
+      "options": {
+        "A": "It works, and it is faster than DELETE for removing just the EE rows",
+        "B": "It fails: TRUNCATE has no WHERE; use DELETE ... WHERE dept = 'EE'",
+        "C": "It works, but it also drops the structure of the student table",
+        "D": "It fails: TRUNCATE needs a COMMIT before its WHERE clause runs"
+      },
+      "answer": "B",
+      "explanation": "TRUNCATE always removes all rows; it has no WHERE clause, so this statement is a syntax error. To remove only some rows you need DML: DELETE FROM student WHERE dept = 'EE';",
+      "why": {
+        "A": "TRUNCATE is fast because it removes everything; it cannot pick rows.",
+        "B": "Correct: TRUNCATE cannot filter rows; DELETE with WHERE is the right tool.",
+        "C": "TRUNCATE keeps the table structure; only DROP removes it.",
+        "D": "COMMIT is not part of TRUNCATE's syntax, and there is still no WHERE."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "User report_app currently has ALL privileges on the sales table, but it should only read it. Which pair of standard SQL statements fixes this?",
+      "options": {
+        "A": "GRANT SELECT ON sales TO report_app; then the old rights are replaced at once",
+        "B": "REVOKE SELECT ON sales FROM report_app; GRANT ALL ON sales TO report_app;",
+        "C": "REVOKE ALL ON sales FROM report_app; GRANT SELECT ON sales TO report_app;",
+        "D": "DROP TABLE sales; GRANT SELECT ON sales TO PUBLIC; for read-only access"
+      },
+      "answer": "C",
+      "explanation": "Privileges add up: a new GRANT does not remove old ones. So first REVOKE ALL to take away every right, then GRANT SELECT to give back only reading. This applies least privilege: the app can do no more than it needs.",
+      "why": {
+        "A": "GRANT only adds privileges; INSERT, UPDATE and DELETE would remain.",
+        "B": "This removes reading and then gives every right back, the opposite of the goal.",
+        "C": "Correct: remove everything, then grant back only SELECT.",
+        "D": "Dropping the table destroys the data, and PUBLIC gives everyone access."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A startup's Android app connects straight to its MySQL server using a username and password stored inside the app. What is the biggest flaw, and the fix?",
+      "options": {
+        "A": "Phones cannot send SQL queries at all; switch the database to a NoSQL document store",
+        "B": "MySQL serves only one client at a time; move to a 1-tier SQLite file instead",
+        "C": "Direct connections are slow; add more indexes on the MySQL server instead",
+        "D": "Anyone can pull the login out of the app; put an API server in between (3-tier)"
+      },
+      "answer": "D",
+      "explanation": "An app installed on thousands of phones can be unpacked, so the embedded database login is effectively public. Anyone could connect and run any SQL that login allows. Putting an application (API) server in the middle keeps the login on the server and lets clients only call checked actions.",
+      "why": {
+        "A": "Phones can send SQL; the problem is security, not query ability.",
+        "B": "MySQL serves many clients at once; a local file would not share data between users.",
+        "C": "Indexes speed up queries but do nothing about the leaked login.",
+        "D": "Correct: the shared login leaks from the app; a middle tier keeps it on the server."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "For SELECT * FROM orders WHERE customer_id = 42, the optimiser estimates: full table scan = 12,000 page reads; index lookup = 3 index pages + 40 data pages. Which plan does it choose, and at what cost?",
+      "options": {
+        "A": "Index lookup, about 43 page reads",
+        "B": "Full scan, about 12,000 page reads",
+        "C": "Index lookup, about 120 page reads",
+        "D": "Full scan, about 12,043 page reads"
+      },
+      "answer": "A",
+      "explanation": "The optimiser compares estimated costs and picks the cheapest plan. The index plan costs 3 + 40 = 43 page reads against 12,000 for the scan, so it uses the index. The cost estimates come from statistics kept in the catalog.",
+      "why": {
+        "A": "Correct: 3 + 40 = 43 reads is far cheaper than 12,000.",
+        "B": "The optimiser picks the lowest cost, and 12,000 is not the lowest.",
+        "C": "The index and data page counts are added, not multiplied (3 x 40).",
+        "D": "The optimiser chooses one plan; it does not add both plans' costs."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An online shop's products have very different attributes (books have ISBN and author, phones have RAM and screen size). The team wants each product as one self-contained record with nested fields and no fixed column list. Which data model fits most naturally?",
+      "options": {
+        "A": "Hierarchical (IMS-style) model",
+        "B": "Document (NoSQL) model",
+        "C": "Network (CODASYL) model",
+        "D": "Relational model, one column per attribute"
+      },
+      "answer": "B",
+      "explanation": "A document store keeps each record as a nested document (such as JSON), and two documents in the same collection can have different fields. That matches products with varying attributes. A relational table would need a column for every possible attribute, mostly NULL, or extra tables.",
+      "why": {
+        "A": "Hierarchical records follow a fixed tree of record types, not flexible fields.",
+        "B": "Correct: documents hold nested, varying fields in one record.",
+        "C": "Network records also have fixed types, linked by pointer sets.",
+        "D": "One column per attribute leaves most cells NULL and changes the schema often."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Classify these three items by ANSI-SPARC level: (i) a view that shows each student only their own results; (ii) the course table with primary key code; (iii) a clustered index on result(student_id).",
+      "options": {
+        "A": "Conceptual, external, internal",
+        "B": "External, internal, conceptual",
+        "C": "External, conceptual, internal",
+        "D": "Internal, conceptual, external"
+      },
+      "answer": "C",
+      "explanation": "(i) A per-user view is what one group sees: external. (ii) A table with its primary key is part of the logical design: conceptual. (iii) An index is a storage structure: internal.",
+      "why": {
+        "A": "The view is the external part and the table is conceptual; this swaps them.",
+        "B": "The table is conceptual and the index internal; this swaps them.",
+        "C": "Correct: view = external, table and key = conceptual, index = internal.",
+        "D": "This reverses the whole order; views are never internal."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "This SQL runs on an empty database. How many statements are DDL, and how many rows does t hold at the end?",
+      "code": "CREATE TABLE t(id INTEGER, name TEXT);\nINSERT INTO t VALUES (1,'A'), (2,'B'), (3,'C');\nALTER TABLE t ADD COLUMN city TEXT;\nDELETE FROM t WHERE id = 2;\nUPDATE t SET city = 'Lahore';",
+      "lang": "sql",
+      "options": {
+        "A": "2 DDL statements; 3 rows",
+        "B": "3 DDL statements; 2 rows",
+        "C": "1 DDL statement; 2 rows",
+        "D": "2 DDL statements; 2 rows"
+      },
+      "answer": "D",
+      "explanation": "CREATE and ALTER change structure, so they are DDL (2). INSERT, DELETE and UPDATE are DML. Rows: 3 inserted, 1 deleted, so 2 remain; UPDATE changes values but not the row count. ALTER changed the schema; the others changed only the instance.",
+      "why": {
+        "A": "The DELETE removed the row with id 2, leaving 2 rows, not 3.",
+        "B": "DELETE is DML even though it removes rows; only CREATE and ALTER are DDL.",
+        "C": "ALTER TABLE changes structure, so it is DDL as well as CREATE.",
+        "D": "Correct: CREATE and ALTER are DDL, and 3 - 1 = 2 rows remain."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A DBMS writes one log record per deleted row, and each log record is 120 bytes. About how much log does DELETE FROM history; write if history has 2,000,000 rows?",
+      "options": {
+        "A": "About 240 MB",
+        "B": "About 24 MB",
+        "C": "About 2.4 GB",
+        "D": "About 120 MB"
+      },
+      "answer": "A",
+      "explanation": "Log size = 2,000,000 x 120 bytes = 240,000,000 bytes = about 240 MB. This row-by-row logging is why DELETE can be rolled back, and also why it is slow on huge tables compared with TRUNCATE, which releases whole pages.",
+      "why": {
+        "A": "Correct: 2,000,000 x 120 = 240,000,000 bytes, about 240 MB.",
+        "B": "24 MB is ten times too small; a zero was dropped.",
+        "C": "2.4 GB is ten times too large; a zero was added.",
+        "D": "120 MB is half the answer, as if only 1,000,000 rows were logged."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A researcher keeps one 5 MB sensor CSV file that a single script reads once a week; nobody updates it or shares it. A colleague insists the data must move to a full DBMS server. What is the best judgement?",
+      "options": {
+        "A": "A DBMS server is required, because plain text files cannot store numeric sensor readings",
+        "B": "A plain file is reasonable; the DBMS benefits (sharing, locking, recovery) barely apply",
+        "C": "A DBMS server is required, because every CSV file is redundant by definition",
+        "D": "Neither is acceptable until the data has been normalised to third normal form"
+      },
+      "answer": "B",
+      "explanation": "A DBMS earns its cost by solving file-system problems: concurrent users, many queries, security, integrity rules and crash recovery. With one reader, no updates and no sharing, none of those problems exist, so a file is a fair choice. If needs grow, an embedded DBMS such as SQLite is an easy next step.",
+      "why": {
+        "A": "Files store numbers perfectly well; storage ability is not the issue.",
+        "B": "Correct: with one reader and no updates, the problems a DBMS solves do not arise.",
+        "C": "Redundancy means the same fact stored in several places; one file is not redundant.",
+        "D": "Normal forms guide table design; they are not a precondition for using a file."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python program print? (Python's sqlite3 module opens a transaction automatically before an INSERT.)",
+      "code": "import sqlite3\ncon = sqlite3.connect(':memory:')\ncon.execute('CREATE TABLE t(x INTEGER)')\ncon.execute('INSERT INTO t VALUES (1)')\ncon.commit()\ncon.execute('INSERT INTO t VALUES (2)')\ncon.rollback()\nprint(con.execute('SELECT COUNT(*) FROM t').fetchone()[0])",
+      "lang": "python",
+      "options": {
+        "A": "2",
+        "B": "0",
+        "C": "1",
+        "D": "An error, because rollback() needs an explicit BEGIN"
+      },
+      "answer": "C",
+      "explanation": "The first INSERT is made permanent by commit(). The second INSERT starts a new transaction, and rollback() undoes it. So only the row with x = 1 remains and the count is 1. COMMIT and ROLLBACK here are the TCL commands, called through the Python API.",
+      "why": {
+        "A": "2 assumes each execute() saves at once, but the second INSERT was rolled back.",
+        "B": "rollback() only undoes work since the last commit, so row 1 stays.",
+        "C": "Correct: row 1 was committed; row 2 was rolled back.",
+        "D": "The module began the transaction itself, so rollback() has work to undo."
+      },
+      "topic": "Database concepts and architecture"
+    },
+    {
+      "id": "s01-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "For a new hostel system, one person decides the tables, keys and constraints before it is built; later, another person grants access, tunes indexes and plans backups. Who are they?",
+      "options": {
+        "A": "DBA, then database designer",
+        "B": "Application programmer, then end user",
+        "C": "End user, then application programmer",
+        "D": "Database designer, then DBA"
+      },
+      "answer": "D",
+      "explanation": "Database designers choose the structure (tables, keys, constraints) before the database is built. The DBA runs the live system: authorisation, performance tuning, backup and recovery. Programmers write the applications and end users use them.",
+      "why": {
+        "A": "This swaps the roles: the DBA manages the running system, the designer plans it.",
+        "B": "Programmers write applications; they do not own the schema design or backups.",
+        "C": "End users use the system; they neither design it nor run it.",
+        "D": "Correct: the designer plans the structure; the DBA runs the live database."
+      },
+      "topic": "Database concepts and architecture"
+    }
+  ]
+}

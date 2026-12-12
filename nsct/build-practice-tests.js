@@ -9,6 +9,8 @@
  *   standard_full -> 3 full NSCT mocks per programme (45 Section I + 15 Section II)
  *   premium       -> course mocks 4-10 + subtopic tests 4-10 (hard)
  *   premium_full  -> full NSCT mocks 4-10 per programme (hard)
+ *   practice      -> 3 practice tests of 20 per subtopic (every course), same access as the
+ *                    course's subtopic tests
  *
  * Each pool feeds exactly one set of tests and every question is placed at
  * most once in that set, so no question repeats inside a package
@@ -21,9 +23,10 @@
 
 const { PROGRAMMES } = require('./domain-courses');
 
-const SIZES = { course_mock: 50, subtopic_test: 10, full_mock_core: 45, full_mock_domain_per_course: 5, domain_test_per_course: 15 };
-const DURATION_MIN = { course_mock: 100, subtopic_test: 20, full_mock: 120, domain_test: 90 };
+const SIZES = { course_mock: 50, subtopic_test: 10, practice_test: 20, full_mock_core: 45, full_mock_domain_per_course: 5, domain_test_per_course: 15 };
+const DURATION_MIN = { course_mock: 100, subtopic_test: 20, practice_test: 40, full_mock: 120, domain_test: 90 };
 const TIER_SEQ = { base: [1, 2, 3], premium: [4, 5, 6, 7, 8, 9, 10] };
+const PRACTICE_SEQ = [1, 2, 3];
 const FULL_SEQ = { standard_full: [1, 2, 3], premium_full: [4, 5, 6, 7, 8, 9, 10] };
 
 // Revision pages are not subtopics, and core courses that have their own topic
@@ -105,6 +108,34 @@ function planCourseTier(course, pool, tier, report) {
       code: `NSCT-CM-${course.code}-${seq}`, kind: 'course_mock', tier, seq, course_code: course.code,
       title: `${course.name}: Course Mock ${seq}`, duration_minutes: DURATION_MIN.course_mock,
       question_ids: slice.map((q) => q.id),
+    });
+  });
+  return tests;
+}
+
+/**
+ * Practice tests: 3 tests of 20 per subtopic from the 'practice' pool. They are
+ * longer than the subtopic tests and each comes with fuller explanations. Test
+ * n takes the questions ordered by id, so ids pt1-*, pt2-*, pt3-* map to tests 1-3.
+ */
+function planPracticeTests(course, pool, report) {
+  if (!pool.length) return [];
+  const tests = [];
+  testableTopics(course).forEach((t) => {
+    const mine = pool.filter((q) => q.topic_id === t.id).sort(byCode);
+    if (!mine.length) return; // subtopics are written course by course
+    PRACTICE_SEQ.forEach((seq, i) => {
+      const slice = mine.slice(i * SIZES.practice_test, (i + 1) * SIZES.practice_test);
+      if (slice.length < SIZES.practice_test) {
+        report.push(`${course.code} practice "${t.title}" test ${seq}: ${slice.length}/${SIZES.practice_test}`);
+        return;
+      }
+      tests.push({
+        code: `NSCT-PT-${course.code}-${t.id}-${seq}`, kind: 'practice_test', tier: 'base', seq,
+        course_code: course.code, topic_id: t.id,
+        title: `${t.title}: Practice Test ${seq}`, duration_minutes: DURATION_MIN.practice_test,
+        question_ids: slice.map((q) => q.id),
+      });
     });
   });
   return tests;
@@ -198,6 +229,7 @@ function planAllTests(courses) {
   courses.forEach((c) => {
     tests.push(...planCourseTier(c, c.questions.filter((q) => q.pool === 'base'), 'base', report));
     tests.push(...planCourseTier(c, c.questions.filter((q) => q.pool === 'premium'), 'premium', report));
+    tests.push(...planPracticeTests(c, c.questions.filter((q) => q.pool === 'practice'), report));
   });
   tests.push(...planDomainTests(courses, report));
   tests.push(...planFullMocks(courses, 'standard_full', report));
@@ -278,14 +310,14 @@ async function buildPracticeTests(db, { dryRun = false, log = console.log } = {}
   }
 
   const count = (k, tier) => tests.filter((t) => t.kind === k && t.tier === tier).length;
-  log(`Practice tests: base ${count('course_mock', 'base')} course mocks, ${count('subtopic_test', 'base')} subtopic tests, ${count('domain_test', 'base')} domain tests; `
+  log(`Practice tests: base ${count('course_mock', 'base')} course mocks, ${count('subtopic_test', 'base')} subtopic tests, ${count('practice_test', 'base')} practice tests, ${count('domain_test', 'base')} domain tests; `
     + `standard ${count('full_mock', 'standard')} full mocks; premium ${count('course_mock', 'premium')} course mocks, `
     + `${count('subtopic_test', 'premium')} subtopic tests, ${count('full_mock', 'premium')} full mocks.`);
   log(`Incomplete (not built): ${report.length}`);
   return { tests, report };
 }
 
-module.exports = { testableTopics, planAllTests, planDomainTests, planCourseTier, planFullMocks, packageTests, duplicatesInPackage, buildPracticeTests, SIZES };
+module.exports = { testableTopics, planAllTests, planDomainTests, planCourseTier, planPracticeTests, planFullMocks, packageTests, duplicatesInPackage, buildPracticeTests, SIZES };
 
 if (require.main === module) {
   const db = require('../db');

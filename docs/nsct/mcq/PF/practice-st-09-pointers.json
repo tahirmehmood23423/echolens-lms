@@ -1,0 +1,1550 @@
+{
+  "course": "PF",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s09-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 4;\nint *p = &x;\nx = 9;\ncout << *p;",
+      "lang": "cpp",
+      "options": {
+        "A": "9",
+        "B": "4",
+        "C": "The address of x",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "p holds the address of x, so *p always means 'the int stored in x right now'. The line x = 9 changes that int directly. When *p is read afterwards it follows the address and finds 9. There is only one int here, with two ways to reach it.",
+      "why": {
+        "A": "Correct: *p reads x at the moment of printing, and x is 9.",
+        "B": "4 assumes p saved a copy of the value; it saved the address.",
+        "C": "p alone would print an address; *p reads the value there.",
+        "D": "Taking an address with & and reading it with * is valid C++."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which C++ declaration makes BOTH p and q pointers to int?",
+      "options": {
+        "A": "int* p, q;",
+        "B": "int *p, *q;",
+        "C": "int *p, q;",
+        "D": "int p*, q*;"
+      },
+      "answer": "B",
+      "explanation": "The * in a declaration belongs to each name, not to the type. So every name that should be a pointer needs its own *. int *p, *q; declares two int pointers. In int* p, q; the spacing fools the eye, but only p is a pointer and q is a plain int.",
+      "why": {
+        "A": "The * attaches to p only; q is declared as a plain int.",
+        "B": "Correct: each name has its own *, so both are int pointers.",
+        "C": "Same as writing int* p, q; only p gets the pointer star.",
+        "D": "The * must come before the name, so p* is not valid syntax."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "On a typical 64-bit system, what does this C++ code print?",
+      "code": "double d = 1.5;\nchar c = 'a';\ndouble *pd = &d;\nchar *pc = &c;\ncout << sizeof(pd) << \" \" << sizeof(pc);",
+      "lang": "cpp",
+      "options": {
+        "A": "8 1",
+        "B": "1 8",
+        "C": "8 8",
+        "D": "4 1"
+      },
+      "answer": "C",
+      "explanation": "sizeof(pd) and sizeof(pc) measure the pointer variables, not what they point to. Every address on a 64-bit machine is 64 bits wide, so every pointer is 8 bytes, whatever its type. sizeof(*pd) would be 8 and sizeof(*pc) would be 1.",
+      "why": {
+        "A": "1 is sizeof(char); a char* is still a full 8-byte address.",
+        "B": "The sizes are mixed up and a char* is not 1 byte.",
+        "C": "Correct: both are pointers, and every pointer is 8 bytes on 64-bit.",
+        "D": "These are 32-bit int and char sizes, not 64-bit pointer sizes."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int a[] = {7, 3, 9};\ncout << *a + 1;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "9",
+        "C": "7",
+        "D": "8"
+      },
+      "answer": "D",
+      "explanation": "* binds tighter than +, so *a + 1 means (*a) + 1. The array name a is the address of a[0], so *a is 7, and 7 + 1 = 8. To read the next element you would need brackets: *(a + 1), which is 3.",
+      "why": {
+        "A": "3 is *(a + 1); without brackets the + runs after the *.",
+        "B": "9 is a[2]; nothing here moves two places.",
+        "C": "7 is *a before the + 1 is added.",
+        "D": "Correct: (*a) + 1 = 7 + 1 = 8."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int a[3] = {1, 2, 3};\ncout << (a == &a[0]);",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "0",
+        "C": "The address of a",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "When an array name is used in an expression it turns into the address of its first element. So a and &a[0] are the same address and the comparison is true. cout prints a true bool as 1.",
+      "why": {
+        "A": "Correct: the array name gives the address of a[0], so they are equal.",
+        "B": "0 assumes a is a separate object with its own address.",
+        "C": "The brackets make it a comparison, which prints true or false.",
+        "D": "Comparing an array name with an int* is valid C++."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "struct Pt { int x, y; };\nPt p = {3, 4};\nPt *q = &p;\nq->y = 10;\ncout << p.x + p.y;",
+      "lang": "cpp",
+      "options": {
+        "A": "7",
+        "B": "13",
+        "C": "10",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "q points to p, and q->y is the same as (*q).y, which is p.y. So q->y = 10 changes p.y from 4 to 10. Then p.x + p.y = 3 + 10 = 13.",
+      "why": {
+        "A": "7 uses the old y = 4, but q->y changed p itself.",
+        "B": "Correct: the arrow changes p.y to 10, and 3 + 10 = 13.",
+        "C": "10 is only p.y; p.x = 3 is also added.",
+        "D": "-> is the normal way to reach a member through a pointer."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int m = 3;\nint &r = m;\nm = m + r;\ncout << r;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "9",
+        "C": "6",
+        "D": "Compilation error"
+      },
+      "answer": "C",
+      "explanation": "r is a reference, another name for m. In m = m + r both m and r read the same int, 3, so m becomes 6. Printing r prints m, which is 6.",
+      "why": {
+        "A": "3 treats r as a copy taken before the change.",
+        "B": "9 adds the value three times; m + r is only 3 + 3.",
+        "C": "Correct: m becomes 3 + 3 = 6, and r is m.",
+        "D": "int &r = m; is a valid reference declaration."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "x is an int variable. Which of these C++ declarations does NOT compile?",
+      "options": {
+        "A": "int *p;",
+        "B": "int *p = nullptr;",
+        "C": "int &r = x;",
+        "D": "int &r;"
+      },
+      "answer": "D",
+      "explanation": "A reference is a second name for an existing object, so it must be bound to one the moment it is declared. int &r; names nothing and is a compile error. A pointer may be declared without a value (dangerous but legal), or set to nullptr.",
+      "why": {
+        "A": "Legal though unsafe: an uninitialised pointer compiles.",
+        "B": "Legal: nullptr is the standard 'points to nothing' value.",
+        "C": "Legal: the reference is bound to x at once.",
+        "D": "Correct: a reference must be initialised when it is declared."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 5;\nint *p = &x;\ncout << (*p)++;\ncout << \" \" << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "5 6",
+        "B": "6 6",
+        "C": "5 5",
+        "D": "6 5"
+      },
+      "answer": "A",
+      "explanation": "(*p)++ is a post-increment of the int that p points to. Post-increment gives the old value (5) to cout, then adds 1 to x. On the next line x is 6. The brackets matter: without them, *p++ would move the pointer instead.",
+      "why": {
+        "A": "Correct: the old value 5 is printed, then x becomes 6.",
+        "B": "6 first would be pre-increment, ++(*p).",
+        "C": "The increment really changes x, so the second value is 6.",
+        "D": "The order is reversed: the old value comes first."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int *p = nullptr;\nif (p) cout << \"set\";\nelse cout << \"empty\";",
+      "lang": "cpp",
+      "options": {
+        "A": "set",
+        "B": "empty",
+        "C": "Compilation error",
+        "D": "It crashes at run time"
+      },
+      "answer": "B",
+      "explanation": "A pointer used as a condition is converted to bool: nullptr gives false and any real address gives true. p is null, so the else branch runs. Nothing is dereferenced, so there is no crash. This is the usual way to check a pointer before using it.",
+      "why": {
+        "A": "Only a non-null pointer converts to true.",
+        "B": "Correct: a null pointer converts to false, so else runs.",
+        "C": "A pointer is allowed as an if condition in C++.",
+        "D": "Testing p is safe; only dereferencing a null pointer crashes."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a[] = {4, 5, 6};\ncout << 2[a];",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "2",
+        "C": "6",
+        "D": "Compilation error"
+      },
+      "answer": "C",
+      "explanation": "The compiler rewrites x[y] as *(x + y). So 2[a] is *(2 + a), and 2 + a is the same address as a + 2. That is a[2], which is 6. It is legal but only used to show that indexing is pointer arithmetic.",
+      "why": {
+        "A": "5 is a[1]; this counts from 1 instead of 0.",
+        "B": "2 is the index, not the element stored there.",
+        "C": "Correct: 2[a] is *(2 + a), which is a[2] = 6.",
+        "D": "It looks wrong but is valid, because a + 2 equals 2 + a."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "On a system where short is 2 bytes, what does this C++ code print?",
+      "code": "short s[4] = {0};\ncout << (char*)(s + 3) - (char*)s;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "12",
+        "C": "24",
+        "D": "6"
+      },
+      "answer": "D",
+      "explanation": "s + 3 moves three elements, which is 3 x 2 = 6 bytes. Casting both addresses to char* makes the subtraction count bytes (a char is 1 byte), so the result is 6. Without the casts, (s + 3) - s would be 3, the element count.",
+      "why": {
+        "A": "3 is the element count; char* turns it into bytes.",
+        "B": "12 assumes 4-byte elements, like int, not 2-byte short.",
+        "C": "24 assumes 8-byte elements, like double.",
+        "D": "Correct: three 2-byte shorts are 6 bytes apart."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C program print?",
+      "code": "int x = 1;\nint *p = &x;\nint **pp = &p;\n**pp = 8;\nprintf(\"%d\", x);",
+      "lang": "c",
+      "options": {
+        "A": "8",
+        "B": "1",
+        "C": "The address of x",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "pp holds the address of p, and p holds the address of x. *pp follows one arrow and gives p; **pp follows two arrows and gives x. So **pp = 8 stores 8 in x. Pointers to pointers work the same way in C and C++.",
+      "why": {
+        "A": "Correct: two dereferences reach x, so x becomes 8.",
+        "B": "1 assumes the write went to a copy, but **pp is x itself.",
+        "C": "*pp would be the address in p; **pp goes one step further.",
+        "D": "Double pointers are standard C."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In the C++ lines int *p = &x; and *p = 3; what does the * mean in each line?",
+      "options": {
+        "A": "It dereferences p in both lines, reading the value of x",
+        "B": "It declares p as a pointer, then it dereferences p",
+        "C": "It multiplies in both lines, using p and x as numbers",
+        "D": "It declares a new pointer named p in both of the lines"
+      },
+      "answer": "B",
+      "explanation": "The same symbol has two jobs. In a declaration (a type name in front), * says the new variable is a pointer. In an expression, *p means 'the object p points to', so *p = 3 stores 3 in x. Multiplication needs two operands, like a * b.",
+      "why": {
+        "A": "The first line has a type name, so it is a declaration.",
+        "B": "Correct: declaration star in line 1, dereference star in line 2.",
+        "C": "Multiplication needs a value on both sides of the *.",
+        "D": "The second line has no type name, so it declares nothing."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "void f(int a, int &b) { a++; b++; }\nint main() {\n    int x = 1, y = 1;\n    f(x, y);\n    cout << x << \" \" << y;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "2 2",
+        "B": "1 1",
+        "C": "1 2",
+        "D": "2 1"
+      },
+      "answer": "C",
+      "explanation": "a is passed by value, so it is a copy of x; a++ changes only the copy. b is passed by reference, so b is another name for y; b++ changes y. After the call x is still 1 and y is 2.",
+      "why": {
+        "A": "This treats both parameters as references; a is a copy.",
+        "B": "This treats both as copies; b is a reference to y.",
+        "C": "Correct: only the reference parameter changes the caller's variable.",
+        "D": "The roles are swapped: the second parameter is the reference."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "x and y are int variables. Which line of this C++ code fails to compile?",
+      "code": "const int *p = &x;   // line 1\np = &y;              // line 2\n*p = 5;              // line 3\nx = 7;               // line 4",
+      "lang": "cpp",
+      "options": {
+        "A": "Line 1",
+        "B": "Line 2",
+        "C": "Line 4",
+        "D": "Line 3"
+      },
+      "answer": "D",
+      "explanation": "Read const int *p right to left: p is a pointer to a const int. The int is read-only through p, so *p = 5 fails. The pointer itself is not const, so p = &y is fine. x itself was never declared const, so x = 7 is also fine.",
+      "why": {
+        "A": "Pointing a const int* at a non-const int is allowed.",
+        "B": "p is not a const pointer, so it may be moved to y.",
+        "C": "x is an ordinary int; the const applies only through p.",
+        "D": "Correct: the value cannot be changed through a pointer to const."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "vector<int> v = {1, 2, 3};\nfor (int x : v) x *= 10;\nfor (int &y : v) y += 1;\ncout << v[0] << \" \" << v[2];",
+      "lang": "cpp",
+      "options": {
+        "A": "2 4",
+        "B": "11 31",
+        "C": "10 30",
+        "D": "1 3"
+      },
+      "answer": "A",
+      "explanation": "In the first loop x is a copy of each element, so multiplying it changes nothing in v. In the second loop y is a reference to each element, so y += 1 changes v to {2, 3, 4}. v[0] is 2 and v[2] is 4.",
+      "why": {
+        "A": "Correct: only the reference loop changes v, giving {2, 3, 4}.",
+        "B": "This assumes the first loop also changed v; x was a copy.",
+        "C": "This keeps the first loop and skips the second, both wrongly.",
+        "D": "The second loop uses int &, so it does change the elements."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python 3 code print?",
+      "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)",
+      "lang": "python",
+      "options": {
+        "A": "[1, 2]",
+        "B": "[1, 2, 3]",
+        "C": "[3]",
+        "D": "[1, 2, [3]]"
+      },
+      "answer": "B",
+      "explanation": "Python has no pointer syntax, but every name refers to an object. b = a does not copy the list; it makes b refer to the same list object. Appending through b changes that one list, so a shows [1, 2, 3]. A real copy needs b = a.copy().",
+      "why": {
+        "A": "This assumes b = a made a copy, as with C++ values.",
+        "B": "Correct: a and b are two names for one list.",
+        "C": "append adds to the existing list; it does not replace it.",
+        "D": "append(3) adds the number 3, not a nested list."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "In C and C++, what is a 'wild' pointer?",
+      "options": {
+        "A": "A pointer that was set to nullptr, so it points at nothing",
+        "B": "A pointer to memory that has been freed or has gone out of scope",
+        "C": "A pointer that was never initialised, holding a garbage address",
+        "D": "A pointer variable that holds the address of another pointer"
+      },
+      "answer": "C",
+      "explanation": "A wild pointer is declared but never given a value, so it holds whatever bits were in that memory. It cannot be tested for, because it looks like a normal address. A null pointer is safe to test, and a pointer to freed memory is called dangling.",
+      "why": {
+        "A": "That is a null pointer, which can be tested with if (p).",
+        "B": "That describes a dangling pointer, a different bug.",
+        "C": "Correct: wild means uninitialised, holding a random address.",
+        "D": "That is a pointer to a pointer, such as int **pp."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int a[] = {2, 4, 6, 8};\nint *p = &a[3];\np--;\ncout << *p;",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "7",
+        "C": "4",
+        "D": "6"
+      },
+      "answer": "D",
+      "explanation": "p starts at a[3], which holds 8. p-- moves the pointer back by one element (4 bytes for int), so it now points to a[2]. *p reads 6. The decrement moved the address, not the value.",
+      "why": {
+        "A": "8 is a[3], where p was before the decrement.",
+        "B": "7 subtracts 1 from the value; p-- moves the pointer.",
+        "C": "4 is a[1]; p moved back only one element.",
+        "D": "Correct: p moves back to a[2], which holds 6."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a[] = {10, 20, 30};\nint *p = a;\ncout << *p++;\ncout << \" \" << *p;",
+      "lang": "cpp",
+      "options": {
+        "A": "10 20",
+        "B": "11 11",
+        "C": "20 20",
+        "D": "10 10"
+      },
+      "answer": "A",
+      "explanation": "Postfix ++ binds tighter than *, so *p++ is *(p++). p++ moves the pointer to a[1] but hands back the old address, so *p++ reads a[0] = 10. On the next line p points to a[1], so *p is 20.",
+      "why": {
+        "A": "Correct: the old element 10 is read, then p moves to 20.",
+        "B": "This increments the value, as (*p)++ would; *p++ moves p.",
+        "C": "The read uses the old address, so 10 comes first.",
+        "D": "p really moves, so the second read gives 20."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a[] = {10, 20, 30};\nint *p = a;\ncout << *++p << \" \" << a[0];",
+      "lang": "cpp",
+      "options": {
+        "A": "11 11",
+        "B": "20 10",
+        "C": "10 10",
+        "D": "11 10"
+      },
+      "answer": "B",
+      "explanation": "*++p groups as *(++p): first p moves to a[1], then it is dereferenced, giving 20. The array itself is not changed, so a[0] is still 10.",
+      "why": {
+        "A": "That is ++*p, which changes the value a[0] to 11.",
+        "B": "Correct: p moves first, then reads 20; a[0] stays 10.",
+        "C": "Prefix ++ moves p before the read, so 10 is not printed first.",
+        "D": "11 would mean the value was incremented, not the pointer."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a[] = {1, 5};\nint *p = a;\n(*p)++;\n*p++;\ncout << a[0] << \" \" << a[1] << \" \" << *p;",
+      "lang": "cpp",
+      "options": {
+        "A": "2 6 6",
+        "B": "1 5 5",
+        "C": "2 5 5",
+        "D": "2 5 2"
+      },
+      "answer": "C",
+      "explanation": "(*p)++ adds 1 to the int p points to, so a[0] becomes 2. *p++ moves the pointer to a[1] (the value read is thrown away), so no element changes. The array is {2, 5} and p points to a[1], which is 5.",
+      "why": {
+        "A": "*p++ moves the pointer; it does not add 1 to a[1].",
+        "B": "(*p)++ really changes a[0], so it is 2.",
+        "C": "Correct: a[0] becomes 2, then p moves to a[1] = 5.",
+        "D": "After *p++ the pointer is at a[1], not still at a[0]."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "void minmax(int a[], int n, int *mn, int *mx) {\n    *mn = *mx = a[0];\n    for (int i = 1; i < n; i++) {\n        if (a[i] < *mn) *mn = a[i];\n        if (a[i] > *mx) *mx = a[i];\n    }\n}\nint main() {\n    int v[] = {4, 9, 1, 7}, lo, hi;\n    minmax(v, 4, &lo, &hi);\n    cout << lo << \" \" << hi;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "4 7",
+        "B": "9 1",
+        "C": "4 9",
+        "D": "1 9"
+      },
+      "answer": "D",
+      "explanation": "mn and mx hold the addresses of lo and hi, so every *mn = ... writes into lo and every *mx = ... into hi. Both start at 4. i = 1: 9 is bigger, hi = 9. i = 2: 1 is smaller, lo = 1. i = 3: 7 changes neither. Result 1 9.",
+      "why": {
+        "A": "4 and 7 are just the first and last elements.",
+        "B": "The two results are swapped; lo receives the minimum.",
+        "C": "4 is only the starting minimum; 1 later replaces it.",
+        "D": "Correct: the function writes the minimum 1 and maximum 9 through the pointers."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a = 1, b = 2;\nint *p = &a, *q = &b;\n*q = *p + *q;\np = q;\n*p *= 2;\ncout << a << \" \" << b;",
+      "lang": "cpp",
+      "options": {
+        "A": "1 6",
+        "B": "2 3",
+        "C": "2 6",
+        "D": "1 3"
+      },
+      "answer": "A",
+      "explanation": "*q = *p + *q stores 1 + 2 = 3 in b. p = q copies an address, so p now points to b too. *p *= 2 doubles b to 6. a was never written after the start, so it stays 1.",
+      "why": {
+        "A": "Correct: b becomes 3, then p moves to b and doubles it to 6.",
+        "B": "This doubles a, but p = q moved p to b first.",
+        "C": "a is never written; only b is doubled.",
+        "D": "This forgets the last line, which doubles b through p."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a[6] = {0};\nint *p = a, *e = a + 6;\nint c = 0;\nwhile (p < e) { c++; p += 2; }\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "3",
+        "C": "2",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "e is the address one past the end. p visits a[0], a[2] and a[4], counting 3. After the third pass p is a + 6, which equals e, so p < e is false and the loop stops.",
+      "why": {
+        "A": "6 would be the count if p moved one element each time.",
+        "B": "Correct: p stops at a[0], a[2] and a[4], so the loop runs 3 times.",
+        "C": "2 stops one pass early; a + 4 is still less than a + 6.",
+        "D": "4 would need p to reach a[6], but a + 6 equals e, so it stops."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a[] = {1, 2, 3, 4, 5};\nint *l = a, *r = a + 4;\nwhile (l < r) {\n    int t = *l; *l = *r; *r = t;\n    l++; r--;\n}\ncout << a[0] << \" \" << a[1] << \" \" << a[4];",
+      "lang": "cpp",
+      "options": {
+        "A": "1 2 5",
+        "B": "5 2 1",
+        "C": "5 4 1",
+        "D": "4 5 1"
+      },
+      "answer": "C",
+      "explanation": "This reverses the array with two pointers. Pass 1 swaps a[0] and a[4]: {5, 2, 3, 4, 1}. Pass 2 swaps a[1] and a[3]: {5, 4, 3, 2, 1}. Now l and r both point to a[2], so l < r is false. a[0], a[1], a[4] are 5, 4, 1.",
+      "why": {
+        "A": "This ignores the swaps, which change the elements through *l and *r.",
+        "B": "This stops after one swap; a second pass swaps a[1] and a[3].",
+        "C": "Correct: the array is fully reversed to {5, 4, 3, 2, 1}.",
+        "D": "This swaps neighbours instead of the two ends of the array."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "int& at(int a[], int i) { return a[i]; }\nint main() {\n    int v[] = {1, 2, 3};\n    at(v, 1) = 50;\n    cout << v[1];\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "1",
+        "C": "Compilation error",
+        "D": "50"
+      },
+      "answer": "D",
+      "explanation": "at returns a reference to a[i], and a points to v's elements, which live in main. So at(v, 1) is another name for v[1], and the assignment stores 50 there. This is safe because v[1] still exists after at returns.",
+      "why": {
+        "A": "This treats the return value as a copy; it is a reference.",
+        "B": "1 is v[0]; index 1 is the second element.",
+        "C": "A function returning int& can be on the left of an assignment.",
+        "D": "Correct: the returned reference is v[1], so v[1] becomes 50."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "x and y are int variables and const int * const p = &x; has been declared. Which C++ statement compiles?",
+      "options": {
+        "A": "cout << *p;",
+        "B": "*p = 5;",
+        "C": "p = &y;",
+        "D": "p++;"
+      },
+      "answer": "A",
+      "explanation": "Read right to left: p is a const pointer to a const int. The int cannot be changed through p and p cannot be moved, so *p = 5, p = &y and p++ all fail. Reading the value is always allowed, so cout << *p compiles.",
+      "why": {
+        "A": "Correct: reading through a const pointer is allowed.",
+        "B": "The int is const through p, so it cannot be assigned.",
+        "C": "p itself is const, so it cannot be pointed elsewhere.",
+        "D": "p++ moves the pointer, which a const pointer cannot do."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 1, y = 2;\nint * const p = &x;\n*p = y;\ncout << x << \" \" << *p;",
+      "lang": "cpp",
+      "options": {
+        "A": "1 2",
+        "B": "2 2",
+        "C": "1 1",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "int * const p reads 'p is a const pointer to int'. The pointer is locked onto x, but the int is not const. *p = y copies 2 into x. Then x is 2 and *p, which is x, is also 2.",
+      "why": {
+        "A": "This assumes p moved to y; *p = y copies a value into x.",
+        "B": "Correct: the value of x can change; only p is fixed.",
+        "C": "*p = y does change x, because the int is not const.",
+        "D": "Only p = &y would fail; changing *p is allowed."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct S { int v; };\nS arr[3] = {{5}, {6}, {7}};\nS *p = arr;\np++;\ncout << p->v + (p + 1)->v;",
+      "lang": "cpp",
+      "options": {
+        "A": "11",
+        "B": "12",
+        "C": "13",
+        "D": "18"
+      },
+      "answer": "C",
+      "explanation": "p starts at arr[0]. p++ moves it by one whole struct (sizeof(S) bytes) to arr[1]. So p->v is 6 and (p + 1)->v is arr[2].v = 7. 6 + 7 = 13.",
+      "why": {
+        "A": "11 uses arr[0] and arr[1]; p++ already moved p.",
+        "B": "12 adds 6 twice; p + 1 is the next struct.",
+        "C": "Correct: p is at arr[1], so 6 + 7 = 13.",
+        "D": "18 adds all three values; only two are read."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a = 1, b = 2;\nint *p = &a;\nint **pp = &p;\n*pp = &b;\ncout << *p;",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "The address of b",
+        "C": "Compilation error",
+        "D": "2"
+      },
+      "answer": "D",
+      "explanation": "pp holds the address of p, so *pp is p itself. *pp = &b therefore makes p point to b. Then *p reads b, which is 2. One * through pp changes the pointer; two would change the int.",
+      "why": {
+        "A": "1 assumes p still points to a; *pp is p and was changed.",
+        "B": "*p reads the int at the address, not the address itself.",
+        "C": "*pp has type int*, so assigning &b to it is valid.",
+        "D": "Correct: *pp = &b redirects p to b, so *p is 2."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "void pick(int **pp, int *t) { *pp = t; }\nint main() {\n    int a = 4, b = 9;\n    int *q = &a;\n    pick(&q, &b);\n    cout << *q;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "9",
+        "B": "4",
+        "C": "The address of b",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "The function receives the address of q, so *pp inside the function is q itself. *pp = t stores &b in q. After the call q points to b, and *q prints 9. To change a caller's pointer you pass the pointer's address.",
+      "why": {
+        "A": "Correct: passing &q lets the function change q to point to b.",
+        "B": "This would happen if q were passed by value; &q was passed.",
+        "C": "*q reads the int at the new address, which is 9.",
+        "D": "&q has type int**, which matches the parameter."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "void reset(int *&p) { p = nullptr; }\nint main() {\n    int x = 3;\n    int *q = &x;\n    reset(q);\n    cout << (q == nullptr) << \" \" << x;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 3",
+        "B": "1 3",
+        "C": "1 0",
+        "D": "0 0"
+      },
+      "answer": "B",
+      "explanation": "int *&p is a reference to a pointer, so p is another name for q. Setting p to nullptr sets q to nullptr, so the comparison prints 1. Only the pointer changed; x was never written and is still 3.",
+      "why": {
+        "A": "With int *& the function changes the caller's pointer.",
+        "B": "Correct: q becomes null, while x keeps its value 3.",
+        "C": "Nulling a pointer does not touch the int it pointed to.",
+        "D": "q does change, and x does not; both parts are wrong."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "char s[] = \"code\";\nchar *p = s + 1;\ncout << p;",
+      "lang": "cpp",
+      "options": {
+        "A": "o",
+        "B": "The address of s[1]",
+        "C": "ode",
+        "D": "c"
+      },
+      "answer": "C",
+      "explanation": "cout treats a char* as the start of a C-string and prints characters until it reaches the terminating '\\0'. p points to s[1], so it prints ode. cout << *p would print the single character o. For an int*, cout would print an address.",
+      "why": {
+        "A": "o is *p, a single char; p itself prints the rest of the string.",
+        "B": "Other pointer types print an address, but char* prints text.",
+        "C": "Correct: a char* prints as a string from s[1] to the end.",
+        "D": "c is s[0]; p was moved one place along."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "int add(int a, int b) { return a + b; }\nint mul(int a, int b) { return a * b; }\nint main() {\n    int (*fp)(int, int) = add;\n    cout << fp(2, 3);\n    fp = mul;\n    cout << \" \" << fp(2, 3);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5 5",
+        "B": "6 6",
+        "C": "6 5",
+        "D": "5 6"
+      },
+      "answer": "D",
+      "explanation": "fp is a pointer to a function taking two ints and returning int. First it points to add, so fp(2, 3) is 5. Then fp = mul makes it point to mul, so the second call is 2 * 3 = 6.",
+      "why": {
+        "A": "fp = mul really changes which function is called.",
+        "B": "The first call happens before fp is changed to mul.",
+        "C": "The order is reversed: add is called first.",
+        "D": "Correct: the first call runs add, the second runs mul."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens with this C++ code?",
+      "code": "int x = 7;\nvoid *vp = &x;\ncout << *vp;",
+      "lang": "cpp",
+      "options": {
+        "A": "Compilation error: a void* cannot be dereferenced",
+        "B": "It prints 7, the value stored in x",
+        "C": "It prints the address of x, as a hex number",
+        "D": "It prints 0, since void has no value at all"
+      },
+      "answer": "A",
+      "explanation": "A void* can hold any address, but it does not say what type is stored there, so the compiler cannot know how many bytes to read. *vp is rejected. You must cast first: *(int*)vp or *static_cast<int*>(vp) prints 7.",
+      "why": {
+        "A": "Correct: dereferencing needs a type, and void gives none.",
+        "B": "That needs a cast first, such as *(int*)vp.",
+        "C": "Printing vp (without *) would show the address.",
+        "D": "The code is rejected before it can run and print anything."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "int[] a = {1, 2, 3};\nint[] b = a;\nb[1] = 9;\nSystem.out.println(a[1] + \" \" + (a == b));",
+      "lang": "java",
+      "options": {
+        "A": "2 false",
+        "B": "9 true",
+        "C": "9 false",
+        "D": "2 true"
+      },
+      "answer": "B",
+      "explanation": "In Java an array variable holds a reference to the array object. b = a copies the reference, not the array, so a and b refer to the same array. b[1] = 9 is seen through a. == on references compares identity, and they are the same object, so it is true.",
+      "why": {
+        "A": "This assumes b = a copied the array, as std::array would in C++.",
+        "B": "Correct: one shared array, and == finds the same object.",
+        "C": "== compares references, and a and b are the same reference.",
+        "D": "The change through b is visible through a."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 10;\nint &r = x;\nint *p = &r;\n*p = 30;\ncout << x << \" \" << (p == &x);",
+      "lang": "cpp",
+      "options": {
+        "A": "10 0",
+        "B": "30 0",
+        "C": "30 1",
+        "D": "10 1"
+      },
+      "answer": "C",
+      "explanation": "r is another name for x, so &r is the address of x. p therefore points to x, and *p = 30 stores 30 in x. The comparison p == &x is true, printed as 1. A reference has no separate address of its own to take.",
+      "why": {
+        "A": "This treats r as a separate variable with its own address.",
+        "B": "The value part is right, but &r and &x are the same address.",
+        "C": "Correct: &r is &x, so p points to x and x becomes 30.",
+        "D": "*p = 30 writes into x, because p points to x."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a[] = {3, 1, 4, 1, 5};\nint s = 0;\nfor (int *p = a + 1; p < a + 5; p += 2)\n    s += *p;\ncout << s;",
+      "lang": "cpp",
+      "options": {
+        "A": "12",
+        "B": "3",
+        "C": "14",
+        "D": "2"
+      },
+      "answer": "D",
+      "explanation": "p starts at a + 1 and moves two elements each time. It visits a[1] = 1 and a[3] = 1, so s = 2. The next p is a + 5, which fails p < a + 5. Starting at a would have added a[0], a[2], a[4] = 12 instead.",
+      "why": {
+        "A": "12 adds the even positions; p starts at a + 1.",
+        "B": "3 adds a[0] as well; the loop starts at index 1.",
+        "C": "14 adds every element; p moves two places each time.",
+        "D": "Correct: only a[1] and a[3] are added, 1 + 1 = 2."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "What is the result of running this C++ code?",
+      "code": "int *p;\n{\n    int x = 5;\n    p = &x;\n}\ncout << *p;",
+      "lang": "cpp",
+      "options": {
+        "A": "Undefined behaviour: x has gone out of scope, so p dangles",
+        "B": "It prints 5, because p saved the address before the brace",
+        "C": "It prints 0, because x is reset when its block ends",
+        "D": "Compilation error: p cannot hold the address of a block variable"
+      },
+      "answer": "A",
+      "explanation": "x lives only inside the inner braces. At the closing brace it is destroyed, but p still holds its old address, so p is now dangling. Reading *p is undefined behaviour: it may print 5, garbage or crash. The code compiles because taking &x was legal at that point.",
+      "why": {
+        "A": "Correct: reading through a dangling pointer is undefined behaviour.",
+        "B": "Printing 5 by luck does not make it correct; x no longer exists.",
+        "C": "Nothing resets x to 0; its memory is simply no longer owned.",
+        "D": "Taking &x inside the block is legal, so it compiles."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a[] = {1, 2, 3, 4};\nint *p = a + 3;\ncout << p[-1] + *(p - 3);",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "4",
+        "C": "7",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "p points to a[3]. p[-1] means *(p - 1), which is a[2] = 3. *(p - 3) is a[0] = 1. 3 + 1 = 4. A negative index is legal on a pointer as long as the address stays inside the array.",
+      "why": {
+        "A": "5 uses a[3] for p[-1]; the -1 moves back one element.",
+        "B": "Correct: p[-1] is a[2] = 3 and *(p - 3) is a[0] = 1.",
+        "C": "7 adds a[3] and a[2]; p - 3 reaches a[0].",
+        "D": "Negative indexes on a pointer are valid C++."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 5;\nint *p = &x;\nint &r = *p;\nint y = 8;\np = &y;\nr = 1;\ncout << x << \" \" << *p;",
+      "lang": "cpp",
+      "options": {
+        "A": "5 1",
+        "B": "1 1",
+        "C": "1 8",
+        "D": "5 8"
+      },
+      "answer": "C",
+      "explanation": "int &r = *p binds r to the object p points to at that moment, which is x. Later p = &y moves the pointer, but a reference cannot be reseated, so r still means x. r = 1 stores 1 in x. *p reads y, which is 8.",
+      "why": {
+        "A": "This assumes r followed p to y; references never reseat.",
+        "B": "r = 1 changes x only; y keeps its value 8.",
+        "C": "Correct: r stays bound to x, while p now points to y.",
+        "D": "r is x, so r = 1 does change x."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\nint *q = &m[0][0];\ncout << *(q + 4);",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "6",
+        "C": "2",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "A 2D array is stored row by row in one block: 1 2 3 4 5 6. q points to the first int, so q + 4 is the fifth int in memory, which is 5. With 3 columns, offset 4 is row 1, column 1, that is m[1][1].",
+      "why": {
+        "A": "4 is at offset 3; this counts the offset from 1.",
+        "B": "6 is at offset 5, which is m[1][2].",
+        "C": "2 assumes column-major order, which C++ does not use.",
+        "D": "Correct: offset 4 in the row-major order 1 2 3 4 5 6 is 5."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\ncout << *(*(m + 1) + 2);",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "3",
+        "C": "5",
+        "D": "4"
+      },
+      "answer": "A",
+      "explanation": "m + 1 moves one whole row (3 ints), to row 1. *(m + 1) is that row, which turns into a pointer to its first int, 4. Adding 2 moves two ints to the 6, and the outer * reads it. So *(*(m + 1) + 2) is m[1][2] = 6.",
+      "why": {
+        "A": "Correct: this is m[1][2], which is 6.",
+        "B": "3 is m[0][2]; m + 1 skips the first row.",
+        "C": "5 is m[1][1]; the inner + 2 moves two columns.",
+        "D": "4 is m[1][0]; it forgets the + 2."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a[] = {5, 15, 25, 35};\nint *p = a + 3, *q = a + 1;\ncout << (p - q) << \" \" << (*p - *q);",
+      "lang": "cpp",
+      "options": {
+        "A": "20 2",
+        "B": "2 20",
+        "C": "8 20",
+        "D": "2 2"
+      },
+      "answer": "B",
+      "explanation": "p - q subtracts two addresses in the same array and gives the number of elements between them: index 3 minus index 1 = 2. *p - *q subtracts the values stored there: 35 - 15 = 20.",
+      "why": {
+        "A": "The two results are swapped.",
+        "B": "Correct: 2 elements apart, and the values differ by 20.",
+        "C": "8 is the gap in bytes; pointer subtraction counts elements.",
+        "D": "*p - *q subtracts the values 35 and 15, not the indexes."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code was meant to make both p and q point to x. What happens?",
+      "code": "int x = 1;\nint* p, q;\np = &x;\nq = &x;",
+      "lang": "cpp",
+      "options": {
+        "A": "Both p and q point to x, as the spacing suggests",
+        "B": "q holds the address of x converted to an int value",
+        "C": "Compilation error, because q is a plain int, not a pointer",
+        "D": "Compilation error, because p is a plain int, not a pointer"
+      },
+      "answer": "C",
+      "explanation": "In int* p, q; the * belongs to p only, despite the spacing. q is an ordinary int. q = &x tries to store an int* in an int, which C++ rejects. The fix is int *p, *q;.",
+      "why": {
+        "A": "The spacing misleads; the * attaches to the first name only.",
+        "B": "C++ does not silently convert a pointer to an int.",
+        "C": "Correct: q is an int, and an address cannot be assigned to it.",
+        "D": "p is the one that does get the *; q is the plain int."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A C++ function must add 1 to the caller's int counter, and a counter is always supplied (never missing). Which parameter is the best choice?",
+      "options": {
+        "A": "int count",
+        "B": "int *count",
+        "C": "const int &count",
+        "D": "int &count"
+      },
+      "answer": "D",
+      "explanation": "The function must change the caller's variable, so passing by value will not work. A pointer would work, but it allows nullptr and needs *count everywhere. Since a counter is always supplied, a non-const reference says that clearly and is simpler. A const reference cannot be changed.",
+      "why": {
+        "A": "A copy is changed; the caller's counter stays the same.",
+        "B": "It works, but it permits nullptr when 'missing' is not allowed.",
+        "C": "const forbids the count++ that the function must do.",
+        "D": "Correct: a reference changes the caller's int and cannot be null."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "int* counter() {\n    static int c = 0;\n    c++;\n    return &c;\n}\nint main() {\n    int *a = counter();\n    counter();\n    cout << *a;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "1",
+        "C": "Undefined behaviour, as a dangles",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": "c is static, so it is created once and lives until the program ends; returning its address is safe. The first call makes c = 1 and a points to c. The second call makes c = 2. a still points to the same c, so *a is 2.",
+      "why": {
+        "A": "Correct: a points to the one static c, which is now 2.",
+        "B": "1 treats a as holding a copy; it holds c's address.",
+        "C": "A static local is not destroyed on return, so a is valid.",
+        "D": "c was incremented twice; it is not 0."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "void swapPtrs(int *a, int *b) { int *t = a; a = b; b = t; }\nint main() {\n    int x = 1, y = 2;\n    swapPtrs(&x, &y);\n    cout << x << \" \" << y;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "2 1",
+        "B": "1 2",
+        "C": "2 2",
+        "D": "1 1"
+      },
+      "answer": "B",
+      "explanation": "a and b are copies of the two addresses. The function swaps which address each copy holds, but it never uses * to write an int. When it returns, the copies vanish and x, y are unchanged. A working swap writes *a and *b.",
+      "why": {
+        "A": "That needs *a and *b to be swapped, not a and b.",
+        "B": "Correct: only the local pointer copies were swapped.",
+        "C": "No int is ever written, so neither value changes.",
+        "D": "No int is ever written, so y keeps its value 2."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Which of these C++ declarations compiles?",
+      "options": {
+        "A": "int &r = 5;",
+        "B": "int &r;",
+        "C": "const int &r = 5;",
+        "D": "int &r = nullptr;"
+      },
+      "answer": "C",
+      "explanation": "A non-const reference must bind to an existing variable it can change, so it cannot bind to the literal 5. A const reference may bind to a literal: the compiler makes a hidden temporary that lives as long as the reference. int &r; has no target, and nullptr is not an int object.",
+      "why": {
+        "A": "A non-const reference cannot bind to a literal.",
+        "B": "A reference must be bound when it is declared.",
+        "C": "Correct: a const reference may bind to a temporary value.",
+        "D": "References cannot be null, and nullptr is not an int."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "On a typical 64-bit system, what does this C++ code print?",
+      "code": "char s[] = \"hi\";\nconst char *t = \"hi\";\ncout << sizeof(s) << \" \" << sizeof(t);",
+      "lang": "cpp",
+      "options": {
+        "A": "2 8",
+        "B": "3 3",
+        "C": "2 2",
+        "D": "3 8"
+      },
+      "answer": "D",
+      "explanation": "s is an array, so sizeof(s) is the whole array: 'h', 'i' and the hidden '\\0', which is 3 bytes. t is a pointer, so sizeof(t) is the size of an address, 8 bytes on 64-bit, no matter how long the string is.",
+      "why": {
+        "A": "2 forgets the terminating '\\0' stored in the array.",
+        "B": "t is a pointer, so its size is the address size, not the string.",
+        "C": "This forgets '\\0' and treats the pointer as the string.",
+        "D": "Correct: the array holds 3 chars and the pointer is 8 bytes."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int a[] = {2, 4, 6};\nint *p = a;\nint s = *p++;\ns += *p++;\ns += *p;\ncout << s << \" \" << p - a;",
+      "lang": "cpp",
+      "options": {
+        "A": "12 2",
+        "B": "12 3",
+        "C": "6 2",
+        "D": "8 2"
+      },
+      "answer": "A",
+      "explanation": "Each *p++ reads the current element and then moves p. Line 3: s = 2, p at a[1]. Line 4: s = 6, p at a[2]. Line 5 reads without moving: s = 12. p - a is the number of elements from a to p, which is 2.",
+      "why": {
+        "A": "Correct: 2 + 4 + 6 = 12, and p ends two elements from a.",
+        "B": "The last line has no ++, so p stops at a[2], not a[3].",
+        "C": "6 stops after two reads; the last line adds 6 more.",
+        "D": "8 adds the first element twice; each read uses a new place."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct Node { int v; Node *next; };\nNode c = {3, nullptr}, b = {2, &c}, a = {1, &b};\nint sum = 0;\nfor (Node *p = &a; p != nullptr; p = p->next)\n    sum += p->v;\ncout << sum;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "6",
+        "C": "1",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "This walks a small linked list. p starts at a (v = 1), follows a.next to b (v = 2), then b.next to c (v = 3). c.next is nullptr, so the loop stops. sum = 1 + 2 + 3 = 6.",
+      "why": {
+        "A": "3 is only the last node's value.",
+        "B": "Correct: the loop visits a, b and c and adds 1 + 2 + 3.",
+        "C": "1 stops after the first node; p->next moves on to b.",
+        "D": "5 skips the first node; p starts at &a, not at a.next."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python 3 code print?",
+      "code": "def f(a, b):\n    a.append(1)\n    b = b + [1]\n\nx, y = [], []\nf(x, y)\nprint(len(x), len(y))",
+      "lang": "python",
+      "options": {
+        "A": "1 1",
+        "B": "0 0",
+        "C": "1 0",
+        "D": "0 1"
+      },
+      "answer": "C",
+      "explanation": "Python passes references to objects. a.append(1) changes the list object that x also refers to. b = b + [1] builds a new list and rebinds only the local name b; y still refers to the old empty list. This is like a C++ pointer copy: change the target and the caller sees it, move the pointer and it does not.",
+      "why": {
+        "A": "b = b + [1] makes a new list; it does not change y.",
+        "B": "append changes the shared list, so x has length 1.",
+        "C": "Correct: x was mutated, y was only rebound locally.",
+        "D": "The effects are swapped: append mutates, + rebinds."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "int apply(int (*f)(int), int x) { return f(f(x)); }\nint sq(int n) { return n * n; }\nint main() {\n    cout << apply(sq, 3);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "9",
+        "B": "27",
+        "C": "6",
+        "D": "81"
+      },
+      "answer": "D",
+      "explanation": "sq is passed as a function pointer, so f inside apply is sq. f(f(3)) works from the inside out: sq(3) = 9, then sq(9) = 81.",
+      "why": {
+        "A": "9 applies sq only once; f is called twice.",
+        "B": "27 is 3 cubed; squaring twice gives 3 to the power 4.",
+        "C": "6 doubles 3; sq multiplies n by itself.",
+        "D": "Correct: sq(sq(3)) = sq(9) = 81."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "What is wrong with this C++ program?",
+      "code": "int* find(int a[], int n, int k) {\n    for (int i = 0; i < n; i++)\n        if (a[i] == k) return &a[i];\n    return nullptr;\n}\nint main() {\n    int a[] = {4, 7, 2};\n    int *p = find(a, 3, 9);\n    cout << *p;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "9 is not in a, so find returns nullptr and *p dereferences it (undefined behaviour)",
+        "B": "Nothing is wrong; it prints 2, the last element that find looked at in a",
+        "C": "find returns the address of a local array, so p dangles once find returns",
+        "D": "It fails to compile because a function cannot return both &a[i] and nullptr"
+      },
+      "answer": "A",
+      "explanation": "No element equals 9, so the loop ends and find returns nullptr. main then reads *p without checking, which is undefined behaviour and normally a crash. The fix is to test if (p != nullptr) before using *p. a lives in main, so &a[i] would have been safe.",
+      "why": {
+        "A": "Correct: a 'not found' null pointer is dereferenced without a check.",
+        "B": "The loop returns nothing for a miss except nullptr; it does not return the last element.",
+        "C": "a belongs to main and outlives find, so &a[i] would not dangle.",
+        "D": "&a[i] and nullptr are both valid int* values to return."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 2;\nint &a = x;\nint &b = a;\nb *= 5;\ncout << x << \" \" << (&a == &b);",
+      "lang": "cpp",
+      "options": {
+        "A": "2 0",
+        "B": "10 1",
+        "C": "10 0",
+        "D": "2 1"
+      },
+      "answer": "B",
+      "explanation": "a is another name for x. int &b = a binds b to the object a names, which is x. So a, b and x are one int. b *= 5 makes x 10, and &a and &b are both the address of x, so the comparison prints 1.",
+      "why": {
+        "A": "This treats b as a copy; it is a reference to x.",
+        "B": "Correct: all three names are one int, now 10.",
+        "C": "The value is right, but a and b share one address.",
+        "D": "b *= 5 changes x, because b is x."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "const char *s = \"abc\";\nint n = 0;\nwhile (*s++) n++;\ncout << n;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "2",
+        "C": "3",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "*s++ reads the current char and then moves s. The chars 'a', 'b', 'c' are non-zero, so n goes to 3. Then '\\0' is read, which is false, so the loop ends without counting it. This is how strlen works.",
+      "why": {
+        "A": "4 counts the '\\0', but the loop stops when it reads it.",
+        "B": "2 misses a character; the first read uses 'a'.",
+        "C": "Correct: three non-zero chars are counted before '\\0'.",
+        "D": "*s++ reads the char, not the pointer, so the loop does run."
+      },
+      "topic": "Pointers and references"
+    },
+    {
+      "id": "s09-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "ps is a pointer to a struct Student with an int member id. Why does the C++ expression *ps.id fail to compile?",
+      "options": {
+        "A": "The * binds tighter than the dot, so it means (*ps).id, which is invalid",
+        "B": "A pointer to a struct can only be read with the arrow, never with a dot",
+        "C": "An int member cannot be reached through any pointer to its structure",
+        "D": "The dot binds tighter than *, so it means *(ps.id), and ps has no members"
+      },
+      "answer": "D",
+      "explanation": "Member access . has higher precedence than unary *. So *ps.id is parsed as *(ps.id): take the member id of a pointer, which has no members. Writing (*ps).id or ps->id fixes it. (*ps).id is valid, so the dot can be used once the pointer is dereferenced.",
+      "why": {
+        "A": "(*ps).id is valid; the problem is that * does not run first.",
+        "B": "(*ps).id works with a dot once ps is dereferenced.",
+        "C": "ps->id reaches the int member through the pointer.",
+        "D": "Correct: the dot runs first and is applied to the pointer itself."
+      },
+      "topic": "Pointers and references"
+    }
+  ]
+}

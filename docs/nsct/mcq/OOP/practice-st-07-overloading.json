@@ -1,0 +1,1528 @@
+{
+  "course": "OOP",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s07-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which pair of C++ declarations is a real overload (two different functions that may live in the same scope)?",
+      "options": {
+        "A": "void show(int a); and void show(int a, int b);",
+        "B": "void show(int first); and void show(int second);",
+        "C": "void show(int a); and void show(const int a);",
+        "D": "void show(int a); and int show(int a);"
+      },
+      "answer": "A",
+      "explanation": "Overloads must differ in the number, type or order of parameters. show(int) and show(int, int) differ in count, so they are two functions. Renaming a parameter changes nothing, a top-level const on a by-value parameter is ignored in the signature, and the return type is not part of the signature at all.",
+      "why": {
+        "A": "Correct: one parameter versus two is a different parameter list.",
+        "B": "Parameter names are not part of the signature; this declares the same function twice.",
+        "C": "A top-level const on a value parameter is dropped from the signature, so both are show(int).",
+        "D": "Only the return type differs, which the compiler rejects as a conflicting declaration."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "int area(int s)        { return s * s; }\nint area(int l, int w) { return l * w; }\ndouble area(double r)  { return 3 * r * r; }\n\nint main() {\n    cout << area(4) << \" \" << area(2, 5) << \" \" << area(2.0);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "16 10 4",
+        "B": "16 10 12",
+        "C": "16 7 12",
+        "D": "16 25 12"
+      },
+      "answer": "B",
+      "explanation": "The compiler picks each overload from the arguments. area(4) has one int, so area(int): 4 x 4 = 16. area(2, 5) has two ints, so area(int, int): 2 x 5 = 10. area(2.0) has one double, an exact match for area(double): 3 x 2.0 x 2.0 = 12.0, which cout prints as 12.",
+      "why": {
+        "A": "2.0 is a double, so area(double) is an exact match; area(int) would need a conversion.",
+        "B": "Correct: 16, 10 and 12 come from the three different overloads.",
+        "C": "area(2, 5) multiplies length by width; it does not add them.",
+        "D": "area(2, 5) calls the two-parameter version, not area(5) squared."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Shape has virtual double area() const. Circle, derived from Shape, defines double area() const with a new body. What is this called?",
+      "options": {
+        "A": "Overloading: the same name area is declared twice with different bodies",
+        "B": "Operator overloading: area becomes a new operator for Circle objects",
+        "C": "Overriding: the derived class redefines a virtual base function",
+        "D": "Name hiding by default arguments: Circle's area() hides Shape's area()"
+      },
+      "answer": "C",
+      "explanation": "Overloading needs the same scope and different parameter lists. Here the two functions live in a base and a derived class and have the same signature (no parameters, const), and the base one is virtual. That is overriding, which is chosen at run time through a base pointer or reference.",
+      "why": {
+        "A": "Overloads differ in their parameter lists; these two have identical parameter lists.",
+        "B": "area is an ordinary member function name, not an operator symbol.",
+        "C": "Correct: same signature in a derived class, with a virtual base function, is overriding.",
+        "D": "No default arguments are involved, and a virtual function with the same signature overrides."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "class Box {\npublic:\n    void show()       { cout << \"plain \"; }\n    void show() const { cout << \"const \"; }\n};\n\nint main() {\n    Box a;\n    const Box b;\n    a.show();\n    b.show();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "plain plain",
+        "B": "const const",
+        "C": "Compilation error: show is defined twice",
+        "D": "plain const"
+      },
+      "answer": "D",
+      "explanation": "A const on a member function is part of its signature, so these are two overloads. For a non-const object a, show() is the better match (no const needs to be added to *this), so it prints plain. For the const object b only the const version may be called, so it prints const.",
+      "why": {
+        "A": "A const object cannot call a non-const member function, so b cannot print plain.",
+        "B": "For the non-const a, the non-const overload is an exact match and wins.",
+        "C": "The trailing const changes the signature, so the two show() functions do not clash.",
+        "D": "Correct: a picks the non-const overload and b can only use the const one."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which statement about C++ operator overloading is true?",
+      "options": {
+        "A": "If a class overloads + and *, then a + b * c still does the * first",
+        "B": "You may add a new operator such as ** to mean power for your class",
+        "C": "You may write operator+ with three operands, as in a + b + c in one call",
+        "D": "You may change + for two int values so that 2 + 3 gives 6"
+      },
+      "answer": "A",
+      "explanation": "Overloading only gives an existing operator a meaning for your type. The language keeps the operator's precedence, associativity and number of operands, so a + b * c is still a + (b * c). New symbols cannot be invented, and at least one operand must be a user-defined type, so int + int cannot be changed.",
+      "why": {
+        "A": "Correct: precedence is fixed by the language, so * still binds tighter than +.",
+        "B": "You cannot invent new operators; ** does not exist in C++.",
+        "C": "The number of operands is fixed: binary + always takes exactly two.",
+        "D": "At least one operand must be a class or enum type; int + int is off limits."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Class Money overloads binary - as a member function and unary - as a non-member function. How many parameters does each declaration list?",
+      "options": {
+        "A": "2 and 0",
+        "B": "1 and 1",
+        "C": "2 and 1",
+        "D": "1 and 0"
+      },
+      "answer": "B",
+      "explanation": "A member operator gets its left (or only) operand as *this, so it lists one parameter fewer. Binary - as a member: a.operator-(b), so 1 parameter. Unary - as a non-member: operator-(a), so 1 parameter. (Binary as non-member would list 2; unary as member would list 0.)",
+      "why": {
+        "A": "2 belongs to binary as a non-member and 0 to unary as a member: the forms are swapped.",
+        "B": "Correct: binary member lists the right operand only; unary non-member lists its one operand.",
+        "C": "A member binary operator gets the left operand as *this, so it lists 1, not 2.",
+        "D": "A non-member has no *this, so unary - must list its operand: 1, not 0."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class Counter {\n    int n;\npublic:\n    Counter(int v) : n(v) {}\n    Counter& operator++()    { ++n; return *this; }\n    Counter  operator++(int) { Counter t = *this; ++n; return t; }\n    int get() const { return n; }\n};\n\nint main() {\n    Counter c(5);\n    Counter d = c++;\n    Counter e = ++c;\n    cout << c.get() << \" \" << d.get() << \" \" << e.get();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "7 6 7",
+        "B": "6 5 6",
+        "C": "7 5 7",
+        "D": "7 5 6"
+      },
+      "answer": "C",
+      "explanation": "c starts at 5. d = c++ calls the postfix version: it saves a copy t (5), makes c 6, and returns the old copy, so d is 5. e = ++c calls the prefix version: c becomes 7 and the updated object is returned, so e is 7. Final: c = 7, d = 5, e = 7.",
+      "why": {
+        "A": "Postfix returns the saved copy, so d keeps the old value 5, not 6.",
+        "B": "Both ++ calls change c, so c ends at 7, not 6.",
+        "C": "Correct: postfix hands back the old value 5; prefix hands back the new value 7.",
+        "D": "Prefix returns c after the increment, so e equals the final 7."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A game writes a Player object's name, level and score to a file so that the next session can rebuild the same Player. What is writing the object out called?",
+      "options": {
+        "A": "Encapsulation; the file keeps the object's fields hidden",
+        "B": "Inheritance; the file class inherits the Player's fields",
+        "C": "Overriding; the file version replaces the Player in memory",
+        "D": "Serialization; reading it back is deserialization"
+      },
+      "answer": "D",
+      "explanation": "Serialization turns an object's state into a sequence of bytes or text that can be saved or sent. Deserialization reads that data back and builds an equivalent object. Like packing a charpai flat for the courier and assembling it again at the other end.",
+      "why": {
+        "A": "Encapsulation is about hiding data behind methods, not saving it to storage.",
+        "B": "Inheritance is an is-a link between classes; no class hierarchy is involved here.",
+        "C": "Overriding redefines a virtual function in a subclass; it has nothing to do with files.",
+        "D": "Correct: saving object state to a file is serialization; loading it back is deserialization."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "In Java, class User implements Serializable. Which modifier on the password field keeps it out of the bytes written by ObjectOutputStream.writeObject()?",
+      "options": {
+        "A": "transient",
+        "B": "volatile",
+        "C": "private",
+        "D": "protected"
+      },
+      "answer": "A",
+      "explanation": "Java's default serialization saves every non-static, non-transient field. Marking password as transient tells writeObject() to skip it; after readObject() the field holds its default value (null). private only limits access in code, and serialization still saves private fields.",
+      "why": {
+        "A": "Correct: transient fields are skipped by Java serialization.",
+        "B": "volatile is about thread visibility of a field; the field is still serialized.",
+        "C": "Serialization saves private fields too; private only limits access from other classes.",
+        "D": "protected only widens access to subclasses; the field is still written."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "void f(int)    { cout << \"int\"; }\nvoid f(double) { cout << \"double\"; }\n\nint main() {\n    short s = 4;\n    f(s);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "double",
+        "B": "int",
+        "C": "Compilation error: the call is ambiguous",
+        "D": "Compilation error: there is no f(short)"
+      },
+      "answer": "B",
+      "explanation": "There is no exact f(short). The resolution order is exact match, then promotion, then standard conversion. short to int is a promotion, while short to double is a standard conversion, so f(int) ranks higher and is chosen.",
+      "why": {
+        "A": "short to double is only a standard conversion, which ranks below the promotion to int.",
+        "B": "Correct: short to int is a promotion, which beats a conversion to double.",
+        "C": "The two candidates have different ranks (promotion versus conversion), so there is a clear winner.",
+        "D": "An exact match is not required; the argument can be promoted to int."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "void report(string m, int level = 1) { cout << m << level << \" \"; }\nvoid report(int code)                { cout << \"code\" << code << \" \"; }\n\nint main() {\n    report(\"x\");\n    report(5);\n    report(\"y\", 3);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "x code5 y3",
+        "B": "x1 51 y3",
+        "C": "x1 code5 y3",
+        "D": "Compilation error: report(\"x\") is ambiguous"
+      },
+      "answer": "C",
+      "explanation": "report(\"x\") can only match report(string, int = 1), because a string literal cannot become an int; the default fills level = 1, printing x1. report(5) matches report(int) exactly, printing code5. report(\"y\", 3) passes both arguments, printing y3.",
+      "why": {
+        "A": "The default argument level = 1 is still printed when it is not passed.",
+        "B": "5 is an exact match for report(int); it does not become a string.",
+        "C": "Correct: the default argument supplies 1, and the int call goes to report(int).",
+        "D": "A string literal cannot convert to int, so only one overload is viable for report(\"x\")."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Why does a C++ operator<< for a class return std::ostream& instead of void?",
+      "options": {
+        "A": "So that the object is copied into the stream faster than by value",
+        "B": "Because every friend function is required to return a reference",
+        "C": "So that the right overload is picked at run time instead of compile time",
+        "D": "So that output can be chained, as in cout << a << \" \" << b"
+      },
+      "answer": "D",
+      "explanation": "cout << a << b is read as (cout << a) << b. The first call must give back the same stream so the second << has a left operand. Returning ostream& returns the stream itself (not a copy, and streams cannot be copied anyway). With void, the second << would have nothing to work on and the line would not compile.",
+      "why": {
+        "A": "Speed of copying the object is decided by the parameter type, not the return type.",
+        "B": "Friend functions may return anything; the rule comes from chaining, not from friendship.",
+        "C": "Overloaded operators are always chosen at compile time, whatever they return.",
+        "D": "Correct: returning the stream lets the next << use it as its left operand."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "struct Multiplier {\n    int k;\n    int operator()(int x) const { return k * x; }\n};\n\nint main() {\n    Multiplier triple{3};\n    cout << triple(4) + triple(1);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "15",
+        "B": "12",
+        "C": "8",
+        "D": "7"
+      },
+      "answer": "A",
+      "explanation": "Overloading operator() makes an object callable like a function (a functor). triple(4) calls triple.operator()(4) = 3 x 4 = 12, and triple(1) = 3 x 1 = 3. 12 + 3 = 15.",
+      "why": {
+        "A": "Correct: 3 x 4 + 3 x 1 = 15.",
+        "B": "12 is only triple(4); the + triple(1) adds 3 more.",
+        "C": "8 adds k to each argument (3 + 4, then + 1); operator() multiplies.",
+        "D": "7 adds the raw arguments 4 + 3; the object multiplies each by k first."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct T {\n    T()         { cout << \"A\"; }\n    T(int)      { cout << \"B\"; }\n    T(int, int) { cout << \"C\"; }\n    T(double)   { cout << \"D\"; }\n};\n\nint main() {\n    T a;\n    T b(2);\n    T c(2.5f);\n    T d{1, 2};\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "ABBC",
+        "B": "ABDC",
+        "C": "ABDB",
+        "D": "BBDC"
+      },
+      "answer": "B",
+      "explanation": "Constructors overload like any function. a uses the default constructor: A. b(2) is an int: exact match T(int): B. c(2.5f) is a float: float to double is a promotion, float to int only a conversion, so T(double): D. d{1, 2} has two ints: T(int, int): C.",
+      "why": {
+        "A": "2.5f is a float; promotion to double beats conversion to int, so it prints D, not B.",
+        "B": "Correct: A, B, D, C from the default, int, double and two-int constructors.",
+        "C": "d{1, 2} passes two ints, which matches T(int, int) and prints C.",
+        "D": "T a; with no arguments calls the default constructor, printing A."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Which C++ operator may be overloaded as a non-member function?",
+      "options": {
+        "A": "=",
+        "B": "[]",
+        "C": "+",
+        "D": "()"
+      },
+      "answer": "C",
+      "explanation": "C++ requires =, [], () and -> to be member functions, because they must act on an existing object as their left operand. Binary + has no such rule; it is often written as a non-member (or friend) so that both operands can be converted.",
+      "why": {
+        "A": "Copy assignment = must be a member function.",
+        "B": "Subscript [] must be a member function of the class.",
+        "C": "Correct: + can be a member or a non-member function.",
+        "D": "The call operator () must be a member function."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Order objects created by a C++ service must be read by a Python script and a Java app. Which way of serializing them fits best?",
+      "options": {
+        "A": "Raw binary bytes of the C++ object written with write()",
+        "B": "Python's pickle format, so the script can load it directly",
+        "C": "Java serialization with ObjectOutputStream on the C++ side",
+        "D": "A portable text format such as JSON, field by field"
+      },
+      "answer": "D",
+      "explanation": "When different languages must read the data, use a portable, language-neutral format such as JSON, XML or Protocol Buffers. Raw C++ object bytes depend on the compiler, padding and pointers; pickle is Python-only; Java serialization is Java-only and not available in C++.",
+      "why": {
+        "A": "Raw object bytes depend on layout and pointers, and other languages cannot decode them reliably.",
+        "B": "pickle can only be read by Python, so the Java app could not load it.",
+        "C": "ObjectOutputStream is a Java class; C++ cannot produce that format easily, and Python cannot read it.",
+        "D": "Correct: JSON is readable by C++, Python and Java libraries alike."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Java has no user-defined operator overloading, but + is overloaded by the language for String. What does this Java code print?",
+      "code": "System.out.println(1 + 2 + \"3\" + 4 + 5);",
+      "lang": "java",
+      "options": {
+        "A": "3345",
+        "B": "12345",
+        "C": "339",
+        "D": "15"
+      },
+      "answer": "A",
+      "explanation": "+ runs left to right. 1 + 2 are both int, so it is addition: 3. 3 + \"3\" has a String operand, so it becomes concatenation: \"33\". From then on the left side is a String: \"33\" + 4 = \"334\", then + 5 = \"3345\".",
+      "why": {
+        "A": "Correct: 1 + 2 adds to 3, then every later + concatenates.",
+        "B": "1 + 2 is evaluated first as int addition, before any String appears.",
+        "C": "Once the left operand is a String, + 4 + 5 concatenate; they are not added to 9.",
+        "D": "\"3\" is a String, so + cannot add everything as numbers."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Vec2 {\n    int x, y;\n    Vec2 operator-() const { return {-x, -y}; }\n    Vec2 operator-(const Vec2& o) const { return {x - o.x, y - o.y}; }\n};\n\nint main() {\n    Vec2 a{5, 2}, b{1, 4};\n    Vec2 c = -a - b;\n    cout << c.x << \" \" << c.y;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "-4 2",
+        "B": "-6 -6",
+        "C": "4 -2",
+        "D": "-4 -6"
+      },
+      "answer": "B",
+      "explanation": "Unary - (no parameter) and binary - (one parameter) are two overloads. Unary minus binds tighter, so -a runs first: (-5, -2). Then binary -: (-5 - 1, -2 - 4) = (-6, -6).",
+      "why": {
+        "A": "-4 2 is -(a - b): it applies the minus after the subtraction.",
+        "B": "Correct: (-5, -2) - (1, 4) = (-6, -6).",
+        "C": "4 -2 is a - b with no unary minus at all.",
+        "D": "-4 -6 negates only the x of a: it mixes (-5 + 1) with (-2 - 4)."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "void f(int)    { cout << \"int \"; }\nvoid f(string) { cout << \"string \"; }\n\nint main() {\n    f('A');\n    f(\"A\");\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "string string",
+        "B": "int int",
+        "C": "int string",
+        "D": "Compilation error: f('A') is ambiguous"
+      },
+      "answer": "C",
+      "explanation": "'A' is a char. char to int is a promotion, and there is no conversion from char to std::string, so f(int) runs. \"A\" is a const char array; it cannot become an int, but std::string has a constructor from const char*, so f(string) is the only viable choice.",
+      "why": {
+        "A": "A single char does not convert to std::string; the char goes to f(int).",
+        "B": "A string literal cannot convert to int, so f(\"A\") must use f(string).",
+        "C": "Correct: the char promotes to int, and the string literal converts to std::string.",
+        "D": "Only f(int) can accept a char, so there is no ambiguity."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Emp {\n    string name;\n    int age;\n    bool operator<(const Emp& o) const { return age < o.age; }\n};\n\nint main() {\n    vector<Emp> v{{\"Sara\", 30}, {\"Ali\", 25}, {\"Zain\", 28}};\n    sort(v.begin(), v.end());\n    for (const auto& e : v) cout << e.name << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Ali Sara Zain",
+        "B": "Sara Zain Ali",
+        "C": "Sara Ali Zain",
+        "D": "Ali Zain Sara"
+      },
+      "answer": "D",
+      "explanation": "std::sort uses operator< by default, and this class defines < by age. Ascending ages are 25 (Ali), 28 (Zain), 30 (Sara), so the names print in that order.",
+      "why": {
+        "A": "That is alphabetical order by name; operator< compares age.",
+        "B": "That is descending age; operator< with age < o.age sorts ascending.",
+        "C": "That is the original order; sort does reorder the vector.",
+        "D": "Correct: sorted by age 25, 28, 30."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Point has a non-explicit constructor Point(int) and a member Point operator+(const Point&) const. p + 5 compiles but 5 + p does not. Which change makes both compile?",
+      "options": {
+        "A": "Make operator+ a non-member friend taking two Points",
+        "B": "Add a second member function operator+(int) to the Point class",
+        "C": "Mark the constructor Point(int) as explicit",
+        "D": "Declare the member operator+ as static"
+      },
+      "answer": "A",
+      "explanation": "A member operator needs a Point on the left: p + 5 works because 5 converts to Point for the parameter, but 5 + p would need 5.operator+(p), and int has no members. A non-member operator+(const Point&, const Point&) lets the compiler convert either side through Point(int), so both p + 5 and 5 + p compile.",
+      "why": {
+        "A": "Correct: as a non-member, both operands can be converted, so 5 + p works.",
+        "B": "Another member overload still needs a Point on the left, so 5 + p still fails.",
+        "C": "explicit blocks the int-to-Point conversion, which breaks p + 5 as well.",
+        "D": "An operator cannot be a static member function, so this does not compile."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Total {\n    int t;\n    Total& operator+=(int x) { t += x; return *this; }\n};\n\nint main() {\n    Total a{10};\n    (a += 5) += 5;\n    cout << a.t;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "15",
+        "B": "20",
+        "C": "10",
+        "D": "Compilation error: += cannot be chained"
+      },
+      "answer": "B",
+      "explanation": "a += 5 makes t = 15 and returns a reference to a itself. The second += 5 therefore works on a again: t = 20. This is why compound assignment operators return *this by reference.",
+      "why": {
+        "A": "15 would happen only if the first += returned a copy; it returns a reference to a.",
+        "B": "Correct: both += calls act on the same object, 10 + 5 + 5 = 20.",
+        "C": "The first += already changes a.t to 15, so it cannot stay 10.",
+        "D": "The first += returns Total&, a valid left operand for the second +=."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class Fraction {\n    int n, d;\npublic:\n    Fraction(int a, int b) : n(a), d(b) {}\n    operator double() const { return (double)n / d; }\n};\n\nint main() {\n    Fraction f(3, 4);\n    double x = f + 1;\n    cout << x;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "4.75",
+        "C": "1.75",
+        "D": "0.75"
+      },
+      "answer": "C",
+      "explanation": "Fraction has no operator+, but it has a conversion operator to double. In f + 1 the compiler converts f to 3.0 / 4 = 0.75, then adds 1 to get 1.75. The cast to double before the division keeps the .75.",
+      "why": {
+        "A": "1 assumes 3 / 4 is integer division; the cast to double keeps 0.75.",
+        "B": "4.75 adds 1 to the numerator and divides wrongly; f converts to 0.75 first.",
+        "C": "Correct: f becomes 0.75, and 0.75 + 1 = 1.75.",
+        "D": "0.75 forgets the + 1 that is added after the conversion."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct N {\n    int v;\n    N operator+(const N& o) const { cout << \"+\"; return {v + o.v}; }\n    N operator*(const N& o) const { cout << \"*\"; return {v * o.v}; }\n};\n\nint main() {\n    N a{1}, b{2}, c{3};\n    N r = a + b * c;\n    cout << \" \" << r.v;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "+* 9",
+        "B": "+* 7",
+        "C": "*+ 9",
+        "D": "*+ 7"
+      },
+      "answer": "D",
+      "explanation": "Overloaded operators keep the built-in precedence, so a + b * c means a + (b * c). operator* runs first and prints *, giving N{6}; then operator+ prints + and gives 1 + 6 = 7.",
+      "why": {
+        "A": "Left-to-right order would be (a + b) * c = 9; precedence still puts * first.",
+        "B": "The value 7 is right, but * must run before + to produce it.",
+        "C": "The order *+ is right, but 1 + 6 is 7, not (1 + 2) x 3.",
+        "D": "Correct: * runs first (prints *), then + (prints +), and 1 + 2 x 3 = 7."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Time { int h, m; };\n\nostream& operator<<(ostream& os, const Time& t) {\n    return os << t.h << \":\" << (t.m < 10 ? \"0\" : \"\") << t.m;\n}\n\nint main() {\n    Time a{9, 5}, b{14, 30};\n    cout << a << \" \" << b;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "9:05 14:30",
+        "B": "9:5 14:30",
+        "C": "09:05 14:30",
+        "D": "9:05 14:030"
+      },
+      "answer": "A",
+      "explanation": "For a: h = 9, then \":\", then m = 5 is below 10 so \"0\" is added, then 5: 9:05. The hour gets no padding. For b: 14, \":\", m = 30 is not below 10 so \"\" is added, then 30: 14:30. Each call returns os, so the chain continues.",
+      "why": {
+        "A": "Correct: only minutes under 10 get a leading 0.",
+        "B": "The condition t.m < 10 adds \"0\" before 5, so it prints 05.",
+        "C": "The hour is printed as it is; only the minutes are padded.",
+        "D": "30 is not below 10, so the empty string is added, not \"0\"."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "This C++ program deserializes points from text with an overloaded >>. What does it print?",
+      "code": "struct Pt { int x, y; };\n\nistream& operator>>(istream& in, Pt& p) {\n    char c;\n    return in >> c >> p.x >> c >> p.y >> c;\n}\n\nint main() {\n    istringstream ss(\"(4,7) (1,2)\");\n    Pt a, b;\n    ss >> a >> b;\n    cout << a.x + b.y;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "11",
+        "B": "6",
+        "C": "5",
+        "D": "9"
+      },
+      "answer": "B",
+      "explanation": "For a: c reads '(', x reads 4, c reads ',', y reads 7, c reads ')'. Because >> returns the stream, ss >> a >> b goes on to b: '(' 1 ',' 2 ')'. So a = (4, 7) and b = (1, 2), and a.x + b.y = 4 + 2 = 6.",
+      "why": {
+        "A": "11 adds a.x and a.y (4 + 7); the code uses b.y.",
+        "B": "Correct: a.x = 4 and b.y = 2.",
+        "C": "5 adds a.x and b.x (4 + 1); the code uses b.y.",
+        "D": "9 adds a.y and b.y (7 + 2); the code uses a.x."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ program is compiled and run?",
+      "code": "void set(int x)       { cout << \"A\"; }\nvoid set(const int x) { cout << \"B\"; }\n\nint main() { set(5); }",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints A, because 5 is not const, so the plain version is used",
+        "B": "It prints B, because the literal 5 is a constant",
+        "C": "Compilation error: both lines define the same function set(int)",
+        "D": "Compilation error: the call set(5) is ambiguous"
+      },
+      "answer": "C",
+      "explanation": "A top-level const on a by-value parameter only stops the function body changing its own copy; it is not part of the signature. Both lines therefore define set(int), and defining the same function twice is a redefinition error, reported before any call is considered.",
+      "why": {
+        "A": "There are not two overloads to choose from; the second definition is an error.",
+        "B": "The caller cannot tell the two apart, because by-value const is not part of the signature.",
+        "C": "Correct: const on a value parameter is ignored in the signature, so set(int) is defined twice.",
+        "D": "The error is the redefinition itself, not ambiguity at the call."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ program is compiled?",
+      "code": "void f(int a, double b) { cout << \"id\"; }\nvoid f(double a, int b) { cout << \"di\"; }\n\nint main() { f(1, 2); }",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints id, because the first parameter matches exactly",
+        "B": "It prints di, because the last declared overload wins",
+        "C": "It prints idid, because both overloads run",
+        "D": "Compilation error: f(1, 2) is ambiguous"
+      },
+      "answer": "D",
+      "explanation": "Both arguments are int. f(int, double) is exact on the first argument but needs a conversion on the second; f(double, int) is the reverse. Neither is at least as good on every argument and better on one, so the compiler cannot choose and reports an ambiguous call.",
+      "why": {
+        "A": "An exact first argument is not enough; the second argument then needs a conversion.",
+        "B": "Declaration order plays no part in overload resolution.",
+        "C": "Exactly one function runs for a call, or the call does not compile.",
+        "D": "Correct: each overload wins on one argument and loses on the other, so neither is best."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "void f(bool) { cout << \"bool \"; }\nvoid f(int)  { cout << \"int \"; }\n\nint main() {\n    f(true);\n    f(0);\n    f('a');\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "bool int int",
+        "B": "bool bool int",
+        "C": "bool int bool",
+        "D": "int int int"
+      },
+      "answer": "A",
+      "explanation": "true is a bool: exact match f(bool). 0 is an int literal: exact match f(int). 'a' is a char: char to int is a promotion, while char to bool is only a boolean conversion, so f(int) wins.",
+      "why": {
+        "A": "Correct: exact, exact, then the char promotion to int.",
+        "B": "0 is an int, so f(int) is an exact match; it is not treated as false.",
+        "C": "char to int is a promotion, which ranks above the conversion to bool.",
+        "D": "true has type bool, so f(bool) is an exact match for it."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "void show(int& x)       { cout << \"ref \"; }\nvoid show(const int& x) { cout << \"cref \"; }\n\nint main() {\n    int a = 1;\n    const int b = 2;\n    show(a);\n    show(b);\n    show(3);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "ref cref ref",
+        "B": "ref cref cref",
+        "C": "ref ref cref",
+        "D": "cref cref cref"
+      },
+      "answer": "B",
+      "explanation": "Overloads may differ by const on a reference. a is a non-const lvalue: show(int&) binds without adding const, so it wins. b is const, so only const int& can bind to it. 3 is a temporary (rvalue), and a non-const int& cannot bind to a temporary, so const int& is used.",
+      "why": {
+        "A": "A literal like 3 cannot bind to a non-const int&.",
+        "B": "Correct: only the non-const variable a binds to int&.",
+        "C": "A const variable cannot bind to int&, so b needs const int&.",
+        "D": "For the non-const a, int& is the better match because no const is added."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "class Card:\n    def __init__(self, r): self.r = r\n    def __eq__(self, o): return self.r == o.r\n\nprint(Card(5) != Card(5), Card(5) != Card(6))",
+      "lang": "python",
+      "options": {
+        "A": "True True",
+        "B": "True False",
+        "C": "False True",
+        "D": "False False"
+      },
+      "answer": "C",
+      "explanation": "Python 3 gives every class a default __ne__ that calls __eq__ and inverts the answer. Card(5) == Card(5) is True, so != is False. Card(5) == Card(6) is False, so != is True. (C++ before C++20 would need operator!= written separately.)",
+      "why": {
+        "A": "Equal ranks make __eq__ True, so the derived != is False for the first pair.",
+        "B": "The values are swapped: equal ranks give False and different ranks give True.",
+        "C": "Correct: Python 3 derives != from __eq__.",
+        "D": "Different ranks 5 and 6 make == False, so != is True for the second pair."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java program print?",
+      "code": "static void show(int x)    { System.out.println(\"int \" + x); }\nstatic void show(String s) { System.out.println(\"String \" + s); }\n\npublic static void main(String[] args) {\n    show('A');\n}",
+      "lang": "java",
+      "options": {
+        "A": "String A",
+        "B": "int A",
+        "C": "Compilation error: no show(char)",
+        "D": "int 65"
+      },
+      "answer": "D",
+      "explanation": "There is no show(char). Java widens a char to int automatically, but a char never becomes a String without explicit code. So show(int) runs with x = 65 (the code of 'A'), and \"int \" + 65 prints int 65.",
+      "why": {
+        "A": "A char does not convert to String; only widening to int is automatic.",
+        "B": "Inside show(int), x is an int, so it prints the number 65, not the letter.",
+        "C": "Widening char to int makes show(int) applicable, so it compiles.",
+        "D": "Correct: 'A' widens to the int 65."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ program is compiled?",
+      "code": "struct Kg {\n    double v;\n    explicit Kg(double x) : v(x) {}\n};\nvoid weigh(Kg k) { cout << k.v << \" \"; }\n\nint main() {\n    weigh(Kg(3.5));\n    weigh(3.5);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Compilation error: explicit blocks turning 3.5 into a Kg",
+        "B": "It prints 3.5 3.5, because the constructor converts the double",
+        "C": "It prints 3.5 and then 0, because the second Kg is default-built",
+        "D": "Compilation error: weigh(Kg(3.5)) needs a static_cast to Kg"
+      },
+      "answer": "A",
+      "explanation": "An explicit constructor can only be called when you write the type, as in Kg(3.5). It is not used for implicit conversions, so weigh(3.5) has no way to turn the double into a Kg and the program does not compile. Removing explicit would make both calls print 3.5.",
+      "why": {
+        "A": "Correct: explicit blocks the implicit double-to-Kg conversion in the second call.",
+        "B": "That would be true without explicit; explicit forbids the silent conversion.",
+        "C": "Kg has no default constructor, and the call fails to compile anyway.",
+        "D": "Writing Kg(3.5) is an explicit call, which an explicit constructor allows."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Why does a postfix operator++(int) return the object by value rather than by reference?",
+      "options": {
+        "A": "The dummy int parameter forces the compiler to return by value",
+        "B": "It must return the old value, held in a local copy",
+        "C": "Returning by value makes x++ faster than ++x for class types",
+        "D": "A reference return would make x++ change the object twice"
+      },
+      "answer": "B",
+      "explanation": "Postfix must return the value from before the increment. The function saves it in a local temporary, increments *this, and returns the temporary. A reference to that local would dangle once the function ends, so the copy is returned by value.",
+      "why": {
+        "A": "The int parameter only tells prefix and postfix apart; it does not fix the return type.",
+        "B": "Correct: the old value lives in a local variable, so it must be returned as a copy.",
+        "C": "The extra copy makes postfix slower, not faster, than prefix.",
+        "D": "The increment happens once in the body whatever the return type is."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A loop walks a large custom iterator class a million times. Why do style guides prefer ++it over it++ for such class types?",
+      "options": {
+        "A": "++it is checked at compile time, but it++ is only checked at run time",
+        "B": "it++ increments the iterator twice per loop, so the loop skips items",
+        "C": "it++ copies the iterator to return the old value; ++it returns a reference",
+        "D": "++it is inlined by the compiler, but an overloaded it++ never can be"
+      },
+      "answer": "C",
+      "explanation": "For class types, prefix returns *this by reference, so no copy is made. Postfix must make a copy of the old object, increment, and return that copy. Over a million iterations those copies can add up (the optimiser may remove them, but prefix never needs them).",
+      "why": {
+        "A": "Both are ordinary overloaded functions checked at compile time.",
+        "B": "Postfix still increments once; it just returns the old value.",
+        "C": "Correct: the extra copy in postfix is the cost.",
+        "D": "Both functions can be inlined; inlining is not the difference."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "A program saves a struct with out.write((char*)&obj, sizeof obj) and reads it back in a later run. Which struct survives this correctly?",
+      "options": {
+        "A": "struct B { int id; std::string name; };",
+        "B": "struct C { int id; std::vector<int> marks; };",
+        "C": "struct D { int id; int* marks; };",
+        "D": "struct A { int id; double gpa; char name[20]; };"
+      },
+      "answer": "D",
+      "explanation": "Raw binary write copies the bytes of the object itself. Struct A keeps all its data inside those bytes (the char array included), so it comes back correctly on the same platform. std::string, std::vector and raw pointers keep their data on the heap; the bytes written are only an address, which is meaningless in a later run.",
+      "why": {
+        "A": "std::string holds a pointer to heap text, so the file gets an address, not the name.",
+        "B": "std::vector stores its elements on the heap, so only its internal pointers are saved.",
+        "C": "Only the pointer value is saved, not the marks it points to.",
+        "D": "Correct: every field of A, including the char array, is stored inside the object."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A Python web service receives saved 'session objects' from users' browsers and restores them with pickle.loads(). What is the main risk, and the fix?",
+      "options": {
+        "A": "Loading untrusted pickles can run attacker code; use JSON",
+        "B": "pickle is slow for large objects; switch to the faster cPickle module",
+        "C": "pickle drops private attributes; mark them public before saving",
+        "D": "pickle files differ between Windows and Linux; always use text mode"
+      },
+      "answer": "A",
+      "explanation": "pickle can rebuild arbitrary objects, and a crafted pickle can make the loader call any function (for example through __reduce__), so loading data from users allows remote code execution. Untrusted input should use a data-only format such as JSON, then be validated.",
+      "why": {
+        "A": "Correct: never unpickle untrusted data; a data-only format like JSON cannot run code.",
+        "B": "Speed is not the danger; the danger is code execution on load.",
+        "C": "pickle saves underscore attributes too; nothing private is dropped.",
+        "D": "pickle is binary and portable across systems; platform text mode is not the issue."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In Java, oos.writeObject(order) throws java.io.NotSerializableException: Address. Order implements Serializable. What is the most likely cause?",
+      "options": {
+        "A": "Order does not declare a serialVersionUID, so writing is refused",
+        "B": "Order has an Address field, and Address is not Serializable",
+        "C": "Address has a transient field that cannot be written to the stream",
+        "D": "writeObject only accepts String objects unless a cast is added"
+      },
+      "answer": "B",
+      "explanation": "Java serializes the whole object graph. Every non-transient field must itself be Serializable, so when writeObject reaches the Address field it throws NotSerializableException naming that class. Fixes: make Address implement Serializable, or mark the field transient.",
+      "why": {
+        "A": "A missing serialVersionUID only gives a warning; one is generated automatically.",
+        "B": "Correct: a non-serializable field's class is named in the exception.",
+        "C": "transient fields are skipped, so they can never cause this exception.",
+        "D": "writeObject accepts any Serializable object, not only Strings."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Class Buffer owns a heap array. Its operator= first deletes its own array, then allocates a new one and copies other's data into it. Why should it first check if (this == &other)?",
+      "options": {
+        "A": "Without the check, b = b would call the copy constructor forever",
+        "B": "The check is required by the compiler for every operator=",
+        "C": "For b = b, deleting first destroys the very data it is about to copy",
+        "D": "The check lets a = b = c chain by returning the right object"
+      },
+      "answer": "C",
+      "explanation": "In self-assignment b = b, other and *this are the same object. The function deletes its array, which is also other's array, and then copies from freed memory: garbage or a crash. Checking this == &other (or copy-and-swap) skips the work for self-assignment.",
+      "why": {
+        "A": "operator= does not call the copy constructor recursively; there is no infinite loop.",
+        "B": "The compiler never requires this check; it is a correctness habit.",
+        "C": "Correct: in self-assignment the source is freed before it is copied.",
+        "D": "Chaining comes from returning *this by reference, not from the self-check."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt2-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A Matrix class needs both a += b and a + b. Which design is the usual best practice in C++?",
+      "options": {
+        "A": "Write + as a member, then write += as a member that calls + and assigns",
+        "B": "Write only +, because the compiler builds += from + automatically",
+        "C": "Write both as friends that change the left operand in place",
+        "D": "Write += as a member, then write + as a non-member that copies a and uses +="
+      },
+      "answer": "D",
+      "explanation": "+= changes its left operand, so it belongs inside the class as a member that returns *this. + must not change either operand and should allow conversions on both sides, so it is a non-member: Matrix r = a; r += b; return r. The logic lives in one place (+=).",
+      "why": {
+        "A": "This builds a temporary for every += and keeps + as a one-sided member.",
+        "B": "C++ never generates += from +; each operator must be written.",
+        "C": "+ must not change its left operand; a + b should leave a unchanged.",
+        "D": "Correct: += is the in-place member, and + reuses it without changing a."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens when this C++ program is compiled?",
+      "code": "struct Printer {\n    void print(int n) { cout << n; }\n};\nstruct ColorPrinter : Printer {\n    void print(string s) { cout << s; }\n};\n\nint main() {\n    ColorPrinter cp;\n    cp.print(42);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Compilation error: ColorPrinter::print hides Printer::print(int)",
+        "B": "It prints 42 using the inherited Printer::print(int)",
+        "C": "It prints *, because 42 is converted to a one-character string",
+        "D": "Compilation error: print cannot be overloaded across classes"
+      },
+      "answer": "A",
+      "explanation": "Name lookup stops at the first scope that has the name. ColorPrinter declares print, so Printer::print(int) is hidden and is not even a candidate. The only candidate needs a std::string, and 42 cannot convert to std::string, so the call fails. Adding using Printer::print; would bring the int version back.",
+      "why": {
+        "A": "Correct: a derived function with the same name hides every base overload of that name.",
+        "B": "The base print(int) is hidden by the derived print, so it is never considered.",
+        "C": "std::string has no constructor taking a single int, so 42 does not become \"*\".",
+        "D": "Functions in a derived class may share names; the problem is hiding, fixed with using."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "struct Base {\n    void f(int)  { cout << \"B-int \"; }\n    void f(char) { cout << \"B-char \"; }\n};\nstruct Derived : Base {\n    using Base::f;\n    void f(double) { cout << \"D-double \"; }\n};\n\nint main() {\n    Derived d;\n    d.f(1);\n    d.f('x');\n    d.f(2.5);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "D-double D-double D-double",
+        "B": "B-int B-char D-double",
+        "C": "B-int B-int D-double",
+        "D": "Compilation error: d.f(1) is ambiguous"
+      },
+      "answer": "B",
+      "explanation": "using Base::f; brings both base overloads into Derived's scope, so all three f functions overload together. 1 is exact for f(int), 'x' is exact for f(char), and 2.5 is exact for f(double).",
+      "why": {
+        "A": "That would happen without the using declaration, when Derived::f hides the base overloads.",
+        "B": "Correct: with using, each call finds its exact match.",
+        "C": "'x' is a char, so the exact match f(char) beats promotion to int.",
+        "D": "Each argument has an exact match, so there is no ambiguity."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "struct Base {\n    virtual void show(int) { cout << \"Base int\"; }\n    virtual ~Base() {}\n};\nstruct Derived : Base {\n    void show(double) { cout << \"Derived double\"; }\n};\n\nint main() {\n    Derived d;\n    Base* p = &d;\n    p->show(5);\n    cout << \" | \";\n    d.show(5);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Derived double | Derived double",
+        "B": "Base int | Base int",
+        "C": "Base int | Derived double",
+        "D": "Derived double | Base int"
+      },
+      "answer": "C",
+      "explanation": "Derived::show(double) has a different parameter type, so it does not override show(int); it is a new function that hides it. Through Base* p, lookup sees only Base::show(int), and nothing overrides it, so Base int. Through d (type Derived), lookup finds only Derived::show(double), and 5 converts to 5.0, so Derived double.",
+      "why": {
+        "A": "show(double) does not override show(int), so the virtual call stays in Base.",
+        "B": "For d, the Derived name hides Base::show(int), so 5 goes to show(double).",
+        "C": "Correct: no override exists, and the derived name hides the base one for d.",
+        "D": "The two results are reversed: the pointer call uses Base, the object call uses Derived."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "struct Animal { virtual ~Animal() {} };\nstruct Dog : Animal {};\n\nvoid speak(Animal&) { cout << \"animal \"; }\nvoid speak(Dog&)    { cout << \"dog \"; }\n\nint main() {\n    Dog d;\n    Animal& a = d;\n    speak(a);\n    speak(d);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "dog dog",
+        "B": "animal animal",
+        "C": "dog animal",
+        "D": "animal dog"
+      },
+      "answer": "D",
+      "explanation": "Overloads are chosen at compile time from the static (declared) type of the argument, even when the class has virtual functions. a is declared Animal&, so speak(Animal&) is chosen although it refers to a Dog. d is declared Dog, so speak(Dog&) is the exact match.",
+      "why": {
+        "A": "The real object type matters only for virtual calls, not for overload resolution.",
+        "B": "d is declared as Dog, so the more specific speak(Dog&) wins.",
+        "C": "The order is reversed: the reference a gives animal, the object d gives dog.",
+        "D": "Correct: overload choice uses the declared type, Animal& then Dog."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "struct Meters {\n    double v;\n    Meters(double x) : v(x) {}\n};\nvoid show(int)    { cout << \"int\"; }\nvoid show(Meters) { cout << \"Meters\"; }\n\nint main() { show(2.5); }",
+      "lang": "cpp",
+      "options": {
+        "A": "int",
+        "B": "Meters",
+        "C": "Compilation error: show(2.5) is ambiguous",
+        "D": "Compilation error: no show(double)"
+      },
+      "answer": "A",
+      "explanation": "Neither overload is exact. double to int is a standard conversion; double to Meters needs a user-defined conversion through the constructor. In the resolution order a standard conversion ranks above a user-defined one, so show(int) is chosen, even though 2.5 is truncated to 2.",
+      "why": {
+        "A": "Correct: a standard conversion beats a user-defined conversion.",
+        "B": "Using the Meters constructor is a user-defined conversion, the lowest rank.",
+        "C": "The two conversions have different ranks, so there is a clear winner.",
+        "D": "No exact match is needed; double can convert to int."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++11 program print?",
+      "code": "void f(int)   { cout << \"int \"; }\nvoid f(char*) { cout << \"ptr \"; }\n\nint main() {\n    f(nullptr);\n    f(0);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "int int",
+        "B": "ptr int",
+        "C": "ptr ptr",
+        "D": "int ptr"
+      },
+      "answer": "B",
+      "explanation": "nullptr has type std::nullptr_t, which converts to any pointer type but never to int, so f(nullptr) calls f(char*). 0 is an int literal: exact match for f(int) (turning it into a null pointer would be a conversion). This is why nullptr replaced 0 and NULL for pointers.",
+      "why": {
+        "A": "nullptr cannot convert to int, so f(int) is not viable for it.",
+        "B": "Correct: nullptr only converts to pointers, and 0 is an exact int.",
+        "C": "0 is exactly an int; the conversion to a null pointer ranks lower.",
+        "D": "The results are swapped: nullptr goes to the pointer overload."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++17 program print?",
+      "code": "class Row {\n    int d[3] = {1, 2, 3};\npublic:\n    int& operator[](int i)      { cout << \"w\"; return d[i]; }\n    int  operator[](int i) const { cout << \"r\"; return d[i]; }\n};\n\nint main() {\n    Row a;\n    const Row& b = a;\n    a[0] = 9;\n    cout << b[0];\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "ww9",
+        "B": "wr1",
+        "C": "wr9",
+        "D": "rr9"
+      },
+      "answer": "C",
+      "explanation": "a is non-const, so a[0] calls the non-const operator[] (prints w) and returns int&, so 9 is stored in d[0]. b is a const reference to the same object, so b[0] calls the const overload (prints r) and returns a copy of d[0], now 9. In C++17 the left side of << is evaluated before the right, so cout << b[0] prints r, then 9.",
+      "why": {
+        "A": "b is a const reference, so only the const operator[] can be called on it.",
+        "B": "a[0] = 9 writes through the returned int&, so d[0] is 9, not 1.",
+        "C": "Correct: w for the write, r for the const read, and the stored value 9.",
+        "D": "a is non-const, so a[0] uses the non-const overload and prints w."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "struct Acc {\n    int v;\n    Acc operator+=(int x) { v += x; return *this; }\n};\n\nint main() {\n    Acc a{1};\n    (a += 2) += 3;\n    cout << a.v;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "4",
+        "C": "1",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "This operator+= returns Acc by value, not Acc&. a += 2 makes a.v = 3 and returns a temporary copy. The second += 3 changes only that copy (to 6), which is then thrown away. a.v stays 3. Returning *this by reference would give 6.",
+      "why": {
+        "A": "6 needs += to return Acc&; returning by value adds 3 to a copy.",
+        "B": "4 adds 3 to the original 1 and skips the first += 2.",
+        "C": "The first += 2 does change a itself, so a.v cannot still be 1.",
+        "D": "Correct: the second += works on a temporary copy, so a.v stays 3."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Why do C++ style guides advise against overloading && and || for a class?",
+      "options": {
+        "A": "The overload is a normal function call, so both operands are always evaluated",
+        "B": "&& and || are on the list of operators that cannot be overloaded",
+        "C": "The overloaded versions change the precedence of && and ||",
+        "D": "Overloaded && must return bool, so it cannot return a class object"
+      },
+      "answer": "A",
+      "explanation": "The built-in && skips its right side when the left is false (short-circuit). An overloaded operator&& is just a function, and both arguments are evaluated before any function is called, so code like p && p->ok() would no longer be protected. Users expect short-circuiting, so the overload surprises them.",
+      "why": {
+        "A": "Correct: an overloaded && loses short-circuit evaluation.",
+        "B": "&& and || can be overloaded; the cannot list is :: . .* ?: sizeof typeid.",
+        "C": "Overloading never changes an operator's precedence.",
+        "D": "An overloaded && may return any type; the problem is evaluation, not the return type."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens when this C++ program is compiled?",
+      "code": "struct Conn {\n    bool up;\n    explicit operator bool() const { return up; }\n};\n\nint main() {\n    Conn c{true};\n    if (c) cout << \"up \";\n    int n = c + 1;\n    cout << n;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints up 2, because c converts to true, which counts as 1",
+        "B": "Compilation error: explicit operator bool blocks c + 1",
+        "C": "It prints up 1, because c is converted to bool and then compared",
+        "D": "Compilation error: if (c) needs an explicit cast such as bool(c)"
+      },
+      "answer": "B",
+      "explanation": "An explicit conversion operator is still used where the language asks for a bool by context: if, while, !, && and ||. That is why if (c) compiles. In c + 1 no bool is required, so the explicit operator is not used silently, and the line fails. Without explicit the program would print up 2.",
+      "why": {
+        "A": "That is the result without explicit; explicit forbids the silent conversion in c + 1.",
+        "B": "Correct: explicit operator bool allows contextual tests but blocks arithmetic.",
+        "C": "Nothing compares c here, and the line does not compile anyway.",
+        "D": "if (c) is a contextual conversion, which an explicit operator bool allows."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "operator<< is written here as a member function. What does this C++ program print?",
+      "code": "struct P {\n    int x;\n    ostream& operator<<(ostream& os) const { return os << \"P\" << x; }\n};\n\nint main() {\n    P p{4};\n    p << cout;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Nothing: it does not compile unless operator<< is a friend",
+        "B": "Nothing, because cout is on the right so no output is sent",
+        "C": "P4, because as a member the object must be on the left of <<",
+        "D": "The address of cout, because p << cout shifts the bits"
+      },
+      "answer": "C",
+      "explanation": "A member operator takes *this as its left operand. So this operator<< is called as p.operator<<(cout), written p << cout, and it sends \"P\" and 4 to cout. It works, but cout << p would not compile, which is why stream operators are written as non-members.",
+      "why": {
+        "A": "Friendship is not required; the member version compiles but reverses the operands.",
+        "B": "The function body writes to os, which is cout, so output does appear.",
+        "C": "Correct: the member form makes p the left operand, so p << cout prints P4.",
+        "D": "<< here calls the overloaded member function, not a bit shift."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Java program print?",
+      "code": "static void f(Integer x) { System.out.println(\"Integer\"); }\nstatic void f(int... x)  { System.out.println(\"varargs\"); }\n\npublic static void main(String[] args) {\n    f(5);\n}",
+      "lang": "java",
+      "options": {
+        "A": "varargs",
+        "B": "Compilation error: f(5) is ambiguous",
+        "C": "Integer then varargs",
+        "D": "Integer"
+      },
+      "answer": "D",
+      "explanation": "Java resolves overloads in three phases: first without boxing or varargs, then with boxing, and only then with varargs. Phase 1 finds nothing (no f(int)). Phase 2 allows boxing 5 to Integer, so f(Integer) is chosen and the varargs method is never considered.",
+      "why": {
+        "A": "Varargs is the last resort, used only when boxing finds nothing.",
+        "B": "The phases are tried in order, so the earlier phase wins without ambiguity.",
+        "C": "Only one method runs for a call.",
+        "D": "Correct: boxing (phase 2) is tried before varargs (phase 3)."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens when this Java program is compiled?",
+      "code": "static void f(String s)  { System.out.println(\"String\"); }\nstatic void f(Integer i) { System.out.println(\"Integer\"); }\n\npublic static void main(String[] args) {\n    f(null);\n}",
+      "lang": "java",
+      "options": {
+        "A": "Compilation error: f(null) is ambiguous",
+        "B": "It prints String, because String is declared first",
+        "C": "It prints Integer, because null is treated as the number 0",
+        "D": "It throws a NullPointerException when f is called"
+      },
+      "answer": "A",
+      "explanation": "null can be passed to any reference type, so both methods apply. Java picks the most specific one only when one parameter type is a subtype of the other (as with Object and String). String and Integer are unrelated, so neither is more specific and the call is ambiguous.",
+      "why": {
+        "A": "Correct: unrelated types String and Integer give no most specific method.",
+        "B": "Declaration order never decides Java overload resolution.",
+        "C": "null is a reference, not the number 0, and it fits both types.",
+        "D": "The code does not compile, so it never runs to throw anything."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python 3 code print?",
+      "code": "class Pts:\n    def __init__(self, v): self.v = v\n    def __add__(self, o):\n        return Pts(self.v + (o.v if isinstance(o, Pts) else o))\n    __radd__ = __add__\n\nprint(sum([Pts(2), Pts(3), Pts(4)]).v)",
+      "lang": "python",
+      "options": {
+        "A": "234",
+        "B": "9",
+        "C": "0",
+        "D": "TypeError: sum() cannot start from 0"
+      },
+      "answer": "B",
+      "explanation": "sum() starts from 0, so its first step is 0 + Pts(2). int's __add__ does not know Pts and returns NotImplemented, so Python tries the reflected Pts(2).__radd__(0), giving Pts(2). Then Pts(2) + Pts(3) = Pts(5) and Pts(5) + Pts(4) = Pts(9), so .v is 9.",
+      "why": {
+        "A": "v holds numbers that are added, not strings that are joined.",
+        "B": "Correct: __radd__ handles 0 + Pts(2), then normal __add__ gives 2 + 3 + 4 = 9.",
+        "C": "0 is only sum()'s starting value; the three items are then added to it.",
+        "D": "Without __radd__ this would raise TypeError, but __radd__ is defined."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python 3 code print?",
+      "code": "class Ver:\n    def __init__(self, n): self.n = n\n    def __lt__(self, o): return self.n < o.n\n\nprint(Ver(3) > Ver(1))",
+      "lang": "python",
+      "options": {
+        "A": "False",
+        "B": "TypeError: '>' not supported",
+        "C": "True",
+        "D": "NotImplemented"
+      },
+      "answer": "C",
+      "explanation": "Ver defines no __gt__, so Ver(3).__gt__ returns NotImplemented. Python then tries the reflected operation on the right operand: Ver(1).__lt__(Ver(3)), which is 1 < 3 = True. a > b is the mirror of b < a.",
+      "why": {
+        "A": "False would mean 3 < 1 was tested; the reflected call is Ver(1) < Ver(3).",
+        "B": "The reflected __lt__ supports >, so no TypeError is raised.",
+        "C": "Correct: Python falls back to Ver(1) < Ver(3), which is True.",
+        "D": "NotImplemented is an internal signal that triggers the fallback; print never sees it."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "This C++ program serializes a Student to a text file and reads it back. What does it print?",
+      "code": "struct Student { string name; int roll; };\n\nostream& operator<<(ostream& o, const Student& s) {\n    return o << s.roll << ' ' << s.name << '\\n';\n}\nistream& operator>>(istream& i, Student& s) {\n    return i >> s.roll >> s.name;\n}\n\nint main() {\n    { ofstream f(\"s.txt\"); f << Student{\"Ali Khan\", 7}; }\n    Student t;\n    ifstream g(\"s.txt\");\n    g >> t;\n    cout << t.roll << \"|\" << t.name;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "7|Ali Khan",
+        "B": "Ali Khan|7",
+        "C": "0|",
+        "D": "7|Ali"
+      },
+      "answer": "D",
+      "explanation": "The file holds the line 7 Ali Khan. Reading back, >> into roll gives 7, and >> into a string stops at the first whitespace, so name gets only Ali. The serializer and deserializer do not match for names with spaces; using getline for the name (or a delimiter) would fix it.",
+      "why": {
+        "A": ">> for a string stops at a space; it does not read the whole rest of the line.",
+        "B": "The file was written roll first, and it is read back roll first.",
+        "C": "The inner block closes f, so the data is flushed and the read succeeds.",
+        "D": "Correct: >> reads one word, so the surname Khan is left in the file."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "This C++ code writes a record as text and reads it back with the fields in the wrong order. What does it print?",
+      "code": "struct Rec { int roll; double gpa; };\n\nint main() {\n    stringstream ss;\n    Rec a{12, 3.5};\n    ss << a.roll << ' ' << a.gpa;\n    Rec b;\n    ss >> b.gpa >> b.roll;\n    cout << b.roll << \" \" << b.gpa;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3 12",
+        "B": "12 3.5",
+        "C": "3.5 12",
+        "D": "4 12"
+      },
+      "answer": "A",
+      "explanation": "The text is \"12 3.5\". Reading gpa first takes 12, so b.gpa = 12. Reading roll (an int) then takes the digits 3 and stops at the '.', so b.roll = 3. It prints 3 12. Deserialization must read fields in exactly the order they were written.",
+      "why": {
+        "A": "Correct: gpa gets 12, and roll reads only the 3 before the decimal point.",
+        "B": "That is the original record; the read order is swapped.",
+        "C": "An int cannot hold 3.5; reading into roll stops at the '.'.",
+        "D": "Reading into an int truncates at the '.', it does not round 3.5 to 4."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "What does this Python 3 code print after a JSON round trip?",
+      "code": "import json\ndata = {\"name\": \"Sara\", \"marks\": (90, 85)}\nback = json.loads(json.dumps(data))\nprint(back[\"marks\"], type(back[\"marks\"]).__name__)",
+      "lang": "python",
+      "options": {
+        "A": "(90, 85) tuple",
+        "B": "[90, 85] list",
+        "C": "[90, 85] tuple",
+        "D": "90 85 str"
+      },
+      "answer": "B",
+      "explanation": "JSON has arrays but no tuples. json.dumps writes the tuple (90, 85) as the array [90, 85], and json.loads turns every JSON array into a Python list. So the value comes back as the list [90, 85]: serialization through a portable format can change types.",
+      "why": {
+        "A": "JSON has no tuple type, so the tuple cannot come back unchanged.",
+        "B": "Correct: the tuple becomes a JSON array, which loads as a list.",
+        "C": "print shows [90, 85] because it is a list, so its type name is list.",
+        "D": "json.loads rebuilds a list of numbers, not a string."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "A C++ program writes vector<Student> to a file with out.write((char*)&s, sizeof s) for each Student { int id; std::string name; }. A later run reads them back the same way. What happens?",
+      "options": {
+        "A": "Everything is restored, because sizeof s includes all the characters of name",
+        "B": "The write fails to compile, because std::string cannot be cast to char*",
+        "C": "The ids are fine, but each name is a stale heap address, so using it is undefined",
+        "D": "The names are restored, but the ids are lost because int is not portable"
+      },
+      "answer": "C",
+      "explanation": "sizeof(Student) is fixed (for example 40 bytes on a 64-bit system) whatever the name's length. std::string stores long text on the heap and keeps a pointer to it, so write() saves the pointer, not the characters. In a later run that address means nothing, so reading the name is undefined behaviour. Save each field explicitly (length plus characters) instead.",
+      "why": {
+        "A": "sizeof is a compile-time constant; it cannot include text of any length.",
+        "B": "The cast is to the address of s, which compiles; the bug only shows at run time.",
+        "C": "Correct: only the string's internal pointer is saved, which is invalid in a later run.",
+        "D": "The int field is stored inside the object, so it comes back correctly on the same system."
+      },
+      "topic": "Overloading"
+    },
+    {
+      "id": "s07-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "void label(bool b)   { cout << \"bool \"; }\nvoid label(string s) { cout << \"string \"; }\n\nint main() {\n    label(\"hello\");\n    label(string(\"hello\"));\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "string string",
+        "B": "bool bool",
+        "C": "Compilation error: label(\"hello\") is ambiguous",
+        "D": "bool string"
+      },
+      "answer": "D",
+      "explanation": "\"hello\" is a const char array that decays to const char*. A pointer converts to bool by a standard conversion (non-null means true), while turning it into std::string needs a user-defined conversion through the string constructor. Standard beats user-defined, so the first call picks label(bool). The second argument is already a string: exact match.",
+      "why": {
+        "A": "The literal is a const char*, not a std::string, so string needs a user-defined conversion.",
+        "B": "string(\"hello\") is already a std::string, an exact match for label(string).",
+        "C": "The conversions have different ranks (standard versus user-defined), so one wins.",
+        "D": "Correct: pointer-to-bool is a standard conversion, which outranks the string constructor."
+      },
+      "topic": "Overloading"
+    }
+  ]
+}

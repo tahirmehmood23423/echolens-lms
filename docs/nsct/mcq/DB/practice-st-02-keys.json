@@ -1,0 +1,1488 @@
+{
+  "course": "DB",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s02-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "In the relation Employee(emp_id, name, dept_id, salary), what is the single entry (103, 'Omar', 1, 40000) called in formal relational terms?",
+      "options": {
+        "A": "A tuple",
+        "B": "An attribute",
+        "C": "A domain",
+        "D": "A schema"
+      },
+      "answer": "A",
+      "explanation": "In the relational model a row of a table is a tuple: one value for each attribute. Here the tuple holds one value for each of the 4 attributes emp_id, name, dept_id and salary. The column names are the attributes, and the line Employee(emp_id, name, dept_id, salary) is the schema.",
+      "why": {
+        "A": "Correct: one complete row of values is a tuple.",
+        "B": "An attribute is one column (such as salary), not a whole row.",
+        "C": "A domain is the set of allowed values for one attribute, such as non-negative salaries.",
+        "D": "The schema is the relation's name plus its attribute list, not one stored entry."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A Student relation is created once and then rows are inserted and deleted every day. Which of these changes every time a row is inserted?",
+      "options": {
+        "A": "The schema and the degree of the relation",
+        "B": "The instance (state) and the cardinality",
+        "C": "The domain of each attribute in the table",
+        "D": "The list of attribute names in the schema"
+      },
+      "answer": "B",
+      "explanation": "The schema (also called the intension) is the design: the relation name and its attributes, which fixes the degree. The instance or state is the set of rows stored right now, and its size is the cardinality. An INSERT adds a tuple, so the instance and the cardinality change while the schema, degree and domains stay the same.",
+      "why": {
+        "A": "The schema and degree change only when columns are added or removed, e.g. by ALTER TABLE.",
+        "B": "Correct: inserting a row changes the stored rows and their count.",
+        "C": "A domain is a rule about allowed values; inserting a row does not change the rule.",
+        "D": "Attribute names belong to the schema; an INSERT does not rename or add columns."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A Course table has 6 columns and 40 rows. Then 5 rows are inserted, 2 rows are deleted, and ALTER TABLE adds one new column. What are the degree and cardinality now?",
+      "options": {
+        "A": "Degree 43, cardinality 7",
+        "B": "Degree 6, cardinality 43",
+        "C": "Degree 7, cardinality 43",
+        "D": "Degree 7, cardinality 47"
+      },
+      "answer": "C",
+      "explanation": "Degree counts columns: 6 + 1 added column = 7. Cardinality counts rows: 40 + 5 - 2 = 43. Inserts and deletes change only the cardinality; ALTER TABLE ADD changes only the degree.",
+      "why": {
+        "A": "This swaps the terms: degree is the number of columns, cardinality the number of rows.",
+        "B": "The added column raises the degree from 6 to 7.",
+        "C": "Correct: 6 + 1 = 7 columns and 40 + 5 - 2 = 43 rows.",
+        "D": "47 forgets to subtract the 2 deleted rows (40 + 5 + 2 is wrong; it is 40 + 5 - 2)."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "The sample tables are loaded: Department(dept_id, dept_name) = (1, HR), (2, IT), (3, Sales); Employee(emp_id, name, dept_id, salary) = (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Foreign keys are enforced. What does this SQL query return?",
+      "code": "SELECT COUNT(*), COUNT(dept_id) FROM Employee;",
+      "lang": "sql",
+      "options": {
+        "A": "5 and 5",
+        "B": "4 and 4",
+        "C": "5 and 3",
+        "D": "5 and 4"
+      },
+      "answer": "D",
+      "explanation": "COUNT(*) counts rows, so it gives the cardinality 5. COUNT(dept_id) counts only non-NULL values of the foreign key column. Zoya's dept_id is NULL, which referential integrity allows, so 4 values are counted.",
+      "why": {
+        "A": "COUNT(column) skips NULL, so Zoya's NULL dept_id is not counted.",
+        "B": "COUNT(*) counts every row, including the row whose dept_id is NULL.",
+        "C": "COUNT(dept_id) counts repeated values too; 2, 2, 1, 1 are 4 values, not 3 distinct ones.",
+        "D": "Correct: 5 rows, and 4 of them have a non-NULL dept_id."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Which column of Trainer(trainer_id, name, skills, city), shown with the row (7, 'Asad', 'C++, Java, SQL', 'Lahore'), breaks the rule that every attribute value in a relation must be atomic?",
+      "options": {
+        "A": "skills",
+        "B": "name",
+        "C": "city",
+        "D": "trainer_id"
+      },
+      "answer": "A",
+      "explanation": "Atomic means each cell holds one indivisible value from the attribute's domain. The skills cell holds a list of three skills, so a query such as skills = 'Java' cannot work correctly. The fix is a separate table TrainerSkill(trainer_id, skill) with one skill per row; this is what 1NF requires.",
+      "why": {
+        "A": "Correct: 'C++, Java, SQL' packs three values into one cell.",
+        "B": "A full name is treated as one value of the name domain unless the design needs its parts separately.",
+        "C": "'Lahore' is a single city value, so city is atomic.",
+        "D": "7 is one integer value, and an identifier column is atomic."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "In Employee(emp_id, name, dept_id, salary), emp_id is unique and no other column or pair of columns is guaranteed unique. Which set is a super key but NOT a candidate key?",
+      "options": {
+        "A": "{emp_id}",
+        "B": "{emp_id, salary}",
+        "C": "{name, salary}",
+        "D": "{dept_id, salary}"
+      },
+      "answer": "B",
+      "explanation": "A super key is any set that contains a key, so {emp_id, salary} identifies every row because emp_id already does. It is not minimal: removing salary still leaves a unique set, so it is not a candidate key. {emp_id} is the candidate key itself, and the two sets without emp_id are not guaranteed unique.",
+      "why": {
+        "A": "{emp_id} is minimal and unique, so it is a candidate key, not just a super key.",
+        "B": "Correct: it is unique, but salary can be removed, so it is not minimal.",
+        "C": "Two employees could share a name and salary, so this set is not a super key at all.",
+        "D": "Two employees in one department could earn the same salary, so this set can repeat."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Vehicle(reg_no, chassis_no, engine_no, colour): reg_no, chassis_no and engine_no are each unique for every vehicle. The designer picks reg_no as the primary key. What are chassis_no and engine_no now called?",
+      "options": {
+        "A": "Foreign keys",
+        "B": "Composite keys",
+        "C": "Alternate keys",
+        "D": "Surrogate keys"
+      },
+      "answer": "C",
+      "explanation": "All three unique columns are candidate keys. Exactly one candidate key is chosen as the primary key (reg_no), and the candidate keys that were not chosen are alternate keys. They should still be declared UNIQUE so the DBMS keeps enforcing them.",
+      "why": {
+        "A": "A foreign key refers to a key in another table; these columns refer to nothing.",
+        "B": "Each is a single column; a composite key has two or more attributes.",
+        "C": "Correct: candidate keys not chosen as the primary key are alternate keys.",
+        "D": "Chassis and engine numbers are real-world values stamped on the car, not artificial ids."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In a cricket database each player has at most one batting score per match. Which table needs a composite primary key?",
+      "options": {
+        "A": "Player(player_id, name, team)",
+        "B": "Match(match_id, venue, match_date)",
+        "C": "Venue(venue_id, city, capacity)",
+        "D": "Score(match_id, player_id, runs)"
+      },
+      "answer": "D",
+      "explanation": "In Score, match_id repeats for every player in a match and player_id repeats for every match a player plays, so neither column alone is unique. The pair (match_id, player_id) is unique because a player has one score per match, so the key needs two attributes. The other tables each have a single-column id.",
+      "why": {
+        "A": "player_id alone identifies a player, so a single-column key is enough.",
+        "B": "match_id alone identifies a match; venue and date are just attributes.",
+        "C": "venue_id alone identifies a venue, so no second column is needed.",
+        "D": "Correct: only the pair (match_id, player_id) is unique in Score."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Given Customer(cust_id, name, city) and Orders(order_id, cust_id, order_date), with cust_id the primary key of Customer, which statement describes the foreign key?",
+      "options": {
+        "A": "Orders.cust_id refers to Customer.cust_id",
+        "B": "Customer.cust_id refers to Orders.cust_id",
+        "C": "Orders.order_id refers to Customer.cust_id",
+        "D": "Customer.name refers to Orders.order_id"
+      },
+      "answer": "A",
+      "explanation": "A foreign key sits in the child table and stores the primary key value of a parent row. Each order belongs to one customer, so Orders.cust_id holds a value that must exist in Customer.cust_id. One customer can appear in many orders, which is the one-to-many link.",
+      "why": {
+        "A": "Correct: the child (Orders) stores the parent's (Customer's) key.",
+        "B": "This reverses the direction: the parent's primary key does not point to the child.",
+        "C": "order_id is the primary key of Orders; it identifies orders, it does not refer to customers.",
+        "D": "A name is not a key, and nothing in Customer stores order numbers."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Course(code PRIMARY KEY, title) already holds ('CS210', 'Data Structures'). In standard SQL, which INSERT violates entity integrity?",
+      "options": {
+        "A": "INSERT INTO Course VALUES ('CS310', NULL);",
+        "B": "INSERT INTO Course VALUES (NULL, 'Databases');",
+        "C": "INSERT INTO Course VALUES ('CS311', 'Data Structures');",
+        "D": "INSERT INTO Course VALUES ('CS312', 'Databases');"
+      },
+      "answer": "B",
+      "explanation": "Entity integrity says a primary key value can never be NULL, because a NULL key cannot identify a row. The first INSERT puts NULL into code, the primary key, so it is rejected. A NULL title and a repeated title are allowed because title is not a key and has no NOT NULL or UNIQUE rule.",
+      "why": {
+        "A": "title is not a key and has no NOT NULL rule, so a NULL title is allowed.",
+        "B": "Correct: the primary key code would be NULL.",
+        "C": "Titles may repeat; only the key column code must be unique.",
+        "D": "'CS312' is a new, non-NULL key, so this row is valid."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "The sample tables are loaded: Department(dept_id, dept_name) = (1, HR), (2, IT), (3, Sales); Employee(emp_id, name, dept_id, salary) = (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Foreign keys are enforced. Which INSERT into Employee is rejected?",
+      "options": {
+        "A": "(110, 'Adeel', 3, 30000)",
+        "B": "(110, 'Adeel', NULL, 30000)",
+        "C": "(110, 'Adeel', 4, 30000)",
+        "D": "(110, 'Zoya', 1, 0)"
+      },
+      "answer": "C",
+      "explanation": "Referential integrity needs every non-NULL dept_id to match an existing Department row. Departments 1, 2 and 3 exist, but 4 does not, so the first row would be an orphan and is rejected. Sales (3) has no employees yet, but that does not stop it being a valid parent; a NULL dept_id and a repeated name are both allowed.",
+      "why": {
+        "A": "Department 3 (Sales) exists, even though it has no employees yet.",
+        "B": "A NULL foreign key is allowed; referential integrity checks only non-NULL values.",
+        "C": "Correct: there is no department 4, so the foreign key has no parent.",
+        "D": "name is not a key, so a second Zoya is fine, and salary 0 passes CHECK (salary >= 0)."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "The sample tables are loaded: Department(dept_id, dept_name) = (1, HR), (2, IT), (3, Sales); Employee(emp_id, name, dept_id, salary) = (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Foreign keys are enforced. Employee.dept_id is declared ON DELETE CASCADE. What does the final query return?",
+      "code": "DELETE FROM Department WHERE dept_id = 2;\nSELECT COUNT(*) FROM Employee;",
+      "lang": "sql",
+      "options": {
+        "A": "5",
+        "B": "4",
+        "C": "2",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "Department 2 (IT) has two employees, Ali and Sara. With ON DELETE CASCADE, deleting the parent row also deletes every child row that refers to it. Employee goes from 5 rows to 5 - 2 = 3 (Omar, Zoya, Hina).",
+      "why": {
+        "A": "5 is what SET NULL would leave; CASCADE removes the child rows.",
+        "B": "Both IT employees are deleted, not only one.",
+        "C": "Only dept 2's employees go; Zoya's NULL dept_id does not match any deleted parent.",
+        "D": "Correct: Ali and Sara are deleted with their department, leaving 3 rows."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which of these primary keys is a surrogate key?",
+      "options": {
+        "A": "invoice_id generated by an IDENTITY counter",
+        "B": "isbn printed on the back cover of every new book",
+        "C": "cnic issued by NADRA to each citizen",
+        "D": "email typed in by the customer at sign-up"
+      },
+      "answer": "A",
+      "explanation": "A surrogate key is an artificial value the system invents only to identify rows; it means nothing outside the database. An IDENTITY (auto-increment) invoice_id fits exactly. ISBN, CNIC and email are natural keys: they exist and carry meaning in the real world.",
+      "why": {
+        "A": "Correct: the DBMS invents the number, and it has no business meaning.",
+        "B": "An ISBN is a real-world identifier assigned to the book, so it is a natural key.",
+        "C": "A CNIC is issued outside the system and has meaning, so it is a natural key.",
+        "D": "An email is chosen by the person and used outside the system, so it is a natural key."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Which statement about keys is always true?",
+      "options": {
+        "A": "Every super key is also a candidate key",
+        "B": "Every candidate key is also a super key",
+        "C": "A table may declare two primary keys",
+        "D": "A primary key column may hold one NULL"
+      },
+      "answer": "B",
+      "explanation": "Super keys contain candidate keys, which contain the primary key. A candidate key is a super key that happens to be minimal, so every candidate key is a super key. The reverse fails: {emp_id, name} is a super key but not minimal. A table has exactly one primary key, and it can never be NULL.",
+      "why": {
+        "A": "A super key may carry extra attributes, like {emp_id, name}, so it need not be minimal.",
+        "B": "Correct: a candidate key is a minimal super key, so it is a super key.",
+        "C": "A table has exactly one primary key; other candidate keys become alternate (UNIQUE) keys.",
+        "D": "Entity integrity forbids NULL in a primary key; some DBMSs allow one NULL only in UNIQUE columns."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Customer already has cust_id as its PRIMARY KEY. Every customer must have an email, and no two customers may share one. How should email be declared?",
+      "options": {
+        "A": "email VARCHAR(60) PRIMARY KEY",
+        "B": "email VARCHAR(60) REFERENCES Customer(cust_id)",
+        "C": "email VARCHAR(60) NOT NULL UNIQUE",
+        "D": "email VARCHAR(60) CHECK (email IS NOT NULL)"
+      },
+      "answer": "C",
+      "explanation": "email is a candidate key that was not chosen as the primary key, so it is an alternate key. UNIQUE enforces 'no two customers share an email' and NOT NULL enforces 'every customer has one'. A table cannot have a second PRIMARY KEY, and a CHECK for NOT NULL does nothing about duplicates.",
+      "why": {
+        "A": "A table can have only one primary key, and cust_id already is it.",
+        "B": "A foreign key links to another row; it does not make email unique.",
+        "C": "Correct: UNIQUE stops duplicates and NOT NULL makes the email required.",
+        "D": "This only forbids NULL; two customers could still share the same email."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Enrol has a composite primary key. The three INSERTs below run in order. What does the final query return?",
+      "code": "CREATE TABLE Enrol (sid INT, cid CHAR(5), PRIMARY KEY (sid, cid));\nINSERT INTO Enrol VALUES (1, 'CS101');\nINSERT INTO Enrol VALUES (1, 'CS102');\nINSERT INTO Enrol VALUES (2, 'CS101');\nSELECT COUNT(*) FROM Enrol;",
+      "lang": "sql",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "The second INSERT fails because sid 1 repeats",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "With PRIMARY KEY (sid, cid) only the combination must be unique; each part may repeat on its own. The pairs (1, CS101), (1, CS102) and (2, CS101) are all different, so all three rows are stored and COUNT(*) is 3.",
+      "why": {
+        "A": "1 would need both later inserts to fail, but neither repeats a whole pair.",
+        "B": "2 assumes one of the rows clashed; the third row repeats cid only, not the pair.",
+        "C": "sid alone is not the key; a composite key checks the pair (sid, cid).",
+        "D": "Correct: all three (sid, cid) pairs are different."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Which kind of integrity constraint is salary DECIMAL(10,2) CHECK (salary >= 0)?",
+      "options": {
+        "A": "A domain constraint",
+        "B": "An entity integrity constraint",
+        "C": "A referential integrity constraint",
+        "D": "A key constraint"
+      },
+      "answer": "A",
+      "explanation": "A domain constraint limits the values an attribute may take. The data type DECIMAL(10,2) and the CHECK (salary >= 0) together define salary's domain: numbers with two decimals that are not negative. Entity, referential and key constraints are about primary keys, foreign keys and uniqueness.",
+      "why": {
+        "A": "Correct: the type and CHECK define which values salary may hold.",
+        "B": "Entity integrity is about the primary key never being NULL; salary is not a key.",
+        "C": "Referential integrity is about foreign keys matching a parent; nothing is referenced here.",
+        "D": "A key constraint enforces uniqueness; salaries may repeat."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Shift(day, slot) has day in {Mon, Tue, Wed, Thu, Fri, Sat, Sun} and slot in {Morning, Evening, Night}. What is the largest cardinality this relation can ever have?",
+      "options": {
+        "A": "10",
+        "B": "21",
+        "C": "2",
+        "D": "Unlimited, because rows can be inserted again"
+      },
+      "answer": "B",
+      "explanation": "A relation is a subset of the Cartesian product of its domains, so the possible tuples are all (day, slot) pairs: 7 x 3 = 21. A relation cannot hold the same tuple twice, so 21 is the maximum. The degree stays 2 whatever the cardinality.",
+      "why": {
+        "A": "10 adds the domain sizes (7 + 3); the combinations multiply.",
+        "B": "Correct: 7 days x 3 slots = 21 different tuples.",
+        "C": "2 is the degree (number of attributes), not the number of rows.",
+        "D": "A relation is a set, so inserting an existing tuple again does not add a new row."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Staff(emp_id PRIMARY KEY, name, manager_id REFERENCES Staff(emp_id)) holds (1, 'Ayesha', NULL) and (2, 'Bilal', 1). Which new row can be inserted?",
+      "options": {
+        "A": "(3, 'Hamza', 4)",
+        "B": "(2, 'Hamza', 1)",
+        "C": "(3, 'Hamza', 2)",
+        "D": "(NULL, 'Hamza', 1)"
+      },
+      "answer": "C",
+      "explanation": "manager_id is a self-referencing foreign key, so its value must be an existing emp_id or NULL. (3, 'Hamza', 2) uses a new key 3 and a manager (Bilal, 2) who exists. Manager 4 does not exist, emp_id 2 is taken, and a NULL primary key breaks entity integrity.",
+      "why": {
+        "A": "There is no employee 4, so the manager_id would be an orphan.",
+        "B": "emp_id 2 already belongs to Bilal; the primary key must be unique.",
+        "C": "Correct: 3 is a new key and manager 2 exists.",
+        "D": "A primary key can never be NULL (entity integrity)."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt1-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A clinic designer makes (first_name, last_name) the primary key of Patient. What problem will appear first?",
+      "options": {
+        "A": "Patients without a phone number cannot be registered",
+        "B": "The table cannot be joined to any appointment table",
+        "C": "Rows will be stored in alphabetical order of last name",
+        "D": "A second patient with the same name cannot be registered"
+      },
+      "answer": "D",
+      "explanation": "A primary key must be unique in every possible state, not just today. Many people share a full name (two 'Muhammad Ali's), so the second one would be rejected as a duplicate key. A surrogate patient_id, with UNIQUE on a real identifier such as CNIC, avoids this.",
+      "why": {
+        "A": "Phone is not part of this key, so a missing phone does not matter to it.",
+        "B": "Any key can be referenced by a foreign key; the problem is uniqueness, not joining.",
+        "C": "A relation has no row order; a primary key does not define a display order.",
+        "D": "Correct: names repeat in real life, so the key would block a real patient."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "R(P, Q, S, T, U) has {P} as its only candidate key. How many super keys does R have?",
+      "options": {
+        "A": "16",
+        "B": "32",
+        "C": "31",
+        "D": "5"
+      },
+      "answer": "A",
+      "explanation": "A set is a super key exactly when it contains P. P must be in, and each of the other 4 attributes can be in or out: 2^4 = 16. In general, one candidate key of k attributes among n gives 2^(n-k) super keys, here 2^(5-1) = 16.",
+      "why": {
+        "A": "Correct: P is fixed and the other 4 attributes give 2^4 = 16 sets.",
+        "B": "32 is 2^5, the number of all subsets, including those without P.",
+        "C": "31 counts every non-empty subset, but most of them do not contain P.",
+        "D": "5 is the number of attributes, not the number of sets that contain P."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "R(A, B, C) has exactly two candidate keys, {A} and {B}. How many super keys does R have?",
+      "options": {
+        "A": "8",
+        "B": "6",
+        "C": "4",
+        "D": "7"
+      },
+      "answer": "B",
+      "explanation": "Use inclusion-exclusion. Sets containing A: 2^2 = 4. Sets containing B: 2^2 = 4. Sets containing both A and B were counted twice: 2^1 = 2. Total 4 + 4 - 2 = 6: {A}, {B}, {A,B}, {A,C}, {B,C}, {A,B,C}.",
+      "why": {
+        "A": "8 adds 4 + 4 and counts {A,B} and {A,B,C} twice.",
+        "B": "Correct: 4 + 4 - 2 = 6 super keys.",
+        "C": "4 counts only the sets that contain A and forgets the key B.",
+        "D": "7 counts every non-empty subset, but {C} alone is not a super key."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Rental(car_id, customer_id, start_date, return_date, fee). Business rule: a car can start at most one rental on a given date, and the same customer may rent the same car many times. Which set is a candidate key?",
+      "options": {
+        "A": "{car_id, customer_id}",
+        "B": "{car_id, customer_id, start_date}",
+        "C": "{car_id, start_date}",
+        "D": "{customer_id, start_date}"
+      },
+      "answer": "C",
+      "explanation": "The rule says (car_id, start_date) never repeats, so it is a super key. Removing either part breaks it: a car is rented on many dates, and many cars start on the same date. So it is minimal and a candidate key. Adding customer_id gives a super key that is not minimal.",
+      "why": {
+        "A": "The same customer may rent the same car many times, so this pair repeats.",
+        "B": "This is unique, but customer_id is a passenger, so it is not minimal.",
+        "C": "Correct: the rule makes this pair unique, and neither part is unique alone.",
+        "D": "Nothing stops one customer renting two cars that start on the same day."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Today R(A, B, C) holds exactly these rows: (1, x, 10), (2, y, 10), (3, x, 20), (1, z, 30). No business rules are known. Which conclusion can you draw from this data alone?",
+      "options": {
+        "A": "{A, B} is a candidate key of R",
+        "B": "{C} is a candidate key of R",
+        "C": "{B, C} must be the primary key",
+        "D": "{A} cannot be a key of R"
+      },
+      "answer": "D",
+      "explanation": "Data can disprove a key but cannot prove one. A = 1 appears twice, so {A} is certainly not a key. {A, B} and {B, C} are unique in today's rows, but a future row could repeat them, so the data cannot make them keys. C repeats (10 appears twice), so {C} is not a key either.",
+      "why": {
+        "A": "Being unique in four rows today does not guarantee uniqueness in every future state.",
+        "B": "C = 10 appears in two rows, so {C} is not even unique today.",
+        "C": "Choosing a primary key needs the business rules; the data cannot force this choice.",
+        "D": "Correct: A = 1 appears in two rows, which proves {A} is not unique."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Before adding PRIMARY KEY (student_id, class_date) to Attendance, a DBA runs the query below. Attendance holds (5, '2026-03-02', 'P'), (7, '2026-03-02', 'P'), (7, '2026-03-02', 'A'), (7, '2026-03-03', 'P'), (5, '2026-03-03', 'A'). What does the query return?",
+      "code": "SELECT student_id, class_date, COUNT(*)\nFROM Attendance\nGROUP BY student_id, class_date\nHAVING COUNT(*) > 1;",
+      "lang": "sql",
+      "options": {
+        "A": "One row: 7 | 2026-03-02 | 2",
+        "B": "One row: 7 | 2026-03-03 | 2",
+        "C": "Two rows: 7 | 2026-03-02 | 2 and 5 | 2026-03-02 | 2",
+        "D": "One row: 7 | 3 (student 7 appears 3 times)"
+      },
+      "answer": "A",
+      "explanation": "The query groups rows by the proposed key pair and keeps groups with more than one row. Student 7 on 2026-03-02 appears twice (P and A), so that pair is a duplicate. Every other pair appears once, so only that group is returned, and the PRIMARY KEY cannot be added until it is fixed.",
+      "why": {
+        "A": "Correct: (7, 2026-03-02) is the only pair that appears twice.",
+        "B": "Student 7 has only one row on 2026-03-03.",
+        "C": "Student 5 has one row on each date; only student 7 clashes on 03-02.",
+        "D": "The grouping is by the pair, not by student_id alone, so 7's three rows are not one group."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "The sample tables are loaded: Department(dept_id, dept_name) = (1, HR), (2, IT), (3, Sales); Employee(emp_id, name, dept_id, salary) = (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Foreign keys are enforced. Employee.dept_id is declared ON DELETE SET NULL. What does the final query return?",
+      "code": "DELETE FROM Department WHERE dept_id = 2;\nSELECT name FROM Employee WHERE dept_id IS NULL ORDER BY name;",
+      "lang": "sql",
+      "options": {
+        "A": "Ali, Sara",
+        "B": "Ali, Sara, Zoya",
+        "C": "Zoya",
+        "D": "No rows, because Ali and Sara were deleted"
+      },
+      "answer": "B",
+      "explanation": "Deleting department 2 triggers SET NULL on its children, so Ali's and Sara's dept_id become NULL. Zoya's dept_id was already NULL. The query lists every NULL dept_id in name order: Ali, Sara, Zoya.",
+      "why": {
+        "A": "This forgets Zoya, whose dept_id was NULL before the delete.",
+        "B": "Correct: Ali and Sara become NULL and Zoya was NULL already.",
+        "C": "This assumes the delete did not touch Ali and Sara; SET NULL changes them.",
+        "D": "Deleting the children is what CASCADE does; SET NULL keeps the rows."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "The sample tables are loaded: Department(dept_id, dept_name) = (1, HR), (2, IT), (3, Sales); Employee(emp_id, name, dept_id, salary) = (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Foreign keys are enforced. Employee.dept_id is declared ON UPDATE CASCADE. What does the final query return?",
+      "code": "UPDATE Department SET dept_id = 10 WHERE dept_id = 1;\nSELECT emp_id FROM Employee WHERE dept_id = 10 ORDER BY emp_id;",
+      "lang": "sql",
+      "options": {
+        "A": "No rows",
+        "B": "101 and 102",
+        "C": "103 and 105",
+        "D": "The UPDATE fails because employees use department 1"
+      },
+      "answer": "C",
+      "explanation": "ON UPDATE CASCADE copies a change of the parent's key into every child row. HR's key changes from 1 to 10, so Omar (103) and Hina (105), who had dept_id 1, now have dept_id 10. The query returns 103 and 105.",
+      "why": {
+        "A": "No rows would mean the children kept the old value 1; CASCADE updates them.",
+        "B": "101 and 102 are in department 2, which was not changed.",
+        "C": "Correct: the new key 10 is cascaded to Omar and Hina.",
+        "D": "Blocking the update is RESTRICT / NO ACTION; this key says CASCADE."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "The sample tables are loaded: Department(dept_id, dept_name) = (1, HR), (2, IT), (3, Sales); Employee(emp_id, name, dept_id, salary) = (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Foreign keys are enforced. Employee.dept_id has no ON DELETE clause, so the default action applies. What happens when this statement runs?",
+      "code": "DELETE FROM Department WHERE dept_id = 1;",
+      "lang": "sql",
+      "options": {
+        "A": "It succeeds and Omar and Hina get dept_id NULL",
+        "B": "It succeeds and Omar and Hina are deleted too",
+        "C": "It succeeds and leaves Omar and Hina with dept_id 1",
+        "D": "It fails, because Omar and Hina still refer to dept 1"
+      },
+      "answer": "D",
+      "explanation": "With no ON DELETE clause the default is NO ACTION (behaving like RESTRICT): a parent row that still has children cannot be deleted. Omar (103) and Hina (105) refer to department 1, so the DELETE is rejected and nothing changes. SET NULL or CASCADE happen only when they are declared.",
+      "why": {
+        "A": "SET NULL happens only when ON DELETE SET NULL is declared.",
+        "B": "Deleting the children happens only with ON DELETE CASCADE.",
+        "C": "Leaving dept_id 1 would create orphans, which referential integrity forbids.",
+        "D": "Correct: the default blocks deleting a parent that still has children."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "The sample tables are loaded: Department(dept_id, dept_name) = (1, HR), (2, IT), (3, Sales); Employee(emp_id, name, dept_id, salary) = (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Foreign keys are enforced. Employee.dept_id has no ON DELETE clause (default NO ACTION). What does the final query return?",
+      "code": "DELETE FROM Department WHERE dept_id = 3;\nSELECT COUNT(*) FROM Department;",
+      "lang": "sql",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "0",
+        "D": "1"
+      },
+      "answer": "A",
+      "explanation": "NO ACTION / RESTRICT blocks a delete only when child rows refer to the parent. Department 3 (Sales) has no employees, so nothing refers to it and the delete succeeds. Department goes from 3 rows to 2.",
+      "why": {
+        "A": "Correct: Sales has no children, so it is deleted and 2 rows remain.",
+        "B": "3 assumes RESTRICT blocks every delete; it blocks only parents with children.",
+        "C": "The WHERE clause deletes only dept 3, not the whole table.",
+        "D": "Only one department is deleted, so 2 rows remain, not 1."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Employee.dept_id is a foreign key to Department.dept_id. Which operation can never break referential integrity?",
+      "options": {
+        "A": "Inserting an Employee row",
+        "B": "Deleting an Employee row",
+        "C": "Deleting a Department row",
+        "D": "Changing a Department's dept_id"
+      },
+      "answer": "B",
+      "explanation": "Referential integrity breaks only when a child points to a parent that does not exist. Removing a child (Employee) row cannot leave anything pointing nowhere, so it is always safe. Inserting a child can use a missing parent, and deleting or re-keying a parent can leave children orphaned, so those are checked.",
+      "why": {
+        "A": "The new row's dept_id might not exist in Department, so inserts are checked.",
+        "B": "Correct: removing a child leaves no dangling reference behind.",
+        "C": "Employees may still refer to the deleted department, so the ON DELETE rule applies.",
+        "D": "Employees holding the old dept_id would become orphans, so the ON UPDATE rule applies."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Orders holds order 1 and Payment holds (1, 1, 5000). What happens when the DELETE runs?",
+      "code": "CREATE TABLE Orders (order_id INT PRIMARY KEY);\nCREATE TABLE Payment (pay_id INT PRIMARY KEY, order_id INT NOT NULL REFERENCES Orders(order_id) ON DELETE SET NULL, amount INT);\nINSERT INTO Orders VALUES (1);\nINSERT INTO Payment VALUES (1, 1, 5000);\nDELETE FROM Orders WHERE order_id = 1;",
+      "lang": "sql",
+      "options": {
+        "A": "It succeeds and the payment's order_id becomes NULL",
+        "B": "It succeeds and the payment row is deleted with the order",
+        "C": "It fails: SET NULL cannot write NULL into a NOT NULL column",
+        "D": "It succeeds and the payment keeps order_id 1 as it was"
+      },
+      "answer": "C",
+      "explanation": "ON DELETE SET NULL tries to set Payment.order_id to NULL, but that column is declared NOT NULL. The two rules conflict, so the delete is rejected and the order stays. The design should use RESTRICT or CASCADE, or drop NOT NULL.",
+      "why": {
+        "A": "NULL cannot be stored in a NOT NULL column, whatever the ON DELETE rule says.",
+        "B": "Deleting the child is CASCADE; the key says SET NULL.",
+        "C": "Correct: the NOT NULL rule stops the SET NULL action, so the delete fails.",
+        "D": "Keeping 1 would leave an orphan; the DBMS never ignores the rule silently."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "The sample tables are loaded: Department(dept_id, dept_name) = (1, HR), (2, IT), (3, Sales); Employee(emp_id, name, dept_id, salary) = (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Foreign keys are enforced. Employee.dept_id is declared DEFAULT 3 with ON DELETE SET DEFAULT. What does the final query return?",
+      "code": "DELETE FROM Department WHERE dept_id = 2;\nSELECT COUNT(*) FROM Employee WHERE dept_id = 3;",
+      "lang": "sql",
+      "options": {
+        "A": "0",
+        "B": "3",
+        "C": "1",
+        "D": "2"
+      },
+      "answer": "D",
+      "explanation": "Deleting IT (2) sets each child's dept_id to the column default, 3. Ali and Sara move to Sales, and that is valid because department 3 exists. Nobody was in Sales before, so the count is 2. Zoya keeps NULL because she was never a child of department 2.",
+      "why": {
+        "A": "0 assumes the children were deleted or nulled; SET DEFAULT moves them to 3.",
+        "B": "3 wrongly counts Zoya, whose NULL dept_id is not changed by this delete.",
+        "C": "Both IT employees are moved, not just one.",
+        "D": "Correct: Ali and Sara are moved to the default department 3."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "The sample tables are loaded: Department(dept_id, dept_name) = (1, HR), (2, IT), (3, Sales); Employee(emp_id, name, dept_id, salary) = (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Foreign keys are enforced. Dependent(dep_id, emp_id) holds (1, 101), (2, 103), (3, 105), and both Employee.dept_id and Dependent.emp_id are declared ON DELETE CASCADE. What does the final query return?",
+      "code": "DELETE FROM Department WHERE dept_id = 1;\nSELECT COUNT(*) FROM Dependent;",
+      "lang": "sql",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "2",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": "Deleting HR (1) cascades to its employees, Omar (103) and Hina (105). Deleting those employees cascades again to their dependents, rows 2 and 3. Only dependent 1, who belongs to Ali (101, IT), is left, so the count is 1.",
+      "why": {
+        "A": "Correct: the cascade reaches two levels down, leaving only Ali's dependent.",
+        "B": "3 assumes the cascade stops at Employee; it continues to Dependent.",
+        "C": "Both HR employees have a dependent, so two rows go, not one.",
+        "D": "Ali's dependent is in IT, which was not deleted."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In standard SQL, why is this table definition rejected? Department has dept_id as PRIMARY KEY, and dept_name has no UNIQUE constraint.",
+      "code": "CREATE TABLE Employee (\n    emp_id    INT PRIMARY KEY,\n    dept_name VARCHAR(30),\n    FOREIGN KEY (dept_name) REFERENCES Department(dept_name)\n);",
+      "lang": "sql",
+      "options": {
+        "A": "A foreign key column must have the same name as the PK",
+        "B": "A foreign key must refer to a PRIMARY KEY or UNIQUE column",
+        "C": "A foreign key column must be declared NOT NULL first",
+        "D": "A foreign key must always be the child's own primary key"
+      },
+      "answer": "B",
+      "explanation": "A foreign key must point at exactly one parent row, so the referenced column must be guaranteed unique: a PRIMARY KEY or a UNIQUE (candidate key) column. dept_name has no UNIQUE constraint, so two departments could share a name and the reference would be ambiguous. Column names do not have to match, and a foreign key may be NULL.",
+      "why": {
+        "A": "FK and PK names may differ; only the types must be compatible.",
+        "B": "Correct: the referenced column must be guaranteed unique.",
+        "C": "Foreign keys may be NULL unless the designer adds NOT NULL.",
+        "D": "A foreign key is usually an ordinary column of the child, not its primary key."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Enrolment has PRIMARY KEY (student_id, course_id, semester). A new table Grade(student_id, course_id, semester, marks) must refer to one enrolment. Which declaration is correct?",
+      "options": {
+        "A": "Three FKs: student_id REFERENCES Enrolment(student_id), and the same for course_id and semester",
+        "B": "FOREIGN KEY (student_id) REFERENCES Enrolment(student_id, course_id, semester)",
+        "C": "FOREIGN KEY (student_id, course_id, semester) REFERENCES Enrolment(student_id, course_id, semester)",
+        "D": "FOREIGN KEY (marks) REFERENCES Enrolment(student_id, course_id, semester)"
+      },
+      "answer": "C",
+      "explanation": "The parent key is composite, so the foreign key must be composite too, with the same number of columns in the same order. Only the full triple is unique in Enrolment; student_id alone repeats, so three single-column foreign keys would point at no unique column. The column list on each side must match in count and type.",
+      "why": {
+        "A": "Each single column repeats in Enrolment, so it is not a key that can be referenced.",
+        "B": "One column cannot reference a three-column key; the counts must match.",
+        "C": "Correct: a composite key is referenced by a composite foreign key, column for column.",
+        "D": "marks is a measurement, not the identifier of the enrolment."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "The sample tables are loaded: Department(dept_id, dept_name) = (1, HR), (2, IT), (3, Sales); Employee(emp_id, name, dept_id, salary) = (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Foreign keys are enforced. What are the degree and cardinality of the result of SELECT emp_id, name FROM Employee WHERE salary > 40000?",
+      "code": "SELECT emp_id, name FROM Employee WHERE salary > 40000;",
+      "lang": "sql",
+      "options": {
+        "A": "Degree 4, cardinality 3",
+        "B": "Degree 2, cardinality 4",
+        "C": "Degree 3, cardinality 2",
+        "D": "Degree 2, cardinality 3"
+      },
+      "answer": "D",
+      "explanation": "A query result is also a relation. It has 2 columns (emp_id, name), so degree 2. Salaries above 40000 are Ali 50000, Sara 70000 and Hina 45000; Omar's 40000 is not greater than 40000. So the cardinality is 3.",
+      "why": {
+        "A": "The result has only the 2 selected columns, not all 4 table columns.",
+        "B": "Omar's 40000 fails > 40000; it would count only with >= 40000.",
+        "C": "This swaps degree and cardinality: 2 columns and 3 rows.",
+        "D": "Correct: 2 selected columns and 3 rows with salary above 40000."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Enrolment(student_id, course_id, grade) has PRIMARY KEY (student_id, course_id) and already holds (5, 'CS101', 'A'). In standard SQL, which INSERT is rejected?",
+      "options": {
+        "A": "(5, NULL, 'B')",
+        "B": "(6, 'CS101', 'B')",
+        "C": "(5, 'CS102', NULL)",
+        "D": "(7, 'CS103', 'A')"
+      },
+      "answer": "A",
+      "explanation": "Entity integrity applies to every column of a composite primary key, so course_id cannot be NULL even though student_id is filled. (5, NULL, 'B') is rejected. The others have both key parts filled and form new pairs; grade is not a key, so it may be NULL or repeat.",
+      "why": {
+        "A": "Correct: part of the composite primary key would be NULL.",
+        "B": "(6, CS101) is a new pair; course_id may repeat across students.",
+        "C": "(5, CS102) is a new pair, and a NULL grade is fine because grade is not a key.",
+        "D": "(7, CS103) is new, and grade 'A' may repeat."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Customer(id PRIMARY KEY, email UNIQUE) already holds a row whose email is NULL. In which DBMS is a second row with a NULL email rejected by default?",
+      "options": {
+        "A": "PostgreSQL",
+        "B": "Microsoft SQL Server",
+        "C": "MySQL with the InnoDB engine",
+        "D": "SQLite"
+      },
+      "answer": "B",
+      "explanation": "NULL means unknown, so most systems treat two NULLs as not equal and allow many NULLs in a UNIQUE column: PostgreSQL, MySQL and SQLite all accept the second row. SQL Server treats NULLs as equal for a UNIQUE constraint, so it allows only one NULL. This is why the guide says a unique key may allow one NULL, depending on the DBMS.",
+      "why": {
+        "A": "PostgreSQL treats NULLs as distinct in UNIQUE by default, so it accepts many.",
+        "B": "Correct: SQL Server's UNIQUE constraint allows only one NULL.",
+        "C": "MySQL's UNIQUE index allows any number of NULLs.",
+        "D": "SQLite treats each NULL as distinct in a UNIQUE column."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Patient uses an auto-increment patient_id as its primary key. The same person was registered twice and now has two ids. What design change prevents this in future?",
+      "options": {
+        "A": "Change the key to (patient_id, name) as a composite",
+        "B": "Create an extra index on the patient_id column",
+        "C": "Add a UNIQUE constraint on the patient's CNIC",
+        "D": "Declare patient_id with ON DELETE CASCADE rules"
+      },
+      "answer": "C",
+      "explanation": "A surrogate key is always unique, so it cannot notice that two rows describe the same person; each registration simply gets a new number. Uniqueness of the real person must be enforced on a natural identifier such as CNIC with UNIQUE. Making the key wider or adding an index on patient_id changes nothing, because patient_id is already unique.",
+      "why": {
+        "A": "A wider key is still unique for both rows, since the ids differ; duplicates still pass.",
+        "B": "patient_id already has a unique index as the primary key; another index adds nothing.",
+        "C": "Correct: a UNIQUE natural identifier rejects the second registration.",
+        "D": "Referential actions apply to foreign keys and deletes; they do not stop duplicates."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "R has degree 3 and cardinality 10. S has degree 4 and cardinality 6. What are the degree and cardinality of the Cartesian product R x S?",
+      "options": {
+        "A": "Degree 12, cardinality 16",
+        "B": "Degree 7, cardinality 16",
+        "C": "Degree 12, cardinality 60",
+        "D": "Degree 7, cardinality 60"
+      },
+      "answer": "D",
+      "explanation": "Each tuple of R x S joins one tuple of R with one tuple of S, so it has all the columns of both: 3 + 4 = 7. Every R row is paired with every S row, so there are 10 x 6 = 60 rows. Degrees add; cardinalities multiply.",
+      "why": {
+        "A": "Degrees add and cardinalities multiply; this does the opposite.",
+        "B": "Cardinalities multiply (10 x 6), they do not add.",
+        "C": "Degrees add (3 + 4); columns are not multiplied.",
+        "D": "Correct: 3 + 4 columns and 10 x 6 rows."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D) has exactly two candidate keys: {A, B} and {C}. How many super keys does R have?",
+      "options": {
+        "A": "10",
+        "B": "12",
+        "C": "8",
+        "D": "6"
+      },
+      "answer": "A",
+      "explanation": "Sets containing {A, B}: A and B fixed, C and D free, 2^2 = 4. Sets containing C: C fixed, A, B, D free, 2^3 = 8. Sets containing both A, B and C: only D free, 2^1 = 2, and they were counted twice. Total 4 + 8 - 2 = 10.",
+      "why": {
+        "A": "Correct: 4 + 8 - 2 = 10 super keys.",
+        "B": "12 adds 4 + 8 without removing the 2 sets counted twice.",
+        "C": "8 counts only the sets that contain C and forgets the key {A, B}.",
+        "D": "6 subtracts the overlap from 8 but forgets the 4 sets containing {A, B}."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What is the largest number of candidate keys a relation with 4 attributes can have?",
+      "options": {
+        "A": "4",
+        "B": "6",
+        "C": "15",
+        "D": "16"
+      },
+      "answer": "B",
+      "explanation": "Candidate keys are minimal, so no candidate key can contain another. The biggest family of subsets where none contains another is all subsets of half the size (Sperner's theorem): C(4, 2) = 6, for example {A,B}, {A,C}, {A,D}, {B,C}, {B,D}, {C,D}. Single-attribute keys would give only 4.",
+      "why": {
+        "A": "4 single-attribute keys is possible, but 2-attribute keys allow more.",
+        "B": "Correct: all 2-attribute sets, C(4, 2) = 6, can be candidate keys together.",
+        "C": "15 counts all non-empty subsets, but a candidate key cannot contain another one.",
+        "D": "16 is 2^4, every subset including the empty set."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D) has the functional dependencies A -> B, B -> C and C -> A, and nothing determines D. How many candidate keys does R have?",
+      "options": {
+        "A": "1",
+        "B": "4",
+        "C": "3",
+        "D": "2"
+      },
+      "answer": "C",
+      "explanation": "D appears on no right-hand side, so every key must contain D. A, B and C determine each other in a cycle, so any one of them plus D reaches everything: {A,D}+ = {A,B,C,D}, and the same for {B,D} and {C,D}. D alone reaches only D. So the candidate keys are {A,D}, {B,D} and {C,D}: 3.",
+      "why": {
+        "A": "Each of A, B and C closes the cycle with D, so there are three keys, not one.",
+        "B": "{D} alone is not a key, because it determines only itself.",
+        "C": "Correct: {A,D}, {B,D} and {C,D} are each minimal keys.",
+        "D": "Every one of A, B and C works with D, which gives three keys."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D, E) has the functional dependencies AB -> C, C -> D and D -> E. Which set is a candidate key?",
+      "options": {
+        "A": "{A, B, C}",
+        "B": "{C, D}",
+        "C": "{A}",
+        "D": "{A, B}"
+      },
+      "answer": "D",
+      "explanation": "Compute closures. {A,B}+: AB -> C gives C, C -> D gives D, D -> E gives E, so {A,B}+ = {A,B,C,D,E}. Neither {A}+ = {A} nor {B}+ = {B} reaches everything, so {A,B} is minimal. {A,B,C} is a super key with an extra C, and {C,D}+ = {C,D,E} misses A and B.",
+      "why": {
+        "A": "This is a super key, but C can be removed, so it is not minimal.",
+        "B": "{C,D}+ is {C,D,E}; nothing derives A or B from it.",
+        "C": "{A}+ is only {A}; no dependency has A alone on the left side.",
+        "D": "Correct: AB determines all five attributes and neither A nor B alone does."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Staff(emp_id PK, manager_id) holds (1, NULL), (2, 1), (3, 2), (4, 1), (5, NULL). manager_id references Staff(emp_id) ON DELETE CASCADE. What does the final query return?",
+      "code": "DELETE FROM Staff WHERE emp_id = 1;\nSELECT COUNT(*) FROM Staff;",
+      "lang": "sql",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "4"
+      },
+      "answer": "A",
+      "explanation": "Deleting 1 cascades to its direct reports 2 and 4. Deleting 2 cascades again to 3, who reports to 2. Only 5, who has no manager, is not in the chain, so 1 row remains.",
+      "why": {
+        "A": "Correct: 1, 2, 4 and then 3 are deleted, leaving only 5.",
+        "B": "2 assumes the cascade stops one level down and keeps 3.",
+        "C": "3 deletes only employee 1 and one report.",
+        "D": "4 deletes only employee 1; CASCADE also removes the rows that refer to it."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "The sample tables are loaded: Department(dept_id, dept_name) = (1, HR), (2, IT), (3, Sales); Employee(emp_id, name, dept_id, salary) = (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Foreign keys are enforced. Employee.dept_id is ON DELETE CASCADE, but Dependent(dep_id, emp_id) refers to Employee with no ON DELETE clause (NO ACTION). Dependent holds (1, 103). What is the effect of the DELETE?",
+      "code": "DELETE FROM Department WHERE dept_name = 'HR';",
+      "lang": "sql",
+      "options": {
+        "A": "HR, Omar and Hina are deleted, and dependent 1 is kept as is",
+        "B": "It fails, and Department, Employee and Dependent keep all rows",
+        "C": "HR and Hina are deleted, while Omar stays because of his dependent",
+        "D": "HR is deleted, and Omar and Hina keep dept_id 1 as orphans"
+      },
+      "answer": "B",
+      "explanation": "The cascade would delete Omar (103), but dependent 1 still refers to Omar, and that link blocks the delete. One blocked link makes the whole statement fail, and a statement either succeeds completely or has no effect, so nothing is removed from any table. To allow it, Dependent would also need CASCADE (or the dependent must be removed first).",
+      "why": {
+        "A": "Keeping dependent 1 would leave it pointing at a deleted employee, which NO ACTION forbids.",
+        "B": "Correct: the blocked link stops the whole statement, so no table changes.",
+        "C": "A statement is not applied row by row with partial results; it fails as a whole.",
+        "D": "CASCADE never leaves orphans; the children are deleted or the statement fails."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Enrolment(student_id, course_id) has foreign keys to Student and Course, and foreign keys are enforced. In which order should the three tables be loaded with data?",
+      "options": {
+        "A": "Enrolment first, then Student, then finally Course",
+        "B": "Course first, then Enrolment, then finally Student",
+        "C": "Student and Course first (either order), then Enrolment",
+        "D": "Any order works, because keys are checked at the end"
+      },
+      "answer": "C",
+      "explanation": "An Enrolment row is accepted only if its student_id and course_id already exist in the parents. So both parent tables must be loaded before the child. Student and Course do not refer to each other, so either of them can go first; deleting or dropping runs in the reverse order, child first.",
+      "why": {
+        "A": "Enrolment rows would refer to students and courses that do not exist yet.",
+        "B": "Enrolment would be loaded before its Student parents exist.",
+        "C": "Correct: parents first, then the child that refers to both.",
+        "D": "Normal foreign keys are checked on each statement, not saved up until the end."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Employee.dept_id references Department, and Department.manager_id references Employee. Both foreign keys are NOT NULL and checked immediately. Both tables are empty. What is the cleanest way to insert the first department and its manager?",
+      "options": {
+        "A": "Insert the department row first, because a parent can always be inserted",
+        "B": "Insert the employee row first, because a child can always be inserted",
+        "C": "Drop both primary keys, insert the rows, then add the keys back again",
+        "D": "Make one foreign key nullable (or deferred), insert both rows, then fill it"
+      },
+      "answer": "D",
+      "explanation": "Each new row needs the other row to exist already, and neither may wait as NULL, so no order works. Allowing NULL in one key (or making the check deferred until COMMIT) lets you insert one row, insert the other, then update the first. Removing primary keys would throw away entity integrity and still not satisfy the foreign keys.",
+      "why": {
+        "A": "Department is also a child here: its manager_id must already exist in Employee.",
+        "B": "Employee needs an existing dept_id, and NOT NULL forbids leaving it empty.",
+        "C": "The cycle is between foreign keys; dropping primary keys does not fix it and harms integrity.",
+        "D": "Correct: breaking the cycle with a nullable or deferred key allows a valid order."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Pick the best ON DELETE rule for each link. (a) OrderLine -> Order: lines mean nothing without their order. (b) Ticket -> Agent: when an agent leaves, tickets stay but become unassigned. (c) Invoice -> Customer: invoices must never be lost.",
+      "options": {
+        "A": "(a) CASCADE, (b) SET NULL, (c) RESTRICT",
+        "B": "(a) SET NULL, (b) CASCADE, (c) RESTRICT",
+        "C": "(a) CASCADE, (b) RESTRICT, (c) SET NULL",
+        "D": "(a) RESTRICT, (b) SET NULL, (c) CASCADE"
+      },
+      "answer": "A",
+      "explanation": "Order lines depend completely on their order, so deleting the order should delete them (CASCADE). Tickets must survive but lose their agent, which is exactly SET NULL (with a nullable agent_id). Invoices must never disappear, so deleting a customer who has invoices must be blocked (RESTRICT).",
+      "why": {
+        "A": "Correct: delete dependants, unassign tickets, and protect invoices.",
+        "B": "Lines without an order are meaningless, and CASCADE would delete tickets when an agent leaves.",
+        "C": "RESTRICT would stop agents leaving, and SET NULL would leave invoices with no customer.",
+        "D": "CASCADE on invoices deletes exactly the records that must never be lost."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A student wants a composite key on (student_id, course_id) and writes the SQL below. What happens?",
+      "code": "CREATE TABLE Enrolment (\n    student_id INT PRIMARY KEY,\n    course_id  CHAR(6) PRIMARY KEY,\n    grade      CHAR(2)\n);",
+      "lang": "sql",
+      "options": {
+        "A": "It works and makes (student_id, course_id) a composite key",
+        "B": "It fails: one table cannot have two PRIMARY KEY clauses",
+        "C": "It works and makes student_id and course_id each unique",
+        "D": "It works but the DBMS ignores the second PRIMARY KEY"
+      },
+      "answer": "B",
+      "explanation": "Writing PRIMARY KEY on two columns asks for two primary keys, and a table has exactly one, so the statement is rejected. A composite primary key is declared once as a table constraint: PRIMARY KEY (student_id, course_id). Even if two single-column keys were allowed, they would mean something different from one composite key.",
+      "why": {
+        "A": "Column-level PRIMARY KEY on two columns does not combine them into one key.",
+        "B": "Correct: a table has one primary key; the composite form is PRIMARY KEY (a, b).",
+        "C": "That would be two separate keys, and it would wrongly stop a student taking two courses.",
+        "D": "The DBMS reports an error; it does not silently keep the first key."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Foreign key checks were switched off during a bulk load, so Employee now holds (101, Ali, 2), (104, Zoya, NULL) and (106, Bilal, 9), while Department has only depts 1, 2 and 3. What does this query return?",
+      "code": "SELECT e.name\nFROM Employee e LEFT JOIN Department d ON e.dept_id = d.dept_id\nWHERE d.dept_id IS NULL AND e.dept_id IS NOT NULL;",
+      "lang": "sql",
+      "options": {
+        "A": "Zoya",
+        "B": "Zoya and Bilal",
+        "C": "Bilal",
+        "D": "No rows"
+      },
+      "answer": "C",
+      "explanation": "The LEFT JOIN keeps every employee and gives NULL Department columns where no department matches. That happens for Zoya (her dept_id is NULL) and Bilal (dept 9 does not exist). The extra condition e.dept_id IS NOT NULL removes Zoya, whose NULL is allowed, leaving Bilal, the true orphan.",
+      "why": {
+        "A": "Zoya's NULL dept_id is allowed, and the IS NOT NULL condition removes her.",
+        "B": "Without the IS NOT NULL condition both would appear, but it is in the query.",
+        "C": "Correct: only Bilal has a non-NULL dept_id with no matching parent.",
+        "D": "Bilal's dept 9 has no parent, so the LEFT JOIN gives NULLs for him."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Before adding UNIQUE on email, a DBA counts duplicates with the query below. Customer's emails are 'a@x.pk', 'b@x.pk', 'a@x.pk', NULL, NULL. What does the query return?",
+      "code": "SELECT COUNT(*) - COUNT(DISTINCT email) FROM Customer;",
+      "lang": "sql",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "0",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "COUNT(*) counts all 5 rows, including the two NULL emails. COUNT(DISTINCT email) ignores NULLs and counts a@x.pk and b@x.pk: 2. So 5 - 2 = 3, even though only one real duplicate exists. The NULL rows inflate the result; COUNT(email) - COUNT(DISTINCT email) = 3 - 2 = 1 would be the right check.",
+      "why": {
+        "A": "1 is the real number of extra copies, but this query counts the NULLs too.",
+        "B": "2 would need COUNT(DISTINCT) to count NULL as a value; it skips NULLs.",
+        "C": "0 would mean no repeats, but a@x.pk appears twice.",
+        "D": "Correct: 5 - 2 = 3, because COUNT(*) counts the NULL rows."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Timetable(room, day, period, teacher, course). Rules: a room holds at most one class in a given day and period, and a teacher teaches at most one class in a given day and period. Which sets are the candidate keys?",
+      "options": {
+        "A": "{room, day, period} and {teacher, day, period}",
+        "B": "Only {room, day, period}, the natural primary key",
+        "C": "{room, teacher} and {day, period, course}",
+        "D": "{day, period} alone, since it fixes the class"
+      },
+      "answer": "A",
+      "explanation": "The first rule makes (room, day, period) unique; the second makes (teacher, day, period) unique. Each is minimal: dropping day or period allows repeats over the week, and dropping room or teacher allows many classes at the same time. Both are candidate keys; one becomes the primary key and the other an alternate key.",
+      "why": {
+        "A": "Correct: each rule gives a minimal unique triple.",
+        "B": "The teacher rule gives a second candidate key, which must be enforced too.",
+        "C": "A room and teacher meet many times a week, and many courses share a time.",
+        "D": "Many rooms are busy in the same day and period, so this pair repeats."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Vehicle has two candidate keys: reg_no (changes if the car is re-registered in another province) and chassis_no (stamped at the factory, never changes). Which is the strongest reason to choose chassis_no as the primary key?",
+      "options": {
+        "A": "It has more characters, so it is more unique than reg_no",
+        "B": "Its value never changes for the life of the vehicle",
+        "C": "It is a natural key, so it needs no NOT NULL constraint",
+        "D": "It lets the DBMS store rows in order of manufacture"
+      },
+      "answer": "B",
+      "explanation": "A primary key is copied into every foreign key that refers to it, so it should be stable. If reg_no were the key, re-registering a car would force updates in every child table (or ON UPDATE CASCADE everywhere). chassis_no never changes, so references stay valid; reg_no can still be kept UNIQUE as an alternate key.",
+      "why": {
+        "A": "Both values are unique; length does not make a value more unique.",
+        "B": "Correct: a stable key never forces changes in the tables that refer to it.",
+        "C": "Every primary key must be NOT NULL, natural or not.",
+        "D": "A relation has no row order; the key choice does not set a storage order."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Why do schemas whose primary keys are surrogate (auto-increment) ids rarely need ON UPDATE CASCADE?",
+      "options": {
+        "A": "Auto-increment columns cannot be used as foreign key targets",
+        "B": "CASCADE applies to deletes only, so it cannot apply to updates",
+        "C": "Surrogate values have no meaning, so they never need changing",
+        "D": "Surrogate keys are never copied into any other table's columns"
+      },
+      "answer": "C",
+      "explanation": "ON UPDATE CASCADE exists to carry a changed parent key into its children. A surrogate id carries no business meaning, so no real-world event (a new email, a re-registration) ever forces it to change. With nothing to cascade, the clause is rarely needed.",
+      "why": {
+        "A": "Surrogate ids are the most common foreign key targets.",
+        "B": "ON UPDATE CASCADE exists as well as ON DELETE CASCADE.",
+        "C": "Correct: if the key never changes, there is no update to cascade.",
+        "D": "Foreign keys copy surrogate ids into child tables all the time."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "An online shop uses the customer's CNIC as the primary key of Customer. It is copied as a foreign key into Orders, Payments, Reviews and the order URLs. What is the main security concern with this design?",
+      "options": {
+        "A": "CNIC values are too long to be used as a primary key at all",
+        "B": "A foreign key cannot refer to a column that holds text values",
+        "C": "CNIC numbers may repeat, so the primary key will often clash",
+        "D": "A national ID number is copied into many tables, logs and URLs"
+      },
+      "answer": "D",
+      "explanation": "A primary key spreads into every child table, index, export, log line and URL that refers to the row. Using a sensitive identifier such as a CNIC as the key copies personal data everywhere and makes it easy to leak or guess. A meaningless surrogate customer_id as the key, with the CNIC stored once (protected and UNIQUE), limits the exposure.",
+      "why": {
+        "A": "Length is a size concern, not a security one, and 13 digits is a valid key length.",
+        "B": "Foreign keys may refer to text keys; only the types must be compatible.",
+        "C": "CNICs are issued uniquely, so clashes are not the concern here.",
+        "D": "Correct: the key spreads sensitive personal data wherever it is referenced."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "The sample tables are loaded: Department(dept_id, dept_name) = (1, HR), (2, IT), (3, Sales); Employee(emp_id, name, dept_id, salary) = (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Foreign keys are enforced. One statement inserts two rows: INSERT INTO Employee VALUES (106, 'Bilal', 3, 30000), (107, 'Asad', 9, 25000). What is COUNT(*) on Employee afterwards?",
+      "code": "INSERT INTO Employee VALUES (106, 'Bilal', 3, 30000), (107, 'Asad', 9, 25000);",
+      "lang": "sql",
+      "options": {
+        "A": "5, because the whole statement fails",
+        "B": "6, because only Bilal's valid row is kept",
+        "C": "7, because both rows are inserted",
+        "D": "6, because Asad gets dept_id NULL"
+      },
+      "answer": "A",
+      "explanation": "Asad's row refers to department 9, which does not exist, so it violates referential integrity. A single SQL statement is atomic: if any row fails, the whole statement is rolled back. Bilal's valid row is not kept either, so the table still has 5 rows.",
+      "why": {
+        "A": "Correct: one bad row makes the whole statement fail.",
+        "B": "A statement does not keep its valid rows when another row in it fails.",
+        "C": "Department 9 does not exist, so Asad's row cannot be accepted.",
+        "D": "The DBMS does not change a bad foreign key to NULL; it rejects the statement."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python program print? It uses SQLite through the sqlite3 module and never runs PRAGMA foreign_keys = ON.",
+      "code": "import sqlite3\ndb = sqlite3.connect(':memory:')\ndb.execute('CREATE TABLE dept (id INT PRIMARY KEY)')\ndb.execute('CREATE TABLE emp (id INT PRIMARY KEY, dept_id INT REFERENCES dept(id))')\ndb.execute('INSERT INTO emp VALUES (1, 99)')\nprint(db.execute('SELECT COUNT(*) FROM emp').fetchone()[0])",
+      "lang": "python",
+      "options": {
+        "A": "0",
+        "B": "1",
+        "C": "An IntegrityError traceback",
+        "D": "None"
+      },
+      "answer": "B",
+      "explanation": "SQLite parses REFERENCES clauses but does not enforce foreign keys unless PRAGMA foreign_keys = ON is run on the connection. So the orphan row (1, 99) is inserted even though dept 99 does not exist, and the count is 1. This is SQLite-specific; MySQL InnoDB, PostgreSQL and SQL Server would reject the insert.",
+      "why": {
+        "A": "0 assumes the insert was rejected, but enforcement is off by default in SQLite.",
+        "B": "Correct: with foreign keys off, SQLite stores the orphan row.",
+        "C": "An IntegrityError appears only after PRAGMA foreign_keys = ON.",
+        "D": "fetchone()[0] gives the number from COUNT(*), not None."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Booking(room, slot, user) has room in 4 rooms, slot in 8 time slots and user in 50 users. {room, slot} is the primary key. What is the largest cardinality Booking can have?",
+      "options": {
+        "A": "1600",
+        "B": "62",
+        "C": "32",
+        "D": "400"
+      },
+      "answer": "C",
+      "explanation": "Without keys, the limit would be 4 x 8 x 50 = 1600 tuples. But {room, slot} must be unique, so each (room, slot) pair can appear in at most one row, whoever the user is. There are 4 x 8 = 32 such pairs, so at most 32 rows.",
+      "why": {
+        "A": "1600 ignores the key; the key stops a pair repeating with a different user.",
+        "B": "62 adds the domain sizes (4 + 8 + 50) instead of multiplying the key's domains.",
+        "C": "Correct: the key allows one row per (room, slot) pair: 4 x 8 = 32.",
+        "D": "400 multiplies slots by users (8 x 50), but the key is on room and slot."
+      },
+      "topic": "Relational model and keys"
+    },
+    {
+      "id": "s02-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Item has no primary key and no UNIQUE constraint. The statements below run. What does the final query return?",
+      "code": "CREATE TABLE Item (code CHAR(3), price INT);\nINSERT INTO Item VALUES ('P01', 100);\nINSERT INTO Item VALUES ('P01', 100);\nSELECT COUNT(*) FROM Item;",
+      "lang": "sql",
+      "options": {
+        "A": "1",
+        "B": "0",
+        "C": "The second INSERT fails as a duplicate tuple",
+        "D": "2"
+      },
+      "answer": "D",
+      "explanation": "In the relational model a relation is a set and cannot hold duplicate tuples. A SQL table is a bag: without a PRIMARY KEY or UNIQUE constraint nothing stops identical rows, so both inserts succeed and COUNT(*) is 2. Declaring a key is what gives a SQL table the no-duplicates property.",
+      "why": {
+        "A": "1 is what a true relation (a set) would hold, but SQL tables allow duplicates without a key.",
+        "B": "Both inserts are valid, so the table is not empty.",
+        "C": "Duplicates are rejected only when a PRIMARY KEY or UNIQUE constraint exists.",
+        "D": "Correct: with no key declared, SQL stores both identical rows."
+      },
+      "topic": "Relational model and keys"
+    }
+  ]
+}

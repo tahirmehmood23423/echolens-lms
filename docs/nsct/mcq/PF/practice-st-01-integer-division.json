@@ -1,0 +1,1540 @@
+{
+  "course": "PF",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s01-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "cout << 25 / 4 << \" \" << 25 % 4;",
+      "lang": "cpp",
+      "options": {
+        "A": "6 1",
+        "B": "6.25 1",
+        "C": "6 0.25",
+        "D": "7 1"
+      },
+      "answer": "A",
+      "explanation": "Both 25 and 4 are int, so 25 / 4 is integer division: 4 goes into 25 six whole times (4 x 6 = 24), so the quotient is 6. The remainder is 25 - 24 = 1, which is what % gives. Check with the rule a == (a / b) * b + a % b: 6 x 4 + 1 = 25.",
+      "why": {
+        "A": "Correct: the quotient is 6 and the remainder is 1.",
+        "B": "6.25 is the calculator answer; int / int throws the .25 away.",
+        "C": "% gives the whole-number remainder 1, not the fraction 0.25.",
+        "D": "Integer division truncates; 6.25 is never rounded up to 7."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 3 / 4;\ncout << x * 4;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "0",
+        "C": "4",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": "3 / 4 is int divided by int. The true answer 0.75 has no whole part, so the result is 0 and x stores 0. Then x * 4 = 0 * 4 = 0. Multiplying afterwards cannot bring back the 0.75 that was already lost.",
+      "why": {
+        "A": "3 would need x to hold 0.75, but an int cannot hold a fraction.",
+        "B": "Correct: x is 0, so 0 * 4 is 0.",
+        "C": "4 would need 3 / 4 to round up to 1; integer division never rounds up.",
+        "D": "1 is 0.75 rounded; C++ truncates instead of rounding."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "a and b are int variables with a = 5 and b = 2. Which C++ expression gives 2.5?",
+      "options": {
+        "A": "(double)(a / b)",
+        "B": "a / b * 1.0",
+        "C": "(double)a / b",
+        "D": "double(a / b)"
+      },
+      "answer": "C",
+      "explanation": "To get a real (decimal) division, at least one operand must already be double when / runs. (double)a turns 5 into 5.0 first, so 5.0 / 2 = 2.5. In every other option the division a / b happens first in integers, giving 2, and converting 2 afterwards only gives 2.0.",
+      "why": {
+        "A": "The brackets make a / b run first in integers (2); the cast then gives 2.0.",
+        "B": "a / b is 2 first; multiplying by 1.0 afterwards gives 2.0.",
+        "C": "Correct: a becomes 5.0 before the division, so the result is 2.5.",
+        "D": "This is a function-style cast of the result 2, which gives 2.0."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "After this C++ line runs, what value does n hold?",
+      "code": "int n = 7.8;",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "7.8",
+        "C": "0",
+        "D": "7"
+      },
+      "answer": "D",
+      "explanation": "Storing a double in an int is a narrowing conversion. C++ keeps only the whole part and drops the fraction (truncation toward zero), so 7.8 becomes 7. It does not round. The compiler may warn, but the line compiles.",
+      "why": {
+        "A": "8 would be rounding; conversion to int truncates instead.",
+        "B": "An int variable cannot store a fractional value like 7.8.",
+        "C": "The whole part 7 is kept; nothing resets the value to 0.",
+        "D": "Correct: the .8 is dropped, leaving 7."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which C++ expression gives the last digit of a positive int n (for example 4 for 1234)?",
+      "options": {
+        "A": "n % 10",
+        "B": "n / 10",
+        "C": "n % 100",
+        "D": "10 % n"
+      },
+      "answer": "A",
+      "explanation": "Dividing by 10 splits a number into 'everything except the last digit' (the quotient) and 'the last digit' (the remainder). For 1234: 1234 / 10 = 123 and 1234 % 10 = 4. So n % 10 gives the last digit and n / 10 removes it.",
+      "why": {
+        "A": "Correct: the remainder after dividing by 10 is the last digit.",
+        "B": "n / 10 removes the last digit: 1234 / 10 is 123.",
+        "C": "n % 100 gives the last two digits: 1234 % 100 is 34.",
+        "D": "10 % n reverses the operands; for 1234 it gives 10."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "char c = 'B';\nc = c + 1;\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "67",
+        "B": "C",
+        "C": "B1",
+        "D": "66"
+      },
+      "answer": "B",
+      "explanation": "'B' is stored as its ASCII code 66. In c + 1 the char is promoted to int, giving 67. That 67 is then stored back into the char variable c, and cout prints a char variable as a character, so it prints C (ASCII 67).",
+      "why": {
+        "A": "67 would print only if the result stayed an int, e.g. cout << c + 1.",
+        "B": "Correct: 67 is stored back in a char, which prints as C.",
+        "C": "C++ does not join a char and a number as text.",
+        "D": "66 is the code of 'B' before adding 1."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "cout << 10 / 3 * 3;",
+      "lang": "cpp",
+      "options": {
+        "A": "10",
+        "B": "9.9",
+        "C": "9",
+        "D": "3"
+      },
+      "answer": "C",
+      "explanation": "/ and * have the same precedence and run left to right. First 10 / 3 = 3 (integer division). Then 3 * 3 = 9. Dividing and multiplying by the same number does not give back 10 because the remainder 1 was lost in the division.",
+      "why": {
+        "A": "10 would need real division; the remainder 1 is lost.",
+        "B": "All operands are int, so no decimal result can appear.",
+        "C": "Correct: (10 / 3) * 3 = 3 * 3 = 9.",
+        "D": "3 is only the result of 10 / 3, before multiplying."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Which C++ condition is true exactly when the int n is odd, for negative numbers too?",
+      "options": {
+        "A": "n % 2 == 1",
+        "B": "n / 2 == 1",
+        "C": "n % 1 == 0",
+        "D": "n % 2 != 0"
+      },
+      "answer": "D",
+      "explanation": "In C++ the remainder takes the sign of the dividend, so for a negative odd number like -3, -3 % 2 is -1, not 1. Testing n % 2 != 0 catches both 1 and -1, so it works for all odd numbers. This is a classic bug in odd/even checks.",
+      "why": {
+        "A": "Fails for negative odd numbers: -3 % 2 is -1, not 1.",
+        "B": "n / 2 == 1 is true only for n = 2 and n = 3.",
+        "C": "Every integer leaves remainder 0 when divided by 1.",
+        "D": "Correct: an odd n leaves remainder 1 or -1, both are not 0."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code runs?",
+      "code": "int a = 5, b = 0;\ncout << a / b;",
+      "lang": "cpp",
+      "options": {
+        "A": "Undefined behaviour; it usually crashes",
+        "B": "It prints inf, like 5.0 / 0 does",
+        "C": "It prints 0 because b is zero",
+        "D": "The compiler refuses to build it"
+      },
+      "answer": "A",
+      "explanation": "Integer division by zero is undefined behaviour in C and C++. On most systems the CPU raises an error and the program crashes at run time. The code still compiles because b is a variable. Only floating-point division by zero gives inf.",
+      "why": {
+        "A": "Correct: integer division by zero is undefined and normally crashes.",
+        "B": "inf exists only for floating-point types; both operands here are int.",
+        "C": "Division by zero has no defined result, so it is not 0.",
+        "D": "It is legal syntax; the problem only appears when it runs."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "double d = 1.0 / 0;\ncout << d;",
+      "lang": "cpp",
+      "options": {
+        "A": "0",
+        "B": "inf",
+        "C": "Run-time crash",
+        "D": "nan"
+      },
+      "answer": "B",
+      "explanation": "1.0 is a double, so 0 is converted to 0.0 and this is floating-point division. Floating-point arithmetic (IEEE 754) defines a positive number divided by zero as positive infinity, which cout prints as inf. Only 0.0 / 0 gives nan.",
+      "why": {
+        "A": "Floating-point division by zero is not 0.",
+        "B": "Correct: a positive double divided by zero is infinity.",
+        "C": "Crashing is what integer division by zero does, not double division.",
+        "D": "nan comes from 0.0 / 0, where the numerator is also zero."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In C++, what is the type of the expression 3 * 2.5?",
+      "options": {
+        "A": "int",
+        "B": "float",
+        "C": "double",
+        "D": "long"
+      },
+      "answer": "C",
+      "explanation": "A literal with a decimal point, like 2.5, is a double (a float literal needs an f, as in 2.5f). When an int meets a double, the int is promoted to double, so 3 becomes 3.0 and the result 7.5 is a double.",
+      "why": {
+        "A": "The int operand is promoted, not the double demoted.",
+        "B": "2.5 without an f suffix is a double literal, not a float.",
+        "C": "Correct: int times double is promoted to double.",
+        "D": "Nothing here makes the result a long integer."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "cout << (7 + 2) / 2;",
+      "lang": "cpp",
+      "options": {
+        "A": "4.5",
+        "B": "5",
+        "C": "3",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "The brackets run first: 7 + 2 = 9. Then 9 / 2 is int divided by int, which gives 4 (the .5 is dropped). To print 4.5 you would write (7 + 2) / 2.0.",
+      "why": {
+        "A": "4.5 needs a double operand, such as 2.0.",
+        "B": "Truncation drops the .5; it does not round 4.5 up to 5.",
+        "C": "3 is 7 / 2; the brackets make 7 + 2 = 9 run first.",
+        "D": "Correct: 9 / 2 in integers is 4."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A video is m = 200 minutes long (m is an int). What do m / 60 and m % 60 give?",
+      "options": {
+        "A": "3 and 20",
+        "B": "3.33 and 20",
+        "C": "3 and 0.33",
+        "D": "20 and 3"
+      },
+      "answer": "A",
+      "explanation": "m / 60 counts whole hours: 60 fits into 200 three times (180), so it is 3. m % 60 is what is left over: 200 - 180 = 20 minutes. So the video is 3 h 20 min. This hours-and-minutes split is one of the most common uses of / and %.",
+      "why": {
+        "A": "Correct: 3 whole hours and 20 minutes left over.",
+        "B": "Integer division gives whole hours, not 3.33.",
+        "C": "% gives the leftover minutes (20), not a fraction of an hour.",
+        "D": "The two results are swapped: / gives hours, % gives minutes."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Java code print?",
+      "code": "System.out.println(9 / 2 + 9 % 2);",
+      "lang": "java",
+      "options": {
+        "A": "4.5",
+        "B": "5",
+        "C": "5.5",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "Java uses the same integer rules as C++. 9 / 2 = 4 (int division) and 9 % 2 = 1 (remainder). 4 + 1 = 5. Note that (9 / 2) * 2 + 9 % 2 would give back 9.",
+      "why": {
+        "A": "9 / 2 is 4 in Java, not 4.5, because both are int.",
+        "B": "Correct: 4 + 1 = 5.",
+        "C": "That would be 4.5 + 1; but 9 / 2 has no decimal part in Java.",
+        "D": "4 is only 9 / 2; the remainder 1 must be added."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python 3 code print?",
+      "code": "print(9 // 2, 9 % 2, 9 / 2)",
+      "lang": "python",
+      "options": {
+        "A": "4 1 4",
+        "B": "4.5 1 4.5",
+        "C": "4 1 4.5",
+        "D": "5 1 4.5"
+      },
+      "answer": "C",
+      "explanation": "In Python 3, // is floor division (4), % is the remainder (1), and / is true division, which always returns a float (4.5). This is the main difference from C++, where 9 / 2 would be 4.",
+      "why": {
+        "A": "In Python 3, / never truncates; 9 / 2 is 4.5.",
+        "B": "// is floor division, so 9 // 2 is 4, not 4.5.",
+        "C": "Correct: // gives 4, % gives 1 and / gives 4.5.",
+        "D": "Floor division rounds down, so 4.5 becomes 4, not 5."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which of these is the C++-style way to convert an int x to double?",
+      "options": {
+        "A": "double_cast<x>(double)",
+        "B": "cast<double>(x)",
+        "C": "(x)double",
+        "D": "static_cast<double>(x)"
+      },
+      "answer": "D",
+      "explanation": "C++ has named casts; static_cast<Type>(value) is the one for ordinary conversions such as int to double. The older C-style cast (double)x does the same job. The other options are not valid C++.",
+      "why": {
+        "A": "There is no double_cast in C++, and the syntax is backwards.",
+        "B": "C++ has no plain cast<> operator.",
+        "C": "The type must come before the value in a C-style cast: (double)x.",
+        "D": "Correct: static_cast<double>(x) is the C++ named cast."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int x = (int)5.5 + (int)4.5;\ncout << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "9",
+        "B": "10",
+        "C": "11",
+        "D": "8"
+      },
+      "answer": "A",
+      "explanation": "Each cast happens first, separately. (int)5.5 truncates to 5 and (int)4.5 truncates to 4. Then 5 + 4 = 9. If the doubles were added first, 5.5 + 4.5 = 10.0, and casting that would give 10, so the position of the cast matters.",
+      "why": {
+        "A": "Correct: 5 + 4 = 9.",
+        "B": "10 would need the doubles to be added before casting: (int)(5.5 + 4.5).",
+        "C": "11 assumes both values round up; casting to int truncates.",
+        "D": "Both values keep their whole parts 5 and 4; nothing makes it 8."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "cout << (5 > 3) + (2 > 4) + 1;",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "A comparison gives a bool. When a bool is used in arithmetic it is promoted to int: true is 1 and false is 0. So (5 > 3) is 1, (2 > 4) is 0, and 1 + 0 + 1 = 2.",
+      "why": {
+        "A": "1 forgets that (5 > 3) adds another 1.",
+        "B": "Correct: 1 + 0 + 1 = 2.",
+        "C": "3 counts (2 > 4) as true, but 2 is not greater than 4.",
+        "D": "Adding bools is legal; they are promoted to int."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int n = -3;\nif (n) cout << \"yes\";\nelse cout << \"no\";",
+      "lang": "cpp",
+      "options": {
+        "A": "no",
+        "B": "Compilation error",
+        "C": "yes",
+        "D": "Nothing is printed"
+      },
+      "answer": "C",
+      "explanation": "When an int is used as a condition it is converted to bool: 0 is false and every non-zero value, negative ones included, is true. -3 is non-zero, so the condition is true and yes is printed.",
+      "why": {
+        "A": "Only 0 is false; negative numbers are true.",
+        "B": "An int is allowed as an if condition in C++.",
+        "C": "Correct: any non-zero value, even -3, counts as true.",
+        "D": "One of the two branches always runs, so something is printed."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "char ch = '8';\nint d = ch - '0';\ncout << d * 2;",
+      "lang": "cpp",
+      "options": {
+        "A": "112",
+        "B": "8",
+        "C": "88",
+        "D": "16"
+      },
+      "answer": "D",
+      "explanation": "Digit characters have consecutive ASCII codes: '0' is 48 and '8' is 56. So ch - '0' = 56 - 48 = 8, the numeric value of the digit. Then 8 * 2 = 16. Subtracting '0' is the standard way to turn a digit character into its number.",
+      "why": {
+        "A": "112 is 56 * 2, using the ASCII code without subtracting '0'.",
+        "B": "8 is d itself, before it is multiplied by 2.",
+        "C": "C++ does not repeat a digit as text; this is arithmetic.",
+        "D": "Correct: '8' - '0' is 8, and 8 * 2 is 16."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "cout << 10.0 * 3 / 4 << \" \" << 3 / 4 * 10.0;",
+      "lang": "cpp",
+      "options": {
+        "A": "7.5 0",
+        "B": "7.5 7.5",
+        "C": "7 0",
+        "D": "0 7.5"
+      },
+      "answer": "A",
+      "explanation": "Each operator picks its type from its own two operands, left to right. Left: 10.0 * 3 = 30.0 (double), then 30.0 / 4 = 7.5. Right: 3 / 4 = 0 (both int), then 0 * 10.0 = 0.0, printed as 0. The same numbers give different answers depending on where the double appears.",
+      "why": {
+        "A": "Correct: the first expression stays double; the second loses 0.75 in 3 / 4.",
+        "B": "In the second expression 3 / 4 runs first in integers and gives 0.",
+        "C": "30.0 / 4 is a double division, so the .5 is kept.",
+        "D": "The two results are in the wrong order."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "obtained = 38 and total = 50 are int variables. Which C++ expression gives the percentage 76?",
+      "options": {
+        "A": "obtained / total * 100",
+        "B": "obtained * 100 / total",
+        "C": "(obtained / total) * 100.0",
+        "D": "total / obtained * 100"
+      },
+      "answer": "B",
+      "explanation": "Multiply before dividing. obtained * 100 = 3800, and 3800 / 50 = 76 exactly. If you divide first, 38 / 50 is 0 in integer division, and anything times 0 is 0.",
+      "why": {
+        "A": "38 / 50 is 0 in integers, so the result is 0.",
+        "B": "Correct: 3800 / 50 = 76.",
+        "C": "38 / 50 is still 0; 0 * 100.0 is 0.0.",
+        "D": "50 / 38 is 1 in integers, so this gives 100."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "x is a positive double. Without <cmath>, which C++ expression rounds x to the nearest int (2.4 to 2, 2.6 to 3)?",
+      "options": {
+        "A": "(int)x + 0.5",
+        "B": "(int)x + 1",
+        "C": "(int)(x + 0.5)",
+        "D": "(int)(x * 0.5)"
+      },
+      "answer": "C",
+      "explanation": "Casting to int truncates. Adding 0.5 first pushes any value with a fraction of .5 or more past the next whole number: 2.6 + 0.5 = 3.1 truncates to 3, while 2.4 + 0.5 = 2.9 truncates to 2. This trick only works for positive numbers.",
+      "why": {
+        "A": "This truncates first and then adds 0.5, giving 2.5 or 3.5 (a double).",
+        "B": "Always adding 1 rounds 2.4 up to 3.",
+        "C": "Correct: add 0.5, then truncate.",
+        "D": "Multiplying by 0.5 halves the value instead of rounding it."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? (<cmath> is included.)",
+      "code": "cout << floor(-2.5) << \" \" << (int)-2.5;",
+      "lang": "cpp",
+      "options": {
+        "A": "-2 -3",
+        "B": "-3 -3",
+        "C": "-2 -2",
+        "D": "-3 -2"
+      },
+      "answer": "D",
+      "explanation": "floor always goes down to the next lower whole number, and below -2.5 is -3. A cast to int truncates toward zero, and toward zero from -2.5 is -2. For positive numbers floor and truncation agree; for negative numbers they differ by one.",
+      "why": {
+        "A": "The two results are swapped.",
+        "B": "The cast truncates toward zero, so it gives -2, not -3.",
+        "C": "floor goes down, so floor(-2.5) is -3, not -2.",
+        "D": "Correct: floor gives -3, truncation gives -2."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print? (<cmath> is included.)",
+      "code": "cout << ceil(7 / 2);",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "3.5",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "The argument is worked out before ceil is called. 7 / 2 is int division, so the argument is already 3. ceil(3) is 3. ceil never sees 3.5, so it has nothing to round up. To get 4, write ceil(7 / 2.0).",
+      "why": {
+        "A": "Correct: 7 / 2 is 3 before ceil runs, and ceil(3) is 3.",
+        "B": "4 would need ceil(3.5), but the fraction was lost in 7 / 2.",
+        "C": "ceil returns a whole number, and the argument was already 3.",
+        "D": "Passing an int to ceil is legal; it is converted to double."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int s = 7384;\ncout << s / 3600 << \":\" << s % 3600 / 60 << \":\" << s % 60;",
+      "lang": "cpp",
+      "options": {
+        "A": "2:3:184",
+        "B": "2:3:4",
+        "C": "2:183:4",
+        "D": "2.05:3:4"
+      },
+      "answer": "B",
+      "explanation": "Hours: 7384 / 3600 = 2 (7200 seconds). Left over: 7384 % 3600 = 184 seconds. Minutes: 184 / 60 = 3. Seconds: 7384 % 60 = 4 (because 7384 = 123 x 60 + 4). So it prints 2:3:4.",
+      "why": {
+        "A": "184 is the leftover seconds after hours, not the seconds part.",
+        "B": "Correct: 2 hours, 3 minutes and 4 seconds.",
+        "C": "183 is not a step here; % 3600 / 60 gives 184 / 60 = 3.",
+        "D": "Integer division gives whole hours, never 2.05."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "On a system with 32-bit int, what does this C++ code print?",
+      "code": "unsigned int a = 5;\nint b = -10;\ncout << (a + b > 0);",
+      "lang": "cpp",
+      "options": {
+        "A": "0",
+        "B": "-5",
+        "C": "1",
+        "D": "Compilation error"
+      },
+      "answer": "C",
+      "explanation": "When unsigned int and int meet, the int is converted to unsigned. -10 becomes 4294967286, and a + b wraps to 4294967291, an unsigned number. Every unsigned number except 0 is greater than 0, so the comparison is true and prints 1, even though 5 + (-10) is -5 in ordinary maths.",
+      "why": {
+        "A": "0 assumes the sum is -5, but an unsigned result can never be negative.",
+        "B": "The expression is a comparison, so it prints 1 or 0, not the sum.",
+        "C": "Correct: the sum is a huge unsigned number, which is greater than 0.",
+        "D": "Mixing signed and unsigned compiles; it is a common bug, not an error."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "On a system with 32-bit int, what does this C++ code print?",
+      "code": "unsigned int x = 3;\nx = x - 5;\ncout << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "-2",
+        "B": "0",
+        "C": "4294967293",
+        "D": "4294967294"
+      },
+      "answer": "D",
+      "explanation": "Unsigned arithmetic wraps around modulo 2^32. 3 - 5 would be -2, which wraps to 2^32 - 2 = 4294967294. Unsigned types never hold negative values and never stop at 0.",
+      "why": {
+        "A": "An unsigned int cannot store a negative value like -2.",
+        "B": "Unsigned values do not stop at 0; they wrap around.",
+        "C": "This is off by one: -1 wraps to 4294967295, so -2 gives ...294.",
+        "D": "Correct: -2 wraps to 4294967296 - 2 = 4294967294."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "This C++ line should store 4,900,000,000 but stores a wrong value. Why?",
+      "code": "long long total = 70000 * 70000;",
+      "lang": "cpp",
+      "options": {
+        "A": "The int product overflows before storing",
+        "B": "long long is too small for 4.9 billion",
+        "C": "The product is rounded to fit an int",
+        "D": "C++ forbids multiplying two literals"
+      },
+      "answer": "A",
+      "explanation": "The type of the variable on the left does not affect the calculation on the right. 70000 and 70000 are both int, so the multiplication is done in int, whose maximum is about 2.1 billion. It overflows before the result is stored. Fix: 70000LL * 70000.",
+      "why": {
+        "A": "Correct: the multiplication happens in int and overflows first.",
+        "B": "long long holds up to about 9.2 x 10^18, far more than 4.9 billion.",
+        "C": "Overflow does not round; signed int overflow is undefined behaviour.",
+        "D": "Multiplying literals is legal C++."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "On a typical system with 8-bit char, what does this C++ code print?",
+      "code": "char c = 321;\ncout << (int)c;",
+      "lang": "cpp",
+      "options": {
+        "A": "321",
+        "B": "65",
+        "C": "-65",
+        "D": "A"
+      },
+      "answer": "B",
+      "explanation": "A char has 8 bits, so it keeps only 321 modulo 256. 321 - 256 = 65. The cast (int)c prints the number 65, not the character. (Without the cast, cout would print A, the character with code 65.)",
+      "why": {
+        "A": "An 8-bit char cannot hold 321; the high bits are lost.",
+        "B": "Correct: 321 - 256 = 65, printed as a number.",
+        "C": "Only the extra 256 is removed; the value stays positive.",
+        "D": "The (int) cast makes cout print the number, not the letter."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Which of these C++11 lines fails to compile?",
+      "options": {
+        "A": "int a = 2.7;",
+        "B": "int b(2.7);",
+        "C": "int c{2.7};",
+        "D": "double d{2};"
+      },
+      "answer": "C",
+      "explanation": "Brace initialisation (C++11) forbids narrowing conversions, and double to int is narrowing, so int c{2.7}; is a compile error. The = and ( ) forms still allow it and silently truncate to 2. double d{2}; is widening, which is always allowed.",
+      "why": {
+        "A": "Copy initialisation with = allows narrowing; a becomes 2.",
+        "B": "Direct initialisation with ( ) allows narrowing; b becomes 2.",
+        "C": "Correct: braces reject the narrowing double to int.",
+        "D": "int to double is widening, so braces accept it."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "void show(int x) { cout << x; }\n// in main:\nshow(9.7);",
+      "lang": "cpp",
+      "options": {
+        "A": "10",
+        "B": "9.7",
+        "C": "Compilation error",
+        "D": "9"
+      },
+      "answer": "D",
+      "explanation": "When an argument's type does not match the parameter's type, it is converted just like an assignment. 9.7 is converted to int, which truncates it to 9, so x is 9. Many compilers warn about this, but it compiles.",
+      "why": {
+        "A": "Conversion to int truncates; it does not round to 10.",
+        "B": "The parameter x is an int, so it cannot hold 9.7.",
+        "C": "Passing a double to an int parameter is an allowed conversion.",
+        "D": "Correct: 9.7 is truncated to 9 when passed to the int parameter."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int half(int n) { return n / 2.0; }\n// in main:\ncout << half(7);",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "3.5",
+        "C": "4",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "Inside half, n / 2.0 is a double division, giving 3.5. But the function's return type is int, so the value is converted to int on the way out, which truncates it to 3. The return type decides what the caller receives.",
+      "why": {
+        "A": "Correct: 3.5 is computed, then truncated to the int return type.",
+        "B": "The function returns int, so 3.5 cannot come out of it.",
+        "C": "Truncation drops the .5; it does not round up to 4.",
+        "D": "Returning a double from an int function is an allowed conversion."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C code print?",
+      "code": "printf(\"%d\", 17 % 5 * 3);",
+      "lang": "c",
+      "options": {
+        "A": "2",
+        "B": "6",
+        "C": "51",
+        "D": "17"
+      },
+      "answer": "B",
+      "explanation": "% and * have the same precedence and are worked out left to right. So it is (17 % 5) * 3. 17 % 5 = 2, then 2 * 3 = 6. If you did the multiplication first you would get 17 % 15 = 2.",
+      "why": {
+        "A": "2 is 17 % (5 * 3), which is the wrong order.",
+        "B": "Correct: (17 % 5) * 3 = 2 * 3 = 6.",
+        "C": "51 is 17 * 3, ignoring the % 5.",
+        "D": "17 would need 17 % 5 to be 17, but it is 2."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "int a = 5;\ndouble b = a / 2 * 2;\nSystem.out.println(b);",
+      "lang": "java",
+      "options": {
+        "A": "5.0",
+        "B": "4",
+        "C": "4.0",
+        "D": "5"
+      },
+      "answer": "C",
+      "explanation": "a / 2 is int division: 5 / 2 = 2. Then 2 * 2 = 4, still an int. Only when 4 is stored in the double b does it become 4.0. Java prints a double with at least one decimal place, so the output is 4.0.",
+      "why": {
+        "A": "5.0 would need real division (2.5 * 2); here the division is in integers.",
+        "B": "b is a double, and Java prints a double as 4.0, not 4.",
+        "C": "Correct: 5 / 2 is 2, 2 * 2 is 4, stored as 4.0.",
+        "D": "The remainder is lost in 5 / 2, and b prints with a decimal point."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Which of these Java statements compiles?",
+      "options": {
+        "A": "int x = 7.0;",
+        "B": "long y = 3.5;",
+        "C": "float f = 2.5;",
+        "D": "int x = (int) 7.9;"
+      },
+      "answer": "D",
+      "explanation": "Java is stricter than C++: it never narrows silently. Converting double to int, double to long or double to float loses information, so Java needs an explicit cast. (int) 7.9 is such a cast and gives 7. Note that 2.5 is a double literal; a float needs 2.5f.",
+      "why": {
+        "A": "7.0 is a double; Java will not narrow it to int without a cast.",
+        "B": "double to long is narrowing and needs a cast in Java.",
+        "C": "2.5 is a double literal; a float needs 2.5f or a cast.",
+        "D": "Correct: the explicit cast is allowed; x becomes 7."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python 3 code print?",
+      "code": "print(-9 // 4, -9 % 4)",
+      "lang": "python",
+      "options": {
+        "A": "-3 3",
+        "B": "-2 -1",
+        "C": "-3 -1",
+        "D": "-2 3"
+      },
+      "answer": "A",
+      "explanation": "Python's // floors, that is, rounds toward minus infinity: -9 / 4 = -2.25, and the floor is -3. Python's % then makes the identity hold: -9 = (-3) x 4 + r, so r = 3. In Python the remainder has the sign of the divisor (positive here). C++ would give -2 and -1.",
+      "why": {
+        "A": "Correct: floor(-2.25) = -3 and -9 - (-12) = 3.",
+        "B": "-2 and -1 are the C++ answers, which truncate toward zero.",
+        "C": "If the quotient is -3 the remainder must be 3, not -1.",
+        "D": "If the quotient were -2 the remainder would be -1, not 3."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "The C++ line q = a / b; (a and b are positive ints) is ported to Python 3. Which Python line gives the same q?",
+      "options": {
+        "A": "q = a / b",
+        "B": "q = a // b",
+        "C": "q = int(a) / b",
+        "D": "q = a % b"
+      },
+      "answer": "B",
+      "explanation": "In Python 3, / always gives a float (7 / 2 = 3.5). The integer quotient that C++ computes for positive numbers is Python's floor division //. (For negative numbers they differ, because C++ truncates and Python floors.)",
+      "why": {
+        "A": "Python 3's / is true division and returns a float such as 3.5.",
+        "B": "Correct: // gives the whole-number quotient, like C++ int division.",
+        "C": "int(a) is already an int; / still returns a float.",
+        "D": "% gives the remainder, not the quotient."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "char c = 'g';\nc = c - 'a' + 'A';\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "71",
+        "B": "g",
+        "C": "G",
+        "D": "Compilation error"
+      },
+      "answer": "C",
+      "explanation": "c - 'a' gives the letter's position in the alphabet (for 'g', 103 - 97 = 6). Adding 'A' (65) moves to the same position among capitals: 65 + 6 = 71, which is 'G'. Because the result is stored back into a char, cout prints the character G.",
+      "why": {
+        "A": "71 is the code of 'G'; it prints as a number only if it stays an int.",
+        "B": "The arithmetic changes c, so it is no longer 'g'.",
+        "C": "Correct: position 6 plus 'A' is 'G'.",
+        "D": "Arithmetic on chars is legal; they are small integers."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 5;\nx = x / 2 * 2 + x % 2;\ncout << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "6",
+        "C": "2",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "This is the rule a == (a / b) * b + a % b in action. x / 2 = 2, then 2 * 2 = 4. x % 2 = 1. 4 + 1 = 5. The quotient and remainder together always rebuild the original number.",
+      "why": {
+        "A": "4 forgets to add the remainder x % 2.",
+        "B": "The remainder of 5 / 2 is 1, so the total is 5, not 6.",
+        "C": "2 is only x / 2, the first step.",
+        "D": "Correct: 4 + 1 = 5, the original value."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int a = 17, b = -5;\ncout << a / b << \" \" << a % b;",
+      "lang": "cpp",
+      "options": {
+        "A": "-3 2",
+        "B": "-4 -3",
+        "C": "-3 -2",
+        "D": "-4 3"
+      },
+      "answer": "A",
+      "explanation": "17 / -5 = -3.4, and C++ truncates toward zero, giving -3. The remainder takes the sign of the dividend (17, positive): 17 - (-3 x -5) = 17 - 15 = 2. Check: (-3) x (-5) + 2 = 17.",
+      "why": {
+        "A": "Correct: truncation gives -3 and the remainder is 2.",
+        "B": "-4 and -3 are the floor-division results Python gives.",
+        "C": "The remainder follows the sign of 17, so it is 2, not -2.",
+        "D": "C++ truncates toward zero, so the quotient is -3, not -4."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "double x = 7 / 2 + 7 / 2.0 + 7 % 2;\ncout << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "7.5",
+        "C": "7",
+        "D": "8.5"
+      },
+      "answer": "B",
+      "explanation": "Work out each part separately. 7 / 2 = 3 (int division). 7 / 2.0 = 3.5 (double division). 7 % 2 = 1. Sum: 3 + 3.5 + 1 = 7.5.",
+      "why": {
+        "A": "8 treats 7 / 2 as 3.5; that part is integer division.",
+        "B": "Correct: 3 + 3.5 + 1 = 7.5.",
+        "C": "7 treats 7 / 2.0 as 3; that part is double division.",
+        "D": "8.5 adds 3.5 twice and 1.5 for the remainder."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int n = 100, c = 0;\nwhile (n > 1) { n /= 3; c++; }\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "3",
+        "C": "4",
+        "D": "33"
+      },
+      "answer": "C",
+      "explanation": "Trace n: 100 / 3 = 33 (c = 1), 33 / 3 = 11 (c = 2), 11 / 3 = 3 (c = 3), 3 / 3 = 1 (c = 4). Now n > 1 is false, so the loop stops and prints 4. Repeated integer division counts roughly how many times a number can be divided by 3.",
+      "why": {
+        "A": "5 would need one more pass, but the loop stops when n reaches 1.",
+        "B": "3 stops one pass early; 3 / 3 still runs because 3 > 1.",
+        "C": "Correct: 100, 33, 11, 3, 1 takes 4 divisions.",
+        "D": "33 is n after the first pass, not the count."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int n = 1203, r = 0;\nwhile (n) { r = r * 10 + n % 10; n /= 10; }\ncout << r;",
+      "lang": "cpp",
+      "options": {
+        "A": "321",
+        "B": "3210",
+        "C": "1203",
+        "D": "3021"
+      },
+      "answer": "D",
+      "explanation": "Each pass takes the last digit with n % 10 and appends it to r, then removes it with n /= 10. r goes 3, 30, 302, 3021 while n goes 120, 12, 1, 0. The 0 digit is kept because it is in the middle of r.",
+      "why": {
+        "A": "The 0 is not dropped; it ends up in the middle, not the front.",
+        "B": "3210 adds an extra 0; there are only four digits.",
+        "C": "The loop changes r, so the number comes out reversed.",
+        "D": "Correct: the digits are reversed to 3021."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a = 8750;\nint n1 = a / 1000; a %= 1000;\nint n2 = a / 500;  a %= 500;\ncout << n1 << \" \" << n2 << \" \" << a;",
+      "lang": "cpp",
+      "options": {
+        "A": "8 1 250",
+        "B": "8 1 0",
+        "C": "8 2 250",
+        "D": "8 1.5 250"
+      },
+      "answer": "A",
+      "explanation": "This is the greedy note-counting pattern. 8750 / 1000 = 8 notes of 1000, leaving 8750 % 1000 = 750. Then 750 / 500 = 1 note of 500, leaving 750 % 500 = 250. So it prints 8 1 250.",
+      "why": {
+        "A": "Correct: 8 thousands, 1 five hundred and 250 left.",
+        "B": "250 is still left after the 500 note; % does not clear it.",
+        "C": "750 holds only one 500; integer division gives 1.",
+        "D": "n2 is an int, so 750 / 500 is 1, not 1.5."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "h is an hour on a 24-hour clock (0 to 23) and k is a number of hours (k >= 0). Which C++ expression gives the hour k hours after h?",
+      "options": {
+        "A": "(h + k) / 24",
+        "B": "(h + k) % 24",
+        "C": "h + k % 24",
+        "D": "h % 24 + k"
+      },
+      "answer": "B",
+      "explanation": "% wraps a count around a cycle. Adding k to h may pass 23, and taking the remainder after dividing by 24 brings it back into 0 to 23. For h = 22, k = 5: 27 % 24 = 3. Brackets are needed because % binds tighter than +.",
+      "why": {
+        "A": "/ 24 counts how many days pass, not the hour.",
+        "B": "Correct: add first, then wrap with % 24.",
+        "C": "% runs before +, so this is h + (k % 24), which can exceed 23.",
+        "D": "h is already below 24; adding k afterwards can still exceed 23."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens when this C++ loop runs?",
+      "code": "for (unsigned int i = 3; i >= 0; i--)\n    cout << i << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 3 2 1 0",
+        "B": "It prints 3 2 1",
+        "C": "It loops forever",
+        "D": "It stops when i is -1"
+      },
+      "answer": "C",
+      "explanation": "An unsigned int can never be negative, so i >= 0 is always true. After printing 0, i-- wraps i around to 4294967295 (on 32-bit int), and the loop keeps going. Use a signed int, or a condition like i > 0, for a count-down loop.",
+      "why": {
+        "A": "After 0, i wraps to a huge value instead of stopping.",
+        "B": "The condition i >= 0 is true for 0, so 0 is printed too, and it continues.",
+        "C": "Correct: i >= 0 is always true for an unsigned variable.",
+        "D": "An unsigned variable cannot hold -1; it wraps to its maximum."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "On a typical system with 4-byte int, what does this C++ code print?",
+      "code": "cout << sizeof(char) + sizeof('a' + 1);",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "8",
+        "C": "4",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "sizeof(char) is always 1. In 'a' + 1 the char is promoted to int before the addition, so the expression has type int, and sizeof gives 4. 1 + 4 = 5. This shows that arithmetic on small types happens in int.",
+      "why": {
+        "A": "2 assumes 'a' + 1 is still a char; it is promoted to int.",
+        "B": "8 counts both parts as int, but sizeof(char) is 1.",
+        "C": "4 is only the int part; sizeof(char) adds 1.",
+        "D": "Correct: 1 + 4 = 5, because 'a' + 1 is an int."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "On a typical system with 16-bit short, what does this C++ code print?",
+      "code": "short s = 32767;\ns = s + 1;\ncout << s;",
+      "lang": "cpp",
+      "options": {
+        "A": "-32768",
+        "B": "32768",
+        "C": "0",
+        "D": "32767"
+      },
+      "answer": "A",
+      "explanation": "32767 is the largest value a 16-bit short can hold. s + 1 is computed in int as 32768, but storing it back in a short keeps only 16 bits, which wraps it to -32768 (the smallest short). Since C++20 this wrap is guaranteed; before that it was implementation-defined.",
+      "why": {
+        "A": "Correct: 32768 does not fit and wraps to -32768.",
+        "B": "A 16-bit short cannot hold 32768; its maximum is 32767.",
+        "C": "Wrapping goes to the minimum value, not to 0.",
+        "D": "The addition happens; the value does not stay at 32767."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "20! is 2,432,902,008,176,640,000. Which signed C++ type is guaranteed by the standard to hold it?",
+      "options": {
+        "A": "long",
+        "B": "long long",
+        "C": "int",
+        "D": "short"
+      },
+      "answer": "B",
+      "explanation": "20! is about 2.4 x 10^18. The standard only guarantees that long is at least 32 bits (on Windows it is 32 bits), but long long is at least 64 bits, whose maximum is about 9.2 x 10^18. So long long is the type that is guaranteed to hold it. (21! is too big even for long long.)",
+      "why": {
+        "A": "long may be only 32 bits, as on Windows, which is far too small.",
+        "B": "Correct: long long has at least 64 bits, enough for 2.4 x 10^18.",
+        "C": "int is usually 32 bits, with a maximum near 2.1 x 10^9.",
+        "D": "short is at least 16 bits, with a maximum near 32,767."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "float f = 0.1f;\ndouble d = 0.1;\ncout << (f == d);",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "Compilation error",
+        "C": "0",
+        "D": "0.1"
+      },
+      "answer": "C",
+      "explanation": "0.1 cannot be stored exactly in binary. A float keeps about 7 significant digits and a double about 15, so they store slightly different approximations of 0.1. For the comparison f is widened to double, but the bits lost when 0.1f was made cannot come back, so the values differ and the result is false (0).",
+      "why": {
+        "A": "They would be equal only if 0.1 were stored exactly, which binary cannot do.",
+        "B": "Comparing a float with a double is legal; the float is promoted.",
+        "C": "Correct: the float and double approximations of 0.1 differ.",
+        "D": "== gives a bool, printed as 1 or 0, not a value like 0.1."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "char a = '5', b = '3';\ncout << a + b;",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "h",
+        "C": "53",
+        "D": "104"
+      },
+      "answer": "D",
+      "explanation": "a + b adds the ASCII codes, not the digit values: '5' is 53 and '3' is 51, so the sum is 104. The two chars are promoted to int, so the result is an int and cout prints the number 104, not a character.",
+      "why": {
+        "A": "8 would need each digit converted with - '0' first.",
+        "B": "104 is the code of 'h', but the sum is an int, so it prints as a number.",
+        "C": "C++ does not join chars as text with +.",
+        "D": "Correct: 53 + 51 = 104, printed as an int."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int x = 10;\ndouble y = x / 4;\nint z = y * 4;\ncout << z;",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "10",
+        "C": "9",
+        "D": "2"
+      },
+      "answer": "A",
+      "explanation": "x / 4 is integer division, so y is 2.0, not 2.5. Then y * 4 = 8.0, which is stored in z as 8. The 0.5 was lost in the first line and the later double arithmetic cannot recover it.",
+      "why": {
+        "A": "Correct: y is 2.0, so z is 8.",
+        "B": "10 would need y to be 2.5; the division was done in integers.",
+        "C": "No step gives 9; 2.0 * 4 is exactly 8.",
+        "D": "2 is the value of y, not z."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "cout << (double)7 / 2 << \" \" << (double)(7 / 2);",
+      "lang": "cpp",
+      "options": {
+        "A": "3.5 3.5",
+        "B": "3.5 3",
+        "C": "3 3",
+        "D": "3 3.5"
+      },
+      "answer": "B",
+      "explanation": "A cast binds tighter than /. In (double)7 / 2 the 7 becomes 7.0 first, so 7.0 / 2 = 3.5. In (double)(7 / 2) the brackets force 7 / 2 = 3 first, and casting 3 gives 3.0, printed as 3.",
+      "why": {
+        "A": "The second cast comes after the integer division, too late to keep .5.",
+        "B": "Correct: cast first gives 3.5; divide first gives 3.",
+        "C": "The first expression converts 7 before dividing, so it gives 3.5.",
+        "D": "The two results are in the wrong order."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This line should give the average of three int marks with decimals, but gives a whole number. Which change fixes it?",
+      "code": "double avg = (m1 + m2 + m3) / 3;",
+      "lang": "cpp",
+      "options": {
+        "A": "Declare avg as float",
+        "B": "Write (double)((m1 + m2 + m3) / 3)",
+        "C": "Change 3 to 3.0",
+        "D": "Change / to %"
+      },
+      "answer": "C",
+      "explanation": "The problem is that int / int is integer division. Making the divisor 3.0 makes the division a double division, so the decimal part is kept. Changing the variable's type or casting the finished result does not help, because the decimal part is already gone.",
+      "why": {
+        "A": "The division is still int / int; float storage cannot restore the lost part.",
+        "B": "This casts after the integer division, so the fraction is already lost.",
+        "C": "Correct: with 3.0 the division is done in double.",
+        "D": "% gives the remainder, not the average."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C code print?",
+      "code": "printf(\"%.1f\", 5 / 2 + 0.5);",
+      "lang": "c",
+      "options": {
+        "A": "3.0",
+        "B": "3.5",
+        "C": "2.0",
+        "D": "2.5"
+      },
+      "answer": "D",
+      "explanation": "5 / 2 is integer division, giving 2. Then 2 + 0.5 = 2.5, a double, which %.1f prints as 2.5. Note that %f must receive a double, which is the case here because adding 0.5 made the expression a double.",
+      "why": {
+        "A": "3.0 rounds 2.5 up, but %.1f prints 2.5 as it is.",
+        "B": "3.5 treats 5 / 2 as 3 or as 3.0; it is 2.",
+        "C": "2.0 ignores the + 0.5, which is added after the division.",
+        "D": "Correct: 2 + 0.5 = 2.5."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "int x = 'A' + 'B';\nSystem.out.println(x / 2);",
+      "lang": "java",
+      "options": {
+        "A": "65",
+        "B": "65.5",
+        "C": "66",
+        "D": "AB"
+      },
+      "answer": "A",
+      "explanation": "'A' is 65 and 'B' is 66, so x = 131. x / 2 is int division in Java, so 131 / 2 = 65 (the .5 is dropped). Java, like C++, adds chars as numbers.",
+      "why": {
+        "A": "Correct: 131 / 2 is 65 in integer division.",
+        "B": "Both operands are int, so the .5 is dropped.",
+        "C": "Truncation drops the .5; it does not round 65.5 up.",
+        "D": "Adding two chars gives a number, not the text AB."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "System.out.println(7 / 2 * 2.0 + 7 % 3);",
+      "lang": "java",
+      "options": {
+        "A": "8.0",
+        "B": "7.0",
+        "C": "7",
+        "D": "8"
+      },
+      "answer": "B",
+      "explanation": "Left to right: 7 / 2 = 3 (int division). 3 * 2.0 = 6.0 (now double). 7 % 3 = 1. 6.0 + 1 = 7.0. Because the result is a double, Java prints it as 7.0.",
+      "why": {
+        "A": "8.0 treats 7 / 2 as 3.5; it is integer division first.",
+        "B": "Correct: 3 * 2.0 + 1 = 7.0.",
+        "C": "The result is a double, so Java prints 7.0, not 7.",
+        "D": "8 uses 3.5 for 7 / 2, and Java would print a double as 8.0 anyway."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python 3 code print?",
+      "code": "print(int(-7 / 2), -7 // 2)",
+      "lang": "python",
+      "options": {
+        "A": "-4 -4",
+        "B": "-3 -3",
+        "C": "-3 -4",
+        "D": "-4 -3"
+      },
+      "answer": "C",
+      "explanation": "-7 / 2 is true division: -3.5. int() truncates toward zero, giving -3. -7 // 2 is floor division, which rounds toward minus infinity: floor(-3.5) = -4. For negative numbers truncation and floor give different answers.",
+      "why": {
+        "A": "int() truncates toward zero, so it gives -3, not -4.",
+        "B": "// floors toward minus infinity, so it gives -4, not -3.",
+        "C": "Correct: int() truncates to -3; // floors to -4.",
+        "D": "The two results are in the wrong order."
+      },
+      "topic": "Integer Division and Type Conversion"
+    },
+    {
+      "id": "s01-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python 3 code print?",
+      "code": "print(11 % -4, -11 % 4)",
+      "lang": "python",
+      "options": {
+        "A": "3 -3",
+        "B": "1 -1",
+        "C": "-3 3",
+        "D": "-1 1"
+      },
+      "answer": "D",
+      "explanation": "In Python the remainder has the sign of the divisor. 11 // -4 = floor(-2.75) = -3, so 11 % -4 = 11 - (-3 x -4) = -1. -11 // 4 = floor(-2.75) = -3, so -11 % 4 = -11 - (-12) = 1. C++ would give 3 and -3, using the sign of the dividend.",
+      "why": {
+        "A": "3 and -3 are the C++ results, with the sign of the dividend.",
+        "B": "The signs are reversed; the remainder follows the divisor's sign.",
+        "C": "These are the C++ magnitudes with the signs flipped; Python gives -1 and 1.",
+        "D": "Correct: Python's % follows the sign of the divisor."
+      },
+      "topic": "Integer Division and Type Conversion"
+    }
+  ]
+}

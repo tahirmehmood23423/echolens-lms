@@ -1,0 +1,1536 @@
+{
+  "course": "OOP",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s11-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In C++, which keyword signals (raises) an exception so that a matching handler can deal with it?",
+      "options": {
+        "A": "throw",
+        "B": "catch",
+        "C": "try",
+        "D": "raise"
+      },
+      "answer": "A",
+      "explanation": "throw creates an exception object and starts the search for a handler. try only marks the block of code that might fail, and catch is the handler that deals with the problem. raise is the Python keyword for the same idea; it is not a C++ keyword.",
+      "why": {
+        "A": "Correct: throw creates the exception object and starts the search for a handler.",
+        "B": "catch is the handler that receives the exception; it does not raise one.",
+        "C": "try only marks the risky block; nothing is signalled by writing try.",
+        "D": "raise is Python's keyword; C++ uses throw for the same job."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "try {\n    cout << \"A\";\n    throw 1;\n    cout << \"B\";\n}\ncatch (int) {\n    cout << \"C\";\n}\ncout << \"D\";",
+      "lang": "cpp",
+      "options": {
+        "A": "ABCD",
+        "B": "ACD",
+        "C": "AD",
+        "D": "ACBD"
+      },
+      "answer": "B",
+      "explanation": "A prints first. throw 1 jumps straight out of the try block, so the line that prints B is skipped. The int handler matches and prints C. After the handler ends, the program carries on after the whole try/catch and prints D. Result: ACD.",
+      "why": {
+        "A": "B is never printed: everything after the throw in the try block is skipped.",
+        "B": "Correct: A, then the jump to the handler (C), then the code after the try/catch (D).",
+        "C": "The int handler matches the thrown int, so C is printed before D.",
+        "D": "Control never goes back into the try block after the handler runs."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "try { throw 'x'; }\ncatch (int n)  { cout << \"int\"; }\ncatch (char c) { cout << \"char\"; }\ncatch (...)    { cout << \"other\"; }",
+      "lang": "cpp",
+      "options": {
+        "A": "int",
+        "B": "other",
+        "C": "char",
+        "D": "charother"
+      },
+      "answer": "C",
+      "explanation": "'x' has type char. Handler matching is strict: the usual char-to-int promotion is NOT applied, so catch (int) is skipped. The next handler, catch (char), matches exactly and prints char. Only the first matching handler runs, so catch (...) is not reached.",
+      "why": {
+        "A": "No char-to-int promotion happens when matching handlers.",
+        "B": "catch (...) is only used if no earlier handler matches, and catch (char) does.",
+        "C": "Correct: the thrown char matches catch (char) exactly.",
+        "D": "Only one handler runs; there is no fall-through like in a switch."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Where must a catch block be written in C++?",
+      "options": {
+        "A": "Anywhere later in the same function, as long as it comes after the throw line",
+        "B": "At the start of the function, before the try block that it protects",
+        "C": "Inside the try block, right after the statement that can throw",
+        "D": "Directly after its try block, or after another catch of that same try"
+      },
+      "answer": "D",
+      "explanation": "A try block is followed immediately by one or more handlers: try { ... } catch (A) { ... } catch (B) { ... }. No other statement may come between them. A throw inside the try (or in any function it calls) looks at these handlers in order.",
+      "why": {
+        "A": "A catch that is separated from its try by other code is a syntax error.",
+        "B": "The handlers come after the try block, not before it.",
+        "C": "A catch cannot be placed inside its own try block.",
+        "D": "Correct: handlers follow their try block directly, one after another."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "double safeRoot(int x) {\n    if (x < 0) throw invalid_argument(\"negative input\");\n    return sqrt(x);\n}\nint main() {\n    try {\n        cout << safeRoot(16) << \" \";\n        cout << safeRoot(-4) << \" \";\n        cout << safeRoot(9) << \" \";\n    }\n    catch (const invalid_argument& e) {\n        cout << e.what();\n    }\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "4 negative input",
+        "B": "4 negative input 3",
+        "C": "negative input",
+        "D": "4 nan 3"
+      },
+      "answer": "A",
+      "explanation": "safeRoot(16) returns 4, so '4 ' prints. safeRoot(-4) throws before anything else on that line prints. The rest of the try block, including safeRoot(9), is skipped. The handler prints the message passed to the constructor: negative input.",
+      "why": {
+        "A": "Correct: 4 prints, then the throw skips the rest of the try block.",
+        "B": "safeRoot(9) is never called: the try block is left at the throw.",
+        "C": "The first call finishes normally and prints 4 before the throw.",
+        "D": "The function throws instead of calling sqrt(-4), so no nan appears."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "try { throw out_of_range(\"index 7\"); }\ncatch (const runtime_error& e) { cout << \"runtime: \" << e.what(); }\ncatch (const logic_error& e)   { cout << \"logic: \" << e.what(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "runtime: index 7",
+        "B": "logic: index 7",
+        "C": "index 7",
+        "D": "The program terminates: no handler names out_of_range"
+      },
+      "answer": "B",
+      "explanation": "In <stdexcept>, out_of_range is derived from logic_error, not from runtime_error. So the first handler does not match. The second handler catches it through a base-class reference and prints 'logic: ' followed by the message index 7.",
+      "why": {
+        "A": "out_of_range is not derived from runtime_error, so the first handler is skipped.",
+        "B": "Correct: out_of_range is a logic_error, so the second handler matches.",
+        "C": "The handler prints the label 'logic: ' before e.what().",
+        "D": "A base-class handler catches derived exceptions; the exact name is not needed."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In C++, what happens when plain new int[n] (not the nothrow form) cannot get enough memory?",
+      "options": {
+        "A": "It returns nullptr, so you must check the pointer",
+        "B": "It throws std::out_of_range from <stdexcept>",
+        "C": "It throws std::bad_alloc",
+        "D": "It returns a smaller block and sets errno"
+      },
+      "answer": "C",
+      "explanation": "Plain new reports failure by throwing std::bad_alloc. Returning nullptr is what C's malloc does, and what new (nothrow) does. The standard library never hands back a smaller block than you asked for.",
+      "why": {
+        "A": "Only malloc and new (nothrow) return a null pointer on failure.",
+        "B": "out_of_range is for bad indexes such as vector::at, not for memory.",
+        "C": "Correct: plain new throws std::bad_alloc when allocation fails.",
+        "D": "new never gives a smaller block; it either succeeds fully or throws."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code runs?",
+      "code": "try { throw 5; }\ncatch (double d) { cout << \"caught \" << d; }\ncout << \"end\";",
+      "lang": "cpp",
+      "options": {
+        "A": "caught 5end, because 5 is converted to 5.0 for the handler",
+        "B": "end, because an unmatched exception is ignored after try",
+        "C": "Compilation error: the handler type must match the thrown type",
+        "D": "std::terminate ends the program; neither line prints"
+      },
+      "answer": "D",
+      "explanation": "The thrown object has type int. Handlers do not apply int-to-double conversion, so catch (double) does not match. No other handler exists in main, so the exception escapes main and std::terminate() aborts the program. 'end' is never reached.",
+      "why": {
+        "A": "Handler matching does no int-to-double conversion.",
+        "B": "An unmatched exception is never ignored; it keeps propagating.",
+        "C": "It compiles fine; the mismatch is only found at run time.",
+        "D": "Correct: no handler matches an int, so std::terminate aborts the program."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What is the result of compiling and running this C++ code?",
+      "code": "try { throw 1; }\ncatch (...) { cout << \"any\"; }\ncatch (int) { cout << \"int\"; }",
+      "lang": "cpp",
+      "options": {
+        "A": "Compilation error",
+        "B": "any",
+        "C": "int",
+        "D": "anyint"
+      },
+      "answer": "A",
+      "explanation": "The standard says a catch (...) handler must be the last handler of its try block. Here it comes before catch (int), so the code does not compile (g++: \"'...' handler must be the last handler for its try block\").",
+      "why": {
+        "A": "Correct: catch (...) must be the last handler, so this does not compile.",
+        "B": "It would print any only if it compiled; the misplaced catch (...) is an error.",
+        "C": "Handlers are tried in order, and the code is rejected before it can run.",
+        "D": "At most one handler ever runs for one exception."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "struct T {\n    T()  { cout << \"+\"; }\n    ~T() { cout << \"-\"; }\n};\ntry {\n    T t;\n    throw 1;\n}\ncatch (int) { cout << \"C\"; }",
+      "lang": "cpp",
+      "options": {
+        "A": "+C-",
+        "B": "+-C",
+        "C": "+C",
+        "D": "C+-"
+      },
+      "answer": "B",
+      "explanation": "t is built (+). throw 1 leaves the try block, and leaving a block destroys its local objects, so ~T runs (-) before the handler starts. Then the handler prints C. Destructors of the try block always run before the catch body.",
+      "why": {
+        "A": "t lives in the try block, so it is destroyed before the handler, not after.",
+        "B": "Correct: the destructor runs while leaving the try block, before the handler.",
+        "C": "The destructor is not skipped; stack unwinding always runs it.",
+        "D": "t is constructed before the throw, so + comes first."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A Java programmer asks where the finally block goes in C++. Which answer is right?",
+      "options": {
+        "A": "Write finally after the last catch, exactly as in Java and C#",
+        "B": "Use catch(...) as the last handler; it runs even when nothing is thrown",
+        "C": "C++ has no finally; put clean-up in a destructor so it runs on any exit (RAII)",
+        "D": "Put clean-up after the try block; that line runs even when an exception escapes"
+      },
+      "answer": "C",
+      "explanation": "C++ has no finally keyword. The C++ way is RAII: a local object owns the resource, and its destructor releases it. Destructors run on a normal exit, on return, and during stack unwinding, so clean-up always happens.",
+      "why": {
+        "A": "finally is not a C++ keyword, so this does not compile.",
+        "B": "catch (...) runs only when an exception was actually thrown.",
+        "C": "Correct: destructors (RAII) do the job that finally does in Java.",
+        "D": "Code after the try/catch is skipped if the exception is not caught there."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "try {\n    try { throw runtime_error(\"x\"); }\n    catch (const exception& e) { cout << \"in \"; throw; }\n}\ncatch (const runtime_error& e) { cout << \"out \" << e.what(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "out x",
+        "B": "in, then the program terminates",
+        "C": "in in out x",
+        "D": "in out x"
+      },
+      "answer": "D",
+      "explanation": "The inner handler catches the runtime_error through an exception& and prints 'in '. throw; with no operand rethrows the SAME object, still a runtime_error. The outer runtime_error handler matches and prints 'out x'.",
+      "why": {
+        "A": "The inner handler runs first and prints 'in ' before rethrowing.",
+        "B": "throw; keeps the real type, so the outer runtime_error handler matches.",
+        "C": "The inner handler runs only once; the rethrow goes outward, not back in.",
+        "D": "Correct: throw; rethrows the original runtime_error to the outer handler."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code do on a typical system?",
+      "code": "int a = 5, b = 0;\ntry { cout << a / b; }\ncatch (...) { cout << \"caught\"; }",
+      "lang": "cpp",
+      "options": {
+        "A": "Undefined behaviour (usually a crash); no exception is thrown",
+        "B": "It prints caught, since catch(...) handles every run-time error",
+        "C": "It prints 0, because an int divided by zero gives zero in C++",
+        "D": "It throws std::overflow_error, which catch(...) then handles"
+      },
+      "answer": "A",
+      "explanation": "Integer division by zero is undefined behaviour in C++, not a C++ exception. On most systems the CPU raises a hardware signal and the program crashes, so catch (...) never runs. You must check b != 0 yourself before dividing.",
+      "why": {
+        "A": "Correct: int division by zero is undefined behaviour, not a thrown exception.",
+        "B": "catch (...) catches only C++ exceptions; a hardware fault is not one.",
+        "C": "C++ defines no result for x / 0 with integers.",
+        "D": "The standard library throws overflow_error only from its own functions."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "try {\n    double d = 5.0 / 0;\n    System.out.print(d);\n} catch (ArithmeticException e) {\n    System.out.print(\"AE\");\n}",
+      "lang": "java",
+      "options": {
+        "A": "AE",
+        "B": "Infinity",
+        "C": "0.0",
+        "D": "NaN"
+      },
+      "answer": "B",
+      "explanation": "5.0 is a double, so this is floating-point division. Java follows IEEE 754 here: a positive number divided by zero is Infinity, and no exception is thrown. ArithmeticException is thrown only for integer division by zero, such as 5 / 0.",
+      "why": {
+        "A": "ArithmeticException is only for integer division or modulo by zero.",
+        "B": "Correct: double division by zero gives Infinity without any exception.",
+        "C": "Dividing by zero never gives 0.0 in IEEE floating point.",
+        "D": "NaN comes from 0.0 / 0, not from 5.0 / 0."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "try:\n    int(\"x\")\nexcept Exception:\n    print(\"general\")\nexcept ValueError:\n    print(\"value\")",
+      "lang": "python",
+      "options": {
+        "A": "value",
+        "B": "general value",
+        "C": "general",
+        "D": "SyntaxError: unreachable except clause"
+      },
+      "answer": "C",
+      "explanation": "int(\"x\") raises ValueError. Python checks except clauses from top to bottom and takes the first one that matches. ValueError is a subclass of Exception, so the first clause matches and prints general. The ValueError clause can never be reached; Python does not warn about this.",
+      "why": {
+        "A": "The more specific clause is never checked once an earlier one matches.",
+        "B": "Only one except clause runs for one exception.",
+        "C": "Correct: except Exception matches first because ValueError is a subclass of it.",
+        "D": "Python accepts this order without any error; it just never reaches the second clause."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Compared with exceptions, what is the main weakness of returning error codes such as -1?",
+      "options": {
+        "A": "Error codes are slower than exceptions on every call, even when all is well",
+        "B": "A function that returns an error code can never return a normal result",
+        "C": "Error codes stop the program at once, so the caller has no chance to recover",
+        "D": "The caller can forget to check the code, so the error is silently ignored"
+      },
+      "answer": "D",
+      "explanation": "An error code is just a return value. If the caller does not test it, the program carries on as if nothing went wrong. An exception cannot be ignored this way: it keeps propagating until a handler deals with it or the program terminates.",
+      "why": {
+        "A": "Error codes are cheap; exceptions are the ones that cost more, and only when thrown.",
+        "B": "The same return value carries either a result or the error code (for example -1).",
+        "C": "Returning a code never stops the program; that is the opposite of the problem.",
+        "D": "Correct: nothing forces the caller to check a returned code."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class EmptyStack : public exception {\npublic:\n    const char* what() const noexcept override { return \"stack empty\"; }\n};\nint pop(vector<int>& s) {\n    if (s.empty()) throw EmptyStack();\n    int top = s.back(); s.pop_back(); return top;\n}\nint main() {\n    vector<int> s{8};\n    try {\n        cout << pop(s) << \" \";\n        cout << pop(s) << \" \";\n    }\n    catch (const exception& e) { cout << e.what(); }\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "8 stack empty",
+        "B": "8 std::exception",
+        "C": "stack empty",
+        "D": "8 0 stack empty"
+      },
+      "answer": "A",
+      "explanation": "The first pop returns 8. The second pop finds the vector empty and throws EmptyStack. The handler catches it by reference to the base class, and because what() is virtual, the overridden version runs and prints stack empty.",
+      "why": {
+        "A": "Correct: 8 prints, then the virtual what() of EmptyStack runs through the base reference.",
+        "B": "Catching by reference keeps the derived object, so the base what() is not used.",
+        "C": "The first pop succeeds and prints 8 before the second one throws.",
+        "D": "pop throws before returning anything, so no 0 is printed."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Inside a C++ catch block, which statement passes the same exception object on to an outer handler?",
+      "options": {
+        "A": "throw e;",
+        "B": "throw;",
+        "C": "rethrow e;",
+        "D": "return e;"
+      },
+      "answer": "B",
+      "explanation": "throw; with no operand rethrows the exception that is currently being handled, with its original type. throw e; throws a new copy made from the static type of e, which can slice a derived exception. rethrow is not a C++ keyword, and return simply ends the function normally.",
+      "why": {
+        "A": "throw e; throws a copy of e's declared type, which can slice the object.",
+        "B": "Correct: an empty throw; rethrows the current exception unchanged.",
+        "C": "rethrow is not a C++ keyword, so this does not compile.",
+        "D": "return ends the function normally; the exception is then over."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which standard C++ header declares std::runtime_error and std::invalid_argument?",
+      "options": {
+        "A": "<exception>",
+        "B": "<cerrno>",
+        "C": "<stdexcept>",
+        "D": "<error>"
+      },
+      "answer": "C",
+      "explanation": "The ready-made exception classes such as logic_error, invalid_argument, out_of_range, runtime_error and overflow_error live in <stdexcept>. <exception> declares only the base class std::exception and helpers like std::terminate.",
+      "why": {
+        "A": "<exception> declares only the base class std::exception and terminate.",
+        "B": "<cerrno> gives C's errno error numbers, not exception classes.",
+        "C": "Correct: <stdexcept> holds the standard logic_error and runtime_error families.",
+        "D": "There is no standard header called <error>."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print? (noexcept(expr) is an operator that gives true or false.)",
+      "code": "void f() noexcept {}\nvoid g() {}\nint main() {\n    cout << noexcept(f()) << noexcept(g());\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "11",
+        "B": "01",
+        "C": "00",
+        "D": "10"
+      },
+      "answer": "D",
+      "explanation": "The noexcept operator checks, at compile time, whether a call is declared not to throw. f is declared noexcept, so noexcept(f()) is true (prints 1). g has no noexcept, so it might throw: noexcept(g()) is false (prints 0). The compiler does not look inside g's empty body.",
+      "why": {
+        "A": "The operator checks the declaration, not whether the body really throws.",
+        "B": "The order is reversed: f is the one declared noexcept.",
+        "C": "noexcept(f()) is true because f carries the noexcept specifier.",
+        "D": "Correct: f is declared noexcept (1); g is not (0)."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "try { throw invalid_argument(\"bad\"); }\ncatch (const exception& e)        { cout << \"E\"; }\ncatch (const invalid_argument& e) { cout << \"I\"; }",
+      "lang": "cpp",
+      "options": {
+        "A": "E",
+        "B": "I",
+        "C": "EI",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "Handlers are tried top to bottom and the first match wins. invalid_argument is derived from exception, so catch (const exception&) matches first and prints E. The invalid_argument handler can never run. C++ compilers only warn about this; Java would refuse to compile it.",
+      "why": {
+        "A": "Correct: the base-class handler comes first and grabs the derived exception.",
+        "B": "The more specific handler is never reached once the base handler matches.",
+        "C": "Only the first matching handler runs.",
+        "D": "C++ only gives a warning for this order; it still compiles."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct A { virtual string name() const { return \"A\"; } };\nstruct B : A { string name() const override { return \"B\"; } };\ntry { throw B(); }\ncatch (A a) { cout << a.name(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "B",
+        "B": "A",
+        "C": "AB",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "catch (A a) catches by value. The handler's parameter is a new A object copied from the B part of the thrown object, so the B part is sliced off. a really is an A, and a.name() prints A. Catching by const A& would print B.",
+      "why": {
+        "A": "B would print only with catch (const A&), which keeps the real object.",
+        "B": "Correct: catching by value slices the B object down to a plain A.",
+        "C": "Only one name() call is made, and it prints one letter.",
+        "D": "Catching a derived object by base value is legal; it just slices."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-03",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "fillFromNetwork sometimes throws, and the caller catches the exception. What is wrong with process, and what is the best fix?",
+      "code": "void process(int n) {\n    int* buf = new int[n];\n    fillFromNetwork(buf, n);   // may throw\n    delete[] buf;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "delete[] still runs during unwinding, so buf is freed twice; remove the delete[]",
+        "B": "Nothing; stack unwinding frees every block that the function got with new",
+        "C": "buf leaks when it throws; hold the data in a vector<int> so unwinding frees it",
+        "D": "buf leaks; add catch(...) { } inside process so the exception stops there"
+      },
+      "answer": "C",
+      "explanation": "When fillFromNetwork throws, process is left at once and the delete[] line never runs. Unwinding destroys local OBJECTS, but buf is only a raw pointer; destroying a pointer does not free what it points to. A vector<int> (or unique_ptr<int[]>) owns the memory and frees it in its destructor, even during unwinding.",
+      "why": {
+        "A": "The delete[] line is skipped by the throw, so nothing is freed at all.",
+        "B": "Unwinding destroys local objects; a raw pointer's target is not freed.",
+        "C": "Correct: the raw new leaks; an RAII owner like vector frees it on every path.",
+        "D": "An empty catch only hides the failure; buf is still never freed."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "for (int i = 1; i <= 4; i++) {\n    try {\n        if (i % 2 == 0) throw i;\n        cout << i;\n    }\n    catch (int x) { cout << \"[\" << x << \"]\"; }\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1[2]",
+        "B": "1[2]34",
+        "C": "[2][4]",
+        "D": "1[2]3[4]"
+      },
+      "answer": "D",
+      "explanation": "The try/catch is inside the loop, so each pass is handled on its own. i = 1: prints 1. i = 2: throws 2, handler prints [2], and the loop goes on. i = 3: prints 3. i = 4: prints [4]. Result: 1[2]3[4].",
+      "why": {
+        "A": "The loop does not stop: after the handler, the next pass starts.",
+        "B": "i = 4 is even too, so it throws and prints [4] instead of 4.",
+        "C": "Odd values do not throw, so 1 and 3 are printed.",
+        "D": "Correct: the handler is inside the loop, so every pass continues after it."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "try {\n    for (int i = 1; i <= 4; i++) {\n        if (i == 3) throw i;\n        cout << i;\n    }\n}\ncatch (int x) { cout << \"E\" << x; }",
+      "lang": "cpp",
+      "options": {
+        "A": "12E3",
+        "B": "12E34",
+        "C": "123E3",
+        "D": "E3"
+      },
+      "answer": "A",
+      "explanation": "This time the whole loop is inside the try block. 1 and 2 print. At i = 3 the throw leaves the try block, and with it the loop. The handler prints E3. Nothing brings control back into the loop, so 4 is never printed.",
+      "why": {
+        "A": "Correct: the throw ends the loop because the loop is inside the try block.",
+        "B": "The loop cannot resume after the handler; i = 4 never runs.",
+        "C": "The throw happens before cout << 3, so 3 is not printed by the loop.",
+        "D": "1 and 2 print before i reaches 3."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "void c() { cout << \"c \"; throw 1; }\nvoid b() { cout << \"b \"; c(); cout << \"b2 \"; }\nvoid a() {\n    try { b(); }\n    catch (int) { cout << \"caught \"; }\n    cout << \"a2\";\n}\nint main() { a(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "b c b2 caught a2",
+        "B": "b c caught a2",
+        "C": "b c caught",
+        "D": "b c caught b2 a2"
+      },
+      "answer": "B",
+      "explanation": "a calls b (prints b), which calls c (prints c). c throws. c has no handler, so it is left; b has no handler either, so it is left too and 'b2' is skipped. The handler in a catches it and prints caught, then a carries on and prints a2.",
+      "why": {
+        "A": "b is left by the exception before it can print b2.",
+        "B": "Correct: the exception skips the rest of b and is handled in a.",
+        "C": "After the handler, a continues normally and prints a2.",
+        "D": "Control never returns into b after the exception is caught in a."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java program print?",
+      "code": "static int f() {\n    try {\n        throw new RuntimeException();\n    } catch (RuntimeException e) {\n        System.out.print(\"C \");\n        return 1;\n    } finally {\n        System.out.print(\"F \");\n    }\n}\n// in main:\nSystem.out.println(f());",
+      "lang": "java",
+      "options": {
+        "A": "C 1",
+        "B": "C 1 F",
+        "C": "C F 1",
+        "D": "F C 1"
+      },
+      "answer": "C",
+      "explanation": "The catch block prints 'C ' and starts to return 1. Before the method really returns, the finally block runs and prints 'F '. Only then does f() hand 1 back to main, which prints it. So the output is C F 1.",
+      "why": {
+        "A": "finally always runs, even when the catch block returns.",
+        "B": "The caller prints 1 only after f has finished, finally included.",
+        "C": "Correct: finally runs after the catch but before the value reaches the caller.",
+        "D": "finally runs after the catch block, not before it."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "class AppError(Exception): pass\nclass DbError(AppError): pass\n\ntry:\n    raise DbError(\"down\")\nexcept AppError as e:\n    print(type(e).__name__, e)",
+      "lang": "python",
+      "options": {
+        "A": "AppError down",
+        "B": "DbError",
+        "C": "Exception down",
+        "D": "DbError down"
+      },
+      "answer": "D",
+      "explanation": "except AppError catches DbError because DbError is a subclass of AppError. The object e is still the real DbError, so type(e).__name__ is DbError. Printing e gives its message, down.",
+      "why": {
+        "A": "The except clause names the base class, but e is still a DbError.",
+        "B": "print(e) shows the message down, so it appears after the name.",
+        "C": "type(e) is the most derived class, not the top of the hierarchy.",
+        "D": "Correct: a base-class except catches the subclass object, which keeps its real type."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "vector<int> v{4, 5, 6};\nint s = 0;\nfor (int i = 0; i < 5; i++) {\n    try { s += v.at(i); }\n    catch (const out_of_range&) { s += 100; }\n}\ncout << s;",
+      "lang": "cpp",
+      "options": {
+        "A": "215",
+        "B": "15",
+        "C": "115",
+        "D": "315"
+      },
+      "answer": "A",
+      "explanation": "i = 0, 1, 2 are valid: 4 + 5 + 6 = 15. i = 3 and i = 4 are past the end, so at() throws out_of_range each time and the handler adds 100: 2 x 100 = 200. The handler is inside the loop, so the loop keeps going. Total: 15 + 200 = 215.",
+      "why": {
+        "A": "Correct: three valid elements (15) plus two bad indexes (200).",
+        "B": "at() checks the index and throws for 3 and 4; it does not stop the loop.",
+        "C": "There are two bad indexes, 3 and 4, not one.",
+        "D": "Only indexes 3 and 4 are bad; i stops at 4 because the test is i < 5."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "try {\n    cout << stoi(\"42x\") << \" \";\n    cout << stoi(\"x42\") << \" \";\n}\ncatch (const invalid_argument&) { cout << \"bad\"; }",
+      "lang": "cpp",
+      "options": {
+        "A": "bad",
+        "B": "42 bad",
+        "C": "42 42 ",
+        "D": "42 0 "
+      },
+      "answer": "B",
+      "explanation": "stoi reads as many digits as it can from the start and ignores the rest, so stoi(\"42x\") returns 42. stoi(\"x42\") finds no digit at the start, so no conversion is possible and it throws invalid_argument. Output: 42 bad.",
+      "why": {
+        "A": "stoi does not reject trailing letters; it stops at the first non-digit.",
+        "B": "Correct: \"42x\" gives 42; \"x42\" has no leading number and throws.",
+        "C": "stoi does not search for digits later in the string.",
+        "D": "stoi throws instead of returning 0 when nothing can be converted."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which situation is the best fit for throwing an exception rather than returning a status value?",
+      "options": {
+        "A": "A search for a username in a list of users does not find any match",
+        "B": "A user types something other than y or n, so the menu asks again",
+        "C": "The app's required config file is missing when the program starts",
+        "D": "A loop that reads a file line by line reaches the normal end of data"
+      },
+      "answer": "C",
+      "explanation": "Exceptions are for truly exceptional problems that the current code cannot handle and that should not be ignored. A missing required config file means the program cannot work normally. 'Not found', bad menu input and end of file are expected, frequent outcomes, so a return value (bool, optional, status) is clearer and cheaper.",
+      "why": {
+        "A": "'Not found' is a normal, expected result; return an optional or false.",
+        "B": "Re-asking after bad input is normal control flow, not an exceptional error.",
+        "C": "Correct: a missing required file is a rare failure that must not be ignored.",
+        "D": "Reaching end of file happens in every read loop; it is the expected exit."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class InsufficientFunds : public runtime_error {\npublic:\n    double need;\n    InsufficientFunds(double n) : runtime_error(\"insufficient\"), need(n) {}\n};\nvoid withdraw(double& bal, double amt) {\n    if (amt > bal) throw InsufficientFunds(amt - bal);\n    bal -= amt;\n}\nint main() {\n    double bal = 300;\n    try { withdraw(bal, 500); }\n    catch (const InsufficientFunds& e) { cout << e.what() << \" \" << e.need; }\n    cout << \" \" << bal;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "insufficient 200 -200",
+        "B": "insufficient 500 300",
+        "C": "insufficient -200 300",
+        "D": "insufficient 200 300"
+      },
+      "answer": "D",
+      "explanation": "500 > 300, so withdraw throws InsufficientFunds(500 - 300) = 200 before the line bal -= amt runs. The handler prints the message passed to runtime_error and the extra field: insufficient 200. bal was never changed, so it is still 300.",
+      "why": {
+        "A": "bal -= amt is skipped by the throw, so the balance stays 300.",
+        "B": "need stores the shortfall amt - bal, not the amount asked for.",
+        "C": "The shortfall is amt - bal = 200, not bal - amt.",
+        "D": "Correct: need is 500 - 300 = 200, and the throw happens before bal changes."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What is the result of compiling and running this Java code?",
+      "code": "try {\n    throw new java.io.IOException(\"x\");\n} catch (Exception e) {\n    System.out.print(\"E\");\n} catch (java.io.IOException e) {\n    System.out.print(\"I\");\n}",
+      "lang": "java",
+      "options": {
+        "A": "Compilation error",
+        "B": "E",
+        "C": "I",
+        "D": "EI"
+      },
+      "answer": "A",
+      "explanation": "IOException is a subclass of Exception, so the second handler can never be reached. Java treats an unreachable catch as an error: \"exception IOException has already been caught\". (The same order in C++ compiles with only a warning and would print the base handler's output.)",
+      "why": {
+        "A": "Correct: Java rejects a catch that an earlier, broader catch already covers.",
+        "B": "This is what C++ would do; Java refuses to compile the unreachable catch.",
+        "C": "Even if it compiled, the broader Exception handler comes first.",
+        "D": "At most one handler runs for one exception."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "What is the security problem in this C++ permission check, and what is the right fix?",
+      "code": "bool isAdmin(const User& u) {\n    try {\n        return db.hasRole(u.id, \"admin\");   // throws if the DB is down\n    }\n    catch (...) {\n        return true;\n    }\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "catch(...) cannot catch database errors, so it crashes; catch exception& instead",
+        "B": "It fails open: a DB outage makes everyone admin; return false (deny) instead",
+        "C": "Returning inside a catch block is illegal in C++; set a flag and return after it",
+        "D": "It hides the DB error; print e.what() to the user so they know the DB is down"
+      },
+      "answer": "B",
+      "explanation": "If the database throws, the handler grants admin rights to every user. A security check must fail closed: when the answer is unknown, deny access (return false) and log the error. catch (...) does catch any C++ exception, and returning from a handler is legal.",
+      "why": {
+        "A": "catch (...) catches every C++ exception, including database ones.",
+        "B": "Correct: on error the check must deny (fail closed), not grant access.",
+        "C": "Returning from inside a catch block is perfectly legal.",
+        "D": "Showing internal errors to users leaks details, and the admin bug remains."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "In GoogleTest (C++), which assertion checks that acc.withdraw(-5) throws std::invalid_argument?",
+      "options": {
+        "A": "EXPECT_EQ(acc.withdraw(-5), std::invalid_argument);",
+        "B": "EXPECT_NO_THROW(acc.withdraw(-5), std::invalid_argument);",
+        "C": "EXPECT_THROW(acc.withdraw(-5), std::invalid_argument);",
+        "D": "EXPECT_TRUE(acc.withdraw(-5) == std::invalid_argument());"
+      },
+      "answer": "C",
+      "explanation": "EXPECT_THROW(statement, exception_type) runs the statement and passes only if it throws that exception type. Comparing a return value with EXPECT_EQ or EXPECT_TRUE cannot work: once withdraw throws, there is no value to compare, and the test fails with an uncaught exception.",
+      "why": {
+        "A": "EXPECT_EQ compares two values; a thrown exception gives no value to compare.",
+        "B": "EXPECT_NO_THROW checks the opposite and takes only the statement.",
+        "C": "Correct: EXPECT_THROW checks that the statement throws the named type.",
+        "D": "The throw escapes before == is evaluated, so the test errors out."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "try {\n    try { throw string(\"err\"); }\n    catch (int) { cout << \"inner \"; }\n    cout << \"after \";\n}\ncatch (const string& s) { cout << \"outer \" << s; }",
+      "lang": "cpp",
+      "options": {
+        "A": "inner outer err",
+        "B": "after outer err",
+        "C": "inner after",
+        "D": "outer err"
+      },
+      "answer": "D",
+      "explanation": "The inner try has only an int handler, which does not match a string. So the exception leaves the inner try/catch, skipping 'after ', and is caught by the outer string handler, which prints outer err.",
+      "why": {
+        "A": "catch (int) does not match a string, so 'inner ' never prints.",
+        "B": "'after ' is skipped because the exception is still active at that point.",
+        "C": "The string is caught by the outer handler; inner and after never print.",
+        "D": "Correct: the inner handler does not match, so the outer one handles it."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "for v in [\"3\", None, \"x\"]:\n    try:\n        print(int(v) * 2, end=\" \")\n    except (ValueError, TypeError):\n        print(\"skip\", end=\" \")",
+      "lang": "python",
+      "options": {
+        "A": "6 skip skip",
+        "B": "6, then an unhandled TypeError for None",
+        "C": "33 skip skip",
+        "D": "6 skip"
+      },
+      "answer": "A",
+      "explanation": "int(\"3\") * 2 = 6. int(None) raises TypeError and int(\"x\") raises ValueError. A tuple in except catches any of the listed types, so both print skip. The loop goes on after each handler: 6 skip skip.",
+      "why": {
+        "A": "Correct: the tuple handles both TypeError and ValueError.",
+        "B": "TypeError is listed in the tuple, so None is handled.",
+        "C": "int(\"3\") is the number 3, so * 2 gives 6, not the string \"33\".",
+        "D": "The loop runs three times; \"x\" also prints skip."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print on a system with 32-bit int?",
+      "code": "try {\n    int n = stoi(\"99999999999\");\n    cout << n;\n}\ncatch (const invalid_argument&) { cout << \"invalid\"; }\ncatch (const out_of_range&)     { cout << \"too big\"; }",
+      "lang": "cpp",
+      "options": {
+        "A": "invalid",
+        "B": "too big",
+        "C": "99999999999",
+        "D": "1215752191"
+      },
+      "answer": "B",
+      "explanation": "The text is a valid number, so invalid_argument is not thrown. But 99,999,999,999 is far above the 32-bit int limit of 2,147,483,647, so stoi throws out_of_range instead of wrapping. Untrusted input must be parsed inside try, or one big number could crash a server.",
+      "why": {
+        "A": "invalid_argument is only for text with no number at the start.",
+        "B": "Correct: the number is valid text but too large, so out_of_range is thrown.",
+        "C": "A 32-bit int cannot hold 99,999,999,999.",
+        "D": "1215752191 is the wrapped value; stoi throws instead of wrapping."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Why are exceptions the usual way to report that a C++ constructor has failed?",
+      "options": {
+        "A": "Constructors run before main, so an error code could not be printed yet",
+        "B": "The compiler turns any error code returned by a constructor into an exception",
+        "C": "A constructor has no return value, so it cannot hand back an error code",
+        "D": "A throw in a constructor makes the destructor run so it can undo the work"
+      },
+      "answer": "C",
+      "explanation": "A constructor has no return type, so there is no place to return a status. Throwing stops the object from ever existing, so nobody can use a half-built object. Note that the destructor of that object does NOT run, because it was never fully constructed.",
+      "why": {
+        "A": "Most constructors run inside main or later; that is not the reason.",
+        "B": "Constructors cannot return anything, so there is no code to convert.",
+        "C": "Correct: with no return value, throwing is the only clean way to signal failure.",
+        "D": "The destructor of a half-built object never runs; only finished members are destroyed."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "setAge(int a) must reject a negative age passed in by the caller. Which standard exception fits best?",
+      "options": {
+        "A": "std::runtime_error",
+        "B": "std::underflow_error",
+        "C": "std::bad_cast",
+        "D": "std::invalid_argument"
+      },
+      "answer": "D",
+      "explanation": "A negative age is a mistake in the argument the caller passed, which is what invalid_argument (a logic_error) is for. runtime_error is for problems the caller could not have prevented, like a missing file. underflow_error is about arithmetic results that are too small, and bad_cast comes from dynamic_cast.",
+      "why": {
+        "A": "runtime_error is for failures outside the caller's control, not a bad argument.",
+        "B": "underflow_error is for arithmetic underflow, not a negative number.",
+        "C": "bad_cast is thrown by a failed dynamic_cast to a reference.",
+        "D": "Correct: invalid_argument reports a bad value passed to a function."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "for (int i = 0; i < 3; i++) {\n    try {\n        if (i == 0) throw 1;\n        if (i == 1) throw \"two\";\n        throw string(\"three\");\n    }\n    catch (int)           { cout << \"I\"; }\n    catch (const string&) { cout << \"S\"; }\n    catch (...)           { cout << \"?\"; }\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "I?S",
+        "B": "ISS",
+        "C": "I??",
+        "D": "IS?"
+      },
+      "answer": "A",
+      "explanation": "i = 0 throws an int: I. i = 1 throws \"two\", whose type is const char*, not std::string, and handlers do no conversion, so only catch (...) matches: ?. i = 2 throws a real std::string: S. Output I?S.",
+      "why": {
+        "A": "Correct: a string literal is thrown as const char*, which only catch (...) takes.",
+        "B": "A string literal is not converted to std::string when matching handlers.",
+        "C": "string(\"three\") is a real std::string, so it matches catch (const string&).",
+        "D": "The order is wrong: the literal is the second throw, the std::string the third."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "struct Base { virtual string n() const { return \"Base\"; } };\nstruct Der : Base { string n() const override { return \"Der\"; } };\ntry {\n    try { throw Der(); }\n    catch (Base& e) { throw e; }\n}\ncatch (Base& e) { cout << e.n(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "Der",
+        "B": "Base",
+        "C": "DerBase",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "The inner handler catches the Der by reference, so e refers to the real Der. But throw e; throws a NEW object copied using e's static type, Base. The Der part is sliced off. The outer handler receives a plain Base and prints Base. throw; would have kept the Der.",
+      "why": {
+        "A": "Der would print with throw; which rethrows the original object.",
+        "B": "Correct: throw e copies by the static type Base, slicing off Der.",
+        "C": "Only the outer handler prints, and it prints one name.",
+        "D": "throw e; is legal; it just throws a sliced copy."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "struct M { ~M() { cout << \"m\"; } };\nstruct W {\n    M m;\n    W()  { cout << \"W\"; throw 1; }\n    ~W() { cout << \"w\"; }\n};\ntry { W w; }\ncatch (int) { cout << \"C\"; }",
+      "lang": "cpp",
+      "options": {
+        "A": "WwmC",
+        "B": "WC",
+        "C": "WmC",
+        "D": "WwC"
+      },
+      "answer": "C",
+      "explanation": "The member m is built first, then W's constructor body prints W and throws. W was never fully constructed, so ~W does NOT run. Members that were already built are destroyed, so ~M prints m. Then the handler prints C.",
+      "why": {
+        "A": "~W runs only for a fully constructed object; this one never finished.",
+        "B": "Already-built members are always destroyed when a constructor throws.",
+        "C": "Correct: the finished member m is destroyed, but ~W never runs.",
+        "D": "It is the member's destructor that runs, not W's own."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "This C++ class has a move constructor that is NOT marked noexcept. What does the code print?",
+      "code": "struct S {\n    S() {}\n    S(const S&) { cout << \"C\"; }\n    S(S&&)      { cout << \"M\"; }   // not noexcept\n};\nvector<S> v;\nv.reserve(1);\nv.emplace_back();\nv.emplace_back();   // capacity 1 is full, so v must grow",
+      "lang": "cpp",
+      "options": {
+        "A": "M",
+        "B": "CM",
+        "C": "MM",
+        "D": "C"
+      },
+      "answer": "D",
+      "explanation": "emplace_back builds each new element in place, which prints nothing. The second call must grow the vector and move the old element to the new block. vector gives the strong guarantee, so it moves only if the move constructor is noexcept; otherwise it copies (std::move_if_noexcept). Here the move may throw, so the old element is copied: C. Marking the move constructor noexcept would print M and avoid the copy.",
+      "why": {
+        "A": "vector moves only when the move constructor is noexcept.",
+        "B": "Only one old element is relocated, and emplace_back builds the new one in place.",
+        "C": "The new elements are built in place; no move is used for them.",
+        "D": "Correct: without noexcept, vector copies during reallocation to keep the strong guarantee."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "struct R {\n    static int live;\n    R()  { live++; }\n    ~R() { live--; }\n};\nint R::live = 0;\nvoid f() {\n    R a;\n    unique_ptr<R> b(new R);\n    R* c = new R;\n    throw 1;\n}\nint main() {\n    try { f(); } catch (int) {}\n    cout << R::live;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "0",
+        "C": "2",
+        "D": "3"
+      },
+      "answer": "A",
+      "explanation": "Three R objects are created, so live reaches 3. During unwinding, the local a is destroyed (2), and the unique_ptr b is destroyed, which deletes its R (1). c is a raw pointer: destroying the pointer frees nothing, so that R leaks and live stays 1.",
+      "why": {
+        "A": "Correct: a and the unique_ptr's object are freed; the raw new R leaks.",
+        "B": "The object behind the raw pointer c is never deleted.",
+        "C": "unique_ptr's destructor deletes its object during unwinding.",
+        "D": "Unwinding still destroys the local a and the unique_ptr."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "try {\n    try { throw 1; }\n    catch (int)    { cout << \"A\"; throw 2.0; }\n    catch (double) { cout << \"B\"; }\n}\ncatch (double) { cout << \"C\"; }",
+      "lang": "cpp",
+      "options": {
+        "A": "AB",
+        "B": "AC",
+        "C": "ABC",
+        "D": "A"
+      },
+      "answer": "B",
+      "explanation": "The int handler prints A and throws a double. Handlers of a try block only cover code inside that try block, not code inside a sibling handler. So the inner catch (double) is skipped, and the new exception goes to the outer try, whose double handler prints C.",
+      "why": {
+        "A": "A sibling handler never catches an exception thrown from another handler.",
+        "B": "Correct: a throw inside a handler goes outward, to the enclosing try.",
+        "C": "Only one of the two double handlers can run, and it is the outer one.",
+        "D": "The outer catch (double) matches the new exception, so C prints."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens when this C++ program runs?",
+      "code": "void f() noexcept { throw 1; }\nint main() {\n    try { f(); }\n    catch (int) { cout << \"caught\"; }\n    cout << \" end\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "caught end, because the try block in main still sees the thrown int",
+        "B": " end, because noexcept turns the throw inside f into a no-op",
+        "C": "std::terminate is called as the int leaves f; nothing is printed",
+        "D": "Compilation error, because a noexcept function cannot contain throw"
+      },
+      "answer": "C",
+      "explanation": "noexcept is a promise that f will not let an exception escape. When the int tries to leave f, the promise is broken and std::terminate() is called at once, so the handler in main never runs. The code compiles (g++ only warns that the throw will always call terminate).",
+      "why": {
+        "A": "The exception never reaches main's handler; terminate happens at f's boundary.",
+        "B": "noexcept does not cancel the throw; it turns an escape into terminate.",
+        "C": "Correct: an exception leaving a noexcept function calls std::terminate.",
+        "D": "It compiles; the compiler may only warn about it."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Java program print?",
+      "code": "class R implements AutoCloseable {\n    String n;\n    R(String n) { this.n = n; System.out.print(\"open \" + n + \" \"); }\n    public void close() { System.out.print(\"close \" + n + \" \"); }\n}\n// in main:\ntry (R a = new R(\"a\"); R b = new R(\"b\")) {\n    System.out.print(\"body \");\n}",
+      "lang": "java",
+      "options": {
+        "A": "open a open b body close a close b",
+        "B": "open a open b body",
+        "C": "open a open b close b close a body",
+        "D": "open a open b body close b close a"
+      },
+      "answer": "D",
+      "explanation": "Resources in try-with-resources open left to right (a, then b). After the body runs, they are closed automatically in REVERSE order, like destructors in C++: b first, then a. So the output ends with close b close a.",
+      "why": {
+        "A": "Closing goes in reverse order, so b closes before a.",
+        "B": "try-with-resources calls close() automatically; no explicit call is needed.",
+        "C": "The resources are closed after the body, not before it.",
+        "D": "Correct: resources close in reverse order of opening, after the body."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "v.push_back(x) needs to grow, and allocating the new block throws std::bad_alloc. The standard promises v is exactly as it was before the call. Which exception-safety guarantee is this?",
+      "options": {
+        "A": "Strong guarantee (commit or roll back)",
+        "B": "Basic guarantee (valid but changed state)",
+        "C": "No-throw guarantee (never fails)",
+        "D": "No guarantee (state may be corrupt)"
+      },
+      "answer": "A",
+      "explanation": "The strong guarantee means the operation either finishes completely or has no effect at all. The basic guarantee only promises no leaks and a valid (but possibly changed) state. The no-throw guarantee means the operation never throws, which push_back cannot promise because allocation can fail.",
+      "why": {
+        "A": "Correct: either the push works or v is left exactly as it was.",
+        "B": "Basic only promises a valid state; here v is promised to be unchanged.",
+        "C": "push_back can throw bad_alloc, so it is not no-throw.",
+        "D": "The standard does promise something here: an unchanged vector."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "What goes wrong in this C++ copy assignment if new throws, and what is the fix?",
+      "code": "Buffer& Buffer::operator=(const Buffer& o) {\n    if (this == &o) return *this;\n    delete[] data;\n    data = new char[o.size];      // may throw bad_alloc\n    size = o.size;\n    copy(o.data, o.data + size, data);\n    return *this;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "The old block leaks because delete[] is skipped; move delete[] after the copy()",
+        "B": "data is left dangling; allocate the new block first, then delete the old one",
+        "C": "Nothing; when new throws, *this's destructor runs at once and cleans up",
+        "D": "size becomes wrong but data stays valid; swap the size and data lines"
+      },
+      "answer": "B",
+      "explanation": "delete[] data runs first. If new then throws, data still holds the address of memory that was already freed; the destructor will later delete it again (double free). Allocating into a temporary first, copying, and only then deleting the old block (or copy-and-swap) gives the strong guarantee.",
+      "why": {
+        "A": "delete[] already ran before new, so the problem is a dangling pointer, not a leak.",
+        "B": "Correct: data dangles after delete[]; allocate first so a failure changes nothing.",
+        "C": "The object is still alive, so its destructor does not run on this throw.",
+        "D": "size is unchanged on the throw; it is data that points to freed memory."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A nightly job validates 1,000,000 records and about 30% are invalid. Each invalid record is signalled by throwing an exception that is caught in the loop. What is the main concern?",
+      "options": {
+        "A": "try blocks slow every pass even when nothing throws, so remove every try",
+        "B": "Exceptions cannot be thrown inside loops in C++, so this will not compile",
+        "C": "300,000 throws for a routine failure are slow; return a status per record",
+        "D": "300,000 exceptions overflow the stack, because each throw adds a frame"
+      },
+      "answer": "C",
+      "explanation": "30% of 1,000,000 is 300,000 throws per run. In modern C++ a try block costs almost nothing when nothing is thrown, but each throw is expensive (allocating the object, searching tables, unwinding). An invalid record is an expected outcome here, so a return value or status is the better design.",
+      "why": {
+        "A": "With zero-cost exceptions, try blocks cost almost nothing until a throw.",
+        "B": "Throwing inside a loop is legal C++.",
+        "C": "Correct: throwing is costly, and here it is a common, expected outcome.",
+        "D": "Each throw is handled before the next, so frames do not pile up."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "vector<int> v;\ntry { v.reserve(v.max_size() + 1); cout << \"ok\"; }\ncatch (const length_error&) { cout << \"length\"; }\ncatch (const bad_alloc&)    { cout << \"alloc\"; }",
+      "lang": "cpp",
+      "options": {
+        "A": "alloc",
+        "B": "ok",
+        "C": "lengthalloc",
+        "D": "length"
+      },
+      "answer": "D",
+      "explanation": "The standard says reserve(n) throws length_error when n > max_size(). That check happens before any memory is requested, so bad_alloc is never reached. Only one handler runs, so the output is length.",
+      "why": {
+        "A": "The size check fails before any allocation is tried, so no bad_alloc.",
+        "B": "reserve cannot succeed when n is larger than max_size().",
+        "C": "Only the first matching handler runs.",
+        "D": "Correct: asking for more than max_size() throws length_error."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "struct T { char c; T(char ch) : c(ch) {} ~T() { cout << c; } };\nvoid h() { T z('z'); throw 0; }\nvoid g() { T y('y'); h(); T w('w'); }\nint main() {\n    try { T x('x'); g(); }\n    catch (int) { cout << \"!\"; }\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "zyx!",
+        "B": "zywx!",
+        "C": "xyz!",
+        "D": "zy!x"
+      },
+      "answer": "A",
+      "explanation": "Objects built: x (in main's try), y (in g), z (in h). h throws. Unwinding leaves h (destroys z), then g (destroys y; w was never built), then the try block in main (destroys x). Only then does the handler print !. Output zyx!.",
+      "why": {
+        "A": "Correct: newest first, z, y, x, and all before the handler runs.",
+        "B": "w is created after the call to h, so it never exists.",
+        "C": "Destructors run in reverse order of construction, newest first.",
+        "D": "x lives in the try block, so it is destroyed before the handler runs."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Java code print?",
+      "code": "try {\n    try {\n        throw new RuntimeException(\"a\");\n    } catch (RuntimeException e) {\n        System.out.print(\"C \");\n        throw new IllegalStateException(\"b\");\n    } finally {\n        System.out.print(\"F \");\n    }\n} catch (IllegalStateException e) {\n    System.out.print(e.getMessage());\n}",
+      "lang": "java",
+      "options": {
+        "A": "C b F",
+        "B": "C F b",
+        "C": "C b",
+        "D": "C F a"
+      },
+      "answer": "B",
+      "explanation": "The inner catch prints 'C ' and throws a new IllegalStateException(\"b\"). Before that exception leaves the inner try statement, finally runs and prints 'F '. Then the outer handler catches it and prints its message b.",
+      "why": {
+        "A": "finally runs before the exception leaves the inner try, so F comes before b.",
+        "B": "Correct: finally runs before the new exception reaches the outer handler.",
+        "C": "finally always runs, even when the catch block throws.",
+        "D": "The outer handler gets the new exception, whose message is b."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "With a C++17 compiler, what happens when this program runs?",
+      "code": "struct D { ~D() { throw 1; } };\nint main() {\n    try { D d; }\n    catch (int) { cout << \"caught\"; }\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "caught is printed, because d is destroyed while still inside the try block",
+        "B": "Compilation error: the compiler rejects any throw written in a destructor",
+        "C": "std::terminate is called: since C++11 destructors are noexcept by default",
+        "D": "Nothing is printed and the program ends normally, as the throw is ignored"
+      },
+      "answer": "C",
+      "explanation": "Since C++11, a destructor is implicitly noexcept unless you write noexcept(false). So when the throw tries to leave ~D, std::terminate() is called and the handler never runs. This is one more reason never to throw from a destructor.",
+      "why": {
+        "A": "This was true before C++11 or with noexcept(false); now terminate runs first.",
+        "B": "It compiles; g++ only warns that the throw will call terminate.",
+        "C": "Correct: destructors are implicitly noexcept, so the escaping throw calls terminate.",
+        "D": "A throw is never ignored; here it ends the program."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "def f():\n    try:\n        raise KeyError(\"k\")\n    finally:\n        print(\"cleanup\", end=\" \")\n\ntry:\n    f()\nexcept KeyError:\n    print(\"handled\")",
+      "lang": "python",
+      "options": {
+        "A": "handled cleanup",
+        "B": "cleanup",
+        "C": "handled",
+        "D": "cleanup handled"
+      },
+      "answer": "D",
+      "explanation": "f has try/finally but no except, so the KeyError is not handled inside f. finally still runs as the exception leaves f, printing 'cleanup '. The exception then continues to the caller, where except KeyError prints handled.",
+      "why": {
+        "A": "finally runs while leaving f, before the outer except is reached.",
+        "B": "finally does not stop the exception; it keeps propagating to the caller.",
+        "C": "finally runs even though f has no except clause.",
+        "D": "Correct: finally runs on the way out, then the caller handles the error."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int count = 0;\nfor (int i = -2; i <= 2; i++) {\n    try {\n        if (i == 0) throw invalid_argument(\"zero\");\n        if (i < 0) throw i;\n        count += 10 / i;\n    }\n    catch (int)              { count += 1; }\n    catch (const exception&) { count += 100; }\n}\ncout << count;",
+      "lang": "cpp",
+      "options": {
+        "A": "117",
+        "B": "17",
+        "C": "116",
+        "D": "217"
+      },
+      "answer": "A",
+      "explanation": "i = -2 and -1 throw int: +1 each (2). i = 0 throws invalid_argument, caught by const exception&: +100 (102). i = 1: 10 / 1 = 10 (112). i = 2: 10 / 2 = 5 (117). The division by zero never happens because i = 0 throws first.",
+      "why": {
+        "A": "Correct: 1 + 1 + 100 + 10 + 5 = 117.",
+        "B": "invalid_argument is an exception, so the second handler adds 100.",
+        "C": "Both -2 and -1 throw an int, so 1 is added twice.",
+        "D": "Only one value (0) throws invalid_argument, so 100 is added once."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A low-level C++ library function readSensor() finds the device unplugged. Who should handle this, and how?",
+      "options": {
+        "A": "Catch it in readSensor, print an error to cout and return 0 so callers keep going",
+        "B": "Throw it; catch it in the layer that can act, e.g. the UI asks to reconnect",
+        "C": "Call exit(1) inside readSensor so a broken device can never corrupt any results",
+        "D": "Catch and rethrow it in every function between readSensor and main, level by level"
+      },
+      "answer": "B",
+      "explanation": "The low-level code detects the problem but cannot decide what to do about it. Throwing separates detection from handling: the exception travels up untouched until it reaches the layer that can act sensibly, such as a UI that tells the user. Printing and returning 0 hides the error behind a fake reading, and exit(1) takes the decision away from the application.",
+      "why": {
+        "A": "Returning 0 looks like a real reading, so the failure is hidden.",
+        "B": "Correct: throw where the problem is found, catch where something sensible can be done.",
+        "C": "A library should not end the whole program; the caller decides.",
+        "D": "Exceptions propagate on their own; catching at every level adds noise."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "struct B { virtual ~B() {} };\nstruct D : B {};\nB b;\nD* p = dynamic_cast<D*>(&b);\ncout << (p == nullptr ? \"null \" : \"ptr \");\ntry { D& r = dynamic_cast<D&>(b); cout << \"ref\"; }\ncatch (const bad_cast&) { cout << \"bad_cast\"; }",
+      "lang": "cpp",
+      "options": {
+        "A": "bad_cast",
+        "B": "null ref",
+        "C": "null bad_cast",
+        "D": "ptr ref"
+      },
+      "answer": "C",
+      "explanation": "b is a plain B, not a D, so both casts fail. A failed dynamic_cast to a POINTER returns nullptr, so 'null ' prints. A reference cannot be null, so a failed dynamic_cast to a REFERENCE throws std::bad_cast, and the handler prints bad_cast.",
+      "why": {
+        "A": "The pointer cast does not throw; it returns nullptr and prints null first.",
+        "B": "A failed reference cast cannot return anything, so it throws.",
+        "C": "Correct: the pointer cast gives nullptr; the reference cast throws bad_cast.",
+        "D": "b is not a D, so neither cast can succeed."
+      },
+      "topic": "Exception handling"
+    },
+    {
+      "id": "s11-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A C++ server parses each request with a JSON library that throws parse_error on bad input. Nothing catches it. What is the risk, and the fix?",
+      "options": {
+        "A": "The library ignores bad input, so wrong data gets stored; add catch(...) in main",
+        "B": "Each failure leaks memory; delete the parse_error object after each request",
+        "C": "The client sees a stack trace; mark the parser noexcept so errors stay hidden",
+        "D": "One bad request makes terminate() stop the server; catch per request, reply 400"
+      },
+      "answer": "D",
+      "explanation": "An uncaught exception reaches main and calls std::terminate, so any client can crash the whole server with one malformed request (denial of service). Catching parse errors at the request boundary lets the server reject that one request (HTTP 400) and keep serving others. noexcept would make it terminate even faster.",
+      "why": {
+        "A": "The library throws on bad input; it does not silently accept it.",
+        "B": "Exception objects are cleaned up automatically after the handler.",
+        "C": "noexcept turns the escaping exception straight into terminate.",
+        "D": "Correct: an uncaught throw ends the process; handle it per request and reject."
+      },
+      "topic": "Exception handling"
+    }
+  ]
+}

@@ -1,0 +1,1468 @@
+{
+  "course": "DB",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s03-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "In SQL, the relational algebra selection operator σ corresponds to which part of a query?",
+      "options": {
+        "A": "The WHERE clause",
+        "B": "The SELECT list",
+        "C": "The FROM clause",
+        "D": "The GROUP BY clause"
+      },
+      "answer": "A",
+      "explanation": "Selection σ keeps the rows that satisfy a condition, and the clause that filters rows in SQL is WHERE. The name is confusing: the SQL SELECT list chooses columns, which is projection π, not selection.",
+      "why": {
+        "A": "Correct: σ filters rows by a condition, exactly what WHERE does.",
+        "B": "The SELECT list picks columns, which is projection π, despite the word 'selection'.",
+        "C": "FROM names the input relations; a comma list there acts like a Cartesian product ×.",
+        "D": "GROUP BY forms groups, which is the aggregation operator 𝒢, not σ."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Which of these relational algebra operators is unary, meaning it takes only one relation as input?",
+      "options": {
+        "A": "Union (∪)",
+        "B": "Rename (ρ)",
+        "C": "Cartesian product (×)",
+        "D": "Set difference (−)"
+      },
+      "answer": "B",
+      "explanation": "σ, π and ρ each work on a single relation, so they are unary. Union, set difference and Cartesian product combine two relations, so they are binary. Of the four options only rename is unary.",
+      "why": {
+        "A": "∪ stacks the rows of two relations, so it is binary.",
+        "B": "Correct: ρ relabels one relation (or its columns) and needs no second input.",
+        "C": "× pairs rows from two relations, so it is binary.",
+        "D": "− compares two relations (rows of R not in S), so it is binary."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Why can relational algebra operators be nested, as in π name (σ salary > 40000 (Employee))?",
+      "options": {
+        "A": "Every operator changes the stored table, so the next one sees the change",
+        "B": "Nesting is allowed only when the inner operator is a selection σ",
+        "C": "Every operator returns a relation, so one result can feed the next operator",
+        "D": "The DBMS turns each inner result into SQL text before running it"
+      },
+      "answer": "C",
+      "explanation": "This property is called closure: the input and the output of every operator is a relation. The σ here produces a relation of high earners, and that relation is a valid input for π. Nothing is written back to the stored Employee table.",
+      "why": {
+        "A": "Operators never modify stored tables; they build new result relations.",
+        "B": "Any operator can be nested in any other, for example a join inside a σ.",
+        "C": "Correct: closure means the output of σ is a relation, so π can take it as input.",
+        "D": "It is the other way round: the DBMS turns SQL into algebra, not algebra into SQL."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Which of these is NOT one of the six fundamental relational algebra operators?",
+      "options": {
+        "A": "Set difference (−)",
+        "B": "Rename (ρ)",
+        "C": "Cartesian product (×)",
+        "D": "Intersection (∩)"
+      },
+      "answer": "D",
+      "explanation": "The six fundamental operators are σ, π, ∪, −, × and ρ. Intersection is derived because it can be written with difference alone: R ∩ S = R − (R − S). So it adds no power and is not in the basic set.",
+      "why": {
+        "A": "− is fundamental; intersection is built from it, not the other way round.",
+        "B": "ρ is fundamental: no combination of the other operators can rename a relation.",
+        "C": "× is fundamental; joins are built from it as σ on a product.",
+        "D": "Correct: ∩ is derived, since R ∩ S = R − (R − S)."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). Which names does π name (σ salary < 45000 (Employee)) return?",
+      "options": {
+        "A": "Omar and Zoya",
+        "B": "Omar, Zoya and Hina",
+        "C": "Ali, Sara and Hina",
+        "D": "Zoya only"
+      },
+      "answer": "A",
+      "explanation": "Work from the inside out. σ salary < 45000 keeps Omar (40000) and Zoya (30000). Hina earns exactly 45000, and 45000 < 45000 is false, so she is dropped. Then π name keeps only the names: Omar and Zoya.",
+      "why": {
+        "A": "Correct: only Omar (40000) and Zoya (30000) are strictly below 45000.",
+        "B": "Hina earns exactly 45000; < is strict, so including her treats it as ≤.",
+        "C": "These are the employees with salary ≥ 45000, the opposite condition.",
+        "D": "Omar's 40000 is also below 45000; this checks only the lowest salary."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). How many rows does π dept_id (σ salary > 35000 (Employee)) return?",
+      "options": {
+        "A": "4",
+        "B": "2",
+        "C": "3",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "σ salary > 35000 keeps Ali (2), Sara (2), Omar (1) and Hina (1). Projecting dept_id gives 2, 2, 1, 1. A relation is a set, so the duplicates collapse to {1, 2}: 2 rows.",
+      "why": {
+        "A": "4 keeps the duplicates; that is SQL without DISTINCT, not relational algebra.",
+        "B": "Correct: the values 2, 2, 1, 1 collapse to the set {1, 2}.",
+        "C": "3 would add Zoya's NULL, but her 30000 fails salary > 35000.",
+        "D": "5 ignores both the selection and the duplicate removal."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Which relational algebra operator does NOT require its two inputs to be union-compatible?",
+      "options": {
+        "A": "Union (∪)",
+        "B": "Set difference (−)",
+        "C": "Product (×)",
+        "D": "Intersection (∩)"
+      },
+      "answer": "C",
+      "explanation": "Union compatibility (same number of attributes with matching domains) is needed when whole rows are stacked or compared: ∪, − and ∩. A Cartesian product simply glues each row of R to each row of S, giving a + b columns, so the two schemas can be anything.",
+      "why": {
+        "A": "∪ stacks rows on top of each other, so the columns must line up.",
+        "B": "− compares whole rows of R with rows of S, so both need the same layout.",
+        "C": "Correct: × places rows side by side, so the schemas never have to match.",
+        "D": "∩ keeps rows found in both, which only makes sense for matching layouts."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Two single-column relations hold names: R = {Ali, Sara, Omar} and S = {Sara, Hina}. How many rows does R ∪ S have?",
+      "options": {
+        "A": "5",
+        "B": "1",
+        "C": "3",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "R ∪ S = {Ali, Sara, Omar, Hina}. Sara is in both, but a set holds her only once. Using the formula: |R| + |S| − |R ∩ S| = 3 + 2 − 1 = 4.",
+      "why": {
+        "A": "5 keeps Sara twice, which is SQL UNION ALL (bag) behaviour.",
+        "B": "1 is the size of R ∩ S = {Sara}, not the union.",
+        "C": "3 is just |R|; it forgets that Hina comes from S.",
+        "D": "Correct: 3 + 2 − 1 = 4, with Sara counted once."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Relational algebra is called a procedural query language. What does that mean?",
+      "options": {
+        "A": "An expression spells out which operations to apply and in what order",
+        "B": "Its queries must be written as stored procedures inside the DBMS",
+        "C": "It describes only the shape of the result, not the steps to reach it",
+        "D": "Each operator must run on its own processor in a fixed sequence"
+      },
+      "answer": "A",
+      "explanation": "An algebra expression such as π name (σ dept_id = 2 (Employee)) states the steps: first select, then project. Relational calculus (and SQL) is declarative: it states what the result must satisfy and leaves the steps to the DBMS.",
+      "why": {
+        "A": "Correct: an algebra expression is a sequence of operations, read inside out.",
+        "B": "'Procedural' is about stating steps, not about stored procedure objects.",
+        "C": "Describing only the result is declarative, which is relational calculus.",
+        "D": "The order is a logical order of operations; it says nothing about processors."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "R(A, B, C) and S(C, D) have exactly one attribute name in common. How many attributes does the natural join R ⋈ S have?",
+      "options": {
+        "A": "5",
+        "B": "4",
+        "C": "3",
+        "D": "2"
+      },
+      "answer": "B",
+      "explanation": "A natural join shows each common attribute once. The result is (A, B, C, D): 3 + 2 − 1 = 4 attributes.",
+      "why": {
+        "A": "5 keeps C twice, which is what a product or an equi-join does.",
+        "B": "Correct: A, B, C, D, with the shared C shown once.",
+        "C": "3 counts only R's attributes and forgets D.",
+        "D": "2 counts only S's attributes."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "What does ρ Staff(id, pay) (π emp_id, salary (Employee)) produce?",
+      "options": {
+        "A": "The stored Employee table is renamed Staff, keeping only those two columns",
+        "B": "A new table Staff is saved on disk with copies of emp_id and salary",
+        "C": "A result named Staff with columns id and pay, holding each emp_id and salary",
+        "D": "An error, because ρ cannot be applied to the result of a projection"
+      },
+      "answer": "C",
+      "explanation": "The projection first gives a two-column relation (emp_id, salary). ρ then labels that result: relation name Staff, columns id and pay. It changes nothing in the database; the stored Employee table keeps its name and all four columns.",
+      "why": {
+        "A": "ρ never changes a stored table; Employee keeps its name and all its columns.",
+        "B": "Algebra results are temporary; saving a table needs something like CREATE TABLE AS.",
+        "C": "Correct: ρ only renames the result relation and its columns.",
+        "D": "By closure, ρ can take any relation, including the output of π."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). What does σ dept_id = 1 ∨ salary > 60000 (Employee) return?",
+      "options": {
+        "A": "2 rows: Omar and Hina",
+        "B": "1 row: Sara",
+        "C": "0 rows, since no row meets both",
+        "D": "3 rows: Sara, Omar and Hina"
+      },
+      "answer": "D",
+      "explanation": "∨ means OR, so a row is kept if either test is true. dept_id = 1 keeps Omar and Hina; salary > 60000 keeps Sara. Ali fails both, and Zoya's NULL dept_id is not 1 and her 30000 is low. Result: 3 rows.",
+      "why": {
+        "A": "This applies only dept_id = 1 and forgets the OR branch.",
+        "B": "This applies only salary > 60000 and forgets the first test.",
+        "C": "This reads ∨ as ∧ (AND); no HR employee earns over 60000.",
+        "D": "Correct: Omar and Hina pass the first test and Sara passes the second."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "R has 50 rows. Which row counts are possible for σ c (R), depending on the condition c?",
+      "options": {
+        "A": "Any number from 0 to 50",
+        "B": "Exactly 50, since σ keeps every row",
+        "C": "Any number from 1 to 50",
+        "D": "Any number from 0 to 2,500"
+      },
+      "answer": "A",
+      "explanation": "A selection keeps the rows for which c is true. If no row passes, the result is empty (0 rows); if every row passes, all 50 remain. It can never add rows, so the range is 0 to 50.",
+      "why": {
+        "A": "Correct: σ keeps a subset of the 50 rows, possibly none or all.",
+        "B": "This confuses rows with columns; σ drops every row that fails c.",
+        "C": "An empty result is valid: a condition no row meets gives 0 rows.",
+        "D": "2,500 = 50 × 50 is a product size; σ never creates rows."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Which SQL operator matches relational algebra union ∪ exactly?",
+      "options": {
+        "A": "UNION ALL",
+        "B": "UNION",
+        "C": "FULL OUTER JOIN",
+        "D": "INTERSECT"
+      },
+      "answer": "B",
+      "explanation": "Relational algebra works on sets, so R ∪ S removes duplicate rows. SQL UNION also removes duplicates, so it matches. UNION ALL keeps duplicates (a bag union) and can return more rows.",
+      "why": {
+        "A": "UNION ALL keeps duplicate rows, so it can return more rows than ∪.",
+        "B": "Correct: UNION removes duplicates, just like set union.",
+        "C": "A full outer join puts rows side by side with NULL padding; union stacks rows.",
+        "D": "INTERSECT keeps only rows in both inputs, which is ∩."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Which of these operators is NOT commutative, meaning that swapping its two inputs can change the result?",
+      "options": {
+        "A": "Union (∪)",
+        "B": "Intersection (∩)",
+        "C": "Set difference (−)",
+        "D": "Natural join (⋈)"
+      },
+      "answer": "C",
+      "explanation": "R − S keeps rows that are only in R, while S − R keeps rows that are only in S. For R = {1, 2} and S = {2, 3}, R − S = {1} but S − R = {3}. Union, intersection and natural join give the same rows whichever input comes first.",
+      "why": {
+        "A": "R ∪ S = S ∪ R: the same rows are collected either way.",
+        "B": "R ∩ S = S ∩ R: the shared rows do not depend on order.",
+        "C": "Correct: R − S and S − R keep different rows, e.g. {1} vs {3}.",
+        "D": "Swapping gives the same matched rows; only column order can differ, which relations ignore."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Supplies(supplier, part) holds (S1, P1), (S1, P2), (S2, P1), (S2, P2), (S2, P3), (S3, P2), (S3, P3), (S4, P1), (S4, P2), (S4, P3), (S4, P4). Part(part) holds P1, P2, P3. What is Supplies ÷ Part?",
+      "options": {
+        "A": "S2 only",
+        "B": "S1, S2, S3 and S4",
+        "C": "S4 only",
+        "D": "S2 and S4"
+      },
+      "answer": "D",
+      "explanation": "Division returns each supplier that is paired with every part in Part (P1, P2 and P3). S1 misses P3 and S3 misses P1. S2 has all three. S4 has all three and also P4; extra parts do not matter. Answer: S2 and S4.",
+      "why": {
+        "A": "Division means 'at least all', not 'exactly all'; S4's extra P4 does not disqualify it.",
+        "B": "This is π supplier (Supplies), suppliers with at least one part.",
+        "C": "Only the parts in Part (P1 to P3) are required; P4 is not in the divisor.",
+        "D": "Correct: S2 and S4 each supply P1, P2 and P3."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Why does π emp_id, dept_id (Employee) always return exactly as many rows as Employee has?",
+      "options": {
+        "A": "emp_id is a key, so no two projected rows can be identical",
+        "B": "Projection never removes rows; it only removes columns",
+        "C": "dept_id is a foreign key, so each row keeps a unique value",
+        "D": "Duplicates are removed only by selection, never by projection"
+      },
+      "answer": "A",
+      "explanation": "Projection removes duplicate rows, so the count can shrink. Here every projected row contains emp_id, and emp_id is unique, so no two rows can become equal. The count therefore stays the same. By contrast π dept_id (Employee) would shrink.",
+      "why": {
+        "A": "Correct: a key in the projection list keeps every row distinct.",
+        "B": "Projection does remove duplicates; π dept_id alone shrinks the 5 rows.",
+        "C": "dept_id is not unique: Ali and Sara both have dept_id 2.",
+        "D": "σ never creates duplicates; duplicate removal happens in π and ∪."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "What does it mean to say that SQL is relationally complete?",
+      "options": {
+        "A": "SQL can express any computation, including loops and recursion",
+        "B": "SQL can express every query that relational algebra can express",
+        "C": "Every table created through SQL must be in third normal form",
+        "D": "SQL queries always return relations with no duplicate rows"
+      },
+      "answer": "B",
+      "explanation": "A language is relationally complete if any relational algebra query can be written in it. SQL meets this (and goes further with aggregates and ordering). It is a statement about query power only, not about design or duplicates.",
+      "why": {
+        "A": "That describes Turing completeness, a much stronger property.",
+        "B": "Correct: relational completeness means matching the power of relational algebra.",
+        "C": "Normal forms are a design matter; they have nothing to do with query power.",
+        "D": "SQL returns bags; duplicates stay unless DISTINCT is used."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A school keeps Student(sid, name), Course(cid, title) and Takes(sid, cid) for enrolments. Before term starts it wants a blank attendance grid with every student paired with every course. Which expression builds the list of pairs?",
+      "options": {
+        "A": "Takes ⋈ Course",
+        "B": "Student ∪ Course",
+        "C": "Student × Course",
+        "D": "Takes ÷ Course"
+      },
+      "answer": "C",
+      "explanation": "'Every student with every course' is the definition of a Cartesian product: each student row is paired with each course row. With 200 students and 10 courses it gives 2,000 pairs, whether or not anyone has enrolled yet.",
+      "why": {
+        "A": "This lists only the pairs already enrolled in Takes, not every pair.",
+        "B": "∪ stacks rows of union-compatible relations; it does not pair them.",
+        "C": "Correct: × pairs every student row with every course row.",
+        "D": "÷ returns the students who took all courses, a one-column answer."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "What does Codd's theorem state about relational algebra and (safe) relational calculus?",
+      "options": {
+        "A": "Relational calculus can express strictly more queries than algebra",
+        "B": "Relational algebra runs faster than relational calculus on any query",
+        "C": "Every relational calculus query needs the division operator",
+        "D": "The two languages can express exactly the same set of queries"
+      },
+      "answer": "D",
+      "explanation": "Codd's theorem says relational algebra and safe relational calculus are equivalent in expressive power: any query in one can be written in the other. One is procedural (how) and the other declarative (what), but they reach the same set of answers.",
+      "why": {
+        "A": "Neither is stronger; safe calculus and algebra express the same queries.",
+        "B": "The theorem is about what can be expressed, not about speed.",
+        "C": "Calculus has no division operator; 'for all' is written with ∀ instead.",
+        "D": "Correct: they are equal in expressive power."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). What does π dept_name (σ salary > 45000 (Employee ⋈ Department)) return?",
+      "options": {
+        "A": "{IT}",
+        "B": "{IT, HR}",
+        "C": "{IT, IT}",
+        "D": "{HR, IT, Sales}"
+      },
+      "answer": "A",
+      "explanation": "The join gives Ali-IT, Sara-IT, Omar-HR and Hina-HR. σ salary > 45000 keeps Ali (50000) and Sara (70000), both IT. π dept_name gives IT, IT, which collapses to {IT}.",
+      "why": {
+        "A": "Correct: only Ali and Sara pass, both in IT, and IT is kept once.",
+        "B": "HR's best salary is Hina's 45000, which is not greater than 45000.",
+        "C": "A relation is a set, so IT appears only once.",
+        "D": "This ignores the selection, and Sales has no employees to join with."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). What does this SQL query return?",
+      "code": "SELECT dept_id FROM Department\nEXCEPT\nSELECT dept_id FROM Employee;",
+      "lang": "sql",
+      "options": {
+        "A": "Two rows: 3 and NULL",
+        "B": "One row: 3",
+        "C": "Three rows: 1, 2 and 3",
+        "D": "No rows"
+      },
+      "answer": "B",
+      "explanation": "EXCEPT is set difference. The left side is {1, 2, 3}. The right side is {2, 1, NULL}. Removing 1 and 2 leaves {3}: Sales is the only department with no employee.",
+      "why": {
+        "A": "NULL is on the right side; a difference keeps only left-side rows.",
+        "B": "Correct: {1, 2, 3} − {1, 2, NULL} = {3}.",
+        "C": "This is the first SELECT alone; EXCEPT removes 1 and 2.",
+        "D": "Sales (3) has no employee, so the result is not empty."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). What does this SQL query return?",
+      "code": "SELECT dept_id FROM Employee WHERE salary >= 45000\nINTERSECT\nSELECT dept_id FROM Employee WHERE salary < 45000;",
+      "lang": "sql",
+      "options": {
+        "A": "Two rows: 1 and 2",
+        "B": "One row: 2",
+        "C": "One row: 1",
+        "D": "No rows"
+      },
+      "answer": "C",
+      "explanation": "The first part (Ali, Sara, Hina) gives {2, 1}. The second part (Omar, Zoya) gives {1, NULL}. INTERSECT keeps values in both: {1}. HR is the only department with both a high and a low earner.",
+      "why": {
+        "A": "{1, 2} is only the first part; INTERSECT keeps values found in both.",
+        "B": "No IT employee earns under 45000, so 2 is not in the second part.",
+        "C": "Correct: {1, 2} ∩ {1, NULL} = {1}.",
+        "D": "HR has Hina (45000) and Omar (40000), so 1 is in both parts."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Student(sid, name, dept) holds (1, Ayesha, CS), (2, Bilal, EE), (3, Fatima, CS). Dept(dept, name) holds (CS, Computer Science), (EE, Electrical Engineering), where name is the department's full name. What does this SQL query return?",
+      "code": "SELECT COUNT(*) FROM Student NATURAL JOIN Dept;",
+      "lang": "sql",
+      "options": {
+        "A": "3",
+        "B": "6",
+        "C": "2",
+        "D": "0"
+      },
+      "answer": "D",
+      "explanation": "A natural join matches on every column with the same name: here both dept and name. A row pair survives only if the student's name equals the department's name, which never happens. So the join is empty and COUNT(*) is 0.",
+      "why": {
+        "A": "3 assumes the match is on dept only; natural join uses every shared column name.",
+        "B": "6 = 3 × 2 is a product, which happens only when no column name is shared.",
+        "C": "2 is the number of departments, not a join result.",
+        "D": "Correct: the join also demands Student.name = Dept.name, which no pair meets."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). Grade(g, lo, hi) holds (A, 60000, 99999), (B, 45000, 59999), (C, 0, 44999). The query is the theta join of Employee and Grade on salary BETWEEN lo AND hi, filtered to grade B. What does it return?",
+      "code": "SELECT e.name\nFROM Employee e JOIN Grade g\n  ON e.salary BETWEEN g.lo AND g.hi\nWHERE g.g = 'B'\nORDER BY e.name;",
+      "lang": "sql",
+      "options": {
+        "A": "Ali and Hina",
+        "B": "Ali only",
+        "C": "Ali, Hina and Omar",
+        "D": "Hina and Sara"
+      },
+      "answer": "A",
+      "explanation": "Band B covers 45000 to 59999, ends included. Ali (50000) is inside. Hina (45000) equals the lower end, so BETWEEN includes her. Omar (40000) is band C and Sara (70000) is band A.",
+      "why": {
+        "A": "Correct: 50000 and 45000 both lie in 45000 to 59999.",
+        "B": "BETWEEN includes its end points, so Hina's 45000 counts.",
+        "C": "Omar's 40000 is below 45000, so he falls in band C.",
+        "D": "Sara's 70000 is above 59999, so she falls in band A."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Which expression always gives the same result as σ salary > 45000 (Employee ⋈ Department)?",
+      "options": {
+        "A": "σ salary > 45000 (Employee) × Department",
+        "B": "σ salary > 45000 (Employee) ⋈ Department",
+        "C": "Employee ⋈ σ salary > 45000 (Department)",
+        "D": "π salary (Employee) ⋈ Department"
+      },
+      "answer": "B",
+      "explanation": "The condition uses only salary, a column of Employee, so the selection can be pushed down onto Employee before the join. The join still matches on dept_id, so the result is the same, and the join now handles fewer rows.",
+      "why": {
+        "A": "× drops the dept_id match and pairs each high earner with every department.",
+        "B": "Correct: σ on Employee's own column can move below the join.",
+        "C": "Department has no salary column, so this selection is not valid there.",
+        "D": "π salary throws away dept_id, so the join has nothing to match and the test is lost."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Employee has columns (emp_id, name, dept_id, salary). A student writes σ salary > 45000 (π name (Employee)). What is wrong with it?",
+      "options": {
+        "A": "σ must always be the outermost operator of an expression",
+        "B": "π cannot take a base table unless a σ is applied inside it",
+        "C": "π keeps only name, so salary no longer exists when σ tests it",
+        "D": "Nothing; it returns the names of employees earning over 45000"
+      },
+      "answer": "C",
+      "explanation": "Read inside out: π name runs first and leaves a one-column relation. The σ then refers to salary, which is not in that relation, so the expression is invalid. The correct order is π name (σ salary > 45000 (Employee)).",
+      "why": {
+        "A": "σ may appear at any level, for example inside a π.",
+        "B": "π can be applied directly to any relation, including a stored table.",
+        "C": "Correct: the projection removes salary before the selection needs it.",
+        "D": "Order matters: the selection must run before salary is projected away."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). How many rows are in Employee × Department, and how many remain after σ Employee.dept_id = Department.dept_id is applied to it?",
+      "options": {
+        "A": "15, then 5",
+        "B": "8, then 4",
+        "C": "15, then 3",
+        "D": "15, then 4"
+      },
+      "answer": "D",
+      "explanation": "The product pairs 5 employees with 3 departments: 15 rows. The selection keeps pairs with equal dept_id: Ali-IT, Sara-IT, Omar-HR, Hina-HR, so 4 rows. Zoya's NULL equals nothing and Sales matches no one.",
+      "why": {
+        "A": "5 would keep Zoya, but NULL never equals a value (that is a left outer join count).",
+        "B": "8 = 5 + 3 adds the row counts; a product multiplies them.",
+        "C": "3 counts departments, but IT matches two employees and Sales none.",
+        "D": "Correct: 5 × 3 = 15 pairs, of which 4 have matching dept_id."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). Is π name (Employee) ∪ π dept_name (Department) valid, and if so how many rows does it return?",
+      "options": {
+        "A": "Valid; 8 rows",
+        "B": "Invalid; the column names differ",
+        "C": "Valid; 5 rows",
+        "D": "Invalid; the row counts differ"
+      },
+      "answer": "A",
+      "explanation": "Both sides have one text column, so they are union-compatible. Union compatibility checks the number of columns and their domains, not their names or meaning. The 5 names and 3 department names are all different, so the union has 8 rows.",
+      "why": {
+        "A": "Correct: one text column each, and 5 + 3 distinct values give 8 rows.",
+        "B": "Column names do not matter for union compatibility; only count and domains do.",
+        "C": "5 counts only the employee names and drops the department names.",
+        "D": "Row counts never matter for union compatibility."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). What does π E2.name (σ E1.name = 'Ali' ∧ E2.salary > E1.salary (ρ E1 (Employee) × ρ E2 (Employee))) return?",
+      "options": {
+        "A": "Ali and Sara",
+        "B": "Sara",
+        "C": "Omar, Zoya and Hina",
+        "D": "Ali"
+      },
+      "answer": "B",
+      "explanation": "ρ makes two copies of Employee so their columns can be told apart. E1 is fixed to Ali (50000). E2 rows with salary > 50000: only Sara (70000). Projecting E2.name gives Sara.",
+      "why": {
+        "A": "Ali's 50000 is not greater than itself, so Ali is not kept.",
+        "B": "Correct: only Sara earns more than Ali's 50000.",
+        "C": "These earn less than Ali; the comparison has been reversed.",
+        "D": "This projects E1.name, which is always Ali, instead of E2.name."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). The query below computes the full outer join Employee ⟗ Department. How many rows does it count?",
+      "code": "SELECT COUNT(*)\nFROM Employee e FULL OUTER JOIN Department d\n  ON e.dept_id = d.dept_id;",
+      "lang": "sql",
+      "options": {
+        "A": "5",
+        "B": "4",
+        "C": "6",
+        "D": "15"
+      },
+      "answer": "C",
+      "explanation": "There are 4 matched pairs (Ali, Sara, Omar, Hina). A full outer join also keeps unmatched rows from both sides: Zoya with NULL department columns and Sales with NULL employee columns. 4 + 1 + 1 = 6.",
+      "why": {
+        "A": "5 is a left or right outer join, which keeps unmatched rows from one side only.",
+        "B": "4 is the inner join, which drops all unmatched rows.",
+        "C": "Correct: 4 matches + Zoya + Sales = 6.",
+        "D": "15 is the Cartesian product, 5 × 3."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). What does π name (σ dept_name IS NULL (Employee ⟕ Department)) return?",
+      "options": {
+        "A": "Sales",
+        "B": "Zoya and Sales",
+        "C": "No rows, since the join drops unmatched rows",
+        "D": "Zoya"
+      },
+      "answer": "D",
+      "explanation": "The left outer join keeps all five employees. Zoya has no matching department, so her dept_name is padded with NULL. σ dept_name IS NULL keeps only her row, and π name gives Zoya.",
+      "why": {
+        "A": "Sales is a department, not an employee name, and ⟕ does not keep unmatched departments.",
+        "B": "Unmatched departments appear only in a right or full outer join.",
+        "C": "An inner join drops them, but ⟕ keeps every left row with NULL padding.",
+        "D": "Correct: Zoya is the only employee padded with a NULL dept_name."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "R has 7 rows and S has 5 rows. They have the same schema, and exactly 3 rows appear in both. How many rows are in R ∪ S and in R − S?",
+      "options": {
+        "A": "9 and 4",
+        "B": "12 and 4",
+        "C": "9 and 2",
+        "D": "12 and 2"
+      },
+      "answer": "A",
+      "explanation": "|R ∪ S| = |R| + |S| − |R ∩ S| = 7 + 5 − 3 = 9. R − S removes the 3 shared rows from R: 7 − 3 = 4.",
+      "why": {
+        "A": "Correct: 7 + 5 − 3 = 9 and 7 − 3 = 4.",
+        "B": "12 counts the 3 shared rows twice; a set union keeps them once.",
+        "C": "2 is S − R (5 − 3); difference is not commutative.",
+        "D": "This makes both mistakes: double counting and reversing the difference."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "When can π L (σ c (R)) be rewritten as σ c (π L (R)) without changing the result?",
+      "options": {
+        "A": "Always, since σ and π act on different parts of a relation",
+        "B": "Only when every attribute used in c is in the list L",
+        "C": "Only when the list L contains the primary key of R",
+        "D": "Never, since projection must always be the last step"
+      },
+      "answer": "B",
+      "explanation": "After π L, only the attributes in L exist. If c uses an attribute outside L (for example salary when L = name), σ c can no longer be evaluated. When all of c's attributes are in L, filtering before or after projecting keeps the same rows.",
+      "why": {
+        "A": "Not always: σ salary > 45000 fails once π name has dropped salary.",
+        "B": "Correct: σ can run after π only if the columns it tests survive the projection.",
+        "C": "A key in L stops duplicates, but it cannot bring back a column that c needs.",
+        "D": "Projections can move; optimisers often project early to shrink rows."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "R(A, B) has 3 rows and S(C, D) has 4 rows. The two relations have no attribute name in common. How many rows does the natural join R ⋈ S return?",
+      "options": {
+        "A": "0",
+        "B": "7",
+        "C": "12",
+        "D": "3"
+      },
+      "answer": "C",
+      "explanation": "A natural join compares the common attributes. With none in common there is nothing to compare, so every pair of rows passes. The natural join then equals the Cartesian product: 3 × 4 = 12 rows.",
+      "why": {
+        "A": "0 assumes nothing can match, but an empty condition is true for every pair.",
+        "B": "7 = 3 + 4 adds the counts; pairing multiplies them.",
+        "C": "Correct: no common attribute means no condition, so 3 × 4 pairs.",
+        "D": "3 keeps only R's rows, as if the join were a semi-join."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). The query below is the aggregation dept_id 𝒢 SUM(salary) (σ dept_id = 1 ∨ dept_id = 2 (Employee)). What does it return?",
+      "code": "SELECT dept_id, SUM(salary)\nFROM Employee\nWHERE dept_id = 1 OR dept_id = 2\nGROUP BY dept_id\nORDER BY dept_id;",
+      "lang": "sql",
+      "options": {
+        "A": "(1, 40000) and (2, 50000)",
+        "B": "(1, 85000), (2, 120000) and (NULL, 30000)",
+        "C": "One row: (205000)",
+        "D": "(1, 85000) and (2, 120000)"
+      },
+      "answer": "D",
+      "explanation": "The selection keeps Omar and Hina (dept 1) and Ali and Sara (dept 2); Zoya is removed because NULL is neither 1 nor 2. Group sums: 40000 + 45000 = 85000 and 50000 + 70000 = 120000.",
+      "why": {
+        "A": "These are the smallest salary in each group; SUM adds all of them.",
+        "B": "Zoya is removed by the selection before grouping, so no NULL group exists.",
+        "C": "One total would be SUM without GROUP BY; 𝒢 gives one row per group.",
+        "D": "Correct: 85000 for HR and 120000 for IT."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A report must list every order with its customer's details. Some orders refer to a customer record that was deleted, and those orders must still appear. Which expression fits?",
+      "options": {
+        "A": "Orders ⟕ Customer (left outer join)",
+        "B": "Orders ⋈ Customer (natural join)",
+        "C": "Orders ⟖ Customer (right outer join)",
+        "D": "Orders × Customer (product)"
+      },
+      "answer": "A",
+      "explanation": "The left outer join keeps every row of the left relation, Orders. Orders whose customer is missing appear with NULL in the customer columns. An inner join would silently drop them.",
+      "why": {
+        "A": "Correct: ⟕ keeps every order and pads missing customer details with NULL.",
+        "B": "A natural (inner) join drops the orders whose customer no longer exists.",
+        "C": "⟖ keeps every customer, even those with no orders, and drops orphan orders.",
+        "D": "× pairs each order with every customer, giving wrong and huge output."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Using Employee(emp_id, name, dept_id, salary) and Department(dept_id, dept_name), what happens when this SQL query runs?",
+      "code": "SELECT name FROM Employee\nUNION\nSELECT dept_id, dept_name FROM Department;",
+      "lang": "sql",
+      "options": {
+        "A": "8 rows: every employee name and then every department",
+        "B": "An error: the two SELECTs return different numbers of columns",
+        "C": "5 rows: the names, since the second SELECT is ignored",
+        "D": "8 rows, with NULL filling the missing second column"
+      },
+      "answer": "B",
+      "explanation": "UNION needs union-compatible inputs: the same number of columns with compatible types. The first SELECT returns 1 column and the second returns 2, so the DBMS rejects the query.",
+      "why": {
+        "A": "This would need the same column count, for example selecting only dept_name.",
+        "B": "Correct: 1 column vs 2 columns breaks union compatibility.",
+        "C": "SQL never silently drops one side of a UNION.",
+        "D": "UNION does not pad columns; NULL padding is what outer joins do to rows."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). What does π name (Employee) − π name (σ dept_name = 'IT' (Employee ⋈ Department)) return?",
+      "options": {
+        "A": "Omar and Hina",
+        "B": "Ali and Sara",
+        "C": "Omar, Zoya and Hina",
+        "D": "Zoya only"
+      },
+      "answer": "C",
+      "explanation": "The left part is all five names. The right part is the IT employees: Ali and Sara. Removing them leaves Omar, Zoya and Hina. Zoya stays because she was never in the IT set.",
+      "why": {
+        "A": "This loses Zoya; that happens with σ dept_name ≠ 'IT' after a join, not with difference.",
+        "B": "Ali and Sara form the set being subtracted.",
+        "C": "Correct: all five names minus Ali and Sara.",
+        "D": "Zoya only is the set of employees with no department."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "R has 5 rows and 4 columns, S has 3 rows and 2 columns, and T has 4 rows and 2 columns. How many rows and columns does R × S × T have?",
+      "options": {
+        "A": "12 rows and 8 columns",
+        "B": "60 rows and 16 columns",
+        "C": "12 rows and 16 columns",
+        "D": "60 rows and 8 columns"
+      },
+      "answer": "D",
+      "explanation": "Rows multiply in a product: 5 × 3 × 4 = 60. Columns add: 4 + 2 + 2 = 8.",
+      "why": {
+        "A": "12 = 5 + 3 + 4 adds the rows; a product multiplies them.",
+        "B": "16 = 4 × 2 × 2 multiplies the columns; columns are added.",
+        "C": "This swaps the rules: rows are multiplied and columns are added.",
+        "D": "Correct: 5 × 3 × 4 = 60 rows and 4 + 2 + 2 = 8 columns."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Takes(sid, cid) holds (1, C1), (1, C2), (2, C1), (3, C1), (3, C2) and Course(cid) holds C1, C2. Division is computed as π sid (Takes) − π sid ((π sid (Takes) × Course) − Takes). What does the inner part (π sid (Takes) × Course) − Takes contain?",
+      "options": {
+        "A": "One row: (2, C2)",
+        "B": "Two rows: (2, C1) and (2, C2)",
+        "C": "Six rows: each student with each course",
+        "D": "Two rows: 1 and 3"
+      },
+      "answer": "A",
+      "explanation": "π sid (Takes) = {1, 2, 3}. Times Course gives 6 pairs: every student with every course. Removing the 5 pairs that really exist in Takes leaves only (2, C2), the missing enrolment. The final answer is then {1, 2, 3} − {2} = {1, 3}.",
+      "why": {
+        "A": "Correct: only (2, C2) is in the full grid but missing from Takes.",
+        "B": "(2, C1) is in Takes, so the difference removes it.",
+        "C": "Six rows is the grid before Takes is subtracted.",
+        "D": "{1, 3} is the final division answer, not this inner part."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Which expression equals R(A, B) ÷ S(B) using only the basic operators?",
+      "options": {
+        "A": "π A (R) − π A ((π A (R) × S) ∩ R)",
+        "B": "π A (R) − π A ((π A (R) × S) − R)",
+        "C": "π A ((π A (R) × S) − R)",
+        "D": "π A (R ⋈ S)"
+      },
+      "answer": "B",
+      "explanation": "π A (R) × S is every A value paired with every required B. Subtracting R leaves the missing pairs, and π A of that is the set of A values that miss at least one B. Removing those from all A values leaves the A values paired with every B.",
+      "why": {
+        "A": "∩ R keeps pairs that exist, so this removes A values with at least one B and keeps those with none.",
+        "B": "Correct: all A values minus those missing at least one required B.",
+        "C": "This is the set of A values that miss some B, the opposite of the answer.",
+        "D": "A join returns A values with at least one matching B ('some', not 'all')."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Enrol(sid, cid) holds (10, DB), (10, OS), (10, AI), (20, DB), (20, AI), (30, DB), (30, OS), (30, AI), (30, CN). Req(cid) holds DB, OS, AI. What does this SQL query return?",
+      "code": "SELECT DISTINCT e.sid FROM Enrol e\nWHERE NOT EXISTS (\n  SELECT * FROM Req r\n  WHERE NOT EXISTS (\n    SELECT * FROM Enrol e2\n    WHERE e2.sid = e.sid AND e2.cid = r.cid))\nORDER BY e.sid;",
+      "lang": "sql",
+      "options": {
+        "A": "10 only",
+        "B": "20 only",
+        "C": "10 and 30",
+        "D": "10, 20 and 30"
+      },
+      "answer": "C",
+      "explanation": "This is division Enrol ÷ Req: keep a student if there is no required course they have not taken. Student 10 has DB, OS, AI. Student 20 lacks OS, so the inner NOT EXISTS finds OS and the student is dropped. Student 30 has all three plus CN; the extra course does not matter.",
+      "why": {
+        "A": "30's extra CN does not disqualify it; division asks for at least all.",
+        "B": "20 is the student who is missing OS, the one the query removes.",
+        "C": "Correct: 10 and 30 have every required course.",
+        "D": "This ignores the NOT EXISTS tests and lists every enrolled student."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Takes(sid, cid) holds (1, C1), (1, C2), (2, C1), (2, C9), (3, C1), (3, C2). Course(cid) holds only C1 and C2. This query tries to compute Takes ÷ Course by counting. What does it return?",
+      "code": "SELECT sid FROM Takes\nGROUP BY sid\nHAVING COUNT(DISTINCT cid) = (SELECT COUNT(*) FROM Course)\nORDER BY sid;",
+      "lang": "sql",
+      "options": {
+        "A": "1 and 3",
+        "B": "2 only",
+        "C": "1 only",
+        "D": "1, 2 and 3"
+      },
+      "answer": "D",
+      "explanation": "Course has 2 rows. Each student has 2 distinct cids, so all three pass the HAVING test. Student 2 is wrong: C9 is not in Course and C2 is missing. The true division answer is {1, 3}; the fix is to count only cids that are in Course.",
+      "why": {
+        "A": "{1, 3} is the true division, but the query only counts and never checks which courses.",
+        "B": "Student 2 is the wrong extra row, but students 1 and 3 also pass.",
+        "C": "Student 3 also has 2 distinct courses, so it passes too.",
+        "D": "Correct: every student has 2 distinct cids, and 2 = 2."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). To list employees who are not in IT, a student writes π name (σ dept_name ≠ 'IT' (Employee ⋈ Department)). Why is this not the full answer?",
+      "options": {
+        "A": "The join drops Zoya, who has no department, before the test runs",
+        "B": "The ≠ test also removes Omar and Hina, who work in the HR team",
+        "C": "Projection removes Sara's row because hers is the highest salary",
+        "D": "Natural join keeps two dept_id columns, so the test fails every row"
+      },
+      "answer": "A",
+      "explanation": "The join keeps only employees with a matching department, so Zoya is gone before σ runs. The result is Omar and Hina. The full answer is Omar, Zoya and Hina, which π name (Employee) − π name (σ dept_name = 'IT' (Employee ⋈ Department)) gives.",
+      "why": {
+        "A": "Correct: Zoya never reaches the selection, so she is missing.",
+        "B": "Omar and Hina are in HR, so dept_name ≠ 'IT' is true and they are kept.",
+        "C": "π removes columns and duplicate rows; salary plays no part here.",
+        "D": "Natural join keeps one dept_id, and the test is on dept_name anyway."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). What does π salary (Employee) − π E1.salary (σ E1.salary < E2.salary (ρ E1 (Employee) × ρ E2 (Employee))) return?",
+      "options": {
+        "A": "30000",
+        "B": "70000",
+        "C": "No rows",
+        "D": "All five salaries"
+      },
+      "answer": "B",
+      "explanation": "The subtracted part lists every salary that is smaller than at least one other salary: 50000, 40000, 30000 and 45000. Only 70000 is smaller than none. All salaries minus that set leaves {70000}, the maximum, found without any aggregate.",
+      "why": {
+        "A": "30000 is the minimum; that needs E1.salary > E2.salary instead.",
+        "B": "Correct: 70000 is the only salary not smaller than some other salary.",
+        "C": "70000 is never less than any salary (not even itself, since < is strict), so it survives.",
+        "D": "The right side is not empty: four salaries are smaller than another one."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "R and S have the same schema, and A is one of their attributes. Which equivalence is NOT always true?",
+      "options": {
+        "A": "σ c (R ∪ S) = σ c (R) ∪ σ c (S)",
+        "B": "σ c (R − S) = σ c (R) − S",
+        "C": "π A (R − S) = π A (R) − π A (S)",
+        "D": "π A (R ∪ S) = π A (R) ∪ π A (S)"
+      },
+      "answer": "C",
+      "explanation": "Counterexample for the first: R = {(1, x)}, S = {(1, y)}, A = the first column. R − S = {(1, x)}, so the left side is {1}. But π A (R) − π A (S) = {1} − {1} = {}. The other three rules always hold.",
+      "why": {
+        "A": "σ distributes over ∪: a row passes in the union exactly when it passes in its own input.",
+        "B": "Both sides keep rows that are in R, not in S, and meet c.",
+        "C": "Correct: with R = {(1, x)} and S = {(1, y)} the two sides are {1} and {}.",
+        "D": "Projecting a union equals the union of the projections."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "R(A, B) and S(A, B) have exactly the same attributes. What is the natural join R ⋈ S equal to?",
+      "options": {
+        "A": "R × S",
+        "B": "R ∪ S",
+        "C": "R − S",
+        "D": "R ∩ S"
+      },
+      "answer": "D",
+      "explanation": "A natural join requires all common attributes to be equal. Here every attribute is common, so a pair survives only when the two rows are identical. That is exactly the set of rows in both R and S.",
+      "why": {
+        "A": "The product case is the opposite one: no common attributes.",
+        "B": "A join never adds unmatched rows, so it cannot produce the union.",
+        "C": "R − S keeps rows of R that are not in S, the opposite of matching.",
+        "D": "Correct: matching on every attribute keeps only identical rows."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Employee has 10,000 rows and Department has 50 rows; exactly one department is named IT. For σ dept_name = 'IT' (Employee × Department), how many row pairs are formed if the product is built first, and how many if the selection is pushed onto Department first?",
+      "options": {
+        "A": "500,000 and 10,000",
+        "B": "10,050 and 10,001",
+        "C": "500,000 and 500,000",
+        "D": "10,000 and 50"
+      },
+      "answer": "A",
+      "explanation": "Product first: 10,000 × 50 = 500,000 pairs, and the test runs on each. Selection first: Department shrinks to 1 row, so the product is 10,000 × 1 = 10,000 pairs. Same result, 50 times less work.",
+      "why": {
+        "A": "Correct: 10,000 × 50 = 500,000 versus 10,000 × 1 = 10,000.",
+        "B": "These add the row counts; a product multiplies them.",
+        "C": "Pushing σ down shrinks Department to 1 row, so the product shrinks too.",
+        "D": "50 is just Department's size; the first plan still pairs every row."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "R has 8 rows and S has 5 rows, and they have the same schema. What are the smallest and largest possible sizes of R ∪ S?",
+      "options": {
+        "A": "5 and 13",
+        "B": "8 and 13",
+        "C": "0 and 13",
+        "D": "13 and 40"
+      },
+      "answer": "B",
+      "explanation": "Smallest: every row of S is already in R, so the union is just R, 8 rows. Largest: no row is shared, so 8 + 5 = 13. A union always keeps all of R's rows, so it can never drop below 8.",
+      "why": {
+        "A": "A union keeps every row of the larger input, so it cannot be 5.",
+        "B": "Correct: 8 when S is inside R, 13 when they share nothing.",
+        "C": "R's 8 rows are always in the union, so it is never empty.",
+        "D": "40 = 8 × 5 is the product size, not a union bound."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). How many rows does this SQL query return, and how many rows does π dept_id (σ salary ≥ 40000 (Employee)) return?",
+      "code": "SELECT dept_id FROM Employee WHERE salary >= 40000;",
+      "lang": "sql",
+      "options": {
+        "A": "2 rows in SQL and 2 in relational algebra",
+        "B": "4 rows in SQL and 4 in relational algebra",
+        "C": "4 rows in SQL and 2 in relational algebra",
+        "D": "5 rows in SQL and 3 in relational algebra"
+      },
+      "answer": "C",
+      "explanation": "Ali, Sara, Omar and Hina pass the test, so SQL returns 2, 2, 1, 1: four rows, because SQL tables are bags and keep duplicates without DISTINCT. Relational algebra works on sets, so the same projection gives {1, 2}: two rows.",
+      "why": {
+        "A": "SQL removes duplicates only when DISTINCT is written.",
+        "B": "Relational algebra results are sets, so the repeated values collapse.",
+        "C": "Correct: SQL keeps 2, 2, 1, 1; the algebra keeps {1, 2}.",
+        "D": "Zoya's 30000 fails salary ≥ 40000 in both versions."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Takes(sid, cid) holds (1, C1), (1, C2), (2, C1), (3, C1), (3, C2). A student wants the students who took C1 but not C2, and writes π sid (σ cid = 'C1' ∧ cid ≠ 'C2' (Takes)). What does it return?",
+      "options": {
+        "A": "{2}",
+        "B": "{1, 3}",
+        "C": "{}",
+        "D": "{1, 2, 3}"
+      },
+      "answer": "D",
+      "explanation": "σ tests one row at a time. Every row with cid = C1 also has cid ≠ C2, so the rows (1, C1), (2, C1) and (3, C1) all pass and the result is {1, 2, 3}. 'Took C1 but not C2' compares different rows of the same student and needs set difference: π sid (σ cid = 'C1' (Takes)) − π sid (σ cid = 'C2' (Takes)) = {2}.",
+      "why": {
+        "A": "{2} is the intended answer, but it needs set difference across rows, not one σ.",
+        "B": "{1, 3} are the students who took both courses.",
+        "C": "The two tests do not contradict each other: cid = C1 already means cid ≠ C2.",
+        "D": "Correct: each C1 row passes both tests, so students 1, 2 and 3 appear."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Customer has 300 rows, with cust_id as its key, and 40 customers have never placed an order. Orders has 2,000 rows, each with a valid, non-NULL cust_id. How many rows does Customer ⟕ Orders return?",
+      "options": {
+        "A": "2,040",
+        "B": "2,000",
+        "C": "2,300",
+        "D": "600,000"
+      },
+      "answer": "A",
+      "explanation": "Each order matches exactly one customer, giving 2,000 matched rows. The left outer join also keeps each customer with no match, padded with NULL: 40 more rows. Total 2,040. The 260 customers who ordered already appear in the matched rows.",
+      "why": {
+        "A": "Correct: 2,000 matched rows plus 40 unmatched customers.",
+        "B": "2,000 is the inner join; ⟕ also keeps the 40 customers with no orders.",
+        "C": "This adds all 300 customers, but the 260 who ordered are already in the matches.",
+        "D": "600,000 = 300 × 2,000 is the Cartesian product."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). What does π dept_id (Department) − π dept_id (σ salary < 45000 (Employee)) return?",
+      "options": {
+        "A": "{2}",
+        "B": "{2, 3}",
+        "C": "{1}",
+        "D": "{1, 2, 3}"
+      },
+      "answer": "B",
+      "explanation": "The right side lists departments of low earners: Omar gives 1 and Zoya gives NULL, so {1, NULL}. {1, 2, 3} minus that is {2, 3}. It reads as 'departments where no employee earns under 45000'. Sales (3) qualifies because it has no employees at all, so nothing removes it.",
+      "why": {
+        "A": "This forgets Sales: with no employees, nothing in the right side removes 3.",
+        "B": "Correct: only HR (1) has a low earner; IT and Sales remain.",
+        "C": "{1} is the subtracted set, the departments that do have a low earner.",
+        "D": "HR's dept_id 1 appears on the right side (Omar), so it is removed."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "In a query tree, Employee and Department are leaves, a ⋈ node joins them, a σ salary > 45000 node sits above the join, and a π name node is at the top. In what order are the operations evaluated?",
+      "options": {
+        "A": "π first, then σ, then ⋈",
+        "B": "σ first, then ⋈, then π",
+        "C": "⋈ first, then σ, then π",
+        "D": "π first, then ⋈, then σ"
+      },
+      "answer": "C",
+      "explanation": "A query tree is evaluated bottom-up: an operator can run only after its inputs exist. The join sits just above the leaves, then the selection, then the projection at the root. This matches reading π name (σ salary > 45000 (Employee ⋈ Department)) inside out.",
+      "why": {
+        "A": "This reads the tree top-down; the root runs last, not first.",
+        "B": "That is the optimised tree with σ pushed below the join, not this tree.",
+        "C": "Correct: bottom-up: join, then select, then project.",
+        "D": "The root π needs its input first, so it cannot run before the other nodes."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Use these tables. Employee(emp_id, name, dept_id, salary) holds (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). Department(dept_id, dept_name) holds (1, HR), (2, IT), (3, Sales). This query applies σ dept_id ≠ 2 to Employee and projects name. What does it return in SQL?",
+      "code": "SELECT name FROM Employee WHERE dept_id <> 2;",
+      "lang": "sql",
+      "options": {
+        "A": "Omar, Zoya and Hina",
+        "B": "Ali and Sara",
+        "C": "Zoya only",
+        "D": "Omar and Hina"
+      },
+      "answer": "D",
+      "explanation": "Omar and Hina have dept_id 1, so 1 <> 2 is true. Ali and Sara have 2, so the test is false. Zoya's dept_id is NULL, and NULL <> 2 is unknown; WHERE keeps only rows where the test is true, so she is dropped.",
+      "why": {
+        "A": "Zoya's NULL does not count as 'not 2'; the comparison is unknown, not true.",
+        "B": "Ali and Sara are the rows with dept_id = 2, the opposite test.",
+        "C": "Zoya only would be the result of dept_id IS NULL.",
+        "D": "Correct: NULL <> 2 is unknown, so Zoya is not kept."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Which relational algebra expression is equivalent to this SQL query: SELECT DISTINCT e.name FROM Employee e, Department d WHERE e.dept_id = d.dept_id AND d.dept_name = 'HR'; ?",
+      "options": {
+        "A": "π name (σ dept_name = 'HR' (Employee ⋈ Department))",
+        "B": "π name (σ dept_name = 'HR' (Employee)) ⋈ Department",
+        "C": "σ dept_name = 'HR' (π name, dept_id (Employee) × Department)",
+        "D": "π name (Employee) ⋈ σ dept_name = 'HR' (Department)"
+      },
+      "answer": "A",
+      "explanation": "FROM with a comma is a product, the dept_id equality turns it into a join, the dept_name test is a selection, and SELECT DISTINCT name is π name. Together: π name (σ dept_name = 'HR' (Employee ⋈ Department)), which gives Omar and Hina.",
+      "why": {
+        "A": "Correct: join, then select HR, then project name.",
+        "B": "Employee has no dept_name column, so this selection is invalid there.",
+        "C": "The product has no dept_id match and the result keeps several columns, not just name.",
+        "D": "π name drops dept_id, so the join matches nothing and becomes a product: all five names."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Supplies(supplier, part) and Part(part) are given. A query must list suppliers who supply every part in Part. A developer proposes π supplier (Supplies ⋈ Part). Why does it fail?",
+      "options": {
+        "A": "A join is impossible here, since the relations share no attribute",
+        "B": "A join returns suppliers with at least one listed part, not every part",
+        "C": "A join also returns suppliers that appear in no row of Supplies",
+        "D": "A join must be preceded by grouping on supplier to be evaluated"
+      },
+      "answer": "B",
+      "explanation": "The join keeps every Supplies row whose part is in Part. A supplier with just one listed part already appears. 'Every part' is a 'for all' question, which needs division: Supplies ÷ Part.",
+      "why": {
+        "A": "Both relations have the attribute part, so the natural join matches on it.",
+        "B": "Correct: a join answers 'some'; 'every' needs division.",
+        "C": "An inner join can only output suppliers that appear in Supplies.",
+        "D": "Joins need no grouping; GROUP BY belongs to aggregation."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "R and S are union-compatible. Which expression is also equal to R ∩ S?",
+      "options": {
+        "A": "R − (S − R)",
+        "B": "(R ∪ S) − (R − S)",
+        "C": "S − (S − R)",
+        "D": "R ∪ (R − S)"
+      },
+      "answer": "C",
+      "explanation": "S − R is the part of S that is not in R. Removing it from S leaves the part of S that is in R, which is R ∩ S. Example: R = {1, 2, 3}, S = {2, 3, 4}: S − R = {4} and S − {4} = {2, 3}.",
+      "why": {
+        "A": "S − R contains no row of R, so this removes nothing and gives R.",
+        "B": "This leaves all of S, including S-only rows such as 4.",
+        "C": "Correct: removing S's non-shared rows from S leaves the shared rows.",
+        "D": "R − S is already inside R, so this is just R."
+      },
+      "topic": "Relational algebra"
+    },
+    {
+      "id": "s03-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Student has 2,000 rows (key sid), Course has 150 rows (key cid), and Takes(sid, cid) has 12,000 rows, each with a valid sid and cid. Plan 1 computes (Student × Course) first and then joins Takes. Plan 2 computes (Student ⋈ Takes) first and then joins Course. How many rows does the first intermediate result have in each plan?",
+      "options": {
+        "A": "2,150 and 14,000",
+        "B": "300,000 and 24,000,000",
+        "C": "12,000 and 12,000",
+        "D": "300,000 and 12,000"
+      },
+      "answer": "D",
+      "explanation": "Plan 1: Student and Course share no attribute, so the first step is a product: 2,000 × 150 = 300,000 rows. Plan 2: each Takes row matches exactly one student, so Student ⋈ Takes has 12,000 rows. Plan 2 is far cheaper.",
+      "why": {
+        "A": "These add the sizes; a product multiplies and a key join keeps one row per Takes row.",
+        "B": "24,000,000 = 2,000 × 12,000 ignores the sid match in the join.",
+        "C": "Plan 1's first step has no join condition, so it cannot shrink to 12,000.",
+        "D": "Correct: 2,000 × 150 = 300,000 versus 12,000 matched rows."
+      },
+      "topic": "Relational algebra"
+    }
+  ]
+}

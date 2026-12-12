@@ -1,0 +1,1542 @@
+{
+  "course": "OOP",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s04-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A SportsCar is a kind of Car, and every Car has an Engine. Which C++ design models both relationships correctly?",
+      "options": {
+        "A": "class SportsCar : public Car, with an Engine data member in Car",
+        "B": "class SportsCar : public Engine, with a Car data member in SportsCar",
+        "C": "class Car : public Engine, and class SportsCar : public Car",
+        "D": "class SportsCar holding a Car member and an Engine member, no base"
+      },
+      "answer": "A",
+      "explanation": "Test each link with the two questions. 'A SportsCar is a Car' is true, so SportsCar uses public inheritance from Car. 'A Car is an Engine' is false, but 'a Car has an Engine' is true, so Engine becomes a data member of Car (composition). SportsCar then gets the engine member through Car.",
+      "why": {
+        "A": "Correct: is-a becomes public inheritance and has-a becomes a data member.",
+        "B": "A SportsCar is not a kind of Engine; it only has one, so inheriting from Engine is wrong.",
+        "C": "Car : public Engine claims a car is an engine; has-a must be a member, not a base.",
+        "D": "Dropping inheritance loses the is-a link, so a SportsCar can no longer be used as a Car."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "struct A { A() { cout << \"A\"; } ~A() { cout << \"a\"; } };\nstruct B : A { B() { cout << \"B\"; } ~B() { cout << \"b\"; } };\nstruct C : B { C() { cout << \"C\"; } ~C() { cout << \"c\"; } };\nint main() { C obj; }",
+      "lang": "cpp",
+      "options": {
+        "A": "CBAabc",
+        "B": "ABCcba",
+        "C": "ABCabc",
+        "D": "CBAcba"
+      },
+      "answer": "B",
+      "explanation": "Construction goes from the top of the chain down: A's constructor runs first, then B's, then C's, giving ABC. When obj goes out of scope at the end of main, destruction runs in exactly the reverse order: ~C, ~B, ~A, giving cba. Full output: ABCcba.",
+      "why": {
+        "A": "The derived constructor does not run first; the base part must be built before it.",
+        "B": "Correct: base-first construction (ABC), then derived-first destruction (cba).",
+        "C": "Destruction is not in the same order as construction; it is the reverse (c, b, a).",
+        "D": "This reverses construction too; a C object is built from its A part upwards."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which of these does a C++ derived class NOT inherit from its public base class (without any extra declaration)?",
+      "options": {
+        "A": "Its public member functions and overloads",
+        "B": "Its protected data members",
+        "C": "Its constructors and its destructor",
+        "D": "Its static member functions and data"
+      },
+      "answer": "C",
+      "explanation": "Constructors, the destructor and the copy-assignment operator belong to one exact class, so they are not inherited. The derived class gets its own, and its constructor calls a base constructor through the initializer list. Ordinary member functions, protected data and static members are all inherited. (C++11 can opt in to base constructors with using Base::Base;, which is an extra declaration.)",
+      "why": {
+        "A": "Public member functions are inherited; that reuse is the whole point of inheritance.",
+        "B": "Protected members are inherited and can be used inside the derived class.",
+        "C": "Correct: constructors and the destructor are special members that are never inherited by default.",
+        "D": "Static members are inherited too; Derived::count names the same variable as Base::count."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "class Account {\nprivate:\n    double balance = 100;\n};\nclass Savings : public Account {\npublic:\n    double get() { return balance; }\n};\nint main() { Savings s; cout << s.get(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 100, since Savings inherits balance",
+        "B": "It prints 0, since Savings gets an empty copy",
+        "C": "It compiles, then crashes when get() reads balance",
+        "D": "It does not compile: balance is private to Account"
+      },
+      "answer": "D",
+      "explanation": "balance is private in Account. Private members are part of every Savings object (they take memory), but only Account's own member functions may name them. So return balance; inside Savings is a compile-time access error. To let the derived class use it, Account must make it protected or offer a public/protected getter.",
+      "why": {
+        "A": "Being inherited is not the same as being accessible; private blocks derived code.",
+        "B": "There is no empty copy; the compiler rejects the access before the program runs.",
+        "C": "Access is checked at compile time, so nothing can run or crash.",
+        "D": "Correct: private members exist in the derived object but cannot be named in derived code."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "class Account {\nprotected:\n    double balance = 100;\n};\nclass Savings : public Account {\npublic:\n    void addProfit() { balance += balance * 0.1; }\n    double get() { return balance; }\n};\nint main() { Savings s; s.addProfit(); cout << s.get(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "110",
+        "B": "100",
+        "C": "10",
+        "D": "Compilation error: balance is protected"
+      },
+      "answer": "A",
+      "explanation": "protected means 'hidden from outside code but visible to derived classes'. So Savings may read and change balance. addProfit computes 100 + 100 * 0.1 = 110, and get() returns 110. main never touches balance directly, so there is no access problem.",
+      "why": {
+        "A": "Correct: protected members are usable inside the derived class, and 100 + 10 = 110.",
+        "B": "100 would mean addProfit had no effect, but it adds 10 percent before get() is called.",
+        "C": "10 is only the profit; += adds it to the existing 100.",
+        "D": "protected blocks outside code like main, not member functions of a derived class."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "struct Base {\n    Base() { cout << \"B0 \"; }\n    Base(int n) { cout << \"B\" << n << \" \"; }\n};\nstruct Derived : Base {\n    Derived(int n) { cout << \"D\" << n; }\n};\nint main() { Derived d(7); }",
+      "lang": "cpp",
+      "options": {
+        "A": "B7 D7",
+        "B": "B0 D7",
+        "C": "D7",
+        "D": "D7 B0"
+      },
+      "answer": "B",
+      "explanation": "Derived(int n) has no initializer list, so the compiler quietly calls the base default constructor Base() before the Derived body runs. That prints B0. Then the body prints D7. The argument 7 is not passed on to Base(int) automatically; you would need Derived(int n) : Base(n).",
+      "why": {
+        "A": "The 7 goes to Base(int) only if you write : Base(n) in the initializer list.",
+        "B": "Correct: with no initializer list, Base() runs first, then the Derived body.",
+        "C": "The base part is always constructed; leaving it out of the list does not skip it.",
+        "D": "The base constructor always runs before the derived body, never after."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "struct Base {\n    int id;\n    Base(int i) : id(i) {}\n};\nstruct Derived : Base {\n    Derived() { id = 1; }\n};\nint main() { Derived d; cout << d.id; }",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 1, which is the value set in the Derived body",
+        "B": "It prints 0, because id is zero before the body",
+        "C": "It does not compile, since Base() does not exist",
+        "D": "It compiles, then fails at run time on id = 1"
+      },
+      "answer": "C",
+      "explanation": "Derived() does not name a base constructor in an initializer list, so the compiler tries to call Base(). But Base declares Base(int), and declaring any constructor stops the compiler from making a default one. There is no Base() to call, so this is a compile error. Fix: Derived() : Base(1) {}.",
+      "why": {
+        "A": "The body never gets a chance to run; the base part cannot be constructed first.",
+        "B": "id has no automatic zero here, and the code does not compile anyway.",
+        "C": "Correct: the base default constructor is needed but missing, so compilation fails.",
+        "D": "Missing constructors are found by the compiler, not at run time."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In a C++ program, Puppy derives from Dog, and Dog derives from Animal. Which type of inheritance is this?",
+      "options": {
+        "A": "Multiple",
+        "B": "Hierarchical",
+        "C": "Hybrid",
+        "D": "Multilevel"
+      },
+      "answer": "D",
+      "explanation": "Draw it: Animal -> Dog -> Puppy. Each class has exactly one parent, and the classes form a chain of three levels. A chain like A -> B -> C is multilevel inheritance. Puppy inherits from Animal indirectly, through Dog.",
+      "why": {
+        "A": "Multiple means one class with two or more direct parents; Puppy has only Dog.",
+        "B": "Hierarchical means several children of one parent, not a chain of levels.",
+        "C": "Hybrid is a mix of several kinds; a single straight chain is just multilevel.",
+        "D": "Correct: a chain A -> B -> C is multilevel inheritance."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Circle, Square and Triangle each derive directly from Shape, and nothing derives from them. Which type of inheritance is this?",
+      "options": {
+        "A": "Hierarchical",
+        "B": "Multiple",
+        "C": "Multilevel",
+        "D": "Single"
+      },
+      "answer": "A",
+      "explanation": "One parent (Shape) with several children (Circle, Square, Triangle) is hierarchical inheritance: the picture looks like a tree with Shape at the top. Each child still has only one direct parent, so it is not multiple inheritance.",
+      "why": {
+        "A": "Correct: one base class with several derived classes is hierarchical.",
+        "B": "Multiple means one class with several parents; here each class has one parent.",
+        "C": "Multilevel needs a chain (Shape -> Circle -> SmallCircle); there is only one level.",
+        "D": "Single describes one parent and one child; here there are three children."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "class Base {\npublic:\n    void hello() { cout << \"hi\"; }\n};\nclass Derived : Base {};\nint main() { Derived d; d.hello(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints hi, since hello() is public in Base",
+        "B": "It does not compile: class inherits privately by default",
+        "C": "It prints hi, since class and struct inheritance work alike",
+        "D": "It compiles, but hello() prints nothing at run time"
+      },
+      "answer": "B",
+      "explanation": "class Derived : Base has no access keyword. For a class, the default is private inheritance, so Base's public hello() becomes private inside Derived. main is outside code, so d.hello() is an access error. With struct Derived : Base the default would be public and it would print hi.",
+      "why": {
+        "A": "Public in Base is not enough; private inheritance makes it private in Derived.",
+        "B": "Correct: no keyword with class means private inheritance, so hello() is private in Derived.",
+        "C": "struct defaults to public inheritance but class defaults to private; they differ here.",
+        "D": "Access errors stop compilation; there is no program to run."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Shape is a public base class of Circle, and c is a Circle and s is a Shape. Which line of this C++ code does not compile?",
+      "code": "Shape*  p1 = &c;   // line 1\nShape&  r1 = c;    // line 2\nCircle* p2 = &s;   // line 3\nShape   s2 = c;    // line 4",
+      "lang": "cpp",
+      "options": {
+        "A": "Line 1",
+        "B": "Line 2",
+        "C": "Line 3",
+        "D": "Line 4"
+      },
+      "answer": "C",
+      "explanation": "Every Circle is a Shape, so a Shape pointer or reference may refer to a Circle (upcasting, lines 1 and 2). Line 4 also compiles: it copies only the Shape part of c (slicing). Line 3 tries to treat a plain Shape as a Circle (downcasting). Not every Shape is a Circle, so this needs an explicit cast and does not compile as written.",
+      "why": {
+        "A": "Base pointer to derived object is upcasting, which is always allowed.",
+        "B": "A base reference may bind to a derived object; this is also upcasting.",
+        "C": "Correct: Circle* = &s is an implicit downcast, which C++ does not allow.",
+        "D": "Copying a derived object into a base object compiles; it slices off the extra part."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "struct Base {\n    void show() { cout << \"Base \"; }\n};\nstruct Derived : Base {\n    void show() { Base::show(); cout << \"Derived\"; }\n};\nint main() { Derived d; d.show(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "Derived",
+        "B": "Derived Base",
+        "C": "Base",
+        "D": "Base Derived"
+      },
+      "answer": "D",
+      "explanation": "d.show() calls Derived::show. Its first statement, Base::show(), uses the scope operator to call the base version explicitly, which prints 'Base '. Then the Derived body prints 'Derived'. Writing just show() there would call Derived::show again (endless recursion), which is why the Base:: prefix matters.",
+      "why": {
+        "A": "The explicit Base::show() call is part of Derived::show, so 'Base' is printed too.",
+        "B": "Base::show() is the first statement, so 'Base' comes before 'Derived'.",
+        "C": "Derived::show continues after the base call and also prints 'Derived'.",
+        "D": "Correct: Base::show() runs first inside Derived::show, then 'Derived' is printed."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "On a typical system where int is 4 bytes, what does this C++ code print?",
+      "code": "class Base {\nprivate:\n    int secret;\n};\nclass Derived : public Base {\n    int extra;\n};\nint main() { cout << sizeof(Derived); }",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "4",
+        "C": "16",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "A Derived object contains a complete Base sub-object plus its own members. Base's private int secret is still stored inside every Derived object even though Derived code cannot name it. So the size is 4 (secret) + 4 (extra) = 8 bytes. Private controls who may use a name, not whether the data exists.",
+      "why": {
+        "A": "Correct: 4 bytes for the inherited private int plus 4 for extra.",
+        "B": "4 assumes private members are not inherited; they are stored, just not accessible.",
+        "C": "Two ints need no extra padding; 16 would need hidden members that are not there.",
+        "D": "sizeof does not access secret, so private causes no compile error."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "With class D : public B in C++, what access do B's protected members have inside D?",
+      "options": {
+        "A": "Public",
+        "B": "Protected",
+        "C": "Private",
+        "D": "Not accessible at all"
+      },
+      "answer": "B",
+      "explanation": "Public inheritance keeps the base access levels as they are: public stays public and protected stays protected. Private base members are never accessible in D. So B's protected members are protected in D: D's own functions and classes derived from D can use them, but outside code cannot.",
+      "why": {
+        "A": "Inheritance never raises access; protected cannot become public.",
+        "B": "Correct: public inheritance keeps protected members protected.",
+        "C": "Protected becomes private only under private inheritance.",
+        "D": "Only private base members are inaccessible; protected ones are usable in D."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What happens when this Java code is compiled and run?",
+      "code": "class Vehicle {\n    final int wheels() { return 4; }\n}\nclass Bike extends Vehicle {\n    int wheels() { return 2; }\n}\nSystem.out.println(new Bike().wheels());",
+      "lang": "java",
+      "options": {
+        "A": "It prints 2, since Bike's version replaces the Vehicle one",
+        "B": "It prints 4, since the final version always wins",
+        "C": "Compilation error: a final method cannot be overridden",
+        "D": "It compiles, then throws an exception at run time"
+      },
+      "answer": "C",
+      "explanation": "In Java, final on a method means subclasses may not override it. Bike declares wheels() with the same signature, which is an attempt to override, so javac rejects the class. final on a class (no subclasses at all) and final on a method (no overriding of that method) are two different rules.",
+      "why": {
+        "A": "Bike's version is never accepted, so it cannot replace anything.",
+        "B": "Java does not silently pick the final version; it refuses to compile.",
+        "C": "Correct: overriding a final method is a compile-time error in Java.",
+        "D": "The check happens in the compiler, before any code runs."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this Python code runs?",
+      "code": "class Person:\n    def __init__(self):\n        self.name = \"Ali\"\nclass Student(Person):\n    def __init__(self):\n        self.roll = 7\ns = Student()\nprint(s.roll, s.name)",
+      "lang": "python",
+      "options": {
+        "A": "It prints 7 Ali, since name is inherited from Person",
+        "B": "It prints 7 None, since name was never set",
+        "C": "It prints 7, then raises an AttributeError",
+        "D": "AttributeError, since Person.__init__ never ran"
+      },
+      "answer": "D",
+      "explanation": "Student defines its own __init__, which replaces Person.__init__. Python does not call the parent constructor automatically, so self.name is never created. Reading s.name raises AttributeError. Because print evaluates both arguments first, nothing is printed at all. Fix: call super().__init__() in Student.__init__.",
+      "why": {
+        "A": "Methods are inherited, but name is an instance attribute that only Person.__init__ creates.",
+        "B": "Python does not fill missing attributes with None; it raises an error.",
+        "C": "print evaluates all its arguments before printing, so 7 is never shown.",
+        "D": "Correct: overriding __init__ without super().__init__() skips the line that sets name."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct Engine { Engine() { cout << \"E\"; } };\nstruct Radio  { Radio()  { cout << \"R\"; } };\nstruct Car : Engine, Radio {\n    Car() : Radio(), Engine() { cout << \"C\"; }\n};\nint main() { Car c; }",
+      "lang": "cpp",
+      "options": {
+        "A": "ERC",
+        "B": "REC",
+        "C": "CER",
+        "D": "CRE"
+      },
+      "answer": "A",
+      "explanation": "With multiple inheritance, base classes are constructed in the order they are listed in the class header (Engine, then Radio), not the order written in the initializer list. So E, then R, then the Car body prints C. Compilers often warn when the initializer list is written in a different order, because it misleads readers.",
+      "why": {
+        "A": "Correct: bases are built in declaration order (Engine, Radio), then the body.",
+        "B": "The initializer list order does not control construction order.",
+        "C": "The Car body runs last, after every base is fully built.",
+        "D": "The derived body cannot run before its bases are constructed."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct Wheel { Wheel() { cout << \"W\"; } ~Wheel() { cout << \"w\"; } };\nstruct Vehicle { Vehicle() { cout << \"V\"; } ~Vehicle() { cout << \"v\"; } };\nstruct Bus : Vehicle {\n    Wheel w;\n    Bus() { cout << \"B\"; }\n    ~Bus() { cout << \"b\"; }\n};\nint main() { Bus b; }",
+      "lang": "cpp",
+      "options": {
+        "A": "WVBbvw",
+        "B": "VWBbwv",
+        "C": "VBWwbv",
+        "D": "VWBvwb"
+      },
+      "answer": "B",
+      "explanation": "Building a Bus goes: base class first (V), then data members in declaration order (W), then the Bus constructor body (B). Destruction is the exact reverse: Bus body (b), then members (w), then the base (v). Output: VWBbwv.",
+      "why": {
+        "A": "The base class is built before data members, not after them.",
+        "B": "Correct: base, then members, then body; destruction reverses all three.",
+        "C": "Members are constructed before the constructor body runs, so W comes before B.",
+        "D": "Destruction starts with ~Bus and ends with the base, so v comes last."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "struct Base { virtual ~Base() { cout << \"~Base \"; } };\nstruct Derived : Base { ~Derived() { cout << \"~Derived \"; } };\nint main() { Base* p = new Derived; delete p; }",
+      "lang": "cpp",
+      "options": {
+        "A": "~Base",
+        "B": "~Base ~Derived",
+        "C": "~Derived ~Base",
+        "D": "~Derived"
+      },
+      "answer": "C",
+      "explanation": "~Base is virtual, so delete p looks up the destructor of the real object type, which is Derived. ~Derived runs first, and when it finishes the base destructor ~Base runs automatically. This is why a base class that will be deleted through base pointers needs a virtual destructor.",
+      "why": {
+        "A": "Only ~Base would be a risk with a non-virtual destructor; here it is virtual.",
+        "B": "Destruction goes derived first, then base, never the other way.",
+        "C": "Correct: the virtual destructor starts at ~Derived, then ~Base runs.",
+        "D": "After ~Derived finishes, the base destructor always runs as well."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which statement about private and protected inheritance in C++ is correct?",
+      "options": {
+        "A": "They express a stronger is-a link than public inheritance does",
+        "B": "They copy only the private members of the base into the derived class",
+        "C": "They match public inheritance except that constructors run in reverse",
+        "D": "They mean 'implemented in terms of', so outside code cannot use D as a B"
+      },
+      "answer": "D",
+      "explanation": "With private or protected inheritance, the base's public members become private or protected in D, and outside code cannot convert a D* to a B*. So the relationship is hidden: D reuses B's code (implemented in terms of B) without promising to be a B. Public inheritance is the one that models is-a.",
+      "why": {
+        "A": "It is the opposite: only public inheritance advertises is-a to outside code.",
+        "B": "All members are inherited in every mode; only their access levels change.",
+        "C": "Construction order is the same for every inheritance mode.",
+        "D": "Correct: non-public inheritance reuses code without exposing an is-a relationship."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct Base {\n    void print(int x) { cout << \"Base \" << x; }\n};\nstruct Derived : Base {\n    void print(double x) { cout << \"Derived \" << x; }\n};\nint main() { Derived d; d.print(5); }",
+      "lang": "cpp",
+      "options": {
+        "A": "Derived 5",
+        "B": "Base 5",
+        "C": "Derived 5.0",
+        "D": "Compilation error: the call is ambiguous"
+      },
+      "answer": "A",
+      "explanation": "Name lookup starts in Derived and stops as soon as it finds any function called print. Derived::print(double) hides Base::print(int), so Base's version is never even considered. The int 5 converts to 5.0, and cout prints a double with no fraction as 5. Output: Derived 5.",
+      "why": {
+        "A": "Correct: Derived::print hides the base overload, and 5.0 prints as 5.",
+        "B": "Base::print(int) would be the better match, but hiding removes it from the lookup.",
+        "C": "cout prints the double 5.0 as 5 by default, not 5.0.",
+        "D": "There is only one candidate after hiding, so there is nothing to be ambiguous."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "struct Logger {\n    void log() { cout << \"empty\"; }\n    void log(string m) { cout << m; }\n};\nstruct FileLogger : Logger {\n    void log(int code) { cout << \"code \" << code; }\n};\nint main() { FileLogger f; f.log(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints empty, using the base class log()",
+        "B": "Compilation error: log(int) hides both base versions",
+        "C": "It prints code 0, using a default argument",
+        "D": "Compilation error: log() becomes private in FileLogger"
+      },
+      "answer": "B",
+      "explanation": "FileLogger declares a function named log, so every base function named log is hidden, whatever its parameters. Lookup for f.log() finds only log(int), which needs one argument, so the call does not compile. Fixes: add using Logger::log; to FileLogger, or call f.Logger::log().",
+      "why": {
+        "A": "The base log() is hidden by name, so it is not found from a FileLogger.",
+        "B": "Correct: one derived log hides all base overloads named log.",
+        "C": "log(int) has no default argument, so calling it with none is an error.",
+        "D": "struct members and bases are public; the error is hiding, not access."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct Logger {\n    void log() { cout << \"[empty] \"; }\n    void log(string m) { cout << \"[\" << m << \"] \"; }\n};\nstruct FileLogger : Logger {\n    using Logger::log;\n    void log(int code) { cout << \"[code \" << code << \"] \"; }\n};\nint main() {\n    FileLogger f;\n    f.log(); f.log(404); f.log(string(\"ok\"));\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "[empty] [404] [ok]",
+        "B": "[empty] [code 404] [empty]",
+        "C": "[empty] [code 404] [ok]",
+        "D": "Compilation error: f.log() is still hidden"
+      },
+      "answer": "C",
+      "explanation": "using Logger::log; brings both base overloads into FileLogger's scope, so all three versions now overload each other. f.log() picks log() and prints [empty]; f.log(404) picks log(int) and prints [code 404]; f.log(string(\"ok\")) picks log(string) and prints [ok].",
+      "why": {
+        "A": "404 is an int, so FileLogger::log(int) runs and adds the word code.",
+        "B": "A string argument matches log(string), not the empty version.",
+        "C": "Correct: the using-declaration un-hides the base overloads, and each call picks its exact match.",
+        "D": "This is exactly what using Logger::log; fixes; nothing is hidden any more."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct Base { int x = 1; };\nstruct Derived : Base {\n    int x = 2;\n    int sum() { return x + Base::x; }\n};\nint main() {\n    Derived d;\n    d.x = 10;\n    cout << d.sum() << \" \" << d.Base::x;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "20 10",
+        "B": "3 1",
+        "C": "11 10",
+        "D": "11 1"
+      },
+      "answer": "D",
+      "explanation": "A Derived object holds two separate ints: Base::x (1) and Derived::x (2). The plain name x inside Derived and d.x in main mean Derived::x, so d.x = 10 changes only that one. sum() returns 10 + 1 = 11, and d.Base::x is still 1.",
+      "why": {
+        "A": "The two x's are separate variables; setting one does not set the other.",
+        "B": "3 ignores the assignment d.x = 10 made before sum() was called.",
+        "C": "d.Base::x names the base copy, which nobody changed from 1.",
+        "D": "Correct: d.x changes only Derived::x, so 10 + 1 = 11 and Base::x stays 1."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct Shape {\n    static int count;\n    Shape() { count++; }\n};\nint Shape::count = 0;\nstruct Circle : Shape {};\nstruct Square : Shape {};\nint main() {\n    Circle c1, c2;\n    Square s;\n    Shape sh;\n    cout << Circle::count << \" \" << Shape::count;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "4 4",
+        "B": "2 4",
+        "C": "2 1",
+        "D": "3 4"
+      },
+      "answer": "A",
+      "explanation": "There is only one count variable for the whole hierarchy; Circle::count is just another name for Shape::count. Every object runs Shape(): c1, c2 and s through their base part, and sh directly. So count goes 1, 2, 3, 4, and both names print 4.",
+      "why": {
+        "A": "Correct: one shared static, incremented by all four Shape constructors.",
+        "B": "Derived classes do not get their own copy of a static member.",
+        "C": "Circles and Squares also run Shape(), so they add to the count.",
+        "D": "The plain Shape object sh also runs Shape() and counts."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct Animal {\n    virtual string sound() { return \"...\"; }\n};\nstruct Cat : Animal {\n    string sound() override { return \"Meow\"; }\n};\nint main() {\n    Cat c;\n    Animal a = c;\n    Animal& r = c;\n    cout << a.sound() << \" \" << r.sound();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Meow Meow",
+        "B": "... Meow",
+        "C": "... ...",
+        "D": "Meow ..."
+      },
+      "answer": "B",
+      "explanation": "Animal a = c; copies only the Animal part of c into a new Animal object. This is object slicing: a really is an Animal, so a.sound() returns \"...\". r is a reference bound to the Cat itself, and sound() is virtual, so r.sound() returns \"Meow\".",
+      "why": {
+        "A": "a is a separate Animal object, not a Cat, so virtual dispatch finds Animal's version.",
+        "B": "Correct: the copy is sliced to a plain Animal; the reference still sees the Cat.",
+        "C": "The reference refers to the real Cat, so the override runs for r.",
+        "D": "The order is swapped: the sliced copy gives ... and the reference gives Meow."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct A { int x = 0; };\nstruct B : A {};\nstruct C : A {};\nstruct D : B, C {};\nint main() {\n    D d;\n    d.B::x = 3;\n    d.C::x = 4;\n    cout << d.B::x + d.C::x;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "4",
+        "C": "7",
+        "D": "Compilation error: x is ambiguous"
+      },
+      "answer": "C",
+      "explanation": "B and C inherit from A normally (not virtually), so a D object holds two separate A sub-objects: one inside B and one inside C. d.B::x and d.C::x name the two different x's, so they keep 3 and 4. The sum is 3 + 4 = 7. Writing plain d.x would be ambiguous.",
+      "why": {
+        "A": "8 assumes both names refer to one shared x that ends up 4.",
+        "B": "4 would need one shared A, which only virtual inheritance gives.",
+        "C": "Correct: there are two A copies, holding 3 and 4, and 3 + 4 = 7.",
+        "D": "Qualifying with B:: and C:: removes the ambiguity, so it compiles."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "struct Printer { void start() { cout << \"printing\"; } };\nstruct Scanner { void start() { cout << \"scanning\"; } };\nstruct Copier : Printer, Scanner {};\nint main() { Copier c; c.start(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints printing, from the first base listed",
+        "B": "It prints scanning, from the last base listed",
+        "C": "It prints printingscanning, calling both bases",
+        "D": "Compilation error: start is ambiguous in Copier"
+      },
+      "answer": "D",
+      "explanation": "Copier inherits one start() from Printer and another from Scanner. c.start() finds both, and C++ does not choose by the order of the base list, so the call is ambiguous and does not compile. Fix: c.Printer::start(), or define Copier::start() that decides what to do.",
+      "why": {
+        "A": "C++ does not prefer the first base; base order does not settle lookup.",
+        "B": "C++ does not prefer the last base either; the call is rejected.",
+        "C": "A call runs one function, never every inherited version.",
+        "D": "Correct: two inherited functions with the same name make the call ambiguous."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct Employee { virtual ~Employee() {} };\nstruct Manager : Employee {};\nint main() {\n    Employee* e1 = new Manager;\n    Employee* e2 = new Employee;\n    Manager* m1 = dynamic_cast<Manager*>(e1);\n    Manager* m2 = dynamic_cast<Manager*>(e2);\n    cout << (m1 ? \"ok\" : \"null\") << \" \" << (m2 ? \"ok\" : \"null\");\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "ok null",
+        "B": "ok ok",
+        "C": "null null",
+        "D": "Compilation error: downcasting is not allowed"
+      },
+      "answer": "A",
+      "explanation": "dynamic_cast checks the real object type at run time. e1 points to a Manager, so the downcast succeeds and m1 is a valid pointer (ok). e2 points to a plain Employee, which is not a Manager, so dynamic_cast returns nullptr (null). The virtual destructor makes Employee polymorphic, which dynamic_cast needs.",
+      "why": {
+        "A": "Correct: the cast succeeds for the real Manager and gives nullptr for the plain Employee.",
+        "B": "dynamic_cast checks the object, not the pointer type; a plain Employee fails.",
+        "C": "e1 really points to a Manager, so its downcast succeeds.",
+        "D": "Downcasting is allowed with dynamic_cast when the base class is polymorphic."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++17 code print?",
+      "code": "struct Point {\n    int x, y;\n    Point(int a, int b) : x(a), y(b) {}\n};\nstruct NamedPoint : Point {\n    using Point::Point;\n    string label = \"P\";\n};\nint main() {\n    NamedPoint p(3, 4);\n    cout << p.label << p.x + p.y;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "P34",
+        "B": "P7",
+        "C": "7",
+        "D": "Compilation error: constructors are never inherited"
+      },
+      "answer": "B",
+      "explanation": "using Point::Point; (C++11 and later) makes Point's constructors usable for NamedPoint. NamedPoint p(3, 4) runs Point(3, 4), so x = 3 and y = 4, and label still gets its default \"P\". p.x + p.y is evaluated as integer addition (7) before it is printed, so the output is P7.",
+      "why": {
+        "A": "p.x + p.y is one int expression, so it prints 7, not the digits 3 and 4.",
+        "B": "Correct: the inherited constructor sets x and y, label keeps \"P\", and 3 + 4 = 7.",
+        "C": "label has a default member initialiser, so it is still \"P\".",
+        "D": "They are not inherited by default, but using Point::Point opts in."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "class Base {\npublic:\n    int value = 5;\n};\nclass Mid : protected Base {\npublic:\n    int get() { return value; }\n};\nint main() {\n    Mid m;\n    cout << m.get() << \" \";\n    cout << m.value;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 5 5, since value is public in Base",
+        "B": "It prints 5, then stops with a run-time access error",
+        "C": "Compilation error at m.value, which is protected in Mid",
+        "D": "Compilation error at get(), since Mid cannot read value"
+      },
+      "answer": "C",
+      "explanation": "Under protected inheritance, Base's public members become protected in Mid. Inside Mid, get() may use value, so that line is fine. But main is outside code, and m.value names a protected member of Mid, so the compiler rejects the last line. Nothing runs, because the whole program fails to compile.",
+      "why": {
+        "A": "The access in Mid matters, not the access in Base; it dropped to protected.",
+        "B": "C++ checks access at compile time, so there is no run-time access error.",
+        "C": "Correct: protected inheritance turns public value into protected, which main cannot use.",
+        "D": "Member functions of Mid may use protected members, so get() compiles."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "class Base {\npublic:\n    void ping() { cout << \"ping\"; }\n};\nclass Mid : private Base {};\nclass Leaf : public Mid {\npublic:\n    void run() { ping(); }\n};\nint main() { Leaf l; l.run(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints ping, since Leaf derives publicly",
+        "B": "Compilation error: Leaf cannot derive from Mid",
+        "C": "It compiles, and run() prints nothing at all",
+        "D": "Compilation error: ping is private in Mid"
+      },
+      "answer": "D",
+      "explanation": "Mid inherits Base privately, so ping() becomes a private member of Mid. Private members are not accessible to classes derived from Mid, so Leaf::run cannot call ping(). Leaf's public inheritance from Mid cannot give back access that Mid already took away.",
+      "why": {
+        "A": "Leaf's public inheritance only passes on what Mid exposes; ping is private there.",
+        "B": "Any class can derive from Mid; the error is the call to ping().",
+        "C": "The program does not compile, so nothing runs.",
+        "D": "Correct: private inheritance made ping private in Mid, and Leaf cannot use Mid's private members."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "class A { void show() { System.out.print(\"A \"); } }\nclass B extends A {\n    void show() { System.out.print(\"B \"); super.show(); }\n}\nclass C extends B {\n    void show() { super.show(); System.out.print(\"C\"); }\n}\nnew C().show();",
+      "lang": "java",
+      "options": {
+        "A": "B A C",
+        "B": "A B C",
+        "C": "C B A",
+        "D": "C"
+      },
+      "answer": "A",
+      "explanation": "C.show first calls super.show(), which is B.show. B.show prints 'B ' and then calls its own super.show(), A.show, which prints 'A '. Control returns to C.show, which prints 'C'. Output: B A C. The order depends on where each super call sits in the method.",
+      "why": {
+        "A": "Correct: B prints before its super call, and C prints after its super call.",
+        "B": "B.show prints B before calling A.show, so B comes before A.",
+        "C": "C.show calls super.show() first and prints C last.",
+        "D": "super.show() is called, so the parent versions also print."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "class Parent { static String who() { return \"Parent\"; } }\nclass Child extends Parent { static String who() { return \"Child\"; } }\nParent p = new Child();\nSystem.out.println(p.who() + \" \" + Child.who());",
+      "lang": "java",
+      "options": {
+        "A": "Child Child",
+        "B": "Parent Child",
+        "C": "Parent Parent",
+        "D": "Compilation error: static methods cannot be redeclared"
+      },
+      "answer": "B",
+      "explanation": "Static methods belong to the class, not the object, so they are hidden, not overridden. p.who() is chosen at compile time from the declared type of p, which is Parent, so it returns \"Parent\" even though the object is a Child. Child.who() names Child's method directly.",
+      "why": {
+        "A": "Run-time dispatch applies only to instance methods, not static ones.",
+        "B": "Correct: static calls use the declared type (Parent); Child.who() names Child's own method.",
+        "C": "Child.who() names the Child class directly, so it returns Child.",
+        "D": "A subclass may declare a static method with the same signature; it hides the parent one."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "class Report {\n    private String title() { return \"Report\"; }\n    String header() { return \"== \" + title() + \" ==\"; }\n}\nclass SalesReport extends Report {\n    String title() { return \"Sales\"; }\n}\nSystem.out.println(new SalesReport().header());",
+      "lang": "java",
+      "options": {
+        "A": "== Sales ==",
+        "B": "Compilation error: title() reduces visibility",
+        "C": "== Report ==",
+        "D": "Compilation error: title() is private"
+      },
+      "answer": "C",
+      "explanation": "A private method is not inherited, so it cannot be overridden. SalesReport.title() is a brand-new method that happens to share the name. header() lives in Report and its call to title() is bound to Report's private title(). So the output is == Report ==.",
+      "why": {
+        "A": "That would need overriding, but a private method cannot be overridden.",
+        "B": "Visibility rules apply only to real overrides; this is a new method, so it compiles.",
+        "C": "Correct: private methods are not overridden, so header() still calls Report's title().",
+        "D": "SalesReport declares its own title(); it never calls the private one, so it compiles."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "class Counter:\n    hits = 0\nclass PageCounter(Counter):\n    pass\nPageCounter.hits += 1\nprint(Counter.hits, PageCounter.hits)",
+      "lang": "python",
+      "options": {
+        "A": "1 1",
+        "B": "0 0",
+        "C": "1 0",
+        "D": "0 1"
+      },
+      "answer": "D",
+      "explanation": "PageCounter.hits += 1 means PageCounter.hits = PageCounter.hits + 1. Reading PageCounter.hits finds the inherited value 0 in Counter. Assigning then creates a new class attribute hits on PageCounter with value 1. Counter.hits is untouched, so the output is 0 1.",
+      "why": {
+        "A": "Assignment through the child creates a new attribute; it does not change the parent's.",
+        "B": "The += does store 1, on PageCounter itself.",
+        "C": "The parent is not changed; it is the child that gets the new value 1.",
+        "D": "Correct: the read finds Counter's 0, and the write creates PageCounter's own hits = 1."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A developer writes class Stack : public std::vector<int> and adds push() and pop(). A reviewer objects. What is the strongest reason?",
+      "options": {
+        "A": "Users can still call insert() or erase() mid-stack and break LIFO",
+        "B": "std::vector cannot be used as a base class, so it will not compile",
+        "C": "Public inheritance makes every Stack operation slower than a vector",
+        "D": "push() and pop() would hide all vector functions, so size() is lost"
+      },
+      "answer": "A",
+      "explanation": "Public inheritance says 'a Stack is a vector', so every public vector function (insert, erase, operator[]) is part of Stack's interface. Users can then change the middle of the stack and break last-in-first-out. Better: keep a vector as a private member (composition) or use private inheritance, and expose only push, pop, top and size.",
+      "why": {
+        "A": "Correct: public inheritance exposes the whole vector interface, which breaks the stack rule.",
+        "B": "It compiles; vector is not final. The problem is design, not syntax.",
+        "C": "Inheritance itself adds no run-time cost to the inherited functions.",
+        "D": "Hiding only affects functions with the same name; size() is not called push or pop."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A test suite checks the Shape base class (area is never negative; scale(2) makes area four times bigger). The team adds a Hexagon subclass. What is the most useful way to test it?",
+      "options": {
+        "A": "Test only what Hexagon overrides, since inherited code is tested",
+        "B": "Run the same Shape contract tests on Hexagon, then add Hexagon tests",
+        "C": "Skip unit tests, because the compiler checks Hexagon is a Shape",
+        "D": "Copy the Shape tests and edit them until they pass on Hexagon"
+      },
+      "answer": "B",
+      "explanation": "Code that uses a Shape will also receive Hexagons, so a Hexagon must keep every promise a Shape makes (the substitution principle). Running the base-class contract tests against Hexagon checks that, and Hexagon-specific tests then check its own formula. Editing tests until they pass hides real bugs.",
+      "why": {
+        "A": "An override can break a promise that inherited code relies on, so the contract must be retested.",
+        "B": "Correct: reusing the base contract tests checks substitutability, then specific tests add detail.",
+        "C": "The compiler checks types and signatures, not behaviour like area or scale.",
+        "D": "Changing tests until they pass removes the check instead of fixing the class."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct Person {\n    string name;\n    Person(string n) : name(n) {}\n};\nstruct Employee : Person {\n    int salary;\n    Employee(string n, int s) : Person(n), salary(s) {}\n};\nstruct Manager : Employee {\n    int team;\n    Manager(string n, int s, int t) : Employee(n, s), team(t) {}\n};\nint main() {\n    Manager m(\"Sara\", 900, 4);\n    cout << m.name << \" \" << m.salary / m.team;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Sara 900",
+        "B": "Sara 225.0",
+        "C": "Sara 225",
+        "D": "Compilation error: Manager must call Person(n) itself"
+      },
+      "answer": "C",
+      "explanation": "Each class passes arguments one level up: Manager calls Employee(n, s), which calls Person(n). So name = \"Sara\", salary = 900 and team = 4. salary / team is int / int: 900 / 4 = 225 exactly. Output: Sara 225.",
+      "why": {
+        "A": "salary / team divides by the team size, giving 225, not the raw salary.",
+        "B": "Both operands are int, so the result is the int 225 with no decimal part.",
+        "C": "Correct: the arguments travel up the chain, and 900 / 4 = 225.",
+        "D": "A class calls only its direct base constructor; Employee passes n on to Person."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct Base {\n    string name() { return \"Base\"; }\n    void greet() { cout << \"Hi \" << name(); }\n};\nstruct Derived : Base {\n    string name() { return \"Derived\"; }\n};\nint main() { Derived d; d.greet(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "Hi Derived",
+        "B": "Hi BaseDerived",
+        "C": "Compilation error: name() is defined twice",
+        "D": "Hi Base"
+      },
+      "answer": "D",
+      "explanation": "greet() is defined in Base, so inside it the call name() is resolved at compile time to Base::name, because name is not virtual. Derived::name only hides Base::name for calls made through a Derived; it does not change calls inside Base. Making name virtual would print Hi Derived.",
+      "why": {
+        "A": "That needs name() to be virtual, which it is not here.",
+        "B": "Only one name() is called; nothing joins the two strings.",
+        "C": "A derived class may declare a function with the same name; it hides, not clashes.",
+        "D": "Correct: a non-virtual call inside Base always binds to Base::name."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "struct Base {\n    int v;\n    Base() : v(0) {}\n    Base(int x) : v(x) {}\n};\nstruct Derived : Base {\n    Derived(int x) : Base(x) {}\n    Derived(const Derived& other) {}\n};\nint main() {\n    Derived a(9);\n    Derived b = a;\n    cout << b.v;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0",
+        "B": "9",
+        "C": "An unpredictable garbage value",
+        "D": "Compilation error: Base has no copy constructor"
+      },
+      "answer": "A",
+      "explanation": "Derived b = a; calls the user-written copy constructor. Its initializer list does not mention Base, so the base part is built with the default constructor Base(), which sets v = 0. The copy of v never happens. The correct version is Derived(const Derived& other) : Base(other) {}.",
+      "why": {
+        "A": "Correct: the hand-written copy constructor default-constructs Base, so v is 0.",
+        "B": "9 would need : Base(other) in the copy constructor's initializer list.",
+        "C": "Base() sets v to 0 explicitly, so the value is known.",
+        "D": "Base gets an implicit copy constructor; it is simply not called here."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "struct A {\n    A(int n = 0) { cout << \"A\" << n << \" \"; }\n};\nstruct B : virtual A { B() : A(1) { cout << \"B \"; } };\nstruct C : virtual A { C() : A(2) { cout << \"C \"; } };\nstruct D : B, C { D() { cout << \"D\"; } };\nint main() { D d; }",
+      "lang": "cpp",
+      "options": {
+        "A": "A1 B A2 C D",
+        "B": "A0 B C D",
+        "C": "A1 B C D",
+        "D": "A2 B C D"
+      },
+      "answer": "B",
+      "explanation": "With virtual inheritance there is one shared A, and the most-derived class (D) is responsible for constructing it. D's constructor does not mention A, so A's default argument is used: A0. The A(1) and A(2) in B's and C's initializer lists are ignored when building a D. Then B, C and D run in order.",
+      "why": {
+        "A": "A virtual base is built only once, so there cannot be two A lines.",
+        "B": "Correct: D constructs the shared virtual base, using A's default argument 0.",
+        "C": "B's A(1) is ignored because B is not the most-derived class.",
+        "D": "C's A(2) is ignored for the same reason; only D's choice counts."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct A { int x = 0; };\nstruct B : virtual A {};\nstruct C : virtual A {};\nstruct D : B, C {};\nint main() {\n    D d;\n    d.B::x = 3;\n    d.C::x = 4;\n    cout << d.x;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "7",
+        "B": "3",
+        "C": "4",
+        "D": "Compilation error: x is ambiguous"
+      },
+      "answer": "C",
+      "explanation": "Because B and C both inherit A virtually, a D object contains only one A sub-object. d.B::x and d.C::x are two names for the same int. It is set to 3 and then overwritten with 4, and d.x is no longer ambiguous, so it prints 4.",
+      "why": {
+        "A": "7 would need two separate x's; virtual inheritance merges them into one.",
+        "B": "The second assignment through C:: overwrote the shared x with 4.",
+        "C": "Correct: virtual inheritance gives one shared x, and the last write was 4.",
+        "D": "With one shared A sub-object, plain d.x is not ambiguous."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "On a typical system where int is 4 bytes, what does this C++ code print?",
+      "code": "struct A { int a; };\nstruct B : A { int b; };\nstruct C : A { int c; };\nstruct D : B, C { int d; };\nint main() { cout << sizeof(D); }",
+      "lang": "cpp",
+      "options": {
+        "A": "16",
+        "B": "12",
+        "C": "24",
+        "D": "20"
+      },
+      "answer": "D",
+      "explanation": "Without virtual inheritance, D holds a full B and a full C, and each of those holds its own A. Count the ints: B part = a + b (8 bytes), C part = a + c (8 bytes), plus D's own d (4 bytes). 8 + 8 + 4 = 20 bytes, with no padding needed because every member is a 4-byte int.",
+      "why": {
+        "A": "16 counts A only once; that would need virtual inheritance (which adds its own pointers).",
+        "B": "12 counts only the newly declared ints b, c and d, forgetting the A parts.",
+        "C": "24 adds padding or a hidden pointer, but these plain int structs have neither.",
+        "D": "Correct: two copies of A (one in B, one in C) give 5 ints, 5 x 4 = 20."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "struct A { A() { cout << \"A\"; } };\nstruct B : virtual A {};\nstruct C : virtual A {};\nstruct E : A {};\nstruct D : B, C, E {};\nint main() { D d; }",
+      "lang": "cpp",
+      "options": {
+        "A": "AA",
+        "B": "A",
+        "C": "AAA",
+        "D": "Compilation error: A is ambiguous"
+      },
+      "answer": "A",
+      "explanation": "B and C inherit A virtually, so they share one A sub-object inside D. E inherits A normally, so it brings its own separate A. A D object therefore has two A sub-objects, and A's constructor runs twice: AA. Merely creating d names no member of A, so nothing is ambiguous (a compiler may warn that this A is hard to reach).",
+      "why": {
+        "A": "Correct: one shared virtual A for B and C, plus E's own non-virtual A.",
+        "B": "Only the bases marked virtual are merged; E's A stays separate.",
+        "C": "B and C share one A because both use virtual inheritance.",
+        "D": "Ambiguity errors appear only when a member of A is named; creating d is fine."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Base has a non-virtual destructor, and Derived adds a std::string member. Which description of Base* p = new Derived; delete p; is correct?",
+      "options": {
+        "A": "Well defined: ~Derived runs and then ~Base, just as for a local Derived",
+        "B": "Undefined behaviour; in practice ~Derived is often skipped and the string leaks",
+        "C": "Well defined: only ~Base runs, but the string's memory is freed anyway",
+        "D": "It does not compile, because a Base pointer cannot delete a Derived"
+      },
+      "answer": "B",
+      "explanation": "Deleting a derived object through a base pointer is only defined when the base destructor is virtual. Here it is not, so the C++ standard says the behaviour is undefined. On common compilers only ~Base runs, so ~Derived and the string's destructor are skipped and its memory can leak. Fix: virtual ~Base() {}.",
+      "why": {
+        "A": "Derived-then-base order happens only when the destructor is virtual (or the object is local).",
+        "B": "Correct: the standard calls this undefined behaviour; skipping ~Derived is the usual symptom.",
+        "C": "Nothing calls the string's destructor if ~Derived is skipped, and the behaviour is undefined anyway.",
+        "D": "It compiles fine; that is what makes this bug dangerous."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "class Base {\nprotected:\n    int secret = 42;\n};\nclass Derived : public Base {\npublic:\n    int peek(Base& other) { return other.secret; }\n};\nint main() {\n    Derived d;\n    Base b;\n    cout << d.peek(b);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 42, since Derived may use protected members",
+        "B": "It prints 0, since other is a different object",
+        "C": "Compilation error: other.secret is not accessible here",
+        "D": "Compilation error: peek() must be declared a friend of Base"
+      },
+      "answer": "C",
+      "explanation": "A derived class may use protected members only through objects of its own type (Derived, or classes derived from it), such as this->secret. other is a reference to a Base, which might be some unrelated class's object, so other.secret is not allowed. Changing the parameter to Derived& other would compile.",
+      "why": {
+        "A": "Derived can use its own inherited secret, but not secret of an arbitrary Base.",
+        "B": "There is no run; access is checked by the compiler.",
+        "C": "Correct: protected access through a plain Base object is not allowed in Derived.",
+        "D": "No friend declaration is needed for peek to exist; the error is the protected-access rule."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "struct Shape {\n    virtual string name() const { return \"Shape\"; }\n};\nstruct Circle : Shape {\n    virtual string name() { return \"Circle\"; }\n};\nint main() {\n    Circle c;\n    const Shape& s = c;\n    cout << s.name() << \" \" << c.name();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Circle Circle",
+        "B": "Shape Shape",
+        "C": "Compilation error: name() is overridden wrongly",
+        "D": "Shape Circle"
+      },
+      "answer": "D",
+      "explanation": "Circle::name is missing const, so its signature differs and it does not override Shape::name; it is a new virtual function that hides the base one. Through the Shape reference, the only name() is Shape's const version, so s.name() gives Shape. c.name() on a non-const Circle finds Circle::name. Writing override would have turned this mistake into a compile error.",
+      "why": {
+        "A": "Circle::name would override only if its signature included const.",
+        "B": "c is a non-const Circle, so c.name() finds Circle's own function.",
+        "C": "Without the override keyword, a signature mismatch compiles silently.",
+        "D": "Correct: the missing const means no override, so the base reference calls Shape::name."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Derived void draw(int size) was meant to replace base virtual void draw(long size), but calls through base pointers still run the base version. Which change makes the compiler catch this kind of mistake?",
+      "options": {
+        "A": "Add override after the derived declaration",
+        "B": "Add virtual before the derived declaration",
+        "C": "Mark the base draw(long) function final",
+        "D": "Declare the derived draw(int) function static"
+      },
+      "answer": "A",
+      "explanation": "override tells the compiler 'this function must override a base virtual function'. draw(int) does not match draw(long), so with override the compiler reports an error instead of silently creating a separate function. Adding virtual only makes draw(int) a new virtual function; final blocks overriding entirely.",
+      "why": {
+        "A": "Correct: override forces a check that a matching base virtual function exists.",
+        "B": "virtual on the derived function just starts a new virtual function; the mismatch stays silent.",
+        "C": "final would forbid overriding draw(long) and does not flag draw(int).",
+        "D": "static removes the function from virtual dispatch entirely; it fixes nothing."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "struct Vehicle { int wheels = 4; };\nstruct Truck : Vehicle { int load = 10; };\nint main() {\n    Vehicle* v = new Truck;\n    Truck* t = dynamic_cast<Truck*>(v);\n    cout << t->load;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 10, since v really points to a Truck",
+        "B": "Compilation error: Vehicle has no virtual function",
+        "C": "It crashes at run time, since t is nullptr",
+        "D": "It prints 4, since only the Vehicle part is seen"
+      },
+      "answer": "B",
+      "explanation": "dynamic_cast from base to derived needs run-time type information, which exists only for polymorphic classes, meaning classes with at least one virtual function. Vehicle has none, so dynamic_cast<Truck*>(v) is rejected by the compiler. Adding virtual ~Vehicle() {} would make it compile and print 10.",
+      "why": {
+        "A": "It would print 10 only if Vehicle were polymorphic; as written it does not compile.",
+        "B": "Correct: downcasting with dynamic_cast needs a polymorphic base class.",
+        "C": "dynamic_cast is never reached at run time; the compiler refuses it first.",
+        "D": "load belongs to the Truck part, and the code does not compile anyway."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "struct V { V() { cout << \"V\"; } };\nstruct X { X() { cout << \"X\"; } };\nstruct Y : X, virtual V { Y() { cout << \"Y\"; } };\nint main() { Y y; }",
+      "lang": "cpp",
+      "options": {
+        "A": "XVY",
+        "B": "YXV",
+        "C": "VXY",
+        "D": "XY"
+      },
+      "answer": "C",
+      "explanation": "Virtual base classes are always constructed before any non-virtual base, whatever their position in the base list. So V runs first even though it is listed second, then the non-virtual base X, then the Y body. Output: VXY.",
+      "why": {
+        "A": "Declaration order applies only among non-virtual bases; the virtual V goes first.",
+        "B": "The derived body always runs last, after every base.",
+        "C": "Correct: virtual bases come first, then non-virtual bases in order, then the body.",
+        "D": "A virtual base is still constructed; virtual does not mean optional."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct A { ~A() { cout << \"a\"; } };\nstruct B { ~B() { cout << \"b\"; } };\nstruct M { ~M() { cout << \"m\"; } };\nstruct C : A, B { M m; ~C() { cout << \"c\"; } };\nint main() { C obj; }",
+      "lang": "cpp",
+      "options": {
+        "A": "cabm",
+        "B": "abmc",
+        "C": "cmab",
+        "D": "cmba"
+      },
+      "answer": "D",
+      "explanation": "Construction order is A, B (bases in declaration order), then member m, then the C body. Destruction is the exact reverse: ~C body (c), then member m (m), then bases in reverse order: B (b), then A (a). Output: cmba.",
+      "why": {
+        "A": "Members are destroyed before the base classes, not after them.",
+        "B": "Destruction starts with the most-derived destructor, not the bases.",
+        "C": "Bases are destroyed in reverse order, so B goes before A.",
+        "D": "Correct: body, then members, then bases in reverse declaration order."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "class Base { Base() { System.out.print(\"Base \"); } }\nclass Item extends Base {\n    Item() { this(1); System.out.print(\"Item() \"); }\n    Item(int n) { System.out.print(\"Item(\" + n + \") \"); }\n}\nnew Item();",
+      "lang": "java",
+      "options": {
+        "A": "Base Item(1) Item()",
+        "B": "Item(1) Item() Base",
+        "C": "Base Item() Item(1)",
+        "D": "Base Base Item(1) Item()"
+      },
+      "answer": "A",
+      "explanation": "Item() starts with this(1), so it hands over to Item(int) and does not call super() itself. Item(int) has no this(...) or super(...), so Java inserts super() at its start: Base prints first. Then Item(1) prints, and finally the rest of Item() prints Item(). The parent constructor runs exactly once.",
+      "why": {
+        "A": "Correct: this(1) leads to Item(int), whose implicit super() prints Base first.",
+        "B": "The parent constructor always runs before any subclass constructor body.",
+        "C": "Item() delegates first, so Item(1) prints before Item().",
+        "D": "Only the constructor that does not start with this(...) calls super(), so Base prints once."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens when this Python code runs?",
+      "code": "class Account:\n    def __init__(self):\n        self.__pin = 1234\nclass Savings(Account):\n    def show(self):\n        return self.__pin\nprint(Savings().show())",
+      "lang": "python",
+      "options": {
+        "A": "It prints 1234, since attributes are inherited",
+        "B": "AttributeError: __pin was stored as _Account__pin",
+        "C": "It prints None, since __pin is hidden from Savings",
+        "D": "SyntaxError: __ names cannot be used in subclasses"
+      },
+      "answer": "B",
+      "explanation": "Python renames (mangles) any name that starts with two underscores using the class it is written in. In Account, self.__pin is stored as self._Account__pin. In Savings, self.__pin is read as self._Savings__pin, which does not exist, so an AttributeError is raised. A single underscore (_pin) would avoid the mangling.",
+      "why": {
+        "A": "The value exists, but under the mangled name _Account__pin, not the name Savings looks for.",
+        "B": "Correct: name mangling turns the two __pin names into different attributes.",
+        "C": "Python raises an error for a missing attribute; it never returns None.",
+        "D": "Double-underscore names are legal anywhere; the problem only appears at run time."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code print?",
+      "code": "class A:\n    def hi(self): print(\"A\", end=\" \")\nclass B(A):\n    def hi(self):\n        print(\"B\", end=\" \")\n        super().hi()\nclass C(A):\n    def hi(self):\n        print(\"C\", end=\" \")\n        super().hi()\nclass D(B, C):\n    def hi(self):\n        print(\"D\", end=\" \")\n        super().hi()\nD().hi()",
+      "lang": "python",
+      "options": {
+        "A": "D B A",
+        "B": "D B A C A",
+        "C": "D B C A",
+        "D": "D C B A"
+      },
+      "answer": "C",
+      "explanation": "D's method resolution order (MRO) is D, B, C, A, object. super() means 'the next class in the MRO of the actual object', not 'my own parent'. So D calls B, B's super() goes to C (not A), and C's super() goes to A. Each class prints once: D B C A.",
+      "why": {
+        "A": "B's super() is C in this MRO, not A, so C is not skipped.",
+        "B": "The MRO lists A only once, so A's method runs once.",
+        "C": "Correct: super() follows the MRO D -> B -> C -> A, so every class runs once.",
+        "D": "B is listed before C in class D(B, C), so B comes first."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Tablet and Laptop both derive from Device, which stores a serialNumber. A Convertible must be both a Tablet and a Laptop but have exactly one serial number. What is the best C++ fix?",
+      "options": {
+        "A": "Make Convertible inherit virtually from Tablet and Laptop",
+        "B": "Declare serialNumber as a static member of Device",
+        "C": "Add one more serialNumber member to Convertible",
+        "D": "Make Tablet and Laptop inherit virtually from Device"
+      },
+      "answer": "D",
+      "explanation": "This is the diamond problem: Convertible gets one Device through Tablet and another through Laptop. The keyword virtual must go on the inheritance from the shared base: class Tablet : virtual public Device and class Laptop : virtual public Device. Then Convertible has a single Device and a single serialNumber.",
+      "why": {
+        "A": "virtual on the last level is in the wrong place; Tablet and Laptop would still each hold a Device.",
+        "B": "static would give every device in the program the same serial number.",
+        "C": "A third serialNumber adds to the confusion; the two Device copies remain.",
+        "D": "Correct: virtual inheritance from the shared base Device leaves one Device sub-object."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A shop has classes DiscountedBook, ImportedBook, DiscountedImportedBook, DiscountedToy, and so on. Each new pricing feature doubles the number of classes. What is the best redesign?",
+      "options": {
+        "A": "Keep one class per product kind, holding a list of pricing-rule objects",
+        "B": "Add another level so each combination gets its own grandparent class",
+        "C": "Use multiple inheritance so each combination derives from both parents",
+        "D": "Put every feature flag and its pricing code into one big Product base"
+      },
+      "answer": "A",
+      "explanation": "Using inheritance for every combination of independent features grows as 2^n classes: 3 features already need 8 variants per product. Composition fixes this: a Book holds a list of rule objects (discount, import duty), and a new feature is one new rule class. 'Has these pricing rules' is a has-a relationship, not is-a.",
+      "why": {
+        "A": "Correct: composing pricing rules avoids one subclass per combination.",
+        "B": "More levels still need one class per combination, so the count keeps doubling.",
+        "C": "Multiple inheritance still needs a class for every combination, plus diamond risks.",
+        "D": "One giant base class full of flags is hard to change and test; it swaps one problem for another."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "struct Parent {\n    Parent() { cout << name() << \" \"; }\n    virtual string name() { return \"Parent\"; }\n};\nstruct Child : Parent {\n    Child() { cout << name(); }\n    string name() override { return \"Child\"; }\n};\nint main() { Child c; }",
+      "lang": "cpp",
+      "options": {
+        "A": "Child Child",
+        "B": "Parent Child",
+        "C": "Parent Parent",
+        "D": "Child Parent"
+      },
+      "answer": "B",
+      "explanation": "While Parent's constructor runs, the Child part does not exist yet, so C++ treats the object as a Parent and the virtual call name() runs Parent::name. Once Child's constructor body runs, the object is a Child and name() runs Child::name. Output: Parent Child. (Java behaves differently and would call the Child version in both places.)",
+      "why": {
+        "A": "That is Java's behaviour; C++ does not call into a Child that is not built yet.",
+        "B": "Correct: during base construction, virtual calls use the base version in C++.",
+        "C": "Inside Child's constructor the object is a Child, so Child::name runs.",
+        "D": "Parent's constructor runs first, so its output comes first."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "struct Base {\n    Base& operator=(const Base&) { cout << \"Base= \"; return *this; }\n};\nstruct Derived : Base {\n    int n = 0;\n};\nint main() {\n    Derived a, b;\n    b.n = 5;\n    a = b;\n    cout << a.n;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "Base= 0",
+        "C": "Base= 5",
+        "D": "Compilation error: Derived has no operator="
+      },
+      "answer": "C",
+      "explanation": "Assignment operators are not inherited, so the compiler writes an implicit Derived::operator=. That implicit version assigns the base part by calling Base::operator= (printing Base=) and then copies each member, so a.n becomes 5. Output: Base= 5.",
+      "why": {
+        "A": "The base part is assigned too, using the user-written Base::operator=, which prints.",
+        "B": "The implicit operator= copies n after the base part, so a.n becomes 5.",
+        "C": "Correct: the implicit Derived assignment calls Base's operator= and then copies n.",
+        "D": "The compiler generates Derived::operator= automatically, so it compiles."
+      },
+      "topic": "Inheritance"
+    },
+    {
+      "id": "s04-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "class Engine { public: void start() { cout << \"vroom\"; } };\nclass Car : private Engine {\npublic:\n    void drive() { start(); }\n};\nint main() {\n    Car c;\n    c.drive();\n    Engine* e = &c;\n    e->start();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints vroomvroom, once from each call",
+        "B": "It prints vroom, then crashes at e->start()",
+        "C": "Compilation error: drive() may not call the private start()",
+        "D": "Compilation error: Engine is an inaccessible base of Car"
+      },
+      "answer": "D",
+      "explanation": "Inside Car, private inheritance still lets drive() call start(), so that part is fine. But outside the class, private inheritance hides the fact that a Car is an Engine, so main cannot convert Car* to Engine*. The line Engine* e = &c; fails to compile. This is the 'implemented in terms of' relationship.",
+      "why": {
+        "A": "The program never compiles, so nothing is printed.",
+        "B": "Access errors are found at compile time; there is no crash at run time.",
+        "C": "Car's own member functions may use Engine's public members under private inheritance.",
+        "D": "Correct: outside code cannot upcast to a private base, so the conversion fails."
+      },
+      "topic": "Inheritance"
+    }
+  ]
+}

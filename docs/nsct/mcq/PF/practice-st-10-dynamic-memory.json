@@ -1,0 +1,1534 @@
+{
+  "course": "PF",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s10-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int *p = new int(5);\n*p += 3;\ncout << *p;\ndelete p;",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "5",
+        "C": "3",
+        "D": "An address"
+      },
+      "answer": "A",
+      "explanation": "new int(5) creates one int on the heap holding 5 and stores its address in p. *p += 3 changes the int that p points to: 5 + 3 = 8. cout << *p prints that int, 8. The pointer itself (the address) is never printed because of the *.",
+      "why": {
+        "A": "Correct: the heap int goes from 5 to 8.",
+        "B": "*p += 3 changes the value p points to, so it is no longer 5.",
+        "C": "3 is only the amount added; the old value 5 is kept and increased.",
+        "D": "The * dereferences p, so the int is printed, not its address."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "After this C++ line runs, what does p point to?",
+      "code": "int *p = new int(4);",
+      "lang": "cpp",
+      "options": {
+        "A": "Four ints, all uninitialised",
+        "B": "One int whose value is 4",
+        "C": "Four ints, all set to 0",
+        "D": "Four ints, each set to 4"
+      },
+      "answer": "B",
+      "explanation": "Round brackets after the type give an initial value; square brackets give a count. new int(4) allocates a single int and initialises it to 4. To get four ints you would write new int[4], and to get four zeros new int[4]().",
+      "why": {
+        "A": "That is new int[4]; square brackets, not round, give a count.",
+        "B": "Correct: (4) is the starting value of a single int.",
+        "C": "Four zeros needs new int[4](); here there is only one int.",
+        "D": "C++ has no syntax here that makes four copies of 4."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Inside a C++ function, int x = 5; is declared (no static, no new). Where is x stored?",
+      "options": {
+        "A": "On the heap, because it is a variable",
+        "B": "In the global/static data area",
+        "C": "On the stack, in the function's frame",
+        "D": "In the code (text) area"
+      },
+      "answer": "C",
+      "explanation": "Ordinary local variables are automatic: when the function is called, a stack frame is pushed that holds them, and when it returns the frame is popped. Only memory requested with new/malloc goes on the heap, and only globals and statics go in the global/static area.",
+      "why": {
+        "A": "Only memory from new or malloc is placed on the heap.",
+        "B": "That area holds globals and static variables, not plain locals.",
+        "C": "Correct: local (automatic) variables live in the stack frame.",
+        "D": "The text area holds the machine instructions, not data."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int *p = new int(9);\nint *q = p;\n*q = 4;\ncout << *p;\ndelete p;",
+      "lang": "cpp",
+      "options": {
+        "A": "9",
+        "B": "13",
+        "C": "An address",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "q = p copies the address, not the int, so p and q point to the same heap block. *q = 4 overwrites that one int. Reading it through p therefore gives 4. Only one block exists, so one delete is correct.",
+      "why": {
+        "A": "q is not a separate copy of the value; it points to the same int.",
+        "B": "The assignment replaces 9 with 4; it does not add them.",
+        "C": "*p dereferences the pointer, so the int value is printed.",
+        "D": "Correct: p and q share one int, which is now 4."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C code print?",
+      "code": "int *p = calloc(4, sizeof(int));\nprintf(\"%d\", p[0] + p[3]);\nfree(p);",
+      "lang": "c",
+      "options": {
+        "A": "0",
+        "B": "An unpredictable garbage value",
+        "C": "4",
+        "D": "8"
+      },
+      "answer": "A",
+      "explanation": "calloc(4, sizeof(int)) allocates room for 4 ints and sets every byte to zero. So p[0] and p[3] are both 0, and 0 + 0 = 0. If the code had used malloc, the values would be garbage.",
+      "why": {
+        "A": "Correct: calloc zero-fills the block, so 0 + 0 = 0.",
+        "B": "Garbage values come from malloc; calloc always zero-fills.",
+        "C": "4 is the element count passed to calloc, not a stored value.",
+        "D": "8 adds the arguments' sizes; the stored values are all 0."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int n = 5;\nint *a = new int[n];\nfor (int i = 0; i < n; i++) a[i] = i * i;\ncout << a[n - 1];\ndelete[] a;",
+      "lang": "cpp",
+      "options": {
+        "A": "25",
+        "B": "16",
+        "C": "9",
+        "D": "Compilation error: n is not a constant"
+      },
+      "answer": "B",
+      "explanation": "new int[n] may use a size that is only known at run time, so it compiles. The loop fills a[0..4] with 0, 1, 4, 9, 16. The last valid index is n - 1 = 4, and a[4] = 4 * 4 = 16.",
+      "why": {
+        "A": "25 would be a[5], which is past the end of a 5-element array.",
+        "B": "Correct: a[4] holds 4 * 4 = 16.",
+        "C": "9 is a[3]; n - 1 is index 4.",
+        "D": "new[] accepts a run-time size; only fixed arrays need a constant."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "On a system where double is 8 bytes, how many bytes does this C call allocate?",
+      "code": "double *d = calloc(6, sizeof(double));",
+      "lang": "c",
+      "options": {
+        "A": "6",
+        "B": "14",
+        "C": "48",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": "calloc(n, size) allocates n x size bytes. Here n = 6 and size = sizeof(double) = 8, so 6 x 8 = 48 bytes, all set to zero.",
+      "why": {
+        "A": "6 is the number of elements; each one needs 8 bytes.",
+        "B": "14 adds the two arguments; calloc multiplies them.",
+        "C": "Correct: 6 elements x 8 bytes each = 48 bytes.",
+        "D": "8 is the size of one double, not of all six."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which C++ statement correctly releases the memory from double *d = new double(2.5);?",
+      "options": {
+        "A": "delete[] d;",
+        "B": "free(d);",
+        "C": "d = nullptr;",
+        "D": "delete d;"
+      },
+      "answer": "D",
+      "explanation": "d was created with plain new (one object, no square brackets), so it must be released with plain delete. delete[] is only for new[], free is only for malloc/calloc/realloc, and setting the pointer to nullptr frees nothing; it just loses the address.",
+      "why": {
+        "A": "delete[] is only for blocks made with new[]; mixing them is undefined.",
+        "B": "free is for malloc/calloc memory; new must be paired with delete.",
+        "C": "This only loses the address, so the double leaks.",
+        "D": "Correct: single new is paired with single delete."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which statement about stack and heap memory in C++ is true?",
+      "options": {
+        "A": "Heap memory stays allocated until the program frees it",
+        "B": "Stack variables must be released with delete",
+        "C": "The heap is usually much smaller than the stack",
+        "D": "Allocating on the heap is faster than allocating on the stack"
+      },
+      "answer": "A",
+      "explanation": "Stack memory is managed automatically: locals die when their scope ends. Heap memory has no scope; it stays allocated until delete/free is called (or the program ends). The heap is the large, slower region; the stack is small (about 1 to 8 MB) but very fast.",
+      "why": {
+        "A": "Correct: heap blocks live until delete or free is called.",
+        "B": "Stack variables are freed automatically when the scope ends.",
+        "C": "It is the other way round: the stack is small, the heap is large.",
+        "D": "Stack allocation just moves a pointer, so it is faster."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "On a typical 64-bit system with 4-byte int, what does this C++ code print?",
+      "code": "int *p = new int[100];\ncout << sizeof(p);\ndelete[] p;",
+      "lang": "cpp",
+      "options": {
+        "A": "400",
+        "B": "8",
+        "C": "100",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "sizeof works on the type of the expression. p is an int*, a pointer, and pointers are 8 bytes on a 64-bit system. sizeof cannot see the 100 ints (400 bytes) on the heap; you must remember a dynamic array's size yourself.",
+      "why": {
+        "A": "400 is the block size, but sizeof only sees the pointer type.",
+        "B": "Correct: p is a pointer, and pointers are 8 bytes on 64-bit systems.",
+        "C": "100 is the element count, which sizeof cannot find from a pointer.",
+        "D": "4 is sizeof(int); p is a pointer to int, not an int."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int *p = new int[3]{7, 8, 9};\ncout << *(p + 1) << \" \" << *p + 1;\ndelete[] p;",
+      "lang": "cpp",
+      "options": {
+        "A": "8 9",
+        "B": "7 8",
+        "C": "8 8",
+        "D": "9 8"
+      },
+      "answer": "C",
+      "explanation": "*(p + 1) moves one element along first, then dereferences: that is p[1] = 8. In *p + 1 the * binds tighter than +, so it is (*p) + 1 = 7 + 1 = 8. Both print 8.",
+      "why": {
+        "A": "*p + 1 is (*p) + 1, not *(p + 2), so it is 8, not 9.",
+        "B": "p + 1 points to the second element, which is 8, not 7.",
+        "C": "Correct: p[1] is 8, and (*p) + 1 is 7 + 1 = 8.",
+        "D": "*(p + 1) is p[1] = 8; index 2 would be needed for 9."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "This C++ function is called 5 times. How many ints are leaked in total?",
+      "code": "void f() {\n    int *p = new int[1000];\n    p[0] = 1;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1000",
+        "B": "0",
+        "C": "5",
+        "D": "5000"
+      },
+      "answer": "D",
+      "explanation": "Each call allocates a new block of 1000 ints and never deletes it. When f returns, only the pointer p (on the stack) is destroyed; the heap block stays allocated. 5 calls x 1000 ints = 5000 ints leaked (20,000 bytes with 4-byte int).",
+      "why": {
+        "A": "Every call makes a new block; the leaks add up, they do not reuse one.",
+        "B": "Heap memory is not freed when the pointer goes out of scope.",
+        "C": "Five blocks are leaked, but each block holds 1000 ints.",
+        "D": "Correct: each of the 5 calls leaks its own 1000-int block."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In C++, what value does *p have right after int *p = new int; (no brackets after int)?",
+      "options": {
+        "A": "An unpredictable value; it is not initialised",
+        "B": "0, because new always clears the memory",
+        "C": "nullptr, because nothing was assigned yet",
+        "D": "It does not compile, because new int needs an initial value"
+      },
+      "answer": "A",
+      "explanation": "new int without () or {} performs default initialisation, which for int means no initialisation at all: the int holds whatever bits were there before. Write new int() or new int{} to get 0, or new int(42) to get 42.",
+      "why": {
+        "A": "Correct: plain new int leaves the int uninitialised.",
+        "B": "Only new int() or new int{} zero the value.",
+        "C": "p itself holds a valid address; it is *p that is unset.",
+        "D": "new int is legal; an initial value is optional."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Java code print?",
+      "code": "double[] d = new double[3];\nboolean[] b = new boolean[2];\nSystem.out.println(d[1] + \" \" + b[0]);",
+      "lang": "java",
+      "options": {
+        "A": "0 0",
+        "B": "0.0 false",
+        "C": "Garbage values, as in C++",
+        "D": "Compilation error: arrays are not initialised"
+      },
+      "answer": "B",
+      "explanation": "Java always fills a new array with default values: 0.0 for double, false for boolean, 0 for int and null for objects. So d[1] is 0.0 and b[0] is false. Unlike C/C++ heap memory, Java arrays never contain garbage.",
+      "why": {
+        "A": "Java prints a double as 0.0 and a boolean as false, not 0.",
+        "B": "Correct: Java defaults are 0.0 for double and false for boolean.",
+        "C": "Java always initialises new arrays; garbage is a C/C++ issue.",
+        "D": "Default values are filled in, so reading them is legal."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In C++, what does new (nothrow) int[n] give when there is not enough memory?",
+      "options": {
+        "A": "It throws std::bad_alloc",
+        "B": "A pointer to an array of 0 ints",
+        "C": "nullptr",
+        "D": "The address of the largest free block"
+      },
+      "answer": "C",
+      "explanation": "Plain new reports failure by throwing std::bad_alloc. The nothrow form exists for code that prefers to check a return value, like malloc: it returns nullptr instead of throwing. So you must test the result before using it.",
+      "why": {
+        "A": "Throwing bad_alloc is what plain new does, without nothrow.",
+        "B": "new never quietly shrinks the request to zero elements.",
+        "C": "Correct: the nothrow form returns nullptr instead of throwing.",
+        "D": "new never hands out a smaller block than requested."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print, and is any memory leaked?",
+      "code": "int *p = new int(5);\np = new int(10);\ncout << *p;\ndelete p;",
+      "lang": "cpp",
+      "options": {
+        "A": "10, and nothing is leaked",
+        "B": "5, and one int is leaked",
+        "C": "15, and nothing is leaked",
+        "D": "10, and one int is leaked"
+      },
+      "answer": "D",
+      "explanation": "The second new gives p a new address, so p now points to the int holding 10, and cout prints 10. The address of the first int (holding 5) was stored only in p, so it is lost and can never be deleted: one int leaks. delete p frees only the second int.",
+      "why": {
+        "A": "delete p frees only the second block; the first is unreachable.",
+        "B": "p was reassigned before printing, so it points to 10.",
+        "C": "Assigning a new address replaces the old one; nothing is added.",
+        "D": "Correct: 10 is printed and the first int is lost."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Why is it a good habit in C++ to write p = nullptr; right after delete p;?",
+      "options": {
+        "A": "A later delete or null check on p becomes harmless",
+        "B": "delete does not actually free the block until p is set to null",
+        "C": "It returns the memory to the operating system",
+        "D": "The compiler requires it after every delete"
+      },
+      "answer": "A",
+      "explanation": "delete frees the block but leaves the old address in p, so p is dangling. Setting it to nullptr means a later delete p does nothing (deleting a null pointer is safe) and a test like if (p) correctly skips it, instead of touching freed memory.",
+      "why": {
+        "A": "Correct: nullptr makes later deletes and checks safe.",
+        "B": "The block is freed by delete itself; the assignment frees nothing.",
+        "C": "Assigning nullptr only changes the pointer variable.",
+        "D": "It is a safety habit, not a language rule."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C code print?",
+      "code": "int *p = malloc(3 * sizeof(int));\np[0] = 1; p[1] = 2; p[2] = 3;\nint *t = realloc(p, 5 * sizeof(int));\nif (t != NULL) p = t;\nprintf(\"%d\", p[0] + p[2]);\nfree(p);",
+      "lang": "c",
+      "options": {
+        "A": "6",
+        "B": "4",
+        "C": "0",
+        "D": "Garbage: realloc does not copy the data"
+      },
+      "answer": "B",
+      "explanation": "realloc keeps the old contents up to the smaller of the old and new sizes. Growing from 3 to 5 ints keeps 1, 2, 3 (copying them if the block moves). So p[0] + p[2] = 1 + 3 = 4. Only the two new slots p[3] and p[4] are uninitialised.",
+      "why": {
+        "A": "6 adds all three values; only p[0] and p[2] are added.",
+        "B": "Correct: the old values are kept, so 1 + 3 = 4.",
+        "C": "realloc does not zero the old data; it keeps it.",
+        "D": "realloc copies the old contents when it has to move the block."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A program needs to read the 500th element many times. How do a dynamic array and a linked list compare?",
+      "options": {
+        "A": "Both are O(1), since both live on the heap",
+        "B": "List is O(1) because each node knows the next one",
+        "C": "Array is O(1) by index; list must walk O(n) nodes",
+        "D": "Array is O(n) because it was allocated at run time"
+      },
+      "answer": "C",
+      "explanation": "A dynamic array is one contiguous block, so element i is at a fixed offset: address + i x size, one step. A linked list's nodes are scattered, so to reach the 500th you must follow 499 next pointers, which is O(n).",
+      "why": {
+        "A": "Being on the heap does not decide access speed; layout does.",
+        "B": "Knowing only the next node means walking one node at a time.",
+        "C": "Correct: contiguous memory allows direct indexing; a list must be walked.",
+        "D": "Run-time allocation does not change indexing; it is still O(1)."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In the usual memory layout of a running program, which two regions grow toward each other?",
+      "options": {
+        "A": "The heap and the code area",
+        "B": "The global area and the stack",
+        "C": "The code area and the global area",
+        "D": "The stack and the heap"
+      },
+      "answer": "D",
+      "explanation": "The stack sits at high addresses and grows downward as functions are called; the heap sits above the global/static area and grows upward as memory is allocated. The free space between them is shared. The code and global areas have a fixed size.",
+      "why": {
+        "A": "The code area has a fixed size and does not grow.",
+        "B": "Global/static data is fixed when the program starts.",
+        "C": "Both of these regions are fixed in size.",
+        "D": "Correct: the stack grows down and the heap grows up into the gap."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "How many delete[] statements are needed to free everything this C++ code allocates?",
+      "code": "int **m = new int*[5];\nfor (int i = 0; i < 5; i++) m[i] = new int[3];",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "5",
+        "C": "1",
+        "D": "15"
+      },
+      "answer": "A",
+      "explanation": "There is one new[] for the array of 5 row pointers and one new[] per row, 5 more. Each new[] needs its own delete[]: 5 for the rows (first) and 1 for the pointer array (last), 6 in total. The 15 ints are freed by the row deletes.",
+      "why": {
+        "A": "Correct: 5 row arrays + 1 pointer array = 6 delete[] calls.",
+        "B": "This forgets the outer array of pointers, which is also a new[].",
+        "C": "One delete[] on m frees only the pointer array; the rows leak.",
+        "D": "15 counts ints; delete[] is per allocation, not per element."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int rows = 3, cols = 4;\nint **m = new int*[rows];\nfor (int i = 0; i < rows; i++) {\n    m[i] = new int[cols];\n    for (int j = 0; j < cols; j++) m[i][j] = i * 10 + j;\n}\ncout << m[2][3];\nfor (int i = 0; i < rows; i++) delete[] m[i];\ndelete[] m;",
+      "lang": "cpp",
+      "options": {
+        "A": "32",
+        "B": "23",
+        "C": "34",
+        "D": "12"
+      },
+      "answer": "B",
+      "explanation": "m[2][3] is row i = 2, column j = 3. The fill rule is i * 10 + j = 2 * 10 + 3 = 23. Indexes start at 0, so row 2 is the third row and column 3 is the last column (cols = 4).",
+      "why": {
+        "A": "This swaps the roles: the first index is the row i, multiplied by 10.",
+        "B": "Correct: 2 * 10 + 3 = 23.",
+        "C": "34 uses 1-based positions (row 3, column 4); C++ indexes from 0.",
+        "D": "12 adds instead of multiplying the row by 10."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A 4 x 6 grid (rows = 4, cols = 6) is stored row by row in one block: int *g = new int[24];. Which index holds row 2, column 5 (both counted from 0)?",
+      "options": {
+        "A": "22",
+        "B": "13",
+        "C": "17",
+        "D": "18"
+      },
+      "answer": "C",
+      "explanation": "Row by row storage puts row r at offset r x cols, then the column is added: index = r x cols + c = 2 x 6 + 5 = 17. Rows 0 and 1 use indexes 0 to 11, so row 2 starts at 12, and column 5 is 12 + 5 = 17.",
+      "why": {
+        "A": "22 is c x rows + r, the column-by-column layout.",
+        "B": "13 multiplies by rows (4) instead of cols (6).",
+        "C": "Correct: 2 x 6 + 5 = 17.",
+        "D": "18 counts from 1 instead of 0, giving one too many."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct Node { int data; Node *next; };\nNode *head = nullptr;\nfor (int i = 1; i <= 4; i++) head = new Node{i, head};\nfor (Node *c = head; c; c = c->next) cout << c->data << \" \";\nwhile (head) { Node *t = head->next; delete head; head = t; }",
+      "lang": "cpp",
+      "options": {
+        "A": "1 2 3 4",
+        "B": "4 3 2",
+        "C": "1 2 3",
+        "D": "4 3 2 1"
+      },
+      "answer": "D",
+      "explanation": "Each new node is created with next = the old head and then becomes the new head, so it is inserted at the front. After i = 1..4 the list is 4 -> 3 -> 2 -> 1 -> null. The traversal prints from head: 4 3 2 1.",
+      "why": {
+        "A": "Appending at the back would give 1 2 3 4; this inserts at the front.",
+        "B": "The loop runs while c is not null, so the last node (1) is printed too.",
+        "C": "Insert-at-front gives reverse order, and all four nodes are printed.",
+        "D": "Correct: inserting at the front reverses the order."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ loop is meant to free a whole linked list. What is wrong with it?",
+      "code": "while (head) {\n    delete head;\n    head = head->next;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It reads head->next after that node was deleted",
+        "B": "It frees only the first node and leaks the rest",
+        "C": "It never stops, because head is never changed",
+        "D": "delete cannot be used on struct pointers"
+      },
+      "answer": "A",
+      "explanation": "After delete head, the node is freed, but the next line reads head->next from it. That is a use after free (undefined behaviour): it may seem to work, or read garbage and crash. Save the next pointer first: Node *t = head->next; delete head; head = t;.",
+      "why": {
+        "A": "Correct: the node's next field is read after the node is freed.",
+        "B": "It tries to visit every node; the bug is the order of the two lines.",
+        "C": "head = head->next does change head on each pass.",
+        "D": "delete works on any pointer from new, including struct pointers."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "After this C++ code runs, which statement frees everything that is still allocated?",
+      "code": "int *a = new int(1);\nint *b = a;\na = new int(2);\ndelete b;",
+      "lang": "cpp",
+      "options": {
+        "A": "delete b;",
+        "B": "delete a;",
+        "C": "delete a; delete b;",
+        "D": "Nothing; all memory is already freed"
+      },
+      "answer": "B",
+      "explanation": "Block 1 (value 1) is pointed to by b, then a moves to a new block 2 (value 2). delete b frees block 1. Block 2 is still allocated and a points to it, so delete a; frees it. Deleting b again would be a double free.",
+      "why": {
+        "A": "b's block was already freed; deleting it again is a double free.",
+        "B": "Correct: only block 2 is left, and a points to it.",
+        "C": "The second delete b frees block 1 twice, which is undefined.",
+        "D": "Block 2 from the second new has not been freed yet."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "After cleanup(x) returns, what is true about x in main?",
+      "code": "void cleanup(int *p) {\n    delete p;\n    p = nullptr;\n}\n// in main:\nint *x = new int(3);\ncleanup(x);",
+      "lang": "cpp",
+      "options": {
+        "A": "It is nullptr, because cleanup set its parameter p to nullptr",
+        "B": "It points to a new int that holds the value 0",
+        "C": "It still holds the old address, which is now dangling",
+        "D": "It still points to a valid int that holds 3"
+      },
+      "answer": "C",
+      "explanation": "p is a copy of x (pass by value). delete p frees the shared block, and p = nullptr changes only the copy. x in main keeps the old address, which now points to freed memory: x is dangling, and delete x later would be a double free.",
+      "why": {
+        "A": "Only the local copy p was set to nullptr; x is a separate variable.",
+        "B": "delete frees memory; it never makes a new int.",
+        "C": "Correct: the block is freed but x was not changed.",
+        "D": "The block was freed by delete p, so the 3 is no longer valid."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "What is the problem with this C++ function?",
+      "code": "int* makeValue() {\n    int x = 10;\n    return &x;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "x is stored on the heap and is never freed, so the function leaks",
+        "B": "A function cannot return a pointer type in C++",
+        "C": "It returns a copy of x, so changes are lost",
+        "D": "x dies when the function returns, so the pointer dangles"
+      },
+      "answer": "D",
+      "explanation": "x is a local variable in makeValue's stack frame. When the function returns the frame is removed, so the returned address points to memory that no longer belongs to x. Using it is undefined behaviour. Fix: return new int(10) (and delete it later) or simply return the int by value.",
+      "why": {
+        "A": "x is a local on the stack; nothing here uses new.",
+        "B": "Returning pointers is legal; the problem is what this one points to.",
+        "C": "&x returns an address, not a copy of the value.",
+        "D": "Correct: the address of a dead local variable is returned."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int **t = new int*[3];\nint sum = 0;\nfor (int i = 0; i < 3; i++) {\n    t[i] = new int[i + 1];\n    for (int j = 0; j <= i; j++) { t[i][j] = j; sum += t[i][j]; }\n}\ncout << sum;\nfor (int i = 0; i < 3; i++) delete[] t[i];\ndelete[] t;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "6",
+        "C": "3",
+        "D": "9"
+      },
+      "answer": "A",
+      "explanation": "Row i has i + 1 elements holding 0..i. Row 0: {0}, sum 0. Row 1: {0, 1}, sum 1. Row 2: {0, 1, 2}, sum 3. Total 0 + 1 + 3 = 4. The rows have different lengths (a jagged array), which works because each row is its own allocation.",
+      "why": {
+        "A": "Correct: 0 + (0 + 1) + (0 + 1 + 2) = 4.",
+        "B": "6 is the number of elements, not the sum of their values.",
+        "C": "3 is only the last row's sum; all rows are added.",
+        "D": "9 assumes three full rows of 3; the rows have 1, 2 and 3 elements."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int n = 2;\nint *a = new int[n]{3, 5};\nint *b = new int[2 * n];\nfor (int i = 0; i < n; i++) b[i] = a[i];\nb[2] = 7; b[3] = 9;\ndelete[] a;\na = b;\nint s = 0;\nfor (int i = 0; i < 4; i++) s += a[i];\ncout << s;\ndelete[] a;",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "24",
+        "C": "16",
+        "D": "Garbage, because a was deleted"
+      },
+      "answer": "B",
+      "explanation": "This is the manual grow pattern: allocate a bigger block, copy the old values (3, 5), free the old block, then point a at the new one. After a = b, a refers to the live block {3, 5, 7, 9}, so s = 3 + 5 + 7 + 9 = 24.",
+      "why": {
+        "A": "8 is only the old values 3 + 5; the new slots are added too.",
+        "B": "Correct: a now points to {3, 5, 7, 9}, which sums to 24.",
+        "C": "16 is only 7 + 9; the copied 3 and 5 are in b[0] and b[1].",
+        "D": "a was re-pointed to the new block before it was read."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "To grow a C++ dynamic array a by hand, which order of steps is correct?",
+      "options": {
+        "A": "delete[] old, allocate bigger, copy, re-point a",
+        "B": "Allocate bigger, re-point a, copy, delete[] old",
+        "C": "Allocate bigger, copy, delete[] old, re-point a",
+        "D": "Allocate bigger, delete[] old, re-point a, copy"
+      },
+      "answer": "C",
+      "explanation": "The old block must still be alive while you copy from it, and its address must still be known when you free it. So: (1) new the bigger block, (2) copy old to new, (3) delete[] the old block, (4) set a to the new address.",
+      "why": {
+        "A": "Deleting first destroys the data before it can be copied.",
+        "B": "Re-pointing a first loses the old address, so it cannot be copied or freed.",
+        "C": "Correct: copy while the old block is alive, then free it and re-point.",
+        "D": "The old block is freed before the copy, so the copy reads freed memory."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A dynamic array starts with capacity 4 and doubles its capacity whenever it is full. What is its capacity after 50 elements have been added?",
+      "options": {
+        "A": "50",
+        "B": "100",
+        "C": "128",
+        "D": "64"
+      },
+      "answer": "D",
+      "explanation": "Capacities go 4, 8, 16, 32, 64. With capacity 32 the 33rd element does not fit, so it doubles to 64, which is enough for elements 33 to 50. It only grows again at the 65th element.",
+      "why": {
+        "A": "The capacity jumps in doubles; it is not exactly the element count.",
+        "B": "100 doubles 50, but capacities come from 4 x powers of 2.",
+        "C": "128 would need more than 64 elements; 64 already fits 50.",
+        "D": "Correct: 4 -> 8 -> 16 -> 32 -> 64, and 64 >= 50."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An array grows by exactly one slot each time it is full, copying all existing elements into the new block. About how many element copies does adding n elements cost in total?",
+      "options": {
+        "A": "About n squared / 2",
+        "B": "About n",
+        "C": "About 2n",
+        "D": "About n log n (as in sorting)"
+      },
+      "answer": "A",
+      "explanation": "Adding the k-th element copies the k - 1 elements already there. Total = 0 + 1 + 2 + ... + (n - 1) = n(n - 1)/2, which is about n squared / 2. Doubling instead keeps the total under about 2n, which is why vector doubles.",
+      "why": {
+        "A": "Correct: 1 + 2 + ... + (n - 1) is about n squared / 2.",
+        "B": "n copies would mean each element is copied only once.",
+        "C": "About 2n is the total for the doubling strategy, not +1 growth.",
+        "D": "n log n does not match a 1 + 2 + ... + n sum."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "The programmer wanted room for 5 ints (int is 4 bytes) but wrote this C line. How many whole ints fit in the block?",
+      "code": "int *p = malloc(5);",
+      "lang": "c",
+      "options": {
+        "A": "5",
+        "B": "1",
+        "C": "20",
+        "D": "0"
+      },
+      "answer": "B",
+      "explanation": "malloc counts bytes, not elements. malloc(5) gives 5 bytes; one int needs 4, so only 1 whole int fits. Writing p[1] to p[4] would overflow the block. The correct call is malloc(5 * sizeof(int)), which asks for 20 bytes.",
+      "why": {
+        "A": "malloc does not know the type, so 5 means 5 bytes, not 5 ints.",
+        "B": "Correct: 5 bytes hold only one 4-byte int.",
+        "C": "20 bytes would need malloc(5 * sizeof(int)).",
+        "D": "One full int (4 bytes) does fit in 5 bytes."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "On a typical 64-bit system with 4-byte int, what does this C code print?",
+      "code": "int a[6];\nint *p = malloc(6 * sizeof(int));\nprintf(\"%zu %zu\", sizeof(a), sizeof(p));\nfree(p);",
+      "lang": "c",
+      "options": {
+        "A": "24 24",
+        "B": "6 6",
+        "C": "24 8",
+        "D": "8 8"
+      },
+      "answer": "C",
+      "explanation": "a is a real array of 6 ints, so sizeof(a) = 6 x 4 = 24. p is just a pointer, so sizeof(p) = 8 on a 64-bit system, even though it points to 24 bytes. sizeof cannot measure a malloc block.",
+      "why": {
+        "A": "sizeof(p) gives the pointer's size, not the size of the block.",
+        "B": "sizeof gives bytes, not element counts.",
+        "C": "Correct: the array is 24 bytes; the pointer is 8.",
+        "D": "a is a true array here, so sizeof(a) is the whole array, 24."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "unique_ptr<int> a = make_unique<int>(1);\nunique_ptr<int> b = a;\ncout << *b;",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 1",
+        "B": "It prints 1, then deletes the int twice",
+        "C": "It prints 0",
+        "D": "Compilation error"
+      },
+      "answer": "D",
+      "explanation": "unique_ptr means exactly one owner, so its copy constructor is deleted: unique_ptr<int> b = a; does not compile. Ownership can only be transferred, with unique_ptr<int> b = move(a);, after which a is empty.",
+      "why": {
+        "A": "Printing 1 would need move(a), which transfers ownership.",
+        "B": "The compiler stops the copy, so a double delete can never happen.",
+        "C": "No copy happens and nothing is reset to 0; the code does not build.",
+        "D": "Correct: copying a unique_ptr is not allowed, so it does not compile."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "auto a = make_shared<int>(3);\n{\n    auto b = a;\n    auto c = b;\n    cout << a.use_count() << \" \";\n}\ncout << a.use_count();",
+      "lang": "cpp",
+      "options": {
+        "A": "3 1",
+        "B": "3 3",
+        "C": "2 1",
+        "D": "1 1"
+      },
+      "answer": "A",
+      "explanation": "a, b and c all share one int, so the count is 3 inside the block. When the block ends, b and c are destroyed and each lowers the count by 1, leaving 1 (just a). The int is freed only when the count reaches 0.",
+      "why": {
+        "A": "Correct: three owners inside the block, one after it.",
+        "B": "b and c are destroyed at the closing brace, lowering the count.",
+        "C": "c copies b, which also shares the same int, so there are 3 owners.",
+        "D": "Each copy of a shared_ptr raises the shared count."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "auto p = make_unique<int>(5);\nauto q = move(p);\ncout << (p == nullptr) << \" \" << *q;",
+      "lang": "cpp",
+      "options": {
+        "A": "0 5",
+        "B": "1 5",
+        "C": "1 0",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "move(p) transfers ownership of the int to q, and p is left empty (nullptr). So p == nullptr is true, printed as 1, and *q is 5. The int itself never moved or changed; only the owner changed.",
+      "why": {
+        "A": "After a move, a unique_ptr is left null, so the test is true.",
+        "B": "Correct: p is empty after the move and q owns the 5.",
+        "C": "The value 5 moves with the ownership; it is not reset.",
+        "D": "Moving a unique_ptr is allowed; only copying is forbidden."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "What does this Java code print, and what happens to the first array?",
+      "code": "int[] a = new int[3];\na = new int[5];\nSystem.out.println(a.length);",
+      "lang": "java",
+      "options": {
+        "A": "5; the first array leaks and stays allocated until the program ends",
+        "B": "3; a still refers to the first array",
+        "C": "5; the garbage collector frees the first array later",
+        "D": "8; the two arrays are joined together"
+      },
+      "answer": "C",
+      "explanation": "a now refers to the new 5-element array, so a.length is 5. Nothing refers to the 3-element array any more, so it is unreachable, and Java's garbage collector reclaims it automatically. The same code in C++ with new[] would leak.",
+      "why": {
+        "A": "Java has a garbage collector, so unreachable arrays are reclaimed.",
+        "B": "Assignment makes a refer to the new array.",
+        "C": "Correct: a.length is 5, and the unreachable array is collected.",
+        "D": "Assigning a new array replaces the reference; it does not join arrays."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C code print?",
+      "code": "int *p = malloc(5 * sizeof(int));\nfor (int i = 0; i < 5; i++) p[i] = (i + 1) * 10;\nint *t = realloc(p, 2 * sizeof(int));\nif (t != NULL) p = t;\nprintf(\"%d %d\", p[0], p[1]);\nfree(p);",
+      "lang": "c",
+      "options": {
+        "A": "40 50",
+        "B": "0 0",
+        "C": "10 50",
+        "D": "10 20"
+      },
+      "answer": "D",
+      "explanation": "The block holds 10, 20, 30, 40, 50. Shrinking it to 2 ints keeps the contents up to the smaller size, which is the first two elements. So p[0] = 10 and p[1] = 20; the last three are cut off.",
+      "why": {
+        "A": "realloc keeps the start of the block, not the end.",
+        "B": "realloc keeps old contents; it does not zero them.",
+        "C": "The kept part is the first two elements, in order.",
+        "D": "Correct: shrinking keeps the first two values, 10 and 20."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "How many ints does this C++ loop leak?",
+      "code": "for (int i = 0; i < 6; i++) {\n    int *p = new int(i);\n    if (i % 2 == 0) delete p;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "6",
+        "C": "0",
+        "D": "2"
+      },
+      "answer": "A",
+      "explanation": "Every pass allocates one int. It is deleted only when i is even: i = 0, 2, 4. For i = 1, 3, 5 the pointer p dies at the end of the pass with its int still allocated. So 3 ints leak.",
+      "why": {
+        "A": "Correct: the odd passes (1, 3, 5) leak one int each.",
+        "B": "The even passes do delete their int, so not all 6 leak.",
+        "C": "The odd passes never call delete, so some memory leaks.",
+        "D": "i = 5 is also odd; i runs from 0 to 5, giving three odd values."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "How many ints are leaked by this C++ code?",
+      "code": "int **m = new int*[4];\nfor (int i = 0; i < 4; i++) m[i] = new int[10];\ndelete[] m;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "40",
+        "C": "0",
+        "D": "44"
+      },
+      "answer": "B",
+      "explanation": "delete[] m frees only the array of 4 pointers. The 4 row blocks of 10 ints each are never freed, and their addresses were stored in the block just freed, so they can no longer be reached: 4 x 10 = 40 ints leak. The rows must be freed first.",
+      "why": {
+        "A": "4 counts leaked blocks; each block holds 10 ints.",
+        "B": "Correct: 4 rows x 10 ints are left behind.",
+        "C": "delete[] m does not free the rows that m's elements point to.",
+        "D": "The outer array holds pointers and was freed; only the 40 ints leak."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "shared_ptr<int> s = make_shared<int>(8);\nweak_ptr<int> w = s;\ncout << s.use_count() << \" \";\ns.reset();\ncout << w.expired();",
+      "lang": "cpp",
+      "options": {
+        "A": "2 1",
+        "B": "1 0",
+        "C": "1 1",
+        "D": "2 0"
+      },
+      "answer": "C",
+      "explanation": "A weak_ptr observes an object without owning it, so it does not raise use_count: the count is 1. s.reset() drops the only owner, the count becomes 0 and the int is freed. w.expired() is then true, printed as 1.",
+      "why": {
+        "A": "Copying into a weak_ptr does not increase the shared count.",
+        "B": "With its only owner gone, the int is freed, so w has expired.",
+        "C": "Correct: weak_ptr adds no owner, and the int dies at reset.",
+        "D": "weak_ptr neither adds an owner nor keeps the int alive."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Obj {\n    Obj() { cout << \"C\"; }\n    ~Obj() { cout << \"D\"; }\n};\nint main() {\n    Obj *a = new Obj[3];\n    delete[] a;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "CCCD",
+        "B": "CD",
+        "C": "CCC",
+        "D": "CCCDDD"
+      },
+      "answer": "D",
+      "explanation": "new Obj[3] builds three objects, running the constructor three times: CCC. delete[] a runs the destructor for every element before freeing the block: DDD. This is why arrays need delete[]: it knows to destroy each element.",
+      "why": {
+        "A": "delete[] destroys every element, not just the first.",
+        "B": "new Obj[3] creates three objects, so C appears three times.",
+        "C": "delete[] runs a destructor for each element before freeing.",
+        "D": "Correct: three constructors, then three destructors."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "struct Obj {\n    Obj() { cout << \"C\"; }\n    ~Obj() { cout << \"D\"; }\n};\nint main() {\n    {\n        Obj o;\n        Obj *p = new Obj;\n    }\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "CCD",
+        "B": "CCDD",
+        "C": "CD",
+        "D": "CC"
+      },
+      "answer": "A",
+      "explanation": "Both objects are constructed: CC. At the closing brace only automatic objects are destroyed, so o's destructor prints D. The Obj made with new lives on the heap; only the pointer p dies, so its destructor never runs and the object leaks.",
+      "why": {
+        "A": "Correct: two constructions, one destruction (the stack object).",
+        "B": "The heap object is not destroyed at the end of the block.",
+        "C": "new Obj also runs the constructor, so C appears twice.",
+        "D": "The stack object o is destroyed at the brace and prints D."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Obj {\n    Obj() { cout << \"C\"; }\n    ~Obj() { cout << \"D\"; }\n};\nint main() {\n    {\n        auto p = make_unique<Obj>();\n        cout << \"x\";\n    }\n    cout << \"y\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Cxy",
+        "B": "CxDy",
+        "C": "CxyD",
+        "D": "xCDy"
+      },
+      "answer": "B",
+      "explanation": "make_unique builds the Obj on the heap (C). Then x is printed. At the closing brace the unique_ptr p is destroyed, and its destructor deletes the Obj (D). Then y is printed. This is RAII: the heap object is freed exactly when its owner leaves scope.",
+      "why": {
+        "A": "unique_ptr deletes its object when it goes out of scope.",
+        "B": "Correct: C, x, then D at the brace, then y.",
+        "C": "The Obj is deleted at the inner closing brace, before y.",
+        "D": "The object is created by make_unique before x is printed."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "In this C code, why is reading *q after the realloc risky?",
+      "code": "int *p = malloc(4 * sizeof(int));\nint *q = p;\nint *t = realloc(p, 1000 * sizeof(int));\nif (t != NULL) p = t;",
+      "lang": "c",
+      "options": {
+        "A": "realloc always clears the old block, so *q is 0",
+        "B": "q now points to the new block, but it is only 4 ints",
+        "C": "realloc may move the block, freeing the old one q points to",
+        "D": "realloc sets every other pointer to the old block to NULL for safety"
+      },
+      "answer": "C",
+      "explanation": "When realloc cannot grow the block in place, it allocates a new block, copies the data and frees the old one. q still holds the old address, so it may now dangle. Only the pointer you assign the result to is updated. After a realloc, refresh every alias from p.",
+      "why": {
+        "A": "realloc keeps old data; it does not clear it.",
+        "B": "q is not updated; it keeps the old address.",
+        "C": "Correct: if the block moves, q points to freed memory.",
+        "D": "C cannot track or reset other copies of a pointer."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What is wrong with this C++ code?",
+      "code": "int *p = new int(5);\nfree(p);",
+      "lang": "cpp",
+      "options": {
+        "A": "Nothing: free and delete do exactly the same thing",
+        "B": "It does not compile, because free needs a void* cast",
+        "C": "It works but leaks the bookkeeping for the int",
+        "D": "Undefined behaviour: new must be paired with delete"
+      },
+      "answer": "D",
+      "explanation": "new/delete and malloc/free are separate systems; C++ does not promise that they share the same allocator, and delete also runs destructors while free does not. Releasing new memory with free is undefined behaviour. Use delete p;.",
+      "why": {
+        "A": "free does not run destructors and may use a different allocator.",
+        "B": "Any object pointer converts to void* automatically; it compiles.",
+        "C": "The behaviour is undefined, not a guaranteed small leak.",
+        "D": "Correct: memory from new must be released with delete."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "What is the bug in this C++ code?",
+      "code": "char *s = new char[5];\nstrcpy(s, \"hello\");",
+      "lang": "cpp",
+      "options": {
+        "A": "\"hello\" needs 6 bytes with its '\\0', so it overflows",
+        "B": "Nothing: five letters fit exactly in five chars",
+        "C": "strcpy grows the block, so it leaks the old one",
+        "D": "new char[5] cannot hold text, so it won't compile"
+      },
+      "answer": "A",
+      "explanation": "A C-string ends with a hidden null character '\\0'. \"hello\" has 5 letters plus '\\0' = 6 bytes, but only 5 were allocated, so strcpy writes one byte past the block: a heap buffer overflow, a classic security bug. Allocate strlen(src) + 1 bytes.",
+      "why": {
+        "A": "Correct: the terminating '\\0' needs a sixth byte.",
+        "B": "The null terminator also needs space, so 5 bytes are too few.",
+        "C": "strcpy never allocates; it writes into whatever space it gets.",
+        "D": "A char array from new can store text; this compiles."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "This C++ function leaks when n > 100. Which change fixes the leak on every return path most simply?",
+      "code": "bool process(int n) {\n    int *buf = new int[n];\n    if (n > 100) return false;\n    buf[0] = n;\n    delete[] buf;\n    return true;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Add buf = nullptr; just before return false;",
+        "B": "Use vector<int> buf(n); instead of new int[n]",
+        "C": "Change delete[] buf; into delete buf;",
+        "D": "Declare buf as static int *buf"
+      },
+      "answer": "B",
+      "explanation": "The early return skips delete[], so the block leaks. A vector owns its memory and its destructor frees it whenever the function exits, by any return or by an exception (RAII), so no path can leak. Setting buf to nullptr only loses the address faster.",
+      "why": {
+        "A": "Nulling the pointer frees nothing; the block still leaks.",
+        "B": "Correct: vector frees its memory automatically on every exit.",
+        "C": "delete on new[] is undefined, and the early return still skips it.",
+        "D": "static keeps the pointer, but each call still makes a new block."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "1,000,000 ints take about 4 MB in a dynamic array. On a 64-bit system, nodes of struct Node { int data; Node *next; } are 16 bytes each (with padding). Ignoring allocator overhead, about how much does a linked list of the same ints use?",
+      "options": {
+        "A": "About 4 MB, the same as the array",
+        "B": "About 8 MB, twice the array",
+        "C": "About 16 MB, four times the array",
+        "D": "About 12 MB, three times the array"
+      },
+      "answer": "C",
+      "explanation": "Each node stores a 4-byte int, an 8-byte pointer and 4 bytes of padding to keep the pointer aligned: 16 bytes. 1,000,000 x 16 bytes = 16 MB, versus 1,000,000 x 4 = 4 MB for the array. Real allocators add even more per node.",
+      "why": {
+        "A": "Each node also stores a pointer, so it is bigger than the int.",
+        "B": "This ignores the 4 bytes of padding added for alignment.",
+        "C": "Correct: 16 bytes per node x 1,000,000 = 16 MB.",
+        "D": "4 + 8 = 12 bytes, but padding rounds the node up to 16."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Why may int a[10000000]; as a local variable crash a C++ program, while new int[10000000] works?",
+      "options": {
+        "A": "Local arrays may hold at most 65,535 elements in C++",
+        "B": "new compresses the array, so it needs less memory",
+        "C": "The local array is zeroed, which takes too long",
+        "D": "40 MB is far above a 1-8 MB stack but fits in the heap"
+      },
+      "answer": "D",
+      "explanation": "With 4-byte int, 10,000,000 ints = 40 MB. A local array lives in the function's stack frame, and typical stacks are only about 1 to 8 MB, so it overflows the stack. The heap can use most of the available RAM, so the same 40 MB from new succeeds.",
+      "why": {
+        "A": "C++ has no such element limit; the stack size is the limit.",
+        "B": "new allocates exactly 40 MB; nothing is compressed.",
+        "C": "Local arrays are not zeroed, and time is not why it crashes.",
+        "D": "Correct: the stack is small; the heap is limited only by RAM."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "void make(int **pp, int n) {\n    *pp = new int[n];\n    for (int i = 0; i < n; i++) (*pp)[i] = n - i;\n}\nint main() {\n    int *a = nullptr;\n    make(&a, 4);\n    cout << a[0] + a[3];\n    delete[] a;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "3",
+        "C": "7",
+        "D": "Crash: a is still nullptr after make"
+      },
+      "answer": "A",
+      "explanation": "make receives the address of a, so *pp = new int[n] changes a itself. The loop stores n - i: 4, 3, 2, 1. So a[0] + a[3] = 4 + 1 = 5. Passing &a (a pointer to the pointer) is how a function can hand back a new allocation.",
+      "why": {
+        "A": "Correct: a = {4, 3, 2, 1}, and 4 + 1 = 5.",
+        "B": "3 would need values 3, 2, 1, 0; i starts at 0, so a[0] = 4.",
+        "C": "7 adds a[0] and a[1]; a[3] is the last element, 1.",
+        "D": "&a is passed, so *pp = ... does change a in main."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "void make(int *p, int n) {\n    p = new int[n];\n}\nint main() {\n    int *a = nullptr;\n    make(a, 3);\n    cout << (a == nullptr);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0",
+        "B": "1",
+        "C": "3",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "p is a copy of a. p = new int[n] changes only the copy, so a in main is still nullptr and a == nullptr prints 1. The block of 3 ints is also leaked, since its address was lost when make returned. Pass int *&p or int **pp to change the caller's pointer.",
+      "why": {
+        "A": "a would change only if it were passed by reference or by address.",
+        "B": "Correct: only the copy p changes; a stays nullptr.",
+        "C": "The comparison prints true or false as 1 or 0, not the size 3.",
+        "D": "Assigning to a pointer parameter is legal C++."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "a = [1, 2, 3]\nb = a\ndel a\nprint(b)",
+      "lang": "python",
+      "options": {
+        "A": "NameError: name 'b' is not defined",
+        "B": "None",
+        "C": "[1, 2, 3]",
+        "D": "[]"
+      },
+      "answer": "C",
+      "explanation": "In Python, del a removes the name a, not the list object. The list is still referenced by b, so it stays alive and print(b) shows [1, 2, 3]. Python frees an object only when nothing refers to it any more, unlike C++ delete, which frees immediately.",
+      "why": {
+        "A": "b was never deleted; only the name a was removed.",
+        "B": "The list object is unchanged; b does not become None.",
+        "C": "Correct: del removes only the name a; b still refers to the list.",
+        "D": "del does not empty the list; it only unbinds a name."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "What does this C code print?",
+      "code": "int *p = malloc(sizeof(int));\nfree(p);\np = NULL;\nfree(p);\nprintf(\"done\");",
+      "lang": "c",
+      "options": {
+        "A": "It crashes with a double free",
+        "B": "Compilation error",
+        "C": "Nothing, because free(NULL) aborts",
+        "D": "done"
+      },
+      "answer": "D",
+      "explanation": "The first free releases the block. Setting p = NULL means the second call is free(NULL), which the C standard defines as doing nothing. So there is no double free, and done is printed. This is exactly why pointers are nulled after freeing.",
+      "why": {
+        "A": "The second free gets NULL, not the old address, so it is no double free.",
+        "B": "All calls are valid C with stdlib.h included.",
+        "C": "free(NULL) is defined to do nothing; it does not abort.",
+        "D": "Correct: free(NULL) is a safe no-op, so done is printed."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int *a = new int[4]();\na[1] = 5;\nint s = 0;\nfor (int i = 0; i < 4; i++) s += a[i];\ncout << s;\ndelete[] a;",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "20",
+        "C": "0",
+        "D": "Garbage, because new[] never initialises"
+      },
+      "answer": "A",
+      "explanation": "The empty () after new int[4] value-initialises the array, so all four ints start at 0. Then a[1] = 5, giving {0, 5, 0, 0}. The sum is 5. Without the (), the other three values would be garbage.",
+      "why": {
+        "A": "Correct: {0, 5, 0, 0} sums to 5.",
+        "B": "20 assumes every element is 5; only a[1] was set.",
+        "C": "a[1] was set to 5 after the zeroing, so the sum is not 0.",
+        "D": "The () zero-initialises the array, so there is no garbage."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "struct Node { int data; Node *next; };\nNode *head = new Node{1, new Node{2, new Node{3, new Node{4, nullptr}}}};\nNode *cur = head;\nwhile (cur->next->data != 3) cur = cur->next;\nNode *t = cur->next;\ncur->next = t->next;\ndelete t;\nfor (Node *c = head; c; c = c->next) cout << c->data << \" \";\nwhile (head) { Node *n = head->next; delete head; head = n; }",
+      "lang": "cpp",
+      "options": {
+        "A": "1 2 3 4",
+        "B": "1 2 4",
+        "C": "1 3 4",
+        "D": "1 2"
+      },
+      "answer": "B",
+      "explanation": "The loop stops when cur->next holds 3, so cur is node 2. t = node 3. cur->next = t->next links node 2 straight to node 4, and node 3 is deleted. The list is now 1 -> 2 -> 4, so it prints 1 2 4.",
+      "why": {
+        "A": "Node 3 is bypassed by cur->next = t->next and deleted.",
+        "B": "Correct: node 3 is unlinked and deleted.",
+        "C": "cur stops at the node before 3, so node 2 stays in the list.",
+        "D": "Node 4 is re-linked after node 2, not lost."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A C++ program reads an unknown number of records one at a time, then often reads record i by index. Which container fits best?",
+      "options": {
+        "A": "A linked list, since it can grow one node at a time",
+        "B": "A fixed array int a[1000], sized for the usual input",
+        "C": "std::vector, which grows by doubling and indexes in O(1)",
+        "D": "A new[] array, deleted and re-made one slot bigger each time"
+      },
+      "answer": "C",
+      "explanation": "vector grows automatically (amortised O(1) per push by doubling) and keeps elements contiguous, so a[i] is O(1). A linked list also grows easily but indexing costs O(n). A fixed array can overflow, and growing by one slot each time costs about n squared / 2 copies.",
+      "why": {
+        "A": "A list grows easily, but reaching record i means walking i nodes.",
+        "B": "A fixed size can overflow when the input is larger than expected.",
+        "C": "Correct: vector gives easy growth and O(1) indexing.",
+        "D": "Growing by one slot copies everything each time: O(n squared)."
+      },
+      "topic": "Dynamic memory"
+    },
+    {
+      "id": "s10-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Valgrind reports \"definitely lost: 400 bytes in 1 blocks\" for a C++ program (int is 4 bytes). What does this most likely mean?",
+      "options": {
+        "A": "400 separate one-byte allocations were freed twice",
+        "B": "The stack overflowed by 400 bytes during a deep chain of function calls",
+        "C": "One block was freed, but 400 bytes were read after free",
+        "D": "One allocation, e.g. 100 ints, was never freed and is unreachable"
+      },
+      "answer": "D",
+      "explanation": "\"Definitely lost\" means a heap block was never freed and no pointer to it remains, so it can never be freed: a true leak. \"1 blocks\" means one allocation, and 400 bytes is, for example, new int[100]. Use-after-free and double frees are reported as invalid reads or invalid frees instead.",
+      "why": {
+        "A": "\"1 blocks\" means one allocation, and a double free is a different error.",
+        "B": "Valgrind's leak summary is about heap blocks, not the stack.",
+        "C": "Reads after free are reported as invalid reads, not as lost memory.",
+        "D": "Correct: one unreachable, never-freed block of 400 bytes."
+      },
+      "topic": "Dynamic memory"
+    }
+  ]
+}

@@ -1,0 +1,1530 @@
+{
+  "course": "OOP",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s03-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which description fits encapsulation, rather than inheritance, polymorphism or abstraction?",
+      "options": {
+        "A": "Keeping data and the methods that use it in one class, and blocking direct outside access to that data",
+        "B": "Building a new class from an existing class so that it reuses the parent's data and methods",
+        "C": "Letting one function call behave differently depending on the actual class of the object",
+        "D": "Showing users only what an object can do, while the complicated steps stay out of sight"
+      },
+      "answer": "A",
+      "explanation": "Encapsulation has two parts: bundling (data and the functions that work on it live together in a class) and protection (the data is private, so outside code must go through the public methods). Reusing a parent class is inheritance, one call with many behaviours is polymorphism, and showing only the 'what' is abstraction.",
+      "why": {
+        "A": "Correct: bundling plus controlled access is exactly what encapsulation means.",
+        "B": "Reusing a parent class's members is inheritance, not encapsulation.",
+        "C": "One call with behaviour chosen by the object's real class is polymorphism.",
+        "D": "Showing only what an object does is abstraction; encapsulation is how the data is hidden."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "struct P { int x = 4; };\nclass Q { int x = 4; };\n\nint main() {\n    P p;\n    Q q;\n    cout << p.x << q.x;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 44",
+        "B": "It fails to compile",
+        "C": "It prints 4 and then 0",
+        "D": "It prints 4, then crashes"
+      },
+      "answer": "B",
+      "explanation": "The only difference between struct and class is the default access. Members of a struct are public by default, so p.x is fine. Members of a class are private by default, so q.x cannot be used in main. The compiler rejects the program; nothing is printed.",
+      "why": {
+        "A": "This assumes class members are public by default, like struct members.",
+        "B": "Correct: q.x is private because class members are private by default.",
+        "C": "Access is not about values; a private member is not read as 0, it is refused.",
+        "D": "Access errors are caught at compile time, not as a crash at run time."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "class Derived : public Base { ... }. Inside a member function of Derived, which members of Base can be used by name?",
+      "options": {
+        "A": "Public, protected and private members",
+        "B": "Only the public members of Base",
+        "C": "Only the public and the protected members",
+        "D": "Only the protected members of Base"
+      },
+      "answer": "C",
+      "explanation": "Look at the 'Derived class' column of the access table: public = yes, protected = yes, private = no. Protected exists exactly so that derived classes can use a member that outside code cannot. Base's private members are still part of the Derived object, but Derived cannot name them.",
+      "why": {
+        "A": "Private members belong to Base only; Derived inherits them but cannot name them.",
+        "B": "Protected members are visible to derived classes too; that is their purpose.",
+        "C": "Correct: derived classes can use public and protected members, never private ones.",
+        "D": "Public members are open to everyone, including Derived."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "class Thermostat {\n    int temp = 20;\npublic:\n    void set(int t) { if (t >= 10 && t <= 30) temp = t; }\n    int get() const { return temp; }\n};\n\nint main() {\n    Thermostat th;\n    th.set(35);\n    th.set(25);\n    th.set(5);\n    cout << th.get();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "35",
+        "C": "20",
+        "D": "25"
+      },
+      "answer": "D",
+      "explanation": "temp starts at 20. set(35): 35 > 30, so it is rejected and temp stays 20. set(25): 25 is between 10 and 30, so temp becomes 25. set(5): 5 < 10, rejected, temp stays 25. get() returns 25. The setter's check is what keeps temp inside the allowed range.",
+      "why": {
+        "A": "5 would need the last call to be accepted, but 5 is below 10.",
+        "B": "35 is rejected by the check t <= 30.",
+        "C": "20 is the start value; set(25) did change it.",
+        "D": "Correct: only set(25) passes the 10 to 30 check."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which marked line makes this C++ program fail to compile?",
+      "code": "class Base {\nprotected:\n    int p = 1;\npublic:\n    int q = 2;\n};\nclass Derived : public Base {\npublic:\n    int sum() { return p + q; }   // line A\n};\n\nint main() {\n    Derived d;\n    cout << d.sum();   // line B\n    cout << d.q;       // line C\n    cout << d.p;       // line D\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Line D only",
+        "B": "Line A only",
+        "C": "Lines A and D",
+        "D": "Line C only"
+      },
+      "answer": "A",
+      "explanation": "Line A is inside Derived, and a derived class may use protected members, so p + q is fine. Line B calls a public function. Line C reads a public member. Line D reads p from main; p is protected, and outside code cannot touch protected members, so only line D is an error.",
+      "why": {
+        "A": "Correct: main is outside code, and p is protected.",
+        "B": "Derived's own member function may use the protected p.",
+        "C": "Line A is legal: protected members are visible inside derived classes.",
+        "D": "q is public, so main may read it through d."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In C++, what is the only language difference between a struct and a class?",
+      "options": {
+        "A": "A struct cannot have member functions or constructors",
+        "B": "Default access: public in a struct, private in a class",
+        "C": "Struct objects live on the stack, class objects on the heap",
+        "D": "A struct cannot inherit or be used as a base class"
+      },
+      "answer": "B",
+      "explanation": "In C++ a struct can have constructors, member functions, private sections and inheritance, exactly like a class. The only difference is the default: members and base classes are public by default in a struct and private by default in a class. Where an object lives depends on how it is created, not on the keyword.",
+      "why": {
+        "A": "That is true of C structs, not C++ structs, which can have both.",
+        "B": "Correct: only the default access (for members and for bases) differs.",
+        "C": "Storage depends on how you create the object (local or new), not on struct vs class.",
+        "D": "C++ structs can inherit and can be base classes."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A C++ program contains obj.secret = 5; where secret is a private member and the line is outside the class. When is this caught?",
+      "options": {
+        "A": "At run time, when that line is reached",
+        "B": "At link time, when object files are joined",
+        "C": "At compile time, so no program is built",
+        "D": "Never; the compiler only gives a warning"
+      },
+      "answer": "C",
+      "explanation": "Access control in C++ is a compile-time check. The compiler sees that secret is private and that this code is not a member or friend, so it reports an error and produces no executable. There is no run-time cost or run-time check for private members.",
+      "why": {
+        "A": "C++ has no run-time access check; the program is never built.",
+        "B": "The linker joins compiled files; it does not check access.",
+        "C": "Correct: access rules are enforced by the compiler.",
+        "D": "It is a hard error, not a warning that still builds."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Point {\n    int x;\npublic:\n    Point(int v) : x(v) {}\n    int distTo(const Point& o) const { return o.x - x; }\n};\n\nint main() {\n    Point a(3), b(10);\n    cout << b.distTo(a);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "7",
+        "B": "It does not compile",
+        "C": "13",
+        "D": "-7"
+      },
+      "answer": "D",
+      "explanation": "b.distTo(a) runs with this = b (x = 10) and o = a (o.x = 3). It returns o.x - x = 3 - 10 = -7. Reading o.x is legal: access is checked per class, not per object, so a Point member function may read the private x of any Point.",
+      "why": {
+        "A": "7 swaps the operands; the code computes o.x - x, not x - o.x.",
+        "B": "Access is per class, so a member function may read another Point's private x.",
+        "C": "13 adds the values instead of subtracting.",
+        "D": "Correct: o.x - x is 3 - 10."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "class D : protected B { ... }. A member that is public in B has which access in D?",
+      "options": {
+        "A": "protected",
+        "B": "public",
+        "C": "private",
+        "D": "not accessible at all"
+      },
+      "answer": "A",
+      "explanation": "With protected inheritance, public and protected members of B both become protected in D. They are usable inside D and in classes derived from D, but outside code cannot reach them through a D object.",
+      "why": {
+        "A": "Correct: protected inheritance turns public members into protected ones.",
+        "B": "Members stay public only with public inheritance.",
+        "C": "Members become private only with private inheritance.",
+        "D": "Only B's private members are not accessible in D."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A Car class has a public start() method. Inside, start() checks the battery, primes the fuel pump and turns the starter. fuelLevel is a private field. Which pairing is right?",
+      "options": {
+        "A": "Abstraction: fuelLevel kept private; encapsulation: the one simple start() call",
+        "B": "Abstraction: the one simple start() call; encapsulation: fuelLevel kept private",
+        "C": "Both are encapsulation; abstraction needs an abstract base class to exist",
+        "D": "Both are abstraction; encapsulation needs a getter and setter for fuelLevel"
+      },
+      "answer": "B",
+      "explanation": "Abstraction is about what you show: one easy start() call hides the many steps. Encapsulation is about how you hide and protect data: fuelLevel is private, so only Car's methods can change it. A class can show both at once, with no abstract class or getters required.",
+      "why": {
+        "A": "This swaps the two ideas: hiding the field is encapsulation.",
+        "B": "Correct: start() is the simple 'what'; private fuelLevel is the protected 'how'.",
+        "C": "Abstraction is a design idea; it does not need an abstract class.",
+        "D": "Encapsulation does not require getters and setters; it requires controlled access."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "On a typical system with 4-byte int and no padding needed, what does this C++ code print?",
+      "code": "class Base { int secret = 1; };\nclass Derived : public Base { int extra = 2; };\n\nint main() {\n    cout << sizeof(Derived);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "It does not compile",
+        "C": "8",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "Private members are inherited: every Derived object contains a Base part with secret (4 bytes) plus its own extra (4 bytes), so sizeof(Derived) = 8. Derived cannot name secret, but the memory is still there. sizeof never needs to access a member, so access rules do not stop it.",
+      "why": {
+        "A": "4 assumes private members are not inherited; they are, just not accessible.",
+        "B": "sizeof does not read any member, so private access does not matter.",
+        "C": "Correct: Base's private int is still inside every Derived object.",
+        "D": "Both classes have int members, so the size cannot be 0."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A class has private int age; plus public getAge() and setAge(int a) { age = a; }. How well does this protect age?",
+      "options": {
+        "A": "Fully: a private field can never hold a bad value",
+        "B": "Fully: the compiler rejects negative arguments",
+        "C": "Worse than a public field, since calls are slow",
+        "D": "Hardly at all: setAge stores any value, even -5"
+      },
+      "answer": "D",
+      "explanation": "Making the field private only helps if the public methods enforce a rule. setAge copies whatever it is given, so setAge(-5) puts a bad value in just as easily as a public field would. The fix is to validate inside setAge (for example, accept 0 to 150 only). The cost of a small setter is negligible, because compilers inline it.",
+      "why": {
+        "A": "Private only blocks direct access; an unchecked setter lets bad data through.",
+        "B": "int parameters accept negative numbers; the compiler does not check meaning.",
+        "C": "Small setters are normally inlined, so speed is not the issue.",
+        "D": "Correct: with no check in the setter, any value still gets in."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Which statement about main in this C++ code is true?",
+      "code": "class Token {\n    Token() {}\npublic:\n    static Token make() { return Token(); }\n};\n\nint main() {\n    Token a = Token::make();\n    Token b;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Token::make() works, but Token b; fails to compile",
+        "B": "Both lines fail, since the constructor is private",
+        "C": "Both lines compile; constructors ignore access",
+        "D": "Token b; works, but Token::make() fails to compile"
+      },
+      "answer": "A",
+      "explanation": "The default constructor is private, so main cannot call it directly: Token b; is an error. make() is a member of Token, so it may call the private constructor, and make() itself is public. A private constructor is how a class controls how its objects are created.",
+      "why": {
+        "A": "Correct: only members of Token may call the private constructor.",
+        "B": "make() is a member, so it can use the private constructor for main.",
+        "C": "Constructors obey access rules like any other member.",
+        "D": "This is the wrong way round: make() is public, the constructor is not."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Class A declares B as a friend, and class B declares C as a friend. Can C's member functions read A's private members?",
+      "options": {
+        "A": "Yes; friendship passes along the chain to C",
+        "B": "No; A would have to name C as a friend itself",
+        "C": "Yes, but only A's protected members, not private",
+        "D": "Only if C also inherits publicly from B"
+      },
+      "answer": "B",
+      "explanation": "Friendship is not transitive. A trusts B, and B trusts C, but A never said it trusts C. Each class decides for itself who its friends are, so C gets no access to A unless A writes friend class C;.",
+      "why": {
+        "A": "Friendship does not pass along a chain of friends.",
+        "B": "Correct: friendship is not transitive; only A can grant access to A.",
+        "C": "C has no special access to A at all, protected or private.",
+        "D": "Friendship is not inherited either, so deriving from B does not help."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A function is declared as a friend of class A. Which members of A can it access?",
+      "options": {
+        "A": "Only the public and protected members of A",
+        "B": "Only the private members, as public ones are open",
+        "C": "All of them: public, protected and private",
+        "D": "Only the static members, as it has no this"
+      },
+      "answer": "C",
+      "explanation": "A friend gets the same access as a member function: it may use every member of A, including private and protected ones. It is not a member, so it has no this pointer and must be given an A object to work on, but the access is complete.",
+      "why": {
+        "A": "Friends can also use private members; that is the point of friendship.",
+        "B": "Public members are open to everyone, friends included.",
+        "C": "Correct: friendship grants full access, like a member function has.",
+        "D": "Friends work on objects passed to them; they are not limited to static members."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In Java, class Report is in package app.util and has a field with no access modifier. Which class can read that field directly?",
+      "options": {
+        "A": "A subclass of Report in package app.web",
+        "B": "Any class anywhere that imports app.util",
+        "C": "Only Report and the classes nested in it",
+        "D": "Any class in app.util, subclass or not"
+      },
+      "answer": "D",
+      "explanation": "No modifier in Java means package-private: every class in the same package (app.util) can use the member, and nothing outside the package can, not even a subclass. Importing a package does not give access to its package-private members.",
+      "why": {
+        "A": "A subclass in another package needs protected, not package-private.",
+        "B": "Importing only shortens names; it does not open package-private members.",
+        "C": "That describes private, which is narrower than package-private.",
+        "D": "Correct: package-private means visible to the whole package."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "What is a class invariant?",
+      "options": {
+        "A": "A rule about the object's data that holds after every public method",
+        "B": "A variable whose value never changes once the object is constructed",
+        "C": "A member function that does not modify any member data of the object",
+        "D": "A data member shared by every object of the class, not one per object"
+      },
+      "answer": "A",
+      "explanation": "An invariant is a condition the class promises is always true for its objects, for example 'balance >= 0' or 'lo <= hi'. The constructor sets it up and every public method keeps it. Encapsulation makes this possible, because only the class's own methods can change the data.",
+      "why": {
+        "A": "Correct: an invariant is a promise about the data, kept by every public method.",
+        "B": "That describes a const data member, not an invariant.",
+        "C": "That describes a const member function.",
+        "D": "That describes a static data member."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "class Mix {\npublic:\n    int a = 1;\nprivate:\n    int b = 2;\npublic:\n    int c = 3;\n};\n\nint main() {\n    Mix m;\n    cout << m.a + m.c;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It does not compile",
+        "B": "4",
+        "C": "6",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": "An access specifier applies to every member after it until the next specifier, and a class may switch back and forth as often as it likes. a is public, b is private, c is public again. main reads only a and c: 1 + 3 = 4.",
+      "why": {
+        "A": "Several public and private sections are allowed, in any order.",
+        "B": "Correct: a and c are both public, so 1 + 3 = 4.",
+        "C": "6 adds b too, but main never reads the private b.",
+        "D": "c is public because the second public: label applies to it."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "class B { public: int v = 9; };\nclass D : B { };\n\nint main() {\n    D d;\n    cout << d.v;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 9",
+        "B": "It prints 0",
+        "C": "It does not compile",
+        "D": "It prints a garbage value"
+      },
+      "answer": "C",
+      "explanation": "When the inheritance access is left out, class uses private inheritance by default. B's public v therefore becomes private in D, so main cannot read d.v and the compiler reports an error. Writing class D : public B, or using struct D, would make it print 9.",
+      "why": {
+        "A": "9 would print with public inheritance, which class does not default to.",
+        "B": "Access rules do not change values to 0; the access is refused.",
+        "C": "Correct: class D : B means private inheritance, so v is private in D.",
+        "D": "v has an initializer, and the program never gets built anyway."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Why is operator<< for printing a class usually declared as a friend, not as a member of that class?",
+      "options": {
+        "A": "Member operators may not return a reference to an ostream",
+        "B": "Friend functions are always faster than member functions",
+        "C": "The C++ compiler forbids any operator from being a member",
+        "D": "Its left operand is the ostream, yet it needs the private data"
+      },
+      "answer": "D",
+      "explanation": "In cout << obj the left operand is cout. A member operator's left operand must be an object of its own class, so operator<< cannot be a member of your class. It still needs the private data to print it, so the class names it as a friend.",
+      "why": {
+        "A": "Member functions may return any type, including ostream&.",
+        "B": "Being a friend does not change speed; it only changes access.",
+        "C": "Many operators, such as += and [], are usually members.",
+        "D": "Correct: the ostream is on the left, so it cannot be your member, but it needs private data."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "class Acc:\n    def __init__(self):\n        self.__bal = 100\n    def bal(self):\n        return self.__bal\n\na = Acc()\na.__bal = 0\nprint(a.bal(), a.__bal)",
+      "lang": "python",
+      "options": {
+        "A": "100 0",
+        "B": "0 0",
+        "C": "100 100",
+        "D": "An AttributeError"
+      },
+      "answer": "A",
+      "explanation": "Inside the class, self.__bal is name-mangled to self._Acc__bal. Outside the class, a.__bal = 0 is not mangled, so it creates a brand-new attribute called __bal. bal() still reads _Acc__bal, which is 100, and a.__bal reads the new attribute, which is 0.",
+      "why": {
+        "A": "Correct: the outside assignment makes a separate attribute; the mangled one stays 100.",
+        "B": "The assignment does not reach the mangled _Acc__bal, so bal() still gives 100.",
+        "C": "a.__bal now names the new attribute holding 0.",
+        "D": "Assigning a new attribute is allowed, and reading it afterwards works."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Why does this C++ code fail to compile?",
+      "code": "class B;\nclass A {\n    int a = 1;\n    friend class B;\npublic:\n    int peek(const B& b);\n};\nclass B {\n    int b = 2;\npublic:\n    int peek(const A& x) { return x.a; }\n};\nint A::peek(const B& y) { return y.b; }",
+      "lang": "cpp",
+      "options": {
+        "A": "B::peek reads A's private a, but friendship must be mutual",
+        "B": "A::peek reads B's private b, but B never named A a friend",
+        "C": "A friend class must be declared in A's public section",
+        "D": "B is used in A before B is fully defined, which is illegal"
+      },
+      "answer": "B",
+      "explanation": "A made B a friend, so B::peek may read x.a. Friendship is not mutual: B did not make A a friend, so A::peek may not read y.b, which is private in B. Where the friend line appears does not matter, and a forward-declared class may be used as a reference parameter.",
+      "why": {
+        "A": "B::peek is fine, because A did name B as a friend.",
+        "B": "Correct: friendship goes one way; B never trusted A.",
+        "C": "A friend declaration works in any section, private included.",
+        "D": "A reference to an incomplete class is allowed in a declaration."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "class Counter {\n    int n = 0;\npublic:\n    void inc() { n++; }\n    int get() { return n; }\n};\n\nvoid show(const Counter& c) { cout << c.get(); }\n\nint main() {\n    Counter c;\n    c.inc();\n    c.inc();\n    show(c);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 2",
+        "B": "It prints 0",
+        "C": "It does not compile",
+        "D": "It prints 1"
+      },
+      "answer": "C",
+      "explanation": "Inside show, c is a const Counter&, so only const member functions may be called on it. get() is not marked const, so c.get() is rejected even though it only reads n. The fix is int get() const { return n; }, which is why getters are normally const.",
+      "why": {
+        "A": "2 would print only if get() were declared const.",
+        "B": "inc() ran twice, and anyway the program never builds.",
+        "C": "Correct: a non-const getter cannot be called through a const reference.",
+        "D": "Both inc() calls count, and anyway the program never builds."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Wallet {\n    int cash = 100;\npublic:\n    int& money() { return cash; }\n    int peek() const { return cash; }\n};\n\nint main() {\n    Wallet w;\n    w.money() -= 150;\n    cout << w.peek();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "100",
+        "B": "It does not compile",
+        "C": "-150",
+        "D": "-50"
+      },
+      "answer": "D",
+      "explanation": "money() returns a reference to the private cash, not a copy. So w.money() -= 150 changes cash itself: 100 - 150 = -50. peek() then returns -50. The private keyword did not help, because the class handed out a writable reference to its own data.",
+      "why": {
+        "A": "100 would hold if money() returned a copy; it returns a reference.",
+        "B": "Using a returned reference is legal; access is checked on names, not on references.",
+        "C": "-150 forgets that cash started at 100.",
+        "D": "Correct: the returned int& lets main subtract from cash directly."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Base { public: int v = 5; };\nclass Mid : protected Base {\npublic:\n    int get() { return v; }\n};\n\nint main() {\n    Mid m;\n    cout << m.get();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "It does not compile",
+        "C": "0",
+        "D": "A garbage value"
+      },
+      "answer": "A",
+      "explanation": "Protected inheritance makes v protected inside Mid. That stops main from writing m.v, but Mid's own member function get() may still use v. get() is public, so main can call it, and it returns 5.",
+      "why": {
+        "A": "Correct: Mid's member may use the now-protected v, and get() is public.",
+        "B": "Only m.v from main would fail; calling the public get() is fine.",
+        "C": "v is initialised to 5; inheritance mode does not reset values.",
+        "D": "v has an initializer, so its value is defined."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Rect {\n    int w, h;\npublic:\n    Rect(int a, int b) { w = a > 0 ? a : 1; h = b > 0 ? b : 1; }\n    void scale(int k) { if (k > 0) { w *= k; h *= k; } }\n    int area() const { return w * h; }\n};\n\nint main() {\n    Rect r(-4, 3);\n    r.scale(-2);\n    r.scale(2);\n    cout << r.area();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "48",
+        "B": "12",
+        "C": "-192",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "Constructor: a = -4 is not > 0, so w = 1; b = 3, so h = 3. scale(-2) is rejected because k is not > 0. scale(2): w = 2, h = 6. area = 2 * 6 = 12. Both the constructor and scale() check their inputs, so the rectangle never gets a negative side.",
+      "why": {
+        "A": "48 lets scale(-2) through: w ends at -4 and h at -12, and -4 * -12 = 48.",
+        "B": "Correct: w = 1, h = 3, then only scale(2) runs: 2 * 6 = 12.",
+        "C": "-192 skips every check: w goes -4, 8, 16 and h goes 3, -6, -12.",
+        "D": "3 is the area before scale(2) doubled both sides."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Stock {\n    int qty = 10;\npublic:\n    bool take(int n) {\n        if (n > 0 && n <= qty) { qty -= n; return true; }\n        return false;\n    }\n    int left() const { return qty; }\n};\n\nint main() {\n    Stock s;\n    int ok = 0;\n    ok += s.take(4);\n    ok += s.take(7);\n    ok += s.take(6);\n    ok += s.take(-1);\n    cout << ok << \" \" << s.left();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1 6",
+        "B": "4 -6",
+        "C": "2 0",
+        "D": "3 0"
+      },
+      "answer": "C",
+      "explanation": "take(4): 4 <= 10, qty = 6, ok = 1. take(7): 7 > 6, refused. take(6): 6 <= 6, qty = 0, ok = 2. take(-1): not > 0, refused. A bool adds as 1 or 0, so ok = 2 and left() = 0.",
+      "why": {
+        "A": "1 6 stops after the first refusal; take(6) still runs and succeeds.",
+        "B": "4 -6 ignores the checks: 10 - 4 - 7 - 6 + 1 = -6.",
+        "C": "Correct: only take(4) and take(6) succeed, leaving 0.",
+        "D": "3 0 counts one refused call as a success."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "class Money {\n    private int paisa;\n    Money(int p) { paisa = p; }\n    Money plus(Money o) { return new Money(paisa + o.paisa); }\n    int get() { return paisa; }\n}\n\n// in main:\nSystem.out.println(new Money(250).plus(new Money(75)).get());",
+      "lang": "java",
+      "options": {
+        "A": "It does not compile",
+        "B": "250",
+        "C": "75",
+        "D": "325"
+      },
+      "answer": "D",
+      "explanation": "Java, like C++, checks private access per class. plus() is a Money method, so it may read o.paisa of another Money object. 250 + 75 = 325 is stored in a new Money, and get() returns 325.",
+      "why": {
+        "A": "Private does not mean 'this object only'; it means 'this class only'.",
+        "B": "250 ignores the second object's 75.",
+        "C": "75 is only the argument's value.",
+        "D": "Correct: a Money method may read any Money's private paisa."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Both classes are in the same Java package. What does this Java code print?",
+      "code": "class Shape { protected int sides = 4; }\nclass Printer {                    // not a subclass of Shape\n    int count(Shape s) { return s.sides; }\n}\n\n// in main:\nSystem.out.println(new Printer().count(new Shape()));",
+      "lang": "java",
+      "options": {
+        "A": "4",
+        "B": "It does not compile",
+        "C": "0",
+        "D": "An IllegalAccessError"
+      },
+      "answer": "A",
+      "explanation": "In Java, protected means 'same package plus subclasses'. Printer is not a subclass, but it is in the same package, so it may read s.sides and the program prints 4. In C++ the same design would not compile, because protected there means only the class and its derived classes.",
+      "why": {
+        "A": "Correct: Java's protected includes every class in the same package.",
+        "B": "That is the C++ rule; Java's protected is wider.",
+        "C": "sides is initialised to 4 and the access is allowed.",
+        "D": "Access is checked by javac; there is no run-time error here."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Celsius;\nclass Fahrenheit {\n    double f = 212;\n    friend bool same(const Celsius&, const Fahrenheit&);\n};\nclass Celsius {\n    double c = 100;\n    friend bool same(const Celsius&, const Fahrenheit&);\n};\nbool same(const Celsius& a, const Fahrenheit& b) {\n    return a.c * 9 / 5 + 32 == b.f;\n}\n\nint main() {\n    cout << boolalpha << same(Celsius(), Fahrenheit());\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "false",
+        "B": "true",
+        "C": "It does not compile",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": "Both classes name same() as a friend, so it may read c and f. a.c * 9 / 5 + 32 = 100 * 9 / 5 + 32 = 900 / 5 + 32 = 180 + 32 = 212.0, which equals f. With boolalpha, cout prints a bool as true or false.",
+      "why": {
+        "A": "The conversion gives exactly 212.0, which equals f.",
+        "B": "Correct: 100 C converts to 212 F, and boolalpha prints true.",
+        "C": "One function may be a friend of two classes; each class grants it access.",
+        "D": "boolalpha makes cout print true instead of 1."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Why does this C++ code fail to compile?",
+      "code": "class Engine;\nclass Mechanic {\npublic:\n    int check(const Engine& e);\n    int peek(const Engine& e);\n};\nclass Engine {\n    int rpm = 900;\n    friend int Mechanic::check(const Engine&);\n};\nint Mechanic::check(const Engine& e) { return e.rpm; }\nint Mechanic::peek(const Engine& e)  { return e.rpm / 2; }",
+      "lang": "cpp",
+      "options": {
+        "A": "A member function of another class can never be named as a friend",
+        "B": "Engine must write friend class Mechanic before it declares rpm",
+        "C": "Only Mechanic::check is a friend, so Mechanic::peek cannot read rpm",
+        "D": "rpm would have to be protected for any friend function to read it"
+      },
+      "answer": "C",
+      "explanation": "Engine made one function, Mechanic::check, its friend, not the whole Mechanic class. check may read rpm; peek is just an ordinary member of Mechanic with no special access, so e.rpm in peek is an error. Naming a single member function as a friend is allowed and gives tighter control than friend class.",
+      "why": {
+        "A": "A member of another class can be a friend, as check shows.",
+        "B": "The order of declarations inside Engine does not matter for friendship.",
+        "C": "Correct: friendship was given to check alone, not to all of Mechanic.",
+        "D": "Friends may read private members; protected is not required."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "class Score:\n    def __init__(self, v):\n        self.value = v          # goes through the setter\n    @property\n    def value(self):\n        return self._v\n    @value.setter\n    def value(self, v):\n        self._v = max(0, min(100, v))\n\ns = Score(150)\ns.value -= 120\nprint(s.value)",
+      "lang": "python",
+      "options": {
+        "A": "-20",
+        "B": "30",
+        "C": "100",
+        "D": "0"
+      },
+      "answer": "D",
+      "explanation": "In __init__, self.value = 150 calls the setter, which clamps 150 to 100. s.value -= 120 means s.value = s.value - 120: the getter gives 100, 100 - 120 = -20, and the setter clamps -20 to 0. print shows 0.",
+      "why": {
+        "A": "-20 forgets that the assignment goes back through the clamping setter.",
+        "B": "30 assumes __init__ stored 150 directly; it used the setter.",
+        "C": "100 is the value before the subtraction.",
+        "D": "Correct: 150 is clamped to 100, then -20 is clamped to 0."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Which line, written in main, compiles AND lets outside code change Grades' private data?",
+      "code": "class Grades {\n    int marks[3] = {70, 80, 90};\npublic:\n    const int* data() const { return marks; }\n    int* raw() { return marks; }\n};\n\nint main() {\n    Grades g;\n    // which line?\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "g.raw()[0] = 0;",
+        "B": "g.data()[0] = 0;",
+        "C": "g.marks[0] = 0;",
+        "D": "int x = g.data()[1];"
+      },
+      "answer": "A",
+      "explanation": "raw() hands out a plain int* to the private array, so g.raw()[0] = 0 compiles and overwrites a mark. data() returns const int*, so writing through it is a compile error. g.marks is private, so that line fails. Reading through data() compiles but changes nothing.",
+      "why": {
+        "A": "Correct: a non-const pointer to private data lets main write into it.",
+        "B": "data() returns const int*, so assigning through it does not compile.",
+        "C": "marks is private, so main cannot name it.",
+        "D": "This compiles but only reads a mark; nothing is changed."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "class Base:\n    def __init__(self):\n        self.__x = 1\n\nclass Child(Base):\n    def show(self):\n        return self.__x\n\ntry:\n    print(Child().show())\nexcept Exception as e:\n    print(type(e).__name__)",
+      "lang": "python",
+      "options": {
+        "A": "1",
+        "B": "AttributeError",
+        "C": "None",
+        "D": "NameError"
+      },
+      "answer": "B",
+      "explanation": "Name mangling uses the class where the code is written. In Base, self.__x becomes self._Base__x. In Child, self.__x becomes self._Child__x, which was never set, so the lookup raises AttributeError and the except branch prints its name.",
+      "why": {
+        "A": "1 would need both names to mangle the same way; they use different class names.",
+        "B": "Correct: Child looks for _Child__x, but only _Base__x exists.",
+        "C": "A missing attribute raises an error; it does not return None.",
+        "D": "self.__x is an attribute lookup, so the error is AttributeError, not NameError."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Account keeps balance private and offers protected void adjust(int delta), which refuses any change that would make balance negative. SavingsAccount derives from Account and must add monthly interest. What is the best way?",
+      "options": {
+        "A": "Make balance protected, so SavingsAccount can change it directly",
+        "B": "Make SavingsAccount a friend of Account, so it can see balance",
+        "C": "Call adjust() from SavingsAccount, so Account's check still runs",
+        "D": "Copy balance into a new public field inside SavingsAccount"
+      },
+      "answer": "C",
+      "explanation": "The rule 'balance never goes negative' lives in Account. If SavingsAccount changes the balance only through adjust(), the rule is checked in one place for every kind of account. Making balance protected or adding a friend lets the subclass skip the check, and a second copy of the balance can go out of step with the real one.",
+      "why": {
+        "A": "Protected data lets every subclass bypass the base class's check.",
+        "B": "A friend can also bypass the check; it widens access instead of using the interface.",
+        "C": "Correct: going through adjust() keeps the invariant in one checked place.",
+        "D": "A second public copy can drift from the real balance and is open to everyone."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "B has 2 public, 3 protected and 4 private members. class D : public B { }; class E : private D { }; How many of B's members can E's own member functions use by name?",
+      "options": {
+        "A": "0",
+        "B": "2",
+        "C": "9",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "In D (public inheritance) B's 2 public stay public and 3 protected stay protected; the 4 private are not accessible. E inherits privately from D, which only decides how those members look to code outside E: they become private in E. E's own functions can still use all 2 + 3 = 5.",
+      "why": {
+        "A": "Private inheritance hides members from outside E, not from E itself.",
+        "B": "Protected members are also usable inside a derived class.",
+        "C": "B's 4 private members are never accessible in derived classes.",
+        "D": "Correct: E can use B's 2 public and 3 protected members; private inheritance hides them only from E's users."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "B has 2 public, 3 protected and 4 private members, and class D : protected B { };. How many of B's members can D's member functions use by name, and how many can main use through a D object?",
+      "options": {
+        "A": "5 and 0",
+        "B": "5 and 2",
+        "C": "9 and 0",
+        "D": "2 and 0"
+      },
+      "answer": "A",
+      "explanation": "Inside D: B's public (2) and protected (3) members are usable, 5 in total; private (4) are not. Protected inheritance turns the 2 public members into protected members of D, so main, which is outside code, can use none of them through a D object: 0.",
+      "why": {
+        "A": "Correct: 2 + 3 inside D, and nothing for main because all become protected.",
+        "B": "The 2 public members become protected in D, so main cannot use them.",
+        "C": "B's 4 private members are never accessible in D.",
+        "D": "D can also use B's 3 protected members."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Base {\n    int hidden = 5;\npublic:\n    int show() const { return hidden; }\n};\nclass Derived : public Base {\npublic:\n    int twice() const { return show() * 2; }\n};\n\nint main() {\n    Derived d;\n    cout << d.twice();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It does not compile",
+        "B": "10",
+        "C": "5",
+        "D": "0"
+      },
+      "answer": "B",
+      "explanation": "Derived cannot name hidden, but it does not try to. It calls show(), which is a public member of Base, and show() reads hidden for it. hidden is 5, so twice() returns 10. Private base data is reached through the base class's public interface.",
+      "why": {
+        "A": "Calling a public base function is fine; only naming hidden would fail.",
+        "B": "Correct: show() is public, and it reads hidden on Derived's behalf.",
+        "C": "5 forgets the * 2 in twice().",
+        "D": "hidden is part of the Derived object and holds 5."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "class Tank {\n    int fuel = 40;\npublic:\n    int level() const { return fuel; }\n};\n\nint main() {\n    Tank t;\n    t.level() = 0;\n    cout << t.level();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 0",
+        "B": "It prints 40",
+        "C": "It does not compile",
+        "D": "It prints 400"
+      },
+      "answer": "C",
+      "explanation": "level() returns int by value, which is a temporary copy (an rvalue). You cannot assign to a temporary int, so t.level() = 0 is a compile error. Returning by value is what keeps fuel safe: even if it compiled, it would only change a copy.",
+      "why": {
+        "A": "0 would need level() to return int&, a reference to fuel.",
+        "B": "The assignment line is an error, so nothing is printed.",
+        "C": "Correct: a returned int value cannot be the target of =.",
+        "D": "There is no output to join; the program does not build."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Book {\n    string title = \"OOP\";\npublic:\n    const string& getTitle() const { return title; }\n};\n\nint main() {\n    Book b;\n    string t = b.getTitle();\n    t += \" Basics\";\n    cout << b.getTitle() << \"|\" << t;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "OOP Basics|OOP Basics",
+        "B": "It does not compile",
+        "C": "OOP|OOP",
+        "D": "OOP|OOP Basics"
+      },
+      "answer": "D",
+      "explanation": "getTitle() returns a const reference, which cannot be used to change title. string t = ... then makes a separate copy. Appending to t changes only the copy, so title stays \"OOP\" and t becomes \"OOP Basics\".",
+      "why": {
+        "A": "t is a new string, not a reference, so title is not changed.",
+        "B": "Copying from a const reference is legal; only writing through it is not.",
+        "C": "t += \" Basics\" did change t, the copy.",
+        "D": "Correct: t is a copy, so only t gets \" Basics\"."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Which marked line inside Derived fails to compile?",
+      "code": "class Base { protected: int v = 1; };\nclass Derived : public Base {\npublic:\n    int own()              { return v; }     // line 1\n    int other(Derived& d)  { return d.v; }   // line 2\n    int base(Base& b)      { return b.v; }   // line 3\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "Line 3 only",
+        "B": "Lines 2 and 3",
+        "C": "Line 2 only",
+        "D": "No line; all three compile"
+      },
+      "answer": "A",
+      "explanation": "A derived class may use a protected member through its own object (line 1) or through another object of its own type (line 2). It may not use it through a plain Base object (line 3), because that Base might really be a different subclass whose data Derived has no right to touch.",
+      "why": {
+        "A": "Correct: protected access through a Base& is refused inside Derived.",
+        "B": "Line 2 is fine; d is a Derived, the same class as the function.",
+        "C": "Line 2 compiles; access to another Derived's protected member is allowed.",
+        "D": "Line 3 fails; protected does not open every Base object to Derived."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "class Shape {\npublic:\n    virtual int sides() const { return 0; }\n};\nclass Tri : public Shape {\n    int sides() const override { return 3; }   // private in Tri\n};\n\nint main() {\n    Tri t;\n    Shape& s = t;\n    cout << s.sides();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It does not compile",
+        "B": "3",
+        "C": "0",
+        "D": "A run-time access error"
+      },
+      "answer": "B",
+      "explanation": "Access is checked at compile time using the static type of the expression. s is a Shape&, and Shape::sides is public, so the call compiles. At run time virtual dispatch picks the real object's version, Tri::sides, which returns 3. Calling t.sides() directly would not compile, because there the static type is Tri.",
+      "why": {
+        "A": "The call is through Shape&, where sides is public.",
+        "B": "Correct: access uses Shape (public), dispatch uses Tri (returns 3).",
+        "C": "Virtual dispatch still picks Tri's override.",
+        "D": "C++ has no run-time access checks."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "class Printer {\n    void put(double d) { cout << \"double\"; }\npublic:\n    void put(int i)    { cout << \"int\"; }\n};\n\nint main() {\n    Printer p;\n    p.put(2.5);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints int",
+        "B": "It prints double",
+        "C": "It does not compile",
+        "D": "It prints 2"
+      },
+      "answer": "C",
+      "explanation": "C++ first picks the best overload, and only then checks access. 2.5 is a double, so put(double) is the exact match and wins. That function is private, so the call is an error. Access does not remove private functions from the list of candidates; it is checked after the choice is made.",
+      "why": {
+        "A": "Access does not hide put(double) during overload resolution.",
+        "B": "put(double) is chosen, but main may not call it.",
+        "C": "Correct: put(double) is chosen first, then rejected as private.",
+        "D": "No overload prints its argument, and the call is rejected anyway."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "class Id {\n    const int value;\npublic:\n    Id(int v) : value(v) {}\n    int get() const { return value; }\n};\n\nint main() {\n    Id a(5), b(7);\n    a = b;\n    cout << a.get();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 7",
+        "B": "It prints 5",
+        "C": "It prints 57",
+        "D": "It does not compile"
+      },
+      "answer": "D",
+      "explanation": "A const data member can be set only once, in the constructor's initializer list. Because value is const, the compiler-made copy assignment operator is deleted, so a = b; is an error. Copy construction (Id c = b;) would still work. This is one way to make an object's state immutable.",
+      "why": {
+        "A": "7 would need a = b to overwrite the const value.",
+        "B": "The assignment line stops the build, so nothing is printed.",
+        "C": "Nothing joins the values; the program never runs.",
+        "D": "Correct: the const member deletes the implicit copy assignment."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Using C++11 or later, what does this C++ code print?",
+      "code": "class Outer {\n    int secret = 42;\npublic:\n    class Inner {\n    public:\n        int read(const Outer& o) { return o.secret; }\n    };\n};\n\nint main() {\n    Outer o;\n    Outer::Inner in;\n    cout << in.read(o);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "42",
+        "B": "It does not compile",
+        "C": "0",
+        "D": "A garbage value"
+      },
+      "answer": "A",
+      "explanation": "Since C++11, a nested class is a member of the enclosing class, so it has the same access as any member: Inner::read may read Outer's private secret. The opposite is not true: Outer's functions get no special access to Inner's private members.",
+      "why": {
+        "A": "Correct: a nested class has member-level access to the outer class.",
+        "B": "Old C++98 compilers refused this, but C++11 allows it.",
+        "C": "secret is initialised to 42.",
+        "D": "secret has an initializer, so its value is defined."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Java code print?",
+      "code": "class Outer {\n    private int a = 3;\n    static class In { private int b = 4; }\n    int sum(In i) { return a + i.b; }\n}\n\n// in main:\nSystem.out.println(new Outer().sum(new Outer.In()));",
+      "lang": "java",
+      "options": {
+        "A": "It does not compile",
+        "B": "7",
+        "C": "3",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "In Java, private access covers the whole top-level class, including every class nested inside it. So Outer may read In's private b, and In could read Outer's private a. sum returns 3 + 4 = 7. In C++ the outer class could not read the nested class's private member.",
+      "why": {
+        "A": "That is the C++ rule for an outer class; Java allows it.",
+        "B": "Correct: Java lets a top-level class and its nested classes share private members.",
+        "C": "3 ignores i.b, which Outer is allowed to read.",
+        "D": "4 ignores Outer's own a."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "class Base {\npublic:\n    int id() const   { return 11; }\n    int code() const { return 22; }\n};\nclass Wrap : private Base {\npublic:\n    using Base::id;\n};\n\nint main() {\n    Wrap w;\n    cout << w.id();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It does not compile",
+        "B": "22",
+        "C": "11",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "Private inheritance makes id() and code() private in Wrap. The using-declaration in Wrap's public section makes Base::id public again in Wrap, so main may call w.id(), which returns 11. code() stays private, so w.code() would not compile.",
+      "why": {
+        "A": "The using-declaration lifts id() back to public in Wrap.",
+        "B": "w.id() calls id(), which returns 11, not code().",
+        "C": "Correct: using Base::id; in the public section re-exposes id().",
+        "D": "id() returns the constant 11."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code fails to compile. Which function causes the error?",
+      "code": "class Vault {\n    int gold = 50;\n    friend class Guard;\n};\nclass Guard {\npublic:\n    int count(const Vault& v) { return v.gold; }\n};\nclass Trainee : public Guard {\npublic:\n    int sneak(const Vault& v) { return v.gold; }\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "Guard::count, because a friend sees only public data",
+        "B": "Guard::count, because Guard is defined after Vault",
+        "C": "Both functions, because gold is private in Vault",
+        "D": "Trainee::sneak, because friendship is not inherited"
+      },
+      "answer": "D",
+      "explanation": "Vault named Guard as a friend, so Guard::count may read gold. Trainee derives from Guard, but friendship is not inherited: Trainee is a new class that Vault never trusted, so v.gold in sneak is an error.",
+      "why": {
+        "A": "Friends may read private members, so count is fine.",
+        "B": "Order does not matter; friend class Guard; declares Guard for Vault.",
+        "C": "Guard is a friend, so its count may read the private gold.",
+        "D": "Correct: Vault trusts Guard only; Guard's subclasses get nothing."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "What does this Python 3 code print?",
+      "code": "class Team:\n    def __init__(self):\n        self._names = [\"Ali\", \"Sara\"]\n    @property\n    def names(self):\n        return self._names\n\nt = Team()\nt.names.append(\"Omar\")\nprint(len(t.names))",
+      "lang": "python",
+      "options": {
+        "A": "3",
+        "B": "2",
+        "C": "An AttributeError",
+        "D": "A TypeError"
+      },
+      "answer": "A",
+      "explanation": "The property has no setter, so t.names = [...] would fail. But t.names.append(...) does not assign to names: it gets the list through the getter and changes that same list in place. The private list now holds 3 names. Return a copy or a tuple to stop this.",
+      "why": {
+        "A": "Correct: the getter returns the real list, which append changes.",
+        "B": "2 would need the getter to return a copy.",
+        "C": "No assignment to names happens, so the missing setter is not involved.",
+        "D": "Lists support append, so there is no type error."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Which statement about this C++ code is true?",
+      "code": "class A { public: int x = 1; protected: int y = 2; };\nclass B : private A {\npublic:\n    int f() { return x + y; }\n};\nclass C : public B {\npublic:\n    int g() { return x; }\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "Both compile; C still sees A's public x",
+        "B": "B::f compiles, but C::g does not",
+        "C": "Neither compiles; B cannot use x or y",
+        "D": "C::g compiles, but B::f does not"
+      },
+      "answer": "B",
+      "explanation": "B inherits privately, so inside B both x and y are usable, and f() compiles; they become private members of B. C derives from B, and private members of B are not accessible in C, so x in g() is an error.",
+      "why": {
+        "A": "x became private in B, so C cannot reach it.",
+        "B": "Correct: x and y are private in B, usable by B but not by C.",
+        "C": "Private inheritance still lets B itself use A's public and protected members.",
+        "D": "It is the other way round: f is fine, g is not."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which of these changes to a C++ class weakens its encapsulation the most?",
+      "options": {
+        "A": "Adding a const getter that returns a member by value",
+        "B": "Adding a friend operator<< that only prints the members",
+        "C": "Moving a data member from private to public for a report",
+        "D": "Moving a helper function from public to private"
+      },
+      "answer": "C",
+      "explanation": "A public data member can be changed by any code anywhere, with no checks, so the class can no longer guarantee its invariants. A const getter returning a copy only reads. A friend operator<< is one known function that only reads. Making a helper private narrows the interface, which strengthens encapsulation.",
+      "why": {
+        "A": "A const getter returning a copy cannot change the object.",
+        "B": "One read-only friend is a small, controlled opening.",
+        "C": "Correct: public data lets any code write any value, bypassing every check.",
+        "D": "Making a member private tightens encapsulation."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class B { public: int v = 6; };\nstruct D : B { };\n\nint main() {\n    D d;\n    cout << d.v;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It does not compile",
+        "B": "0",
+        "C": "A garbage value",
+        "D": "6"
+      },
+      "answer": "D",
+      "explanation": "The default inheritance access depends on the derived class's keyword. D is a struct, so struct D : B means public inheritance, and B's public v stays public in D. main can read d.v, which is 6.",
+      "why": {
+        "A": "Only class D : B defaults to private inheritance; struct defaults to public.",
+        "B": "v is initialised to 6.",
+        "C": "v has an initializer, so its value is defined.",
+        "D": "Correct: a struct inherits publicly by default."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "class Page {\n    string text = \"hi\";\n    mutable int views = 0;\npublic:\n    const string& read() const { views++; return text; }\n    int count() const { return views; }\n};\n\nint main() {\n    const Page p;\n    p.read();\n    p.read();\n    p.read();\n    cout << p.count();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "It does not compile",
+        "C": "0",
+        "D": "1"
+      },
+      "answer": "A",
+      "explanation": "read() is a const function and p is a const object, so normally read() could not change any member. views is declared mutable, which allows it to change even inside const functions. Three calls add 1 each, so count() returns 3. mutable is meant for internal bookkeeping such as counters and caches.",
+      "why": {
+        "A": "Correct: mutable lets the const read() update views.",
+        "B": "mutable is exactly what allows views++ inside a const function.",
+        "C": "Each read() call does increase views.",
+        "D": "views is a member of p, so the increments are kept between calls."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Java has no friend keyword. Report (package app.report) must read Ledger's internal total (package app.core), and no other outside class should. Which design comes closest?",
+      "options": {
+        "A": "Make the field protected so Report in app.report can read it",
+        "B": "Put Report in app.core and make the field package-private",
+        "C": "Declare Report as a friend class inside the Ledger class",
+        "D": "Make the field public, but mark it final so it stays safe"
+      },
+      "answer": "B",
+      "explanation": "Package-private (no modifier) is Java's nearest match to friend: only classes in the same package can see the member. Moving Report into app.core gives it access while classes in other packages stay locked out. protected would need Report to be a subclass, friend does not exist in Java, and public opens the field to everyone.",
+      "why": {
+        "A": "From another package, protected works only in subclasses, and Report is not one.",
+        "B": "Correct: package-private shares the field only within app.core.",
+        "C": "friend is C++ only; it does not compile in Java.",
+        "D": "final stops reassignment, but public still lets every class read it."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "class Speed:\n    def __init__(self, v):\n        self._v = v            # bypasses the setter\n    @property\n    def v(self):\n        return self._v\n    @v.setter\n    def v(self, x):\n        if x < 0:\n            raise ValueError(\"negative\")\n        self._v = x\n\ns = Speed(-5)\nprint(s.v)",
+      "lang": "python",
+      "options": {
+        "A": "ValueError: negative",
+        "B": "0",
+        "C": "-5",
+        "D": "None"
+      },
+      "answer": "C",
+      "explanation": "__init__ writes self._v directly, so the setter's check never runs and -5 is stored. The getter returns -5. To validate on creation too, __init__ should assign self.v = v, which goes through the setter.",
+      "why": {
+        "A": "The setter only runs on assignments to v, not to _v.",
+        "B": "Nothing clamps or resets the value to 0.",
+        "C": "Correct: writing _v directly skips the check.",
+        "D": "_v was set to -5, so the getter has a value to return."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Range promises lo <= hi. What does this C++ code print?",
+      "code": "class Range {\n    int lo, hi;\npublic:\n    Range(int a, int b) : lo(a < b ? a : b), hi(a < b ? b : a) {}\n    void setLo(int x) { if (x <= hi) lo = x; }\n    void setHi(int x) { hi = x; }\n    int width() const { return hi - lo; }\n};\n\nint main() {\n    Range r(8, 3);\n    r.setLo(5);\n    r.setHi(4);\n    cout << r.width();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "-4",
+        "C": "1",
+        "D": "-1"
+      },
+      "answer": "D",
+      "explanation": "The constructor sorts the values: lo = 3, hi = 8. setLo(5): 5 <= 8, so lo = 5. setHi(4) has no check, so hi = 4. width = 4 - 5 = -1. One unchecked setter is enough to break the invariant; setHi should require x >= lo.",
+      "why": {
+        "A": "3 assumes setHi checks x >= lo and refuses 4.",
+        "B": "-4 assumes the constructor did not sort, giving lo = 8.",
+        "C": "1 takes the absolute value; the code returns hi - lo directly.",
+        "D": "Correct: lo = 5 and the unchecked setHi makes hi = 4."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens when this Java code is compiled and run?",
+      "code": "class Shape { public int sides() { return 0; } }\nclass Tri extends Shape { int sides() { return 3; } }\n\n// in main:\nShape s = new Tri();\nSystem.out.println(s.sides());",
+      "lang": "java",
+      "options": {
+        "A": "It does not compile",
+        "B": "It prints 3",
+        "C": "It prints 0",
+        "D": "An IllegalAccessError"
+      },
+      "answer": "A",
+      "explanation": "Java does not allow an override to have weaker access than the method it overrides. Shape.sides() is public, and Tri.sides() has no modifier (package-private), which is weaker, so javac rejects Tri. C++ is different: an override may be private there, and a call through the base still works.",
+      "why": {
+        "A": "Correct: a Java override cannot reduce public to package-private.",
+        "B": "3 would print if Tri's method were also public.",
+        "C": "0 would need Tri not to override at all.",
+        "D": "The problem is found by javac, not at run time."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A Point has int x and y with no rule linking them, and it is passed around a graphics library. A reviewer says both fields must be private with getters and setters. Using the C++ Core Guidelines (C.2), which reply fits best?",
+      "options": {
+        "A": "The reviewer is right: every data member must always be private",
+        "B": "A struct with public x and y is fine, as there is no invariant",
+        "C": "x and y should be protected, so subclasses can still change them",
+        "D": "Use a class with getters only, since setters always break encapsulation"
+      },
+      "answer": "B",
+      "explanation": "Guideline C.2 says: use class (private data) if the type has an invariant, and struct if the data members can vary independently. Any int pair is a valid Point, so getters and setters would add code without protecting anything. If a rule appears later (for example, x must be >= 0), that is the time to make the data private.",
+      "why": {
+        "A": "Private data matters when there is a rule to protect; here there is none.",
+        "B": "Correct: with no invariant to protect, private data adds no safety.",
+        "C": "protected opens the fields to subclasses and still protects no rule.",
+        "D": "Setters are fine when they enforce a rule; banning them is not the guideline."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Frac {\n    int n, d;\npublic:\n    Frac(int a, int b) : n(a), d(b) {}\n    friend ostream& operator<<(ostream& os, const Frac& f) {\n        return os << f.n << \"/\" << f.d;\n    }\n};\n\nint main() {\n    cout << Frac(3, 4) << \" \" << Frac(1, 2);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0.75 0.5",
+        "B": "It does not compile",
+        "C": "3/4 1/2",
+        "D": "34 12"
+      },
+      "answer": "C",
+      "explanation": "operator<< is a friend, so it may read the private n and d. It prints n, then \"/\", then d, and returns os so the next << can continue. The output is 3/4, a space, then 1/2. Defining a friend's body inside the class is allowed; it is still not a member.",
+      "why": {
+        "A": "Nothing divides n by d; the operator prints them as text with a slash.",
+        "B": "A friend function may be defined inside the class body.",
+        "C": "Correct: each Frac prints as n/d, and chaining works because os is returned.",
+        "D": "The \"/\" is printed between n and d."
+      },
+      "topic": "Encapsulation and access modifiers"
+    },
+    {
+      "id": "s03-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "class Base {\n    int k = 3;\n    friend int peek(const Base& b);\n};\nint peek(const Base& b) { return b.k; }\n\nclass Derived : public Base { int extra = 9; };\n\nint main() {\n    Derived d;\n    cout << peek(d);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It does not compile",
+        "B": "9",
+        "C": "12",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "peek is a friend of Base and takes a const Base&. A Derived object can bind to a Base reference, and peek only reads k, which belongs to the Base part, so it prints 3. 'Friendship is not inherited' means peek gets no access to Derived's own private members such as extra, not that it stops working on Derived objects.",
+      "why": {
+        "A": "Passing a Derived as const Base& is legal, and peek only touches Base's k.",
+        "B": "peek reads k, not extra, and could not read extra anyway.",
+        "C": "peek returns only k; it does not add extra.",
+        "D": "Correct: peek reads the Base part of d, where k is 3."
+      },
+      "topic": "Encapsulation and access modifiers"
+    }
+  ]
+}

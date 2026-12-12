@@ -1,0 +1,1542 @@
+{
+  "course": "PF",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s06-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int b[5] = {1, 2};\ncout << b[1] + b[2];",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "A garbage value",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "When an array is given fewer initial values than its size, the listed values fill the first slots and every remaining slot becomes 0. So b is {1, 2, 0, 0, 0}. b[1] is 2 (the second element) and b[2] is 0, so the sum is 2 + 0 = 2.",
+      "why": {
+        "A": "Correct: b[1] is 2 and b[2] is 0, so the sum is 2.",
+        "B": "3 is b[0] + b[1]; indices start at 0, so b[1] is the second value.",
+        "C": "With an initialiser list, the missing slots are set to 0, not left as garbage.",
+        "D": "A shorter list than the size is allowed; only a longer list is an error."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int e[4] = {7};\ncout << e[0] << e[3];",
+      "lang": "cpp",
+      "options": {
+        "A": "77",
+        "B": "70",
+        "C": "07",
+        "D": "7"
+      },
+      "answer": "B",
+      "explanation": "{7} gives a value only to the first element. The other three are filled with 0, so e is {7, 0, 0, 0}. Printing e[0] then e[3] with no space gives 7 followed by 0, which is 70. Many students think {7} fills the whole array with 7, but that only works for 0, and only because the default is 0 anyway.",
+      "why": {
+        "A": "{7} does not copy 7 into every slot; only e[0] gets 7.",
+        "B": "Correct: e[0] is 7 and e[3] is 0, printed side by side as 70.",
+        "C": "The order is reversed; e[0] (7) is printed before e[3] (0).",
+        "D": "Both values are printed; e[3] is 0, which still appears as a digit."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "On a typical system where an int is 4 bytes, what does this C++ code print?",
+      "code": "int d[] = {3, 6, 9, 12};\ncout << sizeof(d);",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "12",
+        "C": "16",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": "The size of d is deduced from the list: 4 elements. sizeof on a real array gives its total size in bytes, which is number of elements x size of one element = 4 x 4 = 16. To get the element count you would divide by sizeof(d[0]).",
+      "why": {
+        "A": "4 is the number of elements; sizeof gives bytes, not a count.",
+        "B": "12 is the last value stored, not the size of the array.",
+        "C": "Correct: 4 elements x 4 bytes = 16 bytes.",
+        "D": "8 is the size of a pointer on 64-bit systems; d here is a real array, not a pointer."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A C++ array short s[20]; starts at address 3000, and a short is 2 bytes. What is the address of s[7]?",
+      "options": {
+        "A": "3007",
+        "B": "3016",
+        "C": "3028",
+        "D": "3014"
+      },
+      "answer": "D",
+      "explanation": "Address of s[i] = base + i x sizeof(element). Here the offset is 7 x 2 = 14 bytes, so s[7] is at 3000 + 14 = 3014. The index counts how many elements to skip from the start, and each skipped element is 2 bytes.",
+      "why": {
+        "A": "3007 adds the index without multiplying by the 2-byte element size.",
+        "B": "3016 uses 8 elements; s[7] skips only 7 elements from the start.",
+        "C": "3028 uses 4 bytes per element, which is an int, not a short.",
+        "D": "Correct: 3000 + 7 x 2 = 3014."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int a[5] = {2, 4, 6, 8, 10};\nfor (int i = 4; i >= 0; i -= 2)\n    cout << a[i] << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "10 6 2",
+        "B": "10 8 6 4 2",
+        "C": "8 4",
+        "D": "2 6 10"
+      },
+      "answer": "A",
+      "explanation": "i starts at 4 (the last index) and goes down by 2 each time: 4, 2, 0, then -2 stops the loop. a[4] is 10, a[2] is 6 and a[0] is 2, so it prints 10 6 2.",
+      "why": {
+        "A": "Correct: i takes the values 4, 2 and 0, giving 10 6 2.",
+        "B": "i -= 2 skips every other index, so 8 and 4 are never printed.",
+        "C": "8 4 would start at index 3; the loop starts at i = 4, which is 10.",
+        "D": "The loop counts down, so the values come out from the end first."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A C++ array is declared as int t[12]; Which indices can be used safely?",
+      "options": {
+        "A": "1 to 12",
+        "B": "0 to 11",
+        "C": "0 to 12",
+        "D": "1 to 11"
+      },
+      "answer": "B",
+      "explanation": "An array of size n has indices 0 to n - 1, because the index is the number of elements skipped from the start. For size 12 that is 0 to 11. t[12] would be one place past the end.",
+      "why": {
+        "A": "C++ indices start at 0, not 1, so t[12] is past the end.",
+        "B": "Correct: 12 elements are numbered 0, 1, ..., 11.",
+        "C": "This includes t[12], which is one past the last element.",
+        "D": "This leaves out t[0], which is the first element and is valid."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ code is meant to add up all the elements. What does it print?",
+      "code": "int a[] = {3, 5, 7, 9};\nint s = 0;\nfor (int i = 1; i < 4; i++) s += a[i];\ncout << s;",
+      "lang": "cpp",
+      "options": {
+        "A": "24",
+        "B": "16",
+        "C": "21",
+        "D": "15"
+      },
+      "answer": "C",
+      "explanation": "The loop starts at i = 1, so a[0] (which is 3) is never added. It adds a[1] + a[2] + a[3] = 5 + 7 + 9 = 21. The full sum would be 24; the bug is starting the loop at 1 instead of 0.",
+      "why": {
+        "A": "24 is the sum of all four, but the loop starts at index 1.",
+        "B": "16 is 7 + 9; the loop also adds a[1], which is 5.",
+        "C": "Correct: 5 + 7 + 9 = 21, because a[0] is skipped.",
+        "D": "15 is 3 + 5 + 7, which would come from i = 0 to 2."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code should print the largest element. What does it actually print?",
+      "code": "int a[] = {-5, -2, -8};\nint mx = 0;\nfor (int i = 0; i < 3; i++)\n    if (a[i] > mx) mx = a[i];\ncout << mx;",
+      "lang": "cpp",
+      "options": {
+        "A": "-2",
+        "B": "-8",
+        "C": "-5",
+        "D": "0"
+      },
+      "answer": "D",
+      "explanation": "mx starts at 0, and every element is negative, so a[i] > mx is never true and mx is never changed. The code prints 0, which is not even in the array. Starting with mx = a[0] would give the right answer, -2.",
+      "why": {
+        "A": "-2 is the true maximum, but mx = 0 is already bigger than every element.",
+        "B": "-8 is the smallest value, and the code never stores any element.",
+        "C": "-5 would be the answer only if mx started at a[0] and nothing beat it.",
+        "D": "Correct: no negative value is greater than 0, so mx stays 0."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ linear search print?",
+      "code": "int a[] = {4, 7, 4, 9, 4};\nint pos = -1;\nfor (int i = 0; i < 5; i++)\n    if (a[i] == 4) pos = i;\ncout << pos;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "0",
+        "C": "2",
+        "D": "3"
+      },
+      "answer": "A",
+      "explanation": "There is no break, so the loop keeps going after the first match and pos is overwritten each time 4 is found: at i = 0, 2 and 4. The last assignment is pos = 4. To keep the first match you need break.",
+      "why": {
+        "A": "Correct: without break, pos holds the last match, at index 4.",
+        "B": "0 is the first match; it would need a break to stop there.",
+        "C": "2 is only the middle match; the loop keeps going to index 4.",
+        "D": "3 is how many times 4 appears, but pos stores an index, not a count."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Before binary search can be used on an array, what must be true of the array?",
+      "options": {
+        "A": "It must have an even number of elements",
+        "B": "Its values must be in sorted order",
+        "C": "It must not contain any negative numbers",
+        "D": "Its size must be an exact power of 2"
+      },
+      "answer": "B",
+      "explanation": "Binary search compares the key with the middle element and throws away the half that cannot hold it. That decision is only correct if the values are in order. Size, signs and evenness do not matter; the mid formula works for any size.",
+      "why": {
+        "A": "mid = low + (high - low) / 2 works for odd and even sizes alike.",
+        "B": "Correct: the halving step relies on the values being in order.",
+        "C": "Negative values compare just like positive ones, so they are fine.",
+        "D": "Any size works; the halves just become slightly unequal."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "About how many comparisons does binary search need, in the worst case, on a sorted array of 1,000,000 elements?",
+      "options": {
+        "A": "About 1,000",
+        "B": "About 500,000",
+        "C": "About 20",
+        "D": "About 1,000,000"
+      },
+      "answer": "C",
+      "explanation": "Each comparison halves the part still being searched, so the worst case is about log2(n) steps. 2^20 = 1,048,576, which is just over a million, so about 20 comparisons are enough. Linear search could need all 1,000,000.",
+      "why": {
+        "A": "1,000 is the square root of n; binary search shrinks much faster.",
+        "B": "500,000 is the average for linear search, not binary search.",
+        "C": "Correct: log2(1,000,000) is about 20.",
+        "D": "1,000,000 is the worst case of linear search, which checks every element."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int g[3][2] = {{1, 2}, {3, 4}, {5, 6}};\ncout << g[2][0] + g[0][1];",
+      "lang": "cpp",
+      "options": {
+        "A": "9",
+        "B": "5",
+        "C": "8",
+        "D": "7"
+      },
+      "answer": "D",
+      "explanation": "The first index is the row and the second is the column, both from 0. g[2][0] is row 2, column 0, which is 5. g[0][1] is row 0, column 1, which is 2. 5 + 2 = 7.",
+      "why": {
+        "A": "9 is 6 + 3, from g[2][1] + g[1][0], with each pair of indices swapped.",
+        "B": "5 is only g[2][0]; g[0][1] (which is 2) must be added.",
+        "C": "8 is 6 + 2, from using column 1 of row 2 instead of column 0.",
+        "D": "Correct: g[2][0] is 5 and g[0][1] is 2, so the sum is 7."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "void f(int a[]) {\n    a[1] = 50;\n}\nint main() {\n    int x[3] = {1, 2, 3};\n    f(x);\n    cout << x[0] << \" \" << x[1] << \" \" << x[2];\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1 50 3",
+        "B": "1 2 3",
+        "C": "50 2 3",
+        "D": "1 50 50"
+      },
+      "answer": "A",
+      "explanation": "An array is passed to a function as the address of its first element, so a inside f refers to the same memory as x. Setting a[1] = 50 changes x[1] in main. x becomes {1, 50, 3}.",
+      "why": {
+        "A": "Correct: f works on the caller's array, so x[1] becomes 50.",
+        "B": "Arrays are not copied when passed; f changes the original x.",
+        "C": "a[1] is the second element, not the first.",
+        "D": "Only one element is assigned; x[2] keeps its value 3."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "vector<int> v;\nv.push_back(3);\nv.push_back(8);\nv.push_back(5);\nv.pop_back();\ncout << v.size() << \" \" << v.back();",
+      "lang": "cpp",
+      "options": {
+        "A": "3 5",
+        "B": "2 8",
+        "C": "2 3",
+        "D": "2 5"
+      },
+      "answer": "B",
+      "explanation": "push_back adds at the end, so v becomes {3, 8, 5}. pop_back removes the last element (5), leaving {3, 8}. Now size() is 2 and back() (the last element) is 8.",
+      "why": {
+        "A": "pop_back really removes the element, so the size drops to 2.",
+        "B": "Correct: after removing 5, v is {3, 8}, so size 2 and back 8.",
+        "C": "back() gives the last element, 8, not the first, 3.",
+        "D": "5 was removed by pop_back, so it is no longer the last element."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python 3 code print?",
+      "code": "a = [5, 10, 15]\na.append(20)\nprint(len(a), a[-2])",
+      "lang": "python",
+      "options": {
+        "A": "3 15",
+        "B": "4 20",
+        "C": "4 15",
+        "D": "4 10"
+      },
+      "answer": "C",
+      "explanation": "append adds 20 at the end, so a is [5, 10, 15, 20] and len(a) is 4. Negative indices count from the end: a[-1] is 20 and a[-2] is 15.",
+      "why": {
+        "A": "append changes the list in place, so the length becomes 4.",
+        "B": "20 is a[-1], the last element; a[-2] is one before it.",
+        "C": "Correct: 4 elements, and the second-from-last is 15.",
+        "D": "10 would be a[-3]; a[-2] is the second from the end."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Java code print?",
+      "code": "int[] a = new int[4];\na[1] = 6;\nSystem.out.println(a.length + a[2]);",
+      "lang": "java",
+      "options": {
+        "A": "10",
+        "B": "3",
+        "C": "6",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "new int[4] makes 4 elements, and Java sets every element of a new int array to 0. a.length is 4 (the number of elements, not the last index). a[2] was never assigned, so it is 0. 4 + 0 = 4.",
+      "why": {
+        "A": "10 adds a[1] (6); the code reads a[2], which is 0.",
+        "B": "3 is the last index; length gives the number of elements, 4.",
+        "C": "6 is the value in a[1], not the sum of length and a[2].",
+        "D": "Correct: a.length is 4 and a[2] is still 0."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This C++ code runs one pass of bubble sort. What does it print?",
+      "code": "int a[5] = {5, 1, 4, 2, 8};\nfor (int j = 0; j < 4; j++)\n    if (a[j] > a[j + 1]) swap(a[j], a[j + 1]);\nfor (int x : a) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "1 4 2 5 8",
+        "B": "1 2 4 5 8",
+        "C": "1 5 4 2 8",
+        "D": "1 4 5 2 8"
+      },
+      "answer": "A",
+      "explanation": "One pass compares neighbours left to right. (5,1) swap: 1 5 4 2 8. (5,4) swap: 1 4 5 2 8. (5,2) swap: 1 4 2 5 8. (5,8) no swap. The largest value has moved to the end, but the array is not fully sorted yet.",
+      "why": {
+        "A": "Correct: 5 bubbles right past 1, 4 and 2, then stops before 8.",
+        "B": "That is the fully sorted array; one pass is not enough to fix 2 and 4.",
+        "C": "That is the state after only the first comparison.",
+        "D": "That stops after two swaps; 5 and 2 are also compared and swapped."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Selection sort is run on an array of 10 elements. At most how many swaps does it make?",
+      "options": {
+        "A": "10",
+        "B": "9",
+        "C": "45",
+        "D": "100"
+      },
+      "answer": "B",
+      "explanation": "Selection sort does one swap at the end of each pass of the outer loop, and the outer loop runs n - 1 times (the last element is in place automatically). For n = 10 that is at most 9 swaps. Its comparisons are n(n - 1)/2 = 45, but its swaps stay small.",
+      "why": {
+        "A": "The last element needs no pass of its own, so there are only 9.",
+        "B": "Correct: one swap per pass, and there are n - 1 = 9 passes.",
+        "C": "45 is the number of comparisons, n(n - 1)/2, not swaps.",
+        "D": "100 is n squared, a rough cost estimate, not a swap count."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "int a[5]; is followed by the C++ loop below. What is wrong with it?",
+      "code": "for (int i = 0; i <= 5; i++) a[i] = 0;",
+      "lang": "cpp",
+      "options": {
+        "A": "It never sets the first element a[0]",
+        "B": "It sets only four of the five elements",
+        "C": "It also writes a[5], one past the end",
+        "D": "The <= operator is not allowed in a for loop"
+      },
+      "answer": "C",
+      "explanation": "i <= 5 runs for i = 0, 1, 2, 3, 4 and 5, which is 6 passes. The last pass writes a[5], but the valid indices are 0 to 4. C++ does not check, so this is undefined behaviour that can silently overwrite another variable (a buffer overflow). The fix is i < 5.",
+      "why": {
+        "A": "i starts at 0, so a[0] is the first element it sets.",
+        "B": "It sets all five valid elements and then one extra.",
+        "C": "Correct: the loop runs 6 times, and the last write is out of bounds.",
+        "D": "<= is legal in a loop condition; the problem is the index it allows."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a[] = {1, 3, 1, 2, 1, 3};\nint f[4] = {0};\nfor (int x : a) f[x]++;\ncout << f[1] << f[2] << f[3];",
+      "lang": "cpp",
+      "options": {
+        "A": "123",
+        "B": "131",
+        "C": "213",
+        "D": "312"
+      },
+      "answer": "D",
+      "explanation": "Each value is used as an index into f, and that counter goes up by 1. 1 appears three times, 2 once and 3 twice, so f is {0, 3, 1, 2}. Printing f[1], f[2], f[3] gives 312.",
+      "why": {
+        "A": "123 prints the indices themselves, not how often each appears.",
+        "B": "131 prints the first three values of a, not the counts.",
+        "C": "213 swaps the counts of 1 and 3; 1 appears three times.",
+        "D": "Correct: 1 appears 3 times, 2 once and 3 twice."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code is meant to reverse the array. What does it print?",
+      "code": "int a[] = {1, 2, 3, 4};\nfor (int i = 0; i < 4; i++)\n    swap(a[i], a[3 - i]);\nfor (int x : a) cout << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "1234",
+        "B": "4321",
+        "C": "4231",
+        "D": "1324"
+      },
+      "answer": "A",
+      "explanation": "The loop runs to the end instead of to n / 2. i = 0 and 1 reverse the array to 4321. Then i = 2 swaps a[2] with a[1] and i = 3 swaps a[3] with a[0], which undoes both swaps. The array ends where it started: 1234.",
+      "why": {
+        "A": "Correct: the second half of the loop swaps everything back.",
+        "B": "4321 is what you get if the loop stops at i < 2 (that is, n / 2).",
+        "C": "4231 swaps only the two ends once and ignores the later passes.",
+        "D": "1324 swaps only the middle pair; every pair is swapped twice here."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a[] = {10, 20, 30, 40};\nint t = a[0];\nfor (int i = 0; i < 3; i++) a[i] = a[i + 1];\na[3] = t;\nfor (int x : a) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "40 10 20 30",
+        "B": "20 30 40 10",
+        "C": "20 30 40 40",
+        "D": "10 10 20 30"
+      },
+      "answer": "B",
+      "explanation": "This rotates the array left by one. The first value 10 is saved in t. The loop copies each element one place to the left: 20 30 40 40. Finally the saved 10 goes into the last slot: 20 30 40 10.",
+      "why": {
+        "A": "40 10 20 30 is a rotation to the right, not to the left.",
+        "B": "Correct: everything moves left and the first value wraps to the end.",
+        "C": "That forgets the last line, which puts the saved 10 into a[3].",
+        "D": "That shifts right instead of left; the loop copies a[i + 1] into a[i]."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code tries to insert 99 at index 1 of a 4-element list stored in an array of size 5. What does it print?",
+      "code": "int a[5] = {10, 20, 30, 40};\nint n = 4, pos = 1;\nfor (int i = pos; i < n; i++) a[i + 1] = a[i];\na[pos] = 99;\nfor (int x : a) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "10 99 20 30 40",
+        "B": "99 10 20 30 40",
+        "C": "10 99 20 20 20",
+        "D": "10 20 99 30 40"
+      },
+      "answer": "C",
+      "explanation": "The shift runs from the front, so each copy overwrites a value before it has moved. i = 1: a[2] = 20 (30 is lost). i = 2: a[3] = 20 (40 is lost). i = 3: a[4] = 20. Then a[1] = 99, giving 10 99 20 20 20. To insert correctly, shift from the end: for (i = n; i > pos; i--) a[i] = a[i - 1].",
+      "why": {
+        "A": "That is the intended result, which needs the shift to start at the end.",
+        "B": "pos is 1, so 99 goes into the second slot, not the first.",
+        "C": "Correct: copying forwards spreads 20 over 30 and 40.",
+        "D": "That puts 99 at index 2; the code writes a[pos] with pos = 1."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a[] = {5, 6, 7, 8, 9};\nint n = 5, pos = 2;\nfor (int i = pos; i < n - 1; i++) a[i] = a[i + 1];\nn--;\nfor (int i = 0; i < n; i++) cout << a[i] << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "5 6 7 8",
+        "B": "5 7 8 9",
+        "C": "5 6 8 9 9",
+        "D": "5 6 8 9"
+      },
+      "answer": "D",
+      "explanation": "This deletes the element at index 2 (the 7). Each later element moves one place left: a[2] = 8, a[3] = 9. The array is now 5 6 8 9 9, but n was reduced to 4, so only the first four are printed: 5 6 8 9.",
+      "why": {
+        "A": "That removes the last element; pos = 2 removes the 7.",
+        "B": "That removes index 1 (the 6); indices start at 0, so index 2 is 7.",
+        "C": "The old last value is still in memory, but n-- keeps it from printing.",
+        "D": "Correct: 7 is removed and the gap is closed."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This C++ binary search prints mid on every pass. What does it print?",
+      "code": "int a[] = {3, 8, 15, 21, 30, 42, 57};\nint key = 42, low = 0, high = 6;\nwhile (low <= high) {\n    int mid = low + (high - low) / 2;\n    cout << mid << \" \";\n    if (a[mid] == key) break;\n    else if (key < a[mid]) high = mid - 1;\n    else low = mid + 1;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3 5",
+        "B": "3 4 5",
+        "C": "3 5 6",
+        "D": "6 5"
+      },
+      "answer": "A",
+      "explanation": "Pass 1: low = 0, high = 6, mid = 3, a[3] = 21. 42 > 21, so low = 4. Pass 2: low = 4, high = 6, mid = 4 + (6 - 4) / 2 = 5, a[5] = 42, found. It prints 3 5.",
+      "why": {
+        "A": "Correct: mid is 3, then 5, where 42 is found.",
+        "B": "That steps through index 4; binary search jumps to the middle of 4..6.",
+        "C": "The search stops at 5 because a[5] is 42; it never reaches 6.",
+        "D": "Binary search starts in the middle (3), not at the end."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "The key 7 is not in this sorted array. What does this C++ code print when the search ends?",
+      "code": "int a[] = {2, 4, 6, 8, 10, 12};\nint key = 7, low = 0, high = 5;\nwhile (low <= high) {\n    int mid = (low + high) / 2;\n    if (a[mid] == key) break;\n    else if (key < a[mid]) high = mid - 1;\n    else low = mid + 1;\n}\ncout << low << \" \" << high;",
+      "lang": "cpp",
+      "options": {
+        "A": "2 3",
+        "B": "3 2",
+        "C": "3 3",
+        "D": "-1 -1"
+      },
+      "answer": "B",
+      "explanation": "mid = 2 (6): 7 > 6, low = 3. mid = (3 + 5) / 2 = 4 (10): 7 < 10, high = 3. mid = 3 (8): 7 < 8, high = 2. Now low = 3 > high = 2, so the loop stops. Note that low ends at 3, the index where 7 would be inserted to keep the array sorted.",
+      "why": {
+        "A": "The values are swapped; the loop only stops once low is greater than high.",
+        "B": "Correct: the loop ends when low (3) passes high (2).",
+        "C": "With low = high = 3 the loop would run once more and check a[3].",
+        "D": "low and high are never set to -1; only a search function returns -1."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "This C++ code counts the comparisons made by basic bubble sort on 6 elements. What does it print?",
+      "code": "int a[6] = {6, 5, 4, 3, 2, 1};\nint n = 6, cnt = 0;\nfor (int i = 0; i < n - 1; i++)\n    for (int j = 0; j < n - 1 - i; j++) {\n        cnt++;\n        if (a[j] > a[j + 1]) swap(a[j], a[j + 1]);\n    }\ncout << cnt;",
+      "lang": "cpp",
+      "options": {
+        "A": "36",
+        "B": "30",
+        "C": "15",
+        "D": "5"
+      },
+      "answer": "C",
+      "explanation": "The inner loop runs n - 1 - i times: 5, 4, 3, 2, 1 for i = 0..4. The total is 5 + 4 + 3 + 2 + 1 = 15, which is n(n - 1)/2 = 6 x 5 / 2. This count does not depend on the data, only on n.",
+      "why": {
+        "A": "36 is n squared; the inner loop shrinks each pass, so it is less.",
+        "B": "30 is n(n - 1) without halving; each pass is shorter than the last.",
+        "C": "Correct: 5 + 4 + 3 + 2 + 1 = 15.",
+        "D": "5 is the number of passes, not the number of comparisons."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "This C++ bubble sort has an early-exit flag. How many comparisons does it count on an array that is already sorted?",
+      "code": "int a[5] = {1, 2, 3, 4, 5};\nint n = 5, cnt = 0;\nfor (int i = 0; i < n - 1; i++) {\n    bool swapped = false;\n    for (int j = 0; j < n - 1 - i; j++) {\n        cnt++;\n        if (a[j] > a[j + 1]) { swap(a[j], a[j + 1]); swapped = true; }\n    }\n    if (!swapped) break;\n}\ncout << cnt;",
+      "lang": "cpp",
+      "options": {
+        "A": "10",
+        "B": "25",
+        "C": "5",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "In the first pass the inner loop makes n - 1 = 4 comparisons and finds no pair out of order, so swapped stays false and break ends the sort. Total: 4. This is why bubble sort with a flag has a best case of O(n).",
+      "why": {
+        "A": "10 is the count without the flag, n(n - 1)/2 for n = 5.",
+        "B": "25 is n squared, a rough bound, not the actual count.",
+        "C": "5 elements need only 4 neighbour comparisons in one pass.",
+        "D": "Correct: one pass of 4 comparisons, then the flag stops the sort."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This C++ code runs only the first two passes of selection sort. What does it print?",
+      "code": "int a[5] = {29, 10, 14, 37, 13};\nfor (int i = 0; i < 2; i++) {\n    int m = i;\n    for (int j = i + 1; j < 5; j++) if (a[j] < a[m]) m = j;\n    swap(a[i], a[m]);\n}\nfor (int x : a) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "10 13 14 37 29",
+        "B": "10 13 14 29 37",
+        "C": "10 29 14 37 13",
+        "D": "10 14 13 37 29"
+      },
+      "answer": "A",
+      "explanation": "Pass 0: the smallest of all five is 10 (index 1); swap with a[0]: 10 29 14 37 13. Pass 1: the smallest of a[1..4] is 13 (index 4); swap with a[1]: 10 13 14 37 29. Two passes fix only the first two positions.",
+      "why": {
+        "A": "Correct: 10 and then 13 are moved to the front positions.",
+        "B": "That is the fully sorted array, which needs more passes.",
+        "C": "That is the state after only the first pass.",
+        "D": "Selection sort swaps the minimum into place; 13 swaps with 29, not with 14."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This C++ code runs the first three passes of insertion sort. What does it print?",
+      "code": "int a[5] = {7, 3, 9, 2, 5};\nfor (int i = 1; i < 4; i++) {\n    int key = a[i], j = i - 1;\n    while (j >= 0 && a[j] > key) { a[j + 1] = a[j]; j--; }\n    a[j + 1] = key;\n}\nfor (int x : a) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "2 3 5 7 9",
+        "B": "2 3 7 9 5",
+        "C": "3 7 9 2 5",
+        "D": "2 7 3 9 5"
+      },
+      "answer": "B",
+      "explanation": "i = 1: insert 3 before 7: 3 7 9 2 5. i = 2: 9 is already bigger than 7, so it stays. i = 3: 2 shifts past 9, 7 and 3 to the front: 2 3 7 9 5. The last element, 5, has not been inserted yet because the loop stops at i < 4.",
+      "why": {
+        "A": "That is fully sorted; inserting 5 needs a fourth pass (i = 4).",
+        "B": "Correct: the first four values are sorted; 5 is still waiting.",
+        "C": "That is the state after two passes; 2 has not been inserted yet.",
+        "D": "Insertion shifts the bigger values right, keeping 3 7 9 in order."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A C++ array char seat[5][8]; (5 rows, 8 columns, 1 byte each) is stored in row-major order starting at address 100. What is the address of seat[2][5]?",
+      "options": {
+        "A": "127",
+        "B": "115",
+        "C": "121",
+        "D": "112"
+      },
+      "answer": "C",
+      "explanation": "Row-major order stores row 0, then row 1, and so on. Elements before seat[2][5] = (row x number of columns) + column = 2 x 8 + 5 = 21. Each is 1 byte, so the address is 100 + 21 = 121.",
+      "why": {
+        "A": "127 uses column-major order: 100 + (5 x 5 + 2).",
+        "B": "115 multiplies by the number of rows (5) instead of columns (8).",
+        "C": "Correct: 100 + (2 x 8 + 5) x 1 = 121.",
+        "D": "112 counts rows and columns from 1 instead of 0."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int m[3][3] = {{2, 0, 1}, {4, 3, 5}, {6, 7, 8}};\nint d = 0, ad = 0;\nfor (int i = 0; i < 3; i++) {\n    d += m[i][i];\n    ad += m[i][2 - i];\n}\ncout << d << \" \" << ad;",
+      "lang": "cpp",
+      "options": {
+        "A": "10 13",
+        "B": "13 13",
+        "C": "13 14",
+        "D": "13 10"
+      },
+      "answer": "D",
+      "explanation": "d adds the main diagonal, where row = column: m[0][0] + m[1][1] + m[2][2] = 2 + 3 + 8 = 13. ad adds the anti-diagonal, where row + column = 2: m[0][2] + m[1][1] + m[2][0] = 1 + 3 + 6 = 10.",
+      "why": {
+        "A": "The two sums are swapped; d uses m[i][i], the main diagonal.",
+        "B": "The anti-diagonal uses m[i][2 - i], which picks 1 and 6, not 2 and 8.",
+        "C": "14 adds column 2 (m[i][2]); the anti-diagonal needs the - i.",
+        "D": "Correct: main diagonal 2 + 3 + 8 = 13, anti-diagonal 1 + 3 + 6 = 10."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int A[2][3] = {{1, 2, 3}, {4, 5, 6}};\nint T[3][2];\nfor (int i = 0; i < 2; i++)\n    for (int j = 0; j < 3; j++)\n        T[j][i] = A[i][j];\ncout << T[2][0] << T[0][1];",
+      "lang": "cpp",
+      "options": {
+        "A": "34",
+        "B": "32",
+        "C": "43",
+        "D": "36"
+      },
+      "answer": "A",
+      "explanation": "T is the transpose: T[j][i] = A[i][j], so rows become columns. T[2][0] = A[0][2] = 3. T[0][1] = A[1][0] = 4. Printed side by side: 34.",
+      "why": {
+        "A": "Correct: T[2][0] is A[0][2] = 3 and T[0][1] is A[1][0] = 4.",
+        "B": "32 reads T[0][1] as A[0][1]; the transpose swaps it to A[1][0], which is 4.",
+        "C": "The two values are in the wrong order.",
+        "D": "6 is A[1][2]; T[0][1] maps to A[1][0], not A[1][2]."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int g[2][3] = {{1, 2, 3}, {4, 5, 6}};\nfor (int j = 0; j < 3; j++)\n    for (int i = 0; i < 2; i++)\n        cout << g[i][j];",
+      "lang": "cpp",
+      "options": {
+        "A": "123456",
+        "B": "142536",
+        "C": "135246",
+        "D": "654321"
+      },
+      "answer": "B",
+      "explanation": "The outer loop is over columns (j) and the inner loop is over rows (i), so the array is read column by column. Column 0 gives 1 4, column 1 gives 2 5, column 2 gives 3 6: 142536.",
+      "why": {
+        "A": "123456 is row by row, which needs the row loop on the outside.",
+        "B": "Correct: column by column gives 1 4, 2 5, 3 6.",
+        "C": "135246 skips through each row in steps of 2, which neither loop does.",
+        "D": "Both loops count up, so nothing is printed in reverse."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int t[2][3] = {{1}, {4, 5}};\nfor (int i = 0; i < 2; i++)\n    for (int j = 0; j < 3; j++)\n        cout << t[i][j];",
+      "lang": "cpp",
+      "options": {
+        "A": "145000",
+        "B": "111455",
+        "C": "100450",
+        "D": "1 4 5"
+      },
+      "answer": "C",
+      "explanation": "Each inner pair of braces fills its own row. Row 0 gets {1} and the rest of that row becomes 0: 1 0 0. Row 1 gets {4, 5} and its last slot becomes 0: 4 5 0. Printed with no spaces: 100450.",
+      "why": {
+        "A": "That fills row by row ignoring the inner braces; braces start a new row.",
+        "B": "Missing slots become 0; they do not repeat the last value.",
+        "C": "Correct: rows are 1 0 0 and 4 5 0.",
+        "D": "Every element is printed, including the zeros, with no spaces."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int u[2][3] = {1, 2, 3, 4};\ncout << u[1][0] << u[1][1];",
+      "lang": "cpp",
+      "options": {
+        "A": "45",
+        "B": "20",
+        "C": "34",
+        "D": "40"
+      },
+      "answer": "D",
+      "explanation": "Without inner braces, the values fill the array in memory order, row by row: row 0 is 1 2 3 and row 1 starts with 4. Everything not given becomes 0, so row 1 is 4 0 0. u[1][0] is 4 and u[1][1] is 0: 40.",
+      "why": {
+        "A": "There is no 5 in the list; the missing slots become 0.",
+        "B": "u[1][0] is row 1, column 0, not row 0, column 1 (which is 2).",
+        "C": "34 reads across the row boundary; u[1][0] starts the second row.",
+        "D": "Correct: row 1 is 4 0 0, so u[1][0] is 4 and u[1][1] is 0."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ program is compiled?",
+      "code": "void reset(const int a[], int n) {\n    a[0] = 0;\n}\nint main() {\n    int x[3] = {5, 6, 7};\n    reset(x, 3);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It fails: a is const, so a[0] cannot be changed",
+        "B": "It compiles, and x[0] becomes 0 in main",
+        "C": "It compiles, but only a copy of x is changed",
+        "D": "It compiles, but crashes when reset runs"
+      },
+      "answer": "A",
+      "explanation": "const int a[] promises that the function will not change the array's elements. The line a[0] = 0 breaks that promise, so the compiler rejects it with an error about assigning to a read-only location. Writing const is how you protect a passed array from accidental changes.",
+      "why": {
+        "A": "Correct: assigning to an element of a const array parameter is a compile error.",
+        "B": "Without const it would change x[0], but const forbids the assignment.",
+        "C": "Arrays are never copied when passed; and const stops the assignment anyway.",
+        "D": "The error is found when compiling, so the program never runs."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "def add(x):\n    x.append(9)\n\na = [1]\nadd(a)\nprint(a)",
+      "lang": "python",
+      "options": {
+        "A": "[1]",
+        "B": "[1, 9]",
+        "C": "[9]",
+        "D": "[1, [9]]"
+      },
+      "answer": "B",
+      "explanation": "In Python the parameter x refers to the same list object as a. append changes that object in place, so the change is visible through a after the call. This is like a C++ array passed by address.",
+      "why": {
+        "A": "The function does not get a separate copy of the list.",
+        "B": "Correct: x and a are the same list, so append changes a.",
+        "C": "append adds to the end; it does not replace the existing 1.",
+        "D": "append(9) adds the number 9, not a list containing 9."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "int[] a = {1, 2, 3};\nint[] b = a;\nb[0] = 9;\nSystem.out.println(a[0] + b[0]);",
+      "lang": "java",
+      "options": {
+        "A": "10",
+        "B": "2",
+        "C": "18",
+        "D": "9"
+      },
+      "answer": "C",
+      "explanation": "In Java an array variable holds a reference. b = a copies the reference, not the elements, so a and b point to the same array. b[0] = 9 changes that array, so a[0] is also 9. 9 + 9 = 18.",
+      "why": {
+        "A": "10 treats b as a separate copy, leaving a[0] as 1.",
+        "B": "2 is the original 1 + 1, ignoring the assignment.",
+        "C": "Correct: a and b share one array, so both read 9.",
+        "D": "9 is one element; the code adds a[0] and b[0]."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "void f(vector<int> v) { v.push_back(1); }\nvoid g(vector<int> &v) { v.push_back(2); }\nint main() {\n    vector<int> v;\n    f(v);\n    g(v);\n    cout << v.size();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "0",
+        "C": "3",
+        "D": "1"
+      },
+      "answer": "D",
+      "explanation": "Unlike a raw array, a vector passed without & is copied. f adds 1 to its own copy, which is thrown away when f ends. g takes a reference, so its push_back changes main's vector. v ends with one element, {2}.",
+      "why": {
+        "A": "f works on a copy, so its push_back is lost.",
+        "B": "g takes a reference, so its push_back does change v.",
+        "C": "A vector does not decay to a pointer like an array; f gets a copy.",
+        "D": "Correct: only g's change reaches main's vector."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "v is an empty vector<int>. Why is this C++ loop dangerous?",
+      "code": "for (int i = 0; i <= v.size() - 1; i++)\n    cout << v[i];",
+      "lang": "cpp",
+      "options": {
+        "A": "v.size() - 1 wraps to a huge unsigned value",
+        "B": "The loop body runs once, printing v[0] as 0",
+        "C": "v.size() cannot be called on an empty vector",
+        "D": "The loop is skipped because -1 is less than 0"
+      },
+      "answer": "A",
+      "explanation": "v.size() returns an unsigned type (size_t). For an empty vector, 0 - 1 does not give -1; it wraps around to the largest possible value. So the condition is true and the loop reads v[0], v[1], ... far outside the vector, which is undefined behaviour. Write i < v.size() instead.",
+      "why": {
+        "A": "Correct: unsigned 0 - 1 wraps around, so the loop runs into memory it does not own.",
+        "B": "There is no element v[0], and the loop does not stop after one pass.",
+        "C": "size() is fine on an empty vector; it returns 0.",
+        "D": "That would be true for signed ints, but size() - 1 is unsigned."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "This C++ binary search uses low < high instead of low <= high. What does it print?",
+      "code": "int a[] = {1, 3, 5, 7};\nint key = 7, low = 0, high = 3, pos = -1;\nwhile (low < high) {\n    int mid = (low + high) / 2;\n    if (a[mid] == key) { pos = mid; break; }\n    else if (key < a[mid]) high = mid - 1;\n    else low = mid + 1;\n}\ncout << pos;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "-1",
+        "C": "2",
+        "D": "It loops forever"
+      },
+      "answer": "B",
+      "explanation": "mid = 1 (3): 7 > 3, low = 2. mid = 2 (5): 7 > 5, low = 3. Now low = high = 3, and low < high is false, so the loop ends without checking a[3]. pos stays -1, even though 7 is in the array. With low <= high the last element would be checked and found.",
+      "why": {
+        "A": "7 is at index 3, but < stops the loop before a[3] is compared.",
+        "B": "Correct: the loop stops when one element is left, so 7 is never checked.",
+        "C": "a[2] is 5, which is compared and rejected; it is not a match.",
+        "D": "low moves up every pass, so the loop ends after two passes."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "In a C++ binary search, the line high = mid - 1; is changed to high = mid; (everything else stays the same, with while (low <= high)). What can now happen?",
+      "options": {
+        "A": "It now skips the element at the middle index",
+        "B": "It returns the wrong index for a found key",
+        "C": "It can loop forever when the key is absent",
+        "D": "It only works on arrays sorted in reverse"
+      },
+      "answer": "C",
+      "explanation": "Take a = {1, 3} and key = 0. mid = 0 and 0 < 1, so high = mid = 0. Now low = high = 0, mid = 0 again, and high is set to 0 again. Nothing changes, so the loop never ends. The - 1 and + 1 are what make the range shrink every pass.",
+      "why": {
+        "A": "high = mid keeps the middle element in range; it does not skip it.",
+        "B": "If the key is found, the a[mid] == key test still returns mid correctly.",
+        "C": "Correct: when low equals high, high = mid leaves the range unchanged.",
+        "D": "The order of the data is not affected; the problem is the range not shrinking."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Why do many programmers compute the middle index in binary search as low + (high - low) / 2 rather than (low + high) / 2?",
+      "options": {
+        "A": "It gives a different, more central middle index",
+        "B": "Integer division would otherwise round the result up",
+        "C": "It lets the search work on arrays that are unsorted",
+        "D": "low + high can overflow int for very large arrays"
+      },
+      "answer": "D",
+      "explanation": "Both formulas give the same mid whenever the sum fits in an int. But if low and high are both above about 1.07 billion, low + high is bigger than INT_MAX (2,147,483,647 for a 32-bit int) and overflows, which is undefined behaviour. high - low is never bigger than the array size, so the first form is always safe.",
+      "why": {
+        "A": "When nothing overflows, both formulas give exactly the same index.",
+        "B": "Integer division truncates in both forms; neither rounds up.",
+        "C": "Binary search needs sorted data whatever formula is used for mid.",
+        "D": "Correct: the sum can pass INT_MAX; the difference never does."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "This C++ code counts the comparisons insertion sort makes on 6 values that are already sorted. What does it print?",
+      "code": "int a[6] = {1, 2, 3, 4, 5, 6};\nint n = 6, cnt = 0;\nfor (int i = 1; i < n; i++) {\n    int key = a[i], j = i - 1;\n    while (j >= 0 && (cnt++, a[j] > key)) { a[j + 1] = a[j]; j--; }\n    a[j + 1] = key;\n}\ncout << cnt;",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "15",
+        "C": "6",
+        "D": "36"
+      },
+      "answer": "A",
+      "explanation": "For each i from 1 to 5, the while loop compares a[j] with key once, finds a[j] is not bigger, and stops. That is one comparison per pass and 5 passes: 5 in total, or n - 1. This is insertion sort's O(n) best case.",
+      "why": {
+        "A": "Correct: one comparison for each of the 5 passes.",
+        "B": "15 is the worst case, n(n - 1)/2, for data in reverse order.",
+        "C": "The outer loop starts at i = 1, so there are 5 passes, not 6.",
+        "D": "36 is n squared, which no version of the loop reaches."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "This C++ code counts the comparisons selection sort makes on 6 values that are already sorted. What does it print?",
+      "code": "int a[6] = {1, 2, 3, 4, 5, 6};\nint n = 6, cnt = 0;\nfor (int i = 0; i < n - 1; i++) {\n    int m = i;\n    for (int j = i + 1; j < n; j++) { cnt++; if (a[j] < a[m]) m = j; }\n    swap(a[i], a[m]);\n}\ncout << cnt;",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "15",
+        "C": "0",
+        "D": "6"
+      },
+      "answer": "B",
+      "explanation": "Selection sort must scan the whole unsorted part to be sure it has the minimum, even if the data is sorted. The inner loop runs 5 + 4 + 3 + 2 + 1 = 15 times. That is why selection sort is O(n^2) even in its best case, unlike insertion sort.",
+      "why": {
+        "A": "5 is insertion sort's best case; selection sort has no early stop.",
+        "B": "Correct: 5 + 4 + 3 + 2 + 1 = 15, whatever the order of the data.",
+        "C": "The comparisons always happen; only the swaps are useless here.",
+        "D": "6 is n; the inner loop runs many more times than that."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A list of 50,000 records is already sorted, and a few new records are added at the end each day. Which simple sort is the best choice to re-sort it?",
+      "options": {
+        "A": "Selection sort",
+        "B": "Bubble sort without a flag",
+        "C": "Insertion sort",
+        "D": "Running binary search on each pair"
+      },
+      "answer": "C",
+      "explanation": "On nearly sorted data, insertion sort does almost no work: each old record needs one comparison, and only the few new records shift. That is close to O(n). Selection sort and bubble sort without a flag always make about n^2 / 2 comparisons, which is over a billion here.",
+      "why": {
+        "A": "Selection sort always scans the whole unsorted part, so it stays O(n^2).",
+        "B": "Without the early-exit flag, bubble sort always does every pass.",
+        "C": "Correct: insertion sort runs in about O(n) on nearly sorted data.",
+        "D": "Binary search finds a value; on its own it does not sort anything."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Matrix A is 3 x 4 and matrix B is 4 x 2. What is the size of the product A x B, and how many multiplications does the standard three-loop method use?",
+      "options": {
+        "A": "4 x 4, using 24 multiplications",
+        "B": "3 x 2, using 6 multiplications",
+        "C": "2 x 3, using 32 multiplications",
+        "D": "3 x 2, using 24 multiplications"
+      },
+      "answer": "D",
+      "explanation": "For (r x n) times (n x c), the result is r x c, so 3 x 2. Each of the 3 x 2 = 6 result cells is a sum of n = 4 products, so the total is 3 x 4 x 2 = 24 multiplications.",
+      "why": {
+        "A": "The inner size 4 disappears; the result takes rows from A and columns from B.",
+        "B": "6 is the number of result cells, but each needs 4 multiplications.",
+        "C": "The order is rows of A by columns of B, so 3 x 2, not 2 x 3.",
+        "D": "Correct: the result is r x c = 3 x 2, and r x n x c = 24."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int A[2][2] = {{1, 2}, {3, 4}};\nint B[2][2] = {{5, 6}, {7, 8}};\nint C[2][2] = {0};\nfor (int i = 0; i < 2; i++)\n    for (int j = 0; j < 2; j++)\n        for (int k = 0; k < 2; k++)\n            C[i][j] += A[i][k] * B[k][j];\ncout << C[1][0] << \" \" << C[0][1];",
+      "lang": "cpp",
+      "options": {
+        "A": "43 22",
+        "B": "21 12",
+        "C": "19 50",
+        "D": "50 43"
+      },
+      "answer": "A",
+      "explanation": "C[i][j] is row i of A times column j of B. C[1][0] = 3 x 5 + 4 x 7 = 15 + 28 = 43. C[0][1] = 1 x 6 + 2 x 8 = 6 + 16 = 22.",
+      "why": {
+        "A": "Correct: row 1 times column 0 is 43; row 0 times column 1 is 22.",
+        "B": "21 and 12 multiply matching cells (3 x 7 and 2 x 6), not rows by columns.",
+        "C": "19 and 50 are C[0][0] and C[1][1], the other two cells.",
+        "D": "50 is C[1][1]; the code prints C[1][0] first."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a[6] = {3, 1, 4, 1, 5, 9};\nint p[6];\np[0] = a[0];\nfor (int i = 1; i < 6; i++) p[i] = p[i - 1] + a[i];\ncout << p[4] - p[1];",
+      "lang": "cpp",
+      "options": {
+        "A": "11",
+        "B": "10",
+        "C": "14",
+        "D": "6"
+      },
+      "answer": "B",
+      "explanation": "p holds prefix sums: p = {3, 4, 8, 9, 14, 23}. p[4] - p[1] = 14 - 4 = 10, which is the sum of a[2] + a[3] + a[4] = 4 + 1 + 5. A prefix-sum array answers any range sum with one subtraction.",
+      "why": {
+        "A": "11 would also include a[1]; subtracting p[1] removes a[0] and a[1].",
+        "B": "Correct: 14 - 4 = 10, the sum of a[2..4].",
+        "C": "14 is p[4] alone, the sum of a[0..4].",
+        "D": "6 is p[4] - p[2], which is only a[3] + a[4]."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code tries to find the largest and second-largest distinct values. What does it print?",
+      "code": "int a[] = {5, 9, 9, 3, 7};\nint first = a[0], second = -1000;\nfor (int i = 1; i < 5; i++) {\n    if (a[i] > first) { second = first; first = a[i]; }\n    else if (a[i] > second) second = a[i];\n}\ncout << first << \" \" << second;",
+      "lang": "cpp",
+      "options": {
+        "A": "9 7",
+        "B": "9 5",
+        "C": "9 9",
+        "D": "7 9"
+      },
+      "answer": "C",
+      "explanation": "i = 1: 9 > 5, so second = 5, first = 9. i = 2: 9 is not > 9, but 9 > 5, so second = 9. i = 3: 3 changes nothing. i = 4: 7 is not > 9 either way. The result is 9 9. The else branch needs && a[i] != first to skip duplicates of the maximum.",
+      "why": {
+        "A": "9 7 is the intended answer, which needs a check that a[i] differs from first.",
+        "B": "5 was pushed out of second when the duplicate 9 arrived.",
+        "C": "Correct: the second 9 lands in second, because duplicates are not excluded.",
+        "D": "first is always the largest value, so it cannot be 7."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A C++ program stores 2 million double values (8 bytes each) in one array. About how much memory does the array need?",
+      "options": {
+        "A": "About 8 MB",
+        "B": "About 2 MB",
+        "C": "About 64 MB",
+        "D": "About 16 MB"
+      },
+      "answer": "D",
+      "explanation": "Total size = number of elements x size of one element = 2,000,000 x 8 bytes = 16,000,000 bytes, which is about 16 MB. This kind of estimate tells you, for example, whether the array fits on the stack (usually only a few MB) or must be allocated another way.",
+      "why": {
+        "A": "8 MB is 1 million doubles, or 2 million 4-byte values.",
+        "B": "2 MB counts 1 byte per element, which is a char, not a double.",
+        "C": "64 MB multiplies by 32; a double is 8 bytes, not 32.",
+        "D": "Correct: 2,000,000 x 8 bytes is about 16 MB."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C code print?",
+      "code": "int a[5] = {1, 2, 3};\nint n = (int)(sizeof(a) / sizeof(a[0]));\nprintf(\"%d\", a[3] + a[4] + n);",
+      "lang": "c",
+      "options": {
+        "A": "5",
+        "B": "3",
+        "C": "8",
+        "D": "A garbage value"
+      },
+      "answer": "A",
+      "explanation": "The array has size 5 even though only 3 values are listed, and C fills the rest with 0. So a[3] and a[4] are 0, and n = sizeof(a) / sizeof(a[0]) = 5 (the declared size, not the number of values given). 0 + 0 + 5 = 5.",
+      "why": {
+        "A": "Correct: a[3] and a[4] are 0, and the array has 5 elements.",
+        "B": "sizeof counts the declared size, 5, not the 3 listed values.",
+        "C": "8 adds 3 to n; a[3] and a[4] are 0, not the last listed values.",
+        "D": "With an initialiser, unlisted elements are set to 0, not garbage."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "a = [1, 2, 3, 4, 5]\na.insert(2, 9)\na.pop(0)\nprint(a)",
+      "lang": "python",
+      "options": {
+        "A": "[1, 2, 9, 3, 4]",
+        "B": "[2, 9, 3, 4, 5]",
+        "C": "[9, 3, 4, 5]",
+        "D": "[2, 3, 9, 4, 5]"
+      },
+      "answer": "B",
+      "explanation": "insert(2, 9) puts 9 at index 2 and shifts the rest right: [1, 2, 9, 3, 4, 5]. pop(0) removes the element at index 0 (the 1): [2, 9, 3, 4, 5]. With no argument, pop() would remove the last element instead.",
+      "why": {
+        "A": "pop(0) removes index 0, not the last element; pop() alone removes the last.",
+        "B": "Correct: 9 goes in at index 2, then the first element is removed.",
+        "C": "Only one element (the 1) is removed; 2 stays.",
+        "D": "insert(2, 9) places 9 at index 2, before the old 3."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python 3 code print?",
+      "code": "m = [[1, 2, 3], [4, 5, 6]]\nprint(list(zip(*m)))",
+      "lang": "python",
+      "options": {
+        "A": "[(1, 2, 3), (4, 5, 6)]",
+        "B": "[[1, 4], [2, 5], [3, 6]]",
+        "C": "[(1, 4), (2, 5), (3, 6)]",
+        "D": "[(1, 4, 2), (5, 3, 6)]"
+      },
+      "answer": "C",
+      "explanation": "*m passes the two rows as two separate arguments to zip. zip pairs up their items position by position: (1, 4), (2, 5), (3, 6). This is the transpose of the matrix. zip produces tuples, not lists, so the brackets inside are round.",
+      "why": {
+        "A": "That is just the rows unchanged; zip pairs items across the rows.",
+        "B": "zip yields tuples, so the inner brackets are round, not square.",
+        "C": "Correct: zip groups the columns, giving the transpose as tuples.",
+        "D": "zip pairs by position; it does not regroup the values into threes."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "String[] s = new String[2];\nint[] n = new int[2];\nSystem.out.println(s[0] + \" \" + n[0]);",
+      "lang": "java",
+      "options": {
+        "A": "0 0",
+        "B": "null null",
+        "C": "A garbage value",
+        "D": "null 0"
+      },
+      "answer": "D",
+      "explanation": "Java fills a new array with default values: 0 for numeric types and null for object references such as String. So s[0] is null and n[0] is 0. When null is joined into a string it prints as the word null. C++ local arrays, by contrast, would hold garbage.",
+      "why": {
+        "A": "A String array holds references, whose default is null, not 0.",
+        "B": "int is a primitive, so its default is 0, not null.",
+        "C": "Java always sets default values; only C/C++ local arrays hold garbage.",
+        "D": "Correct: String elements default to null and int elements to 0."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int a[] = {1, 2, 3};\nfor (int &x : a) x += a[0];\nfor (int x : a) cout << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "245",
+        "B": "234",
+        "C": "246",
+        "D": "123"
+      },
+      "answer": "A",
+      "explanation": "&x refers to the real elements, so each change is saved, and a[0] is read again on every pass. Pass 1: a[0] = 1 + 1 = 2. Pass 2: a[1] = 2 + a[0] = 2 + 2 = 4. Pass 3: a[2] = 3 + 2 = 5. The array is 2 4 5.",
+      "why": {
+        "A": "Correct: a[0] becomes 2 first, and later passes add the new value.",
+        "B": "234 adds the old a[0] (1) each time, but a[0] was already changed to 2.",
+        "C": "246 doubles every element; the code adds a[0], which is 2 after pass 1.",
+        "D": "&x makes the loop change the real elements, so the array is not unchanged."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int a[] = {1, 5, 3, 3, 7};\nint cnt = 0;\nfor (int i = 0; i < 5; i++)\n    for (int j = i + 1; j < 5; j++)\n        if (a[i] + a[j] == 6) cnt++;\ncout << cnt;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "2",
+        "C": "4",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": "j starts at i + 1, so each pair of positions is checked once. The pairs that add to 6 are (1, 5) at positions 0 and 1, and (3, 3) at positions 2 and 3. The count is 2. Starting j at 0 would count each pair twice and also pair an element with itself.",
+      "why": {
+        "A": "3 counts one of the 3s twice; each position pair is checked only once.",
+        "B": "Correct: (1, 5) and (3, 3) are the only pairs that add to 6.",
+        "C": "4 is the count if each pair were checked in both orders.",
+        "D": "The two 3s at positions 2 and 3 also form a pair that adds to 6."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code tries to remove every even number from the vector. What does it print?",
+      "code": "vector<int> v = {2, 4, 4, 5};\nfor (size_t i = 0; i < v.size(); i++)\n    if (v[i] % 2 == 0) v.erase(v.begin() + i);\nfor (int x : v) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "2 4 5",
+        "C": "4 5",
+        "D": "4 4 5"
+      },
+      "answer": "C",
+      "explanation": "erase shifts the later elements left, but i still goes up, so the element that moved into position i is skipped. i = 0: erase 2, v = {4, 4, 5}. i = 1: v[1] is 4, erase it, v = {4, 5}. i = 2: 2 < 2 is false, stop. The first 4 was never checked. The fix is to not increase i after an erase.",
+      "why": {
+        "A": "5 is the intended result, but one 4 is skipped by the shifting.",
+        "B": "The 2 at index 0 is checked first and is removed.",
+        "C": "Correct: after each erase the next element slides into place i and is skipped.",
+        "D": "Two evens are removed (the 2 and one 4), not only one."
+      },
+      "topic": "Lists and arrays"
+    },
+    {
+      "id": "s06-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Exam marks for n students are whole numbers from 0 to 100. Which approach finds the most common mark in O(n) time?",
+      "options": {
+        "A": "Sort the marks with bubble sort, then scan",
+        "B": "Binary search for each mark from 0 to 100",
+        "C": "Compare every pair of students' marks",
+        "D": "Count with int freq[101], then scan freq"
+      },
+      "answer": "D",
+      "explanation": "Because the marks fall in a small known range, each mark can be used as an index: freq[mark]++ for every student is n steps, and finding the largest of the 101 counters is a fixed cost. That is O(n). Bubble sort and comparing all pairs are O(n^2), and binary search needs the data sorted first.",
+      "why": {
+        "A": "Bubble sort alone is O(n^2), so the whole approach is too slow.",
+        "B": "Binary search needs sorted data and only tells if a value exists.",
+        "C": "Checking every pair takes about n^2 / 2 comparisons, which is O(n^2).",
+        "D": "Correct: one pass to count plus a fixed 101-step scan is O(n)."
+      },
+      "topic": "Lists and arrays"
+    }
+  ]
+}

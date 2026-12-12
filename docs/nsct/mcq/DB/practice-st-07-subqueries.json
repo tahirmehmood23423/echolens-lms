@@ -1,0 +1,1540 @@
+{
+  "course": "DB",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s07-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Which description of a subquery in SQL is correct?",
+      "options": {
+        "A": "A SELECT written in parentheses inside another SQL statement",
+        "B": "A SELECT that must first be saved as a view before it is used",
+        "C": "A second SELECT written after the first one, split by a semicolon",
+        "D": "A SELECT that is only allowed in the FROM clause of a query"
+      },
+      "answer": "A",
+      "explanation": "A subquery (inner or nested query) is a complete SELECT placed inside another statement and wrapped in parentheses. Its result feeds the outer statement. It can sit in WHERE, HAVING, FROM or the SELECT list, and also inside INSERT, UPDATE and DELETE. No view is needed.",
+      "why": {
+        "A": "Correct: a nested SELECT in parentheses whose result the outer query uses.",
+        "B": "A view is a saved query; a subquery is written inline and needs no saving.",
+        "C": "Two statements split by a semicolon run separately; neither feeds the other.",
+        "D": "FROM is only one place; WHERE, HAVING and the SELECT list are common too."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A subquery is written right after the > operator in a WHERE clause, with no ANY or ALL. What must it return?",
+      "options": {
+        "A": "One column with any number of rows in it",
+        "B": "One value: a single row and a single column",
+        "C": "One row that may hold any number of columns",
+        "D": "A whole table, as long as it is given an alias"
+      },
+      "answer": "B",
+      "explanation": "A plain comparison such as salary > (...) compares one value with one value, so the subquery must be scalar: one row and one column. A list of values needs IN, ANY or ALL; a whole table belongs in FROM as a derived table. If a scalar subquery returns several rows, standard SQL raises an error.",
+      "why": {
+        "A": "A column of many rows needs IN, ANY or ALL in front of it, not a bare >.",
+        "B": "Correct: > compares two single values, so the subquery must be scalar.",
+        "C": "A row of several columns is a row subquery, compared as (a, b) = (...).",
+        "D": "A full table with an alias is a derived table, which belongs in FROM."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "What kind of subquery is the part in parentheses in this SQL query?",
+      "code": "SELECT cat_id, n\nFROM (SELECT cat_id, COUNT(*) AS n FROM Product GROUP BY cat_id) AS c\nWHERE n >= 2;",
+      "lang": "sql",
+      "options": {
+        "A": "A scalar subquery returning one value",
+        "B": "A correlated subquery on cat_id",
+        "C": "A derived table (table subquery)",
+        "D": "A row subquery of one row"
+      },
+      "answer": "C",
+      "explanation": "The subquery sits in the FROM clause, returns a full result (several rows, two columns) and is named with an alias (c). That is a derived table. The outer query then reads it like any table and filters on n.",
+      "why": {
+        "A": "A scalar subquery returns exactly one value; this returns many rows.",
+        "B": "It uses no column of the outer query, so it is not correlated.",
+        "C": "Correct: a full result in FROM with an alias is a derived table.",
+        "D": "A row subquery returns one row; this one returns one row per group."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "What does this SQL query return? Tables. Category(cat_id, cat_name): (1, Books), (2, Toys), (3, Games). Product(pname, cat_id, price): Atlas 1 1200, Novel 1 800, Diary 1 400, Kite 2 600, Robot 2 3000, GiftCard NULL 1000.",
+      "code": "SELECT pname FROM Product\nWHERE price > (SELECT AVG(price) FROM Product)\nORDER BY pname;",
+      "lang": "sql",
+      "options": {
+        "A": "Robot",
+        "B": "Atlas, GiftCard, Robot",
+        "C": "Diary, GiftCard, Kite, Novel",
+        "D": "Atlas, Robot"
+      },
+      "answer": "D",
+      "explanation": "The inner query runs once: (1200 + 800 + 400 + 600 + 3000 + 1000) / 6 = 7000 / 6 = 1166.67. The outer query keeps prices above that: Atlas (1200) and Robot (3000). GiftCard (1000) is just below the average.",
+      "why": {
+        "A": "Robot alone means an average of 1400, i.e. dividing 7000 by 5 instead of 6.",
+        "B": "Including GiftCard means comparing with the median 900, not the mean.",
+        "C": "These four are the products below the average: the comparison is reversed.",
+        "D": "Correct: only 1200 and 3000 are above the average 1166.67."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "What does this SQL query return? Tables. Customer(cid, cname): (1, Asad), (2, Bilal), (3, Fatima), (4, Nida). Orders(oid, cid, amount): (10, 1, 500), (11, 1, 700), (12, 2, 300), (13, NULL, 900).",
+      "code": "SELECT cname FROM Customer\nWHERE cid IN (SELECT cid FROM Orders)\nORDER BY cname;",
+      "lang": "sql",
+      "options": {
+        "A": "Asad, Bilal",
+        "B": "Asad, Asad, Bilal",
+        "C": "Fatima, Nida",
+        "D": "Asad, Bilal, Fatima, Nida"
+      },
+      "answer": "A",
+      "explanation": "The inner list is (1, 1, 2, NULL). For each customer, IN asks: is my cid equal to some value in the list? Asad (1) and Bilal (2) are; Fatima (3) and Nida (4) are not. IN tests membership, so Asad appears once even though he has two orders.",
+      "why": {
+        "A": "Correct: cids 1 and 2 are in the list; 3 and 4 are not.",
+        "B": "IN only tests membership; each customer row is returned at most once.",
+        "C": "Fatima and Nida are the customers NOT in the list; that would be NOT IN.",
+        "D": "A NULL in the list matches nothing; it does not make every row match."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "The outer query scans 500 rows of Employee. Its WHERE clause compares salary with (SELECT AVG(salary) FROM Employee). Logically, how many times must that subquery be evaluated?",
+      "options": {
+        "A": "500 times, once for every outer row it filters",
+        "B": "Once, since it uses no column of the outer query",
+        "C": "Twice: once to build it and once to compare it",
+        "D": "Once for each distinct salary in the outer table"
+      },
+      "answer": "B",
+      "explanation": "The subquery does not mention any column of the outer row, so its answer is the same for every row. It is non-correlated: the DBMS computes the average once and reuses that one number for all 500 comparisons.",
+      "why": {
+        "A": "Running per outer row is what a correlated subquery does, not this one.",
+        "B": "Correct: a non-correlated subquery gives the same value, so it runs once.",
+        "C": "The comparison reuses the computed value; it does not rerun the subquery.",
+        "D": "The average does not depend on salary values in the outer row at all."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Which of these SQL queries contains a correlated subquery?",
+      "options": {
+        "A": "SELECT pname FROM Product WHERE price > (SELECT AVG(price) FROM Product WHERE cat_id = 1 AND price > 0)",
+        "B": "SELECT pname FROM Product WHERE cat_id IN (SELECT cat_id FROM Category WHERE cat_name = 'Toys')",
+        "C": "SELECT pname FROM Product p WHERE price > (SELECT AVG(price) FROM Product WHERE cat_id = p.cat_id)",
+        "D": "SELECT pname FROM Product p WHERE price < (SELECT MAX(price) FROM Product q WHERE q.cat_id = 2)"
+      },
+      "answer": "C",
+      "explanation": "A subquery is correlated when it refers to a column of the outer query. Only the first one uses p.cat_id, the category of the current outer row, so its average changes row by row. The last option uses aliases too, but q.cat_id = 2 is a fixed value, so that subquery still runs once.",
+      "why": {
+        "A": "cat_id = 1 is a constant; the subquery gives one fixed average.",
+        "B": "The inner query reads only Category with a constant filter; it runs once.",
+        "C": "Correct: p.cat_id comes from the outer row, so the inner query is re-run per row.",
+        "D": "Aliases alone do not correlate; q.cat_id = 2 never mentions the outer p."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Why do many SQL programmers write SELECT 1 inside an EXISTS (...) subquery?",
+      "options": {
+        "A": "EXISTS passes the value 1 back to the outer query whenever a match is found",
+        "B": "SELECT 1 makes the subquery stop after it reads the very first table row",
+        "C": "SELECT * is not allowed inside EXISTS, so a constant has to be used instead",
+        "D": "EXISTS only checks whether a row comes back; its columns are ignored"
+      },
+      "answer": "D",
+      "explanation": "EXISTS is TRUE as soon as the subquery produces at least one row and FALSE when it produces none. The values in that row are never looked at, so SELECT 1, SELECT * and SELECT name all behave the same. SELECT 1 simply signals that only existence matters.",
+      "why": {
+        "A": "EXISTS returns TRUE or FALSE to the outer WHERE, never the selected value.",
+        "B": "Stopping early is an optimiser choice for EXISTS; it is not caused by SELECT 1.",
+        "C": "SELECT * is perfectly legal inside EXISTS and gives the same result.",
+        "D": "Correct: EXISTS ignores the selected values and only tests for a row."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "A subquery returns the values 40, 55 and 70. For an outer row with x = 50, what are x > ANY (subquery) and x > ALL (subquery)?",
+      "options": {
+        "A": "x > ANY is TRUE; x > ALL is FALSE",
+        "B": "x > ANY is FALSE; x > ALL is FALSE",
+        "C": "x > ANY is TRUE; x > ALL is TRUE",
+        "D": "x > ANY is FALSE; x > ALL is TRUE"
+      },
+      "answer": "A",
+      "explanation": "> ANY needs x to beat at least one value, which is the same as x > MIN = 40: 50 > 40, so TRUE. > ALL needs x to beat every value, which is the same as x > MAX = 70: 50 > 70 is false, so FALSE.",
+      "why": {
+        "A": "Correct: 50 beats 40 (ANY) but not 70 (ALL).",
+        "B": "> ANY only needs one smaller value, and 40 is smaller than 50.",
+        "C": "> ALL would need 50 to beat 70 as well, which it does not.",
+        "D": "This swaps the meanings: ALL is the stricter test, never the easier one."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "In SQL, when is NOT EXISTS (subquery) TRUE?",
+      "options": {
+        "A": "When the subquery returns only NULL values",
+        "B": "When the subquery returns no rows at all",
+        "C": "When the subquery returns exactly one row",
+        "D": "When every returned row holds the value 0"
+      },
+      "answer": "B",
+      "explanation": "NOT EXISTS is the opposite of EXISTS. EXISTS is TRUE when at least one row comes back, so NOT EXISTS is TRUE only when the subquery's result is empty. A row full of NULLs is still a row, so it makes EXISTS TRUE and NOT EXISTS FALSE.",
+      "why": {
+        "A": "A row of NULLs is still a row, so EXISTS is TRUE and NOT EXISTS FALSE.",
+        "B": "Correct: an empty subquery result makes NOT EXISTS TRUE.",
+        "C": "One row is enough to make EXISTS TRUE, so NOT EXISTS is FALSE.",
+        "D": "EXISTS ignores the values; a row containing 0 still counts as a row."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "What does this SQL query return? Tables. Category(cat_id, cat_name): (1, Books), (2, Toys), (3, Games). Product(pname, cat_id, price): Atlas 1 1200, Novel 1 800, Diary 1 400, Kite 2 600, Robot 2 3000, GiftCard NULL 1000.",
+      "code": "SELECT pname, (SELECT MAX(price) FROM Product) - price AS gap\nFROM Product\nWHERE cat_id = 1\nORDER BY pname;",
+      "lang": "sql",
+      "options": {
+        "A": "Atlas 0, Diary 800, Novel 400",
+        "B": "Atlas -1800, Diary -2600, Novel -2200",
+        "C": "Atlas 1800, Diary 2600, Novel 2200",
+        "D": "One row only: Atlas 1800"
+      },
+      "answer": "C",
+      "explanation": "The scalar subquery has its own FROM and no WHERE, so it sees the whole table: MAX(price) = 3000. The outer WHERE keeps the three Books rows, and each gap is 3000 - price: Atlas 3000 - 1200 = 1800, Diary 3000 - 400 = 2600, Novel 3000 - 800 = 2200.",
+      "why": {
+        "A": "The outer WHERE does not filter the subquery; its MAX is 3000, not 1200.",
+        "B": "The expression is MAX - price, so every gap is positive here.",
+        "C": "Correct: the maximum is 3000 over all products, minus each Books price.",
+        "D": "A scalar subquery in SELECT gives one value per outer row, not one row."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "What does this SQL query return? Tables. Customer(cid, cname): (1, Asad), (2, Bilal), (3, Fatima), (4, Nida). Orders(oid, cid, amount): (10, 1, 500), (11, 1, 700), (12, 2, 300), (13, NULL, 900).",
+      "code": "SELECT cname FROM Customer c\nWHERE NOT EXISTS (SELECT 1 FROM Orders o WHERE o.cid = c.cid)\nORDER BY cname;",
+      "lang": "sql",
+      "options": {
+        "A": "Asad, Bilal",
+        "B": "No rows, because one cid is NULL",
+        "C": "Asad, Bilal, Fatima, Nida",
+        "D": "Fatima, Nida"
+      },
+      "answer": "D",
+      "explanation": "For each customer the inner query looks for orders with that cid. Asad (1) and Bilal (2) find orders, so NOT EXISTS is FALSE. Fatima (3) and Nida (4) find none, so NOT EXISTS is TRUE. The NULL cid in order 13 simply never equals any customer's cid; it does not spoil NOT EXISTS.",
+      "why": {
+        "A": "Asad and Bilal are the customers WITH orders; that is EXISTS.",
+        "B": "The NULL trap belongs to NOT IN; NOT EXISTS is not affected by it.",
+        "C": "All four would appear only if the inner query never matched any cid.",
+        "D": "Correct: customers 3 and 4 have no matching order rows."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In standard SQL (and in MySQL), what is wrong with this query?",
+      "code": "SELECT MAX(n)\nFROM (SELECT cat_id, COUNT(*) AS n FROM Product GROUP BY cat_id);",
+      "lang": "sql",
+      "options": {
+        "A": "The derived table in FROM has no alias",
+        "B": "COUNT(*) cannot be used inside a subquery",
+        "C": "MAX cannot be applied to a computed column",
+        "D": "GROUP BY is not allowed inside a subquery"
+      },
+      "answer": "A",
+      "explanation": "A subquery in FROM is a derived table, and standard SQL requires every derived table to be named, for example ... GROUP BY cat_id) AS t. MySQL reports 'Every derived table must have its own alias'. The rest of the query is fine. (SQLite and PostgreSQL 16+ are lenient here, but you should not rely on that.)",
+      "why": {
+        "A": "Correct: a derived table needs a name such as AS t.",
+        "B": "Aggregates such as COUNT(*) are allowed inside subqueries.",
+        "C": "MAX works on any numeric column, including one computed inside a subquery.",
+        "D": "GROUP BY is allowed in a subquery; that is how per-group counts are built."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "All three subqueries in this SQL query are non-correlated. Logically, which part is evaluated first?",
+      "code": "SELECT name FROM A\nWHERE x IN (SELECT x FROM B\n            WHERE y > (SELECT AVG(y) FROM C));",
+      "lang": "sql",
+      "options": {
+        "A": "The outer SELECT name FROM A WHERE x IN",
+        "B": "The innermost SELECT AVG(y) FROM C",
+        "C": "The middle SELECT x FROM B",
+        "D": "All three together, row by row"
+      },
+      "answer": "B",
+      "explanation": "For nested non-correlated subqueries, the innermost one runs first because the level above needs its value. Here AVG(y) over C gives one number, then the middle query builds the list of x values from B, and finally the outer query filters A against that list.",
+      "why": {
+        "A": "The outer query needs the finished list from B before it can filter A.",
+        "B": "Correct: the innermost value is needed before the middle query can filter.",
+        "C": "The middle query cannot filter B until it knows the average from C.",
+        "D": "Row-by-row evaluation happens only for correlated subqueries."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "What does this SQL query return? Tables. Category(cat_id, cat_name): (1, Books), (2, Toys), (3, Games). Product(pname, cat_id, price): Atlas 1 1200, Novel 1 800, Diary 1 400, Kite 2 600, Robot 2 3000, GiftCard NULL 1000.",
+      "code": "SELECT MAX(price) FROM Product\nWHERE price < (SELECT MAX(price) FROM Product\n               WHERE price < (SELECT MAX(price) FROM Product));",
+      "lang": "sql",
+      "options": {
+        "A": "1200",
+        "B": "800",
+        "C": "1000",
+        "D": "3000"
+      },
+      "answer": "C",
+      "explanation": "Work from the inside out. Innermost: MAX = 3000. Middle: the largest price below 3000 = 1200 (the second highest). Outer: the largest price below 1200 = 1000. So the query finds the third-highest price.",
+      "why": {
+        "A": "1200 is the second-highest; that needs only one level of nesting.",
+        "B": "800 is the fourth-highest; it skips one level too many.",
+        "C": "Correct: 3000, then 1200, then 1000 is the third-highest price.",
+        "D": "3000 is the maximum, which only the innermost query returns."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "What does this SQL query return? Tables. Category(cat_id, cat_name): (1, Books), (2, Toys), (3, Games). Product(pname, cat_id, price): Atlas 1 1200, Novel 1 800, Diary 1 400, Kite 2 600, Robot 2 3000, GiftCard NULL 1000.",
+      "code": "SELECT cat_id FROM Product\nGROUP BY cat_id\nHAVING SUM(price) > (SELECT price FROM Product WHERE pname = 'Robot');",
+      "lang": "sql",
+      "options": {
+        "A": "1 and 2",
+        "B": "1 and NULL",
+        "C": "No rows, as Robot is in group 2",
+        "D": "2 only"
+      },
+      "answer": "D",
+      "explanation": "The subquery gives Robot's price, 3000. Group totals: cat 1 = 1200 + 800 + 400 = 2400, cat 2 = 600 + 3000 = 3600, NULL group = 1000. Only 3600 > 3000, so the result is cat_id 2.",
+      "why": {
+        "A": "1 and 2 comes from comparing with the average price 1166.67 instead of 3000.",
+        "B": "1 and NULL are the groups whose totals are BELOW 3000: comparison reversed.",
+        "C": "A group may contain the row the subquery read; nothing stops the comparison.",
+        "D": "Correct: only Toys (3600) has a total above 3000."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In standard SQL this query fails because its subquery returns two rows (Books and Toys). Which change lists every product in either category?",
+      "code": "SELECT pname FROM Product\nWHERE cat_id = (SELECT cat_id FROM Category\n                WHERE cat_name IN ('Books', 'Toys'));",
+      "lang": "sql",
+      "options": {
+        "A": "Replace = with IN",
+        "B": "Add DISTINCT to the outer SELECT",
+        "C": "Add ORDER BY cat_id inside the subquery",
+        "D": "Replace = with = ALL"
+      },
+      "answer": "A",
+      "explanation": "= expects one value but the subquery returns (1, 2). IN (equivalently = ANY) accepts a list and is TRUE when cat_id equals any value in it, so it returns the five products in categories 1 and 2. = ALL would need cat_id to equal 1 and 2 at the same time, which is impossible.",
+      "why": {
+        "A": "Correct: IN accepts several values and matches any one of them.",
+        "B": "DISTINCT works on the output rows; the subquery still returns two values.",
+        "C": "Sorting the subquery does not reduce it to one row.",
+        "D": "= ALL needs cat_id to equal both 1 and 2 at once, so no row passes."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "What kind of subquery appears on the right of = in this SQL query?",
+      "code": "SELECT name FROM Employee\nWHERE (dept_id, salary) = (SELECT dept_id, salary FROM Employee WHERE emp_id = 105);",
+      "lang": "sql",
+      "options": {
+        "A": "A scalar subquery: one row with one column",
+        "B": "A row subquery: one row with several columns",
+        "C": "A table subquery that needs its own alias",
+        "D": "A correlated subquery that runs once per row"
+      },
+      "answer": "B",
+      "explanation": "The subquery returns one row (employee 105) with two columns, and it is compared with the pair (dept_id, salary). That is a row subquery. It is not scalar (two columns), not a derived table (it is in WHERE, not FROM) and not correlated (emp_id = 105 is a constant).",
+      "why": {
+        "A": "A scalar subquery has one column; this one returns two.",
+        "B": "Correct: one row, two columns, compared with a pair of values.",
+        "C": "Aliases are needed for derived tables in FROM, not subqueries in WHERE.",
+        "D": "It uses only the constant 105, never a column of the outer row."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this SQL query return? Sample tables. Department(dept_id, dept_name): (1, HR), (2, IT), (3, Sales). Employee(name, dept_id, salary): Ali 2 50000, Sara 2 70000, Omar 1 40000, Zoya NULL 30000, Hina 1 45000.",
+      "code": "SELECT dept_name FROM Department\nWHERE EXISTS (SELECT 1 FROM Employee WHERE salary > 60000)\nORDER BY dept_name;",
+      "lang": "sql",
+      "options": {
+        "A": "IT",
+        "B": "HR, IT",
+        "C": "HR, IT, Sales",
+        "D": "No rows"
+      },
+      "answer": "C",
+      "explanation": "The subquery never mentions Department, so it is not correlated: it asks the same question for every department, 'is there any employee earning above 60000?'. Sara (70000) makes the answer TRUE every time, so all three departments are returned.",
+      "why": {
+        "A": "IT would need a link such as dept_id = d.dept_id, which is missing.",
+        "B": "HR, IT are the departments that have employees; no such test is written.",
+        "C": "Correct: the uncorrelated EXISTS is TRUE for every outer row.",
+        "D": "Sara earns 70000, so the subquery does return a row and EXISTS is TRUE."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A subquery is written in the SELECT list, as in SELECT name, (SELECT ...) AS x FROM T. What must it return for each outer row?",
+      "options": {
+        "A": "One column holding any number of rows",
+        "B": "A full table, shown as nested rows in the output",
+        "C": "TRUE or FALSE only, the way EXISTS does",
+        "D": "One value at most: one column, at most one row"
+      },
+      "answer": "D",
+      "explanation": "Each output row has one cell for x, so the subquery must be scalar: one column and at most one row. If it returns no row, the cell is NULL. If it returns two or more rows, standard SQL raises an error.",
+      "why": {
+        "A": "Several rows cannot fit into one cell; standard SQL raises an error.",
+        "B": "SQL result rows are flat; there are no nested tables in a cell.",
+        "C": "Any single value is allowed, such as a count, a name or a price.",
+        "D": "Correct: one cell per output row, so a scalar result (or no row giving NULL)."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "What does this SQL query return? Tables. Category(cat_id, cat_name): (1, Books), (2, Toys), (3, Games). Product(pname, cat_id, price): Atlas 1 1200, Novel 1 800, Diary 1 400, Kite 2 600, Robot 2 3000, GiftCard NULL 1000.",
+      "code": "SELECT pname FROM Product p\nWHERE price >= (SELECT AVG(price) FROM Product WHERE cat_id = p.cat_id)\nORDER BY pname;",
+      "lang": "sql",
+      "options": {
+        "A": "Atlas, Novel, Robot",
+        "B": "Atlas, Robot",
+        "C": "Atlas, GiftCard, Novel, Robot",
+        "D": "Diary, Kite"
+      },
+      "answer": "A",
+      "explanation": "Correlated: the average is taken over the current product's own category. Books average (1200 + 800 + 400) / 3 = 800, so Atlas (1200) and Novel (800, equal) pass. Toys average (600 + 3000) / 2 = 1800, so Robot passes. GiftCard has cat_id NULL, so cat_id = NULL matches nothing, the average is NULL and the comparison is unknown.",
+      "why": {
+        "A": "Correct: Atlas and Novel reach 800, Robot beats 1800; GiftCard is unknown.",
+        "B": "Novel equals its category average 800, and >= keeps equal values.",
+        "C": "GiftCard's inner query matches no row (NULL = NULL is unknown), giving NULL.",
+        "D": "Diary and Kite are the products BELOW their category average."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "What does this SQL query return? Sample tables. Department(dept_id, dept_name): (1, HR), (2, IT), (3, Sales). Employee(name, dept_id, salary): Ali 2 50000, Sara 2 70000, Omar 1 40000, Zoya NULL 30000, Hina 1 45000.",
+      "code": "SELECT dept_name FROM Department\nWHERE dept_id IN (SELECT dept_id FROM Employee)\nORDER BY dept_name;",
+      "lang": "sql",
+      "options": {
+        "A": "No rows, because the list has a NULL",
+        "B": "HR, IT",
+        "C": "HR, IT, Sales",
+        "D": "HR, HR, IT, IT"
+      },
+      "answer": "B",
+      "explanation": "The list is (2, 2, 1, NULL, 1). HR (1) and IT (2) are found, so IN is TRUE. For Sales (3), 3 = NULL is unknown and every other test is false, so the row is dropped. A NULL in the list only harms NOT IN; for IN, a real match still makes the result TRUE.",
+      "why": {
+        "A": "The NULL trap is a NOT IN problem; IN with a match is still TRUE.",
+        "B": "Correct: 1 and 2 are found; Sales (3) has no match.",
+        "C": "Sales would need 3 to equal NULL, which is unknown, not true.",
+        "D": "IN tests membership; each department is returned only once."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "What does this SQL query return? Sample tables. Department(dept_id, dept_name): (1, HR), (2, IT), (3, Sales). Employee(name, dept_id, salary): Ali 2 50000, Sara 2 70000, Omar 1 40000, Zoya NULL 30000, Hina 1 45000.",
+      "code": "SELECT name FROM Employee\nWHERE dept_id NOT IN (SELECT dept_id FROM Department WHERE dept_name = 'HR')\nORDER BY name;",
+      "lang": "sql",
+      "options": {
+        "A": "Ali, Sara, Zoya",
+        "B": "Hina, Omar",
+        "C": "Ali, Sara",
+        "D": "No rows at all"
+      },
+      "answer": "C",
+      "explanation": "The list is just (1). Ali and Sara have dept_id 2, and 2 NOT IN (1) is TRUE. Omar and Hina have 1, so FALSE. Zoya's dept_id is NULL, and NULL NOT IN (1) means NULL <> 1, which is unknown, so Zoya is dropped too.",
+      "why": {
+        "A": "Zoya's NULL compared with 1 is unknown, and WHERE keeps only TRUE rows.",
+        "B": "Hina and Omar are the HR employees, the ones IN would return.",
+        "C": "Correct: 2 is not in (1); Zoya's NULL makes her test unknown.",
+        "D": "The list (1) has no NULL, so the 'no rows' trap does not apply."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Department 3 (Sales) has no employees. In standard SQL, what does this query return? Sample tables. Department(dept_id, dept_name): (1, HR), (2, IT), (3, Sales). Employee(name, dept_id, salary): Ali 2 50000, Sara 2 70000, Omar 1 40000, Zoya NULL 30000, Hina 1 45000.",
+      "code": "SELECT name FROM Employee\nWHERE salary > ANY (SELECT salary FROM Employee WHERE dept_id = 3);",
+      "lang": "sql",
+      "options": {
+        "A": "All five employees, as nothing blocks them",
+        "B": "An error, because the subquery has no rows",
+        "C": "Only Zoya, whose dept_id is NULL",
+        "D": "No rows: > ANY over an empty list is FALSE"
+      },
+      "answer": "D",
+      "explanation": "> ANY is TRUE only if salary beats at least one value in the list. The list is empty, so there is no value to beat and the test is FALSE for every row: no rows come back. (The opposite holds for > ALL, which is TRUE over an empty list.)",
+      "why": {
+        "A": "That is the behaviour of > ALL on an empty list, not > ANY.",
+        "B": "An empty subquery result is legal; it is not an error.",
+        "C": "The subquery filters dept_id = 3; Zoya's NULL plays no part.",
+        "D": "Correct: with no values there is nothing to be greater than."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "No employee is named Bilal. What does this SQL query return? Sample tables. Department(dept_id, dept_name): (1, HR), (2, IT), (3, Sales). Employee(name, dept_id, salary): Ali 2 50000, Sara 2 70000, Omar 1 40000, Zoya NULL 30000, Hina 1 45000.",
+      "code": "SELECT name FROM Employee\nWHERE salary > (SELECT salary FROM Employee WHERE name = 'Bilal');",
+      "lang": "sql",
+      "options": {
+        "A": "No rows, as the subquery gives NULL",
+        "B": "All five employees in the table",
+        "C": "An error: the subquery found no row",
+        "D": "Only employees with a NULL dept_id"
+      },
+      "answer": "A",
+      "explanation": "A scalar subquery that finds no row does not cause an error; it yields NULL. Every comparison salary > NULL is unknown, and WHERE keeps only rows where the condition is TRUE, so the result is empty.",
+      "why": {
+        "A": "Correct: empty scalar result means NULL, and > NULL is never TRUE.",
+        "B": "Rows pass only when the condition is TRUE; > NULL is unknown.",
+        "C": "Too MANY rows is the error case; zero rows simply gives NULL.",
+        "D": "The outer rows' dept_id plays no part in this comparison."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "What does this SQL query return? Tables. Customer(cid, cname): (1, Asad), (2, Bilal), (3, Fatima), (4, Nida). Orders(oid, cid, amount): (10, 1, 500), (11, 1, 700), (12, 2, 300), (13, NULL, 900).",
+      "code": "SELECT cname,\n       (SELECT COUNT(*) FROM Orders o WHERE o.cid = c.cid) AS n\nFROM Customer c\nORDER BY cname;",
+      "lang": "sql",
+      "options": {
+        "A": "Asad 2, Bilal 1, Fatima NULL, Nida NULL",
+        "B": "Asad 2, Bilal 1, Fatima 0, Nida 0",
+        "C": "Asad 2 and Bilal 1; the others are dropped",
+        "D": "Asad 4, Bilal 4, Fatima 4, Nida 4"
+      },
+      "answer": "B",
+      "explanation": "The correlated subquery counts orders for each customer: Asad has orders 10 and 11 (2), Bilal has order 12 (1), Fatima and Nida have none. COUNT(*) over no rows is 0, not NULL. A subquery in the SELECT list never removes outer rows, so all four customers appear.",
+      "why": {
+        "A": "COUNT over an empty set returns 0; only SUM, AVG, MAX, MIN return NULL.",
+        "B": "Correct: per-customer counts, with 0 for customers with no orders.",
+        "C": "A SELECT-list subquery adds a column; it does not filter the rows.",
+        "D": "4 is the total of all orders, as if the o.cid = c.cid link were missing."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "What does this SQL query return? Tables. Customer(cid, cname): (1, Asad), (2, Bilal), (3, Fatima), (4, Nida). Orders(oid, cid, amount): (10, 1, 500), (11, 1, 700), (12, 2, 300), (13, NULL, 900).",
+      "code": "SELECT AVG(total)\nFROM (SELECT cid, SUM(amount) AS total\n      FROM Orders WHERE cid IS NOT NULL GROUP BY cid) AS t;",
+      "lang": "sql",
+      "options": {
+        "A": "600",
+        "B": "500",
+        "C": "750",
+        "D": "1200"
+      },
+      "answer": "C",
+      "explanation": "The derived table has one row per customer: cid 1 total 500 + 700 = 1200, cid 2 total 300. The outer AVG averages those two totals: (1200 + 300) / 2 = 750.",
+      "why": {
+        "A": "600 is the average of all four order amounts, ignoring the grouping.",
+        "B": "500 averages the three single orders instead of the customer totals.",
+        "C": "Correct: the average of the per-customer totals 1200 and 300.",
+        "D": "1200 is the largest customer total, not the average of the totals."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "How many rows does each SQL query return? Tables. Customer(cid, cname): (1, Asad), (2, Bilal), (3, Fatima), (4, Nida). Orders(oid, cid, amount): (10, 1, 500), (11, 1, 700), (12, 2, 300), (13, NULL, 900).",
+      "code": "-- Query A\nSELECT cname FROM Customer WHERE cid IN (SELECT cid FROM Orders);\n-- Query B\nSELECT c.cname FROM Customer c JOIN Orders o ON o.cid = c.cid;",
+      "lang": "sql",
+      "options": {
+        "A": "Both queries return 2 rows",
+        "B": "Both queries return 3 rows",
+        "C": "A returns 2 rows, B returns 4 rows",
+        "D": "A returns 2 rows, B returns 3 rows"
+      },
+      "answer": "D",
+      "explanation": "Query A tests membership, so each customer appears at most once: Asad and Bilal, 2 rows. Query B pairs each customer with each matching order: Asad-10, Asad-11, Bilal-12, 3 rows. Order 13 has cid NULL, which matches no customer. This is why IN is not always the same as a join.",
+      "why": {
+        "A": "A join repeats a customer once per matching order, so Asad appears twice.",
+        "B": "IN never repeats an outer row, however many matches it finds.",
+        "C": "Order 13 has cid NULL; NULL = cid is never TRUE, so it joins to nobody.",
+        "D": "Correct: IN gives Asad and Bilal once; the join repeats Asad per order."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "After these SQL statements run, what does the SELECT print? Tables. Category(cat_id, cat_name): (1, Books), (2, Toys), (3, Games). Product(pname, cat_id, price): Atlas 1 1200, Novel 1 800, Diary 1 400, Kite 2 600, Robot 2 3000, GiftCard NULL 1000. Total price before the update: 7000.",
+      "code": "UPDATE Product SET price = price + 100\nWHERE cat_id IN (SELECT cat_id FROM Category WHERE cat_name <> 'Books');\nSELECT SUM(price) FROM Product;",
+      "lang": "sql",
+      "options": {
+        "A": "7200",
+        "B": "7300",
+        "C": "7600",
+        "D": "7000"
+      },
+      "answer": "A",
+      "explanation": "The subquery returns the categories that are not Books: (2, 3). Products in category 2 are Kite and Robot; category 3 has none. GiftCard's cat_id is NULL, and NULL IN (2, 3) is unknown, so it is not updated. Two products gain 100: 7000 + 200 = 7200.",
+      "why": {
+        "A": "Correct: only Kite and Robot are updated, adding 200 in total.",
+        "B": "GiftCard's NULL cat_id is not 'not Books'; NULL IN (2, 3) is unknown.",
+        "C": "7600 updates all six products, as if the WHERE were ignored.",
+        "D": "The subquery does return categories, so some rows are changed."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "After these SQL statements run, what does the SELECT print? Tables. Category(cat_id, cat_name): (1, Books), (2, Toys), (3, Games). Product(pname, cat_id, price): Atlas 1 1200, Novel 1 800, Diary 1 400, Kite 2 600, Robot 2 3000, GiftCard NULL 1000.",
+      "code": "DELETE FROM Category\nWHERE NOT EXISTS (SELECT 1 FROM Product p WHERE p.cat_id = Category.cat_id);\nSELECT COUNT(*) FROM Category;",
+      "lang": "sql",
+      "options": {
+        "A": "3",
+        "B": "2",
+        "C": "1",
+        "D": "0"
+      },
+      "answer": "B",
+      "explanation": "For each category, the correlated subquery looks for products in it. Books and Toys have products, so NOT EXISTS is FALSE and they stay. Games (3) has none, so it is deleted. 3 - 1 = 2 categories remain.",
+      "why": {
+        "A": "Games has no products, so NOT EXISTS is TRUE and it is deleted.",
+        "B": "Correct: only Games has no products, so 2 categories remain.",
+        "C": "Only one category is empty; Books and Toys both have products.",
+        "D": "0 would need the subquery to find no product for any category."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Archive is an empty table with the same columns as Orders. After these SQL statements run, what does the SELECT print? Tables. Customer(cid, cname): (1, Asad), (2, Bilal), (3, Fatima), (4, Nida). Orders(oid, cid, amount): (10, 1, 500), (11, 1, 700), (12, 2, 300), (13, NULL, 900).",
+      "code": "INSERT INTO Archive\nSELECT * FROM Orders WHERE amount < (SELECT AVG(amount) FROM Orders);\nSELECT COUNT(*) FROM Archive;",
+      "lang": "sql",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "2",
+        "D": "4"
+      },
+      "answer": "C",
+      "explanation": "The average amount is (500 + 700 + 300 + 900) / 4 = 600. Orders below 600 are 10 (500) and 12 (300), so INSERT ... SELECT copies 2 rows. The NULL cid of order 13 does not matter here because the test is on amount.",
+      "why": {
+        "A": "1 uses 500, the average without order 13; AVG(amount) still counts it.",
+        "B": "3 rows would need the average to be above 700, e.g. 2400 / 3 = 800.",
+        "C": "Correct: 500 and 300 are below the average 600.",
+        "D": "Every row would be copied only if there were no WHERE condition."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "What does this SQL query return? Tables. Category(cat_id, cat_name): (1, Books), (2, Toys), (3, Games). Product(pname, cat_id, price): Atlas 1 1200, Novel 1 800, Diary 1 400, Kite 2 600, Robot 2 3000, GiftCard NULL 1000.",
+      "code": "SELECT cat_id FROM Product\nGROUP BY cat_id\nHAVING AVG(price) > (SELECT AVG(price) FROM Product);",
+      "lang": "sql",
+      "options": {
+        "A": "1 and 2",
+        "B": "2 and NULL",
+        "C": "No rows; HAVING cannot hold a subquery",
+        "D": "2 only"
+      },
+      "answer": "D",
+      "explanation": "Overall average = 7000 / 6 = 1166.67. Group averages: cat 1 = 2400 / 3 = 800, cat 2 = 3600 / 2 = 1800, NULL group = 1000. Only 1800 is above 1166.67, so the result is cat_id 2.",
+      "why": {
+        "A": "1 and 2 uses each group's MAX (1200, 3000) instead of its average.",
+        "B": "Adding NULL means comparing with the median 900 instead of the mean.",
+        "C": "Subqueries are allowed in HAVING; that is the usual way to do this.",
+        "D": "Correct: only the Toys average 1800 is above 1166.67."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Which SQL query returns exactly the same rows as this one? Tables. Customer(cid, cname): (1, Asad), (2, Bilal), (3, Fatima), (4, Nida). Orders(oid, cid, amount): (10, 1, 500), (11, 1, 700), (12, 2, 300), (13, NULL, 900).",
+      "code": "SELECT cname FROM Customer\nWHERE cid IN (SELECT cid FROM Orders WHERE amount > 400);",
+      "lang": "sql",
+      "options": {
+        "A": "SELECT cname FROM Customer c WHERE EXISTS (SELECT 1 FROM Orders o WHERE o.cid = c.cid AND o.amount > 400);",
+        "B": "SELECT cname FROM Customer c WHERE EXISTS (SELECT 1 FROM Orders o WHERE o.amount > 400 AND o.oid > 0);",
+        "C": "SELECT cname FROM Customer c WHERE NOT EXISTS (SELECT 1 FROM Orders o WHERE o.cid = c.cid AND o.amount <= 400);",
+        "D": "SELECT c.cname FROM Customer c JOIN Orders o ON o.cid = c.cid WHERE o.amount > 400;"
+      },
+      "answer": "A",
+      "explanation": "The original returns customers with at least one order above 400: only Asad (orders 500 and 700). The correlated EXISTS asks the same question per customer and also returns Asad once. The uncorrelated EXISTS is TRUE for everyone; the NOT EXISTS version returns Asad, Fatima and Nida; the join returns Asad twice.",
+      "why": {
+        "A": "Correct: same test per customer, and each customer appears at most once.",
+        "B": "Without o.cid = c.cid the EXISTS is TRUE for every customer.",
+        "C": "This keeps customers with no small orders, including those with no orders.",
+        "D": "The join returns Asad twice, once for each of his orders above 400."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "What does this SQL query return? Sample tables. Department(dept_id, dept_name): (1, HR), (2, IT), (3, Sales). Employee(name, dept_id, salary): Ali 2 50000, Sara 2 70000, Omar 1 40000, Zoya NULL 30000, Hina 1 45000.",
+      "code": "SELECT name FROM Employee e\nWHERE salary = (SELECT MAX(salary) FROM Employee e2 WHERE e2.dept_id = e.dept_id)\nORDER BY name;",
+      "lang": "sql",
+      "options": {
+        "A": "Hina, Sara, Zoya",
+        "B": "Hina, Sara",
+        "C": "Sara",
+        "D": "Ali, Sara"
+      },
+      "answer": "B",
+      "explanation": "For each employee the subquery finds the top salary in the same department. HR's maximum is 45000 (Hina) and IT's is 70000 (Sara). For Zoya, e2.dept_id = NULL matches no row, so MAX is NULL and 30000 = NULL is unknown: Zoya is not returned even though she is alone.",
+      "why": {
+        "A": "Zoya's NULL dept_id matches no row, so her inner MAX is NULL.",
+        "B": "Correct: the top earner of HR and of IT; Zoya's test is unknown.",
+        "C": "Sara is only the company-wide top; the query works per department.",
+        "D": "Ali earns less than Sara in IT, so he is not his department's top."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this SQL query runs? Tables. Customer(cid, cname): (1, Asad), (2, Bilal), (3, Fatima), (4, Nida). Orders(oid, cid, amount): (10, 1, 500), (11, 1, 700), (12, 2, 300), (13, NULL, 900).",
+      "code": "SELECT cname FROM Customer\nWHERE cid IN (SELECT cid, amount FROM Orders);",
+      "lang": "sql",
+      "options": {
+        "A": "Asad and Bilal, matching on the first of the two columns",
+        "B": "Asad, Asad and Bilal, one row per matching order",
+        "C": "An error: IN needs a subquery that returns one column",
+        "D": "No rows, since no single cid equals a pair"
+      },
+      "answer": "C",
+      "explanation": "cid IN (...) compares one value with each row of the subquery, so the subquery must return exactly one column. This one returns two (cid, amount), so the DBMS rejects the query with an error (for example 'subquery has too many columns').",
+      "why": {
+        "A": "The DBMS does not silently use the first column; it reports an error.",
+        "B": "IN never repeats outer rows, and here the query does not even run.",
+        "C": "Correct: a one-value IN needs a one-column subquery.",
+        "D": "The column count is checked first, so it fails rather than returning no rows."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "In standard SQL, x NOT IN (subquery) means the same as which comparison?",
+      "options": {
+        "A": "x <> ANY (subquery)",
+        "B": "NOT EXISTS (subquery)",
+        "C": "x < ALL (subquery)",
+        "D": "x <> ALL (subquery)"
+      },
+      "answer": "D",
+      "explanation": "NOT IN means 'x differs from every value in the list', which is exactly <> ALL. That is also why a NULL in the list breaks NOT IN: x <> NULL is unknown, so 'differs from all' can never be TRUE. NOT EXISTS is a different test that only checks whether rows exist.",
+      "why": {
+        "A": "<> ANY is TRUE if x differs from at least one value, which is much weaker.",
+        "B": "NOT EXISTS checks for an empty result and does not compare x at all.",
+        "C": "< ALL means smaller than every value, not merely different from each.",
+        "D": "Correct: 'not equal to any' is the same as 'different from all'."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "In standard SQL, what does this query return? Sample tables. Department(dept_id, dept_name): (1, HR), (2, IT), (3, Sales). Employee(name, dept_id, salary): Ali 2 50000, Sara 2 70000, Omar 1 40000, Zoya NULL 30000, Hina 1 45000.",
+      "code": "SELECT COUNT(*) FROM Employee\nWHERE salary >= ALL (SELECT salary FROM Employee);",
+      "lang": "sql",
+      "options": {
+        "A": "1",
+        "B": "0",
+        "C": "5",
+        "D": "4"
+      },
+      "answer": "A",
+      "explanation": ">= ALL means 'at least as large as every salary', which only the maximum (Sara, 70000) satisfies, because 70000 >= 70000 is TRUE. So COUNT(*) is 1. With > ALL the count would be 0, since nobody is greater than themselves.",
+      "why": {
+        "A": "Correct: only the top salary is >= every salary, including itself.",
+        "B": "0 is the answer for > ALL; >= lets Sara equal her own salary.",
+        "C": "5 is the answer for >= ANY, since everyone is >= the minimum.",
+        "D": "4 is the answer for > ANY: everyone except the lowest salary."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "What does this SQL query return? Sample tables. Department(dept_id, dept_name): (1, HR), (2, IT), (3, Sales). Employee(name, dept_id, salary): Ali 2 50000, Sara 2 70000, Omar 1 40000, Zoya NULL 30000, Hina 1 45000.",
+      "code": "SELECT MAX(avg_sal)\nFROM (SELECT dept_id, AVG(salary) AS avg_sal\n      FROM Employee GROUP BY dept_id) AS t;",
+      "lang": "sql",
+      "options": {
+        "A": "70000",
+        "B": "60000",
+        "C": "47000",
+        "D": "42500"
+      },
+      "answer": "B",
+      "explanation": "The derived table holds one average per group: dept 1 = (40000 + 45000) / 2 = 42500, dept 2 = (50000 + 70000) / 2 = 60000, NULL group = 30000. The outer MAX picks the largest average, 60000. An aggregate of an aggregate needs this two-step form.",
+      "why": {
+        "A": "70000 is the largest single salary, not the largest department average.",
+        "B": "Correct: the largest of the averages 42500, 60000 and 30000.",
+        "C": "47000 is the overall average of all five salaries.",
+        "D": "42500 is HR's average, which is the smaller of the two departments."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Department now also has an empty headcount column. After these SQL statements run, what does the SELECT print? Sample tables. Department(dept_id, dept_name): (1, HR), (2, IT), (3, Sales). Employee(name, dept_id, salary): Ali 2 50000, Sara 2 70000, Omar 1 40000, Zoya NULL 30000, Hina 1 45000.",
+      "code": "UPDATE Department\nSET headcount = (SELECT COUNT(*) FROM Employee e WHERE e.dept_id = Department.dept_id);\nSELECT dept_name, headcount FROM Department ORDER BY dept_id;",
+      "lang": "sql",
+      "options": {
+        "A": "HR 2, IT 2, Sales NULL",
+        "B": "HR 5, IT 5, Sales 5",
+        "C": "HR 2, IT 2, Sales 0",
+        "D": "HR 2, IT 2, Sales 1"
+      },
+      "answer": "C",
+      "explanation": "The correlated subquery runs for each department row being updated. HR (1): Omar and Hina, 2. IT (2): Ali and Sara, 2. Sales (3): no employee, and COUNT(*) of no rows is 0. Zoya (NULL) belongs to no department.",
+      "why": {
+        "A": "COUNT(*) over no rows is 0; a scalar subquery gives NULL only for no row at all.",
+        "B": "5 is the whole table, as if the e.dept_id = Department.dept_id link were missing.",
+        "C": "Correct: two each for HR and IT, and COUNT gives 0 for Sales.",
+        "D": "Zoya's NULL dept_id does not equal 3, so Sales does not count her."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "What does this SQL query return? Sample tables. Department(dept_id, dept_name): (1, HR), (2, IT), (3, Sales). Employee(name, dept_id, salary): Ali 2 50000, Sara 2 70000, Omar 1 40000, Zoya NULL 30000, Hina 1 45000.",
+      "code": "SELECT e.name\nFROM Employee e\nJOIN (SELECT dept_id, AVG(salary) AS a FROM Employee GROUP BY dept_id) d\n  ON e.dept_id = d.dept_id\nWHERE e.salary < d.a\nORDER BY e.name;",
+      "lang": "sql",
+      "options": {
+        "A": "Ali, Omar, Zoya",
+        "B": "Hina, Omar, Zoya",
+        "C": "Hina, Sara",
+        "D": "Ali, Omar"
+      },
+      "answer": "D",
+      "explanation": "The derived table d gives each department's average: 1 = 42500, 2 = 60000, NULL = 30000. The join pairs each employee with their department's average. Ali 50000 < 60000 and Omar 40000 < 42500 pass. Zoya's NULL dept_id cannot match the NULL group in a join (NULL = NULL is unknown), so she is dropped.",
+      "why": {
+        "A": "Zoya is lost in the join, and 30000 < 30000 would be false anyway.",
+        "B": "Comparing with the overall average 47000 gives Hina, Omar and Zoya.",
+        "C": "Hina and Sara are ABOVE their department averages: wrong direction.",
+        "D": "Correct: Ali and Omar earn below their own department's average."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "In standard SQL, what does this query return? Sample tables. Department(dept_id, dept_name): (1, HR), (2, IT), (3, Sales). Employee(name, dept_id, salary): Ali 2 50000, Sara 2 70000, Omar 1 40000, Zoya NULL 30000, Hina 1 45000.",
+      "code": "SELECT dept_name FROM Department\nWHERE dept_id <> ANY (SELECT dept_id FROM Employee WHERE salary >= 45000)\nORDER BY dept_name;",
+      "lang": "sql",
+      "options": {
+        "A": "HR, IT, Sales",
+        "B": "Sales",
+        "C": "HR, Sales",
+        "D": "IT, Sales"
+      },
+      "answer": "A",
+      "explanation": "The list is (2, 2, 1) from Ali, Sara and Hina. <> ANY is TRUE if dept_id differs from at least one value. HR (1) differs from 2: TRUE. IT (2) differs from 1: TRUE. Sales (3) differs from both: TRUE. All three come back. <> ANY is not NOT IN; NOT IN is <> ALL.",
+      "why": {
+        "A": "Correct: each dept_id differs from at least one value in (2, 2, 1).",
+        "B": "Sales alone is the NOT IN (<> ALL) answer, not <> ANY.",
+        "C": "IT (2) still differs from Hina's 1, so IT passes too.",
+        "D": "HR (1) still differs from 2, so HR passes too."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "In standard SQL, what does this query return? Tables. Category(cat_id, cat_name): (1, Books), (2, Toys), (3, Games). Product(pname, cat_id, price): Atlas 1 1200, Novel 1 800, Diary 1 400, Kite 2 600, Robot 2 3000, GiftCard NULL 1000.",
+      "code": "SELECT cat_name FROM Category\nWHERE cat_id > ALL (SELECT cat_id FROM Product WHERE price < 1100);",
+      "lang": "sql",
+      "options": {
+        "A": "Games",
+        "B": "No rows",
+        "C": "Toys, Games",
+        "D": "Books, Toys, Games"
+      },
+      "answer": "B",
+      "explanation": "Products under 1100 are Novel (1), Diary (1), Kite (2) and GiftCard (NULL), so the list is (1, 1, 2, NULL). For Games, 3 > 1 and 3 > 2 are TRUE but 3 > NULL is unknown, so > ALL is unknown, not TRUE. Books and Toys fail outright. No row passes.",
+      "why": {
+        "A": "Games beats 1 and 2, but 3 > NULL is unknown, so ALL is not TRUE.",
+        "B": "Correct: the NULL makes > ALL unknown even for Games.",
+        "C": "Toys (2) is not greater than 2, so it fails even without the NULL.",
+        "D": "Books (1) is not greater than 1; this ignores the comparison entirely."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A student meant to list employees earning more than their own department's average. What does this SQL query actually return? Sample tables. Department(dept_id, dept_name): (1, HR), (2, IT), (3, Sales). Employee(name, dept_id, salary): Ali 2 50000, Sara 2 70000, Omar 1 40000, Zoya NULL 30000, Hina 1 45000.",
+      "code": "SELECT name FROM Employee e\nWHERE salary > (SELECT AVG(salary) FROM Employee WHERE dept_id = dept_id)\nORDER BY name;",
+      "lang": "sql",
+      "options": {
+        "A": "Hina, Sara",
+        "B": "Ali, Sara",
+        "C": "Sara",
+        "D": "No rows"
+      },
+      "answer": "C",
+      "explanation": "Inside the subquery, an unqualified dept_id refers to the nearest table, the inner Employee. So dept_id = dept_id compares a row with itself: TRUE for the four non-NULL rows and unknown for Zoya. The subquery is not correlated at all; it averages 50000, 70000, 40000, 45000 = 51250. Only Sara (70000) is above that. The fix is WHERE dept_id = e.dept_id.",
+      "why": {
+        "A": "Hina, Sara is the intended result, which needs dept_id = e.dept_id.",
+        "B": "Ali, Sara uses the overall average 47000, but Zoya's row is filtered out.",
+        "C": "Correct: the inner average is 51250 over non-NULL rows; only Sara beats it.",
+        "D": "Comparing a column with itself is legal SQL, not an error or empty result."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Customer has 10,000 rows and Orders has 50,000 rows, with no index. Version 1 uses a correlated subquery that scans all of Orders once for each customer. Version 2 scans Orders only once (for example, a hash join). About how many Orders rows does each version read?",
+      "options": {
+        "A": "About 60 thousand in both versions",
+        "B": "About 500 million in both versions",
+        "C": "About 50 thousand versus 10 thousand",
+        "D": "About 500 million versus about 50 thousand"
+      },
+      "answer": "D",
+      "explanation": "Version 1: 10,000 customers x 50,000 order rows each = 500,000,000 rows read. Version 2: Orders is read once = 50,000 rows. That factor of 10,000 is why optimisers try to rewrite correlated subqueries as joins, and why an index on Orders.cid helps so much.",
+      "why": {
+        "A": "60 thousand adds the table sizes, which fits only the single-pass version.",
+        "B": "A single pass reads Orders once, not once per customer.",
+        "C": "10 thousand is the Customer count; Version 2 still reads all of Orders.",
+        "D": "Correct: 10,000 x 50,000 = 500 million versus one pass of 50,000."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Orders.cid allows NULLs (walk-in sales). A report must list customers who have never ordered. Which approach is the safest, and why?",
+      "options": {
+        "A": "NOT EXISTS with o.cid = c.cid, since a NULL cid cannot hide every row",
+        "B": "NOT IN (SELECT cid FROM Orders), since it is the shortest correct form",
+        "C": "<> ANY (SELECT cid FROM Orders), since it means 'equal to none of them'",
+        "D": "IN (SELECT cid FROM Orders WHERE cid IS NULL), as it targets the gaps"
+      },
+      "answer": "A",
+      "explanation": "With a NULL in Orders.cid, NOT IN becomes c.cid <> ... AND c.cid <> NULL, which is never TRUE, so it returns nothing. NOT EXISTS tests each customer for matching rows, and a NULL cid simply never matches, so customers without orders are returned correctly. (NOT IN with WHERE cid IS NOT NULL inside also works.)",
+      "why": {
+        "A": "Correct: NOT EXISTS is not affected by NULLs in the inner column.",
+        "B": "One NULL in the list makes NOT IN unknown for every row: no rows at all.",
+        "C": "<> ANY is TRUE if the cid differs from just one value, so almost all pass.",
+        "D": "Customer cids are never equal to NULL, so this returns no one."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Which SQL query is a correct join rewrite of this correlated query, returning the same rows for any data?",
+      "code": "SELECT pname FROM Product p\nWHERE price > (SELECT AVG(price) FROM Product WHERE cat_id = p.cat_id);",
+      "lang": "sql",
+      "options": {
+        "A": "SELECT p.pname FROM Product p JOIN (SELECT cat_id, AVG(price) AS a FROM Product GROUP BY cat_id) g ON g.cat_id <> p.cat_id WHERE p.price > g.a;",
+        "B": "SELECT p.pname FROM Product p JOIN (SELECT cat_id, AVG(price) AS a FROM Product GROUP BY cat_id) g ON g.cat_id = p.cat_id WHERE p.price > g.a;",
+        "C": "SELECT pname FROM Product GROUP BY cat_id, pname, price HAVING price > AVG(price);",
+        "D": "SELECT p.pname FROM Product p LEFT JOIN (SELECT cat_id, AVG(price) AS a FROM Product GROUP BY cat_id) g ON g.cat_id = p.cat_id WHERE p.price > g.a OR g.a IS NULL;"
+      },
+      "answer": "B",
+      "explanation": "Compute each category's average once in a derived table, then join every product to its own category's row and compare. The inner join also drops products with a NULL cat_id, just as the correlated version does (its inner average is NULL). The <> join compares with other categories, the HAVING version makes each group a single product (price is never above its own average), and the LEFT JOIN with OR g.a IS NULL wrongly keeps NULL-category products.",
+      "why": {
+        "A": "<> pairs each product with OTHER categories' averages.",
+        "B": "Correct: one average per category, joined on the same category.",
+        "C": "Grouping by pname and price makes each group one product, so nothing passes.",
+        "D": "OR g.a IS NULL keeps NULL-category products that the original drops."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "What does this SQL query return? Tables. Student(sid, sname): (1, Ahmed), (2, Bushra), (3, Kamran). Course(code): DB, OS, CN. Takes(sid, code): (1, DB), (1, OS), (1, CN), (2, DB), (2, OS), (3, DB), (3, CN).",
+      "code": "SELECT sname FROM Student s\nWHERE NOT EXISTS (\n  SELECT 1 FROM Course c\n  WHERE NOT EXISTS (\n    SELECT 1 FROM Takes t WHERE t.sid = s.sid AND t.code = c.code))\nORDER BY sname;",
+      "lang": "sql",
+      "options": {
+        "A": "Ahmed, Bushra, Kamran",
+        "B": "Bushra, Kamran",
+        "C": "Ahmed",
+        "D": "No rows"
+      },
+      "answer": "C",
+      "explanation": "Read it as 'students for whom there is no course that they do not take', i.e. students who take every course (relational division). Ahmed takes DB, OS and CN: no missing course, so he is returned. Bushra is missing CN and Kamran is missing OS, so for them the middle query finds a course and NOT EXISTS is FALSE.",
+      "why": {
+        "A": "That is 'takes at least one course', which needs a single EXISTS.",
+        "B": "Bushra and Kamran are the students who MISS some course.",
+        "C": "Correct: only Ahmed takes all three courses.",
+        "D": "The two NOTs do not cancel into nothing; they express 'for all'."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "In standard SQL (for example PostgreSQL), what happens when this query runs? Tables. Customer(cid, cname): (1, Asad), (2, Bilal), (3, Fatima), (4, Nida). Orders(oid, cid, amount): (10, 1, 500), (11, 1, 700), (12, 2, 300), (13, NULL, 900).",
+      "code": "SELECT cname,\n       (SELECT amount FROM Orders o WHERE o.cid = c.cid) AS amt\nFROM Customer c;",
+      "lang": "sql",
+      "options": {
+        "A": "Asad appears twice, once for each of his orders",
+        "B": "Asad's cell shows 500, the first of his two order amounts",
+        "C": "Asad shows 1200, his two amounts added together",
+        "D": "An error, since for Asad the subquery returns two rows"
+      },
+      "answer": "D",
+      "explanation": "A subquery in the SELECT list must be scalar. For Bilal it returns 300 and for Fatima and Nida no row (NULL), but for Asad it returns 500 and 700. Standard SQL raises 'more than one row returned by a subquery used as an expression'. (SQLite is lenient and quietly uses the first row, which hides the bug.)",
+      "why": {
+        "A": "A scalar subquery cannot multiply outer rows; that is what a join does.",
+        "B": "Using the first row is SQLite's lenient behaviour, not standard SQL.",
+        "C": "Nothing adds the amounts; that would need SUM(amount) in the subquery.",
+        "D": "Correct: two rows for Asad break the scalar rule, so the query fails."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "What does this SQL query return? Tables. Customer(cid, cname): (1, Asad), (2, Bilal), (3, Fatima), (4, Nida). Orders(oid, cid, amount): (10, 1, 500), (11, 1, 700), (12, 2, 300), (13, NULL, 900).",
+      "code": "SELECT cname FROM Customer c\nWHERE (SELECT SUM(amount) FROM Orders o WHERE o.cid = c.cid) < 1000\nORDER BY cname;",
+      "lang": "sql",
+      "options": {
+        "A": "Bilal",
+        "B": "Bilal, Fatima, Nida",
+        "C": "Asad, Bilal",
+        "D": "Fatima, Nida"
+      },
+      "answer": "A",
+      "explanation": "Per customer totals: Asad 500 + 700 = 1200 (not < 1000), Bilal 300 (passes). Fatima and Nida have no orders, and SUM over no rows is NULL, not 0. NULL < 1000 is unknown, so they are dropped. To include them, write COALESCE((SELECT SUM(...)), 0) < 1000.",
+      "why": {
+        "A": "Correct: only Bilal's 300 is below 1000; the others give 1200 or NULL.",
+        "B": "SUM of no rows is NULL, not 0, so Fatima and Nida fail the test.",
+        "C": "Asad's total is 1200; each order alone is under 1000, but SUM adds them.",
+        "D": "These two have NULL totals, and NULL < 1000 is unknown, not TRUE."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Department 3 (Sales) has no employees. In standard SQL, how many rows does each query return? Sample tables. Department(dept_id, dept_name): (1, HR), (2, IT), (3, Sales). Employee(name, dept_id, salary): Ali 2 50000, Sara 2 70000, Omar 1 40000, Zoya NULL 30000, Hina 1 45000.",
+      "code": "-- Query A\nSELECT name FROM Employee WHERE salary > ALL (SELECT salary FROM Employee WHERE dept_id = 3);\n-- Query B\nSELECT name FROM Employee WHERE salary > (SELECT MAX(salary) FROM Employee WHERE dept_id = 3);",
+      "lang": "sql",
+      "options": {
+        "A": "Both queries return 0 rows",
+        "B": "A returns 5 rows, B returns 0 rows",
+        "C": "Both queries return 5 rows",
+        "D": "A returns 0 rows, B returns 5 rows"
+      },
+      "answer": "B",
+      "explanation": "> ALL over an empty list is TRUE (no value breaks the rule), so A returns all 5 employees. In B, MAX over no rows is NULL, and salary > NULL is unknown, so B returns nothing. '> ALL equals > MAX' holds only when the list is non-empty and has no NULLs.",
+      "why": {
+        "A": "> ALL is vacuously TRUE on an empty list, so A keeps everyone.",
+        "B": "Correct: an empty ALL is TRUE, but MAX of nothing is NULL.",
+        "C": "MAX of an empty set is NULL, and salary > NULL is never TRUE.",
+        "D": "This swaps the two results: the empty list helps ALL, not MAX."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "What does this SQL query return? Tables. Student(sid, sname): (1, Ahmed), (2, Bushra), (3, Kamran). Course(code): DB, OS, CN. Takes(sid, code): (1, DB), (1, OS), (1, CN), (2, DB), (2, OS), (3, DB), (3, CN).",
+      "code": "SELECT sname FROM Student\nWHERE sid IN (SELECT sid FROM Takes\n              WHERE code IN (SELECT code FROM Takes\n                             WHERE sid = (SELECT sid FROM Student WHERE sname = 'Kamran')))\nORDER BY sname;",
+      "lang": "sql",
+      "options": {
+        "A": "Ahmed, Bushra",
+        "B": "Ahmed, Kamran",
+        "C": "Ahmed, Bushra, Kamran",
+        "D": "Ahmed"
+      },
+      "answer": "C",
+      "explanation": "Innermost first: Kamran's sid is 3. Next, Kamran's courses are DB and CN. Next, the students taking DB or CN are 1, 2 and 3 (Bushra takes DB). The outer query returns all three names. Kamran is included because nothing excludes him, and IN needs only one shared course, not all of them.",
+      "why": {
+        "A": "Nothing in the query removes Kamran himself; that needs sid <> 3.",
+        "B": "This reads IN as 'takes all of Kamran's courses', but one shared course is enough.",
+        "C": "Correct: everyone takes DB or CN, Kamran included.",
+        "D": "This both drops Kamran and demands every one of his courses."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "What does this SQL query return? Tables. Category(cat_id, cat_name): (1, Books), (2, Toys), (3, Games). Product(pname, cat_id, price): Atlas 1 1200, Novel 1 800, Diary 1 400, Kite 2 600, Robot 2 3000, GiftCard NULL 1000.",
+      "code": "SELECT pname FROM Product p\nWHERE (SELECT COUNT(*) FROM Product q\n       WHERE q.cat_id = p.cat_id AND q.price > p.price) < 2\nORDER BY pname;",
+      "lang": "sql",
+      "options": {
+        "A": "Atlas, Kite, Novel, Robot",
+        "B": "Atlas, Robot",
+        "C": "Atlas, Diary, Kite, Novel, Robot",
+        "D": "Atlas, GiftCard, Kite, Novel, Robot"
+      },
+      "answer": "D",
+      "explanation": "For each product, count pricier products in the same category; keep it if fewer than 2 (a top-2 per category). Books: Atlas has 0, Novel 1, Diary 2, so Atlas and Novel stay. Toys: Robot 0 and Kite 1, both stay. GiftCard: q.cat_id = NULL matches nothing, so COUNT(*) is 0 and 0 < 2 keeps it. COUNT gives 0, not NULL, so the NULL row slips through.",
+      "why": {
+        "A": "GiftCard's count is 0 (COUNT never gives NULL), and 0 < 2 is TRUE.",
+        "B": "This is the top 1 per category, which would need < 1.",
+        "C": "Diary has two pricier books (Atlas, Novel), so 2 < 2 fails.",
+        "D": "Correct: the top two of each category, plus GiftCard with a count of 0."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "The query is meant to list departments where every employee earns at least 45000. What does it return? Sample tables. Department(dept_id, dept_name): (1, HR), (2, IT), (3, Sales). Employee(name, dept_id, salary): Ali 2 50000, Sara 2 70000, Omar 1 40000, Zoya NULL 30000, Hina 1 45000.",
+      "code": "SELECT dept_name FROM Department d\nWHERE NOT EXISTS (SELECT 1 FROM Employee e\n                  WHERE e.dept_id = d.dept_id AND e.salary < 45000)\nORDER BY dept_name;",
+      "lang": "sql",
+      "options": {
+        "A": "IT, Sales",
+        "B": "IT",
+        "C": "HR, IT",
+        "D": "Sales"
+      },
+      "answer": "A",
+      "explanation": "NOT EXISTS keeps a department when no employee of it earns below 45000. HR has Omar (40000), so HR is dropped. IT's employees earn 50000 and 70000, so IT stays. Sales has no employees at all, so there is nobody below 45000 and it stays too: 'every employee' is vacuously true for an empty department.",
+      "why": {
+        "A": "Correct: IT passes, and empty Sales passes vacuously.",
+        "B": "Sales has no employee below 45000 because it has no employees at all.",
+        "C": "Omar earns 40000 in HR, so HR has someone below 45000.",
+        "D": "IT has nobody below 45000, so it is kept as well."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "In relational-algebra terms, WHERE EXISTS (a subquery correlated on a matching key) computes which operation?",
+      "options": {
+        "A": "A natural join: each outer row paired with every one of its matches",
+        "B": "A semi-join: outer rows that have at least one match",
+        "C": "A Cartesian product of the outer and inner tables",
+        "D": "A set difference: outer rows that have no match"
+      },
+      "answer": "B",
+      "explanation": "EXISTS keeps each outer row that has at least one matching inner row, and returns each such row once, with only the outer columns. That is a semi-join. NOT EXISTS is the opposite, an anti-join (outer rows with no match), which is like a set difference.",
+      "why": {
+        "A": "A join repeats the outer row per match and adds inner columns; EXISTS does not.",
+        "B": "Correct: keep outer rows with a match, once each, outer columns only.",
+        "C": "A Cartesian product pairs every row with every row, with no matching.",
+        "D": "Rows with no match are what NOT EXISTS (an anti-join) returns."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this SQL query runs? Tables. Category(cat_id, cat_name): (1, Books), (2, Toys), (3, Games). Product(pname, cat_id, price): Atlas 1 1200, Novel 1 800, Diary 1 400, Kite 2 600, Robot 2 3000, GiftCard NULL 1000.",
+      "code": "SELECT cat_id FROM Product\nWHERE AVG(price) > (SELECT AVG(price) FROM Product)\nGROUP BY cat_id;",
+      "lang": "sql",
+      "options": {
+        "A": "It returns 2, the only category above average",
+        "B": "An error: GROUP BY must come before WHERE here",
+        "C": "An error: an aggregate cannot be used in WHERE",
+        "D": "It returns 1, 2 and NULL, one row per category"
+      },
+      "answer": "C",
+      "explanation": "WHERE filters single rows before grouping, so it cannot use AVG, which needs a whole group. The DBMS rejects the query (for example 'misuse of aggregate' or 'aggregate functions are not allowed in WHERE'). Move the test to HAVING AVG(price) > (SELECT AVG(price) FROM Product), which returns 2.",
+      "why": {
+        "A": "2 is what the HAVING version returns; this version does not run.",
+        "B": "WHERE before GROUP BY is the correct order; the order is not the problem.",
+        "C": "Correct: aggregates belong in HAVING, which runs after grouping.",
+        "D": "The query fails, so no rows are returned at all."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "In standard SQL, what does this query return? Tables. Category(cat_id, cat_name): (1, Books), (2, Toys), (3, Games). Product(pname, cat_id, price): Atlas 1 1200, Novel 1 800, Diary 1 400, Kite 2 600, Robot 2 3000, GiftCard NULL 1000.",
+      "code": "SELECT pname FROM Product\nWHERE price < ALL (SELECT price FROM Product WHERE cat_id = 2)\nORDER BY pname;",
+      "lang": "sql",
+      "options": {
+        "A": "Atlas, Diary, GiftCard, Kite, Novel",
+        "B": "Diary, Kite",
+        "C": "Atlas, Diary, GiftCard, Novel",
+        "D": "Diary"
+      },
+      "answer": "D",
+      "explanation": "The Toys prices are (600, 3000). < ALL means cheaper than every one of them, i.e. below the minimum 600. Only Diary (400) qualifies. Kite (600) is not below 600.",
+      "why": {
+        "A": "This is < ANY (below the maximum 3000): every product except Robot.",
+        "B": "Kite's 600 is not less than 600; this treats < as <=.",
+        "C": "This is < ANY with the Toys themselves removed, still not < ALL.",
+        "D": "Correct: only 400 is below both 600 and 3000."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Both queries are meant to count orders per customer. What do they show for Fatima, who has no orders? Tables. Customer(cid, cname): (1, Asad), (2, Bilal), (3, Fatima), (4, Nida). Orders(oid, cid, amount): (10, 1, 500), (11, 1, 700), (12, 2, 300), (13, NULL, 900).",
+      "code": "-- Query A\nSELECT cname, (SELECT COUNT(*) FROM Orders o WHERE o.cid = c.cid) FROM Customer c;\n-- Query B\nSELECT c.cname, COUNT(*) FROM Customer c LEFT JOIN Orders o ON o.cid = c.cid\nGROUP BY c.cid, c.cname;",
+      "lang": "sql",
+      "options": {
+        "A": "A shows 0, B shows 1",
+        "B": "Both queries show 0",
+        "C": "A shows NULL, B shows 0",
+        "D": "Both queries show 1"
+      },
+      "answer": "A",
+      "explanation": "In A the scalar subquery counts Fatima's orders: none, so 0. In B the LEFT JOIN keeps Fatima as one row with NULLs in the Orders columns, and COUNT(*) counts that row, giving 1. The fix for B is COUNT(o.oid), which ignores the NULL and gives 0.",
+      "why": {
+        "A": "Correct: A counts no orders; B's COUNT(*) counts the NULL-padded row.",
+        "B": "B's LEFT JOIN creates one row for Fatima, and COUNT(*) counts it.",
+        "C": "COUNT(*) returns 0 for no rows, never NULL.",
+        "D": "A counts real order rows only, and Fatima has none."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "What does this SQL query return? Sample tables. Department(dept_id, dept_name): (1, HR), (2, IT), (3, Sales). Employee(name, dept_id, salary): Ali 2 50000, Sara 2 70000, Omar 1 40000, Zoya NULL 30000, Hina 1 45000.",
+      "code": "SELECT name FROM Employee\nWHERE (dept_id, salary) IN (SELECT dept_id, MIN(salary)\n                            FROM Employee GROUP BY dept_id)\nORDER BY name;",
+      "lang": "sql",
+      "options": {
+        "A": "Ali, Omar, Zoya",
+        "B": "Ali, Omar",
+        "C": "Zoya",
+        "D": "Hina, Sara"
+      },
+      "answer": "B",
+      "explanation": "The row subquery returns one (dept_id, lowest salary) pair per group: (1, 40000), (2, 50000), (NULL, 30000). Omar matches (1, 40000) and Ali matches (2, 50000). Zoya's pair is (NULL, 30000), but NULL = NULL is unknown, so the pair never equals anything and Zoya is excluded.",
+      "why": {
+        "A": "Zoya's (NULL, 30000) cannot match, because NULL = NULL is unknown.",
+        "B": "Correct: Omar and Ali are their departments' lowest earners.",
+        "C": "Zoya has the lowest salary overall, but the test is per department pair.",
+        "D": "Hina and Sara are the HIGHEST earners; that would need MAX."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A report must list every product with its category name, and GiftCard (cat_id NULL) must still appear. Which SQL query meets this? Tables. Category(cat_id, cat_name): (1, Books), (2, Toys), (3, Games). Product(pname, cat_id, price): Atlas 1 1200, Novel 1 800, Diary 1 400, Kite 2 600, Robot 2 3000, GiftCard NULL 1000.",
+      "options": {
+        "A": "SELECT pname FROM Product WHERE cat_id IN (SELECT cat_id FROM Category WHERE cat_name IS NOT NULL);",
+        "B": "SELECT p.pname, c.cat_name FROM Product p JOIN Category c ON c.cat_id = p.cat_id;",
+        "C": "SELECT pname, (SELECT cat_name FROM Category c WHERE c.cat_id = p.cat_id) FROM Product p;",
+        "D": "SELECT pname FROM Product p WHERE EXISTS (SELECT 1 FROM Category c WHERE c.cat_id = p.cat_id);"
+      },
+      "answer": "C",
+      "explanation": "A scalar subquery in the SELECT list adds a column and never removes outer rows. For GiftCard it finds no category and yields NULL, so all six products appear, each with its category name (GiftCard with NULL). The IN, inner JOIN and EXISTS versions all drop GiftCard, and the IN and EXISTS versions do not show the name at all.",
+      "why": {
+        "A": "IN drops GiftCard (NULL matches nothing) and shows no category name.",
+        "B": "An inner join drops products with no matching category, like GiftCard.",
+        "C": "Correct: every product is kept, and GiftCard simply gets NULL.",
+        "D": "EXISTS drops GiftCard and shows no category name either."
+      },
+      "topic": "Subqueries"
+    },
+    {
+      "id": "s07-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "After these SQL statements run, what does the SELECT print? Sample tables. Department(dept_id, dept_name): (1, HR), (2, IT), (3, Sales). Employee(name, dept_id, salary): Ali 2 50000, Sara 2 70000, Omar 1 40000, Zoya NULL 30000, Hina 1 45000. Total salary before: 235000.",
+      "code": "UPDATE Employee SET salary = salary + 5000\nWHERE salary < (SELECT AVG(salary) FROM Employee);\nSELECT SUM(salary) FROM Employee;",
+      "lang": "sql",
+      "options": {
+        "A": "245000",
+        "B": "235000",
+        "C": "255000",
+        "D": "250000"
+      },
+      "answer": "D",
+      "explanation": "The non-correlated subquery is evaluated on the data as it was before the update: 235000 / 5 = 47000. Salaries below 47000 are Omar (40000), Zoya (30000) and Hina (45000), so three raises of 5000 are added: 235000 + 15000 = 250000.",
+      "why": {
+        "A": "245000 uses the median 45000, which leaves Hina out.",
+        "B": "A table may be read in a subquery of its own UPDATE; rows do change.",
+        "C": "255000 raises everyone below the maximum, i.e. all except Sara.",
+        "D": "Correct: three salaries are below 47000, adding 15000 in total."
+      },
+      "topic": "Subqueries"
+    }
+  ]
+}

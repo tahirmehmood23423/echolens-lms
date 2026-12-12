@@ -18,22 +18,42 @@ const store = require('./store');
 const mailer = require('./mailer');
 const {
   Users, Courses, Batches, Enrollments, Sessions, Lessons, Assignments, Submissions, Announcements, Admin,
-  coursesForUser, canManageBatch, announcementRecipients, courseReport, gemsForStudentInBatch, totalGemsForStudent,
+  coursesForUser, canManageBatch, canOpenFile, announcementRecipients, courseReport, gemsForStudentInBatch, totalGemsForStudent,
   studentLeaderboard, courseLeaderboard, gemLevel,
 } = store;
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const JWT_SECRET = process.env.JWT_SECRET || 'echolens-dev-secret-change-in-production';
 const COOKIE = 'el_token';
 const isProd = process.env.NODE_ENV === 'production';
+
+// Login tokens are signed with JWT_SECRET. There is no built-in fallback: a
+// fixed default would let anyone who has read this code forge a login.
+const PLACEHOLDER_SECRET = 'change-this-to-a-long-random-string'; // the value in .env.example
+let JWT_SECRET = (process.env.JWT_SECRET || '').trim();
+if (!JWT_SECRET || JWT_SECRET === PLACEHOLDER_SECRET) {
+  if (isProd) {
+    console.error('[auth] JWT_SECRET is missing (or still the example value). Set it to a long random string, e.g.:');
+    console.error('       node -e "console.log(require(\'crypto\').randomBytes(48).toString(\'hex\'))"');
+    process.exit(1);
+  }
+  JWT_SECRET = require('crypto').randomBytes(48).toString('hex');
+  console.warn('[auth] JWT_SECRET is not set - using a temporary random secret. Everyone is signed out when the server restarts.');
+} else if (JWT_SECRET.length < 32) {
+  if (isProd) {
+    console.error('[auth] JWT_SECRET is shorter than 32 characters, which is too easy to guess. Use a long random string.');
+    process.exit(1);
+  }
+  console.warn('[auth] JWT_SECRET is shorter than 32 characters. Use a longer random string before going live.');
+}
 
 const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(__dirname, 'uploads');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 const upload = multer({
   storage: multer.diskStorage({
     destination: (req, file, cb) => cb(null, UPLOAD_DIR),
-    filename: (req, file, cb) => cb(null, Date.now() + '-' + file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_')),
+    // The random part keeps two uploads with the same name in the same millisecond apart.
+    filename: (req, file, cb) => cb(null, Date.now() + '-' + require('crypto').randomBytes(6).toString('hex') + '-' + file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_')),
   }),
   limits: { fileSize: 50 * 1024 * 1024 },
 });
@@ -53,6 +73,9 @@ function manageBatch(req, res, next) {
   if (!canManageBatch(req.user, b)) return res.status(403).json({ error: 'You cannot manage this course.' });
   req.batch = b; next();
 }
+// Links to /uploads/ may only come from a real upload, so nobody can point a
+// course at a file that belongs to another course or another student.
+const pastesUploadLink = (v) => typeof v === 'string' && /^\s*(https?:\/\/[^/]*)?\/+uploads\//i.test(v);
 const isEmail = (s) => typeof s === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
 
 /* ------------------------------- auth API ------------------------------- */
@@ -150,6 +173,7 @@ app.post('/api/courses/:id/sessions', authRequired, manageBatch, (req, res) => {
 });
 app.post('/api/courses/:id/lessons', authRequired, manageBatch, upload.single('file'), (req, res) => {
   const b = req.body || {}; if (!b.title) return res.status(400).json({ error: 'Title is required.' });
+  if (!req.file && pastesUploadLink(b.url)) return res.status(400).json({ error: 'Upload the file itself instead of pasting a link to an uploaded file.' });
   if (req.file) b.url = '/uploads/' + req.file.filename;
   res.json({ id: Lessons.create({ ...b, course_id: req.batch.course_id, batch_id: req.batch.id }) });
 });
@@ -157,6 +181,7 @@ app.post('/api/courses/:id/lessons/:lid/delete', authRequired, manageBatch, (req
 
 app.post('/api/courses/:id/assignments', authRequired, manageBatch, upload.single('file'), (req, res) => {
   const b = req.body || {}; if (!b.title) return res.status(400).json({ error: 'Assignment title is required.' });
+  if (!req.file && pastesUploadLink(b.file_url)) return res.status(400).json({ error: 'Upload the file itself instead of pasting a link to an uploaded file.' });
   if (req.file) b.file_url = '/uploads/' + req.file.filename;
   res.json({ id: Assignments.create({ ...b, batch_id: req.batch.id, created_by: req.user.id }) });
 });
@@ -294,7 +319,25 @@ app.get('/api/admin/export/backup.json', authRequired, adminRequired, (req, res)
 });
 
 /* ------------------------------ static + pages -------------------------- */
-app.use('/uploads', express.static(UPLOAD_DIR));
+// Uploaded files are only served to signed-in people who belong to the course
+// the file is part of. The login cookie is sent automatically, so links and
+// the in-page viewer keep working for them.
+const INLINE_SAFE = /\.(pdf|png|jpe?g|gif|webp|bmp|mp4|webm|mov|mp3|wav|ogg|m4a|txt)$/i;
+app.get('/uploads/:file', authRequired, (req, res) => {
+  const name = path.basename(req.params.file);
+  if (name !== req.params.file || !canOpenFile(req.user, name)) return res.status(404).json({ error: 'File not found.' });
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  // Only show file types that cannot run scripts inside the viewer. Anything
+  // else (HTML, SVG and the like) is downloaded and sandboxed, so an uploaded
+  // page can never act as the teacher or admin who opens it.
+  if (!INLINE_SAFE.test(name)) { res.attachment(name); res.setHeader('Content-Security-Policy', 'sandbox'); }
+  res.sendFile(name, { root: UPLOAD_DIR, dotfiles: 'deny' }, (err) => {
+    if (!err || res.headersSent) return;
+    if (err.code === 'ENOENT' || err.status === 404) return res.status(404).json({ error: 'File not found.' });
+    console.error('[uploads] could not send', name, '-', err.code || err.message);
+    res.status(500).json({ error: 'Could not open this file right now. Please try again.' });
+  });
+});
 app.use(express.static(path.join(__dirname, 'public')));
 app.get('/dashboard', (req, res) => res.sendFile(path.join(__dirname, 'public', 'dashboard.html')));
 app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'login.html')));

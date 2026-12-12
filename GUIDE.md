@@ -8,7 +8,7 @@ This explains **how the data works** (users, courses, slides, assignments, submi
 
 ### Where the data lives
 
-All records are kept in a single file: **`echolens.json`** (its location is set by `DB_PATH`). Uploaded files (slides, assignment files, student submissions) are kept in the **`uploads/`** folder (set by `UPLOAD_DIR`). Only the file's link is stored in the database; the file itself sits in `uploads/`.
+All records are kept in a single file: **`echolens.json`** (its location is set by `DB_PATH`). Uploaded files (slides, assignment files, student submissions) are kept in the **`uploads/`** folder (set by `UPLOAD_DIR`). Only the file's link is stored in the database; the file itself sits in `uploads/`. Files are not public: the server only sends a file to a signed-in person who belongs to the course it is part of (a student's submission goes only to that student and the course's teacher and admins).
 
 You never edit `echolens.json` by hand — the app reads and writes it for you. But it is plain, readable JSON, which makes backups and inspection easy.
 
@@ -103,7 +103,7 @@ In the service's **Environment** section, add:
 | Key | Value |
 |---|---|
 | `NODE_ENV` | `production` |
-| `JWT_SECRET` | a long random string (see below) |
+| `JWT_SECRET` | a long random string (see below). **Required**, at least 32 characters: the app will not start without it. |
 | `APP_URL` | your Render URL, e.g. `https://echolens-lms.onrender.com` |
 | `DB_PATH` | `/data/echolens.json` |
 | `UPLOAD_DIR` | `/data/uploads` |
@@ -113,6 +113,8 @@ Generate a strong `JWT_SECRET` by running this on your computer and pasting the 
 ```
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
+
+Keep this value private and never commit it. If you change it later, everyone is signed out and simply signs in again.
 
 To send real emails, also add the SMTP variables from `.env.example` (Gmail needs an **App Password**, not your normal password). You can add these later; the app runs fine without them.
 

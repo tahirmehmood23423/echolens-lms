@@ -1,0 +1,1520 @@
+{
+  "course": "DS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s06-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In this C++ function, which part is the base case?",
+      "code": "int sumTo(int n) {\n    if (n == 0)\n        return 0;\n    return n + sumTo(n - 1);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "if (n == 0) return 0; it answers directly with no call",
+        "B": "return n + sumTo(n - 1); it is the line that ends the chain",
+        "C": "int sumTo(int n); the header is where every call starts",
+        "D": "sumTo(n - 1) on its own; it makes the problem smaller"
+      },
+      "answer": "A",
+      "explanation": "The base case is the input answered directly, without another recursive call. Here that is n == 0, which returns 0 at once. The line return n + sumTo(n - 1) is the recursive case: it shrinks n by 1 and calls the function again, moving toward the base case.",
+      "why": {
+        "A": "Correct: n == 0 returns an answer straight away, so the calls stop there.",
+        "B": "This line makes another call, so it is the recursive case, not the stop.",
+        "C": "The header only names the function and its parameter; it decides nothing.",
+        "D": "Shrinking n is the job of the recursive case; it does not stop the calls."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "void up(int n) {\n    if (n == 0) return;\n    up(n - 1);\n    cout << n << \" \";\n}\nint main() { up(4); }",
+      "lang": "cpp",
+      "options": {
+        "A": "4 3 2 1",
+        "B": "1 2 3 4",
+        "C": "0 1 2 3 4",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "The print comes after the recursive call, so nothing is printed on the way down. up(4) waits for up(3), which waits for up(2), then up(1), then up(0) returns at once. The waiting calls then finish in reverse order: up(1) prints 1, up(2) prints 2, up(3) prints 3, up(4) prints 4.",
+      "why": {
+        "A": "4 3 2 1 is what you get when the print comes before the call.",
+        "B": "Correct: printing after the call happens on the way back up, smallest first.",
+        "C": "up(0) returns before reaching cout, so 0 is never printed.",
+        "D": "Every pending call prints its own n when it resumes, not only the first."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int prodDigits(int n) {\n    if (n < 10) return n;\n    return (n % 10) * prodDigits(n / 10);\n}\nint main() { cout << prodDigits(234); }",
+      "lang": "cpp",
+      "options": {
+        "A": "9",
+        "B": "432",
+        "C": "24",
+        "D": "4"
+      },
+      "answer": "C",
+      "explanation": "n % 10 takes the last digit and n / 10 drops it. prodDigits(234) = 4 * prodDigits(23) = 4 * (3 * prodDigits(2)). prodDigits(2) hits the base case (2 < 10) and returns 2. Coming back: 3 * 2 = 6, then 4 * 6 = 24.",
+      "why": {
+        "A": "9 is the sum of the digits (2 + 3 + 4); this function multiplies them.",
+        "B": "432 is 234 with its digits reversed; the function returns one number, a product.",
+        "C": "Correct: 4 x 3 x 2 = 24.",
+        "D": "4 is only the last digit; the other digits are multiplied in on the way back."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "When the C++ call fact(3) runs fact(2), a new stack frame is pushed. What does that new frame hold?",
+      "options": {
+        "A": "A pointer to the single shared n that every call of fact updates",
+        "B": "A fresh copy of the machine code of fact, made just for this call",
+        "C": "Only the final answer, which is written once the base case is hit",
+        "D": "Its own copy of n, its locals and where to resume in fact(3)"
+      },
+      "answer": "D",
+      "explanation": "Every call gets its own frame on the call stack. The frame stores that call's parameters (here n = 2), its local variables and the return address, which says where to continue in the caller fact(3). That is why fact(3) still knows its own n = 3 when fact(2) returns.",
+      "why": {
+        "A": "If n were shared, fact(2) would overwrite fact(3)'s n and the result would be wrong.",
+        "B": "The function's code exists once in memory; only data is created per call.",
+        "C": "The frame exists from the moment of the call, long before any answer is known.",
+        "D": "Correct: parameters, locals and the return address are stored per call."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "fact(4) calls fact(3), which calls fact(2), which calls fact(1), the base case. In what order do these four calls return?",
+      "options": {
+        "A": "fact(1), fact(2), fact(3), fact(4)",
+        "B": "fact(4), fact(3), fact(2), fact(1)",
+        "C": "fact(4), fact(1), fact(2), fact(3)",
+        "D": "fact(2), fact(1), fact(3), fact(4)"
+      },
+      "answer": "A",
+      "explanation": "The call stack is LIFO: the last call pushed is the first to finish. fact(1) is pushed last, answers 1 and returns first. Then fact(2) can compute 2 * 1, then fact(3) computes 3 * 2, and fact(4), the first call made, finishes last with 4 * 6 = 24.",
+      "why": {
+        "A": "Correct: the last call made (the base case) returns first, the first call returns last.",
+        "B": "This is the order the calls are made, not the order they finish.",
+        "C": "fact(4) cannot finish first; it still needs the value of fact(3).",
+        "D": "fact(2) needs fact(1)'s answer, so it cannot return before fact(1)."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Which of these C++ return statements makes its recursive call a tail call?",
+      "options": {
+        "A": "return n * fact(n - 1);",
+        "B": "return gcd(b, a % b);",
+        "C": "return 1 + len(s + 1);",
+        "D": "return fib(n - 1) + fib(n - 2);"
+      },
+      "answer": "B",
+      "explanation": "A call is a tail call when nothing is left to do after it returns: its result is passed straight back. In return gcd(b, a % b) the value from gcd is returned unchanged. In the others, work remains after the call: a multiplication, an addition of 1, or a second call and an addition.",
+      "why": {
+        "A": "The multiplication by n must happen after fact(n - 1) returns.",
+        "B": "Correct: gcd's result is returned as it is, with no work left afterwards.",
+        "C": "1 is added to the result after len(s + 1) returns, so it is not the last action.",
+        "D": "After the first call, a second call and an addition still have to run."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A C++ function draw(n) stops when n == 0 and otherwise calls draw(n - 1) twice in its body. Which type of recursion is this?",
+      "options": {
+        "A": "Linear recursion",
+        "B": "Indirect recursion",
+        "C": "Tree recursion",
+        "D": "Tail recursion"
+      },
+      "answer": "C",
+      "explanation": "Two or more recursive calls in one invocation make the calls branch like a tree: draw(3) makes two draw(2) calls, each makes two draw(1) calls, and so on. Linear recursion has only one call per invocation, indirect recursion needs a second function, and a tail call must be the very last action.",
+      "why": {
+        "A": "Linear recursion makes exactly one recursive call each time, like fact.",
+        "B": "Indirect recursion goes through another function (A calls B, B calls A).",
+        "C": "Correct: two calls per invocation make a branching (tree) pattern of calls.",
+        "D": "With two calls, the first one cannot be the last action, so it is not all tail."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "void ping(int n);\nvoid pong(int n) { if (n > 0) { cout << \"o\"; ping(n - 1); } }\nvoid ping(int n) { if (n > 0) { cout << \"i\"; pong(n - 1); } }\nint main() { ping(5); }",
+      "lang": "cpp",
+      "options": {
+        "A": "iiiii",
+        "B": "ioio",
+        "C": "oioio",
+        "D": "ioioi"
+      },
+      "answer": "D",
+      "explanation": "This is indirect (mutual) recursion: ping calls pong and pong calls ping. ping(5) prints i, pong(4) prints o, ping(3) prints i, pong(2) prints o, ping(1) prints i, and pong(0) prints nothing because n > 0 fails. Output: ioioi.",
+      "why": {
+        "A": "ping does not call itself; it hands over to pong, which prints o.",
+        "B": "n = 1 still passes n > 0, so ping(1) prints a fifth letter.",
+        "C": "The first call is ping, so the output starts with i, not o.",
+        "D": "Correct: the two functions take turns for n = 5, 4, 3, 2, 1."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ function is called as fact(0)?",
+      "code": "int fact(int n) {\n    if (n == 1) return 1;\n    return n * fact(n - 1);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "n goes 0, -1, -2, ... and never equals 1, so the stack overflows",
+        "B": "It returns 1, because 0! is defined as 1 in mathematics",
+        "C": "It returns 0, because the first step is 0 * fact(-1)",
+        "D": "Compile error: a base case must be written as n == 0"
+      },
+      "answer": "A",
+      "explanation": "The base case only catches n == 1. Starting from 0 the calls are fact(-1), fact(-2), ... and n moves away from 1, so the base case is never reached. Each call adds a stack frame until the stack runs out and the program crashes. The fix is if (n <= 1) return 1;",
+      "why": {
+        "A": "Correct: 0 skips past the only stopping value, so the recursion never ends.",
+        "B": "The maths says 0! = 1, but this code only stops at n == 1.",
+        "C": "0 * fact(-1) can only be worked out after fact(-1) returns, which never happens.",
+        "D": "The compiler accepts any condition; it cannot check that recursion ends."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A Tower of Hanoi game has 8 disks. A robot makes one move per second and always uses the minimum number of moves. How long does it take?",
+      "options": {
+        "A": "256 seconds (4 min 16 s)",
+        "B": "255 seconds (4 min 15 s)",
+        "C": "64 seconds (1 min 4 s)",
+        "D": "15 seconds (2n - 1 moves)"
+      },
+      "answer": "B",
+      "explanation": "The minimum number of moves for n disks is 2^n - 1. For n = 8 that is 2^8 - 1 = 256 - 1 = 255 moves. At one move per second that is 255 s, which is 4 minutes (240 s) and 15 seconds.",
+      "why": {
+        "A": "256 is 2^8; the formula subtracts 1.",
+        "B": "Correct: 2^8 - 1 = 255 moves, one per second.",
+        "C": "64 is 8 squared; the move count grows as a power of 2, not a square.",
+        "D": "2n - 1 is linear; Hanoi needs 2^n - 1, which is far larger for 8 disks."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Using int gcd(int a, int b) { return b == 0 ? a : gcd(b, a % b); }, what is the first recursive call made by gcd(12, 30)?",
+      "options": {
+        "A": "gcd(12, 18)",
+        "B": "gcd(30, 6)",
+        "C": "gcd(30, 12)",
+        "D": "gcd(18, 12)"
+      },
+      "answer": "C",
+      "explanation": "b is 30, not 0, so the function calls gcd(b, a % b) = gcd(30, 12 % 30). When the left number is smaller, 12 % 30 is just 12. So the first call simply swaps the two numbers. The chain then goes gcd(12, 6), gcd(6, 0) and returns 6.",
+      "why": {
+        "A": "18 is 30 - 12; Euclid's rule uses the remainder a % b, not b - a.",
+        "B": "6 is the final answer, reached two calls later, not in the first call.",
+        "C": "Correct: 12 % 30 = 12, so the call is gcd(30, 12), a swap.",
+        "D": "This uses the difference and keeps the order; the code uses (b, a % b)."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A for loop computes n! with O(1) extra memory. How much stack memory does the recursive fact(n) from the chapter use?",
+      "options": {
+        "A": "O(1), the same amount as the loop",
+        "B": "O(log n), since n shrinks on each call",
+        "C": "O(n²), as each frame copies the ones below",
+        "D": "O(n), one frame for each pending call"
+      },
+      "answer": "D",
+      "explanation": "fact(n) calls fact(n - 1), and so on down to fact(1). All these calls are waiting at the same time, so n frames sit on the stack at the deepest point. Space grows in proportion to n: O(n). n goes down by 1 each time, not by half, so it is not O(log n).",
+      "why": {
+        "A": "The loop reuses one variable; recursion keeps a frame per waiting call.",
+        "B": "log n needs n to halve each call; here it only drops by 1.",
+        "C": "Frames do not copy each other; each holds only its own n and return address.",
+        "D": "Correct: n calls are pending together, each with its own frame."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C program print?",
+      "code": "#include <stdio.h>\nint len(const char *s) {\n    if (*s == '\\0') return 0;\n    return 1 + len(s + 1);\n}\nint main(void) { printf(\"%d\", len(\"stack\")); }",
+      "lang": "c",
+      "options": {
+        "A": "5",
+        "B": "6",
+        "C": "4",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": "Each call looks at one character. If it is not the end marker '\\0', it counts 1 and moves the pointer to the next character (s + 1). For \"stack\" there are 5 real characters, then the sixth call sees '\\0' and returns 0. Total: 1 + 1 + 1 + 1 + 1 + 0 = 5.",
+      "why": {
+        "A": "Correct: five letters each add 1; the '\\0' call adds 0.",
+        "B": "6 counts the '\\0' as well, but the base case returns 0 for it.",
+        "C": "4 misses one letter; every character before '\\0' adds 1.",
+        "D": "0 would need the base case to be hit at once; 's' is not '\\0'."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int sumArr(int a[], int n) {\n    if (n == 0) return 0;\n    return a[n - 1] + sumArr(a, n - 1);\n}\nint main() {\n    int a[] = {4, 7, 1, 8};\n    cout << sumArr(a, 3);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "20",
+        "B": "12",
+        "C": "16",
+        "D": "11"
+      },
+      "answer": "B",
+      "explanation": "n is the number of elements to add, counted from the front. sumArr(a, 3) = a[2] + sumArr(a, 2) = 1 + (a[1] + sumArr(a, 1)) = 1 + (7 + (a[0] + sumArr(a, 0))) = 1 + 7 + 4 + 0 = 12. The last element 8 is never looked at.",
+      "why": {
+        "A": "20 adds all four elements; n = 3 covers only a[0] to a[2].",
+        "B": "Correct: only the first three elements are added: 4 + 7 + 1 = 12.",
+        "C": "16 adds the last three (7 + 1 + 8); the code starts from a[n - 1] = a[2].",
+        "D": "11 adds only two elements; sumArr(a, 3) makes three additions before n hits 0."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int calls = 0;\nint sumDigits(int n) {\n    calls++;\n    return n == 0 ? 0 : n % 10 + sumDigits(n / 10);\n}\nint main() {\n    int s = sumDigits(90817);\n    cout << s << \" \" << calls;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "25 5",
+        "B": "25 4",
+        "C": "25 6",
+        "D": "71809 6"
+      },
+      "answer": "C",
+      "explanation": "The calls are made with 90817, 9081, 908, 90, 9 and finally 0, which is the base case: 6 calls. The digits added are 7 + 1 + 8 + 0 + 9 = 25. The zero digit is not skipped; 908 % 10 = 8 and 90 % 10 = 0 are both separate calls.",
+      "why": {
+        "A": "5 forgets the last call sumDigits(0), which also increments calls.",
+        "B": "The 0 digit still gets its own call (n = 90), so nothing is skipped.",
+        "C": "Correct: digit sum 25, and six calls including the base-case call with 0.",
+        "D": "The function adds digits; it does not build the reversed number."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A recursive C++ function does O(1) work and then makes one call on n - 1. Which recurrence and running time describe it?",
+      "options": {
+        "A": "T(n) = T(n/2) + O(1), so O(log n)",
+        "B": "T(n) = 2T(n - 1) + O(1), so O(2ⁿ)",
+        "C": "T(n) = T(n - 1) + O(n), so O(n²)",
+        "D": "T(n) = T(n - 1) + O(1), so O(n)"
+      },
+      "answer": "D",
+      "explanation": "One call on a problem one smaller, plus constant work, gives T(n) = T(n - 1) + c. Unrolling: T(n) = c + c + ... + c (n times) = cn, which is O(n). This is the pattern of fact and sumArr.",
+      "why": {
+        "A": "T(n/2) would mean the input halves each call; here it shrinks by 1.",
+        "B": "2T(n - 1) needs two calls per level; this function makes one.",
+        "C": "+ O(n) would need linear work in each call; here each call does O(1).",
+        "D": "Correct: n levels of constant work add up to O(n)."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Using the chapter's hanoi function, what is the 4th line printed by hanoi(3, 'A', 'C', 'B')?",
+      "code": "void hanoi(int n, char from, char to, char via) {\n    if (n == 0) return;\n    hanoi(n - 1, from, via, to);\n    cout << \"Move disk \" << n << \": \" << from << \" -> \" << to << \"\\n\";\n    hanoi(n - 1, via, to, from);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Move disk 3: A -> C",
+        "B": "Move disk 1: A -> C",
+        "C": "Move disk 2: A -> B",
+        "D": "Move disk 3: A -> B"
+      },
+      "answer": "A",
+      "explanation": "hanoi(3) first moves the top 2 disks from A to B, which takes 2^2 - 1 = 3 moves (lines 1-3: disk 1 A->C, disk 2 A->B, disk 1 C->B). The next line is the middle step: the largest disk, disk 3, goes from A to the target C. Then the 2 disks move from B onto C.",
+      "why": {
+        "A": "Correct: after 3 moves clear the way, line 4 moves disk 3 from A to C.",
+        "B": "Disk 1 A -> C is the first line, not the fourth.",
+        "C": "Disk 2 A -> B is the second line, part of clearing the top two disks.",
+        "D": "Disk 3 goes to the target peg C; B is only the helper peg here."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What is wrong with this C++ function?",
+      "code": "int f(int n) {\n    if (n == 0) return 0;\n    return 1 + f(n);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It has no base case at all, so the compiler rejects it",
+        "B": "The call f(n) never shrinks n, so it never reaches n == 0",
+        "C": "1 + f(n) is illegal; it must be written as f(n) + 1",
+        "D": "A recursive function is not allowed to return an int"
+      },
+      "answer": "B",
+      "explanation": "There is a base case (n == 0), but the recursive call passes the same n again. For any n other than 0, f(5) calls f(5), which calls f(5), forever, until the stack overflows. Every recursive call must move toward the base case, for example f(n - 1).",
+      "why": {
+        "A": "The base case is there (n == 0); the problem is the call does not reach it.",
+        "B": "Correct: the argument does not change, so the calls never get closer to the stop.",
+        "C": "Addition works in either order; 1 + f(n) is valid C++.",
+        "D": "Recursive functions can return any type, int included."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "def count_down(n):\n    if n < 0:\n        return []\n    return [n] + count_down(n - 2)\n\nprint(count_down(7))",
+      "lang": "python",
+      "options": {
+        "A": "[7, 5, 3, 1, -1]",
+        "B": "[1, 3, 5, 7]",
+        "C": "[7, 5, 3, 1]",
+        "D": "[7, 5, 3]"
+      },
+      "answer": "C",
+      "explanation": "Each call puts its own n in front of the list returned by the smaller call. The calls use n = 7, 5, 3, 1, and then -1, which hits the base case n < 0 and returns []. Building back: [1] + [] = [1], [3, 1], [5, 3, 1], [7, 5, 3, 1].",
+      "why": {
+        "A": "-1 is the base case call, and it returns [] without adding itself.",
+        "B": "[n] is placed before the rest, so the largest number comes first.",
+        "C": "Correct: 7, 5, 3 and 1 are kept; -1 returns the empty list.",
+        "D": "1 is not below 0, so count_down(1) still adds 1 to the list."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A loop and a recursive function do the same O(n) work in C++. Why is the recursive version usually a little slower?",
+      "options": {
+        "A": "Recursive code is interpreted while loops are compiled",
+        "B": "The compiler runs every recursive call twice to check it",
+        "C": "Recursion always switches to a slower O(2ⁿ) algorithm",
+        "D": "Each call has to push, and later pop, a stack frame"
+      },
+      "answer": "D",
+      "explanation": "A function call costs extra work: copying arguments, saving the return address, setting up and removing a frame. A loop just jumps back to its start. Both do O(n) useful work, so the big-O is the same; the difference is a constant overhead per call.",
+      "why": {
+        "A": "In C++ all code is compiled to machine code; recursion is not interpreted.",
+        "B": "Each call runs once; nothing re-runs it to check the result.",
+        "C": "The algorithm decides the big-O; fact stays O(n) whether recursive or not.",
+        "D": "Correct: the call and return overhead is paid once per recursive call."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int minOf(int a[], int n) {\n    if (n == 1) return a[0];\n    int m = minOf(a, n - 1);\n    return a[n - 1] < m ? a[n - 1] : m;\n}\nint main() {\n    int a[] = {6, 2, 8, 1, 4};\n    cout << minOf(a, 3);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "1",
+        "C": "6",
+        "D": "8"
+      },
+      "answer": "A",
+      "explanation": "minOf(a, n) looks only at the first n elements. minOf(a, 3) asks for the minimum of {6, 2, 8}. minOf(a, 1) returns 6; minOf(a, 2) compares a[1] = 2 with 6 and returns 2; minOf(a, 3) compares a[2] = 8 with 2 and returns 2.",
+      "why": {
+        "A": "Correct: the smallest of the first three elements {6, 2, 8} is 2.",
+        "B": "1 is the minimum of the whole array, but a[3] is outside the first three.",
+        "C": "6 is only the base-case value a[0]; later calls replace it with 2.",
+        "D": "8 is a[n - 1], the last element checked, not the smallest."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int countCh(const string &s, int i, char c) {\n    if (i == (int)s.size()) return 0;\n    return (s[i] == c) + countCh(s, i + 1, c);\n}\nint main() { cout << countCh(\"recursion\", 1, 'r'); }",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "1",
+        "C": "0",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "The search starts at index 1, so the first letter r (index 0) is skipped. From index 1 the letters are e, c, u, r, s, i, o, n. Each comparison s[i] == c gives 1 (true) or 0 (false), and only the r at index 4 matches. The base case returns 0 at the end of the string. Total: 1.",
+      "why": {
+        "A": "2 counts both r's, but the search starts at index 1, after the first r.",
+        "B": "Correct: only the r at index 4 is counted; index 0 is skipped.",
+        "C": "The r at index 4 is inside the searched range, so the count is not 0.",
+        "D": "\"recursion\" has only two r's in total, so 3 is impossible."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "bool isPal(const string &s, int i, int j) {\n    if (i >= j) return true;\n    if (s[i] != s[j]) return false;\n    return isPal(s, i + 1, j - 1);\n}\nint main() {\n    string w = \"racecar\", x = \"abca\", v = \"rotator\";\n    cout << isPal(w, 0, 6) << isPal(x, 0, 3) << isPal(v, 1, 5);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "100",
+        "B": "111",
+        "C": "101",
+        "D": "truefalsetrue"
+      },
+      "answer": "C",
+      "explanation": "isPal compares the two ends and moves inward. racecar: r=r, a=a, c=c, then i meets j: true (1). abca: a=a, then b != c: false (0). rotator from index 1 to 5 is otato: o=o, t=t, then the middle: true (1). cout prints bools as 1 and 0, so the output is 101.",
+      "why": {
+        "A": "The third call checks indexes 1 to 5 (otato), which is a palindrome.",
+        "B": "abca fails at the second step because b and c differ.",
+        "C": "Correct: true, false, true, printed as 1, 0, 1.",
+        "D": "By default cout prints a bool as 1 or 0; the words need boolalpha."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int bs(int a[], int lo, int hi, int key) {\n    if (lo > hi) return -1;\n    int mid = (lo + hi) / 2;\n    cout << mid << \" \";\n    if (a[mid] == key) return mid;\n    if (a[mid] < key) return bs(a, mid + 1, hi, key);\n    return bs(a, lo, mid - 1, key);\n}\nint main() {\n    int a[] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};\n    cout << bs(a, 0, 9, 23);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "4 7 5",
+        "B": "5 7 6 5",
+        "C": "4 6 5 5",
+        "D": "4 7 5 5"
+      },
+      "answer": "D",
+      "explanation": "Call 1: lo = 0, hi = 9, mid = 4, a[4] = 16 < 23, go right. Call 2: lo = 5, hi = 9, mid = 7, a[7] = 56 > 23, go left. Call 3: lo = 5, hi = 6, mid = 5, a[5] = 23, found. The mids printed are 4 7 5, and main then prints the returned index 5.",
+      "why": {
+        "A": "This forgets that main also prints the value returned by bs.",
+        "B": "(0 + 9) / 2 is 4 in integer division, not 5; it truncates.",
+        "C": "The second mid is (5 + 9) / 2 = 7, not 6.",
+        "D": "Correct: mids 4, 7, 5 are printed, then main prints the result 5."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int factT(int n, int acc) {\n    if (n <= 1) return acc;\n    return factT(n - 1, acc * n);\n}\nint main() { cout << factT(5, 1) << \" \" << factT(5, 0); }",
+      "lang": "cpp",
+      "options": {
+        "A": "120 0",
+        "B": "120 120",
+        "C": "24 0",
+        "D": "120 1"
+      },
+      "answer": "A",
+      "explanation": "The accumulator carries the product so far, and the base case returns it. factT(5, 1): acc becomes 5, 20, 60, 120, then n = 1 returns 120. factT(5, 0): 0 * 5 = 0 and every later product stays 0, so it returns 0. The starting acc must be 1, the identity for multiplication.",
+      "why": {
+        "A": "Correct: starting at 1 gives 5! = 120; starting at 0 keeps the product at 0.",
+        "B": "The second call starts with acc = 0, and 0 times anything is 0.",
+        "C": "Multiplying 5 x 4 x 3 x 2 x 1 gives 120, not 24; n = 5 is included.",
+        "D": "The base case returns acc, which is 0 for the second call, not 1."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A student rewrites the chapter's power(x, n) as return power(x, n/2) * power(x, n/2) (times x when n is odd), without storing half in a variable. What happens to the running time?",
+      "options": {
+        "A": "It stays O(log n): n still halves on every call",
+        "B": "It becomes O(n): both calls repeat the same work",
+        "C": "It becomes O(2ⁿ), the same as the naive fib",
+        "D": "It becomes O(n log n), the same as merge sort"
+      },
+      "answer": "B",
+      "explanation": "With two calls on n/2 and O(1) work, the recurrence is T(n) = 2T(n/2) + 1. The number of calls doubles at each of the log n levels: 1 + 2 + 4 + ... up to about n, a total that is a small multiple of n, so O(n). Storing half and calling once gives T(n) = T(n/2) + 1 = O(log n).",
+      "why": {
+        "A": "The depth is still log n, but the number of calls doubles at each level.",
+        "B": "Correct: 2T(n/2) + 1 adds up to a small multiple of n calls, which is O(n).",
+        "C": "O(2ⁿ) needs two calls on n - 1; here each call is on n/2, which shrinks fast.",
+        "D": "n log n needs O(n) work per level, like merging; here each call does O(1)."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "long long memo[50];\nint calls = 0;\nlong long fib(int n) {\n    calls++;\n    if (n <= 1) return n;\n    if (memo[n] != -1) return memo[n];\n    return memo[n] = fib(n - 1) + fib(n - 2);\n}\nint main() {\n    for (int i = 0; i < 50; i++) memo[i] = -1;\n    long long r = fib(10);\n    cout << r << \" \" << calls;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "55 177",
+        "B": "55 10",
+        "C": "55 19",
+        "D": "55 11"
+      },
+      "answer": "C",
+      "explanation": "fib(10) = 55. With memoization, fib(10) calls fib(9), which calls fib(8), and so on down to fib(1): that is 10 calls. Each fib(k) for k = 2..10 also makes a second call fib(k - 2), which is answered at once from memo or a base case: 9 more calls. 10 + 9 = 19 (in general 2n - 1).",
+      "why": {
+        "A": "177 is the call count of the naive version without memo.",
+        "B": "10 counts only the chain fib(10) down to fib(1), not the second calls.",
+        "C": "Correct: fib(10) = 55 and the memoized version makes 2 x 10 - 1 = 19 calls.",
+        "D": "Each fib(k) for k >= 2 makes its own second call, so there are 9 extra calls, not 1."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A student's memoized fib (memo filled with -1 first) is still as slow as the naive version. What is the bug?",
+      "code": "long long fib(int n) {\n    if (n <= 1) return n;\n    if (memo[n] != -1) return memo[n];\n    return fib(n - 1) + fib(n - 2);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "-1 is a real Fibonacci value, so the memo check is wrong",
+        "B": "The base case must come after the memo check, not before",
+        "C": "memo must be a local array declared inside fib, not global",
+        "D": "The result is never saved in memo[n], so every check fails"
+      },
+      "answer": "D",
+      "explanation": "Memoization has two halves: check the table, and store the answer. This code checks memo[n] but never writes memo[n] = ..., so the table stays full of -1 and every call recomputes everything: still O(2ⁿ). The fix is return memo[n] = fib(n - 1) + fib(n - 2);",
+      "why": {
+        "A": "Fibonacci numbers are never negative, so -1 is a safe 'not computed' mark.",
+        "B": "Checking the base case first is fine; n <= 1 is answered directly either way.",
+        "C": "A local array would be reset on every call; memo must outlive the calls.",
+        "D": "Correct: nothing is ever stored, so the check is always -1 and never helps."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This C++ code prints every subset of a string. What does it print?",
+      "code": "void sub(const string &s, int i, string cur) {\n    if (i == (int)s.size()) { cout << \"[\" << cur << \"]\"; return; }\n    sub(s, i + 1, cur);          // leave s[i] out\n    sub(s, i + 1, cur + s[i]);   // take s[i]\n}\nint main() { sub(\"ab\", 0, \"\"); }",
+      "lang": "cpp",
+      "options": {
+        "A": "[][b][a][ab]",
+        "B": "[][a][b][ab]",
+        "C": "[ab][a][b][]",
+        "D": "[a][b][ab]"
+      },
+      "answer": "A",
+      "explanation": "Each level decides about one letter: first leave it out, then take it. For a: leave out, then for b: leave out [] then take [b]. Back up, take a, then for b: leave out [a] then take [ab]. So the output is [][b][a][ab]: 2^2 = 4 subsets, including the empty one.",
+      "why": {
+        "A": "Correct: the leave-out branch runs first at every level.",
+        "B": "This is sorted by size; the recursion finishes all subsets without a first.",
+        "C": "Taking is the second branch, so [ab] comes last, not first.",
+        "D": "The empty subset is printed too, when both letters are left out."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "This C++ code prints permutations by swapping. What does it print?",
+      "code": "void perm(string s, int k) {\n    if (k == (int)s.size()) { cout << s << \" \"; return; }\n    for (int i = k; i < (int)s.size(); i++) {\n        swap(s[k], s[i]);\n        perm(s, k + 1);\n        swap(s[k], s[i]);\n    }\n}\nint main() { perm(\"abc\", 0); }",
+      "lang": "cpp",
+      "options": {
+        "A": "abc acb bac bca cab cba",
+        "B": "abc acb bac bca cba cab",
+        "C": "abc bac cba acb bca cab",
+        "D": "abc acb bca bac cab cba"
+      },
+      "answer": "B",
+      "explanation": "Position 0 gets each letter in turn by swapping s[0] with s[i]. i = 0: abc, then position 1 gives abc, acb. i = 1: swap a,b gives bac, then bac, bca. Swap back to abc. i = 2: swap a,c gives cba (not cab), then cba, cab. Output: abc acb bac bca cba cab.",
+      "why": {
+        "A": "This is dictionary order; swapping a and c makes cba first, not cab.",
+        "B": "Correct: swapping a with c gives cba, so cba comes before cab.",
+        "C": "This puts all choices for position 1 first; the loop fixes position 0 first.",
+        "D": "After bac the next is bca (swap at position 1), and cba comes before cab."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int stars = 0;\nvoid t(int n) {\n    if (n == 0) return;\n    stars++;\n    t(n - 1); t(n - 1); t(n - 1);\n}\nint main() {\n    t(3);\n    cout << stars;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "27",
+        "B": "9",
+        "C": "13",
+        "D": "40"
+      },
+      "answer": "C",
+      "explanation": "Each call with n > 0 adds one star and makes three calls on n - 1. t(3) adds 1, the three t(2) calls add 3, the nine t(1) calls add 9, and the 27 t(0) calls add nothing. Total: 1 + 3 + 9 = 13.",
+      "why": {
+        "A": "27 = 3^3 is the number of t(0) calls, which return without a star.",
+        "B": "9 counts only the t(1) level, not the t(3) and t(2) calls above it.",
+        "C": "Correct: 1 + 3 + 9 = 13 calls have n > 0 and add a star.",
+        "D": "40 counts every call, including the 27 base-case calls that add no star."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "ways(n) counts the ways to climb n stairs taking 1 or 2 steps at a time. What does this C++ code print?",
+      "code": "int ways(int n) {\n    if (n <= 1) return 1;\n    return ways(n - 1) + ways(n - 2);\n}\nint main() { cout << ways(6); }",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "21",
+        "C": "12",
+        "D": "13"
+      },
+      "answer": "D",
+      "explanation": "The last step is either 1 stair (leaving n - 1) or 2 stairs (leaving n - 2), so ways(n) = ways(n - 1) + ways(n - 2), with ways(0) = ways(1) = 1. Values: ways(2) = 2, ways(3) = 3, ways(4) = 5, ways(5) = 8, ways(6) = 13.",
+      "why": {
+        "A": "8 is ways(5); the table is one step short.",
+        "B": "21 is ways(7); ways(0) and ways(1) are both 1, so the values are shifted.",
+        "C": "12 is 6 x 2, a guess; the counts follow the Fibonacci pattern.",
+        "D": "Correct: 1, 1, 2, 3, 5, 8, 13 gives ways(6) = 13."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "What is the running time of this Python function for a list of n items?",
+      "code": "def total(a):\n    if not a:\n        return 0\n    return a[0] + total(a[1:])",
+      "lang": "python",
+      "options": {
+        "A": "O(n²), since each a[1:] copies the rest of the list",
+        "B": "O(n), one call per item with O(1) work in each",
+        "C": "O(n log n), since the list gets shorter every call",
+        "D": "O(2ⁿ), since every recursive function is exponential"
+      },
+      "answer": "A",
+      "explanation": "There are n + 1 calls, but each slice a[1:] builds a new list, copying n - 1, then n - 2, ... items. Total copying is (n - 1) + (n - 2) + ... + 1 = n(n - 1)/2, which is O(n²). Passing an index instead of slicing makes it O(n).",
+      "why": {
+        "A": "Correct: the slices copy about n²/2 items in total.",
+        "B": "Each call is not O(1): the slice a[1:] copies the remaining items.",
+        "C": "Shrinking by 1 each time gives n levels, not log n levels.",
+        "D": "This makes only one call each time, so the calls do not branch."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "static int depth(int n) { return depth(n + 1); }\npublic static void main(String[] args) {\n    try { depth(0); }\n    catch (StackOverflowError e) { System.out.println(\"overflow\"); }\n}",
+      "lang": "java",
+      "options": {
+        "A": "Compile error: missing base case",
+        "B": "overflow",
+        "C": "Nothing; it loops forever silently",
+        "D": "The deepest value of n reached"
+      },
+      "answer": "B",
+      "explanation": "depth has no base case, so each call pushes another frame until the JVM's stack is full. Java then throws StackOverflowError. The catch block catches it and prints overflow. Java does not remove tail calls, so this does not run forever.",
+      "why": {
+        "A": "javac does not check whether recursion ends; the code compiles.",
+        "B": "Correct: the stack fills, StackOverflowError is thrown and then caught.",
+        "C": "Each call uses stack memory, so it must stop when the stack is full.",
+        "D": "Nothing prints n; the only output is in the catch block."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "On a system with 32-bit int, the chapter's int fact(int n) gives a wrong answer for fact(13). Why?",
+      "options": {
+        "A": "13 frames are too deep for the stack, so the frames get corrupted",
+        "B": "The base case n <= 1 stops working for any n greater than 12",
+        "C": "13! = 6,227,020,800 is above INT_MAX, so signed overflow occurs",
+        "D": "n * fact(n - 1) uses int division, so the remainders are lost"
+      },
+      "answer": "C",
+      "explanation": "12! = 479,001,600 fits in a 32-bit int, but 13! = 13 x 479,001,600 = 6,227,020,800, which is larger than INT_MAX = 2,147,483,647. Signed integer overflow is undefined behaviour in C++, and in practice it wraps to a wrong value. Using long long (up to about 9.2 x 10^18) works up to 20!.",
+      "why": {
+        "A": "13 frames is tiny; stacks hold thousands of frames easily.",
+        "B": "The base case works for every n; the problem is the size of the result.",
+        "C": "Correct: the product no longer fits in 32 bits; signed overflow is undefined.",
+        "D": "There is no division in fact; only multiplication, which overflows."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "change(amt, coins, k) counts the ways to make amt from the first k coin values, with unlimited coins of each. What does this C++ code print?",
+      "code": "int change(int amt, int coins[], int k) {\n    if (amt == 0) return 1;\n    if (amt < 0 || k == 0) return 0;\n    return change(amt - coins[k - 1], coins, k) + change(amt, coins, k - 1);\n}\nint main() {\n    int c[] = {1, 2, 5};\n    cout << change(7, c, 3);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "26",
+        "B": "2",
+        "C": "4",
+        "D": "6"
+      },
+      "answer": "D",
+      "explanation": "Each call either uses coin k again (amt - coins[k - 1], same k) or never uses it again (k - 1). This counts combinations, not orders. For 7: 5+2, 5+1+1, 2+2+2+1, 2+2+1+1+1, 2+1+1+1+1+1, and seven 1s: 6 ways.",
+      "why": {
+        "A": "26 counts ordered sequences (2+5 and 5+2 as different); this code does not.",
+        "B": "2 is the fewest coins needed (5 + 2), not the number of ways.",
+        "C": "4 misses the ways that use three or more 1s with a 2.",
+        "D": "Correct: there are 6 different combinations of 1, 2 and 5 that make 7."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "About how many frames deep does the chapter's fast power(x, n) go for n = 1,000,000?",
+      "options": {
+        "A": "About 21",
+        "B": "About 1,000,000",
+        "C": "About 1,000",
+        "D": "About 500,000"
+      },
+      "answer": "A",
+      "explanation": "Each call passes n / 2, so n goes 1,000,000, 500,000, 250,000, ... 1, 0. Halving 1,000,000 down to 1 takes about log2(1,000,000) = 19.9, so 20 halvings, plus the call with n = 0: 21 calls in the chain. That is O(log n) depth.",
+      "why": {
+        "A": "Correct: n halves each call, so the depth is about log2(n) + 1 = 21.",
+        "B": "1,000,000 frames would need n to drop by 1 each call, like the simple power.",
+        "C": "1,000 is the square root of n; halving shrinks n much faster than that.",
+        "D": "500,000 is n / 2, only the second call's argument, not the depth."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "void g(int n) {\n    if (n < 1) return;\n    cout << n << \" \";\n    g(n / 2);\n}\nint main() { g(20); }",
+      "lang": "cpp",
+      "options": {
+        "A": "20 10 5 2 1 0",
+        "B": "20 10 5 2 1",
+        "C": "20 10 5 3 1",
+        "D": "1 2 5 10 20"
+      },
+      "answer": "B",
+      "explanation": "The print comes before the call, so values appear on the way down. n goes 20, 10, 5, then 5 / 2 = 2 (integer division drops .5), then 1, then 1 / 2 = 0. g(0) fails the n >= 1 check and returns before printing. Output: 20 10 5 2 1.",
+      "why": {
+        "A": "g(0) returns at the n < 1 check, before the cout line.",
+        "B": "Correct: integer halving gives 20, 10, 5, 2, 1, then g(0) prints nothing.",
+        "C": "5 / 2 is 2 in integer division; it is not rounded up to 3.",
+        "D": "Printing before the call shows values on the way down, largest first."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "This C++ code replaces a recursive function with an explicit stack. What does it print?",
+      "code": "stack<int> st;\nst.push(3);\nwhile (!st.empty()) {\n    int n = st.top(); st.pop();\n    if (n == 0) continue;\n    cout << n;\n    st.push(n - 1);\n    st.push(n - 1);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3221111",
+        "B": "1121123",
+        "C": "3211211",
+        "D": "321"
+      },
+      "answer": "C",
+      "explanation": "Pop 3, print 3, push 2, 2. Pop 2, print 2, push 1, 1. Pop 1, print 1, push 0, 0 (both popped and skipped). Pop the other 1, print 1. Pop the second 2, print 2, and its two 1s print 1, 1. Output 3211211, the same as a recursive f(n) that prints n then calls f(n - 1) twice.",
+      "why": {
+        "A": "Printing both 2s first is level order, which needs a queue, not a stack.",
+        "B": "This is the reverse order; a value is printed when popped, before its children.",
+        "C": "Correct: the stack finishes each branch fully before the next, like recursion.",
+        "D": "Each n pushes two children, so 1 and 2 appear more than once."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct Node { int val; Node *next; };\nvoid printRev(Node *p) {\n    if (p == nullptr) return;\n    printRev(p->next);\n    cout << p->val << \" \";\n}\nint main() {\n    Node c{3, nullptr}, b{2, &c}, a{1, &b};\n    printRev(a.next);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3 2 1",
+        "B": "2 3",
+        "C": "1 2 3",
+        "D": "3 2"
+      },
+      "answer": "D",
+      "explanation": "The list is a -> b -> c with values 1, 2, 3, but the call starts at a.next, which is b. printRev(b) calls printRev(c), which calls printRev(nullptr) and returns. Then c prints 3 and b prints 2 on the way back. Node a is never visited.",
+      "why": {
+        "A": "The call starts at a.next, so node a (value 1) is never reached.",
+        "B": "Printing after the call reverses the order, so 3 comes before 2.",
+        "C": "This is forward order from a; the code starts at b and prints on return.",
+        "D": "Correct: starting at node b, the values print in reverse: 3 then 2."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print? (This is nested recursion: the argument of a call is itself a call.)",
+      "code": "int m(int n) {\n    if (n > 100) return n - 10;\n    return m(m(n + 11));\n}\nint main() { cout << m(95) << \" \" << m(105); }",
+      "lang": "cpp",
+      "options": {
+        "A": "91 95",
+        "B": "96 95",
+        "C": "91 91",
+        "D": "106 95"
+      },
+      "answer": "A",
+      "explanation": "m(105): 105 > 100, so 105 - 10 = 95. m(95): inner m(106) = 96, so m(96); inner m(107) = 97, so m(97); this continues to m(100) = m(m(111)) = m(101) = 91. So m(95) = 91. For every n <= 100 this function (McCarthy's 91 function) returns 91.",
+      "why": {
+        "A": "Correct: m(95) climbs to m(101) and returns 91; m(105) returns 95 directly.",
+        "B": "96 is only the inner call m(106); the outer m is still applied to it.",
+        "C": "105 is above 100, so the first branch returns 105 - 10 = 95, not 91.",
+        "D": "106 is n + 11, the argument of the inner call, not a result."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Using the chapter's hanoi function, what is the first line printed by hanoi(4, 'A', 'C', 'B')?",
+      "options": {
+        "A": "Move disk 1: A -> C",
+        "B": "Move disk 1: A -> B",
+        "C": "Move disk 4: A -> C",
+        "D": "Move disk 1: B -> C"
+      },
+      "answer": "B",
+      "explanation": "hanoi(4, A, C, B) first calls hanoi(3, A, B, C), which calls hanoi(2, A, C, B), which calls hanoi(1, A, B, C). Each level swaps the target and helper pegs. hanoi(1, A, B, C) prints the first line: disk 1 from A to B. For an even number of disks the first move goes to the helper peg.",
+      "why": {
+        "A": "A to C is the first move for an odd number of disks, such as 3.",
+        "B": "Correct: after four levels of swapping targets, disk 1 goes A to B.",
+        "C": "Disk 4 can only move after the three disks above it are moved away.",
+        "D": "Every disk starts on A, so the very first move must leave A."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "In the minimum solution of the Tower of Hanoi with 5 disks (31 moves), how many moves move the smallest disk?",
+      "options": {
+        "A": "15",
+        "B": "8",
+        "C": "16",
+        "D": "10"
+      },
+      "answer": "C",
+      "explanation": "hanoi(n) prints disk n once and runs hanoi(n - 1) twice, so disk 1 moves 2^(n - 1) times. For n = 5 that is 2^4 = 16. Disk 2 moves 8 times, disk 3 four times, disk 4 twice, disk 5 once: 16 + 8 + 4 + 2 + 1 = 31.",
+      "why": {
+        "A": "15 is the move count for 4 disks; disk 1 makes 16 of the 31 moves.",
+        "B": "8 is how many times disk 2 moves.",
+        "C": "Correct: disk 1 moves 2^(5 - 1) = 16 times, every other move.",
+        "D": "10 is 2 x 5, a linear guess; the counts double for each smaller disk."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int calls = 0;\nvoid hanoi(int n, char from, char to, char via) {\n    calls++;\n    if (n == 0) return;\n    hanoi(n - 1, from, via, to);\n    hanoi(n - 1, via, to, from);\n}\nint main() {\n    hanoi(3, 'A', 'C', 'B');\n    cout << calls;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "7",
+        "B": "8",
+        "C": "14",
+        "D": "15"
+      },
+      "answer": "D",
+      "explanation": "Each call with n > 0 makes two calls on n - 1. Counting by level: 1 call with n = 3, 2 with n = 2, 4 with n = 1 and 8 with n = 0. Total 1 + 2 + 4 + 8 = 15 = 2^(n + 1) - 1. Only the 7 calls with n > 0 would print a move in the real function.",
+      "why": {
+        "A": "7 is the number of moves, which leaves out the 8 base-case calls.",
+        "B": "8 counts only the n = 0 calls at the bottom level.",
+        "C": "14 forgets to count the first call hanoi(3, ...) from main.",
+        "D": "Correct: 1 + 2 + 4 + 8 = 15 calls, including the 8 calls with n = 0."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int calls = 0;\nint f(int n) {\n    calls++;\n    if (n <= 1) return 1;\n    return f(n / 2) + f(n / 2);\n}\nint main() {\n    int r = f(8);\n    cout << r << \" \" << calls;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "8 15",
+        "B": "8 4",
+        "C": "8 7",
+        "D": "4 15"
+      },
+      "answer": "A",
+      "explanation": "Every call with n > 1 makes two calls on n / 2. Levels: f(8) once, f(4) twice, f(2) four times, f(1) eight times. calls = 1 + 2 + 4 + 8 = 15. Each f(1) returns 1 and they add up to 8. Halving the input does not make this O(log n), because the calls double at each level.",
+      "why": {
+        "A": "Correct: eight f(1) calls return 1 each (r = 8), from 15 calls in total.",
+        "B": "4 calls would be the chain f(8), f(4), f(2), f(1), with only one call per level.",
+        "C": "7 counts the calls with n > 1 and forgets the eight base-case calls.",
+        "D": "Eight 1s are added, so r is 8, not log2(8) + 1 = 4."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A recursive function does O(n) work, then makes one call on half the input: T(n) = T(n/2) + n. What is its running time?",
+      "options": {
+        "A": "O(n log n), with n work on each of log n levels",
+        "B": "O(n), since n + n/2 + n/4 + ... stays below 2n",
+        "C": "O(log n), since the input halves on every call",
+        "D": "O(n²), with n work repeated for n of the calls"
+      },
+      "answer": "B",
+      "explanation": "Add the work level by level: n + n/2 + n/4 + ... + 1. This is a halving series, and its sum is less than 2n. So the total is O(n). The n log n answer would need the full n work on every level, which happens with two calls on n/2, as in merge sort.",
+      "why": {
+        "A": "Only the top level does n work; each lower level does half as much.",
+        "B": "Correct: the work halves each level, and the series sums to under 2n.",
+        "C": "log n counts the levels, but each level does more than O(1) work.",
+        "D": "There are only log n levels, not n, and their work shrinks."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Recursive quicksort with a last-element pivot crashes with a stack overflow on an already sorted array of 1,000,000 ints. Which change keeps the stack depth at O(log n) even in this worst case?",
+      "options": {
+        "A": "Recurse into the larger part first and then into the smaller part",
+        "B": "Add an accumulator parameter so the function becomes tail recursive",
+        "C": "Recurse only into the smaller part and loop over the larger part",
+        "D": "Stop at subarrays of size 10 and sort those small parts by insertion"
+      },
+      "answer": "C",
+      "explanation": "On sorted input each partition leaves n - 1 elements on one side, so plain recursion is n levels deep. If the function recurses only on the smaller side (at most half the elements) and handles the larger side by looping, each new frame covers at most half of the previous range, so at most log2 n frames are ever pending. The time can still be O(n²), but the stack stays O(log n).",
+      "why": {
+        "A": "Recursing into the larger part still nests n - 1, n - 2, ... frames deep.",
+        "B": "Quicksort makes two calls, so an accumulator cannot make both tail calls.",
+        "C": "Correct: each pending frame holds at most half the range, so depth <= log2 n.",
+        "D": "The cutoff removes only the last few levels; the depth is still about n."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Recursive binary search (mid = (lo + hi) / 2) runs on a sorted array of 1,000 ints. What is the largest number of elements it can compare with the key?",
+      "options": {
+        "A": "9",
+        "B": "11",
+        "C": "500",
+        "D": "10"
+      },
+      "answer": "D",
+      "explanation": "Each comparison throws away at least half of the remaining range: 1000, about 500, 250, 125, 62, 31, 15, 7, 3, 1. That is 10 comparisons at most, which is floor(log2 1000) + 1 = 9 + 1 = 10. 2^10 = 1024 is the first power of 2 above 1000.",
+      "why": {
+        "A": "9 is floor(log2 1000); the last remaining element still needs a comparison.",
+        "B": "11 would be needed only for 1,024 or more elements.",
+        "C": "500 is n / 2, the average for linear search, not binary search.",
+        "D": "Correct: floor(log2 1000) + 1 = 10 comparisons in the worst case."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A backtracking program places 4 queens on a 4x4 board, one per row, undoes a placement when no safe column is left, and prints every complete safe arrangement. How many arrangements does it print?",
+      "options": {
+        "A": "2",
+        "B": "1",
+        "C": "4",
+        "D": "24"
+      },
+      "answer": "A",
+      "explanation": "Working row by row with backtracking, the only safe arrangements (column per row) are 2, 4, 1, 3 and 3, 1, 4, 2. The second is the mirror image of the first. Every other choice leads to a row with no safe column, so the program backtracks. It prints 2 arrangements.",
+      "why": {
+        "A": "Correct: 4-queens has exactly 2 solutions, mirror images of each other.",
+        "B": "The mirror image is a different arrangement, so it is printed too.",
+        "C": "4 is the board size; it is not the number of solutions.",
+        "D": "24 = 4! is every one-per-row-and-column layout, before checking diagonals."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "bool canSum(int a[], int n, int t) {\n    if (t == 0) return true;\n    if (n == 0 || t < 0) return false;\n    return canSum(a, n - 1, t - a[n - 1]) || canSum(a, n - 1, t);\n}\nint main() {\n    int a[] = {3, 34, 4, 12, 5, 2};\n    cout << canSum(a, 6, 9) << canSum(a, 6, 30) << canSum(a, 2, 7);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "101",
+        "B": "100",
+        "C": "110",
+        "D": "111"
+      },
+      "answer": "B",
+      "explanation": "Each call either uses the last element a[n - 1] or skips it. Target 9: 4 + 5 works, true. Target 30: 34 is too big, and all the others add up to 3 + 4 + 12 + 5 + 2 = 26 < 30, false. canSum(a, 2, 7) may use only {3, 34}, and no subset makes 7, false. Output 100.",
+      "why": {
+        "A": "3 + 4 = 7, but n = 2 limits the choice to the first two elements, 3 and 34.",
+        "B": "Correct: 9 is reachable, 30 is not, and 7 cannot be made from {3, 34}.",
+        "C": "The largest sum without 34 is 26, so 30 cannot be reached.",
+        "D": "Both 30 and the limited target 7 are impossible."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "paths(r, c) counts the monotone paths in an r x c grid. What does this Python code print?",
+      "code": "from functools import lru_cache\ncalls = 0\n\n@lru_cache(maxsize=None)\ndef paths(r, c):\n    global calls\n    calls += 1\n    if r == 0 or c == 0:\n        return 1\n    return paths(r - 1, c) + paths(r, c - 1)\n\nprint(paths(3, 4), calls)",
+      "lang": "python",
+      "options": {
+        "A": "35 69",
+        "B": "35 20",
+        "C": "35 19",
+        "D": "12 19"
+      },
+      "answer": "C",
+      "explanation": "paths(3, 4) = C(7, 3) = 35. lru_cache runs the body only once per distinct (r, c); repeats are answered from the cache without increasing calls. The reachable pairs are r = 0..3 and c = 0..4, which is 4 x 5 = 20, minus (0, 0), which is never reached because the base cases (1, 0) and (0, 1) do not recurse. So calls = 19.",
+      "why": {
+        "A": "69 is the call count without the cache; the cache skips repeated pairs.",
+        "B": "(0, 0) is never asked for, since (1, 0) and (0, 1) are base cases.",
+        "C": "Correct: 35 paths, and the body runs once for each of the 19 reachable pairs.",
+        "D": "12 = 3 x 4 is the grid area; the path count is C(7, 3) = 35."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "How much extra memory does the chapter's memoized fib(n) use, counting both the table and the call stack?",
+      "options": {
+        "A": "O(1): memoization removes the need for stack frames",
+        "B": "O(2ⁿ): one table entry is stored for every call made",
+        "C": "O(log n): memoization halves the depth of the calls",
+        "D": "O(n): the memo table and up to n frames on the stack"
+      },
+      "answer": "D",
+      "explanation": "The table has one entry per value 0..n, which is O(n). The first chain of calls goes fib(n), fib(n - 1), ..., fib(1), so up to n frames are on the stack at once, also O(n). O(n) + O(n) = O(n). Memoization saves time, not stack depth.",
+      "why": {
+        "A": "The calls still nest fib(n), fib(n - 1), ..., so the stack is O(n) deep.",
+        "B": "The table holds one entry per distinct n, not one per call.",
+        "C": "n still drops by 1 per call down the first chain; nothing halves it.",
+        "D": "Correct: both the table and the deepest call chain grow linearly with n."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Which of these tasks is the worst fit for plain recursion without memoization?",
+      "options": {
+        "A": "Counting grid paths with paths(r - 1, c) + paths(r, c - 1)",
+        "B": "Visiting every node of a binary tree in inorder sequence",
+        "C": "Sorting an array with top-down merge sort on two halves",
+        "D": "Finding a key in a sorted array with binary search halves"
+      },
+      "answer": "A",
+      "explanation": "Grid paths have overlapping subproblems: paths(r - 1, c - 1) is reached from both (r - 1, c) and (r, c - 1), and so on, so plain recursion repeats work and grows exponentially. Tree traversal, merge sort and binary search split into parts that never overlap, so each piece of work is done once.",
+      "why": {
+        "A": "Correct: the same (r, c) pairs are recomputed many times without memo.",
+        "B": "Each tree node is visited exactly once; the subtrees do not overlap.",
+        "C": "The two halves in merge sort are separate, so no work is repeated.",
+        "D": "Binary search makes one call on one half; nothing is recomputed."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int B(int n);\nint A(int n) { return n <= 0 ? 1 : B(n - 1) + n; }\nint B(int n) { return n <= 0 ? 0 : A(n / 2) * 2; }\nint main() { cout << A(5); }",
+      "lang": "cpp",
+      "options": {
+        "A": "9",
+        "B": "13",
+        "C": "15",
+        "D": "8"
+      },
+      "answer": "B",
+      "explanation": "Work inward, then back out. A(5) = B(4) + 5. B(4) = A(2) * 2. A(2) = B(1) + 2. B(1) = A(0) * 2 = 1 * 2 = 2. Back out: A(2) = 2 + 2 = 4, B(4) = 4 * 2 = 8, A(5) = 8 + 5 = 13.",
+      "why": {
+        "A": "9 uses A(0) = 0; the base case of A returns 1, so B(1) = 2.",
+        "B": "Correct: B(1) = 2, A(2) = 4, B(4) = 8, A(5) = 13.",
+        "C": "15 reads n / 2 as n - 1, so B(4) becomes A(3) * 2 = 10.",
+        "D": "8 drops the * 2 in B, so B(1) = 1, A(2) = 3 and B(4) = 3."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Is int sum(int n, int acc) { return n == 0 ? acc : sum(n - 1, acc + n); } guaranteed by the C++ standard to run in O(1) stack space?",
+      "options": {
+        "A": "Yes; every C++ compiler must turn all tail calls into a jump",
+        "B": "No; tail calls in C++ use twice the stack of ordinary calls",
+        "C": "No; tail-call removal is optional, though g++ -O2 often does it",
+        "D": "Yes, but only when the acc parameter is declared as static"
+      },
+      "answer": "C",
+      "explanation": "The call is a tail call, so a compiler may reuse the current frame and turn the recursion into a loop. The C++ standard does not require this. Optimising compilers usually do it with -O2, but a debug build keeps one frame per call, O(n) space. Do not rely on it for very deep recursion.",
+      "why": {
+        "A": "No C++ rule forces tail-call removal; debug builds often skip it.",
+        "B": "A tail call costs the same as a normal call when not optimised, not double.",
+        "C": "Correct: the optimisation is allowed but not required by the standard.",
+        "D": "static would make acc shared across calls; it has nothing to do with frames."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "cnt(n, lastOne) counts the bit strings of length n with no two 1s next to each other. What does this C++ code print?",
+      "code": "int cnt(int n, bool lastOne) {\n    if (n == 0) return 1;\n    int r = cnt(n - 1, false);            // put a 0\n    if (!lastOne) r += cnt(n - 1, true);  // put a 1\n    return r;\n}\nint main() { cout << cnt(4, false); }",
+      "lang": "cpp",
+      "options": {
+        "A": "16",
+        "B": "5",
+        "C": "13",
+        "D": "8"
+      },
+      "answer": "D",
+      "explanation": "A 0 can always be added; a 1 only if the previous bit was not 1. Let f(n) = cnt(n, false). Then f(0) = 1, f(1) = 2 (0, 1), f(2) = 3 (00, 01, 10), and f(n) = f(n - 1) + f(n - 2): f(3) = 5, f(4) = 8.",
+      "why": {
+        "A": "16 = 2^4 counts every bit string, including ones with 11.",
+        "B": "5 is the count for length 3.",
+        "C": "13 is two steps further along the same sequence (length 5).",
+        "D": "Correct: 1, 2, 3, 5, 8 gives 8 valid strings of length 4."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A divide-and-conquer sum works as sum(lo, hi) = sum(lo, mid) + sum(mid + 1, hi), stopping at one element. For an array of 1,048,576 (2^20) elements, how deep does the call stack get?",
+      "options": {
+        "A": "21 frames",
+        "B": "1,048,576 frames",
+        "C": "2,097,151 frames",
+        "D": "20 frames"
+      },
+      "answer": "A",
+      "explanation": "The range halves on each level: 2^20, 2^19, ..., 2^0 = 1 element. That is 20 halvings, so the deepest chain has 21 calls (one per level, sizes 2^20 down to 1). The total number of calls is 2^21 - 1 = 2,097,151, but only one chain is on the stack at a time.",
+      "why": {
+        "A": "Correct: one frame per level, sizes 2^20 down to 1, which is 21 levels.",
+        "B": "This is the depth of sumArr(a, n - 1), which shrinks by 1, not by half.",
+        "C": "2,097,151 is the total number of calls, not how many are pending at once.",
+        "D": "20 counts the halvings but forgets the frame for the one-element call."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "The chapter's power(x, n) is called with a negative exponent. What does this C++ code print?",
+      "code": "int power(int x, int n) {\n    if (n == 0) return 1;\n    int half = power(x, n / 2);\n    return (n % 2 == 0) ? half * half : half * half * x;\n}\nint main() { cout << power(2, -1); }",
+      "lang": "cpp",
+      "options": {
+        "A": "0",
+        "B": "2",
+        "C": "1",
+        "D": "It recurses forever and overflows"
+      },
+      "answer": "B",
+      "explanation": "In C++, -1 / 2 truncates toward zero, giving 0, so the next call is power(2, 0), which returns 1. Back in power(2, -1): -1 % 2 is -1, not 0, so it takes the odd branch: 1 * 1 * 2 = 2. The function ends but gives a wrong answer (2^-1 should be 0.5), so negative n must be handled separately.",
+      "why": {
+        "A": "0.5 truncated would be 0, but the code never divides 1 by 2.",
+        "B": "Correct: n / 2 becomes 0, half = 1, and the odd branch returns 1 * 1 * 2.",
+        "C": "1 is power(2, 0); the odd branch then multiplies by x once more.",
+        "D": "-1 / 2 is 0 in C++ (toward zero), so the base case is reached at once."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "fib(90) fits in a long long. Which version finishes in well under a second?",
+      "options": {
+        "A": "The naive version, since it allocates no extra array",
+        "B": "Neither; any recursive fib(90) overflows the stack",
+        "C": "The memoized version, which makes about 179 calls",
+        "D": "Both, since fib(90) is only about 90 levels deep"
+      },
+      "answer": "C",
+      "explanation": "The memoized version makes 2n - 1 = 179 calls, each O(1), so it is instant. The naive version makes about 2 x fib(91) calls, over 10^18, which would take centuries. Both only reach about 90 frames deep, which any stack can hold, so depth is not the problem; the number of calls is.",
+      "why": {
+        "A": "Skipping the array saves memory but leaves over 10^18 calls to make.",
+        "B": "90 frames is a tiny depth; no stack overflows at that size.",
+        "C": "Correct: 2 x 90 - 1 = 179 calls finishes almost instantly.",
+        "D": "Depth is about 90 for both, but the naive version makes vastly more calls."
+      },
+      "topic": "Recursion"
+    },
+    {
+      "id": "s06-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ function is meant to add the odd numbers 1, 3, ..., n. What does the program print?",
+      "code": "int calls = 0;\nint sumOdd(int n) {   // adds the odd numbers 1, 3, ..., n\n    calls++;\n    if (n == 1) return 1;\n    if (n < 1) return 0;\n    return n + sumOdd(n - 2);\n}\nint main() {\n    cout << sumOdd(7) << \" \" << sumOdd(6) << \" \" << calls;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "16 9 8",
+        "B": "16 12 7",
+        "C": "16 0 8",
+        "D": "16 12 8"
+      },
+      "answer": "D",
+      "explanation": "sumOdd(7): 7 + 5 + 3 + 1 = 16, with 4 calls (7, 5, 3, 1). sumOdd(6) skips 1: the calls are 6, 4, 2, 0, and the second test n < 1 stops it at 0, returning 6 + 4 + 2 + 0 = 12 with 4 calls. calls = 4 + 4 = 8. The extra n < 1 test saves the even case from running forever, but it adds even numbers.",
+      "why": {
+        "A": "9 would be 1 + 3 + 5, but starting at 6 the calls only see even numbers.",
+        "B": "The call with n = 0 still counts, so sumOdd(6) makes 4 calls, not 3.",
+        "C": "n < 1 returns 0 only at the last call; 6, 4 and 2 are still added.",
+        "D": "Correct: 16 from 7+5+3+1, 12 from 6+4+2+0, and 4 + 4 = 8 calls."
+      },
+      "topic": "Recursion"
+    }
+  ]
+}

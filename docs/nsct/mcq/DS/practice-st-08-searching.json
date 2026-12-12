@@ -1,0 +1,1510 @@
+{
+  "course": "DS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s08-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int a[] = {7, 3, 9, 3, 5};\nint key = 3, pos = -1;\nfor (int i = 0; i < 5; i++)\n    if (a[i] == key) { pos = i; break; }\ncout << pos;",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "2",
+        "D": "-1"
+      },
+      "answer": "A",
+      "explanation": "Linear search checks a[0] = 7 (no), then a[1] = 3 (yes). pos becomes 1 and break stops the loop at once, so the second 3 at index 3 is never reached. Linear search with an early stop always returns the first match.",
+      "why": {
+        "A": "Correct: the loop stops at the first 3, which is at index 1.",
+        "B": "Index 3 holds the second 3; break ends the loop before it is reached.",
+        "C": "2 counts positions from 1; C++ arrays start at index 0.",
+        "D": "-1 means not found, but 3 is in the array."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "How many comparisons does this C++ linear search make? It prints the count.",
+      "code": "int a[] = {12, 45, 7, 31, 9, 22};\nint key = 9, count = 0;\nfor (int i = 0; i < 6; i++) {\n    count++;\n    if (a[i] == key) break;\n}\ncout << count;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "6",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": "The key 9 is at index 4. The loop compares a[0], a[1], a[2], a[3] and a[4], adding 1 to count each time, then breaks. A key at index i needs i + 1 comparisons, so 4 + 1 = 5.",
+      "why": {
+        "A": "4 is the index of 9, but finding index i needs i + 1 comparisons.",
+        "B": "Correct: indices 0 to 4 are checked, which is 5 comparisons.",
+        "C": "6 would mean all elements were checked; break stops after the match.",
+        "D": "1 comparison is only enough when the key is the first element."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In which case does the standard binary search on a sorted array finish after exactly one comparison?",
+      "options": {
+        "A": "The key is the first element, a[0]",
+        "B": "The key is the last element, a[n-1]",
+        "C": "The key is at the first middle index",
+        "D": "The key is smaller than every element"
+      },
+      "answer": "C",
+      "explanation": "Binary search first compares the key with a[mid], where mid = (0 + n - 1) / 2. If that element is the key, it returns at once: this is the O(1) best case. Keys at either end are found only after several halvings, and a missing key needs about log2 n steps.",
+      "why": {
+        "A": "a[0] is the best case of linear search, not of binary search.",
+        "B": "The last element is reached only after repeatedly moving right.",
+        "C": "Correct: the very first comparison is with the middle element.",
+        "D": "A key smaller than all elements needs about log2 n steps to rule out."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ binary search prints every mid it checks. What is printed?",
+      "code": "int a[] = {3, 8, 15, 21, 30, 42, 57};\nint low = 0, high = 6, key = 42;\nwhile (low <= high) {\n    int mid = low + (high - low) / 2;\n    cout << mid << \" \";\n    if (a[mid] == key) break;\n    else if (a[mid] < key) low = mid + 1;\n    else high = mid - 1;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3 4 5",
+        "B": "3 5 6",
+        "C": "5",
+        "D": "3 5"
+      },
+      "answer": "D",
+      "explanation": "Step 1: mid = 0 + (6 - 0) / 2 = 3, a[3] = 21 < 42, so low = 4. Step 2: mid = 4 + (6 - 4) / 2 = 5, a[5] = 42, found. The mids printed are 3 and 5.",
+      "why": {
+        "A": "Binary search jumps to the middle of 4..6; it does not step through index 4.",
+        "B": "The search stops at index 5 because a[5] is the key.",
+        "C": "The first mid is always the middle of the whole array, index 3.",
+        "D": "Correct: mid is 3, then 5, where 42 is found."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A sorted array has 100 elements. What is the maximum number of comparisons binary search needs?",
+      "options": {
+        "A": "7",
+        "B": "6",
+        "C": "10",
+        "D": "50"
+      },
+      "answer": "A",
+      "explanation": "The maximum is floor(log2 n) + 1. The largest power of 2 not above 100 is 64 = 2^6, so floor(log2 100) = 6 and the answer is 6 + 1 = 7. Check by halving: 100, 50, 25, 12, 6, 3, 1 is seven range sizes.",
+      "why": {
+        "A": "Correct: floor(log2 100) + 1 = 6 + 1 = 7.",
+        "B": "6 forgets the +1 for the last remaining element.",
+        "C": "10 is log10-style thinking or the answer for n = 1000, not 100.",
+        "D": "50 is the average for linear search, not binary search."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Why must the array be sorted before binary search is used?",
+      "options": {
+        "A": "So the middle index can be computed quickly",
+        "B": "So one comparison with a[mid] rules out half",
+        "C": "So the search can start from the smallest value",
+        "D": "So equal keys are stored next to each other"
+      },
+      "answer": "B",
+      "explanation": "In a sorted array, a[mid] < key means every element left of mid is also smaller than the key, so that whole half can be skipped. Without sorting, the key could be on either side and nothing can be thrown away. The middle index is easy to compute in any array.",
+      "why": {
+        "A": "mid = low + (high - low) / 2 works on any array, sorted or not.",
+        "B": "Correct: order is what lets one comparison discard half the array.",
+        "C": "Binary search starts at the middle, not at the smallest value.",
+        "D": "Grouping duplicates is a side effect, not the reason the method works."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Sentinel linear search copies the key into a spare slot at the end of the array. What does this save?",
+      "options": {
+        "A": "The need for the array to be sorted",
+        "B": "The O(n) time, making it O(log n)",
+        "C": "The i < n test on every pass",
+        "D": "The final check of where it stopped"
+      },
+      "answer": "C",
+      "explanation": "A normal linear search tests i < n and a[i] == key on every pass. With the key placed at a[n], the loop is certain to stop, so the bounds test can be dropped. The time is still O(n), and a final check (i < n) is still needed to tell a real match from the sentinel.",
+      "why": {
+        "A": "Linear search never needed sorted data in the first place.",
+        "B": "It saves one test per step; the growth rate is still O(n).",
+        "C": "Correct: the loop no longer needs a bounds test each time.",
+        "D": "The final check is still needed to know if only the sentinel matched."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "vector<int> v = {10, 20, 20, 30, 40};\nauto it = lower_bound(v.begin(), v.end(), 20);\ncout << it - v.begin();",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "0",
+        "D": "1"
+      },
+      "answer": "D",
+      "explanation": "lower_bound returns an iterator to the first element that is >= 20. v[0] = 10 is smaller and v[1] = 20 qualifies, so the iterator points at index 1. Subtracting v.begin() turns the iterator into the index 1.",
+      "why": {
+        "A": "Index 2 is the last 20; lower_bound finds the first one.",
+        "B": "3 is what upper_bound gives: the first element greater than 20.",
+        "C": "v[0] = 10 is less than 20, so it cannot be the answer.",
+        "D": "Correct: index 1 is the first element not less than 20."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "vector<int> v = {5, 9, 14, 14, 21};\ncout << upper_bound(v.begin(), v.end(), 14) - v.begin();",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "2",
+        "C": "3",
+        "D": "5"
+      },
+      "answer": "A",
+      "explanation": "upper_bound returns the first element strictly greater than 14. Indices 2 and 3 hold 14, which are not greater, so the first greater element is 21 at index 4. That index is printed.",
+      "why": {
+        "A": "Correct: 21 at index 4 is the first value greater than 14.",
+        "B": "Index 2 is the first 14, which is what lower_bound would return.",
+        "C": "Index 3 is the last 14; upper_bound goes one past the last copy.",
+        "D": "5 is v.end(), returned only when no element is greater than 14."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "vector<int> v = {2, 4, 6, 8};\ncout << binary_search(v.begin(), v.end(), 5);",
+      "lang": "cpp",
+      "options": {
+        "A": "-1",
+        "B": "0",
+        "C": "2",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": "binary_search returns a bool: true if the value is in the sorted range, false if not. 5 is not in {2, 4, 6, 8}, so it returns false, and cout prints a false bool as 0. It never returns an index.",
+      "why": {
+        "A": "-1 is the convention of hand-written searches; binary_search returns bool.",
+        "B": "Correct: 5 is absent, so false is printed as 0.",
+        "C": "2 is where 5 would be inserted, which lower_bound would report.",
+        "D": "1 means true; 5 is not in the vector."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A sorted array holds 1,000,000 employee IDs spread very evenly from 100000 to 1099999. Which search should need the fewest probes on average?",
+      "options": {
+        "A": "Binary search",
+        "B": "Jump search",
+        "C": "Interpolation search",
+        "D": "Sentinel linear search"
+      },
+      "answer": "C",
+      "explanation": "Interpolation search guesses the position from the key's value. On evenly (uniformly) spread sorted data its guesses are very close, giving O(log log n) probes on average, which is only a handful for a million items. Binary search always needs about 20, jump search about 2000, and linear search up to a million.",
+      "why": {
+        "A": "Binary search ignores the values and always needs about log2 n = 20 probes.",
+        "B": "Jump search needs about 2 x sqrt(n), around 2000 probes here.",
+        "C": "Correct: on uniform data, guessing by value gives O(log log n) probes.",
+        "D": "A sentinel only saves bounds checks; the search is still O(n)."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Jump search is run on a sorted array of 10,000 elements with the usual block size. How far does each jump move?",
+      "options": {
+        "A": "1,000 elements",
+        "B": "5,000 elements",
+        "C": "14 elements",
+        "D": "100 elements"
+      },
+      "answer": "D",
+      "explanation": "Jump search uses a step of sqrt(n), which balances the number of jumps against the length of the final linear scan. sqrt(10,000) = 100, so each jump moves 100 elements.",
+      "why": {
+        "A": "1,000 is n / 10; the standard step is the square root of n.",
+        "B": "5,000 is n / 2, which is how binary search starts, not jump search.",
+        "C": "14 is about log2 10,000, which belongs to binary search.",
+        "D": "Correct: the step is sqrt(10,000) = 100."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Exponential search checks a[1], a[2], a[4], a[8], ... until it passes the key. The key is at index 10 of a large sorted array. Between which indices does the final binary search run?",
+      "options": {
+        "A": "Between indices 8 and 16",
+        "B": "Between indices 0 and 10",
+        "C": "Between indices 10 and 20",
+        "D": "Between indices 4 and 8"
+      },
+      "answer": "A",
+      "explanation": "The checks are a[1], a[2], a[4], a[8] (all <= key) and then a[16], which is the first one greater than the key. So the key must lie between index 8 and index 16, and binary search finishes inside that range.",
+      "why": {
+        "A": "Correct: a[8] is not past the key and a[16] is, so search 8..16.",
+        "B": "The search does not know the key's index; it only finds a power-of-2 range.",
+        "C": "Ranges are bounded by powers of 2; 10 to 20 is not one of them.",
+        "D": "a[8] is still not greater than the key, so the range continues past 8."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int low = 6, high = 13;\nint mid = low + (high - low) / 2;\ncout << mid;",
+      "lang": "cpp",
+      "options": {
+        "A": "10",
+        "B": "9",
+        "C": "3",
+        "D": "6"
+      },
+      "answer": "B",
+      "explanation": "high - low = 13 - 6 = 7. 7 / 2 = 3 in integer division (the .5 is dropped). Then mid = 6 + 3 = 9. This is the same as (6 + 13) / 2 = 19 / 2 = 9.",
+      "why": {
+        "A": "10 rounds 9.5 up; integer division truncates.",
+        "B": "Correct: 6 + 7 / 2 = 6 + 3 = 9.",
+        "C": "3 is only (high - low) / 2; the low offset must be added back.",
+        "D": "6 is low itself; mid lies halfway between low and high."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Keys 1, 2, 3, ..., n are inserted into a plain (unbalanced) BST in that order. How long does a lookup take in the worst case?",
+      "options": {
+        "A": "O(log n)",
+        "B": "O(1)",
+        "C": "O(n)",
+        "D": "O(n log n)"
+      },
+      "answer": "C",
+      "explanation": "Inserting keys in sorted order makes every new key the right child of the previous one, so the tree becomes a chain like a linked list, n levels tall. A search for the largest key walks all n nodes, which is O(n). Only a balanced BST guarantees O(log n).",
+      "why": {
+        "A": "O(log n) needs a balanced tree; this one is completely one-sided.",
+        "B": "O(1) average is a hash table property, not a BST one.",
+        "C": "Correct: sorted inserts make the BST a chain of height n.",
+        "D": "One lookup visits each node at most once, so it cannot exceed O(n)."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "When does a hash table lookup take O(n) time instead of O(1)?",
+      "options": {
+        "A": "When the table holds more than 1000 keys",
+        "B": "When the keys are inserted in sorted order",
+        "C": "When the key being searched for is absent",
+        "D": "When all keys hash to the same slot"
+      },
+      "answer": "D",
+      "explanation": "A hash lookup is O(1) on average because the hash spreads keys over many slots. If every key lands in the same slot, the lookup must scan a chain (or probe sequence) of all n keys, which is O(n). Table size, insert order and absent keys do not cause this by themselves.",
+      "why": {
+        "A": "Size alone does not matter if the table resizes and keys spread well.",
+        "B": "Sorted insert order hurts a plain BST, not a hash table.",
+        "C": "With a good hash, an absent key still checks only one short chain.",
+        "D": "Correct: total collisions turn the lookup into a scan of n keys."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In recursive binary search, binarySearch(a, low, high, key), which test is the base case for 'not found'?",
+      "options": {
+        "A": "if (low > high) return -1;",
+        "B": "if (low == high) return -1;",
+        "C": "if (mid == 0) return -1;",
+        "D": "if (a[mid] != key) return -1;"
+      },
+      "answer": "A",
+      "explanation": "low and high mark the part of the array that might still hold the key. When low > high that part is empty, so the key cannot be there and the function returns -1. When low == high one element is still left to check.",
+      "why": {
+        "A": "Correct: low > high means the search range is empty.",
+        "B": "low == high still leaves one element that might be the key.",
+        "C": "mid can be 0 in a normal search, e.g. when the key is a[0].",
+        "D": "One mismatch only removes half the range; it does not end the search."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "In Python, what kind of search does the expression x in nums perform when nums is a list of n items, and what is its worst-case time?",
+      "options": {
+        "A": "Binary search, O(log n)",
+        "B": "Linear search, O(n)",
+        "C": "Hash lookup, O(1)",
+        "D": "Jump search, O(sqrt n)"
+      },
+      "answer": "B",
+      "explanation": "A Python list keeps no order guarantee and no hash index, so in checks the items one by one from the start. In the worst case (x absent or last) it checks all n items: O(n). It is a set or dict that gives O(1) average membership tests.",
+      "why": {
+        "A": "Python does not assume a list is sorted, so it cannot binary search.",
+        "B": "Correct: a list membership test scans items one by one.",
+        "C": "O(1) membership is for set and dict, which hash their keys.",
+        "D": "Jump search needs sorted data; lists are scanned linearly."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "What is the worst-case time of jump search on a sorted array of n items when the step size is sqrt(n)?",
+      "options": {
+        "A": "O(log n)",
+        "B": "O(n)",
+        "C": "O(sqrt n)",
+        "D": "O(log log n)"
+      },
+      "answer": "C",
+      "explanation": "There are at most about n / sqrt(n) = sqrt(n) jumps, then a linear scan of at most sqrt(n) elements inside one block. sqrt(n) + sqrt(n) = 2 sqrt(n), which is O(sqrt n). That is better than linear search but worse than binary search.",
+      "why": {
+        "A": "O(log n) is binary or exponential search, which halve or double.",
+        "B": "O(n) is plain linear search; jumping skips most elements.",
+        "C": "Correct: about sqrt(n) jumps plus sqrt(n) scanned elements.",
+        "D": "O(log log n) is the average of interpolation search on uniform data."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Both linear search and binary search are run on the same sorted array of n items. Which statement about their best cases is true?",
+      "options": {
+        "A": "Only linear search has an O(1) best case",
+        "B": "Only binary search has an O(1) best case",
+        "C": "Binary search's best case is O(log n)",
+        "D": "Both have an O(1) best case"
+      },
+      "answer": "D",
+      "explanation": "Linear search's best case is the key at a[0]: one comparison. Binary search's best case is the key at the first middle index: also one comparison. So both best cases are O(1); the difference between them shows up in the average and worst cases (O(n) against O(log n)).",
+      "why": {
+        "A": "Binary search can also finish at once if the key is at the middle.",
+        "B": "Linear search finishes at once when the key is at index 0.",
+        "C": "O(log n) is the worst and average case; the best case is one comparison.",
+        "D": "Correct: each can succeed on its very first comparison."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "How many times does the loop body run in this C++ binary search? It prints the count.",
+      "code": "int a[] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};\nint low = 0, high = 9, key = 91, steps = 0;\nwhile (low <= high) {\n    steps++;\n    int mid = low + (high - low) / 2;\n    if (a[mid] == key) break;\n    if (a[mid] < key) low = mid + 1;\n    else high = mid - 1;\n}\ncout << steps;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "3",
+        "C": "10",
+        "D": "5"
+      },
+      "answer": "A",
+      "explanation": "mid = 4 (16 < 91, low = 5), mid = 7 (56 < 91, low = 8), mid = 8 (72 < 91, low = 9), mid = 9 (91, found). That is 4 passes, which matches floor(log2 10) + 1 = 4, the maximum for 10 elements.",
+      "why": {
+        "A": "Correct: mids 4, 7, 8, 9 give four passes.",
+        "B": "3 passes reach index 8 (72); one more is needed for index 9.",
+        "C": "10 is what linear search would need for the last element.",
+        "D": "The maximum for 10 elements is floor(log2 10) + 1 = 4, so 5 is impossible."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ binary search uses while (low < high). What does it print?",
+      "code": "int a[] = {4};\nint low = 0, high = 0, key = 4, pos = -1;\nwhile (low < high) {\n    int mid = low + (high - low) / 2;\n    if (a[mid] == key) { pos = mid; break; }\n    else if (a[mid] < key) low = mid + 1;\n    else high = mid - 1;\n}\ncout << pos;",
+      "lang": "cpp",
+      "options": {
+        "A": "0",
+        "B": "-1",
+        "C": "4",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": "With one element, low = high = 0, so low < high is false and the loop body never runs. pos keeps its starting value -1, even though a[0] is the key. The correct condition is low <= high, because a range with low == high still holds one element.",
+      "why": {
+        "A": "0 is the right answer for a correct search, but this loop never checks a[0].",
+        "B": "Correct: the loop never runs, so pos stays -1.",
+        "C": "4 is the key's value; the code prints a position, not the value.",
+        "D": "There is no index 1 in a one-element array."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ binary search writes high = mid instead of high = mid - 1. What happens for a = {1, 3} and key = 0?",
+      "code": "int low = 0, high = 1;\nwhile (low <= high) {\n    int mid = low + (high - low) / 2;\n    if (a[mid] == key) return mid;\n    else if (a[mid] < key) low = mid + 1;\n    else high = mid;          // bug\n}\nreturn -1;",
+      "lang": "cpp",
+      "options": {
+        "A": "It returns -1 after two passes",
+        "B": "It returns 0, the insertion point",
+        "C": "It loops forever",
+        "D": "It reads a[-1] and crashes"
+      },
+      "answer": "C",
+      "explanation": "Pass 1: mid = 0, a[0] = 1 > 0, so high = 0. Pass 2: low = 0, high = 0, mid = 0, a[0] = 1 > 0, so high = 0 again. Nothing changes from now on and low <= high stays true, so the loop never ends. Writing high = mid - 1 would make high = -1 and stop the loop.",
+      "why": {
+        "A": "Returning -1 needs low > high, which never happens with high = mid.",
+        "B": "The function returns -1 or an index of the key; it does not report insertion points.",
+        "C": "Correct: low and high both stay at 0, so the loop never ends.",
+        "D": "high never goes below 0 here, so no index -1 is used."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ sentinel search counts how many times a[i] is compared with the key. What does it print?",
+      "code": "int a[6] = {8, 3, 6, 1, 9};   // a[5] is the spare slot\nint n = 5, key = 4, i = 0, checks = 0;\na[n] = key;\nwhile (true) {\n    checks++;\n    if (a[i] == key) break;\n    i++;\n}\ncout << (i < n ? i : -1) << \" \" << checks;",
+      "lang": "cpp",
+      "options": {
+        "A": "5 6",
+        "B": "-1 5",
+        "C": "5 5",
+        "D": "-1 6"
+      },
+      "answer": "D",
+      "explanation": "4 is not among the 5 real elements, so the loop compares a[0] to a[4] (5 checks) and then a[5], the sentinel, which matches (6th check). It stops with i = 5. Since i is not less than n, the code prints -1, then 6.",
+      "why": {
+        "A": "i = 5 is the sentinel slot; the final i < n test turns it into -1.",
+        "B": "The sentinel itself is compared too, so there are 6 checks, not 5.",
+        "C": "Both mistakes: the sentinel index is not a real match and it is checked too.",
+        "D": "Correct: the sentinel is matched on the 6th check, and i == n means not found."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "vector<int> v = {1, 5, 5, 5, 8, 9};\nauto lo = lower_bound(v.begin(), v.end(), 5);\nauto hi = upper_bound(v.begin(), v.end(), 5);\ncout << hi - lo;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "2",
+        "C": "4",
+        "D": "1"
+      },
+      "answer": "A",
+      "explanation": "lower_bound finds the first 5 at index 1. upper_bound finds the first element greater than 5, which is 8 at index 4. The difference 4 - 1 = 3 is the number of 5s. Both searches are O(log n), so counting copies is O(log n).",
+      "why": {
+        "A": "Correct: 4 - 1 = 3 copies of 5.",
+        "B": "2 would be the gap between the first and last 5 (3 - 1), not the count.",
+        "C": "4 is the index from upper_bound alone, not the difference.",
+        "D": "1 is the index from lower_bound alone."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "vector<int> v = {2, 4, 8, 10};\nauto it = lower_bound(v.begin(), v.end(), 6);\ncout << *it;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "8",
+        "C": "6",
+        "D": "2"
+      },
+      "answer": "B",
+      "explanation": "6 is not in the vector. lower_bound returns the first element that is >= 6, which is 8 (index 2). Dereferencing the iterator prints that element, 8. It is also where 6 would be inserted to keep the vector sorted.",
+      "why": {
+        "A": "4 is the last element less than 6; lower_bound never moves backwards.",
+        "B": "Correct: 8 is the first element not less than 6.",
+        "C": "lower_bound returns an element of the vector, and 6 is not in it.",
+        "D": "2 is the index of 8, but *it prints the element, not the index."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This C++ binary search variant keeps going after a match. What does it print?",
+      "code": "int a[] = {2, 4, 4, 4, 4, 7, 9};\nint low = 0, high = 6, key = 4, ans = -1;\nwhile (low <= high) {\n    int mid = low + (high - low) / 2;\n    if (a[mid] == key) { ans = mid; high = mid - 1; }\n    else if (a[mid] < key) low = mid + 1;\n    else high = mid - 1;\n}\ncout << ans;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "1",
+        "D": "2"
+      },
+      "answer": "C",
+      "explanation": "mid = 3: a[3] = 4, ans = 3, high = 2. mid = 1: a[1] = 4, ans = 1, high = 0. mid = 0: a[0] = 2 < 4, low = 1. Now low > high, so the loop ends with ans = 1. Saving the match and moving high left finds the first occurrence.",
+      "why": {
+        "A": "3 is the first match found, but the loop keeps searching left.",
+        "B": "4 is the last occurrence; that needs low = mid + 1 after a match.",
+        "C": "Correct: moving left after each match ends at the first 4, index 1.",
+        "D": "2 is passed over: after index 1 matches, the range moves further left."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This C++ variant changes one line after a match. What does it print?",
+      "code": "int a[] = {1, 3, 3, 3, 6};\nint low = 0, high = 4, key = 3, ans = -1;\nwhile (low <= high) {\n    int mid = low + (high - low) / 2;\n    if (a[mid] == key) { ans = mid; low = mid + 1; }\n    else if (a[mid] < key) low = mid + 1;\n    else high = mid - 1;\n}\ncout << ans;",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "4",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "mid = 2: a[2] = 3, ans = 2, low = 3. mid = 3: a[3] = 3, ans = 3, low = 4. mid = 4: a[4] = 6 > 3, high = 3. low > high, so ans = 3. Moving low right after each match finds the last occurrence.",
+      "why": {
+        "A": "1 is the first occurrence, found by moving left (high = mid - 1).",
+        "B": "2 is the first match, but the search continues to the right.",
+        "C": "Index 4 holds 6, which is not the key.",
+        "D": "Correct: moving right after each match ends at the last 3, index 3."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "The standard C++ binary search is run on an array where every element equals the key. What does it print?",
+      "code": "int a[] = {5, 5, 5, 5, 5, 5, 5};\nint low = 0, high = 6, key = 5, pos = -1;\nwhile (low <= high) {\n    int mid = low + (high - low) / 2;\n    if (a[mid] == key) { pos = mid; break; }\n    else if (a[mid] < key) low = mid + 1;\n    else high = mid - 1;\n}\ncout << pos;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "0",
+        "C": "6",
+        "D": "-1"
+      },
+      "answer": "A",
+      "explanation": "The first mid is 0 + (6 - 0) / 2 = 3, and a[3] equals the key, so the standard search returns at once with 3. It does not look for the first or last copy; it returns whichever copy it reaches first.",
+      "why": {
+        "A": "Correct: the first middle, index 3, already matches.",
+        "B": "Index 0 needs the first-occurrence variant that keeps searching left.",
+        "C": "Index 6 needs the last-occurrence variant that keeps searching right.",
+        "D": "The key is present, so the search cannot fail."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ recursive binary search counts its calls. What does the program print?",
+      "code": "int calls = 0;\nint bs(int a[], int low, int high, int key) {\n    calls++;\n    if (low > high) return -1;\n    int mid = low + (high - low) / 2;\n    if (a[mid] == key) return mid;\n    if (a[mid] < key) return bs(a, mid + 1, high, key);\n    return bs(a, low, mid - 1, key);\n}\n// in main:\nint a[] = {1, 4, 9, 16, 25, 36, 49, 64};\nbs(a, 0, 7, 50);\ncout << calls;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "3",
+        "D": "8"
+      },
+      "answer": "B",
+      "explanation": "Call 1 (0,7): mid 3, 16 < 50. Call 2 (4,7): mid 5, 36 < 50. Call 3 (6,7): mid 6, 49 < 50. Call 4 (7,7): mid 7, 64 > 50. Call 5 (7,6): low > high, return -1. Four calls compare with a middle element and the fifth is the empty-range base case.",
+      "why": {
+        "A": "4 forgets the final call that finds low > high and returns -1.",
+        "B": "Correct: four comparing calls plus one base-case call make 5.",
+        "C": "3 stops at 49; 64 at index 7 still has to be checked.",
+        "D": "8 is the array size; binary search does not visit every element."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An unsorted array has 1,000,000 keys and will be searched only 5 times. Sorting costs about n log2 n comparisons. Counting worst-case comparisons, which plan is cheaper?",
+      "options": {
+        "A": "Sort then 5 binary searches, about 100",
+        "B": "Sort then 5 binary searches, about 20 million",
+        "C": "5 linear searches, about 5 million",
+        "D": "5 linear searches, about 5 billion"
+      },
+      "answer": "C",
+      "explanation": "Five linear searches cost at most 5 x 1,000,000 = 5,000,000 comparisons. Sorting alone costs about 1,000,000 x 20 = 20,000,000, plus 5 x 20 = 100 for the binary searches. So for only 5 searches, linear search is about 4 times cheaper; sorting pays off only with many searches.",
+      "why": {
+        "A": "100 counts only the binary searches and ignores the cost of sorting.",
+        "B": "The sorting plan does cost about 20 million, so it is the more expensive one.",
+        "C": "Correct: 5 x 10^6 is less than the 2 x 10^7 cost of sorting.",
+        "D": "5 x 10^6 is 5 million, not 5 billion; this overstates linear search."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This C++ code computes the first probe position of interpolation search. What does it print?",
+      "code": "int a[] = {10, 12, 15, 20, 26, 30, 35, 41, 50, 60};\nint low = 0, high = 9, key = 41;\nint pos = low + (key - a[low]) * (high - low) / (a[high] - a[low]);\ncout << pos;",
+      "lang": "cpp",
+      "options": {
+        "A": "7",
+        "B": "4",
+        "C": "6",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "pos = 0 + (41 - 10) x (9 - 0) / (60 - 10) = 31 x 9 / 50 = 279 / 50 = 5 in integer division (5.58 truncated). The key is really at index 7, so the guess is off because the values are not evenly spread; the search continues to the right of 5.",
+      "why": {
+        "A": "7 is where 41 actually is; the formula only estimates the position.",
+        "B": "4 is the middle index (0 + 9) / 2 that binary search would probe.",
+        "C": "6 rounds 5.58 up; integer division truncates.",
+        "D": "Correct: 279 / 50 truncates to 5."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "As n grows from 1 upward, at which array size does the maximum number of binary search comparisons first become 4?",
+      "options": {
+        "A": "n = 8",
+        "B": "n = 4",
+        "C": "n = 16",
+        "D": "n = 7"
+      },
+      "answer": "A",
+      "explanation": "The maximum is floor(log2 n) + 1. For n = 4 to 7, floor(log2 n) = 2, giving 3. At n = 8, floor(log2 8) = 3, giving 4. The count goes up by one each time n reaches a new power of 2.",
+      "why": {
+        "A": "Correct: floor(log2 8) + 1 = 4, while n = 7 still gives 3.",
+        "B": "For n = 4 the maximum is floor(log2 4) + 1 = 3.",
+        "C": "n = 16 is where the maximum first becomes 5.",
+        "D": "For n = 7, floor(log2 7) = 2, so the maximum is still 3."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A login service checks thousands of times per second whether a username exists, and new users sign up all day. Ranges and sorting are never needed. Which structure fits best?",
+      "options": {
+        "A": "A sorted array with binary search",
+        "B": "A hash table of usernames",
+        "C": "An unsorted array with linear search",
+        "D": "A sorted linked list scanned in order"
+      },
+      "answer": "B",
+      "explanation": "The workload is exact lookups plus frequent inserts, with no ordered queries. A hash table gives O(1) average for both. A sorted array gives O(log n) lookups but each insert must shift elements, O(n). Linear scans of an array or list are O(n) per lookup.",
+      "why": {
+        "A": "Lookups are O(log n), but every sign-up shifts elements: O(n) inserts.",
+        "B": "Correct: O(1) average lookups and inserts, and no order is needed.",
+        "C": "Inserts are cheap, but every login check scans up to n names.",
+        "D": "A linked list has no random access, so each lookup is O(n)."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A results system keeps inserting new student marks and must often list every student whose mark is between 60 and 70. Which structure fits best?",
+      "options": {
+        "A": "A hash table keyed by mark",
+        "B": "An unsorted array of marks",
+        "C": "A balanced BST keyed by mark",
+        "D": "A plain BST fed marks in sorted order"
+      },
+      "answer": "C",
+      "explanation": "Range queries need the keys kept in order, and frequent inserts need to be cheap. A balanced BST does both in O(log n) per insert plus O(log n + k) for a range of k results. A hash table scatters keys, so a range means checking everything. A plain BST fed sorted data becomes a chain, O(n).",
+      "why": {
+        "A": "Hashing destroys order, so a range query must scan the whole table.",
+        "B": "Every range query would scan all n marks.",
+        "C": "Correct: ordered keys and O(log n) inserts suit range queries.",
+        "D": "Sorted inserts make a plain BST degenerate into an O(n) chain."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This C++ code uses binary search on the answer. What does it print?",
+      "code": "int n = 50, low = 0, high = 50, ans = 0;\nwhile (low <= high) {\n    int mid = low + (high - low) / 2;\n    if (mid * mid <= n) { ans = mid; low = mid + 1; }\n    else high = mid - 1;\n}\ncout << ans;",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "25",
+        "C": "50",
+        "D": "7"
+      },
+      "answer": "D",
+      "explanation": "The loop finds the largest mid with mid x mid <= 50. 7 x 7 = 49 <= 50 but 8 x 8 = 64 > 50, so the answer is 7, the integer square root of 50. Each pass halves the range 0..50, so it takes only about log2 50 passes instead of trying every number.",
+      "why": {
+        "A": "8 x 8 = 64 is greater than 50, so 8 is rejected.",
+        "B": "25 is the first mid tried (and n / 2), not the final answer.",
+        "C": "50 is the upper bound of the range, not a square root.",
+        "D": "Correct: 7 x 7 = 49 fits, 8 x 8 = 64 does not."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "import bisect\nv = [2, 5, 5, 8, 8, 8, 11]\nprint(bisect.bisect_left(v, 8), bisect.bisect_right(v, 8))",
+      "lang": "python",
+      "options": {
+        "A": "3 6",
+        "B": "3 5",
+        "C": "4 6",
+        "D": "6 3"
+      },
+      "answer": "A",
+      "explanation": "bisect_left gives the first position where 8 could go with everything before it smaller: index 3, the first 8. bisect_right gives the position just after the last 8: index 6 (where 11 is). They match C++ lower_bound and upper_bound.",
+      "why": {
+        "A": "Correct: the first 8 is at 3, and one past the last 8 is 6.",
+        "B": "5 is the index of the last 8; bisect_right goes one position past it.",
+        "C": "4 is the second 8; bisect_left returns the first.",
+        "D": "The order is swapped; bisect_left can never exceed bisect_right."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "int[] a = {3, 6, 9, 12, 15};\nSystem.out.println(java.util.Arrays.binarySearch(a, 10));",
+      "lang": "java",
+      "options": {
+        "A": "-1",
+        "B": "-4",
+        "C": "3",
+        "D": "-3"
+      },
+      "answer": "B",
+      "explanation": "10 is not in the array. It would be inserted at index 3 (before 12). For a missing key, Java's Arrays.binarySearch returns -(insertion point) - 1 = -3 - 1 = -4. The -1 is there so that an insertion point of 0 still gives a negative result.",
+      "why": {
+        "A": "-1 is the hand-written convention; Java encodes the insertion point.",
+        "B": "Correct: -(3) - 1 = -4.",
+        "C": "3 is the insertion point itself; a positive result would mean found.",
+        "D": "-3 forgets the extra -1 in -(insertion point) - 1."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "The standard ascending binary search is run on an array sorted in descending order. What does this C++ code print?",
+      "code": "int a[] = {50, 40, 30, 20, 10};\nint low = 0, high = 4, key = 40, pos = -1;\nwhile (low <= high) {\n    int mid = low + (high - low) / 2;\n    if (a[mid] == key) { pos = mid; break; }\n    else if (a[mid] < key) low = mid + 1;\n    else high = mid - 1;\n}\ncout << pos;",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "-1",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "mid = 2: a[2] = 30 < 40, so low = 3, which throws away indices 0 to 2, including the 40 at index 1. mid = 3: 20 < 40, low = 4. mid = 4: 10 < 40, low = 5. The loop ends and -1 is printed. The code assumes ascending order, so on descending data it moves the wrong way.",
+      "why": {
+        "A": "40 is at index 1, but the ascending logic discards that half.",
+        "B": "Index 3 holds 20, and the search never stops there.",
+        "C": "Correct: the search moves right, away from 40, and fails.",
+        "D": "Index 0 holds 50, which is not the key."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A binary search for a missing key ends. This C++ code prints low afterwards. What is printed?",
+      "code": "int a[] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};\nint low = 0, high = 9, key = 20;\nwhile (low <= high) {\n    int mid = low + (high - low) / 2;\n    if (a[mid] == key) break;\n    else if (a[mid] < key) low = mid + 1;\n    else high = mid - 1;\n}\ncout << low;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "-1",
+        "C": "6",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "mid = 4: 16 < 20, low = 5. mid = 7: 56 > 20, high = 6. mid = 5: 23 > 20, high = 4. Now low = 5 > high = 4 and the loop ends. low = 5 is the insertion point: 20 belongs before 23 at index 5.",
+      "why": {
+        "A": "4 is the final value of high, the last element smaller than 20.",
+        "B": "The code prints low, not a not-found code; low is never -1 here.",
+        "C": "6 was high after step 2, not the final value of low.",
+        "D": "Correct: low stops at 5, where 20 would be inserted."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-01",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "For a missing key in a sorted array of 1,000,000 items, roughly how many times more comparisons does linear search make than binary search?",
+      "options": {
+        "A": "About 50,000 times more",
+        "B": "About 20 times more",
+        "C": "About 1,000 times more",
+        "D": "About 500,000 times more"
+      },
+      "answer": "A",
+      "explanation": "Linear search checks all 1,000,000 items. Binary search needs at most floor(log2 1,000,000) + 1 = 19 + 1 = 20 comparisons. 1,000,000 / 20 = 50,000, so linear search does about 50,000 times more work.",
+      "why": {
+        "A": "Correct: 1,000,000 / 20 = 50,000.",
+        "B": "20 is binary search's comparison count, not the ratio.",
+        "C": "1,000 is sqrt(n), the size of a jump-search block.",
+        "D": "500,000 is linear search's average for a present key, not a ratio."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A sorted table grows from 1 million to 2 million rows. How does the worst-case number of binary search comparisons change?",
+      "options": {
+        "A": "It doubles",
+        "B": "It goes up by 1",
+        "C": "It goes up by about 41%",
+        "D": "It stays exactly the same"
+      },
+      "answer": "B",
+      "explanation": "The maximum is floor(log2 n) + 1. For 1,000,000 it is 19 + 1 = 20; for 2,000,000 it is 20 + 1 = 21. Doubling n adds exactly one halving step, because log2(2n) = log2 n + 1.",
+      "why": {
+        "A": "Doubling the work is linear search behaviour.",
+        "B": "Correct: log2(2n) = log2(n) + 1, so one more comparison.",
+        "C": "41% is the growth of sqrt(n), which belongs to jump search.",
+        "D": "One more halving is needed, so the count does change."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Each comparison takes 1 microsecond. A sorted array holds 100,000,000 items. What is the worst-case time for binary search?",
+      "options": {
+        "A": "About 100 seconds",
+        "B": "About 8 microseconds",
+        "C": "About 27 microseconds",
+        "D": "About 10 milliseconds"
+      },
+      "answer": "C",
+      "explanation": "2^26 = 67,108,864 <= 100,000,000 < 2^27, so floor(log2 n) = 26 and the maximum is 26 + 1 = 27 comparisons, i.e. 27 microseconds. Linear search would need 100,000,000 microseconds = 100 seconds.",
+      "why": {
+        "A": "100 seconds is the worst case of linear search on 10^8 items.",
+        "B": "8 is log10 of 10^8; binary search halves, so use log2.",
+        "C": "Correct: floor(log2 10^8) + 1 = 27 comparisons.",
+        "D": "10 milliseconds is 10,000 comparisons, about sqrt(n), jump-search scale."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A student's C++ binary search writes low = mid instead of low = mid + 1. For a = {1, 3}, which key makes it loop forever?",
+      "code": "int low = 0, high = 1;\nwhile (low <= high) {\n    int mid = low + (high - low) / 2;\n    if (a[mid] == key) return mid;\n    else if (a[mid] < key) low = mid;   // bug\n    else high = mid - 1;\n}\nreturn -1;",
+      "lang": "cpp",
+      "options": {
+        "A": "key = 1",
+        "B": "key = 0",
+        "C": "No key; it always ends",
+        "D": "key = 3"
+      },
+      "answer": "D",
+      "explanation": "For key = 3: mid = 0, a[0] = 1 < 3, so low = 0 again; mid stays 0 forever and index 1 is never checked. For key = 1 the first mid matches. For key = 0, a[0] > 0 so high = -1 and the loop ends. Any key above a[0] that is not at mid 0 gets stuck the same way.",
+      "why": {
+        "A": "a[0] = 1 matches on the first pass and the function returns 0.",
+        "B": "a[0] > 0 sends high to -1, so the loop ends and returns -1.",
+        "C": "Once low = mid stops moving, the range never shrinks, so it can hang.",
+        "D": "Correct: low stays 0, mid stays 0, and a[1] is never reached."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A C++ binary search starts with low = 0 and high = n (not n - 1) and loops while (low <= high). What can go wrong?",
+      "code": "int low = 0, high = n;\nwhile (low <= high) {\n    int mid = low + (high - low) / 2;\n    if (a[mid] == key) return mid;\n    else if (a[mid] < key) low = mid + 1;\n    else high = mid - 1;\n}\nreturn -1;",
+      "lang": "cpp",
+      "options": {
+        "A": "It may read a[n] if key exceeds every element",
+        "B": "It skips a[0] when the key is the smallest value",
+        "C": "It loops forever whenever the key is absent",
+        "D": "It returns n - 1 for a key that is not there"
+      },
+      "answer": "A",
+      "explanation": "With high = n, the range includes index n, one past the end. If the key is larger than every element, low keeps moving right until low = high = n, and then mid = n, so a[n] is read: out of bounds, which is undefined behaviour. The update rules still shrink the range, so it does not loop forever.",
+      "why": {
+        "A": "Correct: low can reach n, and then a[n] is read out of bounds.",
+        "B": "low starts at 0, so a[0] can still be reached by moving left.",
+        "C": "mid + 1 and mid - 1 still shrink the range each pass.",
+        "D": "It returns only a position where a[mid] equals the key, or -1."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Interpolation search computes pos = low + (key - a[low]) * (high - low) / (a[high] - a[low]). What extra check must the code make before this line?",
+      "options": {
+        "A": "high - low is even, to keep pos whole",
+        "B": "a[high] != a[low], to avoid dividing by 0",
+        "C": "key is the middle value of the range",
+        "D": "the array has at least sqrt(n) items"
+      },
+      "answer": "B",
+      "explanation": "If a[low] == a[high] (for example, low == high or a run of equal values), the denominator is 0 and the integer division is undefined. Real implementations handle that case separately, e.g. by checking a[low] == key directly. Integer division already makes pos whole, so parity does not matter.",
+      "why": {
+        "A": "Integer division already truncates, so pos is always a whole number.",
+        "B": "Correct: equal end values make the denominator 0.",
+        "C": "Interpolation works for any key between a[low] and a[high].",
+        "D": "sqrt(n) blocks belong to jump search, not interpolation search."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Jump search with step sqrt(n) is run on 10,000 sorted items. About how many comparisons does it need in the worst case?",
+      "options": {
+        "A": "About 100",
+        "B": "About 14",
+        "C": "About 200",
+        "D": "About 5,000"
+      },
+      "answer": "C",
+      "explanation": "With step 100 there are at most about 100 jumps to find the right block, then a linear scan of up to about 99 items inside it: roughly 100 + 99 = 199, about 2 x sqrt(n) = 200. Binary search would need only 14.",
+      "why": {
+        "A": "100 counts only the jumps and forgets the scan inside the block.",
+        "B": "14 = floor(log2 10,000) + 1 is the binary search worst case.",
+        "C": "Correct: about sqrt(n) jumps plus sqrt(n) scan steps = 200.",
+        "D": "5,000 is n / 2, linear-search scale, not jump search."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A sorted list is so large that its length is unknown; you can only read element i and learn whether it exists. Which search fits best?",
+      "options": {
+        "A": "Binary search with high = n - 1",
+        "B": "Jump search with step sqrt(n)",
+        "C": "Interpolation search between the ends",
+        "D": "Exponential search, then binary search"
+      },
+      "answer": "D",
+      "explanation": "Exponential search checks indices 1, 2, 4, 8, ... until it passes the key or runs off the end, which needs no knowledge of n. It then binary searches inside that range, for O(log i) time where i is the key's position. Binary, jump and interpolation search all need n or a[n - 1] to start.",
+      "why": {
+        "A": "high = n - 1 cannot be set when n is unknown.",
+        "B": "The step sqrt(n) cannot be chosen without knowing n.",
+        "C": "Interpolation needs the value at the last index, which is unknown.",
+        "D": "Correct: doubling finds a bounded range without knowing n."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "vector<int> v = {3, 7, 7, 10, 15, 21};\nint c = upper_bound(v.begin(), v.end(), 15)\n      - lower_bound(v.begin(), v.end(), 7);\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "3",
+        "C": "5",
+        "D": "2"
+      },
+      "answer": "A",
+      "explanation": "upper_bound for 15 points just past the last element <= 15, at index 5 (21). lower_bound for 7 points at the first 7, index 1. 5 - 1 = 4: the values 7, 7, 10 and 15 lie in the range [7, 15]. Two O(log n) searches count a range without scanning it.",
+      "why": {
+        "A": "Correct: 5 - 1 = 4 values lie between 7 and 15 inclusive.",
+        "B": "3 leaves out one endpoint, as if 15 were not counted.",
+        "C": "5 is the upper_bound index by itself, not the difference.",
+        "D": "2 counts only the copies of 7."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "10 million product prices are loaded once and never changed. Memory is tight, and queries ask for exact prices and for all products priced between two values. Which design fits best?",
+      "options": {
+        "A": "A hash table keyed by price",
+        "B": "One sorted array searched with binary search",
+        "C": "A balanced BST keyed by price",
+        "D": "An unsorted array with linear search"
+      },
+      "answer": "B",
+      "explanation": "With no inserts, the data can be sorted once. A sorted array then gives O(log n) exact lookups and range queries (lower_bound, then scan) with no extra memory beyond the data. A hash table cannot answer ranges, a balanced BST spends extra memory on pointers for inserts that never happen, and linear search is O(n).",
+      "why": {
+        "A": "Hashing loses order, so price ranges need a full scan.",
+        "B": "Correct: static data, ranges and low memory all suit a sorted array.",
+        "C": "It works, but its node pointers waste memory on unused inserts.",
+        "D": "Each query would scan 10 million items."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "m different keys are each looked up with binary search in a sorted array of n items. What is the total time?",
+      "options": {
+        "A": "O(n log m)",
+        "B": "O(m + log n)",
+        "C": "O(m log n)",
+        "D": "O(m n)"
+      },
+      "answer": "C",
+      "explanation": "Each binary search costs O(log n), no matter what the other searches did, and there are m of them. So the total is m x O(log n) = O(m log n). O(m n) would be m linear searches.",
+      "why": {
+        "A": "The roles are swapped: each search halves n, not m.",
+        "B": "The costs multiply, because every search pays log n again.",
+        "C": "Correct: m searches times O(log n) each.",
+        "D": "O(m n) is the cost of m linear searches."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ linear search on a sorted array stops early. How many loop passes does it make? It prints the count.",
+      "code": "int a[] = {2, 4, 6, 8, 10, 12};\nint key = 7, passes = 0, pos = -1;\nfor (int i = 0; i < 6; i++) {\n    passes++;\n    if (a[i] == key) { pos = i; break; }\n    if (a[i] > key) break;\n}\ncout << passes;",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "3",
+        "C": "7",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "Passes 1 to 3 check 2, 4 and 6, all smaller than 7. Pass 4 checks 8: it is not 7 and 8 > 7, so every later value is bigger too and the loop stops. The early exit saves passes for absent keys, though the worst case is still O(n).",
+      "why": {
+        "A": "6 passes would happen without the a[i] > key early exit.",
+        "B": "3 passes check only up to 6; 8 must be read to know 7 is absent.",
+        "C": "There are only 6 elements, so 7 passes are impossible.",
+        "D": "Correct: the loop stops at 8, the first value greater than 7."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "This C++ binary search counts every element comparison, both == and <. What does it print?",
+      "code": "int a[] = {2, 5, 8, 12, 16, 23, 38, 56, 72, 91};\nint low = 0, high = 9, key = 23, cmp = 0;\nwhile (low <= high) {\n    int mid = low + (high - low) / 2;\n    cmp++;\n    if (a[mid] == key) break;\n    cmp++;\n    if (a[mid] < key) low = mid + 1;\n    else high = mid - 1;\n}\ncout << cmp;",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "3",
+        "C": "6",
+        "D": "4"
+      },
+      "answer": "A",
+      "explanation": "Pass 1: mid 4, 16 == 23? no; 16 < 23? yes (2 comparisons). Pass 2: mid 7, 56 == 23? no; 56 < 23? no (2). Pass 3: mid 5, 23 == 23? yes (1). Total 2 + 2 + 1 = 5. The 'maximum comparisons' formula counts passes (3 here), but each failed pass really makes two tests.",
+      "why": {
+        "A": "Correct: 2 + 2 + 1 = 5 element comparisons.",
+        "B": "3 is the number of passes, not the number of tests.",
+        "C": "6 adds a < test on the last pass, but break skips it.",
+        "D": "4 counts one test too few on the passes that move low or high."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ search uses size_t for its indices. What goes wrong when key is smaller than a[0]?",
+      "code": "size_t low = 0, high = n - 1;\nwhile (low <= high) {\n    size_t mid = low + (high - low) / 2;\n    if (a[mid] == key) return mid;\n    else if (a[mid] < key) low = mid + 1;\n    else high = mid - 1;\n}\nreturn -1;",
+      "lang": "cpp",
+      "options": {
+        "A": "low + (high - low) overflows at once",
+        "B": "high = mid - 1 wraps to a huge value",
+        "C": "The loop exits early and skips a[0]",
+        "D": "The function returns 0 instead of -1"
+      },
+      "answer": "B",
+      "explanation": "The search keeps moving left until mid = 0. Then high = mid - 1 = 0 - 1, and size_t cannot be negative, so it wraps around to the largest size_t value. low <= high stays true and the next mid is far outside the array: an out-of-bounds read. Signed int indices give high = -1 and the loop ends.",
+      "why": {
+        "A": "high - low is never negative here, so that expression is safe.",
+        "B": "Correct: 0 - 1 in size_t wraps to the maximum value, not -1.",
+        "C": "a[0] is checked; the trouble starts right after it fails.",
+        "D": "It never cleanly returns 0, because a[0] is not the key."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "nums = [4, 8, 15, 16]\ntry:\n    print(nums.index(10))\nexcept ValueError:\n    print(\"not found\")",
+      "lang": "python",
+      "options": {
+        "A": "-1",
+        "B": "None",
+        "C": "not found",
+        "D": "2"
+      },
+      "answer": "C",
+      "explanation": "list.index does a linear search and returns the position of the first match. When the value is missing it does not return -1; it raises ValueError. The except block catches it and prints not found.",
+      "why": {
+        "A": "-1 is the C/C++ convention; Python's list.index raises an error.",
+        "B": "index never returns None; it returns an int or raises.",
+        "C": "Correct: index raises ValueError for a missing value.",
+        "D": "2 is the insertion point, which bisect returns, not index."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "In a sorted array of 31 elements, how many positions does binary search find using exactly 3 comparisons?",
+      "options": {
+        "A": "3",
+        "B": "8",
+        "C": "2",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "Think of the search as a tree of mids. 1 position is found with 1 comparison (the first mid), 2 with 2 comparisons, 4 with 3, 8 with 4 and 16 with 5: 1 + 2 + 4 + 8 + 16 = 31. So exactly 4 positions need 3 comparisons.",
+      "why": {
+        "A": "3 is the comparison count, not the number of positions.",
+        "B": "8 positions need 4 comparisons, one level deeper.",
+        "C": "2 positions are found with exactly 2 comparisons.",
+        "D": "Correct: level 3 of the search tree has 2^2 = 4 mids."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Every key in a sorted array of 7 elements is searched once with binary search. What is the average number of comparisons per successful search?",
+      "options": {
+        "A": "About 2.43",
+        "B": "3",
+        "C": "4",
+        "D": "2"
+      },
+      "answer": "A",
+      "explanation": "1 key is found with 1 comparison, 2 keys with 2 and 4 keys with 3. Total = 1x1 + 2x2 + 4x3 = 1 + 4 + 12 = 17. Average = 17 / 7 = about 2.43. It is less than the maximum of 3 because some keys are found early.",
+      "why": {
+        "A": "Correct: 17 / 7 = about 2.43.",
+        "B": "3 is the maximum, but 3 of the 7 keys are found sooner.",
+        "C": "4 is (n + 1) / 2, the linear-search average for n = 7.",
+        "D": "2 ignores that more than half the keys need 3 comparisons."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "This C++ interpolation search counts probes on data with one huge value at the end. What does it print?",
+      "code": "int a[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 1000};\nint low = 0, high = 9, key = 9, probes = 0;\nwhile (low <= high && key >= a[low] && key <= a[high]) {\n    int pos = low + (key - a[low]) * (high - low) / (a[high] - a[low]);\n    probes++;\n    if (a[pos] == key) break;\n    if (a[pos] < key) low = pos + 1;\n    else high = pos - 1;\n}\ncout << probes;",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "9",
+        "C": "4",
+        "D": "2"
+      },
+      "answer": "B",
+      "explanation": "The value 1000 makes a[high] - a[low] huge, so every guess lands at low: first pos = 0 + 8 x 9 / 999 = 0, then pos = 1, 2, ... one step at a time. The key 9 at index 8 is reached on probe 9. Uneven data turns interpolation search into a linear scan, its O(n) worst case.",
+      "why": {
+        "A": "One probe needs evenly spread values; the 1000 ruins the estimate.",
+        "B": "Correct: each guess moves just one step, reaching index 8 on probe 9.",
+        "C": "4 is binary search's count; interpolation does not use the middle.",
+        "D": "Each probe moves only one index, so 2 probes reach just index 1."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A sorted array holds 1 to 8 with one number missing. This C++ code finds it with binary search. What does it print?",
+      "code": "int a[] = {1, 2, 3, 5, 6, 7, 8};\nint low = 0, high = 6;\nwhile (low <= high) {\n    int mid = low + (high - low) / 2;\n    if (a[mid] == mid + 1) low = mid + 1;\n    else high = mid - 1;\n}\ncout << low + 1;",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "3",
+        "C": "4",
+        "D": "6"
+      },
+      "answer": "C",
+      "explanation": "Before the gap a[i] == i + 1; after it a[i] == i + 2. mid 3: a[3] = 5 != 4, high = 2. mid 1: a[1] = 2 == 2, low = 2. mid 2: a[2] = 3 == 3, low = 3. Loop ends with low = 3, the first index past the gap, so it prints 3 + 1 = 4. This is binary search on a property instead of a value.",
+      "why": {
+        "A": "5 is the value stored at the break point, one more than the missing number.",
+        "B": "3 is the last number still in place, not the missing one.",
+        "C": "Correct: low = 3 is where the pattern breaks, so the missing number is 4.",
+        "D": "6 would need the gap to be after index 4."
+      },
+      "topic": "Searching"
+    },
+    {
+      "id": "s08-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A sorted array of n items holds k copies of a key. You need only the number of copies. What is the best possible approach and its time?",
+      "options": {
+        "A": "One binary search, then scan the copies, O(log n + k)",
+        "B": "Scan the whole array and count, O(n)",
+        "C": "Hash every element first, O(1) total",
+        "D": "Two binary searches for the ends, O(log n)"
+      },
+      "answer": "D",
+      "explanation": "Binary search for the first copy (lower bound) and for one past the last copy (upper bound); their difference is k. Each search is O(log n), so the total is O(log n) no matter how large k is. Finding one copy and scanning outwards costs O(log n + k), which can be O(n) when k is large.",
+      "why": {
+        "A": "Scanning the k copies costs O(k), which is O(n) when most items are copies.",
+        "B": "A full scan ignores the sorted order and always costs O(n).",
+        "C": "Building a hash table first already costs O(n).",
+        "D": "Correct: lower bound and upper bound give the count in O(log n)."
+      },
+      "topic": "Searching"
+    }
+  ]
+}

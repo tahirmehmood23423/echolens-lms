@@ -3655,9 +3655,23 @@ If another user already saved (version is now 6), the WHERE matches nothing and 
 
 An **index** is an **extra data structure** that lets the database **find rows quickly without scanning the whole table**.
 
+Without an index, the only way to answer `WHERE name = 'Ali'` is to read **every row** and check it. That is fine for 50 rows. It is painful for 50 million rows. An index keeps the values of one or more columns in an **organised order** (usually a tree), each with a pointer to where the full row lives. The database walks the index to the right place and jumps straight to the row.
+
+The whole topic comes down to one trade:
+- **Reads get faster** (fewer disk blocks to read).
+- **Writes get slower and storage grows** (every index must be kept up to date).
+
+Most NSCT questions ask you to judge this trade: will this index be used, which index fits this query, how many disk reads does a lookup cost, and what does an index cost on a busy table.
+
 ### Analogy: Book index
 
 To find "normalisation" in a 500-page book you look it up in the **index at the back** and jump to page 214, instead of reading every page (a **full table scan**).
+
+The analogy goes further than it first seems:
+- The book index is **sorted alphabetically**, so you can find a word fast. A database index is sorted by its key for the same reason.
+- The book index has **page numbers**, not the full text. A database index stores **pointers** to rows, not (usually) the whole row.
+- When the author adds a new chapter, the **index must be updated** too. That is the write cost.
+- An index of **every word** ("the", "and", "is") would be useless: each points to almost every page. That is why indexing a **low-selectivity** column rarely helps.
 
 ```sql
 CREATE INDEX idx_emp_name ON Employee(name);
@@ -3665,6 +3679,26 @@ CREATE UNIQUE INDEX idx_emp_email ON Employee(email);
 CREATE INDEX idx_emp_dept_sal ON Employee(dept_id, salary);   -- composite
 DROP INDEX idx_emp_name;
 ```
+
+(The `DROP INDEX name;` form is used by PostgreSQL, SQLite and Oracle. MySQL writes `DROP INDEX idx_emp_name ON Employee;`.)
+
+### Why does it work like this?
+Data lives on disk in **blocks (pages)**, often 4 KB to 16 KB each. Reading one block from disk is far slower than any work the CPU does on it, so the cost of a query is measured mostly in **block reads**.
+
+- A full scan of a table stored in 10,000 blocks costs 10,000 block reads.
+- A B+ tree index on the same table is usually 3 or 4 levels deep, so a lookup costs about 3 or 4 index block reads plus 1 read for the data block.
+
+An index does **not** change the answer of a query. It only changes **how** the database finds the answer. The same `SELECT` returns the same rows with or without the index.
+
+### Worked example: scan vs index
+`Employee` has 1,000,000 rows and 100 rows fit in one block.
+
+| Step | Full table scan | B+ tree index (3 levels) |
+| --- | --- | --- |
+| Blocks to read | 1,000,000 / 100 = **10,000** | 3 index blocks + 1 data block = **4** |
+| Rows checked | all 1,000,000 | only the matching row |
+
+The index does about 10,000 / 4 = **2,500 times** less disk work for one lookup.
 
 ## 10.2 Types of Indexes
 
@@ -3680,6 +3714,46 @@ DROP INDEX idx_emp_name;
 | **Hash** | Very fast for **equality** (`=`) only; **no range** queries or ordering |
 | **Bitmap** | One bit-map per value; good for **low-cardinality** columns (gender, status), common in warehouses |
 
+### Why only ONE clustered index?
+A clustered index decides the **physical order of the rows themselves**. Rows can be sorted in only one order at a time, just as a shelf of books can be arranged by author **or** by title, not both. Any other order needs a **separate** list of pointers, which is exactly what a non-clustered index is.
+
+### Analogy: Dictionary vs textbook index
+- A **dictionary** is a clustered index: the entries themselves are in alphabetical order. Finding "zebra" takes you straight to the word and its meaning.
+- A **textbook's back index** is a non-clustered index: a separate sorted list that points to pages. You look up the word, then jump to the page. A book can have several such lists (an index of names, an index of topics).
+
+### Why clustered helps range queries
+Suppose a query returns 2,000 rows and 100 rows fit in a block.
+- **Clustered** on the searched column: the 2,000 rows sit next to each other, so they fill about 2,000 / 100 = **20 blocks**.
+- **Non-clustered**: each matching row can be in a different block, so in the worst case the database reads **2,000 blocks**, one per row.
+
+This is why the optimiser sometimes skips a non-clustered index when a query matches a large share of the table: jumping all over the disk can cost more than one smooth scan.
+
+### Worked example: dense vs sparse
+A table is stored **sorted by roll_no** in 600 blocks, 50 rows per block (30,000 rows).
+
+| Index | Entries | Why |
+| --- | --- | --- |
+| Dense on roll_no | **30,000** | one per row |
+| Sparse on roll_no | **600** | one per block: the first roll_no in each block |
+
+**Lookup with the sparse index:** to find roll_no 12,345, find the **largest index entry that is ≤ 12,345**. That entry points to the block that must hold 12,345 (because the file is sorted). Read that block and search inside it.
+
+A sparse index needs **sorted** data. If the rows were in random order, knowing the first key of a block would tell you nothing about the other keys in it. So a **secondary** (non-clustered) index on an unsorted column must be **dense**.
+
+### Hash and bitmap in one picture
+- **Hash index:** the key goes through a hash function, for example `key mod 10`. Key 47 goes to bucket 7. An equality search computes the bucket and reads it, often in about **one** block read. But neighbouring keys (47, 48, 49) land in unrelated buckets, so `BETWEEN 40 AND 50` or `ORDER BY` gets no help.
+- **Bitmap index:** for each distinct value, keep one bit per row (1 = the row has that value).
+
+| Row | gender | status |
+| --- | --- | --- |
+| 1 | M | active |
+| 2 | F | closed |
+| 3 | F | active |
+| 4 | M | active |
+
+Bitmaps: gender=F → `0110`, status=active → `1011`.
+Query `WHERE gender = 'F' AND status = 'active'`: AND the bitmaps bit by bit: `0110 AND 1011 = 0010`, so only **row 3** matches. Bit operations are extremely fast, which is why warehouses that run many such filters on low-cardinality columns use bitmaps. Size: one bit per row per distinct value, so 1,000,000 rows with 4 status values need 4 × 1,000,000 bits = 500,000 bytes.
+
 ## 10.3 B+ Tree Basics
 
 - A **balanced** multi-way tree: **every leaf is at the same depth**.
@@ -3689,6 +3763,55 @@ DROP INDEX idx_emp_name;
 - Search, insert and delete cost **O(log n)** disk reads.
 
 **Example:** with a fan-out of 100, a **3-level** tree indexes up to 100³ = **1,000,000 rows**. Finding one row costs about **3–4 disk reads** instead of scanning up to 1,000,000 rows.
+
+### Why a B+ tree and not a binary search tree?
+A binary tree has fan-out 2. To hold 1,000,000 keys it needs about log₂(1,000,000) ≈ **20 levels**, and each level can be a separate disk read. A B+ tree node fills a whole block, so it can hold hundreds of keys. With fan-out 100 the same million keys need only **3 levels**. Fewer levels means fewer disk reads.
+
+**Where fan-out comes from:** fan-out ≈ block size / (key size + pointer size). A 4,096-byte block with an 8-byte key and an 8-byte pointer gives 4,096 / 16 = **256** children per node.
+
+### Worked example: how many levels?
+Rule: a tree with fan-out f and L levels can index up to f^L entries. Find the **smallest L** with f^L ≥ n.
+
+Fan-out 50, n = 2,000,000:
+
+| L | 50^L | Enough? |
+| --- | --- | --- |
+| 1 | 50 | no |
+| 2 | 2,500 | no |
+| 3 | 125,000 | no |
+| 4 | 6,250,000 | **yes** |
+
+So 4 levels, and one lookup reads about 4 index blocks plus 1 data block.
+
+Growth is very slow: with fan-out 100, going from 1 million rows (3 levels) to 50 million rows only needs 4 levels (100⁴ = 100,000,000). Fifty times more data, one extra read.
+
+### Worked example: tracing a search
+A small B+ tree (tiny fan-out so it fits on the page):
+
+```text
+                 [ 30 | 60 ]                 <- root (routing keys only)
+           /          |           \
+   [10 20 25]  ->  [30 45 50]  ->  [60 70 80]    <- leaves, linked left to right
+```
+
+Convention used here: a key equal to a routing key goes to the **right** child.
+
+**Search for 45:**
+1. Root: 45 ≥ 30 and 45 < 60, so follow the **middle** pointer.
+2. Leaf [30 45 50]: 45 is found. Follow its data pointer to the row.
+Total: 2 node reads (the tree has 2 levels).
+
+**Range search 25 to 65:**
+1. Search for 25 as above: 25 < 30, so go to the **left** leaf; 25 is there.
+2. Read rightwards along the **leaf links**: 25 (left leaf), 30, 45, 50 (middle leaf), 60 (right leaf). Stop at 70 because 70 > 65.
+Result: 25, 30, 45, 50, 60. The tree is never climbed again: the linked leaves do all the work after the first search.
+
+### Worked example: a leaf split
+A leaf can hold at most 3 keys and is full: [10 20 30]. Insert 25.
+1. Put 25 in order: 10 20 25 30 (4 keys, too many).
+2. Split: the left leaf keeps [10 20], the new right leaf gets [25 30] (convention: left keeps the first 2).
+3. The first key of the new right leaf, **25, is copied up** to the parent as a new routing key.
+If the parent is also full, it splits too, and so on upward. Only when the **root** splits does the tree grow one level taller, which is why all leaves always stay at the same depth.
 
 ## 10.4 Composite Index: Leftmost-Prefix Rule
 
@@ -3700,6 +3823,37 @@ Index on **(dept\_id, salary)** helps queries that filter on:
 
 Column **order matters**: put the **equality** column first and the **range** column last.
 
+### Why does it work like this?
+A composite index is sorted by the **first column**, and only **within each value of the first column** is it sorted by the second.
+
+```text
+(dept_id, salary) index entries, in index order:
+(1, 40000) (1, 45000) (2, 50000) (2, 70000) (3, 30000) (3, 65000)
+```
+
+- `WHERE dept_id = 2`: all dept 2 entries sit together. Easy.
+- `WHERE dept_id = 2 AND salary > 60000`: go to the dept 2 group, then the salaries inside it are sorted, so jump to 60000 and read on. Easy.
+- `WHERE salary > 60000`: salaries 65000 and 70000 are scattered across different dept groups. The order of the index does not help, so the database must scan.
+
+### Analogy: Phone book
+A phone book is sorted by (surname, first name). Finding every "Khan" is easy. Finding "Khan, Sara" is easy. Finding every "Sara" whatever her surname means reading the whole book.
+
+### Why equality first, range last
+Query: `WHERE status = 'open' AND created_at > '2025-01-01'`.
+- Index **(status, created_at)**: jump to the 'open' group, then to the first date after 2025-01-01, and read one continuous run of entries.
+- Index **(created_at, status)**: the range on created_at covers a huge stretch of the index, and inside it 'open' and 'closed' entries are mixed. The database reads everything after the date and filters status as it goes.
+
+### Worked table: index on (city, age, name)
+
+| Query filter | Uses the index? |
+| --- | --- |
+| `city = 'Lahore'` | Yes, leftmost column |
+| `city = 'Lahore' AND age = 25` | Yes, both leading columns |
+| `city = 'Lahore' AND age > 25` | Yes: city by equality, age as a range |
+| `city = 'Lahore' AND name = 'Ali'` | Partly: only the city part narrows the search; age is skipped, so name cannot be used for seeking |
+| `age = 25` | No seek: leading column missing |
+| `name = 'Ali'` | No seek: leading columns missing |
+
 ## 10.5 When an Index Helps and When It Does Not
 
 | Helps | Does **not** help or is ignored |
@@ -3710,6 +3864,34 @@ Column **order matters**: put the **equality** column first and the **range** co
 | **Covering index** (contains all needed columns, so no table access) | **Function on the column**: `WHERE UPPER(name) = 'ALI'` |
 |  | Implicit type conversion, or `<>` / `NOT IN` conditions |
 
+### Why each "does not help" case fails
+- **Leading wildcard:** the index is sorted by the **start** of the value. `LIKE 'Ali%'` means "starts with Ali", a continuous stretch of the sorted index. `LIKE '%Ali'` means "ends with Ali", and such values are spread all over.
+- **Function on the column:** the index stores `name`, not `UPPER(name)`. To compare `UPPER(name)`, the database must compute it for every row.
+- **Implicit conversion:** if `phone` is a text column and the query says `WHERE phone = 3001234567` (a number), many DBMSs convert every stored phone to a number before comparing, which is the same problem as a function on the column.
+- **`<>` and `NOT IN`:** "everything except one value" usually matches most of the table, so a scan is cheaper.
+- **Low selectivity:** if `gender = 'F'` matches half of 1,000,000 rows, using a non-clustered index means about 500,000 separate row lookups. A sequential scan is cheaper. But a **rare** value is different: if `status = 'failed'` matches 0.1% of rows, an index on status is very useful for that query.
+
+**Selectivity** = number of distinct values / number of rows. A unique email column on 1,000,000 rows has selectivity 1 (the best). A gender column with 2 values has 2 / 1,000,000 = 0.000002.
+
+### Rewriting a condition so the index can be used
+The fix is always the same: **leave the column bare** on one side of the comparison.
+
+| Index cannot be used | Index-friendly rewrite |
+| --- | --- |
+| `WHERE salary * 12 > 600000` | `WHERE salary > 50000` |
+| `WHERE YEAR(order_date) = 2025` | `WHERE order_date >= '2025-01-01' AND order_date < '2026-01-01'` |
+| `WHERE UPPER(name) = 'ALI'` | store names in one case, or use an expression index where the DBMS supports one |
+| `WHERE phone = 3001234567` (phone is text) | `WHERE phone = '3001234567'` |
+
+### Covering index: worked example
+Index on `(dept_id, salary)`.
+- `SELECT salary FROM Employee WHERE dept_id = 2;` Every column the query needs (dept_id, salary) is in the index. The database reads only the index: an **index-only scan**. No table access at all.
+- `SELECT name, salary FROM Employee WHERE dept_id = 2;` name is not in the index. The database finds the matching entries in the index, then follows each pointer to the table to fetch name. If 1,000 rows match, that can be 1,000 extra row lookups.
+
+### Index for ORDER BY and joins
+- `WHERE dept_id = 3 ORDER BY salary` with an index on (dept_id, salary): the dept 3 entries are already in salary order, so the database reads them in order and **skips the sort step**.
+- Joining `Orders` (10,000 rows) to `Customer` (100,000 rows) on `customer_id`. Without any index, a nested-loop join compares 10,000 × 100,000 = 1,000,000,000 pairs. With a B+ tree on `Customer.customer_id` (3 levels), each order row costs about 3 index reads: 10,000 × 3 = 30,000 reads. This is why **foreign key columns used in joins** are standard index candidates.
+
 ## 10.6 Costs of Indexes
 
 - **Slower writes:** every `INSERT`, `UPDATE` and `DELETE` must also **update every index**.
@@ -3717,7 +3899,68 @@ Column **order matters**: put the **equality** column first and the **range** co
 - Too many indexes hurt more than they help. **Index the columns you actually query.**
 - Use **`EXPLAIN`** to see whether the optimiser uses an index (**index seek** vs **full table scan**).
 
-## 10.7 Quick Revision Box
+### Worked example: write cost
+A table has 5 indexes. One `INSERT` must change the table **and** all 5 indexes: **6 structures**. 10,000 inserts per minute means 60,000 structure updates per minute. On a write-heavy logging table that is rarely queried, most of those indexes cost far more than they save.
+
+- An `UPDATE` that changes an **indexed** column must move that entry in the index (remove the old key, insert the new key), because the index is sorted by that column.
+- A `DELETE` must remove the row's entry from every index.
+
+### Worked example: storage cost
+A dense index on 10,000,000 rows, with an 8-byte key and an 8-byte pointer per entry, needs about 10,000,000 × 16 = 160,000,000 bytes, roughly **160 MB**, for the leaf level alone.
+
+### Practical habits
+- **Bulk loads:** loading millions of rows into a table with many indexes updates every index row by row. It is often faster to **drop the indexes, load, then recreate** them in one sorted pass.
+- **Choose the clustered key with care:** an ever-increasing key (an auto-increment id) adds new rows at the end. A random key (a random UUID) inserts into the middle of full pages, causing many **page splits** and wasted space.
+- **Reading EXPLAIN:** a plan line like "Index Seek" / "Index Scan using idx_..." means the index was used. "Table Scan" / "Seq Scan on orders" means every row was read. If you expected an index, look for a function on the column, a leading wildcard, a type mismatch or a missing leading column.
+
+## 10.7 Choosing Indexes: A Worked Scenario
+
+Table `Orders(order_id PK, customer_id, status, order_date, amount)` with 5 million rows. Queries the app runs:
+
+1. `SELECT * FROM Orders WHERE order_id = 9876;`
+2. `SELECT * FROM Orders o JOIN Customer c ON o.customer_id = c.customer_id WHERE c.city = 'Multan';`
+3. `SELECT order_id, amount FROM Orders WHERE status = 'pending' AND order_date >= '2025-06-01';`
+4. `SELECT COUNT(*) FROM Orders WHERE amount * 1.17 > 1000;`
+
+| Query | Decision | Reason |
+| --- | --- | --- |
+| 1 | Nothing new | The primary key already has an index |
+| 2 | Index `Orders(customer_id)` | Foreign key used in a join |
+| 3 | Index `(status, order_date)`; add `order_id, amount` to make it covering if this query is very frequent | Equality first, range last; covering removes table lookups |
+| 4 | Rewrite as `amount > 1000 / 1.17` | The expression on the column hides it from an index on amount |
+
+Not chosen: an index on `status` alone (few distinct values, and query 3 is served better by the composite index).
+
+## 10.8 Common Mistakes to Avoid
+1. **Thinking an index changes the result.** It changes only the speed. Without `ORDER BY`, even the row order is not guaranteed.
+2. **Ignoring column order in a composite index.** (a, b) helps `a` and `a, b`, not `b` alone.
+3. **Putting the range column first** in a composite index. Equality first, range last.
+4. **Expecting a hash index to help ranges or ORDER BY.** Hash is equality only.
+5. **Wrapping the indexed column in a function** (`UPPER(name)`, `YEAR(date)`, `salary * 12`) and wondering why the index is ignored.
+6. **Indexing every column "just in case".** Each index slows every write and uses space.
+7. **Calling the optimiser wrong for skipping an index on a tiny table** or on a value that matches most rows. A scan is cheaper there.
+8. **Mixing up dense and sparse.** Sparse = one entry per block and needs sorted data; a secondary index must be dense.
+9. **Believing a table can have several clustered indexes.** Rows can be physically sorted in only one order.
+10. **Forgetting the index on the foreign key** side of a join, the most common cause of slow joins.
+
+## 10.9 Check Yourself (answers below)
+1. A B+ tree has fan-out 200. What is the largest number of entries 3 levels can index?
+2. A sorted file has 800 blocks with 40 rows each. How many entries do a dense and a sparse index on the sort key have?
+3. An index exists on (city, age). Which can use it for a seek: `WHERE age = 30`, or `WHERE city = 'Quetta' AND age > 30`?
+4. Rewrite `WHERE price + 100 > 600` so an index on price can be used.
+5. A table has 4 indexes. How many structures does one INSERT change?
+6. Why can a hash index not answer `WHERE score BETWEEN 50 AND 60`?
+
+**Answers:**
+
+1. 200³ = 8,000,000 entries.
+2. Dense: 800 × 40 = 32,000 entries. Sparse: 800 entries (one per block).
+3. `WHERE city = 'Quetta' AND age > 30`. The other query is missing the leftmost column city.
+4. `WHERE price > 500`.
+5. 5: the table itself plus the 4 indexes.
+6. Hashing scatters neighbouring values into unrelated buckets, so there is no sorted order to read a range from. Only exact equality (`=`) can be found by computing the bucket.
+
+## 10.10 Quick Revision Box
 
 - Index = lookup structure; trades **faster reads** for **slower writes + extra space**.
 - **One clustered** index per table (rows sorted); **many non-clustered**.
@@ -3725,6 +3968,11 @@ Column **order matters**: put the **equality** column first and the **range** co
 - Composite index follows the **leftmost-prefix rule**.
 - Index is not used for leading-wildcard `LIKE`, functions on the column, or tiny tables.
 - Primary key and UNIQUE automatically get an index.
+- Levels needed = smallest L with fan-out^L ≥ rows; fan-out ≈ block size / (key + pointer).
+- **Dense** = one entry per row; **sparse** = one per block, sorted data only.
+- **Bitmap** = one bit per row per value; AND/OR bitmaps for multi-column filters on low-cardinality columns.
+- **Covering index** answers the query from the index alone; composite order: **equality first, range last**.
+- Keep the column **bare** in the condition (`salary > 50000`, not `salary * 12 > 600000`). Check with **EXPLAIN**.
 
 ---
 
@@ -3734,9 +3982,33 @@ Column **order matters**: put the **equality** column first and the **range** co
 
 Systems fail. **Backup** is a **copy of the data kept safely elsewhere**; **recovery** is **restoring the database to a correct state** after a failure. Together they provide **Durability** and protect against data loss.
 
+A "correct state" has two parts:
+1. Every transaction that **committed** is still there (nothing the user was told "saved" is lost).
+2. No trace is left of a transaction that **did not commit** (no half-done work).
+
+Two tools do almost all the work in this chapter:
+- The **backup**: a copy of the data taken at some moment. It protects you when the data itself is destroyed.
+- The **transaction log**: a running diary of every change. It protects you when memory is lost, and it lets you move a backup forward in time.
+
+If you can answer three questions for any failure, you can answer most NSCT questions on this topic: *What was lost? Which backups do I need? Which log records do I redo or undo?*
+
+> **How to study this chapter:** for every worked example, cover the answer, work it out on paper with a small table, then check. The exam mostly asks you to apply the rules to a schedule or a log.
+
 ### Analogy: Saving a game
 
 You save progress regularly (backup) and the game also keeps a log of recent moves (transaction log), so after a crash you reload the save and replay the moves.
+
+Push the analogy a little further:
+- If you only had the save file, you would lose every move since the last save. That gap is the **RPO** (11.6).
+- If the save file itself is on a broken memory card, you need a **second copy elsewhere** (off-site backup).
+- If you made a terrible move, you would like to reload and replay moves **only up to just before** that move. That is **point-in-time recovery**.
+
+### Why does it work like this?
+A DBMS keeps recently used pages in **memory (the buffer)** because disk is slow. Memory is fast but **volatile**: a power cut wipes it. Disk is **non-volatile** but can still break. So the DBMS needs:
+- a way to rebuild what was only in memory (the **log**, written to disk in a cheap, sequential way), and
+- a way to rebuild what was on a broken disk (a **backup** on different media).
+
+Writing a small log record sequentially is far cheaper than forcing every changed data page to disk at each commit. That is why databases log first and write data pages later.
 
 ## 11.2 Types of Failure
 
@@ -3745,6 +4017,25 @@ You save progress regularly (backup) and the game also keeps a log of recent mov
 | **Transaction failure** | Logical error, constraint violation, deadlock victim | **Rollback** (undo) the transaction |
 | **System crash** | Power cut, OS/software crash (memory lost, disk intact) | **Redo** committed work, **undo** uncommitted work using the **log** |
 | **Media (disk) failure** | Disk crash, corruption, disaster | **Restore from backup**, then **replay the log** |
+
+### Why the recovery differs
+Ask "**what was lost?**"
+- Transaction failure: **nothing** was lost. One transaction simply has to be cancelled, while the rest of the system keeps running.
+- System crash: **memory** was lost. The disk survived, so the data files and the log are still there, but some committed changes may only have been in memory, and some uncommitted changes may already be on disk.
+- Media failure: **the disk** was lost. The data files are gone, so you need a copy from elsewhere (backup), then the log to bring it up to date.
+
+### Worked example: classify the failure
+
+| Event | What was lost? | Failure type | Recovery |
+| --- | --- | --- | --- |
+| The DBMS picks T7 as the deadlock victim | Nothing | Transaction failure | Roll back T7 only |
+| An INSERT breaks a CHECK constraint | Nothing | Transaction failure | Roll back that transaction |
+| The UPS fails and the server switches off | Memory (buffer) | System crash | Redo committed, undo uncommitted (log) |
+| Linux kernel panic | Memory | System crash | Same as above |
+| The disk holding the data files fails | Data files | Media failure | Restore backup, replay log |
+| A fire destroys the server room | Everything on site | Media failure (disaster) | Restore from **off-site** backup |
+
+Notice the last row: a backup kept in the same room burns with the server. That is why location matters (11.3).
 
 ## 11.3 Types of Backup
 
@@ -3759,6 +4050,60 @@ You save progress regularly (backup) and the game also keeps a log of recent mov
 - **Incremental Mon–Wed:** restore Sunday full + Mon + Tue + Wed (**4 sets**).
 - **Differential Mon–Wed:** restore Sunday full + Wednesday differential only (**2 sets**).
 
+### Why does it work like this?
+Each type answers "changes since **when**?"
+- A **differential** always measures from the last **full** backup, so Wednesday's differential already contains Monday's and Tuesday's changes. That is why it grows every day, and why you need only the latest one.
+- An **incremental** measures from the **previous backup of any kind**, so each one holds only one day's changes. That keeps it small, but every incremental is a link in a chain: lose one link and the later ones cannot be applied correctly.
+
+### Analogy: a notebook of changes
+- Full backup = photocopying the whole notebook.
+- Differential = each evening, photocopying every page changed since the big photocopy. By Saturday that is a thick bundle, but it is one bundle.
+- Incremental = each evening, photocopying only today's changed pages. Thin bundles, but to rebuild the notebook you must lay them down one by one, in order.
+
+### Worked example 1: sizes over a week
+A 500 GB database is fully backed up on Sunday night. Each day about 20 GB of **different** data changes.
+
+| Night | Incremental size | Differential size |
+| --- | --- | --- |
+| Mon | 20 GB | 20 GB |
+| Tue | 20 GB | 40 GB |
+| Wed | 20 GB | 60 GB |
+| Thu | 20 GB | 80 GB |
+| Fri | 20 GB | 100 GB |
+| Sat | 20 GB | 120 GB |
+| **Total stored (Mon–Sat)** | **120 GB** | **420 GB** |
+
+Differentials cost more space and time to take; incrementals cost more effort to restore.
+
+### Worked example 2: restore sets for a Saturday-morning failure
+Sunday full, then nightly backups Monday to Friday. The disk fails on Saturday morning.
+
+| Plan | Sets to restore, in order | Count |
+| --- | --- | --- |
+| Incrementals Mon–Fri | Sun full, Mon, Tue, Wed, Thu, Fri | 6 |
+| Differentials Mon–Fri | Sun full, Fri differential | 2 |
+
+### Worked example 3: a mixed schedule
+Sunday full, Monday incremental, Tuesday incremental, **Wednesday differential**, Thursday incremental, Friday incremental. Failure on Saturday.
+
+Step by step:
+1. Start with the **Sunday full**.
+2. The **Wednesday differential** holds every change since Sunday, so Monday's and Tuesday's incrementals are no longer needed.
+3. Thursday's incremental holds changes since the last backup of any type, which is Wednesday's differential. Apply it.
+4. Apply Friday's incremental.
+
+Restore: **Sun full + Wed differential + Thu incremental + Fri incremental = 4 sets**.
+
+### Worked example 4: one damaged file
+Sunday full. Failure Thursday morning. **Tuesday's** backup file turns out to be corrupt, and there is **no log archive**.
+
+| Plan | What can be restored? | Data lost |
+| --- | --- | --- |
+| Incrementals Mon–Wed | Sun full + Mon only. Wednesday's incremental depends on Tuesday's changes being there, so the chain breaks at Tuesday. | Tuesday's and Wednesday's changes |
+| Differentials Mon–Wed | Sun full + Wed differential (Tuesday's file is not needed) | Nothing beyond the normal gap |
+
+An incremental chain is only as strong as its weakest link.
+
 ### Other classifications
 
 | By | Kinds |
@@ -3769,6 +4114,40 @@ You save progress regularly (backup) and the game also keeps a log of recent mov
 
 **3-2-1 rule:** **3** copies of the data, on **2** different media, with **1** copy **off-site**. Always **test restores**: an untested backup is not a backup.
 
+### Why each choice matters
+- **Cold** backup: the database is shut down, so nothing changes during the copy and the copy is consistent by itself. The price is downtime.
+- **Hot** backup: users keep working, so pages change while they are being copied. The copy alone may be inconsistent; the DBMS also keeps the **log records written during the backup** so the restore can be made consistent. A 24/7 shop needs hot backups.
+- **Warm** backup: the database is up but restricted (for example, read-only) during the copy.
+- **Logical** backup (for example a `.sql` dump): it is plain SQL, so it can be loaded into a newer version or even a different DBMS. It is slower to restore for large databases because every row is re-inserted and every index rebuilt.
+- **Physical** backup: copies the data files byte for byte. It is fast to take and restore, but it is tied to the same DBMS (and usually the same version and platform).
+
+### Worked example 5: checking the 3-2-1 rule
+
+| Plan | 3 copies? | 2 media? | 1 off-site? | Meets 3-2-1? |
+| --- | --- | --- | --- | --- |
+| Live DB + copy on a second disk in the same server + NAS in the same room | Yes | Yes | **No** | No |
+| Live DB + nightly copy on tape in the building + weekly copy in cloud storage | Yes | Yes | Yes | **Yes** |
+| Live DB + copy in cloud storage | **No** (only 2) | Yes | Yes | No |
+| Live DB + 3 copies on one USB disk kept at home | Yes | **No** (all on one device) | Yes | No |
+
+### A logical backup in SQL
+A quick, small-scale logical copy can be made with plain SQL. The copy is a separate table, so later changes to the original do not touch it:
+```sql
+CREATE TABLE orders_bak AS SELECT * FROM orders;  -- copy of the rows now
+DELETE FROM orders WHERE id = 3;                   -- a mistake later
+INSERT INTO orders                                 -- put back what is missing
+  SELECT * FROM orders_bak
+  WHERE id NOT IN (SELECT id FROM orders);
+```
+Rows added to `orders` after the copy are kept, because the `NOT IN` only brings back rows that are missing. Real backup tools (`pg_dump`, `mysqldump`) produce the same idea for a whole database.
+
+An incremental copy can be picked with a "last changed" column:
+```sql
+SELECT * FROM item
+WHERE updated_at > (SELECT MAX(finished) FROM backup_history WHERE type = 'FULL');
+```
+This selects rows changed since the last **full** backup, which is the content of a **differential**. Comparing with the last backup of **any** type instead gives an **incremental**.
+
 ## 11.4 Transaction Log and Write-Ahead Logging (WAL)
 
 The **log** is an **append-only record** of every change: `<T1, start>`, `<T1, X, old value, new value>`, `<T1, commit>`.
@@ -3776,6 +4155,33 @@ The **log** is an **append-only record** of every change: `<T1, start>`, `<T1, X
 - **WAL rule:** the **log record must reach disk BEFORE the changed data page** does, and **before COMMIT is acknowledged**.
 - The log supports **UNDO** (using old values) and **REDO** (using new values).
 - A **checkpoint** periodically flushes dirty pages and records the active transactions, so recovery **starts from the last checkpoint** instead of from the beginning of the log.
+
+### Why does WAL need both halves?
+1. **Log before data page.** Suppose an uncommitted change to page P reaches disk and then the server crashes. To undo it, recovery needs the old value. If the log record was not written first, the old value is gone for ever and the database keeps a half-done change. Atomicity is broken.
+2. **Log before "committed".** Suppose the DBMS tells the user "committed" while the commit record is still only in memory. A crash now loses the commit record, so recovery treats the transaction as unfinished and undoes it. The user was promised durability and lost the data.
+
+So: **the log is the truth**. Data pages may be written lazily, at any time, as long as their log records are already on disk.
+
+### Analogy: a shop's receipt book
+Before the cashier changes the stock count on the shelf (data page), the cashier writes the sale in the receipt book (log). If the cashier is interrupted, the book says exactly what was done and how to reverse it.
+
+### Worked example: reading log records
+
+| Log record | Meaning | UNDO writes | REDO writes |
+| --- | --- | --- | --- |
+| `<T1, start>` | T1 begins | - | - |
+| `<T1, X, 50, 80>` | T1 changed X from 50 to 80 | X = 50 (old value) | X = 80 (new value) |
+| `<T1, commit>` | T1 committed | - | - |
+
+Remember: **UNDO uses the old value, REDO uses the new value.**
+
+### Why redo and undo are safe to repeat
+REDO writes a fixed new value ("set X to 80"), not an action ("add 30 to X"). Writing 80 once or five times gives the same result. This property is called **idempotence**, and it matters because the system can crash again **during** recovery. Recovery simply starts over and gets the same answer.
+
+### Checkpoints: why and at what cost
+Without checkpoints, recovery would have to read the log from the very first record, which could take hours. A checkpoint writes the dirty pages to disk and records `<checkpoint {active transactions}>`. Anything committed before it is already safe on disk.
+
+Trade-off: **frequent checkpoints** mean **shorter recovery** but **more disk writes during normal work**. Rare checkpoints mean the reverse.
 
 ## 11.5 Recovery After a Crash
 
@@ -3787,13 +4193,81 @@ Look at each transaction relative to the **last checkpoint** and the **crash**:
 | Started before or after the checkpoint and **committed before the crash** | Changes may be lost from memory | **REDO** |
 | **Not committed** at crash | Partial changes may be on disk | **UNDO** |
 
+### The method in four steps
+1. Find the **last checkpoint** and read its list of active transactions.
+2. Scan forward to the crash. Every transaction with a `commit` record goes in the **redo list**. Every transaction that started (or was active at the checkpoint) **without** a `commit` record goes in the **undo list**.
+3. **UNDO** the undo list by scanning the log **backwards**, writing old values.
+4. **REDO** the redo list by scanning **forwards**, writing new values.
+
+(Textbooks differ on whether undo or redo runs first; ARIES redoes first, then undoes. When the same item was touched by both a winner and a loser, follow the method your exam gives. In the examples below the order does not change the result.)
+
+### Worked example 1: a full log trace
+```
+1   <T1, start>
+2   <T1, A, 100, 150>
+3   <T1, commit>
+4   <T2, start>
+5   <T2, B, 40, 60>
+6   <checkpoint {T2}>
+7   <T3, start>
+8   <T3, A, 150, 120>
+9   <T2, C, 7, 9>
+10  <T2, commit>
+11  <T4, start>
+12  <T4, B, 60, 90>
+--- crash ---
+```
+
+Classify:
+
+| Transaction | Commit before checkpoint? | Commit before crash? | Action |
+| --- | --- | --- | --- |
+| T1 | Yes (line 3) | Yes | Nothing |
+| T2 | No (active at checkpoint) | Yes (line 10) | REDO |
+| T3 | No | No | UNDO |
+| T4 | No | No | UNDO |
+
+Trace the values:
+
+| Step | Log line used | A | B | C |
+| --- | --- | --- | --- | --- |
+| Undo T4 (backwards) | 12: B old = 60 | ? | 60 | ? |
+| Undo T3 | 8: A old = 150 | 150 | 60 | ? |
+| Redo T2 (forwards) | 5: B new = 60 | 150 | 60 | ? |
+| Redo T2 | 9: C new = 9 | 150 | 60 | 9 |
+
+Final: **A = 150, B = 60, C = 9**. Check: those are exactly the values the committed transactions (T1, T2) produced. T3 and T4 left no trace.
+
+### Worked example 2: why undo goes backwards
+```
+<T5, start>
+<T5, Q, 5, 10>
+<T5, Q, 10, 15>
+--- crash ---
+```
+T5 did not commit, so undo it.
+- **Backwards (correct):** last record first: Q = 10, then the earlier record: Q = 5. Final **Q = 5**, the value before T5.
+- Forwards (wrong): first record: Q = 5, then Q = 10. Final Q = 10, a value T5 itself made.
+
+Undo must reverse the changes in the **opposite order** they were made, like taking off socks and shoes: shoes first.
+
 | Update strategy | Idea | Needs |
 | --- | --- | --- |
 | **Deferred update** | Write to the DB only **after commit** | **REDO** only (no undo) |
 | **Immediate update** | Write to the DB **before commit** | **UNDO and REDO** |
 | **Shadow paging** | Keep a copy of the page table; switch at commit | No log, but fragmentation |
 
+### Why these needs follow
+- **Deferred update:** an uncommitted transaction never touched the database on disk, so there is **nothing to undo**. A committed one may not have finished writing, so it may need **redo**. After a crash, the log records of an uncommitted transaction are simply ignored.
+- **Immediate update:** changes can reach disk before commit, so uncommitted changes may need **undo**; and committed changes may still be only in memory, so they may need **redo**.
+- **Shadow paging:** the transaction writes to new copies of pages, and the old page table (the shadow) still points at the old pages. Commit = switch one pointer to the new page table. A crash before the switch leaves the old table in place, so there is nothing to undo or redo. The cost: pages get scattered on disk (fragmentation), old pages need garbage collection, and it is hard to use with many concurrent transactions.
+
 **ARIES** (used by many DBMSs) has three passes: **Analysis** (find dirty pages and active transactions), **Redo** (repeat history), **Undo** (roll back losers).
+
+### ARIES in plain words
+- **Analysis:** read forward from the last checkpoint to find which transactions were still running at the crash (the **losers**) and which pages might be dirty.
+- **Redo:** "repeat history". Reapply **every** logged update from the right starting point, **including the losers' updates**, so the database is exactly as it was at the moment of the crash.
+- **Undo:** roll back the losers, newest change first. ARIES also writes small records while undoing (compensation log records), so a crash during undo does not undo the same change twice.
 
 ## 11.6 Point-in-Time Recovery and Metrics
 
@@ -3802,14 +4276,93 @@ Look at each transaction relative to the **last checkpoint** and the **crash**:
 - **RTO (Recovery Time Objective):** the **maximum downtime** you can accept.
 - **Replication / standby servers** (high availability) reduce RTO; **backups** protect against corruption and human error that replication would copy as well.
 
-## 11.7 Quick Revision Box
+### Worked example 1: a PITR walk-through
+At 15:42:10 an admin runs `DROP TABLE payments;` by mistake. A full backup was taken at 01:00 and logs are archived continuously.
+1. Restore the 01:00 full backup onto a server.
+2. Replay archived log records from 01:00 **up to 15:42:09** (just before the mistake).
+3. Stop. The table is back as it was at 15:42:09.
+
+Trade-off: good transactions committed **after** 15:42:10 (for example new orders) are also not in the restored copy. They must be re-applied separately (for example, from the remaining log or by re-entering them).
+
+### Worked example 2: RPO in numbers
+
+| Plan | Failure at 23:30 | Worst-case data loss |
+| --- | --- | --- |
+| Nightly full at 01:00 only | Restore 01:00 copy | 22 h 30 min (and up to almost 24 h) |
+| Nightly full + log shipped every 15 min | Restore + replay to last shipped log | 15 min |
+| Synchronous replica | Replica already has every commit | About 0 |
+| Asynchronous replica lagging 30 s | Replica misses the last 30 s | Up to 30 s |
+
+The worst-case loss of a plan must be **less than or equal to** the RPO.
+
+### Worked example 3: RTO in numbers
+Restore full backup: 90 min. Apply 3 incrementals: 20 min each. Integrity checks: 15 min.
+
+Total = 90 + 3 x 20 + 15 = **165 min = 2 h 45 min**. If the RTO is 3 h, the plan meets it; if the RTO is 2 h, it does not, and you need a standby server or a faster restore method.
+
+Another case: logs are produced at 2 GB per hour and can be replayed at 10 GB per hour. The last full backup is 30 hours old. Replay = 30 x 2 / 10 = 6 h, plus a 2 h restore = **8 h**. More frequent full or differential backups shorten this.
+
+### Analogy: RPO and RTO
+- RPO: "How many pages of my essay can I afford to retype?" It looks **backwards** from the failure.
+- RTO: "How long can I go without a computer?" It looks **forwards** from the failure.
+
+### Why replication is not a backup
+A replica copies **every** change, good or bad, within seconds. If someone runs `DELETE FROM orders;` by mistake, the replica deletes the orders too. Replication protects against a **broken server**; backups (plus logs) protect against **bad changes** and corruption. RAID is the same: it survives a disk failure but faithfully stores a mistaken delete.
+
+### Choosing a backup plan
+
+| Situation | Good choice | Reason |
+| --- | --- | --- |
+| Small database, long night window | Nightly full | Simplest; restore needs one set |
+| Very large database, short window | Weekly full + nightly incrementals | Each nightly backup is small and fast |
+| Need fast restore, moderate window | Weekly full + nightly differentials | Restore needs only two sets |
+| Can lose at most a few minutes | Any of the above + continuous log archiving | Logs close the gap between backups |
+| Must be back within minutes | Standby replica (plus backups) | Replica cuts RTO; backups cover human error |
+| Moving to a new DBMS version | Logical backup (dump) | Portable SQL |
+
+## 11.7 Common Mistakes to Avoid
+1. **Swapping differential and incremental.** Differential = since the last **full**; incremental = since the last backup of **any** type.
+2. **Forgetting the full backup in the restore count.** Sunday full + Mon + Tue + Wed is **4** sets, not 3.
+3. **Restoring only the latest incremental.** You need **all** incrementals after the full, in order.
+4. **Thinking backups fix a system crash.** A crash loses memory, not the disk; the **log** handles it. Backups are for media failure and human error.
+5. **Undoing forwards.** Undo scans the log **backwards** so the oldest old value is written last.
+6. **Using the new value for undo.** UNDO writes the **old** value; REDO writes the **new** value.
+7. **Redoing transactions that committed before the checkpoint.** Their pages are already on disk; do nothing.
+8. **Saying deferred update needs undo.** Uncommitted changes never reached the database, so only redo is needed.
+9. **Mixing up RPO and RTO.** RPO = data loss (backwards in time); RTO = downtime (forwards in time).
+10. **Treating replication or RAID as a backup.** Both copy mistakes instantly.
+11. **Keeping the log on the same disk as the data.** If that disk fails, the log goes too, and you can recover only to the last backup.
+12. **Never testing a restore.** An untested backup may be empty, corrupt or missing files.
+
+## 11.8 Check Yourself (answers below)
+1. Sunday full, differentials Monday to Thursday. The disk fails on Friday morning. Which sets do you restore?
+2. The log ends with `<T6, start>`, `<T6, X, 20, 25>`, then a crash. What value does recovery write to X?
+3. A log has `<checkpoint {T2}>`. T1 committed before it, T2 commits after it, T3 starts after it and does not commit. What happens to each?
+4. A plan takes a full backup at midnight and ships logs every 10 minutes. Does it meet an RPO of 15 minutes?
+5. A DBMS writes changes to the database only after a transaction commits. Which recovery operations can it ever need after a crash?
+6. A company keeps the live database and two copies on two different disks in the same server. Which part of the 3-2-1 rule is missing?
+
+**Answers:**
+
+1. Sunday full + Thursday differential (2 sets). Thursday's differential already holds Monday to Thursday's changes.
+2. X = 20. T6 did not commit, so it is undone with the old value.
+3. T1: nothing (already on disk). T2: redo (committed after the checkpoint). T3: undo (not committed).
+4. Yes. The worst case is losing up to 10 minutes of changes, which is within 15 minutes.
+5. Only REDO. Deferred update never writes uncommitted changes to the database, so there is nothing to undo.
+6. The off-site copy (and arguably the "2 media" part, since all copies are disks in one machine). One copy must be kept in another location.
+
+## 11.9 Quick Revision Box
 
 - Failures: **transaction, system crash, media**. Backup protects against **media failure**; log protects against **crashes**.
 - **Full** (everything) • **Differential** (since last full) • **Incremental** (since last any backup).
-- Restore: full + latest differential, **or** full + **all** incrementals in order.
-- **WAL:** log first, data later. Log enables **UNDO** (uncommitted) and **REDO** (committed).
-- Recovery begins from the last **checkpoint**. Deferred update = redo only; immediate = undo + redo.
-- **RPO** = acceptable data loss; **RTO** = acceptable downtime; **3-2-1** backup rule.
+- Restore: full + latest differential, **or** full + **all** incrementals in order. A broken incremental breaks every later one.
+- Differentials grow each day; incrementals stay small.
+- Cold = offline and consistent; hot = online, needs the log written during the backup. Logical = portable SQL; physical = fast file copy.
+- **WAL:** log first, data later. Log enables **UNDO** (uncommitted, old values, backwards) and **REDO** (committed, new values, forwards). Commit is acknowledged only after the commit record is on disk.
+- Recovery begins from the last **checkpoint**. Deferred update = redo only; immediate = undo + redo. Shadow paging = no log, switch the page table at commit.
+- ARIES: **Analysis, Redo (repeat history, losers too), Undo (losers)**.
+- PITR: restore full + replay logs to just before the mistake; later good work must be re-applied.
+- **RPO** = acceptable data loss; **RTO** = acceptable downtime; **3-2-1** backup rule. Replication and RAID are not backups. Test your restores.
 
 ---
 
@@ -3819,9 +4372,17 @@ Look at each transaction relative to the **last checkpoint** and the **crash**:
 
 **NoSQL** ("Not Only SQL") databases store data in **non-tabular** models and are designed for **huge scale, high speed and flexible structure**: social media, IoT, real-time apps and big data.
 
+A relational database asks you to decide the shape of your data first (tables, columns, keys) and then fit every record into that shape. A NoSQL database turns this around: it stores data in the shape the application already uses (a key and a value, a JSON document, a wide row, a web of links) and spreads it over many cheap machines.
+
+Two ideas sit behind almost every NoSQL question in the exam:
+1. **Pick the model that matches how the data is read.** Read by one key? Key-value. Read as one whole record with nested parts? Document. Huge streams of time-stamped writes? Column-family. Walking relationships? Graph.
+2. **Spreading data over many machines has a price.** When the network between machines fails, the system cannot be both perfectly up to date and always answering. That is the CAP theorem, and it is why many NoSQL stores accept **eventual** consistency (BASE) instead of ACID.
+
 ### Analogy: Filing cabinet vs sticky notes
 
 A relational database is a strict filing cabinet with fixed forms. A document store lets every folder hold **differently shaped papers** without redesigning the cabinet.
+
+> **How to study this chapter:** for every scenario below, first say out loud *how the data is read and written*, then pick the model. For every CAP or sharding question, write the numbers or the timeline on paper before choosing.
 
 ## 12.2 Why NoSQL?
 
@@ -3829,6 +4390,79 @@ A relational database is a strict filing cabinet with fixed forms. A document st
 - **Flexible schema** (**schema-on-read**): fields can differ between records.
 - Handles **massive volume, velocity and variety** of data.
 - Often **faster** for simple lookups and high write rates.
+
+### Why does it work like this?
+
+A single machine has a ceiling: you can only buy so much RAM, CPU and disk, and the biggest machines are very expensive. Many NoSQL systems were built by web companies that hit that ceiling. Their answer was to split the data into pieces and put each piece on a different ordinary server. Keeping joins and strict transactions working across many servers is hard and slow, so these systems kept the data model simple (look up by key, store related data together) to make splitting easy.
+
+### Vertical vs horizontal scaling
+
+| | Vertical scaling (scale up) | Horizontal scaling (scale out) |
+| --- | --- | --- |
+| What you do | Buy a bigger machine | Add more machines |
+| Example | 32 GB server replaced by a 256 GB server | 4 servers become 8 servers |
+| Limit | The biggest machine you can buy | Network and coordination costs |
+| Typical of | Traditional relational databases | Most NoSQL systems |
+
+### Analogy: one big bus vs many vans
+
+Vertical scaling is replacing your bus with a bigger bus: simple, but there is a largest bus. Horizontal scaling is adding more vans: no real limit, but now you must decide which passenger goes in which van.
+
+### Sharding: deciding which server holds which record
+
+**Sharding** splits a collection horizontally: each shard (server) holds some of the records. A **shard key** decides where each record goes. Two common methods:
+- **Hash sharding:** shard = hash(key) % number_of_shards. Spreads records evenly.
+- **Range sharding:** each shard holds a range of key values (ids 1-5000, 5001-10000, ...). Good for range queries, but risky when keys keep increasing.
+
+### Worked example 1: placing users with hash sharding
+
+A cluster has 4 shards and uses `shard = user_id % 4`.
+
+| user_id | user_id % 4 | Shard |
+| --- | --- | --- |
+| 101 | 1 | 1 |
+| 102 | 2 | 2 |
+| 103 | 3 | 3 |
+| 104 | 0 | 0 |
+| 105 | 1 | 1 |
+| 106 | 2 | 2 |
+| 107 | 3 | 3 |
+| 110 | 2 | 2 |
+
+Shard 2 holds 102, 106 and 110. Every shard gets a fair share, so the load is spread.
+
+### Worked example 2: why plain modulo is costly to grow
+
+The cluster grows from 4 to 5 shards, still using `key % n`. A key stays where it is only if `key % 4 == key % 5`.
+
+```python
+moved = 0
+for key in range(20):
+    if key % 4 != key % 5:
+        moved += 1
+print(moved)   # 16
+```
+
+Only keys 0, 1, 2 and 3 keep the same remainder, so **16 of 20 keys (80%) must move** to another server. Real systems avoid this with **consistent hashing**, where adding a server moves only about 1/n of the keys.
+
+### Worked example 3: the hot spot
+
+| Shard key | What happens | Verdict |
+| --- | --- | --- |
+| `country` for a Pakistani app (90% of users in Pakistan) | One shard gets 90% of the traffic | Hot spot |
+| `created_at` with range sharding | Every new record falls in the newest range | Hot spot on the latest shard |
+| hash of `order_id` | Records spread evenly | Good |
+
+Range sharding with increasing ids, traced: ids 20001 to 20009 with ranges of 5000 all give `(id - 1) // 5000 = 4`, so all 9 new orders go to shard 4. With `id % 3` they go 3, 3, 3 to the three shards.
+
+**Rule:** a good shard key has many different values, used about equally, and does not always increase.
+
+### Worked example 4: how many shards?
+
+Each shard handles 5,000 writes per second. Today: 28,000 writes per second, growing by 50%.
+1. New load = 28,000 x 1.5 = 42,000 writes per second.
+2. 42,000 / 5,000 = 8.4 shards.
+3. You cannot run 0.4 of a server, so round **up**: **9 shards**.
 
 ## 12.3 Four Main Types
 
@@ -3838,6 +4472,31 @@ A relational database is a strict filing cabinet with fixed forms. A document st
 | **Document** | **JSON/BSON documents** in collections | **MongoDB**, CouchDB | Content management, catalogues, user profiles |
 | **Column-family (wide-column)** | Rows with **dynamic columns grouped in families** | **Cassandra**, HBase | Time-series, logs, huge write loads |
 | **Graph** | **Nodes + edges** with properties | **Neo4j**, Amazon Neptune | Social networks, recommendations, fraud detection |
+
+### Key-value stores
+
+A key-value store is a giant hash table spread over many servers. Give it a key and it returns the value in about one step. The value is **opaque**: the store does not look inside it.
+
+- Good: "get the cart for `cart:1001`", "save this session", "delete this key".
+- Poor: "which carts contain product P-77?" The store would have to read every value.
+
+Worked example: tracing Redis commands on an empty server.
+
+| Command | Value of `counter` |
+| --- | --- |
+| `SET counter 10` | 10 |
+| `INCR counter` | 11 |
+| `INCRBY counter 5` | 16 |
+| `DECR counter` | 15 |
+| `GET counter` | returns "15" |
+
+**TTL (time to live):** `SET session:9 "abc" EX 1800` at 10:00:00 makes the key expire after 1800 seconds, at 10:30:00. At 10:20:00, `TTL session:9` returns the seconds **left**: 1800 - 1200 = 600. At 10:31:00, `GET session:9` returns nil.
+
+**Why counters use INCR:** if two app servers each do GET (both read 100) and then SET (both write 101), one view is lost. `INCR` does the read and the add as one atomic step on the server, so two INCRs always give 102.
+
+### Document stores
+
+A document is a self-describing JSON (stored as BSON in MongoDB) record that can hold arrays and nested documents. Documents live in collections, and two documents in the same collection may have different fields.
 
 ### Document example (MongoDB)
 
@@ -3854,6 +4513,104 @@ db.students.find({ "address.city": "Lahore" }, { name: 1, _id: 0 });
 
 The SQL equivalent would need separate `Skill` and `Address` tables plus joins; here the data lives **together in one document**.
 
+### Worked example: reading MongoDB queries step by step
+
+Suppose the collection holds three documents:
+
+| roll | name | skills | address.city | address.zip |
+| --- | --- | --- | --- | --- |
+| 1 | Ali | ["SQL", "Python"] | Lahore | 54000 |
+| 2 | Sara | ["Java"] | Karachi | 74000 |
+| 3 | Hina | ["SQL", "C++"] | Lahore | 54000 |
+
+| Query | Result | Why |
+| --- | --- | --- |
+| `find({ "address.city": "Lahore" }, { name: 1, _id: 0 })` | `{ name: "Ali" }`, `{ name: "Hina" }` | Dot notation looks inside `address`; the projection keeps only `name` |
+| `find({ "address.city": "Lahore" }, { name: 1 })` | names **plus `_id`** | `_id` is shown unless you write `_id: 0` |
+| `countDocuments({ skills: "SQL" })` | 2 | On an array field, equality matches if **any element** equals the value |
+| `find({ address: { city: "Lahore" } })` | nothing | A sub-document value must match the **whole** embedded document exactly (Ali's also has `zip`) |
+| `find({ city: "Lahore", city: "Karachi" })` | only Karachi documents | In a JavaScript object a repeated key keeps only its **last** value; use `$in` for "either" |
+
+The first argument of `find` is the **filter** (like WHERE), the second is the **projection** (like the SELECT list). Conditions side by side in one filter are joined with **AND**.
+
+Translating SQL to MongoDB:
+
+```sql
+SELECT name FROM students WHERE cgpa > 3.5 ORDER BY cgpa DESC LIMIT 3;
+```
+
+```javascript
+db.students.find({ cgpa: { $gt: 3.5 } }, { name: 1, _id: 0 })
+           .sort({ cgpa: -1 })     // -1 = descending, 1 = ascending
+           .limit(3);
+```
+
+Common operators: `$gt` (>), `$gte` (>=), `$lt` (<), `$lte` (<=), `$in` (one of a list), `$ne` (not equal).
+
+### Worked example: updates
+
+Start: `{ sku: "A1", stock: 10, tags: ["pen"] }`.
+
+| Statement | Result | Note |
+| --- | --- | --- |
+| `updateOne({ sku: "A1" }, { $inc: { stock: -2 } })` | stock 8 | `$inc` **adds** to the value |
+| `updateOne({ sku: "A1" }, { $push: { tags: "blue" } })` | tags ["pen", "blue"] | `$push` appends, even if the value is already there |
+| `updateOne({ sku: "A1" }, { $addToSet: { tags: "pen" } })` | tags unchanged | `$addToSet` adds only if missing |
+| `updateOne({ sku: "B9" }, { $inc: { stock: -1 } })` | nothing changes | No match, and no `upsert: true` |
+
+Careful with nested fields. For `address: { city: "Lahore", zip: 54000 }`:
+- `{ $set: { "address.city": "Karachi" } }` gives `{ city: "Karachi", zip: 54000 }` (only city changes).
+- `{ $set: { address: { city: "Karachi" } } }` gives `{ city: "Karachi" }` (the **whole** sub-document is replaced, zip is lost).
+
+### Embed or reference?
+
+| Embed (put it inside the parent) | Reference (own collection, store the id) |
+| --- | --- |
+| Small and bounded: an address, 2-3 phone numbers, a few tags | Grows without limit: years of orders, log entries |
+| Always read together with the parent | Often read on its own, or shared by many parents |
+| One read fills the page | Avoids huge documents (MongoDB caps a document at 16 MB) |
+
+**Denormalisation has a cost.** If an author's name is copied into each of her 4,000 posts, a rename means 4,000 updates; missed copies show the old name. This is the same update anomaly that normalisation prevents in SQL. You trade cheaper reads for more expensive writes.
+
+### Column-family (wide-column) stores
+
+Data is organised by a **row key** (in Cassandra, a **partition key** decides which nodes hold the row). Each row can have many columns, and new columns can be added as data arrives.
+
+```
+row key: sensor42
+  2026-12-01T10:00 = 31.5
+  2026-12-01T10:05 = 31.9
+  2026-12-01T10:10 = 32.4   <- new readings simply add columns
+```
+
+**Why it suits huge write loads:** a write only appends to one partition, and partitions are spread over many nodes.
+
+**Design rule: design the table around the query.** For "latest 50 messages of a conversation", use partition key `conversation_id` with rows clustered by `sent_at` descending: one partition, newest first, one quick slice. A query that cannot use the partition key (for example "every reading above 50 degrees across all sensors") must scan the whole cluster, which is a poor fit.
+
+### Graph databases
+
+Data is stored as **nodes** (entities such as people, accounts, products) and **edges** (relationships such as FRIEND_OF, BOUGHT), and both can have properties. Each node keeps its edges, so moving one hop means following stored links.
+
+Worked example: friends of friends of Ali (two hops, not Ali, not already a friend).
+
+| Ali's friend | Their friends | Kept |
+| --- | --- | --- |
+| Sara | Ali, Hina, Omar | Hina, Omar |
+| Bilal | Ali, Omar, Zara | Omar (already kept), Zara |
+
+Result: Hina, Omar, Zara.
+
+**Why graphs beat SQL for deep hops:** with a `Friendship(a, b)` table, every extra hop is another self-join (three hops means three copies of the table in one query). A graph database just follows the edges of the nodes it has reached, so the work depends on how many nodes are visited, not on the size of the whole table.
+
+### Choosing a model: quick guide
+
+| If the main need is... | Choose |
+| --- | --- |
+| Get or set a value by one key, very fast (sessions, cache, carts) | Key-value |
+| Read a whole record with nested parts; fields vary (posts, profiles, catalogues) | Document |
+| Very high write rates of time-stamped data (IoT, logs, messages) | Column-family |
+| Follow relationships many hops deep (social, recommendations, fraud rings) | Graph |
+
 ## 12.4 CAP Theorem
 
 A **distributed** data store can guarantee **at most two** of three properties **at the same time**:
@@ -3866,6 +4623,56 @@ A **distributed** data store can guarantee **at most two** of three properties *
 
 Network partitions **cannot be avoided** in real distributed systems, so the real choice during a partition is **CP** (consistent, may refuse requests; e.g. HBase, MongoDB by default) or **AP** (always available, may return stale data; e.g. Cassandra, DynamoDB).
 
+### Why does it work like this?
+
+Picture two replicas, one in Lahore and one in Karachi, and the link between them breaks. A user in Karachi asks for a balance that was just changed in Lahore. The Karachi node has only two options:
+1. **Refuse to answer** (or wait) until it can check with Lahore. It stays **consistent** but is not **available**. This is **CP**.
+2. **Answer with what it has**, which may be old. It stays **available** but is not **consistent**. This is **AP**.
+
+There is no third option, because the Karachi node simply cannot know what Lahore did. "CA" describes only a system that never partitions, such as a database on one server.
+
+### Analogy: two shop branches with a broken phone line
+
+Two branches share one stock list by phone. The line goes dead. A customer wants the last unit. Branch A can say "Sorry, I can't confirm stock right now" (CP) or "Sure, here it is" and risk that branch B sold it too (AP).
+
+### Worked example: CP or AP?
+
+| Scenario during a partition | Choice | Why |
+| --- | --- | --- |
+| Bank branch refuses withdrawals until the link is back | CP | No stale balance is ever used; requests are refused |
+| Name-lookup service answers from cached records | AP | Always answers; a record may be a minute old |
+| Shop sells the last unit of an item | Should be CP | Overselling causes real harm |
+| Product reviews and view counters | Can be AP | Slightly old data harms nobody |
+
+### Two common traps
+
+- **CAP needs a distributed system.** A single-server database has no network link between nodes to break, so the CAP trade-off does not arise.
+- **CAP's C is not ACID's C.** CAP consistency means every read sees the latest write. ACID consistency means a transaction keeps the database valid (keys, constraints and rules hold). Same word, different idea.
+
+### Tunable consistency: quorums
+
+Many stores (Cassandra, DynamoDB-style systems) keep **N** copies of each item and let you choose how many must confirm a write (**W**) and how many are asked on a read (**R**).
+
+**Rule:** if **R + W > N**, every read set overlaps every write set in at least one replica, so a read always sees the latest write.
+
+| N | W | R | R + W > N? | Read sure to see latest write? |
+| --- | --- | --- | --- | --- |
+| 3 | 2 | 2 | 4 > 3 yes | Yes |
+| 3 | 1 | 3 | 4 > 3 yes | Yes (fast writes, slow reads) |
+| 3 | 1 | 2 | 3 > 3 no | No |
+| 5 | 3 | 2 | 5 > 5 no | No |
+| 5 | 3 | 3 | 6 > 5 yes | Yes |
+
+Worked example: with N = 5, W = 3, R = 2 there are C(5,3) = 10 possible write sets and C(5,2) = 10 read sets, so 100 pairs. For each write set, exactly one read set (the other two replicas) shares nothing with it, so 10 of the 100 pairs miss the latest write.
+
+**QUORUM** means a majority: floor(N / 2) + 1. With replication factor 5, QUORUM is 3; using QUORUM for both reads and writes gives 3 + 3 = 6 > 5, so reads are up to date.
+
+### Worked example: storage with replication
+
+2 TB of data, replication factor 3, nodes with 1.5 TB of usable disk each.
+1. Total stored = 2 TB x 3 = 6 TB.
+2. Nodes = 6 / 1.5 = **4** (and at least 3, so each copy is on a different node).
+
 ## 12.5 ACID vs BASE
 
 | ACID (relational) | BASE (many NoSQL) |
@@ -3873,6 +4680,48 @@ Network partitions **cannot be avoided** in real distributed systems, so the rea
 | **A**tomic, **C**onsistent, **I**solated, **D**urable | **B**asically **A**vailable, **S**oft state, **E**ventually consistent |
 | **Strong** consistency | **Eventual** consistency: replicas become identical **after some time** if writes stop |
 | Vertical scaling (traditionally) | Horizontal scaling |
+
+### What each BASE word means
+
+- **Basically available:** the system keeps answering, even when parts of it fail.
+- **Soft state:** a replica's data may keep changing over time, even with no new writes, as updates from other replicas arrive.
+- **Eventually consistent:** if writes stop, all replicas end up with the same value.
+
+### Worked example: an eventual consistency timeline
+
+Sana changes her profile picture. Replica A is in her region; replica B is far away.
+
+| Time | Replica A | Replica B | What a friend near B sees |
+| --- | --- | --- | --- |
+| 0.0 s | new picture written | old picture | old picture |
+| 1.0 s | new | old (update on its way) | old picture |
+| 2.0 s | new | new | new picture |
+
+For two seconds the copies disagreed; then they converged. That is eventual consistency. It is not data loss.
+
+### Worked example: last-write-wins (LWW)
+
+A common way replicas settle disagreements is to keep the value with the **highest timestamp**. Three replicas receive the updates (1, red), (3, green), (2, blue) in different orders:
+
+| Replica | Order received | Value after each step | Final |
+| --- | --- | --- | --- |
+| A | red, green, blue | red, green, green | green |
+| B | blue, green, red | blue, green, green | green |
+| C | green, red, blue | green, green, green | green |
+
+All replicas converge on green. **But LWW can lose data:** if replica A holds cart ["bag", "pen"] at time 105 and replica B holds ["bag", "book"] at time 104, LWW keeps A's whole cart and the book disappears. Shopping carts therefore merge both versions instead.
+
+### Read-your-writes
+
+A user posts a comment to the leader, then the page reloads from a replica that is 3 seconds behind, and the comment is missing. The fix is **read-your-writes** consistency: for a short time after a write, send that user's reads to the leader (or to an up-to-date replica).
+
+### Which data can be eventual?
+
+| Can be eventual (BASE) | Needs strong (ACID) |
+| --- | --- |
+| Like counts, view counts | Wallet and bank balances |
+| Reviews, feeds, profile pictures | Stock of the last unit, seat bookings |
+| "Recently viewed" lists | Payments and order records |
 
 ## 12.6 SQL vs NoSQL
 
@@ -3887,13 +4736,85 @@ Network partitions **cannot be avoided** in real distributed systems, so the rea
 
 The boundary is blurring: many NoSQL systems now support **transactions**, and many SQL systems support **JSON** columns. The right choice depends on the **workload**.
 
-## 12.7 Quick Revision Box
+### Why "schema-less" is not "no design"
+
+Schema-on-read moves the schema from the database into the application: the code still expects certain fields and types. Good document design (what to embed, what to reference, which fields to index and shard on) comes from how the data is read and written. MongoDB can also enforce rules with optional schema validation.
+
+### Worked example: JSON inside a SQL database (SQLite)
+
+```sql
+-- Table students(id, doc); doc holds one JSON document per row:
+-- 1: {"roll":1, "name":"Ali",  "skills":["SQL","Python"],    "address":{"city":"Lahore", "zip":54000}}
+-- 2: {"roll":2, "name":"Sara", "skills":["Java"],            "address":{"city":"Karachi", "zip":74000}}
+-- 3: {"roll":3, "name":"Hina", "skills":["SQL","C++","Go"],  "address":{"city":"Lahore"}}
+
+SELECT json_extract(doc, '$.name')
+FROM students
+WHERE json_extract(doc, '$.address.city') = 'Lahore'
+  AND json_extract(doc, '$.address.zip') IS NULL;      -- Hina
+```
+
+A missing JSON field reads as NULL, which is schema-on-read inside a relational database. `json_array_length(doc, '$.skills')` gives 2, 1 and 3 for the three rows.
+
+### Worked example: choosing for each part of one app (polyglot persistence)
+
+| Part of an e-commerce app | Access pattern | Store |
+| --- | --- | --- |
+| Payments and orders | Strict integrity, transactions | Relational |
+| Login sessions | Fetch by session id on every page, expire automatically | Key-value (Redis, with TTL) |
+| Product catalogue | Each product has different attributes | Document |
+| "Customers who bought this also bought" | Walk customer-product-customer links | Graph |
+| Click stream and logs | Huge write rate, time-ordered | Column-family |
+
+Using several database types in one application is called **polyglot persistence**.
+
+## 12.7 Common Mistakes to Avoid
+
+1. **Thinking NoSQL means "no SQL at all".** It means "not only SQL": non-relational models, and some stores even offer SQL-like languages (Cassandra's CQL).
+2. **Thinking "schema-less" means no design.** The schema lives in the application; bad embedding or shard keys cause slow queries and hot spots.
+3. **Choosing "CA" for a distributed system.** Partitions cannot be ruled out, so the real choice is CP or AP during a partition.
+4. **Mixing up CAP's C and ACID's C.** CAP: reads see the latest write. ACID: constraints and rules hold.
+5. **Thinking eventual consistency means data loss.** Replicas converge; they are only briefly out of date. (Last-write-wins merges can lose concurrent updates, which is a separate design issue.)
+6. **Picking a skewed or ever-increasing shard key** (country, timestamp with range sharding). It creates a hot spot.
+7. **Rounding down in capacity sums.** 8.4 shards means 9 shards.
+8. **Forgetting replication in storage sums.** 2 TB with replication factor 3 is 6 TB on disk.
+9. **Using R + W >= N instead of R + W > N.** With N = 3, R = 1 and W = 2 do not guarantee fresh reads.
+10. **Writing `{ address: { city: "Lahore" } }` to search a nested field.** That asks for an exact sub-document; use `"address.city"`.
+11. **Forgetting that `_id` is returned by default** in a MongoDB projection.
+12. **Using `$set` on a whole sub-document when you meant one field.** It replaces the sub-document and drops its other fields.
+13. **Embedding a list that grows forever** (all orders ever placed). Reference it instead.
+14. **Saying NoSQL can never do transactions.** MongoDB, for example, supports multi-document ACID transactions.
+
+## 12.8 Check Yourself (answers below)
+
+1. A shop stores sessions read on every page and expiring after 30 minutes. Which NoSQL model fits, and which feature handles the expiry?
+2. A cluster uses `shard = id % 4`. Which shard holds id 110?
+3. A store has N = 3, W = 2, R = 1. Is a read sure to see the latest write?
+4. During a partition, a system answers every request from its local copy. Is it CP or AP?
+5. Student roll 1 has `address: { city: "Lahore", zip: 54000 }`. What is the address after `updateOne({ roll: 1 }, { $set: { "address.city": "Multan" } })`?
+6. Each shard handles 4,000 writes per second. The expected load is 30,000 writes per second. How many shards are needed?
+
+**Answers:**
+
+1. Key-value (for example Redis), with a TTL (time to live) such as `EX 1800` so the key expires automatically.
+2. 110 = 27 x 4 + 2, so 110 % 4 = 2: shard 2.
+3. No. R + W = 3, which is not greater than N = 3, so the one replica read may be the one the write missed.
+4. AP: it stays available and may return stale data.
+5. `{ city: "Multan", zip: 54000 }`. Dot notation changes only the city.
+6. 30,000 / 4,000 = 7.5, rounded up to 8 shards.
+
+## 12.9 Quick Revision Box
 
 - NoSQL = non-relational; **key-value, document, column-family, graph**.
 - Strengths: **horizontal scaling**, flexible schema, speed. Weakness: weaker joins, often **eventual consistency**.
 - **CAP:** pick two of Consistency, Availability, Partition tolerance; partitions are unavoidable, so **CP vs AP**.
 - **BASE** = Basically Available, Soft state, Eventually consistent (vs **ACID**).
 - MongoDB = document (JSON/BSON); Redis = key-value; Cassandra = column-family; Neo4j = graph.
+- **Shard key:** many values, evenly used, not always increasing; otherwise a **hot spot**. Plain `key % n` moves most keys when n changes.
+- **Quorum rule:** R + W > N gives fresh reads; QUORUM = floor(N / 2) + 1.
+- **MongoDB:** `find(filter, projection)`; dot notation for nested fields; array equality matches any element; `_id` shown unless `_id: 0`; `$inc` adds, `$push` appends, `$addToSet` skips duplicates.
+- **Embed** small, bounded data read together; **reference** data that grows without limit (16 MB document cap).
+- CAP's C (latest write) is not ACID's C (rules hold). CAP needs a distributed system.
 
 ---
 

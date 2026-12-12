@@ -1,0 +1,1490 @@
+{
+  "course": "DB",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s12-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A blogging site always shows a post together with its tags and its 5 to 20 comments on one page, and the fields of a post change often. Which NoSQL model fits this read pattern best?",
+      "options": {
+        "A": "A document store, keeping tags and comments inside each post document",
+        "B": "A key-value store, with the post id as key and the post's title as the value",
+        "C": "A graph store, with every comment saved as a separate node joined by an edge",
+        "D": "A column-family store, with one column family per page view of the post"
+      },
+      "answer": "A",
+      "explanation": "The page needs the post, its tags and its comments together. A document store can keep all of them in one JSON document (tags as an array, comments as an array of sub-documents), so one read fills the page and new fields can be added at any time. The other models either cannot look inside the value or split the data that is always read together.",
+      "why": {
+        "A": "Correct: one document holds everything the page shows, so one read is enough and the shape can change freely.",
+        "B": "A key-value value is an opaque blob; keeping only the title would leave tags and comments elsewhere.",
+        "C": "Graphs shine for many-hop relationships; a post and its few comments are read together, not traversed.",
+        "D": "Column families suit huge write loads like logs; page views are not how the post data is shaped."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A Redis-style key-value store keeps shopping carts under keys like cart:1001, and each value is an opaque blob. Which request can it NOT answer efficiently on its own?",
+      "options": {
+        "A": "Fetch the whole cart stored under key cart:1001",
+        "B": "List every cart that contains product P-77",
+        "C": "Replace the cart of user 1001 with a new value",
+        "D": "Delete key cart:1001 when the user checks out"
+      },
+      "answer": "B",
+      "explanation": "A key-value store is a giant hash table: given a key it finds the value in about one step. It does not look inside values, so 'which carts contain P-77' would mean reading every value one by one. Fetch, replace and delete all start from a known key, which is exactly what the model is built for.",
+      "why": {
+        "A": "Fetch by key is the core operation of a key-value store and takes about one step.",
+        "B": "Correct: the store cannot search inside values, so this needs a full scan of every cart.",
+        "C": "Overwriting the value under a known key is a simple put operation.",
+        "D": "Deleting a known key is a single, cheap operation in a key-value store."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "An app's single database server is slow, so the team replaces its 32 GB RAM, 8-core machine with a 256 GB RAM, 64-core machine. What kind of scaling is this?",
+      "options": {
+        "A": "Horizontal scaling (scaling out)",
+        "B": "Sharding the data by a key",
+        "C": "Vertical scaling (scaling up)",
+        "D": "Replication to a read replica"
+      },
+      "answer": "C",
+      "explanation": "Vertical scaling means making one machine bigger: more RAM, CPU or disk. Horizontal scaling means adding more machines and spreading the data or load across them, which is what sharding does. Here there is still exactly one server, only a larger one.",
+      "why": {
+        "A": "Scaling out adds more servers; the team still runs a single server.",
+        "B": "Sharding splits data across several servers; no data was split here.",
+        "C": "Correct: one machine was made more powerful, which is scaling up.",
+        "D": "A read replica is a second copy on another server; no second server was added."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "In a MongoDB users collection, new sign-ups now include a linkedin field while old documents do not have it. No ALTER TABLE or migration was run. Which NoSQL feature allows this?",
+      "options": {
+        "A": "Eventual consistency between replicas",
+        "B": "Horizontal scaling with many shards",
+        "C": "Partition tolerance during failures",
+        "D": "A flexible schema (schema-on-read)"
+      },
+      "answer": "D",
+      "explanation": "In a relational table every row has the same columns, fixed when the table is created (schema-on-write), so a new column needs ALTER TABLE. A document store checks no fixed shape on write: each document carries its own fields, and the application decides how to read a missing field (schema-on-read).",
+      "why": {
+        "A": "Eventual consistency is about replicas agreeing over time, not about which fields a record has.",
+        "B": "Shards spread data over machines; they do not decide which fields each record may hold.",
+        "C": "Partition tolerance is about surviving network splits, not about record structure.",
+        "D": "Correct: documents in one collection may have different fields, so no migration was needed."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "During a network fault, every request sent to a working node of a distributed store still gets an answer, even if that answer may not include the newest write. Which CAP property is being kept?",
+      "options": {
+        "A": "Availability",
+        "B": "Consistency",
+        "C": "Partition tolerance",
+        "D": "Durability"
+      },
+      "answer": "A",
+      "explanation": "CAP availability means every request to a non-failed node receives a response. It says nothing about the response being the latest value. Consistency (every read sees the latest write) is the property that is being given up here.",
+      "why": {
+        "A": "Correct: a response always comes back, which is exactly CAP availability.",
+        "B": "CAP consistency would require the newest write in every answer, which the stem says is not promised.",
+        "C": "Partition tolerance is about the system continuing despite the fault; the stem asks which promise to clients holds.",
+        "D": "Durability is an ACID property about committed data surviving crashes, not one of the CAP letters."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A company runs one database cluster across data centres in Lahore and Karachi. An architect says: 'We will choose CA, so we keep both consistency and availability.' What is the flaw?",
+      "options": {
+        "A": "CAP lets a system keep all three properties as long as it uses at least two data centres",
+        "B": "Site links can fail, so partitions must be tolerated and the real choice is CP or AP",
+        "C": "CA is impossible only for document stores; key-value stores can keep both C and A safely",
+        "D": "Consistency and availability are ACID properties, so CAP does not apply to this cluster"
+      },
+      "answer": "B",
+      "explanation": "In a system spread over a network, messages between nodes can be lost or delayed, so a partition is not optional: it will happen. When it does, a node must either refuse to answer until it can confirm the latest data (CP) or answer with what it has (AP). 'CA' only describes a system that never partitions, such as a single machine.",
+      "why": {
+        "A": "CAP says at most two of the three can be guaranteed at once; more data centres do not change that.",
+        "B": "Correct: partitions cannot be ruled out across sites, so the choice during one is between C and A.",
+        "C": "CAP applies to any distributed data store, whatever its data model.",
+        "D": "C and A here are CAP's consistency and availability; ACID's C is a different idea."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "In BASE, what does 'soft state' mean?",
+      "options": {
+        "A": "Data is kept only in RAM and is lost whenever the server restarts or crashes",
+        "B": "The schema is soft, so fields can be added to documents without any migration",
+        "C": "Replica data can keep changing with no new writes, as updates spread",
+        "D": "Each write may be undone by the client until it calls commit on the transaction"
+      },
+      "answer": "C",
+      "explanation": "BASE stands for Basically Available, Soft state, Eventually consistent. Soft state means a replica's state is not fixed the moment a write ends: it can still change later as updates from other replicas arrive, until all replicas converge.",
+      "why": {
+        "A": "Soft state is about replicas converging, not about RAM-only storage; BASE systems still store data on disk.",
+        "B": "A flexible schema is a separate NoSQL feature; soft state is about the values held by replicas.",
+        "C": "Correct: replicas keep changing as updates propagate, so their state is 'soft'.",
+        "D": "Undo before commit is transaction rollback, an ACID idea, not what soft state means."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Which pairing of a database product and its NoSQL data model is correct?",
+      "options": {
+        "A": "Redis: document store",
+        "B": "Neo4j: key-value database",
+        "C": "MongoDB: graph database",
+        "D": "Cassandra: column-family"
+      },
+      "answer": "D",
+      "explanation": "The standard pairings are: Redis, DynamoDB and Riak are key-value; MongoDB and CouchDB are document stores; Cassandra and HBase are column-family (wide-column); Neo4j and Amazon Neptune are graph databases.",
+      "why": {
+        "A": "Redis is the classic key-value store; MongoDB is the classic document store.",
+        "B": "Neo4j is the best-known graph database, built on nodes and edges.",
+        "C": "MongoDB stores JSON/BSON documents; Neo4j is the graph example.",
+        "D": "Correct: Cassandra stores rows with dynamic columns grouped into families."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Collection students holds three documents:\n{ roll: 1, name: \"Ali\",  skills: [\"SQL\", \"Python\"], address: { city: \"Lahore\",  zip: 54000 } }\n{ roll: 2, name: \"Sara\", skills: [\"Java\"],          address: { city: \"Karachi\", zip: 74000 } }\n{ roll: 3, name: \"Hina\", skills: [\"SQL\", \"C++\"],    address: { city: \"Lahore\",  zip: 54000 } }\nWhat does this MongoDB (JavaScript shell) query return?",
+      "code": "db.students.find({ \"address.city\": \"Lahore\" }, { name: 1, _id: 0 });",
+      "lang": "javascript",
+      "options": {
+        "A": "{ name: \"Ali\" } and { name: \"Hina\" }",
+        "B": "{ name: \"Ali\" } only, the first match",
+        "C": "Ali and Hina with their _id fields too",
+        "D": "The full Ali and Hina documents shown"
+      },
+      "answer": "A",
+      "explanation": "The filter uses dot notation, \"address.city\", to look inside the nested address document; Ali and Hina live in Lahore. The second argument is a projection: name: 1 includes name and _id: 0 removes the _id that MongoDB would otherwise add. So each result has only the name field.",
+      "why": {
+        "A": "Correct: two documents match and the projection keeps only name.",
+        "B": "find returns every matching document; findOne would return just one.",
+        "C": "_id: 0 in the projection explicitly removes the _id field.",
+        "D": "A projection limits the fields; without it the full documents would be returned."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Collection students holds three documents:\n{ roll: 1, name: \"Ali\",  skills: [\"SQL\", \"Python\"], address: { city: \"Lahore\",  zip: 54000 } }\n{ roll: 2, name: \"Sara\", skills: [\"Java\"],          address: { city: \"Karachi\", zip: 74000 } }\n{ roll: 3, name: \"Hina\", skills: [\"SQL\", \"C++\"],    address: { city: \"Lahore\",  zip: 54000 } }\nWhat does this MongoDB (JavaScript shell) statement return?",
+      "code": "db.students.countDocuments({ skills: \"SQL\" });",
+      "lang": "javascript",
+      "options": {
+        "A": "0",
+        "B": "2",
+        "C": "1",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "When a field holds an array, a plain equality filter like { skills: \"SQL\" } matches any document whose array contains that value. Ali's skills [\"SQL\", \"Python\"] and Hina's [\"SQL\", \"C++\"] both contain \"SQL\"; Sara's [\"Java\"] does not. So the count is 2.",
+      "why": {
+        "A": "MongoDB does not need the whole array to equal \"SQL\"; matching any element is enough.",
+        "B": "Correct: two documents have \"SQL\" somewhere in their skills array.",
+        "C": "countDocuments counts every match, not just the first one found.",
+        "D": "Sara's skills array holds only \"Java\", so her document does not match."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "In MongoDB one student document holds the name, a skills array and a nested address. A normalised SQL design needs Student, Skill and Address tables. Why is reading one full student a single read in MongoDB but a join in SQL?",
+      "options": {
+        "A": "MongoDB builds the joins in memory before every query",
+        "B": "MongoDB keeps every collection inside one shared table",
+        "C": "Related data is stored together in one document",
+        "D": "SQL stores each column of a table in a separate file"
+      },
+      "answer": "C",
+      "explanation": "A relational design splits repeating groups (many skills) and sub-records (address) into their own tables, linked by keys, so reading them back needs joins. A document store embeds the array and the sub-document in the student document, so the data that is read together is stored together.",
+      "why": {
+        "A": "No join happens at all; the data was saved in one place to begin with.",
+        "B": "Collections are separate; the gain comes from embedding inside a document, not a shared table.",
+        "C": "Correct: embedding puts skills and address in the same document, so no join is needed.",
+        "D": "The join is needed because the data sits in different tables, not because of file layout."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A store keeps rows like this: row key 'sensor42' with columns '2026-12-01T10:00' = 31.5, '2026-12-01T10:05' = 31.9, ... and new timestamp columns are added to the row as readings arrive. Which NoSQL model is this?",
+      "options": {
+        "A": "Document store with collections",
+        "B": "Graph database of nodes",
+        "C": "Key-value store of blobs",
+        "D": "Column-family (wide-column)"
+      },
+      "answer": "D",
+      "explanation": "A row key with a set of columns that is not fixed in advance, where new columns keep being added, is the wide-column model of Cassandra and HBase. It suits time-series and logs because writes simply append new columns to a row.",
+      "why": {
+        "A": "A document store keeps JSON documents in collections; here the data is a row with named columns.",
+        "B": "A graph store keeps nodes and edges; there are no relationships in these readings.",
+        "C": "A key-value store keeps one opaque value per key, not many named columns per row.",
+        "D": "Correct: one row key with dynamic, growing columns is the wide-column layout."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A bank wants to spot fraud rings: groups of accounts that share phone numbers, devices and addresses, linked several steps apart. Which NoSQL model fits best?",
+      "options": {
+        "A": "Graph database",
+        "B": "Key-value store",
+        "C": "Column-family store",
+        "D": "Document store"
+      },
+      "answer": "A",
+      "explanation": "The question is about connections: account to phone to another account to device, several hops away. A graph database stores these links as edges and follows them directly, so walking a chain of relationships stays fast however deep it goes.",
+      "why": {
+        "A": "Correct: a ring is a pattern of relationships, which a graph stores and traverses directly.",
+        "B": "A key-value store finds one value by key; it cannot follow links between accounts.",
+        "C": "Wide-column stores suit huge append workloads, not many-hop relationship searches.",
+        "D": "Documents can hold references, but following many hops needs many separate lookups."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Sana changes her profile picture. For about two seconds her friend in another region still sees the old picture, then the new one appears everywhere. Which behaviour is this?",
+      "options": {
+        "A": "Strong consistency",
+        "B": "Eventual consistency",
+        "C": "A lost update on a replica",
+        "D": "A dirty read of a write"
+      },
+      "answer": "B",
+      "explanation": "The replica near the friend had not yet received the update, so it returned the old value. Once the update spread, every replica showed the same new picture. Copies that disagree for a short time and then converge is exactly eventual consistency, the E in BASE.",
+      "why": {
+        "A": "Strong consistency would show the new picture to every reader as soon as the write finished.",
+        "B": "Correct: replicas were briefly different and then all converged to the new picture.",
+        "C": "A lost update means a write disappears for good; here the new picture did arrive.",
+        "D": "A dirty read sees uncommitted data of another transaction; the friend saw older committed data."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A social app stores two things: the like counter shown under each post, and the wallet balance users spend on gifts. Which one can safely use eventual (BASE) consistency?",
+      "options": {
+        "A": "The wallet balance, since money changes fewer times a day",
+        "B": "Both, because NoSQL stores always give BASE guarantees",
+        "C": "The like counter, since a slightly old count harms nobody",
+        "D": "Neither, because BASE stores lose data after each crash"
+      },
+      "answer": "C",
+      "explanation": "A like count that is a few seconds behind does no harm. A wallet balance read from a stale replica could let a user spend the same money twice, so it needs strong (ACID-style) consistency. BASE does not mean data is lost; it means replicas may disagree for a short time.",
+      "why": {
+        "A": "How often money changes does not matter; one stale read can allow a double spend.",
+        "B": "Many NoSQL stores offer tunable or strong consistency; and the wallet should not use BASE anyway.",
+        "C": "Correct: a briefly stale like count is harmless, so eventual consistency is fine.",
+        "D": "BASE means replicas converge over time, not that data is lost on a crash."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A team moves its data from MongoDB to Cassandra and finds it must rewrite all of its queries, while a move from MySQL to PostgreSQL kept most queries. Why?",
+      "options": {
+        "A": "Cassandra needs every query written in standard ANSI SQL form",
+        "B": "MongoDB queries only work on one server and break on clusters",
+        "C": "The rewrite is needed because the two use different disk sizes",
+        "D": "NoSQL stores have their own APIs; SQL is a shared standard"
+      },
+      "answer": "D",
+      "explanation": "Relational databases share standard SQL, so most queries move between them with small changes. NoSQL systems each have their own query API or language (MongoDB's find and aggregate, Cassandra's CQL, Redis commands), so moving between them usually means rewriting queries.",
+      "why": {
+        "A": "Cassandra uses CQL, which looks like SQL but has its own rules; MongoDB's queries do not carry over.",
+        "B": "MongoDB queries run fine on sharded clusters; that is not why they need rewriting.",
+        "C": "Disk sizes have nothing to do with query syntax.",
+        "D": "Correct: each NoSQL product has its own query interface; there is no shared standard."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A cluster places each user on shard user_id % 4. What does this Python code print?",
+      "code": "users = [101, 102, 103, 104, 105, 106, 107, 110]\nshards = {0: [], 1: [], 2: [], 3: []}\nfor u in users:\n    shards[u % 4].append(u)\nprint(len(shards[2]), shards[2])",
+      "lang": "python",
+      "options": {
+        "A": "3 [102, 106, 110]",
+        "B": "2 [102, 106]",
+        "C": "2 [103, 107]",
+        "D": "3 [101, 105, 110]"
+      },
+      "answer": "A",
+      "explanation": "Work out u % 4 for each id: 101 -> 1, 102 -> 2, 103 -> 3, 104 -> 0, 105 -> 1, 106 -> 2, 107 -> 3, 110 -> 2 (110 = 27 x 4 + 2). Shard 2 gets 102, 106 and 110, in the order they were added.",
+      "why": {
+        "A": "Correct: 102, 106 and 110 each leave remainder 2 when divided by 4.",
+        "B": "This misses 110; 110 = 108 + 2, so its remainder is also 2.",
+        "C": "103 and 107 leave remainder 3; this counts shards from 1 instead of 0.",
+        "D": "101 and 105 leave remainder 1, so they go to shard 1, not shard 2."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "These Redis commands run in order on an empty server. What does the last command return?",
+      "code": "SET counter 10\nINCR counter\nINCRBY counter 5\nDECR counter\nGET counter",
+      "lang": "text",
+      "options": {
+        "A": "\"16\"",
+        "B": "\"15\"",
+        "C": "\"14\"",
+        "D": "\"10\""
+      },
+      "answer": "B",
+      "explanation": "Trace the value: SET makes it 10. INCR adds 1 -> 11. INCRBY adds 5 -> 16. DECR subtracts 1 -> 15. GET returns the stored string \"15\".",
+      "why": {
+        "A": "16 is the value before DECR; the DECR step was skipped.",
+        "B": "Correct: 10 + 1 + 5 - 1 = 15.",
+        "C": "14 comes from treating INCR as adding nothing and INCRBY as adding 5.",
+        "D": "INCR, INCRBY and DECR change the stored value; it does not stay 10."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which statement about SQL and NoSQL today is accurate?",
+      "options": {
+        "A": "NoSQL stores cannot run any transaction, and SQL systems cannot store any JSON data",
+        "B": "NoSQL systems always beat SQL systems in speed, whatever the workload may happen to be",
+        "C": "Many NoSQL stores support transactions, and many SQL systems support JSON columns",
+        "D": "SQL systems can only scale vertically, while NoSQL systems can never scale vertically"
+      },
+      "answer": "C",
+      "explanation": "The line between the two is blurring. MongoDB, for example, supports multi-document transactions, and PostgreSQL, MySQL and SQLite can store and query JSON. The right choice depends on the workload, not on the label.",
+      "why": {
+        "A": "Outdated: several NoSQL stores have transactions and most SQL systems have JSON support.",
+        "B": "Speed depends on the access pattern; complex joins and reports often run better on SQL.",
+        "C": "Correct: both sides have borrowed features from the other.",
+        "D": "SQL systems can scale out (replicas, sharding) and NoSQL servers can also be made bigger."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Which list gives the four main NoSQL data models in the order key-value, document, column-family, graph, each with a matching example?",
+      "options": {
+        "A": "CouchDB, DynamoDB, Amazon Neptune, HBase",
+        "B": "HBase, CouchDB, DynamoDB, Amazon Neptune",
+        "C": "DynamoDB, HBase, CouchDB, Amazon Neptune",
+        "D": "DynamoDB, CouchDB, HBase, Amazon Neptune"
+      },
+      "answer": "D",
+      "explanation": "DynamoDB is a key-value store, CouchDB is a document store (JSON documents), HBase is a column-family store like Cassandra, and Amazon Neptune is a graph database like Neo4j.",
+      "why": {
+        "A": "CouchDB is a document store, not key-value; the first two are swapped and so are the last two.",
+        "B": "HBase is column-family and DynamoDB is key-value; they are in each other's places.",
+        "C": "HBase and CouchDB are swapped: CouchDB stores documents and HBase stores wide rows.",
+        "D": "Correct: key-value DynamoDB, document CouchDB, column-family HBase, graph Neptune."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A cluster grows from 4 to 5 shards and places keys with key % n. This Python code counts how many of 20 keys must move to a different shard. What does it print?",
+      "code": "moved = 0\nfor key in range(20):\n    if key % 4 != key % 5:\n        moved += 1\nprint(moved)",
+      "lang": "python",
+      "options": {
+        "A": "16",
+        "B": "4",
+        "C": "20",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": "A key stays only if key % 4 equals key % 5. For keys 0 to 19 that happens only for 0, 1, 2 and 3 (both remainders equal the key itself); the pattern repeats every 20 keys. So 20 - 4 = 16 keys move. This is why plain modulo sharding is costly to grow, and why systems use consistent hashing instead.",
+      "why": {
+        "A": "Correct: only keys 0 to 3 keep the same remainder, so 16 of 20 move.",
+        "B": "4 is the new shard's fair share (20 / 5); with modulo placement far more keys move than that.",
+        "C": "Keys 0, 1, 2 and 3 give the same remainder for 4 and 5, so they stay where they are.",
+        "D": "Changing n changes the remainder of most keys, so many keys must move."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A Pakistani food-delivery app shards its orders collection by country. About 90% of orders come from Pakistan. What problem will this cause?",
+      "options": {
+        "A": "Each order is copied to every shard, so storage grows by four times or more",
+        "B": "A hot spot: one shard gets about 90% of the load while others sit idle",
+        "C": "Cross-country orders are rejected, because a shard key must be unique",
+        "D": "Reads become eventually consistent, because the country field may change"
+      },
+      "answer": "B",
+      "explanation": "A shard key should spread data and traffic evenly. With country as the key, all Pakistani orders land on the same shard, so that one server does most of the work and becomes the bottleneck. A key with many evenly used values, such as a hash of the order id, avoids this.",
+      "why": {
+        "A": "Sharding splits data; it does not copy every record to every shard.",
+        "B": "Correct: low-variety, skewed keys send most traffic to one shard.",
+        "C": "A shard key does not have to be unique; many documents share each shard key value.",
+        "D": "The consistency model does not depend on which field is the shard key."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A logging system range-shards events by their timestamp: each shard holds one month. Writes arrive at 50,000 events per second. What happens to the write load?",
+      "options": {
+        "A": "Writes spread evenly over all shards, because every month gets the same share",
+        "B": "Each write goes to a random shard, because range keys are hashed before use",
+        "C": "All new writes hit the current month's shard, so one shard takes the whole load",
+        "D": "Old shards take most writes, because they already hold the most data rows"
+      },
+      "answer": "C",
+      "explanation": "New events always have the newest timestamp, so they all fall into the current month's range. That one shard takes all 50,000 writes per second while older shards only serve reads. Hashing the key (or adding a prefix such as the device id) spreads new writes over all shards.",
+      "why": {
+        "A": "Ranges are by time; only the current month receives new events.",
+        "B": "Range sharding does not hash the key; hash sharding would.",
+        "C": "Correct: an always-increasing key sends every new write to the latest range.",
+        "D": "Old months receive no new events, however much data they already hold."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A store keeps N = 3 copies of each key. A write must reach W copies and a read asks R copies; a read is sure to see the latest write when R + W > N. What does this Python code print?",
+      "code": "N = 3\nok = [(r, w) for r in range(1, N + 1) for w in range(1, N + 1) if r + w > N]\nprint(len(ok), (1, 2) in ok)",
+      "lang": "python",
+      "options": {
+        "A": "9 True",
+        "B": "3 False",
+        "C": "6 True",
+        "D": "6 False"
+      },
+      "answer": "D",
+      "explanation": "There are 3 x 3 = 9 pairs. R + W > 3 holds for (1,3), (2,2), (2,3), (3,1), (3,2), (3,3): that is 6 pairs. (1, 2) gives 1 + 2 = 3, which is not greater than 3, so it is not in the list. With R = 1 and W = 2, the one copy read might be the one copy the write missed.",
+      "why": {
+        "A": "9 counts every pair; the filter keeps only pairs with R + W greater than 3.",
+        "B": "3 counts only the pairs whose sum is exactly 4; pairs summing to 5 or 6 also pass.",
+        "C": "R + W must be strictly greater than N; 1 + 2 equals 3, so it fails.",
+        "D": "Correct: six pairs pass, and 1 + 2 = 3 fails the strict test."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A bank's branch loses its link to the central cluster. The branch system refuses withdrawals until the link is back, so no account can go below zero. Which CAP choice is this?",
+      "options": {
+        "A": "CP: it keeps consistency and gives up availability",
+        "B": "AP: it keeps availability and gives up consistency",
+        "C": "CA: it keeps both because withdrawals are paused",
+        "D": "None: CAP only covers reads, never any writes"
+      },
+      "answer": "A",
+      "explanation": "During the partition the branch cannot confirm the latest balance, so it refuses requests rather than risk acting on stale data. Refusing to answer gives up availability; never acting on old data keeps consistency. That is a CP choice.",
+      "why": {
+        "A": "Correct: refusing requests during a partition protects consistency at the cost of availability.",
+        "B": "An AP system would keep allowing withdrawals and fix conflicts later.",
+        "C": "CA is not possible during a partition; pausing service is exactly giving up A.",
+        "D": "CAP covers every request, reads and writes alike."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A name-lookup service keeps answering queries from cached records while a data centre is cut off, even if a record changed a minute ago. Which CAP choice is this?",
+      "options": {
+        "A": "CP: refuse answers that might be out of date",
+        "B": "AP: always answer, possibly with stale data",
+        "C": "CA: no partition can affect cached records",
+        "D": "AC: cached data counts as the latest write"
+      },
+      "answer": "B",
+      "explanation": "The service always responds (availability) and keeps working during the cut (partition tolerance), but an answer may be a minute old, so consistency is given up for a while. That is AP. DNS works this way.",
+      "why": {
+        "A": "A CP system would refuse to answer rather than return possibly stale records.",
+        "B": "Correct: it keeps answering during the partition and accepts stale answers.",
+        "C": "The partition did happen; the service handled it by answering from the cache.",
+        "D": "A cached copy that may be a minute old is not guaranteed to be the latest write."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Three replicas get the same three updates in different orders and keep the value with the highest timestamp. What does this Python code print?",
+      "code": "updates = [(1, \"red\"), (3, \"green\"), (2, \"blue\")]   # (timestamp, value)\nreplicas = {\"A\": (0, None), \"B\": (0, None), \"C\": (0, None)}\norders = {\"A\": [0, 1, 2], \"B\": [2, 1, 0], \"C\": [1, 0, 2]}\nfor name, order in orders.items():\n    for i in order:\n        if updates[i][0] > replicas[name][0]:\n            replicas[name] = updates[i]\nprint([replicas[n][1] for n in \"ABC\"])",
+      "lang": "python",
+      "options": {
+        "A": "['blue', 'blue', 'blue']",
+        "B": "['blue', 'red', 'blue']",
+        "C": "['green', 'green', 'green']",
+        "D": "['green', 'green', 'blue']"
+      },
+      "answer": "C",
+      "explanation": "Each replica keeps an update only if its timestamp is higher than the one it holds. Whatever the order, the update with timestamp 3 (green) wins once it arrives, and lower ones arriving later are ignored. A ends green, B ends green (blue then green; red is ignored), C ends green (green first; red and blue are ignored). This is how replicas converge in eventual consistency.",
+      "why": {
+        "A": "blue is the last update in the list, but its timestamp 2 is lower than green's 3.",
+        "B": "This keeps the last update each replica received, ignoring the timestamp test.",
+        "C": "Correct: the highest timestamp (3, green) wins on every replica.",
+        "D": "C receives green first, and later lower timestamps cannot replace it."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "Both replicas started with cart ['bag']. At the same moment client X adds a pen on replica A and client Y adds a book on replica B. The replicas then merge with last-write-wins. What does this Python code print?",
+      "code": "a = (105, [\"bag\", \"pen\"])    # replica A after client X, timestamp 105\nb = (104, [\"bag\", \"book\"])   # replica B after client Y, timestamp 104\nmerged = a if a[0] >= b[0] else b\nprint(merged[1])",
+      "lang": "python",
+      "options": {
+        "A": "['bag', 'pen', 'book']",
+        "B": "['bag', 'book']",
+        "C": "['bag']",
+        "D": "['bag', 'pen']"
+      },
+      "answer": "D",
+      "explanation": "Last-write-wins keeps the whole value with the higher timestamp: 105 > 104, so A's cart wins and B's cart is thrown away. The book silently disappears, a lost update. This is why shopping carts in AP systems merge the two versions (a union) instead of using plain last-write-wins.",
+      "why": {
+        "A": "A union merge would keep both items, but last-write-wins picks one whole value.",
+        "B": "B's timestamp 104 is lower, so its cart loses the merge.",
+        "C": "Both carts contain bag plus one new item; neither update is fully dropped.",
+        "D": "Correct: A's value has the higher timestamp, so it replaces B's whole cart."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Collection products holds { sku: \"A1\", stock: 10, tags: [\"pen\"] } and no document with sku \"B9\". These MongoDB (JavaScript shell) statements run. What is the A1 document afterwards?",
+      "code": "db.products.updateOne({ sku: \"A1\" }, { $inc: { stock: -2 }, $push: { tags: \"blue\" } });\ndb.products.updateOne({ sku: \"B9\" }, { $inc: { stock: -1 } });",
+      "lang": "javascript",
+      "options": {
+        "A": "{ sku: \"A1\", stock: 8, tags: [\"pen\", \"blue\"] }",
+        "B": "{ sku: \"A1\", stock: -2, tags: [\"pen\", \"blue\"] }",
+        "C": "{ sku: \"A1\", stock: 8, tags: \"blue\" }",
+        "D": "{ sku: \"A1\", stock: 7, tags: [\"pen\", \"blue\"] }"
+      },
+      "answer": "A",
+      "explanation": "$inc adds to the current value: 10 + (-2) = 8. $push appends to the array, giving [\"pen\", \"blue\"]. The second statement matches no document, and without upsert: true it changes nothing, so A1 is not touched again.",
+      "why": {
+        "A": "Correct: stock becomes 10 - 2 = 8 and blue is appended to tags.",
+        "B": "$inc adds to the value; it does not set it to -2.",
+        "C": "$push appends an element; it does not replace the array with a string.",
+        "D": "The second update filters on B9, so it does not subtract 1 from A1."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Student roll 1 has skills: [\"SQL\", \"Python\"]. These MongoDB (JavaScript shell) statements run in order. What is the skills array afterwards?",
+      "code": "db.students.updateOne({ roll: 1 }, { $push: { skills: \"Java\" } });\ndb.students.updateOne({ roll: 1 }, { $addToSet: { skills: \"SQL\" } });",
+      "lang": "javascript",
+      "options": {
+        "A": "[\"SQL\", \"Python\", \"Java\", \"SQL\"]",
+        "B": "[\"SQL\", \"Python\", \"Java\"]",
+        "C": "[\"Java\", \"SQL\", \"Python\"]",
+        "D": "[\"SQL\"]"
+      },
+      "answer": "B",
+      "explanation": "$push appends Java to the end: [\"SQL\", \"Python\", \"Java\"]. $addToSet adds a value only if it is not already in the array; SQL is already there, so nothing changes.",
+      "why": {
+        "A": "$addToSet skips values already in the array; $push would have added a second SQL.",
+        "B": "Correct: Java is appended and the existing SQL is not added again.",
+        "C": "$push appends at the end of the array, not at the front.",
+        "D": "$addToSet adds to the array; it does not replace the array with one value."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Student roll 1 has address: { city: \"Lahore\", zip: 54000 }. What is the address field after this MongoDB (JavaScript shell) statement?",
+      "code": "db.students.updateOne({ roll: 1 }, { $set: { address: { city: \"Karachi\" } } });",
+      "lang": "javascript",
+      "options": {
+        "A": "{ city: \"Karachi\", zip: 54000 }",
+        "B": "{ city: \"Lahore\", zip: 54000 }",
+        "C": "{ city: \"Karachi\" }",
+        "D": "{ city: [\"Lahore\", \"Karachi\"] }"
+      },
+      "answer": "C",
+      "explanation": "$set with address: {...} replaces the whole address sub-document with the new one, which has only city, so zip is gone. To change just the city and keep zip, use dot notation: { $set: { \"address.city\": \"Karachi\" } }.",
+      "why": {
+        "A": "Keeping zip needs dot notation, \"address.city\"; this statement replaces the whole address.",
+        "B": "The filter matches roll 1, so the update does run.",
+        "C": "Correct: the whole address sub-document is replaced by { city: \"Karachi\" }.",
+        "D": "$set overwrites values; it never turns a field into an array of old and new values."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Collection students holds: Ali (cgpa 3.6, Lahore), Sara (cgpa 2.9, Lahore), Omar (cgpa 3.2, Multan), Hina (cgpa 3.8, Karachi), Zara (cgpa 3.0, Multan). What does this MongoDB (JavaScript shell) statement return?",
+      "code": "db.students.countDocuments({ cgpa: { $gte: 3.0 }, city: { $in: [\"Lahore\", \"Multan\"] } });",
+      "lang": "javascript",
+      "options": {
+        "A": "2",
+        "B": "5",
+        "C": "4",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "Conditions listed side by side in one filter are joined with AND. cgpa >= 3.0 keeps Ali, Omar, Hina and Zara. city in Lahore or Multan then keeps Ali (Lahore), Omar (Multan) and Zara (Multan); Hina is in Karachi. Count = 3.",
+      "why": {
+        "A": "2 treats $gte as $gt and drops Zara, whose cgpa is exactly 3.0.",
+        "B": "5 joins the conditions with OR; a MongoDB filter joins them with AND.",
+        "C": "4 ignores the city condition and counts everyone with cgpa of 3.0 or more.",
+        "D": "Correct: Ali, Omar and Zara meet both conditions."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Which MongoDB (JavaScript shell) query matches this SQL: SELECT name FROM students WHERE cgpa > 3.5 ORDER BY cgpa DESC LIMIT 3;",
+      "options": {
+        "A": "db.students.find({ cgpa: { $gt: 3.5 } }, { name: 1, _id: 0 }).sort({ cgpa: -1 }).limit(3)",
+        "B": "db.students.find({ cgpa: { $gt: 3.5 } }, { name: 1, _id: 0 }).sort({ cgpa: 1 }).limit(3)",
+        "C": "db.students.find({ cgpa: { $gte: 3.5 } }, { name: 1, _id: 0 }).sort({ cgpa: -1 }).limit(3)",
+        "D": "db.students.find({ name: 1, _id: 0 }, { cgpa: { $gt: 3.5 } }).sort({ cgpa: -1 }).limit(3)"
+      },
+      "answer": "A",
+      "explanation": "The first argument of find is the filter (WHERE cgpa > 3.5 becomes { cgpa: { $gt: 3.5 } }), the second is the projection (SELECT name, without _id). sort({ cgpa: -1 }) is descending, like ORDER BY cgpa DESC, and limit(3) is LIMIT 3.",
+      "why": {
+        "A": "Correct: filter, projection, descending sort and limit all match the SQL.",
+        "B": "sort({ cgpa: 1 }) is ascending; DESC needs -1.",
+        "C": "$gte means >=, but the SQL uses a strict > 3.5.",
+        "D": "The filter and projection are swapped; find takes the filter first."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In a MongoDB design, which of these should be stored as references to another collection rather than embedded inside the parent document?",
+      "options": {
+        "A": "The two to three phone numbers saved in one user's contact profile",
+        "B": "Every order a customer places over many years, an unbounded list",
+        "C": "The street, city and zip that make up one student's home address",
+        "D": "The handful of tags attached to a blog post and shown with it"
+      },
+      "answer": "B",
+      "explanation": "Embed data that is small, bounded and read with the parent. A list that keeps growing without limit, like years of orders, would make the document huge (MongoDB caps a document at 16 MB) and slow to rewrite, so it belongs in its own collection with a customer id reference.",
+      "why": {
+        "A": "A few phone numbers are small, bounded and read with the user, so embedding fits.",
+        "B": "Correct: an ever-growing list should live in its own collection and point back to the customer.",
+        "C": "An address is a small sub-document always read with the student, the classic embedding case.",
+        "D": "A few tags are small and shown with the post, so embedding them avoids extra reads."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "To avoid joins, a document design copies the author's name into each of the author's 4,000 post documents. The author then changes her display name. What is the cost of this design?",
+      "options": {
+        "A": "The rename is refused, because copied fields are read-only",
+        "B": "Only one post changes, since MongoDB links the copies itself",
+        "C": "All 4,000 copies must be updated, or posts show the old name",
+        "D": "The posts are deleted, because their author field changed"
+      },
+      "answer": "C",
+      "explanation": "Denormalising (copying data) makes reads fast because no join is needed, but every copy must be changed when the source changes. Missing some copies leaves posts showing different names, the same update anomaly that normalisation prevents in SQL.",
+      "why": {
+        "A": "Copied fields are ordinary fields; nothing marks them read-only.",
+        "B": "MongoDB does not track copies; each document holds its own independent value.",
+        "C": "Correct: duplicated data means many writes on change, and missed copies become inconsistent.",
+        "D": "Changing a field never deletes documents."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A university results system needs strict integrity (no mark without a valid student and course), many joins for transcripts, and complex term reports. Which database fits best?",
+      "options": {
+        "A": "A key-value store with student ids as the keys",
+        "B": "A graph database with marks stored as edges",
+        "C": "A wide-column store tuned for fast write loads",
+        "D": "A relational database with foreign keys and SQL"
+      },
+      "answer": "D",
+      "explanation": "Strict integrity needs foreign keys and constraints, and transcripts and reports need joins and ad hoc queries. These are the strengths of a relational database. The NoSQL options trade those features away for scale or flexibility the system does not need.",
+      "why": {
+        "A": "Key lookups cannot enforce that each mark refers to a real course, or run joined reports.",
+        "B": "Graph stores suit deep relationship walks, not tabular term reports with strict constraints.",
+        "C": "Wide-column stores suit huge write rates; a results system is read- and report-heavy.",
+        "D": "Correct: foreign keys enforce integrity and SQL handles joins and complex reports."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Table students(id, doc) stores one JSON document per row in doc:\nrow 1: {\"roll\":1, \"name\":\"Ali\", \"skills\":[\"SQL\",\"Python\"], \"address\":{\"city\":\"Lahore\", \"zip\":54000}}\nrow 2: {\"roll\":2, \"name\":\"Sara\", \"skills\":[\"Java\"], \"address\":{\"city\":\"Karachi\", \"zip\":74000}}\nrow 3: {\"roll\":3, \"name\":\"Hina\", \"skills\":[\"SQL\",\"C++\",\"Go\"], \"address\":{\"city\":\"Lahore\"}}\nWhat does this SQLite query return?",
+      "code": "SELECT json_extract(doc, '$.name')\nFROM students\nWHERE json_extract(doc, '$.address.city') = 'Lahore'\n  AND json_extract(doc, '$.address.zip') IS NULL;",
+      "lang": "sql",
+      "options": {
+        "A": "Hina",
+        "B": "Ali",
+        "C": "Ali and Hina",
+        "D": "No rows"
+      },
+      "answer": "A",
+      "explanation": "Both Ali and Hina live in Lahore. Hina's address has no zip field, and json_extract returns NULL for a path that does not exist, so only Hina passes IS NULL. This is schema-on-read inside a SQL database: a missing field simply reads as NULL.",
+      "why": {
+        "A": "Correct: Hina is in Lahore and her address has no zip, which reads as NULL.",
+        "B": "Ali's address has zip 54000, so IS NULL is false for him.",
+        "C": "Only one of the two Lahore students is missing the zip field.",
+        "D": "A missing JSON path gives NULL rather than an error, so Hina's row matches."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Table students(id, doc) stores one JSON document per row in doc:\nrow 1: {\"roll\":1, \"name\":\"Ali\", \"skills\":[\"SQL\",\"Python\"], \"address\":{\"city\":\"Lahore\", \"zip\":54000}}\nrow 2: {\"roll\":2, \"name\":\"Sara\", \"skills\":[\"Java\"], \"address\":{\"city\":\"Karachi\", \"zip\":74000}}\nrow 3: {\"roll\":3, \"name\":\"Hina\", \"skills\":[\"SQL\",\"C++\",\"Go\"], \"address\":{\"city\":\"Lahore\"}}\nWhat does this SQLite query return (columns separated by |)?",
+      "code": "SELECT json_extract(doc, '$.name'), json_array_length(doc, '$.skills')\nFROM students\nORDER BY 2 DESC\nLIMIT 1;",
+      "lang": "sql",
+      "options": {
+        "A": "Ali|2",
+        "B": "Hina|3",
+        "C": "Hina|1",
+        "D": "Sara|1"
+      },
+      "answer": "B",
+      "explanation": "json_array_length counts the elements of the skills array in each document: Ali 2, Sara 1, Hina 3. ORDER BY 2 DESC sorts by that second column from high to low, and LIMIT 1 keeps the top row: Hina with 3.",
+      "why": {
+        "A": "Ali has 2 skills, fewer than Hina's 3.",
+        "B": "Correct: Hina has 3 skills, the most of the three students.",
+        "C": "The function counts array elements, not documents; Hina has 3 skills.",
+        "D": "Sara has the fewest skills; DESC puts her last, not first."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This Python code finds friend recommendations (friends of friends) the way a graph database walks two hops. What does it print?",
+      "code": "friends = {\n    \"Ali\": [\"Sara\", \"Bilal\"],\n    \"Sara\": [\"Ali\", \"Hina\", \"Omar\"],\n    \"Bilal\": [\"Ali\", \"Omar\", \"Zara\"],\n    \"Hina\": [\"Sara\"], \"Omar\": [\"Sara\", \"Bilal\"], \"Zara\": [\"Bilal\"],\n}\nme = \"Ali\"\nfof = set()\nfor f in friends[me]:\n    for g in friends[f]:\n        if g != me and g not in friends[me]:\n            fof.add(g)\nprint(sorted(fof))",
+      "lang": "python",
+      "options": {
+        "A": "['Hina', 'Omar', 'Omar', 'Zara']",
+        "B": "['Ali', 'Hina', 'Omar', 'Zara']",
+        "C": "['Hina', 'Omar', 'Zara']",
+        "D": "['Bilal', 'Hina', 'Omar', 'Sara', 'Zara']"
+      },
+      "answer": "C",
+      "explanation": "Ali's friends are Sara and Bilal. Sara's friends: Ali (skipped, it is me), Hina, Omar. Bilal's friends: Ali (skipped), Omar, Zara. Omar is reached twice but a set keeps one copy. Sorted: Hina, Omar, Zara.",
+      "why": {
+        "A": "A set keeps each name once, so Omar appears only once.",
+        "B": "The test g != me removes Ali himself.",
+        "C": "Correct: Hina, Omar and Zara are two hops away and not already friends.",
+        "D": "Sara and Bilal are direct friends, and the code skips anyone already in friends[me]."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "A relational design stores friendships in Friendship(a, b). Finding people exactly three hops from a user needs three copies of Friendship joined in one query, and each extra hop adds another self-join. Why does a graph database handle deep hops better?",
+      "options": {
+        "A": "Graph databases keep the full table in RAM, so self-joins run faster there",
+        "B": "Graph databases limit queries to two hops, so the work never grows deep",
+        "C": "Each hop is cached as a new table, so later queries skip the joining work",
+        "D": "Each node stores its edges, so a hop follows links instead of joining tables"
+      },
+      "answer": "D",
+      "explanation": "In SQL each hop is another self-join that has to match keys across the whole Friendship table (through an index). A graph database stores relationships as edges attached to each node, so moving one hop means following those stored links from the current nodes only. The cost depends on how many nodes are visited, not on the size of the whole table.",
+      "why": {
+        "A": "The gain is from stored links, not from RAM; SQL databases also cache data in memory.",
+        "B": "Graph queries can walk any number of hops; there is no two-hop limit.",
+        "C": "Graph databases do not create a table per hop; they follow the edges directly.",
+        "D": "Correct: stored edges let the database walk from node to node without matching keys table-wide."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-01",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A student says: 'Our single-server MySQL database must choose between consistency and availability because of the CAP theorem.' What is the best response?",
+      "options": {
+        "A": "CAP covers distributed stores; one server has no inter-node link to cut",
+        "B": "Correct: every database, even on one server, must give up C or A at all times",
+        "C": "MySQL is relational, and CAP is only about NoSQL stores, so it has no meaning",
+        "D": "A single server always gives up partition tolerance, so it loses both C and A"
+      },
+      "answer": "A",
+      "explanation": "CAP describes data spread over several nodes that talk over a network. Its trade-off appears when the network between nodes splits. A single server has no such link, so there is no partition to tolerate and no C-versus-A choice. Once the database is replicated or sharded across servers, CAP applies, whatever the data model.",
+      "why": {
+        "A": "Correct: with no inter-node network there is no partition, so the CAP trade-off does not arise.",
+        "B": "The trade-off is only forced during a network partition between nodes.",
+        "C": "CAP applies to any distributed store, relational ones included.",
+        "D": "Without a partition there is nothing forcing the loss of C or A."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "How does the C in CAP differ from the C in ACID?",
+      "options": {
+        "A": "Both mean the same thing: every replica holds the same copy of each record",
+        "B": "CAP's C: reads see the latest write; ACID's C: data obeys the declared rules",
+        "C": "CAP's C: data obeys the declared rules; ACID's C: reads see the latest write",
+        "D": "CAP's C is about crash recovery; ACID's C is about locking during updates"
+      },
+      "answer": "B",
+      "explanation": "In CAP, consistency means every read returns the most recent write, as if there were one copy of the data. In ACID, consistency means a transaction takes the database from one valid state to another, so constraints such as keys and CHECK rules hold. Same word, different ideas.",
+      "why": {
+        "A": "ACID's C applies even with one copy and no replicas, so it cannot mean replicas agree.",
+        "B": "Correct: CAP is about seeing the latest value; ACID is about integrity rules holding.",
+        "C": "The definitions are swapped.",
+        "D": "Crash recovery relates to durability, and locking relates to isolation."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A store has N = 5 replicas, writes go to W = 3 and reads ask R = 2. There are 10 x 10 = 100 possible (write set, read set) pairs. What does this Python code print?",
+      "code": "from itertools import combinations\nN, W, R = 5, 3, 2\nnodes = range(N)\nmiss = 0\nfor w in combinations(nodes, W):\n    for r in combinations(nodes, R):\n        if not set(w) & set(r):\n            miss += 1\nprint(miss)",
+      "lang": "python",
+      "options": {
+        "A": "0",
+        "B": "20",
+        "C": "10",
+        "D": "90"
+      },
+      "answer": "C",
+      "explanation": "A read misses the latest write when its 2 replicas share none with the write's 3. For each write set of 3, the only read set that avoids it is the remaining 2 replicas, which is exactly 1 set. There are C(5,3) = 10 write sets, so 10 pairs miss. Since R + W = 5 is not greater than N = 5, such misses are possible.",
+      "why": {
+        "A": "0 would need R + W > N; here 2 + 3 = 5, so overlap is not guaranteed.",
+        "B": "20 counts each disjoint pair twice, once from each side.",
+        "C": "Correct: each of the 10 write sets has exactly one disjoint read set.",
+        "D": "90 is the number of pairs that do overlap, not the ones that miss."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "A user posts a comment, which is written to the leader. The page then reloads and reads from a replica that is 3 seconds behind, so the user's own comment is missing. Which fix targets this problem best?",
+      "options": {
+        "A": "Add more replicas, so each one has less work and catches up sooner",
+        "B": "Make the client retry the write until the comment appears on reload",
+        "C": "Shard comments by user id, so each user's comments sit on one server",
+        "D": "Read-your-writes: route this user's reads to the leader for a while"
+      },
+      "answer": "D",
+      "explanation": "The problem is a stale read of the user's own write. Read-your-writes consistency fixes it, for example by sending that user's reads to the leader (or to a replica known to be up to date) for a few seconds after a write. Other users can still read from lagging replicas.",
+      "why": {
+        "A": "More replicas do not remove lag; any of them can still be behind.",
+        "B": "Retrying the write would post duplicate comments and still read the stale replica.",
+        "C": "Sharding spreads data but each shard can still have lagging replicas.",
+        "D": "Correct: reading from the leader for a while guarantees users see their own writes."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "New order ids keep increasing. Range sharding puts ids 1-5000 on shard 0, 5001-10000 on shard 1, and so on; hash sharding uses id % 3. What does this Python code print?",
+      "code": "new_orders = range(20001, 20010)          # 9 new order ids\nrange_shard = [(o - 1) // 5000 for o in new_orders]\nhash_shard = [o % 3 for o in new_orders]\nprint(len(set(range_shard)), [hash_shard.count(s) for s in range(3)])",
+      "lang": "python",
+      "options": {
+        "A": "1 [3, 3, 3]",
+        "B": "3 [3, 3, 3]",
+        "C": "1 [9, 0, 0]",
+        "D": "4 [3, 3, 3]"
+      },
+      "answer": "A",
+      "explanation": "For ids 20001 to 20009, (id - 1) // 5000 is 20000 // 5000 = 4 up to 20008 // 5000 = 4, so every new order goes to shard 4: one distinct shard. With id % 3 the remainders cycle 0, 1, 2 (20001 = 3 x 6667), so each hash shard gets 3 orders. Increasing keys make range sharding a hot spot while hashing spreads them.",
+      "why": {
+        "A": "Correct: range sharding sends all 9 to shard 4; hashing spreads them 3, 3, 3.",
+        "B": "All 9 ids fall in the same 5000-wide range, so only one range shard is used.",
+        "C": "Consecutive ids have remainders 0, 1, 2 in turn, so hashing spreads them evenly.",
+        "D": "4 is the shard number, not the number of distinct shards used."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Collection orders holds: {city: \"Lahore\", status: \"paid\", amount: 500}, {city: \"Lahore\", status: \"paid\", amount: 300}, {city: \"Karachi\", status: \"pending\", amount: 900}, {city: \"Karachi\", status: \"paid\", amount: 200}, {city: \"Multan\", status: \"pending\", amount: 400}. What does this MongoDB (JavaScript shell) pipeline return?",
+      "code": "db.orders.aggregate([\n  { $match: { status: \"paid\" } },\n  { $group: { _id: \"$city\", total: { $sum: \"$amount\" } } },\n  { $sort: { total: -1 } }\n]);",
+      "lang": "javascript",
+      "options": {
+        "A": "{ _id: \"Karachi\", total: 1100 }, { _id: \"Lahore\", total: 800 }, { _id: \"Multan\", total: 400 }",
+        "B": "{ _id: \"Lahore\", total: 800 }, { _id: \"Karachi\", total: 200 }",
+        "C": "{ _id: \"Lahore\", total: 2 }, { _id: \"Karachi\", total: 1 }",
+        "D": "{ _id: \"Karachi\", total: 200 }, { _id: \"Lahore\", total: 800 }"
+      },
+      "answer": "B",
+      "explanation": "Stages run in order. $match keeps the three paid orders (Lahore 500, Lahore 300, Karachi 200). $group by city sums amount: Lahore 800, Karachi 200. $sort with -1 is descending, so Lahore comes first. It matches SQL: SELECT city, SUM(amount) FROM orders WHERE status = 'paid' GROUP BY city ORDER BY 2 DESC.",
+      "why": {
+        "A": "This ignores the $match stage and sums pending orders as well.",
+        "B": "Correct: only paid orders are summed per city, largest total first.",
+        "C": "These are counts; $sum of \"$amount\" adds the amounts, not 1 per order.",
+        "D": "-1 sorts descending, so the larger total (Lahore) comes first."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Ali's document has address: { city: \"Lahore\", zip: 54000 }. This MongoDB (JavaScript shell) query returns nothing. Why?",
+      "code": "db.students.find({ address: { city: \"Lahore\" } });",
+      "lang": "javascript",
+      "options": {
+        "A": "Nested documents can never be searched once they have been stored",
+        "B": "The city value must be written in single quotes inside the filter",
+        "C": "It asks for an address exactly equal to { city: \"Lahore\" }",
+        "D": "find needs a projection as its second argument, or it returns none"
+      },
+      "answer": "C",
+      "explanation": "Writing a sub-document as the value asks for an exact match of the whole embedded document, fields and order included. Ali's address also has zip, so it is not equal. To match on one field inside it, use dot notation: find({ \"address.city\": \"Lahore\" }).",
+      "why": {
+        "A": "Nested fields are searchable with dot notation.",
+        "B": "Single and double quotes are both valid strings in the shell.",
+        "C": "Correct: an embedded-document value must match exactly; use \"address.city\" instead.",
+        "D": "The projection is optional; without it full documents are returned."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A developer wants only the names of students in Lahore, but each result also shows an _id field. What is the cause in this MongoDB (JavaScript shell) query?",
+      "code": "db.students.find({ \"address.city\": \"Lahore\" }, { name: 1 });",
+      "lang": "javascript",
+      "options": {
+        "A": "name: 1 means 'show name plus the first field', which is _id",
+        "B": "Dot notation in the filter adds _id to every result it finds",
+        "C": "find always returns _id and no projection can ever remove it",
+        "D": "_id is returned by default unless the projection sets _id: 0"
+      },
+      "answer": "D",
+      "explanation": "In a MongoDB projection, _id is included automatically. To leave it out, the projection must say so: { name: 1, _id: 0 }. Mixing 1 and 0 is not allowed in general, but _id is the one field that can be excluded alongside included fields.",
+      "why": {
+        "A": "1 just means include this field; it says nothing about a 'first field'.",
+        "B": "The filter decides which documents match, not which fields are shown.",
+        "C": "_id: 0 in the projection does remove it.",
+        "D": "Correct: _id is always included unless _id: 0 is written in the projection."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Collection students holds Ali (Lahore), Sara (Lahore), Omar (Multan), Hina (Karachi), Zara (Multan). A developer wants students from Lahore or Karachi. What does this MongoDB (JavaScript shell) query return?",
+      "code": "db.students.find({ city: \"Lahore\", city: \"Karachi\" });",
+      "lang": "javascript",
+      "options": {
+        "A": "Only Hina, because the second city key replaces the first",
+        "B": "Ali, Sara and Hina, the students of either of the cities",
+        "C": "No students, because no city equals Lahore and Karachi",
+        "D": "An error, because one filter cannot repeat the same key"
+      },
+      "answer": "A",
+      "explanation": "In a JavaScript object literal, a repeated key keeps only its last value, so the filter becomes { city: \"Karachi\" } before it is even sent. Only Hina matches. To get either city, write { city: { $in: [\"Lahore\", \"Karachi\"] } }.",
+      "why": {
+        "A": "Correct: the object keeps only city: \"Karachi\", so only Hina matches.",
+        "B": "Repeating a key does not mean OR; use $in or $or for that.",
+        "C": "The two conditions are never combined; the first one is lost.",
+        "D": "JavaScript accepts a repeated key in an object literal without an error."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A chat app on Cassandra must show the latest 50 messages of one conversation, very fast, at huge write volume. Which table design fits best?",
+      "options": {
+        "A": "Partition key sent_at, so each moment in time gets its own partition",
+        "B": "Partition key conversation_id, rows clustered by sent_at descending",
+        "C": "Partition key message_id, with a secondary index on conversation_id",
+        "D": "One partition holding all messages, sorted by conversation and time"
+      },
+      "answer": "B",
+      "explanation": "Cassandra tables are designed around the query. Making conversation_id the partition key puts one conversation's messages together on the same nodes, and clustering by sent_at descending stores them newest first, so 'latest 50' is one quick slice of one partition.",
+      "why": {
+        "A": "A time partition key scatters one conversation over many partitions and makes the current one hot.",
+        "B": "Correct: one partition per conversation, newest first, serves the query with a single slice.",
+        "C": "A secondary index on a high-volume table forces lookups across many nodes for every request.",
+        "D": "A single partition becomes one huge hot spot and cannot be spread over the cluster."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A Cassandra table stores sensor readings with partition key sensor_id. Which request is the poorest fit for it as designed?",
+      "options": {
+        "A": "Read the last hour of readings for sensor 42 in time order",
+        "B": "Insert thousands of new readings per second from all sensors",
+        "C": "Find every reading above 50 degrees across all sensors",
+        "D": "Read today's readings for one known sensor_id in time order"
+      },
+      "answer": "C",
+      "explanation": "A partition key lets Cassandra jump straight to one sensor's data. A query that filters on the reading value across every sensor cannot use the partition key, so it would scan the whole cluster. Wide-column stores handle such ad hoc queries poorly; you would need another table built for that query or an analytics tool.",
+      "why": {
+        "A": "One sensor's recent data sits in one partition, which is exactly what this design serves.",
+        "B": "Heavy writes are Cassandra's strength; new readings are simply appended.",
+        "C": "Correct: a value filter across all partitions forces a full cluster scan.",
+        "D": "A known sensor_id points to one partition, so this read is fast."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A startup founder says: 'We use MongoDB, so we never need to design a schema.' Which critique is most accurate?",
+      "options": {
+        "A": "MongoDB rejects any document whose fields differ from the first one ever inserted",
+        "B": "The claim is correct: document stores never need any form of data modelling at all",
+        "C": "MongoDB needs a CREATE TABLE statement first, exactly like any relational database",
+        "D": "A schema still exists in the code and queries, so design it around access patterns"
+      },
+      "answer": "D",
+      "explanation": "Schema-on-read moves the schema from the database into the application: code still expects certain fields and types. Good document design (what to embed, what to reference, which keys to index and shard on) is driven by how the data is read and written. MongoDB can also enforce rules with optional schema validation.",
+      "why": {
+        "A": "Documents in a collection may differ; MongoDB does not copy the first document's shape as a rule.",
+        "B": "Poor embedding or shard key choices cause slow queries and hot spots, so modelling still matters.",
+        "C": "Collections are created on first insert; there is no CREATE TABLE.",
+        "D": "Correct: the structure is still there implicitly, and it must be designed for the queries."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Which of these claims about NoSQL is outdated or wrong?",
+      "options": {
+        "A": "NoSQL databases can never run multi-record ACID transactions",
+        "B": "NoSQL stores often scale out by sharding over cheap servers",
+        "C": "Many NoSQL stores let the client tune the consistency level",
+        "D": "Document stores let records in one collection have new fields"
+      },
+      "answer": "A",
+      "explanation": "Several NoSQL systems now support transactions; MongoDB, for example, has had multi-document ACID transactions since version 4.0. The other statements are true: horizontal scaling by sharding, tunable consistency (as in Cassandra) and flexible schemas are standard NoSQL features.",
+      "why": {
+        "A": "Correct: this is outdated; MongoDB and others now support multi-document transactions.",
+        "B": "True: horizontal scaling with sharding is a main reason to choose NoSQL.",
+        "C": "True: Cassandra, for example, lets each query pick ONE, QUORUM or ALL.",
+        "D": "True: a flexible schema lets documents carry different fields."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "An online shop runs on a distributed store. Which feature should favour consistency (CP) over availability during a network partition?",
+      "options": {
+        "A": "Showing product reviews, where a review a minute late is acceptable",
+        "B": "Selling the last unit, so two buyers cannot both pay for it",
+        "C": "Showing a 'recently viewed' list that is rebuilt on every page load",
+        "D": "Counting product page views for a dashboard that refreshes hourly"
+      },
+      "answer": "B",
+      "explanation": "If two nodes on opposite sides of a partition both sell the last unit, the shop oversells and must cancel an order. That harm is worse than refusing the sale for a moment, so stock decrements should be consistent. Reviews, view lists and page counts can be a little stale with no real damage, so they can stay available.",
+      "why": {
+        "A": "A late review harms nobody; availability is the better choice.",
+        "B": "Correct: overselling the last unit causes real harm, so this needs consistency.",
+        "C": "A stale 'recently viewed' list is harmless and is rebuilt soon anyway.",
+        "D": "An hourly dashboard can tolerate approximate counts."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Each shard of a cluster can handle 5,000 writes per second. Traffic is now 28,000 writes per second and is expected to grow by 50%. How many shards are needed, at minimum, for the new load?",
+      "options": {
+        "A": "6",
+        "B": "8",
+        "C": "9",
+        "D": "14"
+      },
+      "answer": "C",
+      "explanation": "New load = 28,000 x 1.5 = 42,000 writes per second. 42,000 / 5,000 = 8.4 shards, and you cannot run part of a shard, so round up to 9.",
+      "why": {
+        "A": "6 covers only today's 28,000 writes (28,000 / 5,000 = 5.6, rounded up).",
+        "B": "8 rounds 8.4 down, leaving 2,000 writes per second with no capacity.",
+        "C": "Correct: 42,000 / 5,000 = 8.4, rounded up to 9.",
+        "D": "14 adds 42,000 on top of today's 28,000; 42,000 is already the new total."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A Cassandra cluster stores 2 TB of data with replication factor 3. Each node has 1.5 TB of usable disk. Ignoring overhead, what is the minimum number of nodes?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "6",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "Replication factor 3 means every piece of data is stored three times: 2 TB x 3 = 6 TB in total. 6 TB / 1.5 TB per node = 4 nodes. (You also need at least 3 nodes so the three copies sit on different machines, which 4 satisfies.)",
+      "why": {
+        "A": "2 nodes hold only 3 TB, ignoring the three copies of each piece of data.",
+        "B": "3 nodes give one node per copy but only 4.5 TB, short of the 6 TB needed.",
+        "C": "6 is the total terabytes, not the number of 1.5 TB nodes.",
+        "D": "Correct: 2 x 3 = 6 TB, and 6 / 1.5 = 4 nodes."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "At 10:00:00 a server runs the Redis command SET session:9 \"abc\" EX 1800. Nobody touches the key afterwards. What do TTL session:9 at 10:20:00 and GET session:9 at 10:31:00 return?",
+      "options": {
+        "A": "600 and (nil)",
+        "B": "1200 and (nil)",
+        "C": "600 and \"abc\"",
+        "D": "20 and (nil)"
+      },
+      "answer": "A",
+      "explanation": "EX 1800 sets an expiry of 1800 seconds (30 minutes), so the key expires at 10:30:00. At 10:20:00, 1200 seconds have passed and TTL reports the seconds left: 1800 - 1200 = 600. At 10:31:00 the key has expired, so GET returns nil.",
+      "why": {
+        "A": "Correct: 600 seconds remain at 10:20, and the key is gone by 10:31.",
+        "B": "1200 is the time already passed; TTL reports the time remaining.",
+        "C": "The key expired at 10:30:00, so it no longer returns \"abc\" at 10:31.",
+        "D": "TTL is in seconds, not minutes, and 20 minutes is the elapsed time anyway."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "Two app servers each add one page view. This Python code first simulates both doing GET then SET, then simulates both using an atomic INCR. What does it print?",
+      "code": "store = {\"views\": 100}\ns1 = store[\"views\"]          # server 1: GET\ns2 = store[\"views\"]          # server 2: GET\nstore[\"views\"] = s1 + 1      # server 1: SET\nstore[\"views\"] = s2 + 1      # server 2: SET\nlost = store[\"views\"]\nstore[\"views\"] = 100\nstore[\"views\"] += 1          # server 1: INCR (one step on the server)\nstore[\"views\"] += 1          # server 2: INCR\nprint(lost, store[\"views\"])",
+      "lang": "python",
+      "options": {
+        "A": "102 102",
+        "B": "101 102",
+        "C": "101 101",
+        "D": "102 101"
+      },
+      "answer": "B",
+      "explanation": "With GET then SET, both servers read 100 before either writes, so both write 101: one view is lost (a lost update). INCR does the read and the add as one step on the server, so the two increments cannot interleave: 100 -> 101 -> 102. This is why counters in Redis use INCR.",
+      "why": {
+        "A": "Both servers read 100 before either wrote, so the first approach ends at 101, not 102.",
+        "B": "Correct: GET-then-SET loses one view (101); atomic INCR keeps both (102).",
+        "C": "INCR runs each read-and-add as one step, so the second approach reaches 102.",
+        "D": "The results are the wrong way round: the lost update happens with GET then SET."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A Cassandra keyspace uses replication factor 5, and both reads and writes use consistency level QUORUM. How many replicas must answer each request, and are reads sure to see the latest write?",
+      "options": {
+        "A": "3 each; no, because 3 + 3 = 6 is too many",
+        "B": "2 each; yes, because 2 + 2 > 5",
+        "C": "3 each; yes, because 3 + 3 > 5",
+        "D": "5 each; yes, because all must answer"
+      },
+      "answer": "C",
+      "explanation": "QUORUM is a majority of the replicas: floor(5 / 2) + 1 = 3. A write reaches at least 3 replicas and a read asks at least 3, and 3 + 3 = 6 > 5, so every read set overlaps every write set in at least one replica that has the latest value.",
+      "why": {
+        "A": "R + W greater than N is exactly what guarantees the overlap; it is not too many.",
+        "B": "2 is not a majority of 5, and 2 + 2 = 4 is not greater than 5.",
+        "C": "Correct: a majority of 5 is 3, and 3 + 3 > 5 guarantees overlap.",
+        "D": "Waiting for all 5 is consistency level ALL, not QUORUM."
+      },
+      "topic": "NoSQL"
+    },
+    {
+      "id": "s12-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "An e-commerce platform has three needs: order payments with strict integrity, login sessions read on every page, and 'customers who bought this also bought' suggestions. Which assignment of stores fits best?",
+      "options": {
+        "A": "Payments: key-value; sessions: graph; suggestions: relational",
+        "B": "Payments: graph; sessions: relational; suggestions: key-value",
+        "C": "Payments: document; sessions: graph; suggestions: column-family",
+        "D": "Payments: relational; sessions: key-value; suggestions: graph"
+      },
+      "answer": "D",
+      "explanation": "Payments need ACID transactions and constraints, the strength of relational databases. Sessions are fetched by session id on every request, a perfect key-value job (with TTL for expiry). Suggestions come from walking customer-product-customer links, which a graph database does well. Using several stores like this is called polyglot persistence.",
+      "why": {
+        "A": "A key-value store cannot enforce payment integrity or join order data.",
+        "B": "Graph stores are not built for strict payment records, and sessions need fast key lookups.",
+        "C": "Sessions are simple key lookups, not graph walks, and suggestions are relationship walks.",
+        "D": "Correct: each part uses the model that matches its access pattern."
+      },
+      "topic": "NoSQL"
+    }
+  ]
+}

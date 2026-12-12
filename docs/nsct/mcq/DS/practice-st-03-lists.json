@@ -1,0 +1,1504 @@
+{
+  "course": "DS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s03-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "An int array A starts at address 1000 and each int takes 4 bytes. Indexes start at 0. What is the address of A[6]?",
+      "options": {
+        "A": "1024",
+        "B": "1028",
+        "C": "1006",
+        "D": "1020"
+      },
+      "answer": "A",
+      "explanation": "Use address = base + i x size. Here that is 1000 + 6 x 4 = 1000 + 24 = 1024. Because the formula needs only one multiply and one add, reaching any index takes the same time: that is why array access is O(1).",
+      "why": {
+        "A": "Correct: 1000 + 6 x 4 = 1024.",
+        "B": "1028 counts 7 elements, as if indexes started at 1; A[6] is the 7th element but only 6 elements come before it.",
+        "C": "1006 adds the index without multiplying by the element size of 4 bytes.",
+        "D": "1020 uses 5 x 4, an off-by-one in the other direction."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print? pushFront and print are the functions from the chapter.",
+      "code": "Node* head = nullptr;\nfor (int i = 1; i <= 4; i++)\n    head = pushFront(head, i);\nprint(head);",
+      "lang": "cpp",
+      "options": {
+        "A": "1 2 3 4",
+        "B": "4 3 2 1",
+        "C": "4",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": "Each pushFront puts the new node in front of the old head and returns it as the new head. After i = 1 the list is 1; after i = 2 it is 2 -> 1; after i = 3 it is 3 -> 2 -> 1; after i = 4 it is 4 -> 3 -> 2 -> 1. Inserting at the front always reverses the order of arrival.",
+      "why": {
+        "A": "1 2 3 4 is the order of insertion; that would need insertion at the tail.",
+        "B": "Correct: every new value goes in front, so the last one added is printed first.",
+        "C": "The old nodes are not lost: the new node's next points to the old head.",
+        "D": "1 is the first value added; it ends up at the end of the list, not alone."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which operation is O(1) on an array but O(n) on a singly linked list?",
+      "options": {
+        "A": "Inserting a new element at the very front",
+        "B": "Searching an unsorted sequence for a value",
+        "C": "Reading the element at position i",
+        "D": "Appending at the end when a tail pointer is kept"
+      },
+      "answer": "C",
+      "explanation": "An array finds position i with base + i x size in one step. A linked list has no such formula: it must follow i next pointers from the head, so the cost grows with i. Inserting at the front is the opposite case (O(n) array, O(1) list), unsorted search is O(n) for both, and appending with a tail pointer is O(1) for both.",
+      "why": {
+        "A": "This is the reverse: the array must shift every element, while the list just relinks the head.",
+        "B": "Unsorted search must look at every item in both structures, so both are O(n).",
+        "C": "Correct: index access is one calculation for an array but a walk of i links for a list.",
+        "D": "With a tail pointer the list appends in O(1), and a vector appends in amortised O(1)."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "To insert node n after node p in a singly linked list, a student writes these two C++ lines in this order. What goes wrong?",
+      "code": "p->next = n;\nn->next = p->next;",
+      "lang": "cpp",
+      "options": {
+        "A": "Nothing; the two lines may run in either order with the same result",
+        "B": "n is linked in before p instead of after p, so their order is swapped",
+        "C": "It fails to compile, since p->next is read after it has been changed",
+        "D": "n points to itself and the nodes after p are lost"
+      },
+      "answer": "D",
+      "explanation": "After the first line, p->next already holds n, so the old address of the rest of the list has been overwritten. The second line then copies p->next (which is n) into n->next, so n points to itself. The correct order is n->next = p->next; p->next = n; save the rest of the list first, then link n in.",
+      "why": {
+        "A": "Order matters because the first line overwrites the only pointer to the rest of the list.",
+        "B": "p->next = n does place n after p; the bug is about what n points to, not where n sits.",
+        "C": "Reading a pointer after changing it is legal C++; the code compiles and runs wrongly.",
+        "D": "Correct: p->next was overwritten first, so n->next = p->next makes n point to n."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? Node is the chapter's struct (data, next). build({...}) makes a list in the order given and print(head) prints each value followed by a space. ",
+      "code": "Node* head = build({1, 2, 3});\nhead->next->next->next = head;   // last node points back to the first\nNode* p = head->next;\ndo {\n    cout << p->data << \" \";\n    p = p->next;\n} while (p != head->next);",
+      "lang": "cpp",
+      "options": {
+        "A": "2 3 1",
+        "B": "2 3",
+        "C": "1 2 3",
+        "D": "2 3 1 2"
+      },
+      "answer": "A",
+      "explanation": "The third line makes the list circular: 1 -> 2 -> 3 -> 1. The walk starts at node 2, prints 2, moves to 3, prints 3, moves to 1, prints 1, then moves to 2. Now p equals the start node again, so the do-while stops. A circular list has no nullptr, so you stop when you get back to where you started.",
+      "why": {
+        "A": "Correct: it visits every node once, starting from node 2 and wrapping round to 1.",
+        "B": "2 3 would mean stopping at head (node 1); the loop compares with head->next, the start.",
+        "C": "1 2 3 starts at head, but p starts at head->next.",
+        "D": "The do-while tests after each print, so node 2 is not printed a second time."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print? Node is the chapter's struct (data, next). build({...}) makes a list in the order given and print(head) prints each value followed by a space. ",
+      "code": "Node* head = build({1, 2, 3, 4, 5});\nNode* slow = head;\nNode* fast = head;\nwhile (fast && fast->next) {\n    slow = slow->next;\n    fast = fast->next->next;\n}\ncout << slow->data;",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "fast moves two nodes for each one node slow moves. Start: slow 1, fast 1. Pass 1: slow 2, fast 3. Pass 2: slow 3, fast 5. Now fast->next is nullptr, so the loop stops. fast has covered the whole list while slow has covered half of it, so slow is at the middle node, 3.",
+      "why": {
+        "A": "2 is where slow is after only one pass; the loop runs a second time.",
+        "B": "Correct: when fast reaches the last node, slow is at the middle, 3.",
+        "C": "4 would need a third pass, but fast is already on the last node.",
+        "D": "5 is where fast stops, not slow."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A C++ function builds a 4-node linked list with new, then runs head = nullptr; without any delete. What is the effect?",
+      "options": {
+        "A": "All four nodes are freed automatically once head becomes nullptr",
+        "B": "Only the first node leaks; the rest are freed along with the head",
+        "C": "All four nodes stay on the heap but can no longer be reached: a leak",
+        "D": "The program crashes at once, because head is now a dangling pointer"
+      },
+      "answer": "C",
+      "explanation": "In C++, memory from new is freed only by delete. Setting head to nullptr just forgets the address of the first node; since that was the only way to reach the list, all four nodes are now unreachable but still allocated. That is a memory leak. In Java or Python the garbage collector would reclaim them, but C++ has no garbage collector.",
+      "why": {
+        "A": "That is how Java or Python behave; C++ frees heap memory only on delete.",
+        "B": "Nothing frees any node, so the whole chain of four nodes leaks, not just the first.",
+        "C": "Correct: forgetting the address does not free the memory; every node is leaked.",
+        "D": "nullptr is a safe empty value, not a dangling pointer; nothing crashes here."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Objects A and B each hold a reference to the other. The program then drops its own references to both. Under pure reference counting, what happens?",
+      "options": {
+        "A": "Both are freed at once, because the program holds no reference to them",
+        "B": "A is freed first, and then B is freed when A's reference disappears",
+        "C": "The runtime reports an error, since reference counting forbids cycles",
+        "D": "Neither is freed: each count stays at 1 because they point to each other"
+      },
+      "answer": "D",
+      "explanation": "Reference counting frees an object only when its count reaches 0. After the program lets go, A is still referenced by B and B is still referenced by A, so both counts are 1. Neither ever reaches 0, so the pair is never freed even though the program can no longer reach it. Tracing collectors such as mark and sweep handle this case.",
+      "why": {
+        "A": "Being unreachable from the program is what a tracing collector checks; counting only looks at the count.",
+        "B": "A's count never drops to 0 while B points to it, so nothing starts the chain of frees.",
+        "C": "Cycles are allowed; they are simply never collected by pure reference counting.",
+        "D": "Correct: the cycle keeps each count at 1, so reference counting never frees them."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Inside a C++ function, the line Node* n = new Node(5); runs. Where does the Node object live, and how long does it last?",
+      "options": {
+        "A": "On the heap; it stays until delete is called on it",
+        "B": "On the stack; it is freed when the function returns",
+        "C": "On the heap; it is freed when the function returns",
+        "D": "In the static area; it lives for the whole program"
+      },
+      "answer": "A",
+      "explanation": "new always allocates on the heap (free store). The pointer variable n is a local, so n itself is on the stack and disappears at return, but the Node it points to stays allocated until someone calls delete. If the function returns without passing the pointer on or deleting it, the node leaks.",
+      "why": {
+        "A": "Correct: new puts the object on the heap, and only delete frees it.",
+        "B": "Only the pointer n is on the stack; the object made by new is on the heap.",
+        "C": "Returning frees the stack frame (and n), not heap memory from new.",
+        "D": "The static area holds globals and static variables, not objects from new."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A Python program uses a container as a queue and removes the first item thousands of times. Which Python call removes the first item in O(1)?",
+      "options": {
+        "A": "a.pop(0) on a built-in Python list",
+        "B": "q.popleft() on a collections.deque",
+        "C": "del a[0] on a built-in Python list",
+        "D": "a.remove(a[0]) on a Python list"
+      },
+      "answer": "B",
+      "explanation": "A Python list is a dynamic array, not a linked list. Removing index 0 forces every other element to shift left by one, which is O(n). collections.deque is built from linked blocks, so it can drop the first item in O(1).",
+      "why": {
+        "A": "A Python list is an array; pop(0) shifts the remaining n - 1 items.",
+        "B": "Correct: a deque removes from either end in O(1).",
+        "C": "del a[0] shifts the rest of the array exactly as pop(0) does.",
+        "D": "remove searches for the value and then shifts the rest, so it is O(n) too."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code runs?",
+      "code": "Node* p = new Node(7);\nNode* q = p;\ndelete p;\ncout << q->data;",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 7, because q still holds the node's old address",
+        "B": "It prints 0, because delete always clears the node's data first",
+        "C": "Undefined behaviour: q dangles after the delete",
+        "D": "Compilation error: the compiler rejects q once p has been deleted"
+      },
+      "answer": "C",
+      "explanation": "q and p hold the same address. delete p frees that node, so q now points to memory that no longer belongs to the program: q is a dangling pointer. Reading q->data is undefined behaviour; it might print 7, print junk or crash. The compiler cannot track this, so the code compiles.",
+      "why": {
+        "A": "It may happen to print 7, but nothing guarantees it; the memory may be reused.",
+        "B": "delete does not promise to clear the data; no particular value is guaranteed.",
+        "C": "Correct: q points to freed memory, so reading through it is undefined.",
+        "D": "C++ does not track which pointers share an address; the code compiles."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A C++ program allocates int* a = new int[10];. Which statement correctly frees this block?",
+      "options": {
+        "A": "delete a;",
+        "B": "free(a);",
+        "C": "a = nullptr;",
+        "D": "delete[] a;"
+      },
+      "answer": "D",
+      "explanation": "Memory from new[] must be released with delete[]; plain delete is for a single object from new. Mixing them is undefined behaviour. free is for malloc, and setting the pointer to nullptr frees nothing: it just leaks the block.",
+      "why": {
+        "A": "delete without [] is for one object from new; using it on new[] memory is undefined.",
+        "B": "free pairs with malloc, not with new[].",
+        "C": "This only forgets the address, so the 10 ints leak.",
+        "D": "Correct: new[] pairs with delete[]."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Why can binary search not run in O(log n) on a sorted singly linked list?",
+      "options": {
+        "A": "Reaching the middle node means walking about n/2 links, not one step",
+        "B": "It would work in O(log n) if only the list were doubly linked instead",
+        "C": "Binary search needs unique keys, and linked lists allow duplicates",
+        "D": "Comparing values stored in heap nodes is too slow for binary search"
+      },
+      "answer": "A",
+      "explanation": "Binary search jumps to the middle in one step. An array can do that (base + i x size), but a list must follow links from the head: about n/2 steps for the first middle, n/4 for the next and so on, which adds up to O(n). A doubly linked list has the same problem.",
+      "why": {
+        "A": "Correct: there is no O(1) access to the middle of a linked list.",
+        "B": "A prev pointer does not help you jump to the middle; you still walk link by link.",
+        "C": "Binary search works with duplicates; the problem is reaching the middle.",
+        "D": "One comparison costs the same anywhere; the walking is what costs O(n)."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A singly linked list uses a sentinel node dummy whose next points to the first real node (nullptr when the list is empty). Which C++ code inserts node n as the new first real node, for empty and non-empty lists alike?",
+      "options": {
+        "A": "dummy->next = n; n->next = dummy->next;",
+        "B": "n->next = dummy->next; dummy->next = n;",
+        "C": "n->next = dummy; dummy = n;",
+        "D": "n->next = dummy->next->next; dummy->next = n;"
+      },
+      "answer": "B",
+      "explanation": "The sentinel never moves, so 'insert at the front' is just 'insert after dummy': save the old first node in n->next, then link dummy to n. If the list is empty, dummy->next is nullptr, so n->next becomes nullptr and no special case is needed. That is the whole point of a sentinel.",
+      "why": {
+        "A": "Wrong order: dummy->next is overwritten first, so n ends up pointing to itself.",
+        "B": "Correct: insert after the sentinel, saving the old first node first.",
+        "C": "This makes n the new sentinel, so n is treated as a dummy and is never seen as data.",
+        "D": "This skips the old first node, and crashes on an empty list where dummy->next is nullptr."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A heap has free blocks of 30 KB, 20 KB and 40 KB scattered between used blocks (90 KB free in total). A request for 60 KB fails. What is this problem called?",
+      "options": {
+        "A": "A memory leak from nodes never freed",
+        "B": "A dangling pointer to a freed block",
+        "C": "External fragmentation of free space",
+        "D": "A double free of the same block"
+      },
+      "answer": "C",
+      "explanation": "There is enough free memory in total (90 KB), but it is split into gaps of 30, 20 and 40 KB, and no single gap holds 60 KB. Free memory broken into small pieces is fragmentation. Compacting collectors and careful allocation strategies reduce it.",
+      "why": {
+        "A": "A leak means memory is lost for good; here the 90 KB is free, just split up.",
+        "B": "A dangling pointer is a pointer used after free; it does not make a request fail.",
+        "C": "Correct: total free space is enough, but no single free block is big enough.",
+        "D": "A double free corrupts the allocator; it does not describe split free space."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In Java, head refers to the first node of a 1,000-node singly linked list and nothing else refers to any node. After head = null; what happens to the nodes?",
+      "options": {
+        "A": "They leak until the program exits, exactly as they would in C++",
+        "B": "Only the first node goes; the others still point to each other",
+        "C": "A NullPointerException is thrown as soon as head is set to null",
+        "D": "They become unreachable, so the garbage collector can reclaim them"
+      },
+      "answer": "D",
+      "explanation": "Java's collector traces from the roots (stack variables, statics). With head = null, no root leads to node 1, and the other nodes are reached only through node 1, so all 1,000 are unreachable and can be reclaimed. The same line in C++ leaks every node, because C++ has no garbage collector.",
+      "why": {
+        "A": "This is true in C++, but Java's garbage collector reclaims unreachable objects.",
+        "B": "Being pointed to by another unreachable node does not keep a node alive in a tracing collector.",
+        "C": "Assigning null is safe; the exception happens only when you use a null reference.",
+        "D": "Correct: no root reaches any node, so a tracing collector frees them all."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "An array has capacity 20 and holds 10 elements at indexes 0 to 9. A new element must go in at index 3, keeping the order. How many elements must be shifted one place right?",
+      "options": {
+        "A": "7",
+        "B": "6",
+        "C": "3",
+        "D": "10"
+      },
+      "answer": "A",
+      "explanation": "Every element from index 3 to index 9 must move right by one to open a gap at index 3. That is 9 - 3 + 1 = 7 elements. In general, inserting at index i into n elements moves n - i of them, which is O(n) in the worst case.",
+      "why": {
+        "A": "Correct: indexes 3, 4, 5, 6, 7, 8 and 9 move, which is 7 elements.",
+        "B": "6 forgets that the element already at index 3 must move too.",
+        "C": "3 counts the elements before the gap, which stay where they are.",
+        "D": "10 would be inserting at index 0, where every element moves."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print? Node is the chapter's struct (data, next). build({...}) makes a list in the order given and print(head) prints each value followed by a space. ",
+      "code": "Node* head = build({1, 2, 3, 4});\nNode* p = head->next;\nNode* d = p->next;\np->next = d->next;\ndelete d;\nprint(head);",
+      "lang": "cpp",
+      "options": {
+        "A": "1 3 4",
+        "B": "1 2 4",
+        "C": "1 2 3",
+        "D": "1 4"
+      },
+      "answer": "B",
+      "explanation": "p is node 2, so d is node 3. p->next = d->next links 2 straight to 4, cutting node 3 out, and delete d frees it. The list is now 1 -> 2 -> 4. Deleting the node after p only needs p; that is why singly linked deletion always works from the predecessor.",
+      "why": {
+        "A": "This deletes p itself (node 2); the code removes the node after p.",
+        "B": "Correct: the node after p (3) is unlinked and deleted.",
+        "C": "Node 3 is unlinked by p->next = d->next before it is deleted.",
+        "D": "Only one node is removed; nodes 2 and 3 are not both cut out."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In a doubly linked list, x is a node that is neither the head nor the tail. Which C++ code removes x in O(1)?",
+      "options": {
+        "A": "x->prev = x->next; x->next = x->prev; delete x;",
+        "B": "x->prev->next = x->next; delete x;",
+        "C": "x->prev->next = x->next; x->next->prev = x->prev; delete x;",
+        "D": "x->prev->next = x->prev; x->next->prev = x->next; delete x;"
+      },
+      "answer": "C",
+      "explanation": "Two neighbours must forget x: the node before x must point forward to the node after x, and the node after x must point back to the node before x. Then x can be deleted. Because x->prev gives the predecessor directly, no walk from the head is needed, so it is O(1).",
+      "why": {
+        "A": "This changes only x's own pointers; the neighbours still point to x.",
+        "B": "The forward link is fixed, but the next node's prev still points to the deleted x.",
+        "C": "Correct: both neighbours are relinked around x before it is freed.",
+        "D": "This makes each neighbour point to itself instead of to each other."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt1-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A music app must move one song forward or back in O(1) and wrap from the last song to the first (and from the first back to the last). Which list type fits best?",
+      "options": {
+        "A": "Singly linked list with only a head pointer",
+        "B": "Circular singly linked list",
+        "C": "Doubly linked list whose ends point to nullptr",
+        "D": "Circular doubly linked list"
+      },
+      "answer": "D",
+      "explanation": "Moving back in O(1) needs a prev pointer, so the list must be doubly linked. Wrapping at both ends needs the last node to link to the first and the first to link back to the last, which is what makes it circular. Only a circular doubly linked list gives both.",
+      "why": {
+        "A": "It can only move forward and cannot wrap; moving back means walking from the head.",
+        "B": "It wraps forward, but going back one song means walking almost the whole circle.",
+        "C": "It moves both ways, but the nullptr ends stop it from wrapping round.",
+        "D": "Correct: prev and next give O(1) moves both ways, and the circle gives the wrap."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ attempt at reversing a list leaves out the 'save next' step. What does it print? Node is the chapter's struct (data, next). build({...}) makes a list in the order given and print(head) prints each value followed by a space. ",
+      "code": "Node* head = build({1, 2, 3, 4});\nNode* prev = nullptr;\nNode* cur = head;\nwhile (cur) {\n    cur->next = prev;\n    prev = cur;\n    cur = cur->next;\n}\nprint(prev);",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "4 3 2 1",
+        "C": "1 2 3 4",
+        "D": "2 1"
+      },
+      "answer": "A",
+      "explanation": "Pass 1: cur is node 1. cur->next = prev sets 1->next to nullptr, prev becomes node 1, and cur = cur->next reads the link just overwritten, which is nullptr. The loop ends after one pass, and prev is node 1 with next nullptr, so only 1 is printed. Nodes 2, 3 and 4 are lost (leaked). The correct loop saves nxt = cur->next before flipping.",
+      "why": {
+        "A": "Correct: the only link to node 2 is overwritten in the first pass, so the walk stops.",
+        "B": "That is the output of the correct reverse, which saves next before flipping it.",
+        "C": "The first link is flipped to nullptr, so the original order cannot be printed.",
+        "D": "The loop never reaches node 2, because cur becomes nullptr after one pass."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ middle-finder uses a different loop test. What does it print? Node is the chapter's struct (data, next). build({...}) makes a list in the order given and print(head) prints each value followed by a space. ",
+      "code": "Node* head = build({10, 20, 30, 40, 50, 60});\nNode* slow = head;\nNode* fast = head;\nwhile (fast->next && fast->next->next) {\n    slow = slow->next;\n    fast = fast->next->next;\n}\ncout << slow->data;",
+      "lang": "cpp",
+      "options": {
+        "A": "40",
+        "B": "30",
+        "C": "20",
+        "D": "50"
+      },
+      "answer": "B",
+      "explanation": "Start: slow 10, fast 10. Pass 1: slow 20, fast 30. Pass 2: slow 30, fast 50. Now fast->next is 60 but fast->next->next is nullptr, so the loop stops with slow on 30. With an even count this test gives the first of the two middles (30); the test while (fast && fast->next) would run once more and give the second middle (40).",
+      "why": {
+        "A": "40 is what the test while (fast && fast->next) gives; this loop stops a pass earlier.",
+        "B": "Correct: the stricter test stops one pass early, leaving slow on the first middle.",
+        "C": "20 is slow after only one pass; the test still passes when fast is on 30.",
+        "D": "50 is where fast stops, not slow."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "On a typical 64-bit system (4-byte int, 8-byte pointers aligned to 8 bytes), what does this C++ code print?",
+      "code": "struct DNode {\n    int data;\n    DNode* prev;\n    DNode* next;\n};\ncout << sizeof(DNode);",
+      "lang": "cpp",
+      "options": {
+        "A": "20",
+        "B": "16",
+        "C": "24",
+        "D": "12"
+      },
+      "answer": "C",
+      "explanation": "The fields need 4 + 8 + 8 = 20 bytes, but prev must start at a multiple of 8, so the compiler adds 4 bytes of padding after data. Total: 4 + 4 (padding) + 8 + 8 = 24. This is why a doubly linked list of ints uses six times the memory of an int array.",
+      "why": {
+        "A": "20 adds the field sizes but forgets the padding that aligns the pointers.",
+        "B": "16 counts the two pointers but leaves out the int and the padding.",
+        "C": "Correct: 4 for data, 4 padding, then two 8-byte pointers.",
+        "D": "12 is the size of a singly linked node without padding (one int, one pointer)."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A garbage collector's roots point to object A. References are A -> B, B -> C, D -> E and E -> D. Nothing else points to D or E. After one mark-and-sweep collection, which objects are freed?",
+      "options": {
+        "A": "None; every object has a reference to it",
+        "B": "C only, since C points to nothing else",
+        "C": "A, B and C",
+        "D": "D and E"
+      },
+      "answer": "D",
+      "explanation": "Mark: start at the roots and follow references, like a graph traversal. From the root reach A, then B, then C; these are marked. D and E are never reached, because no marked object points to them. Sweep: free every unmarked object, so D and E are freed. Their references to each other do not matter: what matters is reachability from the roots.",
+      "why": {
+        "A": "That is reference-counting thinking; mark and sweep checks reachability, not counts.",
+        "B": "C is reachable through A -> B -> C, so it is marked and kept.",
+        "C": "A, B and C are exactly the reachable objects, so they are kept.",
+        "D": "Correct: D and E cannot be reached from any root, so they are swept away."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? (<memory> is included.)",
+      "code": "struct T { ~T() { cout << \"freed \"; } };\n{\n    unique_ptr<T> a = make_unique<T>();\n    cout << \"in \";\n}\ncout << \"out\";",
+      "lang": "cpp",
+      "options": {
+        "A": "in freed out",
+        "B": "in out freed",
+        "C": "freed in out",
+        "D": "in out"
+      },
+      "answer": "A",
+      "explanation": "a owns the T object. It prints 'in ', then the block ends and a goes out of scope, so unique_ptr's destructor deletes the object and ~T prints 'freed '. Only then does 'out' print. This is RAII: the owner frees the memory automatically at the end of its scope, with no delete written by hand.",
+      "why": {
+        "A": "Correct: the object is freed at the closing brace, before 'out'.",
+        "B": "unique_ptr frees at the end of its block, not at the end of the program.",
+        "C": "Nothing is freed before 'in' is printed; the object is still owned then.",
+        "D": "unique_ptr always deletes the object, so the destructor does print."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? Node is the chapter's struct (data, next). build({...}) makes a list in the order given and print(head) prints each value followed by a space. ",
+      "code": "Node* head = build({10, 20, 30, 40, 50});\nint k = 2;\nNode* lead = head;\nNode* trail = head;\nfor (int i = 0; i < k; i++) lead = lead->next;\nwhile (lead) {\n    lead = lead->next;\n    trail = trail->next;\n}\ncout << trail->data;",
+      "lang": "cpp",
+      "options": {
+        "A": "30",
+        "B": "40",
+        "C": "50",
+        "D": "20"
+      },
+      "answer": "B",
+      "explanation": "lead starts k = 2 nodes ahead, on 30. Then both move together: lead 40 / trail 20, lead 50 / trail 30, lead nullptr / trail 40. The gap between them stays 2, so when lead falls off the end, trail is the 2nd node from the end: 40.",
+      "why": {
+        "A": "30 would need lead to start only 1 step ahead, or to stop on the last node.",
+        "B": "Correct: trail ends k = 2 nodes from the end, on 40.",
+        "C": "50 is the last node (1st from the end), not the 2nd.",
+        "D": "20 is 2nd from the front; the gap logic measures from the end."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A dynamic array starts with capacity 1 and doubles its capacity whenever it is full and a new element arrives. After 33 appends, what is its capacity and how many slots are unused?",
+      "options": {
+        "A": "33 slots, 0 unused",
+        "B": "32 slots, 0 unused",
+        "C": "64 slots, 31 unused",
+        "D": "66 slots, 33 unused"
+      },
+      "answer": "C",
+      "explanation": "Capacity goes 1, 2, 4, 8, 16, 32 as the array fills. After 32 appends it is full at 32. The 33rd append finds it full, so it grows to 64 and copies the 32 old elements. Now 33 slots are used and 64 - 33 = 31 are empty. Doubling wastes up to about half the space but keeps appends amortised O(1).",
+      "why": {
+        "A": "A doubling array never grows by one; it jumps to the next power of two.",
+        "B": "32 slots cannot hold 33 elements; one more append forces a resize.",
+        "C": "Correct: the 33rd append forces the jump from 32 to 64, leaving 31 empty.",
+        "D": "Doubling doubles the old capacity (32), not the number of elements (33)."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ version of insertSorted leaves out the chapter's 'new smallest' check. What does the program print? Node is the chapter's struct (data, next). build({...}) makes a list in the order given and print(head) prints each value followed by a space. ",
+      "code": "void insertSorted(Node*& head, int x) {\n    Node* n = new Node(x);\n    Node* cur = head;\n    while (cur->next && cur->next->data < x) cur = cur->next;\n    n->next = cur->next;\n    cur->next = n;\n}\nint main() {\n    Node* head = build({5, 7, 9});\n    insertSorted(head, 3);\n    insertSorted(head, 8);\n    print(head);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3 5 7 8 9",
+        "B": "5 7 8 9 3",
+        "C": "3 5 7 9 8",
+        "D": "5 3 7 8 9"
+      },
+      "answer": "D",
+      "explanation": "Inserting 3: cur starts on 5 and the loop tests cur->next->data < 3, i.e. 7 < 3, which is false, so 3 goes in after 5: 5 3 7 9. The head is never compared with x, so a new smallest value can never become the head. Inserting 8: cur moves 5 -> 3 -> 7 (since 3 < 8 and 7 < 8) and stops because 9 < 8 is false, so 8 goes after 7: 5 3 7 8 9.",
+      "why": {
+        "A": "That is the output of the full insertSorted, which handles a new smallest value.",
+        "B": "The loop stops at 5 for x = 3; it does not walk to the end of the list.",
+        "C": "8 is placed by the walk before 9, since the loop stops when 9 < 8 is false.",
+        "D": "Correct: without the head check, 3 lands after 5, then 8 lands after 7."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Two sorted linked lists 1 -> 4 -> 7 and 2 -> 3 -> 9 -> 10 are merged by repeatedly comparing the two front values and taking the smaller. When one list runs out, the rest of the other is linked on with no more comparisons. How many comparisons are made?",
+      "options": {
+        "A": "5",
+        "B": "7",
+        "C": "6",
+        "D": "3"
+      },
+      "answer": "A",
+      "explanation": "Compare 1 vs 2: take 1. Compare 4 vs 2: take 2. Compare 4 vs 3: take 3. Compare 4 vs 9: take 4. Compare 7 vs 9: take 7. The first list is now empty, so 9 -> 10 is linked on at once. That is 5 comparisons, and the merged list is 1 2 3 4 7 9 10. At most n + m - 1 comparisons are needed, so merging is O(n + m).",
+      "why": {
+        "A": "Correct: five comparisons, then the leftover 9 -> 10 is attached without comparing.",
+        "B": "7 counts one comparison for every element; the leftover tail needs none.",
+        "C": "6 is n + m - 1, the worst case; here the first list runs out early.",
+        "D": "3 is the length of the shorter list; the walk alternates and needs more."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? Node is the chapter's struct (data, next). build({...}) makes a list in the order given and print(head) prints each value followed by a space. ",
+      "code": "Node* head = build({1, 1, 2, 3, 3, 3, 4});\nNode* p = head;\nwhile (p && p->next) {\n    if (p->data == p->next->data) {\n        Node* d = p->next;\n        p->next = d->next;\n        delete d;\n    } else {\n        p = p->next;\n    }\n}\nprint(head);",
+      "lang": "cpp",
+      "options": {
+        "A": "1 2 3 3 4",
+        "B": "1 2 3 4",
+        "C": "1 1 2 3 3 3 4",
+        "D": "2 4"
+      },
+      "answer": "B",
+      "explanation": "In a sorted list equal values sit next to each other. When p's value equals the next value, the next node is deleted and p stays put, so it can compare with the new next node. p moves on only when the values differ. The second 1 is removed, then the two extra 3s are removed one at a time, leaving 1 2 3 4.",
+      "why": {
+        "A": "This happens if p also moves after deleting; then the third 3 is never compared with the first.",
+        "B": "Correct: every duplicate is removed because p does not move after a deletion.",
+        "C": "The code does delete nodes; equal neighbours are found by p->data == p->next->data.",
+        "D": "One copy of each value is kept; only the extra copies are removed."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A C++ array int M[4][5] is stored in row-major order starting at address 2000, with 4-byte ints. What is the address of M[2][3]?",
+      "options": {
+        "A": "2056",
+        "B": "2013",
+        "C": "2052",
+        "D": "2068"
+      },
+      "answer": "C",
+      "explanation": "Row-major means row 0 is stored first, then row 1, and so on; each row holds 5 ints. Before M[2][3] come 2 full rows (2 x 5 = 10 elements) plus 3 elements of row 2, so 13 elements. Address = 2000 + 13 x 4 = 2052.",
+      "why": {
+        "A": "2056 uses column-major order: (3 x 4 + 2) x 4 = 56; C++ stores row by row.",
+        "B": "2013 counts the 13 elements but forgets to multiply by 4 bytes.",
+        "C": "Correct: (2 x 5 + 3) x 4 = 52 bytes after the base.",
+        "D": "2068 swaps i and j: (3 x 5 + 2) x 4 = 68."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "In Java, list is a java.util.LinkedList<Integer> holding n items. What is the total cost of this loop, and how can it be improved?",
+      "code": "long sum = 0;\nfor (int i = 0; i < list.size(); i++)\n    sum += list.get(i);",
+      "lang": "java",
+      "options": {
+        "A": "O(n) in total, because get(i) is O(1) just like an array",
+        "B": "O(n log n) in total, because LinkedList indexes with a tree",
+        "C": "O(n²) in total, and no loop style can do better on a list",
+        "D": "O(n²) in total; a for-each loop (iterator) makes it O(n)"
+      },
+      "answer": "D",
+      "explanation": "LinkedList.get(i) walks node by node from the nearer end, so it costs O(i) (up to about n/2 steps). Calling it for i = 0 .. n-1 adds up to about n²/4 steps: O(n²). A for-each loop uses an iterator that remembers its node and moves one link per step, so the whole loop is O(n).",
+      "why": {
+        "A": "That is true of ArrayList; LinkedList has no O(1) index access.",
+        "B": "LinkedList is a doubly linked list, not a tree; get walks the links.",
+        "C": "An iterator keeps its place in the list, so a single pass is O(n).",
+        "D": "Correct: each get walks from an end; an iterator walks the list once in total."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Free memory blocks, in address order, are 100 KB, 500 KB, 200 KB, 300 KB and 600 KB. A request for 212 KB arrives. Which block does the best fit strategy choose?",
+      "options": {
+        "A": "300 KB",
+        "B": "500 KB",
+        "C": "600 KB",
+        "D": "200 KB"
+      },
+      "answer": "A",
+      "explanation": "Best fit picks the smallest free block that is still big enough. Blocks of at least 212 KB are 500, 300 and 600 KB; the smallest of them is 300 KB, leaving an 88 KB gap. First fit would take 500 KB (the first one big enough) and worst fit would take 600 KB (the largest).",
+      "why": {
+        "A": "Correct: 300 KB is the smallest block that can hold 212 KB.",
+        "B": "500 KB is the first big-enough block in address order, which is first fit.",
+        "C": "600 KB is the largest block, which is worst fit.",
+        "D": "200 KB is the closest size but is too small for 212 KB."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ program keeps a tail pointer for O(1) appends. What does it print? Node is the chapter's struct (data, next). build({...}) makes a list in the order given and print(head) prints each value followed by a space. ",
+      "code": "Node* head = nullptr;\nNode* tail = nullptr;\nvoid append(int x) {\n    Node* n = new Node(x);\n    if (!head) { head = tail = n; }\n    else { tail->next = n; }\n}\nint main() {\n    append(1); append(2); append(3);\n    print(head);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1 2 3",
+        "B": "1 3",
+        "C": "1",
+        "D": "3 2 1"
+      },
+      "answer": "B",
+      "explanation": "append(1): the list is empty, so head and tail both point to node 1. append(2): tail->next = node 2, but tail is never moved, so it still points to node 1. append(3): tail->next = node 3 overwrites 1->next, so node 2 is cut off (and leaked). The list is 1 -> 3. The fix is to add tail = n; in the else branch.",
+      "why": {
+        "A": "That needs tail = n after linking; without it each append relinks node 1.",
+        "B": "Correct: tail stays on node 1, so the third append replaces node 2.",
+        "C": "Node 3 is linked after node 1, so the list has two nodes, not one.",
+        "D": "Appending at the tail keeps arrival order; nothing reverses the list."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A sensor logger appends 10 million int readings and then computes their average in one scan. Which C++ store is fastest in practice, and why?",
+      "options": {
+        "A": "A linked list: each append is O(1) and never needs copying",
+        "B": "A linked list: it avoids the wasted space of vector capacity",
+        "C": "A vector: contiguous memory keeps the scan cache friendly",
+        "D": "A vector with each reading inserted at the front, index 0"
+      },
+      "answer": "C",
+      "explanation": "Both a vector (amortised O(1)) and a linked list (O(1) with a tail) append cheaply, and both scan in O(n). The difference is constant factors: a vector stores the ints side by side, so the CPU cache loads many at once, while list nodes are scattered and each one costs a separate new plus a pointer. The vector also uses far less memory per item.",
+      "why": {
+        "A": "Vector appends are amortised O(1) too, and each list node costs a slow heap allocation.",
+        "B": "A list wastes more: an 8-byte pointer plus padding for every 4-byte int.",
+        "C": "Correct: same Big O, but contiguous data and no per-node allocation make the vector much faster.",
+        "D": "Inserting at index 0 shifts every element, making each append O(n)."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "class Node:\n    def __init__(self, v, nxt=None):\n        self.v = v\n        self.next = nxt\n\nhead = Node(1, Node(2, Node(3, Node(4))))\nhead.next.next = Node(9, head.next.next)\np, out = head, []\nwhile p:\n    out.append(p.v)\n    p = p.next\nprint(out)",
+      "lang": "python",
+      "options": {
+        "A": "[1, 9, 2, 3, 4]",
+        "B": "[1, 2, 9, 4]",
+        "C": "[1, 2, 3, 9, 4]",
+        "D": "[1, 2, 9, 3, 4]"
+      },
+      "answer": "D",
+      "explanation": "The right-hand side runs first: Node(9, head.next.next) makes node 9 whose next is the current third node (3). Then head.next.next = that new node links node 2 to node 9. So the list becomes 1 -> 2 -> 9 -> 3 -> 4. This is 'insert after p' with p = node 2, written in one line.",
+      "why": {
+        "A": "head.next.next is the link out of node 2, so 9 goes after 2, not after 1.",
+        "B": "Node 9 keeps the old third node as its next, so 3 is not lost.",
+        "C": "The new node replaces the link from node 2, so it comes before 3.",
+        "D": "Correct: 9 is linked in after node 2 and points on to node 3."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? (<memory> is included.)",
+      "code": "struct A {\n    shared_ptr<A> other;\n    ~A() { cout << \"X\"; }\n};\n{\n    auto a = make_shared<A>();\n    auto b = make_shared<A>();\n    a->other = b;\n    b->other = a;\n}\ncout << \"end\";",
+      "lang": "cpp",
+      "options": {
+        "A": "end",
+        "B": "XXend",
+        "C": "endXX",
+        "D": "Xend"
+      },
+      "answer": "A",
+      "explanation": "shared_ptr uses reference counting. Each object is owned by its local variable and by the other object, so each count is 2. At the closing brace the locals go away and each count drops to 1, never 0, so neither destructor runs and both objects leak. This is the reference-counting cycle problem; making one link a weak_ptr fixes it.",
+      "why": {
+        "A": "Correct: the cycle keeps both counts at 1, so no destructor ever runs.",
+        "B": "Both would be destroyed only if their counts reached 0, which the cycle prevents.",
+        "C": "Nothing frees them at program exit either; shared_ptr does not break cycles.",
+        "D": "Neither object can be freed first, because each one keeps the other alive."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A C++ program processes a queue stored in a vector of n items by calling v.erase(v.begin()) once for each item until the vector is empty. What is the total time?",
+      "options": {
+        "A": "O(n), since each erase from a vector takes constant time",
+        "B": "O(n²), since each erase shifts every remaining element left",
+        "C": "O(n log n), since the vector halves its work on each erase",
+        "D": "O(n), since the vector frees its first slot without moving data"
+      },
+      "answer": "B",
+      "explanation": "A vector has no free space at the front, so removing element 0 moves all the others one place left: about n - 1 moves, then n - 2, and so on. The total is about n²/2, which is O(n²). A linked list or a deque removes from the front in O(1), making the whole job O(n).",
+      "why": {
+        "A": "Only erasing the last element is O(1); erasing the first shifts everything.",
+        "B": "Correct: the shifts add up to (n-1) + (n-2) + ... + 1, about n²/2.",
+        "C": "Nothing halves the work; each erase shifts one fewer element than the last.",
+        "D": "A vector keeps elements packed from index 0, so it must move the data."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A garbage collector must collect cycles, must leave no fragmentation, and cannot spare half the heap as empty space. Which technique fits best?",
+      "options": {
+        "A": "Copying (semi-space) collection",
+        "B": "Mark and sweep",
+        "C": "Mark and compact",
+        "D": "Reference counting"
+      },
+      "answer": "C",
+      "explanation": "Mark and compact traces from the roots (so cycles are found) and then slides live objects together (so no fragmentation is left). Copying also avoids fragmentation but needs half the heap kept empty. Mark and sweep leaves gaps where dead objects were, and reference counting cannot free cycles.",
+      "why": {
+        "A": "Copying fits the first two needs but uses half the memory as its spare space.",
+        "B": "Mark and sweep frees objects in place, so free memory stays fragmented.",
+        "C": "Correct: tracing handles cycles and compaction removes the gaps.",
+        "D": "Reference counting cannot free cycles such as A -> B -> A."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt2-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A web server creates thousands of short-lived request objects every second, plus a few caches that live for hours. Which garbage collection design suits it best?",
+      "options": {
+        "A": "Pure reference counting only",
+        "B": "Mark and sweep of the whole heap every time",
+        "C": "Copying the whole heap on every collection",
+        "D": "Generational collection"
+      },
+      "answer": "D",
+      "explanation": "Most objects die young. Generational collection keeps new objects in a small young area and collects it often and cheaply, since almost everything there is already dead. The long-lived caches are moved to the old generation, which is collected rarely. Tracing or copying the whole heap every time keeps re-examining the caches for nothing.",
+      "why": {
+        "A": "Counting updates on every reference change cost time and miss cycles.",
+        "B": "Re-marking the long-lived caches on every collection wastes work and pauses longer.",
+        "C": "Copying long-lived caches over and over wastes time and needs a spare half heap.",
+        "D": "Correct: frequent cheap young-generation collections match many short-lived objects."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code adds a cycle to a list and runs Floyd's algorithm. What does it print? Node is the chapter's struct (data, next). build({...}) makes a list in the order given and print(head) prints each value followed by a space. ",
+      "code": "Node* head = build({1, 2, 3, 4, 5});\nhead->next->next->next->next->next = head->next->next;   // 5 -> 3\nNode* slow = head;\nNode* fast = head;\nwhile (fast && fast->next) {\n    slow = slow->next;\n    fast = fast->next->next;\n    if (slow == fast) break;\n}\ncout << slow->data;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "3",
+        "C": "5",
+        "D": "1"
+      },
+      "answer": "A",
+      "explanation": "The list is 1 2 3 4 5 and then back to 3. Step 1: slow 2, fast 3. Step 2: slow 3, fast 5. Step 3: slow 4; fast goes 5 -> 3 -> 4. Now slow == fast on node 4, so the loop breaks and prints 4. They meet inside the cycle, but not necessarily at its first node (3).",
+      "why": {
+        "A": "Correct: after three steps both pointers are on node 4.",
+        "B": "3 is where the cycle starts; finding it needs a second phase from the head.",
+        "C": "5 is where fast is after step 2, but slow is on 3 then.",
+        "D": "1 is the head; slow has moved three times before they meet."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print, and how much extra memory does show use for a list of n nodes? Node is the chapter's struct (data, next). build({...}) makes a list in the order given and print(head) prints each value followed by a space. ",
+      "code": "void show(Node* p) {\n    if (!p) return;\n    show(p->next);\n    cout << p->data << \" \";\n}\nint main() {\n    show(build({1, 2, 3}));\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3 2 1, using O(1) extra space",
+        "B": "3 2 1, using O(n) stack space",
+        "C": "1 2 3, using O(n) stack space",
+        "D": "1 2 3, using O(1) extra space"
+      },
+      "answer": "B",
+      "explanation": "show goes all the way to the end before printing anything: show(1) calls show(2), which calls show(3), which calls show(nullptr) and returns. Then show(3) prints 3, show(2) prints 2, show(1) prints 1. While at the bottom, n calls are waiting on the call stack, so the extra space is O(n), unlike the three-pointer reverse, which uses O(1).",
+      "why": {
+        "A": "The order is right, but every pending call needs its own stack frame.",
+        "B": "Correct: printing happens on the way back, and n frames wait on the stack.",
+        "C": "The print comes after the recursive call, so values come out in reverse.",
+        "D": "The print is after the call, and the recursion is not free in memory."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? Node is the chapter's struct (data, next). build({...}) makes a list in the order given and print(head) prints each value followed by a space. ",
+      "code": "Node* head = build({1, 2, 3, 4, 5});\nfor (Node* p = head; p && p->next; p = p->next->next)\n    swap(p->data, p->next->data);\nprint(head);",
+      "lang": "cpp",
+      "options": {
+        "A": "2 1 4 3",
+        "B": "2 3 4 5 1",
+        "C": "2 1 4 3 5",
+        "D": "5 4 3 2 1"
+      },
+      "answer": "C",
+      "explanation": "p starts on node 1 and swaps its value with node 2: 2 1 3 4 5. p jumps two nodes to node 3 and swaps with node 4: 2 1 4 3 5. p jumps to node 5, which has no next, so the loop stops. Only the values move; the links are unchanged, and the odd node at the end stays put.",
+      "why": {
+        "A": "Node 5 is not deleted; the loop just stops without touching it.",
+        "B": "This would need p to move one node at a time, carrying 1 to the end.",
+        "C": "Correct: pairs (1,2) and (3,4) swap values; 5 has no partner.",
+        "D": "Swapping neighbouring pairs is not a full reverse."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "DNode has data, prev and next. a, b, c form the doubly linked list 1 <-> 2 <-> 3. The code inserts 9 after a, then walks forward from a and backward from c. What does it print?",
+      "code": "DNode* n = new DNode(9);\nn->next = a->next;\nn->prev = a;\na->next = n;\nfor (DNode* p = a; p; p = p->next) cout << p->data << \" \";\ncout << \"| \";\nfor (DNode* p = c; p; p = p->prev) cout << p->data << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "1 9 2 3 | 3 2 9 1",
+        "B": "1 2 9 3 | 3 9 2 1",
+        "C": "1 9 2 3 | 3",
+        "D": "1 9 2 3 | 3 2 1"
+      },
+      "answer": "D",
+      "explanation": "Three of the four links are set: n->next = b, n->prev = a and a->next = n. So the forward walk is 1 9 2 3. But b->prev was never changed and still points to a. Walking back from c: 3, then b (2), then b->prev, which is a (1), then nullptr. Node 9 is skipped on the way back. The missing line is n->next->prev = n; (b->prev = n).",
+      "why": {
+        "A": "Going back through 9 needs b->prev = n, which the code never sets.",
+        "B": "n is linked in after a, so 9 comes before 2 in the forward walk.",
+        "C": "c->prev is still b, so the backward walk goes past 3.",
+        "D": "Correct: forward links include 9, but b->prev still skips back to 1."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Free blocks, in address order, are 100 KB, 500 KB, 200 KB, 300 KB and 600 KB. Requests of 212 KB, 417 KB, 112 KB and 426 KB arrive in that order, and first fit is used (a chosen block is split and its leftover stays in the same place). Which is the first request that cannot be placed?",
+      "options": {
+        "A": "426 KB",
+        "B": "417 KB",
+        "C": "112 KB",
+        "D": "None; all four fit"
+      },
+      "answer": "A",
+      "explanation": "212 KB: first block big enough is 500, leaving 288. 417 KB: 100, 288, 200 and 300 are too small, so it takes 600, leaving 183. 112 KB: 100 is too small, 288 fits, leaving 176. 426 KB: the free blocks are now 100, 176, 200, 300 and 183, and none is 426 KB or more, so it must wait, even though 959 KB is free in total. Best fit would have placed all four.",
+      "why": {
+        "A": "Correct: after the first three, the largest free block is 300 KB, too small for 426 KB.",
+        "B": "417 KB fits in the 600 KB block, the first block big enough at that point.",
+        "C": "112 KB fits in the 288 KB leftover of the 500 KB block.",
+        "D": "That is true of best fit; first fit splits the 500 and 600 KB blocks too early."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print? Node is the chapter's struct (data, next). build({...}) makes a list in the order given and print(head) prints each value followed by a space. ",
+      "code": "Node* head = build({1, 2, 3, 4, 5});\nhead->next->next->next->next->next = head;   // make it circular\nNode* p = head;\nwhile (p->next != p) {\n    Node* d = p->next;\n    p->next = d->next;\n    delete d;\n    p = p->next;\n}\ncout << p->data;",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "3",
+        "C": "1",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "Each pass deletes the node after p and then moves p one step. Circle 1 2 3 4 5: p 1 deletes 2, p moves to 3; p 3 deletes 4, p moves to 5; p 5 deletes 1, p moves to 3; p 3 deletes 5, p moves to 3. Now 3 points to itself, so the loop stops and prints 3. This is the Josephus problem with every second person removed.",
+      "why": {
+        "A": "5 is removed in the last pass, when p is on 3.",
+        "B": "Correct: removing every second node round the circle leaves node 3.",
+        "C": "1 is removed in the third pass, when the walk wraps round the circle.",
+        "D": "4 is removed in the second pass, right after p reaches 3."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Two dynamic arrays start with capacity 10 and receive 1,000 appends. Array X doubles its capacity when full; array Y adds 10 slots when full. Each resize copies every element already stored. How many element copies does each make in total?",
+      "options": {
+        "A": "1,000 with doubling; 1,000 with +10",
+        "B": "1,270 with doubling; 4,950 with +10",
+        "C": "1,270 with doubling; 49,500 with +10",
+        "D": "2,550 with doubling; 49,500 with +10"
+      },
+      "answer": "C",
+      "explanation": "X resizes when it is full at 10, 20, 40, 80, 160, 320 and 640 elements: 10 + 20 + 40 + 80 + 160 + 320 + 640 = 1,270 copies (it ends with capacity 1,280). Y resizes at 10, 20, 30, ..., 990: 10 x (1 + 2 + ... + 99) = 10 x 4,950 = 49,500 copies. Doubling keeps copies O(n) in total (amortised O(1) per append); growing by a constant makes them O(n²).",
+      "why": {
+        "A": "Copies happen only during resizes and grow with the stored size; they are not one per append.",
+        "B": "4,950 is 1 + 2 + ... + 99; each resize copies 10 times that many elements.",
+        "C": "Correct: doubling copies 1,270 in total; growing by 10 copies 49,500.",
+        "D": "2,550 adds one more resize at 1,280, which 1,000 appends never reach."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Java code print? (java.util.* is imported.)",
+      "code": "ArrayList<Integer> a = new ArrayList<>(List.of(1, 2, 2, 3));\nfor (int i = 0; i < a.size(); i++)\n    if (a.get(i) == 2) a.remove(i);\nSystem.out.println(a);",
+      "lang": "java",
+      "options": {
+        "A": "[1, 3]",
+        "B": "[1, 2, 2, 3]",
+        "C": "IndexOutOfBoundsException",
+        "D": "[1, 2, 3]"
+      },
+      "answer": "D",
+      "explanation": "ArrayList is a dynamic array, so remove(i) shifts later elements left. At i = 1 the first 2 is removed and the list becomes [1, 2, 3]; the second 2 slides into index 1. Then i becomes 2, so index 1 is never checked again and that 2 survives. Removing while moving forward skips the element after each removal; loop backwards or use removeIf.",
+      "why": {
+        "A": "Both 2s would go only if i stayed put after a removal (or the loop ran backwards).",
+        "B": "remove(i) with an int removes by index, so the first 2 is removed.",
+        "C": "The loop re-reads a.size() each time, so i never runs past the end.",
+        "D": "Correct: the shift moves the second 2 into the index the loop has already passed."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code print?",
+      "code": "a = [[0] * 3] * 3\na[0][1] = 5\nprint(a)",
+      "lang": "python",
+      "options": {
+        "A": "[[0, 5, 0], [0, 5, 0], [0, 5, 0]]",
+        "B": "[[0, 5, 0], [0, 0, 0], [0, 0, 0]]",
+        "C": "[[5, 5, 5], [0, 0, 0], [0, 0, 0]]",
+        "D": "[[0, 0, 0], [5, 0, 0], [0, 0, 0]]"
+      },
+      "answer": "A",
+      "explanation": "[0] * 3 builds one row list. Multiplying the outer list by 3 copies the reference to that same row three times, so a holds three names for one list. Changing a[0][1] changes that one row, and all three entries show it. To get three separate rows use [[0] * 3 for _ in range(3)].",
+      "why": {
+        "A": "Correct: all three rows are the same list object, so the change shows in each.",
+        "B": "This needs three separate row lists; * 3 on the outer list copies one reference.",
+        "C": "a[0][1] changes one cell (column 1), not the whole first row.",
+        "D": "a[0][1] is row 0, column 1, not row 1, column 0."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "An LRU cache must look up a key, move that entry to the 'most recent' end, and evict the least recent entry, all in O(1). Which combination fits?",
+      "options": {
+        "A": "A hash map from key to node, plus a singly linked list",
+        "B": "A hash map from key to node, plus a doubly linked list",
+        "C": "A sorted array of keys searched with binary search",
+        "D": "A circular array (ring buffer) holding keys in order"
+      },
+      "answer": "B",
+      "explanation": "The hash map finds a key's node in O(1). The doubly linked list keeps entries in order of use: because each node knows its prev, it can be unlinked from the middle and moved to the front in O(1), and the tail gives the eviction victim in O(1). A singly linked list would need an O(n) walk to find the node before the one being moved.",
+      "why": {
+        "A": "Unlinking a middle node needs its predecessor, which a singly linked list must search for.",
+        "B": "Correct: O(1) lookup from the map and O(1) unlink and move from prev/next.",
+        "C": "Binary search is O(log n), and moving an entry inside an array means shifting.",
+        "D": "A ring buffer cannot pull an entry out of the middle without shifting the rest."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A dictionary app loads 1,000 words once and then answers 1,000,000 lookups. Which store gives the fastest lookups?",
+      "options": {
+        "A": "A sorted linked list, since a search can stop early at a bigger value",
+        "B": "An unsorted linked list, since each of the 1,000 inserts is only O(1)",
+        "C": "A sorted array, searched with binary search in O(log n) time",
+        "D": "A sorted linked list, searched by binary search on its middle node"
+      },
+      "answer": "C",
+      "explanation": "Lookups dominate: 1,000,000 of them against only 1,000 inserts. A sorted array answers each lookup in about log2(1000), roughly 10 comparisons. Any linked list needs O(n) per lookup, up to 1,000 steps, because it cannot jump to the middle. The early exit of a sorted list helps a little but it is still O(n).",
+      "why": {
+        "A": "Stopping early still means walking on average half the list, which is O(n).",
+        "B": "Cheap inserts do not matter when lookups outnumber them 1,000 to 1.",
+        "C": "Correct: about 10 comparisons per lookup beats an O(n) walk a million times.",
+        "D": "Reaching the middle of a list is itself an O(n) walk, so binary search gains nothing."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "In CPython, a doubly linked list of 1,000 nodes (each node refers to its prev and next) loses its last outside reference. Which part of CPython reclaims the nodes?",
+      "options": {
+        "A": "Reference counting at once, since every count drops to zero",
+        "B": "Nothing; the nodes leak until the program exits, as in C++",
+        "C": "Only the head node is freed; the rest wait for del on each",
+        "D": "The cycle collector, since prev and next keep counts above zero"
+      },
+      "answer": "D",
+      "explanation": "CPython frees most objects by reference counting. In a doubly linked list, each middle node is referred to by its neighbour's next and its other neighbour's prev, so the nodes keep each other's counts above zero: a cycle. CPython adds a cycle-detecting (generational) collector that finds such unreachable groups and frees them.",
+      "why": {
+        "A": "Each node is still referred to by its neighbours, so no count reaches zero.",
+        "B": "CPython has a cycle collector, so the nodes do not leak as they would in C++.",
+        "C": "No count drops to zero, and Python never needs del on each node.",
+        "D": "Correct: the prev/next links form cycles that only the cycle collector can find."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ loop tries to remove every node holding 3 (the head is not 3). What does it print? Node is the chapter's struct (data, next). build({...}) makes a list in the order given and print(head) prints each value followed by a space. ",
+      "code": "Node* head = build({1, 3, 3, 2, 3});\nNode* p = head;\nwhile (p && p->next) {\n    if (p->next->data == 3) {\n        Node* d = p->next;\n        p->next = d->next;\n        delete d;\n    }\n    p = p->next;\n}\nprint(head);",
+      "lang": "cpp",
+      "options": {
+        "A": "1 3 2",
+        "B": "1 2",
+        "C": "1 3 3 2",
+        "D": "1 2 3"
+      },
+      "answer": "A",
+      "explanation": "p on 1: next is 3, delete it; 1 now links to the second 3. Then p moves anyway, onto that second 3, so it is never tested as p->next. p on the second 3: next is 2, keep. p on 2: next is 3, delete it; 2 now ends the list. p moves to nullptr and the loop stops. Result 1 3 2. Moving p only in an else branch fixes it.",
+      "why": {
+        "A": "Correct: after a deletion p moves onto the new next node, so the second 3 is skipped.",
+        "B": "That is the output when p moves only if no node was deleted.",
+        "C": "Two of the three 3s are deleted; only the one next to another 3 survives.",
+        "D": "The last 3 is deleted when p reaches 2; only the second 3 survives."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "In C++, int a[1000][1000] is filled with values. Which loop sums it faster on real hardware, and why?",
+      "code": "// Loop A\nfor (int i = 0; i < 1000; i++)\n    for (int j = 0; j < 1000; j++) sum += a[i][j];\n// Loop B\nfor (int j = 0; j < 1000; j++)\n    for (int i = 0; i < 1000; i++) sum += a[i][j];",
+      "lang": "cpp",
+      "options": {
+        "A": "Loop B, because it walks down each column of the matrix",
+        "B": "Loop A, because it reads memory in the order it is stored",
+        "C": "Both the same, because each loop does exactly 10⁶ additions",
+        "D": "Loop B, because the compiler stores 2D arrays by column"
+      },
+      "answer": "B",
+      "explanation": "C++ stores arrays in row-major order, so a[i][0], a[i][1], ... sit side by side. Loop A moves through memory one int at a time, so each cache line it loads is fully used. Loop B jumps 1000 ints (4,000 bytes) between reads, so almost every read misses the cache. Both are O(n²), but A is usually several times faster.",
+      "why": {
+        "A": "Walking down a column jumps a whole row of memory between reads.",
+        "B": "Correct: row-major storage makes the inner j loop walk contiguous memory.",
+        "C": "The Big O is the same, but cache misses make the constant very different.",
+        "D": "C and C++ use row-major order; column-major is Fortran's convention."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A singly linked list with head and tail pointers is used as a stack, with push and pop both done at the tail. What does pop cost, and what is the best fix?",
+      "options": {
+        "A": "O(1) per pop; the tail pointer gives direct access to it",
+        "B": "O(n) per pop; it cannot be improved for a singly linked list",
+        "C": "O(n) per pop; push and pop at the head instead, both O(1)",
+        "D": "O(log n) per pop; keep the list sorted to find the tail fast"
+      },
+      "answer": "C",
+      "explanation": "Popping the tail means the node before it must become the new tail, and a singly linked list can only find that node by walking from the head: O(n). The tail pointer helps adding at the end, not removing there. A stack only needs one end, so use the head: push is pushFront and pop removes the first node, both O(1).",
+      "why": {
+        "A": "The tail is reachable, but updating tail needs the node before it, which takes a walk.",
+        "B": "A stack can use the head end, where both operations are O(1).",
+        "C": "Correct: removing the tail needs its predecessor; the head end makes both operations O(1).",
+        "D": "Sorting does not help find the predecessor, and a list cannot binary search."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A clinic keeps waiting patients in a linked list sorted by priority number (smallest is served first). With n patients waiting, what are the costs of adding a patient and of serving the next patient?",
+      "options": {
+        "A": "Adding is O(1); serving the next patient is O(n)",
+        "B": "Adding is O(log n); serving the next patient is O(1)",
+        "C": "Both adding and serving the next patient are O(1)",
+        "D": "Adding is O(n); serving the next patient is O(1)"
+      },
+      "answer": "D",
+      "explanation": "To add, you must walk until you find the right place to keep the order, which is O(n). The smallest priority is always at the head, so serving means removing the first node, which is O(1). An unsorted list is the reverse (O(1) add, O(n) search for the minimum); a heap makes both O(log n).",
+      "why": {
+        "A": "That is an unsorted list, where the minimum must be searched for.",
+        "B": "A linked list cannot binary search for the insert position, so adding is O(n).",
+        "C": "Keeping the order on every add costs a walk, so adding cannot be O(1).",
+        "D": "Correct: insertion walks to keep order; the minimum sits at the head."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In C, struct Node has int data and struct Node *next, and head points to a list built with malloc. Which loop frees every node safely?",
+      "options": {
+        "A": "while (head) { struct Node *t = head->next; free(head); head = t; }",
+        "B": "for (struct Node *p = head; p; p = p->next) free(p);",
+        "C": "while (head) { struct Node *t = head; head = NULL; free(t); }",
+        "D": "while (head) { struct Node *t = head->next; free(t); head = head->next; }"
+      },
+      "answer": "A",
+      "explanation": "The next address must be saved before the node is freed, because a freed node may not be read. The first loop saves head->next in t, frees head, then moves on to t, so every node is freed and nothing freed is ever read. The for loop reads p->next after free(p), which is use after free.",
+      "why": {
+        "A": "Correct: next is saved before free, so the walk never touches freed memory.",
+        "B": "p = p->next runs after free(p), reading a node that has been freed.",
+        "C": "head = NULL ends the loop after one free, so every other node leaks.",
+        "D": "This frees the second node and then reads it through head->next."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What happens when this C++ code runs?",
+      "code": "vector<int> v = {1, 2, 3};\nint* p = &v[0];\nfor (int i = 0; i < 100; i++) v.push_back(i);\ncout << *p;",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 1, because p still points to the first element of v",
+        "B": "Undefined behaviour: growth moved the data, so p dangles",
+        "C": "It prints 0, since push_back clears the old storage when moving",
+        "D": "Compilation error: a raw pointer may not point into a vector"
+      },
+      "answer": "B",
+      "explanation": "v starts with room for only a few ints. As push_back fills it, the vector allocates a bigger block, copies the elements and frees the old block. p still holds the address of the old block, so it is a dangling pointer, and *p is undefined behaviour. Keep an index instead, or call v.reserve(...) first if you need stable addresses.",
+      "why": {
+        "A": "v[0] still holds 1, but at a new address; p points to the freed old block.",
+        "B": "Correct: reallocation frees the old block, so reading through p is undefined.",
+        "C": "No rule clears the old block; its contents are simply no longer yours.",
+        "D": "Taking &v[0] is legal; the problem appears only at run time."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "This C++ code makes a cycle, finds a meeting point with slow and fast pointers, and then measures something. What does it print? Node is the chapter's struct (data, next). build({...}) makes a list in the order given and print(head) prints each value followed by a space. ",
+      "code": "Node* head = build({1, 2, 3, 4, 5, 6});\nNode* last = head;\nwhile (last->next) last = last->next;\nlast->next = head->next;                  // 6 -> 2\nNode* slow = head;\nNode* fast = head;\ndo {\n    slow = slow->next;\n    fast = fast->next->next;\n} while (slow != fast);\nint len = 1;\nfor (Node* p = slow->next; p != slow; p = p->next) len++;\ncout << len;",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "4",
+        "C": "5",
+        "D": "2"
+      },
+      "answer": "C",
+      "explanation": "The cycle is 2 3 4 5 6 and back to 2. The do-while moves the pointers until they meet: (2,3), (3,5), (4,2), (5,4), (6,6), so they meet on node 6. The for loop then walks once round the cycle from 6, counting 2, 3, 4, 5 on top of the starting 1, so len = 5: the cycle length.",
+      "why": {
+        "A": "6 counts node 1, which leads into the cycle but is not part of it.",
+        "B": "4 misses one node; len starts at 1 to count the meeting node itself.",
+        "C": "Correct: the loop 2 -> 3 -> 4 -> 5 -> 6 -> 2 has 5 nodes.",
+        "D": "2 is where the cycle begins, not how long it is."
+      },
+      "topic": "Arrays and linked lists"
+    },
+    {
+      "id": "s03-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What is wrong with this C++ function?",
+      "code": "Node* make() {\n    Node n(5);\n    return &n;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Nothing; the local Node lives on until the whole program ends",
+        "B": "It leaks the Node, because no delete is ever called for it",
+        "C": "It does not compile, since a function cannot return a struct pointer",
+        "D": "It returns the address of a local Node destroyed when make() returns"
+      },
+      "answer": "D",
+      "explanation": "n is a local variable, so it lives in make()'s stack frame. When make() returns, that frame is gone, and the returned pointer refers to dead memory: a dangling pointer. Using it is undefined behaviour. To outlive the function, the node must be made on the heap with new (and later deleted), or returned by value.",
+      "why": {
+        "A": "Locals end with their function; only static or heap objects outlive it.",
+        "B": "Nothing was made with new, so there is nothing to leak; the problem is the opposite.",
+        "C": "Returning a pointer to a struct is legal; the bug shows at run time.",
+        "D": "Correct: stack objects die at return, so the pointer dangles."
+      },
+      "topic": "Arrays and linked lists"
+    }
+  ]
+}

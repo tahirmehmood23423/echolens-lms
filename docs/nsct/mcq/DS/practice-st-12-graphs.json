@@ -1,0 +1,1496 @@
+{
+  "course": "DS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s12-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "An undirected graph has five vertices whose degrees are 3, 3, 2, 2 and 2. How many edges does the graph have?",
+      "options": {
+        "A": "6",
+        "B": "12",
+        "C": "5",
+        "D": "10"
+      },
+      "answer": "A",
+      "explanation": "Every edge has two ends, so it adds 1 to the degree of each of its two vertices. That is the handshaking lemma: sum of degrees = 2 x |E|. Here 3 + 3 + 2 + 2 + 2 = 12, so |E| = 12 / 2 = 6.",
+      "why": {
+        "A": "Correct: the degree sum 12 counts every edge twice, so there are 12 / 2 = 6 edges.",
+        "B": "12 is the degree sum itself; it must be halved because each edge is counted at both ends.",
+        "C": "5 is the number of vertices, not edges; the degrees tell you nothing directly about that count.",
+        "D": "10 is the edge count of the complete graph on 5 vertices, which would need every degree to be 4."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which list of vertex degrees cannot belong to any simple undirected graph?",
+      "options": {
+        "A": "2, 2, 2",
+        "B": "3, 3, 3",
+        "C": "1, 1, 2",
+        "D": "3, 3, 3, 3"
+      },
+      "answer": "B",
+      "explanation": "The degree sum always equals 2 x |E|, so it must be even. 3 + 3 + 3 = 9 is odd, so no graph has these degrees (also, with only 3 vertices a vertex can have degree at most 2). 2, 2, 2 is a triangle, 1, 1, 2 is a path of three vertices and 3, 3, 3, 3 is the complete graph on 4 vertices.",
+      "why": {
+        "A": "A triangle has three vertices of degree 2, so this list is possible.",
+        "B": "Correct: the sum 9 is odd, but every degree sum is 2 x |E| and so must be even.",
+        "C": "A path a - b - c has degrees 1, 2, 1, which is this list in another order.",
+        "D": "The complete graph on 4 vertices gives every vertex degree 3, so this list is possible."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In the adjacency matrix m of an undirected graph, m[2][5] is 1. What is m[5][2]?",
+      "options": {
+        "A": "0, since each edge is kept once, in the upper half",
+        "B": "It depends on which end was named first when added",
+        "C": "1, since an undirected edge is stored in both cells",
+        "D": "2, since the edge is counted once from each end"
+      },
+      "answer": "C",
+      "explanation": "An undirected edge {2, 5} can be walked both ways, so the matrix records it as 2 -> 5 and as 5 -> 2. That makes the matrix of an undirected graph symmetric: m[i][j] == m[j][i] for every i and j.",
+      "why": {
+        "A": "Storing only the upper half is a space-saving trick, not the normal matrix; a plain matrix fills both cells.",
+        "B": "Order of insertion matters only for directed graphs; an undirected edge has no first or second end.",
+        "C": "Correct: an undirected edge sets both m[2][5] and m[5][2], so the matrix is symmetric.",
+        "D": "A simple graph's matrix holds 0 or 1 per cell; the two ends are recorded in two different cells, not as a 2."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A directed graph has the edges A -> B, A -> C, B -> C, C -> A and D -> C. What are the in-degree and out-degree of C?",
+      "options": {
+        "A": "In-degree 1, out-degree 3",
+        "B": "In-degree 4, out-degree 4",
+        "C": "In-degree 3, out-degree 0",
+        "D": "In-degree 3, out-degree 1"
+      },
+      "answer": "D",
+      "explanation": "In-degree counts edges arriving at C: A -> C, B -> C and D -> C, so 3. Out-degree counts edges leaving C: only C -> A, so 1. Check: 3 + 1 = 4 edges touch C in total.",
+      "why": {
+        "A": "This swaps the two counts; in-degree is for arrows coming in, out-degree for arrows going out.",
+        "B": "4 is the total number of edges touching C; it is split into 3 in and 1 out, not counted for both.",
+        "C": "This misses C -> A; an edge that leaves C counts towards C's out-degree.",
+        "D": "Correct: three edges end at C and one edge (C -> A) starts at C."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "vector<vector<int>> g(5);\nint e[][2] = {{0, 1}, {0, 2}, {1, 2}, {2, 3}, {3, 4}};\nfor (auto& p : e) {\n    g[p[0]].push_back(p[1]);\n    g[p[1]].push_back(p[0]);\n}\ncout << g[2].size() << \" \" << g[4].size();",
+      "lang": "cpp",
+      "options": {
+        "A": "3 1",
+        "B": "1 0",
+        "C": "6 2",
+        "D": "4 1"
+      },
+      "answer": "A",
+      "explanation": "Each edge is added to both endpoints' lists, so this is an undirected graph. Vertex 2 appears in the edges {0, 2}, {1, 2} and {2, 3}, so g[2] = {0, 1, 3} and has size 3. Vertex 4 appears only in {3, 4}, so g[4] = {3} and has size 1.",
+      "why": {
+        "A": "Correct: g[2] holds 0, 1 and 3, and g[4] holds only 3.",
+        "B": "1 0 is what you get if each edge is stored only in the first vertex's list (directed); this code stores both directions.",
+        "C": "Each edge adds one entry to each endpoint, not two; 6 2 doubles the real list sizes.",
+        "D": "A vertex is not stored in its own list; g[2] holds only the three neighbours 0, 1 and 3."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A graph has 2,000 vertices and is stored as an adjacency matrix. How many cells does the matrix have?",
+      "options": {
+        "A": "2,000",
+        "B": "4,000,000",
+        "C": "1,999,000",
+        "D": "4,000"
+      },
+      "answer": "B",
+      "explanation": "An adjacency matrix has one row and one column per vertex, so it has V x V cells: 2,000 x 2,000 = 4,000,000. The matrix size depends only on V, not on how many edges exist.",
+      "why": {
+        "A": "2,000 is one row only; the matrix needs a full row for every vertex.",
+        "B": "Correct: V x V = 2,000 x 2,000 = 4,000,000 cells.",
+        "C": "1,999,000 is n(n - 1) / 2, the most edges a simple undirected graph can have, not the number of cells.",
+        "D": "4,000 is 2 x V, which looks like an edge-list count; a matrix grows with V squared."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ breadth-first search print?",
+      "code": "vector<vector<int>> g = {{3, 1}, {0, 4}, {3}, {0, 2, 5}, {1}, {3}};\nvector<bool> seen(6, false);\nqueue<int> q;\nq.push(0); seen[0] = true;\nwhile (!q.empty()) {\n    int u = q.front(); q.pop();\n    cout << u << \" \";\n    for (int v : g[u])\n        if (!seen[v]) { seen[v] = true; q.push(v); }\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 3 2 5 1 4",
+        "B": "0 1 2 3 4 5",
+        "C": "0 3 1 2 5 4",
+        "D": "0 1 3 4 2 5"
+      },
+      "answer": "C",
+      "explanation": "BFS takes vertices from the front of a queue. Start: queue [0]. Visit 0, add 3 and 1 (in list order) -> [3, 1]. Visit 3, add 2 and 5 (0 is seen) -> [1, 2, 5]. Visit 1, add 4 -> [2, 5, 4]. Then 2, 5 and 4 add nothing new. Order: 0 3 1 2 5 4.",
+      "why": {
+        "A": "0 3 2 5 1 4 is the depth-first order; BFS finishes all of 0's neighbours (3 and 1) before going deeper.",
+        "B": "Vertices are not visited in number order; the queue order comes from the adjacency lists.",
+        "C": "Correct: the queue gives level by level: 0, then 3 and 1, then 2, 5 and 4.",
+        "D": "This assumes neighbours are taken smallest first; the code follows g[0] = {3, 1}, so 3 comes before 1."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ depth-first search print?",
+      "code": "vector<vector<int>> g = {{3, 1}, {0, 4}, {3}, {0, 2, 5}, {1}, {3}};\nvector<bool> vis(6, false);\n\nvoid dfs(int u) {\n    vis[u] = true;\n    cout << u << \" \";\n    for (int v : g[u])\n        if (!vis[v]) dfs(v);\n}\n\nint main() { dfs(0); }",
+      "lang": "cpp",
+      "options": {
+        "A": "0 3 1 2 5 4",
+        "B": "0 1 4 3 2 5",
+        "C": "0 3 5 2 1 4",
+        "D": "0 3 2 5 1 4"
+      },
+      "answer": "D",
+      "explanation": "DFS goes as deep as it can before backing up. dfs(0) prints 0 and calls its first neighbour 3. dfs(3) prints 3, skips 0, calls 2. dfs(2) prints 2; its only neighbour 3 is visited, so it returns. Back in 3, call 5, print 5, return. Back in 0, its next neighbour 1 prints 1 and calls 4. Order: 0 3 2 5 1 4.",
+      "why": {
+        "A": "0 3 1 2 5 4 is the BFS order; DFS does not visit 1 until everything reachable through 3 is done.",
+        "B": "This takes the smallest neighbour first; the code follows the list order, and g[0] starts with 3.",
+        "C": "In g[3] = {0, 2, 5}, vertex 2 comes before 5, so 2 is visited first.",
+        "D": "Correct: DFS finishes the whole branch under 3 (2, then 5) before it returns to 0 and goes to 1."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A directed graph has 7 edges. What is the sum of the in-degrees of all its vertices?",
+      "options": {
+        "A": "7",
+        "B": "14",
+        "C": "3.5",
+        "D": "It depends on the number of vertices"
+      },
+      "answer": "A",
+      "explanation": "Every directed edge u -> v ends at exactly one vertex, so it adds exactly 1 to one in-degree. Adding up all in-degrees therefore counts each edge once: the sum is |E| = 7. The same is true for the out-degrees.",
+      "why": {
+        "A": "Correct: each edge has exactly one head, so the in-degrees add up to the number of edges.",
+        "B": "14 = 2 x |E| is the rule for total degree in an undirected graph; in-degrees alone count each arrow once.",
+        "C": "A sum of whole-number degrees cannot be a fraction; halving applies only when each edge is counted twice.",
+        "D": "The number of vertices changes how the 7 is spread out, but not the total."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A connected undirected graph has 8 vertices and 7 edges. What can you conclude?",
+      "options": {
+        "A": "It contains exactly one cycle",
+        "B": "It is a tree, so it contains no cycle",
+        "C": "It is the complete graph on 8 vertices",
+        "D": "Some vertex may still be unreachable"
+      },
+      "answer": "B",
+      "explanation": "A connected graph on n vertices needs at least n - 1 edges. With exactly n - 1 = 7 edges there is no edge to spare, so adding any cycle would leave some vertex cut off. A connected graph with n - 1 edges is therefore a tree. One cycle would need 8 edges, and the complete graph on 8 vertices has 28.",
+      "why": {
+        "A": "One cycle in a connected graph needs n edges (8 here); 7 edges leave no room for a cycle.",
+        "B": "Correct: connected with exactly n - 1 edges means acyclic, which is a tree.",
+        "C": "The complete graph on 8 vertices has 8 x 7 / 2 = 28 edges, far more than 7.",
+        "D": "The question says the graph is connected, so every vertex is reachable by definition."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "An undirected graph with 5 vertices and 6 edges is stored as adjacency lists. How many neighbour entries are there in all the lists together?",
+      "options": {
+        "A": "6",
+        "B": "11",
+        "C": "12",
+        "D": "25"
+      },
+      "answer": "C",
+      "explanation": "In an undirected graph each edge {u, v} is written twice: v in u's list and u in v's list. So the lists hold 2 x |E| = 2 x 6 = 12 entries. Together with the 5 list heads this is the O(V + E) space of an adjacency list.",
+      "why": {
+        "A": "6 would be right for a directed graph; an undirected edge is stored at both ends.",
+        "B": "11 is V + E; the Big-O is O(V + E), but the exact entry count is 2E for undirected edges.",
+        "C": "Correct: every undirected edge appears in two lists, so 2 x 6 = 12 entries.",
+        "D": "25 is V x V, the cell count of an adjacency matrix, not of adjacency lists."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A flight app has 50 airports and direct flights between almost every pair. Its main query is 'is there a direct flight from X to Y?'. Which representation fits best?",
+      "options": {
+        "A": "An adjacency list, since it always uses less memory",
+        "B": "An edge list, scanned from the start for each query",
+        "C": "A queue of all flights, sorted by departure time",
+        "D": "An adjacency matrix, giving an O(1) check per query"
+      },
+      "answer": "D",
+      "explanation": "The graph is dense (E is close to V^2) and small: a 50 x 50 matrix is only 2,500 cells. The matrix answers 'is there an edge X -> Y?' with one lookup, m[X][Y], in O(1). A list would need a scan of X's neighbours, up to about 49 entries, for every query.",
+      "why": {
+        "A": "Lists save memory only for sparse graphs; here almost every pair is joined, so they save little and need O(degree) per check.",
+        "B": "Scanning an edge list costs O(E) per query, the slowest of these options.",
+        "C": "A queue is used inside BFS; it is not a way to store a graph for edge lookups.",
+        "D": "Correct: for a small dense graph the matrix is cheap and answers each edge query in O(1)."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In a weighted adjacency matrix for a road network, some roads have a toll of 0. How should 'no road between i and j' be stored?",
+      "options": {
+        "A": "As a special value such as INF, kept apart from real tolls",
+        "B": "As 0, the usual value for a missing edge in a 0/1 matrix",
+        "C": "As -1, which then works like any other toll in the sums",
+        "D": "As 1, so that a missing road counts as one extra hop"
+      },
+      "answer": "A",
+      "explanation": "In a weighted matrix each cell holds the edge weight. If 0 is a real toll, 0 cannot also mean 'no road', or the two cases get mixed up. A sentinel such as INF (a very large number) marks missing edges, and shortest-path code like Floyd-Warshall then never chooses them.",
+      "why": {
+        "A": "Correct: a sentinel like INF can never be confused with a real weight and is never picked as a cheap route.",
+        "B": "0 already means a free road here, so using it for 'no road' would invent free roads that do not exist.",
+        "C": "-1 would be added into path sums as if it were a real (and cheapest) road, giving wrong answers.",
+        "D": "1 is a real weight; a missing road would then look like a cheap road that can be used."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code runs BFS from vertex 0. What does it print?",
+      "code": "vector<vector<int>> g = {{1, 2}, {0, 3}, {0, 3, 4}, {1, 2, 6}, {2, 5}, {4, 6}, {3, 5}};\nvector<int> dist(7, -1);\nqueue<int> q;\ndist[0] = 0; q.push(0);\nwhile (!q.empty()) {\n    int u = q.front(); q.pop();\n    for (int v : g[u])\n        if (dist[v] == -1) { dist[v] = dist[u] + 1; q.push(v); }\n}\ncout << dist[5] << \" \" << dist[6];",
+      "lang": "cpp",
+      "options": {
+        "A": "4 3",
+        "B": "3 3",
+        "C": "3 4",
+        "D": "2 3"
+      },
+      "answer": "B",
+      "explanation": "dist[0] = 0. Level 1: 1 and 2. Level 2: 3 (found from 1) and 4 (found from 2). Level 3: 6 (from 3) and 5 (from 4). So dist[5] = 3 (0-2-4-5) and dist[6] = 3 (0-1-3-6). BFS distances are the fewest edges.",
+      "why": {
+        "A": "4 for vertex 5 follows the longer route 0-1-3-6-5; BFS reaches 5 first by the 3-edge route through 4.",
+        "B": "Correct: both 5 and 6 are three edges from 0, via 0-2-4-5 and 0-1-3-6.",
+        "C": "Vertex 6 is reached from 3 at level 3; it is not pushed to level 4.",
+        "D": "Vertex 5 is not a neighbour of any level-1 vertex, so it cannot have distance 2."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In a complete undirected graph on 5 vertices, what is the degree of each vertex, and how many edges are there?",
+      "options": {
+        "A": "Degree 5, 10 edges",
+        "B": "Degree 4, 20 edges",
+        "C": "Degree 4, 10 edges",
+        "D": "Degree 5, 25 edges"
+      },
+      "answer": "C",
+      "explanation": "In a complete graph each vertex is joined to every other vertex, so its degree is n - 1 = 4. The edge count is n(n - 1) / 2 = 5 x 4 / 2 = 10. Handshaking check: 5 x 4 = 20 = 2 x 10.",
+      "why": {
+        "A": "A simple graph has no self-loop, so a vertex is joined to 4 others, not 5.",
+        "B": "20 is the degree sum; each edge is counted from both ends, so divide by 2.",
+        "C": "Correct: each vertex meets the other 4, and 5 x 4 / 2 = 10 edges.",
+        "D": "25 = 5 x 5 counts self-loops and both directions; a simple undirected graph has neither."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which set of directed edges contains a directed cycle?",
+      "options": {
+        "A": "A -> B, A -> C, B -> D, C -> D",
+        "B": "A -> B, B -> C, A -> C, C -> D",
+        "C": "D -> A, D -> B, A -> C, B -> C",
+        "D": "A -> B, B -> D, D -> C, C -> B"
+      },
+      "answer": "D",
+      "explanation": "Look for a path that follows the arrows and comes back to where it started. In the first set, B -> D -> C -> B returns to B, so it is a cycle. In the others every arrow points 'forward' in some order (for example A, B, C, D), so they are DAGs.",
+      "why": {
+        "A": "B and C both lead to D, which is a diamond shape, but no arrow leaves D, so nothing returns.",
+        "B": "A -> B -> C and A -> C form a triangle only if direction is ignored; following the arrows never returns to A.",
+        "C": "Arrows go from D to A and B, then to C; C has no outgoing edge, so no path comes back.",
+        "D": "Correct: B -> D -> C -> B follows the arrows back to B."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? (list.pop() with no argument removes the LAST item.)",
+      "code": "g = {'A': ['B', 'C'], 'B': ['D'], 'C': ['E'], 'D': [], 'E': []}\ntodo = ['A']\nout = []\nwhile todo:\n    u = todo.pop()\n    out.append(u)\n    todo.extend(g[u])\nprint(''.join(out))",
+      "lang": "python",
+      "options": {
+        "A": "ACEBD",
+        "B": "ABCDE",
+        "C": "ABDCE",
+        "D": "ACBED"
+      },
+      "answer": "A",
+      "explanation": "pop() takes the last item, so todo is a stack and the search goes deep. [A] -> take A, add B, C -> [B, C]. Take C, add E -> [B, E]. Take E -> [B]. Take B, add D -> [D]. Take D. Order: A C E B D. With pop(0) (front of the list) it would be the BFS order ABCDE.",
+      "why": {
+        "A": "Correct: pop() makes the list a stack, so C (added last) is explored before B.",
+        "B": "ABCDE is the BFS order, which needs pop(0) to take from the front like a queue.",
+        "C": "ABDCE is the recursive DFS order; this stack version takes the LAST neighbour added first, so C comes before B.",
+        "D": "ACBED treats the list as a queue in reverse; after C the stack top is E (just added), not B."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Running BFS from the root of a binary tree visits its nodes in which order?",
+      "options": {
+        "A": "Preorder: root, then the left subtree, then the right one",
+        "B": "Level order: root, then its children, then grandchildren",
+        "C": "Inorder: left subtree, root, right subtree, sorted order",
+        "D": "Postorder: both subtrees first and the root at the end"
+      },
+      "answer": "B",
+      "explanation": "A tree is a graph, and BFS visits vertices in order of their distance (number of edges) from the start. From the root, distance equals depth, so BFS gives the level-order traversal. Preorder, inorder and postorder are all depth-first orders.",
+      "why": {
+        "A": "Preorder is what DFS from the root produces; it goes deep into the left subtree first.",
+        "B": "Correct: BFS goes by distance from the start, which for a tree is depth, so it is level order.",
+        "C": "Inorder is a depth-first order too, and it gives sorted output only in a BST.",
+        "D": "Postorder is a depth-first order where a node is printed after its children; BFS prints the root first."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code starts a DFS from every unvisited vertex. What does it print?",
+      "code": "vector<vector<int>> g(7);\nvector<bool> vis(7, false);\nauto add = [&](int a, int b) { g[a].push_back(b); g[b].push_back(a); };\nadd(0, 1); add(1, 2); add(3, 4);\nfunction<void(int)> dfs = [&](int u) {\n    vis[u] = true;\n    for (int v : g[u]) if (!vis[v]) dfs(v);\n};\nint count = 0;\nfor (int s = 0; s < 7; s++)\n    if (!vis[s]) { dfs(s); count++; }\ncout << count;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "2",
+        "C": "4",
+        "D": "7"
+      },
+      "answer": "C",
+      "explanation": "Each new DFS start marks one whole connected component. The edges join {0, 1, 2} and {3, 4}. Vertices 5 and 6 have no edges, so each is a component of its own. Starts happen at 0, 3, 5 and 6, so count = 4.",
+      "why": {
+        "A": "3 is the number of edges added, not the number of components.",
+        "B": "An isolated vertex is still a component; 5 and 6 each start their own DFS.",
+        "C": "Correct: the components are {0, 1, 2}, {3, 4}, {5} and {6}.",
+        "D": "7 counts vertices; the DFS from 0 marks 1 and 2 too, so they do not start new searches."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt1-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Road A-B is 10 km. Road A-C is 2 km and road C-B is 3 km. Why does plain BFS from A pick the wrong route to B?",
+      "options": {
+        "A": "BFS always prefers the longer route because it goes level by level",
+        "B": "BFS cannot reach B at all, because B is joined to two other vertices",
+        "C": "BFS finds 5 km here; it only goes wrong when some weights are negative",
+        "D": "BFS counts edges, so it picks the 1-edge 10 km road over the 5 km route"
+      },
+      "answer": "D",
+      "explanation": "BFS finds the path with the fewest edges. A-B is one edge, so BFS reaches B at level 1 by the 10 km road. The route A-C-B has two edges but only 2 + 3 = 5 km. For weighted graphs with non-negative weights, use Dijkstra.",
+      "why": {
+        "A": "BFS does not prefer long routes; it prefers few edges, which here happens to be the long road.",
+        "B": "B is a direct neighbour of A, so BFS reaches it immediately at level 1.",
+        "C": "BFS ignores weights completely, so it already fails with positive weights like these.",
+        "D": "Correct: BFS minimises the number of edges (1), not the total distance (5 km beats 10 km)."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code does a depth-first search with an explicit stack. What does it print?",
+      "code": "vector<vector<int>> g = {{1, 2, 3}, {0, 4}, {0, 4}, {0}, {1, 2}};\nvector<bool> vis(5, false);\nstack<int> st;\nst.push(0);\nwhile (!st.empty()) {\n    int u = st.top(); st.pop();\n    if (vis[u]) continue;\n    vis[u] = true;\n    cout << u << \" \";\n    for (int v : g[u])\n        if (!vis[v]) st.push(v);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 3 2 4 1",
+        "B": "0 1 4 2 3",
+        "C": "0 1 2 3 4",
+        "D": "0 3 2 1 4"
+      },
+      "answer": "A",
+      "explanation": "Neighbours are pushed in list order, so the LAST one pushed is popped first. Pop 0, push 1, 2, 3 -> [1, 2, 3]. Pop 3 (0 visited). Pop 2, push 4 -> [1, 4]. Pop 4, push 1 -> [1, 1]. Pop 1, print. Pop the second 1, already visited, skip. Order: 0 3 2 4 1.",
+      "why": {
+        "A": "Correct: the stack pops the last pushed neighbour first, so 3 and 2 come before 1.",
+        "B": "0 1 4 2 3 is the recursive DFS order; an explicit stack explores neighbours in reverse unless you push them reversed.",
+        "C": "0 1 2 3 4 is the BFS order, which needs a queue, not a stack.",
+        "D": "After 2 is popped it pushes 4, and 4 is now on top, so 4 comes before 1."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code runs Kahn's topological sort. What does it print?",
+      "code": "vector<vector<int>> g = {{}, {}, {3}, {1}, {0, 1}, {2, 0}};\nvector<int> indeg(6, 0);\nfor (auto& adj : g) for (int v : adj) indeg[v]++;\nqueue<int> q;\nfor (int i = 0; i < 6; i++) if (indeg[i] == 0) q.push(i);\nwhile (!q.empty()) {\n    int u = q.front(); q.pop();\n    cout << u << \" \";\n    for (int v : g[u]) if (--indeg[v] == 0) q.push(v);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5 4 2 3 1 0",
+        "B": "4 5 2 0 3 1",
+        "C": "0 1 2 3 4 5",
+        "D": "4 5 0 2 3 1"
+      },
+      "answer": "B",
+      "explanation": "In-degrees: 0:2, 1:2, 2:1, 3:1, 4:0, 5:0, so the queue starts [4, 5]. Take 4: 0 drops to 1, 1 drops to 1. Take 5: 2 drops to 0 (push), 0 drops to 0 (push) -> [2, 0]. Take 2: 3 drops to 0 -> [0, 3]. Take 0. Take 3: 1 drops to 0. Take 1. Order: 4 5 2 0 3 1.",
+      "why": {
+        "A": "This is another valid topological order (from DFS), but this code's queue starts with 4 because it scans 0 to 5.",
+        "B": "Correct: the queue gives 4, 5, then 2 and 0 (in g[5]'s order), then 3, then 1.",
+        "C": "Index order is not a topological order here: 0 needs 4 and 5 to come first.",
+        "D": "g[5] = {2, 0}, so 2 reaches in-degree 0 and is pushed before 0."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code builds a topological order from DFS finish times. What does it print?",
+      "code": "vector<vector<int>> g = {{1, 2}, {3}, {3}, {4}, {}};\nvector<bool> vis(5, false);\nvector<int> order;\nfunction<void(int)> dfs = [&](int u) {\n    vis[u] = true;\n    for (int v : g[u]) if (!vis[v]) dfs(v);\n    order.push_back(u);          // u is finished\n};\nfor (int i = 0; i < 5; i++) if (!vis[i]) dfs(i);\nreverse(order.begin(), order.end());\nfor (int x : order) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "4 3 1 2 0",
+        "B": "0 1 3 4 2",
+        "C": "0 2 1 3 4",
+        "D": "0 1 2 3 4"
+      },
+      "answer": "C",
+      "explanation": "DFS from 0 goes 0 -> 1 -> 3 -> 4. 4 finishes first, then 3, then 1. Back at 0 it visits 2 (3 is done), so 2 finishes, then 0. Finish order: 4 3 1 2 0. Reversing it gives 0 2 1 3 4, and every edge points left to right in this order.",
+      "why": {
+        "A": "4 3 1 2 0 is the finish order before reverse(); in it every edge points backwards.",
+        "B": "0 1 3 4 2 is the DFS visiting (pre)order; a vertex is added to order when it finishes, not when it starts.",
+        "C": "Correct: reverse finish order is 0 2 1 3 4, a valid topological order.",
+        "D": "0 1 2 3 4 is also a valid topological order, but it is the BFS/Kahn style answer, not what this code builds."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code runs Dijkstra's algorithm from vertex 0 on an undirected weighted graph. What does it print?",
+      "code": "vector<vector<pair<int,int>>> g(6);          // {neighbour, weight}\nauto add = [&](int a, int b, int w) { g[a].push_back({b, w}); g[b].push_back({a, w}); };\nadd(0, 1, 7); add(0, 2, 9); add(0, 5, 14); add(1, 2, 10); add(1, 3, 15);\nadd(2, 3, 11); add(2, 5, 2); add(3, 4, 6); add(4, 5, 9);\nvector<int> d(6, INT_MAX);\npriority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;\nd[0] = 0; pq.push({0, 0});\nwhile (!pq.empty()) {\n    auto [du, u] = pq.top(); pq.pop();\n    if (du > d[u]) continue;               // old entry, skip it\n    for (auto [v, w] : g[u])\n        if (d[u] + w < d[v]) { d[v] = d[u] + w; pq.push({d[v], v}); }\n}\ncout << d[4] << \" \" << d[5];",
+      "lang": "cpp",
+      "options": {
+        "A": "23 14",
+        "B": "26 11",
+        "C": "20 14",
+        "D": "20 11"
+      },
+      "answer": "D",
+      "explanation": "From 0: d[1] = 7, d[2] = 9, d[5] = 14. Settling 2 (9) improves 5 to 9 + 2 = 11 and 3 to 9 + 11 = 20. Settling 5 (11) gives 4 = 11 + 9 = 20. Via 3 the route to 4 would cost 20 + 6 = 26, which is worse. So d[4] = 20 and d[5] = 11.",
+      "why": {
+        "A": "23 and 14 use the direct edge 0-5 (14); the two-edge route through 2 costs only 11.",
+        "B": "26 reaches 4 through 3 (9 + 11 + 6); the route through 5 is cheaper at 20.",
+        "C": "If d[4] is 20 by going through 5, then 5 itself must be at 11, not 14.",
+        "D": "Correct: 0-2-5 costs 9 + 2 = 11, and 0-2-5-4 costs 11 + 9 = 20."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Undirected weighted edges: S-A 2, S-B 5, A-B 1, A-C 6, B-C 2, C-T 1. What is the shortest distance from S to T, and which route gives it?",
+      "options": {
+        "A": "6, via S-A-B-C-T",
+        "B": "8, via S-B-C-T",
+        "C": "9, via S-A-C-T",
+        "D": "4, via S-A-B-T"
+      },
+      "answer": "A",
+      "explanation": "Dijkstra from S: A = 2, B = min(5, 2 + 1) = 3, C = min(2 + 6, 3 + 2) = 5, T = 5 + 1 = 6. The route is S-A-B-C-T: 2 + 1 + 2 + 1 = 6. It uses four edges but costs the least.",
+      "why": {
+        "A": "Correct: 2 + 1 + 2 + 1 = 6 is cheaper than every other route.",
+        "B": "S-B costs 5 directly; going S-A-B costs only 3, so this route is 2 too expensive.",
+        "C": "A-C costs 6; reaching C through B (3 + 2 = 5) is cheaper than 2 + 6 = 8.",
+        "D": "There is no edge B-T; T can be reached only through C."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Edges: A-B 4, A-C 3, B-C 1, B-D 2, C-D 4, C-E 5, D-E 7. Which edges does Kruskal's algorithm accept, and what is the total weight?",
+      "options": {
+        "A": "B-C, B-D, A-C, C-D; total 10",
+        "B": "B-C, B-D, A-C, C-E; total 11",
+        "C": "B-C, B-D, A-B, C-E; total 12",
+        "D": "B-C, B-D, A-C, A-B, C-E; total 15"
+      },
+      "answer": "B",
+      "explanation": "Sort by weight and keep each edge that joins two different groups. B-C (1) yes, B-D (2) yes, A-C (3) yes. C-D (4) and A-B (4) would close a cycle, so both are skipped. C-E (5) yes. Now all 5 vertices are joined by 4 edges: 1 + 2 + 3 + 5 = 11.",
+      "why": {
+        "A": "C-D joins C and D, which are already connected through B; it also leaves E out of the tree.",
+        "B": "Correct: the four edges 1, 2, 3 and 5 connect all five vertices with no cycle.",
+        "C": "A-C (3) is lighter than A-B (4), and Kruskal takes the lighter one first; A-B then closes a cycle.",
+        "D": "A spanning tree on 5 vertices has exactly 4 edges; adding A-B creates the cycle A-B-C-A."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Edges: A-D 2, A-B 3, D-B 1, D-C 4, B-C 5, B-E 6, C-E 2. In what order does Prim's algorithm, starting at A, add the vertices to the tree?",
+      "options": {
+        "A": "D B A C E",
+        "B": "A B D C E",
+        "C": "A D B C E",
+        "D": "A D B E C"
+      },
+      "answer": "C",
+      "explanation": "Prim grows one tree, always taking the cheapest edge leaving it. From {A}: A-D 2 -> add D. From {A, D}: D-B 1 -> add B. Edges leaving {A, D, B}: D-C 4, B-C 5, B-E 6 -> add C by D-C 4. Then C-E 2 -> add E. Order: A D B C E (total 2 + 1 + 4 + 2 = 9).",
+      "why": {
+        "A": "This is the order in which Kruskal first touches vertices (D-B 1, then A-D 2); Prim starts at A and grows from there.",
+        "B": "A-B costs 3, but A-D costs 2, so D is added before B.",
+        "C": "Correct: each step takes the cheapest edge leaving the current tree: 2, 1, 4, 2.",
+        "D": "After A, D and B, edge D-C (4) is cheaper than B-E (6), so C comes before E."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A graph is bipartite if its vertices can be coloured with two colours so that every edge joins different colours. Which of these graphs is NOT bipartite?",
+      "options": {
+        "A": "A cycle with 6 vertices",
+        "B": "Any tree",
+        "C": "A 4 x 4 grid of vertices",
+        "D": "A cycle with 5 vertices"
+      },
+      "answer": "D",
+      "explanation": "Walking around a cycle, the colours must alternate. A cycle of even length alternates perfectly, but an odd cycle (5 vertices) ends on the colour it started with, so two neighbours clash. A graph is bipartite exactly when it has no odd cycle. Trees have no cycles, and a grid can be coloured like a chessboard.",
+      "why": {
+        "A": "An even cycle alternates colours all the way round, so it is bipartite.",
+        "B": "A tree has no cycles at all; colour each vertex by whether its depth is even or odd.",
+        "C": "A grid is coloured like a chessboard, so every edge joins a black square to a white one.",
+        "D": "Correct: an odd cycle cannot alternate two colours; the last edge joins two vertices of the same colour."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code reads a directed graph's adjacency matrix. What does it print?",
+      "code": "int m[4][4] = {{0, 1, 1, 0},\n               {0, 0, 0, 1},\n               {0, 1, 0, 1},\n               {1, 0, 0, 0}};          // directed: m[i][j] = 1 means i -> j\nfor (int j = 0; j < 4; j++) if (m[2][j]) cout << j << \" \";\nint in = 0;\nfor (int i = 0; i < 4; i++) in += m[i][1];\ncout << \"| \" << in;",
+      "lang": "cpp",
+      "options": {
+        "A": "1 3 | 2",
+        "B": "1 3 | 1",
+        "C": "0 | 1",
+        "D": "0 | 2"
+      },
+      "answer": "A",
+      "explanation": "Row 2 lists the edges leaving vertex 2: m[2][1] and m[2][3] are 1, so it prints 1 3. Column 1 lists the edges entering vertex 1: m[0][1] and m[2][1] are 1, so the in-degree is 2. Rows give out-neighbours, columns give in-neighbours.",
+      "why": {
+        "A": "Correct: row 2 gives out-neighbours 1 and 3, and column 1 sums to an in-degree of 2.",
+        "B": "1 is the sum of row 1 (vertex 1's out-degree); the loop adds m[i][1], which is column 1.",
+        "C": "0 is what column 2 holds; the first loop scans row 2 (m[2][j]), not column 2.",
+        "D": "The in-degree 2 is right, but the first loop reads row 2, which has 1s at columns 1 and 3."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ BFS records each vertex's parent and then rebuilds a path. What does it print?",
+      "code": "vector<vector<int>> g = {{1, 2}, {0, 3}, {0, 3, 4}, {1, 2, 6}, {2, 5}, {4, 6}, {3, 5}};\nvector<int> parent(7, -1);\nvector<bool> seen(7, false);\nqueue<int> q;\nseen[0] = true; q.push(0);\nwhile (!q.empty()) {\n    int u = q.front(); q.pop();\n    for (int v : g[u])\n        if (!seen[v]) { seen[v] = true; parent[v] = u; q.push(v); }\n}\nvector<int> path;\nfor (int v = 6; v != -1; v = parent[v]) path.push_back(v);\nreverse(path.begin(), path.end());\nfor (int x : path) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "0 2 3 6",
+        "B": "0 1 3 6",
+        "C": "6 3 1 0",
+        "D": "0 1 3 5 6"
+      },
+      "answer": "B",
+      "explanation": "BFS from 0 visits 1 before 2. When 1 is processed it discovers 3, so parent[3] = 1. Later 2 also sees 3, but 3 is already seen, so parent[3] stays 1. 3 discovers 6, so parent[6] = 3. Following parents from 6 gives 6, 3, 1, 0, and reverse() prints 0 1 3 6.",
+      "why": {
+        "A": "0-2-3-6 is also a shortest path, but parent[3] is set by vertex 1, which is processed before 2.",
+        "B": "Correct: the first discoverer is kept as parent: 6 <- 3 <- 1 <- 0, reversed.",
+        "C": "6 3 1 0 is the order before reverse(); the code reverses the path before printing.",
+        "D": "This path has 4 edges; BFS parents always give a shortest path, here 3 edges."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ union-find code processes edges in order and stops at the first edge that would close a cycle. What does it print?",
+      "code": "vector<int> parent(6);\nfor (int i = 0; i < 6; i++) parent[i] = i;\nfunction<int(int)> find = [&](int x) {\n    return parent[x] == x ? x : parent[x] = find(parent[x]);\n};\nint e[][2] = {{1, 2}, {3, 4}, {2, 3}, {1, 5}, {5, 4}, {4, 1}};\nfor (auto& p : e) {\n    int a = find(p[0]), b = find(p[1]);\n    if (a == b) { cout << p[0] << \" \" << p[1]; break; }\n    parent[a] = b;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "4 1",
+        "B": "2 3",
+        "C": "5 4",
+        "D": "1 5"
+      },
+      "answer": "C",
+      "explanation": "Groups after each edge: {1,2}; {3,4}; 2-3 joins them into {1,2,3,4}; 1-5 adds 5 -> {1,2,3,4,5}. Edge 5-4: both ends are already in the same group, so find gives the same root and it prints 5 4. Edge 4-1 would also close a cycle, but the loop stops first.",
+      "why": {
+        "A": "4-1 would close a cycle too, but it comes after 5-4, and the loop breaks at the first one.",
+        "B": "2-3 joins two different groups ({1,2} and {3,4}), which is a merge, not a cycle.",
+        "C": "Correct: after 1-5, vertices 5 and 4 are already connected, so 5-4 closes the first cycle.",
+        "D": "1-5 brings in vertex 5 for the first time, so it cannot close a cycle."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Bellman-Ford runs on a graph with 6 vertices. How many rounds of relaxing every edge are enough, and what does a change in one extra round show?",
+      "options": {
+        "A": "6 rounds; a change in round 7 shows a negative cycle",
+        "B": "5 rounds; a change in round 6 shows a zero-weight edge",
+        "C": "36 rounds; a later change is just a rounding error",
+        "D": "5 rounds; a change in round 6 shows a negative cycle"
+      },
+      "answer": "D",
+      "explanation": "A shortest path without cycles uses at most V - 1 = 5 edges, and round k fixes all shortest paths of k edges. So 5 rounds are enough. If a 6th round can still lower some distance, a path keeps getting cheaper by going round a loop, which means a negative cycle.",
+      "why": {
+        "A": "V - 1 rounds are enough, not V; the extra check is round V, here round 6.",
+        "B": "A zero-weight edge never causes endless improvement; only a negative total around a loop does.",
+        "C": "The bound is V - 1, not V squared; integer distances have no rounding error.",
+        "D": "Correct: shortest simple paths have at most V - 1 = 5 edges, so a 6th improvement means a negative cycle."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An undirected graph has V = 10,000 vertices and E = 20,000 edges. BFS with an adjacency matrix scans a full row per vertex; with adjacency lists it reads each list entry. About how many neighbour checks does each do?",
+      "options": {
+        "A": "Matrix about 100,000,000; lists about 40,000",
+        "B": "Matrix about 20,000; lists about 10,000",
+        "C": "Matrix about 40,000; lists about 100,000,000",
+        "D": "Both about 30,000, because BFS is O(V + E)"
+      },
+      "answer": "A",
+      "explanation": "With a matrix, each of the V vertices scans a row of V cells: V^2 = 10,000 x 10,000 = 100,000,000 checks. With lists, each undirected edge appears twice, so the lists hold 2E = 40,000 entries. That is why BFS is O(V^2) with a matrix but O(V + E) with lists.",
+      "why": {
+        "A": "Correct: matrix V^2 = 10^8 checks, lists 2E = 40,000 entries.",
+        "B": "The matrix cost depends on V^2, not on E; it scans every cell whether there is an edge or not.",
+        "C": "This swaps the two; lists are the cheap one for a sparse graph like this.",
+        "D": "O(V + E) holds only for adjacency lists; a matrix forces V cells per vertex."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "An undirected graph with 20 vertices has no cycles and exactly 3 connected components. How many edges does it have?",
+      "options": {
+        "A": "19",
+        "B": "17",
+        "C": "18",
+        "D": "23"
+      },
+      "answer": "B",
+      "explanation": "Each component is a tree, and a tree on n_i vertices has n_i - 1 edges. Adding over 3 components: (n1 - 1) + (n2 - 1) + (n3 - 1) = 20 - 3 = 17. In general a forest has V - k edges.",
+      "why": {
+        "A": "19 = V - 1 is the edge count of a single tree; three separate trees need two fewer edges.",
+        "B": "Correct: a forest with V vertices and k trees has V - k = 20 - 3 = 17 edges.",
+        "C": "18 subtracts only 2; each of the 3 trees loses one edge compared with its vertex count.",
+        "D": "23 = V + k adds the components instead of subtracting them."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? ('#' is a wall; moves are up, down, left and right.)",
+      "code": "from collections import deque\ngrid = [\"S#.E\",\n        \".#.#\",\n        \"....\"]\nR, C = len(grid), len(grid[0])\ndist = {(0, 0): 0}\nq = deque([(0, 0)])\nwhile q:\n    r, c = q.popleft()\n    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n        nr, nc = r + dr, c + dc\n        if 0 <= nr < R and 0 <= nc < C and grid[nr][nc] != '#' and (nr, nc) not in dist:\n            dist[(nr, nc)] = dist[(r, c)] + 1\n            q.append((nr, nc))\nprint(dist[(0, 3)])",
+      "lang": "python",
+      "options": {
+        "A": "3",
+        "B": "8",
+        "C": "7",
+        "D": "5"
+      },
+      "answer": "C",
+      "explanation": "The wall column blocks the direct way, so the path goes down and round: (1,0), (2,0), (2,1), (2,2), (1,2), (0,2), (0,3). That is 7 moves. BFS on a grid gives the fewest moves because every move has the same cost.",
+      "why": {
+        "A": "3 is the straight-line column distance; the '#' cells block that route.",
+        "B": "8 counts the cells on the path including S; dist counts moves, and S has distance 0.",
+        "C": "Correct: the shortest way round the wall takes 7 moves.",
+        "D": "5 would need a gap in the wall column; column 1 is blocked in rows 0 and 1, so the path must use row 2."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code runs DFS from vertex 2 on a directed graph and counts the vertices it reaches. What does it print?",
+      "code": "vector<vector<int>> g = {{1}, {2}, {3}, {1, 5}, {0}, {}};   // directed\nvector<bool> vis(6, false);\nint reached = 0;\nfunction<void(int)> dfs = [&](int u) {\n    vis[u] = true; reached++;\n    for (int v : g[u]) if (!vis[v]) dfs(v);\n};\ndfs(2);\ncout << reached;",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "3",
+        "C": "2",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "Follow the arrows only. From 2: 2 -> 3, 3 -> 1 and 3 -> 5, 1 -> 2 (already visited). So it reaches 2, 3, 1 and 5: count 4. Vertices 0 and 4 can reach the others, but nothing points back to them from 2's side.",
+      "why": {
+        "A": "6 treats edges as two-way; following the arrows from 2 never leads to 0 or 4.",
+        "B": "The start vertex counts too, because reached++ runs inside dfs(2).",
+        "C": "DFS keeps going past direct neighbours: from 3 it also reaches 1 and 5.",
+        "D": "Correct: following arrows from 2 reaches 2, 3, 1 and 5."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A town has several fire stations. Every road takes the same time to drive. For each house you need the number of roads to the nearest station. Which approach fits best?",
+      "options": {
+        "A": "One BFS that starts with all stations in the queue at distance 0",
+        "B": "A separate BFS from each house, stopping at the first station",
+        "C": "One DFS from any station, using each house's depth as its distance",
+        "D": "Floyd-Warshall on the whole map, then the minimum of each row"
+      },
+      "answer": "A",
+      "explanation": "Put every station in the queue at distance 0 and run one BFS (multi-source BFS). Each house is first reached from its nearest station, in O(V + E) total. One BFS per house costs O(V(V + E)), DFS depth is not a shortest distance, and Floyd-Warshall is O(V^3).",
+      "why": {
+        "A": "Correct: a multi-source BFS gives every house its nearest-station distance in one O(V + E) pass.",
+        "B": "This gives correct answers but repeats a whole BFS per house, about V times more work.",
+        "C": "DFS depth depends on the path DFS happens to take, so it is not the shortest distance.",
+        "D": "Floyd-Warshall is correct but O(V^3), far too slow when one BFS does the job."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ BFS marks a vertex as visited only when it is taken out of the queue. What does it print?",
+      "code": "vector<vector<int>> g = {{1, 2}, {0, 3}, {0, 3}, {1, 2}};\nvector<bool> vis(4, false);\nqueue<int> q;\nq.push(0);\nint pops = 0;\nwhile (!q.empty()) {\n    int u = q.front(); q.pop(); pops++;\n    if (vis[u]) continue;\n    vis[u] = true;\n    for (int v : g[u]) if (!vis[v]) q.push(v);\n}\ncout << pops;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "8",
+        "D": "6"
+      },
+      "answer": "B",
+      "explanation": "Queue [0]. Pop 0 (1), mark, push 1 and 2. Pop 1 (2), mark, push 3. Pop 2 (3), mark, push 3 again because 3 is not marked yet. Pop 3 (4), mark. Pop 3 (5), already visited, skip. pops = 5. Marking when pushing would stop the duplicate and give 4.",
+      "why": {
+        "A": "4 is what you get when vertices are marked as they are pushed, which stops 3 being added twice.",
+        "B": "Correct: vertex 3 enters the queue twice, so there are 5 pops.",
+        "C": "8 is the total number of list entries; a neighbour is pushed only while it is still unmarked.",
+        "D": "Vertex 0 is marked before 1 and 2 are processed, so it is never pushed again."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Dijkstra has just removed vertex u with dist[u] = 7. Currently dist[v] = 12, and edge u -> v has weight 3. What happens to dist[v]?",
+      "options": {
+        "A": "It stays 12, since v was already reached by another path",
+        "B": "It becomes 3, the weight of the edge from u on its own",
+        "C": "It drops to 10, and v is queued again with the new value",
+        "D": "It becomes 15, since the weight 3 is added to the old 12"
+      },
+      "answer": "C",
+      "explanation": "Relaxation checks whether going through u is cheaper: dist[u] + w = 7 + 3 = 10 < 12, so dist[v] becomes 10 and v goes back into the priority queue with key 10. Being reached earlier does not fix a vertex's distance; only removal from the queue does.",
+      "why": {
+        "A": "A vertex's distance is final only when it is removed from the queue; until then a cheaper path replaces it.",
+        "B": "The distance is measured from the source, so dist[u] must be added to the edge weight.",
+        "C": "Correct: 7 + 3 = 10 beats 12, so the distance is relaxed to 10.",
+        "D": "Relaxation adds the weight to dist[u], not to dist[v]."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ BFS forgets to mark the start vertex. What does it print?",
+      "code": "vector<vector<int>> g = {{1, 2}, {0, 2}, {0, 1}};\nvector<bool> seen(3, false);\nqueue<int> q;\nq.push(0);                       // seen[0] is never set to true\nwhile (!q.empty()) {\n    int u = q.front(); q.pop();\n    cout << u << \" \";\n    for (int v : g[u])\n        if (!seen[v]) { seen[v] = true; q.push(v); }\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 1 2",
+        "B": "0 1 0 2",
+        "C": "0 1 2 0 1 2",
+        "D": "0 1 2 0"
+      },
+      "answer": "D",
+      "explanation": "Pop 0, print, push 1 and 2 (both marked). Pop 1, print; neighbour 0 is not marked, so it is marked and pushed. Pop 2, print; 0 and 1 are marked. Pop 0, print; nothing new. Output 0 1 2 0: the start is visited twice, then the loop ends because 0 is now marked.",
+      "why": {
+        "A": "0 1 2 is the correct BFS output, which needs seen[0] = true before the loop.",
+        "B": "Vertex 2 was pushed before vertex 1 added 0 again, so 2 is printed before the second 0.",
+        "C": "After 0 is pushed the second time it is marked, so it cannot be added a third time.",
+        "D": "Correct: 0 is pushed again once by vertex 1, then marked, so it prints twice."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Undirected edges: A-B, A-C, B-D, C-D, C-E, D-F. Neighbours may be taken in any order. Which sequence is a valid BFS order starting at A?",
+      "options": {
+        "A": "A C B E D F",
+        "B": "A B C E D F",
+        "C": "A C E B D F",
+        "D": "A B D F C E"
+      },
+      "answer": "A",
+      "explanation": "Levels from A: {B, C} at 1, {D, E} at 2, {F} at 3. If C is taken first, C can add E before D, and then B adds nothing new, so A C B E D F works. If B is first, B adds D before C adds E, so D must come before E. E (level 2) can never come before B (level 1).",
+      "why": {
+        "A": "Correct: taking C first queues E and D (in either order) before B adds nothing new.",
+        "B": "With B first, B queues D before C queues E, so D must come before E.",
+        "C": "E is at level 2 and B at level 1; BFS finishes level 1 before any level-2 vertex.",
+        "D": "Going A, B, D, F is a depth-first path; BFS must visit C (level 1) before D."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Undirected edges: A-B, A-C, B-D, C-D, C-E, D-F. Neighbours may be taken in any order. Which sequence is a valid DFS order starting at A?",
+      "options": {
+        "A": "A B C D E F",
+        "B": "A C E D B F",
+        "C": "A C D E B F",
+        "D": "A B D F E C"
+      },
+      "answer": "B",
+      "explanation": "DFS must move to an unvisited neighbour of the current vertex, or back up. A C E D B F: A -> C -> E (dead end, back to C) -> D -> B (dead end, back to D) -> F. Every step follows an edge from the deepest vertex that still has unvisited neighbours.",
+      "why": {
+        "A": "From B the next vertex must be D (B's only unvisited neighbour); C is not adjacent to B.",
+        "B": "Correct: each new vertex is a neighbour of the deepest vertex that still has unvisited neighbours.",
+        "C": "At D the unvisited neighbours are B and F; DFS must take one of them before backing up to C for E.",
+        "D": "After F it backs up to D, whose unvisited neighbour is C; E is adjacent only to C, so C must come first."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A DAG has the edges A -> B, A -> C, B -> D and C -> D, plus a fifth vertex E with no edges. How many different topological orders does it have?",
+      "options": {
+        "A": "2",
+        "B": "5",
+        "C": "10",
+        "D": "24"
+      },
+      "answer": "C",
+      "explanation": "Without E the orders are A B C D and A C B D: 2 orders. E has no constraints, so it can go in any of the 5 positions in each of them. Total 2 x 5 = 10.",
+      "why": {
+        "A": "2 counts only the B/C swap and forgets that E can be placed anywhere.",
+        "B": "5 counts the places for E but forgets that B and C can swap.",
+        "C": "Correct: 2 orders of A, B, C, D, times 5 places for the free vertex E.",
+        "D": "24 = 4! ignores the edges, which force A first and D after B and C."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ Dijkstra (array version) never changes a vertex once it is done. The graph has one negative edge, 2 -> 1 with weight -5. What does it print?",
+      "code": "int n = 4, INF = 1000000000;\nvector<vector<pair<int,int>>> g(n);   // directed, {to, weight}\ng[0] = {{1, 1}, {2, 4}};\ng[1] = {{3, 1}};\ng[2] = {{1, -5}};\nvector<int> d(n, INF);\nvector<bool> done(n, false);\nd[0] = 0;\nfor (int k = 0; k < n; k++) {\n    int u = -1;\n    for (int i = 0; i < n; i++)\n        if (!done[i] && (u == -1 || d[i] < d[u])) u = i;\n    done[u] = true;\n    for (auto [v, w] : g[u])\n        if (!done[v] && d[u] + w < d[v]) d[v] = d[u] + w;\n}\ncout << d[1] << \" \" << d[3];",
+      "lang": "cpp",
+      "options": {
+        "A": "-1 0",
+        "B": "-1 2",
+        "C": "1 0",
+        "D": "1 2"
+      },
+      "answer": "D",
+      "explanation": "Order of settling: 0 (d 0) sets d[1] = 1, d[2] = 4. 1 (d 1) sets d[3] = 2. 3 (d 2). 2 (d 4): the edge 2 -> 1 would give 4 - 5 = -1, but 1 is already done, so it is ignored. Output 1 2. The true shortest distances are -1 and 0, which is why Dijkstra needs non-negative weights.",
+      "why": {
+        "A": "-1 0 are the true shortest distances (as Bellman-Ford finds), but this code never revisits a done vertex.",
+        "B": "The !done[v] test blocks the update of vertex 1, so d[1] stays 1.",
+        "C": "d[3] can only improve through vertex 1, which never changes, so d[3] stays 2.",
+        "D": "Correct: vertex 1 was finalised before the cheaper path through the negative edge was found."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code runs Floyd-Warshall on a directed graph. What does it print?",
+      "code": "const int INF = 999;\nint d[4][4];\nfor (int i = 0; i < 4; i++)\n    for (int j = 0; j < 4; j++) d[i][j] = (i == j) ? 0 : INF;\nd[0][1] = 3; d[1][2] = 1; d[2][3] = 2; d[0][3] = 10; d[3][0] = 4;   // directed\nfor (int k = 0; k < 4; k++)\n    for (int i = 0; i < 4; i++)\n        for (int j = 0; j < 4; j++)\n            if (d[i][k] + d[k][j] < d[i][j]) d[i][j] = d[i][k] + d[k][j];\ncout << d[0][3] << \" \" << d[3][2];",
+      "lang": "cpp",
+      "options": {
+        "A": "6 8",
+        "B": "10 8",
+        "C": "6 999",
+        "D": "10 999"
+      },
+      "answer": "A",
+      "explanation": "d[0][3]: the direct edge costs 10, but 0 -> 1 -> 2 -> 3 costs 3 + 1 + 2 = 6. d[3][2]: there is no direct edge, but 3 -> 0 -> 1 -> 2 costs 4 + 3 + 1 = 8. Floyd-Warshall tries every vertex as an intermediate, so it finds both.",
+      "why": {
+        "A": "Correct: 0-1-2-3 costs 6 and 3-0-1-2 costs 8.",
+        "B": "10 is the direct edge; the path through 1 and 2 is cheaper and replaces it.",
+        "C": "999 means 'no path', but 3 can reach 2 by going through 0 and 1.",
+        "D": "These are only the direct edges; the algorithm improves both values through intermediate vertices."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A firm has 400 depots with roads between most pairs. Some roads have negative costs (rebates) but there is no negative cycle. It needs the cheapest cost between every pair of depots. Which choice fits best?",
+      "options": {
+        "A": "Dijkstra from every depot, since it handles any weight",
+        "B": "Floyd-Warshall, about 400^3 = 64 million steps",
+        "C": "BFS from every depot, since each road is just one link",
+        "D": "Prim's algorithm, since the cheapest tree has every cost"
+      },
+      "answer": "B",
+      "explanation": "This is all-pairs shortest paths on a dense graph with negative edges. Floyd-Warshall handles negative edges (without negative cycles) and costs V^3 = 400^3 = 64,000,000 simple steps, which is fast. Dijkstra is wrong with negative edges, BFS ignores weights, and an MST does not give shortest paths.",
+      "why": {
+        "A": "Dijkstra can give wrong answers when an edge is negative, so running it from every depot is unsafe.",
+        "B": "Correct: Floyd-Warshall solves all pairs, allows negative edges and costs 64 million steps here.",
+        "C": "BFS counts roads, not costs, so it ignores the weights entirely.",
+        "D": "An MST minimises the total of the tree, not each pair's path; tree paths can be far from shortest."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An undirected social graph has 1,000,000 users and 5,000,000 friendships, stored as adjacency lists. How many entries do all the lists hold together, and what is the Big-O time of one full BFS?",
+      "options": {
+        "A": "5 million entries; O(V + E)",
+        "B": "10 million entries; O(V^2)",
+        "C": "10 million entries; O(V + E)",
+        "D": "1 million entries; O(E log V)"
+      },
+      "answer": "C",
+      "explanation": "Each friendship {u, v} is stored in both u's and v's list, so the lists hold 2 x 5,000,000 = 10,000,000 entries. BFS looks at each vertex once and each list entry once: O(V + 2E), which is O(V + E), about 11 million steps.",
+      "why": {
+        "A": "5 million counts each friendship once; an undirected edge sits in two lists.",
+        "B": "O(V^2) is BFS with an adjacency matrix; with lists it is O(V + E).",
+        "C": "Correct: 2E = 10 million entries, and BFS on lists is O(V + E).",
+        "D": "1 million is the vertex count, and O(E log V) is Dijkstra with a heap, not BFS."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A road graph has 100,000 junctions. An adjacency matrix uses 1 byte per cell. About how much memory does the matrix need?",
+      "options": {
+        "A": "About 100 KB",
+        "B": "About 1 GB",
+        "C": "About 200 KB",
+        "D": "About 10 GB"
+      },
+      "answer": "D",
+      "explanation": "The matrix has V x V = 100,000 x 100,000 = 10^10 cells. At 1 byte each that is 10^10 bytes, about 10 GB. Road graphs are sparse (each junction has only a few roads), so adjacency lists would need only a few megabytes.",
+      "why": {
+        "A": "100 KB is V bytes, one byte per junction; the matrix needs a whole row per junction.",
+        "B": "1 GB is 10^9 bytes, a factor of 10 too small; 10^5 squared is 10^10.",
+        "C": "200 KB is 2V bytes, closer to a list size; a matrix grows with V squared.",
+        "D": "Correct: 10^10 cells x 1 byte = 10^10 bytes, about 10 GB."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which directed graph on the vertices A, B, C and D is strongly connected?",
+      "options": {
+        "A": "A -> B, B -> C, C -> D, D -> A",
+        "B": "A -> B, B -> C, C -> D, A -> D",
+        "C": "A -> B, B -> A, C -> D, D -> C",
+        "D": "A -> B, A -> C, A -> D, D -> A"
+      },
+      "answer": "A",
+      "explanation": "Strongly connected means every vertex can reach every other vertex by following arrows. A -> B -> C -> D -> A is one directed cycle through all four vertices, so any vertex can go round to any other. In the others some vertex cannot get back.",
+      "why": {
+        "A": "Correct: the single directed cycle lets every vertex reach every other one.",
+        "B": "Nothing points back into A, so B, C and D can never reach A.",
+        "C": "This is two separate pairs; there is no arrow between {A, B} and {C, D}.",
+        "D": "B and C have no outgoing edges, so they cannot reach anyone."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code counts edges that lead to an already visited vertex (other than the parent) during an undirected DFS. The graph has 5 vertices and 6 edges, all connected. What does it print?",
+      "code": "vector<vector<int>> g(5);\nauto add = [&](int a, int b) { g[a].push_back(b); g[b].push_back(a); };\nadd(0, 1); add(1, 2); add(2, 0); add(2, 3); add(3, 4); add(4, 2);\nvector<bool> vis(5, false);\nint extra = 0;\nfunction<void(int, int)> dfs = [&](int u, int parent) {\n    vis[u] = true;\n    for (int v : g[u]) {\n        if (!vis[v]) dfs(v, u);\n        else if (v != parent) extra++;     // edge to an already visited vertex\n    }\n};\ndfs(0, -1);\ncout << extra;",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "6",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": "A connected graph needs 4 tree edges for 5 vertices, so 6 - 4 = 2 edges are non-tree edges (they close the cycles 0-1-2 and 2-3-4). Each non-tree edge is seen twice: once from the deeper vertex and once from the ancestor when it reaches that edge in its own list. So extra = 2 x 2 = 4.",
+      "why": {
+        "A": "There are 2 non-tree edges, but an undirected edge sits in both lists, so the code counts each one twice.",
+        "B": "Correct: 2 non-tree edges, each counted once from each end, give 4.",
+        "C": "6 is the total number of edges; tree edges lead to unvisited vertices and are not counted.",
+        "D": "There are two cycles (0-1-2 and 2-3-4), and each is counted from both ends."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What is the largest number of edges a directed acyclic graph (DAG) on 7 vertices can have?",
+      "options": {
+        "A": "42",
+        "B": "6",
+        "C": "21",
+        "D": "49"
+      },
+      "answer": "C",
+      "explanation": "Put the vertices in a topological order v1, ..., v7. Every edge must go from an earlier vertex to a later one, so each pair can carry at most one edge, in the forward direction. That gives at most 7 x 6 / 2 = 21 edges, and taking every forward pair reaches it.",
+      "why": {
+        "A": "42 = 7 x 6 allows both u -> v and v -> u, which together form a cycle.",
+        "B": "6 = n - 1 is the minimum for a connected tree, not the maximum for a DAG.",
+        "C": "Correct: at most one forward edge per pair: 7 x 6 / 2 = 21.",
+        "D": "49 = 7 x 7 includes self-loops, which are cycles of length 1."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What is the largest number of edges a simple undirected graph on 6 vertices can have while still being disconnected?",
+      "options": {
+        "A": "15",
+        "B": "14",
+        "C": "5",
+        "D": "10"
+      },
+      "answer": "D",
+      "explanation": "To have the most edges while disconnected, cut off a single vertex and make the other 5 a complete graph: 5 x 4 / 2 = 10 edges. In general the answer is (n - 1)(n - 2) / 2. Any 11th edge would have to touch the isolated vertex and connect it.",
+      "why": {
+        "A": "15 is the complete graph on 6 vertices, which is connected.",
+        "B": "Removing one edge from the complete graph leaves it connected; you must remove all 5 edges at one vertex.",
+        "C": "5 = n - 1 is the fewest edges for a connected graph, not the most for a disconnected one.",
+        "D": "Correct: an isolated vertex plus a complete graph on 5 vertices gives 10 edges."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "In a connected weighted graph all edge weights are different. Edge e is the heaviest edge on some cycle. What can you say about e?",
+      "options": {
+        "A": "It is in no minimum spanning tree of the graph",
+        "B": "It is in every minimum spanning tree of the graph",
+        "C": "It is in the MST only if Prim starts at one of its ends",
+        "D": "It is in the MST only if the cycle has an odd length"
+      },
+      "answer": "A",
+      "explanation": "This is the cycle property. Suppose an MST used e. Removing e splits the tree in two, and the rest of the cycle must contain another edge crossing between the two parts. That edge is lighter, so swapping it in gives a cheaper spanning tree, which is impossible. So e is in no MST.",
+      "why": {
+        "A": "Correct: the cycle property says the unique heaviest edge on a cycle is never in an MST.",
+        "B": "That is the cut property's conclusion for the lightest edge across a cut, not the heaviest edge on a cycle.",
+        "C": "With distinct weights the MST is unique, so Prim gives the same tree from any start.",
+        "D": "Cycle length plays no part; only which edge is heaviest on the cycle matters."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Dijkstra must run on a dense graph with V = 5,000 and E of about 12,500,000. Which implementation is faster, and why?",
+      "options": {
+        "A": "The binary-heap version, O(E log V), about 12.5 million steps",
+        "B": "The simple array version, O(V^2), about 25 million steps",
+        "C": "The binary-heap version, because a heap is always faster",
+        "D": "Both are the same, because each edge is relaxed exactly once"
+      },
+      "answer": "B",
+      "explanation": "Array version: V^2 = 5,000^2 = 25,000,000 steps. Heap version: E log V = 12,500,000 x log2(5,000), about 12,500,000 x 12.3, roughly 154 million steps. For dense graphs (E close to V^2) the simple O(V^2) version wins; the heap wins on sparse graphs.",
+      "why": {
+        "A": "This forgets the log V factor: 12.5 million x about 12.3 is roughly 154 million.",
+        "B": "Correct: 25 million steps beats about 154 million for the heap version on this dense graph.",
+        "C": "A heap helps only when E is much smaller than V^2; here E is about V^2 / 2.",
+        "D": "Both relax each edge once, but finding the next vertex costs differently: V scans vs log V heap operations per edge."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code runs Kahn's algorithm on a directed graph and reports a cycle if not every vertex is output. What does it print?",
+      "code": "int n = 5;\nvector<vector<int>> g = {{1}, {2}, {3}, {1, 4}, {}};   // directed\nvector<int> indeg(n, 0);\nfor (auto& adj : g) for (int v : adj) indeg[v]++;\nqueue<int> q;\nfor (int i = 0; i < n; i++) if (indeg[i] == 0) q.push(i);\nint done = 0;\nwhile (!q.empty()) {\n    int u = q.front(); q.pop(); done++;\n    for (int v : g[u]) if (--indeg[v] == 0) q.push(v);\n}\ncout << done << (done < n ? \" cycle\" : \" no cycle\");",
+      "lang": "cpp",
+      "options": {
+        "A": "2 cycle",
+        "B": "5 no cycle",
+        "C": "1 cycle",
+        "D": "0 cycle"
+      },
+      "answer": "C",
+      "explanation": "In-degrees: 0:0, 1:2 (from 0 and 3), 2:1, 3:1, 4:1. Only 0 starts in the queue. Removing 0 drops 1 to in-degree 1, not 0. Now the queue is empty: 1, 2, 3 wait on each other in the cycle 1 -> 2 -> 3 -> 1, and 4 waits on 3. done = 1 < 5, so it prints 1 cycle.",
+      "why": {
+        "A": "Vertex 4 is not on the cycle, but its only incoming edge comes from 3, which is stuck, so 4 is never output.",
+        "B": "Kahn's algorithm cannot output vertices on a cycle, because their in-degrees never reach 0.",
+        "C": "Correct: only vertex 0 ever reaches in-degree 0; everything else is stuck behind the cycle.",
+        "D": "Vertex 0 has in-degree 0 from the start, so it is output before the algorithm gets stuck."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "In this C++ DFS the visited mark is set after the loop. What happens when dfs(0) runs on an undirected graph containing the edge 0-1?",
+      "code": "void dfs(int u) {\n    for (int v : g[u])\n        if (!vis[v]) dfs(v);\n    vis[u] = true;          // marked too late\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It visits 0 and then 1 once each, just like a correct DFS",
+        "B": "It visits the vertices in postorder and then stops normally",
+        "C": "It fails to compile, because vis must be set before the loop",
+        "D": "0 and 1 call each other endlessly until the stack overflows"
+      },
+      "answer": "D",
+      "explanation": "dfs(0) sees 1 unvisited and calls dfs(1). dfs(1) sees 0, which is still unmarked because its mark comes after the loop, so it calls dfs(0) again, and so on. The recursion never ends until the call stack overflows and the program crashes. A DFS must mark a vertex before it explores the neighbours.",
+      "why": {
+        "A": "A correct DFS marks u first; here the mark comes too late to stop the call back to 0.",
+        "B": "Moving the mark to the end does not give postorder; it removes the check that stops revisits.",
+        "C": "The code is valid C++; where the assignment goes is a logic error, not a syntax error.",
+        "D": "Correct: neither vertex is marked before recursing, so 0 and 1 keep calling each other."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ BFS also counts the number of different shortest paths from vertex 0. What does it print?",
+      "code": "vector<vector<int>> g(7);\nauto add = [&](int a, int b) { g[a].push_back(b); g[b].push_back(a); };\nadd(0, 1); add(0, 2); add(1, 3); add(2, 3);\nadd(3, 4); add(3, 5); add(4, 6); add(5, 6);\nvector<int> dist(7, -1), ways(7, 0);\nqueue<int> q;\ndist[0] = 0; ways[0] = 1; q.push(0);\nwhile (!q.empty()) {\n    int u = q.front(); q.pop();\n    for (int v : g[u]) {\n        if (dist[v] == -1) { dist[v] = dist[u] + 1; q.push(v); }\n        if (dist[v] == dist[u] + 1) ways[v] += ways[u];\n    }\n}\ncout << ways[6];",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "2",
+        "C": "1",
+        "D": "8"
+      },
+      "answer": "A",
+      "explanation": "ways[v] adds ways[u] for every u one level closer. Level 1: 1 and 2 have 1 way each. Vertex 3 gets 1 + 1 = 2. Vertices 4 and 5 each get 2 (from 3). Vertex 6 gets 2 + 2 = 4. The shortest paths are 0-{1 or 2}-3-{4 or 5}-6: 2 x 2 = 4.",
+      "why": {
+        "A": "Correct: two choices before 3 and two choices after it give 2 x 2 = 4 shortest paths.",
+        "B": "2 counts only one of the two diamonds; the choice between 4 and 5 doubles it again.",
+        "C": "1 is the number of parents plain BFS keeps; this code adds counts from every vertex on the level before.",
+        "D": "8 would need three independent two-way choices; there are only two."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A graph has the 4-cycle 0-1-2-3-0 and one more edge 2-4. Adding which single edge keeps the graph bipartite?",
+      "options": {
+        "A": "0-2",
+        "B": "0-4",
+        "C": "1-3",
+        "D": "1-4"
+      },
+      "answer": "B",
+      "explanation": "2-colour it: 0 red, 1 blue, 2 red, 3 blue, and 4 blue (it is next to red 2). An edge keeps the graph bipartite only if it joins a red and a blue vertex. 0-4 joins red and blue. 0-2 and 1-3 are diagonals of the 4-cycle (same colour), and 1-4 joins two blues, making the odd cycle 1-2-4-1.",
+      "why": {
+        "A": "0 and 2 are both red; the edge makes the triangle 0-1-2.",
+        "B": "Correct: 0 and 4 have different colours, so no odd cycle is formed.",
+        "C": "1 and 3 are both blue; the edge makes the triangle 1-2-3.",
+        "D": "1 and 4 are both blue; the edge makes the triangle 1-2-4."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "In Java, ArrayDeque can serve BFS (offer/poll) and DFS (push/pop). What does this Java code print?",
+      "code": "ArrayDeque<Integer> d = new ArrayDeque<>();\nd.push(1);\nd.push(2);\nd.offer(3);\nd.push(4);\nStringBuilder sb = new StringBuilder();\nwhile (!d.isEmpty()) sb.append(d.poll());\nSystem.out.println(sb);",
+      "lang": "java",
+      "options": {
+        "A": "1234",
+        "B": "4321",
+        "C": "4213",
+        "D": "3124"
+      },
+      "answer": "C",
+      "explanation": "push adds at the FRONT, offer adds at the BACK, and poll removes from the FRONT. push(1): [1]. push(2): [2, 1]. offer(3): [2, 1, 3]. push(4): [4, 2, 1, 3]. Polling from the front gives 4, 2, 1, 3. Mixing the two styles on one deque mixes stack and queue order.",
+      "why": {
+        "A": "1234 treats push like offer; push puts the item at the front, not the back.",
+        "B": "4321 treats offer like push; offer puts 3 at the back, so it comes out last.",
+        "C": "Correct: the deque ends as [4, 2, 1, 3] and poll takes from the front.",
+        "D": "3124 reads the deque from the back; poll removes from the front (head)."
+      },
+      "topic": "Graphs and traversals"
+    },
+    {
+      "id": "s12-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code does an iterative DFS and pushes neighbours in reversed order. What does it print?",
+      "code": "g = {1: [2, 3], 2: [4], 3: [4, 5], 4: [6], 5: [6], 6: []}\nstack, seen, out = [1], set(), []\nwhile stack:\n    u = stack.pop()\n    if u in seen:\n        continue\n    seen.add(u)\n    out.append(u)\n    for v in reversed(g[u]):\n        if v not in seen:\n            stack.append(v)\nprint(out)",
+      "lang": "python",
+      "options": {
+        "A": "[1, 3, 5, 6, 4, 2]",
+        "B": "[1, 2, 3, 4, 5, 6]",
+        "C": "[1, 2, 4, 3, 5, 6]",
+        "D": "[1, 2, 4, 6, 3, 5]"
+      },
+      "answer": "D",
+      "explanation": "Pushing reversed puts the first neighbour on top, so the order matches recursive DFS. Pop 1, push 3, 2. Pop 2, push 4. Pop 4, push 6. Pop 6. Pop 3, push 5 (4 is seen). Pop 5 (6 is seen). Result [1, 2, 4, 6, 3, 5].",
+      "why": {
+        "A": "This is the order without reversed(): the last neighbour (3) would be taken first.",
+        "B": "[1, 2, 3, 4, 5, 6] is the BFS order, which needs a queue.",
+        "C": "DFS goes on from 4 to 6 before backing up to 3; it does not wait for 6's other parent 5.",
+        "D": "Correct: reversed() makes the stack take 2 before 3, giving the recursive DFS order."
+      },
+      "topic": "Graphs and traversals"
+    }
+  ]
+}

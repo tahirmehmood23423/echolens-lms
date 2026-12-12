@@ -1,0 +1,1488 @@
+{
+  "course": "DS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s07-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A sorting algorithm needs only about n steps when its input is already nearly sorted, but about n² steps on random input. Which property does this describe?",
+      "options": {
+        "A": "Adaptive",
+        "B": "Stable",
+        "C": "In-place",
+        "D": "Comparison-based"
+      },
+      "answer": "A",
+      "explanation": "An adaptive sort takes advantage of order that is already in the input, so it finishes faster on nearly sorted data. Insertion sort and early-exit bubble sort are adaptive: on sorted input they do about n - 1 comparisons. Stability, in-place and comparison-based describe other things (equal keys, memory, how decisions are made).",
+      "why": {
+        "A": "Correct: running faster on nearly sorted input is the meaning of adaptive.",
+        "B": "Stable means equal keys keep their order; it says nothing about speed.",
+        "C": "In-place is about using O(1) extra memory, not about input order.",
+        "D": "Comparison-based describes how the sort decides, not how fast it adapts."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ code runs ONE pass of bubble sort. What does it print?",
+      "code": "int a[] = {6, 2, 9, 1, 5};\nint n = 5;\nfor (int j = 0; j < n - 1; j++)\n    if (a[j] > a[j + 1]) swap(a[j], a[j + 1]);\nfor (int i = 0; i < n; i++) cout << a[i] << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "1 2 5 6 9",
+        "B": "2 6 1 5 9",
+        "C": "1 2 9 6 5",
+        "D": "2 6 9 1 5"
+      },
+      "answer": "B",
+      "explanation": "Compare each neighbour pair once from left to right: (6,2) swap -> 2 6 9 1 5; (6,9) no swap; (9,1) swap -> 2 6 1 9 5; (9,5) swap -> 2 6 1 5 9. One pass only carries the largest value, 9, to the end; the rest is not yet sorted.",
+      "why": {
+        "A": "A single pass does not sort the whole array; more passes are needed.",
+        "B": "Correct: one pass moves 9 to the end and gives 2 6 1 5 9.",
+        "C": "Moving the minimum to the front is one pass of selection sort, not bubble sort.",
+        "D": "The pass does not stop after the first swap; it checks every neighbour pair."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Selection sort (find the minimum of the unsorted part and swap it to the front) is run on {29, 10, 14, 37, 13}. What is the array after the first TWO passes?",
+      "options": {
+        "A": "10 29 14 37 13",
+        "B": "10 13 29 14 37",
+        "C": "10 13 14 37 29",
+        "D": "10 13 14 29 37"
+      },
+      "answer": "C",
+      "explanation": "Pass 1: the minimum of the whole array is 10 (index 1); swap it with index 0 -> 10 29 14 37 13. Pass 2: the minimum of {29, 14, 37, 13} is 13 (index 4); swap it with index 1 -> 10 13 14 37 29. Selection sort swaps; it does not shift the other elements along.",
+      "why": {
+        "A": "This is the array after only one pass; the second pass places 13.",
+        "B": "This shifts 29, 14 and 37 right as insertion sort would; selection sort swaps 13 with 29.",
+        "C": "Correct: 10 and then 13 are swapped into the first two places.",
+        "D": "Two passes fix only the first two positions; 37 and 29 are not yet in order."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ insertion sort is stopped early (the outer loop runs only for i = 1 and i = 2). What does it print?",
+      "code": "int a[] = {7, 3, 5, 1, 9};\nfor (int i = 1; i < 3; i++) {\n    int key = a[i], j = i - 1;\n    while (j >= 0 && a[j] > key) { a[j + 1] = a[j]; j--; }\n    a[j + 1] = key;\n}\nfor (int x : a) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "3 7 5 1 9",
+        "B": "1 3 5 7 9",
+        "C": "3 5 1 7 9",
+        "D": "3 5 7 1 9"
+      },
+      "answer": "D",
+      "explanation": "i = 1: key = 3; 7 > 3 so 7 shifts right; 3 goes to index 0 -> 3 7 5 1 9. i = 2: key = 5; 7 > 5 shifts right, 3 > 5 is false so stop; 5 goes to index 1 -> 3 5 7 1 9. Only the first three elements form the sorted prefix; 1 and 9 are untouched.",
+      "why": {
+        "A": "This is the state after i = 1 only; i = 2 also inserts 5 before 7.",
+        "B": "Sorting everything needs i to reach 4; the loop stops at i = 2.",
+        "C": "1 is at index 3, which the loop never reaches, so it cannot move left.",
+        "D": "Correct: after two insertions the prefix 3 5 7 is sorted and 1 9 are untouched."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "The early-exit version of bubble sort runs in O(n) on an array that is already sorted. What makes this possible?",
+      "options": {
+        "A": "A flag that ends the sort after a pass with no swaps",
+        "B": "Comparing only the first and last elements of the array",
+        "C": "Swapping elements that are two positions apart",
+        "D": "Starting each inner loop from the end of the array"
+      },
+      "answer": "A",
+      "explanation": "On sorted input the first pass makes n - 1 comparisons and no swaps. A swapped flag that is still false at the end of the pass proves every neighbour pair is in order, so the sort stops. Total work is n - 1 comparisons, which is O(n). Without the flag bubble sort always does all n - 1 passes, O(n²).",
+      "why": {
+        "A": "Correct: a pass with no swaps proves the array is sorted, so the loop stops.",
+        "B": "Checking only two elements cannot prove that the middle is in order.",
+        "C": "Gaps larger than 1 belong to Shell sort, not to early-exit bubble sort.",
+        "D": "Changing the direction of the loop does not let it stop any earlier."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which recurrence describes the running time of merge sort on n elements?",
+      "options": {
+        "A": "T(n) = T(n/2) + O(1)",
+        "B": "T(n) = 2T(n/2) + O(n)",
+        "C": "T(n) = T(n - 1) + O(n)",
+        "D": "T(n) = 2T(n/2) + O(1)"
+      },
+      "answer": "B",
+      "explanation": "Merge sort makes two recursive calls on halves, which is 2T(n/2), and then merges the two sorted halves, which touches every element once, O(n). The tree has log₂ n levels and each level costs n, so T(n) = O(n log n).",
+      "why": {
+        "A": "One half-size call with constant work is binary search, which gives O(log n).",
+        "B": "Correct: two half-size calls plus a linear merge.",
+        "C": "One call on n - 1 elements is the quick sort worst case, which gives O(n²).",
+        "D": "The merge step is not constant time; it must touch all n elements."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Counting sort is used on n integers whose values all lie between 0 and k. How much memory does its count array need?",
+      "options": {
+        "A": "O(1)",
+        "B": "O(log n)",
+        "C": "O(k)",
+        "D": "O(n²)"
+      },
+      "answer": "C",
+      "explanation": "The count array has one slot for every possible value 0, 1, ..., k, so its size is k + 1, which is O(k). It does not depend on how many items there are. This is why counting sort is only practical when the range k is small.",
+      "why": {
+        "A": "Counting sort is not in-place; it needs a slot for every possible value.",
+        "B": "log n is the recursion depth of merge or quick sort, not a count array size.",
+        "C": "Correct: one counter per possible value gives k + 1 slots.",
+        "D": "Nothing in counting sort grows with the square of n."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "These student records are in this order: (Ali, B), (Sara, A), (Omar, B), (Hina, A). They are sorted by grade, A before B, using a STABLE sort. What is the result?",
+      "options": {
+        "A": "Hina, Sara, Ali, Omar",
+        "B": "Sara, Hina, Omar, Ali",
+        "C": "Hina, Sara, Omar, Ali",
+        "D": "Sara, Hina, Ali, Omar"
+      },
+      "answer": "D",
+      "explanation": "All A records come first, then all B records. Stability means records with the same grade keep their original relative order. Among the A grades Sara came before Hina; among the B grades Ali came before Omar. So the result is Sara, Hina, Ali, Omar.",
+      "why": {
+        "A": "Hina was after Sara in the input; a stable sort keeps Sara first.",
+        "B": "Ali was before Omar in the input; a stable sort keeps Ali first.",
+        "C": "This reverses both groups, which only an unstable sort could do.",
+        "D": "Correct: A before B, and within each grade the original order is kept."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code counts the comparisons made while merging two sorted halves. What does it print?",
+      "code": "int L[] = {3, 27, 38}, R[] = {9, 10, 43};\nint i = 0, j = 0, cmp = 0;\nwhile (i < 3 && j < 3) {\n    cmp++;\n    if (L[i] <= R[j]) i++; else j++;\n}\ncout << cmp;",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "6",
+        "C": "3",
+        "D": "9"
+      },
+      "answer": "A",
+      "explanation": "Compare the fronts: 3 vs 9 -> take 3; 27 vs 9 -> take 9; 27 vs 10 -> take 10; 27 vs 43 -> take 27; 38 vs 43 -> take 38. Now L is empty, so the loop ends and 43 is copied without a comparison. That is 5 comparisons.",
+      "why": {
+        "A": "Correct: five front-to-front comparisons; the last element is copied free.",
+        "B": "The last remaining element (43) is copied without being compared.",
+        "C": "3 is the size of one half; every element taken costs one comparison until a half runs out.",
+        "D": "Merging never compares every pair; 9 would be 3 x 3 pairs."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code runs one Lomuto partition with the last element (5) as the pivot. What does it print?",
+      "code": "int a[] = {7, 2, 9, 4, 1, 5};\nint hi = 5, pivot = a[hi], i = -1;\nfor (int j = 0; j < hi; j++)\n    if (a[j] <= pivot) { i++; swap(a[i], a[j]); }\nswap(a[i + 1], a[hi]);\nfor (int x : a) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "1 2 4 5 7 9",
+        "B": "2 4 1 5 9 7",
+        "C": "2 4 1 5 7 9",
+        "D": "2 4 1 7 9 5"
+      },
+      "answer": "B",
+      "explanation": "j = 0: 7 > 5 skip. j = 1: 2 <= 5, i = 0, swap a[0] and a[1] -> 2 7 9 4 1 5. j = 3: 4 <= 5, i = 1, swap with 7 -> 2 4 9 7 1 5. j = 4: 1 <= 5, i = 2, swap with 9 -> 2 4 1 7 9 5. Finally swap a[3] with the pivot -> 2 4 1 5 9 7. The pivot 5 is now at its final index 3; the two sides are not sorted yet.",
+      "why": {
+        "A": "One partition does not sort the sides; that is left to the recursive calls.",
+        "B": "Correct: small values go left, then the pivot is swapped into index 3.",
+        "C": "The right side keeps the order 9 7; partitioning does not sort it.",
+        "D": "This is the array before the final swap that moves the pivot into place."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA5",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "C++ std::sort is usually implemented as introsort. Which description fits introsort?",
+      "options": {
+        "A": "Merge sort that switches to insertion sort for short runs, so equal keys always keep their order",
+        "B": "Heap sort that switches over to counting sort whenever the values turn out to be small integers",
+        "C": "Quick sort, then heap sort if recursion goes too deep, plus insertion sort on small parts",
+        "D": "Bubble sort with an early-exit flag, made faster by finding each position with binary search"
+      },
+      "answer": "C",
+      "explanation": "Introsort starts as quick sort because it is fastest on average. It watches the recursion depth; if the depth passes about 2 log₂ n (a sign of bad pivots), it switches to heap sort, which guarantees O(n log n). Small sub-arrays are finished with insertion sort. std::sort is not stable; std::stable_sort is the merge-based stable one.",
+      "why": {
+        "A": "Merge-based and stable describes std::stable_sort, not std::sort.",
+        "B": "Counting sort is not comparison-based and is not part of std::sort.",
+        "C": "Correct: quick sort with a heap sort fallback and insertion sort for small parts.",
+        "D": "Bubble sort is O(n²); std::sort guarantees O(n log n)."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ code builds the count array of counting sort for values 0 to 5. What does it print?",
+      "code": "int a[] = {2, 5, 3, 0, 2, 3, 0, 3};\nint count[6] = {0};\nfor (int x : a) count[x]++;\nfor (int v = 0; v < 6; v++) cout << count[v] << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "2 2 4 7 7 8",
+        "B": "0 0 2 2 3 3 3 5",
+        "C": "1 0 1 1 0 1",
+        "D": "2 0 2 3 0 1"
+      },
+      "answer": "D",
+      "explanation": "count[v] is how many times v appears. 0 appears twice, 1 never, 2 twice, 3 three times, 4 never, 5 once. So the array is 2 0 2 3 0 1. The counts add up to 8, the number of input values.",
+      "why": {
+        "A": "This is the cumulative (running total) array, which is the next step.",
+        "B": "This is the sorted output, which needs the counts first; it has 8 values, not 6.",
+        "C": "Counting sort counts every copy, not just whether a value is present.",
+        "D": "Correct: each slot holds how often its value appears."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "LSD radix sort (base 10) is run on {329, 457, 657, 839, 436, 720, 355}. What is the order after the FIRST pass, which sorts by the units digit with a stable sort?",
+      "options": {
+        "A": "720, 355, 436, 457, 657, 329, 839",
+        "B": "329, 355, 436, 457, 657, 720, 839",
+        "C": "720, 355, 436, 657, 457, 839, 329",
+        "D": "329, 720, 839, 436, 457, 657, 355"
+      },
+      "answer": "A",
+      "explanation": "Units digits: 329 -> 9, 457 -> 7, 657 -> 7, 839 -> 9, 436 -> 6, 720 -> 0, 355 -> 5. Ordering by that digit gives 0 (720), 5 (355), 6 (436), 7 (457, 657), 9 (329, 839). Stability keeps 457 before 657 and 329 before 839, as in the input.",
+      "why": {
+        "A": "Correct: ordered by units digit, ties kept in input order.",
+        "B": "This is the final sorted result; it needs all three passes.",
+        "C": "This swaps 457/657 and 329/839, which an unstable digit sort could do.",
+        "D": "This orders by the tens digit; LSD radix starts with the units digit."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "a = [3, 1, 2]\nb = a.sort()\nprint(b, a)",
+      "lang": "python",
+      "options": {
+        "A": "[1, 2, 3] [1, 2, 3]",
+        "B": "None [1, 2, 3]",
+        "C": "[1, 2, 3] [3, 1, 2]",
+        "D": "None [3, 1, 2]"
+      },
+      "answer": "B",
+      "explanation": "In Python, list.sort() sorts the list in place and returns None. So a becomes [1, 2, 3] and b is None. The built-in sorted(a) is the one that returns a new sorted list and leaves a unchanged.",
+      "why": {
+        "A": "sort() does not return the list; b gets None.",
+        "B": "Correct: sort() changes a in place and returns None.",
+        "C": "This is how sorted(a) behaves; a.sort() changes a itself.",
+        "D": "a is sorted in place, so it is no longer [3, 1, 2]."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code runs early-exit bubble sort and counts its passes. What does it print?",
+      "code": "int a[] = {1, 2, 3, 5, 4}, n = 5, passes = 0;\nfor (int i = 0; i < n - 1; i++) {\n    bool swapped = false;\n    passes++;\n    for (int j = 0; j < n - 1 - i; j++)\n        if (a[j] > a[j + 1]) { swap(a[j], a[j + 1]); swapped = true; }\n    if (!swapped) break;\n}\ncout << passes;",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "4",
+        "C": "2",
+        "D": "5"
+      },
+      "answer": "C",
+      "explanation": "Pass 1 swaps 5 and 4, so swapped is true and the loop continues; the array is now sorted. Pass 2 finds no swaps, so swapped stays false and the loop breaks. The sort cannot know the array is sorted until it has made one clean pass, so it needs 2 passes.",
+      "why": {
+        "A": "The pass that swapped cannot also prove the array is sorted; a clean pass is needed.",
+        "B": "4 = n - 1 is the pass count without the early-exit flag.",
+        "C": "Correct: one pass to fix 5 and 4, one clean pass to confirm.",
+        "D": "Bubble sort never needs n passes; n - 1 is already the maximum."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Shell sort always finishes with a pass that uses gap 1. Why is this last pass needed?",
+      "options": {
+        "A": "Gap 1 is ordinary bubble sort, which removes any duplicate keys left over",
+        "B": "Larger gaps only sort correctly when the array length is a power of two",
+        "C": "The gap-1 pass makes Shell sort stable by restoring the order of equal keys",
+        "D": "Gap 1 is ordinary insertion sort, which guarantees a fully sorted array"
+      },
+      "answer": "D",
+      "explanation": "A pass with gap g only sorts the elements that are g apart, so neighbours can still be out of order. With gap 1 the pass is plain insertion sort over the whole array, which always produces a sorted result. The earlier gaps just move far-away items close to home, so this last pass is fast.",
+      "why": {
+        "A": "Shell sort uses insertion sort per gap, and sorting never removes duplicates.",
+        "B": "Gaps work for any array length; n/2, n/4, ... just round down.",
+        "C": "Shell sort is not stable; long-distance moves have already mixed equal keys.",
+        "D": "Correct: the gap-1 pass is insertion sort and finishes the job."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Bucket sort averages O(n + k) when values are spread evenly over a known range. When does it fall to O(n²)?",
+      "options": {
+        "A": "When almost all the values land in the same bucket",
+        "B": "When the number of buckets equals the number of values",
+        "C": "When the input values are already in ascending order",
+        "D": "When the values are real numbers rather than integers"
+      },
+      "answer": "A",
+      "explanation": "Each bucket is sorted with insertion sort. If the values are spread evenly, each bucket holds about n/k items and the work is small. If nearly all n values fall into one bucket, that bucket alone needs insertion sort on n items, which is O(n²) in the worst case.",
+      "why": {
+        "A": "Correct: one overloaded bucket turns into an O(n²) insertion sort.",
+        "B": "k = n buckets is the ideal setup, giving about one value per bucket.",
+        "C": "Sorted input still spreads across buckets by value; order does not matter.",
+        "D": "Bucket sort is designed for real numbers such as values in [0, 1)."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Top-down merge sort is run on an array of 8 elements. How many times is the merge step called in total (count every merge of two sub-arrays)?",
+      "options": {
+        "A": "3",
+        "B": "7",
+        "C": "8",
+        "D": "24"
+      },
+      "answer": "B",
+      "explanation": "Merges happen level by level: 4 merges make pairs, 2 merges make groups of 4, and 1 merge makes the full array, so 4 + 2 + 1 = 7. In general each merge turns two pieces into one, so going from n single elements to 1 array takes n - 1 merges.",
+      "why": {
+        "A": "3 is the number of levels (log₂ 8), not the number of merges.",
+        "B": "Correct: 4 + 2 + 1 = 7 merges, which is n - 1.",
+        "C": "There are 8 single elements, but joining them into one takes only 7 merges.",
+        "D": "24 = n log₂ n estimates comparisons, not merge calls."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ insertion sort counts its comparisons on an already sorted array. What does it print?",
+      "code": "int a[] = {1, 2, 3, 4, 5, 6}, n = 6, cmp = 0;\nfor (int i = 1; i < n; i++) {\n    int key = a[i], j = i - 1;\n    while (j >= 0) {\n        cmp++;\n        if (a[j] > key) { a[j + 1] = a[j]; j--; }\n        else break;\n    }\n    a[j + 1] = key;\n}\ncout << cmp;",
+      "lang": "cpp",
+      "options": {
+        "A": "15",
+        "B": "6",
+        "C": "5",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "For each i from 1 to 5 the key is compared once with its left neighbour, the neighbour is smaller, and the while loop breaks at once. That is one comparison for each of the 5 keys, so 5 = n - 1. This is why insertion sort's best case is O(n).",
+      "why": {
+        "A": "15 = n(n - 1)/2 is the reverse-sorted worst case.",
+        "B": "The first element is never inserted, so there are only 5 keys.",
+        "C": "Correct: one comparison per key, n - 1 = 5 in total.",
+        "D": "Each key must be compared at least once to know it is in place."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Quick sort sorts inside the array, yet it still uses some extra memory. On average, how much, and what is it for?",
+      "options": {
+        "A": "O(n), for a temporary merge buffer",
+        "B": "O(1), because it never calls itself",
+        "C": "O(n log n), for copies of each partition",
+        "D": "O(log n), for the recursion call stack"
+      },
+      "answer": "D",
+      "explanation": "Quick sort partitions in place, so it needs no second array. But every recursive call puts a frame on the call stack. With balanced partitions the recursion is about log₂ n deep, so the stack uses O(log n) on average (O(n) in the worst case unless the code recurses on the smaller part first).",
+      "why": {
+        "A": "A merge buffer is merge sort's O(n) extra space; quick sort has none.",
+        "B": "Quick sort is recursive; each call adds a stack frame.",
+        "C": "Partitions are rearranged in place; no copies are made.",
+        "D": "Correct: the recursion depth is about log n with good pivots."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ bubble sort (no early exit) counts its swaps. What does it print?",
+      "code": "int a[] = {5, 3, 8, 1, 2}, n = 5, swaps = 0;\nfor (int i = 0; i < n - 1; i++)\n    for (int j = 0; j < n - 1 - i; j++)\n        if (a[j] > a[j + 1]) { swap(a[j], a[j + 1]); swaps++; }\ncout << swaps;",
+      "lang": "cpp",
+      "options": {
+        "A": "7",
+        "B": "10",
+        "C": "4",
+        "D": "5"
+      },
+      "answer": "A",
+      "explanation": "Each adjacent swap fixes exactly one inversion (a pair in the wrong order), so swaps = inversions. Count pairs i < j with a[i] > a[j]: 5 > 3, 5 > 1, 5 > 2, 3 > 1, 3 > 2, 8 > 1, 8 > 2 = 7. The comparisons are 4 + 3 + 2 + 1 = 10, but only 7 of them lead to a swap.",
+      "why": {
+        "A": "Correct: 7 inversions means 7 adjacent swaps.",
+        "B": "10 is the number of comparisons, not swaps.",
+        "C": "4 is the number of passes (n - 1), not swaps.",
+        "D": "Swaps are not one per element; they equal the number of out-of-order pairs."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Early-exit bubble sort (stop after a pass with no swaps) is run on A = {5, 1, 2, 3, 4} and on B = {2, 3, 4, 5, 1}. How many passes does it make on each?",
+      "options": {
+        "A": "A: 4 passes, B: 2 passes",
+        "B": "A: 2 passes, B: 4 passes",
+        "C": "A: 1 pass, B: 4 passes",
+        "D": "A: 2 passes, B: 2 passes"
+      },
+      "answer": "B",
+      "explanation": "In A the big value 5 is carried all the way to the end in one pass, giving 1 2 3 4 5; pass 2 finds no swaps and stops. In B the small value 1 can move left only one place per pass: 2 3 4 1 5, 2 3 1 4 5, 2 1 3 4 5, 1 2 3 4 5, which takes 4 passes (the maximum n - 1, so no extra check pass is needed).",
+      "why": {
+        "A": "This mixes them up: the big value 5 in A is the one that moves quickly.",
+        "B": "Correct: large values move fast to the right; a small value at the end moves one step per pass.",
+        "C": "After pass 1 on A the sort still needs one clean pass to confirm.",
+        "D": "1 at the end of B needs one pass for each step left, so 4 passes."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Insertion sort is run on the reverse-sorted array {6, 5, 4, 3, 2, 1}. How many element shifts does it make in total?",
+      "options": {
+        "A": "36",
+        "B": "5",
+        "C": "15",
+        "D": "30"
+      },
+      "answer": "C",
+      "explanation": "Each new key is smaller than everything before it, so the key at index i shifts all i elements to its left: 1 + 2 + 3 + 4 + 5 = 15. In general this is n(n - 1)/2, the worst case of insertion sort, and equals the number of inversions in a reverse-sorted array.",
+      "why": {
+        "A": "36 = n² overcounts; key i shifts only the i elements before it.",
+        "B": "5 is one shift per key, which is not enough when every key goes to the front.",
+        "C": "Correct: 1 + 2 + 3 + 4 + 5 = 15 = n(n - 1)/2.",
+        "D": "30 = n(n - 1) forgets to halve; each pair is counted once."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ selection sort swaps only when the minimum is not already in place. What does it print?",
+      "code": "int a[] = {1, 5, 3, 4, 2}, n = 5, swaps = 0;\nfor (int i = 0; i < n - 1; i++) {\n    int m = i;\n    for (int j = i + 1; j < n; j++)\n        if (a[j] < a[m]) m = j;\n    if (m != i) { swap(a[i], a[m]); swaps++; }\n}\ncout << swaps;",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "2",
+        "C": "10",
+        "D": "1"
+      },
+      "answer": "D",
+      "explanation": "i = 0: minimum is 1, already at index 0, no swap. i = 1: minimum of {5, 3, 4, 2} is 2 at index 4, swap -> 1 2 3 4 5, swaps = 1. For i = 2 and i = 3 the minimum is already in place. So only 1 swap. n - 1 = 4 is just the upper limit.",
+      "why": {
+        "A": "n - 1 = 4 is the maximum; the m != i check skips needless swaps.",
+        "B": "Two elements are out of place, but one swap fixes both of them.",
+        "C": "10 = n(n - 1)/2 is the number of comparisons, not swaps.",
+        "D": "Correct: only 5 and 2 are swapped; every other minimum is already in place."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code runs one Lomuto partition with the last element (6) as pivot and prints the pivot's final index. What does it print?",
+      "code": "int a[] = {4, 9, 2, 7, 3, 6};\nint hi = 5, pivot = a[hi], i = -1;\nfor (int j = 0; j < hi; j++)\n    if (a[j] <= pivot) { i++; swap(a[i], a[j]); }\nswap(a[i + 1], a[hi]);\ncout << i + 1;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "5",
+        "C": "2",
+        "D": "4"
+      },
+      "answer": "A",
+      "explanation": "i counts the elements that are <= the pivot. Of 4, 9, 2, 7, 3 the values 4, 2 and 3 are <= 6, so i ends at 2 and the pivot is swapped to index i + 1 = 3. The array becomes 4 2 3 6 9 7: three smaller values on the left, the pivot at index 3.",
+      "why": {
+        "A": "Correct: three values are <= 6, so the pivot lands at index 3.",
+        "B": "The pivot starts at index 5 but the final swap moves it to i + 1.",
+        "C": "2 is the last value of i; the pivot goes one place after it.",
+        "D": "4 counts from 1; C++ indexes start at 0, so the fourth place is index 3."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Quick sort with the last element as pivot (Lomuto) is run on the sorted array {1, 2, 3, 4, 5}. How many comparisons with the pivot does it make in total?",
+      "options": {
+        "A": "12",
+        "B": "10",
+        "C": "25",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "The pivot is always the largest value, so each partition puts every other element on the left and nothing on the right. The sizes go 5, 4, 3, 2, costing 4 + 3 + 2 + 1 = 10 comparisons. That is n(n - 1)/2, the O(n²) worst case.",
+      "why": {
+        "A": "12 is about n log₂ n, which needs balanced partitions; here they are lopsided.",
+        "B": "Correct: 4 + 3 + 2 + 1 = 10, the worst case n(n - 1)/2.",
+        "C": "25 = n² overcounts; each partition compares only the other elements with the pivot.",
+        "D": "4 is only the first partition; the left part of size 4 is partitioned again."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Merging two sorted halves of 3 elements each takes between 3 and 5 comparisons. Which pair of halves needs the MOST comparisons?",
+      "options": {
+        "A": "[1, 2, 3] and [4, 5, 6]",
+        "B": "[4, 5, 6] and [1, 2, 3]",
+        "C": "[1, 3, 5] and [2, 4, 6]",
+        "D": "[1, 2, 4] and [3, 5, 6]"
+      },
+      "answer": "C",
+      "explanation": "The merge stops comparing as soon as one half is empty. When the values interleave (1, 2, 3, 4, 5, 6 alternate between halves), neither half empties until the very end, so it takes 5 comparisons. [1, 2, 3] with [4, 5, 6] (either order) empties a half after 3 comparisons, and [1, 2, 4] with [3, 5, 6] takes 4.",
+      "why": {
+        "A": "One half runs out after 3 comparisons, which is the best case.",
+        "B": "Order of the halves does not matter here; [1, 2, 3] still runs out after 3.",
+        "C": "Correct: interleaved values keep both halves busy, giving 5 comparisons.",
+        "D": "Here [1, 2, 4] runs out after 4 comparisons, one less than the interleaved pair."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code runs the FIRST pass of Shell sort (gap = n / 2 = 3). What does it print?",
+      "code": "int a[] = {6, 5, 4, 3, 2, 1}, n = 6, gap = n / 2;\nfor (int i = gap; i < n; i++) {\n    int t = a[i], j = i;\n    while (j >= gap && a[j - gap] > t) { a[j] = a[j - gap]; j -= gap; }\n    a[j] = t;\n}\nfor (int x : a) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "1 2 3 4 5 6",
+        "B": "5 6 3 4 1 2",
+        "C": "4 5 6 1 2 3",
+        "D": "3 2 1 6 5 4"
+      },
+      "answer": "D",
+      "explanation": "With gap 3 the pass sorts the groups of elements 3 apart: positions (0, 3) hold 6 and 3, (1, 4) hold 5 and 2, (2, 5) hold 4 and 1. Each pair is put in order: 3 and 6, 2 and 5, 1 and 4. The result is 3 2 1 6 5 4; later passes with gap 1 finish the sort.",
+      "why": {
+        "A": "One gap-3 pass does not fully sort; neighbours like 3 and 2 are still out of order.",
+        "B": "This swaps neighbours (gap 1 pairs), not elements 3 apart.",
+        "C": "This keeps each half's inner order, but the pass sorts each gap group instead.",
+        "D": "Correct: each pair 3 apart is put in order."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "LSD radix sort (base 10) is run on {53, 89, 150, 36, 633, 233}. What is the order after the SECOND pass (the tens digit)?",
+      "options": {
+        "A": "633, 233, 36, 150, 53, 89",
+        "B": "36, 53, 89, 150, 233, 633",
+        "C": "36, 633, 233, 53, 150, 89",
+        "D": "150, 53, 633, 233, 36, 89"
+      },
+      "answer": "A",
+      "explanation": "Pass 1 (units, stable): 150 (0), 53 (3), 633 (3), 233 (3), 36 (6), 89 (9). Pass 2 sorts that list by the tens digit, keeping ties in order: tens 3 -> 633, 233, 36; tens 5 -> 150, 53; tens 8 -> 89. Result: 633, 233, 36, 150, 53, 89. The hundreds pass is still needed.",
+      "why": {
+        "A": "Correct: the units-pass order sorted stably by the tens digit.",
+        "B": "This is the final result, which needs the hundreds pass as well.",
+        "C": "This sorts the original input by tens and skips the units pass.",
+        "D": "This is the order after the first (units) pass only."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code builds the cumulative count array used by stable counting sort. What does it print?",
+      "code": "int a[] = {1, 4, 1, 2, 7, 5, 2};\nint c[8] = {0};\nfor (int x : a) c[x]++;\nfor (int v = 1; v < 8; v++) c[v] += c[v - 1];\nfor (int v = 0; v < 8; v++) cout << c[v] << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "0 2 2 0 1 1 0 1",
+        "B": "0 2 4 4 5 6 6 7",
+        "C": "1 1 2 2 4 5 7 7",
+        "D": "0 1 3 3 4 5 5 6"
+      },
+      "answer": "B",
+      "explanation": "First the counts: value 0 -> 0, 1 -> 2, 2 -> 2, 3 -> 0, 4 -> 1, 5 -> 1, 6 -> 0, 7 -> 1. Then each slot adds the one before it: 0, 2, 4, 4, 5, 6, 6, 7. c[v] now tells how many values are <= v, so the last copy of v goes to index c[v] - 1.",
+      "why": {
+        "A": "These are the plain counts, before the running-total loop.",
+        "B": "Correct: running totals of the counts 0 2 2 0 1 1 0 1.",
+        "C": "This is the sorted data padded to 8 values, not the count array.",
+        "D": "This subtracts 1 from each total; that happens only when placing a value."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Bucket sort puts each value x into bucket floor(10 * x), using 10 buckets for [0, 1). The input is {0.78, 0.17, 0.39, 0.26, 0.72, 0.94, 0.21, 0.12}. What does bucket 2 hold after the bucket is sorted?",
+      "options": {
+        "A": "0.26, 0.21",
+        "B": "0.12, 0.17",
+        "C": "0.21, 0.26",
+        "D": "0.21, 0.26, 0.39"
+      },
+      "answer": "C",
+      "explanation": "Bucket 2 takes values with floor(10x) = 2, that is 0.2 <= x < 0.3. Those are 0.26 and 0.21 (in input order). Sorting the bucket gives 0.21, 0.26. 0.39 goes to bucket 3 and 0.12, 0.17 go to bucket 1.",
+      "why": {
+        "A": "This is the input order; each bucket is sorted before joining.",
+        "B": "These belong to bucket 1, since floor(10 x 0.17) = 1.",
+        "C": "Correct: 0.21 and 0.26 fall in [0.2, 0.3) and are sorted.",
+        "D": "floor(10 x 0.39) = 3, so 0.39 is in bucket 3."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Employees must end up ordered by department, and by salary inside each department. You have a stable sort. Which plan works?",
+      "options": {
+        "A": "Sort by department first, then stable sort by salary",
+        "B": "Sort by department, then by salary, both with selection sort",
+        "C": "Sort by salary only, because departments group by themselves",
+        "D": "Sort by salary first, then stable sort by department"
+      },
+      "answer": "D",
+      "explanation": "The LAST sort decides the main order, so it must be by department. Because that sort is stable, employees in the same department keep the order from the earlier sort, which was by salary. Sorting by department first and salary second would leave the list ordered by salary, with departments mixed.",
+      "why": {
+        "A": "The last sort wins; this ends ordered by salary with departments mixed.",
+        "B": "Selection sort is not stable, so the second sort can scramble the first.",
+        "C": "Salary order says nothing about departments, so they stay mixed.",
+        "D": "Correct: the stable department sort keeps the salary order within each department."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Selection sort (swap the minimum into place, using < to find it) is run on three records keyed by number: 5(a), 5(b), 2(c). The letters only mark the original order. What is the final order?",
+      "options": {
+        "A": "2(c), 5(b), 5(a)",
+        "B": "2(c), 5(a), 5(b)",
+        "C": "5(a), 5(b), 2(c)",
+        "D": "5(b), 5(a), 2(c)"
+      },
+      "answer": "A",
+      "explanation": "Pass 1: the minimum is 2(c) at index 2; swapping it with index 0 sends 5(a) to the back -> 2(c), 5(b), 5(a). Pass 2: between 5(b) and 5(a), < never picks the later equal key, so no swap. The two 5s are now reversed, which shows selection sort is not stable.",
+      "why": {
+        "A": "Correct: the long-distance swap jumps 5(a) over 5(b).",
+        "B": "This would be the stable result; selection sort's swap breaks it.",
+        "C": "This is the input order; 2 must move to the front.",
+        "D": "The 5s are reversed, but 2 still has to come first."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Sensor readings arrive one at a time and the list must be kept sorted after every new reading. Each new reading is usually close to the previous ones. Which approach fits best?",
+      "options": {
+        "A": "Merge sort: re-sort the whole list after each reading",
+        "B": "Insertion sort: slide each new reading into its place",
+        "C": "Selection sort: rescan for the minimum after each reading",
+        "D": "Counting sort: rebuild all counts after each new reading"
+      },
+      "answer": "B",
+      "explanation": "Insertion sort is an online algorithm: it keeps a sorted prefix and inserts one new item at a time. A reading close to the last ones needs only a few shifts, so each insert is nearly O(1). Re-sorting with merge or selection sort costs O(n log n) or O(n²) per reading, and counting sort needs a small integer range.",
+      "why": {
+        "A": "Re-sorting from scratch wastes O(n log n) work on an already sorted list.",
+        "B": "Correct: one insertion per reading, with few shifts when values are close.",
+        "C": "Selection sort costs O(n²) each time and gains nothing from the sorted prefix.",
+        "D": "Counting sort needs small integer keys and rebuilds everything each time."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "You need to sort a singly linked list of 1 million nodes. Which algorithm suits a linked list best, and why?",
+      "options": {
+        "A": "Quick sort: a random pivot is cheap to reach in a linked list",
+        "B": "Heap sort: jumping to child index 2i + 1 takes O(1) in a list",
+        "C": "Merge sort: it reads nodes in order and merges by relinking them",
+        "D": "Shell sort: comparing nodes a gap apart is cheap in a list"
+      },
+      "answer": "C",
+      "explanation": "A linked list has no O(1) random access; reaching position i costs O(i). Merge sort only walks forward and merges by changing next pointers, so it runs in O(n log n) with no extra array. Heap sort, Shell sort and random pivots all rely on jumping to arbitrary positions, which is slow in a list.",
+      "why": {
+        "A": "Reaching a random node takes O(n) in a linked list, not O(1).",
+        "B": "Index arithmetic like 2i + 1 is O(1) only in arrays.",
+        "C": "Correct: merge sort needs only sequential access and pointer relinking.",
+        "D": "Jumping g nodes ahead takes g steps in a list, so gaps are expensive."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ insertion sort has a bug in its loop condition. What does it print?",
+      "code": "int a[] = {5, 2, 4, 1};\nfor (int i = 1; i < 4; i++) {\n    int key = a[i], j = i - 1;\n    while (j > 0 && a[j] > key) { a[j + 1] = a[j]; j--; }\n    a[j + 1] = key;\n}\nfor (int x : a) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "1 2 4 5",
+        "B": "5 2 4 1",
+        "C": "2 4 5 1",
+        "D": "5 1 2 4"
+      },
+      "answer": "D",
+      "explanation": "With j > 0 instead of j >= 0, the loop never compares the key with a[0]. i = 1: j = 0, loop skipped, nothing changes. i = 2: 2 > 4 is false, nothing changes. i = 3: key 1 shifts 4 and 2 right, then stops at j = 0 and puts 1 at index 1 -> 5 1 2 4. The 5 at index 0 is never moved.",
+      "why": {
+        "A": "A correct sort needs j >= 0 so the key can reach index 0.",
+        "B": "The i = 3 step still moves 1 left past 4 and 2.",
+        "C": "5 can only move when a key is compared with a[0], which never happens.",
+        "D": "Correct: a[0] is never compared, so 5 stays at the front."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In this C++ bubble sort, swapped is set to false only once, before the outer loop. What is the effect?",
+      "code": "bool swapped = false;\nfor (int i = 0; i < n - 1; i++) {\n    for (int j = 0; j < n - 1 - i; j++)\n        if (a[j] > a[j + 1]) { swap(a[j], a[j + 1]); swapped = true; }\n    if (!swapped) break;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It still sorts, but after the first swap it can never stop early",
+        "B": "It stops after the first pass, so most arrays stay unsorted",
+        "C": "It loops forever, because swapped never becomes false again",
+        "D": "It sorts the array into descending order instead of ascending"
+      },
+      "answer": "A",
+      "explanation": "The swapping logic is untouched, so the array is still sorted correctly. But once swapped becomes true it stays true, so the break never fires again and the sort runs all n - 1 passes. Only an input that needs no swaps at all still stops after one pass.",
+      "why": {
+        "A": "Correct: sorting is unaffected, but the early exit is lost after one swap.",
+        "B": "The break needs swapped to be false, so a swap keeps the loop going.",
+        "C": "The for loop has a fixed limit of n - 1 passes, so it always ends.",
+        "D": "The comparison a[j] > a[j + 1] still gives ascending order."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Merge sort is run on n = 1024 items. Each level of the recursion does about n comparisons when merging. About how many comparisons does it make in total?",
+      "options": {
+        "A": "About 1,048,576 (1024 x 1024)",
+        "B": "About 10,000 (1024 x 10)",
+        "C": "About 2,048 (1024 x 2)",
+        "D": "About 100 (10 x 10)"
+      },
+      "answer": "B",
+      "explanation": "Halving 1024 down to 1 takes log₂ 1024 = 10 levels. Each level merges all 1024 items, so the total is about 1024 x 10 = 10,240 comparisons, which is n log₂ n. An O(n²) sort would need about a million.",
+      "why": {
+        "A": "n² is the cost of the simple O(n²) sorts, not merge sort.",
+        "B": "Correct: 10 levels x about 1024 comparisons each.",
+        "C": "There are 10 levels of merging, not 2.",
+        "D": "Each level touches all 1024 items, not 10."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A computer does about 10^8 basic steps per second. Quick sort is run on n = 10^6 items. Roughly how long does it take with good pivots (n log₂ n steps) and with the worst pivot every time (n² steps)?",
+      "options": {
+        "A": "About 0.2 s versus about 20 s",
+        "B": "About 2 s versus about 3 minutes",
+        "C": "About 0.2 s versus about 3 hours",
+        "D": "About 0.01 s versus about 0.2 s"
+      },
+      "answer": "C",
+      "explanation": "Good pivots: n log₂ n = 10^6 x 20 = 2 x 10^7 steps, and 2 x 10^7 / 10^8 = 0.2 s. Worst pivots: n² = 10^12 steps, and 10^12 / 10^8 = 10^4 s, which is about 2.8 hours. This gap is why real quick sorts use random or median-of-three pivots.",
+      "why": {
+        "A": "n² = 10^12 needs 10^4 seconds, not 20 seconds.",
+        "B": "This is 10 times too slow for good pivots and far too fast for n².",
+        "C": "Correct: 2 x 10^7 steps vs 10^12 steps at 10^8 steps per second.",
+        "D": "0.01 s is just n / 10^8; it ignores the log n factor."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? (Python's sort is stable.)",
+      "code": "words = [\"pear\", \"fig\", \"kiwi\", \"apple\", \"date\"]\nprint(sorted(words, key=len))",
+      "lang": "python",
+      "options": {
+        "A": "['fig', 'date', 'kiwi', 'pear', 'apple']",
+        "B": "['apple', 'date', 'fig', 'kiwi', 'pear']",
+        "C": "['apple', 'pear', 'kiwi', 'date', 'fig']",
+        "D": "['fig', 'pear', 'kiwi', 'date', 'apple']"
+      },
+      "answer": "D",
+      "explanation": "The key is the length: fig has 3 letters, pear, kiwi and date have 4, apple has 5. The three 4-letter words tie, and a stable sort keeps them in input order: pear, kiwi, date. So the result is fig, pear, kiwi, date, apple.",
+      "why": {
+        "A": "Ties are not broken alphabetically; only the length is compared.",
+        "B": "This is plain alphabetical order, which ignores key=len.",
+        "C": "This is longest first; sorted() is ascending unless reverse=True.",
+        "D": "Correct: sorted by length, ties kept in input order."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "For the array {3, 7, 2, 8, 1}, how many swaps does plain bubble sort make, and how many shifts does insertion sort make?",
+      "options": {
+        "A": "6 swaps and 6 shifts",
+        "B": "6 swaps and 4 shifts",
+        "C": "10 swaps and 10 shifts",
+        "D": "4 swaps and 6 shifts"
+      },
+      "answer": "A",
+      "explanation": "Both algorithms fix exactly one inversion per adjacent swap or shift, so both equal the inversion count. Inversions (pairs in the wrong order): 3 > 2, 3 > 1, 7 > 2, 7 > 1, 2 > 1, 8 > 1 = 6. So bubble sort makes 6 swaps and insertion sort makes 6 shifts.",
+      "why": {
+        "A": "Correct: both equal the number of inversions, 6.",
+        "B": "Insertion sort shifts once per inversion too, so it also makes 6.",
+        "C": "10 = n(n - 1)/2 is the comparison count of plain bubble sort, not swaps.",
+        "D": "Bubble sort swaps once per inversion, so it also makes 6, not n - 1."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Lomuto quick sort (last element as pivot, values <= pivot go left) is run on an array of n EQUAL values. What is its running time?",
+      "options": {
+        "A": "O(n log n), since equal values give perfectly balanced halves",
+        "B": "O(n²), since each partition leaves all other values on one side",
+        "C": "O(n), since one partition sees that nothing needs to move",
+        "D": "O(log n), since each call removes half of the remaining values"
+      },
+      "answer": "B",
+      "explanation": "Every value is <= the pivot, so all n - 1 others go left and the pivot ends at the far right. The next call works on n - 1 values, then n - 2, and so on: (n - 1) + (n - 2) + ... + 1 = n(n - 1)/2 comparisons, O(n²). For n = 6 that is 15 comparisons and 6 levels of recursion.",
+      "why": {
+        "A": "Lomuto sends all equal values left, so the halves are as unbalanced as possible.",
+        "B": "Correct: lopsided partitions every time give n(n - 1)/2 comparisons.",
+        "C": "Quick sort does not check whether the array is already in order; it keeps recursing.",
+        "D": "No sort can be O(log n); every value must be looked at."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code runs bottom-up merge sort on an already sorted array of 8 values and counts comparisons. What does it print?",
+      "code": "int a[8] = {1, 2, 3, 4, 5, 6, 7, 8}, tmp[8], cmp = 0, n = 8;\nfor (int w = 1; w < n; w *= 2)\n    for (int lo = 0; lo < n; lo += 2 * w) {\n        int mid = lo + w, hi = lo + 2 * w, i = lo, j = mid, k = lo;\n        while (i < mid && j < hi) {\n            cmp++;\n            tmp[k++] = (a[i] <= a[j]) ? a[i++] : a[j++];\n        }\n        while (i < mid) tmp[k++] = a[i++];\n        while (j < hi) tmp[k++] = a[j++];\n        for (k = lo; k < hi; k++) a[k] = tmp[k];\n    }\ncout << cmp;",
+      "lang": "cpp",
+      "options": {
+        "A": "24",
+        "B": "17",
+        "C": "12",
+        "D": "7"
+      },
+      "answer": "C",
+      "explanation": "On sorted data the left half always empties first, after one comparison per left element. Width 1: 4 merges x 1 = 4. Width 2: 2 merges x 2 = 4. Width 4: 1 merge x 4 = 4. Total 12. Merge sort is still O(n log n) here, but the best case needs only about (n/2) log₂ n comparisons.",
+      "why": {
+        "A": "24 = n log₂ n is an upper estimate, not the exact best-case count.",
+        "B": "17 is the count for interleaved (worst-case) data, not sorted data.",
+        "C": "Correct: 4 + 4 + 4 = 12; each merge costs the size of its left half.",
+        "D": "7 is the number of merges, not the number of comparisons."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Quick sort keeps getting the worst pivot on a sorted array of 100,000 items, and the program crashes with a stack overflow. Which change fixes the crash while keeping quick sort?",
+      "options": {
+        "A": "Switch to using the first element as the pivot instead of the last one",
+        "B": "Make the partition step stable so that equal values keep their order",
+        "C": "Count comparisons per partition more carefully to choose better swaps",
+        "D": "Use a random pivot, and recurse on the smaller side and loop on the larger"
+      },
+      "answer": "D",
+      "explanation": "A random pivot makes the n²-and-depth-n case extremely unlikely. Recursing only on the smaller part and handling the larger part with a loop caps the stack depth at about log₂ n, because the smaller part is at most half the size. On sorted input, first and last pivots are equally bad.",
+      "why": {
+        "A": "On sorted input the first element is just as bad as the last.",
+        "B": "Stability does not change the recursion depth.",
+        "C": "Counting comparisons does not change which pivot is chosen.",
+        "D": "Correct: random pivots plus smaller-side recursion keep depth near log n."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Any comparison sort can be drawn as a decision tree whose leaves are the possible orderings of the input. For n = 4 distinct items, what is the fewest comparisons any comparison sort must make in the worst case?",
+      "options": {
+        "A": "5",
+        "B": "4",
+        "C": "6",
+        "D": "24"
+      },
+      "answer": "A",
+      "explanation": "4 distinct items have 4! = 24 possible orderings, so the tree needs at least 24 leaves. A binary tree of height h has at most 2^h leaves, so 2^h >= 24 gives h >= log₂ 24 = 4.58, and h must be a whole number: 5. This is the Ω(n log n) lower bound for n = 4.",
+      "why": {
+        "A": "Correct: 2^5 = 32 >= 24 leaves, while 2^4 = 16 is too few.",
+        "B": "With 4 comparisons the tree has at most 16 leaves, fewer than 24 orderings.",
+        "C": "6 = n(n - 1)/2 is what comparing every pair costs, more than needed.",
+        "D": "24 is the number of orderings (leaves), not the tree height."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A university sorts 1,000,000 six-digit roll numbers. Compare LSD radix sort (base 10) with a comparison sort doing about n log₂ n comparisons. Roughly how many basic steps does each need?",
+      "options": {
+        "A": "Radix about 60 million, comparison sort about 20 million",
+        "B": "Radix about 6 million, comparison sort about 20 million",
+        "C": "Radix about 6 million, comparison sort about 1 trillion",
+        "D": "Radix about 1 million, comparison sort about 6 million"
+      },
+      "answer": "B",
+      "explanation": "Radix: d = 6 digit passes, each a counting sort costing n + k = 10^6 + 10, so about 6 x 10^6 steps. Comparison sort: log₂ 10^6 is about 20, so n log₂ n is about 2 x 10^7. Radix wins because d = 6 is smaller than log₂ n = 20.",
+      "why": {
+        "A": "Radix costs d(n + k) = 6 x 10^6; it is not multiplied by 10 again.",
+        "B": "Correct: 6 x (10^6 + 10) vs 10^6 x 20.",
+        "C": "1 trillion = n² is an O(n²) sort, not an n log n one.",
+        "D": "Radix needs one pass per digit, 6 passes, not a single pass."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "You must sort 1,000 integers whose values can be anywhere from 0 to 1,000,000,000. Why is counting sort a poor choice here?",
+      "options": {
+        "A": "It can only sort integers whose values fit into a single byte",
+        "B": "It is not stable, so equal values would come out mixed up",
+        "C": "Its count array needs about 10^9 slots for only 1,000 values",
+        "D": "It needs O(n²) time whenever the values are spread far apart"
+      },
+      "answer": "C",
+      "explanation": "Counting sort costs O(n + k) time and O(k) space, where k is the value range. Here k is about 10^9 while n is only 1,000, so it would allocate and scan a billion counters (gigabytes of memory) to sort 1,000 numbers. A comparison sort needs about 1,000 x 10 = 10^4 comparisons.",
+      "why": {
+        "A": "Counting sort works for any range; the problem is how large the range is.",
+        "B": "Counting sort is stable when it places values from right to left.",
+        "C": "Correct: k = 10^9 dwarfs n = 1,000, so the count array is enormous.",
+        "D": "Its time is O(n + k), linear in the range, never O(n²)."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ Shell sort runs only the gap-4 and gap-2 passes. What does it print?",
+      "code": "int a[] = {35, 33, 42, 10, 14, 19, 27, 44}, n = 8;\nfor (int gap = 4; gap >= 2; gap /= 2)\n    for (int i = gap; i < n; i++) {\n        int t = a[i], j = i;\n        while (j >= gap && a[j - gap] > t) { a[j] = a[j - gap]; j -= gap; }\n        a[j] = t;\n    }\nfor (int x : a) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "14 19 27 10 35 33 42 44",
+        "B": "10 14 19 27 33 35 42 44",
+        "C": "14 10 27 19 33 35 42 44",
+        "D": "14 10 27 19 35 33 42 44"
+      },
+      "answer": "D",
+      "explanation": "Gap 4 orders the pairs (35, 14), (33, 19), (42, 27), (10, 44) -> 14 19 27 10 35 33 42 44. Gap 2 sorts the even positions {14, 27, 35, 42} (already in order) and the odd positions {19, 10, 33, 44} -> 10, 19, 33, 44. Result: 14 10 27 19 35 33 42 44; a gap-1 pass would finish it.",
+      "why": {
+        "A": "This is after the gap-4 pass only; gap 2 also moves 10 forward.",
+        "B": "Fully sorted output needs the final gap-1 pass, which this code skips.",
+        "C": "35 and 33 are in different gap-2 chains (even and odd), so they are never compared.",
+        "D": "Correct: both gap passes done; neighbours like 14 and 10 still wait for gap 1."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "An insertion sort uses a[j] >= key instead of a[j] > key in its inner loop, as shown. What changes?",
+      "code": "while (j >= 0 && a[j] >= key) { a[j + 1] = a[j]; j--; }",
+      "lang": "cpp",
+      "options": {
+        "A": "It still sorts, but equal keys swap order, so it is no longer stable",
+        "B": "It no longer sorts, because equal keys are skipped and left behind",
+        "C": "Nothing changes at all, since equal keys look exactly the same",
+        "D": "It becomes faster, because the loop stops earlier on equal keys"
+      },
+      "answer": "A",
+      "explanation": "With >=, a key also shifts past elements equal to it, so it lands before them. For records 2(a), 1(x), 2(b) the result is 1(x), 2(b), 2(a): still sorted by key, but the two 2s are reversed. It also does extra shifts, so it is slower, not faster.",
+      "why": {
+        "A": "Correct: the key jumps over its equals, which breaks stability.",
+        "B": "The order by key is still correct; only equal keys change places.",
+        "C": "Records with equal keys can carry different data, so their order matters.",
+        "D": "It shifts past equal keys too, so it does more work, not less."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "int[] a = {9, 7, 5, 3, 1};\njava.util.Arrays.sort(a, 1, 4);\nSystem.out.println(java.util.Arrays.toString(a));",
+      "lang": "java",
+      "options": {
+        "A": "[9, 1, 3, 5, 7]",
+        "B": "[9, 3, 5, 7, 1]",
+        "C": "[1, 3, 5, 7, 9]",
+        "D": "[3, 5, 7, 9, 1]"
+      },
+      "answer": "B",
+      "explanation": "Arrays.sort(a, from, to) sorts only indexes from up to to - 1; the end index is exclusive. So indexes 1, 2, 3 holding 7, 5, 3 become 3, 5, 7, while a[0] = 9 and a[4] = 1 stay where they are. Result: [9, 3, 5, 7, 1].",
+      "why": {
+        "A": "This treats the end index 4 as included; it is exclusive.",
+        "B": "Correct: indexes 1 to 3 are sorted; 9 and 1 are not touched.",
+        "C": "Only part of the array is sorted, not all of it.",
+        "D": "This counts positions from 1; Java indexes start at 0."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Quick sort and merge sort are both O(n log n) on average, yet quick sort is usually faster on arrays in memory. What is the main reason?",
+      "options": {
+        "A": "It does far fewer comparisons, about n instead of n log n",
+        "B": "Its worst case is better than the worst case of merge sort",
+        "C": "It sorts in place with a tight inner loop and good cache use",
+        "D": "It is stable, so it never has to move any of the equal values"
+      },
+      "answer": "C",
+      "explanation": "Big-O hides constant factors. Quick sort scans the array sequentially, swaps in place and needs no extra buffer, so it makes good use of the CPU cache and copies less data. Merge sort copies every element to a temporary array at every level. Quick sort's worst case (O(n²)) is actually worse.",
+      "why": {
+        "A": "Quick sort still makes about 1.39 n log₂ n comparisons on average.",
+        "B": "Quick sort's worst case is O(n²); merge sort's is O(n log n).",
+        "C": "Correct: in-place work and cache-friendly scans give a smaller constant factor.",
+        "D": "Quick sort is not stable, and stability does not save moves anyway."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A bank sorts 2 million transactions by date. Transactions with the same date must keep their arrival order, the worst case must be O(n log n), and plenty of memory is free. Which algorithm fits best?",
+      "options": {
+        "A": "Quick sort",
+        "B": "Heap sort",
+        "C": "Selection sort",
+        "D": "Merge sort"
+      },
+      "answer": "D",
+      "explanation": "Two hard rules: stable, and O(n log n) in the worst case. Merge sort meets both; its O(n) extra memory is fine because memory is free. Quick sort is unstable with an O(n²) worst case, heap sort is unstable, and selection sort is unstable and O(n²).",
+      "why": {
+        "A": "Quick sort is not stable and can hit O(n²).",
+        "B": "Heap sort has the right worst case but is not stable.",
+        "C": "Selection sort is O(n²) and not stable.",
+        "D": "Correct: stable and O(n log n) in every case; the memory cost is acceptable."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Quick sort uses median-of-three: it looks at the first, middle and last elements and uses their median as the pivot. For {8, 3, 5, 9, 1, 7, 2}, which value becomes the pivot?",
+      "options": {
+        "A": "8",
+        "B": "9",
+        "C": "2",
+        "D": "5"
+      },
+      "answer": "A",
+      "explanation": "n = 7, so the middle index is 7 / 2 = 3. The three candidates are a[0] = 8, a[3] = 9 and a[6] = 2. In order they are 2, 8, 9, so the median is 8. Median-of-three avoids the worst pivot on sorted or reverse-sorted input.",
+      "why": {
+        "A": "Correct: the median of 8, 9 and 2 is 8.",
+        "B": "9 is the middle element, but it is the largest of the three candidates.",
+        "C": "2 is the last element, the pivot plain Lomuto would use.",
+        "D": "5 is the median of the whole array, which median-of-three does not compute."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C program print?",
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint cmp(const void *x, const void *y) {\n    return *(const int *)y - *(const int *)x;\n}\nint main(void) {\n    int a[] = {4, 9, 1, 7};\n    qsort(a, 4, sizeof(int), cmp);\n    for (int i = 0; i < 4; i++) printf(\"%d \", a[i]);\n    return 0;\n}",
+      "lang": "c",
+      "options": {
+        "A": "1 4 7 9",
+        "B": "9 7 4 1",
+        "C": "4 9 1 7",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "qsort puts x before y when cmp returns a negative number. This cmp returns y - x, which is negative when x > y, so larger values come first: descending order 9 7 4 1. The usual x - y would give ascending order. (Subtraction is safe here because the values are small.)",
+      "why": {
+        "A": "Ascending order needs x - y; this comparator is reversed.",
+        "B": "Correct: returning y - x sorts in descending order.",
+        "C": "qsort sorts the array in place, so the order does change.",
+        "D": "Casting const void * to const int * is valid C."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Insertion sort takes 2 seconds on 10,000 random numbers. About how long should it take on 40,000 random numbers on the same machine?",
+      "options": {
+        "A": "About 8 seconds",
+        "B": "About 9 seconds",
+        "C": "About 32 seconds",
+        "D": "About 128 seconds"
+      },
+      "answer": "C",
+      "explanation": "Insertion sort is O(n²) on random data. The input is 4 times larger, so the time grows by about 4² = 16: 2 x 16 = 32 seconds. Linear growth would give 8 s and n log n growth about 9 s.",
+      "why": {
+        "A": "8 s assumes linear time; random input is the O(n²) case.",
+        "B": "9 s is the n log n estimate, which fits merge sort, not insertion sort.",
+        "C": "Correct: 4 times the data means 16 times the work, 2 x 16 = 32 s.",
+        "D": "128 s is 4³ growth, which would be an O(n³) algorithm."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Merge sort takes 1 second on n = 2^20 items. About how long should it take on n = 2^21 items on the same machine?",
+      "options": {
+        "A": "About 4 seconds",
+        "B": "About 1.05 seconds",
+        "C": "About 21 seconds",
+        "D": "About 2.1 seconds"
+      },
+      "answer": "D",
+      "explanation": "Merge sort is n log₂ n. Doubling n doubles the n part, and log₂ n goes from 20 to 21. The ratio is (2^21 x 21) / (2^20 x 20) = 2 x 21/20 = 2.1, so about 2.1 seconds.",
+      "why": {
+        "A": "4 times is the O(n²) growth for doubling n.",
+        "B": "This counts only the log n growth and forgets that n doubles.",
+        "C": "This multiplies by log n (21) instead of by the ratio 21/20.",
+        "D": "Correct: 2 x (21 / 20) = 2.1 times the work."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Which array makes insertion sort do the MOST element shifts?",
+      "options": {
+        "A": "{6, 5, 4, 1, 2, 3}",
+        "B": "{3, 2, 1, 6, 5, 4}",
+        "C": "{1, 6, 2, 5, 3, 4}",
+        "D": "{2, 1, 4, 3, 6, 5}"
+      },
+      "answer": "A",
+      "explanation": "Insertion sort shifts once per inversion. {6, 5, 4, 1, 2, 3}: 6 beats 5 later values, 5 beats 4, 4 beats 3 -> 12. {3, 2, 1, 6, 5, 4}: 3 + 3 = 6. {1, 6, 2, 5, 3, 4}: 4 + 2 = 6. {2, 1, 4, 3, 6, 5}: 3.",
+      "why": {
+        "A": "Correct: 12 inversions, the most of the four.",
+        "B": "Each half is reversed but the halves are in order: only 6 inversions.",
+        "C": "Big and small values alternate, but there are only 6 inversions.",
+        "D": "Only neighbouring pairs are swapped: 3 inversions."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A sort is run on {6, 4, 8, 2, 5}. After each of the first three passes the array is {4, 6, 8, 2, 5}, then {4, 6, 8, 2, 5}, then {2, 4, 6, 8, 5}. Which algorithm is it?",
+      "options": {
+        "A": "Selection sort",
+        "B": "Insertion sort",
+        "C": "Bubble sort",
+        "D": "Quick sort with the last element as pivot"
+      },
+      "answer": "B",
+      "explanation": "The front of the array is a growing sorted prefix of the ORIGINAL first elements: {4, 6}, then {4, 6, 8}, then {2, 4, 6, 8}, and 2 slides to the front. That is insertion sort. Selection sort would put 2 first after pass 1, bubble sort would carry 8 to the end, and a Lomuto partition with pivot 5 gives {4, 2, 5, 6, 8}.",
+      "why": {
+        "A": "Selection sort puts the minimum 2 at the front in pass 1.",
+        "B": "Correct: each pass inserts the next element into the sorted prefix.",
+        "C": "Bubble sort's first pass would move 8 to the last position.",
+        "D": "Partitioning around 5 gives {4, 2, 5, 6, 8}, not these arrays."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Stable counting sort builds a cumulative count array, then places each input value at index count[value] - 1 and decreases that count. Why does it walk through the input from right to left?",
+      "options": {
+        "A": "So the largest values go first and the output comes out descending",
+        "B": "So the count array never goes below zero while values are placed",
+        "C": "So equal values fill their slots from the back and keep their order",
+        "D": "So it can stop early as soon as the smallest value has been placed"
+      },
+      "answer": "C",
+      "explanation": "For a value v the slots are handed out from the highest index downward. Walking right to left, the LAST copy of v in the input gets the last slot, the copy before it gets the slot before, and so on, so equal values keep their input order. Walking left to right with the same decrementing counts would reverse them.",
+      "why": {
+        "A": "The output is ascending either way; the direction only affects equal values.",
+        "B": "The counts never go below zero in either direction.",
+        "C": "Correct: the last copy takes the last slot, which keeps the sort stable.",
+        "D": "Every input value must be placed; there is no early stop."
+      },
+      "topic": "Sorting algorithms"
+    },
+    {
+      "id": "s07-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "LSD radix sort is run on 100,000 unsigned 32-bit keys using base 256 (one byte per pass). Each pass is a counting sort costing about n + 256 steps. About how many steps does it take in total?",
+      "options": {
+        "A": "About 800,000 (8 passes)",
+        "B": "About 3,200,000 (32 passes)",
+        "C": "About 1,700,000 (n log₂ n)",
+        "D": "About 400,000 (4 passes)"
+      },
+      "answer": "D",
+      "explanation": "A 32-bit key has 32 / 8 = 4 bytes, so base 256 needs d = 4 passes. Each pass costs n + k = 100,000 + 256, so the total is 4 x 100,256 = 401,024, about 400,000. A comparison sort would need about n log₂ n = 100,000 x 16.6 = 1.66 million comparisons.",
+      "why": {
+        "A": "8 passes is base 16 (4 bits per digit), not base 256.",
+        "B": "32 passes is one bit per pass (base 2).",
+        "C": "n log₂ n is the comparison-sort cost, which radix sort avoids.",
+        "D": "Correct: 4 byte-sized digits, each pass about 100,256 steps."
+      },
+      "topic": "Sorting algorithms"
+    }
+  ]
+}

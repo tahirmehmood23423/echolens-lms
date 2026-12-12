@@ -1,0 +1,1486 @@
+{
+  "course": "DS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s11-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ program inserts 1 to 8 in order into a plain BST (no balancing). A single node has height 0. What does it print?",
+      "code": "struct Node { int key; Node *left, *right; };\nNode* mk(int k, Node* l = nullptr, Node* r = nullptr) { return new Node{k, l, r}; }\nNode* insert(Node* r, int k) {   // plain BST insert, no balancing\n    if (!r) return mk(k);\n    if (k < r->key) r->left = insert(r->left, k);\n    else r->right = insert(r->right, k);\n    return r;\n}\nint height(Node* n) { return n ? 1 + max(height(n->left), height(n->right)) : -1; }\nint main() {\n    Node* root = nullptr;\n    for (int k = 1; k <= 8; k++) root = insert(root, k);\n    cout << height(root);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "7",
+        "B": "3",
+        "C": "8",
+        "D": "4"
+      },
+      "answer": "A",
+      "explanation": "Each new key is larger than every key already in the tree, so it always goes to the right of the last node. The tree becomes a chain 1-2-3-...-8 with 8 nodes and 7 edges, so its height is 7. An AVL tree with the same 8 keys would have height 3, which is why balancing matters.",
+      "why": {
+        "A": "Correct: sorted inserts make a right-going chain of 8 nodes, height 7.",
+        "B": "3 is the height an AVL tree would have; this BST never rebalances.",
+        "C": "8 counts nodes; with a single node at height 0, 8 nodes in a chain give height 7.",
+        "D": "4 is roughly log2(8) + 1, which only a balanced tree would reach."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In this BST (a single node has height 0), which nodes have a balance factor of +2 or -2?",
+      "code": "        40\n       /  \\\n     20    60\n    /\n  10\n    \\\n     15",
+      "lang": null,
+      "options": {
+        "A": "Only 40",
+        "B": "40 and 20",
+        "C": "Only 20",
+        "D": "20 and 10"
+      },
+      "answer": "B",
+      "explanation": "Work bottom-up. 15: BF 0. 10: left empty (-1), right 15 (0), BF = -1 - 0 = -1. 20: left subtree 10 has height 1, right empty (-1), BF = 1 - (-1) = +2. 40: left subtree 20 has height 2, right 60 has height 0, BF = +2. So both 40 and 20 are unbalanced; the rotation would be done at the lower one, 20.",
+      "why": {
+        "A": "20 is also out of balance: its left height is 1 and its empty right side counts as -1.",
+        "B": "Correct: 20 has BF 1 - (-1) = +2 and 40 has BF 2 - 0 = +2.",
+        "C": "40 is unbalanced too: its left subtree has height 2 and its right has height 0.",
+        "D": "10 has BF -1, which is allowed; the second unbalanced node is 40."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Keys 50, 40, 30 are inserted in that order into an empty AVL tree. Which imbalance occurs, and how is it fixed?",
+      "options": {
+        "A": "RR case at 50; one left rotation at 50",
+        "B": "LR case at 50; left rotation at 40, then right at 50",
+        "C": "LL case at 50; one right rotation at 50",
+        "D": "LL case at 40; one right rotation at 40"
+      },
+      "answer": "C",
+      "explanation": "After 50 and 40 the tree is 50 with left child 40. Inserting 30 goes left of 40. Now 50 has left height 1 and right height -1, so BF(50) = +2, and the new key went into the left subtree of the left child: the LL case. One right rotation at 50 makes 40 the root with 30 and 50 as children.",
+      "why": {
+        "A": "RR is a right-right chain; here every key went to the left.",
+        "B": "LR needs the new key in the right subtree of the left child; 30 went to the left of 40.",
+        "C": "Correct: the key went left then left below 50, so a single right rotation at 50 fixes it.",
+        "D": "40 has BF +1, which is allowed; the first node with BF +2 is 50."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Keys 30, 40, 35 are inserted in that order into an empty AVL tree. Which rotations fix the tree?",
+      "options": {
+        "A": "Left-rotate 30 only",
+        "B": "Left-rotate 40, then right-rotate 30",
+        "C": "Right-rotate 30, then left-rotate 40",
+        "D": "Right-rotate 40, then left-rotate 30"
+      },
+      "answer": "D",
+      "explanation": "30 is the root, 40 is its right child, and 35 goes to the left of 40. BF(30) = -1 - 1 = -2 and the new key is in the left subtree of the right child: the RL case. First right-rotate the child 40 (35 moves up), which turns it into a straight RR chain 30-35-40. Then left-rotate 30. The root becomes 35.",
+      "why": {
+        "A": "A single left rotation at 30 would make 40 the root with 30 holding 35 on its right: still unbalanced.",
+        "B": "These directions are for the LR case; this chain bends right then left.",
+        "C": "The first rotation is done on the child (40), not on the unbalanced node itself.",
+        "D": "Correct: RL is fixed by a right rotation on the child, then a left rotation on the node."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "After a new key is inserted into an AVL tree, which nodes can have a changed balance factor?",
+      "options": {
+        "A": "Only the nodes on the path from the new node up to the root",
+        "B": "Every node in the tree, so all of them must be rechecked",
+        "C": "Only the root, because it holds the height of the whole tree",
+        "D": "Only the new node's parent and its sibling"
+      },
+      "answer": "A",
+      "explanation": "A subtree's height changes only if the new key was added inside it. The subtrees that contain the new node are exactly those rooted at its ancestors, so only nodes on the path from the new node to the root can change. That is why AVL insert walks back up this one path, which has O(log n) nodes.",
+      "why": {
+        "A": "Correct: only ancestors of the new node have a subtree that grew.",
+        "B": "Nodes off the insertion path keep the same subtrees, so their heights cannot change.",
+        "C": "Every ancestor's subtree grew, not just the root's; the parent can become unbalanced first.",
+        "D": "The sibling's subtree did not change; higher ancestors can still become unbalanced."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "The inorder traversal of a BST is 5 10 15 20 30. A right rotation is then done at node 20. What is the inorder traversal now?",
+      "options": {
+        "A": "5 10 20 15 30",
+        "B": "5 10 15 20 30",
+        "C": "10 5 15 20 30",
+        "D": "5 15 10 20 30"
+      },
+      "answer": "B",
+      "explanation": "A rotation only changes which node is the parent of which. It moves the middle subtree from one node to the other so that every key still lies between the right neighbours. The tree stays a valid BST, and the inorder traversal of a BST is always the keys in sorted order: 5 10 15 20 30.",
+      "why": {
+        "A": "Swapping 15 and 20 would break the BST rule; rotations never do that.",
+        "B": "Correct: a rotation keeps the BST order, so inorder stays sorted.",
+        "C": "Inorder of any BST is sorted, so 10 cannot come before 5.",
+        "D": "Only the shape changes, not the sorted order that inorder visits."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In a red-black tree, what colour is a newly inserted node given, and why?",
+      "options": {
+        "A": "Black, because every new leaf must match the NIL leaves",
+        "B": "Red, because a red node can never cause any rule violation",
+        "C": "Red, because it does not change any path's black count",
+        "D": "Black, so that two reds in a row can never appear"
+      },
+      "answer": "C",
+      "explanation": "Adding a red node leaves the number of black nodes on every path unchanged, so the black-height rule still holds. The only rule that can break is 'no red node with a red child', and only when the parent is red. That one local problem is then fixed by recolouring or rotating. A black node would add one black to some paths only, breaking the rule for the whole tree.",
+      "why": {
+        "A": "NIL leaves are black, but a real new node is red; a black one would unbalance black counts.",
+        "B": "A red node under a red parent breaks the no-red-red rule, so a fix may be needed.",
+        "C": "Correct: red keeps every black count equal; only a red-red pair might need fixing.",
+        "D": "A black node avoids red-red but adds one black to some paths, breaking equal black heights."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which red-black rule does this tree break? (NIL leaves are black and not drawn.)",
+      "code": "       20 (red)\n      /       \\\n  10 (black)  30 (black)",
+      "lang": null,
+      "options": {
+        "A": "A red node cannot have a red child",
+        "B": "Every path must have the same black count",
+        "C": "Each node must have two non-NIL children",
+        "D": "The root must be black"
+      },
+      "answer": "D",
+      "explanation": "Check each rule. The root 20 is red, which breaks rule 1. There is no red node with a red child (10 and 30 are black). Every root-to-NIL path passes exactly one black real node (10 or 30), so black counts are equal. Simply recolouring the root black fixes the tree.",
+      "why": {
+        "A": "Both children of the red root are black, so there is no red-red pair.",
+        "B": "Every path meets exactly one black real node, so the counts are equal.",
+        "C": "Red-black trees allow NIL children; that is not one of the four rules.",
+        "D": "Correct: the root 20 is red; the root of a red-black tree is always black."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which red-black rule does this tree break? (NIL leaves are black and not drawn.)",
+      "code": "          20 (black)\n         /         \\\n    10 (red)      30 (red)\n        \\\n        15 (red)",
+      "lang": null,
+      "options": {
+        "A": "Red node 10 has a red child, 15",
+        "B": "The black counts differ between paths",
+        "C": "The root is not coloured black",
+        "D": "Red node 30 needs two red children"
+      },
+      "answer": "A",
+      "explanation": "The root 20 is black. Count black real nodes on each path to a NIL: through 10 or 15 or 30 you only meet the root, so every count is 1 and the black heights match. But 10 is red and its child 15 is also red, which breaks the no-red-red rule.",
+      "why": {
+        "A": "Correct: 10 and its child 15 are both red.",
+        "B": "Every path meets only one black node (the root), so the counts are equal.",
+        "C": "The root 20 is black, so rule 1 holds.",
+        "D": "No rule requires red children; a red node's children must in fact be black."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A spell-checker loads 500,000 words once and then does millions of lookups with almost no updates. Which balanced tree fits best?",
+      "options": {
+        "A": "Red-black tree, since it needs fewer rotations per insertion",
+        "B": "AVL tree, since its stricter balance gives shorter search paths",
+        "C": "Plain BST, since words arrive in random order and stay balanced",
+        "D": "Splay tree, since every lookup moves the word to the root"
+      },
+      "answer": "B",
+      "explanation": "The workload is read-heavy. An AVL tree keeps height near 1.44 log n while a red-black tree may reach 2 log n, so AVL lookups compare fewer keys. Red-black trees win when there are many inserts and deletes. A plain BST has no guarantee (a sorted word list would make a chain), and a splay tree restructures on every read.",
+      "why": {
+        "A": "Fewer rotations matter for update-heavy work; here updates almost never happen.",
+        "B": "Correct: for lookup-heavy work the strictly balanced AVL tree is shorter and faster.",
+        "C": "Word lists are often loaded in sorted order, which turns a plain BST into a chain.",
+        "D": "Splaying changes the tree on every lookup and gives only amortised, not worst-case, O(log n)."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "In a B-tree of order 5, what is the largest number of keys and of children one node can have?",
+      "options": {
+        "A": "5 keys and 6 children",
+        "B": "5 keys and 5 children",
+        "C": "4 keys and 5 children",
+        "D": "4 keys and 4 children"
+      },
+      "answer": "C",
+      "explanation": "Order m means at most m children per node. A node with c children holds c - 1 keys that separate them, so the maximum is m - 1 = 4 keys and m = 5 children. When a fifth key arrives the node splits.",
+      "why": {
+        "A": "This treats the order as the number of keys; order counts children.",
+        "B": "A node always has one more child than it has keys, so 5 and 5 cannot both be maxima.",
+        "C": "Correct: order 5 allows up to 5 children and 5 - 1 = 4 keys.",
+        "D": "The child count is the order itself, 5, not one less."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "In a B-tree of order 5, what is the fewest keys a non-root node may hold?",
+      "options": {
+        "A": "1 key (2 children)",
+        "B": "3 keys (4 children)",
+        "C": "2 keys (2 children)",
+        "D": "2 keys (3 children)"
+      },
+      "answer": "D",
+      "explanation": "Every non-root node must have at least ceil(m/2) children. For m = 5 that is ceil(2.5) = 3 children, and 3 children need 3 - 1 = 2 keys. Only the root may go down to 1 key and 2 children.",
+      "why": {
+        "A": "1 key and 2 children is the minimum for the root only.",
+        "B": "ceil(5/2) is 3, not 4; 3 keys is above the minimum.",
+        "C": "A node with 2 keys has 3 children, not 2.",
+        "D": "Correct: at least ceil(5/2) = 3 children, so at least 2 keys."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A shop's database often runs: find all orders with order_date from 1 to 31 January. Which index structure suits this best?",
+      "options": {
+        "A": "B+ tree: find 1 January once, then follow the linked leaves",
+        "B": "Hash index: each date maps straight to its bucket in O(1)",
+        "C": "B-tree that stores rows only in internal nodes, not leaves",
+        "D": "Binary heap: the smallest date is always at the top"
+      },
+      "answer": "A",
+      "explanation": "This is a range query. A B+ tree keeps every record in its leaves, and the leaves are linked in key order. The database searches down once to the leaf for 1 January, then walks the leaf chain until it passes 31 January. A hash index spreads neighbouring dates into unrelated buckets, so it cannot scan a range.",
+      "why": {
+        "A": "Correct: one search down, then a sequential walk along the linked leaves.",
+        "B": "Hashing destroys order, so a range would need a lookup for every possible value.",
+        "C": "It is the B+ tree that keeps data in the leaves; no B-tree keeps it only in internal nodes.",
+        "D": "A heap gives only the minimum quickly; it cannot list a range in order."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A B-tree index has 3 levels. The root node is always kept in memory and every other node read costs one disk read. How many disk reads does one key search need?",
+      "options": {
+        "A": "3",
+        "B": "2",
+        "C": "1",
+        "D": "About 20"
+      },
+      "answer": "B",
+      "explanation": "A search visits one node per level: root, then a level-2 node, then a leaf. The root is already in memory, so only the two lower nodes are read from disk: 2 reads. This is why B-trees are made wide and short.",
+      "why": {
+        "A": "3 would count the root, but it is already in memory.",
+        "B": "Correct: 3 levels minus the cached root gives 2 disk reads.",
+        "C": "The search must reach a leaf; one read gets only to the second level.",
+        "D": "About 20 is log2 of a million, the depth of a binary tree, not of a wide B-tree."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Key 7 has just been found by a successful search in a splay tree. Where is 7 now?",
+      "options": {
+        "A": "Where it was; only inserts restructure",
+        "B": "One level higher than before",
+        "C": "At the root",
+        "D": "At a leaf, out of the way"
+      },
+      "answer": "C",
+      "explanation": "A splay tree 'splays' every accessed node: a series of rotations moves it all the way to the root. Searches count as accesses too. Recently used keys therefore stay near the top, which makes repeated access to the same keys fast.",
+      "why": {
+        "A": "Splaying happens on searches too, not only on inserts.",
+        "B": "Splaying continues until the node is the root, not just one step.",
+        "C": "Correct: every access, search included, rotates the node up to the root.",
+        "D": "Splaying moves accessed nodes up, never down to the leaves."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "What is the search time of a skip list with n keys?",
+      "options": {
+        "A": "O(log n) in the worst case, the same as AVL",
+        "B": "Expected O(1), the same as a hash table",
+        "C": "Always O(n), because it is a linked list",
+        "D": "Expected O(log n); an unlucky case can be O(n)"
+      },
+      "answer": "D",
+      "explanation": "A skip list stacks linked lists in layers, and each key is promoted to the next layer at random (say with probability 1/2). On average the layers halve, so a search drops through about log n levels: expected O(log n). The bound comes from probability, so with very bad luck the layers can be useless and a search can cost O(n).",
+      "why": {
+        "A": "AVL guarantees its bound; a skip list's bound depends on random choices.",
+        "B": "A skip list still walks several levels; it does not jump straight to a key.",
+        "C": "The express layers let a search skip most nodes, so it is not linear on average.",
+        "D": "Correct: random levels give O(log n) on average, with no worst-case guarantee."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Java code print? (TreeMap is a red-black tree.)",
+      "code": "TreeMap<Integer, String> t = new TreeMap<>();\nt.put(40, \"d\");\nt.put(10, \"a\");\nt.put(30, \"c\");\nSystem.out.println(t.firstKey() + \" \" + t.floorKey(35) + \" \" + t.ceilingKey(35));",
+      "lang": "java",
+      "options": {
+        "A": "10 30 40",
+        "B": "40 30 40",
+        "C": "10 40 30",
+        "D": "40 30 35"
+      },
+      "answer": "A",
+      "explanation": "TreeMap keeps its keys sorted: 10, 30, 40. firstKey() is the smallest key, 10. floorKey(35) is the largest key not above 35, which is 30. ceilingKey(35) is the smallest key not below 35, which is 40. Insertion order does not matter.",
+      "why": {
+        "A": "Correct: smallest key 10, floor of 35 is 30, ceiling of 35 is 40.",
+        "B": "firstKey is the smallest key, not the first one inserted (40).",
+        "C": "Floor is the key just below 35 (30) and ceiling the key just above (40).",
+        "D": "ceilingKey returns a key that exists in the map, not 35 itself."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print? (std::set is usually a red-black tree.)",
+      "code": "set<int> s;\nfor (int x : {50, 20, 70, 20, 10}) s.insert(x);\nfor (int x : s) cout << x << \" \";\ncout << s.size();",
+      "lang": "cpp",
+      "options": {
+        "A": "50 20 70 10 4",
+        "B": "10 20 50 70 4",
+        "C": "10 20 20 50 70 5",
+        "D": "50 20 70 20 10 5"
+      },
+      "answer": "B",
+      "explanation": "std::set keeps unique keys in sorted order. The second insert(20) finds 20 already there and does nothing. Iterating a set walks the tree in order (inorder), so it prints 10 20 50 70, and size() is 4.",
+      "why": {
+        "A": "A set does not remember insertion order; iteration is sorted.",
+        "B": "Correct: duplicates are ignored and the set is iterated in sorted order.",
+        "C": "A set stores each key once; that would be a multiset.",
+        "D": "This is insertion order with the duplicate kept, like a vector."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "During an AVL insertion, the lowest unbalanced node is fixed with one single or double rotation. Why can the walk up the tree stop there?",
+      "options": {
+        "A": "The rotation also rebalances every ancestor up to the root",
+        "B": "Ancestors are only checked after the next deletion",
+        "C": "The rotated subtree is back to its height before the insert",
+        "D": "The root's balance factor is always 0 after a rotation"
+      },
+      "answer": "C",
+      "explanation": "Before the insert, the subtree at the unbalanced node had some height h. The insert raised it to h + 1 on one side, causing BF +-2. After the rotation the new subtree root has height h again. Every ancestor therefore sees the same height as before the insert, so their balance factors are unchanged. Deletion is different: the height can drop, so more fixes may be needed.",
+      "why": {
+        "A": "A rotation only touches a few nodes; ancestors are fine because the height is restored.",
+        "B": "AVL trees fix every operation immediately; nothing is postponed.",
+        "C": "Correct: the subtree height returns to h, so ancestors see no change.",
+        "D": "Only the subtree's new root ends with BF 0; the tree root is not involved."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which insertion order into an empty AVL tree causes no rotation at all?",
+      "options": {
+        "A": "10, 20, 30, 5",
+        "B": "30, 20, 10, 5",
+        "C": "20, 10, 5, 30",
+        "D": "20, 10, 30, 5"
+      },
+      "answer": "D",
+      "explanation": "20, 10, 30 makes a perfect three-node tree, and 5 under 10 only makes BF(10) = +1 and BF(20) = +1. In 10, 20, 30 the third key makes an RR chain (BF(10) = -2). In 30, 20, 10 it makes an LL chain. In 20, 10, 5 the key 5 arrives before 30, so 20 has left height 1 and right height -1: BF +2.",
+      "why": {
+        "A": "10, 20, 30 is a right chain; BF(10) = -2 forces a left rotation.",
+        "B": "30, 20, 10 is a left chain; BF(30) = +2 forces a right rotation.",
+        "C": "5 arrives before 30, so BF(20) becomes +2 and a right rotation is needed.",
+        "D": "Correct: the root gets both children before 5 arrives, so no BF reaches +-2."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Keys 50, 20, 60, 10, 30, 25 are inserted in that order into an empty AVL tree. What is the preorder traversal at the end?",
+      "options": {
+        "A": "30 20 10 25 50 60",
+        "B": "50 20 10 30 25 60",
+        "C": "20 10 50 30 25 60",
+        "D": "25 20 10 50 30 60"
+      },
+      "answer": "A",
+      "explanation": "The first five keys give 50 (20 (10, 30), 60) with no problem. 25 goes 50 -> 20 -> 30 -> left of 30. Now BF(50) = 2 - 0 = +2 and BF(20) = 0 - 1 = -1: the LR case. Left-rotate 20 (30 moves up, 25 becomes 20's right child), then right-rotate 50. Result: 30 (20 (10, 25), 50 (-, 60)). Preorder: 30 20 10 25 50 60.",
+      "why": {
+        "A": "Correct: the LR fix makes 30 the root with 20 and 50 under it.",
+        "B": "This is the tree before rebalancing; BF(50) = +2 is not allowed.",
+        "C": "This is a single right rotation at 50, which leaves 20 with BF -2.",
+        "D": "25 is the new leaf; the double rotation lifts the middle node 30, not 25."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Keys 100, 50, 150, 25, 75, 60 are inserted in that order into an empty AVL tree. What is the level-order traversal at the end?",
+      "options": {
+        "A": "100 50 150 25 75 60",
+        "B": "75 50 100 25 60 150",
+        "C": "50 25 100 75 150 60",
+        "D": "75 50 150 25 60 100"
+      },
+      "answer": "B",
+      "explanation": "The first five keys build 100 (50 (25, 75), 150). 60 goes 100 -> 50 -> 75 -> left of 75. BF(100) = 2 - 0 = +2 and BF(50) = 0 - 1 = -1: LR case. Left-rotate 50 (75 moves up, 60 becomes 50's right child), then right-rotate 100. Result: 75 (50 (25, 60), 100 (-, 150)). Level order: 75 50 100 25 60 150.",
+      "why": {
+        "A": "This is the unbalanced tree before any rotation.",
+        "B": "Correct: after the LR fix, 75 is the root, then 50 and 100, then 25, 60, 150.",
+        "C": "This is a single right rotation at 100, which leaves 50 with BF -2.",
+        "D": "150 stays the right child of 100; the BST order puts 100 between 75 and 150."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Keys 1 to 10 are inserted in increasing order into an empty AVL tree. How many rotations happen in total?",
+      "options": {
+        "A": "9 left rotations, one per insert after the first",
+        "B": "3 single left rotations",
+        "C": "6 single left rotations",
+        "D": "4 left and 2 right rotations"
+      },
+      "answer": "C",
+      "explanation": "Sorted input only ever grows the right side, so every imbalance is RR and is fixed by one left rotation. Tracing: inserting 3 rotates at 1, 5 at 3, 6 at 2, 7 at 5, 9 at 7, 10 at 6. Inserting 2, 4 and 8 causes no imbalance. That is 6 left rotations, and the final root is 4.",
+      "why": {
+        "A": "Keys 2, 4 and 8 arrive while the tree is still balanced, so they cause no rotation.",
+        "B": "Only counting up to 7 misses the rotations caused by 9 and 10.",
+        "C": "Correct: inserts 3, 5, 6, 7, 9 and 10 each trigger one left rotation.",
+        "D": "With increasing keys every imbalance is right-right, so no right rotation is ever needed."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Keys 40, 30, 50, 20, 10 are inserted in that order into an empty AVL tree. Where is the rotation done and what is the root afterwards?",
+      "options": {
+        "A": "Right rotation at 40; the root becomes 30",
+        "B": "Left rotation at 20; the root stays 40",
+        "C": "Right rotation at 40; the root becomes 20",
+        "D": "Right rotation at 30; the root stays 40"
+      },
+      "answer": "D",
+      "explanation": "After 10 is added under 20, walk up: BF(20) = +1, BF(30) = 1 - (-1) = +2. 40 also reaches +2, but the fix is always done at the LOWEST unbalanced node, 30. It is an LL case, so right-rotate 30: 20 moves up with 10 and 30 as children. 40's left height drops back to 1, so 40 is balanced and stays the root.",
+      "why": {
+        "A": "40 is not the lowest unbalanced node; fixing 30 first restores 40.",
+        "B": "The chain 30-20-10 goes left-left, so a right rotation is needed, not a left one.",
+        "C": "Rotating at the root is wrong here, and 20 only rises into 30's place.",
+        "D": "Correct: 30 is the lowest node with BF +2; fixing it also balances 40."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Key 40 is deleted from this AVL tree. What is the preorder traversal after rebalancing?",
+      "code": "        30\n       /  \\\n     20    40\n    /  \\\n  10    25",
+      "lang": null,
+      "options": {
+        "A": "20 10 30 25",
+        "B": "25 20 10 30",
+        "C": "30 20 10 25",
+        "D": "20 10 25 30"
+      },
+      "answer": "A",
+      "explanation": "After removing the leaf 40, BF(30) = 1 - (-1) = +2. Its left child 20 has BF 0 (both children are leaves). With a child BF of 0 (or +1) the fix is a single right rotation at 30, not a double one. 20 becomes the root, 10 stays its left child, and 20's old right child 25 becomes the left child of 30. Preorder: 20 10 30 25.",
+      "why": {
+        "A": "Correct: left child BF 0 means a single right rotation at 30.",
+        "B": "That is the LR double rotation, used only when the left child's BF is -1.",
+        "C": "Without a rotation, 30 keeps BF +2, which an AVL tree does not allow.",
+        "D": "25 must move to 30's left side; it cannot stay under 20 with 30 below it."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Key 18 is deleted from this AVL tree. What is the preorder traversal after rebalancing?",
+      "code": "          12\n        /    \\\n       8      18\n      / \\    /\n     5  11  17\n    /\n   4",
+      "lang": null,
+      "options": {
+        "A": "12 8 5 4 11 17",
+        "B": "8 5 4 12 11 17",
+        "C": "11 8 5 4 12 17",
+        "D": "8 5 4 11 12 17"
+      },
+      "answer": "B",
+      "explanation": "18 has one child, so 17 takes its place. Now 12 has left height 2 (8-5-4) and right height 0: BF +2. Its left child 8 has BF 1 - 0 = +1, so this is LL and one right rotation at 12 fixes it. 8 becomes the root, 5 (with 4) stays left, and 8's old right child 11 becomes 12's left child. Result: 8 (5 (4), 12 (11, 17)). Preorder: 8 5 4 12 11 17.",
+      "why": {
+        "A": "This is the tree after the delete but before rebalancing; BF(12) = +2.",
+        "B": "Correct: right rotation at 12 lifts 8; 11 moves to 12's left.",
+        "C": "11 is not lifted; an LL fix lifts the left child 8.",
+        "D": "11 belongs under 12 as its left child, not above 12."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A single node has height 0. What is the fewest nodes an AVL tree of height 4 can have?",
+      "options": {
+        "A": "8",
+        "B": "31",
+        "C": "12",
+        "D": "16"
+      },
+      "answer": "C",
+      "explanation": "The thinnest AVL tree of height h has a root, one subtree of height h-1 and one of height h-2, both as thin as possible: N(h) = N(h-1) + N(h-2) + 1, with N(0) = 1 and N(1) = 2. So N(2) = 4, N(3) = 7, N(4) = 7 + 4 + 1 = 12.",
+      "why": {
+        "A": "8 forgets the +1 for the root at each step of the recurrence.",
+        "B": "31 is the most nodes (a perfect tree), not the fewest.",
+        "C": "Correct: N(4) = N(3) + N(2) + 1 = 7 + 4 + 1 = 12.",
+        "D": "16 is 2^4, which is not how the thinnest AVL tree grows."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A single node has height 0. What is the greatest height an AVL tree with 20 nodes can have?",
+      "options": {
+        "A": "4",
+        "B": "19",
+        "C": "6",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "Use the fewest-nodes table N(h): 1, 2, 4, 7, 12, 20, 33 for h = 0 to 6. Height 5 needs at least 20 nodes, which we have; height 6 needs 33, which we do not. So 20 nodes can reach height 5 at most. The smallest possible height is floor(log2 20) = 4.",
+      "why": {
+        "A": "4 is the smallest height (a near-perfect tree), not the largest.",
+        "B": "19 is a chain, which an AVL tree never allows.",
+        "C": "Height 6 needs at least 33 nodes.",
+        "D": "Correct: N(5) = 20 fits, but N(6) = 33 needs more nodes."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Keys 10, 20, 30 are inserted in that order into an empty red-black tree. What is the result?",
+      "options": {
+        "A": "20 is the black root; 10 and 30 are red",
+        "B": "10 is the black root; 20 and 30 are red",
+        "C": "20 is the black root; 10 and 30 are black",
+        "D": "20 is the red root; 10 and 30 are black"
+      },
+      "answer": "A",
+      "explanation": "10 becomes the black root. 20 is added red as 10's right child; its parent is black, so nothing to fix. 30 is added red under red 20, and the uncle (10's left) is a black NIL. The chain is right-right, so left-rotate at 10 and swap colours: 20 becomes black, 10 becomes red. Final: 20 black with red children 10 and 30.",
+      "why": {
+        "A": "Correct: a left rotation at 10 plus recolouring gives black 20 with red 10 and 30.",
+        "B": "Without a rotation 20 and 30 would be two reds in a row.",
+        "C": "The rotation case makes the old grandparent 10 red, not black.",
+        "D": "The root of a red-black tree is always black."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Key 15 is inserted into the red-black tree with black root 20 and red children 10 and 30. What happens?",
+      "options": {
+        "A": "15 is black and nothing else changes",
+        "B": "10 and 30 turn black, 15 is red; no rotation",
+        "C": "Right rotation at 20, so 15 becomes the root",
+        "D": "Left rotation at 10, then right rotation at 20"
+      },
+      "answer": "B",
+      "explanation": "15 goes red as the right child of red 10: a red-red problem. The uncle 30 is red, so this is the recolour case: parent 10 and uncle 30 become black and grandparent 20 becomes red. 20 is the root, so it is turned back to black. No rotation is needed, and every path now has one more black node.",
+      "why": {
+        "A": "New nodes are always inserted red, and the red-red pair must still be fixed.",
+        "B": "Correct: a red uncle means recolouring only; the root then stays black.",
+        "C": "Rotations are used only when the uncle is black; here it is red.",
+        "D": "The double rotation is for a black uncle in a zig-zag shape."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A new red node X in a red-black tree has a red parent P and a black uncle. P is the right child of the grandparent G, and X is P's left child. What fixes the tree?",
+      "options": {
+        "A": "Recolour P and the uncle black and G red",
+        "B": "Left-rotate G once and recolour P and G",
+        "C": "Right-rotate P, then left-rotate G and recolour",
+        "D": "Right-rotate G, then left-rotate P and recolour"
+      },
+      "answer": "C",
+      "explanation": "A black uncle means rotations are needed. The path G -> P -> X goes right then left, a zig-zag (like the RL case in AVL). First right-rotate P to straighten the chain into right-right, then left-rotate G and recolour so the new subtree root is black with two red children. That is at most 2 rotations, the red-black insertion maximum.",
+      "why": {
+        "A": "Recolouring alone is the red-uncle case.",
+        "B": "One rotation at G only works when the chain is straight (right-right).",
+        "C": "Correct: a black uncle with a right-left zig-zag needs two rotations.",
+        "D": "The first rotation is done at the parent P, and the directions are reversed."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Keys 1 to 7 are inserted in order into an empty B-tree of order 3 (at most 2 keys per node; a full node splits and its middle key moves up). What is the final tree?",
+      "options": {
+        "A": "Root holds 2 and 4; the tree has 2 levels",
+        "B": "Root holds 3 and 6; the tree has 2 levels",
+        "C": "Root holds 4; the tree has 4 levels",
+        "D": "Root holds 4; the tree has 3 levels"
+      },
+      "answer": "D",
+      "explanation": "Insert 3 into [1,2]: split, 2 goes up: root [2], leaves [1], [3]. Insert 5 into [3,4]: split, 4 up: root [2,4]. Insert 7 into [5,6]: split, 6 goes up into [2,4], making [2,4,6] overflow: split, 4 goes up to a new root. Final: root [4], level 2 [2] and [6], leaves [1] [3] [5] [7]. 3 levels.",
+      "why": {
+        "A": "This is the tree after 6 keys; inserting 7 splits twice and grows a level.",
+        "B": "With order 3 the middle of [1,2,3] is 2, so 3 and 6 never move up together.",
+        "C": "B-trees grow only when the root splits, which happens twice here: 3 levels.",
+        "D": "Correct: the last split pushes 4 into a brand-new root, giving 3 levels."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Keys 10, 20, 30, 40, 50, 60, 70, 80, 90 are inserted in order into an empty B-tree of order 5 (at most 4 keys per node; a full node splits and its middle key moves up). What does the root hold at the end?",
+      "options": {
+        "A": "30 and 60",
+        "B": "50",
+        "C": "30 only",
+        "D": "40 and 70"
+      },
+      "answer": "A",
+      "explanation": "10 to 40 fill one node. 50 makes [10,20,30,40,50]: the middle key 30 moves up into a new root, leaving [10,20] and [40,50]. 60, 70 go to the right leaf [40,50,60,70]. 80 makes it overflow: the middle key 60 moves up, so the root is [30,60] with leaves [10,20], [40,50], [70,80]. 90 joins [70,80]. Root: 30 and 60.",
+      "why": {
+        "A": "Correct: splits on inserting 50 and 80 push 30 and then 60 up.",
+        "B": "50 is the middle of all nine keys, but B-trees split leaf by leaf, not globally.",
+        "C": "A second split happens when 80 arrives, adding 60 to the root.",
+        "D": "The middle of [10,20,30,40,50] is 30, and of [40,...,80] is 60."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "This Python program finds how many levels a B-tree of order 101 needs, at best, to hold 1,000,000 keys. What does it print?",
+      "code": "m, n = 101, 1_000_000   # order m: up to m children, m - 1 keys per node\nlevels, cap = 0, 0\nwhile cap < n:\n    levels += 1\n    cap = m ** levels - 1   # keys in a completely full tree\nprint(levels, cap)",
+      "lang": "python",
+      "options": {
+        "A": "2 10200",
+        "B": "3 1030300",
+        "C": "20 1048575",
+        "D": "4 104060400"
+      },
+      "answer": "B",
+      "explanation": "A full tree with L levels has 1 + 101 + 101^2 + ... nodes, each with 100 keys, which totals 101^L - 1 keys. L = 1: 100. L = 2: 10,200 (too few). L = 3: 1,030,300, which is at least 1,000,000, so the loop stops: 3 1030300. A binary tree would need about 20 levels.",
+      "why": {
+        "A": "Two levels hold only 10,200 keys, so the loop runs again.",
+        "B": "Correct: 101^3 - 1 = 1,030,300 is the first capacity of at least a million.",
+        "C": "20 levels is what a binary tree (order 2) would need, not order 101.",
+        "D": "The loop stops as soon as the capacity reaches n, which is at 3 levels."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A treap with max-heap priorities holds keys 10, 20, 30, 40 with priorities 40, 90, 70, 20 respectively. Which key is the root, and which is the root's right child?",
+      "options": {
+        "A": "Root 10; right child 20",
+        "B": "Root 20; right child 40",
+        "C": "Root 20; right child 30",
+        "D": "Root 30; right child 40"
+      },
+      "answer": "C",
+      "explanation": "A treap is a BST on the keys and a heap on the priorities. The highest priority, 90 (key 20), must be the root. Keys smaller than 20 (just 10) go left. Keys 30 and 40 go right, and among them 30 has the higher priority (70 vs 20), so 30 is the right child and 40 sits below it.",
+      "why": {
+        "A": "The root is set by priority, not by being the smallest key.",
+        "B": "40 has priority 20, lower than 30's 70, so it must sit below 30.",
+        "C": "Correct: 20 has the top priority; of 30 and 40, 30 has the higher priority.",
+        "D": "30's priority 70 is below 20's priority 90, so 30 cannot be the root."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Node { int key; Node *left, *right; };\nNode* mk(int k, Node* l = nullptr, Node* r = nullptr) { return new Node{k, l, r}; }\nNode* rotateRight(Node* y) {\n    Node* x = y->left;\n    y->left = x->right;\n    x->right = y;\n    return x;\n}\nvoid pre(Node* n) { if (!n) return; cout << n->key << \" \"; pre(n->left); pre(n->right); }\nint main() {\n    Node* root = mk(30, mk(20, mk(10), mk(25)), mk(40));\n    root = rotateRight(root);\n    pre(root);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "20 10 25 30 40",
+        "B": "30 20 10 25 40",
+        "C": "25 20 10 30 40",
+        "D": "20 10 30 25 40"
+      },
+      "answer": "D",
+      "explanation": "The tree is 30 (20 (10, 25), 40). rotateRight(30): x = 20; 30's left becomes x's right child 25; 20's right becomes 30. New tree: 20 (10, 30 (25, 40)). Preorder (node, left, right): 20, 10, 30, 25, 40.",
+      "why": {
+        "A": "25 is no longer 20's child after the rotation; it moved to 30's left.",
+        "B": "This is the preorder before the rotation.",
+        "C": "A single rotation lifts 20, the left child, not the grandchild 25.",
+        "D": "Correct: 25 moves under 30 as its left child; preorder is 20 10 30 25 40."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print? (An empty subtree has height -1.)",
+      "code": "struct Node { int key; Node *left, *right; };\nNode* mk(int k, Node* l = nullptr, Node* r = nullptr) { return new Node{k, l, r}; }\nint height(Node* n) { return n ? 1 + max(height(n->left), height(n->right)) : -1; }\nvoid showBF(Node* n) {\n    if (!n) return;\n    cout << height(n->left) - height(n->right) << \" \";\n    showBF(n->left);\n    showBF(n->right);\n}\nint main() {\n    Node* root = mk(40, mk(20, mk(10), mk(30, mk(25))), mk(50));\n    showBF(root);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "2 -1 0 1 0 0",
+        "B": "-2 1 0 -1 0 0",
+        "C": "2 1 0 1 0 0",
+        "D": "1 -1 0 1 0 0"
+      },
+      "answer": "A",
+      "explanation": "The tree is 40 (20 (10, 30 (25)), 50). Heights: 10, 25, 50 are 0; 30 is 1; 20 is 2. In preorder: BF(40) = 2 - 0 = 2; BF(20) = 0 - 1 = -1; BF(10) = 0; BF(30) = 0 - (-1) = 1; BF(25) = 0; BF(50) = 0. A +2 node with a -1 left child is the LR case.",
+      "why": {
+        "A": "Correct: 2 -1 0 1 0 0, and 40 with BF 2 over a -1 child is an LR case.",
+        "B": "BF is left minus right; these signs are right minus left.",
+        "C": "20's right subtree (30) is taller than its left, so BF(20) is -1.",
+        "D": "40's left subtree has height 2, not 1, so its BF is 2."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? (std::map is usually a red-black tree.)",
+      "code": "map<int, string> m = {{10, \"a\"}, {30, \"b\"}, {50, \"c\"}};\ncout << m.lower_bound(30)->first << \" \"\n     << m.upper_bound(30)->first << \" \"\n     << prev(m.lower_bound(25))->first;",
+      "lang": "cpp",
+      "options": {
+        "A": "30 30 10",
+        "B": "30 50 10",
+        "C": "50 50 30",
+        "D": "30 50 30"
+      },
+      "answer": "B",
+      "explanation": "The keys are kept in order: 10, 30, 50. lower_bound(30) is the first key >= 30, which is 30. upper_bound(30) is the first key > 30, which is 50. lower_bound(25) is 30, and prev() steps back one key to 10. A hash table could not answer these ordered queries.",
+      "why": {
+        "A": "upper_bound skips keys equal to 30, so it gives 50.",
+        "B": "Correct: >= 30 gives 30, > 30 gives 50, one before 30 is 10.",
+        "C": "lower_bound includes an equal key, so lower_bound(30) is 30.",
+        "D": "lower_bound(25) is 30, and prev() of that is 10, not 30."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "What does this Python program print?",
+      "code": "N = [1, 2]          # N[h] = fewest nodes in an AVL tree of height h\nfor h in range(2, 6):\n    N.append(N[h - 1] + N[h - 2] + 1)\nprint(*N)",
+      "lang": "python",
+      "options": {
+        "A": "1 2 3 5 8 13",
+        "B": "1 3 7 15 31 63",
+        "C": "1 2 4 7 12 20",
+        "D": "1 2 4 8 16 32"
+      },
+      "answer": "C",
+      "explanation": "range(2, 6) runs h = 2, 3, 4, 5. N[2] = 2 + 1 + 1 = 4, N[3] = 4 + 2 + 1 = 7, N[4] = 7 + 4 + 1 = 12, N[5] = 12 + 7 + 1 = 20. print(*N) prints the list separated by spaces. These numbers grow like Fibonacci numbers, which is why AVL height is about 1.44 log2 n.",
+      "why": {
+        "A": "This is the plain Fibonacci rule; the code also adds 1 for the root.",
+        "B": "These are perfect-tree sizes (2^(h+1) - 1), the most nodes, not the fewest.",
+        "C": "Correct: each term is the two before it plus 1.",
+        "D": "Doubling is not the rule here; each term adds the previous two plus 1."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print? (An empty subtree has height -1.)",
+      "code": "struct Node { int key; Node *left, *right; };\nNode* mk(int k, Node* l = nullptr, Node* r = nullptr) { return new Node{k, l, r}; }\nNode* insert(Node* r, int k) {   // plain BST insert, no balancing\n    if (!r) return mk(k);\n    if (k < r->key) r->left = insert(r->left, k);\n    else r->right = insert(r->right, k);\n    return r;\n}\nint height(Node* n) { return n ? 1 + max(height(n->left), height(n->right)) : -1; }\nint countBad(Node* n) {\n    if (!n) return 0;\n    int b = height(n->left) - height(n->right);\n    return (b > 1 || b < -1) + countBad(n->left) + countBad(n->right);\n}\nint main() {\n    Node* root = nullptr;\n    for (int k : {10, 20, 30, 40, 50}) root = insert(root, k);\n    cout << countBad(root);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "4",
+        "C": "0",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "Inserting 10, 20, 30, 40, 50 into a plain BST gives a right chain. Heights: 50 is 0, 40 is 1, 30 is 2, 20 is 3, 10 is 4. Each node's left side is empty (-1), so the BFs are: 10: -1 - 3 = -4; 20: -1 - 2 = -3; 30: -1 - 1 = -2; 40: -1 - 0 = -1; 50: 0. Three nodes (10, 20, 30) have |BF| > 1.",
+      "why": {
+        "A": "Not only the root is out of balance; 20 and 30 are too.",
+        "B": "40 has BF -1, which is allowed, so it is not counted.",
+        "C": "The chain is badly unbalanced; the function counts the bad nodes, not rotations.",
+        "D": "Correct: 10, 20 and 30 have BF -4, -3 and -2."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Keys 15, 20, 24, 10, 13, 7, 30, 36, 25 are inserted in that order into an empty AVL tree. What is the preorder traversal at the end?",
+      "options": {
+        "A": "13 10 7 24 20 15 30 25 36",
+        "B": "20 13 10 7 15 24 30 25 36",
+        "C": "13 10 7 20 15 24 30 25 36",
+        "D": "15 10 7 13 24 20 30 25 36"
+      },
+      "answer": "A",
+      "explanation": "15, 20, 24: RR at 15, left-rotate: 20 (15, 24). 10, 13: 15 gets 10, 10 gets right child 13; BF(15) = +2, BF(10) = -1: LR, giving 20 (13 (10, 15), 24). 7: under 10; BF(20) = +2, BF(13) = +1: LL, right-rotate 20: 13 (10 (7), 20 (15, 24)). 30, 36: RR at 24, giving 20 (15, 30 (24, 36)). 25: under 24; BF(20) = -2, BF(30) = +1: RL, right-rotate 30 then left-rotate 20: 24 (20 (15), 30 (25, 36)). Final preorder: 13 10 7 24 20 15 30 25 36.",
+      "why": {
+        "A": "Correct: the last RL fix lifts 24 above 20 and 30 in the right subtree.",
+        "B": "20 stops being the root when inserting 7 causes an LL rotation at 20.",
+        "C": "This leaves BF(20) = -2 after 25 arrives; the RL rotation is missing.",
+        "D": "15 never becomes the root; the first rotation already makes 20 the root."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Keys 5, 4, 3, 2, 1 are inserted in that order into an empty AVL tree. What is the level-order traversal at the end?",
+      "options": {
+        "A": "3 2 4 1 5",
+        "B": "4 2 5 1 3",
+        "C": "4 3 5 2 1",
+        "D": "2 1 4 3 5"
+      },
+      "answer": "B",
+      "explanation": "5, 4, 3: LL at 5, right-rotate: 4 (3, 5). 2 goes under 3. 1 goes under 2: now BF(3) = +2 (the lowest unbalanced node), LL, right-rotate 3: 2 moves up with 1 and 3. Tree: 4 (2 (1, 3), 5). Level order: 4, then 2 5, then 1 3.",
+      "why": {
+        "A": "3 is the middle key, but AVL does not rebuild a perfectly centred tree.",
+        "B": "Correct: two right rotations (at 5, then at 3) give 4 (2 (1, 3), 5).",
+        "C": "Here 3 keeps the chain 3-2-1 below it, so BF(3) = +2: not an AVL tree.",
+        "D": "The root would change only if 4 became unbalanced; fixing 3 keeps 4 balanced."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Keys 8, 9, 10, 2, 1, 5, 3, 6, 4, 7, 11, 12 are inserted in that order into an empty AVL tree (a single node has height 0). What are the final root and height?",
+      "options": {
+        "A": "Root 8, height 3",
+        "B": "Root 9, height 4",
+        "C": "Root 5, height 4",
+        "D": "Root 5, height 3"
+      },
+      "answer": "C",
+      "explanation": "8, 9, 10: RR, giving 9 (8, 10). 2, 1: LL at 8, giving 9 (2 (1, 8), 10). 5: LR at 9, giving 8 (2 (1, 5), 9 (-, 10)). 3, 6: no problem. 4: lowest unbalanced node is 2 (BF -2, child 5 at +1): RL, giving 8 (3 (2 (1), 5 (4, 6)), 9 (-, 10)). 7: BF(8) = 3 - 1 = +2 with child 3 at -1: LR, giving 5 (3 (2 (1), 4), 8 (6 (-, 7), 9 (-, 10))). 11: RR at 9, giving 10 (9, 11). 12: no problem. Root 5; the longest path 5-8-10-11-12 has 4 edges, so the height is 4.",
+      "why": {
+        "A": "8 is the root only partway through; a later LR fix lifts 5.",
+        "B": "9 is the root only after the first three inserts.",
+        "C": "Correct: the final tree has root 5 and its longest path 5-8-10-11-12 has height 4.",
+        "D": "The right side reaches 12 four edges below the root, so the height is 4."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Keys 20, 30, 40, 50, 60 are inserted in that order into an empty AVL tree. What is the preorder traversal at the end?",
+      "options": {
+        "A": "40 30 20 50 60",
+        "B": "30 20 40 50 60",
+        "C": "20 30 40 50 60",
+        "D": "30 20 50 40 60"
+      },
+      "answer": "D",
+      "explanation": "20, 30, 40: RR at 20, left-rotate: 30 (20, 40). 50 goes under 40. 60 under 50: the lowest unbalanced node is 40 (BF -2), RR, left-rotate 40: 50 moves up with 40 and 60. 30 now has left height 0 and right height 1, so it stays the root. Tree: 30 (20, 50 (40, 60)). Preorder: 30 20 50 40 60.",
+      "why": {
+        "A": "40 is the middle key, but no rotation at 30 happens: 30 is never unbalanced.",
+        "B": "Here 40 still has the chain 40-50-60 on its right, so BF(40) = -2.",
+        "C": "This is the unbalanced chain a plain BST would build.",
+        "D": "Correct: the second left rotation is at 40, so 30 stays the root."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Key 80 is deleted from this AVL tree. What is the preorder traversal after rebalancing?",
+      "code": "           50\n         /    \\\n       30      70\n      /  \\       \\\n    20    40      80\n         /  \\\n       35    45",
+      "lang": null,
+      "options": {
+        "A": "40 30 20 35 50 45 70",
+        "B": "30 20 50 40 35 45 70",
+        "C": "50 30 20 40 35 45 70",
+        "D": "40 30 20 50 35 45 70"
+      },
+      "answer": "A",
+      "explanation": "After removing 80, 70 is a leaf: BF(50) = 2 - 0 = +2. The left child 30 has BF 0 - 1 = -1 (its right side is taller), so this is LR. Left-rotate 30: 40 moves up, 30 takes 35 as its right child. Right-rotate 50: 40 becomes the root, 50 takes 45 as its left child. Result: 40 (30 (20, 35), 50 (45, 70)). Preorder: 40 30 20 35 50 45 70.",
+      "why": {
+        "A": "Correct: an LR fix lifts 40; 35 goes to 30 and 45 goes to 50.",
+        "B": "A single right rotation at 50 leaves BF(30) = -2 because its right side is too tall.",
+        "C": "Without a rotation BF(50) = +2, which is not allowed.",
+        "D": "35 is less than 40, so it must stay on 40's left side, under 30."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ AVL rotation keeps a height field h in each node (h(nullptr) returns -1). Which statement describes its bug?",
+      "code": "Node* rotateRight(Node* y) {\n    Node* x = y->left;\n    y->left = x->right;\n    x->right = y;\n    x->h = 1 + max(h(x->left), h(x->right));   // line 5\n    y->h = 1 + max(h(y->left), h(y->right));   // line 6\n    return x;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Line 3 should be y->left = x->left to keep the BST order",
+        "B": "Lines 5 and 6 are swapped: x's height uses y's old height",
+        "C": "The function must return y, because y was the old root",
+        "D": "x->right = y has to run before y->left = x->right"
+      },
+      "answer": "B",
+      "explanation": "After the pointer changes, y is now x's child, so x's height depends on y's new height. Line 5 runs first and reads y->h, which still holds y's old, larger height. For the chain 30 (20 (10)) the buggy code sets h(20) = 3 instead of 1, so later balance checks are wrong. Updating the lower node y first (swap lines 5 and 6) fixes it.",
+      "why": {
+        "A": "x->right (the middle subtree) must move to y->left; x->left stays with x.",
+        "B": "Correct: the child y must be updated before its new parent x.",
+        "C": "x is the new subtree root after a right rotation, so x is returned.",
+        "D": "Running x->right = y first would overwrite x->right before the middle subtree is saved."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "The two middle lines of this C++ left rotation were written in the wrong order. What happens when it runs?",
+      "code": "Node* rotateLeft(Node* x) {\n    Node* y = x->right;\n    y->left = x;          // line 3\n    x->right = y->left;   // line 4\n    return y;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It still works, since both lines assign the same two pointers",
+        "B": "y->left ends up null, so x is dropped from the tree",
+        "C": "x->right points back to x, and y's old left subtree is lost",
+        "D": "It does a right rotation instead of a left rotation"
+      },
+      "answer": "C",
+      "explanation": "Line 3 overwrites y->left with x before y's old left subtree has been saved. Line 4 then copies y->left, which is now x, so x->right = x: a cycle. The keys that were in y's left subtree are no longer reachable. The correct order saves the middle subtree first: x->right = y->left; then y->left = x.",
+      "why": {
+        "A": "The order matters: line 4 reads a pointer that line 3 has just changed.",
+        "B": "y->left is x after line 3, not null; it is the middle subtree that is lost.",
+        "C": "Correct: line 4 reads the new value x, creating a self-loop and losing the middle subtree.",
+        "D": "The pointers still move x below y on the left; the problem is the lost subtree."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ function is meant to test whether a tree is an AVL tree. What does the program print, and is that right?",
+      "code": "struct Node { int key; Node *left, *right; };\nNode* mk(int k, Node* l = nullptr, Node* r = nullptr) { return new Node{k, l, r}; }\nint height(Node* n) { return n ? 1 + max(height(n->left), height(n->right)) : -1; }\nbool isAVL(Node* n) {\n    if (!n) return true;\n    int b = height(n->left) - height(n->right);\n    return b >= -1 && b <= 1;\n}\nint main() {\n    Node* root = mk(50, mk(30, mk(20, mk(10))),\n                        mk(70, nullptr, mk(80, nullptr, mk(90))));\n    cout << isAVL(root);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0, correctly: the root's balance factor is 2",
+        "B": "1, correctly: every node is balanced",
+        "C": "0, correctly: the tree is not a BST",
+        "D": "1, but wrongly: 30 and 70 have BF +2 and -2"
+      },
+      "answer": "D",
+      "explanation": "The tree is 50 with a left chain 30-20-10 and a right chain 70-80-90. Both sides of the root have height 2, so BF(50) = 0 and the function returns true (printed as 1). But it only checks the root: BF(30) = 1 - (-1) = +2 and BF(70) = -1 - 1 = -2. A correct test must check every node recursively.",
+      "why": {
+        "A": "Both root subtrees have height 2, so BF(50) is 0 and the function returns true.",
+        "B": "30 and 70 each lead a chain of three nodes, so they have |BF| = 2.",
+        "C": "The keys are in valid BST order; the problem is balance, and the function prints 1.",
+        "D": "Correct: it prints 1 because only the root is checked, but 30 and 70 are unbalanced."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "This Python program evaluates the worst-case height bounds of an AVL tree and a red-black tree with one million keys. What does it print?",
+      "code": "import math\nn = 1_000_000\navl = 1.44 * math.log2(n + 2)\nrb = 2 * math.log2(n + 1)\nprint(math.floor(avl), math.floor(rb))",
+      "lang": "python",
+      "options": {
+        "A": "28 39",
+        "B": "19 19",
+        "C": "28 40",
+        "D": "20 39"
+      },
+      "answer": "A",
+      "explanation": "log2(1,000,000) is about 19.93. AVL: 1.44 x 19.93 = 28.7, floor 28. Red-black: 2 x 19.93 = 39.86, floor 39 (floor never rounds up). Both are tiny next to the 999,999 a skewed plain BST could reach, and AVL's bound is lower, which is why its lookups are slightly faster.",
+      "why": {
+        "A": "Correct: 1.44 x 19.93 = 28.7 and 2 x 19.93 = 39.86, floored to 28 and 39.",
+        "B": "19 is just floor(log2 n), the best case; the code multiplies by 1.44 and 2.",
+        "C": "math.floor(39.86) is 39; floor drops the fraction instead of rounding.",
+        "D": "The AVL bound uses the factor 1.44, giving 28, not about 20."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A red-black tree holds 15 keys. What upper limit does the bound height <= 2 log2(n + 1) give, and why does the bound hold?",
+      "options": {
+        "A": "4, since red-black trees are perfectly balanced",
+        "B": "8, since no path is over twice the shortest",
+        "C": "6, since its height is at most 1.44 log2(n + 2)",
+        "D": "14, since a red-black tree can become a chain"
+      },
+      "answer": "B",
+      "explanation": "2 log2(15 + 1) = 2 x 4 = 8. The bound holds because every root-to-NIL path has the same number of black nodes and red nodes cannot be adjacent, so the longest path (alternating black and red) is at most twice the shortest (all black). The shortest path is at most about log2(n + 1).",
+      "why": {
+        "A": "Red-black trees are only roughly balanced; height 3 or 4 is the perfect-tree case.",
+        "B": "Correct: 2 x log2(16) = 8, which follows from 'longest path <= 2 x shortest'.",
+        "C": "1.44 log2(n + 2) is the AVL bound, not the red-black one.",
+        "D": "The colour rules stop a red-black tree from ever becoming a chain."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A B-tree of order 5 has exactly 3 levels. What are the fewest and the most keys it can hold?",
+      "options": {
+        "A": "26 and 124",
+        "B": "7 and 80",
+        "C": "17 and 124",
+        "D": "17 and 155"
+      },
+      "answer": "C",
+      "explanation": "Most: every node full with 4 keys and 5 children: 1 + 5 + 25 = 31 nodes x 4 keys = 124 (= 5^3 - 1). Fewest: the root may have 1 key and 2 children; every other node needs at least ceil(5/2) = 3 children, so 2 keys. Level 2: 2 nodes x 2 keys = 4. Level 3: 2 x 3 = 6 leaves x 2 keys = 12. Total 1 + 4 + 12 = 17.",
+      "why": {
+        "A": "26 forgets that the root may hold just 1 key with 2 children.",
+        "B": "These use 1 key per node everywhere and a fan-out of 4; order 5 allows 5 children.",
+        "C": "Correct: 1 + 4 + 12 = 17 at least, 31 full nodes x 4 = 124 at most.",
+        "D": "155 is 31 nodes x 5 keys, but an order-5 node holds at most 4 keys."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Why can one AVL deletion need rotations at several levels, while one insertion never needs more than one single or double rotation?",
+      "options": {
+        "A": "Deletion always rotates at the root, which then rebalances every level",
+        "B": "Insertion rotations are postponed and then done together at the end",
+        "C": "Deleted nodes leave NIL markers that count as extra nodes in the heights",
+        "D": "A rotation after a delete can shorten the subtree, unbalancing an ancestor"
+      },
+      "answer": "D",
+      "explanation": "After an insertion, the rotation returns the subtree to its old height, so nothing above changes. After a deletion the subtree was already one shorter, and a rotation can leave it shorter still. Its parent may then become unbalanced, need its own rotation, and so on up the path: up to O(log n) rotations for one delete.",
+      "why": {
+        "A": "Deletion rotates at the lowest unbalanced node first, and possibly at more ancestors.",
+        "B": "AVL insertion rebalances immediately; nothing is saved up for later.",
+        "C": "AVL heights count real nodes only; there are no NIL markers in an AVL tree.",
+        "D": "Correct: the shrinking height can travel up and unbalance ancestor after ancestor."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An in-memory event timeline adds and removes thousands of timed events per second and must always find the next event in order. Which structure fits best?",
+      "options": {
+        "A": "Red-black tree: ordered, O(log n), few rotations per update",
+        "B": "AVL tree: the strictest balance gives the fastest updates",
+        "C": "Hash table: O(1) inserts and deletes on average",
+        "D": "B+ tree: disk-sized nodes give the fewest disk reads"
+      },
+      "answer": "A",
+      "explanation": "The job needs order (the next event by time) and very frequent updates, all in memory. A red-black tree keeps keys ordered with O(log n) worst-case operations and needs at most 2 rotations per insert and 3 per delete, so updates are cheap. This is why std::map and the Linux scheduler use red-black trees. AVL's strict balance costs more rotations on updates, a hash table has no order, and a B+ tree is built for disk.",
+      "why": {
+        "A": "Correct: write-heavy ordered data in memory is the classic red-black job.",
+        "B": "AVL's strict balance speeds up lookups but costs more rotations per update.",
+        "C": "A hash table cannot find the next event in time order.",
+        "D": "The data is in memory, so disk-sized nodes bring no benefit here."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A login service only checks whether a username exists. It never lists names in order or asks for ranges. Which structure is the better choice?",
+      "options": {
+        "A": "AVL tree, since it guarantees O(log n) for every lookup",
+        "B": "Hash table, since no ordering is needed and lookups average O(1)",
+        "C": "B+ tree, since its linked leaves make scans of names fast",
+        "D": "Red-black tree, since std::map uses one for its keys"
+      },
+      "answer": "B",
+      "explanation": "Balanced trees pay O(log n) per operation for keeping keys in order. When no operation needs order (no sorted listing, no ranges, no next/previous), a hash table answers exact-match lookups in O(1) on average, which beats O(log n). A balanced tree is the right choice only when order or a worst-case guarantee is needed.",
+      "why": {
+        "A": "O(log n) worst case is fine, but O(1) average is faster when order is not needed.",
+        "B": "Correct: exact-match only, so hashing gives O(1) average with no ordering cost.",
+        "C": "Leaf scans help range queries, which this service never runs.",
+        "D": "Being used by std::map is not a reason; the service needs no order."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Red-black trees are equivalent to 2-3-4 trees. A black node with two red children matches which 2-3-4 node?",
+      "options": {
+        "A": "A 2-node: 1 key and 2 children",
+        "B": "A 3-node: 2 keys and 3 children",
+        "C": "A 4-node: 3 keys and 4 children",
+        "D": "A leaf that must be split at once"
+      },
+      "answer": "C",
+      "explanation": "In the mapping, each black node together with its red children forms one 2-3-4 node. A black node alone is a 2-node (1 key), a black node with one red child is a 3-node (2 keys), and a black node with two red children is a 4-node (3 keys, 4 children). Red links are the 'glue' inside a node.",
+      "why": {
+        "A": "A 2-node is a black node with no red children.",
+        "B": "A 3-node is a black node with exactly one red child.",
+        "C": "Correct: black plus two reds = 3 keys in one node = a 4-node.",
+        "D": "A 4-node is legal in a 2-3-4 tree; it splits only when another key must join it."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "In this AVL tree, which key, inserted next, causes an LR imbalance at 40?",
+      "code": "        40\n       /  \\\n     20    50\n    /  \\\n  10    30",
+      "lang": null,
+      "options": {
+        "A": "5",
+        "B": "45",
+        "C": "55",
+        "D": "35"
+      },
+      "answer": "D",
+      "explanation": "LR means the new key enters the RIGHT subtree of 40's LEFT child 20. 35 goes 40 -> 20 -> 30 -> right of 30: 20's right side grows (BF(20) = -1) and BF(40) = 2 - 0 = +2. 5 goes into 20's left subtree (LL case). 45 and 55 go under 50, which only brings 40 to BF 0.",
+      "why": {
+        "A": "5 lands in 20's left subtree, which is the LL case (single right rotation).",
+        "B": "45 goes to 50's left and makes 40 more balanced, not less.",
+        "C": "55 goes to 50's right and leaves every balance factor within -1 to +1.",
+        "D": "Correct: 35 lands in 20's right subtree, making BF(40) = +2 with BF(20) = -1."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Every root-to-NIL path in a red-black tree passes exactly 3 black nodes (NIL not counted). What is the most nodes such a path can contain?",
+      "options": {
+        "A": "6",
+        "B": "3",
+        "C": "5",
+        "D": "9"
+      },
+      "answer": "A",
+      "explanation": "The black count on every path is fixed at 3, and red nodes cannot be adjacent, so at most one red node follows each black one. The root is black, so the longest pattern is B R B R B R: 6 nodes. The shortest path has just the 3 black nodes. This is the 'longest path <= 2 x shortest' rule.",
+      "why": {
+        "A": "Correct: alternating black and red gives B R B R B R = 6 nodes.",
+        "B": "3 is the shortest path (all black), not the longest.",
+        "C": "A red node may also follow the last black node, giving 6, not 5.",
+        "D": "Two reds can never be adjacent, so a path cannot have 6 reds among 3 blacks."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "One search in a splay tree took O(n) time. Does this contradict the statement that splay trees cost O(log n) per operation?",
+      "options": {
+        "A": "Yes: splay trees guarantee O(log n) for every operation",
+        "B": "No: O(log n) is amortised over a sequence of operations",
+        "C": "No: splay trees cost O(1) per operation on average",
+        "D": "Yes: it shows the tree was splayed incorrectly"
+      },
+      "answer": "B",
+      "explanation": "Splay trees give amortised bounds: any sequence of m operations costs O(m log n) in total. A single operation on a deep, chain-like tree can cost O(n), but splaying that node roughly halves the depth along the path, so later operations become cheap. Averaged over the sequence, each costs O(log n). AVL and red-black trees, unlike splay trees, guarantee O(log n) for every single operation.",
+      "why": {
+        "A": "Splay trees promise amortised O(log n), not a worst case for each operation.",
+        "B": "Correct: an expensive operation is paid back by cheaper ones later in the sequence.",
+        "C": "Splaying costs O(log n) amortised, not O(1).",
+        "D": "A correct splay tree can still have one O(n) step; the bound is over many steps."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Why does a B+ tree index usually have fewer levels than a B-tree with the same disk-block size?",
+      "options": {
+        "A": "Its leaves are linked, which removes the need for upper levels",
+        "B": "It stores every record twice, so each search can stop earlier",
+        "C": "Its internal nodes hold only keys, so more fit in one block",
+        "D": "It uses binary nodes, which fit disk blocks more tightly"
+      },
+      "answer": "C",
+      "explanation": "In a B-tree, internal nodes carry records (or record pointers) beside their keys. In a B+ tree, internal nodes hold only keys and child pointers, while records live in the leaves. Without records, many more keys fit in one block, so the fan-out is higher and the tree is shorter: fewer disk reads per search.",
+      "why": {
+        "A": "Linked leaves speed up range scans; they do not remove any levels.",
+        "B": "Keys may repeat in internal nodes, but records are stored once, in the leaves.",
+        "C": "Correct: key-only internal nodes give a higher fan-out and a shorter tree.",
+        "D": "B+ tree nodes are multi-way with hundreds of children, not binary."
+      },
+      "topic": "Balanced trees"
+    },
+    {
+      "id": "s11-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Keys 40, 50, 60, 10, 20, 30, 70 are inserted in that order into an empty AVL tree. How many insertions trigger rebalancing, and how many of those need a double rotation?",
+      "options": {
+        "A": "3 insertions; 1 of them needs a double rotation",
+        "B": "4 insertions; none of them needs a double rotation",
+        "C": "2 insertions; both of them need a double rotation",
+        "D": "4 insertions; 2 of them need a double rotation"
+      },
+      "answer": "D",
+      "explanation": "60: RR at 40, single left: 50 (40, 60). 10: fine. 20: under 10's right; BF(40) = +2, BF(10) = -1: LR (double): 50 (20 (10, 40), 60). 30: under 40's left; BF(50) = +2, BF(20) = -1: LR (double): 40 (20 (10, 30), 50 (-, 60)). 70: BF(50) = -2, RR, single left: 40 (20 (10, 30), 60 (50, 70)). So 60, 20, 30 and 70 trigger fixes, and two (20 and 30) are double.",
+      "why": {
+        "A": "Inserting 30 also unbalances 50, which needs a second LR fix.",
+        "B": "20 and 30 each enter the right subtree of a left child, which is the LR case.",
+        "C": "60 and 70 also trigger single left rotations, so there are 4, not 2.",
+        "D": "Correct: 60, 20, 30 and 70 trigger fixes; 20 and 30 need LR double rotations."
+      },
+      "topic": "Balanced trees"
+    }
+  ]
+}

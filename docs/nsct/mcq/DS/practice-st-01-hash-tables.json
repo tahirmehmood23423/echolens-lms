@@ -1,0 +1,1488 @@
+{
+  "course": "DS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s01-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A hash table has 13 slots and uses the division method h(k) = k % 13. In which slot is the key 100 placed (assume no collision)?",
+      "options": {
+        "A": "9",
+        "B": "7",
+        "C": "8",
+        "D": "87"
+      },
+      "answer": "A",
+      "explanation": "The division method keeps the remainder of key / m. 13 goes into 100 seven whole times (13 x 7 = 91), and 100 - 91 = 9 is left over. So h(100) = 100 % 13 = 9 and the key goes to slot 9.",
+      "why": {
+        "A": "Correct: 100 = 13 x 7 + 9, so the remainder is 9.",
+        "B": "7 is the quotient 100 / 13; the slot is the remainder, not the quotient.",
+        "C": "8 is an off-by-one slip: 13 x 7 = 91 and 100 - 91 is 9, not 8.",
+        "D": "87 is 100 - 13, subtracting 13 only once; % keeps subtracting until the value is below 13."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "unordered_map<string, int> age;\nage[\"Ali\"] = 20;\nage[\"Ali\"] = 25;\ncout << age[\"Ali\"] << \" \" << age.size();",
+      "lang": "cpp",
+      "options": {
+        "A": "20 2",
+        "B": "25 1",
+        "C": "25 2",
+        "D": "20 1"
+      },
+      "answer": "B",
+      "explanation": "A map holds at most one value per key. The first line inserts \"Ali\" -> 20. The second assignment finds the same key and overwrites the value with 25; it does not add a second entry. So age[\"Ali\"] is 25 and size() is 1.",
+      "why": {
+        "A": "This treats the map like a list that keeps both values and returns the first one.",
+        "B": "Correct: the second assignment updates the existing key, so there is one entry holding 25.",
+        "C": "The value is updated, but a key is never stored twice, so the size stays 1.",
+        "D": "Assigning to an existing key replaces the old value; 20 is gone after the second line."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "unordered_map<string, int> stock;\ncout << stock[\"pen\"] << \" \";\ncout << stock.size();",
+      "lang": "cpp",
+      "options": {
+        "A": "0 0",
+        "B": "1 1",
+        "C": "0 1",
+        "D": "It throws an out_of_range error"
+      },
+      "answer": "C",
+      "explanation": "Reading a missing key with operator[] does not fail in C++. It inserts the key with a default value (0 for int) and returns that value. So the first line prints 0 and the map now holds one entry, \"pen\" -> 0, so size() prints 1. Use count() or find() when you only want to check.",
+      "why": {
+        "A": "The value 0 is right, but [] also inserted the key, so the size is no longer 0.",
+        "B": "The default value of a new int entry is 0, not 1.",
+        "C": "Correct: [] inserts \"pen\" with value 0, so 0 is printed and the size becomes 1.",
+        "D": "out_of_range is what .at() throws for a missing key; [] inserts instead."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "unordered_set<int> s = {4, 2, 4, 7, 2};\ncout << s.size();",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "2",
+        "C": "4",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "A set stores each key at most once. When a key that is already present is inserted again, the hash table finds it in its bucket and ignores the new copy. The distinct values are 4, 2 and 7, so size() is 3.",
+      "why": {
+        "A": "5 counts every value in the list; a set does not keep duplicates.",
+        "B": "2 counts only the values that appeared twice and forgets 7.",
+        "C": "4 drops only one of the two duplicates; both repeated values are ignored.",
+        "D": "Correct: the duplicates 4 and 2 are ignored, leaving {4, 2, 7}."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A separate-chaining hash table has 8 buckets and currently holds 20 keys. Which statement is true?",
+      "options": {
+        "A": "Its load factor is 2.5, and it still works; chains hold 2.5 keys on average",
+        "B": "Its load factor is 0.4, so the table is less than half full right now",
+        "C": "This cannot happen: a hash table never holds more keys than buckets",
+        "D": "Its load factor is 2.5, so 12 keys must be moved to an overflow file"
+      },
+      "answer": "A",
+      "explanation": "Load factor = n / m = 20 / 8 = 2.5. With separate chaining each bucket is a linked list that can hold any number of keys, so α can exceed 1; it simply means the average list is 2.5 keys long. Searches get slower, which is why the table would normally rehash, but nothing is lost or rejected.",
+      "why": {
+        "A": "Correct: α = 20 / 8 = 2.5, which chaining allows because lists can grow.",
+        "B": "0.4 is m / n, the formula upside down; α is keys divided by buckets.",
+        "C": "Only open addressing is limited to one key per slot; chaining is not.",
+        "D": "Chaining needs no overflow area; extra keys simply join the bucket's list."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "An open-addressing hash table (linear probing) has 13 slots and never resizes. What is the largest number of keys it can hold?",
+      "options": {
+        "A": "9",
+        "B": "13",
+        "C": "12",
+        "D": "No limit"
+      },
+      "answer": "B",
+      "explanation": "In open addressing every key is stored in its own array slot, with no lists. So the table is completely full when all 13 slots are used, and α can never exceed 1. Keeping α near 0.7 (about 9 keys) is advice for speed, not a hard limit.",
+      "why": {
+        "A": "9 is about 0.7 x 13, the usual point to rehash for speed, not the capacity.",
+        "B": "Correct: each key needs one slot, so 13 slots hold at most 13 keys.",
+        "C": "Linear probing can fill the very last free slot; no slot must stay empty.",
+        "D": "Unlimited keys is true of separate chaining, not of open addressing."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which C++ STL container gives O(log n) lookup and also keeps its keys in sorted order?",
+      "options": {
+        "A": "unordered_map",
+        "B": "unordered_set",
+        "C": "map",
+        "D": "priority_queue"
+      },
+      "answer": "C",
+      "explanation": "std::map is a balanced binary search tree (usually red-black), so lookup, insert and erase are O(log n) and iteration visits keys in sorted order. unordered_map and unordered_set are hash tables: O(1) average but with no order.",
+      "why": {
+        "A": "unordered_map is a hash table: O(1) average lookup but no key order.",
+        "B": "unordered_set is also a hash table, so it keeps no sorted order.",
+        "C": "Correct: map is a balanced tree, giving O(log n) and sorted keys.",
+        "D": "priority_queue only gives fast access to the top item; it has no lookup by key."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A student writes the hash function h(key) = (key + rand()) % m for a hash table. What goes wrong?",
+      "options": {
+        "A": "Nothing goes wrong; adding a random number spreads the keys more evenly",
+        "B": "Only speed suffers: rand() is slow, so each insert becomes O(n) instead",
+        "C": "More collisions happen, but every key can still be found by its hash value",
+        "D": "A key can be stored in one slot and later searched for in another, so lookups fail"
+      },
+      "answer": "D",
+      "explanation": "A hash function must be deterministic: the same key must always give the same index. With rand() the index computed at insert time and the index computed at search time are usually different, so the search looks in the wrong slot and reports the key as missing even though it is stored.",
+      "why": {
+        "A": "Even spread is useless if the same key gives a different index each time.",
+        "B": "rand() is a fast call; the real failure is wrong answers, not slow ones.",
+        "C": "The key cannot be found by its hash because the hash changes on every call.",
+        "D": "Correct: the function is not deterministic, so insert and search disagree on the slot."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A separate-chaining table has m = 5 buckets and h(k) = k % 5. The keys 12, 7, 17, 3, 22 are inserted. Which bucket has the longest chain?",
+      "options": {
+        "A": "Bucket 2, with 4 keys",
+        "B": "Bucket 2, with 3 keys",
+        "C": "Bucket 3, with 2 keys",
+        "D": "Each bucket has 1 key"
+      },
+      "answer": "A",
+      "explanation": "Work out each home bucket: 12 % 5 = 2, 7 % 5 = 2, 17 % 5 = 2, 3 % 5 = 3, 22 % 5 = 2. Bucket 2 gets 12, 7, 17 and 22 (4 keys), bucket 3 gets 3, and the rest are empty. Keys ending in 2 or 7 all share a remainder of 2.",
+      "why": {
+        "A": "Correct: 12, 7, 17 and 22 all leave remainder 2 when divided by 5.",
+        "B": "This misses one of the four keys; 22 % 5 is also 2.",
+        "C": "Bucket 3 holds only the key 3; no other key leaves remainder 3.",
+        "D": "Five keys in five buckets does not mean one each; the hash decides."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "m = 11, h(k) = k % 11, linear probing. Insert 14, 25, 36, 4 in that order. In which slot does 4 end up?",
+      "options": {
+        "A": "Slot 4",
+        "B": "Slot 6",
+        "C": "Slot 5",
+        "D": "Slot 7"
+      },
+      "answer": "B",
+      "explanation": "14, 25 and 36 all have home slot 3 (14 % 11 = 3, 25 % 11 = 3, 36 % 11 = 3), so they fill slots 3, 4 and 5. The key 4 has home slot 4, which is now taken by 25; slot 5 is taken by 36; slot 6 is free. So 4 lands in slot 6, even though no other key had home slot 4. This is primary clustering.",
+      "why": {
+        "A": "Slot 4 is its home, but 25 was pushed there earlier by a collision.",
+        "B": "Correct: slots 4 and 5 are already filled by the cluster from slot 3, so 4 moves to 6.",
+        "C": "Slot 5 is also part of the cluster; 36 already sits there.",
+        "D": "Linear probing takes the first free slot, which is 6; it does not skip one."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "m = 7, h(k) = k % 7, linear probing. Insert 12, 19, 26 in that order. In which slot does 26 end up?",
+      "options": {
+        "A": "Slot 7",
+        "B": "Slot 6",
+        "C": "Slot 0",
+        "D": "Slot 1"
+      },
+      "answer": "C",
+      "explanation": "All three keys have home slot 5 (12 % 7 = 5, 19 % 7 = 5, 26 % 7 = 5). 12 takes slot 5 and 19 moves to slot 6. For 26, slots 5 and 6 are full; the next index is (6 + 1) % 7 = 0, which is free. Probing wraps from the last slot back to slot 0.",
+      "why": {
+        "A": "Slot 7 does not exist in a table of size 7 (slots 0 to 6); the index wraps.",
+        "B": "Slot 6 is already taken by 19.",
+        "C": "Correct: after slot 6 the probe wraps around to (6 + 1) % 7 = 0.",
+        "D": "Wrapping goes from 6 to 0, the first free slot; it does not skip to 1."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A hash table doubles its array and re-inserts all keys whenever the load factor passes 0.75. What is the amortised cost of one insert?",
+      "options": {
+        "A": "O(n)",
+        "B": "O(log n)",
+        "C": "O(n log n)",
+        "D": "O(1)"
+      },
+      "answer": "D",
+      "explanation": "One resize costs O(n) because every key is re-inserted, but a resize happens only after the table has grown by about the same number of cheap inserts. Spreading the cost of the resize over those inserts adds only a constant amount to each, so the amortised cost per insert stays O(1).",
+      "why": {
+        "A": "O(n) is the cost of the single insert that triggers a resize, not the average.",
+        "B": "Nothing is halved at each step, so no logarithm appears.",
+        "C": "No sorting happens during a resize; keys are simply re-hashed.",
+        "D": "Correct: the O(n) resize is shared over O(n) cheap inserts, leaving O(1) each."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Quadratic probing removes primary clustering, but keys with the same home slot still follow exactly the same probe sequence (h+1, h+4, h+9, ...). What is this remaining problem called?",
+      "options": {
+        "A": "Secondary clustering",
+        "B": "Primary clustering",
+        "C": "Rehashing",
+        "D": "Load factor overflow"
+      },
+      "answer": "A",
+      "explanation": "Primary clustering is the growth of long runs of full slots under linear probing. Quadratic probing breaks those runs, but two keys that start at the same slot jump to the same places in the same order. That milder effect is called secondary clustering. Double hashing removes it because the step depends on the key.",
+      "why": {
+        "A": "Correct: same home slot means the same quadratic sequence, which is secondary clustering.",
+        "B": "Primary clustering is the long runs made by linear probing, which quadratic probing reduces.",
+        "C": "Rehashing is rebuilding the table at a bigger size, not a probing problem.",
+        "D": "The load factor measures fullness; it does not describe shared probe sequences."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A chaining hash table has 100 buckets. Exactly 101 keys are inserted. What is guaranteed, whatever the hash function?",
+      "options": {
+        "A": "Exactly one key is rejected because there is no room",
+        "B": "At least one bucket holds two or more keys",
+        "C": "At least one bucket holds all 101 of the keys",
+        "D": "Every bucket holds at least one of the keys"
+      },
+      "answer": "B",
+      "explanation": "This is the pigeonhole principle: 101 keys into 100 buckets means at least two keys must share a bucket. Nothing more is guaranteed. A good hash function may leave some buckets empty by chance, and a bad one may pile many keys together, but at least one collision is certain.",
+      "why": {
+        "A": "Chaining never rejects keys; a bucket's list just grows.",
+        "B": "Correct: 101 keys cannot fit in 100 buckets one per bucket, so some bucket gets two.",
+        "C": "All keys in one bucket happens only with a very bad hash, not always.",
+        "D": "Some buckets can stay empty while others hold several keys."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this Python code runs?",
+      "code": "d = {'x': 1}\nprint(d.get('y', 0))\nprint(d['y'])",
+      "lang": "python",
+      "options": {
+        "A": "Prints 0, then prints 0 again",
+        "B": "Prints None, then raises KeyError",
+        "C": "Prints 0, then raises KeyError",
+        "D": "Prints 0, then prints None"
+      },
+      "answer": "C",
+      "explanation": "dict.get(key, default) returns the default (0) when the key is missing and does not change the dict. Then d['y'] looks up a key that is still missing, and in Python that raises KeyError. This is the opposite of C++ unordered_map, where [] quietly inserts a default value.",
+      "why": {
+        "A": "This is the C++ habit; Python's d[...] does not insert a default.",
+        "B": "get returns None only when no default is given; here the default is 0.",
+        "C": "Correct: get returns the default 0, and d['y'] raises KeyError.",
+        "D": "A missing key read with [] raises an error; it never returns None."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A chaining table with m = 7 and h(k) = k % 7 inserts each new key at the FRONT of its bucket's list. Keys 3, 10, 17 are inserted in that order. What does bucket 3 look like?",
+      "options": {
+        "A": "3 -> 10 -> 17",
+        "B": "10 -> 3 -> 17",
+        "C": "17 (it replaced 3 and 10)",
+        "D": "17 -> 10 -> 3"
+      },
+      "answer": "D",
+      "explanation": "All three keys hash to 3 (3 % 7, 10 % 7 and 17 % 7 are all 3). Inserting at the front means each new key becomes the new head: after 3 the list is 3; after 10 it is 10 -> 3; after 17 it is 17 -> 10 -> 3. Front insertion is O(1) without a tail pointer.",
+      "why": {
+        "A": "This is the order for insertion at the END of the list.",
+        "B": "Only the newest key moves to the front; 17 would be the head, not 10.",
+        "C": "Different keys are never overwritten in chaining; they are added to the list.",
+        "D": "Correct: each new key becomes the head, so the newest key comes first."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In double hashing the probe sequence is (h1(k) + i * h2(k)) % m. Why must h2(k) never return 0?",
+      "options": {
+        "A": "With a step of 0, every probe lands on the same slot and the search never moves on",
+        "B": "With a step of 0, the table size m would have to change on every insert",
+        "C": "With a step of 0, double hashing becomes exactly the same as linear probing",
+        "D": "With a step of 0, the home slot h1(k) would be skipped by the first probe"
+      },
+      "answer": "A",
+      "explanation": "If h2(k) = 0, then h1(k) + i * 0 = h1(k) for every i. The insert or search keeps testing the home slot over and over and never reaches another slot, so a collision can never be resolved. That is why h2 is usually written like 5 - (k % 5), which is never 0.",
+      "why": {
+        "A": "Correct: i * 0 is always 0, so every probe tests the home slot again.",
+        "B": "The table size is fixed by the design; h2 does not affect m.",
+        "C": "Linear probing has a step of 1; a step of 0 does not move at all.",
+        "D": "The first probe (i = 0) is always the home slot, whatever h2 is."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "m = 10, h(k) = k % 10, linear probing. Keys 11, 21, 31, 2 were inserted in that order. How many slots are examined by a successful search for 2?",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "2",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "Build the table first: 11 -> slot 1; 21 -> 1 taken, slot 2; 31 -> 1, 2 taken, slot 3; 2 -> home 2 taken, 3 taken, slot 4. A search for 2 follows the same path: slot 2 (21), slot 3 (31), slot 4 (2, found). That is 3 slots examined.",
+      "why": {
+        "A": "1 would be true only if 2 sat in its home slot, but 21 took slot 2 first.",
+        "B": "Correct: the search checks slots 2, 3 and 4, finding 2 on the third probe.",
+        "C": "2 forgets that 31 also sits in the way at slot 3.",
+        "D": "4 counts slot 1 as well, but the search starts at the home slot 2."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A hash function for strings adds the ASCII codes of all characters and takes the result % m. Which pair of strings always collides under this function?",
+      "options": {
+        "A": "\"master\" and \"mister\"",
+        "B": "\"Hello\" and \"hello\"",
+        "C": "\"listen\" and \"silent\"",
+        "D": "\"stone\" and \"stones\""
+      },
+      "answer": "C",
+      "explanation": "Addition does not care about order, so any two anagrams have exactly the same character sum and therefore the same index, whatever m is. \"listen\" and \"silent\" use the same six letters. This is why real string hashes use a polynomial such as h = h * 31 + c, which makes each position count.",
+      "why": {
+        "A": "'a' and 'i' have different codes, so the sums differ by 8.",
+        "B": "'H' (72) and 'h' (104) have different codes, so the sums differ.",
+        "C": "Correct: anagrams have the same letters, so their ASCII sums are equal.",
+        "D": "The extra 's' adds 115 to the sum, so the totals differ."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \"mississippi\";\nunordered_map<char, int> f;\nfor (char c : s) f[c]++;\ncout << f['s'] << \" \" << f['i'] << \" \" << f['p'];",
+      "lang": "cpp",
+      "options": {
+        "A": "4 3 2",
+        "B": "3 4 2",
+        "C": "4 4 1",
+        "D": "4 4 2"
+      },
+      "answer": "D",
+      "explanation": "f[c]++ creates a missing key with value 0 and then adds 1, so after the loop each character maps to its count. In m-i-s-s-i-s-s-i-p-p-i there are four s, four i (positions 2, 5, 8, 11) and two p. So it prints 4 4 2.",
+      "why": {
+        "A": "This misses the final i at the end of the word.",
+        "B": "There are two pairs of s (ss, ss), giving 4, not 3.",
+        "C": "\"pp\" contains two p characters, not one.",
+        "D": "Correct: s appears 4 times, i 4 times and p 2 times."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "m = 11, h(k) = k % 11, linear probing. Insert 20, 31, 9, 42, 8 in that order. In which slot does 42 end up?",
+      "options": {
+        "A": "Slot 1",
+        "B": "Slot 0",
+        "C": "Slot 11",
+        "D": "Slot 2"
+      },
+      "answer": "A",
+      "explanation": "Homes: 20 % 11 = 9, 31 % 11 = 9, 9 % 11 = 9, 42 % 11 = 9, 8 % 11 = 8. 20 takes 9; 31 moves to 10; 9 finds 9 and 10 full and wraps to 0; 42 finds 9, 10 and 0 full and takes slot 1. (8 then takes its free home slot 8.)",
+      "why": {
+        "A": "Correct: slots 9, 10 and 0 are full, so 42 takes slot 1.",
+        "B": "Slot 0 was taken earlier by the key 9 after it wrapped around.",
+        "C": "There is no slot 11 in a size-11 table; index 11 wraps to 0.",
+        "D": "Slot 1 is free, so the probe stops there and never reaches 2."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "m = 11, h(k) = k % 11, quadratic probing with probe i at (h + i*i) % 11. Insert 22, 33, 44, 55 in that order. In which slot does 55 end up?",
+      "options": {
+        "A": "Slot 3",
+        "B": "Slot 9",
+        "C": "Slot 6",
+        "D": "Slot 4"
+      },
+      "answer": "B",
+      "explanation": "All four keys have home 0. 22 -> 0. 33: 0 taken, try 0 + 1 = 1. 44: 0 and 1 taken, try 0 + 4 = 4. 55: 0, 1 and 4 taken, try 0 + 9 = 9, which is free. The offsets are 0, 1, 4, 9 (the squares), not 0, 1, 2, 3.",
+      "why": {
+        "A": "Slot 3 is where linear probing (offset 3) would put the fourth key.",
+        "B": "Correct: the fourth probe uses offset 3 x 3 = 9.",
+        "C": "Slot 6 uses offset 2 x 3, doubling instead of squaring.",
+        "D": "Slot 4 is already taken by 44 on its third probe."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "m = 13, h1(k) = k % 13, h2(k) = 7 - (k % 7), double hashing with probe i at (h1 + i*h2) % 13. Insert 18, then 31. In which slot does 31 end up?",
+      "options": {
+        "A": "Slot 6",
+        "B": "Slot 8",
+        "C": "Slot 9",
+        "D": "Slot 0"
+      },
+      "answer": "C",
+      "explanation": "18 % 13 = 5, so 18 takes slot 5. For 31: h1 = 31 % 13 = 5 (taken). Its step is h2 = 7 - (31 % 7) = 7 - 3 = 4. The next probe is (5 + 1 x 4) % 13 = 9, which is free, so 31 goes to slot 9.",
+      "why": {
+        "A": "Slot 6 uses a step of 1, which is linear probing, not double hashing.",
+        "B": "Slot 8 uses 31 % 7 = 3 as the step and forgets the 7 - (...) part.",
+        "C": "Correct: the step is 7 - 3 = 4, and 5 + 4 = 9 is free.",
+        "D": "Slot 0 is two steps (5 + 8 = 13), but the first step already found a free slot."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "m = 7, h(k) = k % 7, linear probing. Keys 7, 14, 21 sit in slots 0, 1, 2. Then 14 is deleted by simply setting slot 1 back to EMPTY (no tombstone). What does a search for 21 report?",
+      "options": {
+        "A": "Found in slot 2, after examining 3 slots",
+        "B": "Not found, after examining all 7 slots",
+        "C": "Found in slot 2, after examining 1 slot",
+        "D": "Not found, after examining 2 slots"
+      },
+      "answer": "D",
+      "explanation": "21 % 7 = 0. The search checks slot 0 (7, not a match) and then slot 1, which is now EMPTY. An empty slot means 'no key was ever placed past here', so the search stops and reports not found after 2 slots, even though 21 is in slot 2. A tombstone in slot 1 would have let the search continue.",
+      "why": {
+        "A": "This is what happens with a tombstone; a plain empty slot ends the search.",
+        "B": "A search stops at the first empty slot; it does not scan the whole table.",
+        "C": "21's home slot is 0, not 2, so the search cannot find it on the first probe.",
+        "D": "Correct: the search stops at the empty slot 1 and never reaches slot 2."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "m = 7, h(k) = k % 7, linear probing with tombstones. Slot 0 holds 7, slot 1 is DELETED, slot 2 holds 21, other slots are empty. The insert first confirms the key is absent, then puts it in the first DELETED or EMPTY slot it met. Where does 28 go?",
+      "options": {
+        "A": "Slot 1",
+        "B": "Slot 3",
+        "C": "Slot 0",
+        "D": "It cannot go in until the table is rebuilt"
+      },
+      "answer": "A",
+      "explanation": "28 % 7 = 0. The probe path is 0 (7), 1 (DELETED), 2 (21), 3 (EMPTY): 28 is not present. The first reusable slot met on that path was the tombstone at slot 1, so 28 is stored there. Reusing tombstones stops deleted slots from piling up.",
+      "why": {
+        "A": "Correct: the first tombstone on the probe path, slot 1, is reused.",
+        "B": "Slot 3 is chosen only if tombstones are treated as full for inserts.",
+        "C": "Slot 0 holds 7; an insert never overwrites a live key.",
+        "D": "Tombstones can be reused by inserts; no rebuild is needed for that."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A table with m = 5 and h(k) = k % 5 holds the key 27 in slot 2. The table is rehashed to m = 11 with h(k) = k % 11. In which slot is 27 placed in the new table (no collision)?",
+      "options": {
+        "A": "Slot 2",
+        "B": "Slot 5",
+        "C": "Slot 7",
+        "D": "Slot 16"
+      },
+      "answer": "B",
+      "explanation": "Rehashing re-inserts every key with the new formula; old positions are not copied. 27 % 11: 11 x 2 = 22 and 27 - 22 = 5, so 27 goes to slot 5. This is why a resize cannot just copy the old array.",
+      "why": {
+        "A": "Slot 2 is the old position; copying it would make 27 unfindable with % 11.",
+        "B": "Correct: 27 % 11 = 5 under the new table size.",
+        "C": "Slot 7 is 27 % 10, as if the table had simply doubled from 5 to 10.",
+        "D": "16 is 27 - 11, subtracting 11 only once instead of taking the remainder."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A Java HashMap starts with capacity 16 and load factor 0.75. It resizes as soon as its size exceeds capacity x load factor. Inserting distinct keys one at a time, which insertion causes the first resize?",
+      "options": {
+        "A": "The 12th",
+        "B": "The 16th",
+        "C": "The 13th",
+        "D": "The 17th"
+      },
+      "answer": "C",
+      "explanation": "The threshold is 16 x 0.75 = 12. After the 12th insert the size equals 12, which does not exceed 12. The 13th insert makes the size 13 > 12, so the map doubles to capacity 32 and re-hashes the entries.",
+      "why": {
+        "A": "At 12 keys the size equals the threshold; it must exceed it to resize.",
+        "B": "The map does not wait until all 16 buckets are used.",
+        "C": "Correct: 16 x 0.75 = 12, and the size first exceeds 12 at the 13th key.",
+        "D": "17 keys would exceed the capacity itself; the load factor triggers much earlier."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "You must store 1,000,000 keys in a hash table whose capacity must be a power of 2, and the load factor must stay at or below 0.75. What is the smallest capacity that works?",
+      "options": {
+        "A": "1,048,576 (2^20)",
+        "B": "1,333,334 (exact)",
+        "C": "4,194,304 (2^22)",
+        "D": "2,097,152 (2^21)"
+      },
+      "answer": "D",
+      "explanation": "Capacity >= n / 0.75 = 1,000,000 / 0.75 = 1,333,334 (rounded up). Powers of 2: 2^20 = 1,048,576 is too small (α would be about 0.95), and the next is 2^21 = 2,097,152, giving α of about 0.48. So 2^21 is the smallest that works.",
+      "why": {
+        "A": "2^20 gives α = 1,000,000 / 1,048,576, about 0.95, which breaks the 0.75 limit.",
+        "B": "1,333,334 meets the load limit but is not a power of 2.",
+        "C": "2^22 works but is twice as big as needed, so it is not the smallest.",
+        "D": "Correct: 2^21 is the first power of 2 above 1,333,334."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print (standard library defaults)?",
+      "code": "unordered_map<int, int> m;\ncout << m.max_load_factor();",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "0.75",
+        "C": "0.7",
+        "D": "0.5"
+      },
+      "answer": "A",
+      "explanation": "The C++ standard says a new unordered_map has max_load_factor() equal to 1.0, and cout prints the double 1.0 as 1. So the container lets the average bucket hold one element before it rehashes. Java's HashMap uses 0.75 by default; 0.7 is a common rule of thumb for open addressing.",
+      "why": {
+        "A": "Correct: C++ unordered containers default to a maximum load factor of 1.0.",
+        "B": "0.75 is Java's HashMap default, not the C++ standard library's.",
+        "C": "0.7 is a textbook rule of thumb, not the C++ default value.",
+        "D": "0.5 is the usual limit for quadratic probing, not unordered_map's default."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code inserts keys into a size-7 table with linear probing (-1 means empty). What does it print?",
+      "code": "int t[7];\nfor (int i = 0; i < 7; i++) t[i] = -1;\nint keys[] = {5, 12, 19, 6};\nfor (int k : keys) {\n    int i = k % 7;\n    while (t[i] != -1) i = (i + 1) % 7;\n    t[i] = k;\n}\nfor (int i = 0; i < 7; i++) cout << t[i] << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "-1 19 6 -1 -1 5 12",
+        "B": "19 6 -1 -1 -1 5 12",
+        "C": "19 -1 -1 -1 -1 5 6",
+        "D": "6 19 -1 -1 -1 5 12"
+      },
+      "answer": "B",
+      "explanation": "5 -> slot 5. 12 % 7 = 5 is taken, so 12 -> slot 6. 19 % 7 = 5: slots 5 and 6 are full, (6 + 1) % 7 = 0, so 19 -> slot 0. 6 % 7 = 6 is taken, 0 is taken, so 6 -> slot 1. Final table: 19 6 -1 -1 -1 5 12.",
+      "why": {
+        "A": "This wraps to slot 1 instead of 0; (6 + 1) % 7 is 0.",
+        "B": "Correct: 19 wraps to slot 0, then 6 wraps past 0 to slot 1.",
+        "C": "The key 6 cannot overwrite 12; the while loop skips full slots.",
+        "D": "19 is inserted before 6, so 19 gets the first free slot 0."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What is the bug in this C++ linear-probing insert? (EMPTY marks a free slot; assume the table has free space.)",
+      "code": "int insert(int t[], int m, int key) {\n    int i = key % m;\n    while (t[i] != EMPTY)\n        i = i + 1;\n    t[i] = key;\n    return i;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "key % m can return m, which is already outside the array bounds",
+        "B": "Probing should start at key % m + 1, since the home slot is skipped",
+        "C": "Past slot m-1 it runs off the end of the array instead of wrapping to 0",
+        "D": "Linear probing must step by i * i each time instead of by exactly 1"
+      },
+      "answer": "C",
+      "explanation": "If the free slots are all before the home slot (for example the cluster reaches slot m-1), i keeps growing past m-1 and the code reads and writes outside the array, which is undefined behaviour. The fix is i = (i + 1) % m so the search wraps from the last slot back to slot 0.",
+      "why": {
+        "A": "For a non-negative key, key % m is always between 0 and m-1.",
+        "B": "The home slot must be tried first; it is often free.",
+        "C": "Correct: without % m the index goes past the last slot instead of wrapping.",
+        "D": "A step of 1 is exactly what linear probing means; i * i is quadratic probing."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ search is used in an open-addressing table where deleted slots are marked DELETED. What goes wrong?",
+      "code": "int search(int t[], int m, int key) {\n    int i = key % m;\n    for (int n = 0; n < m; n++) {\n        if (t[i] == EMPTY || t[i] == DELETED) return -1;\n        if (t[i] == key) return i;\n        i = (i + 1) % m;\n    }\n    return -1;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Keys that sit in their home slot are reported missing after any deletion",
+        "B": "The loop can run forever when the table has no EMPTY slot left in it",
+        "C": "Deleted keys are still found, since DELETED slots keep their old values",
+        "D": "Keys stored past a DELETED slot on their probe path are reported as missing"
+      },
+      "answer": "D",
+      "explanation": "A tombstone exists so that searches keep going past it. This code returns -1 at a DELETED slot just as it does at an EMPTY one, so any key that was placed beyond the deleted slot (because of an earlier collision) becomes unreachable. The DELETED test should only skip the slot: treat it as 'keep probing'.",
+      "why": {
+        "A": "A key in its home slot is found on the first probe, before any DELETED slot.",
+        "B": "The for loop stops after m probes, so it cannot run forever.",
+        "C": "DELETED is a marker value, so the old key is no longer there to match.",
+        "D": "Correct: stopping at DELETED cuts the probe path, so later keys cannot be found."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A C++ hash table computes index = key % m. What does this code print for a negative key?",
+      "code": "int key = -15, m = 7;\ncout << key % m << \" \" << (key % m + m) % m;",
+      "lang": "cpp",
+      "options": {
+        "A": "-1 6",
+        "B": "6 6",
+        "C": "-1 -1",
+        "D": "1 6"
+      },
+      "answer": "A",
+      "explanation": "In C++ the remainder takes the sign of the left operand, so -15 % 7 = -1 (because -15 = (-2) x 7 + (-1)). -1 is not a valid array index. Adding m and taking % m again gives (-1 + 7) % 7 = 6, a safe slot. Python would give -15 % 7 = 6 directly.",
+      "why": {
+        "A": "Correct: -15 % 7 is -1 in C++, and the fix (x % m + m) % m gives 6.",
+        "B": "6 is Python's answer for -15 % 7; C++ keeps the sign of the dividend.",
+        "C": "The second expression adds m before the last %, so it is no longer negative.",
+        "D": "The sign is not dropped: C++ gives -1, not 1, for -15 % 7."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Keys are inserted and deleted very often, and the number of stored keys can rise above the number of slots before the next resize. Which collision method fits best?",
+      "options": {
+        "A": "Linear probing",
+        "B": "Separate chaining",
+        "C": "Quadratic probing",
+        "D": "Double hashing"
+      },
+      "answer": "B",
+      "explanation": "Separate chaining allows α > 1 because each bucket's list grows as needed, and deleting is just removing a list node. All three open-addressing methods need one slot per key (α < 1, so more keys than slots is impossible) and need tombstones for deletion, which pile up when deletes are frequent.",
+      "why": {
+        "A": "Linear probing cannot store more keys than slots and needs tombstones.",
+        "B": "Correct: chaining handles α > 1 and deletes are simple list removals.",
+        "C": "Quadratic probing is open addressing too, and it may fail above α = 0.5.",
+        "D": "Double hashing still stores one key per slot, so α must stay below 1."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A packet filter stores small integer keys, keeps the table at most half full, rarely deletes, and must be as fast as possible on modern CPUs (cache misses are costly). Which design fits best?",
+      "options": {
+        "A": "Separate chaining with linked lists",
+        "B": "A balanced BST such as std::map",
+        "C": "Open addressing with linear probing",
+        "D": "A sorted array with binary search"
+      },
+      "answer": "C",
+      "explanation": "With α <= 0.5 and few deletions, linear probing needs very few probes, and those probes touch neighbouring array cells that are usually in the same cache line. Chaining follows pointers to nodes scattered in memory (more cache misses), and the tree and sorted array are O(log n) rather than O(1) average.",
+      "why": {
+        "A": "Linked-list nodes are scattered in memory, causing extra cache misses.",
+        "B": "A balanced tree costs O(log n) per lookup with pointer chasing.",
+        "C": "Correct: low α keeps probes short, and adjacent slots are cache friendly.",
+        "D": "Binary search is O(log n) and jumps around the array, unlike one hash probe."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This C++ code solves two-sum with a hash map. What does it print?",
+      "code": "vector<int> a = {3, 8, 5, 1};\nint target = 6;\nunordered_map<int, int> pos;   // value -> index\nfor (int i = 0; i < (int)a.size(); i++) {\n    int need = target - a[i];\n    if (pos.count(need)) { cout << pos[need] << \" \" << i; break; }\n    pos[a[i]] = i;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 0",
+        "B": "3 2",
+        "C": "1 3",
+        "D": "2 3"
+      },
+      "answer": "D",
+      "explanation": "i = 0: need 3, map empty, store 3 -> 0. i = 1: need -2, absent, store 8 -> 1. i = 2: need 1, absent, store 5 -> 2. i = 3: need 5, present at index 2, so print \"2 3\". Checking before storing stops the code from pairing 3 with itself.",
+      "why": {
+        "A": "The check runs before 3 is stored, so 3 is never paired with itself.",
+        "B": "The stored index is printed first, then the current index i.",
+        "C": "Index 1 holds 8, and 8 + 1 is 9, not 6.",
+        "D": "Correct: at i = 3 the needed value 5 is found at index 2."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "string s = \"swiss\";\nunordered_map<char, int> cnt;\nfor (char c : s) cnt[c]++;\nfor (char c : s)\n    if (cnt[c] == 1) { cout << c; break; }",
+      "lang": "cpp",
+      "options": {
+        "A": "w",
+        "B": "i",
+        "C": "s",
+        "D": "wi"
+      },
+      "answer": "A",
+      "explanation": "The first loop counts: s -> 3, w -> 1, i -> 1. The second loop walks the string in its original order and stops at the first character whose count is 1. s has 3, then w has 1, so it prints w and breaks. Walking the string (not the map) is what keeps the original order.",
+      "why": {
+        "A": "Correct: scanning the string in order, w is the first character with count 1.",
+        "B": "i also has count 1, but w comes before it in the string.",
+        "C": "s appears 3 times, so its count is not 1.",
+        "D": "The break stops the loop after the first match, so only w is printed."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3.7+ code print?",
+      "code": "d = {}\nd['b'] = 1\nd['a'] = 2\nd['b'] = 3\nprint(list(d), d['b'])",
+      "lang": "python",
+      "options": {
+        "A": "['a', 'b'] 3",
+        "B": "['b', 'a'] 3",
+        "C": "['b', 'a', 'b'] 3",
+        "D": "['b', 'a'] 1"
+      },
+      "answer": "B",
+      "explanation": "A Python dict is a hash table that also remembers insertion order (guaranteed since 3.7). 'b' is inserted first, then 'a'. Assigning d['b'] = 3 updates the existing key without moving it or adding a copy. So the keys are ['b', 'a'] and d['b'] is 3. C++ unordered_map gives no such order.",
+      "why": {
+        "A": "A dict does not sort its keys; it keeps insertion order.",
+        "B": "Correct: updating 'b' keeps its original position and changes its value to 3.",
+        "C": "Keys are unique, so the second 'b' updates instead of adding.",
+        "D": "The assignment d['b'] = 3 replaced the old value 1."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print (the lines are shown separated by /)?",
+      "code": "HashMap<String, Integer> m = new HashMap<>();\nSystem.out.println(m.put(\"a\", 1));\nSystem.out.println(m.put(\"a\", 2));\nSystem.out.println(m.get(\"a\") + \" \" + m.size());",
+      "lang": "java",
+      "options": {
+        "A": "null / null / 2 1",
+        "B": "1 / 2 / 2 1",
+        "C": "null / 1 / 2 1",
+        "D": "null / 1 / 2 2"
+      },
+      "answer": "C",
+      "explanation": "HashMap.put returns the value previously stored for that key, or null if there was none. The first put adds \"a\" and returns null. The second put finds \"a\", replaces 1 with 2 and returns the old value 1. The map still has one entry, so the last line prints 2 1.",
+      "why": {
+        "A": "The second put does find an old value (1), so it does not return null.",
+        "B": "put returns the previous value, not the value just stored.",
+        "C": "Correct: put returns the old value (null, then 1), and the key is stored once.",
+        "D": "A key is never stored twice, so the size stays 1."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt2-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "map<string, int> m = {{\"pear\", 3}, {\"apple\", 1}, {\"fig\", 2}};\nm[\"date\"] = 4;\nfor (auto& p : m) cout << p.first << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "pear apple fig date",
+        "B": "apple fig pear date",
+        "C": "fig date pear apple",
+        "D": "apple date fig pear"
+      },
+      "answer": "D",
+      "explanation": "std::map is a balanced search tree, so iteration always visits keys in sorted (alphabetical) order, no matter when they were inserted: apple, date, fig, pear. An unordered_map (hash table) would give an order you cannot predict.",
+      "why": {
+        "A": "Insertion order is not kept by std::map; the tree sorts the keys.",
+        "B": "date is not appended at the end; it is placed in sorted position.",
+        "C": "This orders keys by length; map compares strings alphabetically.",
+        "D": "Correct: map keeps keys sorted, so date sits between apple and fig."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Chaining, m = 5, h(k) = k % 5, new keys added at the END of each list. Insert 7, 12, 17, 3, 8, 22. If every stored key is searched once, what is the average number of key comparisons per successful search?",
+      "options": {
+        "A": "About 2.17",
+        "B": "About 1.20",
+        "C": "About 2.50",
+        "D": "About 1.60"
+      },
+      "answer": "A",
+      "explanation": "Buckets: 2 -> 7, 12, 17, 22 and 3 -> 3, 8. In bucket 2 finding each key costs 1, 2, 3, 4 comparisons (total 10); in bucket 3 it costs 1, 2 (total 3). Total = 13 comparisons for 6 keys, so the average is 13 / 6, about 2.17.",
+      "why": {
+        "A": "Correct: (1+2+3+4) + (1+2) = 13 comparisons over 6 keys is about 2.17.",
+        "B": "1.20 is the load factor 6 / 5, not the measured search cost here.",
+        "C": "2.50 averages only the long bucket 2 and ignores bucket 3.",
+        "D": "1.60 is the textbook estimate 1 + α/2, not the cost in this table."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "m = 11, h(k) = k % 11, linear probing. Insert 33, 44, 55, 12, 23 in that order. Where does 23 end up, and how many slots did its insert examine?",
+      "options": {
+        "A": "Slot 2, after 2 probes",
+        "B": "Slot 4, after 4 probes",
+        "C": "Slot 4, after 3 probes",
+        "D": "Slot 5, after 5 probes"
+      },
+      "answer": "B",
+      "explanation": "33, 44, 55 all have home 0 and fill slots 0, 1, 2. 12 has home 1: slots 1 and 2 are full, so 12 takes slot 3. 23 has home 1: slots 1, 2, 3 are full and slot 4 is free. Its insert examined slots 1, 2, 3, 4, so 4 probes.",
+      "why": {
+        "A": "Slot 2 was already filled by 55 from the cluster at slot 0.",
+        "B": "Correct: 23 checks slots 1, 2, 3 and settles in 4, which is 4 probes.",
+        "C": "The slot is right, but the free slot 4 itself also counts as a probe.",
+        "D": "Slot 4 is free, so the probe stops there and never reaches slot 5."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A table of size m = 8 uses quadratic probing (h + i*i) % 8. Slots 0, 1 and 4 are full; the other five are empty. A new key has home slot 0. What happens?",
+      "options": {
+        "A": "It lands in slot 2, on the third probe, by the offset 2 x 1 = 2",
+        "B": "It lands in slot 5, since quadratic probing visits every slot in time",
+        "C": "No free slot is ever found: i*i % 8 only gives offsets 0, 1 and 4",
+        "D": "It lands in slot 3, since i*i % 8 cycles through all 8 of the offsets"
+      },
+      "answer": "C",
+      "explanation": "The squares mod 8 are 0, 1, 4, 9 % 8 = 1, 16 % 8 = 0, 25 % 8 = 1, 36 % 8 = 4, ... so only offsets 0, 1 and 4 ever appear. From home 0 the probe keeps visiting slots 0, 1 and 4, all full, and the insert fails even though five slots are empty. A prime m with α <= 0.5 avoids this.",
+      "why": {
+        "A": "Offset 2 would need i*i % 8 = 2, which never happens.",
+        "B": "Quadratic probing does not visit every slot; with m = 8 it reaches only three.",
+        "C": "Correct: squares mod 8 are only 0, 1 and 4, so slots 0, 1, 4 repeat forever.",
+        "D": "The squares mod 8 repeat 0, 1, 4; they never include 3, 5, 6 or 7."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Double hashing with m = 10. A key has home slot 2 and step h2 = 5, so probe i is (2 + 5i) % 10. Which slots can this key ever be placed in?",
+      "options": {
+        "A": "All ten slots, in the order 2, 7, 3, 8, 4",
+        "B": "Slots 2, 3, 4, 5 and so on, one at a time",
+        "C": "Only slot 2, the home slot itself",
+        "D": "Only slots 2 and 7"
+      },
+      "answer": "D",
+      "explanation": "The probes are 2, 7, 12 % 10 = 2, 17 % 10 = 7, ... so only slots 2 and 7 are ever tried. The step 5 and m = 10 share the factor 5, so the sequence cycles after 10 / 5 = 2 slots. The step must have no common factor with m; making m prime guarantees this for every step from 1 to m-1.",
+      "why": {
+        "A": "The sequence never moves to 3; adding 5 to 7 gives 12 % 10 = 2 again.",
+        "B": "Stepping by 1 is linear probing; this key steps by 5.",
+        "C": "A non-zero step does move away from the home slot, to slot 7.",
+        "D": "Correct: 5 and 10 share a factor, so the probes cycle between 2 and 7."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "In a linear-probing table, how does the average number of probes behave as the load factor α gets close to 1?",
+      "options": {
+        "A": "It rises very steeply, so tables resize well before α reaches 1",
+        "B": "It stays near 1 probe, because every key always has its own slot",
+        "C": "It grows slowly, roughly in proportion to log n for n stored keys",
+        "D": "It stops growing once α passes 0.5, because the clusters then merge"
+      },
+      "answer": "A",
+      "explanation": "As the table fills, clusters merge into long runs and a new key or an unsuccessful search must walk to the end of a run. The expected cost grows like 1 / (1 - α)^2 for unsuccessful searches, which explodes near α = 1 (at α = 0.9 it is about 50 probes). That is why open-addressing tables resize at around α = 0.5 to 0.75.",
+      "why": {
+        "A": "Correct: the cost blows up near α = 1, so tables resize early.",
+        "B": "Having its own slot does not mean being in its home slot; long runs form.",
+        "C": "The cost depends on α, not on log n, and it rises much faster near 1.",
+        "D": "Merging clusters makes runs longer, so the cost keeps rising."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A web server stores request parameter names in a chaining hash table with a fixed, publicly known hash function. An attacker sends one request with 50,000 names that all hash to the same bucket. Roughly how many key comparisons do the inserts cost, and what is the standard defence?",
+      "options": {
+        "A": "About 50,000; chaining makes collisions harmless, so no defence is needed",
+        "B": "About 1.25 billion; use a hash function seeded with a secret random key",
+        "C": "About 2.5 billion; switch the table size to a large prime number instead",
+        "D": "About 800,000; switch from chaining to linear probing for these requests"
+      },
+      "answer": "B",
+      "explanation": "Each new name is compared with every name already in the one long chain (to check for duplicates): 0 + 1 + ... + 49,999 = 50,000 x 49,999 / 2 = 1,249,975,000, about 1.25 billion. This is a hash-flooding (HashDoS) attack. The defence is a keyed hash with a secret per-process random seed, so the attacker cannot predict collisions; limiting the number of parameters also helps.",
+      "why": {
+        "A": "Every insert must scan the whole chain, so the total is quadratic, not 50,000.",
+        "B": "Correct: n(n-1)/2 is about 1.25 x 10^9, and a secret seed stops chosen collisions.",
+        "C": "2.5 billion is n^2 without halving, and a prime size does not stop chosen collisions.",
+        "D": "800,000 is about n log n; linear probing suffers the same chosen collisions."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A spell-checker stores 26,000 English words in a chaining table with 1,000 buckets, using h(word) = (code of first letter) % 1000. The words are spread evenly over the 26 starting letters. What happens?",
+      "options": {
+        "A": "All 1,000 buckets are used, so chains hold about 26 words each",
+        "B": "Only 26 buckets are used, so chains hold about 26 words each",
+        "C": "Only 26 buckets are used, so chains hold about 1,000 words each",
+        "D": "The words spread evenly, because 1,000 is far larger than 26"
+      },
+      "answer": "C",
+      "explanation": "The hash looks only at the first letter, so it can produce at most 26 different values; the other 974 buckets are never used. 26,000 words / 26 buckets = 1,000 words per chain, so a lookup scans hundreds of words on average instead of O(1). A good hash must use the whole key.",
+      "why": {
+        "A": "Only 26 different first letters exist, so most buckets stay empty.",
+        "B": "26,000 words over 26 buckets is 1,000 per bucket, not 26.",
+        "C": "Correct: 26 possible values means 26 busy buckets of about 1,000 words each.",
+        "D": "A large table cannot help when the hash produces only 26 values."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A hash table starts with capacity 8 and doubles whenever inserting the next key would make the load factor exceed 0.75. 100 distinct keys are inserted. How many resizes happen, and what is the final capacity?",
+      "options": {
+        "A": "4 resizes, final capacity 128",
+        "B": "6 resizes, final capacity 512",
+        "C": "5 resizes, final capacity 128",
+        "D": "5 resizes, final capacity 256"
+      },
+      "answer": "D",
+      "explanation": "Thresholds are 0.75 x capacity: 8 holds 6, 16 holds 12, 32 holds 24, 64 holds 48, 128 holds 96. Resizes happen at the 7th, 13th, 25th, 49th and 97th keys: 8 -> 16 -> 32 -> 64 -> 128 -> 256. That is 5 resizes, and 100 keys in 256 slots gives α of about 0.39.",
+      "why": {
+        "A": "128 slots can hold only 96 keys at α <= 0.75, so 100 keys need one more doubling.",
+        "B": "256 slots already hold up to 192 keys, so a sixth resize is not needed.",
+        "C": "Five doublings of 8 give 8 x 2^5 = 256, not 128.",
+        "D": "Correct: the 97th key exceeds 96 = 0.75 x 128, forcing a fifth resize to 256."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "In the table above (start capacity 8, double before inserting the key that would push α above 0.75, 100 keys in total), each resize re-inserts the keys already stored. How many re-insertions happen in total?",
+      "options": {
+        "A": "186",
+        "B": "191",
+        "C": "248",
+        "D": "100"
+      },
+      "answer": "A",
+      "explanation": "The resizes happen when 6, 12, 24, 48 and 96 keys are stored, and each one re-inserts those keys: 6 + 12 + 24 + 48 + 96 = 186. Together with the 100 normal inserts that is 286 placements, less than 3 per key, which is why the amortised cost per insert is O(1).",
+      "why": {
+        "A": "Correct: 6 + 12 + 24 + 48 + 96 = 186 keys are moved.",
+        "B": "191 also counts the new key at each resize, but it is inserted after resizing.",
+        "C": "248 adds the old capacities (8 + 16 + ... + 128), not the stored keys.",
+        "D": "100 is the number of normal inserts, not the extra re-insertions."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Sensor events are keyed by a timestamp in milliseconds. The main query is 'list all events between time t1 and t2', and it runs very often. Which C++ structure fits best?",
+      "options": {
+        "A": "unordered_map, looking up every millisecond from t1 to t2",
+        "B": "map, using lower_bound(t1) and walking forward until t2",
+        "C": "unordered_map, since each single lookup costs O(1) on average",
+        "D": "unordered_set of timestamps with a prime number of buckets"
+      },
+      "answer": "B",
+      "explanation": "A range query needs keys in order. std::map (a balanced tree) finds the first key >= t1 with lower_bound in O(log n) and then walks only the k events in the range: O(log n + k). A hash table keeps no order, so it must either check every millisecond in the range (huge for long ranges) or scan all n events.",
+      "why": {
+        "A": "Probing every millisecond costs t2 - t1 lookups, mostly for times with no event.",
+        "B": "Correct: a sorted tree finds t1 in O(log n) and then visits only events in range.",
+        "C": "O(1) single lookups do not help when the query asks for a range of keys.",
+        "D": "A prime bucket count spreads keys but still gives no ordering for ranges."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "You must build an LRU (least recently used) cache where get(key) and put(key, value) both run in O(1) average time and the least recently used entry is evicted when full. Which design achieves this?",
+      "options": {
+        "A": "A hash map alone, scanning all entries to find the oldest when evicting",
+        "B": "A balanced tree keyed by key, so every operation stays within O(log n)",
+        "C": "A hash map from key to a node in a doubly linked list kept in usage order",
+        "D": "A single queue of keys, where get finds and moves the key by scanning"
+      },
+      "answer": "C",
+      "explanation": "The hash map finds a key's list node in O(1) average. The doubly linked list keeps entries in order of use: on every get or put the node is unlinked and moved to the front in O(1), and eviction removes the node at the back in O(1). Each structure alone fails one requirement.",
+      "why": {
+        "A": "Finding the oldest entry by scanning is O(n) per eviction.",
+        "B": "O(log n) per operation misses the required O(1) average.",
+        "C": "Correct: the map gives O(1) lookup and the linked list gives O(1) reordering and eviction.",
+        "D": "Scanning a queue to find and move a key is O(n) per get."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ program is built and run?",
+      "code": "struct Point { int x, y; };\n\nint main() {\n    unordered_set<Point> s;\n    s.insert({1, 2});\n    cout << s.size();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 1",
+        "B": "It prints 0",
+        "C": "It crashes at run time",
+        "D": "Compilation error"
+      },
+      "answer": "D",
+      "explanation": "unordered_set<Point> needs std::hash<Point> to compute a bucket and operator== to compare keys. The standard library provides neither for a user-defined struct, so the code does not compile. You must supply a hash functor (and ==), or use std::set with an operator<.",
+      "why": {
+        "A": "1 would need a hash for Point; the compiler stops before the program runs.",
+        "B": "Nothing runs, because the program never compiles.",
+        "C": "The missing hash is found at compile time, not at run time.",
+        "D": "Correct: there is no std::hash<Point> (or ==), so the template cannot be built."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "All keys in a system are multiples of 8 (8, 16, 24, ...). The table uses h(k) = k % 64. How many different slots can the keys ever use, and what fixes it?",
+      "options": {
+        "A": "8 slots; a prime size such as 61 lets them use all 61 slots",
+        "B": "64 slots; every slot is reached by some multiple of 8 in time",
+        "C": "8 slots; doubling the size to 128 lets them use all 128 slots",
+        "D": "16 slots; any odd table size such as 65 would make it 65 slots"
+      },
+      "answer": "A",
+      "explanation": "A multiple of 8 mod 64 is always a multiple of 8: 0, 8, 16, ..., 56. That is only 64 / 8 = 8 slots, so the other 56 are wasted and chains are 8 times longer. With a prime m such as 61, 8 and 61 share no factor and the keys reach all 61 slots. Doubling to 128 still leaves only 16 usable slots.",
+      "why": {
+        "A": "Correct: 8 and 64 share the factor 8, so only 8 slots are used; a prime fixes it.",
+        "B": "k % 64 for a multiple of 8 is always a multiple of 8, so most slots are unreachable.",
+        "C": "With 128 slots the keys still hit only multiples of 8, which is 16 slots.",
+        "D": "The count with m = 64 is 8, not 16 (0, 8, ..., 56)."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code builds a chained hash table. What does it print?",
+      "code": "int m = 4;\nvector<list<int>> table(m);\nfor (int k : {1, 5, 9, 2, 6, 13})\n    table[k % m].push_back(k);\nfor (auto& b : table) cout << b.size() << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "0 3 2 1",
+        "B": "0 4 2 0",
+        "C": "1 4 1 0",
+        "D": "0 4 1 1"
+      },
+      "answer": "B",
+      "explanation": "Remainders mod 4: 1 -> 1, 5 -> 1, 9 -> 1, 2 -> 2, 6 -> 2, 13 -> 1. Bucket 0 gets nothing, bucket 1 gets 1, 5, 9, 13 (4 keys), bucket 2 gets 2 and 6 (2 keys), bucket 3 gets nothing. So it prints 0 4 2 0.",
+      "why": {
+        "A": "13 % 4 is 1 (4 x 3 = 12), not 3.",
+        "B": "Correct: four keys leave remainder 1 and two leave remainder 2.",
+        "C": "No key here is a multiple of 4, so bucket 0 stays empty.",
+        "D": "6 % 4 is 2 (it joins bucket 2), not 3."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code print?",
+      "code": "print(hash(1) == hash(1.0), {1: 'a', 1.0: 'b'})",
+      "lang": "python",
+      "options": {
+        "A": "True {1: 'a', 1.0: 'b'}",
+        "B": "False {1: 'a', 1.0: 'b'}",
+        "C": "True {1: 'b'}",
+        "D": "True {1.0: 'b'}"
+      },
+      "answer": "C",
+      "explanation": "1 == 1.0 in Python, and equal values must have equal hashes, so hash(1) == hash(1.0) is True. In the dict literal, 1.0 therefore finds the existing key 1 and only updates its value. The original key object 1 is kept and its value becomes 'b', so the dict prints as {1: 'b'}.",
+      "why": {
+        "A": "Equal keys share one entry; the dict cannot hold both 1 and 1.0.",
+        "B": "Equal values must hash equally, so the comparison is True.",
+        "C": "Correct: the keys are equal, so 1.0 updates the entry for 1 and the key stays 1.",
+        "D": "On update the dict keeps the first key object, 1, and changes only the value."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Java class overrides equals but not hashCode. What does the code print (in practice)?",
+      "code": "class P {\n    int v;\n    P(int v) { this.v = v; }\n    public boolean equals(Object o) {\n        return o instanceof P && ((P) o).v == v;\n    }\n}\n// in main:\nHashSet<P> s = new HashSet<>();\ns.add(new P(1));\nSystem.out.println(s.contains(new P(1)) + \" \" + new P(1).equals(new P(1)));",
+      "lang": "java",
+      "options": {
+        "A": "true true",
+        "B": "false false",
+        "C": "true false",
+        "D": "false true"
+      },
+      "answer": "D",
+      "explanation": "equals says the two P(1) objects are equal, so the second part prints true. But hashCode is inherited from Object and is based on object identity, so the two objects almost always get different hash codes and land in different buckets. contains looks in the wrong bucket and never calls equals, so it prints false. Equal objects must have equal hash codes.",
+      "why": {
+        "A": "contains needs matching hash codes before it ever calls equals.",
+        "B": "equals was overridden to compare v, so the direct comparison is true.",
+        "C": "This swaps the two results: equals is true and contains is false.",
+        "D": "Correct: equals is true, but different identity hash codes send contains to the wrong bucket."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "To find whether 100,000 IDs contain a duplicate, a nested loop compares every pair once. About how many comparisons does it make, compared with about 100,000 lookups for a hash-set version?",
+      "options": {
+        "A": "About 5 x 10^9",
+        "B": "About 1 x 10^10",
+        "C": "About 1.7 x 10^6",
+        "D": "About 1 x 10^5"
+      },
+      "answer": "A",
+      "explanation": "Comparing every pair once is n(n-1)/2 = 100,000 x 99,999 / 2 = 4,999,950,000, about 5 x 10^9. The hash set needs one O(1) average lookup and insert per ID, about 10^5 operations, so it is roughly 50,000 times less work.",
+      "why": {
+        "A": "Correct: n(n-1)/2 is about 5 x 10^9 pair comparisons.",
+        "B": "10^10 is n^2, which counts each pair twice and includes self-pairs.",
+        "C": "1.7 x 10^6 is about n log2 n, the cost of sorting first, not of a nested loop.",
+        "D": "10^5 is the hash-set version's cost, not the nested loop's."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code inserts into a size-3 linear-probing table where -1 means empty. What happens when it runs?",
+      "code": "int t[3] = {4, 7, 10};   // the table is already full\nint k = 13, i = k % 3;\nwhile (t[i] != -1) i = (i + 1) % 3;\nt[i] = k;\ncout << i;",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 1, overwriting the 4 in the home slot",
+        "B": "It loops forever, because no slot ever holds -1",
+        "C": "It prints 3, the first index past the table end",
+        "D": "It prints 2, the last slot the probe examined"
+      },
+      "answer": "B",
+      "explanation": "13 % 3 = 1. Slots 1, 2, 0, 1, 2, ... are all full, and the % 3 keeps the index inside the table, so the loop condition t[i] != -1 is always true and the loop never ends. A correct insert counts probes and stops (or resizes) after m attempts; α must stay below 1 in open addressing.",
+      "why": {
+        "A": "The loop only stops at an empty slot; it never overwrites a full one.",
+        "B": "Correct: the wrap-around never finds -1, so the while loop never exits.",
+        "C": "% 3 keeps i between 0 and 2, so it can never become 3.",
+        "D": "No slot is free, so the loop never stops at slot 2 or anywhere else."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ polynomial string hash print? ('a' = 97, 'b' = 98)",
+      "code": "string s = \"ab\";\nunsigned h = 0;\nfor (char c : s) h = h * 31 + c;\ncout << h << \" \" << h % 7;",
+      "lang": "cpp",
+      "options": {
+        "A": "195 6",
+        "B": "3135 6",
+        "C": "3105 4",
+        "D": "3105 3"
+      },
+      "answer": "C",
+      "explanation": "Start h = 0. After 'a': 0 x 31 + 97 = 97. After 'b': 97 x 31 + 98 = 3007 + 98 = 3105. Then 3105 % 7: 7 x 443 = 3101, remainder 4. So it prints 3105 4. The first character is multiplied by 31, which is why \"ab\" and \"ba\" hash differently.",
+      "why": {
+        "A": "195 is the plain sum 97 + 98; the loop multiplies by 31 each step.",
+        "B": "3135 is 98 x 31 + 97, which is the hash of \"ba\", not \"ab\".",
+        "C": "Correct: 97 x 31 + 98 = 3105, and 3105 % 7 = 4.",
+        "D": "3105 = 7 x 443 + 4, so the remainder is 4, not 3."
+      },
+      "topic": "Hash Tables"
+    },
+    {
+      "id": "s01-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "m = 10, h(k) = k % 10, linear probing. Keys 12, 23, 33, 44, 18 were inserted in that order. A search for the absent key 53 counts every slot examined, including the empty slot that ends it. How many slots does it examine?",
+      "options": {
+        "A": "3",
+        "B": "5",
+        "C": "10",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "Build the table: 12 -> 2, 23 -> 3, 33 -> 3 taken, slot 4, 44 -> 4 taken, slot 5, 18 -> 8. 53 has home 3. The search checks 3 (23), 4 (33), 5 (44) and then 6, which is empty, so it stops: 4 slots. An unsuccessful search ends at the first empty slot, not after the whole table.",
+      "why": {
+        "A": "This leaves out the empty slot 6, which the stem says to count.",
+        "B": "The search stops at slot 6; it does not go on to slot 7.",
+        "C": "An unsuccessful search stops at the first empty slot, not after all 10.",
+        "D": "Correct: slots 3, 4, 5 are full and slot 6 is empty, so 4 slots are examined."
+      },
+      "topic": "Hash Tables"
+    }
+  ]
+}

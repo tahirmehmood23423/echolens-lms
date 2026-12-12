@@ -1,0 +1,1492 @@
+{
+  "course": "DS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s09-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What is the height of this tree (heights count edges, a leaf has height 0)?",
+      "code": "          A\n       /  |  \\\n      B   C   D\n     / \\       \\\n    E   F       G\n                |\n                H",
+      "lang": null,
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "2",
+        "D": "7"
+      },
+      "answer": "A",
+      "explanation": "The height of the tree is the number of edges on the longest path from the root down to a leaf. The longest path is A - D - G - H, which has 3 edges. The path A - B - E has only 2 edges. Counting nodes on the long path would give 4, which is one too many.",
+      "why": {
+        "A": "Correct: the longest root-to-leaf path A-D-G-H has 3 edges.",
+        "B": "4 counts the nodes on the path A-D-G-H instead of the edges between them.",
+        "C": "2 is the length of a shorter path such as A-B-E, not the longest one.",
+        "D": "7 is the total number of edges in the tree (8 nodes - 1), not the height."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Node X has depth 3 (edges from the root). A book numbers levels so that the root is level 1. What level is X on in that book?",
+      "options": {
+        "A": "Level 3",
+        "B": "Level 4",
+        "C": "Level 2",
+        "D": "Level 5"
+      },
+      "answer": "B",
+      "explanation": "Depth counts edges from the root, so the root has depth 0. When levels start at 1 for the root, level = depth + 1. So depth 3 means level 3 + 1 = 4. Always check which convention a question uses before applying a formula.",
+      "why": {
+        "A": "Level 3 assumes level and depth are the same number, which is only true when the root is level 0.",
+        "B": "Correct: with the root at level 1, level = depth + 1 = 4.",
+        "C": "Level 2 subtracts 1 instead of adding 1 when changing conventions.",
+        "D": "Level 5 adds 2; the two conventions differ by exactly one."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "How many leaves and how many internal nodes does this tree have?",
+      "code": "            R\n          /   \\\n         S     T\n       / | \\    \\\n      U  V  W    X\n            |\n            Y",
+      "lang": null,
+      "options": {
+        "A": "4 leaves and 3 internal nodes",
+        "B": "5 leaves and 3 internal nodes",
+        "C": "4 leaves and 4 internal nodes",
+        "D": "3 leaves and 5 internal nodes"
+      },
+      "answer": "C",
+      "explanation": "A leaf has no children: U, V, X and Y, so 4 leaves. An internal node has at least one child: R, S, T and W, so 4 internal nodes. The root counts as internal because it has children. Check: 4 + 4 = 9, the total number of nodes.",
+      "why": {
+        "A": "This leaves out the root R, but a root with children is an internal node too.",
+        "B": "W has a child (Y), so it is internal even though it sits on the same row as U and V.",
+        "C": "Correct: leaves U, V, X, Y and internal nodes R, S, T, W.",
+        "D": "X has no children, so it is a leaf even though it is higher up than Y."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A binary tree has 15 edges. How many nodes does it have?",
+      "options": {
+        "A": "15",
+        "B": "14",
+        "C": "31",
+        "D": "16"
+      },
+      "answer": "D",
+      "explanation": "Every node except the root has exactly one edge going up to its parent. So a tree with n nodes has n - 1 edges. If n - 1 = 15, then n = 16. This holds for every tree, binary or not, whatever its shape.",
+      "why": {
+        "A": "15 assumes one edge per node, but the root has no edge to a parent.",
+        "B": "14 subtracts 1 instead of adding 1 when going from edges to nodes.",
+        "C": "31 is the most nodes a binary tree of height 4 can hold; it is unrelated to the edge count.",
+        "D": "Correct: edges = nodes - 1, so nodes = 15 + 1 = 16."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In a binary tree, exactly 9 nodes have two children. How many leaves does the tree have?",
+      "options": {
+        "A": "10",
+        "B": "9",
+        "C": "18",
+        "D": "8"
+      },
+      "answer": "A",
+      "explanation": "In any binary tree, leaves = (nodes with two children) + 1. So the tree has 9 + 1 = 10 leaves. Nodes with exactly one child do not change this count, because each such node just extends a path without creating a new branch.",
+      "why": {
+        "A": "Correct: leaves = (nodes with 2 children) + 1 = 10.",
+        "B": "9 forgets the +1 in the formula.",
+        "C": "18 counts two leaves for every two-child node, but most children are internal nodes, not leaves.",
+        "D": "8 subtracts 1 instead of adding 1."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which description fits this binary tree?",
+      "code": "        10\n       /  \\\n      5    15\n     / \\\n    2   7",
+      "lang": null,
+      "options": {
+        "A": "Perfect, as every internal node has two children",
+        "B": "Full and complete, but not perfect",
+        "C": "Complete but not full, as node 15 has no children",
+        "D": "Full but not complete, as the last level is not full"
+      },
+      "answer": "B",
+      "explanation": "Full: every node has 0 or 2 children (10 and 5 have two, 2, 7 and 15 have none), so yes. Complete: all levels are full except the last, and the last level (2, 7) is filled from the left, so yes. Perfect needs all leaves on the same level, but 15 is one level higher than 2 and 7, so no.",
+      "why": {
+        "A": "Perfect also needs every leaf on the same level; 15 is higher than 2 and 7.",
+        "B": "Correct: 0 or 2 children everywhere, last level filled from the left, but leaves at two depths.",
+        "C": "A node with no children is allowed in a full tree; full means 0 or 2 children.",
+        "D": "Complete allows the last level to be partly filled, as long as it fills from the left."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A perfect binary tree has height 3 (the root has height 0). How many leaves does it have?",
+      "options": {
+        "A": "15",
+        "B": "7",
+        "C": "8",
+        "D": "16"
+      },
+      "answer": "C",
+      "explanation": "In a perfect tree all leaves are on the last level, and every level is full. Level i holds 2^i nodes, so the last level (i = 3) holds 2^3 = 8 leaves. The whole tree has 2^4 - 1 = 15 nodes, of which 15 - 8 = 7 are internal.",
+      "why": {
+        "A": "15 is the total number of nodes, internal nodes included.",
+        "B": "7 is the number of internal nodes (one fewer than the leaves).",
+        "C": "Correct: the last level of a perfect tree holds 2^3 = 8 nodes, all leaves.",
+        "D": "16 is 2^4, which would be the size of a fifth level that the tree does not have."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A binary tree has 5 levels, and the root is counted as level 1. What is the largest number of nodes it can hold?",
+      "options": {
+        "A": "63",
+        "B": "32",
+        "C": "16",
+        "D": "31"
+      },
+      "answer": "D",
+      "explanation": "5 levels with the root at level 1 means the height (in edges) is 4. The maximum is 2^(h+1) - 1 = 2^5 - 1 = 31 nodes: 1 + 2 + 4 + 8 + 16. Using h = 5 in the formula would wrongly add a sixth level.",
+      "why": {
+        "A": "63 uses 5 as the height in edges, which gives 6 levels.",
+        "B": "32 is 2^5 without the -1; the sum of levels is one less than a power of two.",
+        "C": "16 is only the number of nodes on the last level.",
+        "D": "Correct: 1 + 2 + 4 + 8 + 16 = 31 nodes."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Is this tree a valid binary search tree?",
+      "code": "        40\n       /  \\\n     20    60\n       \\   /\n       45 50",
+      "lang": null,
+      "options": {
+        "A": "No: 45 is in the left subtree of 40 but is larger than 40",
+        "B": "Yes: every node is larger than its left child and smaller than its right one",
+        "C": "No: 50 is smaller than 60, so it cannot be a child of 60",
+        "D": "No: a BST must be complete, and node 20 has no left child"
+      },
+      "answer": "A",
+      "explanation": "The BST rule applies to whole subtrees, not just to a node and its children. Every key in 40's left subtree must be smaller than 40. Node 45 is in that left subtree (it is 20's right child) but 45 > 40, so the tree is not a BST. Searching for 45 would go right at 40 and never find it.",
+      "why": {
+        "A": "Correct: the rule must hold against every ancestor, and 45 > 40 breaks it.",
+        "B": "Checking only parent and child is the classic mistake; the rule covers whole subtrees.",
+        "C": "50 is the left child of 60 and 50 < 60, which is exactly what the rule asks for.",
+        "D": "A BST can have any shape; it does not have to be complete."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What is the inorder traversal of this binary tree?",
+      "code": "        A\n       / \\\n      B   C\n       \\  / \\\n       D E   F",
+      "lang": null,
+      "options": {
+        "A": "D B A E C F",
+        "B": "B D A E C F",
+        "C": "A B D C E F",
+        "D": "D B E F C A"
+      },
+      "answer": "B",
+      "explanation": "Inorder is Left, Root, Right. Start at A and go to its left subtree B. B has no left child, so print B, then its right child D. Back at the root, print A. Then the right subtree C: print its left child E, then C, then F. Result: B D A E C F.",
+      "why": {
+        "A": "This treats D as B's left child, but D hangs on the right of B.",
+        "B": "Correct: Left, Root, Right gives B D A E C F.",
+        "C": "This is the preorder (Root, Left, Right), not the inorder.",
+        "D": "This is the postorder (Left, Right, Root), not the inorder."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "The postorder traversal of a binary tree is 9 4 7 2 5. Which key is the root?",
+      "options": {
+        "A": "9",
+        "B": "2",
+        "C": "5",
+        "D": "4"
+      },
+      "answer": "C",
+      "explanation": "Postorder visits Left, Right, Root, so the root is always printed last, after both subtrees. The last key here is 5, so 5 is the root. In preorder it is the other way round: the root is printed first.",
+      "why": {
+        "A": "9 is printed first, which is where preorder puts the root, not postorder.",
+        "B": "2 is printed just before the root; it is the root of the right subtree (or the left one if there is no right).",
+        "C": "Correct: postorder prints the root last.",
+        "D": "4 is in the middle; only inorder puts the root between the two subtrees."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What is the level-order (breadth-first) traversal of this tree?",
+      "code": "          8\n        /   \\\n       3     12\n      /     /  \\\n     1     10   14\n      \\\n       2",
+      "lang": null,
+      "options": {
+        "A": "8 3 1 2 12 10 14",
+        "B": "8 3 12 1 2 10 14",
+        "C": "1 2 3 8 10 12 14",
+        "D": "8 3 12 1 10 14 2"
+      },
+      "answer": "D",
+      "explanation": "Level order prints one level at a time, left to right, using a queue. Level 0: 8. Level 1: 3, 12. Level 2: 1, 10, 14. Level 3: 2. Result: 8 3 12 1 10 14 2. Node 2 comes last because it is the only node on the deepest level.",
+      "why": {
+        "A": "This is the preorder: it goes deep into 3's subtree before visiting 12.",
+        "B": "This prints 2 before 10 and 14, but 2 is one level deeper than them.",
+        "C": "This is the inorder, which gives sorted order for a BST.",
+        "D": "Correct: levels 0, 1, 2, 3 printed left to right."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Keys 15, 9, 22, 4, 12, 18, 30, 11 are inserted in this order into an empty BST. Which node becomes the parent of 11?",
+      "options": {
+        "A": "12",
+        "B": "9",
+        "C": "4",
+        "D": "15"
+      },
+      "answer": "A",
+      "explanation": "Insert 11 by walking down from the root. 11 < 15, go left to 9. 11 > 9, go right to 12. 11 < 12, and 12 has no left child, so 11 becomes the left child of 12. Its parent is 12.",
+      "why": {
+        "A": "Correct: the path is 15, 9, 12, and 11 lands as 12's left child.",
+        "B": "9 is passed on the way down, but 11 > 9 sends it on to 9's right child 12.",
+        "C": "4 is in the left part of 9's subtree; 11 is larger than 9, so it never goes there.",
+        "D": "15 is the root; 11 is many levels below it."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Using the same BST (keys 15, 9, 22, 4, 12, 18, 30, 11 inserted in order), a search for 17 fails. Which keys are compared with 17, in order?",
+      "options": {
+        "A": "15, 22, 18, 30",
+        "B": "15, 22, 18",
+        "C": "15, 9, 12, 11",
+        "D": "15, 18"
+      },
+      "answer": "B",
+      "explanation": "A BST search follows one path. 17 > 15, go right to 22. 17 < 22, go left to 18. 17 < 18, go left, but 18 has no left child, so the search stops and reports 'not found'. Only 15, 22 and 18 were compared.",
+      "why": {
+        "A": "After going left at 22 the search never visits 22's right child 30.",
+        "B": "Correct: right at 15, left at 22, left at 18, then an empty link.",
+        "C": "That path goes left at 15, which is the path for keys smaller than 15.",
+        "D": "A search cannot skip 22; 18 is only reached through 22."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Keys 33, 17, 50, 8, 25, 41, 62, 45 are inserted in order into an empty BST. What is the largest key in the root's left subtree?",
+      "options": {
+        "A": "17",
+        "B": "45",
+        "C": "25",
+        "D": "62"
+      },
+      "answer": "C",
+      "explanation": "The root is 33. Its left subtree holds the keys smaller than 33: 17, 8 and 25. The maximum of any BST (or subtree) is found by going right as far as possible: from 17 go right to 25, which has no right child. So the answer is 25. This key is also the root's inorder predecessor.",
+      "why": {
+        "A": "17 is the root of the left subtree, but its right child 25 is larger.",
+        "B": "45 is larger than 33, so it is in the root's right subtree.",
+        "C": "Correct: from 17 keep going right; 25 has no right child.",
+        "D": "62 is the maximum of the whole tree, which is in the right subtree."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What is the preorder traversal of this expression tree (its prefix form)?",
+      "code": "          -\n        /   \\\n       *     d\n      / \\\n     +   c\n    / \\\n   a   b",
+      "lang": null,
+      "options": {
+        "A": "a b + c * d -",
+        "B": "a + b * c - d",
+        "C": "- * d + c a b",
+        "D": "- * + a b c d"
+      },
+      "answer": "D",
+      "explanation": "Preorder is Root, Left, Right. Visit -, then its left subtree: *, then +, then a and b, then c. Finally the right child d. Result: - * + a b c d, which is the prefix form of (a + b) * c - d.",
+      "why": {
+        "A": "This is the postorder, which gives the postfix form.",
+        "B": "This is the inorder, which gives the infix form without brackets.",
+        "C": "This is the level order, which does not give a valid expression form.",
+        "D": "Correct: Root, Left, Right gives the prefix form."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In this tree, which two nodes are siblings?",
+      "code": "          K\n        /   \\\n       L     M\n      / \\     \\\n     N   O     P",
+      "lang": null,
+      "options": {
+        "A": "N and O",
+        "B": "O and P",
+        "C": "L and N",
+        "D": "M and P"
+      },
+      "answer": "A",
+      "explanation": "Siblings are nodes with the same parent. N and O are both children of L, so they are siblings. O and P are on the same level, but their parents are L and M, so they are cousins, not siblings.",
+      "why": {
+        "A": "Correct: N and O share the parent L.",
+        "B": "Being on the same level is not enough; O's parent is L and P's parent is M.",
+        "C": "L is N's parent; parent and child are not siblings.",
+        "D": "M is P's parent; they are on different levels."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A perfectly balanced BST holds 1,000,000 keys. About how many key comparisons does a search need in the worst case?",
+      "options": {
+        "A": "About 1,000",
+        "B": "About 20",
+        "C": "About 500,000",
+        "D": "About 6"
+      },
+      "answer": "B",
+      "explanation": "A balanced BST has height about log2 n. log2 1,000,000 is about 19.9 (2^20 = 1,048,576), so the height is 19 and the longest search path visits 20 nodes. That is about 20 comparisons, compared with up to 1,000,000 for a linear scan.",
+      "why": {
+        "A": "1,000 is the square root of n; BST search halves the range, it does not take square roots.",
+        "B": "Correct: log2(1,000,000) is about 20.",
+        "C": "500,000 is the average for a linear scan, not a balanced tree search.",
+        "D": "6 is log10(1,000,000); a binary tree splits in two at each step, so use log base 2."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Keys 50, 40, 30, 20, 10 are inserted in this order into an empty BST. What is the height of the tree and what is its shape?",
+      "options": {
+        "A": "4, and every node has only a right child",
+        "B": "2, because the BST stays balanced on its own",
+        "C": "4, and every node has only a left child",
+        "D": "5, and every node has only a left child"
+      },
+      "answer": "C",
+      "explanation": "Each new key is smaller than every key already in the tree, so it goes to the left of the last node. The result is a chain 50 - 40 - 30 - 20 - 10 leaning left. It has 5 nodes and 4 edges, so the height is 4. A plain BST never rebalances itself.",
+      "why": {
+        "A": "Each key is smaller than the last, so it goes left, not right.",
+        "B": "A plain BST does not rebalance; only AVL or red-black trees do.",
+        "C": "Correct: descending keys build a left-leaning chain with 4 edges.",
+        "D": "5 counts nodes; height counts the 4 edges of the chain."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which pair of traversals is NOT enough, in general, to rebuild a binary tree uniquely?",
+      "options": {
+        "A": "Inorder and preorder",
+        "B": "Inorder and postorder",
+        "C": "Inorder and level order",
+        "D": "Preorder and postorder"
+      },
+      "answer": "D",
+      "explanation": "Preorder and postorder both tell you the root, but neither tells you which keys are on the left and which are on the right. For a node with one child, both traversals look the same whether the child is left or right. Inorder splits the keys into left and right parts around the root, so any pair that includes inorder (with keys all different) can rebuild the tree.",
+      "why": {
+        "A": "Inorder plus preorder is the standard way to rebuild a tree uniquely.",
+        "B": "Inorder plus postorder also works: the root comes from the end of the postorder.",
+        "C": "Level order gives the root first, and inorder still splits left from right.",
+        "D": "Correct: without inorder, a single child cannot be placed on the left or the right."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "insert() and preorder() are the functions from section 9.5 (preorder prints each key and a space). What does this C++ code print?",
+      "code": "TNode* root = nullptr;\nfor (int k : {40, 25, 60, 10, 30, 55})\n    root = insert(root, k);\npreorder(root);",
+      "lang": "cpp",
+      "options": {
+        "A": "40 25 10 30 60 55",
+        "B": "40 25 60 10 30 55",
+        "C": "10 25 30 40 55 60",
+        "D": "10 30 25 55 60 40"
+      },
+      "answer": "A",
+      "explanation": "The tree: 40 at the root, 25 on the left (with children 10 and 30), 60 on the right (with left child 55). Preorder visits Root, Left, Right: 40, then the whole left subtree 25 10 30, then the right subtree 60 55. Output: 40 25 10 30 60 55.",
+      "why": {
+        "A": "Correct: root first, then all of the left subtree, then the right subtree.",
+        "B": "This is the level order (here the same as the insertion order), not preorder.",
+        "C": "This is the inorder, which is sorted for a BST.",
+        "D": "This is the postorder, which prints the root last."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "insert() and postorder() are the functions from section 9.5. What does this C++ code print?",
+      "code": "TNode* root = nullptr;\nfor (int k : {35, 18, 52, 9, 27, 44, 60, 21})\n    root = insert(root, k);\npostorder(root);",
+      "lang": "cpp",
+      "options": {
+        "A": "60 44 52 21 27 9 18 35",
+        "B": "9 21 27 18 44 60 52 35",
+        "C": "9 27 21 18 44 60 52 35",
+        "D": "35 18 9 27 21 52 44 60"
+      },
+      "answer": "B",
+      "explanation": "Build the tree: 35 root; 18 left (children 9 and 27); 52 right (children 44 and 60); 21 < 35, 21 > 18, 21 < 27, so 21 is 27's left child. Postorder (Left, Right, Root): left subtree 9, 21, 27, 18; right subtree 44, 60, 52; then 35.",
+      "why": {
+        "A": "This is the preorder written backwards; postorder is not reversed preorder.",
+        "B": "Correct: Left, Right, Root, with 21 as the left child of 27.",
+        "C": "This puts 21 to the right of 27, but 21 < 27 sends it left.",
+        "D": "This is the preorder (Root, Left, Right)."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "insert() is the BST insert from section 9.5. What does this C++ code print?",
+      "code": "int f(TNode* r) {\n    if (!r) return 0;\n    if (!r->left && !r->right) return 1;\n    return f(r->left) + f(r->right);\n}\n// in main:\nTNode* root = nullptr;\nfor (int k : {30, 15, 45, 10, 20, 40, 50, 5, 25})\n    root = insert(root, k);\ncout << f(root);",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "9",
+        "C": "4",
+        "D": "3"
+      },
+      "answer": "C",
+      "explanation": "f returns 1 for a node with no children and otherwise adds up the answers of the two subtrees, so it counts leaves. The tree: 30 -> 15 (10 with left child 5, and 20 with right child 25) and 45 (40, 50). The leaves are 5, 25, 40 and 50, so it prints 4.",
+      "why": {
+        "A": "5 is the number of internal nodes (30, 15, 10, 20, 45).",
+        "B": "9 is the total number of nodes; f returns 0, not 1, for internal nodes.",
+        "C": "Correct: f counts leaves, and the leaves are 5, 25, 40, 50.",
+        "D": "3 is the number of nodes with two children (30, 15, 45)."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ search has a bug. root is the BST built by inserting 50, 30, 70. What does the code print?",
+      "code": "bool search(TNode* r, int k) {\n    if (!r) return false;\n    if (k == r->key) return true;\n    return (k > r->key) ? search(r->left, k) : search(r->right, k);\n}\n// in main:\ncout << search(root, 50) << search(root, 30) << search(root, 70);",
+      "lang": "cpp",
+      "options": {
+        "A": "111",
+        "B": "000",
+        "C": "101",
+        "D": "100"
+      },
+      "answer": "D",
+      "explanation": "The directions are swapped: bigger keys go left. search(50) matches the root at once, so it prints 1. search(30): 30 < 50 sends it right to 70, then 30 < 70 sends it right to null, so 0. search(70): 70 > 50 sends it left to 30, then left to null, so 0. Output: 100.",
+      "why": {
+        "A": "This ignores the swapped directions; 30 and 70 are never reached.",
+        "B": "The root is checked before any direction is chosen, so 50 is still found.",
+        "C": "70 is found only by going right at 50, but this code goes left for larger keys.",
+        "D": "Correct: only the root is found; every other search walks the wrong way."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Keys 45, 20, 70, 10, 30, 80, 90 are inserted in order into an empty BST. Then 80 is deleted. What is the preorder traversal of the result?",
+      "options": {
+        "A": "45 20 10 30 70 90",
+        "B": "45 20 10 30 90 70",
+        "C": "45 20 10 30 70",
+        "D": "45 20 10 30 70 80"
+      },
+      "answer": "A",
+      "explanation": "80 has one child (90, on its right) and no left child. Deleting a node with one child means its child takes its place, so 90 becomes 70's right child. The tree is 45 -> 20 (10, 30) and 70 -> right 90. Preorder: 45 20 10 30 70 90.",
+      "why": {
+        "A": "Correct: 90 moves up into 80's place as 70's right child.",
+        "B": "This puts 90 above 70, but only 80's own place is filled, not 70's.",
+        "C": "This removes 90 too; the child of a deleted node is kept, not lost.",
+        "D": "80 is still listed, but it was the key that was deleted."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Keys 60, 35, 80, 20, 50, 70, 90, 45 are inserted in order into an empty BST. The root 60 is deleted using the inorder PREDECESSOR. What is the preorder traversal afterwards?",
+      "options": {
+        "A": "70 35 20 50 45 80 90",
+        "B": "50 35 20 45 80 70 90",
+        "C": "50 35 20 80 70 90 45",
+        "D": "45 35 20 50 80 70 90"
+      },
+      "answer": "B",
+      "explanation": "The inorder predecessor is the largest key in the left subtree: from 35 go right to 50, which has no right child. Copy 50 into the root. Then remove the old 50, which has one child (45), so 45 takes its place as 35's right child. Preorder: 50 35 20 45 80 70 90.",
+      "why": {
+        "A": "70 is the inorder successor; the question asks for the predecessor.",
+        "B": "Correct: 50 moves to the root and 45 moves up into 50's old place.",
+        "C": "This drops 45 into the right subtree, but 45 < 50 must stay on the left.",
+        "D": "45 is not the largest key in the left subtree; 50 is."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Keys 25, 10, 40, 5, 15, 30, 50, 35 are inserted in order into an empty BST. The root 25 is deleted using the inorder SUCCESSOR. What is the level-order traversal afterwards?",
+      "options": {
+        "A": "30 10 40 5 15 50 35",
+        "B": "35 10 40 5 15 30 50",
+        "C": "30 10 40 5 15 35 50",
+        "D": "30 10 40 5 15 50"
+      },
+      "answer": "C",
+      "explanation": "The successor is the smallest key in the right subtree: from 40 go left to 30, which has no left child. Copy 30 into the root. The old 30 has a right child 35, so 35 takes its place as 40's left child. Level order: 30; 10, 40; 5, 15, 35, 50.",
+      "why": {
+        "A": "This makes 35 a child of 50, but 35 < 40 must be on 40's left.",
+        "B": "35 is not the smallest key in the right subtree; 30 is smaller.",
+        "C": "Correct: 30 goes to the root and 35 replaces it as 40's left child.",
+        "D": "This loses 35; the successor's own child must be kept."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A binary tree has preorder P Q S T R U and inorder S Q T P U R. What is its postorder?",
+      "options": {
+        "A": "S Q T U R P",
+        "B": "T S Q R U P",
+        "C": "S T Q R U P",
+        "D": "S T Q U R P"
+      },
+      "answer": "D",
+      "explanation": "Preorder starts with the root P. In the inorder, S Q T is left of P and U R is right. The left part's preorder is Q S T, so Q is its root with S left and T right. The right part's preorder is R U, so R is its root and U (left of R in the inorder) is R's left child. Postorder: S T Q, then U R, then P.",
+      "why": {
+        "A": "This prints Q between S and T, which is the inorder of that subtree, not postorder.",
+        "B": "This swaps S and T, treating T as the left child of Q.",
+        "C": "This puts R before U, but U is R's child, so it must come first.",
+        "D": "Correct: Left, Right, Root on the rebuilt tree."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A binary tree has inorder H D I B A F C and postorder H I D B F C A. What is its preorder?",
+      "options": {
+        "A": "A B D H I C F",
+        "B": "A B C D F H I",
+        "C": "A B H D I C F",
+        "D": "A D B H I C F"
+      },
+      "answer": "A",
+      "explanation": "The last postorder key, A, is the root. Inorder splits it: H D I B on the left, F C on the right. In H I D B the last key is B, so B is the left root, and H D I is B's left part with root D (children H and I). On the right, C is the root and F is its left child. Preorder: A B D H I C F.",
+      "why": {
+        "A": "Correct: Root, Left, Right on the rebuilt tree.",
+        "B": "This is the level order of the rebuilt tree, not the preorder.",
+        "C": "This visits H before its parent D; preorder prints a parent first.",
+        "D": "This puts D above B, but B comes later in postorder, so B is D's parent."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "The preorder traversal of a BST is 30 20 10 25 40 35 50. What is its postorder traversal?",
+      "options": {
+        "A": "10 20 25 30 35 40 50",
+        "B": "10 25 20 35 50 40 30",
+        "C": "50 35 40 25 10 20 30",
+        "D": "10 25 35 50 20 40 30"
+      },
+      "answer": "B",
+      "explanation": "For a BST, the preorder alone fixes the tree, because the inorder is just the sorted keys. Root 30; keys below 30 (20 10 25) form the left subtree with root 20, children 10 and 25; keys above (40 35 50) form the right subtree with root 40, children 35 and 50. Postorder: 10 25 20, 35 50 40, 30.",
+      "why": {
+        "A": "This is the inorder (sorted order), not the postorder.",
+        "B": "Correct: rebuild from preorder plus sorted inorder, then Left, Right, Root.",
+        "C": "This is the preorder read backwards, which is not postorder.",
+        "D": "This lists the leaves first and then the parents level by level, which is not a postorder."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Keys 50, 20, 70, 10, 30, 25, 28, 60 are inserted in order into an empty BST. What is the inorder successor of 28?",
+      "options": {
+        "A": "25",
+        "B": "50",
+        "C": "30",
+        "D": "60"
+      },
+      "answer": "C",
+      "explanation": "28 has no right child, so its successor is the nearest ancestor for which 28 is in the LEFT subtree. Walk up: 28 is the right child of 25, 25 is the left child of 30. So the successor is 30. Check with the sorted order 10 20 25 28 30 50 60 70: the key after 28 is 30.",
+      "why": {
+        "A": "25 is 28's parent and is smaller than 28, so it is the predecessor.",
+        "B": "50 is the root; 30 comes before 50 in sorted order.",
+        "C": "Correct: the first ancestor reached from a left child is 30.",
+        "D": "60 is in the right subtree of the root, far after 28 in sorted order."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "insert() is the BST insert from section 9.5. What does this C++ code print?",
+      "code": "int ht(TNode* r) {\n    if (!r) return -1;\n    return 1 + max(ht(r->left), ht(r->right));\n}\n// in main:\nTNode* root = nullptr;\nfor (int k : {12, 5, 18, 3, 8, 7, 6})\n    root = insert(root, k);\ncout << ht(root);",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "3",
+        "C": "6",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "ht returns -1 for an empty tree, so a leaf gets 1 + max(-1, -1) = 0: it measures height in edges. The longest path is 12 - 5 - 8 - 7 - 6, because 7 < 8 and 6 < 7 keep going left under 8. That path has 4 edges, so it prints 4.",
+      "why": {
+        "A": "5 counts nodes on the path; returning -1 for null makes it count edges.",
+        "B": "3 misses that 6 hangs below 7, making the path one edge longer.",
+        "C": "6 is the number of edges in the whole tree (7 nodes - 1), not the height.",
+        "D": "Correct: the longest path 12-5-8-7-6 has 4 edges."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "insert() is the BST insert from section 9.5. What does this C++ code print?",
+      "code": "int cnt(TNode* r, int lo, int hi) {\n    if (!r) return 0;\n    if (r->key < lo) return cnt(r->right, lo, hi);\n    if (r->key > hi) return cnt(r->left, lo, hi);\n    return 1 + cnt(r->left, lo, hi) + cnt(r->right, lo, hi);\n}\n// in main:\nTNode* root = nullptr;\nfor (int k : {50, 20, 70, 10, 35, 60, 90, 30, 40})\n    root = insert(root, k);\ncout << cnt(root, 30, 60);",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "3",
+        "C": "4",
+        "D": "9"
+      },
+      "answer": "A",
+      "explanation": "cnt counts keys in the closed range [lo, hi] and skips subtrees that cannot hold any. A key below lo only searches right; a key above hi only searches left. The keys from 30 to 60 are 30, 35, 40, 50 and 60, both ends included, so it prints 5.",
+      "why": {
+        "A": "Correct: 30, 35, 40, 50, 60 are all inside [30, 60].",
+        "B": "3 leaves out both ends, but the tests use < lo and > hi, so 30 and 60 count.",
+        "C": "4 leaves out one end of the range; both 30 and 60 are counted.",
+        "D": "9 counts every node; the pruning skips 10, 20, 70 and 90."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A level-order traversal of this tree uses a queue. The queue starts with A. Right after B is dequeued and its children are enqueued, what is in the queue (front first)?",
+      "code": "          A\n        /   \\\n       B     C\n      / \\     \\\n     D   E     F\n    /\n   G",
+      "lang": null,
+      "options": {
+        "A": "D, E, C",
+        "B": "C, D, E",
+        "C": "D, E",
+        "D": "C, D, E, F"
+      },
+      "answer": "B",
+      "explanation": "Start: [A]. Dequeue A, enqueue B and C: [B, C]. Dequeue B, enqueue its children D and E at the back: [C, D, E]. C is still at the front because it was enqueued before D and E. F is only added when C is dequeued.",
+      "why": {
+        "A": "This puts B's children in front of C, which is how a stack behaves, not a queue.",
+        "B": "Correct: C waits at the front, and D, E join at the back.",
+        "C": "This forgets that C is still waiting in the queue.",
+        "D": "F is C's child; it is enqueued only when C itself is dequeued."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "How many structurally different BSTs can hold the four keys 1, 2, 3, 4?",
+      "options": {
+        "A": "24",
+        "B": "16",
+        "C": "14",
+        "D": "10"
+      },
+      "answer": "C",
+      "explanation": "The count is the Catalan number C4 = 8! / (5! x 4!) = 40320 / (120 x 24) = 14. Check by root choice: root 1 gives C0 x C3 = 5, root 2 gives C1 x C2 = 2, root 3 gives 2, root 4 gives 5, total 14. Different insertion orders often give the same shape, so it is fewer than 4!.",
+      "why": {
+        "A": "24 is 4!, the number of insertion orders; many orders build the same tree.",
+        "B": "16 is 2^4, which does not count tree shapes.",
+        "C": "Correct: Catalan number C4 = 14.",
+        "D": "10 adds the roots' options wrongly (for example 5 + 2 + 2 + 1); roots 1 and 4 each give 5 trees."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Keys 1, 2, 3 can be inserted into an empty BST in 6 different orders. How many of these orders give a tree of height 1 (perfectly balanced)?",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "6",
+        "D": "2"
+      },
+      "answer": "D",
+      "explanation": "Height 1 needs 2 at the root with 1 and 3 as its children. 2 must be inserted first; after that, 1 and 3 can come in either order. So the orders 2 1 3 and 2 3 1 work: 2 orders. Every order that starts with 1 or 3 builds a chain of height 2.",
+      "why": {
+        "A": "This forgets that 1 and 3 can be inserted in either order after 2.",
+        "B": "Orders such as 1 3 2 start with 1, which forces a height-2 chain.",
+        "C": "Only orders that start with 2 are balanced; the other 4 orders give chains.",
+        "D": "Correct: 2 first, then 1 and 3 in either order."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Inserting 40, 20, 60, 10, 30, 50, 70 into an empty BST builds a perfect tree of height 2. Which other insertion order builds exactly the same tree?",
+      "options": {
+        "A": "40, 60, 20, 70, 50, 30, 10",
+        "B": "20, 40, 60, 10, 30, 50, 70",
+        "C": "40, 10, 20, 30, 60, 50, 70",
+        "D": "40, 30, 20, 10, 50, 60, 70"
+      },
+      "answer": "A",
+      "explanation": "The shape stays the same as long as 40 comes first and each node is inserted after its parent. In 40, 60, 20, 70, 50, 30, 10, both 20 and 60 come after 40, and 10, 30 come after 20, and 50, 70 after 60, so every key lands in the same place. The other orders put a different key at the root or under the wrong parent.",
+      "why": {
+        "A": "Correct: every key is inserted after its parent, so each lands in the same place.",
+        "B": "20 is inserted first, so 20 becomes the root instead of 40.",
+        "C": "10 comes before 20, so 10 becomes 40's left child and 20 hangs below it.",
+        "D": "30 comes right after 40, so 30 becomes 40's left child instead of 20."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code stores a general tree as a dictionary of child lists. What does it print?",
+      "code": "tree = {'A': ['B', 'C'], 'B': ['D', 'E', 'F'], 'C': ['G'], 'E': ['H']}\n\ndef count_at(node, d, want):\n    if d == want:\n        return 1\n    return sum(count_at(c, d + 1, want) for c in tree.get(node, []))\n\nprint(count_at('A', 0, 2))",
+      "lang": "python",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "1",
+        "D": "8"
+      },
+      "answer": "B",
+      "explanation": "count_at walks down from A, adding 1 each time it reaches depth want. The root A is depth 0, B and C are depth 1, and D, E, F (children of B) and G (child of C) are depth 2. That is 4 nodes. H is at depth 3 and is never reached, because the function stops at depth 2.",
+      "why": {
+        "A": "2 counts B and C, which are at depth 1 (level 2 only if the root is level 1).",
+        "B": "Correct: D, E, F and G are the nodes at depth 2.",
+        "C": "1 counts H, but H is at depth 3.",
+        "D": "8 counts every node in the tree."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "You must print every key of a BST from LARGEST to smallest without sorting or storing the keys. Which visiting order does the job?",
+      "options": {
+        "A": "Left subtree, then the node, then the right subtree",
+        "B": "The node, then the right subtree, then the left subtree",
+        "C": "Right subtree, then the node, then the left subtree",
+        "D": "Level by level, starting from the root, using a queue"
+      },
+      "answer": "C",
+      "explanation": "Inorder (Left, Node, Right) prints a BST in increasing order. Swapping the two sides gives Right, Node, Left, which prints the largest keys first: a reverse inorder. It still visits every node once, so it takes O(n) time and needs no extra list.",
+      "why": {
+        "A": "This is the normal inorder, which prints smallest to largest.",
+        "B": "This prints the root before the larger keys on its right, so the order is not descending.",
+        "C": "Correct: reverse inorder visits the larger side first.",
+        "D": "Level order follows depth, not key order, so the output is not sorted."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Keys 1, 2, 3, ..., 100 are inserted in this order into an empty BST. Each insert compares the new key with every node on its path. How many key comparisons are made in total?",
+      "options": {
+        "A": "100",
+        "B": "10,000",
+        "C": "About 664",
+        "D": "4,950"
+      },
+      "answer": "D",
+      "explanation": "Sorted input builds a right-leaning chain. Key i is compared with all i - 1 nodes already in the chain. Total = 0 + 1 + 2 + ... + 99 = 99 x 100 / 2 = 4,950. That is O(n^2) work, compared with about n log2 n = 664 for a balanced tree.",
+      "why": {
+        "A": "100 assumes one comparison per insert, which only happens next to the root.",
+        "B": "10,000 is n x n; each insert compares with the nodes already there, which averages n/2.",
+        "C": "664 is n log2 n, the cost when the tree stays balanced, not for sorted input.",
+        "D": "Correct: 0 + 1 + ... + 99 = 4,950 comparisons."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-01",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A student checks whether a binary tree with distinct keys is a BST by doing an inorder traversal and testing that each key is larger than the one before. Is this method correct?",
+      "options": {
+        "A": "Yes: a binary tree is a BST exactly when its inorder is strictly increasing",
+        "B": "No: a tree that is not a BST can still give a sorted inorder sequence",
+        "C": "No: preorder must also be checked, since inorder ignores the root",
+        "D": "Yes, but only when the tree is complete; other shapes need more checks"
+      },
+      "answer": "A",
+      "explanation": "If the tree is a BST, inorder lists the left subtree, then the node, then the right subtree, so it is sorted. If the inorder is sorted, every key in a node's left subtree comes before it and is smaller, and every key on the right is larger, so the BST rule holds. The test works for any shape and takes O(n) time.",
+      "why": {
+        "A": "Correct: sorted inorder and the BST property are equivalent.",
+        "B": "A sorted inorder forces the left subtree smaller and the right subtree larger, so no such tree exists.",
+        "C": "Inorder visits the root too, between its two subtrees; nothing is missed.",
+        "D": "Shape plays no part; the equivalence holds for skewed trees as well."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Two BST checks are run on a hand-built tree. What does this C++ code print?",
+      "code": "bool naive(TNode* r) {\n    if (!r) return true;\n    if (r->left && r->left->key > r->key) return false;\n    if (r->right && r->right->key < r->key) return false;\n    return naive(r->left) && naive(r->right);\n}\nbool check(TNode* r, long lo, long hi) {\n    if (!r) return true;\n    if (r->key <= lo || r->key >= hi) return false;\n    return check(r->left, lo, r->key) && check(r->right, r->key, hi);\n}\n// in main:\nTNode* r = new TNode(10);\nr->left = new TNode(5);\nr->left->right = new TNode(12);\nr->right = new TNode(15);\ncout << naive(r) << \" \" << check(r, LONG_MIN, LONG_MAX);",
+      "lang": "cpp",
+      "options": {
+        "A": "0 0",
+        "B": "1 0",
+        "C": "1 1",
+        "D": "0 1"
+      },
+      "answer": "B",
+      "explanation": "naive only compares each node with its own children: 5 < 10, 15 > 10, and 12 > 5 all pass, so it returns 1. check passes down a range: the left subtree of 10 must lie in (LONG_MIN, 10), and 12 is outside that range, so it returns 0. The tree is not a BST, because 12 sits on the left of 10.",
+      "why": {
+        "A": "naive never compares 12 with 10, so it does not notice the problem.",
+        "B": "Correct: the parent-child test is fooled, the range test is not.",
+        "C": "check carries the upper bound 10 down to 12 and rejects it.",
+        "D": "This swaps the results of the two functions."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "insert() is the BST insert from section 9.5. What does this C++ code print?",
+      "code": "void kth(TNode* r, int& k, int& ans) {\n    if (!r || k == 0) return;\n    kth(r->left, k, ans);\n    if (k == 0) return;\n    if (--k == 0) { ans = r->key; return; }\n    kth(r->right, k, ans);\n}\n// in main:\nTNode* root = nullptr;\nfor (int x : {41, 20, 65, 11, 29, 50, 91, 32})\n    root = insert(root, x);\nint k = 4, ans = -1;\nkth(root, k, ans);\ncout << ans;",
+      "lang": "cpp",
+      "options": {
+        "A": "29",
+        "B": "41",
+        "C": "32",
+        "D": "50"
+      },
+      "answer": "C",
+      "explanation": "kth is an inorder traversal that counts down k at each visited node and stops when k reaches 0. Inorder of this BST is 11 20 29 32 41 50 65 91. The 4th key visited is 32, so ans = 32: the 4th smallest key.",
+      "why": {
+        "A": "29 is the 3rd smallest; --k is tested after decrementing, so 4 visits are needed.",
+        "B": "41 is the 4th largest; that needs a reverse (right-first) inorder.",
+        "C": "Correct: inorder visits 11, 20, 29, 32, and k reaches 0 at 32.",
+        "D": "50 is 5th in sorted order and is never reached before k becomes 0."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Keys 20, 8, 30, 4, 13, 25, 40, 10, 16, 22 are inserted in order into an empty BST. What is the lowest common ancestor (LCA) of 10 and 16?",
+      "options": {
+        "A": "8",
+        "B": "20",
+        "C": "10",
+        "D": "13"
+      },
+      "answer": "D",
+      "explanation": "In a BST, start at the root and move toward both keys while they are on the same side. At 20, both 10 and 16 are smaller, go left. At 8, both are larger, go right. At 13, 10 is smaller and 16 is larger, so they split here. The LCA is 13.",
+      "why": {
+        "A": "8 is a common ancestor, but 13 is lower and still has both keys below it.",
+        "B": "20 is the root, which is an ancestor of every node but not the lowest one.",
+        "C": "10 is one of the two keys; 16 is not below 10, so 10 cannot be their ancestor.",
+        "D": "Correct: 13 is the first node where 10 and 16 go different ways."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A complete binary tree has height 4 (the root has height 0). How many nodes can it have?",
+      "options": {
+        "A": "Anywhere from 16 to 31",
+        "B": "Anywhere from 15 to 31",
+        "C": "Anywhere from 16 to 32",
+        "D": "Anywhere from 5 to 31"
+      },
+      "answer": "A",
+      "explanation": "In a complete tree, levels 0 to 3 must be full: 1 + 2 + 4 + 8 = 15 nodes. Height 4 means level 4 has at least 1 node, so the minimum is 16. The maximum is when level 4 is full too: 2^5 - 1 = 31.",
+      "why": {
+        "A": "Correct: 15 full nodes plus 1 to 16 nodes on the last level.",
+        "B": "15 nodes fit in height 3; height 4 needs at least one node on level 4.",
+        "C": "32 is 2^5 without the -1; a height-4 tree holds at most 31 nodes.",
+        "D": "5 is the minimum for any binary tree of height 4 (a chain), but a complete tree must fill the upper levels."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A complete binary tree has 20 nodes. How many of them are leaves?",
+      "options": {
+        "A": "5",
+        "B": "10",
+        "C": "11",
+        "D": "16"
+      },
+      "answer": "B",
+      "explanation": "Levels 0 to 3 are full (15 nodes), so level 4 holds 20 - 15 = 5 leaves. Those 5 have ceil(5/2) = 3 parents on level 3, so the other 8 - 3 = 5 level-3 nodes have no children and are leaves too. Total 5 + 5 = 10, which matches the rule leaves = ceil(n/2).",
+      "why": {
+        "A": "5 counts only the last level; some level-3 nodes have no children too.",
+        "B": "Correct: 5 leaves on the last level plus 5 childless nodes on level 3.",
+        "C": "11 uses (n + 1)/2 for a full tree, but this tree has a node with one child.",
+        "D": "16 is the capacity of level 4, which here holds only 5 nodes."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A full (strict) binary tree, where every node has 0 or 2 children, has 21 nodes in total. How many leaves does it have?",
+      "options": {
+        "A": "10",
+        "B": "20",
+        "C": "11",
+        "D": "16"
+      },
+      "answer": "C",
+      "explanation": "In a full tree every node is either a leaf (L) or has two children (I), and L = I + 1. So L + I = 21 and L = I + 1 give 2I + 1 = 21, I = 10 and L = 11. In general a full binary tree with n nodes has (n + 1)/2 leaves.",
+      "why": {
+        "A": "10 is the number of internal nodes, one fewer than the leaves.",
+        "B": "20 is the number of edges (n - 1), not the leaves.",
+        "C": "Correct: I = 10 internal nodes and L = I + 1 = 11 leaves.",
+        "D": "16 is a perfect level size; a full tree need not have a full last level."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A binary tree has 100 nodes. Counting height in edges, what are the smallest and largest possible heights?",
+      "options": {
+        "A": "7 and 100",
+        "B": "6 and 50",
+        "C": "7 and 99",
+        "D": "6 and 99"
+      },
+      "answer": "D",
+      "explanation": "The smallest height is floor(log2 100) = 6, because height 5 holds at most 2^6 - 1 = 63 nodes while height 6 holds up to 127. The largest height is a chain where every node has one child: 100 nodes in a line have 99 edges.",
+      "why": {
+        "A": "Both numbers count nodes on the path; in edges they are one smaller.",
+        "B": "A degenerate chain is a valid binary tree, so the height can reach n - 1 = 99.",
+        "C": "log2 100 is 6.64; the minimum height rounds down to 6, not up to 7.",
+        "D": "Correct: floor(log2 100) = 6, and a 100-node chain has 99 edges."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A binary tree has preorder A B and postorder B A. How many different binary trees match both traversals?",
+      "options": {
+        "A": "2",
+        "B": "1",
+        "C": "4",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": "Both traversals say A is the root and B is its only child. But B could be the left child or the right child: in both cases preorder is A B and postorder is B A. So 2 trees match. This is why preorder plus postorder cannot rebuild a tree when some node has only one child.",
+      "why": {
+        "A": "Correct: B can be A's left child or its right child.",
+        "B": "One tree would need the traversals to tell left from right, which these two cannot.",
+        "C": "With only two nodes, B has just two possible places, left or right.",
+        "D": "Both traversals are consistent: A root, B its child."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Keys 50, 30, 80, 20, 40, 70, 90, 35, 75 are inserted in order into an empty BST. Then 30, 80 and 50 are deleted in that order, each using the inorder successor. What is the final preorder traversal?",
+      "options": {
+        "A": "70 35 20 40 75 90",
+        "B": "70 35 20 40 90 75",
+        "C": "75 35 20 40 90 70",
+        "D": "70 40 20 35 90 75"
+      },
+      "answer": "B",
+      "explanation": "Delete 30: successor 35 (leftmost in 40's subtree) moves up, so the left part is 35 (20, 40). Delete 80: its right subtree is just 90, so 90 is the successor and moves up; 90's left child is 70, which has right child 75. Delete 50: the successor is 70 (leftmost of 90's subtree); 70 moves to the root and its right child 75 takes its place under 90. Preorder: 70 35 20 40 90 75.",
+      "why": {
+        "A": "This makes 75 the parent of 90, but 75 only replaces 70 as 90's left child.",
+        "B": "Correct: 70 becomes the root and 75 moves into 70's old place under 90.",
+        "C": "75 is not the successor of 50; 70 is the smallest key on the right.",
+        "D": "This keeps 40 above 35, but deleting 30 put its successor 35 in that place."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Keys 45, 25, 65, 15, 35, 55, 75, 30 are inserted in order into an empty BST. Then 25, 65 and 45 are deleted using the inorder successor. What is the inorder traversal of the final tree?",
+      "options": {
+        "A": "15 30 35 45 55 75",
+        "B": "55 30 15 35 75",
+        "C": "15 30 35 55 75",
+        "D": "15 35 30 55 75"
+      },
+      "answer": "C",
+      "explanation": "Deletion keeps the BST property, and the inorder of any BST is its keys in sorted order. So no tracing is needed: the remaining keys are 15, 30, 35, 55, 75, and inorder lists them sorted. (The final tree has 55 at the root, but that only affects preorder and level order.)",
+      "why": {
+        "A": "45 was the third key deleted, so it is no longer in the tree.",
+        "B": "This is the preorder of the final tree, not the inorder.",
+        "C": "Correct: inorder of a valid BST is always the remaining keys sorted.",
+        "D": "Inorder of a BST is sorted, and 35 cannot come before 30."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A program inserts 100,000 keys in sorted order into a plain BST and then calls a recursive inorder() on it. What is the main risk?",
+      "options": {
+        "A": "The traversal takes O(n^2) time because the tree is a chain",
+        "B": "The output comes out unsorted because the tree is unbalanced",
+        "C": "The recursion depth is only about 17, so there is no risk at all",
+        "D": "The recursion goes about 100,000 calls deep and may overflow the stack"
+      },
+      "answer": "D",
+      "explanation": "Sorted input builds a chain of height n - 1 = 99,999. A recursive traversal uses one stack frame per level, so its extra space is O(h) = O(n) here: about 100,000 nested calls, which can exceed the default call stack (often 1 to 8 MB). The time is still O(n), and inorder is still sorted.",
+      "why": {
+        "A": "Each node is still visited once, so the traversal time is O(n), not O(n^2).",
+        "B": "Inorder of any BST is sorted, balanced or not.",
+        "C": "17 is log2(100,000), which is the depth only for a balanced tree.",
+        "D": "Correct: stack depth is O(h), and h is about n for a chain."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "root is the BST built by inserting 26, 14, 39, 7, 19, 33, 48 in order. What does this C++ code print?",
+      "code": "stack<TNode*> st;\nst.push(root);\nwhile (!st.empty()) {\n    TNode* n = st.top(); st.pop();\n    cout << n->key << \" \";\n    if (n->right) st.push(n->right);\n    if (n->left)  st.push(n->left);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "26 14 7 19 39 33 48",
+        "B": "26 14 39 7 19 33 48",
+        "C": "26 39 48 33 14 19 7",
+        "D": "7 14 19 26 33 39 48"
+      },
+      "answer": "A",
+      "explanation": "The right child is pushed before the left, so the left child is on top and is popped first. Pop 26, push 39 then 14. Pop 14, push 19 then 7. Pop 7, then 19, then 39 (push 48, 33), then 33, then 48. This is an iterative preorder: 26 14 7 19 39 33 48.",
+      "why": {
+        "A": "Correct: pushing right first makes the stack give Root, Left, Right.",
+        "B": "This is the level order, which needs a queue, not a stack.",
+        "C": "This is what happens if the left child is pushed first, so the right side comes out first.",
+        "D": "This is the inorder; the code prints each node as soon as it is popped."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Java BST stores keys as Integer objects (default JVM settings). What does it print?",
+      "code": "class Node { Integer key; Node left, right; Node(Integer k) { key = k; } }\n\nstatic boolean contains(Node r, Integer k) {\n    while (r != null) {\n        if (r.key == k) return true;\n        r = (k < r.key) ? r.left : r.right;\n    }\n    return false;\n}\n// in main:\nNode root = new Node(500);\nroot.left = new Node(100);\nroot.right = new Node(900);\nSystem.out.println(contains(root, 100) + \" \" + contains(root, 900));",
+      "lang": "java",
+      "options": {
+        "A": "true true",
+        "B": "true false",
+        "C": "false false",
+        "D": "false true"
+      },
+      "answer": "B",
+      "explanation": "For Integer objects, == compares references, not values. Java caches Integer objects only from -128 to 127, so both boxed 100s are the same cached object and == is true. Each boxed 900 is a new object, so r.key == k is false at the node 900, the search moves right to null and returns false. Use r.key.equals(k) or int keys to fix it.",
+      "why": {
+        "A": "This assumes == compares values; for Integer objects it compares references.",
+        "B": "Correct: 100 comes from the Integer cache, 900 is boxed into two different objects.",
+        "C": "100 is inside the cache range -128 to 127, so both references are the same object.",
+        "D": "This reverses the cache rule: small values are shared, large ones are not."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In this Python BST, equal keys are sent to the right instead of being ignored. What does it print?",
+      "code": "class Node:\n    def __init__(self, k):\n        self.k, self.l, self.r = k, None, None\n\ndef insert(n, k):\n    if n is None:\n        return Node(k)\n    if k < n.k:\n        n.l = insert(n.l, k)\n    else:\n        n.r = insert(n.r, k)\n    return n\n\ndef inorder(n):\n    return inorder(n.l) + [n.k] + inorder(n.r) if n else []\n\nroot = None\nfor k in [5, 3, 5, 7, 5]:\n    root = insert(root, k)\nprint(inorder(root))",
+      "lang": "python",
+      "options": {
+        "A": "[3, 5, 7]",
+        "B": "[5, 3, 5, 7, 5]",
+        "C": "[3, 5, 5, 5, 7]",
+        "D": "[3, 5, 7, 5, 5]"
+      },
+      "answer": "C",
+      "explanation": "The else branch sends a key equal to n.k to the right, so duplicates are stored, not dropped. The second 5 becomes the root's right child, 7 goes right of that, and the third 5 goes right of the root and then left of 7. Inorder still lists keys in non-decreasing order: [3, 5, 5, 5, 7].",
+      "why": {
+        "A": "That is the result for the chapter's insert, which ignores equal keys; this one has a plain else.",
+        "B": "This is the insertion order; inorder sorts the keys.",
+        "C": "Correct: duplicates are kept, and inorder stays sorted.",
+        "D": "Each duplicate lands between 5 and 7 in the tree, so inorder cannot put it after 7."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "insert() and inorder() are the functions from section 9.5. What does this C++ code print?",
+      "code": "void mirror(TNode* r) {\n    if (!r) return;\n    swap(r->left, r->right);\n    mirror(r->left);\n    mirror(r->right);\n}\n// in main:\nTNode* root = nullptr;\nfor (int k : {22, 11, 33, 5, 17, 40})\n    root = insert(root, k);\nmirror(root);\ninorder(root);",
+      "lang": "cpp",
+      "options": {
+        "A": "5 11 17 22 33 40",
+        "B": "22 33 40 11 17 5",
+        "C": "33 40 22 5 11 17",
+        "D": "40 33 22 17 11 5"
+      },
+      "answer": "D",
+      "explanation": "mirror swaps the left and right child of every node, so the tree becomes its mirror image. In the mirror, every larger key is on the left. Inorder still prints Left, Root, Right, so it now prints the keys from largest to smallest: 40 33 22 17 11 5.",
+      "why": {
+        "A": "This is the inorder before mirroring; the swaps reverse the order.",
+        "B": "This is the preorder of the mirrored tree, not its inorder.",
+        "C": "This swaps only the root's children; the recursion swaps every node's children.",
+        "D": "Correct: after mirroring, inorder prints the keys in descending order."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "insert() is the BST insert from section 9.5. What does this C++ code print?",
+      "code": "int two(TNode* r) {\n    if (!r) return 0;\n    return (r->left && r->right) + two(r->left) + two(r->right);\n}\nint lv(TNode* r) {\n    if (!r) return 0;\n    if (!r->left && !r->right) return 1;\n    return lv(r->left) + lv(r->right);\n}\n// in main:\nTNode* root = nullptr;\nfor (int k : {60, 30, 90, 15, 45, 75, 40, 50, 95})\n    root = insert(root, k);\ncout << two(root) << \" \" << lv(root);",
+      "lang": "cpp",
+      "options": {
+        "A": "4 5",
+        "B": "5 4",
+        "C": "4 4",
+        "D": "3 5"
+      },
+      "answer": "A",
+      "explanation": "two counts nodes with both children: 60, 30, 45 (children 40, 50) and 90 (children 75, 95), so 4. lv counts leaves: 15, 40, 50, 75, 95, so 5. This matches the rule leaves = (nodes with two children) + 1.",
+      "why": {
+        "A": "Correct: 4 two-child nodes and 5 leaves, and 5 = 4 + 1.",
+        "B": "This swaps the two counts; the leaves are always one more than the two-child nodes.",
+        "C": "Leaves equal two-child nodes plus 1, so the two numbers cannot be equal.",
+        "D": "90 has both 75 and 95 as children, so it counts as a two-child node."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A balanced BST holds n keys. A range query prints the k keys between lo and hi by skipping subtrees that lie fully outside the range. What is the tightest time bound?",
+      "options": {
+        "A": "O(n)",
+        "B": "O(log n + k)",
+        "C": "O(log n)",
+        "D": "O(n log n)"
+      },
+      "answer": "B",
+      "explanation": "The query walks down the tree along the paths to lo and hi, which costs O(h) = O(log n) in a balanced tree. Every other node it visits is inside the range and is printed, which costs O(k). Total O(log n + k). When k is small this is far better than scanning all n keys.",
+      "why": {
+        "A": "O(n) is what a full traversal costs; the pruning avoids most nodes outside the range.",
+        "B": "Correct: O(h) to find the edges of the range plus O(k) to report the keys.",
+        "C": "O(log n) ignores the time to print the k keys, which can be large.",
+        "D": "O(n log n) is the cost of sorting, not of one range query."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Each sequence below is inserted into an empty BST. Which one builds the TALLEST tree?",
+      "options": {
+        "A": "2, 1, 3, 4, 5, 6, 7",
+        "B": "4, 1, 2, 3, 7, 6, 5",
+        "C": "1, 7, 2, 6, 3, 5, 4",
+        "D": "4, 2, 6, 1, 3, 5, 7"
+      },
+      "answer": "C",
+      "explanation": "1, 7, 2, 6, 3, 5, 4 zig-zags: each key is between the last two, so it always goes below the last one inserted. That builds a single path of 7 nodes, height 6. 2, 1, 3, 4, 5, 6, 7 has height 5 (1 sits beside 2), 4, 1, 2, 3, 7, 6, 5 has height 3, and 4, 2, 6, 1, 3, 5, 7 is perfect with height 2.",
+      "why": {
+        "A": "This looks almost sorted, but 1 sits beside 2, so the chain has only 6 nodes (height 5).",
+        "B": "Starting with the middle key 4 splits the keys into two chains of height 3.",
+        "C": "Correct: the zig-zag order builds a 7-node path of height 6.",
+        "D": "This is the level order of a perfect tree, which gives the shortest height, 2."
+      },
+      "topic": "Trees and BSTs"
+    },
+    {
+      "id": "s09-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A perfect BST holds 7 keys, and each key is searched for equally often. What is the average number of key comparisons for a successful search?",
+      "options": {
+        "A": "3",
+        "B": "7/2, which is 3.5",
+        "C": "2",
+        "D": "17/7, about 2.43"
+      },
+      "answer": "D",
+      "explanation": "A key at depth d needs d + 1 comparisons. The root (1 key) needs 1, depth 1 (2 keys) needs 2 each, depth 2 (4 keys) needs 3 each. Total = 1 + 2x2 + 4x3 = 17 comparisons over 7 keys, so the average is 17/7, about 2.43.",
+      "why": {
+        "A": "3 is the worst case (a leaf); the average is lower because 3 keys are found sooner.",
+        "B": "3.5 is n/2, a rough linear-scan figure; the tree halves the search at each step.",
+        "C": "2 is the cost for a key at depth 1, but 4 of the 7 keys are deeper, at depth 2.",
+        "D": "Correct: (1 + 4 + 12) / 7 = 17/7."
+      },
+      "topic": "Trees and BSTs"
+    }
+  ]
+}

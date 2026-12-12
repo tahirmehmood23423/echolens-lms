@@ -1,0 +1,1492 @@
+{
+  "course": "DS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s04-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "stack<int> s;\ns.push(4);\ns.push(7);\ns.push(9);\ns.pop();\ncout << s.top() << \" \" << s.size();",
+      "lang": "cpp",
+      "options": {
+        "A": "7 2",
+        "B": "9 3",
+        "C": "4 2",
+        "D": "7 3"
+      },
+      "answer": "A",
+      "explanation": "After the three pushes the stack is 4, 7, 9 (bottom to top). pop() removes the newest item, 9, leaving 4, 7. top() now reads 7 and size() is 2, so the output is 7 2.",
+      "why": {
+        "A": "Correct: 9 is removed, so the top is 7 and two items remain.",
+        "B": "This ignores the pop(), which removed 9 and reduced the size to 2.",
+        "C": "4 is the bottom item; top() reads the newest remaining item, which is 7.",
+        "D": "The top is right, but pop() removed an item, so the size is 2, not 3."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which everyday situation follows the LIFO rule of a stack?",
+      "options": {
+        "A": "Serving customers at a bank counter in the order they arrived",
+        "B": "Taking the plate that was washed last from the top of a pile",
+        "C": "Calling hospital patients in order of how serious their case is",
+        "D": "Sending pages to a shared printer in the order they were queued"
+      },
+      "answer": "B",
+      "explanation": "LIFO means Last In, First Out: the item added most recently is the first one removed. A pile of plates works exactly like this, because you can only put a plate on top and take one from the top. A bank line and a printer queue are FIFO (queues), and serving by seriousness is a priority queue.",
+      "why": {
+        "A": "Arrival order is First In, First Out, which describes a queue, not a stack.",
+        "B": "Correct: the last plate placed on the pile is the first one taken off.",
+        "C": "Choosing by seriousness is a priority queue; arrival time does not decide it.",
+        "D": "A print queue serves the oldest job first, which is FIFO, the opposite of LIFO."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "An array-based stack can hold at most 3 items. Starting empty, the program does: push A, push B, pop, push C, push D, push E. What happens?",
+      "options": {
+        "A": "The push of D overflows, because three pushes have come before it",
+        "B": "No error occurs, and the stack ends as C, D, E from bottom to top",
+        "C": "The push of E overflows, because A, C and D already fill the stack",
+        "D": "The pop causes underflow, because B was not at the bottom of the stack"
+      },
+      "answer": "C",
+      "explanation": "Trace the contents: push A gives [A]; push B gives [A, B]; pop removes B, giving [A]; push C gives [A, C]; push D gives [A, C, D], which is full. The next push, E, finds no free slot, so it is an overflow. Pops free a slot, so you must count the items, not the pushes.",
+      "why": {
+        "A": "This counts pushes, not items; the pop freed a slot, so D still fits.",
+        "B": "A is never popped, so the stack cannot end as C, D, E; it has no room for E.",
+        "C": "Correct: after the pop only A is left, so the stack becomes full at D and E overflows.",
+        "D": "pop always removes the top item, here B; it only underflows on an empty stack."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C++ code uses an array as a stack, where topIdx is the index of the top item. What does it print?",
+      "code": "int a[5];\nint topIdx = -1;\na[++topIdx] = 8;\na[++topIdx] = 3;\na[++topIdx] = 6;\ntopIdx--;\ncout << topIdx << \" \" << a[topIdx];",
+      "lang": "cpp",
+      "options": {
+        "A": "2 6",
+        "B": "2 3",
+        "C": "1 8",
+        "D": "1 3"
+      },
+      "answer": "D",
+      "explanation": "topIdx starts at -1 (empty). Each a[++topIdx] first moves topIdx up, then stores: 8 goes in a[0], 3 in a[1], 6 in a[2], so topIdx is 2. topIdx-- pops, making it 1, and a[1] is 3. Output: 1 3.",
+      "why": {
+        "A": "This forgets the pop; topIdx-- moved the top from index 2 down to 1.",
+        "B": "topIdx is an index, not a count of items; two items left means index 1.",
+        "C": "Array indexes start at 0, so index 1 is the second item, 3, not the first.",
+        "D": "Correct: after the pop topIdx is 1, and a[1] holds 3."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "An array-based stack holds n items and has spare capacity. Which set of costs is right?",
+      "options": {
+        "A": "push O(1), pop O(1), searching for a given value O(n)",
+        "B": "push O(1), pop O(n), searching for a given value O(n)",
+        "C": "push O(n), pop O(1), searching for a given value O(log n)",
+        "D": "push O(1), pop O(1), searching for a given value O(1)"
+      },
+      "answer": "A",
+      "explanation": "push and pop only change the item at the top index, so each takes a fixed number of steps: O(1). Nothing is shifted. A stack keeps no order that helps searching, so finding a value may mean looking at all n items: O(n).",
+      "why": {
+        "A": "Correct: work at the top is constant, but a search may look at every item.",
+        "B": "pop only moves the top index down; no items are shifted, so it is O(1).",
+        "C": "push does not shift items, and a stack is not sorted, so binary search cannot apply.",
+        "D": "Only the top item is directly known; finding any other value needs a scan."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "stack<int> s;\ns.push(10);\ns.push(20);\nint x = s.pop();\ncout << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "20",
+        "B": "Compilation error",
+        "C": "10",
+        "D": "Run-time error"
+      },
+      "answer": "B",
+      "explanation": "In the C++ STL, std::stack::pop() has return type void: it removes the top item but gives nothing back. So int x = s.pop(); tries to store a void value, which the compiler rejects. The correct pattern is int x = s.top(); s.pop();",
+      "why": {
+        "A": "20 is the top item, but C++ pop() does not return it; you must call top() first.",
+        "B": "Correct: pop() returns void in std::stack, so its result cannot be stored.",
+        "C": "10 is the bottom item, and pop() would not return any item in C++ anyway.",
+        "D": "The error is found by the compiler, so the program never gets to run."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A Python list is used as a stack. What does this Python code print?",
+      "code": "s = []\ns.append(\"a\")\ns.append(\"b\")\ns.append(\"c\")\nprint(s[-1], len(s))",
+      "lang": "python",
+      "options": {
+        "A": "c 2",
+        "B": "a 3",
+        "C": "c 3",
+        "D": "a 2"
+      },
+      "answer": "C",
+      "explanation": "append adds to the end of the list, which is the top of the stack: s is ['a', 'b', 'c']. s[-1] reads the last item, 'c', without removing it, so this is a peek. len(s) is still 3. Output: c 3.",
+      "why": {
+        "A": "Indexing with [-1] only reads; it is pop() that removes an item.",
+        "B": "Index -1 means the last item in Python, which is c, the top of the stack.",
+        "C": "Correct: s[-1] peeks at the top item c and leaves all 3 items in place.",
+        "D": "s[-1] is the last item, not the first, and it removes nothing."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "string text = \"stacks are fun\", w;\nstringstream ss(text);\nstack<string> st;\nwhile (ss >> w) st.push(w);\nwhile (!st.empty()) {\n    cout << st.top() << \" \";\n    st.pop();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "stacks are fun",
+        "B": "nuf era skcats",
+        "C": "skcats era nuf",
+        "D": "fun are stacks"
+      },
+      "answer": "D",
+      "explanation": "Each push stores a whole word, so the stack holds stacks, are, fun (bottom to top). Popping returns them newest first: fun, then are, then stacks. The letters inside each word are not touched, because each word is one item.",
+      "why": {
+        "A": "A stack reverses the order of its items; it does not keep insertion order.",
+        "B": "That reverses every letter, which would need a stack of characters.",
+        "C": "That reverses letters inside each word; here each item is a whole word.",
+        "D": "Correct: the words come out in reverse order, each spelled normally."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which bracket string is balanced (every opener closed by the matching type, in the right order)?",
+      "options": {
+        "A": "{[()()]}",
+        "B": "{[(])}()",
+        "C": "}[()()]{",
+        "D": "{[()()]"
+      },
+      "answer": "A",
+      "explanation": "Scan {[()()]} with a stack: push {, push [, then ( ) match, ( ) match, ] matches [, } matches {, and the stack ends empty, so it is balanced. In {[(])}() the ] arrives while ( is on top. }[()()]{ starts with a closer on an empty stack, and {[()()] ends with { still on the stack.",
+      "why": {
+        "A": "Correct: every closer matches the current top, and the stack ends empty.",
+        "B": "The ] arrives while ( is on top, so the pairs cross instead of nesting.",
+        "C": "Equal counts are not enough: the first } meets an empty stack.",
+        "D": "The final { is never closed, so the stack is not empty at the end."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "main() calls load(), and load() calls parse(). While parse() is running, what does the call stack look like?",
+      "options": {
+        "A": "main() is on top, and there are 3 frames in total",
+        "B": "parse() is on top, and there are 3 frames in total",
+        "C": "parse() is on top, and there is only 1 frame in total",
+        "D": "load() is on top, and there are 2 frames in total"
+      },
+      "answer": "B",
+      "explanation": "Each call pushes a new frame, and a frame is popped only when its function returns. main is pushed first, then load, then parse, so the stack holds main, load, parse with parse on top: 3 frames. When parse returns, its frame is popped and load continues.",
+      "why": {
+        "A": "main() was pushed first, so it is at the bottom, not the top.",
+        "B": "Correct: three calls are active, and the newest, parse(), is on top.",
+        "C": "Calling a function does not remove the caller's frame; main and load stay.",
+        "D": "load() is still waiting for parse() to return, so parse() is above it."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What is the postfix form of the infix expression (A + B) * (C - D)?",
+      "options": {
+        "A": "A B C D + - *",
+        "B": "A B + C D * -",
+        "C": "A B + C D - *",
+        "D": "A B + C - D *"
+      },
+      "answer": "C",
+      "explanation": "Convert each bracket first: (A + B) becomes A B +, and (C - D) becomes C D -. The * joins the two results, so it comes last: A B + C D - *. Check by evaluating: the + and - each finish their bracket before * uses both results.",
+      "why": {
+        "A": "This puts all operands first, which would compute A * (B + (C - D)).",
+        "B": "This swaps the operators: it means (A + B) - (C * D).",
+        "C": "Correct: each bracket becomes its own postfix group, and * comes last.",
+        "D": "This means ((A + B) - C) * D; the brackets around C - D are lost."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What is the prefix (Polish) form of the infix expression A * B + C?",
+      "options": {
+        "A": "* A + B C",
+        "B": "+ A * B C",
+        "C": "* + A B C",
+        "D": "+ * A B C"
+      },
+      "answer": "D",
+      "explanation": "* has higher precedence, so the infix means (A * B) + C. In prefix the operator comes before its two operands: A * B becomes * A B, and adding C gives + (* A B) C, written + * A B C.",
+      "why": {
+        "A": "This is A * (B + C); it ignores that * binds tighter than +.",
+        "B": "This is A + (B * C), which multiplies the wrong pair.",
+        "C": "This is (A + B) * C, which adds before multiplying.",
+        "D": "Correct: (A * B) + C becomes + followed by * A B and then C."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Evaluate the postfix expression 8 2 3 * - with a stack.",
+      "options": {
+        "A": "2",
+        "B": "18",
+        "C": "-2",
+        "D": "13"
+      },
+      "answer": "A",
+      "explanation": "Push 8, push 2, push 3. * pops 3 and 2 and pushes 6, so the stack is 8, 6. - pops 6 (right operand) and 8 (left operand) and pushes 8 - 6 = 2. In infix this is 8 - 2 * 3.",
+      "why": {
+        "A": "Correct: 2 * 3 = 6 is done first, then 8 - 6 = 2.",
+        "B": "18 is (8 - 2) * 3; in postfix * applies to the two newest numbers, 2 and 3.",
+        "C": "-2 is 6 - 8: the first value popped is the RIGHT operand, not the left.",
+        "D": "13 is 8 * 2 - 3; the operators are applied in the order they appear, not swapped."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A stack evaluates the postfix expression 9 3 / using integer division. Which value is popped first, and what is the result?",
+      "options": {
+        "A": "9 is popped first and is the left operand, so the result is 3",
+        "B": "3 is popped first and is the right operand, so the result is 3",
+        "C": "3 is popped first and is the left operand, so the result is 0",
+        "D": "9 is popped first and is the right operand, so the result is 0"
+      },
+      "answer": "B",
+      "explanation": "9 is pushed, then 3, so 3 is on top and is popped first. The first value popped is the right operand and the second is the left operand, so the operator computes 9 / 3 = 3. Getting this order wrong gives 3 / 9 = 0 in integer division.",
+      "why": {
+        "A": "9 was pushed first, so it is underneath; it cannot be popped first.",
+        "B": "Correct: 3 is on top, so it is popped first and becomes the right operand.",
+        "C": "The first value popped is the right operand; using it on the left gives 3 / 9.",
+        "D": "9 is popped second, and it is the left operand of the division."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which task is a poor fit for a stack?",
+      "options": {
+        "A": "Undoing the most recent edits in a text editor",
+        "B": "Checking that brackets in source code are nested",
+        "C": "Printing documents in the order they were sent",
+        "D": "Going back to the previous page in a web browser"
+      },
+      "answer": "C",
+      "explanation": "A stack always gives back the newest item first. Printing in the order of sending needs the oldest job first, which is FIFO, so a queue fits. Undo, bracket matching and the Back button all need the most recent item first, which is exactly LIFO.",
+      "why": {
+        "A": "Undo reverses the newest edit first, which is exactly LIFO.",
+        "B": "The newest unclosed bracket must be closed first, which is LIFO.",
+        "C": "Correct: oldest-first service is FIFO, so it needs a queue, not a stack.",
+        "D": "Back returns to the most recently visited page, which is LIFO."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "An editor keeps an undo stack and a redo stack. Undo pops an action from the undo stack and pushes it onto the redo stack; redo does the reverse. The user types A, then B, then C (one action each), then presses Undo, Undo, Redo. What text is shown?",
+      "options": {
+        "A": "AC",
+        "B": "A",
+        "C": "ABC",
+        "D": "AB"
+      },
+      "answer": "D",
+      "explanation": "After typing, undo = [A, B, C] and the text is ABC. Undo moves C to redo (text AB); Undo moves B to redo, so redo = [C, B] and the text is A. Redo pops the top of redo, which is B, and re-applies it: the text is AB, and C is still waiting on the redo stack.",
+      "why": {
+        "A": "C was undone first, so it sits under B on the redo stack and comes back later.",
+        "B": "This stops after the two undos and ignores the Redo that restored B.",
+        "C": "Only one action was redone, so C is still missing from the text.",
+        "D": "Correct: Redo brings back the most recently undone action, which is B."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Compared with an array-based stack of fixed capacity, what does a linked-list stack (push and pop at the head) gain, and what does it cost?",
+      "options": {
+        "A": "It has no fixed capacity, but each item needs extra memory for a pointer",
+        "B": "It makes push and pop faster, but it can only hold a fixed number of items",
+        "C": "It allows reading the middle item in O(1), but push becomes O(n)",
+        "D": "It needs no extra memory per item, but pop must walk to the end of the list"
+      },
+      "answer": "A",
+      "explanation": "A linked list allocates one node per push, so it can keep growing until memory runs out; there is no capacity to overflow. Each node stores a next pointer as well as the value, which is extra memory. Push and pop at the head are O(1), the same as an array stack.",
+      "why": {
+        "A": "Correct: no fixed limit, at the price of a pointer stored in every node.",
+        "B": "Both versions push and pop in O(1), and it is the array that has a fixed size.",
+        "C": "Reaching the middle of a linked list needs a walk, and push at the head is O(1).",
+        "D": "Each node does carry a pointer, and pop works at the head, not the end."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print? (java.util is imported.)",
+      "code": "Stack<Integer> s = new Stack<>();\ns.push(1);\ns.push(2);\ns.push(3);\nSystem.out.println(s);",
+      "lang": "java",
+      "options": {
+        "A": "[3, 2, 1]",
+        "B": "[1, 2, 3]",
+        "C": "3",
+        "D": "[3]"
+      },
+      "answer": "B",
+      "explanation": "Java's Stack class is built on Vector, and push adds to the end of that list. Printing the stack prints the list from index 0 upward, which is from the bottom to the top: [1, 2, 3]. The top item, 3, is printed last.",
+      "why": {
+        "A": "This assumes the top is printed first; that is what ArrayDeque does, not Stack.",
+        "B": "Correct: Java prints a Stack from bottom to top, so the top 3 comes last.",
+        "C": "println(s) prints the whole stack; only peek() would give just the top item.",
+        "D": "push does not replace the old items; all three are still in the stack."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code runs?",
+      "code": "stack<int> s;\ncout << s.top();",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 0, because an empty stack gives back the default value of int",
+        "B": "It throws std::out_of_range, which ends the program with a clear error",
+        "C": "Undefined behaviour: std::stack does not check top() on an empty stack",
+        "D": "It prints -1, which std::stack uses as the marker for an empty stack top"
+      },
+      "answer": "C",
+      "explanation": "std::stack forwards top() to back() of the underlying deque, and calling back() on an empty container is undefined behaviour. Nothing checks for underflow, so the program may print garbage, crash or seem to work. Always test s.empty() before top() or pop().",
+      "why": {
+        "A": "No default value is returned; there is simply no element to read.",
+        "B": "std::stack does no bounds checking, so no exception is thrown.",
+        "C": "Correct: reading the top of an empty std::stack is undefined behaviour.",
+        "D": "-1 is the topIdx of a hand-written array stack, not a value top() returns."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "The balanced-bracket checker from this chapter scans the string \"{(})\" from left to right. Where does it return false, and why?",
+      "options": {
+        "A": "At the 4th character ), because the stack is empty by then",
+        "B": "It never returns false, because there are two openers and two closers",
+        "C": "At the 2nd character (, because ( is not allowed to follow {",
+        "D": "At the 3rd character }, because the top of the stack is ("
+      },
+      "answer": "D",
+      "explanation": "Push { at the 1st character and ( at the 2nd. At the 3rd character } the checker pops the top, which is (, and } does not match (, so it returns false at once. It never reaches the 4th character.",
+      "why": {
+        "A": "The scan stops at the 3rd character, so the 4th is never examined.",
+        "B": "Matching counts is not enough; the checker compares each closer with the top.",
+        "C": "Any opener may follow any opener; the checker only tests closers.",
+        "D": "Correct: } is compared with the top (, and they do not match."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ function is meant to check a string made only of ( and ). Which input does it wrongly accept as balanced?",
+      "code": "bool check(string s) {\n    int c = 0;\n    for (char ch : s) {\n        if (ch == '(') c++;\n        else c--;\n    }\n    return c == 0;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": ")(",
+        "B": "(()",
+        "C": "()()",
+        "D": "(("
+      },
+      "answer": "A",
+      "explanation": "The function only checks that the final count is 0. For )( the count goes -1 and then back to 0, so it returns true, but the first ) has no opener before it. A correct checker must return false as soon as the count goes below 0 (the moment a stack would underflow).",
+      "why": {
+        "A": "Correct: the count dips to -1 and recovers, which a final-count test misses.",
+        "B": "(() ends with count 1, so the function correctly returns false.",
+        "C": "()() really is balanced, so accepting it is right, not wrong.",
+        "D": "(( ends with count 2, so the function correctly rejects it."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code evaluates a postfix expression. What does it print?",
+      "code": "vector<string> tok = {\"7\", \"3\", \"-\", \"4\", \"2\", \"+\", \"*\"};\nstack<int> st;\nfor (string t : tok) {\n    if (t == \"+\" || t == \"-\" || t == \"*\") {\n        int b = st.top(); st.pop();\n        int a = st.top(); st.pop();\n        if (t == \"+\") st.push(a + b);\n        else if (t == \"-\") st.push(a - b);\n        else st.push(a * b);\n    } else st.push(stoi(t));\n}\ncout << st.top();",
+      "lang": "cpp",
+      "options": {
+        "A": "-24",
+        "B": "24",
+        "C": "6",
+        "D": "10"
+      },
+      "answer": "B",
+      "explanation": "7 and 3 are pushed; - pops b = 3 and a = 7 and pushes 4. Then 4 and 2 are pushed; + pops 2 and 4 and pushes 6, so the stack is 4, 6. * pops 6 and 4 and pushes 24. In infix: (7 - 3) * (4 + 2) = 24.",
+      "why": {
+        "A": "-24 comes from 3 - 7; the code pops b first and computes a - b, which is 7 - 3.",
+        "B": "Correct: (7 - 3) * (4 + 2) = 4 * 6 = 24.",
+        "C": "6 is the value of 4 + 2, before * combines it with the earlier result.",
+        "D": "10 adds the two results; the last operator is *, not +."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A student evaluates the postfix expression 10 4 - with this C++ code. What does it print?",
+      "code": "stack<int> st;\nst.push(10);\nst.push(4);\nint a = st.top(); st.pop();\nint b = st.top(); st.pop();\nst.push(a - b);\ncout << st.top();",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "14",
+        "C": "-6",
+        "D": "4"
+      },
+      "answer": "C",
+      "explanation": "4 is on top, so a = 4 is popped first and b = 10 second. The code pushes a - b = 4 - 10 = -6. The intended answer is 10 - 4 = 6, because the first value popped is the right operand; the code should compute b - a.",
+      "why": {
+        "A": "6 is the intended result, but this code subtracts in the wrong order.",
+        "B": "14 would need +, but the operator here is subtraction.",
+        "C": "Correct: a holds 4 and b holds 10, so a - b is -6.",
+        "D": "4 is only the first value popped, before the subtraction is done."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "^ is exponentiation and is right-associative. What is the postfix form of A ^ B ^ C?",
+      "options": {
+        "A": "A B ^ C ^",
+        "B": "^ A ^ B C",
+        "C": "^ ^ A B C",
+        "D": "A B C ^ ^"
+      },
+      "answer": "D",
+      "explanation": "Right-associative means A ^ B ^ C is read as A ^ (B ^ C). The inner part B ^ C becomes B C ^, and raising A to that gives A B C ^ ^. During conversion this happens because an incoming ^ does not pop an equal ^ from the stack.",
+      "why": {
+        "A": "This is (A ^ B) ^ C, the left-associative reading used for + and *.",
+        "B": "This is the prefix form of A ^ (B ^ C), not the postfix form.",
+        "C": "This is the prefix form of (A ^ B) ^ C, and it is not postfix either.",
+        "D": "Correct: A ^ (B ^ C) puts B C ^ first and the outer ^ last."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What is the postfix form of A + B * C - D?",
+      "options": {
+        "A": "A B C * + D -",
+        "B": "A B C * D - +",
+        "C": "A B + C * D -",
+        "D": "A B C D - * +"
+      },
+      "answer": "A",
+      "explanation": "* is done first: B * C becomes B C *. Then + and - have equal precedence and run left to right, so A + (B * C) is done before - D: A B C * +, then D -. Result: A B C * + D -.",
+      "why": {
+        "A": "Correct: B * C first, then A + that, then subtract D.",
+        "B": "This means A + (B * C - D); + and - must run left to right.",
+        "C": "This means (A + B) * C - D, which ignores that * binds tighter.",
+        "D": "This means A + B * (C - D), which adds brackets that are not there."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Convert the infix expression A * (B + C) / D to postfix notation.",
+      "options": {
+        "A": "A B C + D / *",
+        "B": "A B C + * D /",
+        "C": "A B + C * D /",
+        "D": "A B C * + D /"
+      },
+      "answer": "B",
+      "explanation": "The bracket is done first: B + C becomes B C +. * and / have equal precedence and run left to right, so A * (B + C) is next, giving A B C + *, and then / D gives A B C + * D /.",
+      "why": {
+        "A": "This divides before multiplying; * and / are equal, so left to right wins.",
+        "B": "Correct: bracket first, then * and / from left to right.",
+        "C": "This means (A + B) * C / D, which moves the bracket to the wrong operands.",
+        "D": "This means (A + B * C) / D; the * is moved inside the bracket."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which infix expression has the postfix form A B C - * D +?",
+      "options": {
+        "A": "A * B - C + D",
+        "B": "A * (B - C + D)",
+        "C": "A * (B - C) + D",
+        "D": "(A - B) * C + D"
+      },
+      "answer": "C",
+      "explanation": "Rebuild with a stack of expressions: push A, B, C. - pops C and B and pushes (B - C). * pops that and A and pushes A * (B - C). Push D; + gives A * (B - C) + D.",
+      "why": {
+        "A": "Without brackets * would apply to A and B; the postfix applies - to B and C first.",
+        "B": "D is added to the product at the end, not inside the bracket.",
+        "C": "Correct: - joins B and C first, then *, then + D.",
+        "D": "The - uses B and C, the two newest operands, not A and B."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Evaluate the prefix expression - * 3 4 5.",
+      "options": {
+        "A": "-7",
+        "B": "-3",
+        "C": "17",
+        "D": "7"
+      },
+      "answer": "D",
+      "explanation": "Scan prefix from right to left with a stack: push 5, push 4, push 3. * pops 3 (left) and 4 (right) and pushes 12. - pops 12 (left) and 5 (right) and pushes 12 - 5 = 7. In infix: (3 * 4) - 5.",
+      "why": {
+        "A": "-7 is 5 - 12; in prefix the first operand after - is the left one.",
+        "B": "-3 is 3 * (4 - 5), which attaches - to the wrong operands.",
+        "C": "17 is 3 * 4 + 5; the outer operator is -, not +.",
+        "D": "Correct: (3 * 4) - 5 = 7."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "The postfix expression 2 3 4 * 5 + * is evaluated with a stack. What is the result, and what is the largest number of values on the stack at any moment?",
+      "options": {
+        "A": "34, with at most 3 values",
+        "B": "34, with at most 7 values",
+        "C": "17, with at most 3 values",
+        "D": "34, with at most 2 values"
+      },
+      "answer": "A",
+      "explanation": "Stack after each token: 2 | 2,3 | 2,3,4 (3 values) | 2,12 | 2,12,5 (3 values) | 2,17 | 34. So the result is 2 * (3 * 4 + 5) = 34 and the stack never holds more than 3 values.",
+      "why": {
+        "A": "Correct: the stack peaks at 3 values twice, and the result is 34.",
+        "B": "7 is the number of tokens; operators pop values, so the stack never holds all of them.",
+        "C": "17 is the value just before the last *, which still multiplies by 2.",
+        "D": "The stack holds 2, 3 and 4 together before the first *, so 2 is too few."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "The numbers 1, 2, 3, 4 are pushed onto a stack in that order, and a pop may happen at any time between pushes. Each popped number is printed. Which output order is impossible?",
+      "options": {
+        "A": "2 1 4 3",
+        "B": "3 1 2 4",
+        "C": "3 2 4 1",
+        "D": "1 2 3 4"
+      },
+      "answer": "B",
+      "explanation": "To print 3 first, 1, 2, 3 must all be pushed and 3 popped, leaving 1, 2 with 2 on top. The next pop must give 2 (or 4 after a push), so 1 cannot come next. The others work, for example 3 2 4 1: push 1, 2, 3, pop 3, pop 2, push 4, pop 4, pop 1.",
+      "why": {
+        "A": "Push 1, 2, pop 2, pop 1, push 3, 4, pop 4, pop 3 gives 2 1 4 3.",
+        "B": "Correct: after 3 is popped, 2 sits above 1, so 1 cannot be printed next.",
+        "C": "Push 1, 2, 3, pop 3, pop 2, push 4, pop 4, pop 1 gives 3 2 4 1.",
+        "D": "Popping each number right after it is pushed gives 1 2 3 4."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A queue is built from two stacks: enqueue pushes onto IN; dequeue pops from OUT, and if OUT is empty it first moves every item from IN to OUT. Starting empty: enqueue 1, enqueue 2, enqueue 3, dequeue, enqueue 4, dequeue. What does the second dequeue return, and what is left in OUT?",
+      "options": {
+        "A": "It returns 4, and OUT is now empty",
+        "B": "It returns 2, and OUT holds 3 and 4",
+        "C": "It returns 2, and OUT still holds 3",
+        "D": "It returns 3, and OUT still holds 2"
+      },
+      "answer": "C",
+      "explanation": "After three enqueues IN = [1, 2, 3]. The first dequeue finds OUT empty and moves the items, so OUT = [3, 2, 1] with 1 on top, and pops 1. enqueue 4 pushes onto IN = [4]. The second dequeue finds OUT not empty and pops 2, leaving OUT = [3] and IN = [4].",
+      "why": {
+        "A": "That would be LIFO; the two-stack design gives FIFO order, so 4 waits.",
+        "B": "enqueue always pushes onto IN; 4 moves to OUT only when OUT is empty.",
+        "C": "Correct: OUT is refilled only when empty, so it pops 2 and keeps 3.",
+        "D": "Moving the items reverses them, so 1 then 2 come out before 3."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code keeps a second stack of minimums. What does it print?",
+      "code": "stack<int> s, mins;\nauto push = [&](int x) {\n    s.push(x);\n    if (mins.empty() || x <= mins.top()) mins.push(x);\n};\nauto pop = [&]() {\n    if (s.top() == mins.top()) mins.pop();\n    s.pop();\n};\npush(6); push(4); push(9); push(4); push(1);\npop(); pop();\ncout << mins.top() << \" \" << s.top();",
+      "lang": "cpp",
+      "options": {
+        "A": "6 9",
+        "B": "4 4",
+        "C": "1 9",
+        "D": "4 9"
+      },
+      "answer": "D",
+      "explanation": "Pushes: s = 6, 4, 9, 4, 1 and mins = 6, 4, 4, 1 (9 is not pushed, but the second 4 is, because 4 <= 4). pop removes 1 from both. pop removes 4 from s, and since it equals mins.top(), mins drops to 6, 4. Now mins.top() is 4 and s.top() is 9.",
+      "why": {
+        "A": "That happens with < instead of <=: the second 4 would not be in mins.",
+        "B": "The top of s is 9 after both 1 and the second 4 are popped.",
+        "C": "pop() also removed 1 from mins, because it matched mins.top().",
+        "D": "Correct: the duplicate 4 kept a copy in mins, so the minimum is still 4."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ program records how many frames of f() are on the call stack at the deepest point. What does it print?",
+      "code": "int depth = 0, maxDepth = 0;\nint f(int n) {\n    depth++;\n    if (depth > maxDepth) maxDepth = depth;\n    int r = (n == 0) ? 1 : n * f(n - 1);\n    depth--;\n    return r;\n}\nint main() {\n    cout << f(4) << \" \" << maxDepth;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "24 5",
+        "B": "24 4",
+        "C": "24 1",
+        "D": "10 5"
+      },
+      "answer": "A",
+      "explanation": "f(4) calls f(3), f(2), f(1) and f(0); none returns until f(0) hits the base case. So f(4) to f(0) are all on the stack at once: 5 frames. Then the frames return in reverse, giving 4 * 3 * 2 * 1 * 1 = 24.",
+      "why": {
+        "A": "Correct: f(4), f(3), f(2), f(1), f(0) are all active together, and 4! = 24.",
+        "B": "The base case f(0) is a call too, so there are 5 frames, not 4.",
+        "C": "A caller's frame stays on the stack until the call it made returns.",
+        "D": "The values are multiplied, not added; 4 + 3 + 2 + 1 is 10, not 4!."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This C++ code finds the next greater element to the right of each item (-1 if none). What does it print?",
+      "code": "vector<int> a = {4, 5, 2, 25};\nvector<int> res(a.size(), -1);\nstack<int> st;               // holds indexes\nfor (int i = 0; i < (int)a.size(); i++) {\n    while (!st.empty() && a[st.top()] < a[i]) {\n        res[st.top()] = a[i];\n        st.pop();\n    }\n    st.push(i);\n}\nfor (int x : res) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "5 2 25 -1",
+        "B": "5 25 25 -1",
+        "C": "25 25 25 -1",
+        "D": "-1 -1 5 -1"
+      },
+      "answer": "B",
+      "explanation": "i=0: push 0. i=1: 5 > 4, so res[0] = 5; push 1. i=2: 2 < 5, push 2. i=3: 25 > 2 gives res[2] = 25, then 25 > 5 gives res[1] = 25; push 3. Index 3 is never popped, so it keeps -1. Output: 5 25 25 -1.",
+      "why": {
+        "A": "This just copies the next item; for 5 the next item 2 is smaller, not greater.",
+        "B": "Correct: each item gets the first larger value to its right.",
+        "C": "This gives the largest value to the right, not the first greater one; 4 gets 5.",
+        "D": "This is the nearest greater value to the LEFT, a different problem."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "ArrayDeque is the stack class Java recommends. What does this Java code print? (java.util is imported.)",
+      "code": "ArrayDeque<Integer> d = new ArrayDeque<>();\nd.push(1);\nd.push(2);\nd.push(3);\nSystem.out.println(d.peek() + \" \" + d);",
+      "lang": "java",
+      "options": {
+        "A": "3 [1, 2, 3]",
+        "B": "1 [1, 2, 3]",
+        "C": "3 [3, 2, 1]",
+        "D": "1 [3, 2, 1]"
+      },
+      "answer": "C",
+      "explanation": "ArrayDeque.push adds at the front (head) of the deque, and peek reads the head, so peek gives 3. Printing a deque lists it from head to tail, which here is top to bottom: [3, 2, 1]. This is the opposite printing order from java.util.Stack.",
+      "why": {
+        "A": "That is how java.util.Stack prints; ArrayDeque puts pushed items at the front.",
+        "B": "peek reads the most recent push, 3, not the first item pushed.",
+        "C": "Correct: push and peek work at the head, and printing starts at the head.",
+        "D": "The list is printed top first, but peek also reads that top, which is 3."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A student uses a Python list as a stack but writes pop(0). What does this Python code print?",
+      "code": "s = []\nfor x in [10, 20, 30]:\n    s.append(x)\nprint(s.pop(0), s.pop(0))",
+      "lang": "python",
+      "options": {
+        "A": "30 20",
+        "B": "30 10",
+        "C": "20 10",
+        "D": "10 20"
+      },
+      "answer": "D",
+      "explanation": "append adds 10, 20, 30 at the end. pop(0) removes from the FRONT, so the first call returns 10 and the second returns 20. The list now behaves like a queue (FIFO), and each pop(0) costs O(n) because the remaining items shift left. A stack should use pop() with no argument.",
+      "why": {
+        "A": "30 then 20 is what pop() with no argument would give.",
+        "B": "pop(0) always takes index 0; it never takes the last item.",
+        "C": "The first pop(0) returns 10, the item at index 0, not 20.",
+        "D": "Correct: pop(0) removes the oldest item first, so 10 then 20."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In this C++ array stack, topIdx is the index of the top item. The last line is meant to pop and print the top. What does it print?",
+      "code": "int a[10], topIdx = -1;\na[++topIdx] = 10;\na[++topIdx] = 20;\na[++topIdx] = 30;\ncout << a[--topIdx];",
+      "lang": "cpp",
+      "options": {
+        "A": "20",
+        "B": "30",
+        "C": "10",
+        "D": "40"
+      },
+      "answer": "A",
+      "explanation": "After three pushes topIdx is 2 and a[2] = 30 is the top. --topIdx lowers topIdx to 1 BEFORE reading, so it prints a[1] = 20 and skips the real top. The correct pop is a[topIdx--]: read at index 2 first, then lower the index.",
+      "why": {
+        "A": "Correct: pre-decrement moves to index 1 before reading, so 20 is printed.",
+        "B": "30 is what a correct pop a[topIdx--] would print.",
+        "C": "--topIdx moves down only one place, from index 2 to index 1.",
+        "D": "Nothing writes 40; a pop never reads a slot above the top."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A dynamic-array stack starts with capacity 1 and doubles its capacity whenever a push finds it full. How many resizes happen while pushing 1,000 items?",
+      "options": {
+        "A": "9",
+        "B": "10",
+        "C": "11",
+        "D": "999"
+      },
+      "answer": "B",
+      "explanation": "The capacity grows 1, 2, 4, 8, ..., 512, 1024. A resize happens each time the capacity is full: at sizes 1, 2, 4, ..., 512. That is 2^0 to 2^9, which is 10 resizes; after the last one the capacity 1024 holds all 1,000 items. This is why push is O(1) amortised.",
+      "why": {
+        "A": "This misses the first resize from capacity 1 to 2.",
+        "B": "Correct: resizes happen at 1, 2, 4, ..., 512, which is 10 doublings.",
+        "C": "A capacity of 1024 already holds 1,000 items, so no 11th resize is needed.",
+        "D": "That would be growing by one slot each time, not doubling."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C program print?",
+      "code": "#include <stdio.h>\n#define CAP 4\nint st[CAP], top = -1;\nint push(int x) { if (top == CAP - 1) return 0; st[++top] = x; return 1; }\nint pop(void)  { return top == -1 ? -1 : st[top--]; }\nint main(void) {\n    int ok = 0;\n    for (int i = 1; i <= 6; i++) ok += push(i * 10);\n    int a = pop();\n    int b = pop();\n    printf(\"%d %d %d\", ok, a, b);\n    return 0;\n}",
+      "lang": "c",
+      "options": {
+        "A": "6 60 50",
+        "B": "4 10 20",
+        "C": "4 40 30",
+        "D": "6 40 30"
+      },
+      "answer": "C",
+      "explanation": "The stack has 4 slots. Pushes of 10, 20, 30, 40 return 1; pushes of 50 and 60 find top == 3 and return 0 (overflow refused), so ok = 4. The first pop returns the top, 40, and the second returns 30.",
+      "why": {
+        "A": "push checks the capacity and refuses 50 and 60, so they are never stored.",
+        "B": "Pops return the newest items first, not the oldest.",
+        "C": "Correct: only 4 pushes fit, and pops return 40 then 30.",
+        "D": "ok adds the return value of push, which is 0 for the two refused pushes."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt2-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A tool must check that HTML tags such as <b><i>...</i></b> are properly nested. Which method is correct?",
+      "options": {
+        "A": "Keep one counter per tag name and check that every counter ends at zero",
+        "B": "Put opening tags in a queue and match each closing tag with the front",
+        "C": "Sort all the tag names and check each opener has a closer with that name",
+        "D": "Push each opening tag name; on a closing tag, pop and compare the names"
+      },
+      "answer": "D",
+      "explanation": "Tags nest like brackets: the most recently opened tag must close first, which is LIFO, so a stack of names works. Counters accept <b><i></b></i>, because each name opens once and closes once but the pairs cross. A queue matches the oldest open tag, which is the wrong one.",
+      "why": {
+        "A": "Counters cannot see order, so crossed tags like <b><i></b></i> pass.",
+        "B": "A queue gives the oldest open tag, but the newest one must close first.",
+        "C": "Sorting throws away the order, which is exactly what nesting depends on.",
+        "D": "Correct: the newest open tag must be closed first, which a stack checks."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "This C++ code runs a depth-first search with an explicit stack. What does it print?",
+      "code": "map<char, vector<char>> g = {\n    {'A', {'B', 'C'}}, {'B', {'D'}}, {'C', {'E'}}, {'D', {}}, {'E', {}}\n};\nstack<char> st;\nset<char> seen;\nst.push('A');\nwhile (!st.empty()) {\n    char u = st.top(); st.pop();\n    if (seen.count(u)) continue;\n    seen.insert(u);\n    cout << u << \" \";\n    for (char v : g[u]) st.push(v);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "A C E B D",
+        "B": "A B D C E",
+        "C": "A B C D E",
+        "D": "A C B E D"
+      },
+      "answer": "A",
+      "explanation": "Pop A and visit it; push B then C, so C is on top. Pop C and visit it; push E. Pop E and visit it. Pop B and visit it; push D. Pop D. Order: A C E B D. Neighbours pushed in order come out in reverse, so C is explored before B.",
+      "why": {
+        "A": "Correct: the last neighbour pushed (C) is explored first, all the way down.",
+        "B": "This is recursive DFS order; with a stack you must push neighbours in reverse to get it.",
+        "C": "This is breadth-first order, which needs a queue, not a stack.",
+        "D": "After C the stack top is E (just pushed), not B, so DFS goes deeper first."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "The items 1, 2, 3 are pushed in that order, and pops may happen at any time between pushes. How many different orders of popped items are possible?",
+      "options": {
+        "A": "6",
+        "B": "5",
+        "C": "3",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "Of the 3! = 6 orders, only 3 1 2 is impossible: after 3 is popped, 2 is above 1. The possible ones are 1 2 3, 1 3 2, 2 1 3, 2 3 1 and 3 2 1, which is 5. This count is the Catalan number C(3) = 5.",
+      "why": {
+        "A": "6 counts all permutations, but 3 1 2 is impossible with a stack.",
+        "B": "Correct: every order except 3 1 2 can be made, giving 5 (a Catalan number).",
+        "C": "Pops can be mixed with pushes, so there are more than 3 orders.",
+        "D": "Only one order, 3 1 2, is impossible, so there are 5, not 4."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A + B * C - D is converted to postfix with an operator stack (an incoming operator pops operators of higher or equal precedence first). What is on the operator stack right after - has been handled, before D is read?",
+      "options": {
+        "A": "+ and -, because - pops only the higher-precedence * operator",
+        "B": "* and -, because - pops only the + that is just below it",
+        "C": "Only -, because - first pops * and then + (equal precedence)",
+        "D": "+, * and -, because all operators wait on the stack until the end"
+      },
+      "answer": "C",
+      "explanation": "A goes out; + is pushed; B goes out; * has higher precedence than +, so it is pushed on top; C goes out. Then - arrives: it pops * (higher) and then + (equal) to the output, which is now A B C * +, and - is pushed. So only - is on the stack.",
+      "why": {
+        "A": "Equal precedence also pops; that keeps + and - left to right.",
+        "B": "* is on top, above +, so it must be popped first; - cannot skip it.",
+        "C": "Correct: - pops both * (higher) and + (equal) before it is pushed.",
+        "D": "Operators leave the stack as soon as a lower or equal one arrives."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What is the postfix form of A * (B + C * D) + E?",
+      "options": {
+        "A": "A B C D + * * E +",
+        "B": "A B C * D + * E +",
+        "C": "A B * C D * + E +",
+        "D": "A B C D * + * E +"
+      },
+      "answer": "D",
+      "explanation": "Inside the bracket, * binds tighter: B + C * D becomes B C D * +. A times the bracket is A B C D * + *. Finally + E gives A B C D * + * E +.",
+      "why": {
+        "A": "This adds C and D first, so it means A * (B * (C + D)) + E.",
+        "B": "This means A * ((B * C) + D) + E; the * belongs to C and D.",
+        "C": "This means A * B + C * D + E; the bracket around B + C * D is lost.",
+        "D": "Correct: C * D, then B + that, then A times it, then + E."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Evaluate the postfix expression 2 3 2 ^ ^, where ^ is exponentiation.",
+      "options": {
+        "A": "512",
+        "B": "64",
+        "C": "9",
+        "D": "81"
+      },
+      "answer": "A",
+      "explanation": "Push 2, 3, 2. The first ^ pops 2 (right) and 3 (left) and pushes 3^2 = 9; the stack is 2, 9. The second ^ pops 9 (right) and 2 (left) and pushes 2^9 = 512. This matches the infix 2 ^ (3 ^ 2).",
+      "why": {
+        "A": "Correct: 3^2 = 9 first, then 2^9 = 512.",
+        "B": "64 is (2^3)^2; postfix applies the first ^ to the two newest values, 3 and 2.",
+        "C": "9 is only the result of the first ^; one more ^ is still left.",
+        "D": "81 is 9^2: it swaps the operands of the second ^."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python function evaluates postfix expressions. What does it print? (In C++ with int values the same expression would give 9.)",
+      "code": "def evaluate(expr):\n    st = []\n    for t in expr.split():\n        if t in \"+-*/\":\n            b = st.pop(); a = st.pop()\n            st.append(a + b if t == \"+\" else a - b if t == \"-\" else a * b if t == \"*\" else a / b)\n        else:\n            st.append(int(t))\n    return st.pop()\n\nprint(evaluate(\"7 2 / 3 *\"))",
+      "lang": "python",
+      "options": {
+        "A": "9",
+        "B": "10.5",
+        "C": "9.0",
+        "D": "12"
+      },
+      "answer": "B",
+      "explanation": "/ pops b = 2 and a = 7. In Python 3, / is always true division, so 7 / 2 = 3.5. Then * pops 3 and 3.5 and pushes 10.5. In C++ with int, 7 / 2 would be 3 and the result 9; in Python you would need // for that.",
+      "why": {
+        "A": "9 is the C++ int answer; Python's / does not truncate.",
+        "B": "Correct: Python's / gives 3.5, and 3.5 * 3 = 10.5.",
+        "C": "9.0 would need floor division (//) to give 3 first.",
+        "D": "12 rounds 3.5 up to 4; Python's / keeps the .5 exactly."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "This C++ code computes the stock span (how many days in a row, ending today, the price was <= today's price). What does it print?",
+      "code": "vector<int> p = {100, 80, 60, 70, 60, 75, 85};\nstack<int> st;   // indexes of days\nfor (int i = 0; i < (int)p.size(); i++) {\n    while (!st.empty() && p[st.top()] <= p[i]) st.pop();\n    int span = st.empty() ? i + 1 : i - st.top();\n    cout << span << \" \";\n    st.push(i);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1 1 1 2 1 2 6",
+        "B": "1 1 1 2 1 4 7",
+        "C": "1 1 1 2 1 4 6",
+        "D": "1 2 3 1 2 1 1"
+      },
+      "answer": "C",
+      "explanation": "The stack keeps days with a higher price than any later day seen. For 75 (i=5) it pops 60 (i=4) and 70 (i=3); the top is 80 at i=1, so span = 5 - 1 = 4. For 85 (i=6) it pops 75 and 80; the top is 100 at i=0, so span = 6. Output: 1 1 1 2 1 4 6.",
+      "why": {
+        "A": "For 75 the run 60, 70, 60 is all <= 75, so the span is 4, not 2.",
+        "B": "Day 0 has price 100 > 85, so 85's span stops at 6 days.",
+        "C": "Correct: each span reaches back to the last day with a higher price.",
+        "D": "This counts falling prices; a span counts days with price <= today."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "The next-greater-element code has a while loop inside a for loop. Why is its total running time O(n) and not O(n^2)?",
+      "options": {
+        "A": "The inner while loop always stops after a single pop, so each pass of the outer for loop is O(1)",
+        "B": "The stack is kept sorted, so each search inside it is O(log n), and the total comes to O(n)",
+        "C": "The array is scanned only once, and work done inside the loop body never counts towards Big-O",
+        "D": "Each index is pushed once and popped at most once, so all inner loops together run at most n times"
+      },
+      "answer": "D",
+      "explanation": "Count the total work, not the worst single pass (amortised analysis). Every index enters the stack exactly once and can leave it at most once, so across the whole run there are at most n pushes and n pops. That is at most 2n stack operations: O(n). One pass may pop many items, but then later passes pop fewer.",
+      "why": {
+        "A": "One pass can pop many items, for example when a very large value arrives.",
+        "B": "No searching happens; items are only compared with the top and popped.",
+        "C": "Work inside a loop always counts; here its total is bounded by n.",
+        "D": "Correct: total pops can never exceed total pushes, which is n."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A thread has an 8 MiB call stack (8 x 1024 x 1024 bytes). Each call of a recursive function uses 64 bytes of stack. About how deep can the recursion go before a stack overflow?",
+      "options": {
+        "A": "About 131,000 calls",
+        "B": "About 128 calls",
+        "C": "About 537,000,000 calls",
+        "D": "About 1,310,000 calls"
+      },
+      "answer": "A",
+      "explanation": "Depth = stack size / frame size = 8,388,608 / 64 = 131,072, so about 131,000 calls. A recursive algorithm needing a million levels (for example on a long linked list) would overflow, which is why such code is rewritten with an explicit stack on the heap.",
+      "why": {
+        "A": "Correct: 8 x 1024 x 1024 / 64 = 131,072.",
+        "B": "This uses only 8 x 1024 bytes; 8 MiB is 8 x 1024 x 1024.",
+        "C": "This multiplies by 64 instead of dividing by the frame size.",
+        "D": "This is 10 times too large; 8,388,608 / 64 is 131,072."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What is the postfix form of the prefix expression * + A B - C D?",
+      "options": {
+        "A": "A B C D + - *",
+        "B": "A B + C D - *",
+        "C": "A B + C - D *",
+        "D": "D C - B A + *"
+      },
+      "answer": "B",
+      "explanation": "Read the prefix as * (+ A B) (- C D), which is (A + B) * (C - D). Each sub-expression becomes postfix: A B + and C D -, and the * comes last: A B + C D - *.",
+      "why": {
+        "A": "This means A * (B - (C + D)); each operator must stay with its own pair.",
+        "B": "Correct: (A + B) * (C - D) in postfix is A B + C D - *.",
+        "C": "This means ((A + B) - C) * D; - belongs to C and D only.",
+        "D": "Reversing the prefix string swaps operand order, giving (D - C) * (B + A)."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Java's Stack.search(o) gives a position counted from the top. What does this Java code print? (java.util is imported.)",
+      "code": "Stack<String> s = new Stack<>();\ns.push(\"a\");\ns.push(\"b\");\ns.push(\"c\");\nSystem.out.println(s.search(\"a\") + \" \" + s.search(\"c\") + \" \" + s.search(\"z\"));",
+      "lang": "java",
+      "options": {
+        "A": "0 2 -1",
+        "B": "2 0 -1",
+        "C": "3 1 -1",
+        "D": "1 3 0"
+      },
+      "answer": "C",
+      "explanation": "search returns a 1-based distance from the top: the top item is position 1. c is the top, so it is 1; a is at the bottom, 3 places down, so it is 3. A missing item gives -1. Output: 3 1 -1.",
+      "why": {
+        "A": "These are 0-based indexes from the bottom, like indexOf, not search positions.",
+        "B": "search counts from 1, not 0, so the top item is position 1.",
+        "C": "Correct: positions start at 1 from the top, and a missing item gives -1.",
+        "D": "Counting starts at the top, not the bottom, and a missing item gives -1."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Java's Stack class extends Vector. What does this Java code print? (java.util is imported.)",
+      "code": "Stack<Integer> s = new Stack<>();\ns.push(5);\ns.push(6);\ns.push(7);\nSystem.out.println(s.get(0) + \" \" + s.peek() + \" \" + s.size());",
+      "lang": "java",
+      "options": {
+        "A": "7 7 3",
+        "B": "5 5 3",
+        "C": "Compilation error",
+        "D": "5 7 3"
+      },
+      "answer": "D",
+      "explanation": "Because Stack inherits Vector, it also has get(index), and index 0 is the bottom item, 5. peek() reads the top, 7, and size() is 3. This breaks the pure LIFO interface, which is one reason Java recommends ArrayDeque for stacks.",
+      "why": {
+        "A": "get(0) indexes the underlying Vector from the bottom, not from the top.",
+        "B": "peek() reads the top item, which is the last one pushed, 7.",
+        "C": "Stack inherits get() from Vector, so the code compiles.",
+        "D": "Correct: get(0) reads the bottom, peek() the top, and there are 3 items."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "CPython uses a call stack with a default recursion limit of 1000. What does this Python code print?",
+      "code": "def depth(n):\n    return 0 if n == 0 else 1 + depth(n - 1)\n\nprint(depth(500))\ntry:\n    print(depth(5000))\nexcept RecursionError:\n    print(\"RecursionError\")",
+      "lang": "python",
+      "options": {
+        "A": "500, then RecursionError",
+        "B": "500, then 5000",
+        "C": "RecursionError for both calls",
+        "D": "500, then a segmentation fault"
+      },
+      "answer": "A",
+      "explanation": "depth(500) needs about 501 nested frames, which fits under the limit of 1000, so it prints 500. depth(5000) would need about 5001 frames; Python stops it when the limit is hit and raises RecursionError, which the except prints. Python guards its call stack instead of letting it overflow.",
+      "why": {
+        "A": "Correct: 500 levels fit under the limit, but 5000 levels do not.",
+        "B": "The default limit is 1000 frames, so 5000 nested calls are refused.",
+        "C": "500 nested calls are below the limit of 1000, so the first call works.",
+        "D": "Python raises RecursionError before the real C stack runs out."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A browser keeps a Back stack and a Forward stack. Pressing Back pushes the current page onto Forward and pops Back to get the new page. Visiting a new page pushes the current page onto Back and clears Forward. The user visits A, then B, then C, presses Back twice, then visits D. What is in each stack now?",
+      "options": {
+        "A": "Back holds A, and Forward holds C and B",
+        "B": "Back holds A, and Forward is empty",
+        "C": "Back holds A, B and C, and Forward is empty",
+        "D": "Back is empty, and Forward holds C and B"
+      },
+      "answer": "B",
+      "explanation": "Visiting B and C gives Back = [A, B], current C. Back twice: Forward = [C, B], current A, Back = []. Visiting D pushes A onto Back and clears Forward. So Back = [A], current page D, Forward = [].",
+      "why": {
+        "A": "Visiting a new page clears Forward, so C and B are gone.",
+        "B": "Correct: visiting D pushes A and wipes the Forward history.",
+        "C": "Pressing Back pops pages off the Back stack, so B and C left it.",
+        "D": "Visiting D pushes the current page A onto Back before showing D."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Two stacks share one array of 10 slots: stack 1 grows up from index 0 and stack 2 grows down from index 9. Stack 1 holds 6 items and stack 2 holds 3. How many more pushes, to either stack, succeed before an overflow?",
+      "options": {
+        "A": "4 more pushes succeed, because 10 slots minus 6 leaves 4 for either stack",
+        "B": "2 more pushes succeed, but only to stack 2, since stack 1 has passed the middle",
+        "C": "1 more push succeeds; with fixed halves of 5, stack 1 could not hold its 6 items",
+        "D": "No push succeeds, because stack 1 has already crossed into stack 2's half"
+      },
+      "answer": "C",
+      "explanation": "Stack 1 uses indexes 0 to 5 and stack 2 uses 9 down to 7, so 6 + 3 = 9 slots are used and only index 6 is free. One more push to either stack fills it; the next push overflows. Splitting the array into two fixed halves of 5 would already have failed when stack 1 reached 6 items.",
+      "why": {
+        "A": "This forgets the 3 slots stack 2 already uses.",
+        "B": "There is no fixed middle; only one free slot remains between the tops.",
+        "C": "Correct: 10 - (6 + 3) = 1 free slot, and sharing lets stack 1 use 6 slots.",
+        "D": "Overflow happens only when the two tops meet, and one slot is still free."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "The balanced-bracket checker uses a stack. For an input of n characters, what is the worst-case extra space, and which input causes it?",
+      "options": {
+        "A": "O(1), because each opener is popped as soon as it is matched",
+        "B": "O(n), for a string made only of closing brackets",
+        "C": "O(log n), for brackets nested to the deepest possible level",
+        "D": "O(n), for a string made only of opening brackets"
+      },
+      "answer": "D",
+      "explanation": "Every opener is pushed and stays until its closer arrives. A string like ((((... pushes all n characters and pops none, so the stack grows to n: O(n) space. A string of closers fails at the first character with an empty stack, using O(1).",
+      "why": {
+        "A": "Openers are only popped when a closer arrives; nested openers pile up first.",
+        "B": "The first closer meets an empty stack, so the check stops at once.",
+        "C": "Deepest nesting is n/2 levels, which is O(n), not O(log n).",
+        "D": "Correct: n openers are all pushed and never popped."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A * B + C * D ^ E is converted to postfix with an operator stack (^ highest, then * and /, then + and -). What is the largest number of operators on the stack at one time?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "2",
+        "D": "1"
+      },
+      "answer": "A",
+      "explanation": "* is pushed. + pops * (higher) and is pushed: stack [+]. The second * is higher than +, so it is pushed: [+, *]. ^ is higher than *, so it is pushed: [+, *, ^]. That is 3 operators, the maximum. The postfix is A B * C D E ^ * +.",
+      "why": {
+        "A": "Correct: +, * and ^ are on the stack together after ^ is pushed.",
+        "B": "4 counts every operator, but the first * is popped when + arrives.",
+        "C": "The second * and ^ both stack above + before anything is popped.",
+        "D": "Higher-precedence operators pile up; they do not pop the ones below."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which postfix string is a valid expression (a stack evaluator ends with exactly one value and never pops from an empty stack)?",
+      "options": {
+        "A": "3 + 4 5 *",
+        "B": "3 4 + 5 *",
+        "C": "3 4 5 +",
+        "D": "3 4 + *"
+      },
+      "answer": "B",
+      "explanation": "3 4 + 5 *: stack 3 | 3,4 | 7 | 7,5 | 35, ending with one value, so it is valid. In 3 + 4 5 *, + finds only one value. 3 4 5 + ends with two values (3 and 9). In 3 4 + *, * finds only one value (7).",
+      "why": {
+        "A": "+ arrives when only 3 is on the stack, which is an underflow.",
+        "B": "Correct: every operator finds two values, and one value is left at the end.",
+        "C": "There is one operator too few, so 3 and 9 are both left at the end.",
+        "D": "After + only 7 remains, so * cannot pop two operands."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "To sort a stack using one extra stack, you pop each item x from the input, move items from the extra stack back to the input while they are bigger than x, then push x onto the extra stack. What is the worst-case running time for n items?",
+      "options": {
+        "A": "O(n)",
+        "B": "O(n log n)",
+        "C": "O(n^2)",
+        "D": "O(log n)"
+      },
+      "answer": "C",
+      "explanation": "Placing one item may require moving every item already in the extra stack back to the input, and each of those items must then be popped and placed again. In the worst case the number of moves grows like n^2: a check program gives about 100 moves for 10 items and 400 for 20, so doubling n quadruples the work. The method behaves like insertion sort: O(n^2).",
+      "why": {
+        "A": "Each item can be moved many times, not just once.",
+        "B": "This method is like insertion sort, not merge sort; it has no halving step.",
+        "C": "Correct: each insertion can move all earlier items, giving about n^2/2 moves.",
+        "D": "Every item must at least be popped once, so it cannot be below O(n)."
+      },
+      "topic": "Stacks"
+    },
+    {
+      "id": "s04-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Why is it wrong for a C++ function to return the address of one of its local (non-static) variables?",
+      "options": {
+        "A": "Local variables live on the heap and are freed by delete at the end of every function",
+        "B": "The address is copied onto the caller's stack, so the caller always gets a value of 0",
+        "C": "The compiler moves locals into a queue, so their order changes after the function returns",
+        "D": "The local lives in the function's stack frame, which is popped when the function returns"
+      },
+      "answer": "D",
+      "explanation": "Each call pushes a frame that holds its local variables, and the frame is popped when the function returns. The returned pointer then points into memory that the next call can reuse, so using it is undefined behaviour (a dangling pointer). Return by value, or use static or heap storage instead.",
+      "why": {
+        "A": "Locals are in the stack frame, not on the heap, and nothing calls delete.",
+        "B": "The pointer value is copied fine; the problem is what it points to.",
+        "C": "Locals are kept in the call-stack frame; no queue is involved.",
+        "D": "Correct: the frame holding the local is popped, so the pointer dangles."
+      },
+      "topic": "Stacks"
+    }
+  ]
+}

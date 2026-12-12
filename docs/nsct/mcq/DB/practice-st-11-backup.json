@@ -1,0 +1,1472 @@
+{
+  "course": "DB",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s11-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Two transactions are waiting for each other's locks. The DBMS picks T7 as the deadlock victim and aborts it. What recovery action does the DBMS take?",
+      "options": {
+        "A": "Roll back T7 alone while other transactions keep running",
+        "B": "Restore the last full backup and replay the archived log",
+        "C": "Restart the server and redo every committed transaction",
+        "D": "Undo every transaction that was active when T7 was aborted"
+      },
+      "answer": "A",
+      "explanation": "A deadlock victim is a transaction failure. Nothing was lost from memory or disk: one transaction simply has to be cancelled. The DBMS uses T7's log records (old values) to undo T7's changes, releases its locks, and the other transaction can continue. No restart and no backup are involved.",
+      "why": {
+        "A": "Correct: a transaction failure is fixed by rolling back that one transaction.",
+        "B": "Restoring a backup is for media failure, when the data files themselves are destroyed.",
+        "C": "Redoing committed work after a restart is crash recovery; here memory was never lost.",
+        "D": "Only the victim is cancelled; the other transactions were not at fault and continue."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "The UPS fails and the database server switches off instantly. The disks are undamaged. Which recovery does the DBMS run when it starts again?",
+      "options": {
+        "A": "Restore last night's full backup because memory contents were lost",
+        "B": "Use the log to redo committed work and undo uncommitted work",
+        "C": "Roll back only the single transaction that was running last",
+        "D": "Do nothing, because every change is written to disk at commit"
+      },
+      "answer": "B",
+      "explanation": "A power cut is a system crash: the buffer in memory is lost but the disk, including the log, survives. Some committed changes may have been only in memory (so they need REDO from the log) and some uncommitted changes may already be on disk (so they need UNDO). A backup is not needed because the data files are intact.",
+      "why": {
+        "A": "A backup is for a destroyed disk; restoring it here would throw away a day of good work.",
+        "B": "Correct: crash recovery uses the surviving log to redo winners and undo losers.",
+        "C": "Many transactions can be in progress at once, and committed ones may also need redo.",
+        "D": "DBMSs write data pages lazily; only the log is forced at commit, so pages may be stale."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "The disk holding a database's data files suffers a head crash and cannot be read. The log is on a separate, healthy disk. What is the correct recovery?",
+      "options": {
+        "A": "Run crash recovery from the last checkpoint on the broken disk",
+        "B": "Roll back the transactions that were active at the moment of failure",
+        "C": "Restore the latest backup, then replay the log written after it",
+        "D": "Rebuild the data files by applying the log alone from its first record"
+      },
+      "answer": "C",
+      "explanation": "This is a media failure: the data files are gone, so there is nothing for crash recovery to repair. The DBMS restores the latest backup to a new disk and then replays the log records written after that backup, bringing the database up to the moment of failure. Keeping the log on a separate disk is what makes this possible.",
+      "why": {
+        "A": "Crash recovery assumes the data files survived; here they cannot be read at all.",
+        "B": "Rolling back transactions cannot help when the data pages themselves are destroyed.",
+        "C": "Correct: media failure needs a backup first, then the log to roll forward.",
+        "D": "Logs are usually archived and trimmed, so they rarely go back to the very first change."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A full backup ran on Sunday. Monday night's backup is 20 GB, Tuesday's is 40 GB and Wednesday's is 60 GB, while about 20 GB of different data changes each day. Which backup type is being used?",
+      "options": {
+        "A": "Incremental",
+        "B": "Full",
+        "C": "Cold",
+        "D": "Differential"
+      },
+      "answer": "D",
+      "explanation": "Each backup contains everything changed since Sunday's full backup: Monday 20 GB, Tuesday 20 + 20 = 40 GB, Wednesday 20 + 20 + 20 = 60 GB. A backup that measures from the last full backup and so grows every day is a differential backup.",
+      "why": {
+        "A": "An incremental holds only one day's changes, so each would be about 20 GB.",
+        "B": "A full backup copies the whole database each time, not just the changed data.",
+        "C": "Cold describes taking a backup while the database is shut down, not what is copied.",
+        "D": "Correct: the size keeps growing because it holds all changes since the full backup."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A log contains the record <T1, X, 50, 80>. If T1 must be undone, what value is written to X?",
+      "options": {
+        "A": "50",
+        "B": "80",
+        "C": "30",
+        "D": "130"
+      },
+      "answer": "A",
+      "explanation": "A log update record stores the item, its old value and its new value: X changed from 50 to 80. UNDO restores the old value, so X is set back to 50. REDO would use the new value 80.",
+      "why": {
+        "A": "Correct: undo writes the old value stored in the record.",
+        "B": "80 is the new value, which REDO would write for a committed transaction.",
+        "C": "30 is the size of the change; undo writes a stored value, not a difference.",
+        "D": "130 adds the two values; log records are not combined arithmetically."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Under the write-ahead logging (WAL) rule, which event must happen first when T1 changes a row on page P?",
+      "options": {
+        "A": "Page P with the new row is written to disk",
+        "B": "T1's log record for the change is written to disk",
+        "C": "T1's commit is acknowledged to the user",
+        "D": "The next checkpoint flushes page P to disk"
+      },
+      "answer": "B",
+      "explanation": "WAL says the log record describing a change must reach stable storage before the changed data page does, and before the commit is acknowledged. That way, if the page reaches disk and the system crashes, the old value is in the log for undo, and a committed change can always be redone.",
+      "why": {
+        "A": "Writing the page first is exactly what WAL forbids; the old value could be lost.",
+        "B": "Correct: the log record must be on disk before the page or the commit.",
+        "C": "Commit may be acknowledged only after the log records, including the commit record, are on disk.",
+        "D": "A checkpoint can come much later; WAL is about the log going first, not checkpoints."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "After every crash, a DBMS takes about two hours to recover because it scans the whole log from its first record. Which feature would cut this time the most?",
+      "options": {
+        "A": "Using differential backups",
+        "B": "Adding a second log copy",
+        "C": "Taking regular checkpoints",
+        "D": "Switching to logical backups"
+      },
+      "answer": "C",
+      "explanation": "A checkpoint flushes dirty pages to disk and records which transactions are active. Anything committed before it is already safe, so recovery can start at the last checkpoint instead of the beginning of the log. Backup types affect media recovery, not crash recovery.",
+      "why": {
+        "A": "Differential backups speed up restoring after media failure, not crash recovery.",
+        "B": "A second log copy protects against losing the log but does not shorten the scan.",
+        "C": "Correct: recovery starts from the last checkpoint, so far less log is scanned.",
+        "D": "Logical backups are about portable exports; crash recovery does not use them."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "An online shop takes orders 24 hours a day and cannot stop the database even for ten minutes. Which kind of backup suits it?",
+      "options": {
+        "A": "Cold backup",
+        "B": "Offline backup",
+        "C": "Shutdown backup",
+        "D": "Hot backup"
+      },
+      "answer": "D",
+      "explanation": "A hot (online) backup is taken while the database runs and users keep working. The DBMS also keeps the log written during the backup so the copy can be made consistent on restore. Cold, offline or shutdown backups all need the database stopped, which the shop cannot allow.",
+      "why": {
+        "A": "A cold backup needs the database shut down, which means downtime.",
+        "B": "An offline backup is another name for taking the copy with the database stopped.",
+        "C": "Shutting the database down for the copy is exactly what the shop cannot do.",
+        "D": "Correct: a hot backup runs while users keep working."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A team is moving its data from MySQL 5.7 to PostgreSQL 16. Which backup format is the practical choice for carrying the data across?",
+      "options": {
+        "A": "A logical backup of SQL statements",
+        "B": "A physical copy of MySQL's data files",
+        "C": "A storage snapshot of the MySQL disk",
+        "D": "An incremental copy of changed pages"
+      },
+      "answer": "A",
+      "explanation": "A logical backup stores the data as SQL statements or a text export, so another DBMS can read it (perhaps with small edits). Physical backups, snapshots and page-level incrementals copy the raw files in MySQL's own internal format, which PostgreSQL cannot load.",
+      "why": {
+        "A": "Correct: SQL statements are portable between DBMS products and versions.",
+        "B": "Raw data files use MySQL's internal layout, which PostgreSQL cannot read.",
+        "C": "A disk snapshot is still MySQL's own file format, just captured instantly.",
+        "D": "Changed pages are physical pieces of MySQL files, so they are not portable either."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A firm keeps the live database on disk 1, a nightly copy on disk 2 in the same server and a weekly copy on a NAS in the same server room. Which part of the 3-2-1 rule does it break?",
+      "options": {
+        "A": "It has fewer than three copies",
+        "B": "It has no copy kept off-site",
+        "C": "It uses only one kind of media",
+        "D": "It never takes a full backup"
+      },
+      "answer": "B",
+      "explanation": "3-2-1 means three copies, on two different media, with one copy off-site. The firm has three copies (live, disk 2, NAS) on two kinds of storage (server disks and a NAS), but all of them are in one room. A fire or flood would destroy every copy, so the off-site part is missing.",
+      "why": {
+        "A": "Live database, disk 2 and the NAS make three copies.",
+        "B": "Correct: every copy is in the same room, so one disaster destroys them all.",
+        "C": "Server disks and a separate NAS count as two different storage media.",
+        "D": "The nightly and weekly copies are backups; the rule says nothing about their type."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A pharmacy says: \"We can be offline for up to 4 hours, but we must never lose more than 10 minutes of sales.\" What are its RPO and RTO?",
+      "options": {
+        "A": "RPO 4 hours, RTO 10 minutes",
+        "B": "RPO 4 hours 10 minutes, RTO 0",
+        "C": "RPO 10 minutes, RTO 4 hours",
+        "D": "RPO 10 minutes, RTO 10 minutes"
+      },
+      "answer": "C",
+      "explanation": "RPO (Recovery Point Objective) is the maximum acceptable data loss, measured in time: 10 minutes of sales. RTO (Recovery Time Objective) is the maximum acceptable downtime: 4 hours.",
+      "why": {
+        "A": "This swaps them: the RPO is about lost data, the RTO about time offline.",
+        "B": "The two limits measure different things and are not added together.",
+        "C": "Correct: data loss sets the RPO and downtime sets the RTO.",
+        "D": "Only the data-loss limit is 10 minutes; the downtime limit is 4 hours."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A DBMS writes a transaction's changes to the database only after the transaction commits (deferred update). After a crash, which operations can recovery ever need?",
+      "options": {
+        "A": "UNDO only",
+        "B": "UNDO and REDO",
+        "C": "Neither UNDO nor REDO",
+        "D": "REDO only"
+      },
+      "answer": "D",
+      "explanation": "With deferred update, an uncommitted transaction never touched the database on disk, so there is nothing to undo. A committed transaction may not have finished writing its changes before the crash, so it may need to be redone from the log.",
+      "why": {
+        "A": "Undo reverses uncommitted changes, which deferred update never writes.",
+        "B": "Both are needed only with immediate update, where changes reach disk before commit.",
+        "C": "A committed transaction may still be half-written, so redo can be needed.",
+        "D": "Correct: nothing uncommitted reaches disk, so only redo can be needed."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A DBMS lets changes reach the database on disk before the transaction commits (immediate update). After a crash, which operations may be needed?",
+      "options": {
+        "A": "UNDO and REDO",
+        "B": "REDO only",
+        "C": "UNDO only",
+        "D": "Restore from backup"
+      },
+      "answer": "A",
+      "explanation": "With immediate update, uncommitted changes may already be on disk, so they may need UNDO. Committed changes may still be only in memory, so they may need REDO. That is why the log under immediate update stores both old and new values.",
+      "why": {
+        "A": "Correct: losers may be on disk (undo) and winners may be missing (redo).",
+        "B": "Redo only is enough for deferred update, where uncommitted changes never reach disk.",
+        "C": "Committed changes may still be only in the lost buffer, so redo is needed too.",
+        "D": "A crash leaves the disk intact; backups are for media failure."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "In what order does ARIES run its three recovery passes after a crash?",
+      "options": {
+        "A": "Analysis, Undo, Redo",
+        "B": "Analysis, Redo, Undo",
+        "C": "Redo, Analysis, Undo",
+        "D": "Undo, Redo, Analysis"
+      },
+      "answer": "B",
+      "explanation": "ARIES first runs Analysis to find the transactions still active at the crash (losers) and the possibly dirty pages. Then Redo repeats history so the database is exactly as it was at the crash. Finally Undo rolls back the losers.",
+      "why": {
+        "A": "ARIES redoes before it undoes; it repeats history first.",
+        "B": "Correct: find out what happened, repeat history, then roll back losers.",
+        "C": "Redo needs Analysis first to know where to start and which pages may be dirty.",
+        "D": "Undo cannot run first because the losers are not known until Analysis finishes."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A company has a synchronous standby replica, so it says it no longer needs backups. An intern runs DELETE FROM customers; and commits. Why does the replica not help?",
+      "options": {
+        "A": "The replica is read-only, so it cannot be restored",
+        "B": "A synchronous replica keeps no data until failover",
+        "C": "The replica applies the same DELETE within moments",
+        "D": "Replicas copy only schema changes, not row changes"
+      },
+      "answer": "C",
+      "explanation": "A replica copies every committed change, good or bad. The DELETE commits on the primary and is applied on the replica almost at once, so both lose the customers. Replication protects against a failed server (it cuts RTO); backups plus archived logs protect against human error and corruption.",
+      "why": {
+        "A": "Being read-only does not matter; the replica's own data has already lost the rows.",
+        "B": "A synchronous replica holds a full, current copy of the data at all times.",
+        "C": "Correct: replication faithfully copies the mistake too.",
+        "D": "Replicas copy row changes as well; that is how they stay in step."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "A DBMS writes changed pages to new locations and keeps the old page table as a shadow. At commit it switches one pointer to the new page table. What is true of this shadow paging scheme?",
+      "options": {
+        "A": "It needs an undo log, because old pages are overwritten in place",
+        "B": "It needs a redo log, because the new page table is kept in memory",
+        "C": "It needs both logs, exactly like immediate update with WAL rules",
+        "D": "No undo or redo log is needed, but data pages become scattered"
+      },
+      "answer": "D",
+      "explanation": "The old pages are never overwritten, so a crash before the pointer switch just leaves the old page table in place (nothing to undo); after the switch, the new pages are already on disk (nothing to redo). The cost is fragmentation: related pages end up scattered, and old pages need garbage collection.",
+      "why": {
+        "A": "Shadow paging writes to new locations; old pages are never overwritten in place.",
+        "B": "The new page table and pages are written to disk before the switch, so no redo is needed.",
+        "C": "Avoiding the undo/redo log is the whole point of shadow paging.",
+        "D": "Correct: switching the page table makes commit atomic without a log, at the cost of fragmentation."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A school's backup job has reported success every night for a year. On the first real restore, the files turn out to be empty. Which practice would have caught this early?",
+      "options": {
+        "A": "Regular test restores",
+        "B": "Longer backup retention",
+        "C": "Encrypting the backups",
+        "D": "Hot instead of cold backups"
+      },
+      "answer": "A",
+      "explanation": "A 'success' message only shows the job ran, not that the backup is usable. Restoring a backup to a test server on a schedule proves the files are complete and readable. That is why the rule says an untested backup is not a backup.",
+      "why": {
+        "A": "Correct: only an actual restore proves the backup can be used.",
+        "B": "Keeping empty files for longer gives you more empty files.",
+        "C": "Encryption protects confidentiality; it does not check that data is present.",
+        "D": "Hot or cold describes when the copy is taken; either can silently fail."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "At what moment may the DBMS tell an application that transaction T1 has committed?",
+      "options": {
+        "A": "After all of T1's data pages are on disk",
+        "B": "After T1's commit log record is on disk",
+        "C": "As soon as T1's last UPDATE has executed",
+        "D": "After the next checkpoint has completed"
+      },
+      "answer": "B",
+      "explanation": "WAL requires the log records, including the commit record, to reach stable storage before COMMIT is acknowledged. Data pages can be written later because recovery can redo them from the log. Waiting for every data page or a checkpoint would be needlessly slow; acknowledging earlier would break durability.",
+      "why": {
+        "A": "Forcing every data page at commit is slow and unnecessary; the log is enough.",
+        "B": "Correct: once the commit record is on disk, redo can always rebuild T1's changes.",
+        "C": "If the commit record is still in memory, a crash would lose a 'committed' transaction.",
+        "D": "Checkpoints run periodically; commits do not wait for them."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "orders(id, amount) has rows (1, 500), (2, 300), (3, 700), (4, 200). What does this SQL script return in its final SELECT?",
+      "code": "CREATE TABLE orders_bak AS SELECT * FROM orders;\nDELETE FROM orders WHERE amount < 400;\nSELECT (SELECT COUNT(*) FROM orders),\n       (SELECT COUNT(*) FROM orders_bak);",
+      "lang": "sql",
+      "options": {
+        "A": "2 rows in orders, 2 rows in orders_bak",
+        "B": "4 rows in orders, 4 rows in orders_bak",
+        "C": "2 rows in orders, 4 rows in orders_bak",
+        "D": "2 rows in orders, 0 rows in orders_bak"
+      },
+      "answer": "C",
+      "explanation": "CREATE TABLE ... AS SELECT makes a separate table holding a copy of the 4 rows at that moment, a simple logical backup. The DELETE removes amounts below 400 (300 and 200) from orders only, leaving 2 rows. orders_bak is not linked to orders, so it still has 4 rows.",
+      "why": {
+        "A": "This treats orders_bak like a view that follows orders; it is a separate table.",
+        "B": "The DELETE does remove rows 2 and 4 from orders.",
+        "C": "Correct: the copy is independent, so the DELETE affects orders only.",
+        "D": "The copy was filled when it was created; later deletes do not empty it."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt1-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "A transaction fails part-way because its third INSERT breaks a CHECK constraint. Other users are working normally. Which statement about recovery is correct?",
+      "options": {
+        "A": "The DBMS restores the last backup to remove the partial changes",
+        "B": "The DBMS keeps the first two INSERTs and discards only the third",
+        "C": "The DBMS restarts and runs full crash recovery on every transaction",
+        "D": "The DBMS undoes that transaction's earlier changes from the log"
+      },
+      "answer": "D",
+      "explanation": "This is a transaction failure. By atomicity the whole transaction must disappear, so the DBMS reads its log records backwards and writes back the old values of its earlier changes. Nothing else is affected: there is no restart and no backup restore.",
+      "why": {
+        "A": "Restoring a backup would throw away every other user's work as well.",
+        "B": "Keeping some statements would break atomicity: all or nothing.",
+        "C": "Only one transaction failed; the system and the others carry on.",
+        "D": "Correct: rollback uses the log to remove the failed transaction's work."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "A full backup runs on Sunday night, and incremental backups run Monday to Friday nights. The disk fails on Saturday morning. How many backup sets must be restored?",
+      "options": {
+        "A": "6",
+        "B": "2",
+        "C": "5",
+        "D": "7"
+      },
+      "answer": "A",
+      "explanation": "An incremental holds only the changes since the previous backup, so every one is needed, in order: Sunday full + Monday + Tuesday + Wednesday + Thursday + Friday = 1 + 5 = 6 sets.",
+      "why": {
+        "A": "Correct: the full backup plus all five incrementals.",
+        "B": "Two sets would be enough with differentials, not incrementals.",
+        "C": "This forgets the Sunday full backup that the chain starts from.",
+        "D": "There are only six backups taken before the failure."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "A full backup runs on Sunday night, and differential backups run Monday to Friday nights. The disk fails on Saturday morning. Which sets must be restored?",
+      "options": {
+        "A": "Sunday full + all five differentials",
+        "B": "Sunday full + Friday differential",
+        "C": "Friday differential on its own",
+        "D": "Sunday full + Monday differential"
+      },
+      "answer": "B",
+      "explanation": "Each differential holds every change since the last full backup, so Friday's differential already contains Monday to Friday's changes. Restore Sunday's full backup, then Friday's differential: 2 sets.",
+      "why": {
+        "A": "Applying every differential is wasted work; Friday's already includes the others.",
+        "B": "Correct: the latest differential covers every change since Sunday.",
+        "C": "A differential holds only changes; it needs the full backup underneath it.",
+        "D": "Monday's differential would lose Tuesday to Friday's changes."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Schedule: Sunday full; Monday incremental; Tuesday incremental; Wednesday differential; Thursday incremental; Friday incremental. The disk fails Saturday morning. What is the smallest correct restore sequence?",
+      "options": {
+        "A": "Sun full, Mon, Tue, Thu and Fri incrementals",
+        "B": "Sun full, Wed differential, Fri incremental",
+        "C": "Sun full, Wed diff, Thu incr, Fri incr",
+        "D": "Sun full, Mon, Tue, Wed, Thu, Fri backups"
+      },
+      "answer": "C",
+      "explanation": "Wednesday's differential holds everything since Sunday's full, so Monday's and Tuesday's incrementals are not needed. Thursday's incremental holds changes since the last backup of any type (Wednesday's differential), and Friday's holds changes since Thursday. So: Sunday full + Wednesday differential + Thursday + Friday = 4 sets.",
+      "why": {
+        "A": "Skipping Wednesday's differential misses Wednesday's own changes.",
+        "B": "Friday's incremental holds only Friday's changes, so Thursday's would be lost.",
+        "C": "Correct: the differential replaces Monday and Tuesday; Thursday and Friday still chain on top.",
+        "D": "This works but is not the smallest: Monday and Tuesday are already inside Wednesday's differential."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 500 GB database gets a full backup on Sunday. About 20 GB of different data changes each day. If differentials run Monday to Saturday, how much space do those six differentials take in total?",
+      "options": {
+        "A": "120 GB",
+        "B": "720 GB",
+        "C": "3,000 GB",
+        "D": "420 GB"
+      },
+      "answer": "D",
+      "explanation": "Each differential holds all changes since Sunday: 20, 40, 60, 80, 100 and 120 GB. Total = 20 + 40 + 60 + 80 + 100 + 120 = 420 GB. Six incrementals would take only 6 x 20 = 120 GB.",
+      "why": {
+        "A": "120 GB is the total for incrementals, which hold one day each.",
+        "B": "720 GB treats every differential as the largest (6 x 120 GB).",
+        "C": "3,000 GB is six full backups of 500 GB, not six differentials.",
+        "D": "Correct: 20 + 40 + 60 + 80 + 100 + 120 = 420 GB."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "A log ends like this when the system crashes. T3 never committed. What values do A and B have after recovery?",
+      "code": "<T3, start>\n<T3, A, 100, 150>\n<T3, B, 20, 70>\n--- crash ---",
+      "lang": null,
+      "options": {
+        "A": "A = 100, B = 20",
+        "B": "A = 150, B = 70",
+        "C": "A = 100, B = 70",
+        "D": "A = 150, B = 20"
+      },
+      "answer": "A",
+      "explanation": "T3 is uncommitted, so recovery undoes it. Scanning backwards: B gets its old value 20, then A gets its old value 100. The database is left as it was before T3 started.",
+      "why": {
+        "A": "Correct: both items get their old values back.",
+        "B": "These are T3's new values, which would remain only if T3 had committed.",
+        "C": "Undo must reverse every change of T3, including the one to B.",
+        "D": "Undo must reverse every change of T3, including the one to A."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Before the crash, page C on disk still holds 5. The log contains the lines below. What value does C have after recovery?",
+      "code": "<T2, start>\n<T2, C, 5, 9>\n<T2, commit>\n--- crash ---",
+      "lang": null,
+      "options": {
+        "A": "5",
+        "B": "9",
+        "C": "14",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "T2 committed, so its change must survive. The page on disk still has the old value 5 because it was never flushed, so recovery redoes the update with the new value: C = 9.",
+      "why": {
+        "A": "Leaving 5 would lose a committed change and break durability.",
+        "B": "Correct: redo writes the new value of a committed transaction.",
+        "C": "Redo writes the stored new value; it does not add the values.",
+        "D": "4 is the difference between new and old; redo writes values, not deltas."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "The log below ends with a crash. What is X after recovery redoes committed work and undoes uncommitted work?",
+      "code": "<T1, start>\n<T1, X, 10, 20>\n<T1, commit>\n<T2, start>\n<T2, X, 20, 35>\n--- crash ---",
+      "lang": null,
+      "options": {
+        "A": "35",
+        "B": "10",
+        "C": "20",
+        "D": "15"
+      },
+      "answer": "C",
+      "explanation": "T1 committed, so X = 20 must be kept (redo writes 20). T2 did not commit, so its change is undone with its old value, which is also 20. Either order gives X = 20, the value left by the last committed transaction.",
+      "why": {
+        "A": "35 is T2's uncommitted value, which recovery must remove.",
+        "B": "10 would also undo T1, but T1 committed and must survive.",
+        "C": "Correct: T1's committed value 20 is kept and T2's change is undone.",
+        "D": "15 is T2's change amount; recovery writes stored values, not differences."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "At 15:42:10 an admin drops the payments table by mistake. A full backup was taken at 01:00 and logs are archived continuously. The team does point-in-time recovery to 15:42:09. What is the main side effect?",
+      "options": {
+        "A": "The restored payments table holds only the rows present at the 01:00 backup",
+        "B": "Every table loses all changes made after 01:00, not only payments",
+        "C": "Archived logs cannot be replayed past a DROP, so the table stays lost",
+        "D": "Valid changes committed after 15:42:09 are missing and must be re-applied"
+      },
+      "answer": "D",
+      "explanation": "PITR restores the full backup and replays the log up to the chosen moment, so the whole database is as it was at 15:42:09, including payments. But good work committed after that moment (new orders, other updates) is not in the restored copy and must be re-applied separately, for example from the remaining log or by re-entry.",
+      "why": {
+        "A": "The log replay brings payments forward to 15:42:09, not just to 01:00.",
+        "B": "Changes up to 15:42:09 are replayed for every table; only later work is missing.",
+        "C": "The replay stops just before the DROP, so the DROP is never applied.",
+        "D": "Correct: stopping the replay at 15:42:09 also leaves out later good work."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A database takes a full backup every night at 01:00 and archives the log every 15 minutes to another site. The site is destroyed. What is the worst-case data loss, and does it meet an RPO of 30 minutes?",
+      "options": {
+        "A": "Up to 15 minutes; it meets the RPO",
+        "B": "Up to 24 hours; it misses the RPO",
+        "C": "Up to 30 minutes; it just misses the RPO",
+        "D": "Up to 45 minutes; it misses the RPO"
+      },
+      "answer": "A",
+      "explanation": "Recovery restores the last full backup and replays every archived log segment. The only changes lost are those made since the last 15-minute archive, so the worst case is 15 minutes. 15 is less than 30, so the RPO is met.",
+      "why": {
+        "A": "Correct: only the changes since the last archived segment are lost, at most 15 minutes.",
+        "B": "This ignores the archived logs, which carry the changes made after 01:00.",
+        "C": "The archive interval, not the RPO, decides the loss; 15 minutes is under 30.",
+        "D": "The interval is not added to the RPO; the worst case is one interval."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A small business takes only a nightly full backup at 01:00 and keeps no archived logs. The disk fails at 23:30 the same day. How much data is lost?",
+      "options": {
+        "A": "1 hour 30 minutes of changes",
+        "B": "22 hours 30 minutes of changes",
+        "C": "24 hours of changes",
+        "D": "23 hours 30 minutes of changes"
+      },
+      "answer": "B",
+      "explanation": "The newest usable copy is from 01:00. Everything changed between 01:00 and 23:30 is lost: 23:30 - 01:00 = 22 hours 30 minutes. With no log archive, nothing can bring the backup forward.",
+      "why": {
+        "A": "This counts the time from 23:30 to the next backup at 01:00, not the lost work.",
+        "B": "Correct: from 01:00 to 23:30 is 22 hours 30 minutes.",
+        "C": "24 hours is the backup interval, the worst case only if failure is just before 01:00.",
+        "D": "This counts from midnight instead of from the 01:00 backup."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A restore plan: restore the full backup (90 min), apply three incrementals (20 min each), then run integrity checks (15 min). The RTO is 3 hours. What is the total time, and is the RTO met?",
+      "options": {
+        "A": "2 h 05 min; the RTO is met",
+        "B": "3 h 15 min; the RTO is missed",
+        "C": "2 h 45 min; the RTO is met",
+        "D": "1 h 45 min; the RTO is met"
+      },
+      "answer": "C",
+      "explanation": "Total = 90 + 3 x 20 + 15 = 90 + 60 + 15 = 165 minutes = 2 h 45 min. That is within the 3-hour RTO.",
+      "why": {
+        "A": "2 h 05 min counts only one incremental (90 + 20 + 15 = 125 minutes).",
+        "B": "3 h 15 min runs the 15-minute check after every incremental: 90 + 3 x 35.",
+        "C": "Correct: 90 + 60 + 15 = 165 minutes, under 180.",
+        "D": "1 h 45 min leaves out the 60 minutes of incrementals (90 + 15)."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A 4 TB database changes about 50 GB a day. The nightly backup window is only one hour, and a full backup takes about ten hours. Which plan fits best?",
+      "options": {
+        "A": "Nightly full backups taken during the one-hour window",
+        "B": "Monthly cold backups with the database shut down",
+        "C": "Weekly logical dumps of every table as SQL statements",
+        "D": "Weekly full on the weekend, nightly incrementals"
+      },
+      "answer": "D",
+      "explanation": "A full backup cannot fit in one hour, so it must move to the weekend. Nightly incrementals copy only that day's 50 GB, the smallest and fastest option, so they fit the window. The cost is a longer restore (full plus every incremental).",
+      "why": {
+        "A": "A ten-hour full backup cannot finish in a one-hour window.",
+        "B": "Monthly backups risk losing up to a month of data, and cold means downtime.",
+        "C": "A logical dump of 4 TB is even slower than a physical full backup.",
+        "D": "Correct: small nightly incrementals fit the window; the long full runs weekly."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A clinic's database is restored rarely, but when it is, staff want the fewest steps. The nightly window is wide enough for a moderate backup but not for a full one. Which plan suits it?",
+      "options": {
+        "A": "Weekly full plus nightly differentials",
+        "B": "Weekly full plus nightly incrementals",
+        "C": "Monthly full plus nightly incrementals",
+        "D": "Weekly full plus a monthly differential"
+      },
+      "answer": "A",
+      "explanation": "Differentials let a restore use just two sets: the last full and the latest differential. They are bigger than incrementals, but the window allows a moderate backup. Incrementals would mean applying a long chain in order, which is what the clinic wants to avoid.",
+      "why": {
+        "A": "Correct: restore = last full + latest differential, only two steps.",
+        "B": "Incrementals mean restoring the full plus every incremental in order.",
+        "C": "A monthly full makes the incremental chain up to a month long.",
+        "D": "A monthly differential would leave weeks of changes uncovered."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "A buggy DBMS wrote page P, holding an uncommitted change by T4, to disk before writing T4's log record. The system then crashed. What problem does recovery face?",
+      "options": {
+        "A": "It cannot redo T4's change because the new value was never logged",
+        "B": "It cannot undo T4's change because the old value was never logged",
+        "C": "It must restore a backup because page P is now physically damaged",
+        "D": "It has no problem, because uncommitted pages are discarded at restart"
+      },
+      "answer": "B",
+      "explanation": "This breaks the first half of the WAL rule. T4 did not commit, so its change on P must be undone, but undo needs the old value from the log record, which never reached disk. The database is left with a half-done change and atomicity is broken.",
+      "why": {
+        "A": "T4 did not commit, so it is never redone; the issue is undo.",
+        "B": "Correct: without the logged old value, the change on disk cannot be reversed.",
+        "C": "The page is readable; it just holds a value that should not be there.",
+        "D": "The DBMS cannot tell which values on disk are uncommitted without the log."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "A DBMS replies \"committed\" to the user while T5's commit record is still only in the log buffer in memory. A power cut follows a moment later. What happens to T5 during recovery?",
+      "options": {
+        "A": "It is redone, because the user was already told it committed",
+        "B": "It is kept as is, because its data pages were in memory",
+        "C": "It is undone, so the user's confirmed change is lost",
+        "D": "It is marked in doubt until an administrator decides its fate"
+      },
+      "answer": "C",
+      "explanation": "Recovery decides by what is in the log on disk. With no commit record on disk, T5 looks unfinished, so it is undone. The user was told the change was saved, so durability is broken. That is why WAL requires the commit record on disk before COMMIT is acknowledged.",
+      "why": {
+        "A": "Recovery cannot know what the user was told; it only sees the log on disk.",
+        "B": "Memory was wiped by the power cut, so nothing in it survives.",
+        "C": "Correct: no commit record on disk means recovery treats T5 as a loser.",
+        "D": "In-doubt states belong to distributed two-phase commit, not a single server."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Sunday full backup; incrementals Monday, Tuesday and Wednesday nights; no log archive. The disk fails Thursday. Tuesday's backup file is found to be corrupt. What is the newest state that can be restored correctly?",
+      "options": {
+        "A": "The state at Wednesday night's backup",
+        "B": "The state at Sunday night's backup",
+        "C": "The state at Tuesday night's backup",
+        "D": "The state at Monday night's backup"
+      },
+      "answer": "D",
+      "explanation": "Incrementals form a chain: Wednesday's file holds only the changes since Tuesday's backup, so it cannot be applied correctly without Tuesday's. The chain breaks at Tuesday, so the newest correct state is Sunday full + Monday incremental.",
+      "why": {
+        "A": "Wednesday's incremental depends on Tuesday's changes being present.",
+        "B": "Monday's incremental is fine, so you can get one day further than Sunday.",
+        "C": "Tuesday's file is the corrupt one, so its state cannot be rebuilt.",
+        "D": "Correct: the chain is intact up to Monday, then breaks at Tuesday."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Same week, but with differentials: Sunday full; differentials Monday, Tuesday and Wednesday nights; no log archive. Tuesday's differential is corrupt and the disk fails Thursday. What can be restored?",
+      "options": {
+        "A": "Sunday full + Wednesday differential: nothing extra is lost",
+        "B": "Sunday full + Monday differential: Tuesday onward is lost",
+        "C": "Only Sunday's full backup: every differential is now unusable",
+        "D": "Nothing at all, because one file in the set is now corrupt"
+      },
+      "answer": "A",
+      "explanation": "Each differential is measured from Sunday's full backup, not from the previous differential. Wednesday's differential already holds every change since Sunday, so Tuesday's file is not needed. The restore is Sunday full + Wednesday differential, the same as if Tuesday's file were fine.",
+      "why": {
+        "A": "Correct: differentials depend only on the full backup, not on each other.",
+        "B": "That is the incremental chain problem; differentials do not chain.",
+        "C": "Monday's and Wednesday's differentials are still valid on their own.",
+        "D": "The full backup and the other differentials are untouched."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A DBA takes a physical hot backup by copying data files while users keep updating rows. What else must be kept so the copy can be restored to a consistent state?",
+      "options": {
+        "A": "A list of the users who were connected during the copy",
+        "B": "The log records written while the copy was being taken",
+        "C": "A second copy of the data files taken an hour later",
+        "D": "The query plans used by transactions during the copy"
+      },
+      "answer": "B",
+      "explanation": "During a hot backup, some pages are copied before a change and others after, so the files alone may be inconsistent. The DBMS keeps the log written during the backup; on restore, replaying it brings every page to the same moment, making the copy consistent.",
+      "why": {
+        "A": "Knowing who was connected does not fix pages copied at different moments.",
+        "B": "Correct: replaying the log from the backup period makes the copy consistent.",
+        "C": "A second copy would be inconsistent in the same way as the first.",
+        "D": "Query plans describe how data was read; they hold no changed values."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "item(id, updated_at) has rows (1, '2026-11-30 22:00'), (2, '2026-12-01 03:15'), (3, '2026-11-29 10:00'), (4, '2026-12-01 23:59'), (5, '2026-12-02 00:30'). The last backup of any type finished at '2026-12-01 01:00'. This SQL query picks rows for tonight's incremental. Which ids does it return?",
+      "code": "SELECT id FROM item\nWHERE updated_at > '2026-12-01 01:00'\nORDER BY id;",
+      "lang": "sql",
+      "options": {
+        "A": "1, 2, 4, 5",
+        "B": "4, 5",
+        "C": "2, 4, 5",
+        "D": "1, 3"
+      },
+      "answer": "C",
+      "explanation": "An incremental copies rows changed since the last backup of any type. The text timestamps compare in date order, so rows after '2026-12-01 01:00' are 2 (03:15 on 1 Dec), 4 (23:59 on 1 Dec) and 5 (00:30 on 2 Dec). Rows 1 and 3 changed before that backup.",
+      "why": {
+        "A": "Row 1 changed at 22:00 on 30 Nov, before the last backup finished.",
+        "B": "Row 2 changed at 03:15 on 1 Dec, which is after 01:00 that day.",
+        "C": "Correct: only ids 2, 4 and 5 changed after 2026-12-01 01:00.",
+        "D": "These are the rows the WHERE clause excludes, not the ones it keeps."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "stock(id, updated_at) has rows (1, '2026-11-30 22:00'), (2, '2026-12-01 03:15'), (3, '2026-11-28 10:00'), (4, '2026-12-01 23:59'), (5, '2026-11-29 08:00'). backup_history has FULL backups finished at '2026-11-22 01:00' and '2026-11-29 01:00', and INCR backups at '2026-11-30 01:00' and '2026-12-01 01:00'. What does this SQL query return?",
+      "code": "SELECT COUNT(*) FROM stock\nWHERE updated_at > (SELECT MAX(finished)\n                    FROM backup_history\n                    WHERE type = 'FULL');",
+      "lang": "sql",
+      "options": {
+        "A": "2",
+        "B": "5",
+        "C": "3",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "The subquery finds the most recent full backup: MAX of '2026-11-22 01:00' and '2026-11-29 01:00' is '2026-11-29 01:00'. Rows changed after it are 1, 2, 4 and 5 (row 3 changed on 28 Nov), so COUNT(*) = 4. Measuring from the last full backup is what a differential does.",
+      "why": {
+        "A": "2 counts from the last backup of any type (1 Dec), which an incremental would use.",
+        "B": "5 counts from the older full backup on 22 Nov; MAX picks the newer one.",
+        "C": "3 counts from the 30 Nov incremental, but the WHERE keeps only type FULL.",
+        "D": "Correct: four rows changed after the latest full backup on 29 Nov."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "The log below ends with a crash. Using the last checkpoint, which transactions are redone and which are undone?",
+      "code": "<T1, start>\n<T1, commit>\n<T2, start>\n<T3, start>\n<checkpoint {T2, T3}>\n<T2, commit>\n<T4, start>\n<T4, commit>\n<T5, start>\n--- crash ---",
+      "lang": null,
+      "options": {
+        "A": "Redo T2 and T4; undo T3 and T5",
+        "B": "Redo T1, T2 and T4; undo T3 and T5",
+        "C": "Redo T4 only; undo T2, T3 and T5",
+        "D": "Redo T2 and T4; undo T5 only"
+      },
+      "answer": "A",
+      "explanation": "T1 committed before the checkpoint, so its pages are already on disk: nothing to do. T2 (active at the checkpoint) and T4 (started after it) both committed before the crash: redo. T3 (active at the checkpoint) and T5 (started after it) never committed: undo.",
+      "why": {
+        "A": "Correct: winners after the checkpoint are redone; every loser is undone.",
+        "B": "T1 committed before the checkpoint, so its changes are already on disk.",
+        "C": "T2 committed before the crash, so it is a winner even though it began before the checkpoint.",
+        "D": "T3 was active at the checkpoint and never committed, so it must be undone too."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "A DBMS uses deferred update. The log below ends with a crash. What does recovery do with T2's log records?",
+      "code": "<T1, start>\n<T1, A, 40>\n<T1, commit>\n<T2, start>\n<T2, B, 70>\n--- crash ---",
+      "lang": null,
+      "options": {
+        "A": "Undoes them by writing B's old value from the log",
+        "B": "Ignores them, since B on disk was never changed",
+        "C": "Redoes them, so B is set to 70 like T1's A",
+        "D": "Stops recovery and asks for a backup restore"
+      },
+      "answer": "B",
+      "explanation": "Under deferred update, a transaction's changes are written to the database only after it commits, so the log needs only new values. T1 committed: redo A = 40. T2 never committed, so B on disk was never touched; recovery simply ignores T2's records. There is no old value to undo with, and none is needed.",
+      "why": {
+        "A": "Deferred update never needs undo, and this log holds no old values anyway.",
+        "B": "Correct: an uncommitted transaction never wrote to disk under deferred update.",
+        "C": "Only committed transactions are redone; T2 has no commit record.",
+        "D": "A crash with an intact disk needs only the log, never a backup."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "T5 did not commit. A faulty recovery routine undoes T5 by applying the log records from first to last instead of last to first. What final value of Q does it produce, and what is correct?",
+      "code": "<T5, start>\n<T5, Q, 5, 10>\n<T5, Q, 10, 15>\n--- crash ---",
+      "lang": null,
+      "options": {
+        "A": "Faulty gives 5; correct is 10",
+        "B": "Faulty gives 15; correct is 5",
+        "C": "Faulty gives 10; correct is 5",
+        "D": "Faulty gives 10; correct is 15"
+      },
+      "answer": "C",
+      "explanation": "Forwards: the first record writes Q = 5, then the second writes Q = 10, leaving 10, a value T5 itself created. Backwards (correct): the second record writes Q = 10, then the first writes Q = 5, leaving the value before T5 started. Undo must reverse changes in the opposite order they were made.",
+      "why": {
+        "A": "This swaps them: the backward pass is the one that ends with the original value 5.",
+        "B": "Undo writes old values only, so 15 is never written by either pass.",
+        "C": "Correct: the forward pass ends on the second record's old value, 10; backward ends on 5.",
+        "D": "T5 is uncommitted, so the correct result removes all of T5's changes, not keep 15."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "The system crashes again halfway through redoing the log. On restart, recovery redoes the same records from the start. Why does this not corrupt the data?",
+      "options": {
+        "A": "Redo first checks that each item still holds its stored old value",
+        "B": "The second crash rolls back whatever the first redo had written",
+        "C": "Redo records are deleted from the log once they have been applied",
+        "D": "Redo writes stored new values, so repeating it gives the same result"
+      },
+      "answer": "D",
+      "explanation": "A redo record says 'set X to 80', not 'add 30 to X'. Writing 80 once or several times leaves X = 80. This property, idempotence, means recovery can safely start over after a crash during recovery. (ARIES also uses page LSNs to skip updates already on a page, but the basic safety comes from writing values, not deltas.)",
+      "why": {
+        "A": "Redo does not compare old values; it overwrites with the new value.",
+        "B": "A crash does not reverse disk writes; partly redone pages simply stay as they are.",
+        "C": "Log records are kept until they are no longer needed for recovery or backups.",
+        "D": "Correct: writing a fixed value is idempotent, so repeating it is harmless."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "During the ARIES redo pass, which logged updates are reapplied?",
+      "options": {
+        "A": "Updates of every transaction, losers included",
+        "B": "Updates of committed transactions only",
+        "C": "Updates of uncommitted transactions only",
+        "D": "Updates written after the redo pass starts"
+      },
+      "answer": "A",
+      "explanation": "ARIES 'repeats history': it reapplies every logged update from the redo starting point, whether its transaction committed or not, so the database is exactly as it was at the crash. Then the undo pass rolls back the losers, writing compensation log records as it goes.",
+      "why": {
+        "A": "Correct: ARIES repeats history for all transactions, then undoes losers.",
+        "B": "Redoing only winners is the simpler textbook scheme, not ARIES.",
+        "C": "Winners' updates are needed too, or committed work would be lost.",
+        "D": "The redo pass replays records written before the crash, not during recovery."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "At 11:20 a developer runs an UPDATE without WHERE that sets every price to 0, and commits. An asynchronous replica applies it within seconds. Nightly full backups and continuous log archiving exist. What is the best recovery?",
+      "options": {
+        "A": "Fail over to the replica, since it may not yet have received the UPDATE",
+        "B": "Restore the full backup and replay archived logs to just before 11:20",
+        "C": "Run crash recovery so the log undoes the committed UPDATE automatically",
+        "D": "Restore the full backup alone and accept losing all work since last night"
+      },
+      "answer": "B",
+      "explanation": "The UPDATE committed, so crash recovery treats it as valid and keeps it, and the replica has already copied it. Point-in-time recovery restores the full backup and replays archived logs up to the moment before 11:20, getting back every change except the mistake. Good work after 11:20 then has to be re-applied.",
+      "why": {
+        "A": "An asynchronous replica lags only seconds, so it already holds the zero prices.",
+        "B": "Correct: PITR stops the replay just before the bad UPDATE.",
+        "C": "Crash recovery only undoes uncommitted work; this UPDATE was committed.",
+        "D": "The full backup alone throws away the whole morning's good changes."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A primary sends changes to an asynchronous replica that is usually about 30 seconds behind. The primary's site is destroyed and the team fails over to the replica. What is the likely data loss?",
+      "options": {
+        "A": "No data at all, as with a synchronous replica",
+        "B": "Everything since the last full backup",
+        "C": "Up to about 30 seconds of commits",
+        "D": "Only transactions that were still uncommitted"
+      },
+      "answer": "C",
+      "explanation": "An asynchronous replica confirms nothing before the primary commits, so commits made in the last ~30 seconds may never have reached it. After failover, those are lost: the effective RPO is about the replication lag. A synchronous replica waits for confirmation and would lose about nothing.",
+      "why": {
+        "A": "Zero loss needs synchronous replication, which waits for the replica to confirm.",
+        "B": "The replica holds almost everything; only the lag is missing.",
+        "C": "Correct: the replica is missing whatever it had not yet received, about 30 s.",
+        "D": "Committed transactions in the lag window are also lost, not just uncommitted ones."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Which backup plan satisfies the 3-2-1 rule?",
+      "options": {
+        "A": "Live DB, a mirrored disk in the server, a NAS in the same room",
+        "B": "Live DB, one encrypted copy kept in a cloud storage bucket",
+        "C": "Live DB, three copies on one USB drive kept at the CEO's home",
+        "D": "Live DB, a nightly tape copy on site, a weekly cloud copy"
+      },
+      "answer": "D",
+      "explanation": "3-2-1 needs three copies, on two different media, with one off-site. Live database + tape + cloud is three copies, uses disk, tape and cloud storage, and the cloud copy is off-site. The others miss a part: no off-site copy, only two copies, or a single device.",
+      "why": {
+        "A": "Everything is in one room, so there is no off-site copy.",
+        "B": "Live database plus one cloud copy is only two copies.",
+        "C": "All three backups are on one device, so it fails the two-media part.",
+        "D": "Correct: three copies, different media, and the cloud copy is off-site."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A DBA is told to take checkpoints every 30 seconds instead of every 15 minutes. What is the main trade-off?",
+      "options": {
+        "A": "Faster crash recovery, but more disk writes during normal work",
+        "B": "Smaller backup files, but slower restores after media failure",
+        "C": "Less log space used, but transactions can no longer be undone",
+        "D": "Faster commits, but committed data is more likely to be lost"
+      },
+      "answer": "A",
+      "explanation": "Each checkpoint flushes dirty pages, so with frequent checkpoints recovery has little log to process after a crash. The cost is extra I/O during normal operation, as pages are written more often. Checkpoints do not change backup size, undo ability or durability.",
+      "why": {
+        "A": "Correct: less log to replay after a crash, more page writes before it.",
+        "B": "Checkpoints affect crash recovery, not the size or speed of backups.",
+        "C": "Undo information is still logged; checkpoints do not remove the ability to undo.",
+        "D": "Commits wait on the log either way, and durability is unchanged."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Logs are produced at 2 GB per hour and can be replayed at 10 GB per hour. The last full backup is 30 hours old and takes 2 hours to restore. The RTO is 4 hours. What is the total recovery time, and is the RTO met?",
+      "options": {
+        "A": "5 hours; the RTO is missed",
+        "B": "8 hours; the RTO is missed",
+        "C": "6 hours; the RTO is missed",
+        "D": "32 hours; the RTO is missed"
+      },
+      "answer": "B",
+      "explanation": "Log to replay = 30 h x 2 GB/h = 60 GB. Replay time = 60 / 10 = 6 hours. Total = 2 h restore + 6 h replay = 8 hours, which is more than the 4-hour RTO. More frequent full or differential backups would shorten the replay.",
+      "why": {
+        "A": "5 hours uses 30 / 10 = 3 hours of replay, forgetting the 2 GB per hour.",
+        "B": "Correct: 2 + (30 x 2) / 10 = 2 + 6 = 8 hours.",
+        "C": "6 hours is the replay alone; the 2-hour restore must be added to it.",
+        "D": "32 hours replays the log in real time (30 h) instead of at 10 GB per hour."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Restoring a full backup takes 120 minutes, and applying each incremental takes 15 minutes. A failure needs the full backup plus six incrementals. How long does the restore take?",
+      "options": {
+        "A": "2 h 15 min",
+        "B": "3 h 45 min",
+        "C": "3 h 30 min",
+        "D": "2 h 30 min"
+      },
+      "answer": "C",
+      "explanation": "Total = 120 + 6 x 15 = 120 + 90 = 210 minutes = 3 h 30 min.",
+      "why": {
+        "A": "This adds only one incremental (120 + 15 = 135 minutes).",
+        "B": "This counts seven incrementals (120 + 105 = 225 minutes).",
+        "C": "Correct: 120 + 90 = 210 minutes.",
+        "D": "This adds only two incrementals (120 + 30 = 150 minutes)."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A server stores both the data files and the transaction log on the same single disk. Backups run nightly. That disk fails at 16:00. What does this design cost, and what fixes it?",
+      "options": {
+        "A": "Nothing is lost, because crash recovery redoes all of today's commits",
+        "B": "Only uncommitted work is lost; adding more frequent checkpoints fixes it",
+        "C": "The backup cannot be read; take cold backups instead of hot backups",
+        "D": "Today's work since the backup is lost; keep the log on a separate disk"
+      },
+      "answer": "D",
+      "explanation": "When the disk fails, the log of today's changes goes with the data. The backup restores last night's state, but there is no log to roll it forward, so everything since the backup is lost. Putting the log (and its archive) on a separate disk lets you restore the backup and replay today's changes.",
+      "why": {
+        "A": "Crash recovery needs the log, and the log was on the failed disk.",
+        "B": "Committed work since the backup is lost too; checkpoints do not help with media loss.",
+        "C": "The backup is elsewhere and fine; the missing piece is today's log.",
+        "D": "Correct: the log died with the data, so nothing can bring the backup forward."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A 2 TB data warehouse is loaded once each night and only read during the day. The team wants the simplest backup that is consistent without any log replay. Downtime of a few minutes at 03:00 is fine. Which approach fits?",
+      "options": {
+        "A": "A storage snapshot or cold backup taken with the database briefly stopped",
+        "B": "A hot physical backup copied file by file while users run reports",
+        "C": "A logical SQL dump of every table run during working hours",
+        "D": "Hourly incrementals with continuous log archiving all day long"
+      },
+      "answer": "A",
+      "explanation": "With the database briefly stopped (or quiesced for a snapshot), nothing changes during the copy, so it is consistent on its own and needs no log replay. The warehouse changes only at night, so one backup after the load captures everything. A hot backup needs the log to be made consistent, and hourly backups are pointless for data that does not change during the day.",
+      "why": {
+        "A": "Correct: a stopped database gives a self-consistent copy; the short downtime is allowed.",
+        "B": "A hot file copy needs the log from the copy period to become consistent.",
+        "C": "A 2 TB dump is slow, and running it during the day adds load for no gain.",
+        "D": "Nothing changes during the day, so hourly backups only add cost."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "The log below ends with a crash. After recovery, what are A, B and C?",
+      "code": "<T1, start>\n<T1, A, 100, 150>\n<T1, commit>\n<T2, start>\n<T2, B, 40, 60>\n<checkpoint {T2}>\n<T3, start>\n<T3, A, 150, 120>\n<T2, C, 7, 9>\n<T2, commit>\n<T4, start>\n<T4, B, 60, 90>\n--- crash ---",
+      "lang": null,
+      "options": {
+        "A": "A = 120, B = 90, C = 9",
+        "B": "A = 150, B = 60, C = 9",
+        "C": "A = 100, B = 40, C = 7",
+        "D": "A = 150, B = 90, C = 9"
+      },
+      "answer": "B",
+      "explanation": "T1 committed before the checkpoint: nothing to do. T2 committed after it: redo B = 60 and C = 9. T3 and T4 never committed: undo backwards, B = 60 (T4's old value) and A = 150 (T3's old value). Final A = 150, B = 60, C = 9, the values left by the committed transactions T1 and T2.",
+      "why": {
+        "A": "These are the last values written, including uncommitted T3 and T4.",
+        "B": "Correct: only T1 and T2 committed, so their values remain.",
+        "C": "This undoes the committed transactions T1 and T2 as well.",
+        "D": "B = 90 is T4's uncommitted value, which must be undone."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Nightly backups of a hospital database are copied, unencrypted, to a cloud bucket that the whole IT team can read. Which risk does this create, and what reduces it?",
+      "options": {
+        "A": "Backups may be too large for the bucket; compress them before uploading",
+        "B": "Restores may be slow from the cloud; keep an extra copy on a local disk",
+        "C": "A leaked backup exposes every patient record; encrypt it and limit access",
+        "D": "The cloud copy breaks the 3-2-1 rule; keep every backup inside the building"
+      },
+      "answer": "C",
+      "explanation": "A backup holds all the data in one file, so anyone who can read it can read every record, without any of the database's access controls. Encrypting backups and restricting who can read them (least privilege) reduces this. Off-site cloud storage is good for 3-2-1; the problem is how it is protected.",
+      "why": {
+        "A": "Size is an operational issue; the scenario's risk is who can read the data.",
+        "B": "Restore speed matters for RTO, but the open, unencrypted bucket is a security risk.",
+        "C": "Correct: an unprotected backup is a full data breach waiting to happen.",
+        "D": "An off-site copy is what 3-2-1 asks for; the cloud location itself is fine."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A trading platform needs an RPO near zero and an RTO under one minute, and must also survive an admin's mistaken mass DELETE. Which design meets all three?",
+      "options": {
+        "A": "Asynchronous standby with manual failover and no separate backups",
+        "B": "Nightly full backups with continuous archiving of the transaction log",
+        "C": "RAID 10 storage on the primary server with hourly storage snapshots",
+        "D": "Synchronous standby with automatic failover, plus backups and log archive"
+      },
+      "answer": "D",
+      "explanation": "A synchronous standby confirms every commit before the primary acknowledges it (RPO about 0), and automatic failover brings service back in seconds (RTO under a minute). But the standby would copy a mass DELETE, so backups plus archived logs are still needed for point-in-time recovery from human error.",
+      "why": {
+        "A": "Async can lose the last seconds of commits, manual failover is slow, and nothing covers the DELETE.",
+        "B": "Restoring a backup and replaying logs takes far longer than one minute.",
+        "C": "RAID survives a disk failure but not a server or site loss, and hourly snapshots miss the RPO.",
+        "D": "Correct: the standby covers RPO and RTO; backups and logs cover human error."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "T1 and T2 run at the same time. T1 commits; T2 is still active when the server loses power. Both had changed different rows on the same data page, and that page was flushed to disk before the crash. What must recovery do with that page?",
+      "options": {
+        "A": "Undo T2's row change on it and keep T1's committed change",
+        "B": "Throw the whole page away and restore it from the last backup",
+        "C": "Keep the page exactly as on disk, since it was already flushed",
+        "D": "Undo both changes, because the page holds uncommitted data"
+      },
+      "answer": "A",
+      "explanation": "Recovery works record by record from the log, not page by page. T2 is a loser, so its change is undone using its logged old value. T1 committed, so its change stays (and is redone if it were missing). A page on disk can hold both committed and uncommitted changes under immediate update.",
+      "why": {
+        "A": "Correct: undo the loser's change only; the winner's change must survive.",
+        "B": "A crash leaves the disk intact; a backup would lose a day of good work.",
+        "C": "Being flushed does not make T2's change committed; it must be undone.",
+        "D": "T1 committed, so undoing its change would break durability."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "A log table log(lsn, txn, kind) holds: (1,T1,start), (2,T1,update), (3,T2,start), (4,T2,update), (5,T1,commit), (6,T3,start), (7,T3,update), (8,T4,start), (9,T3,commit), (10,T4,update). The system crashed after lsn 10. What does this SQL query return?",
+      "code": "SELECT DISTINCT txn FROM log\nWHERE txn NOT IN (SELECT txn FROM log\n                  WHERE kind = 'commit')\nORDER BY txn;",
+      "lang": "sql",
+      "options": {
+        "A": "T1 and T3",
+        "B": "T2 and T4",
+        "C": "T4 only",
+        "D": "T2, T3 and T4"
+      },
+      "answer": "B",
+      "explanation": "The subquery lists the transactions with a commit record: T1 (lsn 5) and T3 (lsn 9). The outer query keeps every other transaction, once each: T2 and T4. These are the losers that crash recovery must undo.",
+      "why": {
+        "A": "T1 and T3 are the committed winners that the NOT IN removes.",
+        "B": "Correct: T2 and T4 have no commit record, so they are the undo list.",
+        "C": "T2 also never committed, even though T1 committed after its update.",
+        "D": "T3 committed at lsn 9, before the crash, so it is not a loser."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "wal(lsn, txn, item, old_v, new_v) holds (1,T1,A,10,20), (2,T2,B,5,8), (3,T1,C,0,6), (4,T3,A,20,25), (5,T2,A,25,30). committed(txn) holds T1 and T3. This SQL query finds, for each item, the value of its last committed update. What does it return?",
+      "code": "SELECT item, new_v FROM wal w\nWHERE txn IN (SELECT txn FROM committed)\n  AND lsn = (SELECT MAX(lsn) FROM wal w2\n             WHERE w2.item = w.item\n               AND w2.txn IN (SELECT txn FROM committed))\nORDER BY item;",
+      "lang": "sql",
+      "options": {
+        "A": "A 30, B 8 and C 6",
+        "B": "A 20 and C 6",
+        "C": "A 25 and C 6",
+        "D": "A 25, B 5 and C 6"
+      },
+      "answer": "C",
+      "explanation": "Only T1 and T3 count. Item A's committed updates are lsn 1 (20) and lsn 4 (25); the last is 25. Item C's only committed update is lsn 3 (6). Item B was changed only by uncommitted T2, so no row is returned for it. These are the values redo leaves; undoing T2 puts A back to 25 and B back to 5.",
+      "why": {
+        "A": "These are the last values written, including uncommitted T2's updates.",
+        "B": "20 is A's first committed value; MAX(lsn) picks the later one from T3.",
+        "C": "Correct: the query returns A = 25 and C = 6; B has no committed update.",
+        "D": "B's recovered value is 5, but the query has no committed row for B to return."
+      },
+      "topic": "Backup and recovery"
+    },
+    {
+      "id": "s11-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "After a mistaken delete, orders(id, amount) holds (1, 500), (2, 300), (5, 900); row 5 was added after the backup. The backup table orders_bak holds (1, 500), (2, 300), (3, 700), (4, 200). What does this SQL script return?",
+      "code": "INSERT INTO orders\n  SELECT * FROM orders_bak\n  WHERE id NOT IN (SELECT id FROM orders);\nSELECT id FROM orders ORDER BY id;",
+      "lang": "sql",
+      "options": {
+        "A": "1, 2, 3, 4",
+        "B": "1, 1, 2, 2, 3, 4, 5",
+        "C": "3, 4, 5",
+        "D": "1, 2, 3, 4, 5"
+      },
+      "answer": "D",
+      "explanation": "The subquery finds the ids already in orders: 1, 2 and 5. From orders_bak, only rows whose id is not in that list are inserted: 3 and 4. orders now holds 1, 2, 3, 4 and 5. The new row 5 is kept and no row is duplicated, which is why the NOT IN filter is used.",
+      "why": {
+        "A": "INSERT adds rows; it does not replace orders with the backup, so row 5 stays.",
+        "B": "The NOT IN filter stops rows 1 and 2 from being inserted a second time.",
+        "C": "Rows 1 and 2 were never removed from orders, so they are still there.",
+        "D": "Correct: rows 3 and 4 come back and the newer row 5 is kept."
+      },
+      "topic": "Backup and recovery"
+    }
+  ]
+}

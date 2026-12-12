@@ -1,0 +1,1462 @@
+{
+  "course": "DB",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s10-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "The same SELECT query is run on a table twice: once before and once after an index is created on the column in its WHERE clause. What changes?",
+      "options": {
+        "A": "Only how fast the rows are found; the rows returned stay the same",
+        "B": "The rows returned, because the index filters out duplicate values",
+        "C": "The number of rows stored, because the index compresses the table",
+        "D": "Nothing at all until the table is rebuilt around the new index"
+      },
+      "answer": "A",
+      "explanation": "An index is an extra lookup structure. It changes the access path (index seek instead of a full scan), so the query reads fewer blocks. The logical answer of a SELECT is fixed by the SQL itself, so the same rows come back with or without the index.",
+      "why": {
+        "A": "Correct: an index changes the access path and speed, never the result.",
+        "B": "Only a UNIQUE index rejects duplicates on insert; no index removes rows from a query's result.",
+        "C": "An index adds storage; it never shrinks or compresses the table's rows.",
+        "D": "A new index is used by the optimiser at once; no rebuild of the table is needed."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Employee(emp_id, name, dept_id, salary) has rows (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, 3, 30000), (105, Hina, 1, 45000). This SQL script runs. What does the SELECT return?",
+      "code": "CREATE INDEX idx_sal ON Employee(salary);\nSELECT COUNT(*) FROM Employee WHERE salary > 45000;",
+      "lang": "sql",
+      "options": {
+        "A": "3",
+        "B": "2",
+        "C": "1",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "The index only speeds up the search; the result is decided by the condition. Salaries greater than 45000 are 50000 (Ali) and 70000 (Sara). 45000 itself is not greater than 45000, so COUNT(*) is 2.",
+      "why": {
+        "A": "3 counts Hina's 45000 too; > is strict, so 45000 is not included.",
+        "B": "Correct: only 50000 and 70000 are strictly greater than 45000.",
+        "C": "An index does not stop at the first match; every matching row is counted.",
+        "D": "5 counts every row, as if the index replaced the WHERE condition."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Why can a table have only one clustered index?",
+      "options": {
+        "A": "The SQL standard limits each table to a single index of any kind",
+        "B": "A clustered index must always be built on the primary key column",
+        "C": "The rows themselves can be stored in only one physical order",
+        "D": "Clustered indexes use hashing, and a table has one hash function"
+      },
+      "answer": "C",
+      "explanation": "A clustered index decides the physical order of the table's rows. Rows can be sorted in only one order at a time, like books on a shelf sorted by author or by title, not both. Any other order needs a separate pointer structure, which is a non-clustered index.",
+      "why": {
+        "A": "Tables can have many indexes; only the clustered kind is limited to one.",
+        "B": "The clustered index is usually on the primary key, but it can be on another column.",
+        "C": "Correct: a clustered index is the physical row order, and there is only one.",
+        "D": "Clustered indexes are sorted structures (usually B+ trees), not hash tables."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A file is stored sorted on its key. What does a sparse index on that key contain?",
+      "options": {
+        "A": "One entry for each row of the file",
+        "B": "One entry for each value that repeats",
+        "C": "One entry for each level of the tree",
+        "D": "One entry for each block of the file"
+      },
+      "answer": "D",
+      "explanation": "A sparse index keeps one entry per block: usually the first key stored in that block and a pointer to the block. Because the file is sorted, the block that holds any key k is the one whose entry is the largest key <= k. A dense index, by contrast, has one entry per row.",
+      "why": {
+        "A": "One entry per row is a dense index.",
+        "B": "Repeated values are not what decides the entries; blocks are.",
+        "C": "Levels belong to a tree's height, not to the entries of a sparse index.",
+        "D": "Correct: sparse means one entry per block (page)."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A file is sorted on roll_no and stored in 500 blocks with 40 rows per block. How many entries does a sparse index on roll_no have?",
+      "options": {
+        "A": "500",
+        "B": "20,000",
+        "C": "40",
+        "D": "12.5"
+      },
+      "answer": "A",
+      "explanation": "A sparse index has one entry per block. The file has 500 blocks, so the index has 500 entries. A dense index would need one per row: 500 x 40 = 20,000 entries.",
+      "why": {
+        "A": "Correct: one entry for each of the 500 blocks.",
+        "B": "20,000 = 500 x 40 is the number of rows, which a dense index would need.",
+        "C": "40 is the number of rows in one block, not the number of blocks.",
+        "D": "12.5 = 500 / 40 has no meaning here, and an index cannot have half an entry."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "In a B+ tree index, where are the pointers to the actual table rows stored?",
+      "options": {
+        "A": "Only in the root node",
+        "B": "Only in the leaf nodes",
+        "C": "In every node, beside each key",
+        "D": "In internal nodes; leaves hold only keys"
+      },
+      "answer": "B",
+      "explanation": "In a B+ tree, internal nodes (including the root) hold only keys and child pointers used for routing. Every data pointer lives in a leaf, and the leaves are linked in key order. Storing data pointers in every node is the plain B-tree, not the B+ tree.",
+      "why": {
+        "A": "The root only routes the search to a child; it holds no row pointers.",
+        "B": "Correct: all data pointers live in the leaves.",
+        "C": "Data pointers in every node describe a plain B-tree, not a B+ tree.",
+        "D": "This reverses the design: internal nodes route, leaves hold the data pointers."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Why are the leaf nodes of a B+ tree linked to each other in key order?",
+      "options": {
+        "A": "So that a deleted key can still be recovered later from the next leaf",
+        "B": "So that the tree stays balanced each time a new key is inserted",
+        "C": "So range scans can read leaf after leaf without returning to the root",
+        "D": "So that equality searches can skip the root and start at any leaf"
+      },
+      "answer": "C",
+      "explanation": "A range query such as BETWEEN 100 AND 200 searches the tree once to find 100, then follows the leaf links to the right until it passes 200. Without the links it would have to climb back up the tree for each next leaf. Balance comes from how splits work, not from the links.",
+      "why": {
+        "A": "Recovering deleted data is the job of the log and backups, not leaf links.",
+        "B": "Balance comes from splitting and merging nodes, not from linking leaves.",
+        "C": "Correct: the links make BETWEEN and ORDER BY scans cheap.",
+        "D": "An equality search still starts at the root; a random leaf tells you nothing."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A B+ tree has a fan-out of 200. What is the largest number of entries a 3-level tree can index?",
+      "options": {
+        "A": "600",
+        "B": "40,000",
+        "C": "1,000,000",
+        "D": "8,000,000"
+      },
+      "answer": "D",
+      "explanation": "Each level multiplies the reach by the fan-out: 200 at level 1, 200 x 200 = 40,000 at level 2, and 200 x 200 x 200 = 8,000,000 at level 3. So a 3-level tree with fan-out 200 can index up to 200^3 = 8,000,000 entries.",
+      "why": {
+        "A": "600 = 200 x 3 adds levels instead of multiplying by the fan-out at each level.",
+        "B": "40,000 = 200^2 is the reach of only 2 levels.",
+        "C": "1,000,000 is 100^3, the textbook example for fan-out 100, not 200.",
+        "D": "Correct: 200^3 = 8,000,000."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A hash index exists on Orders(order_id). Which SQL query can it speed up?",
+      "options": {
+        "A": "SELECT * FROM Orders WHERE order_id = 5001;",
+        "B": "SELECT * FROM Orders WHERE order_id > 5000;",
+        "C": "SELECT * FROM Orders ORDER BY order_id;",
+        "D": "SELECT * FROM Orders WHERE order_id <= 5000;"
+      },
+      "answer": "A",
+      "explanation": "A hash index computes a bucket from the exact key, so it can find order_id = 5001 directly. Neighbouring keys land in unrelated buckets, so the index keeps no sorted order. Ranges (>, <=) and ORDER BY therefore get no help from it.",
+      "why": {
+        "A": "Correct: exact equality is what a hash index is built for.",
+        "B": "> is a range; hashing scatters 5001, 5002, ... into unrelated buckets.",
+        "C": "A hash index stores no key order, so it cannot return rows sorted.",
+        "D": "<= is a range too; only = can be answered by computing a bucket."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "An index exists on Customer(city, age). Which WHERE clause can use it to seek directly to the matching rows?",
+      "options": {
+        "A": "WHERE age > 30",
+        "B": "WHERE city = 'Quetta' AND age > 30",
+        "C": "WHERE age = 30 OR name = 'Ali'",
+        "D": "WHERE name = 'Ali' AND age = 30"
+      },
+      "answer": "B",
+      "explanation": "A composite index is sorted by city first and by age only within each city. A query must fix the leftmost column (city) to seek. city = 'Quetta' AND age > 30 jumps to the Quetta entries, then reads the ages above 30 in order. The other filters do not mention city.",
+      "why": {
+        "A": "age alone is not the leftmost column, so ages are scattered across all cities.",
+        "B": "Correct: it fixes city (leftmost) and then uses age as a range.",
+        "C": "No condition on city, and the OR with name rules out a seek on this index.",
+        "D": "city is missing, so neither name nor age can be used to seek in this index."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "An ordinary B+ tree index exists on Student(name). Which condition can use it to seek?",
+      "options": {
+        "A": "name LIKE '%ad'",
+        "B": "name LIKE '%ma%'",
+        "C": "name LIKE 'Ah%'",
+        "D": "UPPER(name) = 'AHMAD'"
+      },
+      "answer": "C",
+      "explanation": "The index is sorted by the start of each name. 'Ah%' means 'starts with Ah', which is one continuous stretch of the sorted index. A leading % means the match can be anywhere, and UPPER(name) is a value the index does not store, so those need a scan.",
+      "why": {
+        "A": "'%ad' fixes only the end of the name; such names are spread all over the index.",
+        "B": "'%ma%' can match anywhere in the name, so the sort order does not help.",
+        "C": "Correct: a fixed prefix maps to one sorted stretch of the index.",
+        "D": "The index stores name, not UPPER(name), so the function hides the column."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A table has 4 indexes. When one new row is inserted, how many structures must the DBMS change?",
+      "options": {
+        "A": "4",
+        "B": "1",
+        "C": "8",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "The row must be written into the table itself (1), and each of the 4 indexes needs a new entry for it. That is 1 + 4 = 5 structures. This is why every extra index slows down every INSERT.",
+      "why": {
+        "A": "4 counts the indexes but forgets that the table row itself is written too.",
+        "B": "1 is the table only; every index must also get an entry for the new row.",
+        "C": "8 counts two changes per index; an insert adds one entry to each index.",
+        "D": "Correct: the table plus 4 indexes = 5."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In a data warehouse fact table with 50 million rows, which column is the best fit for a bitmap index?",
+      "options": {
+        "A": "payment_status with values paid, pending, refunded",
+        "B": "transaction_id, which is unique for every single row",
+        "C": "customer_email, which is almost unique per customer",
+        "D": "amount, a decimal with thousands of different values"
+      },
+      "answer": "A",
+      "explanation": "A bitmap index keeps one bitmap (one bit per row) for each distinct value. With 3 values that is only 3 bitmaps, and filters can be combined with fast bit operations. A column with millions of distinct values would need millions of bitmaps.",
+      "why": {
+        "A": "Correct: low cardinality (3 values) is exactly what bitmaps suit.",
+        "B": "A unique column would need one bitmap per row: 50 million bitmaps.",
+        "C": "Nearly unique values mean nearly one bitmap per customer, which is huge.",
+        "D": "Thousands of distinct amounts mean thousands of mostly-zero bitmaps."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Users(id, email) is empty. What happens when this SQL script runs?",
+      "code": "CREATE UNIQUE INDEX idx_email ON Users(email);\nINSERT INTO Users VALUES (1, 'a@x.pk');\nINSERT INTO Users VALUES (2, 'b@x.pk');\nINSERT INTO Users VALUES (3, 'a@x.pk');",
+      "lang": "sql",
+      "options": {
+        "A": "All three rows are stored; the index only speeds up searches",
+        "B": "The third INSERT is rejected as a duplicate email",
+        "C": "The third INSERT replaces row 1, which has the same email",
+        "D": "CREATE UNIQUE INDEX fails because the table has no rows yet"
+      },
+      "answer": "B",
+      "explanation": "A UNIQUE index both speeds up searches and enforces that no two rows share the key. Rows 1 and 2 have different emails and are stored. Row 3 repeats 'a@x.pk', so the DBMS raises a uniqueness error and rejects that INSERT.",
+      "why": {
+        "A": "A plain index only speeds up searches; a UNIQUE index also rejects duplicates.",
+        "B": "Correct: the unique index blocks the repeated email 'a@x.pk'.",
+        "C": "A plain INSERT never overwrites an existing row; it fails instead.",
+        "D": "An index can be created on an empty table; it simply starts empty."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A developer runs EXPLAIN on a slow PostgreSQL query and the plan shows 'Seq Scan on orders'. What does this tell them?",
+      "options": {
+        "A": "The query reads orders through its primary-key index in sequence",
+        "B": "orders is clustered, so its rows are read back in sorted key order",
+        "C": "Every row of orders is read; no index is used for this query",
+        "D": "The query is waiting for another session to release its lock first"
+      },
+      "answer": "C",
+      "explanation": "A sequential scan reads the table from start to end and checks every row. It means the optimiser chose no index for this query, either because none fits or because it judged a scan cheaper. An index access would appear as 'Index Scan' or 'Index Only Scan'.",
+      "why": {
+        "A": "Index use shows as 'Index Scan using ...'; Seq Scan means no index at all.",
+        "B": "Seq Scan reads rows in storage order and says nothing about clustering.",
+        "C": "Correct: a sequential scan is a full table scan.",
+        "D": "EXPLAIN shows the access plan, not lock waits."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "In a typical DBMS such as PostgreSQL or MySQL, this script runs. How many indexes does Student have afterwards?",
+      "code": "CREATE TABLE Student(\n  id INT PRIMARY KEY,\n  email VARCHAR(80) UNIQUE,\n  name VARCHAR(60)\n);\nCREATE INDEX idx_name ON Student(name);",
+      "lang": "sql",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "0",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "The DBMS automatically builds an index to enforce PRIMARY KEY (on id) and another to enforce UNIQUE (on email). CREATE INDEX adds a third on name. So there are 3 indexes.",
+      "why": {
+        "A": "1 counts only idx_name; PRIMARY KEY and UNIQUE get indexes automatically.",
+        "B": "2 forgets either the primary key index or the unique index on email.",
+        "C": "Constraints are enforced with indexes, and idx_name is created explicitly.",
+        "D": "Correct: primary key + unique + idx_name = 3."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "An index exists on Orders(order_date). Which WHERE clause lets the index be used to find the orders placed in 2025?",
+      "options": {
+        "A": "order_date >= '2025-01-01' AND order_date < '2026-01-01'",
+        "B": "EXTRACT(YEAR FROM order_date) = 2025 AND order_date IS NOT NULL",
+        "C": "CAST(order_date AS VARCHAR(10)) LIKE '2025%'",
+        "D": "YEAR(order_date) = 2025"
+      },
+      "answer": "A",
+      "explanation": "The index stores order_date values in sorted order. A range on the bare column (from 2025-01-01 up to but not including 2026-01-01) is one continuous stretch of the index. Wrapping the column in EXTRACT, CAST or YEAR means the DBMS must compute the function for every row first.",
+      "why": {
+        "A": "Correct: the column is left bare, so the range maps onto the sorted index.",
+        "B": "EXTRACT is a function on the column; the extra IS NOT NULL does not undo that.",
+        "C": "CAST changes the column into a new value that the index does not store.",
+        "D": "YEAR() is a function on the column, so every row must be computed and checked."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "An index exists on Employee(dept_id, salary). Which SQL query can be answered from the index alone, without reading the table?",
+      "options": {
+        "A": "SELECT name FROM Employee WHERE dept_id = 2;",
+        "B": "SELECT salary FROM Employee WHERE dept_id = 2;",
+        "C": "SELECT * FROM Employee WHERE dept_id = 2;",
+        "D": "SELECT name, salary FROM Employee WHERE salary > 50000;"
+      },
+      "answer": "B",
+      "explanation": "A covering index contains every column the query needs. The first query needs only dept_id (in WHERE) and salary (in SELECT), and both are in the index, so the DBMS can do an index-only scan. Any query that needs name or * must follow pointers to the table.",
+      "why": {
+        "A": "name is not in the index, so each match needs a trip to the table.",
+        "B": "Correct: dept_id and salary are both in the index, so it covers the query.",
+        "C": "* needs every column of the row, which only the table has.",
+        "D": "name is missing from the index, and salary is not its leftmost column."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A table has 1,000,000 rows. Its gender column has 2 distinct values. Using selectivity = distinct values / rows, what is the selectivity of gender?",
+      "options": {
+        "A": "0.5",
+        "B": "2",
+        "C": "0.000002",
+        "D": "500,000"
+      },
+      "answer": "C",
+      "explanation": "Selectivity = distinct values / rows = 2 / 1,000,000 = 0.000002. A value this close to 0 means each value matches a huge share of the table (about half of it here), so a B+ tree index on gender rarely helps. A unique column would score 1.",
+      "why": {
+        "A": "0.5 is the share of rows one value matches, not distinct values / rows.",
+        "B": "2 is just the number of distinct values, before dividing by the rows.",
+        "C": "Correct: 2 / 1,000,000 = 0.000002.",
+        "D": "500,000 is how many rows each value matches, not the selectivity."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "What does it mean that a B+ tree index is balanced?",
+      "options": {
+        "A": "Every node holds exactly the same number of keys",
+        "B": "The two halves of the tree hold the same number of rows",
+        "C": "The root always holds the median key of the whole table",
+        "D": "Every leaf is the same distance from the root"
+      },
+      "answer": "D",
+      "explanation": "Balanced means all leaves are at the same depth. So every search, whatever the key, reads the same number of levels, which keeps the cost O(log n). Nodes can be partly full, and the tree grows taller only when the root splits.",
+      "why": {
+        "A": "Nodes may be partly full; only a minimum fill is required, not equal counts.",
+        "B": "Balance is about leaf depth, not equal row counts on each side.",
+        "C": "Root keys are whatever splits produced; they need not be the median.",
+        "D": "Correct: all leaves at the same depth."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A B+ tree index has a fan-out of 80. What is the minimum number of levels needed to index 600,000 rows?",
+      "options": {
+        "A": "4",
+        "B": "3",
+        "C": "2",
+        "D": "7,500"
+      },
+      "answer": "A",
+      "explanation": "Find the smallest L with 80^L >= 600,000. 80^2 = 6,400 (too small). 80^3 = 512,000 (still below 600,000). 80^4 = 40,960,000 (enough). So 4 levels are needed.",
+      "why": {
+        "A": "Correct: 80^3 = 512,000 < 600,000 <= 80^4.",
+        "B": "80^3 = 512,000 falls just short of 600,000, so 3 levels are not enough.",
+        "C": "80^2 = 6,400 is far below 600,000.",
+        "D": "7,500 = 600,000 / 80 is the number of leaves, not the number of levels."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A B+ tree node fills one 4,096-byte block. Each entry is a 24-byte key plus an 8-byte child pointer. About how many children (the fan-out) can one node have?",
+      "options": {
+        "A": "170",
+        "B": "128",
+        "C": "512",
+        "D": "32"
+      },
+      "answer": "B",
+      "explanation": "Fan-out = block size / (key size + pointer size) = 4,096 / (24 + 8) = 4,096 / 32 = 128. Each entry needs room for both its key and its pointer.",
+      "why": {
+        "A": "170 = 4,096 / 24 counts the key but forgets the 8-byte pointer.",
+        "B": "Correct: 4,096 / 32 = 128.",
+        "C": "512 = 4,096 / 8 counts only the pointer and forgets the key.",
+        "D": "32 is the size of one entry in bytes, not the number of entries."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A table has 2,000,000 rows, 50 rows per block. A lookup through a 3-level B+ tree reads 3 index blocks plus 1 data block. How many block reads do a full table scan and the index lookup take?",
+      "options": {
+        "A": "2,000,000 and 3",
+        "B": "40,000 and 3",
+        "C": "40,000 and 4",
+        "D": "4,000 and 4"
+      },
+      "answer": "C",
+      "explanation": "A full scan reads every block: 2,000,000 / 50 = 40,000 blocks. The index lookup reads 3 index blocks (one per level) and then 1 data block for the row: 4 reads. That is 10,000 times less disk work.",
+      "why": {
+        "A": "A scan reads blocks, not rows, and the lookup also reads the data block.",
+        "B": "The scan figure is right, but fetching the row costs one more read: 3 + 1 = 4.",
+        "C": "Correct: 2,000,000 / 50 = 40,000 blocks, and 3 + 1 = 4 reads.",
+        "D": "2,000,000 / 50 is 40,000, not 4,000."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "This query runs thousands of times a day: SELECT * FROM Ticket WHERE status = 'open' AND created_at > '2025-01-01'. Which index fits it best?",
+      "options": {
+        "A": "(created_at, status)",
+        "B": "(created_at) alone",
+        "C": "a hash index on (created_at, status)",
+        "D": "(status, created_at)"
+      },
+      "answer": "D",
+      "explanation": "Put the equality column first and the range column last. With (status, created_at) the DBMS jumps to the 'open' group, then to the first date after 2025-01-01, and reads one continuous run. With created_at first, the date range covers a huge stretch in which open and closed tickets are mixed.",
+      "why": {
+        "A": "Range first: the date range covers mixed open and closed rows to filter.",
+        "B": "Without status in the index, every ticket after the date is read and filtered.",
+        "C": "A hash index cannot answer the range on created_at at all.",
+        "D": "Correct: equality column first, range column last."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "An index exists on Employee(dept_id, salary). For SELECT name FROM Employee WHERE dept_id = 3 ORDER BY salary, why can the DBMS skip a separate sort step?",
+      "options": {
+        "A": "Within dept 3, the index entries are already in salary order",
+        "B": "The index keeps each department's rows in a separate table",
+        "C": "ORDER BY is ignored whenever any index exists on the table",
+        "D": "A composite index is sorted by salary first, then by dept_id"
+      },
+      "answer": "A",
+      "explanation": "The composite index is sorted by dept_id, and within each dept_id by salary. Reading the dept_id = 3 entries in index order therefore returns them already sorted by salary, so no extra sort is needed.",
+      "why": {
+        "A": "Correct: inside one dept_id value, entries are sorted by the second column.",
+        "B": "An index is one structure; departments are groups inside it, not tables.",
+        "C": "ORDER BY is always honoured; the index only makes it cheap here.",
+        "D": "The order is the reverse: dept_id first, then salary within each dept."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Employee.salary is a monthly salary with an index on it. WHERE salary * 12 > 600000 cannot use the index. Which rewrite returns the same rows and can use the index?",
+      "options": {
+        "A": "WHERE salary >= 50000",
+        "B": "WHERE salary > 50000",
+        "C": "WHERE salary * 12 > 50000",
+        "D": "WHERE salary > 7200000"
+      },
+      "answer": "B",
+      "explanation": "Move the arithmetic to the constant side so the column stays bare: salary * 12 > 600000 means salary > 600000 / 12 = 50000. The comparison stays strict (>), so a salary of exactly 50000 is still excluded.",
+      "why": {
+        "A": ">= wrongly includes a salary of exactly 50000 (50000 x 12 is not > 600000).",
+        "B": "Correct: divide both sides by 12; the column is left bare.",
+        "C": "The column is still inside an expression, and the constant is wrong too.",
+        "D": "7,200,000 = 600,000 x 12 multiplies the constant instead of dividing it."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Enrollment(student_id, course_id) is empty. This SQL script runs. What does the final SELECT return?",
+      "code": "CREATE UNIQUE INDEX idx_enr ON Enrollment(student_id, course_id);\nINSERT INTO Enrollment VALUES (1, 10);\nINSERT INTO Enrollment VALUES (1, 20);\nINSERT INTO Enrollment VALUES (2, 10);\nSELECT COUNT(*) FROM Enrollment;",
+      "lang": "sql",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "An error at the second INSERT"
+      },
+      "answer": "C",
+      "explanation": "A composite UNIQUE index forbids repeating the whole pair (student_id, course_id), not each column on its own. The pairs (1,10), (1,20) and (2,10) are all different, so all three inserts succeed and COUNT(*) is 3.",
+      "why": {
+        "A": "1 treats both columns as separately unique, rejecting rows 2 and 3.",
+        "B": "2 treats student_id alone as unique, rejecting (1, 20).",
+        "C": "Correct: all three pairs are distinct.",
+        "D": "(1, 20) differs from (1, 10) as a pair, so the second INSERT succeeds."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Customer.phone is a VARCHAR column with an index. In many DBMSs, WHERE phone = 3001234567 does a full scan. What is the best fix?",
+      "options": {
+        "A": "Add a second index on phone so the optimiser has a choice",
+        "B": "Change the test to WHERE phone LIKE '%3001234567'",
+        "C": "Wrap the column: WHERE CAST(phone AS BIGINT) = 3001234567",
+        "D": "Compare with a string: WHERE phone = '3001234567'"
+      },
+      "answer": "D",
+      "explanation": "Comparing a text column with a number makes the DBMS convert the stored values, which hides the column from its index (like applying a function to it). Writing the constant as a string keeps both sides text, so the index on phone can be used for a seek.",
+      "why": {
+        "A": "A duplicate index has the same problem; the type mismatch is the cause.",
+        "B": "A leading wildcard stops the index from being used for a seek.",
+        "C": "CAST on the column is exactly the conversion that hides it from the index.",
+        "D": "Correct: matching types keeps the column bare and indexable."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A range query returns 3,000 rows and 60 rows fit in one block. About how many data blocks are read if the index on the searched column is clustered, and at most how many if it is non-clustered?",
+      "options": {
+        "A": "About 50, and up to 3,000",
+        "B": "About 3,000, and about 50",
+        "C": "About 50 in both cases",
+        "D": "About 180,000, and about 50"
+      },
+      "answer": "A",
+      "explanation": "With a clustered index the matching rows are stored next to each other, so they fill about 3,000 / 60 = 50 blocks. With a non-clustered index each matching row can sit in a different block, so the worst case is one block per row: 3,000 blocks.",
+      "why": {
+        "A": "Correct: 3,000 / 60 = 50 clustered; up to one block per row non-clustered.",
+        "B": "This swaps them: clustered rows sit together, so clustered is the cheap case.",
+        "C": "Non-clustered rows are scattered, so they cannot be packed into 50 blocks.",
+        "D": "180,000 = 3,000 x 60 multiplies where it should divide."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In this B+ tree, a key equal to a routing key goes to the right child, and the leaves are linked left to right. For WHERE k BETWEEN 25 AND 85, which keys are returned and how many leaves are read?",
+      "code": "              [ 40 | 80 ]\n         /         |         \\\n [10 20 30] -> [40 55 70] -> [80 90 95]",
+      "lang": null,
+      "options": {
+        "A": "40, 55, 70, 80 using 2 leaves",
+        "B": "30, 40, 55, 70, 80 using 3 leaves",
+        "C": "30, 40, 55, 70, 80 using 2 leaves",
+        "D": "20, 30, 40, 55, 70, 80, 90 using 3 leaves"
+      },
+      "answer": "B",
+      "explanation": "Search for 25: 25 < 40, so go to the left leaf and start at 30 (the first key >= 25). Then follow the links: 30, then 40, 55, 70 in the middle leaf, then 80 in the right leaf. 90 > 85, so stop. Keys 30, 40, 55, 70, 80 from 3 leaves.",
+      "why": {
+        "A": "30 lies in the range 25..85 and sits in the left leaf, so that leaf is read too.",
+        "B": "Correct: the scan starts in the left leaf and ends in the right leaf.",
+        "C": "The keys are right, but they come from all 3 leaves, not 2.",
+        "D": "20 < 25 and 90 > 85, so both lie outside the range."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A table has 5 rows. Its bitmap index gives city = 'Lahore' -> 10110 and plan = 'gold' -> 00111 (bit 1 is row 1). Which rows match WHERE city = 'Lahore' AND plan = 'gold'?",
+      "options": {
+        "A": "Rows 3, 4 and 5",
+        "B": "Rows 1, 3, 4 and 5",
+        "C": "Rows 3 and 4",
+        "D": "Row 5 only"
+      },
+      "answer": "C",
+      "explanation": "AND the bitmaps bit by bit: 10110 AND 00111 = 00110. The 1 bits are in positions 3 and 4, so rows 3 and 4 match both conditions.",
+      "why": {
+        "A": "Row 5 has plan gold but city bit 0, so it fails the city test.",
+        "B": "10111 is the OR of the bitmaps, which matches either condition.",
+        "C": "Correct: 10110 AND 00111 = 00110, which is rows 3 and 4.",
+        "D": "Row 5 is gold but not Lahore, and rows 3 and 4 match both tests."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A bitmap index is built on the region column of a 2,000,000-row table. region has 5 distinct values. How much space do the bitmaps take, ignoring compression?",
+      "options": {
+        "A": "10,000,000 bytes",
+        "B": "250,000 bytes",
+        "C": "400,000 bytes",
+        "D": "1,250,000 bytes"
+      },
+      "answer": "D",
+      "explanation": "There is one bitmap per distinct value, each with one bit per row: 5 x 2,000,000 = 10,000,000 bits. Divide by 8 bits per byte: 10,000,000 / 8 = 1,250,000 bytes (about 1.25 MB).",
+      "why": {
+        "A": "10,000,000 is the number of bits; it was not divided by 8.",
+        "B": "250,000 bytes is one bitmap only; there is one bitmap per region value.",
+        "C": "400,000 = 2,000,000 / 5 divides rows by values, which is meaningless here.",
+        "D": "Correct: 5 x 2,000,000 bits = 10,000,000 bits = 1,250,000 bytes."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Job(status) has 10,000,000 rows: 99.9% are 'done' and 0.1% are 'failed'. A dashboard often runs WHERE status = 'failed'. Is a B+ tree index on status useful for that query?",
+      "options": {
+        "A": "Yes: 'failed' is rare, so the index finds the few rows quickly",
+        "B": "No: status has only two values, so its index is never chosen",
+        "C": "No: a B+ tree index can be built only on unique columns",
+        "D": "Yes, but only when the query also has ORDER BY status"
+      },
+      "answer": "A",
+      "explanation": "What matters is how many rows the searched value matches. 0.1% of 10,000,000 is about 10,000 rows, so the index jumps to them instead of scanning 10 million rows. For status = 'done' (99.9%) the same index would be useless and a scan would win.",
+      "why": {
+        "A": "Correct: selectivity depends on the value searched; 'failed' is rare.",
+        "B": "Low cardinality hurts only common values; a rare value is still selective.",
+        "C": "B+ tree indexes allow duplicates; only a UNIQUE index forbids them.",
+        "D": "ORDER BY is not needed; the WHERE filter alone makes the index worth using."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Orders (10,000 rows) is joined to Customer (100,000 rows) on customer_id with a nested-loop join. Customer has a 3-level B+ tree on customer_id. About how many index block reads does the indexed join need?",
+      "options": {
+        "A": "About 1,000,000,000",
+        "B": "About 30,000",
+        "C": "About 300,000",
+        "D": "About 110,000"
+      },
+      "answer": "B",
+      "explanation": "For each of the 10,000 order rows, the DBMS searches the Customer index once, costing about 3 block reads (one per level): 10,000 x 3 = 30,000. Without the index, it would compare every pair: 10,000 x 100,000 = 1,000,000,000 comparisons.",
+      "why": {
+        "A": "1,000,000,000 is the number of row pairs compared with no index at all.",
+        "B": "Correct: 10,000 lookups x 3 levels = 30,000 reads.",
+        "C": "300,000 = 100,000 x 3 loops over the wrong table: the index is searched once per order.",
+        "D": "110,000 adds the two table sizes, which is not how a nested loop works."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A sensor_log table gets 5,000 inserts per second. Once a day a batch report scans the whole day's rows. The table has 7 indexes. What is the best change?",
+      "options": {
+        "A": "Add an index on every column so the report can choose any of them",
+        "B": "Make all 7 indexes unique so duplicate sensor readings are stopped",
+        "C": "Drop the indexes the report does not use; each slows every insert",
+        "D": "Make every index clustered so new rows go to the end of each one"
+      },
+      "answer": "C",
+      "explanation": "Each insert must update the table and all 7 indexes: 8 structures, 5,000 times a second. The only reader scans a whole day anyway, so most indexes save nothing. Removing unused indexes cuts write cost sharply.",
+      "why": {
+        "A": "More indexes means even more work for every one of the 5,000 inserts a second.",
+        "B": "Unique indexes add checking work and would reject valid repeated readings.",
+        "C": "Correct: on a write-heavy, rarely-read table, unused indexes are pure cost.",
+        "D": "A table can have only one clustered index."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "SELECT name FROM Employee WHERE dept_id = 4 matches 1,200 rows. At most how many table row lookups are needed with a non-clustered index on (dept_id), and how many with a covering index on (dept_id, name)?",
+      "options": {
+        "A": "Up to 1,200 in both cases",
+        "B": "1, then 0",
+        "C": "0, then up to 1,200",
+        "D": "Up to 1,200, then 0"
+      },
+      "answer": "D",
+      "explanation": "With an index on (dept_id) only, the index finds the 1,200 matches, but name is not in it, so each match needs a pointer jump to the table: up to 1,200 lookups. The index on (dept_id, name) holds every column the query uses, so it answers from the index alone: 0 lookups.",
+      "why": {
+        "A": "A covering index contains name, so the table is never visited.",
+        "B": "Each of the 1,200 matches needs its own lookup, not just one.",
+        "C": "This reverses the two cases.",
+        "D": "Correct: non-covering needs one table visit per match; covering needs none."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This Python code mimics a lookup through a sparse index: first_keys holds the first roll_no in blocks 0 to 4 of a sorted file. What does it print?",
+      "code": "import bisect\nfirst_keys = [100, 250, 400, 550, 700]\nkey = 520\nb = bisect.bisect_right(first_keys, key) - 1\nprint(b)",
+      "lang": "python",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "520"
+      },
+      "answer": "A",
+      "explanation": "bisect_right returns the position where 520 would be inserted after any equal keys: 520 falls between 400 and 550, so it returns 3. Subtracting 1 gives 2: block 2 starts at 400, and the next block starts at 550, so roll_no 520 must be in block 2.",
+      "why": {
+        "A": "Correct: the largest first key <= 520 is 400, in block 2.",
+        "B": "3 is bisect_right without the - 1; block 3 starts at 550, which is past 520.",
+        "C": "Block 4 starts at 700, far beyond 520.",
+        "D": "The code prints a block number, not the key it searched for."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A B+ tree leaf holds at most 3 keys and is full: [12 18 27]. Key 21 is inserted. Using the convention that the left leaf keeps the first 2 keys and the right leaf's first key is copied up, what is the result?",
+      "options": {
+        "A": "Left [12 18 21], right [27], and 27 is copied up",
+        "B": "Left [12 18], right [21 27], and 21 is copied up",
+        "C": "Left [12], right [18 21 27], and 18 is moved up",
+        "D": "Left [12 18], right [21 27], and 18 is copied up"
+      },
+      "answer": "B",
+      "explanation": "Put 21 in order: 12 18 21 27 (4 keys, one too many). Split: the left leaf keeps the first 2 keys [12 18], the new right leaf gets [21 27]. The first key of the right leaf, 21, is copied up to the parent as the new routing key.",
+      "why": {
+        "A": "A leaf can hold only 3 keys, but the convention says the left keeps 2.",
+        "B": "Correct: split 12 18 | 21 27 and copy 21 up.",
+        "C": "The left leaf keeps 2 keys, and leaf keys are copied up, not moved.",
+        "D": "The split is right, but the copied key is the right leaf's first key, 21."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A nightly job loads 20 million rows into a table that has 6 indexes, and it takes hours. What usually speeds it up the most?",
+      "options": {
+        "A": "Load rows one at a time so each index stays perfectly balanced",
+        "B": "Add a seventh index on the load timestamp to track progress",
+        "C": "Drop the indexes, load the rows, then rebuild the indexes",
+        "D": "Turn the indexes into hash indexes, which need no updating"
+      },
+      "answer": "C",
+      "explanation": "With the indexes in place, every one of the 20 million inserts must update 6 indexes one entry at a time. Building an index once over all the rows (sorting them in one pass) is much cheaper than 20 million separate updates.",
+      "why": {
+        "A": "B+ trees stay balanced anyway; row-by-row loading is the slow part.",
+        "B": "A seventh index adds even more work to every insert.",
+        "C": "Correct: one bulk rebuild beats millions of single-entry index updates.",
+        "D": "Hash indexes must also be updated on every insert."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Ticket.status is indexed. 2% of rows are 'open', 97% are 'closed' and 1% are 'escalated'. Which condition is the optimiser most likely to answer with the index?",
+      "options": {
+        "A": "WHERE status <> 'escalated'",
+        "B": "WHERE status NOT IN ('open', 'escalated')",
+        "C": "WHERE status <> 'open' AND status <> 'escalated'",
+        "D": "WHERE status = 'escalated'"
+      },
+      "answer": "D",
+      "explanation": "= 'escalated' matches only 1% of rows, so a seek is cheap. The other three conditions all mean 'everything except a small group': they match 97% to 99% of the table, where a full scan is cheaper than following index pointers.",
+      "why": {
+        "A": "<> 'escalated' matches 99% of rows, so a scan is cheaper.",
+        "B": "NOT IN here leaves the 97% 'closed' rows, so a scan wins.",
+        "C": "Two <> tests still keep the 97% 'closed' rows, so a scan wins.",
+        "D": "Correct: an equality test on a rare value is highly selective."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A dense index is built on a 25,000,000-row table. Each entry is a 4-byte key plus an 8-byte row pointer. About how much space does the leaf level take?",
+      "options": {
+        "A": "About 300 MB",
+        "B": "About 100 MB",
+        "C": "About 200 MB",
+        "D": "About 3 GB"
+      },
+      "answer": "A",
+      "explanation": "A dense index has one entry per row. Each entry is 4 + 8 = 12 bytes. 25,000,000 x 12 = 300,000,000 bytes, about 300 MB, for the leaf level alone.",
+      "why": {
+        "A": "Correct: 25,000,000 x 12 bytes = 300,000,000 bytes.",
+        "B": "100 MB counts only the 4-byte keys and forgets the pointers.",
+        "C": "200 MB counts only the 8-byte pointers and forgets the keys.",
+        "D": "3 GB is ten times too large: 300,000,000 bytes is about 300 MB."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A B+ tree with fan-out 100 indexes a table that grows from 800,000 rows to 30,000,000 rows. How does the minimum number of levels change?",
+      "options": {
+        "A": "From 3 to 5",
+        "B": "From 3 to 4",
+        "C": "From 2 to 4",
+        "D": "From 3 to 112"
+      },
+      "answer": "B",
+      "explanation": "800,000: 100^2 = 10,000 is too small, 100^3 = 1,000,000 is enough, so 3 levels. 30,000,000: 100^3 = 1,000,000 is too small, 100^4 = 100,000,000 is enough, so 4 levels. The data grew 37.5 times, but a lookup needs only one more read.",
+      "why": {
+        "A": "100^4 = 100,000,000 already covers 30 million rows, so 5 levels are not needed.",
+        "B": "Correct: 100^3 >= 800,000 and 100^4 >= 30,000,000.",
+        "C": "100^2 = 10,000 cannot index 800,000 rows; that needs 3 levels.",
+        "D": "112 = 3 x 37.5 treats height as growing linearly with rows; it grows logarithmically."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-03",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A table's clustered index is on a randomly generated UUID. Inserts get slower over time and the index uses far more space than expected. What is the most likely cause?",
+      "options": {
+        "A": "UUIDs cannot be compared, so the DBMS stores the rows in no order",
+        "B": "Any clustered index forces a full table rewrite after each insert",
+        "C": "Random keys land in the middle of full pages, causing many page splits",
+        "D": "Random keys unbalance the B+ tree, so some leaves sink much deeper"
+      },
+      "answer": "C",
+      "explanation": "Rows in a clustered index are stored in key order. Random UUIDs make each new row belong somewhere in the middle, often in a page that is already full, so the page must split into two half-empty pages. An ever-increasing key (auto-increment) appends at the end instead.",
+      "why": {
+        "A": "UUIDs compare fine; the problem is where each new key lands.",
+        "B": "Only the affected page changes on an insert, not the whole table.",
+        "C": "Correct: random insertion points cause page splits and half-empty pages.",
+        "D": "A B+ tree is always balanced; splits keep every leaf at the same depth."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "An index exists on Customer(city, age, name). How can it help WHERE city = 'Lahore' AND name = 'Ali'?",
+      "options": {
+        "A": "It seeks on city and name together, simply skipping the age column",
+        "B": "It cannot be used at all, because age is missing from the query",
+        "C": "It seeks on name first, then filters those results by their city",
+        "D": "It seeks on city only; name is then checked within the Lahore entries"
+      },
+      "answer": "D",
+      "explanation": "The leftmost-prefix rule lets the index seek on city. Inside the Lahore entries the order is by age, then name, so names are not in one continuous run unless age is fixed. The DBMS reads the Lahore entries and checks name on each, which still beats a full scan.",
+      "why": {
+        "A": "Name is sorted only within each age, so skipping age breaks the seek on name.",
+        "B": "city is the leading column, so the index can still be used for city.",
+        "C": "name is the third column, so the index cannot start a seek on it.",
+        "D": "Correct: only the leading column city narrows the seek."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "WHERE dept_id = ? AND salary BETWEEN ? AND ? runs thousands of times a minute. No other query filters on salary alone. Which single choice serves it best?",
+      "options": {
+        "A": "One composite index on (dept_id, salary)",
+        "B": "Two separate indexes, on dept_id and on salary",
+        "C": "One composite index on (salary, dept_id)",
+        "D": "One hash index on (dept_id, salary)"
+      },
+      "answer": "A",
+      "explanation": "With (dept_id, salary) the DBMS jumps to the dept group and reads the salary range as one continuous run. Two separate indexes force it to pick one and filter, or combine two lists. (salary, dept_id) puts the range first, and a hash index cannot do the BETWEEN at all.",
+      "why": {
+        "A": "Correct: equality column first, range column second, one seek.",
+        "B": "Two single-column indexes cannot give one continuous run for both tests.",
+        "C": "Range first means dept_id values are mixed through the salary range.",
+        "D": "Hash indexes support only equality, so BETWEEN cannot use it."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A 3-level B+ tree (root, internal level, leaves) answers a range query. The 450 matching entries fill exactly 5 consecutive leaves. How many index blocks are read?",
+      "options": {
+        "A": "15",
+        "B": "7",
+        "C": "5",
+        "D": "453"
+      },
+      "answer": "B",
+      "explanation": "The first search reads the root and one internal node (2 blocks) to reach the first leaf. Then the leaf links are followed, so all 5 leaves are read once each. Total: 2 + 5 = 7 index blocks.",
+      "why": {
+        "A": "15 = 3 x 5 descends from the root for every leaf; the leaf links avoid that.",
+        "B": "Correct: 2 routing blocks + 5 leaves = 7.",
+        "C": "5 counts the leaves but forgets the root and internal node read first.",
+        "D": "453 = 3 + 450 counts entries as if each were a separate block."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Orders has 5,000,000 rows and a non-clustered index on city. WHERE city = 'Karachi' matches 40% of the rows, and the optimiser chooses a full table scan. Why is this a sensible choice?",
+      "options": {
+        "A": "The optimiser never uses a non-clustered index on a table with a primary key",
+        "B": "An index on a text column can be used only by LIKE, never by an = test",
+        "C": "About 2,000,000 random row lookups would cost more than one sequential scan",
+        "D": "The index can be used only after the table has been scanned once to warm up"
+      },
+      "answer": "C",
+      "explanation": "40% of 5,000,000 is 2,000,000 rows. Through a non-clustered index, each match can need its own random block read, so up to 2,000,000 reads. A sequential scan reads every block once in order, which is far cheaper when such a large share of rows is wanted.",
+      "why": {
+        "A": "Tables with a primary key use non-clustered indexes all the time.",
+        "B": "Text columns are indexed and used with = every day.",
+        "C": "Correct: 2,000,000 scattered lookups cost more than one smooth scan.",
+        "D": "Optimisers use an index without any warm-up scan."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "About how many levels does a balanced binary search tree need to hold 16,000,000 keys, and how many does a B+ tree with fan-out 256 need?",
+      "options": {
+        "A": "About 8, and 3",
+        "B": "About 24, and 12",
+        "C": "About 4,000, and 3",
+        "D": "About 24, and 3"
+      },
+      "answer": "D",
+      "explanation": "A binary tree doubles its reach per level: 2^24 = 16,777,216 >= 16,000,000, so about 24 levels. A fan-out-256 node multiplies by 256: 256^3 = 16,777,216, so 3 levels. That is why disk indexes use wide nodes: 3 block reads instead of about 24.",
+      "why": {
+        "A": "8 levels of a binary tree hold only 2^8 = 256 keys.",
+        "B": "12 is just 24 / 2; fan-out 256 shrinks the height by a factor of 8, not 2.",
+        "C": "4,000 is the square root of 16,000,000, which is not a tree height.",
+        "D": "Correct: log2(16M) is about 24, and 256^3 = 16,777,216."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "This Python code finds how many B+ tree levels are needed. What does it print?",
+      "code": "rows, fanout = 3_000_000, 120\nlevels, cap = 1, fanout\nwhile cap < rows:\n    cap *= fanout\n    levels += 1\nprint(levels, cap)",
+      "lang": "python",
+      "options": {
+        "A": "4 207360000",
+        "B": "3 1728000",
+        "C": "4 1728000",
+        "D": "25000 3000000"
+      },
+      "answer": "A",
+      "explanation": "cap starts at 120 (1 level). 120 < 3,000,000 so cap = 14,400, levels 2. Still smaller, so cap = 1,728,000, levels 3. 1,728,000 < 3,000,000, so cap = 207,360,000, levels 4. Now cap >= rows and the loop stops: it prints 4 207360000.",
+      "why": {
+        "A": "Correct: 120^3 = 1,728,000 is too small, so the loop runs once more.",
+        "B": "The loop continues while cap < rows, and 1,728,000 is still below 3,000,000.",
+        "C": "levels and cap change together; when levels is 4, cap is 120^4.",
+        "D": "25,000 = 3,000,000 / 120 is a division the code never does."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A session table is queried only with WHERE session_token = ? (an exact match), never by range or in sorted order. If the DBMS offers every index type, which fits best?",
+      "options": {
+        "A": "A bitmap index on session_token",
+        "B": "A hash index on session_token",
+        "C": "A B+ tree on (created_at, session_token)",
+        "D": "A sparse index on session_token"
+      },
+      "answer": "B",
+      "explanation": "Exact-match lookups are what a hash index does best: compute the bucket, read it, done. A bitmap would need one bitmap per token. A B+ tree with created_at first cannot seek on the token. A sparse index needs the file sorted on the token.",
+      "why": {
+        "A": "Tokens are unique, so a bitmap index would need one bitmap per row.",
+        "B": "Correct: equality-only access is the textbook use of a hash index.",
+        "C": "created_at is the leading column, so a seek on session_token is not possible.",
+        "D": "A sparse index works only on a file sorted by that key, which this is not."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Citizen.cnic is a 13-character VARCHAR with a B+ tree index. The query WHERE SUBSTR(cnic, 1, 5) = '35202' scans the whole table. Which rewrite returns the same rows and can use the index?",
+      "options": {
+        "A": "WHERE cnic LIKE '%35202'",
+        "B": "WHERE SUBSTR(cnic, 1, 5) = 35202",
+        "C": "WHERE cnic LIKE '35202%'",
+        "D": "WHERE cnic = '35202'"
+      },
+      "answer": "C",
+      "explanation": "'First 5 characters are 35202' is the same as 'starts with 35202', which LIKE '35202%' expresses with the column bare. A fixed prefix is one continuous stretch of the sorted index, so the DBMS can seek to it.",
+      "why": {
+        "A": "This means 'ends with 35202', which is different rows and needs a scan.",
+        "B": "The function is still on the column, and the number adds a type conversion.",
+        "C": "Correct: same meaning, column bare, fixed prefix, so the index can seek.",
+        "D": "This matches only a cnic that is exactly '35202', not 13-character values."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A file sorted on its key has 1,000 blocks with 40 rows per block. 100 index entries fit in one block. How many blocks does a sparse index on the key take, and how many does a dense index take?",
+      "options": {
+        "A": "400 and 10",
+        "B": "10 and 1,000",
+        "C": "1,000 and 40,000",
+        "D": "10 and 400"
+      },
+      "answer": "D",
+      "explanation": "Sparse: one entry per block = 1,000 entries; 1,000 / 100 = 10 blocks. Dense: one entry per row = 1,000 x 40 = 40,000 entries; 40,000 / 100 = 400 blocks.",
+      "why": {
+        "A": "This swaps the two: sparse is the smaller index.",
+        "B": "Sparse is right, but dense has one entry per row (40,000), not per block.",
+        "C": "These are entry counts, not blocks; divide each by 100 entries per block.",
+        "D": "Correct: 1,000 / 100 = 10 and 40,000 / 100 = 400."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A busy OLTP orders table gets thousands of concurrent status updates per second. A designer proposes a bitmap index on its status column. What is the best judgement?",
+      "options": {
+        "A": "Risky: bitmaps suit read-mostly warehouses; frequent updates to them are costly",
+        "B": "Ideal: bitmap indexes are designed for values that change on every update",
+        "C": "Ideal: a bitmap index is always smaller and faster than any B+ tree",
+        "D": "Risky: bitmap indexes cannot be built on text columns such as status"
+      },
+      "answer": "A",
+      "explanation": "Changing one row's status means changing bits in two bitmaps that cover many rows, and concurrent updates collide on the same bitmaps. That is why bitmap indexes are recommended for read-mostly data warehouses and not for write-heavy OLTP tables.",
+      "why": {
+        "A": "Correct: bitmap maintenance and contention hurt write-heavy workloads.",
+        "B": "Bitmaps are built for data that is mostly read, not constantly changed.",
+        "C": "Smaller for low-cardinality reads, yes, but not faster under heavy updates.",
+        "D": "Bitmap indexes work on text values; the problem is the update rate."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "An index exists on Employee(dept_id, salary). Which query still needs a separate sort step for its ORDER BY?",
+      "options": {
+        "A": "SELECT dept_id, salary FROM Employee WHERE dept_id = 2 ORDER BY salary;",
+        "B": "SELECT dept_id, salary FROM Employee ORDER BY salary;",
+        "C": "SELECT dept_id, salary FROM Employee ORDER BY dept_id, salary;",
+        "D": "SELECT salary FROM Employee WHERE dept_id = 2 AND salary > 40000 ORDER BY salary;"
+      },
+      "answer": "B",
+      "explanation": "The index order is dept_id, then salary within each dept_id. Across the whole table, salaries are not in one sorted run (dept 1 salaries come before dept 2 salaries), so ORDER BY salary alone needs a sort. The other queries either fix dept_id or sort by (dept_id, salary), which matches the index order.",
+      "why": {
+        "A": "With dept_id fixed, the entries for that dept are already in salary order.",
+        "B": "Correct: without a fixed dept_id, salaries are not globally sorted in the index.",
+        "C": "ORDER BY dept_id, salary is exactly the index order.",
+        "D": "dept_id is fixed and the range on salary reads one sorted run."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Searching WHERE name LIKE '%khan' on a 10,000,000-row Customer table is a business must, and it is too slow. Which approach lets an ordinary B+ tree index help?",
+      "options": {
+        "A": "Add a second B+ tree index on name so both ends are covered",
+        "B": "Use a hash index on name, since hashing ignores letter position",
+        "C": "Index a reversed copy of name and search it with LIKE 'nahk%'",
+        "D": "Rewrite the test as name LIKE 'khan%', which means the same"
+      },
+      "answer": "C",
+      "explanation": "A B+ tree helps only with a fixed prefix. Storing REVERSE(name) in an indexed column turns 'ends with khan' into 'starts with nahk', a fixed prefix the index can seek. (A full-text index is another option where the DBMS has one.)",
+      "why": {
+        "A": "A second identical index is sorted the same way and has the same problem.",
+        "B": "Hashing supports exact equality only, not pattern matching.",
+        "C": "Correct: reversing turns the suffix search into an indexable prefix search.",
+        "D": "'khan%' means 'starts with khan', which returns different rows."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "An index exists on Orders(order_date). Which condition can NOT use it for an index seek?",
+      "options": {
+        "A": "WHERE order_date > DATE '2025-02-28'",
+        "B": "WHERE order_date BETWEEN DATE '2025-03-01' AND DATE '2025-03-31'",
+        "C": "WHERE order_date = DATE '2025-03-01'",
+        "D": "WHERE order_date + INTERVAL '1' DAY > DATE '2025-03-01'"
+      },
+      "answer": "D",
+      "explanation": "In the first condition the column is inside an expression (order_date + 1 day), so the DBMS must compute it for every row. The other three compare the bare column with constants, so each maps onto a stretch of the sorted index. The fix is to move the arithmetic: order_date > DATE '2025-02-28'.",
+      "why": {
+        "A": "A range on the bare column is exactly what a B+ tree serves.",
+        "B": "BETWEEN on the bare column is a range seek on the sorted index.",
+        "C": "Equality on the bare column is the simplest index seek.",
+        "D": "Correct: arithmetic on the column hides it from the index."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "SELECT customer_id, SUM(amount) FROM Orders WHERE order_date >= ? GROUP BY customer_id runs every minute. Which index lets it run without touching the table at all?",
+      "options": {
+        "A": "(order_date, customer_id, amount)",
+        "B": "(customer_id) alone",
+        "C": "(amount, customer_id)",
+        "D": "(order_date) alone"
+      },
+      "answer": "A",
+      "explanation": "To avoid the table, the index must contain every column the query uses: order_date, customer_id and amount. Putting order_date first also lets the DBMS seek to the date range. The other choices miss at least one column, so table lookups are still needed.",
+      "why": {
+        "A": "Correct: it covers all three columns and starts with the range column.",
+        "B": "order_date and amount are missing, so every row must be read from the table.",
+        "C": "order_date is missing, so the date filter needs the table (and no seek).",
+        "D": "customer_id and amount are missing, so each match needs a table lookup."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A table with 6 indexes receives 2,000 inserts per second. How many structure updates per second do these inserts cause (table rows plus index entries)?",
+      "options": {
+        "A": "12,000",
+        "B": "14,000",
+        "C": "2,000",
+        "D": "2,007"
+      },
+      "answer": "B",
+      "explanation": "Each insert writes the row into the table (1) and adds an entry to each of the 6 indexes: 7 structures per insert. 2,000 x 7 = 14,000 structure updates per second.",
+      "why": {
+        "A": "12,000 = 2,000 x 6 counts the indexes but forgets the table rows.",
+        "B": "Correct: 2,000 x (1 + 6) = 14,000.",
+        "C": "2,000 counts only the table rows, ignoring the index work.",
+        "D": "2,007 adds 7 once; the 7 structures are changed for every insert."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Employee(emp_id, name, dept_id, salary) has rows (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, 3, 30000), (105, Hina, 1, 45000). An index on (dept_id, salary) lets the DBMS read the last entry of each dept group. What does this SQL return?",
+      "code": "CREATE INDEX idx_ds ON Employee(dept_id, salary);\nSELECT dept_id, MAX(salary)\nFROM Employee\nGROUP BY dept_id\nORDER BY dept_id;",
+      "lang": "sql",
+      "options": {
+        "A": "(1, 40000), (2, 50000), (3, 30000)",
+        "B": "(1, 85000), (2, 120000), (3, 30000)",
+        "C": "(1, 45000), (2, 70000), (3, 30000)",
+        "D": "(2, 70000) only"
+      },
+      "answer": "C",
+      "explanation": "The index changes only how MAX is found, not its value. Dept 1 has 40000 and 45000, so MAX is 45000. Dept 2 has 50000 and 70000, so 70000. Dept 3 has only 30000. GROUP BY gives one row per department.",
+      "why": {
+        "A": "These are the MIN values: the first entry of each group, not the last.",
+        "B": "These are the SUM values (40000 + 45000, 50000 + 70000), not MAX.",
+        "C": "Correct: the highest salary in each department.",
+        "D": "GROUP BY returns one row per department, not just the overall maximum."
+      },
+      "topic": "Indexes"
+    },
+    {
+      "id": "s10-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Orders gets three frequent queries: Q1 WHERE customer_id = ?; Q2 WHERE customer_id = ? AND order_date >= ?; Q3 WHERE order_date >= ?. Which smallest set of indexes lets all three seek well?",
+      "options": {
+        "A": "(order_date, customer_id) only",
+        "B": "(customer_id), (order_date) and (customer_id, order_date)",
+        "C": "(customer_id) and (order_date, customer_id)",
+        "D": "(customer_id, order_date) and (order_date)"
+      },
+      "answer": "D",
+      "explanation": "(customer_id, order_date) serves Q1 through its leftmost column and Q2 fully (equality then range). Q3 needs order_date as a leading column, so (order_date) is added. Two indexes cover all three. A separate (customer_id) index would be redundant, and range-first indexes serve Q2 poorly.",
+      "why": {
+        "A": "Q1 has no condition on order_date, the leading column, so it cannot seek.",
+        "B": "This works, but (customer_id) is redundant: (customer_id, order_date) already serves Q1.",
+        "C": "Q2 would range over order_date first and filter customers; it cannot seek on both.",
+        "D": "Correct: two indexes, each query seeks on a leading prefix."
+      },
+      "topic": "Indexes"
+    }
+  ]
+}

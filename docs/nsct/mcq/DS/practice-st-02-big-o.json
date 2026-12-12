@@ -1,0 +1,1508 @@
+{
+  "course": "DS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s02-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0;\nfor (int i = 1; i <= 250; i *= 3) c++;\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "5",
+        "C": "83",
+        "D": "7"
+      },
+      "answer": "A",
+      "explanation": "i takes the values 1, 3, 9, 27, 81 and 243, and each of these is <= 250, so the body runs 6 times. The next value is 729, which fails the test. Multiplying by 3 each pass is why the count is about log base 3 of 250 (plus one for i = 1), an O(log n) loop.",
+      "why": {
+        "A": "Correct: i = 1, 3, 9, 27, 81, 243 gives 6 passes.",
+        "B": "5 forgets that 243 is still <= 250, so it stops one pass early.",
+        "C": "83 treats i *= 3 like i += 3, which would give about 250 / 3 passes.",
+        "D": "7 also counts 729, but the test 729 <= 250 is false, so that pass never runs."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0;\nfor (int i = 100; i > 0; i /= 2) c++;\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "6",
+        "B": "7",
+        "C": "50",
+        "D": "100"
+      },
+      "answer": "B",
+      "explanation": "Integer halving gives i = 100, 50, 25, 12, 6, 3, 1, which is 7 passes. Then 1 / 2 = 0 and 0 > 0 is false. log2(100) is about 6.6, and the loop runs floor(log2 100) + 1 = 7 times because it also runs for i = 1. The Big O is O(log n).",
+      "why": {
+        "A": "6 is floor(log2 100); it misses the extra pass made when i is 1.",
+        "B": "Correct: 100, 50, 25, 12, 6, 3, 1 are seven passes.",
+        "C": "50 is n / 2, as if i went down by 2 each time instead of halving.",
+        "D": "100 is the count for i-- (one step at a time), not for i /= 2."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0, n = 10;\nfor (int i = 0; i < n; i++) c++;\nfor (int j = 0; j < n; j++) c++;\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "100",
+        "B": "10",
+        "C": "20",
+        "D": "21"
+      },
+      "answer": "C",
+      "explanation": "The two loops run one after the other, not one inside the other. The first adds 10 and the second adds another 10, so c = 20. Sequential blocks add: n + n = 2n, which is O(n). Only nested loops multiply.",
+      "why": {
+        "A": "100 = 10 x 10 would need the second loop inside the first.",
+        "B": "10 counts only one loop; both loops add to the same c.",
+        "C": "Correct: 10 + 10 = 20 because the loops are in sequence.",
+        "D": "21 is an off-by-one guess; i < n gives exactly n passes, not n + 1."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0, n = 4;\nfor (int i = 0; i < n; i++)\n    for (int j = 0; j < n; j++)\n        for (int k = 0; k < n; k++) c++;\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "12",
+        "B": "16",
+        "C": "24",
+        "D": "64"
+      },
+      "answer": "D",
+      "explanation": "Three nested loops of n passes each multiply: 4 x 4 x 4 = 64. In general the body runs n^3 times, so this pattern is O(n^3), the same shape as naive matrix multiplication.",
+      "why": {
+        "A": "12 = 4 + 4 + 4 adds the loops, which is only right for loops in sequence.",
+        "B": "16 = 4 x 4 counts two levels of nesting and forgets the third.",
+        "C": "24 = 4! (4 x 3 x 2 x 1), but none of the inner loops gets shorter.",
+        "D": "Correct: 4 x 4 x 4 = 64."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0;\nfor (int i = 0; i * i < 50; i++) c++;\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "7",
+        "C": "50",
+        "D": "25"
+      },
+      "answer": "A",
+      "explanation": "The loop runs while i * i < 50: i = 0 (0), 1, 2, 3, 4, 5, 6, 7 (49). At i = 8, 64 < 50 is false. That is 8 passes (0 to 7). A loop that stops when i * i reaches n runs about sqrt(n) times, so it is O(sqrt n).",
+      "why": {
+        "A": "Correct: i = 0 to 7 all have i * i < 50, which is 8 passes.",
+        "B": "7 forgets the pass for i = 0 (0 * 0 = 0 < 50).",
+        "C": "50 treats the test as i < 50 and ignores the squaring.",
+        "D": "25 is 50 / 2, as if the loop stepped by 2; the square root is what limits it."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "f(n) = 7n + 3. Which statement is FALSE?",
+      "options": {
+        "A": "f(n) = O(n²)",
+        "B": "f(n) = Θ(n²)",
+        "C": "f(n) = O(n)",
+        "D": "f(n) = Ω(1)"
+      },
+      "answer": "B",
+      "explanation": "Big O is only an upper bound, so 7n + 3 is O(n) and also (loosely) O(n^2). Ω(1) is a true lower bound because f(n) is at least a constant. But Θ(n^2) would need n^2 to be a lower bound as well, and 7n + 3 grows much more slowly than n^2, so that statement is false. The tight bound is Θ(n).",
+      "why": {
+        "A": "True: an upper bound may be loose; 7n + 3 never grows faster than n².",
+        "B": "Correct: n² is not a lower bound for 7n + 3, so Θ(n²) is false.",
+        "C": "True: drop the constant 7 and the term 3 to get O(n).",
+        "D": "True: Ω(1) only says f(n) is at least some constant, which 7n + 3 is."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which list is in order from slowest-growing to fastest-growing?",
+      "options": {
+        "A": "√n, log n, n, n log n",
+        "B": "log n, n, √n, n log n",
+        "C": "log n, √n, n, n log n",
+        "D": "log n, √n, n log n, n"
+      },
+      "answer": "C",
+      "explanation": "For n = 1,000,000: log2 n is about 20, sqrt(n) is 1,000, n is 1,000,000 and n log2 n is about 20,000,000. So log n < sqrt n < n < n log n. Any power of n with exponent above 0, even n^0.5, eventually beats log n.",
+      "why": {
+        "A": "Swaps the first two: √n grows faster than log n (1,000 against 20).",
+        "B": "√n grows more slowly than n, so it cannot come after n.",
+        "C": "Correct: about 20 < 1,000 < 1,000,000 < 20,000,000 at n = 10⁶.",
+        "D": "n log n is n times a growing factor, so it is bigger than n, not smaller."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What is the simplest correct Big O for this C++ loop?",
+      "code": "for (int i = 0; i < n; i += 2)\n    sum += a[i];",
+      "lang": "cpp",
+      "options": {
+        "A": "O(log n)",
+        "B": "O(n/2)",
+        "C": "O(√n)",
+        "D": "O(n)"
+      },
+      "answer": "D",
+      "explanation": "i goes up by a fixed amount (2), so the loop runs n / 2 times. Constant factors are dropped, so n / 2 simplifies to O(n). Only loops that multiply or divide i (i *= 2, i /= 2) give O(log n).",
+      "why": {
+        "A": "log n needs i to be multiplied or divided; adding 2 moves at a steady speed.",
+        "B": "n/2 is the exact count, but Big O drops the constant 1/2, so it is not the simplest form.",
+        "C": "√n needs a test like i * i < n; here i is compared with n directly.",
+        "D": "Correct: n / 2 passes, and the factor 1/2 is dropped."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Binary search runs on a sorted array of about one billion (10⁹) items. About how many comparisons does it need in the worst case?",
+      "options": {
+        "A": "About 30",
+        "B": "About 9",
+        "C": "About 31,600",
+        "D": "About 500 million"
+      },
+      "answer": "A",
+      "explanation": "Each comparison halves the part of the array that is left. 2^30 is about 1.07 billion, so about 30 halvings shrink 10^9 items to one. That is why O(log n) is so fast: a billion items need only about 30 steps.",
+      "why": {
+        "A": "Correct: 2³⁰ ≈ 1.07 × 10⁹, so about 30 halvings are needed.",
+        "B": "9 is log base 10 of 10⁹; binary search halves (base 2), it does not divide by 10.",
+        "C": "31,600 is √(10⁹); binary search is logarithmic, not square-root.",
+        "D": "500 million is n / 2, the average for linear search, not binary search."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "This C++ function prints a countdown. What is its extra space complexity?",
+      "code": "void down(int n) {\n    if (n == 0) return;\n    cout << n << ' ';\n    down(n - 1);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "O(1), because it creates no array",
+        "B": "O(n), for the n stack frames alive at once",
+        "C": "O(log n), because n gets smaller on every call",
+        "D": "O(n²), because each frame stores n"
+      },
+      "answer": "B",
+      "explanation": "down(n) calls down(n - 1), which calls down(n - 2), and so on down to 0. None of these calls finishes until the deepest one returns, so about n stack frames are in memory at the same time. Each frame holds a fixed amount (n and a return address), so the space is O(n).",
+      "why": {
+        "A": "Space complexity includes the recursion stack, not just arrays.",
+        "B": "Correct: the recursion goes n levels deep, one frame per level.",
+        "C": "n goes down by 1 each call, not by half, so the depth is n, not log n.",
+        "D": "Each frame holds one int n, a fixed size, not n values."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which statement about linear search on n items is correct?",
+      "options": {
+        "A": "It is Θ(n) on every input",
+        "B": "Its best case is Ω(n)",
+        "C": "Its worst case is Θ(n)",
+        "D": "Its worst case is O(log n)"
+      },
+      "answer": "C",
+      "explanation": "In the worst case (target last or missing) linear search checks all n items, exactly n comparisons, so the worst case is Θ(n). In the best case the target is first and one comparison is enough, so it is not Θ(n) on every input and its best case is Θ(1).",
+      "why": {
+        "A": "When the target is first, one comparison finishes it, so not every input costs n.",
+        "B": "The best case is one comparison, Θ(1), so n is not a lower bound for it.",
+        "C": "Correct: the worst case always needs exactly n comparisons.",
+        "D": "O(log n) needs halving, which only works on sorted data with binary search."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In which situation does insertion sort run in O(n) time?",
+      "options": {
+        "A": "The array is sorted in reverse",
+        "B": "The elements are in random order",
+        "C": "The array has an even length",
+        "D": "The array is already sorted"
+      },
+      "answer": "D",
+      "explanation": "Insertion sort takes each element and moves it left past larger elements. If the array is already sorted, each element is compared once with its left neighbour and stays put, giving n - 1 comparisons in total, which is O(n). Reverse order is the worst case (every element moves all the way left), and random order averages O(n^2).",
+      "why": {
+        "A": "Reverse order is the worst case: 1 + 2 + ... + (n - 1) moves, O(n²).",
+        "B": "Random order still moves each element about halfway, O(n²) on average.",
+        "C": "The length being even or odd does not change how far elements move.",
+        "D": "Correct: each element needs one comparison, n - 1 in total."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "An O(n³) program takes 5 seconds for n = 200. Estimate its time for n = 400.",
+      "options": {
+        "A": "About 40 seconds",
+        "B": "About 10 seconds",
+        "C": "About 20 seconds",
+        "D": "About 15 seconds"
+      },
+      "answer": "A",
+      "explanation": "n is multiplied by 2. For O(n^3) the time is multiplied by 2^3 = 8. So 5 x 8 = 40 seconds. (For O(n) it would be x2 and for O(n^2) x4.)",
+      "why": {
+        "A": "Correct: doubling n multiplies n³ by 8, and 5 x 8 = 40.",
+        "B": "10 seconds doubles the time, which is right only for O(n).",
+        "C": "20 seconds multiplies by 4, which is right for O(n²), not O(n³).",
+        "D": "15 seconds multiplies by the exponent 3; the factor is 2³, not 3."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In Python, data holds n values. What is the average time of the test x in data when data is a list, and when it is a set?",
+      "options": {
+        "A": "List O(1), set O(n)",
+        "B": "List O(n), set O(1)",
+        "C": "Both O(log n)",
+        "D": "List O(n), set O(log n)"
+      },
+      "answer": "B",
+      "explanation": "For a list, Python checks the items one by one until it finds x, which is a linear search, O(n). A set is a hash table: it hashes x and looks in one bucket, which takes O(1) on average. A Python set is not a sorted tree, so it is not O(log n).",
+      "why": {
+        "A": "This swaps them: the list is the one that must be scanned.",
+        "B": "Correct: a list is scanned item by item; a set uses hashing.",
+        "C": "Neither is kept sorted for binary search, so neither is O(log n).",
+        "D": "A Python set is a hash table, not a balanced tree, so it is O(1) on average."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Why does Big O drop constant factors, writing 5n as O(n)?",
+      "options": {
+        "A": "Constants are always small enough to be ignored in practice",
+        "B": "The compiler removes constant factors when it optimises code",
+        "C": "They depend on the machine, not on how cost grows with n",
+        "D": "Big O only counts loops, and constants never come from loops"
+      },
+      "answer": "C",
+      "explanation": "A faster CPU or a better compiler changes the constant (5n might become 2n), but it cannot change the shape of the growth: double n and 5n still doubles. Big O describes that shape, so it ignores constants. Constants can still matter in practice for small n.",
+      "why": {
+        "A": "Constants can be large (1,000,000n) and do matter for real running times.",
+        "B": "Compilers do not change an algorithm's step count from 5n to n.",
+        "C": "Correct: constants change with hardware, the growth rate does not.",
+        "D": "A loop of 5 passes inside a loop of n is exactly where a constant 5 comes from."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which recurrence and Big O describe this C++ function?",
+      "code": "int f(int n) {\n    if (n <= 1) return 0;\n    return 1 + f(n / 3);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "T(n) = T(n−3) + O(1), so O(n)",
+        "B": "T(n) = 3T(n/3) + O(1), so O(n)",
+        "C": "T(n) = T(n/3) + O(n), so O(n)",
+        "D": "T(n) = T(n/3) + O(1), so O(log n)"
+      },
+      "answer": "D",
+      "explanation": "Each call makes ONE recursive call on n / 3 and does a fixed amount of extra work (one addition and one test). So T(n) = T(n/3) + O(1). Dividing n by 3 reaches 1 after about log base 3 of n calls, which is O(log n).",
+      "why": {
+        "A": "The argument is n / 3 (divide), not n - 3 (subtract).",
+        "B": "There is only one recursive call per call, not three.",
+        "C": "The work outside the call is one addition, O(1), not a loop over n.",
+        "D": "Correct: one call on n / 3 plus constant work gives O(log n)."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0;\nfor (int i = 0; i < 5; i++)\n    for (int j = 0; j < 5; j++) {\n        c++;\n        break;\n    }\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "25",
+        "C": "0",
+        "D": "10"
+      },
+      "answer": "A",
+      "explanation": "For each i, the inner loop runs its body once: c++ and then break leaves the inner loop. So each of the 5 outer passes adds 1, giving c = 5. Because the inner loop always stops after one pass, the code is O(n), not O(n^2), even though the loops look nested.",
+      "why": {
+        "A": "Correct: break ends the inner loop after one pass, so 5 x 1 = 5.",
+        "B": "25 ignores the break and counts the full 5 x 5 nesting.",
+        "C": "c++ runs before break, so each inner loop does add 1.",
+        "D": "10 would need two inner passes per i; break stops after the first."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A C++ vector doubles its capacity when it is full. Which statement about a single push_back call is correct?",
+      "options": {
+        "A": "Every call costs O(1), because the copy is done in the background",
+        "B": "One call can cost O(n), but the average over many calls is O(1)",
+        "C": "Every call costs O(n), because the whole vector is copied each time",
+        "D": "One call can cost O(n²), but the average over many calls is O(log n)"
+      },
+      "answer": "B",
+      "explanation": "Most pushes just write into a free slot, O(1). When the vector is full, one push must allocate a bigger block and copy all n elements, O(n). Because capacity doubles, these copies add up to less than n over n pushes, so the amortised (average over the sequence) cost is O(1).",
+      "why": {
+        "A": "The copy happens inside that push_back call; there is no background copying.",
+        "B": "Correct: an occasional O(n) resize is spread over many O(1) pushes.",
+        "C": "Copies happen only when the capacity is used up, not on every push.",
+        "D": "A resize copies each element once, O(n), and the average is O(1), not O(log n)."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Vector a has A elements and vector b has B elements. What is the Big O of this C++ code?",
+      "code": "for (int x : a) total += x;\nfor (int y : b) total -= y;",
+      "lang": "cpp",
+      "options": {
+        "A": "O(A · B)",
+        "B": "O(A)",
+        "C": "O(A + B)",
+        "D": "O(B²)"
+      },
+      "answer": "C",
+      "explanation": "The two loops run one after the other: A passes, then B passes, so A + B steps. A and B are separate inputs, so neither can be dropped: if b is huge, B dominates; if a is huge, A dominates. Multiplying (A · B) is only right when one loop is inside the other.",
+      "why": {
+        "A": "A · B is for nested loops; these loops are in sequence.",
+        "B": "B cannot be dropped, because b may be much bigger than a.",
+        "C": "Correct: sequential loops over different inputs add.",
+        "D": "Nothing here loops over b twice in a nested way, so there is no B² term."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which pair of functions belongs to the SAME Big O class?",
+      "options": {
+        "A": "2ⁿ and 4ⁿ",
+        "B": "n and n log n",
+        "C": "n² and n³",
+        "D": "log₂ n and log₁₀ n"
+      },
+      "answer": "D",
+      "explanation": "Logs to different bases differ only by a constant factor: log2 n = log10 n / log10 2, about 3.32 x log10 n. Constants are dropped, so both are O(log n). But 4^n = 2^n x 2^n, which is not a constant times 2^n, so they are different classes. n log n and n^3 grow faster than n and n^2.",
+      "why": {
+        "A": "4ⁿ = (2ⁿ)², so the ratio 4ⁿ / 2ⁿ = 2ⁿ keeps growing; not a constant.",
+        "B": "n log n / n = log n keeps growing, so n log n is a bigger class.",
+        "C": "n³ / n² = n keeps growing, so n³ is a bigger class.",
+        "D": "Correct: changing a log's base only multiplies it by a constant (about 3.32)."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0;\nfor (int i = 0; i < 4; i++)\n    for (int j = 0; j < i * i; j++) c++;\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "14",
+        "B": "16",
+        "C": "30",
+        "D": "6"
+      },
+      "answer": "A",
+      "explanation": "The inner loop runs i * i times: i = 0 gives 0, i = 1 gives 1, i = 2 gives 4, i = 3 gives 9. Total 0 + 1 + 4 + 9 = 14. In general the sum of i^2 up to n is about n^3 / 3, so this pattern is O(n^3).",
+      "why": {
+        "A": "Correct: 0 + 1 + 4 + 9 = 14.",
+        "B": "16 = 4 x 4 assumes the inner loop always runs 4 times.",
+        "C": "30 also adds 16 for i = 4, but i < 4 stops at i = 3.",
+        "D": "6 = 0 + 1 + 2 + 3 uses j < i instead of j < i * i."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0, n = 16;\nfor (int i = 1; i < n; i *= 2)\n    for (int j = 1; j < n; j *= 2) c++;\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "25",
+        "B": "16",
+        "C": "64",
+        "D": "8"
+      },
+      "answer": "B",
+      "explanation": "Each loop doubles from 1 while the value is < 16: 1, 2, 4, 8, which is 4 passes. Nested loops multiply: 4 x 4 = 16. In general this is log n x log n = O(log^2 n), much less than O(n log n).",
+      "why": {
+        "A": "25 = 5 x 5 also counts the value 16, but the test is j < n, not j <= n.",
+        "B": "Correct: 4 outer passes x 4 inner passes = 16.",
+        "C": "64 = 16 x 4 treats the outer loop as linear (n log n).",
+        "D": "8 = 4 + 4 adds the loops, but they are nested, so they multiply."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0;\nfor (int i = 16; i > 0; i /= 2)\n    for (int j = 0; j < i; j++) c++;\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "80",
+        "B": "16",
+        "C": "31",
+        "D": "32"
+      },
+      "answer": "C",
+      "explanation": "The outer loop takes i = 16, 8, 4, 2, 1, and the inner loop runs i times each: 16 + 8 + 4 + 2 + 1 = 31. The inner work halves every pass, so the total stays below 2n, which is why this pattern is O(n) and not O(n log n).",
+      "why": {
+        "A": "80 = 16 x 5 assumes every inner loop runs 16 times; it shrinks with i.",
+        "B": "16 counts only the first inner loop.",
+        "C": "Correct: 16 + 8 + 4 + 2 + 1 = 31.",
+        "D": "32 is the bound 2n; the exact sum is one less, 2n - 1."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int c = 0, n = 8;\nfor (int i = 1; i <= n; i++)\n    for (int j = 1; j <= n; j += i) c++;\ncout << c;",
+      "lang": "cpp",
+      "options": {
+        "A": "64",
+        "B": "36",
+        "C": "20",
+        "D": "24"
+      },
+      "answer": "D",
+      "explanation": "For each i, j goes 1, 1 + i, 1 + 2i, ... while j <= 8. i = 1: 8 passes; i = 2: 4 (1, 3, 5, 7); i = 3: 3 (1, 4, 7); i = 4, 5, 6, 7: 2 each; i = 8: 1. Total 8 + 4 + 3 + 2 + 2 + 2 + 2 + 1 = 24. This is the harmonic pattern n/1 + n/2 + ... + n/n, which is O(n log n).",
+      "why": {
+        "A": "64 = 8 x 8 ignores that the step i makes the inner loop shorter.",
+        "B": "36 = 1 + 2 + ... + 8 adds i instead of counting the inner passes.",
+        "C": "20 uses n / i rounded down, but j starts at 1, so one extra pass often fits.",
+        "D": "Correct: 8 + 4 + 3 + 2 + 2 + 2 + 2 + 1 = 24."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "int calls = 0;\nvoid g(int n) {\n    calls++;\n    if (n <= 1) return;\n    g(n / 2);\n    g(n / 2);\n}\nint main() {\n    g(8);\n    cout << calls;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "15",
+        "B": "4",
+        "C": "8",
+        "D": "16"
+      },
+      "answer": "A",
+      "explanation": "Each call with n > 1 makes two calls on n / 2. Level by level: g(8) is 1 call, g(4) is 2 calls, g(2) is 4 calls, g(1) is 8 calls. Total 1 + 2 + 4 + 8 = 15 = 2n - 1. This is T(n) = 2T(n/2) + O(1), which is O(n).",
+      "why": {
+        "A": "Correct: 1 + 2 + 4 + 8 = 15 calls.",
+        "B": "4 counts one chain (8, 4, 2, 1); each call branches into two.",
+        "C": "8 counts only the bottom level of g(1) calls.",
+        "D": "16 is 2n; the levels sum to 2n - 1, not 2n."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An O(n log n) sort takes 10 ms for n = 1,024 (2¹⁰). Estimate its time for n = 1,048,576 (2²⁰).",
+      "options": {
+        "A": "About 10 seconds",
+        "B": "About 20 seconds",
+        "C": "About 3 hours",
+        "D": "About 20 milliseconds"
+      },
+      "answer": "B",
+      "explanation": "Work grows as n log2 n. Old: 2^10 x 10. New: 2^20 x 20. Ratio = (2^20 x 20) / (2^10 x 10) = 1,024 x 2 = 2,048. So 10 ms x 2,048 = 20,480 ms, about 20 seconds.",
+      "why": {
+        "A": "10 seconds scales only n (x1,024) and forgets that log n also doubled.",
+        "B": "Correct: the ratio is 1,024 x 2 = 2,048, and 10 ms x 2,048 ≈ 20 s.",
+        "C": "3 hours scales by n² (x1,048,576), which is the O(n²) estimate.",
+        "D": "20 ms scales only the log factor (x2), as if the sort were O(log n)."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A judge allows about 10⁸ simple steps per second and a 1-second limit. n = 100,000. Which algorithm fits within the limit?",
+      "options": {
+        "A": "One doing n² steps",
+        "B": "One doing n²/10 steps",
+        "C": "One doing n log₂ n steps",
+        "D": "One doing n² log₂ n steps"
+      },
+      "answer": "C",
+      "explanation": "n log2 n = 100,000 x about 17 = about 1.7 million steps, far below 10^8. n^2 = 10^10 (about 100 s). Dividing by 10 still leaves 10^9 (about 10 s). n^2 log2 n is even larger. Only the n log n algorithm fits.",
+      "why": {
+        "A": "10¹⁰ steps is about 100 times the limit.",
+        "B": "A constant of 1/10 still leaves 10⁹ steps, about 10 times too slow.",
+        "C": "Correct: about 1.7 x 10⁶ steps, well under 10⁸.",
+        "D": "n² log n is bigger than n², so it is even further over the limit."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "grid has m rows and n columns. What is the Big O of this C++ code?",
+      "code": "for (int r = 0; r < m; r++)\n    for (int c = 0; c < n; c++)\n        total += grid[r][c];\nfor (int r = 0; r < m; r++)\n    rowDone[r] = true;",
+      "lang": "cpp",
+      "options": {
+        "A": "O(n²)",
+        "B": "O(m + n)",
+        "C": "O(m² · n)",
+        "D": "O(m · n)"
+      },
+      "answer": "D",
+      "explanation": "The nested loops visit every cell once: m x n steps. The second loop adds m more: m·n + m. Since n is at least 1, m is never bigger than m·n, so the total simplifies to O(m · n). Writing n^2 would wrongly assume the grid is square.",
+      "why": {
+        "A": "n² assumes m = n; the grid may not be square.",
+        "B": "m + n is for loops in sequence; the first two loops are nested.",
+        "C": "The last loop runs after the nested loops, not inside them, so nothing is multiplied by m twice.",
+        "D": "Correct: m·n for the cells, plus m, simplifies to O(m · n)."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code simulates a vector that starts with capacity 1 and doubles when full, counting element copies. What does it print?",
+      "code": "int cap = 1, size = 0, copies = 0;\nfor (int k = 0; k < 16; k++) {\n    if (size == cap) { copies += size; cap *= 2; }\n    size++;\n}\ncout << copies;",
+      "lang": "cpp",
+      "options": {
+        "A": "15",
+        "B": "16",
+        "C": "120",
+        "D": "31"
+      },
+      "answer": "A",
+      "explanation": "A resize happens when size equals cap: at sizes 1, 2, 4 and 8 (capacity becomes 2, 4, 8, 16). Each resize copies size elements: 1 + 2 + 4 + 8 = 15. After the 16th push the vector is exactly full, so no resize to 32 happens. 16 pushes cost only 15 copies, which is why push_back is amortised O(1).",
+      "why": {
+        "A": "Correct: copies at sizes 1, 2, 4, 8 give 1 + 2 + 4 + 8 = 15.",
+        "B": "16 assumes one copy per push; copies happen only at resizes.",
+        "C": "120 = 0 + 1 + ... + 15 assumes every push copies all earlier elements.",
+        "D": "31 adds a resize at size 16, but the loop ends before a 17th push needs it."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A Python program empties a list q of n items by calling q.pop(0) in a loop. What is the total time, and what is a good fix?",
+      "options": {
+        "A": "O(n); pop(0) is O(1), just like pop()",
+        "B": "O(n²); use collections.deque and popleft()",
+        "C": "O(n log n); call sorted() on the list first",
+        "D": "O(n²); use q.pop(), which also takes the front item"
+      },
+      "answer": "B",
+      "explanation": "A Python list is an array. pop(0) removes the first item and shifts every other item one place left, which is O(n). Doing it n times gives n + (n-1) + ... = O(n^2). collections.deque removes from either end in O(1), so the loop becomes O(n).",
+      "why": {
+        "A": "Only pop() at the end is O(1); pop(0) shifts every remaining item.",
+        "B": "Correct: each pop(0) shifts the rest; a deque pops the front in O(1).",
+        "C": "Sorting does not change the cost of removing from the front.",
+        "D": "q.pop() removes the LAST item, so it changes the order the items come out."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ binary search looks for a value larger than every element. What does it print?",
+      "code": "int a[100];\nfor (int i = 0; i < 100; i++) a[i] = i;\nint lo = 0, hi = 99, steps = 0, x = 100;\nwhile (lo <= hi) {\n    int mid = (lo + hi) / 2;\n    steps++;\n    if (a[mid] == x) break;\n    if (a[mid] < x) lo = mid + 1; else hi = mid - 1;\n}\ncout << steps;",
+      "lang": "cpp",
+      "options": {
+        "A": "100",
+        "B": "6",
+        "C": "7",
+        "D": "50"
+      },
+      "answer": "C",
+      "explanation": "x is bigger than everything, so lo keeps moving right. mid takes 49, 74, 87, 93, 96, 98, 99, which is 7 steps; then lo = 100 > hi = 99 and the loop ends. Binary search needs at most about floor(log2 n) + 1 = 7 steps for n = 100.",
+      "why": {
+        "A": "100 is what linear search would need, not binary search.",
+        "B": "6 is floor(log2 100); the last range of size 1 still needs one more step.",
+        "C": "Correct: mid = 49, 74, 87, 93, 96, 98, 99 gives 7 steps.",
+        "D": "50 is n / 2, the average for linear search."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "work() is O(1). What is the time complexity of f(n) in this C++ code?",
+      "code": "void f(int n) {\n    if (n == 0) return;\n    for (int i = 0; i < n; i++) work();\n    f(n - 1);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "O(n)",
+        "B": "O(n log n)",
+        "C": "O(2ⁿ)",
+        "D": "O(n²)"
+      },
+      "answer": "D",
+      "explanation": "Each call does a loop of n steps and then one call on n - 1, so T(n) = T(n-1) + O(n). Unrolling: n + (n-1) + ... + 1 = n(n+1)/2, which is O(n^2). This is the same shape as recursive selection sort.",
+      "why": {
+        "A": "O(n) counts the n calls but forgets each call also loops up to n times.",
+        "B": "n log n needs the size to halve; here it only goes down by 1.",
+        "C": "2ⁿ needs two recursive calls per call; f makes only one.",
+        "D": "Correct: T(n) = T(n-1) + n sums to n(n+1)/2."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Recursive and iterative binary search both take O(log n) time. How much extra space does each one use?",
+      "options": {
+        "A": "Recursive O(log n), iterative O(1)",
+        "B": "Both use O(1) extra space",
+        "C": "Recursive O(n), iterative O(log n)",
+        "D": "Recursive O(1), iterative O(log n)"
+      },
+      "answer": "A",
+      "explanation": "The iterative version keeps only lo, hi and mid, which is O(1) whatever n is. The recursive version makes one call per halving, and those calls stay on the stack until the deepest returns, so about log2 n frames are alive at once: O(log n) space.",
+      "why": {
+        "A": "Correct: log n stack frames against three fixed variables.",
+        "B": "The recursive version keeps a stack frame for each level of halving.",
+        "C": "The recursion depth is log n (it halves), not n.",
+        "D": "This swaps them: the loop version is the one with fixed memory."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which sorting algorithm has the same Big O in its best, average and worst cases?",
+      "options": {
+        "A": "Quick sort",
+        "B": "Merge sort",
+        "C": "Insertion sort",
+        "D": "Bubble sort with an early-exit flag"
+      },
+      "answer": "B",
+      "explanation": "Merge sort always splits the array exactly in half and always merges every element at each of the log n levels, so it is Θ(n log n) on every input. Quick sort is O(n^2) in the worst case, and insertion sort and early-exit bubble sort are O(n) on sorted input but O(n^2) in the worst case.",
+      "why": {
+        "A": "Quick sort degrades to O(n²) with bad pivots, e.g. sorted input.",
+        "B": "Correct: merge sort does n log n work on every input.",
+        "C": "Insertion sort is O(n) on sorted input but O(n²) on reversed input.",
+        "D": "The early-exit flag makes the best case O(n), different from its O(n²) worst case."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A program is timed: n = 1,000 takes 0.5 s, n = 2,000 takes 4 s and n = 4,000 takes 32 s. Which growth rate fits best?",
+      "options": {
+        "A": "O(n²)",
+        "B": "O(2ⁿ)",
+        "C": "O(n³)",
+        "D": "O(n log n)"
+      },
+      "answer": "C",
+      "explanation": "Each time n doubles, the time is multiplied by 8 (0.5 to 4, then 4 to 32). 2^3 = 8, so the time grows like n^3. O(n^2) would give x4 and O(n log n) a little over x2. O(2^n) would square the time when n doubles, which is far more than x8.",
+      "why": {
+        "A": "O(n²) multiplies by 4 when n doubles, not 8.",
+        "B": "O(2ⁿ) would make the time explode, not grow by a fixed factor of 8.",
+        "C": "Correct: doubling n multiplies the time by 8 = 2³.",
+        "D": "O(n log n) grows only a little more than x2 when n doubles."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Algorithm A does 50 · n · log₂ n steps and algorithm B does n² steps. For n = 256, which one does fewer steps?",
+      "options": {
+        "A": "A, with 12,800 steps against 65,536",
+        "B": "A, because O(n log n) always does fewer",
+        "C": "They tie at exactly 65,536 steps each",
+        "D": "B, with 65,536 steps against 102,400"
+      },
+      "answer": "D",
+      "explanation": "log2 256 = 8. A: 50 x 256 x 8 = 102,400. B: 256^2 = 65,536. So B does fewer steps at this size. A wins only for larger n (for example at n = 1,024, A does 512,000 against B's 1,048,576). Big O compares growth for large n; constants decide small cases.",
+      "why": {
+        "A": "12,800 = 50 x 256 forgets the log₂ n = 8 factor.",
+        "B": "Big O only promises A wins for large enough n; the constant 50 matters here.",
+        "C": "Only B is 65,536; A's count of 102,400 is different.",
+        "D": "Correct: 65,536 is less than 102,400."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ insertion sort counts comparisons. What does it print for this already sorted array?",
+      "code": "int a[] = {1, 2, 3, 4, 5, 6};\nint n = 6, comps = 0;\nfor (int i = 1; i < n; i++) {\n    int key = a[i], j = i - 1;\n    while (j >= 0) {\n        comps++;\n        if (a[j] <= key) break;\n        a[j + 1] = a[j];\n        j--;\n    }\n    a[j + 1] = key;\n}\ncout << comps;",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "15",
+        "C": "6",
+        "D": "36"
+      },
+      "answer": "A",
+      "explanation": "i runs from 1 to 5 (5 passes). In each pass the first comparison finds a[j] <= key, so break runs at once: 1 comparison per pass, 5 in total, which is n - 1. That is the O(n) best case of insertion sort.",
+      "why": {
+        "A": "Correct: one comparison in each of the 5 passes.",
+        "B": "15 = n(n-1)/2 is the worst case, for reverse-sorted input.",
+        "C": "6 = n, but the outer loop starts at i = 1, so there are only n - 1 passes.",
+        "D": "36 = n² assumes every pass compares with every element."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A hash table with chaining uses a bad hash function that sends all n keys to the same bucket. What does a search cost now?",
+      "options": {
+        "A": "O(1), since hashing is constant time",
+        "B": "O(n), since the bucket is one long list",
+        "C": "O(log n), since chains stay sorted",
+        "D": "O(n²), since each key is rehashed"
+      },
+      "answer": "B",
+      "explanation": "Hashing the key is still O(1), but every key lives in the same chain, which is a linked list of n entries. Finding a key means walking that list, which is O(n) in the worst case. This is why O(1) for hash tables is an average that depends on a good hash function.",
+      "why": {
+        "A": "Computing the hash is O(1), but walking the chain after it is not.",
+        "B": "Correct: the search becomes a linear scan of one n-long chain.",
+        "C": "A chain is an unsorted linked list, so binary search is not possible.",
+        "D": "A search hashes one key once; it does not rehash every key."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What is the time complexity of this C++ code?",
+      "code": "vector<int> v;\nfor (int i = 0; i < n; i++)\n    v.insert(v.begin(), i);",
+      "lang": "cpp",
+      "options": {
+        "A": "O(n)",
+        "B": "O(n log n)",
+        "C": "O(n²)",
+        "D": "O(1)"
+      },
+      "answer": "C",
+      "explanation": "Inserting at the front of a vector shifts every existing element one place right. The i-th insert shifts i elements, so the total is 0 + 1 + ... + (n-1) = n(n-1)/2, which is O(n^2). Using push_back and reversing at the end would be O(n).",
+      "why": {
+        "A": "O(n) would need each insert to be O(1), true only for push_back at the end.",
+        "B": "Nothing halves here; the shifts grow by one each time.",
+        "C": "Correct: each front insert shifts all earlier elements: 0 + 1 + ... + (n-1).",
+        "D": "The loop runs n times, so the total cannot be constant."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A quick sort always picks the FIRST element as its pivot. Which input makes it run in O(n²) time?",
+      "options": {
+        "A": "An array of distinct random values",
+        "B": "An array whose length is a power of 2",
+        "C": "An array with its median at index 0",
+        "D": "An array that is already sorted"
+      },
+      "answer": "D",
+      "explanation": "On sorted input the first element is the smallest, so every partition puts 0 elements on one side and all the rest on the other. Each level removes only one element: n + (n-1) + ... + 1 = O(n^2). Random input gives balanced splits on average (O(n log n)), and a median pivot gives an even split.",
+      "why": {
+        "A": "Random values give roughly balanced splits on average, O(n log n).",
+        "B": "The length does not matter; the choice of pivot does.",
+        "C": "A median pivot splits the array in half, which is the best case.",
+        "D": "Correct: the smallest-element pivot gives the worst split every time."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What is the time complexity of this C++ code?",
+      "code": "for (int i = 1; i <= n; i++)\n    for (int j = 1; j <= n; j += i)\n        c++;",
+      "lang": "cpp",
+      "options": {
+        "A": "O(n log n)",
+        "B": "O(n²)",
+        "C": "O(n)",
+        "D": "O(n² log n)"
+      },
+      "answer": "A",
+      "explanation": "For each i the inner loop runs about n / i times. Total: n/1 + n/2 + n/3 + ... + n/n = n x (1 + 1/2 + ... + 1/n). The bracket is the harmonic series, which grows like ln n. So the total is O(n log n).",
+      "why": {
+        "A": "Correct: n x (1 + 1/2 + ... + 1/n) ≈ n ln n.",
+        "B": "The inner step grows with i, so the inner loop is not always n passes.",
+        "C": "The inner loop runs n times when i = 1 alone, and the other passes add a log factor.",
+        "D": "Nested loops of at most n passes each cannot exceed n²."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What is the time complexity of this C++ code?",
+      "code": "for (int i = 1; i < n; i *= 2)\n    for (int j = 0; j < i; j++)\n        c++;",
+      "lang": "cpp",
+      "options": {
+        "A": "O(n log n)",
+        "B": "O(n)",
+        "C": "O(log n)",
+        "D": "O(n²)"
+      },
+      "answer": "B",
+      "explanation": "The outer loop takes i = 1, 2, 4, ..., up to below n, and the inner loop runs i times. Total = 1 + 2 + 4 + ... (powers of 2 below n), which is less than 2n. So the code is O(n). Multiplying 'log n outer passes x n inner' overcounts, because most inner loops are much shorter than n.",
+      "why": {
+        "A": "log n x n assumes every inner loop is n long; they double up to n.",
+        "B": "Correct: 1 + 2 + 4 + ... stays below 2n.",
+        "C": "The outer loop alone is log n, but the inner loops add up to about 2n.",
+        "D": "Neither loop is linear in n by itself, so there is no n x n."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What is the time complexity of this C++ loop?",
+      "code": "for (long long i = 2; i < n; i = i * i)\n    c++;",
+      "lang": "cpp",
+      "options": {
+        "A": "O(log n)",
+        "B": "O(√n)",
+        "C": "O(log log n)",
+        "D": "O(n log n)"
+      },
+      "answer": "C",
+      "explanation": "i goes 2, 4, 16, 256, 65,536, ... After k passes i = 2^(2^k). The loop stops when 2^(2^k) >= n, that is 2^k >= log2 n, so k = log2(log2 n). For n = 1,000,000 that is only 5 passes. So the loop is O(log log n).",
+      "why": {
+        "A": "log n is for i *= 2; squaring grows i far faster than doubling.",
+        "B": "√n is for a test like i * i < n with i++; here i itself is squared.",
+        "C": "Correct: squaring doubles the exponent, so passes = log₂(log₂ n).",
+        "D": "There is only one loop and it speeds up, so it cannot be above O(n)."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "The string s has n characters. What is the time complexity of this C code?",
+      "code": "int count = 0;\nfor (int i = 0; i < strlen(s); i++)\n    if (s[i] == ' ') count++;",
+      "lang": "c",
+      "options": {
+        "A": "O(n), because each character is visited once",
+        "B": "O(n log n), because strlen halves the string",
+        "C": "O(1), because strlen reads a stored length",
+        "D": "O(n²), because strlen runs on every check"
+      },
+      "answer": "D",
+      "explanation": "The condition i < strlen(s) is tested before every pass, and strlen walks the string to its '\\0' each time, which is O(n). n tests x O(n) each = O(n^2). Storing len = strlen(s) once before the loop makes it O(n). C strings do not store their length.",
+      "why": {
+        "A": "The body is O(1), but the hidden strlen in the condition is O(n) per pass.",
+        "B": "strlen counts characters one by one; it does not halve anything.",
+        "C": "A C string has no stored length; strlen has to scan for '\\0'.",
+        "D": "Correct: n condition checks, each a full O(n) strlen scan."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What is the total time complexity of this Java code?",
+      "code": "String s = \"\";\nfor (int i = 0; i < n; i++)\n    s = s + \"x\";",
+      "lang": "java",
+      "options": {
+        "A": "O(n²), since each + copies the whole string",
+        "B": "O(n), since each + appends one character",
+        "C": "O(n log n), since Java doubles the buffer",
+        "D": "O(n), since Java caches every string made"
+      },
+      "answer": "A",
+      "explanation": "Java String is immutable, so s + \"x\" builds a brand-new string and copies all i characters of s into it. The copies are 0 + 1 + ... + (n-1) = n(n-1)/2, which is O(n^2). StringBuilder.append is amortised O(1), so using it makes the loop O(n).",
+      "why": {
+        "A": "Correct: an immutable String is copied in full on every +.",
+        "B": "Appending in place is what StringBuilder does; String cannot change.",
+        "C": "Buffer doubling belongs to StringBuilder, not to String +.",
+        "D": "Caching (interning) literals does not avoid building each new longer string."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "a is a Python list of n numbers. What is the time complexity of total(a)?",
+      "code": "def total(a):\n    if not a:\n        return 0\n    return a[0] + total(a[1:])",
+      "lang": "python",
+      "options": {
+        "A": "O(n), because there is one call per item",
+        "B": "O(n²), because each slice copies the rest",
+        "C": "O(n log n), because the list halves",
+        "D": "O(2ⁿ), because of the recursive call"
+      },
+      "answer": "B",
+      "explanation": "There are n calls, but each a[1:] creates a NEW list holding all but the first item: n-1, then n-2, ... copies. The copying adds up to about n^2 / 2, so the time is O(n^2). Passing an index instead of slicing makes it O(n).",
+      "why": {
+        "A": "There are n calls, but each slice is O(k), not O(1).",
+        "B": "Correct: slicing copies n-1, n-2, ... items, about n²/2 in total.",
+        "C": "a[1:] removes one item; it does not halve the list.",
+        "D": "Each call makes only one recursive call, so there is no doubling."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What is the time complexity of maxOf(a, 0, n - 1) in this C++ code?",
+      "code": "int maxOf(int a[], int lo, int hi) {\n    if (lo == hi) return a[lo];\n    int mid = (lo + hi) / 2;\n    return max(maxOf(a, lo, mid), maxOf(a, mid + 1, hi));\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "O(log n)",
+        "B": "O(n log n)",
+        "C": "O(n)",
+        "D": "O(2ⁿ)"
+      },
+      "answer": "C",
+      "explanation": "Each call does O(1) work and makes two calls on halves: T(n) = 2T(n/2) + O(1). The levels have 1, 2, 4, ..., n calls, which adds up to about 2n calls in total, so the time is O(n). It does not become n log n because the work per call is constant, not O(n) like merge sort's merge.",
+      "why": {
+        "A": "log n is the depth of the recursion, but there are two calls per level.",
+        "B": "n log n needs O(n) work per level from a merge; here each call is O(1).",
+        "C": "Correct: about 2n calls, each doing O(1) work.",
+        "D": "The size halves on each call, so the tree has about 2n nodes, not 2ⁿ."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "An algorithm does n steps of work and then calls itself once on half of the input. What is its running time?",
+      "options": {
+        "A": "O(n log n)",
+        "B": "O(log n)",
+        "C": "O(n²)",
+        "D": "O(n)"
+      },
+      "answer": "D",
+      "explanation": "T(n) = T(n/2) + n. Unrolling: n + n/2 + n/4 + ... + 1, which is less than 2n. So the running time is O(n). There are log n levels, but the work shrinks by half each level, so it does not multiply to n log n.",
+      "why": {
+        "A": "n log n needs n work on every level; here the work halves per level.",
+        "B": "log n counts the levels but ignores the n steps of work in the first call.",
+        "C": "There is only one recursive call on half the input, so no level grows.",
+        "D": "Correct: n + n/2 + n/4 + ... < 2n."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "n is at most 20 and the time limit allows about 10⁸ steps. Which of these complexities grows FASTEST while still fitting the limit?",
+      "options": {
+        "A": "O(2ⁿ)",
+        "B": "O(n!)",
+        "C": "O(3ⁿ)",
+        "D": "O(n³)"
+      },
+      "answer": "A",
+      "explanation": "At n = 20: 2^20 = 1,048,576 (fits), 3^20 is about 3.5 x 10^9 (too slow), 20! is about 2.4 x 10^18 (far too slow), and 20^3 = 8,000 (fits but grows more slowly). So O(2^n) is the fastest-growing one that still fits, which is why trying all subsets is fine for n <= 20.",
+      "why": {
+        "A": "Correct: 2²⁰ ≈ 10⁶ fits, and it grows faster than n³.",
+        "B": "20! ≈ 2.4 x 10¹⁸, far beyond 10⁸.",
+        "C": "3²⁰ ≈ 3.5 x 10⁹, about 35 times the limit.",
+        "D": "n³ fits (8,000 steps), but 2ⁿ also fits and grows faster."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Which function grows FASTEST as n becomes very large?",
+      "options": {
+        "A": "10ⁿ",
+        "B": "n!",
+        "C": "n¹⁰",
+        "D": "2ⁿ · n²"
+      },
+      "answer": "B",
+      "explanation": "n! multiplies by a growing factor (n) at each step, while 10^n always multiplies by 10. Once n > 10, each new factor of n! is bigger than 10, so n! overtakes 10^n (by n = 25). Any exponential beats any fixed power like n^10, and 2^n x n^2 is smaller than 10^n.",
+      "why": {
+        "A": "10ⁿ multiplies by a fixed 10; n! passes it once n is about 25.",
+        "B": "Correct: n! gains a factor of n each step, which eventually beats any fixed base.",
+        "C": "A polynomial, even n¹⁰, is beaten by every exponential.",
+        "D": "2ⁿ · n² is below 10ⁿ for large n, and far below n!."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A custom dynamic array grows by adding 10 slots whenever it is full, instead of doubling. What is the total copying cost of n appends?",
+      "options": {
+        "A": "O(n), about 2n copies",
+        "B": "O(n log n), log n resizes",
+        "C": "O(n²), about n²/20 copies",
+        "D": "O(n), as 10 is a constant"
+      },
+      "answer": "C",
+      "explanation": "Resizes happen at sizes 10, 20, 30, ..., and each copies the current size: 10 + 20 + ... + n is about n^2 / 20 copies. That is O(n^2) in total, or O(n) amortised per append. Doubling makes the copies 1 + 2 + 4 + ... < 2n, which is why real vectors double.",
+      "why": {
+        "A": "About 2n copies is the doubling result; fixed growth resizes far more often.",
+        "B": "There are n/10 resizes, not log n, because the capacity grows by a fixed step.",
+        "C": "Correct: 10 + 20 + 30 + ... + n ≈ n²/20 copies.",
+        "D": "The constant 10 is the step size; the number of resizes still grows with n."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Insertion sort does about n steps on sorted input and about n²/2 steps on reverse-sorted input. Which statement is correct?",
+      "options": {
+        "A": "Its running time is Θ(n²) for every input of size n",
+        "B": "Its running time is Θ(n) for every input of size n",
+        "C": "Its worst case is Θ(n log n), the same as merge sort",
+        "D": "Its worst case is Θ(n²) and its best case is Θ(n)"
+      },
+      "answer": "D",
+      "explanation": "Θ gives a tight bound for a particular case. The worst case (reverse order) is about n^2 / 2 steps, so Θ(n^2). The best case (sorted) is about n steps, so Θ(n). Because the cases differ, no single Θ bound fits every input; overall you can only say O(n^2) and Ω(n).",
+      "why": {
+        "A": "On sorted input it does only about n steps, so not n² for every input.",
+        "B": "On reversed input it does about n²/2 steps, so not n for every input.",
+        "C": "n²/2 steps is quadratic; insertion sort does not split the array like merge sort.",
+        "D": "Correct: each case has its own tight bound, n² and n."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Naive recursive fib(n) returns fib(n−1) + fib(n−2). What are its time complexity and its extra space?",
+      "options": {
+        "A": "Time O(2ⁿ), space O(n)",
+        "B": "Time O(2ⁿ), space O(2ⁿ)",
+        "C": "Time O(n), space O(n)",
+        "D": "Time O(n²), space O(1)"
+      },
+      "answer": "A",
+      "explanation": "Each call makes two more calls, so the number of calls grows exponentially, O(2^n). But the calls run depth first: fib(n-1) and all its calls finish before fib(n-2) starts. So at most about n frames (one chain from n down to 1) are on the stack at once, which is O(n) space.",
+      "why": {
+        "A": "Correct: exponentially many calls, but at most n of them alive at once.",
+        "B": "Calls finish before their siblings start, so they are never all alive together.",
+        "C": "O(n) time needs memoisation; the naive version repeats the same work.",
+        "D": "Recursion n levels deep needs O(n) stack space, not O(1)."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "memo is a global array of zeros. What is the time complexity of the first call fib(n) in this C++ code?",
+      "code": "long long memo[91];\nlong long fib(int n) {\n    if (n <= 1) return n;\n    if (memo[n] != 0) return memo[n];\n    return memo[n] = fib(n - 1) + fib(n - 2);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "O(2ⁿ)",
+        "B": "O(n)",
+        "C": "O(n²)",
+        "D": "O(log n)"
+      },
+      "answer": "B",
+      "explanation": "Each value fib(k) for k = 2..n is computed only once and then stored. Every later call for the same k returns memo[k] in O(1). There are about n distinct values and each does O(1) work beyond its calls, so the total is O(n), down from O(2^n) for the naive version.",
+      "why": {
+        "A": "2ⁿ is the naive version; the memo table stops repeated work.",
+        "B": "Correct: each of the n values is computed once, then looked up.",
+        "C": "Each value costs O(1) once stored, not O(n), so there is no n x n.",
+        "D": "Values are computed for every k from 2 to n, not by halving."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "a is sorted. What is the time complexity of this C++ code?",
+      "code": "int j = 0, pairs = 0;\nfor (int i = 0; i < n; i++) {\n    while (j < n && a[j] - a[i] <= k) j++;\n    pairs += j - i - 1;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "O(n²), as the loops are nested",
+        "B": "O(n log n), as a is sorted",
+        "C": "O(n), as j only moves forward",
+        "D": "O(k · n), as k bounds each step"
+      },
+      "answer": "C",
+      "explanation": "j starts at 0 and is never reset; it only increases, up to n. So the while loop does at most n steps in TOTAL across all values of i, and the for loop does n steps. Together that is at most 2n steps: O(n). This is the two-pointer technique.",
+      "why": {
+        "A": "The inner loop does not restart for each i, so it is not n x n.",
+        "B": "Sorting makes the method correct but adds no log factor here.",
+        "C": "Correct: j moves forward at most n times overall, so 2n steps in total.",
+        "D": "k is a value gap, not a count of steps, so it does not multiply n."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What is the extra space used by walk(n) in this C++ code?",
+      "code": "void walk(int n) {\n    int buf[100];\n    if (n == 0) return;\n    buf[0] = n;\n    walk(n - 1);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "O(n²): each frame copies earlier ones",
+        "B": "O(1): buf always holds 100 ints",
+        "C": "O(log n): the depth halves each call",
+        "D": "O(n): n frames, each of fixed size"
+      },
+      "answer": "D",
+      "explanation": "The recursion goes n levels deep, and every unfinished call keeps its own buf of 100 ints. That is about 100n ints, and the constant 100 is dropped, so the space is O(n). One buf alone is O(1), but there are n of them alive at the same time.",
+      "why": {
+        "A": "Each frame has its own buf; nothing copies earlier frames.",
+        "B": "One buf is fixed, but n copies are alive at the deepest point.",
+        "C": "n goes down by 1 each call, so the depth is n, not log n.",
+        "D": "Correct: about 100n ints, and the constant 100 is dropped."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Merge sort sorts n strings, each m characters long. Comparing two strings can take up to m steps. What is the worst-case time?",
+      "options": {
+        "A": "O(m · n log n)",
+        "B": "O(n log n)",
+        "C": "O(m + n log n)",
+        "D": "O(m² · n)"
+      },
+      "answer": "A",
+      "explanation": "Merge sort makes O(n log n) comparisons. Each comparison of two strings may check up to m characters, so each one costs O(m). Multiply: O(m · n log n). The plain O(n log n) assumes each comparison is O(1), which is only true for fixed-size keys such as ints.",
+      "why": {
+        "A": "Correct: n log n comparisons, each costing up to m steps.",
+        "B": "This assumes each string comparison is O(1), which ignores the length m.",
+        "C": "The cost of a comparison is paid on every comparison, so m multiplies.",
+        "D": "m² · n has no basis: comparisons cost m each and there are n log n of them."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which C++ loop runs O(log n) times?",
+      "options": {
+        "A": "for (i = 0; i < n; i += 3)",
+        "B": "for (i = n; i > 1; i /= 3)",
+        "C": "for (i = 0; i * 3 < n; i++)",
+        "D": "for (i = n; i > 0; i -= 3)"
+      },
+      "answer": "B",
+      "explanation": "Dividing i by 3 each pass means i reaches 1 after about log base 3 of n passes, which is O(log n). The other three loops change i by a fixed amount (or test i * 3 against n), so each runs about n / 3 times, which is O(n).",
+      "why": {
+        "A": "Adding 3 gives about n/3 passes, which is O(n).",
+        "B": "Correct: dividing by 3 each pass gives log₃ n passes.",
+        "C": "i * 3 < n stops at i = n/3, still O(n) passes.",
+        "D": "Subtracting 3 gives about n/3 passes, which is O(n)."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Naive multiplication of two n × n matrices uses three nested loops with one scalar multiplication in the innermost loop. How many scalar multiplications does it do for n = 50?",
+      "options": {
+        "A": "2,500",
+        "B": "7,500",
+        "C": "125,000",
+        "D": "250,000"
+      },
+      "answer": "C",
+      "explanation": "Each of the n x n result cells needs a dot product of n multiplications: n x n x n = 50^3 = 125,000. This is the O(n^3) of naive matrix multiplication.",
+      "why": {
+        "A": "2,500 = 50² counts the result cells but not the n multiplications in each.",
+        "B": "7,500 = 3 x 50² adds the three loops instead of multiplying them.",
+        "C": "Correct: 50 x 50 x 50 = 125,000.",
+        "D": "250,000 = 2 x 50³ also counts the additions, which the question excludes."
+      },
+      "topic": "Complexity and Big O"
+    },
+    {
+      "id": "s02-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "An O(n²) job processes 10,000 records in 1 minute. The manager needs 100,000 records done in under 10 minutes. Will it meet the target?",
+      "options": {
+        "A": "Yes: it would take about 10 minutes",
+        "B": "Yes: it would take about 2 minutes",
+        "C": "No: it would take about 1,000 minutes",
+        "D": "No: it would take about 100 minutes"
+      },
+      "answer": "D",
+      "explanation": "n is multiplied by 10, so for O(n^2) the time is multiplied by 10^2 = 100: 1 minute x 100 = 100 minutes. That is ten times over the target, so a faster algorithm (for example O(n log n)) is needed, not just a faster machine.",
+      "why": {
+        "A": "10 minutes scales the time by 10, which is only right for O(n).",
+        "B": "2 minutes assumes a near-logarithmic growth, which O(n²) is not.",
+        "C": "1,000 minutes scales by 10³, which is the O(n³) estimate.",
+        "D": "Correct: 10 times the data gives 10² = 100 times the time."
+      },
+      "topic": "Complexity and Big O"
+    }
+  ]
+}

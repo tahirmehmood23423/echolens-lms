@@ -1,0 +1,1480 @@
+{
+  "course": "DS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s10-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Each array below stores a complete binary tree with 0-based indexes. Which one is a valid max-heap?",
+      "options": {
+        "A": "[50, 30, 40, 10, 20, 35]",
+        "B": "[50, 40, 30, 45, 10, 20]",
+        "C": "[50, 30, 40, 10, 35, 45]",
+        "D": "[10, 20, 30, 40, 50, 60]"
+      },
+      "answer": "A",
+      "explanation": "Check every child against its parent (i - 1) / 2. In [50, 30, 40, 10, 20, 35]: 30 and 40 are under 50, 10 and 20 are under 30, and 35 is under 40. Every parent is at least as big as its children, so it is a max-heap. The others each break the rule at one place.",
+      "why": {
+        "A": "Correct: every parent (50, 30, 40) is greater than or equal to its children.",
+        "B": "45 at index 3 has parent 40 at index 1, and 45 > 40 breaks the max-heap rule.",
+        "C": "45 at index 5 has parent 40 at index 2; a child larger than its parent is not allowed.",
+        "D": "This is a valid min-heap (sorted ascending), but the root 10 is the smallest, not the largest."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Why can a binary heap be stored in a plain array with no empty slots and no child pointers?",
+      "options": {
+        "A": "Its values are kept in sorted order, so positions are predictable",
+        "B": "It is a complete tree, filled level by level from left to right",
+        "C": "Every node has exactly two children, so the tree is always perfect",
+        "D": "The array stores each node next to its pointer to the left child"
+      },
+      "answer": "B",
+      "explanation": "A heap is always a complete binary tree: every level is full except possibly the last, which is filled from the left. So the nodes can be numbered 0, 1, 2, ... in level order with no gaps, and the children of index i are simply at 2i + 1 and 2i + 2. No pointers are needed.",
+      "why": {
+        "A": "A heap is not sorted; only parent-child order holds, and siblings can be in any order.",
+        "B": "Correct: completeness means level-order numbering has no gaps, so index arithmetic finds children.",
+        "C": "The last level may be partly filled, so a heap is complete but not necessarily perfect.",
+        "D": "No pointers are stored at all; children are found with the formulas 2i + 1 and 2i + 2."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "The max-heap [60, 45, 50, 20, 30, 40, 10] uses 0-based indexes. What is the value of the parent of 40?",
+      "options": {
+        "A": "45",
+        "B": "60",
+        "C": "50",
+        "D": "30"
+      },
+      "answer": "C",
+      "explanation": "40 is at index 5. Its parent is at (5 - 1) / 2 = 2 (integer division), and a[2] = 50. Check: the children of index 2 are 2*2 + 1 = 5 and 2*2 + 2 = 6, which hold 40 and 10.",
+      "why": {
+        "A": "45 is at index 1, the parent of indexes 3 and 4 (20 and 30), not of index 5.",
+        "B": "60 is the root and the grandparent of 40, not its direct parent.",
+        "C": "Correct: parent index (5 - 1) / 2 = 2 holds 50.",
+        "D": "30 is at index 4, a leaf next to 40 in the array, but it is not related as parent."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A heap is stored with 1-based indexes (the root is at index 1). At which indexes are the children of the node at index 3?",
+      "options": {
+        "A": "7 and 8",
+        "B": "4 and 5",
+        "C": "3 and 4",
+        "D": "6 and 7"
+      },
+      "answer": "D",
+      "explanation": "With 1-based indexing the children of i are 2i and 2i + 1, and the parent is i / 2. For i = 3 the children are 6 and 7. The 0-based formulas 2i + 1 and 2i + 2 would give 7 and 8, which is the mistake to avoid when the root starts at 1.",
+      "why": {
+        "A": "7 and 8 come from the 0-based formulas 2i + 1 and 2i + 2, used here by mistake.",
+        "B": "4 and 5 are the children of index 2, not of index 3.",
+        "C": "3 and 4 just counts the next positions in the array; children are at about double the index.",
+        "D": "Correct: 2 x 3 = 6 and 2 x 3 + 1 = 7."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A heap holds n = 10 elements at 0-based indexes 0 to 9. Which indexes hold the leaves?",
+      "options": {
+        "A": "5 to 9",
+        "B": "4 to 9",
+        "C": "6 to 9",
+        "D": "0 to 4"
+      },
+      "answer": "A",
+      "explanation": "A node i has a child only if 2i + 1 <= n - 1. For n = 10 that means i <= 4, so indexes 0 to 4 are internal nodes and indexes floor(10 / 2) = 5 to 9 are leaves. Check index 4: its left child 9 exists, so it is not a leaf.",
+      "why": {
+        "A": "Correct: leaves start at floor(n / 2) = 5 and go to n - 1 = 9.",
+        "B": "Index 4 has a left child at 2 x 4 + 1 = 9, so it is an internal node, not a leaf.",
+        "C": "Index 5 has no child (2 x 5 + 1 = 11 > 9), so it is a leaf and must be included.",
+        "D": "0 to 4 are the internal nodes, the ones build-heap sifts down; leaves are the rest."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "How does a priority queue decide which item to remove next?",
+      "options": {
+        "A": "It removes the item that arrived first, like a line at a ticket counter",
+        "B": "It removes the item with the highest priority, whatever its arrival time",
+        "C": "It removes the item that was added most recently, like a stack of plates",
+        "D": "It removes items in a random order so that every item gets a fair turn"
+      },
+      "answer": "B",
+      "explanation": "A priority queue is an abstract data type: each item has a priority, and the next one served is the highest-priority item (largest in a max-priority queue, smallest in a min-priority queue). Arrival order does not matter, as in a hospital emergency room. A heap is the usual way to build one.",
+      "why": {
+        "A": "First-in first-out describes an ordinary queue, not a priority queue.",
+        "B": "Correct: service order depends only on priority, not on when the item arrived.",
+        "C": "Last-in first-out describes a stack, not a priority queue.",
+        "D": "A priority queue is fully deterministic; it never picks items at random."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A max-heap holds at least three distinct values in a 0-based array. Where can the second-largest value be?",
+      "options": {
+        "A": "Always at index 1",
+        "B": "Always at the last index",
+        "C": "At index 1 or index 2",
+        "D": "At any index except 0"
+      },
+      "answer": "C",
+      "explanation": "The second-largest value has only one value larger than it: the root. If it sat deeper, its parent would have to be larger than it and also not the root, which is impossible. So it must be a child of the root, at index 1 or 2. Which one depends on insertion order, because siblings are not ordered.",
+      "why": {
+        "A": "Siblings have no order, so the second largest can be the right child at index 2.",
+        "B": "The last index is just the most recently placed slot; it is often a small value.",
+        "C": "Correct: only the root may be above it, so it is a child of the root.",
+        "D": "Deeper positions would need a parent bigger than it other than the root, which cannot exist."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "priority_queue<int> pq;\npq.push(15); pq.push(4); pq.push(27); pq.push(9);\ncout << pq.top();",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "15",
+        "C": "9",
+        "D": "27"
+      },
+      "answer": "D",
+      "explanation": "std::priority_queue<int> is a max-heap by default, so top() returns the largest value pushed so far. Among 15, 4, 27 and 9 the largest is 27. Push order does not matter.",
+      "why": {
+        "A": "4 is the smallest; you would need greater<int> to make a min-heap.",
+        "B": "15 was pushed first, but a priority queue is not first-in first-out.",
+        "C": "9 was pushed last, but top() is not like a stack's top.",
+        "D": "Correct: the default priority_queue keeps the largest value on top."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "priority_queue<int, vector<int>, greater<int>> pq;\npq.push(15); pq.push(4); pq.push(27); pq.push(9);\npq.pop();\ncout << pq.top();",
+      "lang": "cpp",
+      "options": {
+        "A": "9",
+        "B": "4",
+        "C": "27",
+        "D": "15"
+      },
+      "answer": "A",
+      "explanation": "greater<int> turns the priority_queue into a min-heap, so the smallest value is on top. After the four pushes the top is 4. pop() removes 4, and the new smallest value is 9.",
+      "why": {
+        "A": "Correct: 4 is popped, so the next smallest, 9, is on top.",
+        "B": "4 was the top before pop(); pop() removed it.",
+        "C": "27 would be on top only in the default max-heap.",
+        "D": "15 is the first value pushed; push order is not service order."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "25 is inserted into the max-heap [30, 20, 15, 10] (0-based). What is the array after insertion?",
+      "options": {
+        "A": "[30, 20, 15, 10, 25]",
+        "B": "[30, 25, 15, 10, 20]",
+        "C": "[30, 25, 20, 15, 10]",
+        "D": "[25, 30, 15, 10, 20]"
+      },
+      "answer": "B",
+      "explanation": "Insert places 25 at the end, index 4. Its parent is (4 - 1) / 2 = 1, holding 20. 25 > 20, so swap: [30, 25, 15, 10, 20]. Now 25 is at index 1 with parent 30. 25 < 30, so sift-up stops.",
+      "why": {
+        "A": "This only appends 25; it forgets to sift up, so 25 sits under the smaller 20.",
+        "B": "Correct: one swap with parent 20, then 25 < 30 stops the sift-up.",
+        "C": "This sorts the array; a heap insert moves only the new value up its own path.",
+        "D": "Sift-up stops when the parent is larger; 25 never passes the root 30."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "extract-min is called once on the min-heap [3, 8, 5, 12, 9, 7] (0-based). What is the array afterwards?",
+      "options": {
+        "A": "[7, 8, 5, 12, 9]",
+        "B": "[8, 7, 5, 12, 9]",
+        "C": "[5, 8, 7, 12, 9]",
+        "D": "[5, 7, 8, 9, 12]"
+      },
+      "answer": "C",
+      "explanation": "Remove the root 3 and move the last element 7 to the root: [7, 8, 5, 12, 9]. Sift down: the children of 7 are 8 and 5; the smaller is 5, and 5 < 7, so swap: [5, 8, 7, 12, 9]. 7 is now at index 2, whose children would be at 5 and 6, which do not exist, so stop.",
+      "why": {
+        "A": "This moves 7 to the root but forgets the sift-down, so 7 sits above the smaller 5.",
+        "B": "This swaps 7 with the left child 8 instead of the smaller child 5, so 8 ends above 5.",
+        "C": "Correct: 7 goes to the root and swaps with the smaller child 5.",
+        "D": "This sorts the remaining values; extract-min only repairs one path from the root."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Bottom-up build-heap runs on an array of n = 12 elements (0-based). At which index does it make its first sift-down?",
+      "options": {
+        "A": "6",
+        "B": "11",
+        "C": "0",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "Build-heap sifts down every internal node, starting from the last one and moving towards the root. The last internal node is n / 2 - 1 = 12 / 2 - 1 = 5. Its left child is 2 x 5 + 1 = 11, the last index. Indexes 6 to 11 are leaves and need no work.",
+      "why": {
+        "A": "Index 6 is the first leaf (n / 2); a leaf has no children, so sifting it does nothing.",
+        "B": "Index 11 is the last element, a leaf; starting there wastes time on leaves.",
+        "C": "Starting at the root goes in the wrong direction; the subtrees below must be heaps first.",
+        "D": "Correct: the last internal node is n / 2 - 1 = 5."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A heap is built by inserting n unordered values one at a time into an empty heap. What is the worst-case time?",
+      "options": {
+        "A": "O(n log n)",
+        "B": "O(n)",
+        "C": "O(log n)",
+        "D": "O(n^2)"
+      },
+      "answer": "A",
+      "explanation": "Each insert sifts up at most the height of the heap, about log2 n swaps, so n inserts cost O(n log n) in the worst case (for example, inserting values in ascending order into a max-heap). The O(n) bound belongs to bottom-up build-heap, which sifts down from the middle of an existing array.",
+      "why": {
+        "A": "Correct: n inserts, each up to O(log n) swaps.",
+        "B": "O(n) is the bound for bottom-up build-heap, not for n separate inserts.",
+        "C": "O(log n) is the cost of one insert, not of n of them.",
+        "D": "Sift-up follows one path of length log n, never a whole row of n elements."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Huffman coding repeatedly removes the two symbols with the lowest frequency and inserts their combined node. Which structure supports this best?",
+      "options": {
+        "A": "A max-heap keyed on frequency",
+        "B": "A min-heap keyed on frequency",
+        "C": "A stack of nodes in input order",
+        "D": "A hash table keyed on the symbol"
+      },
+      "answer": "B",
+      "explanation": "Each step needs the two smallest frequencies, and then a new value is inserted. A min-heap gives extract-min and insert in O(log n) each. A max-heap gives the largest, a stack gives the most recent, and a hash table has no notion of 'smallest'.",
+      "why": {
+        "A": "A max-heap gives the most frequent symbols, the opposite of what Huffman needs.",
+        "B": "Correct: min-heap extract-min twice and one insert, each O(log n).",
+        "C": "A stack returns the last pushed node, which has nothing to do with frequency.",
+        "D": "A hash table finds a given symbol fast but cannot find the smallest frequency quickly."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "import heapq\nh = [9, 4, 7, 1, 3]\nheapq.heapify(h)\nprint(h)",
+      "lang": "python",
+      "options": {
+        "A": "[1, 3, 4, 7, 9]",
+        "B": "[9, 7, 4, 3, 1]",
+        "C": "[1, 3, 7, 4, 9]",
+        "D": "[1, 4, 7, 9, 3]"
+      },
+      "answer": "C",
+      "explanation": "heapify turns the list into a min-heap in place, bottom-up. n = 5, so it sifts index 1 then index 0. Index 1 (4) has children 1 and 3: swap with 1 giving [9, 1, 7, 4, 3]. Index 0 (9) has children 1 and 7: swap with 1 giving [1, 9, 7, 4, 3]; then 9 at index 1 has children 4 and 3: swap with 3 giving [1, 3, 7, 4, 9].",
+      "why": {
+        "A": "heapify does not sort; it only makes every parent <= its children.",
+        "B": "Python's heapq is a min-heap, so the smallest value goes to the front.",
+        "C": "Correct: bottom-up sift-downs give the min-heap [1, 3, 7, 4, 9].",
+        "D": "This just swaps 9 with 1, which leaves 3 below the larger value 4."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "PriorityQueue<Integer> pq = new PriorityQueue<>();\npq.add(15); pq.add(4); pq.add(27); pq.add(9);\nSystem.out.println(pq.peek());",
+      "lang": "java",
+      "options": {
+        "A": "27",
+        "B": "15",
+        "C": "9",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "Java's PriorityQueue is a min-heap by default (natural ordering), so peek() returns the smallest element, 4. This is the opposite of C++, where std::priority_queue is a max-heap by default.",
+      "why": {
+        "A": "27 would be the answer for C++'s default max-heap, not for Java.",
+        "B": "15 was added first, but a priority queue is not first-in first-out.",
+        "C": "9 was added last; peek() is not a stack operation.",
+        "D": "Correct: Java's PriorityQueue keeps the smallest element at the head."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A binary heap has height 4 (the root alone has height 0). What is the smallest number of nodes it can have?",
+      "options": {
+        "A": "16",
+        "B": "15",
+        "C": "31",
+        "D": "5"
+      },
+      "answer": "A",
+      "explanation": "A heap is complete, so levels 0 to 3 must be full: 1 + 2 + 4 + 8 = 15 nodes. Height 4 means level 4 has at least one node, so the minimum is 15 + 1 = 16 = 2^4. The maximum, with level 4 full, is 2^5 - 1 = 31.",
+      "why": {
+        "A": "Correct: 15 nodes in full levels 0-3 plus one node on level 4.",
+        "B": "15 nodes fill levels 0 to 3 exactly, which gives height 3, not 4.",
+        "C": "31 is the largest possible heap of height 4, with the last level full.",
+        "D": "5 is one node per level, a chain; a heap must be complete, not a chain."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A max-heap of n elements is stored in a C++ array a with 0-based indexes. Which expression gives the largest element in O(1)?",
+      "options": {
+        "A": "a[n - 1]",
+        "B": "a[0]",
+        "C": "a[1]",
+        "D": "a[n / 2]"
+      },
+      "answer": "B",
+      "explanation": "In a max-heap the root holds the largest element, and the root is stored first, at index 0. Reading it is a single array access, O(1). The last element a[n - 1] is a leaf, which is often one of the small values.",
+      "why": {
+        "A": "a[n - 1] is the last leaf; a heap is not sorted ascending.",
+        "B": "Correct: the root, the maximum, lives at index 0.",
+        "C": "a[1] is the root only in a 1-based heap; here indexes start at 0.",
+        "D": "a[n / 2] is the first leaf, one of the smaller values."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Values are inserted one at a time into an empty min-heap. Which insertion order makes every sift-up stop at once (zero swaps)?",
+      "options": {
+        "A": "Descending order, largest first",
+        "B": "Any order, if all values are distinct",
+        "C": "Ascending order, smallest first",
+        "D": "Alternating small and large values"
+      },
+      "answer": "C",
+      "explanation": "A new value swaps only if it is smaller than its parent. In ascending order every new value is at least as large as everything already in the heap, including its parent, so no swap ever happens and the array stays sorted. In descending order every new value is the new minimum and climbs all the way to the root.",
+      "why": {
+        "A": "Descending order is the worst case: each new value climbs to the root.",
+        "B": "Distinct values still swap when a new value is smaller than its parent.",
+        "C": "Correct: each new value is >= its parent, so sift-up never swaps.",
+        "D": "A small value placed under a large parent must swap upward."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "vector<int> v = {3, 1, 4, 1, 5, 9, 2};\nmake_heap(v.begin(), v.end());\ncout << v.front() << \" \" << v.size();",
+      "lang": "cpp",
+      "options": {
+        "A": "3 7",
+        "B": "1 7",
+        "C": "9 6",
+        "D": "9 7"
+      },
+      "answer": "D",
+      "explanation": "make_heap from <algorithm> rearranges the vector in place into a max-heap (it uses operator< by default). The largest value, 9, moves to the front. Nothing is removed, so the size stays 7.",
+      "why": {
+        "A": "make_heap does reorder the elements; 3 does not stay at the front.",
+        "B": "make_heap builds a max-heap by default, not a min-heap.",
+        "C": "make_heap only rearranges; it does not remove the top element.",
+        "D": "Correct: the maximum 9 is at the front and all 7 elements remain."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Insert 9, 5, 7, 1, 3 in that order into an empty min-heap (0-based array). What is the final array?",
+      "options": {
+        "A": "[1, 3, 7, 9, 5]",
+        "B": "[1, 3, 5, 7, 9]",
+        "C": "[1, 5, 7, 9, 3]",
+        "D": "[1, 3, 7, 5, 9]"
+      },
+      "answer": "A",
+      "explanation": "9: [9]. 5: swap with 9, [5, 9]. 7: parent 5 is smaller, [5, 9, 7]. 1: goes to index 3, parent 9, swap; then parent 5, swap: [1, 5, 7, 9]. 3: goes to index 4, parent index 1 holds 5, swap; parent 1 is smaller, stop: [1, 3, 7, 9, 5].",
+      "why": {
+        "A": "Correct: the last insert, 3, swaps once with 5 and stops under 1.",
+        "B": "A heap is not sorted; repeated inserts do not produce ascending order.",
+        "C": "This skips the sift-up of 3, leaving 3 under the larger parent 5.",
+        "D": "This places 5 and 9 in the wrong leaves; 9 reached index 3 earlier and stays there."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "50 is inserted into the max-heap [40, 30, 35, 10, 20, 25] (0-based). How many swaps does the sift-up make?",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "0"
+      },
+      "answer": "B",
+      "explanation": "50 goes to index 6. Parent (6 - 1) / 2 = 2 holds 35; 50 > 35, swap (1). Now at index 2, parent 0 holds 40; 50 > 40, swap (2). 50 is now the root, so it stops. Final array: [50, 30, 40, 10, 20, 25, 35].",
+      "why": {
+        "A": "After swapping with 35, 50 is still larger than the root 40, so it must swap again.",
+        "B": "Correct: swaps with 35 and then 40, ending at the root.",
+        "C": "The path from index 6 to the root has only two edges (6 to 2 to 0).",
+        "D": "50 is larger than its parent 35, so at least one swap is needed."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "extract-max is called twice on the max-heap [70, 50, 60, 20, 40, 55] (0-based). What is the array afterwards?",
+      "options": {
+        "A": "[50, 55, 40, 20]",
+        "B": "[40, 50, 55, 20]",
+        "C": "[55, 50, 40, 20]",
+        "D": "[60, 55, 50, 40]"
+      },
+      "answer": "C",
+      "explanation": "First: remove 70, move 55 to the root: [55, 50, 60, 20, 40]; larger child 60 > 55, swap: [60, 50, 55, 20, 40]. Second: remove 60, move 40 to the root: [40, 50, 55, 20]; larger child 55 > 40, swap: [55, 50, 40, 20]. 40 is at index 2 with no children, so stop.",
+      "why": {
+        "A": "Sift-down must swap with the larger child (55), not always the left child (50).",
+        "B": "This skips the sift-down after the second extraction, leaving 40 above 50 and 55.",
+        "C": "Correct: after two extractions and sift-downs the max 55 is back at the root.",
+        "D": "60 was removed by the second extract-max; only four values remain and 70, 60 are gone."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Bottom-up build-heap turns [3, 9, 2, 1, 4, 5] into a max-heap. What is the result?",
+      "options": {
+        "A": "[9, 5, 4, 3, 2, 1]",
+        "B": "[9, 3, 5, 1, 4, 2]",
+        "C": "[9, 4, 3, 1, 2, 5]",
+        "D": "[9, 4, 5, 1, 3, 2]"
+      },
+      "answer": "D",
+      "explanation": "n = 6, so start at index 2. Index 2 (2) has child 5: swap, [3, 9, 5, 1, 4, 2]. Index 1 (9) has children 1 and 4: fine. Index 0 (3) has children 9 and 5: swap with 9, [9, 3, 5, 1, 4, 2]; 3 at index 1 has children 1 and 4: swap with 4, [9, 4, 5, 1, 3, 2].",
+      "why": {
+        "A": "Build-heap does not sort; descending order is a heap but not what the swaps produce.",
+        "B": "This stops sifting 3 after one swap; 3 is still above the larger child 4.",
+        "C": "This leaves 5 at index 5 below its smaller parent 3, so index 2 was never fixed.",
+        "D": "Correct: three sift-downs give [9, 4, 5, 1, 3, 2]."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Bottom-up build-heap turns [8, 6, 7, 2, 5, 1] into a min-heap. What is the result?",
+      "options": {
+        "A": "[1, 2, 7, 6, 5, 8]",
+        "B": "[1, 5, 2, 8, 6, 7]",
+        "C": "[1, 2, 5, 6, 7, 8]",
+        "D": "[1, 6, 2, 8, 5, 7]"
+      },
+      "answer": "A",
+      "explanation": "Start at index 2: 7 has child 1, swap: [8, 6, 1, 2, 5, 7]. Index 1: 6 has children 2 and 5, swap with 2: [8, 2, 1, 6, 5, 7]. Index 0: 8 has children 2 and 1, swap with 1: [1, 2, 8, 6, 5, 7]; 8 at index 2 has child 7, swap: [1, 2, 7, 6, 5, 8].",
+      "why": {
+        "A": "Correct: bottom-up sift-downs end with [1, 2, 7, 6, 5, 8].",
+        "B": "This is what inserting the values one by one gives; build-heap sifts down instead.",
+        "C": "A heap is not sorted; build-heap only fixes parent-child order.",
+        "D": "This skips the sift-down at index 1, leaving 6 above the smaller 2."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Heap sort starts with the max-heap [5, 3, 4, 1, 2]. What is the array after the first pass (one swap-and-sift-down step)?",
+      "options": {
+        "A": "[2, 3, 4, 1, 5]",
+        "B": "[4, 3, 2, 1, 5]",
+        "C": "[3, 2, 4, 1, 5]",
+        "D": "[4, 3, 1, 2, 5]"
+      },
+      "answer": "B",
+      "explanation": "Swap the root 5 with the last heap element 2: [2, 3, 4, 1, 5]. 5 is now in its final place, and the heap shrinks to the first four slots. Sift down 2: children 3 and 4, larger is 4, swap: [4, 3, 2, 1, 5]. 2 is at index 2 with no children inside the heap, so stop.",
+      "why": {
+        "A": "This swaps 5 to the end but forgets the sift-down, so 2 sits above 3 and 4.",
+        "B": "Correct: 5 goes to the end and 2 sifts down below 4.",
+        "C": "Sift-down must swap with the larger child, 4, not the left child 3.",
+        "D": "This moves 1 and 2 as well; sift-down only follows the path of the new root."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "vector<int> v = {4, 8, 1, 6};\nmake_heap(v.begin(), v.end());\npop_heap(v.begin(), v.end());\ncout << v.back() << \" \" << v.front();",
+      "lang": "cpp",
+      "options": {
+        "A": "6 8",
+        "B": "8 4",
+        "C": "8 6",
+        "D": "4 8"
+      },
+      "answer": "C",
+      "explanation": "make_heap gives the max-heap [8, 6, 1, 4]. pop_heap swaps the root 8 with the last element and sifts down the new root inside the first three slots: [6, 4, 1, 8]. pop_heap does not shrink the vector, so back() is the old maximum 8 and front() is the new maximum 6.",
+      "why": {
+        "A": "The two values are reversed; pop_heap moves the maximum to the back.",
+        "B": "This forgets that pop_heap sifts the new root down, so 4 would wrongly stay at the front.",
+        "C": "Correct: the max 8 is moved to the back and 6 becomes the new front.",
+        "D": "4 is the last original element; after make_heap and pop_heap the back holds 8."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This C++ code keeps a min-heap of the 3 largest values seen in a stream. What does it print?",
+      "code": "priority_queue<int, vector<int>, greater<int>> pq;\nint data[] = {5, 1, 9, 3, 7, 6};\nfor (int x : data) {\n    pq.push(x);\n    if (pq.size() > 3) pq.pop();\n}\ncout << pq.top();",
+      "lang": "cpp",
+      "options": {
+        "A": "9",
+        "B": "5",
+        "C": "7",
+        "D": "6"
+      },
+      "answer": "D",
+      "explanation": "Whenever the heap grows past 3, the smallest value is popped, so the heap keeps the 3 largest values seen so far. The trace: {5}, {1, 5}, {1, 5, 9}, {3, 5, 9}, {5, 7, 9}, {6, 7, 9}. The top of this min-heap is the smallest of the three largest values, 6, which is the 3rd largest value of the stream.",
+      "why": {
+        "A": "9 is the largest value, but this heap is a min-heap, so its top is the smallest it holds.",
+        "B": "5 was popped when 6 arrived, because the heap only keeps 3 values.",
+        "C": "7 is the second largest; the min-heap top is the third largest, 6.",
+        "D": "Correct: the heap holds {6, 7, 9}, and the min-heap top is 6."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A running median keeps the lower half in a max-heap and the upper half in a min-heap, with sizes equal or differing by one. After inserting 5, 15, 1, 3, what are the two tops (max-heap top, min-heap top)?",
+      "options": {
+        "A": "3 and 5",
+        "B": "5 and 15",
+        "C": "1 and 3",
+        "D": "15 and 1"
+      },
+      "answer": "A",
+      "explanation": "Sorted, the values are 1, 3, 5, 15. The lower half {1, 3} sits in the max-heap, whose top is its largest value, 3. The upper half {5, 15} sits in the min-heap, whose top is its smallest value, 5. The median is (3 + 5) / 2 = 4.",
+      "why": {
+        "A": "Correct: the max-heap top is 3 and the min-heap top is 5, the two middle values.",
+        "B": "5 and 15 are both in the upper half; 15 is never a top of the min-heap.",
+        "C": "1 and 3 are both in the lower half; the max-heap shows 3, not 1.",
+        "D": "This takes the largest of the upper half and the smallest of the lower half, the wrong ends."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "k sorted lists with N elements in total are merged using a min-heap that holds the current head of each list. What is the total time?",
+      "options": {
+        "A": "O(N log N)",
+        "B": "O(N log k)",
+        "C": "O(N k)",
+        "D": "O(k log N)"
+      },
+      "answer": "B",
+      "explanation": "The heap never holds more than k items, one per list, so each push or pop costs O(log k). Every one of the N elements is pushed once and popped once, giving O(N log k). With k = 4 lists of 1000 elements in total, each heap step costs only about log2 4 = 2 levels.",
+      "why": {
+        "A": "The heap has size k, not N, so each step costs log k, not log N.",
+        "B": "Correct: N pops and pushes on a heap of size k.",
+        "C": "O(N k) is scanning all k heads for every element, which the heap avoids.",
+        "D": "This counts only k heap operations; every one of the N elements passes through the heap."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In a 0-based array heap, what is the index of the grandparent (parent of the parent) of the node at index 13?",
+      "options": {
+        "A": "3",
+        "B": "6",
+        "C": "2",
+        "D": "1"
+      },
+      "answer": "C",
+      "explanation": "Apply the parent formula twice. Parent of 13: (13 - 1) / 2 = 6. Parent of 6: (6 - 1) / 2 = 2 (integer division of 5 / 2). Check downwards: children of 2 are 5 and 6, and children of 6 are 13 and 14.",
+      "why": {
+        "A": "(13 - 1) / 4 = 3 skips the second -1; the formula must be applied one step at a time.",
+        "B": "6 is the parent of 13, not the grandparent.",
+        "C": "Correct: 13 to 6, then 6 to 2.",
+        "D": "1 is the parent of 3 and 4; index 6 is a child of 2, not of 1."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In a 0-based array heap the root is on level 0. On which level is the node at index 20?",
+      "options": {
+        "A": "5",
+        "B": "3",
+        "C": "10",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "Level L holds indexes 2^L - 1 to 2^(L+1) - 2. Level 4 holds 15 to 30, so index 20 is on level 4. Shortcut: level = floor(log2(i + 1)) = floor(log2 21) = 4. Following parents also gives 20, 9, 4, 1, 0: four steps up.",
+      "why": {
+        "A": "Level 5 starts at index 31; 20 is before that.",
+        "B": "Level 3 holds only indexes 7 to 14.",
+        "C": "10 is about half of 20; levels grow by doubling, so depth is a log, not i / 2.",
+        "D": "Correct: index 20 lies in the range 15 to 30, which is level 4."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "extract-max runs on a max-heap of 15 elements. After the last element moves to the root, at most how many swaps can the sift-down make?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "7",
+        "D": "14"
+      },
+      "answer": "A",
+      "explanation": "After removal 14 elements remain. Their height is floor(log2 14) = 3, so the new root can move down at most 3 levels, one swap per level. This is why extract costs O(log n).",
+      "why": {
+        "A": "Correct: 14 elements have height 3, so at most 3 swaps.",
+        "B": "4 would need a heap of at least 16 elements after removal.",
+        "C": "7 is the number of internal nodes in a 15-node heap, not the length of one path.",
+        "D": "Sift-down follows one root-to-leaf path; it never touches every element."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "To find the k smallest of n unsorted values, a program builds a min-heap bottom-up and then calls extract-min k times. What is the total time?",
+      "options": {
+        "A": "O(n log n)",
+        "B": "O(n + k log n)",
+        "C": "O(k log k)",
+        "D": "O(n k)"
+      },
+      "answer": "B",
+      "explanation": "Bottom-up build-heap costs O(n). Each of the k extractions costs O(log n) because the heap still holds up to n items. Total: O(n + k log n). For small k this is close to linear, better than sorting all n values.",
+      "why": {
+        "A": "O(n log n) is a full sort or n inserts; here the build is O(n) and only k values are extracted.",
+        "B": "Correct: O(n) to build plus k extractions at O(log n) each.",
+        "C": "This ignores the cost of building a heap from all n values.",
+        "D": "O(n k) is k linear scans for the minimum, which the heap avoids."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "import heapq\nh = []\nfor x in [4, 9, 2]:\n    heapq.heappush(h, -x)\nprint(-heapq.heappop(h), -h[0])",
+      "lang": "python",
+      "options": {
+        "A": "2 4",
+        "B": "9 2",
+        "C": "9 4",
+        "D": "4 9"
+      },
+      "answer": "C",
+      "explanation": "heapq is a min-heap, so storing -x turns it into a max-heap of the original values. The heap holds -9, -4, -2. heappop returns -9, printed as 9. Now the smallest stored value is -4, so -h[0] is 4.",
+      "why": {
+        "A": "2 would pop first without the negation; -2 is the largest stored number, not the smallest.",
+        "B": "After 9 is popped the next largest is 4, not 2.",
+        "C": "Correct: negation makes the largest value pop first: 9, then 4 on top.",
+        "D": "The order is reversed; the first value printed is the popped maximum 9."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "import heapq\nh = []\nheapq.heappush(h, (2, 'write'))\nheapq.heappush(h, (1, 'read'))\nheapq.heappush(h, (3, 'test'))\nprint(heapq.heappop(h)[1], len(h))",
+      "lang": "python",
+      "options": {
+        "A": "write 2",
+        "B": "read 3",
+        "C": "test 2",
+        "D": "read 2"
+      },
+      "answer": "D",
+      "explanation": "Tuples compare by their first item, so the priority numbers decide the order. The smallest priority is 1, so heappop returns (1, 'read'), and [1] is 'read'. One item was removed, so 2 remain.",
+      "why": {
+        "A": "write was pushed first, but heapq orders by priority, not by arrival.",
+        "B": "heappop removes the item, so the length drops from 3 to 2.",
+        "C": "test has the highest number, which comes last in a min-heap.",
+        "D": "Correct: priority 1 pops first and two tasks remain."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In the min-heap [2, 6, 3, 8, 7, 5] (0-based), the value at index 4 is decreased from 7 to 1 (decrease-key). What is the array after the heap is repaired?",
+      "options": {
+        "A": "[1, 2, 3, 8, 6, 5]",
+        "B": "[1, 6, 3, 8, 2, 5]",
+        "C": "[2, 1, 3, 8, 6, 5]",
+        "D": "[1, 2, 3, 5, 6, 8]"
+      },
+      "answer": "A",
+      "explanation": "A smaller key can only break the rule with the parent, so decrease-key sifts up. Index 4 now holds 1; its parent (4 - 1) / 2 = 1 holds 6, swap: [2, 1, 3, 8, 6, 5]. Index 1's parent is index 0 holding 2, swap: [1, 2, 3, 8, 6, 5]. Dijkstra's algorithm uses this operation.",
+      "why": {
+        "A": "Correct: 1 sifts up past 6 and then past 2 to the root.",
+        "B": "This swaps 1 straight with the root, skipping its real parent 6.",
+        "C": "This stops after one swap, leaving 1 below the larger root 2.",
+        "D": "This sorts the array; decrease-key only moves the changed value along its path."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "priority_queue<int> pq;\npq.push(5); pq.push(1); pq.push(8);\npq.pop();\npq.push(3);\ncout << pq.top() << \" \" << pq.size();",
+      "lang": "cpp",
+      "options": {
+        "A": "8 3",
+        "B": "5 3",
+        "C": "3 3",
+        "D": "1 3"
+      },
+      "answer": "B",
+      "explanation": "After pushing 5, 1, 8 the max-heap's top is 8. pop() removes 8, leaving {5, 1}. push(3) gives {5, 3, 1}. The top is the largest, 5, and there are 3 elements.",
+      "why": {
+        "A": "8 was removed by pop() before 3 was pushed.",
+        "B": "Correct: 8 was popped, so 5 is the largest of {5, 3, 1}.",
+        "C": "3 was pushed last, but top() returns the maximum, not the newest value.",
+        "D": "1 is the smallest; the default priority_queue is a max-heap."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A max-heap holds 31 elements (all levels full). A 32nd value larger than all of them is inserted. How many swaps does the sift-up make?",
+      "options": {
+        "A": "4",
+        "B": "31",
+        "C": "5",
+        "D": "6"
+      },
+      "answer": "C",
+      "explanation": "31 elements fill levels 0 to 4. The 32nd goes to index 31, the first slot of level 5. A value larger than everything climbs all the way to the root, one swap per level: 5 swaps (index path 31, 15, 7, 3, 1, 0).",
+      "why": {
+        "A": "4 is the height of the old 31-node heap; the new node starts one level lower.",
+        "B": "Sift-up follows one path, not every element.",
+        "C": "Correct: the new node starts on level 5 and climbs 5 levels.",
+        "D": "Path 31, 15, 7, 3, 1, 0 has six nodes but only five edges, so five swaps."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "void siftDown(int a[], int i, int n) {\n    while (2 * i + 1 < n) {\n        int c = 2 * i + 1;\n        if (c + 1 < n && a[c + 1] > a[c]) c++;\n        if (a[i] >= a[c]) break;\n        swap(a[i], a[c]);\n        i = c;\n    }\n}\nint main() {\n    int a[] = {2, 9, 7, 6, 5, 8};\n    siftDown(a, 0, 6);\n    for (int x : a) cout << x << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "9 2 7 6 5 8",
+        "B": "9 7 8 6 5 2",
+        "C": "7 9 2 6 5 8",
+        "D": "9 6 7 2 5 8"
+      },
+      "answer": "D",
+      "explanation": "i = 0: children 9 and 7, larger is 9, and 2 < 9, so swap: [9, 2, 7, 6, 5, 8], i = 1. i = 1: children 6 and 5, larger is 6, swap: [9, 6, 7, 2, 5, 8], i = 3. Index 3 has no child (2 x 3 + 1 = 7 is not < 6), so the loop ends.",
+      "why": {
+        "A": "This stops after the first swap; 2 is still above its larger children 6 and 5.",
+        "B": "Only the path of the root is repaired; 8 under 7 is not moved.",
+        "C": "The code picks the larger child (9), not the right child 7.",
+        "D": "Correct: 2 sinks two levels, past 9 and then 6."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "typedef pair<int, int> P;\npriority_queue<P, vector<P>, greater<P>> pq;\npq.push({3, 2}); pq.push({1, 5}); pq.push({3, 1}); pq.push({2, 7});\nwhile (!pq.empty()) {\n    cout << pq.top().second << \" \";\n    pq.pop();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5 7 1 2",
+        "B": "5 7 2 1",
+        "C": "2 1 7 5",
+        "D": "1 2 5 7"
+      },
+      "answer": "A",
+      "explanation": "Pairs compare by first, then by second. greater<P> makes it a min-heap, so pairs come out smallest first: (1, 5), (2, 7), (3, 1), (3, 2). The tie on first = 3 is broken by second: 1 < 2. Printing the second values gives 5 7 1 2. Dijkstra's algorithm stores (distance, vertex) pairs this way.",
+      "why": {
+        "A": "Correct: order (1,5), (2,7), (3,1), (3,2) prints 5 7 1 2.",
+        "B": "Ties are broken by the second value, not by insertion order, so (3,1) comes before (3,2).",
+        "C": "This is the max-heap order; greater<P> makes the smallest pair come out first.",
+        "D": "This sorts by the second value only; pairs compare by the first value first."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A student's sift-up for a 0-based max-heap uses parent = i / 2 instead of (i - 1) / 2. Which statement about this bug is true?",
+      "options": {
+        "A": "Nothing goes wrong, because i / 2 and (i - 1) / 2 give the same value in integer division",
+        "B": "Odd indexes find the right parent, but even indexes compare with the wrong node, so the heap can break",
+        "C": "It fails only at index 0, which has no parent, so a check for i > 0 fixes everything",
+        "D": "The heap stays valid, but insert becomes O(n) because sift-up now visits more nodes"
+      },
+      "answer": "B",
+      "explanation": "For odd i = 2k + 1 both formulas give k. For even i = 2k + 2, i / 2 gives k + 1 but the real parent is k, so index 2 is compared with index 1 (its sibling) and index 4 with index 2. Small tests often pass, which hides the bug: inserting 14, 7, 19, 17, 8, 3, 13 gives [19, 17, 8, 14, 7, 3, 13], where 13 at index 6 sits under its real parent 8.",
+      "why": {
+        "A": "They differ for every even i: for i = 2, 2 / 2 = 1 but (2 - 1) / 2 = 0.",
+        "B": "Correct: even indexes are compared with the wrong node, and some inputs leave a broken heap.",
+        "C": "The loop already stops at i = 0; the problem is the even indexes, not the root.",
+        "D": "The path length is still about log n; the bug is wrong comparisons, not extra time."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-03",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A system must insert keys, look up any key by value, and often list all keys in sorted order. Which structure fits better and why?",
+      "options": {
+        "A": "A binary heap, since its array is sorted and any key is found in O(1) time",
+        "B": "A max-heap, since peeking at the largest key in O(1) makes all lookups fast",
+        "C": "A balanced BST, since search is O(log n) and an inorder walk lists keys sorted",
+        "D": "A binary heap, since build-heap in O(n) makes it faster than a BST at everything"
+      },
+      "answer": "C",
+      "explanation": "A heap gives only the min or max fast. Searching for an arbitrary key needs a scan, O(n), and listing in order needs n extractions, O(n log n), which also empties the heap. A balanced BST searches in O(log n) and gives sorted order with an O(n) inorder traversal.",
+      "why": {
+        "A": "A heap's array is not sorted, and an arbitrary search is O(n).",
+        "B": "O(1) peek helps only for the maximum; other keys still need an O(n) scan.",
+        "C": "Correct: the BST supports both fast search and sorted traversal.",
+        "D": "Fast building does not make search or sorted listing fast; those stay slow in a heap."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "The element at index 1 is deleted from the max-heap [50, 40, 45, 10, 35, 20, 30] by moving the last element into its place and repairing. What is the result?",
+      "options": {
+        "A": "[50, 30, 45, 10, 35, 20]",
+        "B": "[50, 45, 30, 10, 35, 20]",
+        "C": "[50, 35, 45, 30, 10, 20]",
+        "D": "[50, 35, 45, 10, 30, 20]"
+      },
+      "answer": "D",
+      "explanation": "Move the last element 30 to index 1 and drop the last slot: [50, 30, 45, 10, 35, 20]. 30 is smaller than its parent 50, so no sift-up. Its children are 10 and 35; the larger is 35, and 35 > 30, so sift down: [50, 35, 45, 10, 30, 20]. 30 at index 4 has no children, so stop.",
+      "why": {
+        "A": "This forgets to sift down, leaving 30 above the larger child 35.",
+        "B": "This swaps 30 with its sibling 45; sift-down only compares a node with its own children.",
+        "C": "This also moves 10, which never changes; 30 only swaps with the larger child 35.",
+        "D": "Correct: 30 replaces 40, then sifts down below 35."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Bottom-up build-heap calls sift-down for about n / 2 nodes, and each sift-down can cost O(log n). Why is the total still O(n)?",
+      "options": {
+        "A": "Most nodes are near the bottom and sift down only a few levels, so the heights sum to O(n)",
+        "B": "Each sift-down costs O(1) during build-heap because the subtrees below are already heaps",
+        "C": "Only the root is sifted down, so the total is a single O(log n) pass plus an O(n) copy",
+        "D": "Build-heap sorts the array first in O(n), after which no sift-down needs to swap at all"
+      },
+      "answer": "A",
+      "explanation": "A node's sift-down costs at most its height. About n/2 nodes are leaves (height 0, no work), n/4 have height 1, n/8 height 2, and so on. The sum n/4 x 1 + n/8 x 2 + n/16 x 3 + ... is less than n. Only the few nodes near the top pay log n. Repeated insertion is different: most nodes are deep and may climb far, giving O(n log n).",
+      "why": {
+        "A": "Correct: work is proportional to height, and most nodes have small height.",
+        "B": "A node high in the tree can still sink O(log n) levels; it is the total that is O(n).",
+        "C": "Every internal node from n/2 - 1 down to 0 is sifted, not just the root.",
+        "D": "No sorting happens; comparison sorting cannot be O(n) anyway."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Bottom-up build-heap turns the sorted array [1, 2, 3, 4, 5, 6, 7] into a max-heap. What is the result?",
+      "options": {
+        "A": "[7, 6, 5, 4, 3, 2, 1]",
+        "B": "[7, 5, 6, 4, 2, 1, 3]",
+        "C": "[7, 4, 6, 1, 3, 2, 5]",
+        "D": "[7, 5, 6, 4, 2, 3, 1]"
+      },
+      "answer": "B",
+      "explanation": "Index 2 (3): children 6, 7, swap with 7: [1, 2, 7, 4, 5, 6, 3]. Index 1 (2): children 4, 5, swap with 5: [1, 5, 7, 4, 2, 6, 3]. Index 0 (1): children 5, 7, swap with 7: [7, 5, 1, 4, 2, 6, 3]; 1 at index 2 has children 6, 3, swap with 6: [7, 5, 6, 4, 2, 1, 3]. Four swaps in all.",
+      "why": {
+        "A": "Descending order is a valid heap, but build-heap does not sort.",
+        "B": "Correct: four sift-down swaps give [7, 5, 6, 4, 2, 1, 3].",
+        "C": "This is the result of inserting 1 to 7 one at a time, which follows different swaps.",
+        "D": "1 sinks to index 5, the left child of index 2, not index 6."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Memory is very tight and the worst-case sorting time must be O(n log n). Which algorithm meets both needs?",
+      "options": {
+        "A": "Merge sort",
+        "B": "Quick sort",
+        "C": "Heap sort",
+        "D": "Insertion sort"
+      },
+      "answer": "C",
+      "explanation": "Heap sort runs in O(n log n) in every case and sorts in place with O(1) extra space. Merge sort is O(n log n) but needs O(n) extra space for merging. Quick sort is in place but can degrade to O(n^2). Insertion sort is O(n^2) in the worst case.",
+      "why": {
+        "A": "Merge sort meets the time bound but needs an O(n) buffer.",
+        "B": "Quick sort's worst case is O(n^2), for example with bad pivots.",
+        "C": "Correct: O(n log n) in all cases with O(1) extra space.",
+        "D": "Insertion sort is in place, but its worst case is O(n^2)."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Which of these 0-based arrays is NOT a valid min-heap?",
+      "options": {
+        "A": "[1, 1, 2, 3, 1]",
+        "B": "[5, 5, 5, 5]",
+        "C": "[1, 4, 2, 8, 9, 3]",
+        "D": "[3, 5, 4, 9, 6, 2]"
+      },
+      "answer": "D",
+      "explanation": "Check each child against index (i - 1) / 2. In [3, 5, 4, 9, 6, 2], the 2 at index 5 has parent 4 at index 2, and 2 < 4 breaks the rule (the root must also be the minimum, which 3 is not). Equal values are allowed: the rule is parent <= child, so [1, 1, 2, 3, 1] and [5, 5, 5, 5] are valid.",
+      "why": {
+        "A": "Duplicates are fine: each parent (1, 1) is <= its children, so this is valid.",
+        "B": "All values equal satisfy parent <= child everywhere, so this is valid.",
+        "C": "1 has children 4, 2; 4 has 8, 9; 2 has 3. Every parent is smaller, so this is valid.",
+        "D": "Correct: 2 at index 5 is smaller than its parent 4."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ siftDown for a max-heap has a bug. What does the program print?",
+      "code": "void siftDown(int a[], int i, int n) {\n    while (2 * i + 1 < n) {\n        int c = 2 * i + 1;\n        if (a[i] >= a[c]) break;\n        swap(a[i], a[c]);\n        i = c;\n    }\n}\nint main() {\n    int a[] = {1, 4, 9};\n    siftDown(a, 0, 3);\n    for (int x : a) cout << x << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "4 1 9",
+        "B": "9 4 1",
+        "C": "1 4 9",
+        "D": "9 1 4"
+      },
+      "answer": "A",
+      "explanation": "The code only ever looks at the left child. 1 < 4, so it swaps with the left child: [4, 1, 9], i = 1. Index 1 has no child (3 is not < 3), so it stops. The result is not a max-heap: 9 sits under 4. A correct sift-down picks the larger child, 9, and gives [9, 4, 1].",
+      "why": {
+        "A": "Correct: it swaps with the left child 4 only, leaving 9 below 4.",
+        "B": "[9, 4, 1] is what a correct sift-down gives, choosing the larger child 9.",
+        "C": "1 < 4, so the code does make one swap before stopping.",
+        "D": "This assumes the code swapped with the right child; it never looks at a[c + 1]."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Bottom-up build-heap runs on a heap of n = 100 elements. How many nodes does it sift down (the internal nodes)?",
+      "options": {
+        "A": "49",
+        "B": "50",
+        "C": "51",
+        "D": "64"
+      },
+      "answer": "B",
+      "explanation": "Internal nodes are indexes 0 to n / 2 - 1 = 49, which is 50 nodes. Check: index 49 has left child 99 (the last index), and index 50 would need child 101, which does not exist. The other 50 nodes are leaves.",
+      "why": {
+        "A": "49 is the last internal index; counting from 0 to 49 gives 50 nodes.",
+        "B": "Correct: indexes 0 to 49 are internal, 50 nodes.",
+        "C": "Index 50's left child would be 101, outside the array, so it is a leaf.",
+        "D": "64 is the next power of two; a heap's internal count is floor(n / 2), not a power of two."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A sensor sends 10 million readings, and memory is very small. The 10 largest readings are needed at the end. Which approach is best?",
+      "options": {
+        "A": "Keep a max-heap of all readings and extract the top 10 at the very end",
+        "B": "Store every reading in an array, sort it at the end, and take the last 10",
+        "C": "Keep a min-heap of size 10 and replace its top when a larger reading arrives",
+        "D": "Keep a balanced BST of all readings and walk its 10 largest nodes at the end"
+      },
+      "answer": "C",
+      "explanation": "A min-heap of size k keeps the k largest values seen so far; its top is the smallest of them, so a new reading only enters if it beats the top. Time is O(n log k), about 10 million x log2 10, and memory is O(k), just 10 values. The other three keep all n values, using O(n) memory.",
+      "why": {
+        "A": "Storing all 10 million readings needs O(n) memory, which the system does not have.",
+        "B": "Sorting needs all n values in memory and O(n log n) time.",
+        "C": "Correct: O(n log k) time and only O(k) memory.",
+        "D": "A BST of all readings also needs O(n) memory, plus pointer overhead."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A min-heap holds 15 distinct values in a 0-based array. At which indexes can the 3rd smallest value appear?",
+      "options": {
+        "A": "Only at index 1 or 2",
+        "B": "Any index from 3 to 6",
+        "C": "Any index from 7 to 14",
+        "D": "Any index from 1 to 6"
+      },
+      "answer": "D",
+      "explanation": "Every ancestor of a node is smaller than it. The 3rd smallest has only two smaller values, so it can have at most two ancestors: it must be on level 1 (indexes 1-2) or level 2 (indexes 3-6). It can be on level 1 (root 1, children 2 and 3) or on level 2 (chain 1, 2, 3). A brute-force check over all valid heaps confirms indexes 1 to 6.",
+      "why": {
+        "A": "Level 2 is also possible, for example below the 2nd smallest.",
+        "B": "Level 1 is also possible, for example as the other child of the root.",
+        "C": "Leaves at level 3 have three ancestors, but only two values are smaller than the 3rd smallest.",
+        "D": "Correct: it has at most two smaller values, so it sits on level 1 or 2."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "PriorityQueue<Integer> pq = new PriorityQueue<>(Collections.reverseOrder());\npq.add(5); pq.add(12); pq.add(3);\nSystem.out.println(pq.poll() + \" \" + pq.poll());",
+      "lang": "java",
+      "options": {
+        "A": "12 5",
+        "B": "3 5",
+        "C": "5 12",
+        "D": "12 3"
+      },
+      "answer": "A",
+      "explanation": "Java's PriorityQueue is a min-heap by default, but Collections.reverseOrder() flips the comparison, making it a max-heap. Java evaluates the two poll() calls left to right: the first returns 12, the second returns the next largest, 5.",
+      "why": {
+        "A": "Correct: reverseOrder makes a max-heap, so 12 then 5.",
+        "B": "3 then 5 is the default min-heap order; reverseOrder flips it.",
+        "C": "5 then 12 is insertion order; a priority queue ignores arrival order.",
+        "D": "After 12 the next largest is 5; 3 is the smallest and comes last."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A student removes the maximum by erasing the first element instead of swapping it with the last. What does this C++ code print (is_heap prints 1 for a valid max-heap)?",
+      "code": "vector<int> v = {10, 5, 9, 1, 2, 8};\nv.erase(v.begin());\ncout << v.front() << \" \" << is_heap(v.begin(), v.end());",
+      "lang": "cpp",
+      "options": {
+        "A": "9 1",
+        "B": "5 0",
+        "C": "5 1",
+        "D": "9 0"
+      },
+      "answer": "B",
+      "explanation": "erase shifts every element one place left: [5, 9, 1, 2, 8]. 5 is now the root, but its child at index 1 is 9 > 5, so it is not a max-heap and is_heap gives false, printed as 0. Shifting also changes every parent-child pair and costs O(n). The correct method swaps the root with the last element, removes it, and sifts down in O(log n).",
+      "why": {
+        "A": "9 would be on top only after a proper sift-down; erase just shifts left.",
+        "B": "Correct: the root becomes 5 and the shifted array is not a heap.",
+        "C": "The shifted array has 9 below 5, which breaks the max-heap rule.",
+        "D": "The front after erase is 5, the old index-1 value, not 9."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A max-heap of n elements must be turned into a min-heap of the same elements. What is the fastest correct approach and its time?",
+      "options": {
+        "A": "Reverse the array, since the max is first, O(n)",
+        "B": "Extract-max n times into a new min-heap, O(n log n)",
+        "C": "Run bottom-up min build-heap on the array, O(n)",
+        "D": "Nothing to do, since a max-heap is also a min-heap"
+      },
+      "answer": "C",
+      "explanation": "The max-heap order gives no useful help, so treat the array as unordered and run bottom-up build-heap with the min rule: O(n). Reversing does not work: the max-heap [9, 8, 5, 7, 6] reversed is [6, 7, 5, 8, 9], where 5 at index 2 is smaller than its parent 6.",
+      "why": {
+        "A": "A reversed max-heap is not generally a min-heap; parent-child pairs do not line up.",
+        "B": "This works but costs O(n log n), slower than build-heap.",
+        "C": "Correct: build-heap works on any array in O(n).",
+        "D": "The two orders are opposite; only an array of equal values satisfies both."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "10, 20, 30, 40, 50, 60, 70 are inserted in that order into an empty max-heap. How many swaps happen in total during the sift-ups?",
+      "options": {
+        "A": "6",
+        "B": "21",
+        "C": "12",
+        "D": "10"
+      },
+      "answer": "D",
+      "explanation": "Each new value is the largest so far, so it climbs to the root. The number of swaps equals the level of the new slot: 10 (level 0) 0, 20 and 30 (level 1) 1 each, 40 to 70 (level 2) 2 each. Total 0 + 1 + 1 + 2 + 2 + 2 + 2 = 10. The final array is [70, 40, 60, 10, 30, 20, 50].",
+      "why": {
+        "A": "6 assumes one swap per insert after the first; deeper inserts need two swaps.",
+        "B": "21 is 6 + 5 + ... + 1, as if each value passed every earlier value; a heap path is only log n long.",
+        "C": "12 counts 2 swaps for every insert after the first, but level-1 slots need only 1.",
+        "D": "Correct: 0 + 1 + 1 + 2 + 2 + 2 + 2 = 10 swaps."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Heap sort runs on the max-heap [9, 7, 8, 3, 5, 6]. What is the array after two passes (two swap-and-sift-down steps)?",
+      "options": {
+        "A": "[7, 5, 6, 3, 8, 9]",
+        "B": "[7, 6, 5, 3, 8, 9]",
+        "C": "[5, 7, 6, 3, 8, 9]",
+        "D": "[8, 7, 6, 3, 5, 9]"
+      },
+      "answer": "A",
+      "explanation": "Pass 1: swap 9 and 6: [6, 7, 8, 3, 5 | 9]; sift down 6: larger child 8, swap: [8, 7, 6, 3, 5 | 9]. Pass 2: swap 8 and 5: [5, 7, 6, 3 | 8, 9]; sift down 5: larger child 7, swap: [7, 5, 6, 3 | 8, 9]; 5 at index 1 has child 3, stop. Result [7, 5, 6, 3, 8, 9].",
+      "why": {
+        "A": "Correct: after two passes 8 and 9 are in place and the heap is [7, 5, 6, 3].",
+        "B": "This swaps 5 with the right child 6 in pass 2; sift-down picks the larger child, 7.",
+        "C": "This swaps 8 to the end but skips the sift-down, leaving 5 above 7.",
+        "D": "This is the state after only one pass; the second swap puts 8 in place."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "struct Cmp {\n    bool operator()(int a, int b) { return a > b; }\n};\nint main() {\n    priority_queue<int, vector<int>, Cmp> pq;\n    pq.push(4); pq.push(1); pq.push(3);\n    while (!pq.empty()) { cout << pq.top() << \" \"; pq.pop(); }\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "4 3 1",
+        "B": "1 3 4",
+        "C": "4 1 3",
+        "D": "3 1 4"
+      },
+      "answer": "B",
+      "explanation": "priority_queue puts on top the element that is NOT 'less' than any other under the comparator. The default less<int> (a < b) gives a max-heap. Cmp returns a > b, which acts like greater<int>, so the queue is a min-heap and values come out smallest first: 1 3 4.",
+      "why": {
+        "A": "Reading 'a > b' as 'bigger first' is the classic mistake; the comparator says what goes lower.",
+        "B": "Correct: a > b behaves like greater<int>, a min-heap.",
+        "C": "This is the push order; a priority queue reorders by the comparator.",
+        "D": "This is the reverse of the push order, as if it were a stack."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A max-heap holds 1023 distinct values (all levels full). At least how many comparisons are needed to find its minimum, if only the heap property is known?",
+      "options": {
+        "A": "1022",
+        "B": "9",
+        "C": "511",
+        "D": "512"
+      },
+      "answer": "C",
+      "explanation": "The minimum of a max-heap must be a leaf, because any internal node has a smaller child. The leaves are indexes 511 to 1022, which is 1023 - 511 = 512 values, and any of them could be the minimum. Finding the smallest of 512 values takes 512 - 1 = 511 comparisons.",
+      "why": {
+        "A": "1022 comparisons scan all values; internal nodes can be skipped because each has a smaller child.",
+        "B": "9 is the height (log2 1024 - 1); the minimum is not on one root-to-leaf path.",
+        "C": "Correct: 512 leaves need 511 comparisons.",
+        "D": "512 is the number of leaves; finding the smallest of m values takes m - 1 comparisons."
+      },
+      "topic": "Heaps and priority queues"
+    },
+    {
+      "id": "s10-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python 3 code print?",
+      "code": "import heapq\na = [2, 5, 7]\nb = [2, 5, 7]\nprint(heapq.heappushpop(a, 1), heapq.heapreplace(b, 1))",
+      "lang": "python",
+      "options": {
+        "A": "2 2",
+        "B": "1 1",
+        "C": "2 1",
+        "D": "1 2"
+      },
+      "answer": "D",
+      "explanation": "heappushpop pushes first and then pops, so the new 1 is the smallest and comes straight back out: it returns 1 and a is unchanged. heapreplace pops first and then pushes, so it returns the old minimum 2, and b becomes [1, 5, 7]. The two only differ when the new value is smaller than the current minimum.",
+      "why": {
+        "A": "heappushpop pushes before popping, so the smaller new value 1 is returned.",
+        "B": "heapreplace pops before pushing, so it returns the old minimum 2.",
+        "C": "The two functions are swapped; push-then-pop is heappushpop.",
+        "D": "Correct: pushpop returns the new 1; replace returns the old minimum 2."
+      },
+      "topic": "Heaps and priority queues"
+    }
+  ]
+}

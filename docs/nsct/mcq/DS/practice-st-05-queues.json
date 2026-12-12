@@ -1,0 +1,1498 @@
+{
+  "course": "DS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s05-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "queue<int> q;\nq.push(5); q.push(8); q.push(2);\nq.pop();\nq.push(7);\ncout << q.front() << \" \" << q.back() << \" \" << q.size();",
+      "lang": "cpp",
+      "options": {
+        "A": "8 7 3",
+        "B": "5 7 4",
+        "C": "7 8 3",
+        "D": "8 2 3"
+      },
+      "answer": "A",
+      "explanation": "After the three pushes the queue is 5 8 2 (front on the left). pop() removes the front, 5, leaving 8 2. push(7) adds at the rear: 8 2 7. So front() is 8, back() is 7 and size() is 3.",
+      "why": {
+        "A": "Correct: 5 left from the front, 7 joined at the rear, 3 items remain.",
+        "B": "This ignores the pop(); 5 was removed, so the size is 3, not 4.",
+        "C": "This treats the queue like a stack, where the newest item 7 comes out first.",
+        "D": "back() was 2 only before push(7); the newest item is now at the rear."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code is compiled and run?",
+      "code": "queue<int> q;\nq.push(4);\nint x = q.pop();\ncout << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 4",
+        "B": "Compilation error",
+        "C": "It prints 0",
+        "D": "It prints the size 1"
+      },
+      "answer": "B",
+      "explanation": "In the C++ STL, queue::pop() has return type void: it removes the front item but does not hand it back. Writing int x = q.pop(); tries to store a void value, so the code does not compile. The correct pattern is int x = q.front(); q.pop();",
+      "why": {
+        "A": "This assumes pop() returns the removed item, as Python's popleft() or Java's poll() do.",
+        "B": "Correct: pop() returns void, so it cannot initialise an int.",
+        "C": "pop() does not return a default value; the line is rejected before the program runs.",
+        "D": "No STL removal function returns the size; size() is a separate call."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "The values 1, 2, 3 are inserted in that order into an empty stack and into an empty queue. Which value is removed first from each?",
+      "options": {
+        "A": "Stack gives 1; queue gives 3",
+        "B": "Stack gives 3; queue gives 3",
+        "C": "Stack gives 3; queue gives 1",
+        "D": "Stack gives 1; queue gives 1"
+      },
+      "answer": "C",
+      "explanation": "A stack is LIFO: the last value pushed (3) is on top and comes out first. A queue is FIFO: the first value inserted (1) is at the front and comes out first. Same input, opposite removal order.",
+      "why": {
+        "A": "The two rules are swapped: the stack is the one that returns the newest.",
+        "B": "A queue does not return the newest value; that is stack behaviour.",
+        "C": "Correct: LIFO returns the newest (3); FIFO returns the oldest (1).",
+        "D": "A stack does not return the oldest value; that is queue behaviour."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "deque<int> d;\nd.push_front(4);\nd.push_back(6);\nd.push_front(9);\nd.pop_back();\nfor (int x : d) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "4 6",
+        "B": "9 4 6",
+        "C": "4 9",
+        "D": "9 4"
+      },
+      "answer": "D",
+      "explanation": "Start empty. push_front(4) gives [4]. push_back(6) gives [4, 6]. push_front(9) puts 9 before 4: [9, 4, 6]. pop_back() removes 6: [9, 4]. The loop prints from front to back: 9 4.",
+      "why": {
+        "A": "This forgets push_front(9) and removes the wrong end.",
+        "B": "This forgets that pop_back() removed 6 from the back.",
+        "C": "push_front puts 9 in front of 4, not behind it.",
+        "D": "Correct: the deque ends as [9, 4]."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A student uses a Python list as a queue. What does this Python 3 code print?",
+      "code": "q = [1, 2, 3]\nq.append(4)\nprint(q.pop())",
+      "lang": "python",
+      "options": {
+        "A": "4",
+        "B": "1",
+        "C": "3",
+        "D": "[1, 2, 3]"
+      },
+      "answer": "A",
+      "explanation": "list.append(4) adds 4 at the end: [1, 2, 3, 4]. list.pop() with no index removes and returns the LAST item, which is 4. That is stack (LIFO) behaviour. To take the front you need pop(0), which is O(n), or better collections.deque with popleft().",
+      "why": {
+        "A": "Correct: list.pop() removes the last item, 4.",
+        "B": "Getting the front needs pop(0) or deque.popleft(); plain pop() takes the end.",
+        "C": "3 was the last item only before append(4) ran.",
+        "D": "pop() returns the removed item, not the list that is left."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Using the chapter's CQueue (capacity 5, front = 0, rear = -1 at start, both advance with % 5): enqueue 1, 2, 3, 4, 5; dequeue twice; enqueue 6. What are front and rear now?",
+      "options": {
+        "A": "front = 2, rear = 5",
+        "B": "front = 2, rear = 0",
+        "C": "front = 0, rear = 5",
+        "D": "front = 3, rear = 1"
+      },
+      "answer": "B",
+      "explanation": "Five enqueues fill indexes 0 to 4, so rear = 4. Two dequeues move front from 0 to 1 to 2. Enqueue 6: rear = (4 + 1) % 5 = 0, so 6 goes into index 0, which was freed by the first dequeue. Result: front = 2, rear = 0.",
+      "why": {
+        "A": "Index 5 does not exist in a 5-slot array; the % 5 wraps rear to 0.",
+        "B": "Correct: front moved twice to 2, and rear wrapped from 4 to 0.",
+        "C": "front does not stay at 0; each dequeue moves it forward by one.",
+        "D": "This moves front three times and rear one step too far."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A simple (non-circular) array queue of size 5 does rear++ on enqueue and front++ on dequeue, and reports full when rear == 4. After 5 enqueues and 3 dequeues, what happens on the next enqueue?",
+      "options": {
+        "A": "It is stored at index 0, which the first dequeue freed earlier",
+        "B": "It succeeds, and the queue then holds 3 items in total",
+        "C": "It is rejected as full, although 3 slots at the front are free",
+        "D": "It overwrites the front item that is still waiting at index 3"
+      },
+      "answer": "C",
+      "explanation": "After 5 enqueues rear = 4. Three dequeues move front to 3, so only 2 items remain, and indexes 0 to 2 are free. But the full test only looks at rear, and rear is still 4, so the enqueue is refused. This wasted space is exactly the problem a circular queue fixes with rear = (rear + 1) % N.",
+      "why": {
+        "A": "Reusing index 0 needs wrap-around (% N), which a simple queue does not do.",
+        "B": "The enqueue never runs, because rear == 4 makes the queue look full.",
+        "C": "Correct: the full test sees rear == 4 and ignores the free front slots.",
+        "D": "Nothing is written, so no item is overwritten; the enqueue is just refused."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which C++ std::queue member function lets you read the most recently added item without removing it?",
+      "options": {
+        "A": "q.front()",
+        "B": "q.top()",
+        "C": "q.peek()",
+        "D": "q.back()"
+      },
+      "answer": "D",
+      "explanation": "New items join at the rear, so the most recently added item is at the back, and q.back() returns it without removing it. q.front() returns the oldest item. top() belongs to std::stack and std::priority_queue, and peek() is a Java method name.",
+      "why": {
+        "A": "front() reads the oldest item, the next one to be removed.",
+        "B": "top() is a std::stack or std::priority_queue member, not a std::queue one.",
+        "C": "peek() is Java's Queue method; std::queue has no peek().",
+        "D": "Correct: back() reads the rear, where the newest item sits."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What exactly is restricted in an output-restricted deque?",
+      "options": {
+        "A": "Deletion is allowed at one end only; insertion at both ends",
+        "B": "Insertion is allowed at one end only; deletion at both ends",
+        "C": "Insertion and deletion are both allowed at the rear only",
+        "D": "Items must be removed in sorted order instead of by position"
+      },
+      "answer": "A",
+      "explanation": "The name says which operation is limited. Output (removal) is restricted to one end, while input (insertion) can happen at either end. An input-restricted deque is the opposite: insert at one end only, delete at both.",
+      "why": {
+        "A": "Correct: output (deletion) is the limited operation.",
+        "B": "This describes an input-restricted deque, the opposite variant.",
+        "C": "Inserting and deleting at the same single end would make it a stack.",
+        "D": "Removing in sorted order describes a priority queue, not a deque."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A program checks whether a word is a palindrome by repeatedly removing the first and the last character and comparing them. Which structure fits this best?",
+      "options": {
+        "A": "A queue",
+        "B": "A deque",
+        "C": "A stack",
+        "D": "A priority queue"
+      },
+      "answer": "B",
+      "explanation": "Each step needs to remove from BOTH ends: the front character and the back character. A deque supports removal at both ends in O(1). A queue only removes from the front and a stack only from the top, and a priority queue removes by priority, not by position.",
+      "why": {
+        "A": "A queue can only remove from the front, so the last character is out of reach.",
+        "B": "Correct: a deque removes from both ends in O(1).",
+        "C": "A stack can only remove from the top, so the first character is out of reach.",
+        "D": "A priority queue removes the largest or smallest value, not the end characters."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A circular queue uses an array of 8 slots and NO count variable. It is empty when front == rear and full when (rear + 1) % 8 == front. How many items can it hold at most?",
+      "options": {
+        "A": "8",
+        "B": "9",
+        "C": "7",
+        "D": "6"
+      },
+      "answer": "C",
+      "explanation": "Without a counter, front == rear must mean empty. If all 8 slots were filled, rear would come round to front again and full would look the same as empty. So the full test stops one step earlier, and one slot is always left unused: 8 - 1 = 7 items.",
+      "why": {
+        "A": "Filling all 8 would make front == rear, which already means empty.",
+        "B": "An 8-slot array can never hold more than 8 items.",
+        "C": "Correct: one slot stays unused so full and empty look different.",
+        "D": "Only one slot is sacrificed, not two."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Java code print?",
+      "code": "Queue<Integer> q = new LinkedList<>();\nq.offer(3);\nq.offer(9);\nq.poll();\nSystem.out.println(q.peek() + \" \" + q.size());",
+      "lang": "java",
+      "options": {
+        "A": "3 1",
+        "B": "9 2",
+        "C": "3 2",
+        "D": "9 1"
+      },
+      "answer": "D",
+      "explanation": "In Java, offer() adds at the rear, poll() removes and returns the front, and peek() reads the front without removing it. After offer(3), offer(9) the queue is [3, 9]. poll() removes 3, leaving [9]. peek() is 9 and size() is 1.",
+      "why": {
+        "A": "3 was removed by poll(), so it can no longer be the front.",
+        "B": "poll() really removes the item, so the size drops to 1.",
+        "C": "This treats poll() like peek(), which reads without removing.",
+        "D": "Correct: 3 was polled, leaving only 9."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "Queue<Integer> q = new ArrayDeque<>();\nSystem.out.println(q.poll());",
+      "lang": "java",
+      "options": {
+        "A": "null",
+        "B": "0",
+        "C": "It throws NoSuchElementException",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "Java's Queue has two styles of removal. poll() returns null when the queue is empty, while remove() throws NoSuchElementException. Here poll() is called on an empty queue, so it prints null.",
+      "why": {
+        "A": "Correct: poll() signals an empty queue by returning null.",
+        "B": "A Queue<Integer> holds objects; an empty one gives null, not a default 0.",
+        "C": "Throwing is what remove() and element() do; poll() returns null instead.",
+        "D": "The code is valid Java: ArrayDeque implements Queue."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "queue<int> q;\nfor (int i = 1; i <= 5; i++) q.push(i * i);\nq.pop(); q.pop();\ncout << q.front() + q.back();",
+      "lang": "cpp",
+      "options": {
+        "A": "26",
+        "B": "34",
+        "C": "41",
+        "D": "13"
+      },
+      "answer": "B",
+      "explanation": "The loop pushes 1, 4, 9, 16, 25. Two pops remove 1 and 4 from the front, leaving 9 16 25. front() is 9 and back() is 25, so the sum is 34.",
+      "why": {
+        "A": "26 is 1 + 25; the two pops already removed 1 from the front.",
+        "B": "Correct: 9 + 25 = 34.",
+        "C": "41 is 16 + 25, as if the pops took the two oldest from the wrong end.",
+        "D": "13 is 4 + 9; back() is the newest item, 25, not 9."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A circular array of size N holds c items (c >= 1), the first one at index f. Which expression gives the index of the LAST item?",
+      "options": {
+        "A": "(f + c) % N",
+        "B": "f + c - 1",
+        "C": "(f + c - 1) % N",
+        "D": "(f - c + 1) % N"
+      },
+      "answer": "C",
+      "explanation": "The items sit at f, f + 1, ..., f + c - 1, each taken % N to wrap round. Example: N = 6, f = 4, c = 4 gives indexes 4, 5, 0, 1, so the last is (4 + 4 - 1) % 6 = 1. (f + c) % N is the next FREE slot, where the next enqueue would go.",
+      "why": {
+        "A": "(f + c) % N is one past the last item: the next free slot.",
+        "B": "Without % N the index runs off the end of the array when items wrap round.",
+        "C": "Correct: c items starting at f end at f + c - 1, wrapped by % N.",
+        "D": "Subtracting c walks backwards from the front instead of forwards."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Which C++ STL container gives O(1) push_front AND O(1) indexing with d[i]?",
+      "options": {
+        "A": "std::list",
+        "B": "std::vector",
+        "C": "std::queue",
+        "D": "std::deque"
+      },
+      "answer": "D",
+      "explanation": "std::deque supports push_front and push_back in O(1) and also random access d[i] in O(1). std::list has O(1) push_front but no operator[]. std::vector has O(1) indexing but no push_front (inserting at the front shifts everything, O(n)). std::queue offers no indexing at all.",
+      "why": {
+        "A": "std::list has no d[i]; reaching item i means walking i links.",
+        "B": "std::vector has no push_front; inserting at begin() shifts every item.",
+        "C": "std::queue only exposes front() and back(), with no indexing.",
+        "D": "Correct: deque gives O(1) at both ends plus O(1) indexing."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "An undirected graph has edges A-B, A-C, B-D, C-E. Neighbours are always taken in alphabetical order. In what order does a queue-based BFS from A visit the vertices?",
+      "options": {
+        "A": "A B C D E",
+        "B": "A B D C E",
+        "C": "A C B E D",
+        "D": "A B C E D"
+      },
+      "answer": "A",
+      "explanation": "Queue [A]. Visit A, enqueue B, C. Visit B, enqueue D: queue [C, D]. Visit C, enqueue E: queue [D, E]. Visit D, then E. Order: A B C D E. Every vertex at distance 1 (B, C) comes before any at distance 2 (D, E).",
+      "why": {
+        "A": "Correct: BFS finishes each level before the next one.",
+        "B": "A B D C E is the DFS order, which a stack or recursion would give.",
+        "C": "Neighbours are taken alphabetically, so B is enqueued before C.",
+        "D": "D was enqueued (from B) before E (from C), so FIFO visits D first."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A queue is built from two stacks, in and out. Enqueue pushes onto in; dequeue moves everything from in to out only if out is empty, then pops out. After enqueue 1, 2, 3 and one dequeue, what does out hold?",
+      "options": {
+        "A": "3 and 2, with 3 on top",
+        "B": "2 and 3, with 2 on top",
+        "C": "1, 2 and 3, with 1 on top",
+        "D": "Nothing; 2 and 3 are still in"
+      },
+      "answer": "B",
+      "explanation": "After the enqueues, in holds 1 2 3 with 3 on top. The dequeue finds out empty, so it moves 3, then 2, then 1 onto out; now 1 is on top. It pops 1 (the correct FIFO answer). out is left with 2 on top and 3 below it.",
+      "why": {
+        "A": "This forgets that moving from one stack to another reverses the order.",
+        "B": "Correct: moving reverses the order, so the oldest item ends on top.",
+        "C": "1 has already been popped and returned by the dequeue.",
+        "D": "All of in is moved at once when out is empty, not just one item."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An editor keeps the last 50 actions. New actions are added at one end, Undo removes the newest action, and when there are more than 50 the oldest is thrown away. Which structure fits best?",
+      "options": {
+        "A": "A stack",
+        "B": "A queue",
+        "C": "A deque",
+        "D": "A priority queue"
+      },
+      "answer": "C",
+      "explanation": "Undo removes the newest action (like a stack), but dropping the oldest needs removal at the OTHER end (like a queue). Only a deque removes from both ends in O(1). This 'undo with limited history' is a standard deque application.",
+      "why": {
+        "A": "A stack handles Undo but cannot drop the oldest item at the bottom.",
+        "B": "A queue drops the oldest but cannot remove the newest item for Undo.",
+        "C": "Correct: newest and oldest are both removed, so both ends are needed.",
+        "D": "A priority queue orders by priority value, not by when actions happened."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "from collections import deque\nd = deque(maxlen=3)\nfor i in range(1, 6):\n    d.append(i)\nprint(list(d))",
+      "lang": "python",
+      "options": {
+        "A": "[1, 2, 3]",
+        "B": "[1, 2, 3, 4, 5]",
+        "C": "[5, 4, 3]",
+        "D": "[3, 4, 5]"
+      },
+      "answer": "D",
+      "explanation": "A deque with maxlen=3 never holds more than 3 items. When it is full, append() adds at the right and silently drops one item from the LEFT (the oldest). After 1, 2, 3 it is [1, 2, 3]; appending 4 drops 1; appending 5 drops 2. Result: [3, 4, 5].",
+      "why": {
+        "A": "A bounded deque does not refuse new items; it drops old ones.",
+        "B": "maxlen=3 caps the size, so 5 items cannot all be kept.",
+        "C": "append() adds on the right, so the order stays oldest to newest.",
+        "D": "Correct: each append past 3 items drops the oldest from the left."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ circular queue has capacity 4. What does the program print?",
+      "code": "class CQueue {\n    int a[4];\n    int front = 0, rear = -1, cnt = 0;\npublic:\n    bool enqueue(int x) {\n        if (cnt == 4) return false;\n        rear = (rear + 1) % 4;\n        a[rear] = x; cnt++;\n        return true;\n    }\n    bool dequeue(int& x) {\n        if (cnt == 0) return false;\n        x = a[front];\n        front = (front + 1) % 4;\n        cnt--;\n        return true;\n    }\n};\n\nint main() {\n    CQueue q; int x;\n    q.enqueue(1); q.enqueue(2); q.enqueue(3);\n    q.dequeue(x); q.dequeue(x);\n    q.enqueue(4); q.enqueue(5); q.enqueue(6);\n    cout << q.enqueue(7) << \" \";\n    while (q.dequeue(x)) cout << x << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 3 4 5 6",
+        "B": "1 3 4 5 6 7",
+        "C": "0 1 2 3 4",
+        "D": "0 6 5 4 3"
+      },
+      "answer": "A",
+      "explanation": "Enqueue 1, 2, 3 (cnt 3), then two dequeues remove 1 and 2 (cnt 1, only 3 left). Enqueue 4, 5, 6 brings cnt to 4; 5 and 6 wrap round into indexes 0 and 1. Now cnt == 4, so enqueue(7) returns false, printed as 0. The loop then dequeues in FIFO order: 3 4 5 6.",
+      "why": {
+        "A": "Correct: 7 is refused (0), then the four items come out oldest first.",
+        "B": "The queue is full after 6, so enqueue(7) fails and 7 is never stored.",
+        "C": "1 and 2 were already dequeued; the array slots were reused by 5 and 6.",
+        "D": "A queue returns items oldest first, not newest first as a stack would."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In a C++ circular queue of capacity N, enqueue uses rear = (rear + 1) % N, but dequeue was written as: x = a[front]; front++; cnt--; What goes wrong?",
+      "options": {
+        "A": "The queue starts returning items in LIFO order after the first wrap-around",
+        "B": "Once front passes N - 1, dequeue reads outside the array instead of wrapping to 0",
+        "C": "enqueue now fails as soon as rear reaches N - 1, even if slots are free",
+        "D": "Nothing goes wrong, because cnt alone keeps the queue correct at all times"
+      },
+      "answer": "B",
+      "explanation": "front and rear must both wrap. With front++ alone, after N dequeues front becomes N, an index past the end of the array, so a[front] reads memory that is not part of the queue (undefined behaviour). cnt still counts correctly, but it cannot fix a wrong index. The fix is front = (front + 1) % N.",
+      "why": {
+        "A": "The order is still oldest-first until front leaves the array; it never becomes LIFO.",
+        "B": "Correct: front never wraps, so it walks off the end of the array.",
+        "C": "enqueue still wraps rear correctly; only dequeue is broken.",
+        "D": "cnt tells how many items exist, not where the front item is stored."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Round-robin scheduling uses a FIFO ready queue with time quantum 2. P1 (burst 5), P2 (burst 3) and P3 (burst 1) all arrive at time 0 in that order. A process that still needs time goes to the back of the queue. At what time does P2 finish?",
+      "options": {
+        "A": "4",
+        "B": "7",
+        "C": "8",
+        "D": "9"
+      },
+      "answer": "C",
+      "explanation": "Gantt chart: 0-2 P1 (3 left), 2-4 P2 (1 left), 4-5 P3 (done), 5-7 P1 (1 left), 7-8 P2 (done), 8-9 P1 (done). The queue order after each slice is what decides who runs next. P2 finishes at time 8.",
+      "why": {
+        "A": "At time 4 P2 still needs 1 more unit; it goes to the back of the queue.",
+        "B": "7 is when P1's second slice ends and P2's final slice begins.",
+        "C": "Correct: P2 runs 2-4, rejoins the back, and finishes its last unit at 7-8.",
+        "D": "9 is when P1, the last process, finishes, not P2."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A queue is built from two stacks (in, out); dequeue moves all of in to out only when out is empty. Starting empty, you enqueue 4 items and then dequeue all 4. How many stack PUSH operations happen in total?",
+      "options": {
+        "A": "4",
+        "B": "16",
+        "C": "14",
+        "D": "8"
+      },
+      "answer": "D",
+      "explanation": "The 4 enqueues are 4 pushes onto in. The first dequeue finds out empty and moves all 4 items: 4 pops from in and 4 pushes onto out. The next three dequeues just pop from out. Pushes: 4 + 4 = 8. Each item is pushed exactly twice, once onto each stack.",
+      "why": {
+        "A": "This forgets the 4 pushes made when items move from in to out.",
+        "B": "16 counts pops as well as pushes (8 pushes + 8 pops).",
+        "C": "14 assumes items are moved again on every dequeue (4 + 4 + 3 + 2 + 1).",
+        "D": "Correct: each item is pushed once onto in and once onto out."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "In the two-stack queue, one dequeue may move n items. Why is the cost still called amortised O(1) per operation?",
+      "options": {
+        "A": "Each item moves from in to out at most once, so n operations cost O(n) in total",
+        "B": "Moving items between two stacks is a single block copy that always takes O(1)",
+        "C": "The out stack is kept sorted, so only one item ever needs to move per dequeue",
+        "D": "Amortised means the average over random inputs, and most inputs need no moving"
+      },
+      "answer": "A",
+      "explanation": "Follow one item: it is pushed onto in, moved once to out, and popped once. That is a constant number of steps per item, whatever the order of operations. So any sequence of n operations does O(n) work in total, O(1) per operation on average. The occasional O(n) dequeue is paid for by the cheap ones before it.",
+      "why": {
+        "A": "Correct: the total work over n operations is O(n), so O(1) each.",
+        "B": "Moving n items one by one takes O(n) time; there is no O(1) block move.",
+        "C": "Nothing is sorted; out simply holds items in reversed (FIFO) order.",
+        "D": "Amortised cost is a worst-case total over any sequence, not an average over random inputs."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ code builds a stack from two queues by making push costly. What does it print?",
+      "code": "queue<int> q1, q2;\nfor (int x = 1; x <= 3; x++) {\n    q2.push(x);\n    while (!q1.empty()) { q2.push(q1.front()); q1.pop(); }\n    swap(q1, q2);\n}\nwhile (!q1.empty()) { cout << q1.front() << \" \"; q1.pop(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "1 2 3",
+        "B": "3 2 1",
+        "C": "3 1 2",
+        "D": "2 1 3"
+      },
+      "answer": "B",
+      "explanation": "Each push puts the new value alone in q2, then moves all of q1 behind it, then swaps. Push 1: q1 = 1. Push 2: q2 = 2, then 1 -> q1 = 2 1. Push 3: q2 = 3, then 2 1 -> q1 = 3 2 1. The newest value is always at the front, so q1 empties as a stack would: 3 2 1.",
+      "why": {
+        "A": "1 2 3 is plain queue order, ignoring the moves that put the newest in front.",
+        "B": "Correct: the newest value is kept at the front of q1.",
+        "C": "Moving keeps the old order 2 1 behind 3, so 1 cannot come before 2.",
+        "D": "The newest value 3 is pushed first into q2, so it must come out first."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "This C++ code finds sliding-window maximums with a deque of indexes. What does it print?",
+      "code": "int a[] = {4, 2, 12, 3, 8, 1, 5};\nint n = 7, k = 3;\ndeque<int> dq;                       // holds indexes\nfor (int i = 0; i < n; i++) {\n    if (!dq.empty() && dq.front() <= i - k) dq.pop_front();\n    while (!dq.empty() && a[dq.back()] <= a[i]) dq.pop_back();\n    dq.push_back(i);\n    if (i >= k - 1) cout << a[dq.front()] << \" \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "12 12 12 12 12",
+        "B": "2 2 3 1 1",
+        "C": "12 12 12 8 8",
+        "D": "12 12 8 8 5"
+      },
+      "answer": "C",
+      "explanation": "The windows of size 3 are [4,2,12], [2,12,3], [12,3,8], [3,8,1], [8,1,5], with maximums 12, 12, 12, 8, 8. The deque keeps indexes whose values decrease from front to back, so the front is always the window's maximum. At i = 5, index 2 (value 12) has left the window (2 <= 5 - 3), so it is popped from the front and 8 becomes the maximum.",
+      "why": {
+        "A": "This forgets the pop_front step; 12 would stay even after leaving the window.",
+        "B": "These are the window minimums; popping smaller values from the back keeps maximums.",
+        "C": "Correct: the front of the deque is the maximum of each window.",
+        "D": "Window [12,3,8] still contains 12, and window [8,1,5] has maximum 8, not 5."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? (It is the Josephus problem with a queue.)",
+      "code": "queue<int> q;\nfor (int i = 1; i <= 5; i++) q.push(i);\nwhile (q.size() > 1) {\n    q.push(q.front()); q.pop();   // skip one person\n    cout << q.front() << \" \";     // this person is out\n    q.pop();\n}\ncout << \"| \" << q.front();",
+      "lang": "cpp",
+      "options": {
+        "A": "1 2 3 4 | 5",
+        "B": "2 4 5 1 | 3",
+        "C": "2 4 1 3 | 5",
+        "D": "2 4 1 5 | 3"
+      },
+      "answer": "D",
+      "explanation": "Queue 1 2 3 4 5. Move 1 to the back, remove 2: 3 4 5 1. Move 3, remove 4: 5 1 3. Move 5, remove 1: 3 5. Move 3, remove 5: 3. Out order 2 4 1 5, survivor 3. Moving front to back makes the queue behave like people standing in a circle.",
+      "why": {
+        "A": "This ignores the skip line that moves one person to the back each round.",
+        "B": "After 4 is out the queue is 5 1 3, so 5 is skipped and 1 goes next.",
+        "C": "When 3 and 5 remain, 3 is skipped and 5 is removed, so 3 survives.",
+        "D": "Correct: every second person in the circle is removed."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 BFS code print?",
+      "code": "from collections import deque\ng = {1: [2, 3], 2: [1, 4], 3: [1, 4, 6], 4: [2, 3, 5],\n     5: [4, 6], 6: [3, 5]}\ndist = {1: 0}\nq = deque([1])\nwhile q:\n    u = q.popleft()\n    for v in g[u]:\n        if v not in dist:\n            dist[v] = dist[u] + 1\n            q.append(v)\nprint(dist[5], dist[6])",
+      "lang": "python",
+      "options": {
+        "A": "3 2",
+        "B": "4 2",
+        "C": "3 3",
+        "D": "2 2"
+      },
+      "answer": "A",
+      "explanation": "BFS from 1 sets distances level by level. Level 1: 2 and 3. From 2: 4 gets 2. From 3: 6 gets 2 (4 already has a distance). From 4: 5 gets 3. So dist[5] = 3 and dist[6] = 2. Because BFS uses a FIFO queue, the first distance given to a vertex is its shortest edge count.",
+      "why": {
+        "A": "Correct: 5 is three edges from 1, and 6 is two edges away via 3.",
+        "B": "4 follows the longer path 1-2-4-5-... ; BFS gives each vertex its shortest distance.",
+        "C": "6 is reached directly from 3 at level 2, before 5 is ever processed.",
+        "D": "5 has no direct edge to 1, 2 or 3, so it cannot be at distance 2."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "queue<int> q;\nfor (int x = 1; x <= 4; x++) q.push(x);\nstack<int> s;\nwhile (!q.empty()) { s.push(q.front()); q.pop(); }\nwhile (!s.empty()) { q.push(s.top()); s.pop(); }\nwhile (!q.empty()) { cout << q.front() << \" \"; q.pop(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "1 2 3 4",
+        "B": "4 3 2 1",
+        "C": "4 1 2 3",
+        "D": "2 3 4 1"
+      },
+      "answer": "B",
+      "explanation": "The queue empties front first, so the stack receives 1, 2, 3, 4 and 4 ends on top. The stack empties top first, so the queue receives 4, 3, 2, 1. Passing through a stack reverses the order.",
+      "why": {
+        "A": "A stack does not keep order; it returns the last item first.",
+        "B": "Correct: a stack reverses whatever order it receives.",
+        "C": "Only one item would move to the front if this were a rotation; here everything reverses.",
+        "D": "Moving the front item to the back is a rotation, which this code does not do."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This C++ code reverses the first k items of a queue. What does it print?",
+      "code": "queue<int> q;\nfor (int x : {10, 20, 30, 40, 50}) q.push(x);\nstack<int> s; int k = 3;\nfor (int i = 0; i < k; i++) { s.push(q.front()); q.pop(); }\nwhile (!s.empty()) { q.push(s.top()); s.pop(); }\nint rest = q.size() - k;\nfor (int i = 0; i < rest; i++) { q.push(q.front()); q.pop(); }\nwhile (!q.empty()) { cout << q.front() << \" \"; q.pop(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "40 50 30 20 10",
+        "B": "10 20 30 40 50",
+        "C": "30 20 10 40 50",
+        "D": "30 20 10 50 40"
+      },
+      "answer": "C",
+      "explanation": "10, 20, 30 go into the stack; the queue is 40 50. Emptying the stack adds 30 20 10 at the back: 40 50 30 20 10. Then rest = 5 - 3 = 2 items (40, 50) are moved from front to back: 30 20 10 40 50.",
+      "why": {
+        "A": "This stops before the final loop that moves 40 and 50 to the back.",
+        "B": "The stack reverses 10, 20, 30, so they cannot come back in their old order.",
+        "C": "Correct: the first three are reversed and the last two keep their order.",
+        "D": "Rotating keeps 40 before 50; front-to-back moves never swap them."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An embedded device needs a message queue holding at most 1000 messages. Memory may be allocated only once at start-up, and enqueue and dequeue must both be O(1). Which implementation fits?",
+      "options": {
+        "A": "A linked list that allocates a node per message",
+        "B": "An array that shifts items left on each dequeue",
+        "C": "A std::vector using erase(begin()) to dequeue",
+        "D": "A circular array of 1000 slots with a count"
+      },
+      "answer": "D",
+      "explanation": "A circular array is allocated once, and both operations just move an index with % 1000, so they are O(1). A linked list allocates memory on every enqueue, breaking the start-up-only rule. Shifting an array or calling erase(begin()) moves every remaining item, which is O(n) per dequeue.",
+      "why": {
+        "A": "A linked list is O(1) but allocates a new node for every message.",
+        "B": "Shifting all remaining items on each dequeue costs O(n).",
+        "C": "erase(begin()) shifts every other element, so dequeue is O(n).",
+        "D": "Correct: one fixed allocation, and wrap-around keeps both operations O(1)."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A C++ program uses a std::vector as a queue: push_back to enqueue and erase(v.begin()) to dequeue. n items are enqueued and then all n are dequeued. What is the total time?",
+      "options": {
+        "A": "O(n^2)",
+        "B": "O(n)",
+        "C": "O(n log n)",
+        "D": "O(1)"
+      },
+      "answer": "A",
+      "explanation": "push_back is amortised O(1), so the n enqueues cost O(n). But each erase(begin()) shifts every remaining element one place left: n - 1, then n - 2, ... down to 0 moves. That sum is n(n - 1)/2, which is O(n^2). A std::deque or std::queue would make each dequeue O(1).",
+      "why": {
+        "A": "Correct: the shifts add up to n(n - 1)/2.",
+        "B": "This assumes erase(begin()) is O(1); it shifts all remaining items.",
+        "C": "Nothing here halves the work each time, so no log n factor appears.",
+        "D": "O(1) cannot be the total for n items; even reading them is O(n)."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "ArrayDeque<Integer> d = new ArrayDeque<>();\nd.push(1);\nd.push(2);\nd.offer(3);\nSystem.out.println(d.peek() + \" \" + d.peekLast());",
+      "lang": "java",
+      "options": {
+        "A": "1 3",
+        "B": "2 3",
+        "C": "3 1",
+        "D": "2 1"
+      },
+      "answer": "B",
+      "explanation": "In Java's ArrayDeque, push() adds at the FRONT (stack style) and offer() adds at the BACK (queue style). push(1) gives [1], push(2) gives [2, 1], offer(3) gives [2, 1, 3]. peek() reads the front (2) and peekLast() the back (3).",
+      "why": {
+        "A": "push() does not add at the back; 2 was pushed in front of 1.",
+        "B": "Correct: push adds at the front, offer at the back.",
+        "C": "This reverses the deque: the front is 2, not 3.",
+        "D": "offer(3) added 3 at the back, so 1 is no longer last."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "from collections import deque\nd = deque([1, 2, 3])\nd.extendleft([4, 5])\nprint(list(d))",
+      "lang": "python",
+      "options": {
+        "A": "[4, 5, 1, 2, 3]",
+        "B": "[1, 2, 3, 4, 5]",
+        "C": "[5, 4, 1, 2, 3]",
+        "D": "[1, 2, 3, 5, 4]"
+      },
+      "answer": "C",
+      "explanation": "extendleft adds the items one at a time with appendleft. appendleft(4) gives [4, 1, 2, 3], then appendleft(5) gives [5, 4, 1, 2, 3]. So the added items end up in REVERSED order at the front.",
+      "why": {
+        "A": "This assumes the list is pasted at the front as one block in its original order.",
+        "B": "extendleft adds at the left end, not the right.",
+        "C": "Correct: each item is put at the left in turn, reversing them.",
+        "D": "Nothing is added at the right; that is what extend() does."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A circular queue is stored in array a of size 6 with front = 4 and cnt = 4. What does this C++ code print?",
+      "code": "int a[6] = {7, 8, 0, 0, 5, 6};\nint front = 4, cnt = 4, N = 6;\nfor (int i = 0; i < cnt; i++)\n    cout << a[(front + i) % N] << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "7 8 5 6",
+        "B": "5 6 0 0",
+        "C": "8 7 6 5",
+        "D": "5 6 7 8"
+      },
+      "answer": "D",
+      "explanation": "The indexes visited are (4 + 0) % 6 = 4, 5 % 6 = 5, 6 % 6 = 0 and 7 % 6 = 1. Those hold 5, 6, 7, 8. Queue order starts at front and wraps round, so it is not the same as array order.",
+      "why": {
+        "A": "This prints in array order; queue order starts from front = 4.",
+        "B": "% 6 wraps index 6 to 0, so the unused slots 2 and 3 are never read.",
+        "C": "Queue order runs forwards from front; it is not reversed.",
+        "D": "Correct: the loop visits indexes 4, 5, 0, 1."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Four customers arrive at a single counter at times 0, 1, 2 and 3 minutes. Each needs exactly 3 minutes and they are served in FIFO order. What is the average waiting time (time from arrival to start of service)?",
+      "options": {
+        "A": "3 minutes",
+        "B": "4.5 minutes",
+        "C": "2 minutes",
+        "D": "6 minutes"
+      },
+      "answer": "A",
+      "explanation": "Service starts at 0, 3, 6 and 9 (each starts when the previous one ends). Waits = start - arrival: 0 - 0 = 0, 3 - 1 = 2, 6 - 2 = 4, 9 - 3 = 6. Average = (0 + 2 + 4 + 6) / 4 = 12 / 4 = 3 minutes.",
+      "why": {
+        "A": "Correct: the waits are 0, 2, 4 and 6 minutes, averaging 3.",
+        "B": "4.5 is the average START time; the arrival times must be subtracted.",
+        "C": "2 is only the second customer's wait, not the average of all four.",
+        "D": "6 is the last customer's wait, the largest one, not the average."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A circular deque's push_front moves front back by one. What does this Python 3 code print?",
+      "code": "front = 0\nfront = (front - 1) % 8\nprint(front)",
+      "lang": "python",
+      "options": {
+        "A": "-1",
+        "B": "7",
+        "C": "0",
+        "D": "8"
+      },
+      "answer": "B",
+      "explanation": "In Python, % always gives a result with the sign of the divisor, so (0 - 1) % 8 = -1 % 8 = 7. That is exactly the wrap-around a circular deque needs: one step back from index 0 is index 7. (C and C++ behave differently here.)",
+      "why": {
+        "A": "-1 is the C/C++ result; Python's % follows the divisor's sign.",
+        "B": "Correct: Python's % gives a non-negative result for a positive divisor.",
+        "C": "The front must move back one slot, so it cannot stay at 0.",
+        "D": "8 is the capacity; valid indexes are 0 to 7."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "string w = \"abcda\";\ndeque<char> d(w.begin(), w.end());\nbool ok = true;\nwhile (d.size() > 1) {\n    if (d.front() != d.back()) { ok = false; break; }\n    d.pop_front(); d.pop_back();\n}\ncout << ok << \" \" << d.size();",
+      "lang": "cpp",
+      "options": {
+        "A": "0 1",
+        "B": "1 1",
+        "C": "0 3",
+        "D": "0 5"
+      },
+      "answer": "C",
+      "explanation": "Start with a b c d a. The ends a and a match, so both are popped: b c d (size 3). Now b and d differ, so ok = false and the loop breaks before popping. The program prints 0 (false) and 3.",
+      "why": {
+        "A": "break leaves the loop at once; b and d are never popped.",
+        "B": "abcda is not a palindrome because b and d differ.",
+        "C": "Correct: the mismatch b/d is found when 3 characters remain.",
+        "D": "The first pair a/a matched and was popped, so the size dropped to 3."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "deque<int> d;\nd.push_back(1);\nd.push_back(2);\nd.push_front(3);\nint x = d.back();  d.pop_back();\nint y = d.front(); d.pop_front();\ncout << x << \" \" << y << \" \" << d.front();",
+      "lang": "cpp",
+      "options": {
+        "A": "3 1 2",
+        "B": "1 3 2",
+        "C": "2 1 3",
+        "D": "2 3 1"
+      },
+      "answer": "D",
+      "explanation": "push_back(1), push_back(2) give [1, 2]; push_front(3) gives [3, 1, 2]. x = back() = 2, then pop_back() leaves [3, 1]. y = front() = 3, then pop_front() leaves [1]. So the output is 2 3 1.",
+      "why": {
+        "A": "back() reads the rear end, which holds 2, not the front value 3.",
+        "B": "1 is in the middle; back() returns the rightmost value, 2.",
+        "C": "front() is 3 after push_front(3), so y cannot be 1.",
+        "D": "Correct: 2 leaves from the back, 3 from the front, and 1 remains."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "An input-restricted deque allows insertion only at the rear but deletion at both ends. 1, 2, 3, 4 are all inserted first, then all four are deleted. Which deletion order is IMPOSSIBLE?",
+      "options": {
+        "A": "2, 1, 3, 4",
+        "B": "4, 1, 3, 2",
+        "C": "1, 4, 2, 3",
+        "D": "4, 3, 2, 1"
+      },
+      "answer": "A",
+      "explanation": "After the inserts the deque is 1 2 3 4, and each deletion must take whichever value is at the front or the rear right now. 4,1,3,2: rear, front, rear, last. 1,4,2,3: front, rear, front, last. 4,3,2,1: rear every time. For 2,1,3,4 the first value 2 is in the middle (the ends are 1 and 4), so it cannot be deleted first.",
+      "why": {
+        "A": "Correct: 2 is not at either end when the first deletion happens.",
+        "B": "Possible: delete 4 at the rear, 1 at the front, 3 at the rear, then 2.",
+        "C": "Possible: delete 1 at the front, 4 at the rear, 2 at the front, then 3.",
+        "D": "Possible: delete from the rear four times, like a stack."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "An output-restricted deque allows insertion at both ends but deletion only at the front. 1, 2, 3, 4 are inserted in that order (each at either end), then all are deleted. Which deletion order is IMPOSSIBLE?",
+      "options": {
+        "A": "4, 2, 1, 3",
+        "B": "2, 4, 1, 3",
+        "C": "3, 1, 2, 4",
+        "D": "1, 2, 3, 4"
+      },
+      "answer": "B",
+      "explanation": "Deletion reads the final deque from the front. Values put at the front pile up in reverse insertion order before 1, and values put at the back follow 1 in insertion order. So the part before 1 must decrease and the part after 1 must increase. 4,2,1,3: 2 front, 3 back, 4 front. 3,1,2,4: 2 back, 3 front, 4 back. 1,2,3,4: all at the back. In 2,4,1,3 the part before 1 is 2, 4, which increases: 4 was inserted later, so it would be in front of 2.",
+      "why": {
+        "A": "Possible: insert 2 at the front, 3 at the back, 4 at the front.",
+        "B": "Correct: 4 inserted at the front after 2 would sit before 2, not after it.",
+        "C": "Possible: insert 2 at the back, 3 at the front, 4 at the back.",
+        "D": "Possible: insert every value at the back, like an ordinary queue."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A circular queue of size 5 has no counter: front is the first item, rear is the next free slot, empty is front == rear, full is (rear + 1) % 5 == front. Start front = rear = 0. Enqueue a, b, c, d, e; dequeue twice; enqueue f, g. What is the state now?",
+      "options": {
+        "A": "front = 2, rear = 1, and one more item fits",
+        "B": "front = 2, rear = 2, and the queue is empty",
+        "C": "front = 2, rear = 1, and the queue is full",
+        "D": "front = 0, rear = 2, and the queue is full"
+      },
+      "answer": "C",
+      "explanation": "a, b, c, d fill indexes 0 to 3 and rear = 4. Now (4 + 1) % 5 = 0 == front, so e is refused. Two dequeues remove a and b: front = 2. f goes to index 4 (rear = 0), g goes to index 0 (rear = 1). Check: (1 + 1) % 5 = 2 == front, so the queue is full with 4 items (c, d, f, g). Index 1 is the one slot kept empty on purpose.",
+      "why": {
+        "A": "Index 1 looks free, but it is the slot that must stay empty without a counter.",
+        "B": "front == rear would mean empty; e's refusal leaves rear one step short of that.",
+        "C": "Correct: e was refused, f and g wrapped round, and the full test is true.",
+        "D": "Two dequeues moved front from 0 to 2; it does not go back to 0."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "For the queue built from two stacks (move in to out only when out is empty), which statement about the cost of dequeue is correct for n stored items?",
+      "options": {
+        "A": "Every single dequeue takes O(1) in the worst case, like a circular array",
+        "B": "Each dequeue costs O(n) amortised, because items move between the stacks",
+        "C": "Each dequeue costs O(log n), as the two stacks split the items in half",
+        "D": "One dequeue can take O(n), but the amortised cost is O(1) per operation"
+      },
+      "answer": "D",
+      "explanation": "When out is empty and in holds n items, that one dequeue moves all n, so its worst case is O(n). But each item is moved only once in its life, so a sequence of m operations costs O(m) in total, which is amortised O(1) each. Worst case and amortised cost are different measures.",
+      "why": {
+        "A": "A dequeue that finds out empty must move every item, so it is not O(1) worst case.",
+        "B": "Items are moved once each, so the moving cost does not repeat on every dequeue.",
+        "C": "No halving happens; items move one at a time, all at once when out is empty.",
+        "D": "Correct: an occasional O(n) move averages out to O(1) per operation."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ two-stack queue has a bug: dequeue moves items from in to out EVERY time. What does it print?",
+      "code": "stack<int> in, out;\nauto enq = [&](int x) { in.push(x); };\nauto deq = [&]() {\n    while (!in.empty()) { out.push(in.top()); in.pop(); }   // moves every time\n    int x = out.top(); out.pop(); return x;\n};\nenq(1); enq(2); cout << deq() << \" \";\nenq(3); cout << deq() << \" \";\nenq(4); cout << deq() << \" \";\ncout << deq();",
+      "lang": "cpp",
+      "options": {
+        "A": "1 3 4 2",
+        "B": "1 2 3 4",
+        "C": "1 2 4 3",
+        "D": "4 3 2 1"
+      },
+      "answer": "A",
+      "explanation": "enq 1, 2: in = 1 2. deq moves both: out = 2 1 (1 on top), returns 1. enq 3: in = 3. deq moves 3 on top of 2 and returns 3, which is wrong (2 is older). enq 4, deq moves 4 on top and returns 4. The last deq returns 2. Moving while out still has items puts new items on top of old ones.",
+      "why": {
+        "A": "Correct: newer items are piled on top of 2, so they come out before it.",
+        "B": "1 2 3 4 is what the correct version gives, moving only when out is empty.",
+        "C": "3 is moved on top of 2 before the second dequeue, so 3 comes out second.",
+        "D": "1 is dequeued first, so the output cannot be completely reversed."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "In the sliding-window maximum algorithm (k = 3) on [4, 2, 12, 3, 8, 1, 5], the deque holds indexes with decreasing values. Which VALUES does it hold, front to back, right after index 4 (value 8) has been processed?",
+      "options": {
+        "A": "12, 3, 8",
+        "B": "12, 8",
+        "C": "8",
+        "D": "3, 8"
+      },
+      "answer": "B",
+      "explanation": "i0: [4]. i1: 2 < 4, so [4, 2]. i2: 12 pops 2 and 4: [12]. i3: [12, 3]. i4: index 2 is still in the window 2..4, so 12 stays at the front; 8 pops 3 (3 <= 8) from the back, and 12 > 8 stops the popping: [12, 8].",
+      "why": {
+        "A": "3 must be popped: it is smaller than 8, so it can never be a maximum again.",
+        "B": "Correct: 3 is popped by 8, and 12 is still inside the window.",
+        "C": "Index 2 (value 12) is still inside the window of indexes 2 to 4.",
+        "D": "12 is only removed from the front once its index leaves the window."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A circular deque in C++ moves front back one step for push_front. What does this code print, assuming a typical compiler?",
+      "code": "int front = 0;\nfront = (front - 1) % 8;\ncout << front;",
+      "lang": "cpp",
+      "options": {
+        "A": "7",
+        "B": "0",
+        "C": "-1",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": "In C++ (since C++11) the result of % takes the sign of the left operand, so -1 % 8 = -1. front becomes -1, an invalid array index. The correct wrap-around is (front - 1 + 8) % 8, which gives 7. Python would give 7 for the same expression.",
+      "why": {
+        "A": "7 is Python's answer; C++ needs + 8 before the % to get it.",
+        "B": "Subtracting 1 changes front; it does not stay at 0.",
+        "C": "Correct: C++ keeps the sign of the dividend, so -1 % 8 is -1.",
+        "D": "8 is the capacity, and % 8 can never give 8."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A queue-based level-order traversal (pop a node, then push its children) runs on a perfect binary tree with 1023 nodes (10 levels). What is the largest number of nodes in the queue at one time?",
+      "options": {
+        "A": "1023",
+        "B": "511",
+        "C": "10",
+        "D": "512"
+      },
+      "answer": "D",
+      "explanation": "The queue grows while it is filled with the next level. When the last node of level 9 is popped and its two children pushed, the queue holds the whole last level: 2^9 = 512 leaves. After that only leaves are popped and nothing is pushed, so it shrinks. For a perfect tree the peak is (n + 1) / 2 = 1024 / 2 = 512.",
+      "why": {
+        "A": "Nodes leave the queue as they are processed, so it never holds all 1023.",
+        "B": "511 is the number of internal nodes, not the size of the last level.",
+        "C": "10 is the height; a DFS stack, not a BFS queue, grows with the height.",
+        "D": "Correct: the peak is the whole last level, 2^9 = 512 nodes."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In a work-stealing scheduler, each worker adds and takes its own tasks at one end of its task list, while idle workers steal tasks from the OTHER end. Which structure fits each task list?",
+      "options": {
+        "A": "A deque",
+        "B": "A stack",
+        "C": "A queue",
+        "D": "A priority queue"
+      },
+      "answer": "A",
+      "explanation": "The owner works at one end (newest tasks, stack-like) and thieves take from the opposite end (oldest tasks, queue-like). Removing from both ends in O(1) is exactly what a deque gives, and work-stealing schedulers are a standard deque application.",
+      "why": {
+        "A": "Correct: owners and thieves remove from opposite ends.",
+        "B": "A stack has only one end, so thieves could not take the oldest task.",
+        "C": "A queue removes only the oldest task, so the owner could not take its newest one.",
+        "D": "Tasks are taken by position (newest or oldest), not by priority value."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "Queue<String> q = new LinkedList<>();\nq.add(\"A\"); q.add(\"B\"); q.add(\"C\");\nq.add(q.remove());\nq.add(q.remove());\nSystem.out.println(q.peek() + \" \" + q);",
+      "lang": "java",
+      "options": {
+        "A": "A [A, B, C]",
+        "B": "C [C, A, B]",
+        "C": "B [B, C, A]",
+        "D": "C [B, A, C]"
+      },
+      "answer": "B",
+      "explanation": "remove() takes the front and add() puts it at the back, so each line rotates the queue by one. [A, B, C] -> [B, C, A] -> [C, A, B]. peek() is C, and printing the queue shows it front to back.",
+      "why": {
+        "A": "remove() really takes A out before add() puts it back at the rear.",
+        "B": "Correct: two rotations bring C to the front.",
+        "C": "That is the state after only one rotation.",
+        "D": "A rotation keeps the cyclic order A, B, C; it never swaps two items."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A queue is built on a singly linked list that keeps ONLY a head pointer (no tail). Enqueue adds at the tail end; dequeue removes at the head. What are the costs for n items?",
+      "options": {
+        "A": "Enqueue O(1), dequeue O(1)",
+        "B": "Enqueue O(1), dequeue O(n)",
+        "C": "Enqueue O(n), dequeue O(1)",
+        "D": "Enqueue O(n), dequeue O(n)"
+      },
+      "answer": "C",
+      "explanation": "Without a tail pointer, adding at the end means walking all n nodes to find the last one: O(n). Removing at the head only changes the head pointer: O(1). Keeping a tail pointer makes enqueue O(1) too.",
+      "why": {
+        "A": "O(1) enqueue needs a tail pointer, which this list does not keep.",
+        "B": "This swaps the two costs: the head end is the cheap one.",
+        "C": "Correct: finding the last node needs a full walk; the head is at hand.",
+        "D": "Removing the first node is O(1); no walk is needed at the head."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A singly linked list queue keeps both head and tail pointers. Why should enqueue be at the tail and dequeue at the head, and not the other way round?",
+      "options": {
+        "A": "Adding a node at the head of a singly linked list always costs O(n)",
+        "B": "The tail pointer must always stay null, so it cannot point to a node",
+        "C": "Swapping the ends would reverse the queue into LIFO order for good",
+        "D": "Removing the tail node needs its predecessor, which takes an O(n) walk"
+      },
+      "answer": "D",
+      "explanation": "Adding at either end is O(1) with head and tail pointers. Removing the head is O(1), but removing the tail means the second-last node must become the new tail, and a singly linked list can only find it by walking from the head: O(n). So the O(1) removal end (head) must be the front.",
+      "why": {
+        "A": "Adding at the head is O(1): the new node just points to the old head.",
+        "B": "The tail pointer points to the last node; only its next field is null.",
+        "C": "Order would still be FIFO if both ends were swapped; only the cost changes.",
+        "D": "Correct: deleting the tail needs the previous node, found only by walking."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What does this Python 3 BFS on a grid print? ('#' is a wall; moves are up, down, left, right.)",
+      "code": "from collections import deque\ngrid = [\".#.\",\n        \".#.\",\n        \"...\"]\ndist = {(0, 0): 0}\nq = deque([(0, 0)])\nwhile q:\n    r, c = q.popleft()\n    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n        nr, nc = r + dr, c + dc\n        if 0 <= nr < 3 and 0 <= nc < 3 and grid[nr][nc] == \".\" and (nr, nc) not in dist:\n            dist[(nr, nc)] = dist[(r, c)] + 1\n            q.append((nr, nc))\nprint(dist[(0, 2)], len(dist))",
+      "lang": "python",
+      "options": {
+        "A": "6 7",
+        "B": "2 7",
+        "C": "6 9",
+        "D": "4 7"
+      },
+      "answer": "A",
+      "explanation": "The wall in column 1 blocks the direct route. The only path from (0,0) to (0,2) goes down the left side, across the bottom and up the right: (1,0), (2,0), (2,1), (2,2), (1,2), (0,2) = 6 steps. All 7 open cells are reachable, so len(dist) = 7.",
+      "why": {
+        "A": "Correct: the path goes round the wall in 6 steps, reaching all 7 open cells.",
+        "B": "2 is the straight-line step count, which would walk through the wall.",
+        "C": "Walls are never added to dist, so only the 7 open cells are counted.",
+        "D": "4 reaches only (2,2), the bottom-right corner, not (0,2)."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Round robin, quantum 2, FIFO ready queue. P1 (burst 4), P2 (burst 3), P3 (burst 2) all arrive at time 0 in that order. What is the average waiting time (completion - burst, since all arrive at 0)?",
+      "options": {
+        "A": "About 7.67",
+        "B": "About 4.67",
+        "C": "About 3.67",
+        "D": "6"
+      },
+      "answer": "B",
+      "explanation": "Gantt: 0-2 P1 (2 left), 2-4 P2 (1 left), 4-6 P3 (done at 6), 6-8 P1 (done at 8), 8-9 P2 (done at 9). Waits: P1 8 - 4 = 4, P2 9 - 3 = 6, P3 6 - 2 = 4. Average = 14 / 3 = about 4.67.",
+      "why": {
+        "A": "7.67 is the average turnaround (completion) time, 23 / 3, not the wait.",
+        "B": "Correct: waits 4, 6, 4 average 14 / 3.",
+        "C": "3.67 is the FCFS average wait (0 + 4 + 7) / 3, without time slicing.",
+        "D": "6 is only P2's waiting time, the largest of the three."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A server's request queue starts empty. During a 5-second burst, 120 requests arrive per second while workers remove 80 per second. How many queue slots are needed so that no request is dropped during the burst?",
+      "options": {
+        "A": "600",
+        "B": "400",
+        "C": "200",
+        "D": "40"
+      },
+      "answer": "C",
+      "explanation": "The queue grows by the difference between arrivals and service: 120 - 80 = 40 requests per second. Over 5 seconds that is 40 x 5 = 200 waiting requests at the peak. The queue only has to hold the backlog, not every request that arrives.",
+      "why": {
+        "A": "600 counts every arrival and ignores the 400 served during the burst.",
+        "B": "400 is how many requests the workers served, not how many waited.",
+        "C": "Correct: the backlog grows 40 per second for 5 seconds.",
+        "D": "40 is the growth for just one second, not the whole 5-second burst."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "For a circular queue with N = 8 slots, which expression gives the same result as (i + 1) % 8 for every index 0 <= i <= 7?",
+      "options": {
+        "A": "(i + 1) & 8",
+        "B": "(i + 1) | 7",
+        "C": "(i + 1) >> 3",
+        "D": "(i + 1) & 7"
+      },
+      "answer": "D",
+      "explanation": "For a power of two N, x % N keeps only the low bits of x, which is x & (N - 1). Here N - 1 = 7 = 0b111. Check i = 7: (7 + 1) & 7 = 8 & 7 = 0, and (7 + 1) % 8 = 0. Many ring buffers use this trick because & is cheaper than %.",
+      "why": {
+        "A": "& 8 keeps only bit 3, giving 0 or 8, never 1 to 7.",
+        "B": "| 7 sets the low bits to 1, giving 7 or 15, not a wrap-around.",
+        "C": ">> 3 divides by 8; it gives the quotient, not the remainder.",
+        "D": "Correct: & 7 keeps the low three bits, the same as % 8."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A stack is built from two queues with a costly pop: pop moves all but the last item to the other queue, removes the last item, and swaps the queues. Push just enqueues. After 4 pushes, all 4 items are popped. How many items are moved between queues in total?",
+      "options": {
+        "A": "6",
+        "B": "10",
+        "C": "4",
+        "D": "16"
+      },
+      "answer": "A",
+      "explanation": "Pop 1 with 4 items moves 3 and removes the 4th. Pop 2 moves 2, pop 3 moves 1, pop 4 moves 0. Total moves = 3 + 2 + 1 + 0 = 6. In general n pushes then n pops move n(n - 1)/2 items.",
+      "why": {
+        "A": "Correct: 3 + 2 + 1 + 0 = 6 moves.",
+        "B": "10 is 4 + 3 + 2 + 1, which also counts the item that is removed, not moved.",
+        "C": "4 assumes one move per pop; each pop moves all but the last item.",
+        "D": "16 assumes all 4 items are moved on every pop."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A full circular queue with N = 5 has front = 3. It is resized into a new array b of size 10. Why is copying a[0..4] straight into b[0..4] wrong?",
+      "options": {
+        "A": "Arrays of different sizes can never be copied element by element in C++",
+        "B": "The items wrap round, so a[3] and a[4] come before a[0] in queue order",
+        "C": "The new array must be filled from b[9] downwards to keep FIFO order",
+        "D": "Copying is fine, but the old front index 3 must be reset to 0 afterwards"
+      },
+      "answer": "B",
+      "explanation": "With front = 3 the queue order is a[3], a[4], a[0], a[1], a[2]. A straight copy keeps array order, so in b the wrapped items a[0..2] would sit before the oldest ones. The resize must copy in queue order, b[i] = a[(front + i) % 5] for i = 0 to 4, then set front = 0 and rear = 4.",
+      "why": {
+        "A": "Element-by-element copying between arrays of any size is allowed.",
+        "B": "Correct: queue order starts at front and wraps, so it differs from array order.",
+        "C": "Filling backwards would reverse the queue, which breaks FIFO.",
+        "D": "Resetting front to 0 after a straight copy makes a[0], a newer item, the front."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python 3 code print?",
+      "code": "from collections import deque\nd = deque([1, 2, 3, 4, 5])\nd.rotate(-2)\nprint(d[0], d[-1])",
+      "lang": "python",
+      "options": {
+        "A": "4 3",
+        "B": "3 5",
+        "C": "3 2",
+        "D": "1 5"
+      },
+      "answer": "C",
+      "explanation": "rotate(n) moves items to the right for positive n and to the left for negative n. rotate(-2) moves the first two items to the end: [3, 4, 5, 1, 2]. d[0] is 3 and d[-1] is 2.",
+      "why": {
+        "A": "4 3 comes from rotate(2), which moves items to the right.",
+        "B": "The two items taken from the front go to the end, so 5 is no longer last.",
+        "C": "Correct: rotating left by 2 gives [3, 4, 5, 1, 2].",
+        "D": "rotate changes the deque in place; it does not return a rotated copy."
+      },
+      "topic": "Queues and deques"
+    },
+    {
+      "id": "s05-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "You must find the fewest moves for a knight to reach a target square on an empty chessboard. Which approach is correct and why?",
+      "options": {
+        "A": "DFS with a stack: it finds a path, and paths are equally short",
+        "B": "A priority queue keyed on distance left, as moves cost different",
+        "C": "A deque used as a stack, since the newest square is the closest",
+        "D": "BFS with a queue: squares come out in order of move count"
+      },
+      "answer": "D",
+      "explanation": "Every knight move costs the same (1). BFS takes squares from a FIFO queue, so all squares reachable in 1 move are processed before any reachable in 2, and the first time the target is reached is with the fewest moves. DFS can find a long path first, and a priority queue is only needed when edges have different weights.",
+      "why": {
+        "A": "DFS can wander far before finding the target, so its first path may be long.",
+        "B": "All knight moves cost 1, so weighted ordering is not needed.",
+        "C": "Taking the newest square first is DFS order, which does not give shortest paths.",
+        "D": "Correct: with equal move costs, FIFO order means the first arrival is the shortest."
+      },
+      "topic": "Queues and deques"
+    }
+  ]
+}

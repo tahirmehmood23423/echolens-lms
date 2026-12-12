@@ -1,0 +1,1518 @@
+{
+  "course": "OOP",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s01-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A C++ program creates two objects, a and b, from the same Student class (data members name and marks, member functions set and show). What do a and b share?",
+      "options": {
+        "A": "One copy of the code for set and show",
+        "B": "One copy of the name and marks values",
+        "C": "One block of memory for both objects",
+        "D": "Nothing; each object copies all the code"
+      },
+      "answer": "A",
+      "explanation": "Each object gets its own copy of the data members, so a.marks and b.marks are separate ints. The member functions are compiled once and shared by every object. When a.show() runs, the hidden this pointer tells the shared code which object's data to use.",
+      "why": {
+        "A": "Correct: data is per object, but the function code exists once.",
+        "B": "If the values were shared, setting b's marks would change a's too.",
+        "C": "Each object occupies its own memory; that is what makes it an instance.",
+        "D": "Copying the code into every object would waste memory; C++ never does it."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "class Lamp {\n    bool on = false;\npublic:\n    void toggle() { on = !on; }\n    bool isOn() const { return on; }\n};\nLamp a, b;\na.toggle();\na.toggle();\nb.toggle();\ncout << a.isOn() << b.isOn();",
+      "lang": "cpp",
+      "options": {
+        "A": "10",
+        "B": "01",
+        "C": "11",
+        "D": "falsetrue"
+      },
+      "answer": "B",
+      "explanation": "a and b each have their own on member, both starting false. a is toggled twice: false -> true -> false. b is toggled once: false -> true. cout prints a bool as 0 or 1 by default, so the output is 0 then 1, which is 01.",
+      "why": {
+        "A": "This swaps the objects: a was toggled twice, so it is back to false.",
+        "B": "Correct: a ends false (0) and b ends true (1).",
+        "C": "This treats on as one shared value toggled three times by both objects.",
+        "D": "cout prints bools as 0 and 1 unless boolalpha is set."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "class P {\npublic:\n    int x = 3;\n};\nP obj;\nP* p = &obj;\np->x = 8;\ncout << obj.x;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "The address of obj",
+        "C": "8",
+        "D": "Compilation error"
+      },
+      "answer": "C",
+      "explanation": "p holds the address of obj, so p->x is the x member of obj itself (p->x means (*p).x). Writing 8 through the pointer changes obj.x. Then obj.x is read with the dot operator and is 8.",
+      "why": {
+        "A": "3 assumes the pointer worked on a copy; it changes obj itself.",
+        "B": "obj.x is an int member, so an int is printed, not an address.",
+        "C": "Correct: p points to obj, so p->x and obj.x are the same member.",
+        "D": "-> is the right operator for a pointer to an object, so it compiles."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What happens with this C++ code?",
+      "code": "class Tank {\n    int litres;\n};\nTank t;\nt.litres = 40;\ncout << t.litres;",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 40, because members are public until marked private",
+        "B": "It prints 0, because private members cannot be assigned to",
+        "C": "It compiles, but the read prints a garbage value",
+        "D": "It does not compile: litres is private by default in a class"
+      },
+      "answer": "D",
+      "explanation": "No access label appears, and in a class everything before the first label is private. main is outside the class, so t.litres = 40 is an access error caught at compile time. Writing public: before int litres; or using struct would fix it.",
+      "why": {
+        "A": "That is the struct rule; a class starts as private.",
+        "B": "Access rules are checked when compiling; they never change values silently.",
+        "C": "The program never runs, so no value, garbage or not, is printed.",
+        "D": "Correct: class members default to private, so outside access fails."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "struct Pt {\n    int x = 2;\n    int twice() const { return 2 * x; }\n};\nPt p;\np.x = 5;\ncout << p.twice();",
+      "lang": "cpp",
+      "options": {
+        "A": "10",
+        "B": "4",
+        "C": "5",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "In C++ a struct is a full class with public default access, so it may have member functions. p.x starts at 2, then is set to 5. twice() reads the current x of p, so it returns 2 * 5 = 10.",
+      "why": {
+        "A": "Correct: twice() uses p's current x, which is 5.",
+        "B": "4 uses the starting value 2; x was changed to 5 before the call.",
+        "C": "5 is x itself; twice() doubles it.",
+        "D": "That is the C rule; a C++ struct may hold member functions."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "class Student declares void show() const; inside the class. Which C++ line correctly defines show outside the class?",
+      "options": {
+        "A": "void show() const { cout << \"Hi\"; }",
+        "B": "void Student::show() const { cout << \"Hi\"; }",
+        "C": "void Student.show() const { cout << \"Hi\"; }",
+        "D": "Student::void show() const { cout << \"Hi\"; }"
+      },
+      "answer": "B",
+      "explanation": "Outside the class, the name must be qualified with the class name and the scope resolution operator ::, and the return type comes first. The const must also be repeated, because it is part of the function's signature. Without Student:: you define a free function, which cannot be const.",
+      "why": {
+        "A": "Without Student:: this is a free function, and a free function cannot be const.",
+        "B": "Correct: return type, then Student::show, then the same const.",
+        "C": "The dot is for objects at run time; definitions use :: for scope.",
+        "D": "The return type must come before the qualified name, not after Student::."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Inside a non-static C++ member function, what does the this pointer hold?",
+      "options": {
+        "A": "A copy of the object the function was called on",
+        "B": "The address of the first object ever made from that class",
+        "C": "The address of the object the function was called on",
+        "D": "The address of the member function's own code"
+      },
+      "answer": "C",
+      "explanation": "When you write a.show(), the compiler passes &a as a hidden argument named this. So this is a pointer to the calling object, *this is the object itself, and this->marks is the same as marks. A different object gives a different this.",
+      "why": {
+        "A": "this is a pointer, not a copy; *this gives the object without copying.",
+        "B": "this changes with each call; it is not tied to the first object.",
+        "C": "Correct: this points to the calling object, e.g. &a for a.show().",
+        "D": "this points to data (the object), not to the function's machine code."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Emp {\n    string name;\npublic:\n    void set(string name) { name = name; }\n    string get() const { return name; }\n};\nEmp e;\ne.set(\"Ali\");\ncout << \"[\" << e.get() << \"]\";",
+      "lang": "cpp",
+      "options": {
+        "A": "[Ali]",
+        "B": "[name]",
+        "C": "Compilation error",
+        "D": "[]"
+      },
+      "answer": "D",
+      "explanation": "Inside set, the parameter name hides the member name. So name = name assigns the parameter to itself and the member is never touched. The member string was default-constructed as empty, so get() returns \"\" and the output is []. The fix is this->name = name;.",
+      "why": {
+        "A": "[Ali] needs this->name = name; the parameter hides the member here.",
+        "B": "No text 'name' is stored; the identifier is not a string literal.",
+        "C": "Self-assignment of a parameter is legal, so it compiles (maybe with a warning).",
+        "D": "Correct: the member stays empty because only the parameter was assigned."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print on a typical compiler?",
+      "code": "class Empty {};\ncout << sizeof(Empty);",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "0",
+        "C": "4",
+        "D": "8"
+      },
+      "answer": "A",
+      "explanation": "An empty class still has size 1 byte. If it were 0 bytes, two different objects could sit at the same address, and then &a == &b would be true for different objects. The one byte guarantees every object has a unique address.",
+      "why": {
+        "A": "Correct: the minimum size is 1 so each object has its own address.",
+        "B": "Size 0 would let two different objects share one address.",
+        "C": "4 is a typical int size; the class has no int member.",
+        "D": "8 is a typical pointer size; an empty class stores no pointer."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which language first introduced classes, objects and inheritance, in 1967?",
+      "options": {
+        "A": "Smalltalk",
+        "B": "Simula 67",
+        "C": "C++",
+        "D": "Java"
+      },
+      "answer": "B",
+      "explanation": "Simula 67, designed in Norway for simulation, introduced classes, objects and inheritance. Smalltalk (1970s) pushed the idea that everything is an object. C++ (1985, Bjarne Stroustrup) added these ideas to C, and Java (1995) added garbage collection and platform independence.",
+      "why": {
+        "A": "Smalltalk came in the 1970s and made OO 'pure', but Simula was first.",
+        "B": "Correct: Simula 67 introduced the first OO ideas in 1967.",
+        "C": "C++ arrived in 1985 and borrowed classes from Simula.",
+        "D": "Java came in 1995, long after the first OO languages."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What happens when this C++ code is compiled?",
+      "code": "class Meter {\n    int n = 0;\npublic:\n    void tick() const { n++; }\n};\nMeter m;\nm.tick();",
+      "lang": "cpp",
+      "options": {
+        "A": "It compiles, and m.n becomes 1 after the call",
+        "B": "It compiles, but the change to n is thrown away",
+        "C": "Compilation error: a const member function cannot change n",
+        "D": "Compilation error: m must be const to call tick"
+      },
+      "answer": "C",
+      "explanation": "The const after tick() promises the function will not modify the object. Inside it, this is a const Meter*, so n++ tries to change a member through a const pointer and the compiler rejects it. Removing const or marking n mutable would make it compile.",
+      "why": {
+        "A": "The const promise is enforced by the compiler; the change is refused.",
+        "B": "C++ does not silently drop the change; it reports an error.",
+        "C": "Correct: n++ modifies a member inside a const function, which is an error.",
+        "D": "A non-const object may call a const function; that part is fine."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Sensor {\n    mutable int reads = 0;\n    int value = 4;\npublic:\n    int get() const { reads++; return value; }\n    int count() const { return reads; }\n};\nconst Sensor s;\ns.get();\ns.get();\ncout << s.count();",
+      "lang": "cpp",
+      "options": {
+        "A": "0",
+        "B": "1",
+        "C": "Compilation error",
+        "D": "2"
+      },
+      "answer": "D",
+      "explanation": "s is const, so only const member functions may be called, and get and count are both const. Normally a const function cannot change members, but reads is declared mutable, which is allowed to change even inside a const function. Two calls to get make reads 2.",
+      "why": {
+        "A": "0 assumes the increments are blocked; mutable allows them.",
+        "B": "Each call increments reads, so two calls give 2, not 1.",
+        "C": "All calls are to const functions, and mutable permits reads++.",
+        "D": "Correct: mutable lets reads change inside the const get()."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A bank changes how Account stores its balance, from a double in rupees to a long long in paisa. Because balance is private and used only through deposit and getBalance, no other code needs to change. Which OO advantage does this show?",
+      "options": {
+        "A": "Encapsulation, or information hiding",
+        "B": "Reusability through class inheritance",
+        "C": "Extensibility through polymorphism",
+        "D": "Natural modelling of real things"
+      },
+      "answer": "A",
+      "explanation": "The internal representation changed, but the public interface (deposit, getBalance) stayed the same. Code outside the class only used that interface, so nothing else broke. Hiding internal details behind a stable interface is encapsulation, also called information hiding.",
+      "why": {
+        "A": "Correct: hidden internals changed without breaking users of the class.",
+        "B": "No class inherited anything; the change was inside one class.",
+        "C": "Polymorphism adds new subclasses; here one class changed its insides.",
+        "D": "Modelling a real account is true, but it does not explain why nothing broke."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Problem statement: 'A library lends books to members. Each book has a title and an ISBN.' Using noun/verb analysis, which noun should be an attribute rather than a class?",
+      "options": {
+        "A": "Book",
+        "B": "ISBN",
+        "C": "Member",
+        "D": "Library"
+      },
+      "answer": "B",
+      "explanation": "Nouns are candidate classes, but a noun that is just a simple value with no behaviour of its own becomes an attribute. An ISBN is a single code that describes a Book, so it becomes an attribute of Book. Book, Member and Library all have their own data and behaviour (lend, borrow).",
+      "why": {
+        "A": "Book has its own data (title, ISBN) and is lent, so it is a class.",
+        "B": "Correct: ISBN is a simple value describing a Book, so it is an attribute.",
+        "C": "Member borrows books and has its own details, so it is a class.",
+        "D": "Library does the lending and holds books, so it is a class."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "'A House has Rooms. A room cannot exist without its house.' Which relationship should the design use?",
+      "options": {
+        "A": "Aggregation",
+        "B": "Inheritance",
+        "C": "Composition",
+        "D": "Dependency"
+      },
+      "answer": "C",
+      "explanation": "'Has a' with a part that cannot live on its own is composition: when the House is destroyed its Rooms go with it. In C++ the rooms are member objects such as Room rooms[5];. Aggregation is 'has a' where the part can live alone, and inheritance is 'is a'.",
+      "why": {
+        "A": "Aggregation is for parts that survive alone, like Teachers of a Department.",
+        "B": "A Room is not a kind of House, so 'is a' does not apply.",
+        "C": "Correct: whole-part where the part dies with the whole is composition.",
+        "D": "Dependency is temporary use as a parameter; a house keeps its rooms."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "class Cell {\npublic:\n    int v;\n};\nCell row[3];\nfor (int i = 0; i < 3; i++) row[i].v = i * i;\nint s = 0;\nfor (int i = 0; i < 3; i++) s += row[i].v;\ncout << s;",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "14",
+        "C": "9",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "row is an array of three Cell objects, each with its own v. The first loop stores 0*0 = 0, 1*1 = 1 and 2*2 = 4. The second loop adds them: 0 + 1 + 4 = 5.",
+      "why": {
+        "A": "3 adds the indexes 0 + 1 + 2 instead of their squares.",
+        "B": "14 would need squares of 1, 2 and 3; the loop uses 0, 1 and 2.",
+        "C": "9 is 3 * 3; index 3 is never used in a 3-element array.",
+        "D": "Correct: the stored values are 0, 1 and 4, which sum to 5."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A C++ class Counter has a member function add() that increments n. What must add() return so that c.add().add().add(); adds 3 to the same object c?",
+      "options": {
+        "A": "Counter& , by writing return *this;",
+        "B": "Counter , by writing return *this;",
+        "C": "void , because nothing needs to be returned",
+        "D": "int , by writing return n;"
+      },
+      "answer": "A",
+      "explanation": "Each .add() in the chain is called on whatever the previous call returned. Returning Counter& (a reference to *this) hands back c itself, so all three calls change c. Returning Counter by value hands back a copy, so the second and third calls change temporary copies.",
+      "why": {
+        "A": "Correct: a reference to *this lets every call in the chain act on c.",
+        "B": "Returning by value gives a copy, so only the first add changes c.",
+        "C": "You cannot call .add() on void, so the chain would not compile.",
+        "D": "An int has no member add(), so the chain would not compile."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "class Box { int w = 3; }\nBox[] arr = new Box[2];\nSystem.out.println(arr[0] == null);",
+      "lang": "java",
+      "options": {
+        "A": "false",
+        "B": "true",
+        "C": "3",
+        "D": "It throws NullPointerException"
+      },
+      "answer": "B",
+      "explanation": "In Java, new Box[2] creates an array of two references, and every element starts as null; no Box objects are created yet. So arr[0] == null is true. This differs from C++, where Box arr[2]; builds two real objects at once.",
+      "why": {
+        "A": "false assumes the Box objects were built, as in a C++ object array.",
+        "B": "Correct: a new Java array of objects holds null references.",
+        "C": "3 would need a real Box and a read of arr[0].w.",
+        "D": "Comparing a null reference with == is safe; only arr[0].w would throw."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A C++ programmer writes Student* p = new Student; and then p.show(); which fails to compile. Which call is correct?",
+      "options": {
+        "A": "p::show(); or (&p).show();",
+        "B": "*p->show(); or p.*show();",
+        "C": "p->show(); or (*p).show();",
+        "D": "Student.show(p); or show(p);"
+      },
+      "answer": "C",
+      "explanation": "p is a pointer, not an object, so the dot operator cannot be used on it directly. The arrow operator p->show() follows the pointer and calls show on the object. (*p).show() does the same by first dereferencing p; the brackets are needed because . binds tighter than *.",
+      "why": {
+        "A": ":: is for class scope, and &p is the address of the pointer itself.",
+        "B": "*p->show() dereferences the result of show(), and .* is for member pointers.",
+        "C": "Correct: -> works on a pointer, and (*p). dereferences it first.",
+        "D": "C++ does not pass the object as an explicit argument like this."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A C++ program defines class Order with two int data members but never creates an Order object. How much memory is used for Order's data members while the program runs?",
+      "options": {
+        "A": "8 bytes, kept once for the class itself",
+        "B": "1 byte, because of the empty class rule",
+        "C": "8 bytes for each member function it has",
+        "D": "None, because no Order object exists"
+      },
+      "answer": "D",
+      "explanation": "A class is only a blueprint (a type). Memory for data members is used only when an object is created, and each object gets its own block. The only exception is static members, which belong to the class. Member functions are code, not per-object data.",
+      "why": {
+        "A": "Non-static data members are stored per object, not once per class.",
+        "B": "The 1-byte rule is the size of an empty class's objects, and Order is not empty.",
+        "C": "Member functions are shared code; they do not take per-object data memory.",
+        "D": "Correct: no object means no memory for its data members."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print? Note that add returns Counter, not Counter&.",
+      "code": "class Counter {\n    int n = 0;\npublic:\n    Counter add() { n++; return *this; }\n    int get() const { return n; }\n};\nCounter c;\nc.add().add().add();\ncout << c.get();",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "0",
+        "D": "2"
+      },
+      "answer": "A",
+      "explanation": "The first add() runs on c, so c.n becomes 1, and it returns a copy of c. The second add() runs on that temporary copy, and the third on another copy. Those copies are thrown away at the end of the statement, so c.n stays 1.",
+      "why": {
+        "A": "Correct: only the first call changes c; later calls change copies.",
+        "B": "3 needs Counter& so that every call acts on c itself.",
+        "C": "The first call is made on c directly, so c does change once.",
+        "D": "The second call works on a copy, so c never reaches 2."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Why does this C++ code fail to compile?",
+      "code": "class Account {\n    double balance = 0;\npublic:\n    void deposit(double a) { balance += a; }\n    double get() const { return balance; }\n};\nvoid report(const Account& acc) {\n    acc.deposit(5);\n    cout << acc.get();\n}\nint main() { Account a; report(a); }",
+      "lang": "cpp",
+      "options": {
+        "A": "A reference parameter cannot be used to call member functions",
+        "B": "acc is a const reference, and deposit is not a const function",
+        "C": "deposit must be static to be called from a free function",
+        "D": "get is const, so it cannot be called through a reference"
+      },
+      "answer": "B",
+      "explanation": "Through a const Account&, only const member functions may be called. get() is const, so it is fine. deposit() is not const because it changes balance, so acc.deposit(5) is rejected. The compiler typically says 'passing const Account as this argument discards qualifiers'.",
+      "why": {
+        "A": "References can call members normally; the problem is the const.",
+        "B": "Correct: a const reference allows only const member functions.",
+        "C": "static has nothing to do with it; deposit needs an object and has one.",
+        "D": "const functions are exactly the ones a const reference may call."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class V {\n    int d[3] = {1, 2, 3};\npublic:\n    int& at(int i) { cout << \"N\"; return d[i]; }\n    const int& at(int i) const { cout << \"C\"; return d[i]; }\n};\nV v;\nconst V& r = v;\nv.at(0);\nr.at(1);",
+      "lang": "cpp",
+      "options": {
+        "A": "NN",
+        "B": "CC",
+        "C": "NC",
+        "D": "CN"
+      },
+      "answer": "C",
+      "explanation": "at is overloaded on const. The compiler picks the version by the constness of the object used for the call. v is non-const, so v.at(0) uses the non-const version and prints N. r is a const reference, so r.at(1) must use the const version and prints C.",
+      "why": {
+        "A": "r is a const reference, so it cannot call the non-const at.",
+        "B": "A non-const object prefers the non-const overload when both exist.",
+        "C": "Correct: non-const v picks N, const r picks C.",
+        "D": "This swaps the two calls; v is the non-const one."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class A {\npublic:\n    bool same(A* p) { return this == p; }\n};\nA x, y;\ncout << x.same(&x) << x.same(&y);",
+      "lang": "cpp",
+      "options": {
+        "A": "11",
+        "B": "01",
+        "C": "00",
+        "D": "10"
+      },
+      "answer": "D",
+      "explanation": "In x.same(...), this holds &x. The first call compares &x with &x, which is true (1). The second compares &x with &y; x and y are different objects at different addresses, so it is false (0). Even an empty class gives each object its own address.",
+      "why": {
+        "A": "x and y are separate objects, so their addresses differ.",
+        "B": "The first call passes x's own address, so it must be true.",
+        "C": "this is &x during both calls, so the first comparison is true.",
+        "D": "Correct: this equals &x, which matches only the first argument."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "class Acc {\n    int b = 100;\npublic:\n    void wd(int a) { if (a <= b) b -= a; }\n    int bal() const { return b; }\n};\nAcc* p = new Acc;\np->wd(30);\np->wd(90);\ncout << p->bal();\ndelete p;",
+      "lang": "cpp",
+      "options": {
+        "A": "70",
+        "B": "-20",
+        "C": "10",
+        "D": "100"
+      },
+      "answer": "A",
+      "explanation": "The object starts with b = 100. wd(30): 30 <= 100, so b becomes 70. wd(90): 90 <= 70 is false, so the withdrawal is refused and b stays 70. The method protects the rule that the balance never goes negative.",
+      "why": {
+        "A": "Correct: 100 - 30 = 70, and the 90 withdrawal is refused.",
+        "B": "-20 ignores the if check; the method refuses withdrawals above b.",
+        "C": "10 subtracts 90 from 100 and skips the 30.",
+        "D": "100 assumes calls through a pointer do not change the object."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class P {\npublic:\n    int x;\n};\nP a;\na.x = 1;\nP b = a;\nb.x = 5;\nP* q = &a;\nq->x += 10;\ncout << a.x << \" \" << b.x;",
+      "lang": "cpp",
+      "options": {
+        "A": "15 5",
+        "B": "11 5",
+        "C": "11 11",
+        "D": "1 15"
+      },
+      "answer": "B",
+      "explanation": "P b = a; makes b a separate copy of a, so b.x = 5 changes only b. q points to a (not a copy), so q->x += 10 changes a.x from 1 to 11. Final values: a.x = 11 and b.x = 5.",
+      "why": {
+        "A": "15 assumes b.x = 5 changed a; b is a separate object.",
+        "B": "Correct: q changes a, while b is an independent copy.",
+        "C": "11 11 treats b as an alias of a, the way Java references behave.",
+        "D": "This assumes q points at b; it was given the address of a."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A Department has Teachers. If a department closes, its teachers stay employed and move to another department. Which design fits best in C++?",
+      "options": {
+        "A": "Composition: Department holds Teacher member objects inside itself",
+        "B": "Inheritance: class Teacher : public Department so they are linked",
+        "C": "Aggregation: Department holds pointers to Teachers created elsewhere",
+        "D": "Dependency: a Teacher is passed only as a parameter to a method"
+      },
+      "answer": "C",
+      "explanation": "This is a 'has a' relationship where the part can outlive the whole, which is aggregation. The Teacher objects are created elsewhere and the Department only refers to them (pointers or references), so deleting the Department does not delete the Teachers.",
+      "why": {
+        "A": "Member objects would be destroyed with the department, but teachers survive.",
+        "B": "A Teacher is not a kind of Department, so 'is a' is wrong.",
+        "C": "Correct: the teachers live independently, so the department only refers to them.",
+        "D": "The department keeps its teachers over time, not just during one call."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A Printer needs a Report only while print() is running, and keeps nothing afterwards. Which C++ shape best fits this relationship?",
+      "options": {
+        "A": "class Printer { Report current; };",
+        "B": "class Printer : public Report { };",
+        "C": "class Printer { Report* last; };",
+        "D": "void Printer::print(const Report& r);"
+      },
+      "answer": "D",
+      "explanation": "Using another class only temporarily, for the length of one call, is a dependency. The natural C++ shape is a method parameter, and const Report& avoids a copy and prevents changes. Storing a Report member or pointer would claim a lasting link that the problem does not describe.",
+      "why": {
+        "A": "A member object means the Printer owns a Report for its whole life.",
+        "B": "A Printer is not a kind of Report; inheritance means 'is a'.",
+        "C": "A stored pointer is a lasting association, not a one-call use.",
+        "D": "Correct: a temporary use is a dependency, shown as a parameter."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "class Acc {\n    int x;\n    Acc set(int x) { this.x = x; return this; }\n}\nAcc a = new Acc();\na.set(4).set(a.x + 3);\nSystem.out.println(a.x);",
+      "lang": "java",
+      "options": {
+        "A": "7",
+        "B": "4",
+        "C": "3",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": "In Java, set returns this, which is a reference to the same object (Java objects are always used through references). a.set(4) makes a.x = 4 and returns a. Then a.x + 3 is evaluated as 4 + 3 = 7, and set(7) runs on a again. So a.x is 7.",
+      "why": {
+        "A": "Correct: both calls act on a, and the argument is 4 + 3 = 7.",
+        "B": "The second set also runs on a, because Java returns the same reference.",
+        "C": "3 assumes a.x was still 0 when the argument was evaluated.",
+        "D": "0 assumes set changed a copy; Java has no copy here."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "class C:\n    def get(self):\n        return self.v * 2\n\nc = C()\nc.v = 5\nprint(C.get(c))",
+      "lang": "python",
+      "options": {
+        "A": "5",
+        "B": "10",
+        "C": "TypeError: get() missing an argument",
+        "D": "AttributeError: no attribute v"
+      },
+      "answer": "B",
+      "explanation": "In Python, c.get() is just a short form of C.get(c): the object is passed as the first parameter, self. So C.get(c) runs with self = c and returns 5 * 2 = 10. This is Python's visible version of the hidden this pointer in C++.",
+      "why": {
+        "A": "5 is self.v; get() returns double that.",
+        "B": "Correct: C.get(c) passes c as self, giving 5 * 2 = 10.",
+        "C": "c is passed explicitly as self, so no argument is missing.",
+        "D": "c.v = 5 created the attribute before get was called."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "With a 4-byte int, what does this C++ code print?",
+      "code": "class A {\n    int x;\npublic:\n    void f() {}\n    void g() {}\n    int h() const { return x; }\n};\ncout << sizeof(A);",
+      "lang": "cpp",
+      "options": {
+        "A": "16",
+        "B": "28",
+        "C": "4",
+        "D": "1"
+      },
+      "answer": "C",
+      "explanation": "sizeof counts only the per-object data. A has one int, so each object is 4 bytes. The three member functions are shared code stored once in the program, not inside each object, so they add nothing to the size (they are not virtual, so there is no hidden pointer).",
+      "why": {
+        "A": "16 adds 4 bytes per function; functions are not stored in objects.",
+        "B": "28 counts each function as an 8-byte pointer, which objects do not hold.",
+        "C": "Correct: only the int x is stored in each object.",
+        "D": "1 is the empty-class size, but A has an int member."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "With an 8-byte double, what does this C++ code print?",
+      "code": "class Pt {\n    double x = 0, y = 0;\npublic:\n    double len() const { return x + y; }\n};\nPt pts[100];\ncout << sizeof(pts);",
+      "lang": "cpp",
+      "options": {
+        "A": "800",
+        "B": "100",
+        "C": "16",
+        "D": "1600"
+      },
+      "answer": "D",
+      "explanation": "Each Pt object holds two doubles: 2 x 8 = 16 bytes; the member function adds nothing. An array of 100 objects stores 100 separate objects, so sizeof(pts) = 100 x 16 = 1600 bytes.",
+      "why": {
+        "A": "800 counts one double per object; each Pt has two.",
+        "B": "100 is the element count, not the size in bytes.",
+        "C": "16 is sizeof(Pt), one object, not the whole array.",
+        "D": "Correct: 16 bytes per object times 100 objects is 1600."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code is compiled?",
+      "code": "class A {\n    int n = 0;\n    void bump() { n++; }\npublic:\n    int get() const { bump(); return n; }\n};\nint main() { A a; std::cout << a.get(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "Compilation error: const get cannot call the non-const bump",
+        "B": "Compilation error: get is public, so it cannot call private bump",
+        "C": "It compiles and prints 1, since bump runs before the return",
+        "D": "It compiles and prints 0, since bump changes a temporary copy"
+      },
+      "answer": "A",
+      "explanation": "Inside a const member function, this is a const A*. Calling bump() means this->bump(), and bump is not const, so it cannot be called through a const pointer. Private access is not the problem: any member function, public or not, may call private members of its own class.",
+      "why": {
+        "A": "Correct: a const function may only call other const member functions.",
+        "B": "Members of a class can always use its private members; access is not the issue.",
+        "C": "The const rule stops it compiling, so nothing is printed.",
+        "D": "C++ reports an error; it does not quietly work on a copy."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "'A clinic system records patients. A doctor examines a patient and writes a prescription. Each patient has a name and a phone number. The system stores information.' Which is the best list of candidate classes?",
+      "options": {
+        "A": "Patient, Doctor, System, Information",
+        "B": "Patient, Doctor, Prescription",
+        "C": "Patient, Doctor, Name, PhoneNumber",
+        "D": "Patient, Doctor, Examine, Prescribe"
+      },
+      "answer": "B",
+      "explanation": "Underline the nouns, then remove vague words (system, information) and simple values (name, phone number), which become attributes of Patient. The verbs examine and write become methods such as Doctor::examine(Patient&). What remains is Patient, Doctor and Prescription.",
+      "why": {
+        "A": "'System' and 'information' are vague words that noun analysis removes.",
+        "B": "Correct: the real things with data and behaviour are these three nouns.",
+        "C": "Name and phone number are simple values, so they are attributes of Patient.",
+        "D": "Examine and write are verbs, which become methods, not classes."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A procedural program has 200 functions that all read and write one global array of student records. A small change to the record layout keeps breaking functions far away. Which OO idea most directly fixes this?",
+      "options": {
+        "A": "Split the code into more functions that still share the global array",
+        "B": "Replace every goto with structured loops and if statements instead",
+        "C": "Put the records in a class whose own methods alone may change them",
+        "D": "Make the global array const so that no function can ever change it"
+      },
+      "answer": "C",
+      "explanation": "The root problem is that any function can change the shared data, so every change spreads. OO bundles the data with the only functions allowed to change it (a class with private data and public methods). Then a layout change touches only that class.",
+      "why": {
+        "A": "More functions on the same global data keep the same spreading problem.",
+        "B": "Removing goto is structured programming; the data is still shared by all.",
+        "C": "Correct: bundling data with its methods keeps changes local to one class.",
+        "D": "A const array could not be updated at all, so the program would stop working."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A developer writes class Car : public Engine { ... }; so that Car can reuse start() and fuel(). What is the best review comment?",
+      "options": {
+        "A": "Good design, since inheritance is the main way to reuse code",
+        "B": "Use private members in Engine so Car cannot misuse them",
+        "C": "Make Engine inherit from Car, because a car contains the engine",
+        "D": "A car has an engine, so make Engine a member (composition)"
+      },
+      "answer": "D",
+      "explanation": "Inheritance should mean a true 'is a' relationship, and a car is not a kind of engine. A car has an engine, which is composition: class Car { Engine engine; }. Car can still reuse the engine by calling engine.start(). Prefer composition over inheritance unless 'is a' is true.",
+      "why": {
+        "A": "Reuse alone is not a reason to inherit; it must be a true 'is a'.",
+        "B": "Access levels do not fix the wrong relationship between the classes.",
+        "C": "An engine is not a kind of car either; reversing it is still wrong.",
+        "D": "Correct: 'has a' means composition, and Car can still call engine.start()."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "class T {\n    int h = 0;\npublic:\n    T next() const { T c = *this; c.h++; return c; }\n    int get() const { return h; }\n};\nconst T t;\ncout << t.next().next().get() << t.get();",
+      "lang": "cpp",
+      "options": {
+        "A": "20",
+        "B": "22",
+        "C": "11",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "next() is const, so it is allowed on the const object t. It does not change t; it copies *this into c, changes the copy and returns it. t.next() has h = 1, and calling next() on that copy gives h = 2. t itself is untouched, so t.get() is 0. Output: 2 then 0.",
+      "why": {
+        "A": "Correct: the chain returns a copy with h = 2, while t stays 0.",
+        "B": "t is never changed; next() modifies only the local copy c.",
+        "C": "The second next() works on the first copy, so h reaches 2.",
+        "D": "next() modifies only a local copy, which a const function may do."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int v = 100;\nclass B {\n    int v = 1;\npublic:\n    int f();\n};\nint B::f() { return v + ::v; }\nint main() { B b; std::cout << b.f(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "101",
+        "C": "200",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "B::f is defined outside the class with ::, but it is still a member function, so a plain v means the member v (1). The unary ::v means the global v (100). So f returns 1 + 100 = 101.",
+      "why": {
+        "A": "2 treats ::v as the member again; a leading :: means global scope.",
+        "B": "Correct: member v is 1 and the global ::v is 100.",
+        "C": "200 treats plain v as the global; inside a member function v is the member.",
+        "D": "Defining the function outside with B:: and using ::v are both valid."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class N {\npublic:\n    int v;\n};\nN a[3] = {{4}, {5}, {6}};\nN* p = a;\np++;\ncout << p->v + (p + 1)->v;",
+      "lang": "cpp",
+      "options": {
+        "A": "9",
+        "B": "15",
+        "C": "11",
+        "D": "10"
+      },
+      "answer": "C",
+      "explanation": "p starts at a[0]. p++ moves it by one whole object (sizeof(N) bytes) to a[1]. So p->v is a[1].v = 5 and (p + 1)->v is a[2].v = 6. The sum is 11.",
+      "why": {
+        "A": "9 uses a[0] and a[1], ignoring the p++.",
+        "B": "15 adds all three values; only two are read.",
+        "C": "Correct: after p++, p is at a[1], giving 5 + 6.",
+        "D": "10 adds 5 + 5, treating p + 1 as the same object as p."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A team rule says: 'use struct for plain data with public fields and no rules to protect; use class when the type has rules (invariants) to protect.' Which type should be a class?",
+      "options": {
+        "A": "A Point that just stores two coordinates, x and y",
+        "B": "An RGB colour that holds three byte values together",
+        "C": "A pair holding a player's name and a game score",
+        "D": "A BankAccount whose balance must never go negative"
+      },
+      "answer": "D",
+      "explanation": "In C++ struct and class differ only in default access, so this is a style convention. A BankAccount has a rule to protect (balance >= 0), so its data should be private and changed only through checked methods, which is what class signals. The others are plain data with no rule beyond holding values.",
+      "why": {
+        "A": "Any pair of numbers is a valid point, so there is no rule to protect.",
+        "B": "Any three byte values form a valid colour, so public fields are fine.",
+        "C": "A name and score are just held together; no rule needs guarding.",
+        "D": "Correct: an invariant to protect calls for private data, i.e. a class."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A C++ build fails with: error: passing 'const Account' as 'this' argument discards qualifiers. What is the most likely cause?",
+      "options": {
+        "A": "A const Account object or reference called a non-const member function",
+        "B": "A non-const Account object called a member function marked const",
+        "C": "An Account member function returned *this by value instead of by reference",
+        "D": "An Account member function was defined outside the class without ::"
+      },
+      "answer": "A",
+      "explanation": "'this argument' means the object a member function is called on. 'Discards qualifiers' means the call would have to drop const from it. That happens when a const object, const reference or pointer to const calls a function not marked const. Marking the function const (if it does not modify) fixes it.",
+      "why": {
+        "A": "Correct: calling a non-const function on a const object drops the const.",
+        "B": "A non-const object may call const functions freely; no error results.",
+        "C": "Returning by value compiles fine; it only breaks chaining.",
+        "D": "A missing Class:: gives an 'undefined' or 'not declared' error instead."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print on a typical compiler?",
+      "code": "class E {};\nE arr[10];\ncout << sizeof(arr) << \" \" << (&arr[1] != &arr[0]);",
+      "lang": "cpp",
+      "options": {
+        "A": "0 0",
+        "B": "10 1",
+        "C": "10 0",
+        "D": "0 1"
+      },
+      "answer": "B",
+      "explanation": "Each E object is 1 byte, even though E is empty, so an array of 10 takes 10 bytes. The 1-byte size is exactly what lets arr[0] and arr[1] sit at different addresses, so &arr[1] != &arr[0] is true and prints 1.",
+      "why": {
+        "A": "Empty-class objects are never 0 bytes, so neither part is 0.",
+        "B": "Correct: 10 objects of 1 byte, each at its own address.",
+        "C": "With 1 byte each, neighbouring elements must have different addresses.",
+        "D": "If the array were 0 bytes the addresses could not differ."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Inside the C++ member function double getBalance() const of class Account, what is the type of the expression this?",
+      "options": {
+        "A": "Account*",
+        "B": "const Account&",
+        "C": "const Account*",
+        "D": "Account&"
+      },
+      "answer": "C",
+      "explanation": "this is always a pointer, never a reference. In a normal member function it is Account*. The const after the parameter list makes it a pointer to a const Account, const Account*, which is why the function cannot change members or call non-const functions.",
+      "why": {
+        "A": "Account* is the type in a non-const member function.",
+        "B": "this is a pointer; it is *this that names the object itself.",
+        "C": "Correct: in a const member function, this points to a const object.",
+        "D": "this is a pointer, and in a const function it points to const."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "class Counter {\n    int n = 0;\npublic:\n    Counter& add() { n++; return *this; }\n    int get() const { return n; }\n};\nCounter c;\nCounter d = c.add();\nd.add().add();\ncout << c.get() << d.get();",
+      "lang": "cpp",
+      "options": {
+        "A": "33",
+        "B": "11",
+        "C": "31",
+        "D": "13"
+      },
+      "answer": "D",
+      "explanation": "c.add() makes c.n = 1 and returns a reference to c. But Counter d = ... declares a new object, so d is a copy of c with n = 1. d.add().add() returns references to d, so both calls change d: n becomes 3. c is not touched again, so c.n = 1 and d.n = 3.",
+      "why": {
+        "A": "d is a new object, not a reference, so changing d does not change c.",
+        "B": "add returns Counter&, so both chained calls change d.",
+        "C": "This swaps the two objects; c only had one add.",
+        "D": "Correct: c stops at 1; d starts as a copy (1) and reaches 3."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "class Area {\n    double w = 3, h = 4;\n    mutable bool done = false;\n    mutable double cache = 0;\n    mutable int computed = 0;\npublic:\n    double get() const {\n        if (!done) { cache = w * h; done = true; computed++; }\n        return cache;\n    }\n    int count() const { return computed; }\n};\nconst Area a;\ncout << a.get() + a.get() << \" \" << a.count();",
+      "lang": "cpp",
+      "options": {
+        "A": "24 1",
+        "B": "24 2",
+        "C": "12 1",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "get() is const but changes only mutable members, which is allowed. The first call computes 3 * 4 = 12, stores it in cache, sets done and counts 1. The second call finds done true and returns the cached 12 without computing. 12 + 12 = 24, and computed is 1.",
+      "why": {
+        "A": "Correct: 12 + 12 = 24, and the area is computed only once.",
+        "B": "The second call uses the cache, so computed stays at 1.",
+        "C": "12 is one call; the expression adds two calls.",
+        "D": "Changing mutable members inside a const function is allowed."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A banking design has SavingsAccount, Account, Customer and Address. A customer's address is part of the customer record only, and a customer can open several accounts. Which set of relationships is best?",
+      "options": {
+        "A": "Account inherits SavingsAccount; Customer has an Address (aggregation); Customer inherits Account",
+        "B": "SavingsAccount inherits Account; Customer has an Address (composition); Customer is associated with Accounts",
+        "C": "SavingsAccount inherits Account; Address inherits Customer; Customer is composed of Accounts",
+        "D": "Customer inherits Address; SavingsAccount has an Account (composition); Account uses Customer"
+      },
+      "answer": "B",
+      "explanation": "A savings account is a kind of account, so SavingsAccount : public Account. The address is part of the customer and has no life of its own, so it is composition. A customer and an account both exist independently and work together, so they are associated (pointers or references).",
+      "why": {
+        "A": "The inheritance is reversed, and a customer is not a kind of account.",
+        "B": "Correct: 'is a', a part owned by the customer, and two independent objects linked.",
+        "C": "An address is not a kind of customer, and accounts outlive a single link.",
+        "D": "A customer is not a kind of address, and a savings account is an account."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Java has no const member functions. What does this Java code print?",
+      "code": "final StringBuilder sb = new StringBuilder(\"a\");\nsb.append(\"b\");\nsb.append(\"c\");\nSystem.out.println(sb);",
+      "lang": "java",
+      "options": {
+        "A": "a",
+        "B": "Compilation error",
+        "C": "abc",
+        "D": "ab"
+      },
+      "answer": "C",
+      "explanation": "In Java, final on a reference only stops the variable from pointing to another object (sb = new StringBuilder() would not compile). It does not make the object read-only, so calling append still changes it: a, then ab, then abc. C++ const objects are stricter: they allow only const member functions.",
+      "why": {
+        "A": "This treats final like a C++ const object; the object can still change.",
+        "B": "Calling methods on a final reference is allowed; only reassignment is not.",
+        "C": "Correct: final fixes the reference, not the object's contents.",
+        "D": "Both appends run on the same object, giving abc."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "class P:\n    pass\n\na, b = P(), P()\na.z = 3\nprint(hasattr(a, 'z'), hasattr(b, 'z'))",
+      "lang": "python",
+      "options": {
+        "A": "True True",
+        "B": "False False",
+        "C": "AttributeError: P has no attribute z",
+        "D": "True False"
+      },
+      "answer": "D",
+      "explanation": "a.z = 3 adds an attribute to the object a only; Python objects can gain attributes at run time. b is a separate object and the class P was not changed, so b has no z. In C++ this would not compile, because an object can only have the members its class declares.",
+      "why": {
+        "A": "Setting a.z changes a's own data, not the class P that b uses.",
+        "B": "a.z = 3 really does create z on a.",
+        "C": "Assigning a new attribute is allowed; only reading a missing one raises.",
+        "D": "Correct: z belongs to object a only, so b does not have it."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A C++ class Roster stores vector<int> ids_ with a million entries. Which getter declaration best returns the ids without copying them and without letting callers change them, while still working on const Roster objects?",
+      "options": {
+        "A": "const vector<int>& ids() const;",
+        "B": "vector<int>& ids() const;",
+        "C": "vector<int> ids() const;",
+        "D": "const vector<int>& ids();"
+      },
+      "answer": "A",
+      "explanation": "Returning const vector<int>& gives callers read-only access to the existing vector with no copy. The trailing const makes the getter callable on const objects. A non-const reference from a const function would not even compile, a by-value return copies a million ints, and without the trailing const a const Roster cannot call it.",
+      "why": {
+        "A": "Correct: no copy, read only, and callable on const objects.",
+        "B": "A const function cannot hand out a non-const reference to a member.",
+        "C": "Returning by value copies the whole vector on every call.",
+        "D": "Without the trailing const, a const Roster cannot call this getter."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "class Node {\npublic:\n    int v;\n    Node* self() { return this; }\n};\nNode arr[3];\nfor (int i = 0; i < 3; i++) arr[i].v = i + 1;\ncout << (arr[2].self() - arr[0].self()) << \" \" << arr[1].self()->v;",
+      "lang": "cpp",
+      "options": {
+        "A": "8 2",
+        "B": "2 2",
+        "C": "2 1",
+        "D": "3 2"
+      },
+      "answer": "B",
+      "explanation": "self() returns this, the address of the object it is called on. arr[2].self() - arr[0].self() subtracts two Node pointers, which counts whole objects between them, not bytes: 2. arr[1].self() is &arr[1], whose v is 1 + 1 = 2.",
+      "why": {
+        "A": "8 is the gap in bytes (2 x 4); pointer subtraction counts objects.",
+        "B": "Correct: the pointers are 2 objects apart, and arr[1].v is 2.",
+        "C": "arr[1].v was set to i + 1 = 2, not 1.",
+        "D": "Index 2 minus index 0 is 2 objects apart, not 3."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Any part of a program can write acc.balance = -500; because class Account declares balance as public. Which change makes the best use of classes and objects?",
+      "options": {
+        "A": "Keep balance public but add a comment telling people not to set it below zero",
+        "B": "Change Account from a class to a struct so that its members become easier to use",
+        "C": "Make balance private and change it only in checked deposit and withdraw methods",
+        "D": "Make balance a global variable so every function can check it before writing"
+      },
+      "answer": "C",
+      "explanation": "The point of a class is to bundle data with the code that keeps its rules. With balance private, the only way to change it is through deposit and withdraw, which can refuse a negative result. Comments do not enforce anything, a struct only makes members public by default, and a global makes the problem worse.",
+      "why": {
+        "A": "A comment cannot stop code from writing a negative balance.",
+        "B": "struct differs only in default access, and it would default to public.",
+        "C": "Correct: private data plus checked methods enforces the rule.",
+        "D": "Global data can be changed by any function, which is the original problem."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "On a typical 64-bit system (8-byte double, 4-byte int, 8-byte alignment), what does this C++ code print?",
+      "code": "class Item {\n    double price;\n    int id;\n    char flag;\npublic:\n    int getId() const { return id; }\n};\ncout << sizeof(Item) * 1000000;",
+      "lang": "cpp",
+      "options": {
+        "A": "13000000",
+        "B": "24000000",
+        "C": "32000000",
+        "D": "16000000"
+      },
+      "answer": "D",
+      "explanation": "The members take 8 + 4 + 1 = 13 bytes. The class must be a multiple of its largest alignment (8), so 3 padding bytes are added at the end: sizeof(Item) = 16. The member function adds nothing. One million objects need 16 x 1,000,000 = 16,000,000 bytes.",
+      "why": {
+        "A": "13 ignores padding; the size must be a multiple of 8.",
+        "B": "24 is the size when the int comes first, before the double.",
+        "C": "32 counts the member function or pads each member to 8.",
+        "D": "Correct: 13 bytes of data padded to 16, times one million."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "With a 4-byte int, what does this C++ code print?",
+      "code": "class Shop {\n    int stock;\n    static int shops;\npublic:\n    int get() const { return stock; }\n};\nint main() { std::cout << sizeof(Shop); }",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "8",
+        "C": "1",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": "A static data member belongs to the class, not to any one object. There is one copy of shops for the whole program, stored outside the objects. So each Shop object holds only stock, and sizeof(Shop) is 4.",
+      "why": {
+        "A": "Correct: only the non-static stock is stored in each object.",
+        "B": "8 counts shops inside every object; static members are stored once.",
+        "C": "1 is the empty-class size, but Shop has an int member.",
+        "D": "Shop has a 4-byte member, so its size cannot be 0."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Given this C++ class and these declarations, which added line does NOT compile?",
+      "code": "class V {\n    int d[2] = {1, 2};\npublic:\n    int& at(int i) { return d[i]; }\n    int at(int i) const { return d[i]; }\n};\nV v;\nconst V& r = v;",
+      "lang": "cpp",
+      "options": {
+        "A": "v.at(1) = 5;",
+        "B": "r.at(1) = 5;",
+        "C": "int k = r.at(1);",
+        "D": "int m = v.at(0) + r.at(0);"
+      },
+      "answer": "B",
+      "explanation": "r is a const reference, so r.at(1) uses the const overload, which returns an int by value. A plain returned int value cannot be assigned to, so r.at(1) = 5 is an error. v.at(1) uses the non-const overload, which returns int&, so it can be assigned. Reading through either version is fine.",
+      "why": {
+        "A": "v is non-const, so at returns int&, which can be assigned.",
+        "B": "Correct: the const version returns a temporary int, which cannot be assigned.",
+        "C": "Reading a value through the const overload is allowed.",
+        "D": "Both calls only read values, which both overloads allow."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A C++ member function is written with its full body inside the class definition, and the class is in a header included by many .cpp files. Which statement is true?",
+      "options": {
+        "A": "Its code is copied into every object, so each object's size grows",
+        "B": "It automatically becomes static, so it can be called without an object",
+        "C": "It is implicitly inline, so the repeated definitions do not cause a link error",
+        "D": "It automatically becomes const, so it cannot change any data members"
+      },
+      "answer": "C",
+      "explanation": "A member function defined inside the class is implicitly inline. Inline functions may be defined in every file that includes the header, as long as all copies are the same, so the linker does not complain. The compiler may also expand calls in place. It stays an ordinary non-static, non-const member.",
+      "why": {
+        "A": "Function code is never stored inside objects, inline or not.",
+        "B": "static must be written explicitly; it is never added automatically.",
+        "C": "Correct: in-class definitions are implicitly inline, so headers are safe.",
+        "D": "const must be written after the parameter list; it is not automatic."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "'A ticket machine sells tickets and prints receipts. Each ticket has a price.' Which assignment of behaviour and data is best?",
+      "options": {
+        "A": "Ticket has sell() and printReceipt(); TicketMachine has a price attribute",
+        "B": "Price is a class with sell(); Ticket and TicketMachine are its attributes",
+        "C": "Sell and Print are classes; Ticket and price are attributes of each one",
+        "D": "TicketMachine has sell() and printReceipt(); Ticket has a price attribute"
+      },
+      "answer": "D",
+      "explanation": "The verbs belong to the noun that does them: the machine sells and prints, so those are TicketMachine methods. price describes a ticket, so it is a Ticket attribute. Price is a simple value, and sell and print are verbs, so neither becomes a class.",
+      "why": {
+        "A": "A ticket does not sell itself, and the price belongs to each ticket.",
+        "B": "Price is a simple value, so it is an attribute, not a class.",
+        "C": "Verbs become methods; turning them into classes is a common slip.",
+        "D": "Correct: the doer gets the methods, and price describes the ticket."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This code compiles as C++ and prints 4. What happens when the same code is compiled as C?",
+      "code": "struct P {\n    int x;\n    int get() { return x; }\n};\nstruct P p = {4};\nprintf(\"%d\", p.get());",
+      "lang": "c",
+      "options": {
+        "A": "It does not compile, because C structs cannot contain functions",
+        "B": "It prints 4, because C and C++ structs follow the same rules",
+        "C": "It prints 0, because C ignores the function and zeroes x",
+        "D": "It compiles, but x is private by default, so get fails"
+      },
+      "answer": "A",
+      "explanation": "In C a struct may hold only data members; member functions are a C++ addition. So int get() { ... } inside the struct is a syntax error in C. In C++ a struct is a full class (with public default access), which is why the same code works there.",
+      "why": {
+        "A": "Correct: functions inside a struct are a C++ feature, not a C one.",
+        "B": "C++ structs are classes, but C structs hold data only.",
+        "C": "C does not silently skip the function; it reports an error.",
+        "D": "C has no access control at all; there is no private in C."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "class P {\npublic:\n    int x = 1;\n};\nP arr[3];\nfor (P p : arr) p.x += 5;\nfor (P& p : arr) p.x *= 2;\nint s = 0;\nfor (const P& p : arr) s += p.x;\ncout << s;",
+      "lang": "cpp",
+      "options": {
+        "A": "36",
+        "B": "6",
+        "C": "18",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "for (P p : arr) copies each object into p, so += 5 changes only the copies and the array keeps x = 1. for (P& p : arr) binds a reference to each real element, so *= 2 makes every x = 2. The last loop only reads: 2 + 2 + 2 = 6.",
+      "why": {
+        "A": "36 applies both loops to the real objects: (1 + 5) x 2 x 3.",
+        "B": "Correct: the first loop changes copies; the second doubles 1 to 2.",
+        "C": "18 assumes the second loop added 5; it multiplies the original 1 by 2.",
+        "D": "3 ignores the second loop, which works on references."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Given these C++ declarations, which line does NOT compile?",
+      "code": "class Account {\n    double bal = 0;\npublic:\n    void deposit(double a) { bal += a; }\n    double get() const { return bal; }\n};\nAccount a;\nconst Account* p = &a;\nAccount* const q = &a;",
+      "lang": "cpp",
+      "options": {
+        "A": "q->deposit(5);",
+        "B": "p->get();",
+        "C": "p->deposit(5);",
+        "D": "a.deposit(5);"
+      },
+      "answer": "C",
+      "explanation": "Read pointer types right to left. p is a pointer to a const Account, so through p the object is read only and only const functions such as get() may be called. q is a const pointer to a non-const Account: q itself cannot be moved, but the object can be changed, so q->deposit(5) is fine.",
+      "why": {
+        "A": "q is a const pointer, but the Account it points to is not const.",
+        "B": "get() is a const function, so a pointer to const may call it.",
+        "C": "Correct: through a pointer to const, the non-const deposit is not allowed.",
+        "D": "a itself is a non-const object, so it may call deposit."
+      },
+      "topic": "Classes and objects"
+    },
+    {
+      "id": "s01-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "A reviewer asks a team to mark every C++ getter that does not modify the object as const. Which benefit is the most important reason?",
+      "options": {
+        "A": "Const member functions always run faster than other functions",
+        "B": "Const member functions use less memory in each of the objects",
+        "C": "Const member functions can then change members without mutable",
+        "D": "Const objects and const references can then call the getters"
+      },
+      "answer": "D",
+      "explanation": "Code that receives an object as const T& (the usual way to pass large objects) can call only const member functions. If a pure getter is not marked const, that code cannot read the object at all. const also lets the compiler catch accidental changes inside the getter.",
+      "why": {
+        "A": "const is a correctness promise; it is not a speed guarantee.",
+        "B": "Member functions take no memory in objects, const or not.",
+        "C": "It is the reverse: const functions cannot change members unless they are mutable.",
+        "D": "Correct: without const, getters cannot be used on const objects or references."
+      },
+      "topic": "Classes and objects"
+    }
+  ]
+}

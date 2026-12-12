@@ -1,0 +1,1530 @@
+{
+  "course": "OOP",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s05-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which three things must all be present for run-time polymorphism in C++?",
+      "options": {
+        "A": "Inheritance, a virtual function, and a call through a base pointer or reference",
+        "B": "Inheritance, an overloaded function, and a call on a derived object by value",
+        "C": "A template, a virtual function, and a call on a base-class object by value",
+        "D": "A friend function, inheritance, and a call to a static member function"
+      },
+      "answer": "A",
+      "explanation": "Run-time polymorphism means the real object chooses the function while the program runs. That needs a class hierarchy (inheritance), a function marked virtual in the base, and a call made through a base pointer or reference, so the compiler cannot know the real type in advance. Calls on by-value objects, overloads and templates are all decided by the compiler.",
+      "why": {
+        "A": "Correct: all three are needed for the object type to decide the call at run time.",
+        "B": "Overloading is compile-time, and a by-value call never needs a run-time lookup.",
+        "C": "A by-value base object is sliced, so the virtual call can only run the base version.",
+        "D": "Friend and static functions can never be virtual, so they cannot be dispatched at run time."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "draw() is virtual. What does this C++ program print?",
+      "code": "struct Shape { virtual void draw() { cout << \"Shape \"; } virtual ~Shape() {} };\nstruct Circle : Shape { void draw() override { cout << \"Circle\"; } };\n\nint main() {\n    Shape* p = new Shape;\n    p->draw();\n    delete p;\n    p = new Circle;\n    p->draw();\n    delete p;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Shape Shape",
+        "B": "Shape Circle",
+        "C": "Circle Circle",
+        "D": "Circle Shape"
+      },
+      "answer": "B",
+      "explanation": "The same line p->draw() runs twice with the same pointer type Shape*. The first time p points to a real Shape object, so Shape::draw runs. Then p is pointed at a Circle; because draw is virtual, the real object decides and Circle::draw runs. Output: Shape Circle.",
+      "why": {
+        "A": "This assumes the pointer type decides, which is only true for non-virtual functions.",
+        "B": "Correct: the real object is a Shape first, then a Circle.",
+        "C": "The first object really is a Shape, so there is no Circle version to run.",
+        "D": "This reverses the order in which the two objects were created."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "draw() is NOT virtual here. What does this C++ program print?",
+      "code": "struct Shape { void draw() { cout << \"Shape \"; } };\nstruct Circle : Shape { void draw() { cout << \"Circle \"; } };\n\nint main() {\n    Circle c;\n    Shape& r = c;\n    c.draw();\n    r.draw();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Circle Circle",
+        "B": "Shape Shape",
+        "C": "Circle Shape",
+        "D": "Shape Circle"
+      },
+      "answer": "C",
+      "explanation": "For a non-virtual function the compiler picks the version from the static (declared) type. c is declared Circle, so c.draw() runs Circle::draw. r is declared Shape&, so r.draw() runs Shape::draw, even though r refers to the same Circle object. Output: Circle Shape.",
+      "why": {
+        "A": "That would need draw to be virtual so the real object decides through r.",
+        "B": "c is declared as Circle, so its own call finds Circle::draw first.",
+        "C": "Correct: without virtual, the declared type of c and r decides each call.",
+        "D": "This swaps the two results: the reference, not the object, gives Shape."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A C++ program creates 1,000 Circle objects. Circle has virtual functions. In a typical implementation, how many vtables and vptrs exist for these Circle objects?",
+      "options": {
+        "A": "1,000 Circle vtables, and one vptr shared by the whole class",
+        "B": "1,000 Circle vtables, and 1,000 vptrs (one pair for each object)",
+        "C": "One Circle vtable, and one vptr stored with the class itself",
+        "D": "One Circle vtable, and 1,000 vptrs (one inside each object)"
+      },
+      "answer": "D",
+      "explanation": "The vtable lists the addresses of a class's virtual functions, which are the same for every Circle, so it is stored once per class. Each object must say which class it really is, so each object carries its own hidden vptr. 1,000 objects therefore means 1 vtable and 1,000 vptrs.",
+      "why": {
+        "A": "This swaps the two: tables are shared, pointers are per object.",
+        "B": "Every Circle has the same functions, so copying the table per object would waste memory.",
+        "C": "A single class-level pointer could not tell a Circle object apart from a Square object.",
+        "D": "Correct: the table is per class, the pointer to it is per object."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Why does this C++ code fail to compile?",
+      "code": "struct Base { virtual void show() const { cout << \"B\"; } };\nstruct Der : Base { void show() override { cout << \"D\"; } };\nDer d;\nd.show();",
+      "lang": "cpp",
+      "options": {
+        "A": "Der::show is not const, so it matches no base virtual function to override",
+        "B": "override must be written in the base class next to virtual, not in Der",
+        "C": "A const virtual function in a base class can never be overridden at all",
+        "D": "Der::show must repeat the virtual keyword before override can be used"
+      },
+      "answer": "A",
+      "explanation": "To override, the signature must match exactly, and const is part of a member function's signature. Base::show() is const but Der::show() is not, so Der::show is a new function. Because it is marked override, the compiler checks for a matching base virtual function, finds none, and reports an error. Adding const to Der::show fixes it.",
+      "why": {
+        "A": "Correct: the missing const breaks the match, and override turns that into an error.",
+        "B": "override goes on the derived function; the base uses virtual.",
+        "C": "A const virtual function can be overridden by a const function with the same parameters.",
+        "D": "Repeating virtual in the derived class is optional; override alone is enough."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What happens when this C++ code is compiled?",
+      "code": "struct Logger final { void log() { cout << \"log\"; } };\nstruct FileLogger : Logger { };\nFileLogger f;\nf.log();",
+      "lang": "cpp",
+      "options": {
+        "A": "It compiles and prints log, because final only affects virtual functions",
+        "B": "Compilation error, because a final class cannot be used as a base class",
+        "C": "It compiles, but calling f.log() throws an exception when the program runs",
+        "D": "Compilation error, because log() must be virtual inside a final class"
+      },
+      "answer": "B",
+      "explanation": "final written after a class name means no other class may inherit from it. struct FileLogger : Logger tries to inherit from Logger, so the compiler rejects it before the program can run. (final after a virtual function means that function cannot be overridden.)",
+      "why": {
+        "A": "final has two uses; on a class it blocks inheritance, not just overriding.",
+        "B": "Correct: final on a class forbids any class from deriving from it.",
+        "C": "The rule is checked by the compiler; nothing is left to fail at run time.",
+        "D": "A final class may have ordinary non-virtual members; the error is the inheritance."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which of these C++ member functions can never be declared virtual?",
+      "options": {
+        "A": "A destructor",
+        "B": "An overloaded operator such as operator==",
+        "C": "A constructor",
+        "D": "A const member function"
+      },
+      "answer": "C",
+      "explanation": "A virtual call uses the object's vptr to find the right function, but a constructor is what builds the object and sets up that vptr, and the exact type being created is always known. So constructors cannot be virtual. Destructors, operators and const member functions can all be virtual (a virtual destructor is even recommended).",
+      "why": {
+        "A": "Destructors can be virtual, and should be in a polymorphic base class.",
+        "B": "Member operators are ordinary member functions and may be virtual.",
+        "C": "Correct: the object does not exist yet, so there is nothing to look up.",
+        "D": "const is part of the signature; a const function can be virtual and overridden."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Only class A writes the word virtual. What does this C++ program print?",
+      "code": "struct A { virtual void f() { cout << \"A\"; } };\nstruct B : A { void f() { cout << \"B\"; } };\nstruct C : B { void f() { cout << \"C\"; } };\n\nint main() {\n    B* p = new C;\n    p->f();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "B",
+        "B": "A",
+        "C": "Compilation error",
+        "D": "C"
+      },
+      "answer": "D",
+      "explanation": "Once f is virtual in A, every function with the same signature in derived classes is virtual too, whether or not the keyword is repeated. So B::f is virtual, and a call through B* uses the real object, which is a C. C::f runs and prints C.",
+      "why": {
+        "A": "This assumes B::f is non-virtual because B did not repeat the keyword.",
+        "B": "A::f is overridden twice; the call never falls back to it.",
+        "C": "Leaving out virtual in a derived class is legal.",
+        "D": "Correct: virtual is inherited, so the real object C decides."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "draw() is virtual. What does this C++ program print?",
+      "code": "struct Shape { virtual void draw() const { cout << \"Shape\"; } };\nstruct Circle : Shape { void draw() const override { cout << \"Circle\"; } };\n\nint main() {\n    vector<Shape> v;\n    v.push_back(Circle());\n    v[0].draw();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Shape",
+        "B": "Circle",
+        "C": "ShapeCircle",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "vector<Shape> stores Shape objects by value. push_back copies the Circle into a Shape slot, so only the Shape part is kept (object slicing) and the copy gets Shape's vptr. v[0] is a real Shape, so Shape::draw runs. To keep polymorphism, store pointers such as vector<unique_ptr<Shape>>.",
+      "why": {
+        "A": "Correct: the Circle was sliced into a plain Shape when it was copied in.",
+        "B": "That needs the vector to hold pointers to the original Circle object.",
+        "C": "Only one draw() call happens, and it runs exactly one version.",
+        "D": "Copying a derived object into a base slot compiles; it just loses the derived part."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A C++ class Printer has void print(int) and void print(double) in the same class. What is this, and when is the call chosen?",
+      "options": {
+        "A": "Overriding, chosen from the real object type at run time",
+        "B": "Overloading, chosen by the compiler at compile time",
+        "C": "Hiding, chosen from the pointer type at run time",
+        "D": "Overriding, chosen by the compiler at compile time"
+      },
+      "answer": "B",
+      "explanation": "Two functions with the same name but different parameter lists in the same scope are overloads. The compiler looks at the argument types (print(3) vs print(3.5)) and picks one while compiling. Overriding needs a base and a derived class with the same signature.",
+      "why": {
+        "A": "Overriding needs the same signature in a base and a derived class.",
+        "B": "Correct: same scope, different parameters, decided at compile time.",
+        "C": "Hiding involves a derived class name hiding a base name, and it is compile-time.",
+        "D": "Neither function overrides the other; they are in the same class."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In a typical C++ implementation, what does an object's hidden vptr point to?",
+      "options": {
+        "A": "The vtable of the pointer's declared (static) class",
+        "B": "The object's first ordinary data member in memory",
+        "C": "The vtable of the object's real (dynamic) class",
+        "D": "The constructor that was used to create the object"
+      },
+      "answer": "C",
+      "explanation": "Each object stores a vptr that is set during construction to the vtable of the class the object really is. A call such as p->draw() reads that vptr, so even through a Shape* it reaches the Circle table when the object is a Circle. That is how the object, not the pointer, chooses the function.",
+      "why": {
+        "A": "The pointer's declared type is not stored in the object at all.",
+        "B": "The vptr points to a table of function addresses, not to data members.",
+        "C": "Correct: the vptr records the class the object really belongs to.",
+        "D": "The vtable holds virtual functions; constructors are never virtual."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "area() is virtual. What does this C++ program print?",
+      "code": "struct Shape { virtual int area() const { return 0; } virtual ~Shape() {} };\nstruct Rect : Shape { int w, h; Rect(int a, int b) : w(a), h(b) {}\n    int area() const override { return w * h; } };\nstruct Square : Shape { int s; Square(int x) : s(x) {}\n    int area() const override { return s * s; } };\n\nint total(Shape* list[], int n) {\n    int t = 0;\n    for (int i = 0; i < n; i++) t += list[i]->area();\n    return t;\n}\nint main() {\n    Shape* list[] = { new Rect(2, 3), new Square(4), new Shape };\n    cout << total(list, 3);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0",
+        "B": "28",
+        "C": "10",
+        "D": "22"
+      },
+      "answer": "D",
+      "explanation": "total() only knows Shape*, but area() is virtual, so each object supplies its own formula. Rect(2, 3) gives 2 x 3 = 6, Square(4) gives 4 x 4 = 16, and the plain Shape gives 0. The sum is 6 + 16 + 0 = 22.",
+      "why": {
+        "A": "0 assumes every call runs Shape::area because the parameter is Shape*.",
+        "B": "28 counts 2 x 3 twice; the third object is a plain Shape with area 0.",
+        "C": "10 adds the side and sizes (2 + 3 + 4 + 1) instead of computing areas.",
+        "D": "Correct: 6 + 16 + 0 = 22."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "After the C++ line Shape* p = new Circle; (Circle derives from Shape), what are the static and dynamic types of *p?",
+      "options": {
+        "A": "Static type Shape, dynamic type Circle",
+        "B": "Static type Circle, dynamic type Shape",
+        "C": "Both the static and the dynamic type are Shape",
+        "D": "Both the static and the dynamic type are Circle"
+      },
+      "answer": "A",
+      "explanation": "The static type is what the declaration says and what the compiler sees: p is a Shape*, so *p has static type Shape. The dynamic type is what the object really is at run time: a Circle created by new Circle. Virtual calls use the dynamic type; everything else uses the static type.",
+      "why": {
+        "A": "Correct: declared as Shape, created as Circle.",
+        "B": "This swaps them: the declaration gives the static type.",
+        "C": "The object really is a Circle, so its dynamic type is Circle.",
+        "D": "The compiler only sees Shape* in the declaration, so the static type is Shape."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "The base destructor is virtual. What does this C++ program print?",
+      "code": "struct Base { virtual ~Base() { cout << \"~B \"; } };\nstruct Der : Base { ~Der() { cout << \"~D \"; } };\n\nint main() {\n    Base* p = new Der;\n    delete p;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "~B",
+        "B": "~D ~B",
+        "C": "~B ~D",
+        "D": "~D"
+      },
+      "answer": "B",
+      "explanation": "Because ~Base is virtual, delete p starts at the destructor of the real object, ~Der, which prints ~D. After a derived destructor finishes, the base destructor always runs automatically, printing ~B. Destruction goes from most derived to base, the reverse of construction.",
+      "why": {
+        "A": "Only ~B is the usual symptom when the base destructor is NOT virtual.",
+        "B": "Correct: derived destructor first, then the base destructor.",
+        "C": "Destruction runs in reverse order of construction: derived part first.",
+        "D": "The base destructor always runs after the derived one; it is never skipped."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Base { void f(int x) { cout << \"B\" << x; } };\nstruct Der : Base { void f(double x) { cout << \"D\" << x; } };\n\nint main() {\n    Der d;\n    d.f(3);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "B3",
+        "B": "D3.0",
+        "C": "D3",
+        "D": "Compilation error"
+      },
+      "answer": "C",
+      "explanation": "Name lookup finds f in Der and stops there, so Der::f(double) hides every Base::f, even the better-matching f(int). The int 3 is converted to 3.0 and Der::f runs. cout prints the double 3.0 as 3, so the output is D3.",
+      "why": {
+        "A": "Base::f(int) is hidden, so it is never considered for d.f(3).",
+        "B": "cout prints a whole-valued double without a decimal part by default.",
+        "C": "Correct: Der::f hides Base::f, and 3.0 prints as 3.",
+        "D": "Converting int to double is allowed, so the call compiles."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In C++, which of these choices is made while the program runs rather than by the compiler?",
+      "options": {
+        "A": "Which print() overload runs for the call print(3.5)",
+        "B": "Which max<T> version runs for the call max(2, 5)",
+        "C": "Which operator+ runs for a + b on two Money objects",
+        "D": "Which draw() runs for s->draw() when draw is virtual"
+      },
+      "answer": "D",
+      "explanation": "Overload choice, template instantiation and operator overloading are all compile-time polymorphism: the compiler sees the argument types and fixes the call. Only a virtual call through a pointer or reference waits until run time, because the real object type is not known in advance.",
+      "why": {
+        "A": "Overloads are chosen from argument types while compiling.",
+        "B": "The compiler generates max<int> from the argument types at compile time.",
+        "C": "An overloaded operator is an overloaded function, chosen at compile time.",
+        "D": "Correct: a virtual call through a pointer is bound at run time."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "class A:\n    def hello(self):\n        return \"A\"\n\nclass B(A):\n    def hello(self):\n        return \"B\" + super().hello()\n\nobj: A = B()\nprint(obj.hello())",
+      "lang": "python",
+      "options": {
+        "A": "BA",
+        "B": "A",
+        "C": "B",
+        "D": "AB"
+      },
+      "answer": "A",
+      "explanation": "Python looks every method up on the real object at run time, so obj.hello() runs B.hello even though the annotation says A (annotations do not change behaviour). B.hello returns \"B\" joined with super().hello(), which is A's version returning \"A\". Result: BA.",
+      "why": {
+        "A": "Correct: B's version runs and adds A's result after B.",
+        "B": "Python has no non-virtual methods; the real object B decides.",
+        "C": "super().hello() also runs and appends A's result.",
+        "D": "\"B\" comes first in the expression \"B\" + super().hello()."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "id() is a static member function. What does this C++ program print?",
+      "code": "struct A { static void id() { cout << \"A\"; } };\nstruct B : A { static void id() { cout << \"B\"; } };\n\nint main() {\n    A* p = new B;\n    p->id();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "B",
+        "B": "A",
+        "C": "AB",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "A static member function belongs to the class, not to an object, so it has no this pointer and cannot be virtual. p->id() is just another way of writing A::id(), chosen from the static type A*. B::id only hides A::id. Output: A.",
+      "why": {
+        "A": "That would need run-time dispatch, which static functions never get.",
+        "B": "Correct: static functions are bound from the pointer's declared type.",
+        "C": "Only one function is called; B::id does not call A::id.",
+        "D": "Calling a static function through a pointer is legal C++."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "What is the real cost of making a C++ member function virtual?",
+      "options": {
+        "A": "Each call copies the whole object onto the stack before running",
+        "B": "The function can no longer be called directly on a derived object",
+        "C": "Each object gets a hidden pointer, and each call needs one extra lookup",
+        "D": "The class can no longer have any ordinary non-virtual data members"
+      },
+      "answer": "C",
+      "explanation": "A class with virtual functions gives every object a vptr (8 bytes on a typical 64-bit system), and a virtual call reads the vptr and then the vtable slot before jumping. That extra indirection also usually stops the compiler from inlining the call. No copying or other restriction is involved.",
+      "why": {
+        "A": "Virtual calls pass this as a pointer; the object is never copied.",
+        "B": "A derived object can still call the function directly, e.g. d.draw().",
+        "C": "Correct: one pointer per object and one indirection per call.",
+        "D": "Classes with virtual functions can have any data members they like."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A drawing app loops with for (Shape* s : shapes) s->draw(); where draw() is virtual. A new Triangle class that overrides draw() is added. What must change in the loop?",
+      "options": {
+        "A": "Add an if that checks for Triangle and calls Triangle::draw() directly",
+        "B": "Change the loop variable to Triangle* so the new draw() is reachable",
+        "C": "Add a new draw(Triangle*) overload inside Shape so the call matches",
+        "D": "Nothing; Triangle objects are drawn through the same s->draw() call"
+      },
+      "answer": "D",
+      "explanation": "Because draw() is virtual, the loop asks each object to draw itself through its vptr. A Triangle added to shapes brings its own draw(), so the existing loop works unchanged. This is the main payoff of polymorphism: new types extend the program without editing old code (the open/closed principle).",
+      "why": {
+        "A": "Type checks are exactly what polymorphism removes; they must be edited for every new type.",
+        "B": "A Triangle* loop could no longer hold Circles and Squares.",
+        "C": "Overloads are picked at compile time from Shape*, so they would not help.",
+        "D": "Correct: the virtual call already reaches Triangle::draw for Triangle objects."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Der's author forgot const and did not write override. What does this C++ program print?",
+      "code": "struct Base { virtual void show() const { cout << \"B\"; } };\nstruct Der : Base { void show() { cout << \"D\"; } };\n\nint main() {\n    Base* p = new Der;\n    p->show();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "B",
+        "B": "D",
+        "C": "Compilation error",
+        "D": "BD"
+      },
+      "answer": "A",
+      "explanation": "const is part of the signature, so Der::show() does not override Base::show() const; it is a separate function that hides it. The vtable slot for show still holds Base::show, so the call through Base* prints B. With override written, the compiler would have reported this mistake.",
+      "why": {
+        "A": "Correct: no override happened, so the base slot still holds Base::show.",
+        "B": "Der::show has a different signature (non-const), so it never enters the vtable slot.",
+        "C": "Without the override keyword, a non-matching function compiles silently.",
+        "D": "Only one function runs; Der::show does not call the base version."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Base { void f(int x) { cout << \"B\" << x; } };\nstruct Der : Base {\n    using Base::f;\n    void f(double x) { cout << \"D\" << x; }\n};\n\nint main() {\n    Der d;\n    d.f(3);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "D3",
+        "B": "B3",
+        "C": "D3.0",
+        "D": "Compilation error, because f is ambiguous"
+      },
+      "answer": "B",
+      "explanation": "using Base::f; brings Base::f(int) into Der's scope, so both f(int) and f(double) are now overloads. For the int argument 3, f(int) is an exact match and beats f(double), which needs a conversion. Base::f runs and prints B3.",
+      "why": {
+        "A": "Without using Base::f, Der::f would hide it; the using-declaration undoes the hiding.",
+        "B": "Correct: the using-declaration makes f(int) visible, and it matches exactly.",
+        "C": "Der::f is not chosen, and a whole double would print as 3 anyway.",
+        "D": "An exact match is better than a conversion, so there is no ambiguity."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "class A { int x = 1; int get() { return x; } }\nclass B extends A { int x = 2; int get() { return x; } }\n\nA a = new B();\nSystem.out.println(a.x + \" \" + a.get());",
+      "lang": "java",
+      "options": {
+        "A": "2 2",
+        "B": "1 1",
+        "C": "1 2",
+        "D": "2 1"
+      },
+      "answer": "C",
+      "explanation": "In Java, methods are overridden but fields are only hidden. a.x is resolved from the reference type A, so it reads A's field, 1. a.get() is a method call, dispatched on the real object B, and B.get returns B's field, 2. Output: 1 2.",
+      "why": {
+        "A": "Fields are not polymorphic in Java, so a.x does not read B's x.",
+        "B": "get() is overridden in B, so the call runs B's version.",
+        "C": "Correct: the field uses the reference type, the method uses the object type.",
+        "D": "This swaps the rules for fields and methods."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Java code print?",
+      "code": "class A {\n    private String id() { return \"A\"; }\n    String show() { return id(); }\n}\nclass B extends A {\n    String id() { return \"B\"; }\n}\n\nSystem.out.println(new B().show());",
+      "lang": "java",
+      "options": {
+        "A": "B",
+        "B": "AB",
+        "C": "It does not compile",
+        "D": "A"
+      },
+      "answer": "D",
+      "explanation": "A private method is not inherited, so it cannot be overridden. B.id() is a brand-new method that happens to share the name. Inside A.show(), the call id() is bound to A's private id(), so it returns A even for a B object.",
+      "why": {
+        "A": "B.id() does not override a private method; it is unrelated.",
+        "B": "show() calls exactly one id() method and returns its result.",
+        "C": "Declaring a method with the same name as a private base method is legal.",
+        "D": "Correct: private methods are not overridden, so A's id() runs."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "The base destructor is virtual and calls name(). What does this C++ program print?",
+      "code": "struct Base {\n    virtual void name() { cout << \"B \"; }\n    virtual ~Base() { name(); }\n};\nstruct Der : Base {\n    void name() override { cout << \"D \"; }\n    ~Der() { cout << \"~D \"; }\n};\n\nint main() {\n    Base* p = new Der;\n    p->name();\n    delete p;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "D ~D B",
+        "B": "D ~D D",
+        "C": "D B",
+        "D": "B ~D B"
+      },
+      "answer": "A",
+      "explanation": "p->name() runs on a finished Der, so it prints D. delete p calls the virtual destructor: ~Der runs first and prints ~D. Then ~Base runs; by now the Der part is gone, so the object is treated as a plain Base and the virtual call name() runs Base::name, printing B.",
+      "why": {
+        "A": "Correct: D, then ~D, then the base destructor's call reaches Base::name.",
+        "B": "Inside ~Base the Der part is already destroyed, so Der::name cannot run.",
+        "C": "~Base is virtual, so ~Der runs and prints ~D before ~Base.",
+        "D": "The first call happens on a complete Der object, so it prints D."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "The base and derived versions of f() have different default arguments. What does this C++ program print?",
+      "code": "struct Base { virtual void f(int x = 1) { cout << \"B\" << x << \" \"; } };\nstruct Der : Base { void f(int x = 2) override { cout << \"D\" << x << \" \"; } };\n\nint main() {\n    Der d;\n    Base* p = &d;\n    d.f();\n    p->f();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "D2 D2",
+        "B": "D2 D1",
+        "C": "D2 B1",
+        "D": "D1 D1"
+      },
+      "answer": "B",
+      "explanation": "The function body is chosen at run time, but the default value is filled in by the compiler from the static type. d.f(): static type Der, default 2, body Der::f, prints D2. p->f(): static type Base, so the compiler passes 1, but the virtual call still runs Der::f, printing D1.",
+      "why": {
+        "A": "Default arguments are not looked up at run time, so p->f() gets Base's 1.",
+        "B": "Correct: the body is Der's both times; the defaults come from Der then Base.",
+        "C": "f is virtual, so p->f() still runs Der's body, not Base's.",
+        "D": "d.f() is called on a Der, so the compiler uses Der's default of 2."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A C++ simulation keeps 1,000,000 Particle objects in an array. Each has two int members, so sizeof(Particle) is 8. Adding one virtual function makes it 16 on a typical 64-bit system. About how much extra memory does that cost?",
+      "options": {
+        "A": "About 16 MB",
+        "B": "About 8 bytes",
+        "C": "About 8 MB",
+        "D": "About 1 MB"
+      },
+      "answer": "C",
+      "explanation": "Each object gains an 8-byte vptr: 16 - 8 = 8 extra bytes per object. For 1,000,000 objects that is 8 x 1,000,000 = 8,000,000 bytes, about 8 MB. The vtable itself is stored once per class, so it adds almost nothing.",
+      "why": {
+        "A": "16 MB is the new total size of the array, not the extra cost.",
+        "B": "8 bytes would be the cost if the vptr were shared by all objects.",
+        "C": "Correct: 8 extra bytes x 1,000,000 objects = 8,000,000 bytes.",
+        "D": "1 MB would mean about 1 extra byte per object, smaller than a pointer."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Only f() is virtual. What does this C++ program print?",
+      "code": "struct A {\n    virtual void f() { cout << \"Af \"; }\n    void g() { cout << \"Ag \"; }\n};\nstruct B : A {\n    void f() override { cout << \"Bf \"; }\n    void g() { cout << \"Bg \"; }\n};\n\nint main() {\n    A* p = new B;\n    p->f();\n    p->g();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Bf Bg",
+        "B": "Af Ag",
+        "C": "Af Bg",
+        "D": "Bf Ag"
+      },
+      "answer": "D",
+      "explanation": "Each function is decided separately. f is virtual, so the real object B decides: Bf. g is not virtual, so the pointer type A* decides: Ag. Sitting in the same class as a virtual function does not make g virtual.",
+      "why": {
+        "A": "g is not virtual, so B::g is never reached through A*.",
+        "B": "f is virtual, so the B object supplies its own f.",
+        "C": "This applies the rules backwards for the two functions.",
+        "D": "Correct: the virtual f uses the object; the non-virtual g uses the pointer type."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "run() is not virtual, but step() is. What does this C++ program print?",
+      "code": "struct A {\n    void run() { step(); }\n    virtual void step() { cout << \"A\"; }\n};\nstruct B : A {\n    void step() override { cout << \"B\"; }\n};\n\nint main() {\n    A a;\n    B b;\n    a.run();\n    b.run();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "AB",
+        "B": "AA",
+        "C": "BB",
+        "D": "BA"
+      },
+      "answer": "A",
+      "explanation": "Both calls run A::run, the only run(). Inside it, step() means this->step(), a virtual call. For a, this points to an A, so A::step prints A. For b, this points to a B, so B::step prints B. Output: AB. This is the template method pattern.",
+      "why": {
+        "A": "Correct: the virtual step() inside run() follows the real object each time.",
+        "B": "run() is inherited, but the step() call inside it is still virtual.",
+        "C": "a is a plain A object, so it has no B::step to run.",
+        "D": "a.run() runs first and prints A; b.run() prints B after it."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Base { virtual void show() { cout << \"B\"; } };\nstruct Der : Base { void show() override { cout << \"D\"; } };\n\nint main() {\n    Base* p = new Der;\n    p->show();\n    p->Base::show();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "DD",
+        "B": "DB",
+        "C": "BB",
+        "D": "BD"
+      },
+      "answer": "B",
+      "explanation": "p->show() is an ordinary virtual call, so the real object Der decides: D. p->Base::show() names the class explicitly; a qualified call turns off dynamic dispatch and always runs that exact version, Base::show: B. Output: DB.",
+      "why": {
+        "A": "Writing Base:: switches off the virtual lookup for that call.",
+        "B": "Correct: the plain call is virtual; the qualified call is fixed to Base::show.",
+        "C": "The first call is a normal virtual call on a Der object.",
+        "D": "The order is reversed: the virtual call comes first."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Der::log() extends the base version. What does this C++ program print?",
+      "code": "struct Base { virtual void log() { cout << \"[B]\"; } };\nstruct Der : Base {\n    void log() override { Base::log(); cout << \"[D]\"; }\n};\n\nint main() {\n    Base* p = new Der;\n    p->log();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "[D]",
+        "B": "[D][B]",
+        "C": "[B][D]",
+        "D": "It loops forever, because log() keeps calling itself"
+      },
+      "answer": "C",
+      "explanation": "The virtual call reaches Der::log. Its first statement Base::log() is a qualified call, so it runs the base version exactly once, printing [B], instead of calling Der::log again. Then Der::log prints [D]. Output: [B][D].",
+      "why": {
+        "A": "Der::log explicitly calls Base::log before printing [D].",
+        "B": "Base::log() is called before cout << \"[D]\" in Der::log.",
+        "C": "Correct: Der::log runs, calls the base version first, then adds its own part.",
+        "D": "A qualified Base::log() call is not virtual, so there is no recursion."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "class A:\n    def run(self):\n        return self.step() * 2\n    def step(self):\n        return 1\n\nclass B(A):\n    def step(self):\n        return 5\n\nprint(A().run() + B().run())",
+      "lang": "python",
+      "options": {
+        "A": "4",
+        "B": "20",
+        "C": "7",
+        "D": "12"
+      },
+      "answer": "D",
+      "explanation": "run() is defined only in A, but self.step() is looked up on the real object. For A(), step() returns 1, so run() returns 1 x 2 = 2. For B(), step() is B's version returning 5, so run() returns 5 x 2 = 10. 2 + 10 = 12.",
+      "why": {
+        "A": "4 assumes self.step() always runs A's version because run() is in A.",
+        "B": "20 doubles B's result for both objects.",
+        "C": "7 forgets the * 2 inside run() and just adds 1 + 5 + 1.",
+        "D": "Correct: 2 from A().run() plus 10 from B().run()."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "draw() is virtual. What does this C++ program print?",
+      "code": "struct Shape { virtual void draw() { cout << \"Shape\"; } };\nstruct Circle : Shape { void draw() override { cout << \"Circle\"; } };\n\nint main() {\n    Circle c;\n    Shape s = c;\n    Shape* p = &s;\n    p->draw();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Shape",
+        "B": "Circle",
+        "C": "ShapeCircle",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "Shape s = c; makes a new Shape object by copying only the Shape part of c (slicing). p then points to that copy, not to c. A pointer cannot bring back the Circle part: the copy really is a Shape with Shape's vptr, so Shape::draw runs.",
+      "why": {
+        "A": "Correct: p points at the sliced Shape copy, which really is a Shape.",
+        "B": "Using a pointer helps only when it points at the original Circle object.",
+        "C": "Exactly one draw() call is made.",
+        "D": "Copying a Circle into a Shape variable compiles; the extra part is just lost."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A C++ game stores enemies as vector<Enemy> and pushes Orc and Troll objects into it. Calling update() on each element always runs Enemy::update, although update is virtual. What is the best fix?",
+      "options": {
+        "A": "Mark update() as override in Enemy so the derived versions are used",
+        "B": "Store vector<unique_ptr<Enemy>> and add make_unique<Orc>() objects",
+        "C": "Make Orc and Troll final so the compiler keeps their update() versions",
+        "D": "Make update() a static member function so every class has its own copy"
+      },
+      "answer": "B",
+      "explanation": "vector<Enemy> holds Enemy objects by value, so each Orc or Troll is sliced into a plain Enemy when it is pushed. Storing pointers (unique_ptr also manages deletion) keeps the original objects, and the virtual call then reaches Orc::update and Troll::update. Enemy also needs a virtual destructor.",
+      "why": {
+        "A": "override goes on derived functions and only checks signatures; it cannot undo slicing.",
+        "B": "Correct: pointers avoid slicing, so the virtual call sees the real objects.",
+        "C": "final stops further inheritance; the objects are still sliced in the vector.",
+        "D": "Static functions cannot be virtual at all, so dispatch would be lost entirely."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "draw() is virtual. What does this C++ program print?",
+      "code": "struct Shape { virtual void draw() { cout << \"Shape\"; } };\nstruct Circle : Shape { void draw() override { cout << \"Circle\"; } };\nvoid show(Shape*)  { cout << \"S \"; }\nvoid show(Circle*) { cout << \"C \"; }\n\nint main() {\n    Shape* p = new Circle;\n    show(p);\n    p->draw();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "C Circle",
+        "B": "S Shape",
+        "C": "S Circle",
+        "D": "C Shape"
+      },
+      "answer": "C",
+      "explanation": "Choosing between the overloads show(Shape*) and show(Circle*) is done by the compiler from the static type of the argument, Shape*, so show(Shape*) prints S. p->draw() is a virtual call, decided at run time from the real object, a Circle. Output: S Circle.",
+      "why": {
+        "A": "Overload resolution never looks at the real object behind a pointer.",
+        "B": "draw() is virtual, so the Circle object runs its own version.",
+        "C": "Correct: the overload uses the static type; the virtual call uses the object.",
+        "D": "This mixes up which choice is static and which is dynamic."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In C++, Base declares three virtual functions a(), b() and c(). Derived overrides b() and adds one new virtual function d(). Ignoring the destructor and type information, how many function slots does Derived's vtable have in a typical implementation?",
+      "options": {
+        "A": "5",
+        "B": "3",
+        "C": "2",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "Derived's vtable starts as a copy of Base's layout: slots for a, b and c. Overriding b() replaces the address in b's slot with Derived::b; it does not add a slot. The new virtual d() adds one slot. Total: 3 + 1 = 4.",
+      "why": {
+        "A": "5 counts the overridden b() as an extra slot instead of a replacement.",
+        "B": "3 forgets that the new virtual function d() needs its own slot.",
+        "C": "2 counts only the functions Derived wrote itself.",
+        "D": "Correct: three inherited slots (one replaced) plus one new slot."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A C++ library lets users subclass Payment and override fee(), but the security check in the virtual function audit() must never be replaced by a subclass. What is the best design?",
+      "options": {
+        "A": "Mark audit() as final in Payment and leave fee() overridable",
+        "B": "Mark the whole Payment class final so no class can change audit()",
+        "C": "Remove virtual from fee() so subclasses cannot change audit()",
+        "D": "Make audit() a constructor of Payment so it always runs first"
+      },
+      "answer": "A",
+      "explanation": "final on a virtual function stops any derived class from overriding that one function, while other virtual functions such as fee() stay open. Making the class final would stop all subclassing, which the library needs. Removing virtual from fee() changes the wrong function.",
+      "why": {
+        "A": "Correct: final locks audit() but still allows subclasses to override fee().",
+        "B": "A final class blocks all subclassing, so users could not customise fee().",
+        "C": "fee() is the function users should be able to override; it is unrelated to audit().",
+        "D": "A constructor runs once at creation and cannot replace a callable audit step."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Der::clone() returns Der* while Base::clone() returns Base*. What does this C++ program print?",
+      "code": "struct Base {\n    virtual Base* clone() const { return new Base(*this); }\n    virtual const char* name() const { return \"Base\"; }\n    virtual ~Base() {}\n};\nstruct Der : Base {\n    Der* clone() const override { return new Der(*this); }\n    const char* name() const override { return \"Der\"; }\n};\n\nint main() {\n    Base* p = new Der;\n    Base* q = p->clone();\n    cout << q->name();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Base",
+        "B": "Der",
+        "C": "Compilation error, because the return types differ",
+        "D": "DerBase"
+      },
+      "answer": "B",
+      "explanation": "An override may return a pointer to a more-derived class (a covariant return type), which is the 'compatible return type' rule. p->clone() is virtual, so Der::clone runs and makes a new Der. q->name() is also virtual, so it prints Der.",
+      "why": {
+        "A": "clone() is virtual, so the Der object makes a copy of itself, not a Base.",
+        "B": "Correct: Der::clone makes a Der copy, and name() reports Der.",
+        "C": "Returning Der* where the base returns Base* is allowed (covariant return).",
+        "D": "Only one name() call is made, and it prints a single word."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code is compiled?",
+      "code": "struct Base { virtual int f() { return 1; } };\nstruct Der : Base { double f() { return 2.5; } };\nDer d;\ncout << d.f();",
+      "lang": "cpp",
+      "options": {
+        "A": "It compiles and prints 2.5, because Der::f with a new return type simply hides Base::f",
+        "B": "It compiles and prints 2, because 2.5 is converted to the base return type int",
+        "C": "Compilation error, because Der::f has the same parameters but an incompatible return type",
+        "D": "It compiles and prints 1, because the base version is virtual and wins"
+      },
+      "answer": "C",
+      "explanation": "Der::f has the same name and parameter list as the virtual Base::f, so it is treated as an override. An override must have the same or a covariant return type, and double is not compatible with int, so the compiler reports a conflicting return type. Only a different parameter list would make it hide instead.",
+      "why": {
+        "A": "Hiding needs a different parameter list; same parameters always try to override.",
+        "B": "The compiler does not convert return types between an override and its base.",
+        "C": "Correct: same parameters means override, and int vs double is not allowed.",
+        "D": "The program never compiles, so nothing is printed."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "f() first becomes virtual in class B. What does this C++ program print?",
+      "code": "struct A { void f() { cout << \"A\"; } };\nstruct B : A { virtual void f() { cout << \"B\"; } };\nstruct C : B { void f() override { cout << \"C\"; } };\n\nint main() {\n    C* obj = new C;\n    A* pa = obj;\n    B* pb = obj;\n    pa->f();\n    pb->f();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "CC",
+        "B": "AB",
+        "C": "BC",
+        "D": "AC"
+      },
+      "answer": "D",
+      "explanation": "A::f is not virtual, so a call through A* is bound at compile time to A::f: A. B declares f virtual, so from B downwards the call is dynamic; through B* the real object C decides: C. Virtual applies from the class where it is first declared, not to classes above it.",
+      "why": {
+        "A": "Declaring f virtual in B cannot make the call through A* virtual.",
+        "B": "C overrides B::f, so the call through B* reaches C::f.",
+        "C": "The call through A* stops at A::f, since A knows nothing about virtual.",
+        "D": "Correct: A::f is non-virtual; B::f and C::f are virtual."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Class C does not override f(). What does this C++ program print?",
+      "code": "struct A { virtual void f() { cout << \"A\"; } };\nstruct B : A { void f() override { cout << \"B\"; } };\nstruct C : B { };\n\nint main() {\n    A* p = new C;\n    p->f();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "B",
+        "B": "A",
+        "C": "C",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "C's vtable is built from B's: since C does not override f, its slot keeps B::f. The virtual call through A* uses the real object C, finds B::f in C's vtable, and prints B. The nearest override above the real class wins.",
+      "why": {
+        "A": "Correct: C inherits B's override, so B::f is in C's vtable.",
+        "B": "A::f was replaced by B::f, and C inherits that replacement.",
+        "C": "C has no f of its own, so nothing prints C.",
+        "D": "A derived class does not have to override a virtual function."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "draw() is NOT virtual, and render is a function template. What does this C++ program print?",
+      "code": "struct Shape { void draw() { cout << \"shape \"; } };\nstruct Circle : Shape { void draw() { cout << \"circle \"; } };\n\ntemplate <typename T>\nvoid render(T& s) { s.draw(); }\n\nint main() {\n    Circle c;\n    Shape& r = c;\n    render(c);\n    render(r);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "circle circle",
+        "B": "circle shape",
+        "C": "shape shape",
+        "D": "shape circle"
+      },
+      "answer": "B",
+      "explanation": "Templates give compile-time polymorphism. render(c) deduces T = Circle, so the compiler writes s.draw() as Circle::draw: circle. render(r) deduces T = Shape from r's static type, so it calls Shape::draw: shape. With no virtual function, nothing is looked up at run time.",
+      "why": {
+        "A": "r's static type is Shape&, so T is Shape and draw is not virtual.",
+        "B": "Correct: T is deduced from each argument's static type.",
+        "C": "For render(c), T is Circle, so Circle::draw is called.",
+        "D": "The results are in the wrong order: render(c) runs first."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Base has two overloads of f(), and Der overrides only one. What does this C++ program print?",
+      "code": "struct Base {\n    virtual void f(int x)    { cout << \"Bi\" << x << \" \"; }\n    virtual void f(double x) { cout << \"Bd\" << x << \" \"; }\n};\nstruct Der : Base {\n    void f(int x) override { cout << \"Di\" << x << \" \"; }\n};\n\nint main() {\n    Der d;\n    Base* p = &d;\n    d.f(2.5);\n    p->f(2.5);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Bd2.5 Bd2.5",
+        "B": "Di2 Di2",
+        "C": "Di2 Bd2.5",
+        "D": "Bd2.5 Di2"
+      },
+      "answer": "C",
+      "explanation": "d.f(2.5): name lookup finds f in Der and stops, so only Der::f(int) is visible; 2.5 is converted to 2 and Di2 prints. p->f(2.5): lookup in Base sees both overloads, f(double) is the exact match, and Der does not override it, so Base::f(double) runs: Bd2.5.",
+      "why": {
+        "A": "In Der's scope, Base::f(double) is hidden, so d.f(2.5) cannot reach it.",
+        "B": "Through Base*, f(double) is the better overload and Der never overrides it.",
+        "C": "Correct: Der hides Base::f(double); through Base* the double overload is found.",
+        "D": "This swaps which call sees the hiding and which sees both overloads."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "draw() is virtual. What does this C++ program print?",
+      "code": "struct Shape { virtual void draw() { cout << \"Shape\"; } };\nstruct Circle : Shape { void draw() override { cout << \"Circle\"; } };\nstruct Square : Shape { void draw() override { cout << \"Square\"; } };\n\nint main() {\n    Circle c;\n    Square sq;\n    Shape& r = c;\n    r = sq;\n    r.draw();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Square",
+        "B": "Shape",
+        "C": "Compilation error",
+        "D": "Circle"
+      },
+      "answer": "D",
+      "explanation": "A reference cannot be re-seated: r = sq; does not make r refer to sq. It calls Shape's assignment operator on the object r refers to (c), copying only the Shape part of sq into c. Copy assignment never changes an object's vptr, so c is still a Circle, and r.draw() prints Circle.",
+      "why": {
+        "A": "Assigning through a reference copies values; it does not rebind r to sq.",
+        "B": "The assignment copies the Shape part but leaves c's vptr pointing to Circle.",
+        "C": "Assigning one Shape-derived object through a Shape& is legal.",
+        "D": "Correct: r still refers to c, which is still a Circle."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "On a typical 64-bit system (8-byte pointers, 4-byte int), what does this C++ program print?",
+      "code": "struct Sensor {\n    int id;\n    char kind;\n    virtual void read() {}\n    virtual void reset() {}\n    virtual void calibrate() {}\n    virtual ~Sensor() {}\n};\nint main() { cout << sizeof(Sensor); }",
+      "lang": "cpp",
+      "options": {
+        "A": "16",
+        "B": "40",
+        "C": "13",
+        "D": "48"
+      },
+      "answer": "A",
+      "explanation": "However many virtual functions a class has, each object holds only one vptr (8 bytes). Then int id takes 4 bytes and char kind 1 byte: 8 + 4 + 1 = 13. The size is padded up to a multiple of 8 (the pointer's alignment), giving 16.",
+      "why": {
+        "A": "Correct: one 8-byte vptr + 4 + 1 bytes, padded to 16.",
+        "B": "40 assumes one 8-byte pointer per virtual function (4 x 8) plus the members.",
+        "C": "13 forgets the padding needed to align the vptr in arrays of Sensor.",
+        "D": "48 adds a pointer for each of the four virtual functions on top of the padded data."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A C++ math library has a small Vector3 class (three floats) whose add() and dot() run billions of times. Nobody subclasses it. Should these methods be virtual?",
+      "options": {
+        "A": "Yes; every public method should be virtual so subclasses can replace it later",
+        "B": "No; no subclass needs other behaviour, and virtual adds a vptr and blocks inlining",
+        "C": "Yes; virtual calls are faster because the vtable caches the function address",
+        "D": "No; virtual methods cannot read float data members, only int members"
+      },
+      "answer": "B",
+      "explanation": "Virtual functions pay off only when different objects need different behaviour behind one interface. Here there is none, and the cost is real: each Vector3 grows from 12 to 24 bytes on a typical 64-bit system (8-byte vptr plus padding), and the compiler usually cannot inline a virtual call in a hot loop. So keep them non-virtual.",
+      "why": {
+        "A": "Making everything virtual 'just in case' costs memory and speed in every call.",
+        "B": "Correct: no polymorphism is needed, so the memory and speed costs buy nothing.",
+        "C": "A virtual call adds an indirection; it is never faster than a direct call.",
+        "D": "Virtual functions can read any data members; the type of the data is irrelevant."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Base has a const and a non-const version of f(); Der overrides only the non-const one. What does this C++ program print?",
+      "code": "struct Base {\n    virtual void f()       { cout << \"B \"; }\n    virtual void f() const { cout << \"Bc \"; }\n};\nstruct Der : Base {\n    void f() override { cout << \"D \"; }\n};\n\nint main() {\n    Der d;\n    const Base& cr = d;\n    Base& r = d;\n    cr.f();\n    r.f();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "D D",
+        "B": "Bc Bc",
+        "C": "Bc D",
+        "D": "B D"
+      },
+      "answer": "C",
+      "explanation": "const is part of the signature, so f() and f() const are two different virtual functions. Through const Base&, only f() const can be called; Der did not override it, so Base's const version runs: Bc. Through non-const Base&, f() is chosen and the virtual call reaches Der::f: D.",
+      "why": {
+        "A": "Der::f overrides only the non-const f(); the const version stays Base's.",
+        "B": "The non-const reference chooses the non-const f(), which Der overrides.",
+        "C": "Correct: the const reference picks f() const, which Der never overrode.",
+        "D": "A const reference cannot call the non-const f(), so B cannot print first."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Only A's destructor is marked virtual. What does this C++ program print?",
+      "code": "struct A { virtual ~A() { cout << \"~A \"; } };\nstruct B : A { ~B() { cout << \"~B \"; } };\nstruct C : B { ~C() { cout << \"~C \"; } };\n\nint main() {\n    A* p = new C;\n    delete p;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "~A",
+        "B": "~A ~B ~C",
+        "C": "~C ~A",
+        "D": "~C ~B ~A"
+      },
+      "answer": "D",
+      "explanation": "A virtual destructor makes the destructors of all derived classes virtual too. delete p therefore starts at the real object's destructor, ~C, and destruction then runs up the chain: ~B, then ~A. Every level in between runs; none is skipped.",
+      "why": {
+        "A": "Only ~A would be the symptom of a non-virtual base destructor.",
+        "B": "Destruction runs from the most derived class up to the base, not down.",
+        "C": "Each base destructor runs in turn, so ~B cannot be skipped.",
+        "D": "Correct: start at the real class C, then go up through B to A."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ code is compiled?",
+      "code": "struct A { virtual void f() { cout << \"A\"; } };\nstruct B : A { void f() override final { cout << \"B\"; } };\nstruct C : B { void f() override { cout << \"C\"; } };\nC c;\nc.f();",
+      "lang": "cpp",
+      "options": {
+        "A": "Compilation error at C::f, because B marked f() as final",
+        "B": "It compiles and prints C, because override beats an earlier final",
+        "C": "It compiles and prints B, because final makes B::f run for C objects",
+        "D": "Compilation error at B::f, because override and final cannot be combined"
+      },
+      "answer": "A",
+      "explanation": "final after a virtual function means no class below may override it. B::f is both an override of A::f and final, which is allowed. C then tries to override f again, so the compiler rejects C::f. Removing final from B, or the f from C, makes it compile.",
+      "why": {
+        "A": "Correct: B::f is final, so C may not override it.",
+        "B": "final cannot be cancelled by a later class; override there is an error.",
+        "C": "final does not quietly redirect calls; it makes the override illegal.",
+        "D": "A function can be marked override final together; that line is fine."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Java code print?",
+      "code": "class A {\n    String who() { return \"A\"; }\n    String hi()  { return \"hi \" + who(); }\n}\nclass B extends A {\n    String who() { return \"B\"; }\n    String hi()  { return super.hi() + \"!\"; }\n}\n\nA a = new B();\nSystem.out.println(a.hi());",
+      "lang": "java",
+      "options": {
+        "A": "hi A!",
+        "B": "hi B!",
+        "C": "hi B",
+        "D": "hi A"
+      },
+      "answer": "B",
+      "explanation": "a.hi() runs B.hi because a refers to a B. B.hi calls super.hi(), which runs A's hi() body. Inside it, who() is still a virtual call on the same B object, so it returns B. A's hi returns \"hi B\", and B.hi adds \"!\": hi B!.",
+      "why": {
+        "A": "super only fixes which hi() runs; the who() call inside it is still virtual.",
+        "B": "Correct: super.hi() runs A's code, but who() inside it still dispatches to B.",
+        "C": "B.hi adds \"!\" to the result of super.hi().",
+        "D": "B.hi runs, and the object is a B, so neither A-only result is possible."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A C++ programmer writes this Python class expecting two overloads of area(). What does it print?",
+      "code": "class Shape:\n    def area(self):\n        return 1\n    def area(self, k):\n        return k\n\ntry:\n    print(Shape().area())\nexcept TypeError:\n    print(\"TypeError\")",
+      "lang": "python",
+      "options": {
+        "A": "1",
+        "B": "None",
+        "C": "TypeError",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "Python has no function overloading. The second def area replaces the first one in the class, so Shape has only area(self, k). Calling area() without k raises TypeError (missing argument), which the except block prints. To get both behaviours in Python, use a default argument such as def area(self, k=1).",
+      "why": {
+        "A": "The first area() no longer exists after the second def replaces it.",
+        "B": "Python does not return None for a missing argument; it raises an error.",
+        "C": "Correct: the second def replaced the first, so area() is missing an argument.",
+        "D": "Nothing in the code returns 0; the call fails before returning."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Der overrides f() as a private function. What does this C++ program print?",
+      "code": "struct Base { public: virtual void f() { cout << \"B\"; } };\nstruct Der : Base { private: void f() override { cout << \"D\"; } };\n\nint main() {\n    Base* p = new Der;\n    p->f();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "B",
+        "B": "Compilation error, because Der::f is private",
+        "C": "BD",
+        "D": "D"
+      },
+      "answer": "D",
+      "explanation": "Access is checked by the compiler using the static type. Through Base*, f is public in Base, so the call is allowed. The function that runs is chosen at run time from the real object, so Der::f runs even though it is private in Der. Output: D. (Calling d.f() on a Der object directly would not compile.)",
+      "why": {
+        "A": "Der::f still overrides Base::f; access level does not affect overriding.",
+        "B": "Access is checked against Base, where f is public, so the call compiles.",
+        "C": "Only one version of f runs for the call.",
+        "D": "Correct: access uses the static type Base; the body comes from the Der object."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A C++ editor holds vector<Shape*> with Circles, Squares and Triangles. It must make a deep copy of the list, keeping every object's real type. Which approach fits best?",
+      "options": {
+        "A": "Give Shape a virtual clone() that each class overrides to return a new copy of itself",
+        "B": "Copy each element with new Shape(*s), since Shape's copy constructor copies all data",
+        "C": "Copy the vector of pointers itself, so both lists share the very same objects",
+        "D": "Write a switch on a type-code field in Shape and call each class's constructor"
+      },
+      "answer": "A",
+      "explanation": "Constructors cannot be virtual, so new Shape(*s) always builds a plain Shape and slices the object. A virtual clone() (the 'virtual constructor' idiom) lets each object copy itself: s->clone() runs Circle::clone for a Circle, and so on, with no type checks. Copying the pointers is only a shallow copy.",
+      "why": {
+        "A": "Correct: each object knows its own type, so a virtual clone() copies it exactly.",
+        "B": "new Shape(*s) creates a Shape, slicing off the derived part.",
+        "C": "Copying pointers gives a shallow copy; editing one list changes the other.",
+        "D": "A type switch must be edited for every new shape, which polymorphism avoids."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A friend function cannot be virtual, so operator<< here calls a virtual name(). What does this C++ program print?",
+      "code": "struct Shape {\n    virtual string name() const { return \"Shape\"; }\n    friend ostream& operator<<(ostream& o, const Shape& s) {\n        return o << s.name() << \";\";\n    }\n};\nstruct Circle : Shape { string name() const override { return \"Circle\"; } };\nstruct Square : Shape { string name() const override { return \"Square\"; } };\n\nint main() {\n    Circle c; Square q; Shape s;\n    cout << c << q << s;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Shape;Shape;Shape;",
+        "B": "Circle;Square;Shape;",
+        "C": "Circle;Square;",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "operator<< takes a const Shape&, so no slicing happens. It is not virtual itself, but it calls s.name(), which is virtual, so each object supplies its own name: Circle, Square, then Shape for the plain Shape. This is the usual way to make printing polymorphic.",
+      "why": {
+        "A": "The parameter is a reference, so the objects are not sliced into Shape.",
+        "B": "Correct: the virtual name() inside operator<< follows each real object.",
+        "C": "The plain Shape object s is printed too, as Shape;.",
+        "D": "A friend function may call a virtual member; only the friend itself cannot be virtual."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "The constructor calls a non-virtual helper, which calls a virtual function. What does this C++ program print?",
+      "code": "struct Base {\n    Base() { init(); }\n    void init() { setup(); }\n    virtual void setup() { cout << \"B\"; }\n};\nstruct Der : Base {\n    Der() { init(); }\n    void setup() override { cout << \"D\"; }\n};\n\nint main() { Der d; }",
+      "lang": "cpp",
+      "options": {
+        "A": "DD",
+        "B": "B",
+        "C": "BD",
+        "D": "DB"
+      },
+      "answer": "C",
+      "explanation": "Der d first runs Base's constructor. During it the object is only a Base (its vptr points to Base's vtable), so init() -> setup() runs Base::setup: B. Going through a helper function does not change this. Then Der's constructor runs; now the object is a Der, so init() -> setup() runs Der::setup: D. Output: BD.",
+      "why": {
+        "A": "While Base's constructor runs, the Der part does not exist yet.",
+        "B": "Der's constructor also calls init(), adding a second output.",
+        "C": "Correct: B during Base's constructor, then D during Der's constructor.",
+        "D": "Base is constructed before Der, so its output comes first."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A C++ report tool must sort rows using a comparison rule that the user picks from a menu while the program runs. Which kind of polymorphism fits this choice?",
+      "options": {
+        "A": "Compile-time: a template parameter chosen by the user from the menu",
+        "B": "Compile-time: overloads of sort() for each rule, chosen by the compiler",
+        "C": "Run-time: a static compare() in each class, picked through a base pointer",
+        "D": "Run-time: a Comparator base with virtual compare(), set from the menu"
+      },
+      "answer": "D",
+      "explanation": "The rule is only known after the user clicks, which is after compilation, so the choice must be made at run time. A Comparator base with a virtual compare(), with one derived class per rule, lets the program store whichever one the user picked and call it through a base pointer. Templates and overloads are fixed when the code is compiled.",
+      "why": {
+        "A": "Template arguments are fixed at compile time; a menu click cannot choose one.",
+        "B": "Overloads are chosen from argument types at compile time, not from user input.",
+        "C": "Static functions are never virtual, so a base pointer cannot select between them.",
+        "D": "Correct: the decision happens after compiling, so it needs run-time dispatch."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Why does a virtual call inside a C++ base-class constructor run the base version instead of the derived override?",
+      "options": {
+        "A": "While the base constructor runs, the vptr points to the base vtable, as the derived part is not built yet",
+        "B": "Constructors are compiled before the virtual functions are, so the vtable is still completely empty at that point",
+        "C": "The compiler always ignores virtual inside any member function of the class that declares it",
+        "D": "The derived override is private until the derived constructor marks it public at the end"
+      },
+      "answer": "A",
+      "explanation": "Objects are built from the base up. While Base's constructor runs, the Der members are not initialised yet, so calling Der's override could use garbage data. To prevent that, the vptr is set to Base's vtable during Base's constructor and only switched to Der's vtable when Der's constructor starts.",
+      "why": {
+        "A": "Correct: the object is treated as a Base until its derived part exists.",
+        "B": "vtables are built by the compiler in advance; they are never empty at run time.",
+        "C": "Virtual calls inside ordinary member functions are dynamic (template method pattern).",
+        "D": "Access levels are fixed at compile time and are unrelated to construction."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "score() is virtual. What does this C++ program print?",
+      "code": "struct Shape { virtual int score() const { return 100; } };\nstruct Circle : Shape { int score() const override { return 1; } };\nstruct Square : Shape { int score() const override { return 10; } };\n\nint main() {\n    Circle c; Square s;\n    const Shape* ptrs[] = { &c, &s, &s };\n    Shape vals[] = { c, s };\n    int t = 0;\n    for (const Shape* p : ptrs) t += p->score();\n    for (const Shape& v : vals) t += v.score();\n    cout << t;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "32",
+        "B": "221",
+        "C": "21",
+        "D": "500"
+      },
+      "answer": "B",
+      "explanation": "The pointer array points at the original objects, so the virtual calls give 1 + 10 + 10 = 21. The array Shape vals[] stores copies by value, so c and s are sliced into plain Shapes, and each score() returns 100: 200. Iterating by reference afterwards cannot undo the slicing. Total: 21 + 200 = 221.",
+      "why": {
+        "A": "32 assumes the by-value copies keep their types (1 + 10 for the copies).",
+        "B": "Correct: 21 from the pointers plus 200 from the two sliced copies.",
+        "C": "21 forgets to add the second loop over the copied objects.",
+        "D": "500 assumes every one of the five calls runs Shape::score."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Java code print?",
+      "code": "class A { void f(Object o) { System.out.println(\"A\"); } }\nclass B extends A { void f(String s) { System.out.println(\"B\"); } }\n\nA a = new B();\na.f(\"hi\");",
+      "lang": "java",
+      "options": {
+        "A": "B",
+        "B": "It does not compile",
+        "C": "A",
+        "D": "AB"
+      },
+      "answer": "C",
+      "explanation": "B.f(String) has a different parameter type, so it overloads rather than overrides A.f(Object). The compiler picks the method signature from the reference type A, which only has f(Object). At run time it looks for an override of f(Object) in B, finds none, and runs A's version: A.",
+      "why": {
+        "A": "f(String) is an overload in B, not visible through a reference of type A.",
+        "B": "A String is an Object, so a.f(\"hi\") compiles using f(Object).",
+        "C": "Correct: the signature f(Object) is fixed at compile time, and B never overrides it.",
+        "D": "Only one method is called."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    },
+    {
+      "id": "s05-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A C++ invoicing app must change its tax rule while running when the user switches country. Which design fits best?",
+      "options": {
+        "A": "One subclass of Calculator per country, chosen by the compiler with templates",
+        "B": "One subclass of Calculator per country, with a non-virtual calculate() in each",
+        "C": "A single Calculator with overloaded calculate() methods, one per country name",
+        "D": "Calculator holds a TaxRule* and is pointed at a different derived TaxRule object"
+      },
+      "answer": "D",
+      "explanation": "The rule must change at run time on an existing object. Holding a pointer to an abstract TaxRule with a virtual function (the strategy pattern) lets the app swap in PakistanTax, UKTax and so on without creating a new Calculator. Templates and overloads are fixed at compile time, and an object cannot change its own class after it is created.",
+      "why": {
+        "A": "Templates are resolved at compile time; the country is only known while running.",
+        "B": "An existing object cannot change its class, and non-virtual calls are not dispatched.",
+        "C": "Overloads differ by parameter types, not by a country chosen at run time.",
+        "D": "Correct: swapping the strategy object changes behaviour at run time."
+      },
+      "topic": "Polymorphism and Virtual Functions"
+    }
+  ]
+}

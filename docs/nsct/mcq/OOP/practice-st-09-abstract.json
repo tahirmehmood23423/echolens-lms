@@ -1,0 +1,1538 @@
+{
+  "course": "OOP",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s09-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which line correctly declares a pure virtual function inside a C++ class?",
+      "options": {
+        "A": "virtual void draw() const = 0;",
+        "B": "virtual void draw() const {}",
+        "C": "void draw() const = 0;",
+        "D": "virtual void draw() const = nullptr;"
+      },
+      "answer": "A",
+      "explanation": "A pure virtual function needs two things: the keyword virtual and the pure-specifier = 0 in place of a body. virtual ... {} is an ordinary virtual function with an empty body, so the class is not abstract. = 0 without virtual is a compile error, and = nullptr is not a valid pure-specifier.",
+      "why": {
+        "A": "Correct: virtual plus = 0 makes the function pure virtual.",
+        "B": "This has an (empty) body, so it is a normal virtual function and the class can still be instantiated.",
+        "C": "= 0 is only allowed on a virtual function; without virtual the compiler rejects it.",
+        "D": "The pure-specifier must be exactly = 0; nullptr is a pointer value, not a pure-specifier."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "What is the smallest number of pure virtual functions a C++ class needs in order to be abstract?",
+      "options": {
+        "A": "Zero; any class with a virtual function is abstract",
+        "B": "One",
+        "C": "All of its member functions",
+        "D": "Two, so that one is left after a child overrides the other"
+      },
+      "answer": "B",
+      "explanation": "A single pure virtual function (= 0) is enough to make a class abstract. Having ordinary virtual functions does not make a class abstract, and the class may also have normal functions and data. A class where every function is pure virtual is the special case called an interface.",
+      "why": {
+        "A": "A virtual function with a body keeps the class concrete; only = 0 makes it abstract.",
+        "B": "Correct: one pure virtual function is enough.",
+        "C": "All-pure-virtual describes an interface, which is a stricter special case of an abstract class.",
+        "D": "The count is about the class itself, not about what children override later; one is enough."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Shape is an abstract C++ class and Circle is a concrete class derived from it. After the line below, which declaration does NOT compile?",
+      "code": "Circle c(2.0);",
+      "lang": "cpp",
+      "options": {
+        "A": "Shape* p = &c;",
+        "B": "Shape& r = c;",
+        "C": "Shape s;",
+        "D": "Shape* list[3];"
+      },
+      "answer": "C",
+      "explanation": "You cannot create an object of an abstract class, so Shape s; fails. Pointers and references to an abstract class are allowed, because they only refer to an object that already exists (here a Circle). An array of Shape pointers is just three pointers, so it compiles too.",
+      "why": {
+        "A": "A Shape pointer to a Circle is allowed; this is how polymorphism works.",
+        "B": "A Shape reference bound to a Circle is allowed, just like a pointer.",
+        "C": "Correct: Shape s; tries to build an object of an abstract class.",
+        "D": "This is an array of pointers, not of Shape objects, so nothing abstract is created."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "class Shape {\nprotected:\n    string name;\npublic:\n    Shape(string n) : name(n) {}\n    virtual double area() const = 0;\n    void show() const { cout << name << \" \" << area(); }\n    virtual ~Shape() {}\n};\nclass Circle : public Shape {\n    double r;\npublic:\n    Circle(double r) : Shape(\"Circle\"), r(r) {}\n    double area() const override { return 3.14 * r * r; }\n};\nint main() {\n    Circle c(1);\n    c.show();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3.14",
+        "B": "Circle 0",
+        "C": "Compilation error",
+        "D": "Circle 3.14"
+      },
+      "answer": "D",
+      "explanation": "An abstract class may have a constructor and data. Circle's initializer list calls Shape(\"Circle\"), so name = \"Circle\". show() is a normal function in Shape, but it calls the virtual area(), which runs Circle's version: 3.14 x 1 x 1 = 3.14. So it prints Circle 3.14.",
+      "why": {
+        "A": "This assumes the abstract base constructor never runs, leaving name empty; it does run.",
+        "B": "area() is virtual, so Circle's 3.14 x 1 x 1 is used, not a zero default.",
+        "C": "Abstract classes may have constructors and data members; the code compiles.",
+        "D": "Correct: the base constructor sets name and area() gives 3.14."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "class Printable { public: virtual void print() const = 0; virtual ~Printable() {} };\nclass Saveable  { public: virtual void save() const = 0;  virtual ~Saveable() {} };\nclass Report : public Printable, public Saveable {\npublic:\n    void print() const override { cout << \"Printing \"; }\n    void save()  const override { cout << \"Saving \"; }\n};\nint main() {\n    Report r;\n    Saveable& s = r;\n    Printable& p = r;\n    s.save();\n    p.print();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Saving Printing",
+        "B": "Printing Saving",
+        "C": "Compilation error: Report has two base classes",
+        "D": "Saving"
+      },
+      "answer": "A",
+      "explanation": "Report implements two interfaces, so it can be referred to as a Saveable and as a Printable. The calls run in the order they are written in main: s.save() prints Saving, then p.print() prints Printing. The order of the base classes in the class header does not decide the output.",
+      "why": {
+        "A": "Correct: the calls run in the order s.save() then p.print().",
+        "B": "The order of the bases in the class header does not change the order of the calls.",
+        "C": "C++ allows a class to implement several interfaces; this is the usual use of multiple inheritance.",
+        "D": "p.print() also runs, so Printing is printed after Saving."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class Shape { public: virtual double area() const = 0; virtual ~Shape() {} };\nclass Square : public Shape {\n    double s;\npublic:\n    Square(double s) : s(s) {}\n    double area() const override { return s * s; }\n};\nclass Triangle : public Shape {\n    double b, h;\npublic:\n    Triangle(double b, double h) : b(b), h(h) {}\n    double area() const override { return 0.5 * b * h; }\n};\nint main() {\n    Shape* s[3] = { new Square(2), new Triangle(4, 3), new Square(1) };\n    double total = 0;\n    for (int i = 0; i < 3; i++) total += s[i]->area();\n    cout << total;\n    for (int i = 0; i < 3; i++) delete s[i];\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "17",
+        "B": "11",
+        "C": "0",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "Each pointer calls the area() of the real object. Square(2): 2 x 2 = 4. Triangle(4, 3): 0.5 x 4 x 3 = 6. Square(1): 1 x 1 = 1. Total = 4 + 6 + 1 = 11. An array of Shape pointers is legal even though Shape is abstract.",
+      "why": {
+        "A": "17 uses b x h = 12 for the triangle and forgets the 0.5.",
+        "B": "Correct: 4 + 6 + 1 = 11.",
+        "C": "Shape::area() has no body; the call goes to each object's own area(), not to a zero default.",
+        "D": "An array of pointers to an abstract class is allowed; only Shape objects are forbidden."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In C++, what is a concrete class?",
+      "options": {
+        "A": "A class with no virtual functions at all, only normal member functions",
+        "B": "A class at the top of a hierarchy that is not derived from any other",
+        "C": "A class with no pure virtual functions left, so objects can be made",
+        "D": "A class whose data members are all public so objects can be built"
+      },
+      "answer": "C",
+      "explanation": "Concrete is the opposite of abstract. A class is concrete when it has no pure virtual functions left (either it never had any, or it overrides all the ones it inherited), so you can create objects of it. It may still have virtual functions and may be derived from an abstract class.",
+      "why": {
+        "A": "A concrete class may have many virtual functions; only pure ones (= 0) make a class abstract.",
+        "B": "Position in the hierarchy does not matter; a top-level class can be abstract and a leaf concrete.",
+        "C": "Correct: concrete means instantiable, with no pure virtual functions remaining.",
+        "D": "Access level (public or private) has nothing to do with being abstract or concrete."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ program is compiled?",
+      "code": "class Shape {\npublic:\n    virtual double area() const = 0;\n    virtual double perimeter() const = 0;\n    virtual ~Shape() {}\n};\nclass Box : public Shape {\n    double s = 2;\npublic:\n    double area() const override { return s * s; }\n};\nint main() {\n    Box b;\n    cout << b.area();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 4, since perimeter() is never called by main",
+        "B": "It prints 4, but calling perimeter() later would crash at run time",
+        "C": "It fails: an abstract class may not have two pure virtual functions",
+        "D": "It fails: Box is still abstract because perimeter() is not overridden"
+      },
+      "answer": "D",
+      "explanation": "A derived class must override every pure virtual function it inherits, otherwise it is abstract too. Box overrides area() but not perimeter(), so Box is abstract and Box b; is rejected. The check is done at compile time; it does not matter that main never calls perimeter().",
+      "why": {
+        "A": "Abstractness is checked when the object is declared, not when a function is called.",
+        "B": "The compiler stops the program before it can run, so there is no run-time crash.",
+        "C": "A class may have any number of pure virtual functions; the problem is the missing override.",
+        "D": "Correct: one pure virtual function is still missing, so Box b; cannot compile."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Why does a C++ interface class such as Printable usually declare virtual ~Printable() {} ?",
+      "options": {
+        "A": "So delete through a Printable* also runs the derived class destructor",
+        "B": "So that the interface itself can be used to create objects",
+        "C": "Because a class without a destructor cannot have pure virtual functions",
+        "D": "So that every derived class is forced to write its own destructor"
+      },
+      "answer": "A",
+      "explanation": "Objects are often created as new Report and stored as Printable*. When delete is called on that pointer, the destructor is chosen through the virtual table only if the base destructor is virtual. Then ~Report() runs first, followed by ~Printable(). Without it, deleting through the base pointer is undefined behaviour.",
+      "why": {
+        "A": "Correct: a virtual destructor makes delete through the base pointer run the derived destructor.",
+        "B": "The pure virtual functions still make the class abstract; a destructor does not change that.",
+        "C": "Every class has a destructor (the compiler writes one); this is not what makes the code legal.",
+        "D": "A non-pure virtual destructor with a body forces nothing; derived classes may keep the default."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "class Counter {\nprotected:\n    int count = 0;\npublic:\n    void tick() { count++; }\n    virtual void report() const = 0;\n    virtual ~Counter() {}\n};\nclass Clicks : public Counter {\npublic:\n    void report() const override { cout << \"clicks=\" << count; }\n};\nint main() {\n    Clicks c;\n    c.tick(); c.tick(); c.tick();\n    c.report();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "clicks=0",
+        "B": "clicks=3",
+        "C": "Compilation error: abstract classes cannot hold data members",
+        "D": "clicks=1"
+      },
+      "answer": "B",
+      "explanation": "An abstract class can hold data and ordinary functions. Clicks inherits count (starting at 0) and tick(). Three calls to tick() make count 0 -> 1 -> 2 -> 3. report() is Clicks' own override and prints clicks=3.",
+      "why": {
+        "A": "There is only one count, inside the Clicks object; tick() changes that same member.",
+        "B": "Correct: count goes 0, 1, 2, 3 and report() prints it.",
+        "C": "Abstract classes may have data members and implemented functions; only objects of them are banned.",
+        "D": "tick() adds one each time and count is not reset between calls, so it ends at 3."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class Base {\npublic:\n    virtual void greet() const = 0;\n    virtual ~Base() {}\n};\nvoid Base::greet() const { cout << \"Hello\"; }\n\nclass Kid : public Base {\npublic:\n    void greet() const override { Base::greet(); cout << \" from Kid\"; }\n};\nint main() {\n    Kid k;\n    k.greet();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "from Kid",
+        "B": "Compilation error: a pure virtual function cannot have a body",
+        "C": "Hello from Kid",
+        "D": "Hello"
+      },
+      "answer": "C",
+      "explanation": "A pure virtual function may still have a body, written outside the class. Base stays abstract because of = 0, but Kid can call the body directly with Base::greet(). So Kid::greet() prints Hello and then appends from Kid.",
+      "why": {
+        "A": "The qualified call Base::greet() does run the body defined outside the class.",
+        "B": "C++ allows a body for a pure virtual function if it is defined outside the class.",
+        "C": "Correct: Base::greet() prints Hello, then Kid adds from Kid.",
+        "D": "Kid::greet() continues after the base call and also prints from Kid."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Why does this Java code not compile?",
+      "code": "interface Printable { void print(); }\nclass Report extends Printable {\n    public void print() { System.out.println(\"Printing\"); }\n}\nnew Report().print();",
+      "lang": "java",
+      "options": {
+        "A": "print() must also be declared abstract inside the Report class",
+        "B": "An interface method must have a body before it can be called",
+        "C": "Report must declare a constructor before new Report() works",
+        "D": "A class must use implements, not extends, to take on an interface"
+      },
+      "answer": "D",
+      "explanation": "In Java a class extends a class but implements an interface. Writing class Report extends Printable is rejected (no interface expected here). The fix is class Report implements Printable. Report already gives print() a public body, so nothing else is wrong.",
+      "why": {
+        "A": "Report gives print() a body, so it must not be abstract; abstract would make Report abstract.",
+        "B": "Interface methods are bodiless on purpose; the body comes from the implementing class.",
+        "C": "Java supplies a default constructor when a class declares none.",
+        "D": "Correct: the keyword for an interface is implements."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A design says: a Dog is an Animal, and a Dog can be trained (so can a Parrot and a Robot). Which C++ structure matches these two sentences?",
+      "options": {
+        "A": "Animal as an abstract class Dog derives from, and Trainable as an interface",
+        "B": "Trainable as an abstract base class holding data, and Animal as an interface",
+        "C": "Animal and Trainable as concrete classes stored as members inside Dog",
+        "D": "One Animal class with a bool trainable member and no other classes"
+      },
+      "answer": "A",
+      "explanation": "'Is-a' with shared code points to an abstract class: Dog is an Animal. 'Can-do' shared by unrelated things (a Robot is not an Animal) points to an interface: Trainable. Dog derives from Animal and also implements Trainable.",
+      "why": {
+        "A": "Correct: is-a gives the abstract class; can-do across unrelated classes gives the interface.",
+        "B": "This swaps the roles: Robot is not an Animal, so Trainable is the capability, not the base.",
+        "C": "Holding them as members is composition (has-a), which does not express is-a or can-do.",
+        "D": "A flag cannot give Robot and Parrot a common trainable type, and Robot is not an Animal."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this Python code runs?",
+      "code": "from abc import ABC, abstractmethod\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self): ...\n    @abstractmethod\n    def perimeter(self): ...\n\nclass Sq(Shape):\n    def __init__(self, s): self.s = s\n    def area(self): return self.s * self.s\n\nprint(Sq(3).area())",
+      "lang": "python",
+      "options": {
+        "A": "It prints 9, because area() is the only method that is called",
+        "B": "TypeError: Sq cannot be created while perimeter() is still abstract",
+        "C": "It prints 9, then raises an error when perimeter() is found missing",
+        "D": "NotImplementedError is raised as soon as Sq(3) is created"
+      },
+      "answer": "B",
+      "explanation": "Sq overrides area() but not perimeter(), so Sq is still abstract. Python checks this when the object is created: Sq(3) raises TypeError before area() is ever called. This is the same rule as in C++, only checked at run time instead of compile time.",
+      "why": {
+        "A": "The check happens at object creation, before any method is called.",
+        "B": "Correct: creating an object with an abstract method left raises TypeError.",
+        "C": "Nothing is printed: Sq(3) fails before area() runs.",
+        "D": "NotImplementedError is only raised if your own code raises it; ABC raises TypeError."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Why does this Java code not compile?",
+      "code": "interface Config { int MAX = 5; }\nConfig.MAX = 6;\nSystem.out.println(Config.MAX);",
+      "lang": "java",
+      "options": {
+        "A": "An interface cannot hold fields at all, so int MAX = 5 is rejected",
+        "B": "MAX must be reached through an object such as new Config() instead",
+        "C": "Interface fields are implicitly static final, so MAX is a constant",
+        "D": "MAX is private by default in an interface, so main cannot see it"
+      },
+      "answer": "C",
+      "explanation": "Every field declared in a Java interface is automatically public static final. So MAX is a constant set once to 5, and Config.MAX = 6 tries to assign to a final variable, which is a compile error. Reading Config.MAX alone would be fine.",
+      "why": {
+        "A": "Interfaces may declare constants; the error is the assignment, not the declaration.",
+        "B": "MAX is static, so it is reached by the interface name; also new Config() is illegal.",
+        "C": "Correct: the field is final, so assigning 6 to it is rejected.",
+        "D": "Interface members are public by default, not private."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ program is compiled?",
+      "code": "class Shape {\npublic:\n    virtual double area() const = 0;\n    virtual ~Shape() {}\n};\nclass Sq : public Shape {\npublic:\n    double area() const override { return 4; }\n};\nvoid show(Shape s) { cout << s.area(); }\nint main() {\n    Sq q;\n    show(q);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 4, because the real object q is passed into show()",
+        "B": "It prints 0, because only the Shape part of q gets copied into s",
+        "C": "It compiles but crashes at run time, because Shape::area() has no body",
+        "D": "It fails: a parameter cannot have the abstract type Shape by value"
+      },
+      "answer": "D",
+      "explanation": "Passing by value means building a new Shape object for the parameter s, and objects of an abstract class cannot exist. So void show(Shape s) is rejected. The fix is to pass by reference or pointer: void show(const Shape& s), which would then print 4.",
+      "why": {
+        "A": "By value copies the object; with a reference parameter it would print 4.",
+        "B": "Slicing happens with concrete bases; with an abstract base the copy is refused outright.",
+        "C": "The compiler rejects the code, so it never reaches run time.",
+        "D": "Correct: a by-value parameter would be a Shape object, which is not allowed."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In the usual C++ meaning, which statement is true of an interface but NOT of every abstract class?",
+      "options": {
+        "A": "Every member function is pure virtual and there are no data members",
+        "B": "It cannot be used to create objects directly",
+        "C": "It can be used through base-class pointers and references",
+        "D": "Derived classes must override its pure functions to become concrete"
+      },
+      "answer": "A",
+      "explanation": "All four describe an interface, but only the first one separates it from an abstract class. An abstract class needs just one pure virtual function and may also have data, constructors and implemented functions. An interface is the extreme case: all functions pure virtual and no data.",
+      "why": {
+        "A": "Correct: all-pure and no data is what makes an abstract class an interface.",
+        "B": "No abstract class can be instantiated, so this does not separate the two.",
+        "C": "Every abstract class is used through pointers and references, not only interfaces.",
+        "D": "This rule applies to every abstract class, not just interfaces."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Why does this Java code not compile, even though a C++ pure virtual function may have a body?",
+      "code": "abstract class Shape {\n    abstract double area() { return 0; }\n}\nSystem.out.println(\"ok\");",
+      "lang": "java",
+      "options": {
+        "A": "A Java abstract class cannot contain any method that returns a value",
+        "B": "A Java abstract method cannot have a body; it must end with a semicolon",
+        "C": "Abstract methods must be declared public in Java, never package-private",
+        "D": "Shape needs at least one subclass in the file before it can compile"
+      },
+      "answer": "B",
+      "explanation": "Java and C++ differ here. In C++ a pure virtual function may be given a body outside the class. In Java the keyword abstract means 'no body', so abstract double area() { ... } is a compile error. Either write abstract double area(); or drop abstract and keep the body.",
+      "why": {
+        "A": "Abstract classes may have methods with any return type, abstract or not.",
+        "B": "Correct: in Java abstract and a method body cannot go together.",
+        "C": "Abstract methods may be package-private or protected; public is not required.",
+        "D": "An abstract class compiles on its own; subclasses are not required."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which statement about this C++ class is true?",
+      "code": "class Animal {\npublic:\n    int legs = 4;\n    void eat() const { cout << \"eating\"; }\n    virtual void speak() const = 0;\n    virtual ~Animal() {}\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "It is not abstract, because it also has a data member and a normal function",
+        "B": "It is an interface, because it contains at least one pure virtual function",
+        "C": "It is abstract; a derived class inherits legs and eat() and must define speak()",
+        "D": "It is abstract, so legs and eat() are not passed on to any derived class"
+      },
+      "answer": "C",
+      "explanation": "One pure virtual function (speak) makes Animal abstract. Being abstract does not stop it from having data and normal functions, and those are inherited as usual. It is not an interface, because an interface has only pure virtual functions and no data.",
+      "why": {
+        "A": "Data and normal functions do not cancel a pure virtual function; it is still abstract.",
+        "B": "One pure function makes it abstract; an interface needs all functions pure and no data.",
+        "C": "Correct: abstract because of speak(), and legs and eat() are still inherited.",
+        "D": "Inheritance works normally; derived classes get legs and eat()."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Printable and Saveable are Java interfaces. Which class header is valid Java?",
+      "options": {
+        "A": "class Report extends Printable, Saveable",
+        "B": "class Report implements Printable implements Saveable",
+        "C": "class Report implements Printable & Saveable",
+        "D": "class Report implements Printable, Saveable"
+      },
+      "answer": "D",
+      "explanation": "A Java class lists all its interfaces after one implements keyword, separated by commas. extends is for classes (and only one class), implements may not be repeated, and & is not used in a class header.",
+      "why": {
+        "A": "extends is for a superclass, and a class may extend only one class.",
+        "B": "The implements keyword appears once; repeating it is a syntax error.",
+        "C": "& joins types only in generic bounds, not in a class header.",
+        "D": "Correct: one implements keyword, interfaces separated by commas."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class Employee {\nprotected:\n    double base;\npublic:\n    Employee(double b) : base(b) {}\n    virtual double pay() const = 0;\n    virtual ~Employee() {}\n};\nclass Manager : public Employee {\npublic:\n    Manager(double b) : Employee(b) {}\n    double pay() const override { return base + 0.2 * base; }\n};\nclass Intern : public Employee {\npublic:\n    Intern(double b) : Employee(b) {}\n    double pay() const override { return base / 2; }\n};\nint main() {\n    vector<Employee*> staff = { new Manager(100000), new Intern(40000), new Manager(50000) };\n    double total = 0;\n    for (Employee* e : staff) total += e->pay();\n    cout << total;\n    for (Employee* e : staff) delete e;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "200000",
+        "B": "170000",
+        "C": "220000",
+        "D": "2e+05"
+      },
+      "answer": "A",
+      "explanation": "Each pointer calls its own object's pay(). Manager(100000): 100000 + 20000 = 120000. Intern(40000): 40000 / 2 = 20000. Manager(50000): 50000 + 10000 = 60000. Total = 120000 + 20000 + 60000 = 200000. cout shows up to 6 significant digits, and 200000 has 6, so it is printed in full.",
+      "why": {
+        "A": "Correct: 120000 + 20000 + 60000 = 200000.",
+        "B": "170000 forgets the 20% bonus: 100000 + 20000 + 50000.",
+        "C": "220000 forgets to halve the intern pay: 120000 + 40000 + 60000.",
+        "D": "200000 fits in cout's default 6 significant digits, so no scientific notation is used."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class A {\npublic:\n    virtual void f() const = 0;\n    virtual void g() const = 0;\n    virtual ~A() {}\n};\nclass B : public A {\npublic:\n    void f() const override { cout << \"B::f \"; }\n};\nclass C : public B {\npublic:\n    void g() const override { cout << \"C::g\"; }\n};\nint main() {\n    C c;\n    A& r = c;\n    r.f();\n    r.g();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Compilation error: B is abstract, so C cannot derive from it",
+        "B": "B::f C::g",
+        "C": "Compilation error: C must override f() as well",
+        "D": "A::f C::g"
+      },
+      "answer": "B",
+      "explanation": "B overrides only f(), so B is still abstract, but a class may derive from an abstract class. C supplies g(), so C has no pure functions left and C c; is legal. Through A& r, f() runs the nearest override, B::f, and g() runs C::g.",
+      "why": {
+        "A": "Deriving from an abstract class is normal; only creating B objects is forbidden.",
+        "B": "Correct: f() comes from B and g() from C.",
+        "C": "C inherits B's f(), which already overrides A's pure f().",
+        "D": "A::f has no body; the call goes to the override B::f."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Which of these C++ classes can be used to create objects?",
+      "code": "class A { public: virtual void f() = 0; virtual ~A() {} };\nclass B : public A { public: void f() override {} virtual void g() = 0; };\nclass C : public B { public: void g() override {} };\nclass D : public C { public: void f() override {} };",
+      "lang": "cpp",
+      "options": {
+        "A": "B, C and D",
+        "B": "D only",
+        "C": "C and D only",
+        "D": "B and D only"
+      },
+      "answer": "C",
+      "explanation": "A is abstract (f pure). B overrides f but adds a new pure g, so B is still abstract. C overrides g and inherits B's f, so C has nothing pure left: concrete. D derives from concrete C and overrides f again, so D is concrete too.",
+      "why": {
+        "A": "B overrides f() but declares a new pure g(), so B is still abstract.",
+        "B": "C is already concrete; D is not the first class with no pure functions.",
+        "C": "Correct: C and D have no pure virtual functions left.",
+        "D": "B is abstract because of g(), and this leaves out C, which is concrete."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ program is compiled?",
+      "code": "class Shape {\npublic:\n    virtual double area() const = 0;\n    virtual ~Shape() {}\n};\nclass Rect : public Shape {\n    double w = 2, h = 3;\npublic:\n    double area() { return w * h; }\n};\nint main() {\n    Rect r;\n    cout << r.area();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 6, because Rect defines its own function named area()",
+        "B": "It prints 6, but a call made through a Shape* would print 0 instead",
+        "C": "It fails: a non-const member function cannot be called on the object r",
+        "D": "It fails: without const area() does not override, so Rect is abstract"
+      },
+      "answer": "D",
+      "explanation": "To override, the signature must match exactly, including const. Rect::area() is not const, so it is a new, separate function, and Shape::area() const is still pure in Rect. Rect is abstract, so Rect r; is rejected. Adding const (and override) fixes it.",
+      "why": {
+        "A": "A matching name is not enough; the const in the signature must match too.",
+        "B": "The program does not compile at all, so no call can print 0.",
+        "C": "r is not const, so a non-const function could be called on it; that is not the error.",
+        "D": "Correct: the missing const means no override, so Rect is still abstract."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "interface Greeter {\n    default String greet() { return \"Hello\"; }\n}\nclass Polite implements Greeter {\n    public String greet() { return \"Dear guest, \" + Greeter.super.greet(); }\n}\nSystem.out.println(new Polite().greet());",
+      "lang": "java",
+      "options": {
+        "A": "Dear guest, Hello",
+        "B": "Hello",
+        "C": "Dear guest, Dear guest, Hello",
+        "D": "Compilation error: a default method cannot be overridden"
+      },
+      "answer": "A",
+      "explanation": "A Java interface (since Java 8) can give a default body. Polite overrides greet(), and inside it Greeter.super.greet() calls the interface's default version, which returns Hello. So the result is \"Dear guest, \" + \"Hello\".",
+      "why": {
+        "A": "Correct: the override adds its text to the default's Hello.",
+        "B": "Polite's override runs, not the default alone, so Dear guest is added.",
+        "C": "Greeter.super.greet() calls the default body once; it does not call Polite's greet() again.",
+        "D": "Default methods may be overridden; that is their purpose."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "interface Scorer { int score(); }\ninterface Ranker { int score(); }\nclass Player implements Scorer, Ranker {\n    public int score() { return 7; }\n}\nPlayer p = new Player();\nScorer s = p;\nRanker r = p;\nSystem.out.println(s.score() + r.score());",
+      "lang": "java",
+      "options": {
+        "A": "77",
+        "B": "14",
+        "C": "Compilation error: score() is ambiguous between the two interfaces",
+        "D": "7"
+      },
+      "answer": "B",
+      "explanation": "Both interfaces only declare score() with the same signature, and one method in Player satisfies both. There is no body to clash, so it is not ambiguous. Each call returns 7, and int + int is arithmetic: 7 + 7 = 14.",
+      "why": {
+        "A": "Both operands are int, so + adds them; it would only join text with a String operand.",
+        "B": "Correct: one score() serves both interfaces, and 7 + 7 = 14.",
+        "C": "Abstract declarations with the same signature do not clash; one body satisfies both.",
+        "D": "Both calls run and their results are added, giving 14."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "interface Shape { double area(); }\nabstract class Base implements Shape {\n    String name() { return \"base\"; }\n}\nclass Sq extends Base {\n    public double area() { return 4; }\n}\nSq q = new Sq();\nSystem.out.println(q.name() + \" \" + q.area());",
+      "lang": "java",
+      "options": {
+        "A": "base 4",
+        "B": "Compilation error: Base must implement area()",
+        "C": "base 4.0",
+        "D": "Compilation error: Sq cannot extend a class that implements an interface"
+      },
+      "answer": "C",
+      "explanation": "An abstract class may implement an interface without writing its methods; the job passes to the first concrete subclass. Sq supplies area(), so new Sq() is fine. area() returns a double, so 4 is printed as 4.0, giving base 4.0.",
+      "why": {
+        "A": "area() returns double, and Java prints a double 4 as 4.0.",
+        "B": "Base is abstract, so it may leave area() to its subclasses.",
+        "C": "Correct: Sq completes the interface, and the double prints as 4.0.",
+        "D": "A class may extend a class that implements an interface; it inherits that contract."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "from abc import ABC, abstractmethod\n\nclass Base(ABC):\n    @abstractmethod\n    def greet(self):\n        return \"Hi\"\n\nclass Kid(Base):\n    def greet(self):\n        return super().greet() + \"!\"\n\nprint(Kid().greet())",
+      "lang": "python",
+      "options": {
+        "A": "TypeError, because Base.greet is abstract and cannot be called",
+        "B": "Hi",
+        "C": "None!",
+        "D": "Hi!"
+      },
+      "answer": "D",
+      "explanation": "@abstractmethod only forces subclasses to override greet(); the base body can still run. Kid overrides greet(), so Kid() can be created. super().greet() runs Base's body and returns \"Hi\", then \"!\" is added: Hi!. This matches calling Base::greet() on a C++ pure virtual function with a body.",
+      "why": {
+        "A": "Abstract only blocks creating Base objects; calling the body through super() is fine.",
+        "B": "Kid's override adds ! to the base result.",
+        "C": "The abstract method's body runs and returns Hi, not None.",
+        "D": "Correct: the abstract body returns Hi and Kid adds !."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A game has several enemy types. All share health and a takeDamage() function, but each attacks in its own way. Enemies and unrelated classes such as Settings must also be written to a save file. Which C++ design fits best?",
+      "options": {
+        "A": "Abstract Enemy (health, takeDamage(), pure attack()) plus a Saveable interface",
+        "B": "One Saveable abstract class holding health, inherited by enemies and by Settings",
+        "C": "A concrete Enemy class whose attack() uses a switch on an attackType string",
+        "D": "A Saveable interface only, with health and takeDamage() copied into each enemy"
+      },
+      "answer": "A",
+      "explanation": "Enemies share data and code (health, takeDamage) but differ in one behaviour (attack), which is the job of an abstract class with a pure virtual function. Saving is a capability shared by unrelated classes (Settings is not an Enemy), which is the job of an interface. Enemy can implement Saveable, and so can Settings.",
+      "why": {
+        "A": "Correct: shared code goes in the abstract class, the cross-cutting capability in an interface.",
+        "B": "Settings has no health; putting enemy data in Saveable mixes is-a with can-do.",
+        "C": "A switch must be edited for every new enemy, which polymorphism is meant to avoid.",
+        "D": "Copying health and takeDamage() into every class repeats code the abstract class would share."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "What is the main problem in this C++ design?",
+      "code": "class Logger {\npublic:\n    virtual void log(const string& msg) = 0;\n};\nclass FileLogger : public Logger {\n    FILE* f;\npublic:\n    FileLogger() { f = fopen(\"app.log\", \"w\"); }\n    ~FileLogger() { fclose(f); }\n    void log(const string& msg) override { fputs(msg.c_str(), f); }\n};\n// elsewhere:\nLogger* lg = new FileLogger();\nlg->log(\"start\");\ndelete lg;",
+      "lang": "cpp",
+      "options": {
+        "A": "Logger needs a constructor before FileLogger can call fopen() safely",
+        "B": "Logger has no virtual destructor, so delete lg may skip ~FileLogger()",
+        "C": "An abstract class cannot be used as the type of a pointer such as lg",
+        "D": "log() must have a body in Logger because it is called through lg"
+      },
+      "answer": "B",
+      "explanation": "The object is deleted through a Logger*. Because ~Logger() is not virtual, the standard says this is undefined behaviour; in practice ~FileLogger() is usually skipped and the file is never closed. Adding virtual ~Logger() {} to the interface fixes it.",
+      "why": {
+        "A": "The compiler gives Logger a default constructor; FileLogger's constructor works as written.",
+        "B": "Correct: without a virtual destructor, deleting through the interface pointer is unsafe.",
+        "C": "Pointers to abstract classes are allowed and are the normal way to use them.",
+        "D": "The call is dispatched to FileLogger::log(); the pure function needs no body."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class IFoo {\npublic:\n    virtual void run() = 0;\n    virtual ~IFoo() = 0;\n};\nIFoo::~IFoo() { cout << \"~IFoo\"; }\n\nclass Foo : public IFoo {\npublic:\n    void run() override { cout << \"run \"; }\n    ~Foo() { cout << \"~Foo \"; }\n};\nint main() {\n    IFoo* p = new Foo;\n    p->run();\n    delete p;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "run ~IFoo ~Foo",
+        "B": "run ~Foo",
+        "C": "run ~Foo ~IFoo",
+        "D": "Compilation error: a pure virtual destructor cannot have a body"
+      },
+      "answer": "C",
+      "explanation": "The destructor is virtual, so delete p starts with ~Foo(). Destruction goes from derived to base, so ~IFoo() runs next. A pure virtual destructor must have a body, exactly because it is always called after the derived destructor. Output: run ~Foo ~IFoo.",
+      "why": {
+        "A": "Destructors run in the reverse order of constructors: derived first, base last.",
+        "B": "The base destructor always runs after the derived one, even when it is pure.",
+        "C": "Correct: derived destructor first, then the base destructor.",
+        "D": "A pure virtual destructor not only may but must have a body."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Dog must become a concrete C++ class. How many functions must Dog itself override (not counting the destructor)?",
+      "code": "class Animal {\npublic:\n    virtual void eat() = 0;\n    virtual void sleep() = 0;\n    virtual void speak() = 0;\n    virtual ~Animal() {}\n};\nclass Pet : public Animal {\npublic:\n    void sleep() override {}\n    virtual void play() = 0;\n};\nclass Dog : public Pet {\n    // which functions must Dog define?\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "2: eat() and speak()",
+        "B": "4: eat(), sleep(), speak() and play()",
+        "C": "1: play() only",
+        "D": "3: eat(), speak() and play()"
+      },
+      "answer": "D",
+      "explanation": "Count what is still pure when Dog starts. From Animal: eat, sleep, speak (3). Pet overrides sleep, leaving eat and speak, and adds a new pure play. So Dog inherits 2 + 1 = 3 pure functions and must override all three to be concrete.",
+      "why": {
+        "A": "This forgets that Pet adds a new pure function, play().",
+        "B": "sleep() is already overridden in Pet, and Dog inherits that override.",
+        "C": "eat() and speak() from Animal are still pure; Pet did not override them.",
+        "D": "Correct: eat and speak are left from Animal, and play is new in Pet."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class Plugin {\npublic:\n    virtual string name() const = 0;\n    virtual int version() const { return 1; }\n    virtual ~Plugin() {}\n};\nclass Zip : public Plugin {\npublic:\n    string name() const override { return \"zip\"; }\n};\nclass Pdf : public Plugin {\npublic:\n    string name() const override { return \"pdf\"; }\n    int version() const override { return 3; }\n};\nint main() {\n    Plugin* p[2] = { new Zip, new Pdf };\n    for (Plugin* x : p) cout << x->name() << x->version() << \" \";\n    for (Plugin* x : p) delete x;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "zip1 pdf3",
+        "B": "zip0 pdf3",
+        "C": "zip1 pdf1",
+        "D": "Compilation error: Zip must override version()"
+      },
+      "answer": "A",
+      "explanation": "Only name() is pure, so each plugin must write it. version() is an ordinary virtual function with a default body returning 1. Zip keeps the default (1); Pdf overrides it (3). So the loop prints zip1 then pdf3.",
+      "why": {
+        "A": "Correct: Zip uses the default version 1, Pdf its own 3.",
+        "B": "version() has a default body returning 1, not 0.",
+        "C": "version() is virtual, so Pdf's override returning 3 is used.",
+        "D": "Only pure functions must be overridden; version() has a body."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "abstract class Shape { abstract double area(); }\nShape s = new Shape() {\n    double area() { return 5; }\n};\nSystem.out.println(s.area());",
+      "lang": "java",
+      "options": {
+        "A": "5",
+        "B": "5.0",
+        "C": "Compilation error: Shape is abstract and cannot be used with new",
+        "D": "0.0"
+      },
+      "answer": "B",
+      "explanation": "new Shape() { ... } does not create a Shape object. It defines an unnamed (anonymous) subclass of Shape that supplies area(), and creates an object of that subclass. area() returns a double, so 5 prints as 5.0.",
+      "why": {
+        "A": "area() returns double, so Java prints 5.0, not 5.",
+        "B": "Correct: the anonymous subclass returns 5, printed as the double 5.0.",
+        "C": "The braces make an anonymous concrete subclass, which may be created.",
+        "D": "The anonymous class's area() returns 5; there is no zero default."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Why is it usually safe for a C++ class to inherit from several interfaces, while inheriting from several classes that hold data can cause trouble?",
+      "options": {
+        "A": "Interfaces are resolved at compile time, so they have no virtual table",
+        "B": "The compiler merges abstract base classes into one single base class",
+        "C": "Interfaces hold no data, so there is no duplicated state to clash",
+        "D": "A derived class may override the functions of only one interface"
+      },
+      "answer": "C",
+      "explanation": "The trouble with multiple inheritance comes from state: two bases may each carry a member with the same name, or a shared grandparent's data may be copied twice (the diamond problem). Interfaces have only pure virtual functions and no data, so there is nothing to duplicate or make ambiguous.",
+      "why": {
+        "A": "Interface calls are dispatched at run time through a virtual table, like any virtual call.",
+        "B": "Each base stays a separate subobject; the compiler does not merge them.",
+        "C": "Correct: with no data in the bases, there is no duplicate or ambiguous state.",
+        "D": "A class may override the functions of every interface it implements."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Why does this Java code not compile?",
+      "code": "abstract final class Shape {\n    abstract double area();\n}\nSystem.out.println(\"ok\");",
+      "lang": "java",
+      "options": {
+        "A": "A final class is not allowed to contain any methods at all",
+        "B": "An abstract class must be declared public in Java source",
+        "C": "The method area() must be declared final like its class",
+        "D": "abstract needs subclasses, but final forbids any subclass"
+      },
+      "answer": "D",
+      "explanation": "abstract means the class is incomplete and must be finished by a subclass. final means no class may extend it. Together they would make a class that can never be used, so Java rejects the combination as illegal.",
+      "why": {
+        "A": "Final classes may have methods; they just cannot be extended.",
+        "B": "Abstract classes may have any access; public is not required.",
+        "C": "area() is abstract, and an abstract method cannot also be final.",
+        "D": "Correct: abstract and final contradict each other."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class Readable {\npublic:\n    virtual int read() const = 0;\n    virtual ~Readable() {}\n};\nclass Stream : public Readable {\npublic:\n    virtual int write() const = 0;\n};\nclass File : public Stream {\npublic:\n    int read()  const override { return 3; }\n    int write() const override { return 4; }\n};\nint main() {\n    File f;\n    Readable& r = f;\n    Stream& s = f;\n    cout << r.read() + s.write() + s.read();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "10",
+        "B": "7",
+        "C": "Compilation error: read() is not a member of Stream",
+        "D": "Compilation error: Stream is abstract, so s cannot refer to f"
+      },
+      "answer": "A",
+      "explanation": "Stream inherits read() from Readable and adds write(), so a Stream reference can call both. File overrides both, so it is concrete. r.read() = 3, s.write() = 4, s.read() = 3. Total 3 + 4 + 3 = 10.",
+      "why": {
+        "A": "Correct: 3 + 4 + 3 = 10.",
+        "B": "7 counts read() only once; s.read() is called as well.",
+        "C": "Stream inherits read() from Readable, so s.read() is legal.",
+        "D": "A reference to an abstract class is allowed; it refers to the concrete File."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class Shape {\npublic:\n    virtual void print(ostream& os) const = 0;\n    virtual ~Shape() {}\n};\nostream& operator<<(ostream& os, const Shape& s) { s.print(os); return os; }\n\nclass Pt : public Shape {\n    int x, y;\npublic:\n    Pt(int x, int y) : x(x), y(y) {}\n    void print(ostream& os) const override { os << \"(\" << x << \",\" << y << \")\"; }\n};\nint main() {\n    Pt a(1, 2), b(3, 4);\n    cout << a << b;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Compilation error: operator<< cannot take an abstract Shape",
+        "B": "(1,2)(3,4)",
+        "C": "(3,4)(1,2)",
+        "D": "Compilation error: Pt needs its own operator<<"
+      },
+      "answer": "B",
+      "explanation": "operator<< takes a const Shape&, and a reference to an abstract class is allowed. Inside, s.print(os) is a virtual call, so it runs Pt::print. One operator therefore works for every derived class. cout << a << b runs left to right: (1,2) then (3,4).",
+      "why": {
+        "A": "The parameter is a reference, which is allowed for an abstract class.",
+        "B": "Correct: each Pt prints itself through the virtual print().",
+        "C": "Chained << runs left to right, so a is printed before b.",
+        "D": "Pt binds to const Shape&, so the single base operator is enough."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "from abc import ABC, abstractmethod\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self): ...\n    @abstractmethod\n    def perimeter(self): ...\n\nclass Sq(Shape):\n    def area(self): return 4\n\nprint(sorted(Shape.__abstractmethods__), sorted(Sq.__abstractmethods__))",
+      "lang": "python",
+      "options": {
+        "A": "['area', 'perimeter'] []",
+        "B": "['area', 'perimeter'] ['area', 'perimeter']",
+        "C": "['area', 'perimeter'] ['perimeter']",
+        "D": "TypeError"
+      },
+      "answer": "C",
+      "explanation": "Python records the names of the methods that are still abstract in __abstractmethods__. Shape has both area and perimeter. Sq overrides area, so only perimeter is left, which means Sq is still abstract. No object is created, so no TypeError is raised.",
+      "why": {
+        "A": "Sq overrides area() only; perimeter() is still abstract.",
+        "B": "Overriding area() removes it from Sq's set of abstract methods.",
+        "C": "Correct: Sq still lacks perimeter, so only that name is left.",
+        "D": "TypeError comes only when an object is created; this code creates none."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt2-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which change turns this abstract C++ class into an interface in the classic sense?",
+      "code": "class Shape {\n    string name;\npublic:\n    Shape(string n) : name(n) {}\n    string getName() const { return name; }\n    virtual double area() const = 0;\n    virtual ~Shape() {}\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "Make getName() pure virtual as well, but keep name and the constructor",
+        "B": "Write the keyword interface in front of class Shape instead",
+        "C": "Make area() a normal function with an empty body like getName()",
+        "D": "Keep only area() and the virtual destructor; drop name and getName()"
+      },
+      "answer": "D",
+      "explanation": "A classic C++ interface has only pure virtual functions (plus a virtual destructor) and no data. Shape is abstract but holds data (name), a constructor and an implemented function. Removing those (perhaps into a separate base class) leaves a pure contract.",
+      "why": {
+        "A": "The data member name would remain, and interfaces hold no data.",
+        "B": "C++ has no interface keyword; the form of the class makes it an interface.",
+        "C": "Removing the only pure function makes Shape concrete, the opposite of an interface.",
+        "D": "Correct: no data and only pure virtual functions is the interface form."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "class Base {\npublic:\n    Base() { cout << name() << \" \"; }\n    virtual string name() const { return \"Base\"; }\n    virtual double area() const = 0;\n    virtual ~Base() {}\n};\nclass Derived : public Base {\npublic:\n    string name() const override { return \"Derived\"; }\n    double area() const override { return 1; }\n};\nint main() {\n    Derived d;\n    cout << d.name();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Base Derived",
+        "B": "Derived Derived",
+        "C": "Compilation error: an abstract class cannot have a constructor",
+        "D": "Base Base"
+      },
+      "answer": "A",
+      "explanation": "While Base's constructor runs, the Derived part does not exist yet, so a virtual call inside it uses Base's own version: Base. After construction, d.name() uses the override: Derived. (Calling a pure virtual function this way would be undefined, which is why name() here has a body.)",
+      "why": {
+        "A": "Correct: Base during construction, Derived afterwards.",
+        "B": "In C++ the derived override is not used during the base constructor (Java behaves differently).",
+        "C": "Abstract classes may have constructors; they run when a derived object is built.",
+        "D": "After construction the object is a full Derived, so d.name() uses the override."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Java code print?",
+      "code": "abstract class Base {\n    Base() { System.out.print(describe() + \" \"); }\n    abstract String describe();\n}\nclass Box extends Base {\n    int size = 5;\n    String describe() { return \"Box\" + size; }\n}\nBox b = new Box();\nSystem.out.println(b.describe());",
+      "lang": "java",
+      "options": {
+        "A": "Box5 Box5",
+        "B": "Box0 Box5",
+        "C": "Compilation error: a constructor cannot call an abstract method",
+        "D": "Box0 Box0"
+      },
+      "answer": "B",
+      "explanation": "Unlike C++, Java calls the subclass override even from the base constructor. But Box's field initializer (size = 5) runs only after Base() finishes, so during that call size still has its default 0: Box0. Later b.describe() sees size = 5: Box5.",
+      "why": {
+        "A": "size = 5 is assigned after the base constructor returns, so the first call sees 0.",
+        "B": "Correct: the override runs early and sees size = 0, then later size = 5.",
+        "C": "Java allows the call and dispatches to Box's describe().",
+        "D": "By the time b.describe() is called, size has been set to 5."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "On a typical 64-bit system with g++, what does this C++ program print?",
+      "code": "class Printable {\npublic:\n    virtual void print() const = 0;\n    virtual ~Printable() {}\n};\nint main() {\n    cout << sizeof(Printable);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0",
+        "B": "1",
+        "C": "8",
+        "D": "Compilation error: sizeof cannot be used on an abstract class"
+      },
+      "answer": "C",
+      "explanation": "An interface has no data members, but because it has virtual functions every object carries a hidden pointer to the virtual table (vptr). On a 64-bit system a pointer takes 8 bytes, so sizeof(Printable) is 8. sizeof only needs the type's layout, so it works on abstract classes.",
+      "why": {
+        "A": "No complete object has size 0 in C++, and the vptr adds bytes anyway.",
+        "B": "1 byte is the size of an empty class without virtual functions; virtuals add the vptr.",
+        "C": "Correct: the hidden vptr takes 8 bytes on a 64-bit system.",
+        "D": "sizeof works on abstract types; only creating objects is forbidden."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "class Printable { public: virtual void print() const = 0; virtual ~Printable() {} };\nclass Saveable  { public: virtual void save()  const = 0; virtual ~Saveable()  {} };\nclass Report : public Printable, public Saveable {\npublic:\n    void print() const override { cout << \"P\"; }\n    void save()  const override { cout << \"S\"; }\n};\nclass Memo : public Printable {\npublic:\n    void print() const override { cout << \"M\"; }\n};\nint main() {\n    Printable* items[2] = { new Report, new Memo };\n    for (Printable* p : items) {\n        p->print();\n        if (Saveable* s = dynamic_cast<Saveable*>(p)) s->save();\n    }\n    for (Printable* p : items) delete p;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "PSMS",
+        "B": "PM",
+        "C": "Compilation error: cannot cast between unrelated interfaces",
+        "D": "PSM"
+      },
+      "answer": "D",
+      "explanation": "dynamic_cast checks the real object at run time. The Report object also implements Saveable, so the cast from Printable* to Saveable* (a cross-cast) succeeds and S is printed. The Memo object does not implement Saveable, so the cast gives nullptr and save() is skipped. Output: P S M.",
+      "why": {
+        "A": "The cast returns nullptr for Memo, so no second S is printed.",
+        "B": "The Report object really is a Saveable, so its cast succeeds and S is printed.",
+        "C": "dynamic_cast may cross between bases of a polymorphic class; it compiles.",
+        "D": "Correct: only the Report object passes the cast, giving P, S, M."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code print?",
+      "code": "from abc import abstractmethod\n\nclass Shape:\n    @abstractmethod\n    def area(self): ...\n\ns = Shape()\nprint(s.area())",
+      "lang": "python",
+      "options": {
+        "A": "None",
+        "B": "TypeError: Can't instantiate abstract class Shape",
+        "C": "Ellipsis",
+        "D": "NotImplementedError"
+      },
+      "answer": "A",
+      "explanation": "@abstractmethod is enforced only for classes whose metaclass is ABCMeta, which you get by inheriting from ABC. Shape does not inherit from ABC, so the decorator has no effect and Shape() is created. area()'s body is just ..., an expression statement, so the function returns None.",
+      "why": {
+        "A": "Correct: without ABC the class is not abstract, and the body returns None.",
+        "B": "The TypeError check needs class Shape(ABC); here the decorator is ignored.",
+        "C": "... is evaluated as a statement but not returned, so the result is None.",
+        "D": "Nothing raises NotImplementedError; the body does not raise anything."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Inside a Java abstract class, which method declaration compiles?",
+      "options": {
+        "A": "private abstract void draw();",
+        "B": "protected abstract void draw();",
+        "C": "static abstract void draw();",
+        "D": "final abstract void draw();"
+      },
+      "answer": "B",
+      "explanation": "An abstract method must be overridden by a subclass, so anything that blocks overriding is illegal with it. private methods are not inherited, static methods are not overridden, and final methods cannot be overridden. protected (or public, or package access) lets subclasses override it, so it compiles.",
+      "why": {
+        "A": "private methods are not visible to subclasses, so they could never be implemented.",
+        "B": "Correct: protected allows subclasses to override the method.",
+        "C": "static methods belong to the class and are not overridden, so static abstract is illegal.",
+        "D": "final forbids overriding, which contradicts abstract."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Java code print?",
+      "code": "interface Hello { default String hi() { return \"I\"; } }\nclass Parent { public String hi() { return \"P\"; } }\nclass Child extends Parent implements Hello { }\nSystem.out.println(new Child().hi());",
+      "lang": "java",
+      "options": {
+        "A": "I",
+        "B": "Compilation error: hi() comes from both Parent and Hello",
+        "C": "P",
+        "D": "PI"
+      },
+      "answer": "C",
+      "explanation": "Java's rule is 'class wins': a method inherited from a superclass takes priority over an interface default method with the same signature. Child gets hi() from Parent, so it returns P. A conflict error happens only between two interface defaults.",
+      "why": {
+        "A": "The default is used only when no class in the chain supplies hi().",
+        "B": "There is no conflict; class methods win over interface defaults.",
+        "C": "Correct: the superclass method beats the interface default.",
+        "D": "Only one hi() runs, so the results are not joined."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "What happens when this C++ program is compiled?",
+      "code": "class Printable {\npublic:\n    int id = 1;\n    virtual void print() const = 0;\n    virtual ~Printable() {}\n};\nclass Saveable {\npublic:\n    int id = 2;\n    virtual void save() const = 0;\n    virtual ~Saveable() {}\n};\nclass Report : public Printable, public Saveable {\npublic:\n    void print() const override {}\n    void save()  const override {}\n};\nint main() {\n    Report r;\n    cout << r.id;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 1, the id from the first base class in the list",
+        "B": "It prints 2, because the later base hides the earlier id",
+        "C": "It fails: a class may not derive from two abstract classes",
+        "D": "It fails: r.id is ambiguous, because each base has its own id"
+      },
+      "answer": "D",
+      "explanation": "Report contains two separate id members, one in each base subobject. r.id does not say which one, so the compiler reports an ambiguous member. You would have to write r.Printable::id. This is exactly why interfaces should hold no data.",
+      "why": {
+        "A": "Base order does not pick a winner for a member name; the access is ambiguous.",
+        "B": "Neither base hides the other; both ids exist side by side.",
+        "C": "Deriving from two abstract classes is allowed; the clash is only the id data.",
+        "D": "Correct: two members called id make the plain name r.id ambiguous."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "The compiler reports an error only at the line Rect r;, far from the real mistake. Which single change makes the compiler point at the typo itself?",
+      "code": "class Shape {\npublic:\n    virtual double area() const = 0;\n    virtual ~Shape() {}\n};\nclass Rect : public Shape {\n    double w = 2, h = 5;\npublic:\n    double aera() const { return w * h; }   // typo\n};\nint main() {\n    Rect r;   // error reported here\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Write override after aera() const in Rect",
+        "B": "Make aera() virtual, so the compiler links it to area()",
+        "C": "Remove = 0 from Shape::area() so Rect is no longer abstract",
+        "D": "Declare r as a Shape* pointer instead of a Rect object"
+      },
+      "answer": "A",
+      "explanation": "Without override, aera() is just a new function, Rect quietly stays abstract, and the error only shows up where an object is made. With override, the compiler checks that aera() really overrides a base function; it does not, so the error is reported on that line. Then the typo is easy to fix.",
+      "why": {
+        "A": "Correct: override makes the compiler check the function against the base.",
+        "B": "virtual on aera() makes a new virtual function; names must match to override.",
+        "C": "This hides the bug: area() would then quietly give a default result for Rect.",
+        "D": "This avoids the error message but leaves area() unimplemented in Rect."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A C++ base class Vehicle has no pure virtual functions, but nobody should be able to write Vehicle v; while derived classes Car and Bus must still work. Which choice does this?",
+      "options": {
+        "A": "Make Vehicle's constructor private",
+        "B": "Make Vehicle's constructor protected",
+        "C": "Make Vehicle's destructor virtual",
+        "D": "Declare every Vehicle function const"
+      },
+      "answer": "B",
+      "explanation": "A protected constructor can be called by derived class constructors (Car and Bus) but not by outside code, so Vehicle v; fails while Car c; works. A private constructor would block Car and Bus too. A virtual destructor or const functions do not stop objects being created.",
+      "why": {
+        "A": "A private constructor also blocks Car and Bus, whose constructors must call it.",
+        "B": "Correct: derived classes can call a protected constructor, outsiders cannot.",
+        "C": "A virtual destructor helps with delete through a base pointer, not with creation.",
+        "D": "const functions change what may be modified, not whether objects can be created."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A program must keep many different shapes in one C++ container. Shape is abstract; Circle and Rect derive from it. Which declaration compiles and does this?",
+      "options": {
+        "A": "vector<Shape> v(3);",
+        "B": "Shape arr[3];",
+        "C": "vector<unique_ptr<Shape>> v;",
+        "D": "Shape v[] = { Circle(1), Rect(2, 3) };"
+      },
+      "answer": "C",
+      "explanation": "A container of abstract objects would need Shape objects, which cannot exist. So vector<Shape> v(3), Shape arr[3] and an array of Shape copies are all rejected. Storing (smart) pointers works: each element points to a real Circle or Rect, and virtual calls go to the right class.",
+      "why": {
+        "A": "vector<Shape> v(3) must build three Shape objects, which is impossible.",
+        "B": "An array of Shape needs Shape objects, which an abstract class cannot have.",
+        "C": "Correct: pointers to Shape may point to any concrete shape.",
+        "D": "This tries to copy each shape into a Shape object, which is not allowed."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Why does this Java code not compile?",
+      "code": "interface MathUtil {\n    static int twice(int x) { return 2 * x; }\n}\nclass Calc implements MathUtil { }\nSystem.out.println(Calc.twice(4));",
+      "lang": "java",
+      "options": {
+        "A": "Calc must override twice() because Calc implements MathUtil",
+        "B": "It does compile and prints 8, since Calc inherits twice() as usual",
+        "C": "An interface may not contain a static method with a body",
+        "D": "Static interface methods are not inherited; use MathUtil.twice(4)"
+      },
+      "answer": "D",
+      "explanation": "Since Java 8 an interface may have static methods with bodies, but unlike class static methods they are not inherited by implementing classes. They must be called through the interface name: MathUtil.twice(4) would print 8. Calc.twice(4) is a compile error.",
+      "why": {
+        "A": "Static methods are not overridden, and Calc has nothing abstract to implement.",
+        "B": "Static interface methods are not inherited, so Calc.twice is not found.",
+        "C": "Since Java 8 static methods with bodies are allowed in interfaces.",
+        "D": "Correct: interface static methods belong only to the interface name."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class Shape {\npublic:\n    static int made;\n    Shape() { made++; }\n    virtual double area() const = 0;\n    virtual ~Shape() {}\n};\nint Shape::made = 0;\nclass Circle : public Shape { public: double area() const override { return 3; } };\nclass Rect   : public Shape { public: double area() const override { return 2; } };\nint main() {\n    Circle a, b;\n    Rect c;\n    Shape* p = &a;\n    cout << Shape::made;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "0",
+        "C": "4",
+        "D": "Compilation error: an abstract class cannot have static members"
+      },
+      "answer": "A",
+      "explanation": "Every Circle or Rect object runs the Shape constructor first, so made goes 0 -> 1 (a) -> 2 (b) -> 3 (c). Shape* p = &a only points at an existing object; no constructor runs. Static members are allowed in abstract classes.",
+      "why": {
+        "A": "Correct: three derived objects each ran Shape(), so made is 3.",
+        "B": "The abstract base constructor does run for every derived object.",
+        "C": "A pointer creates no object, so p does not add to the count.",
+        "D": "Abstract classes may have static data members and functions."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Python has no interface keyword. What does this Python code print?",
+      "code": "class Pdf:\n    def export(self): return \"pdf\"\n\nclass Csv:\n    def export(self): return \"csv\"\n\nclass Photo:\n    pass\n\nout = []\nfor item in [Pdf(), Csv(), Photo()]:\n    if hasattr(item, \"export\"):\n        out.append(item.export())\nprint(len(out), out[-1])",
+      "lang": "python",
+      "options": {
+        "A": "3 csv",
+        "B": "2 csv",
+        "C": "TypeError: Pdf and Csv share no common base class",
+        "D": "2 pdf"
+      },
+      "answer": "B",
+      "explanation": "Python uses duck typing: any object that has an export() method can be used as an 'exporter', with no shared base class or declared interface. Pdf and Csv have export(), Photo does not, so out = ['pdf', 'csv']. len(out) is 2 and out[-1] is the last item, csv.",
+      "why": {
+        "A": "Photo has no export(), so hasattr() is False and it is skipped.",
+        "B": "Correct: two objects have export(), and the last one added is csv.",
+        "C": "Python does not need a common base class or interface to call a method.",
+        "D": "out[-1] is the last element, csv; pdf is out[0]."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "class Task {\npublic:\n    void run() const { cout << \"start-\"; work(); cout << \"-end\"; }\n    virtual ~Task() {}\nprivate:\n    virtual void work() const = 0;\n};\nclass Backup : public Task {\nprivate:\n    void work() const override { cout << \"copy\"; }\n};\nint main() {\n    Backup b;\n    const Task& t = b;\n    t.run();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "start--end",
+        "B": "Compilation error: a private virtual function cannot be overridden",
+        "C": "start-copy-end",
+        "D": "Compilation error: run() cannot call the private work()"
+      },
+      "answer": "C",
+      "explanation": "This is the non-virtual interface idea: a public non-virtual run() fixes the steps and calls a private pure virtual work(). Access rules do not stop overriding, so Backup may override a private virtual. run() is a Task member, so it may call work(), and the virtual call goes to Backup::work: start-copy-end.",
+      "why": {
+        "A": "work() is pure in Task, so the call goes to Backup's copy, not to an empty body.",
+        "B": "Overriding depends on the signature, not on access; private virtuals can be overridden.",
+        "C": "Correct: run() calls the private virtual, which dispatches to Backup.",
+        "D": "run() is a member of Task, so it may call Task's own private work()."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "class Shape {\npublic:\n    string describe() const { return \"shape:\" + to_string(sides()); }\n    virtual int sides() const = 0;\n    virtual ~Shape() {}\n};\nclass Tri : public Shape {\npublic:\n    string describe() const { return \"tri\"; }\n    int sides() const override { return 3; }\n};\nint main() {\n    Tri t;\n    Shape& s = t;\n    cout << s.describe() << \" \" << t.describe();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "tri tri",
+        "B": "shape:0 tri",
+        "C": "Compilation error: Tri::describe() hides a base function",
+        "D": "shape:3 tri"
+      },
+      "answer": "D",
+      "explanation": "describe() is not virtual, so the call is chosen by the type of the expression: s.describe() runs Shape::describe, and t.describe() runs Tri::describe. Inside Shape::describe, sides() is virtual, so it runs Tri::sides and gives 3. Output: shape:3 tri.",
+      "why": {
+        "A": "describe() is not virtual, so a Shape& calls Shape's version.",
+        "B": "sides() is virtual and pure, so it calls Tri's version returning 3.",
+        "C": "Hiding a non-virtual base function is legal (compilers may only warn).",
+        "D": "Correct: non-virtual describe() follows the reference type; virtual sides() follows the object."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A team is choosing between an abstract class with shared code and an interface (pure abstract class). Which requirement, on its own, makes the interface the better choice?",
+      "options": {
+        "A": "Some implementing classes already derive from another base",
+        "B": "Every subclass runs exactly the same validate() routine",
+        "C": "Each subclass needs a protected id field set by a constructor",
+        "D": "Subclasses should inherit a ready-made default describe() text"
+      },
+      "answer": "A",
+      "explanation": "An interface carries no state, so a class can implement it alongside its existing base without clashes; that suits classes that already have a parent. The other three requirements all ask for shared code or data (validate(), an id field, a default describe()), which is what an abstract class provides.",
+      "why": {
+        "A": "Correct: an interface can be added to classes that already have a base.",
+        "B": "Shared code is a reason for an abstract class, not an interface.",
+        "C": "A shared field and constructor need an abstract class; interfaces hold no data.",
+        "D": "A default implementation is shared code, which belongs in an abstract class."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class Shape { public: virtual string kind() const = 0; virtual ~Shape() {} };\nclass Poly : public Shape {\npublic:\n    string kind() const { return \"poly\"; }\n};\nclass Square : public Poly {\npublic:\n    string kind() const { return \"square\"; }\n};\nint main() {\n    Square sq;\n    Shape& s = sq;\n    Poly& p = sq;\n    cout << s.kind() << \" \" << p.kind();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "square poly",
+        "B": "square square",
+        "C": "poly poly",
+        "D": "Compilation error: Poly must write virtual before kind()"
+      },
+      "answer": "B",
+      "explanation": "Once a function is virtual in a base class, every function with the same signature in derived classes is virtual too, even without the keyword. So Poly::kind overrides the pure Shape::kind, and Square::kind overrides Poly's. Both references refer to a Square, so both calls print square.",
+      "why": {
+        "A": "Poly::kind is virtual (inherited), so a Poly& still calls Square's override.",
+        "B": "Correct: kind() stays virtual down the hierarchy, so both calls reach Square.",
+        "C": "The object is a Square, and its own override is chosen through both references.",
+        "D": "The keyword virtual is optional in derived classes; the function is virtual anyway."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "In this C++ code, Circle's override is private (class members are private by default). Which statement about lines A and B is true?",
+      "code": "class Shape {\npublic:\n    virtual double area() const = 0;\n    virtual ~Shape() {}\n};\nclass Circle : public Shape {\n    double area() const override { return 3.14; }\n};\nint main() {\n    Circle c;\n    Shape& s = c;\n    cout << s.area();   // line A\n    cout << c.area();   // line B\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Both compile, because area() was public in Shape and stays public",
+        "B": "A fails, B compiles, because s cannot reach a private override",
+        "C": "A compiles, B fails: access depends on the static type in the call",
+        "D": "Both fail, because Circle made area() private for every caller"
+      },
+      "answer": "C",
+      "explanation": "Access is checked at compile time against the type used in the call. In line A that type is Shape, where area() is public, so it compiles and at run time dispatches to Circle::area (3.14). In line B the type is Circle, where area() is private, so it is rejected.",
+      "why": {
+        "A": "Circle redeclared area() as private, so a call through a Circle is refused.",
+        "B": "It is the other way round: the Shape reference sees a public function.",
+        "C": "Correct: Shape's public area() allows line A; Circle's private area() blocks line B.",
+        "D": "Through a Shape& the public base declaration is checked, so line A is fine."
+      },
+      "topic": "Abstract classes and interfaces"
+    },
+    {
+      "id": "s09-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A teammate proposes changing Shape's virtual double area() const = 0; into virtual double area() const { return 0; } so that new shapes 'just work'. What is the main thing lost?",
+      "options": {
+        "A": "Shape* pointers can no longer call area() polymorphically at run time",
+        "B": "Derived classes can no longer override area() with their own formula",
+        "C": "Shape objects still cannot be created, so the change has no effect at all",
+        "D": "Forgotten area() overrides are no longer caught; they silently return 0"
+      },
+      "answer": "D",
+      "explanation": "The = 0 is a contract checked by the compiler: any shape that forgets area() stays abstract and cannot be created. With a default body, Shape becomes concrete (Shape s; compiles), and a new shape that forgets area() compiles and quietly returns 0, a bug found only at run time.",
+      "why": {
+        "A": "area() stays virtual, so calls through Shape* are still dispatched at run time.",
+        "B": "A virtual function with a body can still be overridden normally.",
+        "C": "With no pure functions left Shape becomes concrete, so Shape objects can be made.",
+        "D": "Correct: the compile-time check disappears and mistakes give 0 at run time."
+      },
+      "topic": "Abstract classes and interfaces"
+    }
+  ]
+}

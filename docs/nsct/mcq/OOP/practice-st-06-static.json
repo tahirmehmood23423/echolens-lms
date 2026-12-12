@@ -1,0 +1,1532 @@
+{
+  "course": "OOP",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s06-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A C++ class Student has a static data member totalStudents. The program has created 40 Student objects. How many copies of totalStudents are in memory?",
+      "options": {
+        "A": "One, shared by all 40 objects",
+        "B": "40, one inside each object",
+        "C": "41, one per object plus a master",
+        "D": "None until a static function runs"
+      },
+      "answer": "A",
+      "explanation": "A static data member belongs to the class, not to any object. The class has exactly one copy, whether there are 0, 40 or 4,000 objects. Every object that reads totalStudents reads that same single variable.",
+      "why": {
+        "A": "Correct: static means one shared copy per class.",
+        "B": "One copy per object is how a normal (non-static) member works.",
+        "C": "There is no extra master copy; the single class copy is the only one.",
+        "D": "The static member exists from program start; no call is needed to create it."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "class Pen {\npublic:\n    static int made;\n    Pen() { made++; }\n};\nint Pen::made = 0;\nint main() {\n    Pen box[5];\n    Pen extra;\n    cout << Pen::made;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "6",
+        "C": "1",
+        "D": "2"
+      },
+      "answer": "B",
+      "explanation": "An array of 5 objects calls the constructor 5 times, one per element, so made goes 1, 2, 3, 4, 5. Pen extra calls it once more, giving 6. All six constructor calls add to the same shared made.",
+      "why": {
+        "A": "5 forgets that extra is also a Pen and runs the constructor too.",
+        "B": "Correct: 5 array elements plus 1 more object is 6 constructor calls.",
+        "C": "1 treats made as a per-object member that starts fresh each time.",
+        "D": "2 counts the array as a single object instead of five."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In C++ before C++17, where must the non-const static data member declared as static int count; inside class Counter be defined?",
+      "options": {
+        "A": "Inside the constructor, with the line count = 0;",
+        "B": "Inside main, before the first object is created",
+        "C": "Once, outside the class: int Counter::count = 0;",
+        "D": "In every .cpp file that includes the class header"
+      },
+      "answer": "C",
+      "explanation": "The line inside the class only declares count. Memory for it is allocated by one definition at file scope, outside the class: int Counter::count = 0;. It must appear exactly once in the whole program, so it goes in one .cpp file.",
+      "why": {
+        "A": "Assigning in the constructor would reset count for every new object, and it is still not a definition.",
+        "B": "A statement inside main cannot define a class member; it must be at file scope.",
+        "C": "Correct: one definition at file scope allocates the shared variable.",
+        "D": "Defining it in several files gives a multiple-definition linker error."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "class Shop {\n    static int visitors;\npublic:\n    static void enter() { visitors++; }\n    static int total() { return visitors; }\n};\nint Shop::visitors = 10;\nint main() {\n    Shop::enter();\n    Shop::enter();\n    cout << Shop::total();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "2",
+        "B": "10",
+        "C": "Compilation error",
+        "D": "12"
+      },
+      "answer": "D",
+      "explanation": "visitors starts at 10 from its definition. Static functions are called with Class::name(), no object needed. Each enter() adds 1: 10 -> 11 -> 12. total() returns 12.",
+      "why": {
+        "A": "2 ignores the starting value 10 given in the definition.",
+        "B": "10 assumes enter() did not change the shared value.",
+        "C": "Calling static functions without an object is legal C++.",
+        "D": "Correct: 10 + 1 + 1 = 12."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Why can a C++ static member function not use the this pointer?",
+      "options": {
+        "A": "It is not called on an object, so there is no object for this to point to",
+        "B": "this is private inside static functions and can be used only by friends",
+        "C": "this points to the class there, so it must be written as Class::this",
+        "D": "Static functions run before main starts, while this is still null"
+      },
+      "answer": "A",
+      "explanation": "this holds the address of the object a member function was called on. A static function is called as Class::f() with no object at all, so the compiler passes no hidden this pointer. That is also why it cannot use non-static members directly.",
+      "why": {
+        "A": "Correct: no calling object means no this pointer.",
+        "B": "this is not an access-controlled member; friendship has nothing to do with it.",
+        "C": "Class::this is not valid syntax; a class has no this.",
+        "D": "Static functions run whenever they are called, including from main."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "void ring() {\n    static int calls = 0;\n    int local = 0;\n    calls++;\n    local++;\n    cout << calls << local << \" \";\n}\nint main() { ring(); ring(); ring(); }",
+      "lang": "cpp",
+      "options": {
+        "A": "11 11 11",
+        "B": "11 21 31",
+        "C": "11 22 33",
+        "D": "01 11 21"
+      },
+      "answer": "B",
+      "explanation": "calls is a static local: it is set to 0 only once and keeps its value between calls, so it prints 1, 2, 3. local is a normal local: it is created and set to 0 on every call, so it is always 1. Output: 11 21 31.",
+      "why": {
+        "A": "This treats calls as a normal local that resets on every call.",
+        "B": "Correct: calls grows 1, 2, 3 while local is always 1.",
+        "C": "This treats local as static too; it is re-created as 0 each call.",
+        "D": "Both variables are incremented before printing, so neither shows 0."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "On a typical system with 4-byte int, what does this C++ code print?",
+      "code": "struct Point {\n    int x, y;\n    static int table[100];\n};\nint main() { cout << sizeof(Point); }",
+      "lang": "cpp",
+      "options": {
+        "A": "408",
+        "B": "12",
+        "C": "8",
+        "D": "400"
+      },
+      "answer": "C",
+      "explanation": "sizeof an object counts only the data stored inside each object. x and y take 4 + 4 = 8 bytes. The static array lives once, outside every object, so its 400 bytes are not part of sizeof(Point).",
+      "why": {
+        "A": "408 wrongly adds the static array's 400 bytes to every object.",
+        "B": "12 counts the static array as if it were one extra int or pointer.",
+        "C": "Correct: only the two non-static ints are inside each object.",
+        "D": "400 is the size of the static array alone, not of a Point."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which statement about C++ static data members is true?",
+      "options": {
+        "A": "They are created when the first object of the class is made",
+        "B": "Each object gets its own copy, all set to the same value",
+        "C": "They are destroyed when the last object of the class dies",
+        "D": "They exist even before any object of the class is created"
+      },
+      "answer": "D",
+      "explanation": "A static data member has static storage: it is created when the program starts and lives until the program ends. It does not depend on objects at all, which is why Class::member works with zero objects.",
+      "why": {
+        "A": "No object is needed; it already exists before the first constructor runs.",
+        "B": "Copies per object describe non-static members; static has one copy.",
+        "C": "It lives until the program ends, not until the last object goes.",
+        "D": "Correct: its lifetime is the whole program, independent of objects."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Guest {\npublic:\n    static int inside;\n    Guest()  { inside++; }\n    ~Guest() { inside--; }\n};\nint Guest::inside = 0;\nint main() {\n    for (int i = 0; i < 3; i++) {\n        Guest g;\n        cout << Guest::inside << \" \";\n    }\n    cout << Guest::inside;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1 1 1 0",
+        "B": "1 2 3 3",
+        "C": "1 2 3 0",
+        "D": "0 0 0 0"
+      },
+      "answer": "A",
+      "explanation": "g is created at the start of each loop pass (inside becomes 1) and destroyed at the end of that pass (inside goes back to 0). So every pass prints 1. After the loop no Guest exists, so it prints 0.",
+      "why": {
+        "A": "Correct: each g lives for one pass only, so the count is 1 then back to 0.",
+        "B": "This forgets that g is destroyed at the end of every loop pass.",
+        "C": "The objects never pile up; each one dies before the next is made.",
+        "D": "The print happens while g is alive, so the count is 1, not 0."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Why does this C++ class fail to compile?",
+      "code": "class Timer {\n    int seconds = 0;\npublic:\n    void tick() { seconds++; }\n    static void tickAll() { tick(); }\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "tick must be declared after tickAll, because order matters inside a class",
+        "B": "tickAll is static, so it has no object to call the non-static tick on",
+        "C": "A static member function is not allowed to be public in C++",
+        "D": "A void function cannot call another void function in its body"
+      },
+      "answer": "B",
+      "explanation": "tick() is a non-static function, so it needs an object (a this pointer) to work on. tickAll() is static and has no this, so the bare call tick() has nothing to call it on. Passing an object in, as in static void tickAll(Timer& t) { t.tick(); }, would compile.",
+      "why": {
+        "A": "Inside a class body, members can be used before or after their declaration.",
+        "B": "Correct: a static function cannot call a non-static member without an object.",
+        "C": "Static functions can have any access level, including public.",
+        "D": "Calling a void function from another function is completely normal."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Class Counter has a public static int getCount(), and main has the object Counter c;. Which calls compile in C++?",
+      "options": {
+        "A": "Only Counter::getCount(), never through c",
+        "B": "Only c.getCount(), since a call needs an object",
+        "C": "Both Counter::getCount() and c.getCount()",
+        "D": "Only Counter.getCount(), with a dot after the class"
+      },
+      "answer": "C",
+      "explanation": "A static function is normally called with the class name and the scope operator: Counter::getCount(). C++ also lets you call it through an object, c.getCount(); the object is only used to find the class and is not passed as this. Counter.getCount() is Java syntax and does not compile in C++.",
+      "why": {
+        "A": "C++ allows the object form too; the object is simply ignored.",
+        "B": "Static functions do not need an object, so the class form works.",
+        "C": "Correct: both forms are legal; the class form is clearer.",
+        "D": "A dot after a class name is Java style; C++ uses Counter::."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Score {\npublic:\n    static int best;\n};\nint Score::best;\nint main() { cout << Score::best; }",
+      "lang": "cpp",
+      "options": {
+        "A": "A garbage value",
+        "B": "Compilation error",
+        "C": "Linker error",
+        "D": "0"
+      },
+      "answer": "D",
+      "explanation": "int Score::best; is a full definition with no initialiser. Variables with static storage (globals and static members) are zero-initialised before the program starts, so best is 0. Only normal local variables start with garbage.",
+      "why": {
+        "A": "Garbage values belong to uninitialised local variables, not static ones.",
+        "B": "A definition without an initialiser is legal.",
+        "C": "The member is defined, so the linker finds it.",
+        "D": "Correct: static storage is zero-initialised when no value is given."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In util.cpp, a free function (not in any class) is written as static int helper() { ... }. What does static mean here?",
+      "options": {
+        "A": "helper can be called only from code inside util.cpp",
+        "B": "helper keeps its local variables between calls",
+        "C": "helper can be called without creating an object",
+        "D": "helper is shared by all objects of every class"
+      },
+      "answer": "A",
+      "explanation": "On a function or global variable at file scope, static gives internal linkage: the name is visible only inside that one source file. Other .cpp files cannot call it, and they may even define their own helper without a clash.",
+      "why": {
+        "A": "Correct: static at file scope limits the name to its own file.",
+        "B": "Keeping values between calls is what a static local variable does.",
+        "C": "Calling without an object describes a static member function.",
+        "D": "helper is not a class member at all, so objects do not come into it."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Order {\n    static int nextId;\npublic:\n    int id;\n    Order() { id = ++nextId; }\n    static int last() { return nextId; }\n};\nint Order::nextId = 100;\nint main() {\n    Order a, b, c;\n    cout << b.id << \" \" << Order::last();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "101 103",
+        "B": "102 103",
+        "C": "102 102",
+        "D": "101 102"
+      },
+      "answer": "B",
+      "explanation": "++nextId adds 1 first and then gives the new value. a gets 101, b gets 102, c gets 103, and nextId is left at 103. So b.id is 102 and last() returns 103.",
+      "why": {
+        "A": "101 is a's id; b is the second object created.",
+        "B": "Correct: b is the second object (102) and nextId ends at 103.",
+        "C": "nextId moved on to 103 when c was created.",
+        "D": "This uses post-increment values; ++nextId gives the new value."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++17 code print?",
+      "code": "class Hit {\npublic:\n    static inline int n = 5;\n    Hit() { n += 2; }\n};\nint main() {\n    Hit a, b;\n    cout << Hit::n;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "7",
+        "C": "9",
+        "D": "Linker error: Hit::n is not defined"
+      },
+      "answer": "C",
+      "explanation": "Since C++17, static inline int n = 5; both declares and defines n inside the class, so no outside definition is needed. n starts at 5 and each of the two constructors adds 2: 5 + 2 + 2 = 9.",
+      "why": {
+        "A": "5 ignores the two constructor calls.",
+        "B": "7 counts only one object; a and b both run the constructor.",
+        "C": "Correct: 5 plus 2 for each of the two objects is 9.",
+        "D": "inline makes the in-class line a full definition in C++17."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A Car class stores the plate number, the colour, and a road-tax rate that is the same for every car and changes once a year. Which field should be a static member?",
+      "options": {
+        "A": "The plate number, since it never changes",
+        "B": "The colour, since many cars share a colour",
+        "C": "All three, to keep each Car object small",
+        "D": "The tax rate, as one value applies to all cars"
+      },
+      "answer": "D",
+      "explanation": "Make a field static when there is one value for the whole class. The tax rate is the same for all cars, so one shared copy is right, and changing it once updates every car. Plate and colour describe each car separately, so each object needs its own.",
+      "why": {
+        "A": "Never changing does not make it shared; each car has a different plate.",
+        "B": "Many cars sharing a colour is coincidence; each car still has its own.",
+        "C": "Static plate and colour would force every car to have the same ones.",
+        "D": "Correct: one shared value for every car is exactly what static is for."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Bell {\npublic:\n    int ring() {\n        static int times = 0;\n        return ++times;\n    }\n};\nint main() {\n    Bell a, b;\n    a.ring();\n    b.ring();\n    cout << a.ring();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "2",
+        "C": "1",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "A static local variable inside a member function exists once for the whole program, not once per object. a.ring() makes times 1, b.ring() makes it 2, and the third call, through a, makes it 3.",
+      "why": {
+        "A": "Correct: all three calls share one times, so it reaches 3.",
+        "B": "2 assumes each object has its own times (a would be 2).",
+        "C": "1 treats times as a normal local that resets every call.",
+        "D": "Static locals are allowed inside member functions."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Why does this C++ class fail to compile?",
+      "code": "class Meter {\n    static int reading;\npublic:\n    static int get() const { return reading; }\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "reading must be public before a const function is allowed to read it",
+        "B": "const protects the calling object, and a static function has no object",
+        "C": "A const member function must return a reference, not a plain int",
+        "D": "get must be defined outside the class when it is marked const"
+      },
+      "answer": "B",
+      "explanation": "A const after a member function means 'this function will not change *this'. A static function has no this, so there is nothing for const to protect, and C++ forbids static member functions from being const (or virtual).",
+      "why": {
+        "A": "Member functions can read private members whatever their access level.",
+        "B": "Correct: static functions cannot be const because they have no this.",
+        "C": "const member functions can return any type, including int.",
+        "D": "Where the body is written has nothing to do with this error."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "class Club {\npublic:\n    static int members;\n    void join() { this->members++; }\n};\nint Club::members = 0;\nint main() {\n    Club x, y;\n    x.join();\n    y.join();\n    x.join();\n    cout << y.members;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "Compilation error"
+      },
+      "answer": "C",
+      "explanation": "A non-static function can use static members, even through this->. All three join() calls change the one shared members, so it ends at 3, and reading it through y gives that same 3.",
+      "why": {
+        "A": "1 counts only y's own call, as if members were per object.",
+        "B": "2 counts only x's calls; y joined once too, and the counter is shared.",
+        "C": "Correct: three joins on one shared counter give 3.",
+        "D": "this->members is legal; non-static functions may use static members."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Java code print?",
+      "code": "class Animal {\n    static int count = 0;\n    Animal() { count++; }\n}\nclass Dog extends Animal { }\npublic class Main {\n    public static void main(String[] args) {\n        new Dog(); new Animal(); new Dog();\n        System.out.println(Dog.count + \" \" + Animal.count);\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "2 1",
+        "B": "2 3",
+        "C": "3 1",
+        "D": "3 3"
+      },
+      "answer": "D",
+      "explanation": "Dog has no count of its own; Dog.count is just another name for Animal.count. Every new Dog runs Animal's constructor first, so all three objects add to the same counter: 3. Both names print 3.",
+      "why": {
+        "A": "This gives each class its own count; a subclass shares the parent's static.",
+        "B": "Dog.count is the same variable as Animal.count, so it cannot be 2.",
+        "C": "A Dog constructor always calls the Animal constructor, which adds 1.",
+        "D": "Correct: one shared static, increased by all three constructors."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "class Doc {\npublic:\n    static int open;\n    Doc()  { open++; }\n    ~Doc() { open--; }\n};\nint Doc::open = 0;\nvoid show(Doc d) { cout << Doc::open << \" \"; }\nint main() {\n    Doc a;\n    show(a);\n    cout << Doc::open;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1 0",
+        "B": "2 1",
+        "C": "1 1",
+        "D": "2 0"
+      },
+      "answer": "A",
+      "explanation": "a is built with Doc(), so open = 1. Passing by value makes the copy d with the compiler's copy constructor, which does not run open++, so show prints 1. When show returns, d is destroyed and ~Doc() runs open--, giving 0, although a is still alive.",
+      "why": {
+        "A": "Correct: the copy skips open++ but its destructor still runs open--.",
+        "B": "2 1 assumes the copy constructor also adds 1; the default one does not.",
+        "C": "1 1 forgets that d's destructor runs when show returns.",
+        "D": "The copy is never counted, so open never reaches 2."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In the Doc class above (constructor does open++, destructor does open--), passing a Doc by value makes open wrong. What is the right fix?",
+      "options": {
+        "A": "Remove the destructor so that open never goes down",
+        "B": "Add Doc(const Doc&) { open++; } so copies are counted",
+        "C": "Make open a non-static member of each Doc object",
+        "D": "Make show a static function so no copy is made"
+      },
+      "answer": "B",
+      "explanation": "Every way of creating an object must do open++ and every destruction does open--. The default copy constructor creates an object without open++. Writing a copy constructor that adds 1 balances the destructor: with it, the program prints 2 1.",
+      "why": {
+        "A": "Without open-- the counter only grows and cannot show live objects.",
+        "B": "Correct: counting copies balances the destructor's open--.",
+        "C": "A per-object counter cannot count how many objects exist.",
+        "D": "show is a free function; static does not stop pass-by-value copying."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Task {\npublic:\n    static int live;\n    Task()  { live++; }\n    ~Task() { live--; }\n};\nint Task::live = 0;\nint main() {\n    Task* p = new Task[4];\n    Task* q = new Task;\n    delete[] p;\n    cout << Task::live;\n    delete q;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "0",
+        "C": "1",
+        "D": "4"
+      },
+      "answer": "C",
+      "explanation": "new Task[4] runs the constructor 4 times and new Task once: live = 5. delete[] p runs the destructor for all 4 array elements: live = 1. The print happens before delete q, so it shows 1.",
+      "why": {
+        "A": "5 forgets that delete[] p destroys the four array objects.",
+        "B": "0 would need delete q to run before the print.",
+        "C": "Correct: 5 created, 4 destroyed by delete[], so 1 is still alive.",
+        "D": "4 swaps the roles: it is the array that was deleted, not q."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Shape {\npublic:\n    static int total;\n    Shape() { total++; }\n};\nint Shape::total = 0;\nclass Circle : public Shape { };\nclass Square : public Shape { };\nint main() {\n    Circle c1, c2;\n    Square s;\n    Shape sh;\n    cout << Circle::total << \" \" << Square::total;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "2 1",
+        "B": "3 3",
+        "C": "2 3",
+        "D": "4 4"
+      },
+      "answer": "D",
+      "explanation": "Circle and Square inherit total but do not get their own copies: there is one Shape::total. Building any Circle or Square runs Shape() first, so all four objects add 1: total = 4, whichever class name is used to read it.",
+      "why": {
+        "A": "This gives each derived class its own counter; they share Shape's.",
+        "B": "3 leaves out the plain Shape object sh, which also runs Shape().",
+        "C": "Circle::total and Square::total name the same variable, so they match.",
+        "D": "Correct: one shared total, increased by all four constructors."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "class Base {\npublic:\n    static int n;\n    Base() { n++; }\n};\nint Base::n = 0;\nclass Child : public Base {\npublic:\n    static int n;\n    Child() { n++; }\n};\nint Child::n = 0;\nint main() {\n    Child a, b;\n    Base c;\n    cout << Base::n << \" \" << Child::n;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3 2",
+        "B": "1 2",
+        "C": "3 0",
+        "D": "5 5"
+      },
+      "answer": "A",
+      "explanation": "Child declares its own static n, which hides Base::n inside Child. Each Child object first runs Base(), adding 1 to Base::n, then Child(), adding 1 to Child::n. Two Child objects give Base::n = 2 and Child::n = 2; the Base object c adds 1 more to Base::n, so 3 2.",
+      "why": {
+        "A": "Correct: Base::n counts all 3 objects, Child::n counts the 2 Child objects.",
+        "B": "1 2 forgets that every Child constructor runs Base() first.",
+        "C": "Child() increments Child::n, because the name n finds Child's own member.",
+        "D": "There are two separate variables here, not one shared counter."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Account {\n    double balance;\npublic:\n    Account(double b) : balance(b) {}\n    static void addBonus(Account& a, double x) { a.balance += x; }\n    double get() const { return balance; }\n};\nint main() {\n    Account acc(500);\n    Account::addBonus(acc, 50);\n    cout << acc.get();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "500",
+        "B": "550",
+        "C": "50",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "A static function has no this, but it can still reach non-static members through an object it is given. addBonus is a member of Account, so it may also touch the private balance. acc.balance becomes 500 + 50 = 550.",
+      "why": {
+        "A": "a is a reference, so the change reaches acc itself, not a copy.",
+        "B": "Correct: the bonus is added through the object parameter a.",
+        "C": "50 is only the bonus; it is added to the existing 500.",
+        "D": "Using a non-static member through an object is allowed in a static function."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int first(int x) {\n    static int saved = x;\n    return saved;\n}\nint main() {\n    int a = first(5);\n    int b = first(9);\n    cout << a << \" \" << b;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5 9",
+        "B": "0 9",
+        "C": "5 5",
+        "D": "9 9"
+      },
+      "answer": "C",
+      "explanation": "A static local is initialised only the first time control reaches its line. On the first call saved = 5. On the second call the initialisation is skipped, so saved is still 5 and 9 is ignored.",
+      "why": {
+        "A": "5 9 treats saved as re-initialised on every call.",
+        "B": "The first call does run the initialiser with x = 5, so it is not 0.",
+        "C": "Correct: the initialiser runs once, on the first call.",
+        "D": "The later value 9 never replaces the first one."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "On a typical system, what does this C++ code print?",
+      "code": "class Config {\npublic:\n    static int port;\n    static double rate;\n    static int get() { return port; }\n};\nint main() { cout << sizeof(Config); }",
+      "lang": "cpp",
+      "options": {
+        "A": "0",
+        "B": "12",
+        "C": "16",
+        "D": "1"
+      },
+      "answer": "D",
+      "explanation": "Static members and member functions are not stored in objects, so Config has no per-object data. C++ still gives every object a size of at least 1 byte, so that two different objects always have different addresses.",
+      "why": {
+        "A": "C++ never allows an object of size 0.",
+        "B": "12 adds the two static members (4 + 8), which live outside the object.",
+        "C": "16 is 12 padded to 8 bytes; static members are not in the object at all.",
+        "D": "Correct: an empty class still has size 1 so objects get distinct addresses."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A Pixel class has two non-static float fields (4 bytes each) and a static lookup table of 256 doubles (8 bytes each). A program creates 10,000 Pixel objects. How much memory do the objects and the table use in total (ignore padding)?",
+      "options": {
+        "A": "82,048 bytes",
+        "B": "20,560,000 bytes",
+        "C": "80,000 bytes",
+        "D": "2,056 bytes"
+      },
+      "answer": "A",
+      "explanation": "Each object holds only its two floats: 8 bytes x 10,000 = 80,000 bytes. The static table exists once: 256 x 8 = 2,048 bytes. Total = 80,000 + 2,048 = 82,048 bytes.",
+      "why": {
+        "A": "Correct: 80,000 bytes of objects plus one 2,048-byte table.",
+        "B": "This puts a copy of the table in every object: 10,000 x 2,056.",
+        "C": "80,000 bytes forgets the table, which still takes memory once.",
+        "D": "2,056 bytes is one object plus the table, not 10,000 objects."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In a game, every Enemy must use one difficulty multiplier that the settings menu can change during play, even before any Enemy exists. Which C++ design fits best?",
+      "options": {
+        "A": "A non-static member that each Enemy constructor sets to the default",
+        "B": "A private static member with public static get and set functions",
+        "C": "A static local variable declared inside the Enemy constructor",
+        "D": "A const non-static member initialised to the starting multiplier"
+      },
+      "answer": "B",
+      "explanation": "One value for the whole class means static. Making it private with static get/set functions keeps control over changes, and static functions can be called as Enemy::setMultiplier(x) when there are no Enemy objects yet.",
+      "why": {
+        "A": "Per-object copies would each need updating when the menu changes the value.",
+        "B": "Correct: one shared value, reachable with no objects, with controlled access.",
+        "C": "A local inside the constructor cannot be reached by the settings menu.",
+        "D": "const cannot change during play, and per-object copies are not shared."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "class Parent {\n    static String who() { return \"Parent\"; }\n}\nclass Child extends Parent {\n    static String who() { return \"Child\"; }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Parent p = new Child();\n        System.out.println(p.who());\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "Child",
+        "B": "ParentChild",
+        "C": "Parent",
+        "D": "Compilation error"
+      },
+      "answer": "C",
+      "explanation": "Static methods are not overridden in Java; a subclass static method only hides the parent one. A static call is chosen at compile time from the declared type of the reference, which is Parent, so Parent.who() runs even though the object is a Child.",
+      "why": {
+        "A": "Child would be right for an instance method, which uses dynamic dispatch.",
+        "B": "Only one method is called; nothing joins the two strings.",
+        "C": "Correct: static calls use the declared type Parent, not the object's type.",
+        "D": "A subclass may declare a static method with the same signature (hiding)."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "int visits(int n) {\n    static int count = 0;\n    count++;\n    if (n > 0) visits(n - 1);\n    return count;\n}\nint main() {\n    int a = visits(3);\n    int b = visits(1);\n    cout << a << \" \" << b;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "4 2",
+        "B": "1 1",
+        "C": "3 5",
+        "D": "4 6"
+      },
+      "answer": "D",
+      "explanation": "All recursive calls share one count. visits(3) calls itself for n = 3, 2, 1, 0: four calls, count = 4, and the outer call returns 4. visits(1) adds calls for n = 1 and n = 0: count = 6.",
+      "why": {
+        "A": "4 2 resets count for the second top-level call; static never resets.",
+        "B": "1 1 treats count as a fresh local in every call.",
+        "C": "This misses the n = 0 call, which also runs count++.",
+        "D": "Correct: 4 calls the first time, then 2 more, without resetting."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when you build and run this C++ code?",
+      "code": "class Vault {\n    static int code;\npublic:\n    static int hint() { return code % 10; }\n};\nint Vault::code = 4721;\nint main() {\n    cout << Vault::hint() << \" \" << Vault::code;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Compilation error: code is private",
+        "B": "It prints 1 4721",
+        "C": "It prints 1 1",
+        "D": "Linker error: Vault::code is undefined"
+      },
+      "answer": "A",
+      "explanation": "Static members follow the usual access rules. Defining int Vault::code = 4721; outside the class is allowed even for a private member, and hint() may read it. But main is not a member, so Vault::code in main is an access error and the program does not compile.",
+      "why": {
+        "A": "Correct: main cannot read a private member, static or not.",
+        "B": "This would be the output only if code were public.",
+        "C": "hint() returns 1, but the second value is code itself, which main cannot read.",
+        "D": "The definition line is present, so the linker would find code."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when you compile this C++ code?",
+      "code": "class Bank {\npublic:\n    static double rate;\n};\nstatic double Bank::rate = 0.05;\nint main() { cout << Bank::rate; }",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints 0.05, since the definition is correct",
+        "B": "Compilation error: static is repeated in the outside definition",
+        "C": "It prints 0, since static members start at zero",
+        "D": "Linker error: undefined reference to Bank::rate"
+      },
+      "answer": "B",
+      "explanation": "The keyword static is written only on the declaration inside the class. The definition outside must be double Bank::rate = 0.05; without static. Writing static there is a compile error ('may not be used when defining a static data member').",
+      "why": {
+        "A": "The program would print 0.05 only after removing the extra static.",
+        "B": "Correct: static must not appear on the out-of-class definition.",
+        "C": "Zero is the default only when no initialiser is given, and this does not compile anyway.",
+        "D": "The error is found by the compiler before linking starts."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct Logger {\n    Logger() { cout << \"L \"; }\n};\nclass App {\npublic:\n    static Logger log;\n};\nLogger App::log;\nint main() {\n    cout << \"M \";\n    App a, b;\n    cout << \"E\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "M L E",
+        "B": "M L L E",
+        "C": "L M E",
+        "D": "M E"
+      },
+      "answer": "C",
+      "explanation": "App::log is a static data member, so it has static storage and is built when the program starts, before main runs: L is printed first. Creating a and b does not create any Logger, because log is not inside the objects. Then M and E are printed.",
+      "why": {
+        "A": "Static data members are not built lazily when the first object appears.",
+        "B": "Objects do not contain the static member, so no Logger is built per object.",
+        "C": "Correct: the static member is built before main, and only once.",
+        "D": "The Logger is built, before main, so its L is printed."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct Pool {\n    Pool() { cout << \"P \"; }\n};\nPool& getPool() {\n    static Pool p;\n    return p;\n}\nint main() {\n    cout << \"M \";\n    getPool();\n    getPool();\n    cout << \"E\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "P M E",
+        "B": "M P P E",
+        "C": "M E",
+        "D": "M P E"
+      },
+      "answer": "D",
+      "explanation": "A static local object is built the first time control passes through its declaration, not at program start. The first getPool() call builds p and prints P. The second call finds p already built and just returns it.",
+      "why": {
+        "A": "Before main is when static data members are built, not static locals.",
+        "B": "The second call reuses the existing object; it is not built again.",
+        "C": "The first call does build p, so P is printed once.",
+        "D": "Correct: built on the first call only."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "class Player {\n    int score;\npublic:\n    static int best;\n    Player(int s) : score(s) {\n        if (s > best) best = s;\n    }\n};\nint Player::best = 0;\nint main() {\n    Player a(40), b(75), c(60);\n    cout << Player::best;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "75",
+        "B": "60",
+        "C": "40",
+        "D": "175"
+      },
+      "answer": "A",
+      "explanation": "best is shared, so each constructor compares its own score with the best so far. 40 > 0 makes best 40, 75 > 40 makes it 75, and 60 > 75 is false, so best stays 75.",
+      "why": {
+        "A": "Correct: best keeps the highest score seen across all objects.",
+        "B": "60 is the last score, but it is lower than 75, so it does not replace it.",
+        "C": "40 is only the first score; later objects update the shared best.",
+        "D": "175 adds scores together; the code keeps the maximum, not a sum."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Java code print?",
+      "code": "class Box {\n    static int count = 7;\n}\npublic class Main {\n    public static void main(String[] args) {\n        Box b = null;\n        System.out.println(b.count);\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "NullPointerException",
+        "B": "7",
+        "C": "0",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "For a static field, Java uses only the declared type of the reference: b.count is compiled as Box.count. The object is never looked at, so a null reference does not cause an exception, and it prints 7. (It is legal but bad style.)",
+      "why": {
+        "A": "An exception would happen for an instance field; static access ignores the object.",
+        "B": "Correct: b.count means Box.count, so the null value is never used.",
+        "C": "count is initialised to 7, so it is not the default 0.",
+        "D": "b is initialised (to null), so the code compiles."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "int main() {\n    int total = 0;\n    for (int i = 0; i < 4; i++) {\n        static int s = 10;\n        s += i;\n        total += s;\n    }\n    cout << total;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "46",
+        "B": "16",
+        "C": "50",
+        "D": "40"
+      },
+      "answer": "C",
+      "explanation": "s is static, so it is set to 10 only once and keeps growing. Pass by pass: s = 10, 11, 13, 16, and total = 10, 21, 34, 50. A normal local would be reset to 10 each pass (10 + 11 + 12 + 13 = 46).",
+      "why": {
+        "A": "46 resets s to 10 on every pass, as a normal local would.",
+        "B": "16 is the final value of s, not the total.",
+        "C": "Correct: s keeps growing: 10 + 11 + 13 + 16 = 50.",
+        "D": "40 just adds 10 four times, ignoring s += i."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "Counter's constructor does count++ on a static count and nothing ever decreases it. Test A creates two Counters; test B, run next in the same test program, creates one and expects getCount() == 1. B fails, but passes when run alone. Why?",
+      "options": {
+        "A": "Static members reset only in a release build",
+        "B": "Test B builds a different kind of Counter object",
+        "C": "getCount() returns a copy that each test sees apart",
+        "D": "count lives for the whole program, so B starts at 2"
+      },
+      "answer": "D",
+      "explanation": "A static member is not reset between tests; it lives for the whole run of the test program. After test A, count is 2, so B sees 3 instead of 1. Fixes: give Counter a static reset() for tests, or avoid hidden static state.",
+      "why": {
+        "A": "Build type does not reset static variables; nothing does except the program restarting.",
+        "B": "Both tests use the same class, which has one shared count.",
+        "C": "Returning a copy of an int does not give each test its own counter.",
+        "D": "Correct: static state carries over from test A into test B."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "template <typename T>\nclass Box {\npublic:\n    static int made;\n    Box() { made++; }\n};\ntemplate <typename T> int Box<T>::made = 0;\nint main() {\n    Box<int> a, b;\n    Box<double> c;\n    Box<int> d;\n    cout << Box<int>::made << \" \" << Box<double>::made;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3 1",
+        "B": "4 4",
+        "C": "3 3",
+        "D": "1 1"
+      },
+      "answer": "A",
+      "explanation": "Each template instantiation is a separate class, and each class has its own static members. Box<int> and Box<double> therefore have different made counters: three Box<int> objects give 3, one Box<double> gives 1.",
+      "why": {
+        "A": "Correct: Box<int> and Box<double> each have their own made.",
+        "B": "4 4 treats the template as one class sharing a single counter.",
+        "C": "Box<double> has its own counter, which only c increases.",
+        "D": "Each counter counts every object of its own type, not just one."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "class Conn {\npublic:\n    static int open;\n    Conn()  { open++; }\n    ~Conn() { open--; }\n};\nint Conn::open = 0;\nvoid handle() {\n    Conn local;\n    Conn* extra = new Conn;\n}\nint main() {\n    handle();\n    handle();\n    cout << Conn::open;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0",
+        "B": "2",
+        "C": "4",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": "Each handle() call creates 2 Conns: open goes up by 2. When it returns, local is destroyed (open - 1), but the object made with new is never deleted, so its destructor never runs. Net +1 per call, so 2 after two calls. The static counter has exposed a memory leak.",
+      "why": {
+        "A": "0 assumes the new object is freed automatically; heap objects need delete.",
+        "B": "Correct: each call leaks one Conn, so 2 are still counted.",
+        "C": "4 forgets that local is destroyed at the end of each call.",
+        "D": "1 counts only one call; handle() runs twice."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Java code print?",
+      "code": "class Item {\n    static { System.out.print(\"S \"); }\n    { System.out.print(\"I \"); }\n    Item() { System.out.print(\"C \"); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        new Item();\n        new Item();\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "S I C S I C",
+        "B": "I C I C S",
+        "C": "S I C I C",
+        "D": "S C I C I"
+      },
+      "answer": "C",
+      "explanation": "The static block runs once, when Item is first loaded, before the first object. For every object, the instance block runs before the constructor body. So: S, then I C for the first object, then I C for the second.",
+      "why": {
+        "A": "The static block runs only once per class, not per object.",
+        "B": "The static block runs first, when the class is loaded.",
+        "C": "Correct: static once, then instance block and constructor per object.",
+        "D": "The instance initialiser block runs before the constructor body."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "class Node {\npublic:\n    static int count;\n    Node() { count++; }\n    Node(const Node&) { count++; }\n    ~Node() { count--; }\n};\nint Node::count = 0;\nint main() {\n    Node a;\n    Node b = a;\n    Node c;\n    c = a;\n    cout << Node::count;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "4",
+        "B": "2",
+        "C": "1",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "Node b = a; creates a new object with the copy constructor (count 2). Node c; creates a third (count 3). c = a; is assignment between two existing objects: it calls operator=, not a constructor, so count stays 3.",
+      "why": {
+        "A": "4 treats c = a as creating an object; assignment only copies values.",
+        "B": "Node b = a is a construction (copy constructor), so it is counted.",
+        "C": "All three objects are still alive when count is printed.",
+        "D": "Correct: three objects were constructed; assignment builds none."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "On a system with 4-byte int, what does this C++ code print?",
+      "code": "class Grid {\npublic:\n    static const int N = 5;\n    int cells[N];\n};\nint main() {\n    cout << sizeof(Grid) << \" \" << Grid::N * Grid::N;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "20 25",
+        "B": "24 25",
+        "C": "20 20",
+        "D": "4 25"
+      },
+      "answer": "A",
+      "explanation": "A static const int with an in-class value can be used as an array size. Each Grid holds cells[5] = 5 x 4 = 20 bytes; N itself is static, so it adds nothing to sizeof. N * N = 25.",
+      "why": {
+        "A": "Correct: the object holds only the 20-byte array; N * N is 25.",
+        "B": "24 wrongly stores N inside every object.",
+        "C": "N * N is 5 x 5 = 25, not the byte count.",
+        "D": "4 is one int; the object holds an array of five ints."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Which member declaration compiles when written inside class Node { ... }; in C++?",
+      "options": {
+        "A": "Node head;",
+        "B": "static Node head;",
+        "C": "Node head[2];",
+        "D": "const Node head;"
+      },
+      "answer": "B",
+      "explanation": "Inside its own class body, Node is still an incomplete type, so a non-static member of type Node is an error (its size is not known, and it would contain itself forever). A static member is only declared there and stored outside the object, so static Node head; is allowed; it is defined later with Node Node::head;.",
+      "why": {
+        "A": "A non-static Node inside Node would need infinite size.",
+        "B": "Correct: a static member is not stored in the object, so the incomplete type is fine.",
+        "C": "An array of Node inside Node has the same infinite-size problem.",
+        "D": "const does not change storage; it is still a non-static member of type Node."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Given class M { public: static int twice(int x) { return 2 * x; } };, which C++ declaration correctly stores the address of M::twice?",
+      "options": {
+        "A": "int (M::*f)(int) = &M::twice;",
+        "B": "int (*f)(M*, int) = &M::twice;",
+        "C": "int (*f)(int) = &M::twice;",
+        "D": "int (M::*f)() = &M::twice;"
+      },
+      "answer": "C",
+      "explanation": "A static member function has no hidden this parameter, so its address is an ordinary function pointer, int (*)(int). The M::* syntax is for pointers to non-static members, which need an object to be called on.",
+      "why": {
+        "A": "int (M::*)(int) is a pointer to a non-static member, which twice is not.",
+        "B": "There is no hidden M* parameter, because static functions have no this.",
+        "C": "Correct: a static member function has an ordinary function type.",
+        "D": "This is the wrong parameter list and the wrong (member) pointer kind."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "Why is creating the object in this C++11 singleton safe when two threads call instance() at the same moment?",
+      "code": "class Settings {\n    Settings() {}\npublic:\n    static Settings& instance() {\n        static Settings s;\n        return s;\n    }\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "The private constructor stops two threads running instance() at once",
+        "B": "A static member function locks the whole class while its body runs",
+        "C": "Returning a reference makes the object read-only for other threads",
+        "D": "C++11 runs a static local's initialisation once, and other threads wait"
+      },
+      "answer": "D",
+      "explanation": "Since C++11 the language guarantees that a static local is initialised exactly once: if two threads arrive together, one builds s and the other waits until it is ready. This 'Meyers singleton' needs no explicit lock for creation (using the object afterwards may still need locks).",
+      "why": {
+        "A": "private only limits who can call the constructor; it does not stop threads.",
+        "B": "Static functions take no lock; they can run on many threads at once.",
+        "C": "A non-const reference allows changes; it gives no thread protection.",
+        "D": "Correct: the standard makes static local initialisation thread-safe."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "process, testing and tooling",
+      "difficulty": "hard",
+      "stem": "counter.h contains class Counter { static int count; }; followed by the line int Counter::count = 0;. Both a.cpp and b.cpp include counter.h and are linked into one program. What happens?",
+      "options": {
+        "A": "Linker error: multiple definition of Counter::count",
+        "B": "Each .cpp file gets its own separate Counter::count",
+        "C": "It builds; the linker merges the two copies of count",
+        "D": "Compile error: static members cannot be defined in a header"
+      },
+      "answer": "A",
+      "explanation": "The definition line is copied into both a.cpp and b.cpp, so the program has two definitions of the same variable, which breaks the one-definition rule; the linker reports it. Fix: put the definition in one .cpp file, or use static inline int count = 0; (C++17) in the class.",
+      "why": {
+        "A": "Correct: two definitions of one static member clash at link time.",
+        "B": "A static member has external linkage; it is not private to each file.",
+        "C": "The linker merges inline variables, but this definition is not inline.",
+        "D": "Each file compiles fine on its own; the clash only appears when linking."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Why does this C++ class fail to compile?",
+      "code": "class Shape {\npublic:\n    virtual static double area() { return 0; }\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "A virtual function must be pure, written with = 0",
+        "B": "virtual needs an object to dispatch on, and static has none",
+        "C": "area must take a parameter to be marked as virtual",
+        "D": "A virtual function cannot return a value of type double"
+      },
+      "answer": "B",
+      "explanation": "A virtual call picks the function from the dynamic type of the object it is called on, through the object's vtable pointer. A static function is not called on an object, so there is nothing to dispatch on; C++ forbids static and virtual together.",
+      "why": {
+        "A": "Virtual functions may have a body; pure (= 0) is optional.",
+        "B": "Correct: virtual dispatch needs an object; static functions have none.",
+        "C": "Virtual functions can have no parameters.",
+        "D": "Virtual functions may return any type, including double."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A programmer wants to count Visitor objects. What does this C++ code print?",
+      "code": "class Visitor {\npublic:\n    int count = 0;\n    Visitor() { count++; }\n};\nint main() {\n    Visitor a, b, c;\n    cout << c.count;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3",
+        "B": "0",
+        "C": "1",
+        "D": "Compilation error"
+      },
+      "answer": "C",
+      "explanation": "count was not declared static, so every Visitor has its own count starting at 0. Each constructor adds 1 to its own copy only, so every object holds 1. To count objects, count must be static and defined once outside the class.",
+      "why": {
+        "A": "3 needs one shared counter; this count is per object.",
+        "B": "The constructor runs count++ for c, so it is not 0.",
+        "C": "Correct: c's own count went from 0 to 1.",
+        "D": "A default member initialiser like = 0 is legal C++11."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code print?",
+      "code": "class A:\n    n = 0\n    @classmethod\n    def inc(cls):\n        cls.n += 1\n\nclass B(A):\n    pass\n\nA.inc(); B.inc(); B.inc()\nprint(A.n, B.n)",
+      "lang": "python",
+      "options": {
+        "A": "3 3",
+        "B": "1 2",
+        "C": "0 3",
+        "D": "1 3"
+      },
+      "answer": "D",
+      "explanation": "A.inc() sets A.n to 1. B.inc() runs cls.n += 1 with cls = B: it reads B.n (found on A, value 1) and then assigns B.n = 2, creating a new attribute on B. The next B.inc() makes B.n 3. A.n stays 1. Unlike a C++ static, the subclass ends up with its own copy.",
+      "why": {
+        "A": "This treats n as one shared variable, as a C++ static would be.",
+        "B": "B.n starts from A's value 1, then two increments give 3.",
+        "C": "A.inc() changes A.n before B gets its own n, so A.n is 1.",
+        "D": "Correct: the first B.inc() creates B's own n, so A and B split."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A Sensor class holds a 4 KB calibration table that is identical for all sensors. The system keeps 2,000 Sensor objects. How much memory is saved by making the table a static member instead of a non-static one?",
+      "options": {
+        "A": "7,996 KB",
+        "B": "8,000 KB",
+        "C": "4 KB",
+        "D": "2,000 KB"
+      },
+      "answer": "A",
+      "explanation": "Non-static: every object has its own table, 2,000 x 4 KB = 8,000 KB. Static: one table for the class, 4 KB. Saving = 8,000 - 4 = 7,996 KB.",
+      "why": {
+        "A": "Correct: 8,000 KB of copies shrink to one 4 KB table.",
+        "B": "8,000 KB is the total without static; one copy is still kept.",
+        "C": "4 KB is the size of the one static table, not the saving.",
+        "D": "2,000 KB confuses the number of objects with a size."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "An order service gives IDs with a C++ static counter, nextId++. It is now run on two servers behind a load balancer. What is the main problem?",
+      "options": {
+        "A": "The operating system shares the static counter between the two server programs",
+        "B": "Each process has its own static counter, so both servers issue the same IDs",
+        "C": "The second server continues counting from where the first server stopped",
+        "D": "The static counter is saved to disk on exit, so IDs restart from the saved value"
+      },
+      "answer": "B",
+      "explanation": "A static member is shared only inside one running program. Two servers are two processes, each with its own nextId starting at the same value, so they hand out duplicate IDs. Unique IDs across servers need a shared source, such as a database sequence or UUIDs.",
+      "why": {
+        "A": "Processes do not share ordinary memory; each has its own copy.",
+        "B": "Correct: static is per process, so two processes duplicate IDs.",
+        "C": "Nothing passes the count between processes; both start fresh.",
+        "D": "Static variables live in memory and vanish when the program ends."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Class Thing has int x; and static int s;, and the member function static void f(Thing& t) { ... }. Which line inside f does NOT compile in C++?",
+      "options": {
+        "A": "s = 5;",
+        "B": "t.x = 5;",
+        "C": "x = 5;",
+        "D": "Thing::s = 5;"
+      },
+      "answer": "C",
+      "explanation": "Inside a static function there is no this, so the bare name x (which means this->x) is an error. Static members (s, Thing::s) can be used directly, and a non-static member can be reached through an object such as t.",
+      "why": {
+        "A": "s is static, so a static function may use it directly.",
+        "B": "t.x reaches the non-static member through an object, which is allowed.",
+        "C": "Correct: bare x needs this, which a static function does not have.",
+        "D": "Thing::s is the full name of the static member, which is fine."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "struct Tracker {\n    ~Tracker() { cout << \"D\"; }\n};\nclass Game {\npublic:\n    static Tracker t;\n};\nTracker Game::t;\nint main() {\n    { Game g; }\n    cout << \"M \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "D M",
+        "B": "M",
+        "C": "D M D",
+        "D": "M D"
+      },
+      "answer": "D",
+      "explanation": "Game::t is a static member, so it is not inside g; destroying g does not destroy t. Static objects are destroyed after main returns, so D appears after M.",
+      "why": {
+        "A": "g's destruction does not touch t, which is not part of g.",
+        "B": "Static objects are destroyed at program exit, and the destructor prints D.",
+        "C": "There is only one Tracker, so D can be printed only once.",
+        "D": "Correct: t lives until the program ends, after main."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A C++ programmer ports nextId() to Java. What happens with this Java code?",
+      "code": "public class Main {\n    static int nextId() {\n        static int n = 0;\n        return ++n;\n    }\n    public static void main(String[] args) {\n        System.out.println(nextId() + \" \" + nextId());\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "Compilation error: Java has no static local variables",
+        "B": "It prints 1 2, as the same code would in C++",
+        "C": "It prints 1 1, as n resets on every call",
+        "D": "It prints 0 1, as n is read before the increment"
+      },
+      "answer": "A",
+      "explanation": "Java does not allow static on a local variable; static is only for class members. This is a compile error. The Java way is a static field in the class: static int n = 0; static int nextId() { return ++n; }, which then prints 1 2.",
+      "why": {
+        "A": "Correct: static locals exist in C and C++ but not in Java.",
+        "B": "1 2 is what C++ prints; Java rejects the static local.",
+        "C": "The code never runs, so n never gets a chance to reset.",
+        "D": "++n is a pre-increment and the code does not compile anyway."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "class Student {\n    static string name;\npublic:\n    Student(string n) { name = n; }\n    void print() { cout << name; }\n};\nstring Student::name = \"\";\nint main() {\n    Student ali(\"Ali\");\n    Student sara(\"Sara\");\n    ali.print();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Ali",
+        "B": "Sara",
+        "C": "AliSara",
+        "D": "Nothing (an empty string)"
+      },
+      "answer": "B",
+      "explanation": "name is static, so all students share one name. Building sara overwrote the shared value with \"Sara\", so ali.print() shows Sara. A per-student value such as a name must be a non-static member.",
+      "why": {
+        "A": "Ali would need each object to keep its own name; static does not.",
+        "B": "Correct: the second constructor overwrote the single shared name.",
+        "C": "Assignment replaces the value; it does not append to it.",
+        "D": "Both constructors stored a name, so it is no longer empty."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "template <typename T>\nstruct Counted {\n    static int n;\n    Counted() { n++; }\n};\ntemplate <typename T> int Counted<T>::n = 0;\nstruct Car  : Counted<Car>  { };\nstruct Bike : Counted<Bike> { };\nint main() {\n    Car a, b, c;\n    Bike d;\n    cout << Car::n << \" \" << Bike::n << \" \" << Counted<Car>::n;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "4 4 4",
+        "B": "3 1 0",
+        "C": "3 1 3",
+        "D": "1 1 1"
+      },
+      "answer": "C",
+      "explanation": "Car derives from Counted<Car> and Bike from Counted<Bike>: two different base classes, each with its own static n. Three Cars give Counted<Car>::n = 3 and one Bike gives Counted<Bike>::n = 1. Car::n is just Counted<Car>::n, so the last value is also 3.",
+      "why": {
+        "A": "4 4 4 assumes one counter for the whole template.",
+        "B": "Car::n and Counted<Car>::n are the same variable, so both are 3.",
+        "C": "Correct: each class gets its own counter through its own base.",
+        "D": "Every object of a type adds 1, so Car's counter reaches 3."
+      },
+      "topic": "Static members"
+    },
+    {
+      "id": "s06-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "class A {\npublic:\n    static string name() { return \"A\"; }\n    string who() { return name(); }\n};\nclass B : public A {\npublic:\n    static string name() { return \"B\"; }\n};\nint main() {\n    B b;\n    cout << b.who() << B::name();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "BB",
+        "B": "AA",
+        "C": "BA",
+        "D": "AB"
+      },
+      "answer": "D",
+      "explanation": "who() is written inside A, so the call name() there is bound at compile time to A::name; static functions are never virtual, so the object being a B does not matter. b.who() gives A. B::name() names B's own function, giving B.",
+      "why": {
+        "A": "BB treats the static name as if it were overridden like a virtual function.",
+        "B": "B::name() explicitly names B's function, which returns B.",
+        "C": "The order is wrong: who() is printed first and returns A.",
+        "D": "Correct: A::who calls A::name; B::name() is B's version."
+      },
+      "topic": "Static members"
+    }
+  ]
+}

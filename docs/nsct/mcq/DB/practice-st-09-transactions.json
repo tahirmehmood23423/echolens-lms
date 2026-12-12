@@ -1,0 +1,1460 @@
+{
+  "course": "DB",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s09-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "An app shows 'Order placed' only after the database confirms COMMIT. One second later the server loses power. After the restart the order row is still in the table. Which ACID property does this show?",
+      "options": {
+        "A": "Durability",
+        "B": "Atomicity",
+        "C": "Isolation",
+        "D": "Consistency"
+      },
+      "answer": "A",
+      "explanation": "Durability means that once a transaction has committed, its changes survive crashes. The DBMS writes the transaction's log records (including the commit record) to stable storage before it confirms COMMIT, so after the power cut the recovery manager can redo the change from the log.",
+      "why": {
+        "A": "Correct: a committed change survived a crash, which is exactly durability.",
+        "B": "Atomicity is about all-or-nothing for an unfinished transaction; this one had already committed.",
+        "C": "Isolation is about concurrent transactions not seeing each other's half-done work; no second transaction is involved.",
+        "D": "Consistency is about constraints holding; the question is whether the change survived the crash."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "A transaction updated three rows and then failed before it could commit. Which DBMS mechanism lets the system put all three rows back the way they were?",
+      "options": {
+        "A": "The redo log replayed after restart",
+        "B": "The undo log of old row values",
+        "C": "Shared locks held on each row",
+        "D": "CHECK constraints on the table"
+      },
+      "answer": "B",
+      "explanation": "Before each change the DBMS records the old value (the before-image) in the log. To roll back, it walks the log backwards and writes each old value back. This undo information is how atomicity (all or nothing) is enforced. The redo part of the log is used for the opposite job: re-applying committed changes after a crash.",
+      "why": {
+        "A": "Redo re-applies changes of committed transactions; this transaction never committed, so its work is undone, not redone.",
+        "B": "Correct: the before-images in the undo log restore the three rows.",
+        "C": "Shared locks only stop other writers while reading; they keep no copy of old values to restore.",
+        "D": "A CHECK constraint rejects a bad value at write time; it cannot reverse changes that were already made."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A transfer program has a bug: it subtracts Rs. 500 from account A but adds only Rs. 50 to account B, then commits. Every table constraint still holds. What happens?",
+      "options": {
+        "A": "Atomicity rejects it, because the debit and the credit amounts do not match",
+        "B": "Isolation rejects it, because two different rows were changed in one go",
+        "C": "It commits; keeping business rules right is partly the programmer's job",
+        "D": "Durability undoes it automatically during the next restart of the server"
+      },
+      "answer": "C",
+      "explanation": "The DBMS can only check the rules it knows: keys, CHECK, NOT NULL, foreign keys. 'Money moved out must equal money moved in' is not declared anywhere, so both UPDATEs succeed and COMMIT makes them permanent. That is why the ACID table says consistency is ensured by integrity constraints plus the programmer.",
+      "why": {
+        "A": "Atomicity only means both statements happen or neither does; it never compares the amounts.",
+        "B": "Isolation is about other concurrent transactions; changing two rows in one transaction is normal.",
+        "C": "Correct: no declared constraint is broken, so the DBMS commits the wrong amounts.",
+        "D": "Durability keeps committed work after a crash; it does not undo committed work, right or wrong."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "A transaction has executed its final UPDATE, but the DBMS has not yet finished making the changes permanent with a commit record on stable storage. Which state is the transaction in?",
+      "options": {
+        "A": "Committed (permanent)",
+        "B": "Active",
+        "C": "Failed",
+        "D": "Partially committed"
+      },
+      "answer": "D",
+      "explanation": "The states run Active, then Partially committed (the last statement has run), then Committed (changes made permanent). Here the last statement is done but the commit has not been made permanent, so the transaction is partially committed.",
+      "why": {
+        "A": "Committed needs the commit to be on stable storage, which has not happened yet.",
+        "B": "Active is the state while statements are still running; the final UPDATE has already finished.",
+        "C": "Failed means something went wrong; nothing has failed in this description.",
+        "D": "Correct: the last statement has run but the commit is not yet permanent."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "A transaction in the partially committed state hits a disk error before its commit can be made permanent. Which states does it pass through next?",
+      "options": {
+        "A": "Failed, then Aborted",
+        "B": "Committed, then Failed",
+        "C": "Active, then Committed",
+        "D": "Aborted, then Partially committed"
+      },
+      "answer": "A",
+      "explanation": "From Active or Partially committed, a failure moves the transaction to Failed. The DBMS then rolls back all its changes, and the transaction becomes Aborted (after which it may be restarted as a new transaction or killed).",
+      "why": {
+        "A": "Correct: a failure leads to Failed, and the rollback leads to Aborted.",
+        "B": "It never reached Committed, and a committed transaction cannot fail and be undone.",
+        "C": "A transaction does not go back to Active after a failure; it is rolled back instead.",
+        "D": "Aborted is a final state; a restart creates a new transaction that begins as Active."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "Which pair of operations is a conflicting pair? (r1(A) means T1 reads A; w2(A) means T2 writes A.)",
+      "options": {
+        "A": "r1(A) and r2(A)",
+        "B": "r1(A) and w2(A)",
+        "C": "w1(A) and w2(B)",
+        "D": "r1(A) and w1(A)"
+      },
+      "answer": "B",
+      "explanation": "Two operations conflict only when all three hold: they come from different transactions, they touch the same item, and at least one is a write. r1(A) and w2(A) meet all three. Swapping them would change what T1 reads, which is why their order matters.",
+      "why": {
+        "A": "Two reads never conflict; their order does not change any value.",
+        "B": "Correct: different transactions, same item A, and one of them is a write.",
+        "C": "They are on different items, A and B, so neither affects the other.",
+        "D": "Both belong to T1; operations of one transaction never conflict with each other."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "T1 holds a shared (S) lock on row R. Next T2 asks for an S lock on R, and then T3 asks for an exclusive (X) lock on R. What happens?",
+      "options": {
+        "A": "Both T2 and T3 must wait for T1",
+        "B": "T3 gets its lock; T2 has to wait",
+        "C": "T2 gets its lock at once; T3 must wait",
+        "D": "Both get their locks, since T1 only reads"
+      },
+      "answer": "C",
+      "explanation": "Use the compatibility matrix. S with S is compatible, so T2's S lock is granted while T1 still holds its S lock. X is compatible with nothing, so T3's X request must wait until both T1 and T2 release their S locks.",
+      "why": {
+        "A": "Many transactions may hold S locks together, so T2 does not need to wait.",
+        "B": "An X lock can never be granted while any S lock is held on the same row.",
+        "C": "Correct: S is compatible with S, but X is compatible with no other lock.",
+        "D": "T3 wants to write; a write cannot go ahead while others hold read locks."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A transaction runs at the REPEATABLE READ isolation level as defined in the SQL standard. Which anomaly can still happen to it?",
+      "options": {
+        "A": "Dirty read",
+        "B": "Non-repeatable read",
+        "C": "Every anomaly, as only SERIALIZABLE protects",
+        "D": "Phantom read"
+      },
+      "answer": "D",
+      "explanation": "In the standard's table, REPEATABLE READ prevents dirty reads and non-repeatable reads but still allows phantoms. Rows the transaction has already read cannot change, but a new row that matches its WHERE condition can be inserted by someone else. Only SERIALIZABLE prevents phantoms too.",
+      "why": {
+        "A": "Dirty reads are already prevented one level lower, at READ COMMITTED.",
+        "B": "Preventing non-repeatable reads is exactly what REPEATABLE READ is named after.",
+        "C": "REPEATABLE READ blocks two of the three anomalies; only phantoms remain.",
+        "D": "Correct: new matching rows (phantoms) can still appear at REPEATABLE READ."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "T1 runs SELECT COUNT(*) FROM Orders WHERE status = 'pending' and gets 5. T2 inserts a new pending order and commits. T1 runs the same query again and gets 6. Which anomaly is this?",
+      "options": {
+        "A": "Phantom read",
+        "B": "Non-repeatable read",
+        "C": "Dirty read",
+        "D": "Lost update"
+      },
+      "answer": "A",
+      "explanation": "T1 ran the same query twice and a new row appeared that matches the condition. A new row appearing (because of an INSERT) is a phantom. A non-repeatable read is when an existing row T1 already read changes its value.",
+      "why": {
+        "A": "Correct: a newly inserted matching row appeared, which is a phantom.",
+        "B": "No row T1 read was changed; a brand new row was inserted, so it is a phantom.",
+        "C": "T2 committed before T1's second read, so T1 never saw uncommitted data.",
+        "D": "T1 only reads; a lost update needs two transactions that both write."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "T1 changes Ali's salary from 50,000 to 60,000 but has not committed. T2 reads 60,000 and prints a payslip with it. T1 then rolls back. What went wrong for T2?",
+      "options": {
+        "A": "A phantom read: a new row appeared while it was running",
+        "B": "A dirty read: it used a value that was never committed",
+        "C": "A lost update: its write overwrote the write of T1",
+        "D": "A non-repeatable read: it read the same row two times"
+      },
+      "answer": "B",
+      "explanation": "T2 read data written by T1 before T1 committed. When T1 rolled back, the 60,000 disappeared, so the payslip is based on data that never officially existed. This is a dirty read, and READ COMMITTED or higher prevents it.",
+      "why": {
+        "A": "No row was inserted; an existing row's uncommitted value was read.",
+        "B": "Correct: T2 read uncommitted data that was later rolled back.",
+        "C": "T2 did not write the salary at all; it only read it.",
+        "D": "T2 read the row only once; the problem is that the value was uncommitted."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "How many different serial schedules are possible for three transactions T1, T2 and T3?",
+      "options": {
+        "A": "3",
+        "B": "9",
+        "C": "6",
+        "D": "1"
+      },
+      "answer": "C",
+      "explanation": "In a serial schedule each transaction runs completely before the next starts, so a serial schedule is just an order of the three transactions. There are 3! = 3 x 2 x 1 = 6 orders: T1T2T3, T1T3T2, T2T1T3, T2T3T1, T3T1T2, T3T2T1.",
+      "why": {
+        "A": "3 counts only which transaction goes first, not the order of the other two.",
+        "B": "9 is 3 x 3, as if a transaction could appear twice in the order.",
+        "C": "Correct: 3! = 6 possible orders of the three transactions.",
+        "D": "There is not just one serial order; any ordering of complete transactions is serial."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "Which of these is NOT one of the four necessary (Coffman) conditions for a deadlock?",
+      "options": {
+        "A": "Circular wait",
+        "B": "Hold and wait",
+        "C": "No pre-emption",
+        "D": "Starvation"
+      },
+      "answer": "D",
+      "explanation": "The four Coffman conditions are mutual exclusion, hold and wait, no pre-emption and circular wait; all four must hold for a deadlock. Starvation is a different problem: one transaction waits for a very long time (or is aborted again and again) while others keep running.",
+      "why": {
+        "A": "Circular wait (T1 waits for T2 ... waits for T1) is one of the four conditions.",
+        "B": "Holding one lock while waiting for another is one of the four conditions.",
+        "C": "Locks cannot be taken away by force; this no pre-emption rule is one of the four.",
+        "D": "Correct: starvation is a separate fairness problem, not a deadlock condition."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "In PostgreSQL a long sales report reads the Orders table while clerks keep updating orders. The report does not block the clerks, and the clerks do not block the report. Which technique makes this possible?",
+      "options": {
+        "A": "Multi-version concurrency control (MVCC)",
+        "B": "Strict two-phase locking (strict 2PL)",
+        "C": "Wait-die deadlock prevention",
+        "D": "Shared locks held until the report has ended"
+      },
+      "answer": "A",
+      "explanation": "With MVCC the DBMS keeps several versions of a row. The report reads the version that was committed when it started, while clerks create new versions. Because readers read old versions and writers write new ones, readers never block writers and writers never block readers.",
+      "why": {
+        "A": "Correct: keeping several row versions lets readers and writers proceed together.",
+        "B": "Under strict 2PL a writer's X lock blocks readers until commit, so they would wait.",
+        "C": "Wait-die decides who waits or aborts on a lock conflict; it does not remove the waiting.",
+        "D": "Holding S locks would block every clerk who wants an X lock to update a row."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "In optimistic concurrency control, when does a transaction check whether another transaction interfered with its work?",
+      "options": {
+        "A": "Before each read, by taking a lock",
+        "B": "At commit, in a validation step",
+        "C": "Only after a deadlock is detected",
+        "D": "At the start, by reserving every row"
+      },
+      "answer": "B",
+      "explanation": "Optimistic control assumes conflicts are rare. The transaction does its reads and writes freely (on private copies), and at commit time it validates that no conflicting transaction changed the data it used. If validation fails, it is rolled back and retried.",
+      "why": {
+        "A": "Taking a lock before each read is pessimistic locking, the opposite approach.",
+        "B": "Correct: the check happens once, at commit, in the validation phase.",
+        "C": "Optimistic control takes no locks, so it does not wait for locks or deadlock.",
+        "D": "Reserving rows at the start is a pessimistic, lock-first idea."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Table Item is empty at the start. What does the final SELECT return? (SQL)",
+      "code": "BEGIN;\nINSERT INTO Item VALUES (1, 'pen');\nSAVEPOINT s1;\nINSERT INTO Item VALUES (2, 'ink');\nROLLBACK TO SAVEPOINT s1;\nINSERT INTO Item VALUES (3, 'cap');\nCOMMIT;\nSELECT id FROM Item ORDER BY id;",
+      "lang": "sql",
+      "options": {
+        "A": "3 only",
+        "B": "1, 2 and 3",
+        "C": "1 and 3",
+        "D": "No rows at all"
+      },
+      "answer": "C",
+      "explanation": "ROLLBACK TO SAVEPOINT s1 undoes only the work done after s1, which is the insert of row 2. The transaction stays open, so row 3 is inserted afterwards. COMMIT then makes rows 1 and 3 permanent.",
+      "why": {
+        "A": "Row 1 was inserted before the savepoint, so rolling back to s1 keeps it.",
+        "B": "Row 2 was inserted after s1, so ROLLBACK TO SAVEPOINT s1 removes it.",
+        "C": "Correct: only the insert after s1 (row 2) is undone; rows 1 and 3 are committed.",
+        "D": "ROLLBACK TO a savepoint is a partial undo and does not end the transaction."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Table Stock holds one row: item 7 with qty 10. What does the final SELECT return? (SQL)",
+      "code": "BEGIN;\nUPDATE Stock SET qty = qty - 4 WHERE item = 7;\nUPDATE Stock SET qty = qty - 3 WHERE item = 7;\nROLLBACK;\nSELECT qty FROM Stock WHERE item = 7;",
+      "lang": "sql",
+      "options": {
+        "A": "3",
+        "B": "6",
+        "C": "7",
+        "D": "10"
+      },
+      "answer": "D",
+      "explanation": "Inside the transaction qty goes 10 -> 6 -> 3. ROLLBACK undoes every change since BEGIN, so the row goes back to 10. This is atomicity: the transaction's work happens completely or not at all.",
+      "why": {
+        "A": "3 is the value before ROLLBACK; ROLLBACK throws both updates away.",
+        "B": "6 keeps the first update; ROLLBACK undoes all work since BEGIN, not just the last statement.",
+        "C": "7 keeps only the second update; neither update survives the ROLLBACK.",
+        "D": "Correct: ROLLBACK undoes both updates, leaving qty at 10."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Which lock sequence of a single transaction obeys two-phase locking (2PL)?",
+      "options": {
+        "A": "lock-S(A), lock-X(B), unlock(A), unlock(B)",
+        "B": "lock-S(A), unlock(A), lock-X(B), unlock(B)",
+        "C": "lock-X(A), unlock(A), lock-X(A), unlock(A)",
+        "D": "lock-X(B), unlock(B), lock-S(A), unlock(A)"
+      },
+      "answer": "A",
+      "explanation": "Under 2PL all lock requests (growing phase) must come before the first unlock (shrinking phase). In the first sequence both locks are taken, then both are released, so it obeys 2PL. Each of the others unlocks something and then requests another lock.",
+      "why": {
+        "A": "Correct: both locks are acquired before any lock is released.",
+        "B": "After unlock(A) the transaction is shrinking, so lock-X(B) breaks 2PL.",
+        "C": "Locking A again after unlocking it is still a new lock request in the shrinking phase.",
+        "D": "lock-S(A) comes after unlock(B), so it acquires a lock while shrinking."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "What does strict 2PL add to basic two-phase locking, and what does it gain?",
+      "options": {
+        "A": "Takes all locks at the start, so that deadlocks can never happen",
+        "B": "Holds X locks until commit or abort, so no cascading rollbacks",
+        "C": "Frees S locks right after reading, so reports run faster",
+        "D": "Uses timestamps instead of locks, so no transaction waits"
+      },
+      "answer": "B",
+      "explanation": "Basic 2PL may release an X lock before commit, so another transaction can read the written value and must be rolled back too if the writer aborts (a cascading rollback). Strict 2PL keeps every X lock until commit or abort, so nobody can read uncommitted data and cascades cannot happen. It still allows deadlocks.",
+      "why": {
+        "A": "Taking every lock up front is conservative 2PL; strict 2PL can still deadlock.",
+        "B": "Correct: keeping X locks to the end stops others reading uncommitted data.",
+        "C": "Strict 2PL holds locks longer, not shorter; it is about X locks at commit.",
+        "D": "Timestamp ordering is a different, lock-free method, not a 2PL variant."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "Schedule: r1(A) w2(A). Which edge does this pair add to the precedence graph?",
+      "options": {
+        "A": "T2 → T1",
+        "B": "Both T1 → T2 and T2 → T1",
+        "C": "T1 → T2",
+        "D": "No edge, as a read never conflicts"
+      },
+      "answer": "C",
+      "explanation": "r1(A) and w2(A) conflict: different transactions, same item, one write. The edge points from the transaction whose operation comes first to the one whose conflicting operation comes later. T1's read is first, so the edge is T1 → T2 (T1 must come before T2 in any equivalent serial order).",
+      "why": {
+        "A": "The edge follows the order in the schedule; T2's write comes second, so it is T1 → T2.",
+        "B": "One conflicting pair adds one edge in one direction, from earlier to later.",
+        "C": "Correct: T1's operation comes first, so the edge goes from T1 to T2.",
+        "D": "Only read-read pairs are safe; a read followed by another transaction's write conflicts."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "A team moves an app from PostgreSQL to MySQL (InnoDB engine) and keeps every default setting. How does the default isolation level change?",
+      "options": {
+        "A": "REPEATABLE READ to READ COMMITTED",
+        "B": "SERIALIZABLE to REPEATABLE READ",
+        "C": "It stays READ COMMITTED in both",
+        "D": "READ COMMITTED to REPEATABLE READ"
+      },
+      "answer": "D",
+      "explanation": "PostgreSQL (like SQL Server and Oracle) defaults to READ COMMITTED. MySQL's InnoDB engine defaults to REPEATABLE READ. So after the move, the default becomes one level stricter.",
+      "why": {
+        "A": "This is the reverse: InnoDB is the one that defaults to REPEATABLE READ.",
+        "B": "PostgreSQL does not default to SERIALIZABLE; that must be set explicitly.",
+        "C": "InnoDB is the well-known exception whose default is REPEATABLE READ.",
+        "D": "Correct: PostgreSQL defaults to READ COMMITTED; InnoDB defaults to REPEATABLE READ."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Stock is 200. T1 adds 70 and T2 removes 40. Each writes (value it read) plus or minus its change. The steps run in this order: R1(stock), R2(stock), W1(stock), W2(stock). What is the final stock, and what should it be?",
+      "options": {
+        "A": "160; it should be 230",
+        "B": "270; it should be 230",
+        "C": "230; no problem occurred",
+        "D": "200; both writes cancel out"
+      },
+      "answer": "A",
+      "explanation": "Trace: R1 reads 200. R2 reads 200. W1 writes 200 + 70 = 270. W2 writes 200 - 40 = 160, based on its old read, overwriting 270. Final = 160. Run one after the other, the answer would be 200 + 70 - 40 = 230. T1's update is lost.",
+      "why": {
+        "A": "Correct: W2 overwrites 270 with 160, so T1's +70 is lost; serial runs give 230.",
+        "B": "270 is the value after W1, but W2 runs later and overwrites it.",
+        "C": "230 needs one transaction to read the other's result; both read 200.",
+        "D": "Writes overwrite each other; the last write (160) stays in the table."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Balance is 500. T1 withdraws 120 and T2 deposits 300. Each writes (value it read) plus or minus its change. Steps: R1, R2, W2, W1. What is the final balance?",
+      "options": {
+        "A": "800, so T1's withdrawal is lost",
+        "B": "380, so T2's deposit is lost",
+        "C": "680, the correct result",
+        "D": "500, since the two writes clash"
+      },
+      "answer": "B",
+      "explanation": "Trace: R1 reads 500, R2 reads 500. W2 writes 500 + 300 = 800. W1 writes 500 - 120 = 380, overwriting 800. Final = 380. The correct serial result is 500 - 120 + 300 = 680, so T2's deposit was lost because W1 was the last write.",
+      "why": {
+        "A": "800 is T2's write, but W1 runs after it and replaces it.",
+        "B": "Correct: W1 is the last write and is based on the stale 500, so it writes 380.",
+        "C": "680 would need one transaction to read the other's result first.",
+        "D": "Neither write is rejected; the later write simply replaces the earlier one."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Schedule: r1(A) r2(A) w1(A) w2(A). Is it conflict serializable?",
+      "options": {
+        "A": "Yes: it is equivalent to T1 then T2",
+        "B": "Yes: it is equivalent to T2 then T1",
+        "C": "No: edges T1 → T2 and T2 → T1 form a cycle",
+        "D": "No: the two reads of A form a conflicting pair"
+      },
+      "answer": "C",
+      "explanation": "Check each conflicting pair: r1(A) before w2(A) gives T1 → T2. r2(A) before w1(A) gives T2 → T1. w1(A) before w2(A) gives T1 → T2 again. The graph has T1 → T2 and T2 → T1, a cycle, so the schedule is not conflict serializable. (It is the lost update pattern.)",
+      "why": {
+        "A": "T1 then T2 is ruled out by r2(A) before w1(A), which needs T2 first.",
+        "B": "T2 then T1 is ruled out by r1(A) before w2(A), which needs T1 first.",
+        "C": "Correct: r1(A)/w2(A) gives T1 → T2 and r2(A)/w1(A) gives T2 → T1, a cycle.",
+        "D": "r1(A) and r2(A) do not conflict; the cycle comes from the read-write pairs."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Schedule: r1(A) w1(A) r2(A) w2(A) r1(B) w1(B) r2(B) w2(B). Is it conflict serializable, and if so, to which serial order?",
+      "options": {
+        "A": "Yes, equivalent to T2 then T1",
+        "B": "No, the graph has a cycle on B",
+        "C": "No, because the steps interleave",
+        "D": "Yes, equivalent to T1 then T2"
+      },
+      "answer": "D",
+      "explanation": "On A, every T1 operation comes before every T2 operation, giving T1 → T2. On B it is the same: r1(B) w1(B) come before r2(B) w2(B), giving T1 → T2 again. The graph has only the edge T1 → T2, no cycle, so the schedule is equivalent to running T1 completely and then T2.",
+      "why": {
+        "A": "No conflict puts T2 before T1; T1 touches each item first.",
+        "B": "On B, T1 again goes first, so B adds T1 → T2, not a reverse edge.",
+        "C": "Interleaving is allowed; what matters is whether the graph has a cycle.",
+        "D": "Correct: every conflict on A and on B puts T1 before T2, so there is no cycle."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Schedule: r1(X) r2(X) r3(X) w3(Y) w2(Y). How many edges does its precedence graph have?",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "2",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": "The three reads of X are read-read pairs, so they add no edges. The only conflict is w3(Y) followed by w2(Y) (different transactions, same item, both writes), which adds T3 → T2. So the graph has exactly one edge.",
+      "why": {
+        "A": "Correct: only w3(Y) before w2(Y) conflicts, giving the single edge T3 → T2.",
+        "B": "3 counts the read-read pairs on X, which never conflict.",
+        "C": "2 counts T3 → T2 twice or adds a reverse edge; one pair adds one edge.",
+        "D": "w3(Y) and w2(Y) are both writes on Y by different transactions, so they do conflict."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A wait-for graph has these edges: T1 → T2, T2 → T3, T3 → T2, T4 → T1 (Ti → Tj means Ti waits for Tj). Which transactions are deadlocked?",
+      "options": {
+        "A": "All four transactions",
+        "B": "Only T2 and T3",
+        "C": "T1, T2 and T3",
+        "D": "None, as no transaction waits for itself"
+      },
+      "answer": "B",
+      "explanation": "A deadlock is a cycle in the wait-for graph. T2 → T3 → T2 is a cycle, so T2 and T3 are deadlocked. T1 waits for T2 and T4 waits for T1, but neither is on the cycle; they are only blocked and will continue once the deadlock is broken (for example by aborting T2 or T3).",
+      "why": {
+        "A": "T1 and T4 wait, but they are not on a cycle; they are blocked, not deadlocked.",
+        "B": "Correct: the only cycle is T2 → T3 → T2.",
+        "C": "T1 waits for T2, but nothing waits back toward T1 in a cycle.",
+        "D": "A cycle of two or more transactions is a deadlock; no self-wait is needed."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "The DBMS uses wait-die. T1 has timestamp 5 (older) and T2 has timestamp 12 (younger). T2 holds an X lock on A, and T1 requests a lock on A. What happens?",
+      "options": {
+        "A": "T1 is aborted (it dies)",
+        "B": "T2 is aborted (wounded)",
+        "C": "T1 waits for T2",
+        "D": "T2 must wait for T1"
+      },
+      "answer": "C",
+      "explanation": "Wait-die rule: if the requester is older than the holder, it waits; if it is younger, it dies (is rolled back and restarted). T1 (5) is older than T2 (12), so T1 waits. Old transactions may wait for young ones, but never the other way round, so no cycle of waits can form.",
+      "why": {
+        "A": "Dying is what happens to a younger requester; T1 is the older one.",
+        "B": "Wounding the holder is the wound-wait rule, not wait-die.",
+        "C": "Correct: in wait-die an older requester is allowed to wait.",
+        "D": "T2 already holds the lock; it is T1, the requester, who must decide."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "The DBMS uses wound-wait. T1 has timestamp 5 (older) and T2 has timestamp 12 (younger). T2 holds an X lock on A, and T1 requests a lock on A. What happens?",
+      "options": {
+        "A": "T1 waits until T2 commits or aborts",
+        "B": "T1 is rolled back and restarted later",
+        "C": "Both wait until a lock timeout expires",
+        "D": "T2 is rolled back and T1 gets the lock"
+      },
+      "answer": "D",
+      "explanation": "Wound-wait rule: if the requester is older, it wounds (rolls back) the younger holder and takes the lock; if the requester is younger, it waits. T1 (5) is older than T2 (12), so T2 is rolled back and T1 gets A.",
+      "why": {
+        "A": "Waiting is what an older requester does in wait-die, not in wound-wait.",
+        "B": "In both schemes only the younger transaction is ever rolled back; T1 is older.",
+        "C": "Wound-wait decides at once by timestamps; it does not rely on timeouts.",
+        "D": "Correct: an older requester wounds the younger holder in wound-wait."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "In wait-die, a transaction that dies is restarted with its ORIGINAL timestamp, not a new one. Why?",
+      "options": {
+        "A": "So it ages, gains priority, and cannot starve forever",
+        "B": "So the precedence graph keeps exactly the same edges",
+        "C": "So its old locks can be reused without new lock requests",
+        "D": "So the redo log can replay its writes in order"
+      },
+      "answer": "A",
+      "explanation": "In wait-die only younger transactions die. If a restarted transaction got a new (younger) timestamp each time, it could keep dying forever. Keeping the original timestamp means it becomes relatively older as others finish, until it is the oldest and is always allowed to wait. That prevents starvation.",
+      "why": {
+        "A": "Correct: keeping the old timestamp lets it become the oldest, so it stops dying.",
+        "B": "Timestamps here decide who waits or dies; they are not used to draw precedence graphs.",
+        "C": "A rolled-back transaction releases all its locks and must request them again.",
+        "D": "An aborted transaction's writes are undone, not replayed by redo."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "T1 and T2 both hold S locks on row A. T1 now asks to upgrade its lock on A to X so it can update the row. What happens?",
+      "options": {
+        "A": "T1 gets X at once, as it already holds S",
+        "B": "T1 waits until T2 releases its S lock",
+        "C": "T2's S lock is turned into an X lock too",
+        "D": "The request fails with a syntax error"
+      },
+      "answer": "B",
+      "explanation": "An X lock is incompatible with any S lock held by another transaction. T2 still holds S on A, so T1's upgrade must wait until T2 releases it (at T2's commit under strict 2PL). Already holding S does not let T1 skip that check.",
+      "why": {
+        "A": "Holding S yourself does not help; another transaction's S lock still blocks X.",
+        "B": "Correct: X conflicts with T2's S lock, so the upgrade waits.",
+        "C": "A lock request never changes another transaction's lock.",
+        "D": "Upgrading S to X is a normal lock request, not an error."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A billing job reads a customer's credit limit at the start and again at the end, and the two values must match. New rows appearing does not matter. Which is the lowest SQL-standard isolation level that is enough?",
+      "options": {
+        "A": "READ COMMITTED",
+        "B": "SERIALIZABLE",
+        "C": "REPEATABLE READ",
+        "D": "READ UNCOMMITTED"
+      },
+      "answer": "C",
+      "explanation": "The job needs the same row to give the same value twice, so non-repeatable reads must be prevented. REPEATABLE READ is the lowest level that prevents them (it also prevents dirty reads). Phantoms are allowed at that level, which is fine here. SERIALIZABLE would also work but costs more concurrency.",
+      "why": {
+        "A": "READ COMMITTED still allows another transaction to change the row between the two reads.",
+        "B": "SERIALIZABLE works but is stricter than needed, since phantoms are acceptable.",
+        "C": "Correct: it is the lowest level that blocks non-repeatable reads.",
+        "D": "READ UNCOMMITTED allows every anomaly, including dirty reads."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A live dashboard shows approximate order counts. It must never show orders from transactions that later roll back, but small changes between two refreshes are fine. Which is the lowest SQL-standard isolation level that is enough?",
+      "options": {
+        "A": "READ UNCOMMITTED",
+        "B": "REPEATABLE READ",
+        "C": "SERIALIZABLE",
+        "D": "READ COMMITTED"
+      },
+      "answer": "D",
+      "explanation": "Showing orders from transactions that later roll back is a dirty read, so dirty reads must be prevented. READ COMMITTED is the lowest level that prevents them. Non-repeatable reads and phantoms between refreshes are acceptable here, so a stricter level would only cost performance.",
+      "why": {
+        "A": "READ UNCOMMITTED allows dirty reads, which is exactly what must not happen.",
+        "B": "REPEATABLE READ works but also prevents changes the dashboard is happy to see.",
+        "C": "SERIALIZABLE gives far more protection than needed and lowers concurrency.",
+        "D": "Correct: it is the lowest level that prevents dirty reads."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Schedule: w1(A) r2(A) w2(B) c2 c1. Why is this schedule NOT recoverable?",
+      "options": {
+        "A": "T2 read A from T1 and committed before T1 committed",
+        "B": "T1 and T2 wrote different items without taking any locks",
+        "C": "T2 wrote B after reading A, which is a conflict",
+        "D": "T1 committed last, so its write to A was lost"
+      },
+      "answer": "A",
+      "explanation": "A schedule is recoverable if every transaction commits only after the transactions it read from have committed. T2 read A written by T1, but c2 comes before c1. If T1 now aborted, T2 would have committed a result based on a value that never existed, and committed work cannot be undone.",
+      "why": {
+        "A": "Correct: T2 depends on T1 but commits first, so T1 can no longer safely abort.",
+        "B": "Recoverability is about commit order after reading, not about whether locks were used.",
+        "C": "w2(B) and r2(A) are in the same transaction, so they cannot conflict.",
+        "D": "Committing last does not lose a write; the problem is T2 committing too early."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Schedule so far (no commits yet): w1(A) r2(A) w2(B) r3(B) w4(C) r4(D). T1 now aborts. Which other transactions must also be rolled back?",
+      "options": {
+        "A": "Only T2",
+        "B": "T2 and T3",
+        "C": "T2, T3 and T4",
+        "D": "None, since only T1 wrote A"
+      },
+      "answer": "B",
+      "explanation": "T2 read A written by T1, so T2 used a value that is now undone: T2 must roll back. T3 read B written by T2, so T3 must roll back too. T4 touched only C and D and read nothing from T1, T2 or T3, so it continues. This chain of forced rollbacks is a cascading rollback.",
+      "why": {
+        "A": "T3 read B written by T2, so undoing T2 forces T3 to undo as well.",
+        "B": "Correct: T2 read from T1, and T3 read from T2, so both must go.",
+        "C": "T4 never read anything written by T1, T2 or T3, so it is safe.",
+        "D": "Reading another transaction's uncommitted write makes you depend on it."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A transaction issues: lock-S(A), read(A), lock-X(B), unlock(A), write(B), lock-X(C), write(C), unlock(B), unlock(C). Does it obey two-phase locking?",
+      "options": {
+        "A": "Yes: every write is made under an X lock",
+        "B": "Yes: it releases all locks before it ends",
+        "C": "No: it acquires X(C) after releasing A",
+        "D": "No: it holds an S and an X lock together"
+      },
+      "answer": "C",
+      "explanation": "The growing phase ends at the first unlock, unlock(A). After that the transaction may only release locks. But it then requests lock-X(C), which is a new lock in the shrinking phase, so 2PL is broken. Fix: request X(C) before unlock(A).",
+      "why": {
+        "A": "Writing under X locks is required, but 2PL is about lock order, which is broken here.",
+        "B": "Releasing locks at the end is fine; the problem is a new lock after the first release.",
+        "C": "Correct: lock-X(C) after unlock(A) means acquiring while shrinking.",
+        "D": "Holding S and X locks on different items at the same time is allowed."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Under 2PL, a transaction runs: lock-X(A), lock-S(B), read(B), lock-X(C), unlock(B), unlock(A), unlock(C). Where is its lock point?",
+      "options": {
+        "A": "When lock-X(A) is granted",
+        "B": "When unlock(C) runs",
+        "C": "When unlock(B) runs",
+        "D": "When lock-X(C) is granted"
+      },
+      "answer": "D",
+      "explanation": "The lock point is the moment a 2PL transaction gets its LAST lock, the end of the growing phase. Its last lock request is lock-X(C); right after that it starts unlocking. 2PL schedules are equivalent to the serial order of their transactions' lock points.",
+      "why": {
+        "A": "X(A) is the first lock; more locks are acquired after it.",
+        "B": "unlock(C) is the last release, the end of the shrinking phase.",
+        "C": "unlock(B) is the first release, which comes just after the lock point.",
+        "D": "Correct: X(C) is the last lock acquired, which ends the growing phase."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Account starts with A = 1000 and B = 200. What does the final SELECT return? (SQL)",
+      "code": "BEGIN;\nUPDATE Account SET bal = bal - 300 WHERE acc = 'A';\nSAVEPOINT s1;\nUPDATE Account SET bal = bal + 300 WHERE acc = 'B';\nSAVEPOINT s2;\nUPDATE Account SET bal = bal - 100 WHERE acc = 'B';\nROLLBACK TO SAVEPOINT s1;\nCOMMIT;\nSELECT acc, bal FROM Account ORDER BY acc;",
+      "lang": "sql",
+      "options": {
+        "A": "A = 700, B = 200",
+        "B": "A = 1000, B = 200",
+        "C": "A = 700, B = 500",
+        "D": "A = 700, B = 400"
+      },
+      "answer": "A",
+      "explanation": "A becomes 700 before s1. After s1, B becomes 500, and after s2, B becomes 400. ROLLBACK TO SAVEPOINT s1 undoes everything after s1, including the work after the later savepoint s2, so B returns to 200. COMMIT keeps A = 700.",
+      "why": {
+        "A": "Correct: rolling back to s1 undoes both B updates but keeps the A update.",
+        "B": "The A update came before s1, so it is kept and committed.",
+        "C": "500 would be a rollback to s2; rolling back to s1 also undoes the +300.",
+        "D": "400 ignores the rollback; ROLLBACK TO s1 undoes all later changes."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Table Seat has rows A1, A2 and A3. Only A3 has booked = 1 at the start. What does the final SELECT return? (SQL)",
+      "code": "BEGIN;\nUPDATE Seat SET booked = 1 WHERE no = 'A1';\nSAVEPOINT s1;\nUPDATE Seat SET booked = 1 WHERE no = 'A2';\nRELEASE SAVEPOINT s1;\nROLLBACK;\nSELECT COUNT(*) FROM Seat WHERE booked = 1;",
+      "lang": "sql",
+      "options": {
+        "A": "3",
+        "B": "1",
+        "C": "2",
+        "D": "0"
+      },
+      "answer": "B",
+      "explanation": "RELEASE SAVEPOINT s1 only removes the savepoint name; it does not commit anything. The final ROLLBACK undoes everything since BEGIN, so A1 and A2 go back to 0. Only A3, booked before the transaction, still has booked = 1, so COUNT(*) = 1.",
+      "why": {
+        "A": "3 treats RELEASE as a commit; it only forgets the savepoint.",
+        "B": "Correct: ROLLBACK undoes both bookings; only A3 stays booked.",
+        "C": "2 keeps one booking, but ROLLBACK undoes both A1 and A2.",
+        "D": "A3 was booked before BEGIN, so the rollback does not touch it."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Basic timestamp ordering: TS(T1) = 10 and TS(T2) = 20. T2 has written item A, so W-timestamp(A) = 20. Now T1 issues read(A). What happens?",
+      "options": {
+        "A": "T1 reads the value T2 wrote",
+        "B": "T1 waits until T2 commits",
+        "C": "T1 is rolled back and restarted",
+        "D": "T2 is rolled back, as T1 is older"
+      },
+      "answer": "C",
+      "explanation": "Rule for read(A) by Ti: if TS(Ti) < W-timestamp(A), Ti would need a value that a younger transaction has already overwritten, so Ti is rolled back. Here 10 < 20, so T1 is rolled back and restarted with a new timestamp.",
+      "why": {
+        "A": "In timestamp order T1 comes before T2, so it must not see T2's write.",
+        "B": "Basic timestamp ordering uses no waiting; it allows or rejects at once.",
+        "C": "Correct: 10 < W-timestamp 20, so T1's read is too late and T1 is rolled back.",
+        "D": "The rule rolls back the transaction whose request arrives too late, here T1."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python program (using the sqlite3 module) print? The CHECK makes a negative balance an error.",
+      "code": "import sqlite3\ncon = sqlite3.connect(\":memory:\")\ncon.execute(\"CREATE TABLE acc(id TEXT, bal INT CHECK (bal >= 0))\")\ncon.execute(\"INSERT INTO acc VALUES ('A', 100), ('B', 50)\")\ncon.commit()\ntry:\n    with con:   # commits on success, rolls back on an exception\n        con.execute(\"UPDATE acc SET bal = bal + 150 WHERE id = 'B'\")\n        con.execute(\"UPDATE acc SET bal = bal - 150 WHERE id = 'A'\")\nexcept sqlite3.IntegrityError:\n    pass\nfor row in con.execute(\"SELECT bal FROM acc ORDER BY id\"):\n    print(row[0], end=\" \")",
+      "lang": "python",
+      "options": {
+        "A": "100 200",
+        "B": "-50 200",
+        "C": "0 50",
+        "D": "100 50"
+      },
+      "answer": "D",
+      "explanation": "Inside the with block, B is first credited: 50 + 150 = 200. Then A would become 100 - 150 = -50, which breaks the CHECK, so an IntegrityError is raised. Leaving the with block with an exception makes it roll back the whole transaction, so B's credit is undone too. Output: 100 50.",
+      "why": {
+        "A": "B's credit was part of the same transaction, so the rollback undoes it.",
+        "B": "The CHECK refuses -50, so that value is never stored.",
+        "C": "Nothing caps A at 0; the failed debit is simply undone.",
+        "D": "Correct: the error rolls back the whole transfer, including B's credit."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Schedule: r3(A) w1(A) r2(B) w3(B) w2(C) r1(C). Which serial order is it conflict-equivalent to?",
+      "options": {
+        "A": "T2, T3, T1",
+        "B": "T3, T2, T1",
+        "C": "T1, T2, T3",
+        "D": "None: the graph has a cycle"
+      },
+      "answer": "A",
+      "explanation": "Conflicts: r3(A) before w1(A) gives T3 → T1. r2(B) before w3(B) gives T2 → T3. w2(C) before r1(C) gives T2 → T1. Edges: T2 → T3, T2 → T1, T3 → T1. No cycle. T2 has no incoming edge, so it is first; then T3; then T1. The only topological order is T2, T3, T1.",
+      "why": {
+        "A": "Correct: edges T2 → T3, T3 → T1 and T2 → T1 give the order T2, T3, T1.",
+        "B": "T3 cannot be first: r2(B) before w3(B) needs T2 before T3.",
+        "C": "T1 cannot be first: both T2 and T3 have edges into T1.",
+        "D": "All three edges point the same way along T2, T3, T1, so there is no cycle."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Schedule: r1(A) w1(A) r2(B) w2(B) r3(A) r3(B). How many serial schedules is it conflict-equivalent to?",
+      "options": {
+        "A": "1: only T1, T2, T3",
+        "B": "2: T1,T2,T3 and T2,T1,T3",
+        "C": "6: there are no conflicts",
+        "D": "0: it is not serializable"
+      },
+      "answer": "B",
+      "explanation": "Conflicts: w1(A) before r3(A) gives T1 → T3; w2(B) before r3(B) gives T2 → T3. T1 and T2 share no item, so there is no edge between them. T3 must be last, while T1 and T2 can go in either order: T1, T2, T3 or T2, T1, T3. That is 2 serial schedules.",
+      "why": {
+        "A": "T1 and T2 touch different items, so nothing forces T1 before T2.",
+        "B": "Correct: T3 must be last, and T1 and T2 can be in either order.",
+        "C": "There are two conflicts (on A and on B), both pointing into T3.",
+        "D": "The graph has two edges into T3 and no cycle, so it is serializable."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "Schedule: r2(X) r3(Y) w2(Y) r1(X) w3(X) w1(Z). Which statement is true?",
+      "options": {
+        "A": "Conflict serializable, equivalent to T1, T2, T3",
+        "B": "Not conflict serializable: T1 → T3 → T1 is a cycle",
+        "C": "Not conflict serializable: T2 → T3 → T2 is a cycle",
+        "D": "Conflict serializable, as T1 conflicts only once"
+      },
+      "answer": "C",
+      "explanation": "Conflicts: r3(Y) before w2(Y) gives T3 → T2. r2(X) before w3(X) gives T2 → T3. r1(X) before w3(X) gives T1 → T3. w1(Z) conflicts with nothing. T2 → T3 and T3 → T2 form a cycle, so the schedule is not conflict serializable.",
+      "why": {
+        "A": "T1, T2, T3 would need T2 before T3 only, but r3(Y) before w2(Y) needs T3 before T2.",
+        "B": "There is an edge T1 → T3, but no edge from T3 back to T1.",
+        "C": "Correct: r3(Y)/w2(Y) gives T3 → T2 and r2(X)/w3(X) gives T2 → T3.",
+        "D": "One edge from T1 does not matter; the cycle between T2 and T3 does."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "Schedule: r1(A) w2(A) w1(A) w3(A). Which statement is true?",
+      "options": {
+        "A": "Conflict serializable, since it matches the serial order T1, T2, T3",
+        "B": "Neither view serializable nor conflict serializable",
+        "C": "Conflict serializable, equivalent to T2, T1, T3",
+        "D": "View serializable (as T1, T2, T3) but not conflict serializable"
+      },
+      "answer": "D",
+      "explanation": "Conflict check: r1(A) before w2(A) gives T1 → T2, and w2(A) before w1(A) gives T2 → T1: a cycle, so not conflict serializable. View check against T1, T2, T3: T1 reads the initial A in both; T3 makes the final write in both; no one else reads. So the views match. This happens because w2 and w1 are blind writes that T3 overwrites.",
+      "why": {
+        "A": "w2(A) before w1(A) adds T2 → T1, which together with T1 → T2 forms a cycle.",
+        "B": "Serial T1, T2, T3 gives the same reads and final write, so it is view serializable.",
+        "C": "T2, T1, T3 breaks r1(A) before w2(A), which needs T1 before T2.",
+        "D": "Correct: same reads and same final write as T1, T2, T3, but the conflict graph has a cycle."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "Which schedule is recoverable but NOT cascadeless?",
+      "options": {
+        "A": "w1(A) r2(A) c1 c2",
+        "B": "w1(A) r2(A) c2 c1",
+        "C": "w1(A) c1 r2(A) c2",
+        "D": "r1(A) r2(A) c1 c2"
+      },
+      "answer": "A",
+      "explanation": "Cascadeless means no one reads an uncommitted write. Recoverable means a reader commits after the writer it read from. In w1(A) r2(A) c1 c2, T2 reads T1's uncommitted A (not cascadeless) but commits after T1 (recoverable). In the second, T2 commits first (not recoverable). In the third, T2 reads after c1 (cascadeless). In the last, nobody reads a write.",
+      "why": {
+        "A": "Correct: T2 reads uncommitted A, yet commits after T1.",
+        "B": "T2 commits before T1, whose value it read, so it is not even recoverable.",
+        "C": "T2 reads A only after c1, so it reads committed data: cascadeless.",
+        "D": "Both operations are reads, so no transaction reads another's write."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "T1 and T2 each hold an S lock on row A. Both now ask to upgrade to an X lock on A. What happens?",
+      "options": {
+        "A": "Both get X, as they already share row A",
+        "B": "Deadlock: each waits for the other's S lock",
+        "C": "The older one gets X at once under 2PL",
+        "D": "Both requests fail with a lock-type error"
+      },
+      "answer": "B",
+      "explanation": "T1's X request must wait for T2's S lock to go, and T2's X request must wait for T1's S lock to go. Neither will release its S lock while waiting, so they wait for each other: a cycle T1 → T2 → T1 in the wait-for graph. The DBMS must abort one. Taking an update (or X) lock at the first read avoids this.",
+      "why": {
+        "A": "X excludes every other lock, so two transactions can never both hold X.",
+        "B": "Correct: each X request is blocked by the other's S lock, a two-way wait.",
+        "C": "Plain 2PL does not use age; only schemes like wait-die or wound-wait do.",
+        "D": "Upgrades are legal requests; they simply block here."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Which statement about basic two-phase locking (2PL) is true?",
+      "options": {
+        "A": "It prevents deadlocks, but it does not ensure serializability at all",
+        "B": "It prevents both deadlocks and cascading rollbacks",
+        "C": "It guarantees conflict serializability but can still deadlock",
+        "D": "It guarantees serializability only for read-only work"
+      },
+      "answer": "C",
+      "explanation": "Basic 2PL always produces conflict-serializable schedules (equivalent to the order of lock points). It does not prevent deadlocks: two transactions can each hold one lock and wait for the other's. It also does not prevent cascading rollbacks, since it can release an X lock before commit; strict 2PL fixes that.",
+      "why": {
+        "A": "This is backwards: 2PL ensures serializability and allows deadlock.",
+        "B": "Basic 2PL allows both; strict 2PL removes cascading rollbacks, not deadlocks.",
+        "C": "Correct: serializability is guaranteed, but circular waits are still possible.",
+        "D": "2PL guarantees conflict serializability for every transaction, not just readers."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Three transactions follow 2PL. T1 reaches its lock point at step 9, T2 at step 4 and T3 at step 6. To which serial order is the schedule conflict-equivalent?",
+      "options": {
+        "A": "T1, T2, T3",
+        "B": "T1, T3, T2",
+        "C": "T3, T2, T1",
+        "D": "T2, T3, T1"
+      },
+      "answer": "D",
+      "explanation": "A 2PL schedule is equivalent to the serial schedule that orders transactions by their lock points. Sorting by step: T2 (4), T3 (6), T1 (9). So the order is T2, T3, T1.",
+      "why": {
+        "A": "This orders by transaction number, which is not what 2PL uses.",
+        "B": "This sorts the lock points from latest to earliest.",
+        "C": "T3 locked at 6, after T2 at 4, so T2 comes first.",
+        "D": "Correct: ordering by lock point gives 4, 6, 9 = T2, T3, T1."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Optimistic locking with a version column. Users A and B both loaded product 7 when it had qty 10 and version 5. B has already saved, so the row now has qty 8 and version 6. A now runs this SQL. What does the SELECT return?",
+      "code": "UPDATE Product SET qty = 5, version = version + 1\nWHERE id = 7 AND version = 5;\nSELECT qty, version FROM Product WHERE id = 7;",
+      "lang": "sql",
+      "options": {
+        "A": "qty 8, version 6",
+        "B": "qty 5, version 7",
+        "C": "qty 5, version 6",
+        "D": "qty 8, version 7"
+      },
+      "answer": "A",
+      "explanation": "The WHERE clause asks for version = 5, but the row now has version 6, so the UPDATE matches 0 rows and changes nothing. The row keeps B's values: qty 8, version 6. The application sees '0 rows updated', knows someone else changed the row, reloads it and retries. This prevents A from silently overwriting B (a lost update).",
+      "why": {
+        "A": "Correct: version 5 no longer matches, so the UPDATE changes 0 rows.",
+        "B": "This would overwrite B's save, which is exactly what the version check stops.",
+        "C": "SET changes qty and version together; neither runs when no row matches.",
+        "D": "version + 1 only runs when the WHERE matches, and here it does not."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "A = 500 and B = 300. A report at READ COMMITTED reads A, then reads B, then adds them. Between its two reads, a transfer of 100 from A to B commits. What total does the report compute?",
+      "options": {
+        "A": "800",
+        "B": "900",
+        "C": "700",
+        "D": "1000"
+      },
+      "answer": "B",
+      "explanation": "The report reads A before the transfer: 500. The transfer then commits (A = 400, B = 400). The report reads B after the transfer: 400. Total = 500 + 400 = 900, but the true total is always 800. READ COMMITTED only blocks uncommitted data; both values were committed, just at different moments. A snapshot (or SERIALIZABLE) would give 800.",
+      "why": {
+        "A": "800 is the true total, but the report mixes values from before and after the transfer.",
+        "B": "Correct: old A (500) plus new B (400) gives 900.",
+        "C": "700 would be new A (400) plus old B (300), the opposite order of reads.",
+        "D": "1000 adds the 100 twice; the report reads each account only once."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "Snapshot isolation (MVCC). Rule: at least one doctor must be on call. Dr. Aslam and Dr. Bushra are both on call. Each runs at the same time: count the on-call doctors; if the count is 2 or more, set myself off call; commit. Both commit. What is the result?",
+      "options": {
+        "A": "One doctor stays on call, because the second update is blocked",
+        "B": "The second commit fails with a lost-update error",
+        "C": "No one is on call: a write skew that snapshot isolation allows",
+        "D": "Both stay on call, as each one saw the other"
+      },
+      "answer": "C",
+      "explanation": "Each transaction reads its own snapshot, where the count is 2, so each sets its own row off call. They update DIFFERENT rows, so the first-committer-wins check (which looks for writes to the same row) finds nothing and both commit. Result: 0 doctors on call. This anomaly is write skew; true SERIALIZABLE (or locking the rows read) prevents it.",
+      "why": {
+        "A": "The two updates touch different rows, so neither blocks the other.",
+        "B": "Snapshot isolation only rejects two writes to the same row, which is not the case here.",
+        "C": "Correct: both see count 2, update different rows, and both commit.",
+        "D": "Each saw the other on call and so turned itself off; neither stays on."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Lock table: T1 holds X(A) and waits for B. T2 holds S(B) and waits for C. T3 holds X(C) and waits for A. T4 holds S(D) and waits for nothing. What should a deadlock detector do?",
+      "options": {
+        "A": "Abort T4, as it holds a lock but waits for none",
+        "B": "Nothing, since no two transactions wait on each other",
+        "C": "Abort T1, T2 and T3 together, then restart all three",
+        "D": "Abort one of T1, T2 or T3 to break the cycle"
+      },
+      "answer": "D",
+      "explanation": "Build the wait-for graph: T1 waits for T2 (holder of B), T2 waits for T3 (holder of C), T3 waits for T1 (holder of A). T1 → T2 → T3 → T1 is a cycle, so these three are deadlocked. Aborting one victim breaks the cycle. T4 is not involved.",
+      "why": {
+        "A": "T4 is not part of the cycle, so aborting it frees nothing anyone needs.",
+        "B": "A deadlock cycle can include three or more transactions, not just two.",
+        "C": "Removing any one transaction breaks the cycle; aborting all wastes work.",
+        "D": "Correct: T1 → T2 → T3 → T1 is a cycle; one victim is enough."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "Wound-wait with timestamps T1 = 10, T2 = 20, T3 = 30. T2 holds an X lock on A. First T3 requests A, then T1 requests A. What happens?",
+      "options": {
+        "A": "T3 waits; then T2 is rolled back and T1 gets A",
+        "B": "T3 is rolled back; then T1 waits for T2",
+        "C": "T3 wounds T2; then T1 wounds T3 and finally gets A",
+        "D": "T3 waits; then T1 also waits behind T3"
+      },
+      "answer": "A",
+      "explanation": "Wound-wait: an older requester wounds (rolls back) the younger holder; a younger requester waits. T3 (30) is younger than holder T2 (20), so T3 waits. T1 (10) is older than holder T2 (20), so T2 is rolled back and T1 gets A. T3 keeps waiting, now behind T1.",
+      "why": {
+        "A": "Correct: younger T3 waits; older T1 wounds T2 and takes the lock.",
+        "B": "Rolling back the younger requester is wait-die; in wound-wait it waits.",
+        "C": "A younger transaction never wounds anyone in wound-wait; T3 is younger than T2.",
+        "D": "T1 is older than the holder, so in wound-wait it does not wait."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "TS(T1) = 10 and TS(T2) = 20. Item A has R-timestamp 5 and W-timestamp 20 (T2 wrote it). Now T1 issues write(A). With Thomas' write rule, what happens?",
+      "options": {
+        "A": "T1 is rolled back, as in basic ordering",
+        "B": "T1's write is ignored and T1 continues",
+        "C": "T1's write overwrites the value of T2",
+        "D": "T2 is rolled back, because T1 is older"
+      },
+      "answer": "B",
+      "explanation": "First check reads: R-timestamp(A) = 5 is not greater than 10, so no younger transaction has read A; the write is not rejected for that. Then TS(T1) = 10 < W-timestamp(A) = 20: a younger transaction already wrote A. Basic timestamp ordering would roll T1 back, but Thomas' write rule sees T1's write as obsolete (in timestamp order it would be overwritten by T2 anyway) and simply skips it.",
+      "why": {
+        "A": "Rolling back is the basic rule; Thomas' rule ignores the outdated write instead.",
+        "B": "Correct: the obsolete write is skipped and T1 carries on.",
+        "C": "Writing would replace a value from a later timestamp, breaking timestamp order.",
+        "D": "Timestamp ordering never rolls back the transaction that wrote correctly, here T2."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "T1 has 3 operations and T2 has 2 operations. How many different schedules are there that keep each transaction's own operations in order?",
+      "options": {
+        "A": "120",
+        "B": "12",
+        "C": "10",
+        "D": "5"
+      },
+      "answer": "C",
+      "explanation": "A schedule is fixed by choosing which 2 of the 5 positions hold T2's operations (they then go in their own order, and T1's fill the rest in order). That is C(5, 2) = 5! / (2! x 3!) = 120 / 12 = 10.",
+      "why": {
+        "A": "120 = 5! lets every operation move freely, ignoring each transaction's own order.",
+        "B": "12 = 3! x 2! counts orders inside each transaction, which are fixed.",
+        "C": "Correct: C(5, 2) = 10 ways to place T2's two operations among five slots.",
+        "D": "5 counts only the positions, not the ways to choose two of them."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Connections a and b open the same SQLite file. a changes the balance but does not commit. What does this Python program print?",
+      "code": "import sqlite3\na = sqlite3.connect(\"bank.db\")\nb = sqlite3.connect(\"bank.db\")\na.execute(\"CREATE TABLE acc(id TEXT, bal INT)\")\na.execute(\"INSERT INTO acc VALUES ('X', 100)\")\na.commit()\na.execute(\"UPDATE acc SET bal = 40 WHERE id = 'X'\")   # not committed\nprint(b.execute(\"SELECT bal FROM acc\").fetchone()[0], end=\" \")\na.rollback()\nprint(b.execute(\"SELECT bal FROM acc\").fetchone()[0])",
+      "lang": "python",
+      "options": {
+        "A": "40 100",
+        "B": "40 40",
+        "C": "100 40",
+        "D": "100 100"
+      },
+      "answer": "D",
+      "explanation": "The UPDATE to 40 is inside a's open transaction. b is a different connection, so it sees only committed data: 100. Then a rolls back, so the committed value is still 100 and b reads 100 again. SQLite never lets one connection read another's uncommitted change, so there is no dirty read.",
+      "why": {
+        "A": "Reading 40 first would be a dirty read, which SQLite does not allow.",
+        "B": "40 is rolled back, so it never becomes visible to b.",
+        "C": "The rollback means 40 is never committed, so b cannot read it later.",
+        "D": "Correct: b sees only committed data, and the 40 is never committed."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A ticketing system changes its isolation level from READ COMMITTED to SERIALIZABLE. What should the team expect?",
+      "options": {
+        "A": "Fewer anomalies, but more waits or aborts that need retrying",
+        "B": "Higher throughput, because serial order needs fewer locks overall",
+        "C": "No change at all, since SERIALIZABLE only affects read-only reports",
+        "D": "Dirty reads during peak load, as more transactions run in parallel"
+      },
+      "answer": "A",
+      "explanation": "Higher isolation means more correctness and less concurrency. SERIALIZABLE prevents dirty reads, non-repeatable reads and phantoms, but to do so it holds more locks for longer (or aborts transactions that fail validation). Expect more blocking and more serialization failures, so the application must be ready to retry.",
+      "why": {
+        "A": "Correct: stronger isolation trades concurrency for correctness.",
+        "B": "SERIALIZABLE usually needs more locking or checking, which lowers throughput.",
+        "C": "Isolation level applies to every transaction that runs at it, including writers.",
+        "D": "Dirty reads are already prevented at READ COMMITTED and stay prevented."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "Schedule: w1(A) r2(A) w2(B) r3(B) c1 c3 c2. Is it recoverable?",
+      "options": {
+        "A": "Yes: T1, the first writer, commits first",
+        "B": "No: T3 commits before T2, whose value of B it read",
+        "C": "No: T2 commits after T1, whose value of A it read",
+        "D": "Yes: every transaction commits before the end"
+      },
+      "answer": "B",
+      "explanation": "Check each reads-from pair. T2 read A from T1: c1 comes before c2, which is fine. T3 read B from T2: c3 comes before c2, which breaks the rule. If T2 aborted after c3, T3 would have committed using a value that never existed. So the schedule is not recoverable.",
+      "why": {
+        "A": "T1 committing first fixes the T2-from-T1 pair, but not the T3-from-T2 pair.",
+        "B": "Correct: T3 read from T2 but committed before T2.",
+        "C": "A reader committing after its writer is exactly what recoverability requires.",
+        "D": "All committing is not enough; the order of the commits is what matters."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A system has very rare deadlocks, but its transactions are long and expensive to restart. Which deadlock approach fits best?",
+      "options": {
+        "A": "Wait-die, aborting the younger transaction on any conflict",
+        "B": "A one-second timeout on every lock wait, then abort",
+        "C": "Detection with a wait-for graph, aborting only on a real cycle",
+        "D": "Wound-wait, so that older transactions never have to wait at all"
+      },
+      "answer": "C",
+      "explanation": "Prevention schemes such as wait-die and wound-wait abort transactions on lock conflicts even when no deadlock would have formed. Short timeouts also abort transactions that are just waiting normally. With rare deadlocks and costly restarts, detection is best: build the wait-for graph and abort a victim only when an actual cycle exists.",
+      "why": {
+        "A": "Wait-die often aborts young transactions that were never deadlocked.",
+        "B": "A short timeout aborts long but healthy waits, wasting expensive work.",
+        "C": "Correct: detection aborts only when a real deadlock exists, so restarts are rare.",
+        "D": "Wound-wait still rolls back younger holders on conflicts that are not deadlocks."
+      },
+      "topic": "Transactions and concurrency"
+    },
+    {
+      "id": "s09-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A DBMS uses write-ahead logging. At the moment it reports COMMIT of T1 as successful, what must already be on stable storage?",
+      "options": {
+        "A": "Every data page that T1 changed",
+        "B": "Only the changed data pages, since the log can wait",
+        "C": "Nothing, as a later checkpoint saves it",
+        "D": "T1's log records, including its commit record"
+      },
+      "answer": "D",
+      "explanation": "Durability is ensured by the log: once T1's log records and commit record are on disk, any change still sitting only in memory can be redone after a crash. The changed data pages can be written later. Write-ahead logging also requires each log record to reach disk before the data page it describes.",
+      "why": {
+        "A": "Forcing every page at commit is not required; redo from the log covers them.",
+        "B": "WAL means the log goes first; data pages without log records cannot be undone or redone safely.",
+        "C": "Confirming COMMIT before anything is on disk would break durability after a crash.",
+        "D": "Correct: the logged changes and commit record are enough to redo T1 after a crash."
+      },
+      "topic": "Transactions and concurrency"
+    }
+  ]
+}

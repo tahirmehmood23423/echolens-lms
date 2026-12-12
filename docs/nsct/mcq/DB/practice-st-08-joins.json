@@ -1,0 +1,1530 @@
+{
+  "course": "DB",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s08-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "In SQL, which join keeps every row of the table written AFTER the JOIN keyword, even rows that have no match in the other table?",
+      "options": {
+        "A": "RIGHT JOIN",
+        "B": "LEFT JOIN",
+        "C": "INNER JOIN",
+        "D": "NATURAL JOIN"
+      },
+      "answer": "A",
+      "explanation": "In A ... JOIN B, A is the left table and B is the right table. A RIGHT (OUTER) JOIN keeps all rows of B and fills A's columns with NULL where B has no partner. LEFT keeps all rows of A instead, and INNER keeps only matching pairs.",
+      "why": {
+        "A": "Correct: RIGHT JOIN keeps every row of the right table, the one after JOIN.",
+        "B": "LEFT JOIN keeps every row of the table BEFORE the JOIN keyword, not after it.",
+        "C": "INNER JOIN drops unmatched rows from both tables.",
+        "D": "NATURAL JOIN only chooses the join columns by name; it is an inner join by default."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Colour(c) has 2 rows: red, blue. Size(s) has 3 rows: S, M, L. What does this SQL query return?",
+      "code": "SELECT COUNT(*)\nFROM Colour CROSS JOIN Size;",
+      "lang": "sql",
+      "options": {
+        "A": "5",
+        "B": "6",
+        "C": "3",
+        "D": "2"
+      },
+      "answer": "B",
+      "explanation": "A CROSS JOIN pairs every row of the first table with every row of the second, with no condition. 2 colours x 3 sizes = 6 pairs: red-S, red-M, red-L, blue-S, blue-M, blue-L. COUNT(*) counts these 6 rows.",
+      "why": {
+        "A": "5 is 2 + 3; a cross join multiplies the row counts, it does not add them.",
+        "B": "Correct: 2 x 3 = 6 combinations.",
+        "C": "3 is the size of the bigger table only; each colour pairs with all 3 sizes.",
+        "D": "2 would mean each colour got only one size, as if there were a matching condition."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Student(id, name) has rows (1, Amna), (2, Bilal), (3, Danish). Marks(student_id, score) has rows (1, 80), (1, 90), (3, 70). What does this SQL query return?",
+      "code": "SELECT s.name, m.score\nFROM Student s JOIN Marks m ON s.id = m.student_id\nORDER BY s.name, m.score;",
+      "lang": "sql",
+      "options": {
+        "A": "Amna 80, Bilal NULL, Danish 70",
+        "B": "Amna 80, Amna 90, Bilal NULL, Danish 70",
+        "C": "Amna 80, Amna 90, Danish 70",
+        "D": "Amna 90, Danish 70"
+      },
+      "answer": "C",
+      "explanation": "JOIN means INNER JOIN, so only matching pairs are kept. Amna (id 1) matches two Marks rows, so Amna appears twice (80 and 90). Bilal (id 2) has no Marks row and is dropped. Danish (id 3) matches 70. Result: 3 rows.",
+      "why": {
+        "A": "A NULL row for Bilal is what a LEFT JOIN adds; Amna's second mark is also lost here.",
+        "B": "This is the LEFT JOIN result; an inner join drops Bilal, who has no marks.",
+        "C": "Correct: Amna twice, Danish once, Bilal dropped.",
+        "D": "A join does not keep just one partner per row; Amna is repeated once for each of Amna's two marks."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Contact(name, phone) has 4 rows; the phone values are NULL, '0300', NULL, '0321'. What does this SQL query return?",
+      "code": "SELECT COUNT(*), COUNT(phone)\nFROM Contact;",
+      "lang": "sql",
+      "options": {
+        "A": "4 and 4",
+        "B": "2 and 2",
+        "C": "2 and 4",
+        "D": "4 and 2"
+      },
+      "answer": "D",
+      "explanation": "COUNT(*) counts rows, and a row counts even when some of its values are NULL: 4 rows. COUNT(phone) counts only the non-NULL values in the phone column: '0300' and '0321', so 2.",
+      "why": {
+        "A": "COUNT(phone) skips NULLs, so it cannot be 4 here.",
+        "B": "COUNT(*) counts every row, including rows with NULLs.",
+        "C": "This swaps the two: COUNT(*) is the larger one, never COUNT(col).",
+        "D": "Correct: 4 rows in total, 2 of them with a phone number."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In standard SQL, this query is rejected. Employee has columns name and salary. Why?",
+      "code": "SELECT name, salary * 12 AS yearly\nFROM Employee\nWHERE yearly > 600000;",
+      "lang": "sql",
+      "options": {
+        "A": "WHERE runs before SELECT, so the alias yearly does not exist yet",
+        "B": "An alias may only name a plain column, never an expression like salary * 12",
+        "C": "WHERE cannot compare a calculated value with a number",
+        "D": "The keyword AS is not allowed inside a SELECT list"
+      },
+      "answer": "A",
+      "explanation": "The logical order is FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY. The alias yearly is created in SELECT, which runs after WHERE, so WHERE cannot see it. Fix: WHERE salary * 12 > 600000. ORDER BY yearly would be fine, because ORDER BY runs after SELECT. (A few systems such as SQLite accept the alias, but standard SQL does not.)",
+      "why": {
+        "A": "Correct: the alias is made in SELECT, which runs after WHERE.",
+        "B": "Aliases on expressions are normal; AS yearly on salary * 12 is fine.",
+        "C": "WHERE salary * 12 > 600000 is perfectly legal; only the alias is the problem.",
+        "D": "AS is the standard way to name a SELECT column."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Orders(city) has 6 rows: Lahore, Karachi, Lahore, NULL, Multan, NULL. How many rows does this SQL query return?",
+      "code": "SELECT city, COUNT(*)\nFROM Orders\nGROUP BY city;",
+      "lang": "sql",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "6",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "GROUP BY makes one output row per distinct value of city. The values are Lahore, Karachi, Multan and NULL. In GROUP BY, all NULLs are put together into one group, so there are 4 groups: Lahore 2, Karachi 1, Multan 1, NULL 2.",
+      "why": {
+        "A": "3 forgets that the NULL rows form their own group.",
+        "B": "Correct: 3 city names plus one NULL group.",
+        "C": "6 is the number of input rows; grouping squeezes repeats into one row.",
+        "D": "5 treats each NULL as a separate group; GROUP BY puts all NULLs together."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Table A(k) has rows 1 and NULL. Table B(k) has rows NULL and 1. What does this SQL query return?",
+      "code": "SELECT COUNT(*)\nFROM A INNER JOIN B ON A.k = B.k;",
+      "lang": "sql",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "1",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "There are 2 x 2 = 4 pairs. 1 = 1 is true. Any comparison with NULL, including NULL = NULL, is unknown, not true, so those pairs are not kept. Only the (1, 1) pair survives, giving 1 row.",
+      "why": {
+        "A": "2 assumes NULL = NULL is true; in SQL that comparison is unknown.",
+        "B": "4 is the cross join count; the ON condition removes 3 pairs.",
+        "C": "Correct: only 1 = 1 is true; NULL never equals NULL.",
+        "D": "The two 1 values do match, so at least one row is returned."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "What does USING (dept_id) mean in Employee JOIN Department USING (dept_id)?",
+      "options": {
+        "A": "Join on every column whose name is shared by the two tables",
+        "B": "Keep all Employee rows, even those with no dept_id value",
+        "C": "Pair every row with every row, then sort the result by dept_id",
+        "D": "Match rows whose dept_id values are equal in the two tables"
+      },
+      "answer": "D",
+      "explanation": "USING (dept_id) is a shortcut for ON Employee.dept_id = Department.dept_id. It can be used when the join column has the same name in both tables, and the result shows dept_id only once. It is still an inner join unless you write LEFT/RIGHT/FULL.",
+      "why": {
+        "A": "Joining on every shared column name is NATURAL JOIN; USING names the columns itself.",
+        "B": "Keeping all left rows is what LEFT JOIN does; USING only gives the condition.",
+        "C": "Pairing every row with every row is a CROSS JOIN, and USING does not sort.",
+        "D": "Correct: USING (col) is short for ON t1.col = t2.col."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Rating(stars) has 4 rows: 4, NULL, 2, NULL. What does this SQL query return?",
+      "code": "SELECT SUM(stars) * 1.0 / COUNT(*), AVG(stars)\nFROM Rating;",
+      "lang": "sql",
+      "options": {
+        "A": "1.5 and 3",
+        "B": "3 and 3",
+        "C": "1.5 and 1.5",
+        "D": "3 and 1.5"
+      },
+      "answer": "A",
+      "explanation": "SUM(stars) skips NULLs: 4 + 2 = 6. COUNT(*) counts all 4 rows, so 6 / 4 = 1.5. AVG(stars) skips NULLs in both the total and the count: 6 / 2 = 3. AVG does not treat a NULL as 0.",
+      "why": {
+        "A": "Correct: 6 / 4 = 1.5, but AVG divides by the 2 non-NULL values, giving 3.",
+        "B": "The first value divides by COUNT(*) = 4, which includes the NULL rows.",
+        "C": "AVG ignores NULLs; it does not count them as zeros.",
+        "D": "The values are swapped: it is the hand-made average that counts the NULL rows."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Which SQL query returns the same rows as: SELECT b.title, a.name FROM Book b, Author a WHERE b.author_id = a.id;",
+      "options": {
+        "A": "SELECT b.title, a.name FROM Book b LEFT JOIN Author a ON b.author_id = a.id;",
+        "B": "SELECT b.title, a.name FROM Book b INNER JOIN Author a ON b.author_id = a.id;",
+        "C": "SELECT b.title, a.name FROM Book b CROSS JOIN Author a ORDER BY b.author_id;",
+        "D": "SELECT b.title, a.name FROM Book b FULL JOIN Author a ON b.author_id = a.id;"
+      },
+      "answer": "B",
+      "explanation": "The old comma style forms every pair of rows (a cross join) and the WHERE condition keeps only the pairs that match. That is exactly an inner join. Books with no author and authors with no books are dropped, unlike in LEFT or FULL joins.",
+      "why": {
+        "A": "LEFT JOIN would also keep books with no matching author; the comma style drops them.",
+        "B": "Correct: comma join + matching WHERE condition = INNER JOIN.",
+        "C": "Without the WHERE condition this keeps every pair; ORDER BY does not filter.",
+        "D": "FULL JOIN keeps unmatched rows from both sides; the comma style keeps none."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Customer(id) has rows 1, 2, 3, 4. Orders(cust_id) has rows 1, 1, 2, 5. How many rows does this SQL query return?",
+      "code": "SELECT c.id, o.cust_id\nFROM Customer c FULL OUTER JOIN Orders o ON c.id = o.cust_id;",
+      "lang": "sql",
+      "options": {
+        "A": "5",
+        "B": "4",
+        "C": "6",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": "Matches first: customer 1 pairs with two orders (2 rows), customer 2 with one (1 row). Then FULL JOIN puts back unmatched rows from both sides: customers 3 and 4 with NULL (2 rows) and the order for customer 5 with NULL (1 row). Total 2 + 1 + 2 + 1 = 6.",
+      "why": {
+        "A": "5 is the LEFT JOIN result; FULL also keeps the order for customer 5.",
+        "B": "4 counts each customer once, but customer 1 has two orders and is repeated.",
+        "C": "Correct: 3 matched rows + 2 lonely customers + 1 lonely order = 6.",
+        "D": "8 adds the two table sizes; matched rows are combined, not listed twice."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Payment(amount) has some rows, but none with amount above 999999. What does this SQL query return?",
+      "code": "SELECT COUNT(*), SUM(amount)\nFROM Payment\nWHERE amount > 999999;",
+      "lang": "sql",
+      "options": {
+        "A": "One row: 0 and 0",
+        "B": "One row: NULL and NULL",
+        "C": "No rows at all",
+        "D": "One row: 0 and NULL"
+      },
+      "answer": "D",
+      "explanation": "Without GROUP BY, an aggregate query always returns exactly one row, even when WHERE removes every row. COUNT of nothing is 0. SUM of nothing has no value, so it is NULL, not 0. (Use COALESCE(SUM(amount), 0) if you want 0.)",
+      "why": {
+        "A": "SUM of an empty set is NULL in SQL; only COUNT returns 0.",
+        "B": "COUNT never returns NULL; it returns 0 when there is nothing to count.",
+        "C": "With no GROUP BY there is always one result row; 'no rows' happens only with GROUP BY.",
+        "D": "Correct: COUNT gives 0, SUM over zero rows gives NULL."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Person(id, name, mentor_id) has rows (1, Ayesha, NULL), (2, Hamza, 1), (3, Sana, 1), (4, Usman, 3), (5, Raza, 9). There is no person with id 9. How many rows does this SQL query return?",
+      "code": "SELECT p.name, m.name AS mentor\nFROM Person p JOIN Person m ON p.mentor_id = m.id;",
+      "lang": "sql",
+      "options": {
+        "A": "3",
+        "B": "5",
+        "C": "4",
+        "D": "2"
+      },
+      "answer": "A",
+      "explanation": "This is a self join: p is the person, m is the mentor. Hamza -> Ayesha, Sana -> Ayesha, Usman -> Sana all match. Ayesha has mentor_id NULL (never matches) and Raza's mentor_id 9 has no row, so both are dropped by the inner join. 3 rows.",
+      "why": {
+        "A": "Correct: Hamza, Sana and Usman find their mentor.",
+        "B": "5 would need a LEFT JOIN to keep Ayesha and Raza with a NULL mentor.",
+        "C": "4 keeps one of the unmatched people; both Ayesha and Raza are dropped.",
+        "D": "2 counts the mentors (Ayesha, Sana), not the person-mentor pairs."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Employee has columns emp_id, name, dept_id and salary. In standard SQL, which SELECT list is valid for a query that ends with GROUP BY dept_id?",
+      "options": {
+        "A": "SELECT dept_id, name, COUNT(*), MAX(salary)",
+        "B": "SELECT dept_id, MAX(salary), COUNT(*)",
+        "C": "SELECT emp_id, AVG(salary)",
+        "D": "SELECT name, SUM(salary)"
+      },
+      "answer": "B",
+      "explanation": "After GROUP BY dept_id there is one output row per department. Each SELECT column must be either a grouping column (dept_id) or an aggregate (MAX, COUNT, AVG, SUM). name and emp_id differ from row to row inside a department, so SQL cannot pick one value for the group.",
+      "why": {
+        "A": "name is neither grouped nor aggregated; a department has many names.",
+        "B": "Correct: dept_id is grouped and the others are aggregates.",
+        "C": "emp_id is different for every employee, so one group has many emp_id values.",
+        "D": "name is not in GROUP BY, so there is no single name for each department."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Sales(rep, amount) has rows (Ali, 100), (Ali, 300), (Bina, 250), (Chand, 50), (Chand, 60), (Chand, 70). What does this SQL query return?",
+      "code": "SELECT rep, SUM(amount)\nFROM Sales\nGROUP BY rep\nHAVING COUNT(*) >= 2\nORDER BY rep;",
+      "lang": "sql",
+      "options": {
+        "A": "Ali 400, Bina 250, Chand 180",
+        "B": "Ali 400, Bina 250",
+        "C": "Ali 400, Chand 180",
+        "D": "Ali 2, Chand 3"
+      },
+      "answer": "C",
+      "explanation": "Group first: Ali has 2 rows (sum 400), Bina 1 row (250), Chand 3 rows (50 + 60 + 70 = 180). HAVING COUNT(*) >= 2 keeps groups with at least 2 rows: Ali and Chand. Bina has only one sale and is dropped, even though 250 is a large amount.",
+      "why": {
+        "A": "Bina's group has only 1 row, so HAVING COUNT(*) >= 2 removes it.",
+        "B": "This tests the amount (like SUM >= 200) instead of the row count.",
+        "C": "Correct: Ali and Chand have 2 or more sales.",
+        "D": "The SELECT shows SUM(amount); COUNT(*) is only used in the HAVING test."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Employee(emp_id, name, dept_id) and Department(dept_id, name). Here Employee.name is a person and Department.name is a department. On which columns does Employee NATURAL JOIN Department match rows?",
+      "options": {
+        "A": "dept_id only, because it is the foreign key between them",
+        "B": "name only, because it is the first shared column",
+        "C": "The primary key of each table, emp_id and dept_id",
+        "D": "dept_id and name together, so almost no rows match"
+      },
+      "answer": "D",
+      "explanation": "NATURAL JOIN uses every column name the two tables share: here dept_id AND name. A row matches only if the person's name equals the department's name as well, which almost never happens, so the result is nearly empty. This is why NATURAL JOIN is risky; write the condition with ON.",
+      "why": {
+        "A": "NATURAL JOIN does not know about foreign keys; it only looks at column names.",
+        "B": "It uses all shared columns, not just the first one.",
+        "C": "NATURAL JOIN ignores keys; emp_id is not even in Department.",
+        "D": "Correct: NATURAL JOIN uses every shared column name, including name."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Visit(user_id) has 6 rows: 7, 7, 8, 9, 9, 9. What does this SQL query return?",
+      "code": "SELECT COUNT(*), COUNT(DISTINCT user_id)\nFROM Visit;",
+      "lang": "sql",
+      "options": {
+        "A": "6 and 3",
+        "B": "6 and 6",
+        "C": "3 and 3",
+        "D": "6 and 1"
+      },
+      "answer": "A",
+      "explanation": "COUNT(*) counts all 6 visit rows. COUNT(DISTINCT user_id) counts each different user once: 7, 8 and 9, so 3. This is how you count visitors rather than visits.",
+      "why": {
+        "A": "Correct: 6 visits made by 3 different users.",
+        "B": "DISTINCT removes repeats before counting, so it cannot be 6.",
+        "C": "COUNT(*) is not affected by DISTINCT inside the other COUNT.",
+        "D": "1 would count only users seen exactly once (user 8), which DISTINCT does not do."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Which SQL join returns exactly the same rows as A LEFT JOIN B ON A.id = B.a_id?",
+      "options": {
+        "A": "B LEFT JOIN A ON A.id = B.a_id",
+        "B": "B RIGHT JOIN A ON A.id = B.a_id",
+        "C": "A RIGHT JOIN B ON A.id = B.a_id",
+        "D": "A FULL JOIN B ON A.id = B.a_id"
+      },
+      "answer": "B",
+      "explanation": "LEFT JOIN keeps every row of the table on the left of the word JOIN. In B RIGHT JOIN A, A is on the right, and RIGHT keeps every right row, so again every row of A is kept. Only the column order differs, not the rows.",
+      "why": {
+        "A": "B LEFT JOIN A keeps every row of B instead of every row of A.",
+        "B": "Correct: swapping the tables and LEFT/RIGHT keeps all rows of A.",
+        "C": "A RIGHT JOIN B keeps every row of B; the tables were not swapped.",
+        "D": "FULL JOIN also keeps B rows that have no match in A."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Staff(dept, salary) has rows (A, 30), (A, 50), (B, 20), (B, 25), (C, 60). What does this SQL query return?",
+      "code": "SELECT dept, COUNT(*)\nFROM Staff\nWHERE salary >= 25\nGROUP BY dept\nORDER BY dept;",
+      "lang": "sql",
+      "options": {
+        "A": "A 2, B 2, C 1",
+        "B": "A 2, C 1",
+        "C": "A 2, B 1, C 1",
+        "D": "A 2, B 1"
+      },
+      "answer": "C",
+      "explanation": "WHERE runs before GROUP BY and removes single rows: only (B, 20) fails salary >= 25. Then the groups are A {30, 50} -> 2, B {25} -> 1, C {60} -> 1. B still appears because one of its rows passed.",
+      "why": {
+        "A": "This ignores the WHERE filter; B's 20 row is removed before counting.",
+        "B": "B is not removed: its 25 row passes salary >= 25 (>= includes 25).",
+        "C": "Correct: only the 20 row is removed, then groups are counted.",
+        "D": "C's single row has salary 60, which passes the filter."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "An SQL query joins 5 tables in a chain. At least how many join conditions does it need to avoid an accidental cross join?",
+      "options": {
+        "A": "5",
+        "B": "10",
+        "C": "2",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "Each join condition links one more table to the ones already joined. The first table needs no condition, and each of the other 4 tables needs one, so n tables need at least n - 1 = 4 conditions. Leaving one out pairs every row of that table with every joined row.",
+      "why": {
+        "A": "5 counts one condition per table, but the first table has nothing to link to yet.",
+        "B": "10 is the number of possible table pairs (5 x 4 / 2); a chain needs only 4 links.",
+        "C": "2 conditions link only 3 tables; the other 2 would be cross joined.",
+        "D": "Correct: n tables need at least n - 1 = 4 conditions."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Course(code) has rows CS1, CS2, CS3. Enrol(course_code, student) has rows (CS1, a), (CS1, b), (CS3, c). What does this SQL query return?",
+      "code": "SELECT c.code, COUNT(*)\nFROM Course c LEFT JOIN Enrol e ON c.code = e.course_code\nGROUP BY c.code\nORDER BY c.code;",
+      "lang": "sql",
+      "options": {
+        "A": "CS1 2, CS2 1, CS3 1",
+        "B": "CS1 2, CS2 0, CS3 1",
+        "C": "CS1 2, CS3 1",
+        "D": "CS1 1, CS2 1, CS3 1"
+      },
+      "answer": "A",
+      "explanation": "The LEFT JOIN gives CS1-a, CS1-b, CS2-NULL, CS3-c. CS2 has no students, but the LEFT JOIN keeps it as one NULL-padded row. COUNT(*) counts rows, so CS2 shows 1. COUNT(e.student) would skip the NULL and show the correct 0.",
+      "why": {
+        "A": "Correct: COUNT(*) counts CS2's NULL-padded row as 1.",
+        "B": "0 is what COUNT(e.student) would give; COUNT(*) counts the padded row.",
+        "C": "The LEFT JOIN keeps CS2, so it is not missing from the result.",
+        "D": "CS1 has two enrolment rows, so its group holds 2 rows."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A(k) has rows 1, 1, 2, 3. B(k) has rows 1, 1, 1, 2, 2, 4. What does this SQL query return?",
+      "code": "SELECT COUNT(*)\nFROM A JOIN B ON A.k = B.k;",
+      "lang": "sql",
+      "options": {
+        "A": "5",
+        "B": "8",
+        "C": "24",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "Work per key value. Key 1: 2 rows in A x 3 rows in B = 6 pairs. Key 2: 1 x 2 = 2 pairs. Key 3 is only in A and key 4 only in B, so 0 pairs. Total 6 + 2 = 8. Duplicates on both sides multiply.",
+      "why": {
+        "A": "5 is 3 + 2, counting B's matching rows once instead of once per A row.",
+        "B": "Correct: 2 x 3 + 1 x 2 = 8.",
+        "C": "24 is 4 x 6, the cross join size with no condition.",
+        "D": "3 counts the matching A rows, ignoring that each pairs with several B rows."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Product(id, name) has rows (1, Pen), (2, Ink), (3, Pad). Review(product_id, stars) has rows (1, 5), (1, 2), (3, 4). What does this SQL query return?",
+      "code": "SELECT p.name, r.stars\nFROM Product p LEFT JOIN Review r\n  ON p.id = r.product_id AND r.stars >= 4\nORDER BY p.id;",
+      "lang": "sql",
+      "options": {
+        "A": "Pen 5, Pad 4",
+        "B": "Pen 5, Pen 2, Ink NULL, Pad 4",
+        "C": "Pen 5, Ink NULL, Pad 4",
+        "D": "Pen 5, Pen NULL, Ink NULL, Pad 4"
+      },
+      "answer": "C",
+      "explanation": "The stars >= 4 test is inside ON, so it is part of the matching. Pen matches only its 5-star review (the 2-star one fails ON). Ink has no review, so LEFT JOIN puts it back with NULL. Pad matches 4. Every product appears; the low review simply does not match.",
+      "why": {
+        "A": "Dropping Ink happens only when the filter is in WHERE, not in ON.",
+        "B": "The 2-star review fails the ON condition, so it never pairs with Pen.",
+        "C": "Correct: the ON filter limits the matches but every product is kept.",
+        "D": "Pen already has a partner (the 5-star review), so it is not also put back with NULL."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Customer(id, name) and Orders(cust_id). Some customers have never ordered, but this SQL query returns no rows. Why?",
+      "code": "SELECT c.name\nFROM Customer c LEFT JOIN Orders o ON c.id = o.cust_id\nWHERE o.cust_id = NULL;",
+      "lang": "sql",
+      "options": {
+        "A": "LEFT JOIN removes customers who have no orders",
+        "B": "WHERE cannot test a column of the right-hand table",
+        "C": "NULL-padded rows are created only by a RIGHT JOIN, never LEFT",
+        "D": "= NULL is never true; the test must be written IS NULL"
+      },
+      "answer": "D",
+      "explanation": "The LEFT JOIN does produce Bina-NULL. But any comparison with NULL, including o.cust_id = NULL, is unknown, and WHERE keeps only rows where the test is true. So every row is removed. Writing WHERE o.cust_id IS NULL returns the customers with no orders.",
+      "why": {
+        "A": "LEFT JOIN keeps every customer; the WHERE test is what removes them.",
+        "B": "WHERE may test any column; the problem is the = NULL comparison.",
+        "C": "LEFT JOIN pads the right table's columns with NULL for unmatched left rows.",
+        "D": "Correct: comparisons with NULL are unknown; use IS NULL."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Student has 10 rows, Enrol has 30 rows (each with a valid student_id) and Course has 5 rows. How many rows does this SQL query return?",
+      "code": "SELECT s.name, c.title\nFROM Student s JOIN Enrol e ON s.id = e.student_id,\n     Course c;",
+      "lang": "sql",
+      "options": {
+        "A": "150",
+        "B": "30",
+        "C": "45",
+        "D": "1500"
+      },
+      "answer": "A",
+      "explanation": "Student JOIN Enrol gives 30 rows, one per enrolment, because each enrolment matches exactly one student. Course is added with a comma and no condition, so it is cross joined: each of the 30 rows pairs with all 5 courses, 30 x 5 = 150. The fix is a condition such as e.course_code = c.code.",
+      "why": {
+        "A": "Correct: 30 joined rows x 5 courses = 150.",
+        "B": "30 would need a condition linking Course to Enrol; there is none.",
+        "C": "45 adds the table sizes (10 + 30 + 5); joins multiply, they do not add.",
+        "D": "1500 is 10 x 30 x 5, but Student and Enrol do have a condition."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Sales(city, yr, amt) has rows (LHR, 2025, 10), (LHR, 2025, 5), (LHR, 2026, 7), (KHI, 2025, 3), (KHI, 2026, 4), (KHI, 2026, 6). How many rows does this SQL query return?",
+      "code": "SELECT city, yr, SUM(amt)\nFROM Sales\nGROUP BY city, yr;",
+      "lang": "sql",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "6",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "GROUP BY city, yr makes one group per distinct (city, yr) pair: (LHR, 2025) sum 15, (LHR, 2026) 7, (KHI, 2025) 3, (KHI, 2026) 10. That is 4 groups, so 4 rows.",
+      "why": {
+        "A": "2 is the number of cities; grouping by two columns splits each city by year.",
+        "B": "Correct: there are 4 distinct (city, year) pairs.",
+        "C": "6 is the number of input rows; repeated pairs are squeezed into one row.",
+        "D": "3 does not match any grouping here; every city has both years."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Marks(student, subject, score) has rows (Ahmed, Math, 50), (Ahmed, Art, 100), (Ahmed, Eng, 60), (Fatima, Math, 70), (Fatima, Art, 20), (Fatima, Eng, 80), (Ghazi, Math, 90). What does this SQL query return?",
+      "code": "SELECT student, AVG(score)\nFROM Marks\nWHERE subject <> 'Art'\nGROUP BY student\nHAVING AVG(score) >= 60\nORDER BY student;",
+      "lang": "sql",
+      "options": {
+        "A": "Ahmed 70, Ghazi 90",
+        "B": "Ahmed 55, Fatima 75, Ghazi 90",
+        "C": "Fatima 75, Ghazi 90",
+        "D": "Ahmed 70, Fatima 56.67, Ghazi 90"
+      },
+      "answer": "C",
+      "explanation": "WHERE first removes the Art rows. Then the averages are Ahmed (50 + 60) / 2 = 55, Fatima (70 + 80) / 2 = 75, Ghazi 90. HAVING AVG >= 60 drops Ahmed. If Art were included, Ahmed would be 70 and Fatima 56.67, which is the trap.",
+      "why": {
+        "A": "These averages include the Art rows, which WHERE removed before grouping.",
+        "B": "Ahmed's 55 fails HAVING AVG(score) >= 60, so that row is dropped.",
+        "C": "Correct: without Art, Ahmed's average is 55, below 60.",
+        "D": "These are the averages with Art included and with no HAVING filter at all."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Department(dept_id, dept_name) has rows (1, HR), (2, IT), (3, Sales). Employee(emp_id, name, dept_id, salary) has rows (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). What does this SQL query show for Sales?",
+      "code": "SELECT d.dept_name, SUM(e.salary)\nFROM Department d LEFT JOIN Employee e ON d.dept_id = e.dept_id\nGROUP BY d.dept_name;",
+      "lang": "sql",
+      "options": {
+        "A": "0",
+        "B": "1",
+        "C": "The Sales row is missing",
+        "D": "NULL"
+      },
+      "answer": "D",
+      "explanation": "The LEFT JOIN keeps Sales as one row with all Employee columns NULL. SUM skips NULLs, and with no non-NULL values left there is nothing to add, so the sum is NULL, not 0. Write COALESCE(SUM(e.salary), 0) to show 0.",
+      "why": {
+        "A": "SQL does not turn an empty sum into 0; that needs COALESCE.",
+        "B": "1 is the COUNT(*) trap; SUM adds salaries, it does not count rows.",
+        "C": "A LEFT JOIN from Department keeps Sales; only an inner join would lose it.",
+        "D": "Correct: SUM over only NULL values gives NULL."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Orders(id, cust, shipping) has rows (1, A, 100), (2, B, 50). Items(order_id, price) has rows (1, 10), (1, 20), (1, 30), (2, 40). What does this SQL query return for customer A?",
+      "code": "SELECT o.cust, SUM(o.shipping), SUM(i.price)\nFROM Orders o JOIN Items i ON i.order_id = o.id\nGROUP BY o.cust;",
+      "lang": "sql",
+      "options": {
+        "A": "A, 300, 60",
+        "B": "A, 100, 60",
+        "C": "A, 100, 20",
+        "D": "A, 300, 180"
+      },
+      "answer": "A",
+      "explanation": "Order 1 has 3 items, so the join repeats the order row 3 times: (100, 10), (100, 20), (100, 30). SUM(i.price) = 60 is right, but SUM(o.shipping) = 100 + 100 + 100 = 300, three times the real 100. Values from the 'one' side are repeated once per 'many' row.",
+      "why": {
+        "A": "Correct: shipping is repeated once per item, giving 300.",
+        "B": "100 is the real shipping charge, but the join copied it 3 times.",
+        "C": "20 is the average item price; SUM adds all three prices to 60.",
+        "D": "The item prices are not repeated; each item appears once, so their sum is 60."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Which SQL query returns the same result as this one, but with less work: SELECT dept, COUNT(*) FROM Emp GROUP BY dept HAVING dept <> 'HR';",
+      "options": {
+        "A": "SELECT dept, COUNT(*) FROM Emp GROUP BY dept HAVING COUNT(*) <> 'HR';",
+        "B": "SELECT dept, COUNT(*) FROM Emp WHERE dept <> 'HR' GROUP BY dept;",
+        "C": "SELECT dept, COUNT(*) FROM Emp WHERE COUNT(*) <> 'HR' GROUP BY dept;",
+        "D": "SELECT dept, COUNT(dept <> 'HR') FROM Emp GROUP BY dept;"
+      },
+      "answer": "B",
+      "explanation": "The HAVING test is on dept, a plain row value, not an aggregate. Testing it in WHERE gives the same groups but removes the HR rows before grouping, so fewer rows are grouped. Keep HAVING for aggregate conditions only.",
+      "why": {
+        "A": "COUNT(*) is a number, so comparing it with 'HR' does not test the department.",
+        "B": "Correct: a row-level test on dept can move to WHERE and filter earlier.",
+        "C": "Aggregates such as COUNT(*) are not allowed in WHERE.",
+        "D": "COUNT(dept <> 'HR') counts non-NULL test results, so HR rows are still counted."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Ticket(agent) has 6 rows: Raza, Raza, Saba, Raza, Saba, Taha. What does this SQL query return?",
+      "code": "SELECT agent, COUNT(*) AS n\nFROM Ticket\nGROUP BY agent\nORDER BY n DESC\nLIMIT 1;",
+      "lang": "sql",
+      "options": {
+        "A": "Raza 1",
+        "B": "Saba 2",
+        "C": "Raza 3",
+        "D": "Taha 1"
+      },
+      "answer": "C",
+      "explanation": "GROUP BY gives Raza 3, Saba 2, Taha 1. ORDER BY n DESC puts the biggest count first, and LIMIT 1 keeps only that row. ORDER BY can use the alias n because it runs after SELECT, and LIMIT runs last, after grouping.",
+      "why": {
+        "A": "LIMIT runs after GROUP BY, so it keeps a finished group, not one raw row.",
+        "B": "Saba (2) is second; DESC puts the largest count first.",
+        "C": "Correct: Raza has the most tickets, 3.",
+        "D": "Taha 1 would be first only with ascending order."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Room(no) has rows 101, 102, 103. Booking(room_no, guest) has rows (101, X), (104, Y). What does this SQL query return?",
+      "code": "SELECT r.no, b.guest\nFROM Room r RIGHT JOIN Booking b ON r.no = b.room_no\nORDER BY b.guest;",
+      "lang": "sql",
+      "options": {
+        "A": "101 X, 102 NULL, 103 NULL",
+        "B": "101 X",
+        "C": "101 X, 104 Y",
+        "D": "101 X, NULL Y"
+      },
+      "answer": "D",
+      "explanation": "RIGHT JOIN keeps every row of the right table, Booking. Booking 101 matches room 101. Booking 104 has no room, so it is kept with r.no as NULL. Rooms 102 and 103 have no booking and are dropped, because Room is the left table.",
+      "why": {
+        "A": "Keeping all rooms is the LEFT JOIN result; RIGHT keeps all bookings.",
+        "B": "Only the inner join drops booking Y; RIGHT JOIN keeps it.",
+        "C": "The query shows r.no, the room table's column, which is NULL for booking 104.",
+        "D": "Correct: both bookings are kept; room 104 does not exist, so r.no is NULL."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "A(id) has rows 1, 2, 3. B(aid) has rows 1, 3, 3, 4. What does this SQL query return?",
+      "code": "SELECT COUNT(*)\nFROM A CROSS JOIN B\nWHERE A.id = B.aid;",
+      "lang": "sql",
+      "options": {
+        "A": "3",
+        "B": "12",
+        "C": "4",
+        "D": "2"
+      },
+      "answer": "A",
+      "explanation": "The cross join makes 3 x 4 = 12 pairs, and WHERE keeps only pairs with equal values, which is exactly an inner join. id 1 matches one B row, id 2 matches none, id 3 matches two. Total 1 + 0 + 2 = 3.",
+      "why": {
+        "A": "Correct: 1 + 0 + 2 = 3 matching pairs.",
+        "B": "12 is the cross join size before WHERE removes the non-matching pairs.",
+        "C": "4 is the size of B, but B's 4 has no partner in A.",
+        "D": "2 counts the distinct matching values (1 and 3), not the pairs."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Emp(id, dept) has rows (1, X), (2, X), (3, X), (4, Y), (5, Y). What does this SQL query return?",
+      "code": "SELECT COUNT(*)\nFROM Emp a JOIN Emp b\n  ON a.dept = b.dept AND a.id < b.id;",
+      "lang": "sql",
+      "options": {
+        "A": "8",
+        "B": "4",
+        "C": "13",
+        "D": "5"
+      },
+      "answer": "B",
+      "explanation": "This self join lists pairs of colleagues in the same department. a.id < b.id keeps each pair once and removes pairing a person with themselves. Dept X: (1,2), (1,3), (2,3) = 3 pairs. Dept Y: (4,5) = 1 pair. Total 4.",
+      "why": {
+        "A": "8 is what a.id <> b.id gives: each pair counted twice, (1,2) and (2,1).",
+        "B": "Correct: 3 pairs in X + 1 pair in Y = 4.",
+        "C": "13 is the count with no id test: 3 x 3 + 2 x 2, including self-pairs.",
+        "D": "5 is the number of employees, not the number of pairs."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Department(dept_id, dept_name) has rows (1, HR), (2, IT), (3, Sales). Employee(emp_id, name, dept_id, salary) has rows (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). What does this SQL query return?",
+      "code": "SELECT MIN(name), MAX(name)\nFROM Employee;",
+      "lang": "sql",
+      "options": {
+        "A": "Zoya and Sara",
+        "B": "Ali and Hina",
+        "C": "Ali and Zoya",
+        "D": "An error: MIN and MAX need numbers"
+      },
+      "answer": "C",
+      "explanation": "MIN and MAX also work on text: they compare in alphabetical order. The names in order are Ali, Hina, Omar, Sara, Zoya, so MIN is Ali and MAX is Zoya. They do not look at the salary column at all.",
+      "why": {
+        "A": "This picks the names with the lowest and highest salary, but MIN(name) compares names.",
+        "B": "Hina is the last row in the table, not the last name alphabetically.",
+        "C": "Correct: alphabetically first and last names.",
+        "D": "MIN and MAX work on text and dates as well as numbers."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Department(dept_id, dept_name) has rows (1, HR), (2, IT), (3, Sales). Employee(emp_id, name, dept_id, salary) has rows (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). What does this SQL query return?",
+      "code": "SELECT d.dept_name, COUNT(*)\nFROM Employee e LEFT JOIN Department d ON e.dept_id = d.dept_id\nGROUP BY d.dept_name;",
+      "lang": "sql",
+      "options": {
+        "A": "HR 2, IT 2, Sales 0",
+        "B": "HR 2, IT 2 only",
+        "C": "HR 2, IT 2, Sales 0, and a NULL group with 1",
+        "D": "HR 2, IT 2, and a NULL group with 1"
+      },
+      "answer": "D",
+      "explanation": "Employee is the left table, so every employee is kept: Ali-IT, Sara-IT, Omar-HR, Hina-HR and Zoya-NULL. Grouping by dept_name gives HR 2, IT 2 and one NULL group holding Zoya. Sales never appears, because nothing keeps unmatched Department rows.",
+      "why": {
+        "A": "Sales would appear only if Department were the kept (left) table.",
+        "B": "The LEFT JOIN keeps Zoya, and GROUP BY puts Zoya's NULL into its own group.",
+        "C": "That needs a FULL JOIN; this LEFT JOIN keeps unmatched employees only.",
+        "D": "Correct: Zoya forms a NULL group; Sales is not in the result."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Using Employee(emp_id, name, dept_id, salary) and Department(dept_id, dept_name), which SQL query lists each department's name and average salary, only for departments whose highest salary is above 60000?",
+      "options": {
+        "A": "SELECT d.dept_name, AVG(e.salary) FROM Department d JOIN Employee e ON d.dept_id = e.dept_id GROUP BY d.dept_name HAVING MAX(e.salary) > 60000;",
+        "B": "SELECT d.dept_name, AVG(e.salary) FROM Department d JOIN Employee e ON d.dept_id = e.dept_id WHERE MAX(e.salary) > 60000 GROUP BY d.dept_name;",
+        "C": "SELECT d.dept_name, AVG(e.salary) FROM Department d JOIN Employee e ON d.dept_id = e.dept_id WHERE e.salary > 60000 GROUP BY d.dept_name;",
+        "D": "SELECT d.dept_name, AVG(e.salary) FROM Department d JOIN Employee e ON d.dept_id = e.dept_id GROUP BY d.dept_name HAVING AVG(e.salary) > 60000;"
+      },
+      "answer": "A",
+      "explanation": "The test is on the group's highest salary, an aggregate, so it belongs in HAVING as MAX(e.salary) > 60000. On the sample data only IT (max 70000) passes, with average (50000 + 70000) / 2 = 60000. Filtering salary > 60000 in WHERE would keep IT but average only Sara, giving 70000.",
+      "why": {
+        "A": "Correct: HAVING MAX(...) tests each department's highest salary.",
+        "B": "Aggregates such as MAX are not allowed in WHERE; this is an error.",
+        "C": "WHERE removes rows first, so the average covers only the high earners.",
+        "D": "This tests the average, not the highest salary; IT's average is exactly 60000 and fails."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Your database (MySQL) does not support FULL OUTER JOIN. Which SQL gives the same rows as A FULL OUTER JOIN B ON A.id = B.id?",
+      "options": {
+        "A": "A LEFT JOIN B ON A.id = B.id followed by ORDER BY on both tables",
+        "B": "A LEFT JOIN B ON A.id = B.id UNION the same tables with RIGHT JOIN",
+        "C": "A INNER JOIN B ON A.id = B.id UNION ALL of the same INNER JOIN",
+        "D": "A CROSS JOIN B with WHERE A.id = B.id OR A.id IS NULL"
+      },
+      "answer": "B",
+      "explanation": "A FULL JOIN is the matched rows + unmatched A rows + unmatched B rows. The LEFT JOIN supplies the matches and the unmatched A rows; the RIGHT JOIN supplies the matches and the unmatched B rows. UNION joins the two lists and removes the duplicated matched rows.",
+      "why": {
+        "A": "Sorting a LEFT JOIN never adds the B rows that have no match in A.",
+        "B": "Correct: LEFT gives lonely A rows, RIGHT gives lonely B rows, UNION merges them.",
+        "C": "Inner joins contain no unmatched rows at all, and UNION ALL only doubles the matches.",
+        "D": "A cross join never creates NULL-padded rows, so unmatched rows cannot appear."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Department(dept_id, dept_name) has rows (1, HR), (2, IT), (3, Sales). Employee(emp_id, name, dept_id, salary) has rows (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). What does this SQL query return?",
+      "code": "SELECT dept_id, COUNT(*)\nFROM Employee\nWHERE salary > 40000\nGROUP BY dept_id\nHAVING COUNT(*) >= 2;",
+      "lang": "sql",
+      "options": {
+        "A": "Dept 1 with 2 and dept 2 with 2",
+        "B": "Dept 2 with 2 and NULL with 1",
+        "C": "Only dept 2 with count 2",
+        "D": "No rows"
+      },
+      "answer": "C",
+      "explanation": "WHERE salary > 40000 keeps Ali (50000), Sara (70000) and Hina (45000); Omar's 40000 is not greater than 40000, and Zoya's 30000 fails. Groups: dept 2 {Ali, Sara} = 2, dept 1 {Hina} = 1. HAVING COUNT(*) >= 2 keeps only dept 2.",
+      "why": {
+        "A": "Omar's 40000 fails > 40000, so dept 1 is left with only Hina.",
+        "B": "Zoya (30000) is removed by WHERE, and a group of 1 would fail HAVING anyway.",
+        "C": "Correct: after WHERE, only dept 2 still has two employees.",
+        "D": "Dept 2 keeps both Ali and Sara, so one group passes."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Department(dept_id, dept_name) has rows (1, HR), (2, IT), (3, Sales). Employee(emp_id, name, dept_id, salary) has rows (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). What does this SQL query return?",
+      "code": "SELECT AVG(e.salary)\nFROM Employee e JOIN Department d ON e.dept_id = d.dept_id;",
+      "lang": "sql",
+      "options": {
+        "A": "47000",
+        "B": "45000",
+        "C": "60000",
+        "D": "51250"
+      },
+      "answer": "D",
+      "explanation": "The inner join drops Zoya, whose dept_id is NULL. The remaining salaries are 50000 + 70000 + 40000 + 45000 = 205000 over 4 rows, so the average is 51250. The average over the whole Employee table would be 235000 / 5 = 47000.",
+      "why": {
+        "A": "47000 is the average of all 5 employees; the inner join removes Zoya.",
+        "B": "45000 is the middle (median) salary, Hina's; AVG gives the mean.",
+        "C": "60000 is the average for IT alone; there is no GROUP BY here.",
+        "D": "Correct: Zoya is lost in the join, so 205000 / 4 = 51250."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Product(id, name) has rows (1, Pen), (2, Ink), (3, Pad), (4, Cap). Review(product_id, stars) has rows (1, 5), (1, 2), (3, 4), (4, 1). What does this SQL query return?",
+      "code": "SELECT p.name\nFROM Product p LEFT JOIN Review r ON p.id = r.product_id\nWHERE r.stars >= 4 OR r.stars IS NULL\nORDER BY p.id;",
+      "lang": "sql",
+      "options": {
+        "A": "Pen, Ink, Pad",
+        "B": "Pen, Ink, Pad, Cap",
+        "C": "Pen, Pad",
+        "D": "Pen, Pen, Ink, Pad"
+      },
+      "answer": "A",
+      "explanation": "The join gives Pen-5, Pen-2, Ink-NULL, Pad-4, Cap-1. WHERE keeps rows with stars >= 4 or a NULL: Pen-5, Ink-NULL, Pad-4. Cap has a review, so its stars are 1, not NULL, and it fails both tests. Putting r.stars >= 4 in ON instead would keep Cap with NULL.",
+      "why": {
+        "A": "Correct: Cap's only review is 1 star, so its row is removed.",
+        "B": "Cap is not a NULL row: it matched a 1-star review, which WHERE then removes.",
+        "C": "Ink's row has stars NULL, so the IS NULL test keeps it.",
+        "D": "Pen's 2-star row fails stars >= 4, so Pen appears only once."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Department(dept_id, dept_name) has rows (1, HR), (2, IT), (3, Sales). Employee(emp_id, name, dept_id, salary) has rows (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). The query below is meant to list departments with no employees. What does it return?",
+      "code": "SELECT d.dept_name\nFROM Department d LEFT JOIN Employee e ON d.dept_id = e.dept_id\nGROUP BY d.dept_name\nHAVING COUNT(*) = 0;",
+      "lang": "sql",
+      "options": {
+        "A": "Sales",
+        "B": "No rows",
+        "C": "Sales and the NULL department",
+        "D": "HR and IT"
+      },
+      "answer": "B",
+      "explanation": "The LEFT JOIN keeps Sales as one NULL-padded row, so every group has at least one row and COUNT(*) is never 0 (HR 2, IT 2, Sales 1). The query returns nothing. HAVING COUNT(e.emp_id) = 0 would correctly return Sales.",
+      "why": {
+        "A": "Sales has COUNT(*) = 1 because of its NULL-padded row; COUNT(e.emp_id) would be 0.",
+        "B": "Correct: COUNT(*) counts Sales's padded row, so no group has count 0.",
+        "C": "Department is the left table, so there is no NULL department group here.",
+        "D": "HR and IT have 2 rows each, not 0."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Department(dept_id, dept_name) has rows (1, HR), (2, IT), (3, Sales). Employee(emp_id, name, dept_id, salary) has rows (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). What does this SQL query return?",
+      "code": "SELECT COUNT(e.dept_id), COUNT(d.dept_id)\nFROM Employee e FULL JOIN Department d ON e.dept_id = d.dept_id;",
+      "lang": "sql",
+      "options": {
+        "A": "6 and 6",
+        "B": "5 and 3",
+        "C": "4 and 5",
+        "D": "4 and 4"
+      },
+      "answer": "C",
+      "explanation": "The FULL JOIN has 6 rows: 4 matches, Zoya-NULL and NULL-Sales. e.dept_id is NULL for Zoya (Zoya's own value is NULL) and for the Sales row (no employee), so COUNT(e.dept_id) = 4. d.dept_id is NULL only on Zoya's row, so COUNT(d.dept_id) = 5.",
+      "why": {
+        "A": "6 is COUNT(*); COUNT(col) skips the NULLs in each column.",
+        "B": "These are the table sizes, but the counts are taken over the 6 joined rows.",
+        "C": "Correct: e.dept_id has 2 NULLs, d.dept_id has 1 NULL among the 6 rows.",
+        "D": "d.dept_id is filled on 5 rows: the 4 matches and the Sales row."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Dept A has 3 staff with average salary 40000; dept B has 1 staff member earning 80000. A report computes the company average as AVG over the two department averages (one per department, as from a GROUP BY). What does the report show, and what is the true company average?",
+      "options": {
+        "A": "Report 50000, true average 60000",
+        "B": "Report 60000, true average 60000",
+        "C": "Report 40000, true average 50000",
+        "D": "Report 60000, true average 50000"
+      },
+      "answer": "D",
+      "explanation": "Average of averages: (40000 + 80000) / 2 = 60000. True average: total salary / number of staff = (3 x 40000 + 80000) / 4 = 200000 / 4 = 50000. The average of group averages gives every department equal weight, whatever its size, so it is wrong when groups differ in size.",
+      "why": {
+        "A": "The values are swapped: the average of averages is the larger one here.",
+        "B": "They agree only when every group has the same number of rows.",
+        "C": "40000 is dept A's average alone, not the average over both departments.",
+        "D": "Correct: 120000 / 2 = 60000 versus 200000 / 4 = 50000."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Student(id, name) has one row (1, Ali). Phone(student_id, num) has 2 rows for student 1. Email(student_id, addr) has 3 rows for student 1. What does this SQL query return?",
+      "code": "SELECT s.name, COUNT(p.num), COUNT(e.addr)\nFROM Student s\n  LEFT JOIN Phone p ON p.student_id = s.id\n  LEFT JOIN Email e ON e.student_id = s.id\nGROUP BY s.name;",
+      "lang": "sql",
+      "options": {
+        "A": "Ali, 6, 6",
+        "B": "Ali, 2, 3",
+        "C": "Ali, 5, 5",
+        "D": "Ali, 2, 6"
+      },
+      "answer": "A",
+      "explanation": "Both phones and emails hang off the same student, so the second join pairs every phone row with every email row: 2 x 3 = 6 rows. Each count sees 6 non-NULL values. This is the 'fan trap'. COUNT(DISTINCT p.num) and COUNT(DISTINCT e.addr) would give 2 and 3.",
+      "why": {
+        "A": "Correct: 2 phones x 3 emails = 6 joined rows, counted by both.",
+        "B": "2 and 3 need COUNT(DISTINCT ...); plain COUNT sees the repeated rows.",
+        "C": "5 adds the two child counts; the joins multiply rows instead.",
+        "D": "The phone rows are repeated too: each phone appears once per email."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Which SQL query returns the same rows as SELECT DISTINCT dept_id FROM Employee; (row order aside)?",
+      "options": {
+        "A": "SELECT COUNT(DISTINCT dept_id) FROM Employee;",
+        "B": "SELECT dept_id FROM Employee GROUP BY dept_id;",
+        "C": "SELECT dept_id FROM Employee WHERE dept_id IS NOT NULL;",
+        "D": "SELECT dept_id, COUNT(*) FROM Employee GROUP BY dept_id;"
+      },
+      "answer": "B",
+      "explanation": "GROUP BY dept_id with no aggregate produces one row per distinct dept_id value, NULL included as one group, which is exactly what DISTINCT does. COUNT(DISTINCT ...) returns a single number, and a WHERE filter does not remove repeats.",
+      "why": {
+        "A": "This returns one number (how many distinct values), not the values.",
+        "B": "Correct: one row per distinct value, just like DISTINCT.",
+        "C": "This removes NULLs but keeps repeats, such as dept 2 twice.",
+        "D": "The extra COUNT(*) column makes the rows different from DISTINCT's."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Department(dept_id, dept_name) has rows (1, HR), (2, IT), (3, Sales). Employee(emp_id, name, dept_id, salary) has rows (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). A developer made a typo in the join condition. What does this SQL query return?",
+      "code": "SELECT COUNT(*)\nFROM Employee e JOIN Department d ON e.dept_id = e.dept_id;",
+      "lang": "sql",
+      "options": {
+        "A": "4",
+        "B": "15",
+        "C": "12",
+        "D": "5"
+      },
+      "answer": "C",
+      "explanation": "The condition compares e.dept_id with itself, so it never mentions d. It is true for every employee whose dept_id is not NULL (4 employees) and false (unknown) for Zoya. Each of those 4 employees pairs with all 3 departments: 4 x 3 = 12 rows.",
+      "why": {
+        "A": "4 is the correct inner join count with d.dept_id on the right side.",
+        "B": "15 is the full cross join, but Zoya's NULL makes the condition unknown for that row.",
+        "C": "Correct: 4 employees with a dept_id x 3 departments = 12.",
+        "D": "5 would mean each employee matched only one department."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Grade(letter, low, high) has rows (A, 80, 100), (B, 60, 80), (C, 0, 59). Score(student, marks) has rows (Asma, 80), (Bilal, 75), (Chand, 50). How many rows does this SQL query return?",
+      "code": "SELECT s.student, g.letter\nFROM Score s JOIN Grade g\n  ON s.marks BETWEEN g.low AND g.high;",
+      "lang": "sql",
+      "options": {
+        "A": "3",
+        "B": "9",
+        "C": "2",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "A join condition does not have to use =. BETWEEN includes both ends, so 80 is inside A (80-100) and also inside B (60-80). Asma gets 2 rows (A and B), Bilal gets B, Chand gets C: 4 rows. The bands overlap at 80; B should end at 79.",
+      "why": {
+        "A": "3 assumes one grade per student, but 80 is in both A and B.",
+        "B": "9 is the cross join size; the BETWEEN condition filters it.",
+        "C": "2 forgets that BETWEEN includes its end points, so 80 counts for A.",
+        "D": "Correct: Asma's 80 falls in two overlapping bands."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Department(dept_id, dept_name) has rows (1, HR), (2, IT), (3, Sales). Employee(emp_id, name, dept_id, salary) has rows (101, Ali, 2, 50000), (102, Sara, 2, 70000), (103, Omar, 1, 40000), (104, Zoya, NULL, 30000), (105, Hina, 1, 45000). What does this SQL query return?",
+      "code": "SELECT COUNT(*)\nFROM Employee\nHAVING COUNT(*) > 10;",
+      "lang": "sql",
+      "options": {
+        "A": "No rows",
+        "B": "One row containing 5",
+        "C": "One row containing 0",
+        "D": "An error: HAVING needs GROUP BY"
+      },
+      "answer": "A",
+      "explanation": "With no GROUP BY, the whole table is treated as one group, which has 5 rows. HAVING tests that group: 5 > 10 is false, so the single group is removed and no row is returned. Standard SQL allows HAVING without GROUP BY.",
+      "why": {
+        "A": "Correct: the one whole-table group fails HAVING, so it is removed.",
+        "B": "HAVING removes the group, so its count of 5 is never shown.",
+        "C": "HAVING does not replace a failing group with 0; it drops it.",
+        "D": "HAVING without GROUP BY is allowed; the whole table is one group."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Department(id, name) has rows (1, HR), (2, IT), (3, Sales). Emp(id, name, dept_id) has rows (10, Omar, 1), (11, Ali, 2). Project(emp_id, title) has one row (11, P1). How many rows does this SQL query return?",
+      "code": "SELECT d.name, e.name, p.title\nFROM Department d\n  LEFT JOIN Emp e ON e.dept_id = d.id\n  JOIN Project p ON p.emp_id = e.id;",
+      "lang": "sql",
+      "options": {
+        "A": "3",
+        "B": "1",
+        "C": "2",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "The LEFT JOIN gives HR-Omar, IT-Ali, Sales-NULL. The next join is an INNER join to Project: HR-Omar has no project and is dropped, Sales-NULL has e.id NULL and cannot match, and only IT-Ali-P1 survives. The inner join cancels the LEFT JOIN's work; use LEFT JOIN for Project too to keep all 3 departments.",
+      "why": {
+        "A": "3 assumes the first LEFT JOIN protects every department, but the later inner join drops them.",
+        "B": "Correct: only Ali has a project; the inner join removes the other rows.",
+        "C": "2 keeps HR-Omar, but Omar has no project, so the inner join removes that row.",
+        "D": "4 would need extra matches; no row is duplicated in this join."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Customer(id, name) and Orders(id, cust_id, amount). Which SQL query lists each customer's name and order total, only for customers whose total is above 5000?",
+      "options": {
+        "A": "SELECT c.name, SUM(o.amount) FROM Customer c JOIN Orders o ON o.cust_id = c.id WHERE SUM(o.amount) > 5000 GROUP BY c.id, c.name;",
+        "B": "SELECT c.name, SUM(o.amount) FROM Customer c JOIN Orders o ON o.cust_id = c.id WHERE o.amount > 5000 GROUP BY c.id, c.name;",
+        "C": "SELECT c.name, SUM(o.amount) FROM Customer c JOIN Orders o ON o.cust_id = c.id GROUP BY c.id, c.name HAVING SUM(o.amount) > 5000;",
+        "D": "SELECT c.name, SUM(o.amount) FROM Customer c JOIN Orders o ON o.cust_id = c.id GROUP BY o.amount HAVING SUM(o.amount) > 5000;"
+      },
+      "answer": "C",
+      "explanation": "We need one row per customer (GROUP BY c.id, c.name; c.id keeps two customers with the same name apart) and a test on the group's total, which is an aggregate and so goes in HAVING. Filtering o.amount > 5000 in WHERE would keep only big single orders, missing a customer with three orders of 2000.",
+      "why": {
+        "A": "SUM cannot be used in WHERE, because WHERE runs before the groups exist.",
+        "B": "This tests each order, so many small orders adding to over 5000 are missed.",
+        "C": "Correct: group per customer, then test the total in HAVING.",
+        "D": "Grouping by amount makes groups of equal amounts, not one group per customer."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Orders has 10 million rows. Query P uses WHERE city = 'Lahore' ... GROUP BY city. Query Q uses GROUP BY city HAVING city = 'Lahore'. Both return the same row. Which is the better choice, and why?",
+      "options": {
+        "A": "Q, because HAVING always runs faster than WHERE",
+        "B": "Q, because WHERE cannot test text values like 'Lahore'",
+        "C": "P, because GROUP BY ignores rows that a HAVING test removes",
+        "D": "P, because WHERE removes other cities before grouping"
+      },
+      "answer": "D",
+      "explanation": "Logically WHERE runs before GROUP BY, so P groups only the Lahore rows, while Q first builds a group for every city and then throws all but one away. The results match, but P does less work. (Many optimisers rewrite Q into P, but you should not rely on it.)",
+      "why": {
+        "A": "HAVING runs after grouping, so it cannot be cheaper than filtering first.",
+        "B": "WHERE can test text columns; city = 'Lahore' is a normal row filter.",
+        "C": "GROUP BY runs before HAVING, so it still builds every city's group.",
+        "D": "Correct: filtering rows early means far fewer rows to group."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Emp(dept, salary) has some rows, but none with salary above 999999. Query 1: SELECT COUNT(*) FROM Emp WHERE salary > 999999; Query 2: SELECT dept, COUNT(*) FROM Emp WHERE salary > 999999 GROUP BY dept; How many rows does each query return?",
+      "options": {
+        "A": "Query 1 returns 1 row; Query 2 returns 0 rows",
+        "B": "Both queries return 1 row showing a count of 0",
+        "C": "Query 1 returns 0 rows; Query 2 returns 1 row",
+        "D": "Both queries return 0 rows, since no row matches"
+      },
+      "answer": "A",
+      "explanation": "Without GROUP BY the whole (empty) input is one group, so Query 1 returns one row with 0. With GROUP BY, output rows come from groups, and no rows means no groups, so Query 2 returns nothing. This matters when code expects a 0 for every department.",
+      "why": {
+        "A": "Correct: no GROUP BY gives one summary row; GROUP BY on no rows gives none.",
+        "B": "GROUP BY makes one row per group, and an empty input has no groups.",
+        "C": "This is reversed: the GROUP BY query is the one that returns nothing.",
+        "D": "An aggregate with no GROUP BY always returns one row, here with 0."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Item(name, price) has rows (pen, 100), (ink, 100), (pad, 200). What does this SQL query return?",
+      "code": "SELECT SUM(price), SUM(DISTINCT price)\nFROM Item;",
+      "lang": "sql",
+      "options": {
+        "A": "400 and 400",
+        "B": "400 and 300",
+        "C": "300 and 300",
+        "D": "400 and 2"
+      },
+      "answer": "B",
+      "explanation": "SUM(price) adds every row: 100 + 100 + 200 = 400. SUM(DISTINCT price) first removes repeated values, leaving 100 and 200, then adds them: 300. So adding DISTINCT to 'fix' a join that duplicated rows can also throw away genuine equal values.",
+      "why": {
+        "A": "DISTINCT drops the second 100 before adding.",
+        "B": "Correct: 400 for all rows, 300 for distinct values only.",
+        "C": "Plain SUM keeps both 100s, because they belong to different items.",
+        "D": "2 is COUNT(DISTINCT price); SUM(DISTINCT) adds the distinct values."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Staff(id, name, manager_id) has rows (1, Nadia, NULL), (2, Omer, 1), (3, Pari, 1), (4, Qasim, 2). What does this SQL query return?",
+      "code": "SELECT m.name, COUNT(w.id)\nFROM Staff m LEFT JOIN Staff w ON w.manager_id = m.id\nGROUP BY m.id, m.name\nORDER BY m.id;",
+      "lang": "sql",
+      "options": {
+        "A": "Nadia 2, Omer 1",
+        "B": "Nadia 2, Omer 1, Pari 1, Qasim 1",
+        "C": "Nadia 2, Omer 1, Pari 0, Qasim 0",
+        "D": "Nadia 0, Omer 1, Pari 1, Qasim 1"
+      },
+      "answer": "C",
+      "explanation": "m is each person as a manager; w are the people who report to them. Nadia manages Omer and Pari (2), Omer manages Qasim (1). Pari and Qasim manage nobody, but the LEFT JOIN keeps them with w.id NULL, and COUNT(w.id) skips the NULL, giving 0.",
+      "why": {
+        "A": "An inner join would drop Pari and Qasim; the LEFT JOIN keeps them.",
+        "B": "1 for Pari and Qasim is what COUNT(*) gives; COUNT(w.id) skips the NULL.",
+        "C": "Correct: LEFT JOIN keeps non-managers, and COUNT(w.id) gives them 0.",
+        "D": "This counts each person's own manager instead of the people who report to them."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Colour(colour) has 3 rows and Size(size) has 4 rows. The two tables share no column names. What does this SQL query return?",
+      "code": "SELECT COUNT(*)\nFROM Colour NATURAL JOIN Size;",
+      "lang": "sql",
+      "options": {
+        "A": "0",
+        "B": "7",
+        "C": "3",
+        "D": "12"
+      },
+      "answer": "D",
+      "explanation": "NATURAL JOIN matches on every column name the tables share. Here there are none, so there is no condition at all and the result is a cross join: 3 x 4 = 12 rows. This is another reason NATURAL JOIN is risky.",
+      "why": {
+        "A": "No shared column does not mean 'nothing matches'; it means no condition.",
+        "B": "7 adds the row counts; a cross join multiplies them.",
+        "C": "3 would mean one size per colour, but nothing links the two tables.",
+        "D": "Correct: with no shared columns, NATURAL JOIN becomes a cross join."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Employee(emp_id, name, dept_id, salary). Which SQL query returns the dept_id with the highest total salary (assume there is no tie)?",
+      "options": {
+        "A": "SELECT dept_id FROM Employee GROUP BY dept_id ORDER BY SUM(salary) DESC LIMIT 1;",
+        "B": "SELECT dept_id FROM Employee ORDER BY salary DESC LIMIT 1;",
+        "C": "SELECT dept_id, MAX(SUM(salary)) FROM Employee GROUP BY dept_id;",
+        "D": "SELECT dept_id FROM Employee WHERE salary = MAX(salary) GROUP BY dept_id;"
+      },
+      "answer": "A",
+      "explanation": "First build one total per department with GROUP BY dept_id, then sort the groups by SUM(salary) from high to low and keep the first. On the sample data the totals are 1: 85000, 2: 120000, NULL: 30000, so the answer is 2. Ordering raw rows by salary finds the best-paid person's department instead.",
+      "why": {
+        "A": "Correct: sort the departments by their total and keep the top one.",
+        "B": "This finds the department of the single highest-paid person, not the highest total.",
+        "C": "Aggregates cannot be nested like MAX(SUM(...)) in one SELECT; this is an error.",
+        "D": "Aggregates are not allowed in WHERE, so salary = MAX(salary) is an error."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Using Department(dept_id, dept_name) and Employee(emp_id, name, dept_id, salary), which SQL query lists EVERY department with the number of its employees earning above 45000, showing 0 where there are none?",
+      "options": {
+        "A": "... FROM Department d LEFT JOIN Employee e ON d.dept_id = e.dept_id WHERE e.salary > 45000 GROUP BY d.dept_name with COUNT(e.emp_id)",
+        "B": "... FROM Department d LEFT JOIN Employee e ON d.dept_id = e.dept_id AND e.salary > 45000 GROUP BY d.dept_name with COUNT(e.emp_id)",
+        "C": "... FROM Department d LEFT JOIN Employee e ON d.dept_id = e.dept_id AND e.salary > 45000 GROUP BY d.dept_name with COUNT(*)",
+        "D": "... FROM Department d JOIN Employee e ON d.dept_id = e.dept_id AND e.salary > 45000 GROUP BY d.dept_name with COUNT(e.emp_id)"
+      },
+      "answer": "B",
+      "explanation": "The salary test must be part of the matching (in ON), so departments with no high earner still get a NULL-padded row, and COUNT(e.emp_id) turns that row into 0. On the sample data this gives HR 0, IT 2, Sales 0. Moving the test to WHERE drops HR and Sales.",
+      "why": {
+        "A": "The WHERE test removes the NULL-padded rows, so HR and Sales vanish.",
+        "B": "Correct: filter in ON, keep all departments, count a right-table column.",
+        "C": "COUNT(*) counts the NULL-padded row, so HR and Sales would show 1.",
+        "D": "An inner join drops departments that have no matching high earner."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A developer says: Customer (200 rows) LEFT JOIN Orders, with no WHERE clause, returned 180 rows. What is the best conclusion?",
+      "options": {
+        "A": "20 customers have no orders, so their rows were dropped",
+        "B": "Some orders belong to customers who do not exist",
+        "C": "The report is wrong: such a join returns at least 200 rows",
+        "D": "The Orders table must have exactly 180 rows in it"
+      },
+      "answer": "C",
+      "explanation": "A LEFT JOIN keeps every left row at least once: a customer with orders appears once per order, and a customer with none appears once with NULLs. So the result has at least 200 rows. Fewer than 200 means the query or the report is not what was described.",
+      "why": {
+        "A": "Customers with no orders are kept with NULLs, not dropped; an inner join drops them.",
+        "B": "Orphan orders affect a RIGHT or FULL join; a LEFT JOIN simply ignores them.",
+        "C": "Correct: a LEFT JOIN can never return fewer rows than its left table.",
+        "D": "The row count depends on the matches per customer, not on the Orders table size alone."
+      },
+      "topic": "Joins and Grouping in SQL"
+    },
+    {
+      "id": "s08-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Survey(city, age) has rows (LHR, 20), (LHR, NULL), (NULL, 30), (NULL, NULL), (KHI, 40). What does the NULL-city row of this SQL query show?",
+      "code": "SELECT city, COUNT(*), COUNT(age)\nFROM Survey\nGROUP BY city;",
+      "lang": "sql",
+      "options": {
+        "A": "COUNT(*) 1 and COUNT(age) 1",
+        "B": "COUNT(*) 2 and COUNT(age) 2",
+        "C": "There is no NULL-city row",
+        "D": "COUNT(*) 2 and COUNT(age) 1"
+      },
+      "answer": "D",
+      "explanation": "GROUP BY puts both NULL-city rows into one group, so COUNT(*) = 2. Inside that group the ages are 30 and NULL; COUNT(age) skips the NULL, giving 1. NULLs group together, but NULL values are still skipped by COUNT(col).",
+      "why": {
+        "A": "Both NULL-city rows go into the same group, so COUNT(*) is 2.",
+        "B": "COUNT(age) skips the NULL age inside the group.",
+        "C": "GROUP BY keeps rows with a NULL key as their own group; it does not drop them.",
+        "D": "Correct: 2 rows in the NULL group, only 1 with an age."
+      },
+      "topic": "Joins and Grouping in SQL"
+    }
+  ]
+}

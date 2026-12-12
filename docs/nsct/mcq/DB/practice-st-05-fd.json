@@ -1,0 +1,1462 @@
+{
+  "course": "DB",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s05-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Table R(A, B, C) holds the rows (1, a, x), (2, a, y), (1, a, x), (3, b, z). Which FD does this data violate?",
+      "options": {
+        "A": "B → C",
+        "B": "A → B",
+        "C": "C → A",
+        "D": "A → C"
+      },
+      "answer": "A",
+      "explanation": "Look for two rows with the same left side but different right sides. For B → C: rows 1 and 2 both have B = a, but C is x in one and y in the other, so B → C is violated. A → B and A → C hold (A = 1 always gives a and x), and C → A holds (x gives 1, y gives 2, z gives 3).",
+      "why": {
+        "A": "Correct: B = a appears with both C = x and C = y.",
+        "B": "A = 1 always gives B = a; repeated identical rows do not break an FD.",
+        "C": "Each C value (x, y, z) comes with only one A value, so C → A holds.",
+        "D": "Both rows with A = 1 have C = x, so A → C is not broken."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Flight(flight_no, flight_date, pilot) records which pilot flew each flight. A flight number runs every day, possibly with a different pilot each day. Which FD holds?",
+      "options": {
+        "A": "flight_no → pilot",
+        "B": "{flight_no, flight_date} → pilot",
+        "C": "pilot → flight_no",
+        "D": "{flight_date, pilot} → flight_no"
+      },
+      "answer": "B",
+      "explanation": "The pilot can change from day to day, so flight_no alone does not fix the pilot. But on one date, one flight has one pilot, so the pair {flight_no, flight_date} determines the pilot. A pilot flies many flights, and on one date there are many flights, so the other two FDs fail.",
+      "why": {
+        "A": "The same flight number has different pilots on different days.",
+        "B": "Correct: one flight on one date has exactly one pilot.",
+        "C": "A pilot flies many flights, so the pilot cannot fix the flight number.",
+        "D": "A pilot can fly several flights on one date, so date and pilot do not fix the flight."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "In Enrolment(roll, course, grade), which of these FDs is trivial?",
+      "options": {
+        "A": "{roll, course} → grade",
+        "B": "roll → course",
+        "C": "{roll, course} → course",
+        "D": "course → roll"
+      },
+      "answer": "C",
+      "explanation": "An FD X → Y is trivial when Y is a subset of X, because it says nothing new: any two rows that agree on roll and course obviously agree on course. {roll, course} → grade is a real (non-trivial) rule, and the other two have right sides that are not part of the left side.",
+      "why": {
+        "A": "grade is not inside {roll, course}, so this FD is non-trivial.",
+        "B": "course is not part of {roll}; trivial needs the right side inside the left.",
+        "C": "Correct: course is already part of the left side.",
+        "D": "roll is not part of {course}; this FD is non-trivial (and false here)."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "A developer checks today's 10,000 Customer rows and finds no two rows with the same email but a different name. What can they safely conclude about email → name?",
+      "options": {
+        "A": "It is proven, because 10,000 rows is a large enough sample to be sure",
+        "B": "It is false, because emails and names are both text columns",
+        "C": "It holds only if no two customers share the same name",
+        "D": "Today's data does not violate it, but that does not prove it"
+      },
+      "answer": "D",
+      "explanation": "An FD is a rule about the meaning of the data (all valid future rows), not just the rows stored today. Data can disprove an FD (one counterexample is enough) but can never prove it. Whether email → name is a rule must come from the business: for example, can two people share an email?",
+      "why": {
+        "A": "No sample size proves a rule about every future row.",
+        "B": "Column data types have nothing to do with whether an FD holds.",
+        "C": "Shared names matter for name → email, not for email → name.",
+        "D": "Correct: data can only disprove an FD, never prove it."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "With no FDs given at all for R(A, B, C), which FD can still be derived, using reflexivity alone?",
+      "options": {
+        "A": "ABC → AC",
+        "B": "A → B",
+        "C": "AC → B",
+        "D": "AB → ABC"
+      },
+      "answer": "A",
+      "explanation": "Reflexivity says: if Y ⊆ X then X → Y. In ABC → AC the right side {A, C} is inside {A, B, C}, so it holds in every relation. In the other options the right side contains an attribute (B or C) that is not on the left, so they need real rules from the business.",
+      "why": {
+        "A": "Correct: AC is a subset of ABC, so reflexivity gives it.",
+        "B": "B is not part of A; reflexivity cannot add a new attribute.",
+        "C": "B is not part of AC, so this is not a reflexive FD.",
+        "D": "C is not part of AB, so AB → ABC needs a given rule like AB → C."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Given roll → name, what does augmentation with course produce?",
+      "options": {
+        "A": "roll → {name, course}",
+        "B": "{roll, course} → {name, course}",
+        "C": "{roll, name} → course",
+        "D": "{name, course} → {roll, course}"
+      },
+      "answer": "B",
+      "explanation": "Augmentation says: if X → Y then XZ → YZ. The same attribute Z is added to BOTH sides. Here X = roll, Y = name and Z = course, so we get {roll, course} → {name, course}.",
+      "why": {
+        "A": "Adding course only to the right side is not augmentation and is not implied.",
+        "B": "Correct: course is added to both the left and the right side.",
+        "C": "This moves name to the left and course to the right; no rule allows that.",
+        "D": "This reverses the direction; name does not determine roll."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Given A → B and BC → D, which FD follows by pseudo-transitivity?",
+      "options": {
+        "A": "A → D",
+        "B": "C → D",
+        "C": "AC → D",
+        "D": "AB → D"
+      },
+      "answer": "C",
+      "explanation": "Pseudo-transitivity: X → Y and WY → Z give WX → Z. Here X = A, Y = B, W = C and Z = D, so AC → D. Check with closure: (AC)⁺ = {A, C} → add B (A → B) → add D (BC → D). A⁺ = {A, B} has no D, because C is still needed.",
+      "why": {
+        "A": "A gives B, but BC → D also needs C, which A does not give.",
+        "B": "C alone is not enough; BC → D needs B too.",
+        "C": "Correct: A supplies B, and together with C that gives D.",
+        "D": "(AB)⁺ = {A, B}; C is still missing, so BC → D cannot fire."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "R(A, B, C, D, E) has F = {A → C, C → E, B → D}. What is A⁺?",
+      "options": {
+        "A": "{A, C}",
+        "B": "{A, B, C, D, E}",
+        "C": "{A, C, D, E}",
+        "D": "{A, C, E}"
+      },
+      "answer": "D",
+      "explanation": "Start with {A}. A → C adds C: {A, C}. C → E adds E: {A, C, E}. B → D cannot fire because B is not in the set. Nothing else changes, so A⁺ = {A, C, E}.",
+      "why": {
+        "A": "This stops too early; C → E can fire once C is in the set.",
+        "B": "B is never reached from A, so B and D cannot be in A⁺.",
+        "C": "D needs B → D, and B is not in the set.",
+        "D": "Correct: A gives C, then C gives E, and B → D never fires."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "R(A, B, C, D, E) has F = {A → B, B → C, D → E}. Which attributes must be part of every candidate key?",
+      "options": {
+        "A": "A and D",
+        "B": "A only",
+        "C": "B and C",
+        "D": "D and E"
+      },
+      "answer": "A",
+      "explanation": "An attribute that never appears on the right side of any FD cannot be produced by anything else, so every key must contain it. Right sides here are B, C and E, so A and D never appear there. (AD)⁺ = {A, D, B, C, E}, so AD is in fact the only candidate key.",
+      "why": {
+        "A": "Correct: A and D never appear on a right side.",
+        "B": "D also never appears on a right side, so it must be in every key too.",
+        "C": "B and C are both determined (from A), so they are never needed in a key.",
+        "D": "E is determined by D, so it never needs to be in a key."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Armstrong's axioms are said to be complete. What does completeness mean here?",
+      "options": {
+        "A": "The axioms never derive an FD that is not actually implied by F",
+        "B": "Every FD implied by F can be derived from F with the axioms",
+        "C": "Applying the axioms always produces a minimal cover of F",
+        "D": "The axioms can find every candidate key without using closures"
+      },
+      "answer": "B",
+      "explanation": "Two separate properties: soundness means the axioms never produce a false FD; completeness means they can produce every FD that is logically implied. Together they mean the axioms derive exactly the implied FDs, no more and no less.",
+      "why": {
+        "A": "That describes soundness, the other property.",
+        "B": "Correct: completeness means nothing implied is out of reach.",
+        "C": "The axioms derive FDs; making a minimal cover is a separate procedure.",
+        "D": "Finding keys still uses closure; completeness says nothing about keys."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Marks(roll, course, marks, course_title) has key {roll, course}, with {roll, course} → marks and course → course_title. Which non-key attribute is fully dependent on the key?",
+      "options": {
+        "A": "course_title",
+        "B": "marks and course_title",
+        "C": "marks",
+        "D": "Neither attribute"
+      },
+      "answer": "C",
+      "explanation": "A full dependency needs the whole key; no smaller part is enough. marks needs both roll and course (one student, one course). course_title needs only course, which is part of the key, so it is a partial dependency.",
+      "why": {
+        "A": "course_title needs only course, so it is partially dependent.",
+        "B": "course_title is fixed by course alone, which makes it partial, not full.",
+        "C": "Correct: marks needs both roll and course.",
+        "D": "marks really does depend on the whole key, so one attribute qualifies."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Book(isbn, publisher_id, publisher_city) has key isbn, with isbn → publisher_id and publisher_id → publisher_city. Which FD is transitive with respect to the key?",
+      "options": {
+        "A": "isbn → publisher_id",
+        "B": "publisher_id → publisher_city",
+        "C": "publisher_city → publisher_id",
+        "D": "isbn → publisher_city"
+      },
+      "answer": "D",
+      "explanation": "A transitive dependency goes from the key to an attribute THROUGH a non-key attribute. isbn → publisher_id and publisher_id → publisher_city give isbn → publisher_city by transitivity, and publisher_id is not a key. That is why the city is repeated for every book of the same publisher.",
+      "why": {
+        "A": "This is a direct dependency on the key, not a transitive one.",
+        "B": "This is the middle link of the chain, not the key-to-attribute FD.",
+        "C": "Many publishers can share a city, so this FD does not even hold.",
+        "D": "Correct: the key reaches publisher_city through non-key publisher_id."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Given only AB → C, can we conclude A → C?",
+      "options": {
+        "A": "No: the rules may split a right side, never a left side",
+        "B": "Yes: decomposition lets us drop the B from the left side of AB → C",
+        "C": "Yes: reflexivity says A is part of AB, so A → C",
+        "D": "Only if B → C also holds as a given FD"
+      },
+      "answer": "A",
+      "explanation": "Decomposition splits the RIGHT side: X → YZ gives X → Y. There is no rule that removes attributes from the LEFT side. With F = {AB → C}, A⁺ = {A}, which does not contain C, so A → C is not implied. Example: (student, course) → grade does not mean student → grade.",
+      "why": {
+        "A": "Correct: A⁺ = {A}, so C is not implied by A alone.",
+        "B": "Decomposition works on the right side only.",
+        "C": "Reflexivity gives AB → A, not A → AB; it cannot shrink a left side.",
+        "D": "B → C would give B → C, but A⁺ would still be {A}, without C."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "R(A, B, C, D) has F = {A → B, BC → D}. Which attribute set is a superkey?",
+      "options": {
+        "A": "AB",
+        "B": "AC",
+        "C": "BC",
+        "D": "CD"
+      },
+      "answer": "B",
+      "explanation": "X is a superkey when X⁺ contains every attribute. (AC)⁺: A gives B, then BC gives D, so {A, B, C, D}. (AB)⁺ = {A, B} (no C), (BC)⁺ = {B, C, D} (no A), (CD)⁺ = {C, D}.",
+      "why": {
+        "A": "(AB)⁺ = {A, B}: nothing produces C, so BC → D never fires.",
+        "B": "Correct: (AC)⁺ = {A, B, C, D}.",
+        "C": "(BC)⁺ = {B, C, D}: A never appears on any right side.",
+        "D": "(CD)⁺ = {C, D}: no FD has C or D alone on the left."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "F = {A → BCD}. What does the first canonical-cover step (single attribute on every right side) give?",
+      "options": {
+        "A": "A → B, B → C, C → D",
+        "B": "A → BC, A → D",
+        "C": "A → B, A → C, A → D",
+        "D": "A → B, AB → C, ABC → D"
+      },
+      "answer": "C",
+      "explanation": "By decomposition, A → BCD splits into one FD per right-side attribute: A → B, A → C and A → D. The left side stays exactly the same; nothing is chained or moved to the left.",
+      "why": {
+        "A": "This invents a chain B → C and C → D that F never stated.",
+        "B": "A → BC still has two attributes on the right.",
+        "C": "Correct: decomposition keeps A on the left for each attribute.",
+        "D": "Adding attributes to the left changes the FDs and is not the split step."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "R(P, Q, R, S, T) has F = {P → Q, Q → R, R → S}. Is P a candidate key?",
+      "options": {
+        "A": "Yes, because P determines Q, R and S",
+        "B": "No, because P⁺ = {P, Q} and the chain stops",
+        "C": "Yes, because P never appears on a right side",
+        "D": "No, because P⁺ = {P, Q, R, S} misses T"
+      },
+      "answer": "D",
+      "explanation": "P⁺: {P} → add Q → add R → add S = {P, Q, R, S}. T is never produced, because no FD has T on the right. A key must determine ALL attributes, so P is not a key; the key here is PT.",
+      "why": {
+        "A": "Determining Q, R and S is not enough; T is also part of R.",
+        "B": "Closure keeps applying FDs; Q → R and R → S also fire.",
+        "C": "Never being on a right side means P is in every key, not that P alone is one.",
+        "D": "Correct: T is missing from P⁺."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Each student has exactly one advisor, and an advisor guides many students. Which FD holds in Advising(student_id, advisor_id)?",
+      "options": {
+        "A": "student_id → advisor_id",
+        "B": "advisor_id → student_id",
+        "C": "Both directions hold",
+        "D": "Neither direction holds"
+      },
+      "answer": "A",
+      "explanation": "Same student means same advisor, so student_id → advisor_id. One advisor has many students, so knowing the advisor does not fix the student; advisor_id → student_id fails. The 'one' side is always on the right of the FD.",
+      "why": {
+        "A": "Correct: one student maps to exactly one advisor.",
+        "B": "An advisor has many students, so this direction fails.",
+        "C": "Only one direction holds; the relationship is many-to-one.",
+        "D": "student_id → advisor_id does hold, because each student has one advisor."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Staff(emp, dept, building) holds (E1, CS, Block A), (E2, CS, Block A), (E3, EE, Block B), (E4, EE, Block C), (E5, ME, Block D). This SQL query looks for violations of dept → building. What does it return?",
+      "code": "SELECT dept\nFROM Staff\nGROUP BY dept\nHAVING COUNT(DISTINCT building) > 1;",
+      "lang": "sql",
+      "options": {
+        "A": "CS",
+        "B": "EE",
+        "C": "CS and EE",
+        "D": "No rows"
+      },
+      "answer": "B",
+      "explanation": "GROUP BY dept makes one group per department, and COUNT(DISTINCT building) counts different buildings in each. CS has 1 (Block A twice), EE has 2 (Block B and Block C), ME has 1. Only EE has more than one building, so EE breaks dept → building.",
+      "why": {
+        "A": "CS has two rows, but both say Block A, so DISTINCT counts 1.",
+        "B": "Correct: EE is the only department with two different buildings.",
+        "C": "CS repeats the same building; repeated values do not violate an FD.",
+        "D": "EE really does appear with two buildings, so one row comes back."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "From roll → name and roll → email, a designer writes roll → {name, email}. Which rule justifies this step?",
+      "options": {
+        "A": "Decomposition",
+        "B": "Augmentation",
+        "C": "Union",
+        "D": "Pseudo-transitivity"
+      },
+      "answer": "C",
+      "explanation": "Union combines FDs with the same left side: X → Y and X → Z give X → YZ. Decomposition is the reverse (splitting a right side). Augmentation adds the same attribute to both sides, and pseudo-transitivity chains through a left side.",
+      "why": {
+        "A": "Decomposition splits roll → {name, email} back into two FDs.",
+        "B": "Augmentation would add the same attribute to both sides.",
+        "C": "Correct: two FDs with the same left side are combined.",
+        "D": "Pseudo-transitivity combines X → Y with WY → Z, a different pattern."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "F = {A → B, B → C} on R(A, B, C). Which FD CANNOT be derived from F?",
+      "options": {
+        "A": "A → C",
+        "B": "AC → B",
+        "C": "AB → C",
+        "D": "C → A"
+      },
+      "answer": "D",
+      "explanation": "Test each with closure. C⁺ = {C} (no FD has C on the left), so C → A is not implied. A⁺ = {A, B, C} contains C. (AC)⁺ = {A, B, C} contains B. (AB)⁺ = {A, B, C} contains C. FDs do not run backwards.",
+      "why": {
+        "A": "A → B and B → C give A → C by transitivity.",
+        "B": "A → B gives AC → B by augmentation (or (AC)⁺ contains B).",
+        "C": "B → C gives AB → C by augmentation.",
+        "D": "Correct: C⁺ = {C}, so A is never reached."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "R(A, B, C, D, E, F) has FDs {AB → C, C → D, BD → E, E → F}. What is (BC)⁺?",
+      "options": {
+        "A": "{B, C, D, E, F}",
+        "B": "{B, C, D}",
+        "C": "{A, B, C, D, E, F}",
+        "D": "{B, C, D, E}"
+      },
+      "answer": "A",
+      "explanation": "Start {B, C}. C → D adds D: {B, C, D}. BD → E fires (B and D present): {B, C, D, E}. E → F adds F: {B, C, D, E, F}. AB → C cannot add anything new and nothing produces A.",
+      "why": {
+        "A": "Correct: C gives D, BD gives E, E gives F.",
+        "B": "This stops after C → D; BD → E can fire next.",
+        "C": "A never appears on a right side, so it can only be in (BC)⁺ if it was there at the start.",
+        "D": "This forgets the last step, E → F."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "F = {A → B, B → C, CD → E}. Is AD → E implied by F?",
+      "options": {
+        "A": "No, because no FD in F has AD on its left",
+        "B": "Yes, because (AD)⁺ contains E",
+        "C": "No, because E needs C and D, and A is not C",
+        "D": "Only if A → D is also added to F"
+      },
+      "answer": "B",
+      "explanation": "X → Y is implied exactly when Y ⊆ X⁺. (AD)⁺: start {A, D}; A → B adds B; B → C adds C; CD → E adds E. So (AD)⁺ = {A, B, C, D, E}, which contains E. An implied FD does not need to appear in F word for word.",
+      "why": {
+        "A": "Implied FDs need not be listed; closure finds them.",
+        "B": "Correct: (AD)⁺ = {A, B, C, D, E}.",
+        "C": "A reaches C through B, so C and D are both available.",
+        "D": "D is already on the left; A → D is not needed."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D) has F = {AB → C, C → D, D → A}. Which list gives all candidate keys?",
+      "options": {
+        "A": "AB only",
+        "B": "AB, AC and AD",
+        "C": "AB, BC and BD",
+        "D": "AB and BD"
+      },
+      "answer": "C",
+      "explanation": "B never appears on a right side, so it is in every key. B⁺ = {B}, so try pairs with B. (AB)⁺ = {A, B, C, D}. (BC)⁺: C → D, D → A, so {A, B, C, D}. (BD)⁺: D → A, then AB → C, so {A, B, C, D}. Each pair is minimal because B alone is not a key.",
+      "why": {
+        "A": "C and D also lead back to A, so BC and BD are keys too.",
+        "B": "B is on no right side, so every key needs B; AC and AD lack it.",
+        "C": "Correct: AB, BC and BD each reach all four attributes.",
+        "D": "BC also works: C gives D, D gives A, and AB gives C."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Which of these is a canonical cover of F = {A → B, AB → C}?",
+      "options": {
+        "A": "{A → B, AB → C}",
+        "B": "{A → C}",
+        "C": "{AB → C}",
+        "D": "{A → B, A → C}"
+      },
+      "answer": "D",
+      "explanation": "Check AB → C for an extraneous B: compute A⁺ using F. A → B adds B, then AB → C adds C, so C ∈ A⁺ and B is extraneous. AB → C becomes A → C, giving {A → B, A → C}. Neither FD is redundant: without A → B nothing gives B.",
+      "why": {
+        "A": "AB → C still has an extraneous B on the left.",
+        "B": "Dropping A → B loses the fact that A determines B.",
+        "C": "This loses A → B and keeps the extraneous B.",
+        "D": "Correct: B is extraneous in AB → C because A already gives B."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "F = {A → B, BC → D, AC → D, B → E}. Which FD is redundant?",
+      "options": {
+        "A": "AC → D",
+        "B": "BC → D",
+        "C": "B → E",
+        "D": "A → B"
+      },
+      "answer": "A",
+      "explanation": "An FD is redundant if the others still imply it. Remove AC → D and compute (AC)⁺ with the rest: A → B adds B, then BC → D adds D, so it is still implied. Remove BC → D instead: (BC)⁺ = {B, C, E}, no D, so BC → D is needed. B → E and A → B are the only ways to get E and B.",
+      "why": {
+        "A": "Correct: A → B and BC → D already give AC → D.",
+        "B": "Without BC → D, (BC)⁺ is only {B, C, E}.",
+        "C": "Nothing else produces E, so B → E is needed.",
+        "D": "Nothing else produces B, so A → B is needed."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Order_Line(order_id, product_id, qty, customer_id) has key {order_id, product_id}, with {order_id, product_id} → qty and order_id → customer_id. Which attribute is partially dependent on the key?",
+      "options": {
+        "A": "qty",
+        "B": "customer_id",
+        "C": "product_id",
+        "D": "No attribute; every one needs the full key"
+      },
+      "answer": "B",
+      "explanation": "A partial dependency is a non-key attribute that depends on only PART of a composite key. customer_id depends on order_id alone (one order, one customer), so it is partial. qty needs both the order and the product. product_id is part of the key itself, not a non-key attribute.",
+      "why": {
+        "A": "qty depends on the whole key: the same order has different qty per product.",
+        "B": "Correct: order_id alone determines customer_id.",
+        "C": "product_id is part of the key, so it is not a partial dependency.",
+        "D": "customer_id needs only order_id, so one attribute is partial."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Offering(course, semester, teacher) holds (DB, F25, Ayesha), (DB, S26, Bilal), (OS, F25, Omar), (OS, S26, Omar), (AI, F25, Sana). What does this SQL query print?",
+      "code": "SELECT COUNT(*)\nFROM (SELECT course\n      FROM Offering\n      GROUP BY course\n      HAVING COUNT(DISTINCT teacher) > 1);",
+      "lang": "sql",
+      "options": {
+        "A": "2",
+        "B": "0",
+        "C": "1",
+        "D": "5"
+      },
+      "answer": "C",
+      "explanation": "The inner query lists courses taught by more than one different teacher, i.e. the courses that break course → teacher. DB has Ayesha and Bilal (2), OS has only Omar (1), AI has only Sana (1). Only DB qualifies, so the count is 1.",
+      "why": {
+        "A": "OS has two rows, but the same teacher, so DISTINCT counts 1.",
+        "B": "DB is taught by two different people, so at least one course qualifies.",
+        "C": "Correct: only DB has two different teachers.",
+        "D": "5 is the number of rows in the table, not the number of groups that pass HAVING."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Teaches(course, teacher) holds (CS101, Ali), (CS101, Ali), (CS102, Sara), (CS103, Hina). This SQL query is meant to list courses that violate course → teacher. What does it print, and is that right?",
+      "code": "SELECT course\nFROM Teaches\nGROUP BY course\nHAVING COUNT(teacher) > 1;",
+      "lang": "sql",
+      "options": {
+        "A": "No rows, since the FD holds",
+        "B": "CS101, which is a true violation of the FD",
+        "C": "CS101 and CS102",
+        "D": "CS101, though the FD is not violated"
+      },
+      "answer": "D",
+      "explanation": "COUNT(teacher) counts rows, not different teachers. CS101 has two rows, so it is listed, but both rows say Ali, so course → teacher is NOT violated. The fix is COUNT(DISTINCT teacher) > 1, which would return no rows here.",
+      "why": {
+        "A": "COUNT without DISTINCT counts the two CS101 rows, so CS101 is printed.",
+        "B": "Both CS101 rows have teacher Ali; same course with same teacher is fine.",
+        "C": "CS102 has only one row, so COUNT(teacher) is 1 and it is not listed.",
+        "D": "Correct: CS101 is printed, but it is a false alarm caused by a duplicate row."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "F = {A → BC, CD → E}. Which FD is implied by F?",
+      "options": {
+        "A": "AD → E",
+        "B": "A → E",
+        "C": "D → E",
+        "D": "AC → E"
+      },
+      "answer": "A",
+      "explanation": "A → BC gives A → C by decomposition. Then A → C and CD → E give AD → E by pseudo-transitivity. Check: (AD)⁺ = {A, D, B, C, E}. But A⁺ = {A, B, C} (no D, so CD → E cannot fire), D⁺ = {D} and C⁺ = {C}.",
+      "why": {
+        "A": "Correct: A supplies C, and with D that fires CD → E.",
+        "B": "A⁺ = {A, B, C}; without D, CD → E never fires.",
+        "C": "D⁺ = {D}; D needs C as well.",
+        "D": "(AC)⁺ = {A, B, C}; nothing produces D, so CD → E never fires."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "In R(A, B, C, D), A is the only candidate key. How many superkeys does R have?",
+      "options": {
+        "A": "4",
+        "B": "8",
+        "C": "15",
+        "D": "16"
+      },
+      "answer": "B",
+      "explanation": "A set is a superkey exactly when it contains a key. With A as the only key, a superkey is A plus any subset of the other three attributes {B, C, D}. There are 2³ = 8 such subsets, from {A} to {A, B, C, D}.",
+      "why": {
+        "A": "4 counts only A plus one extra attribute (plus A alone); larger sets also count.",
+        "B": "Correct: 2³ = 8 supersets of {A}.",
+        "C": "15 is every non-empty subset of R; sets without A are not superkeys.",
+        "D": "16 counts every subset, including the empty set and sets without A."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Which FD set is equivalent to F = {A → B, B → C}?",
+      "options": {
+        "A": "{A → B, A → C}",
+        "B": "{A → C, B → C}",
+        "C": "{A → BC, B → C}",
+        "D": "{A → B, C → B}"
+      },
+      "answer": "C",
+      "explanation": "Two sets are equivalent when each implies every FD of the other. {A → BC, B → C} gives A → B (decomposition) and B → C, and F gives A → BC (A⁺ = {A, B, C}). {A → B, A → C} cannot give B → C (B⁺ = {B}). {A → C, B → C} cannot give A → B. {A → B, C → B} cannot give B → C.",
+      "why": {
+        "A": "B → C is lost: here B⁺ = {B}.",
+        "B": "A → B is lost: here A⁺ = {A, C}.",
+        "C": "Correct: each set implies all FDs of the other.",
+        "D": "The arrow C → B points the wrong way; B → C is lost."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Table R(A, B, C) holds the rows (1, 2, 3), (1, 3, 3), (2, 2, 4), (3, 3, 3). Which FD is NOT violated by this data?",
+      "options": {
+        "A": "A → B",
+        "B": "B → C",
+        "C": "C → A",
+        "D": "A → C"
+      },
+      "answer": "D",
+      "explanation": "A → C: A = 1 gives C = 3 both times; A = 2 and A = 3 appear once each, so no conflict. A → B fails (A = 1 gives B = 2 and 3). B → C fails (B = 2 gives C = 3 and 4). C → A fails (C = 3 gives A = 1 and 3).",
+      "why": {
+        "A": "A = 1 appears with B = 2 and B = 3.",
+        "B": "B = 2 appears with C = 3 and C = 4.",
+        "C": "C = 3 appears with A = 1 and A = 3.",
+        "D": "Correct: every A value comes with one C value."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D, E) has F = {A → B, BC → E, ED → A}. Which list gives all candidate keys?",
+      "options": {
+        "A": "ACD, BCD and CDE",
+        "B": "CD only",
+        "C": "ACD, BCD and ABD",
+        "D": "ACD and BCD"
+      },
+      "answer": "A",
+      "explanation": "C and D never appear on a right side, so every key contains CD. (CD)⁺ = {C, D}, not enough. ACD: A → B, BC → E gives all. BCD: BC → E, ED → A gives all. CDE: ED → A, A → B gives all. Each is minimal because CD alone is not a key.",
+      "why": {
+        "A": "Correct: ACD, BCD and CDE each reach all five attributes.",
+        "B": "(CD)⁺ = {C, D}; CD must be in every key but is not a key alone.",
+        "C": "Every key must contain C and D; ABD has no C, so (ABD)⁺ misses it.",
+        "D": "CDE also works: ED gives A, and A gives B."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "R(A, B, C, D, E, F) has FDs {CD → E, A → C, B → D, E → F}. What is (AB)⁺?",
+      "options": {
+        "A": "{A, B, C, D}",
+        "B": "{A, B, C, D, E, F}",
+        "C": "{A, B, C, D, E}",
+        "D": "{A, B}"
+      },
+      "answer": "B",
+      "explanation": "The closure algorithm keeps going until nothing changes, and the order of FDs does not matter. Pass 1: CD → E cannot fire yet; A → C adds C; B → D adds D; E → F cannot fire. Pass 2: CD → E adds E, then E → F adds F. Pass 3 adds nothing, so (AB)⁺ = all six attributes.",
+      "why": {
+        "A": "This stops after one pass; CD → E can fire once C and D are present.",
+        "B": "Correct: after C and D are in, CD → E and E → F fire.",
+        "C": "E → F fires as soon as E is added.",
+        "D": "A → C and B → D fire straight away."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "While finding a canonical cover of F, how do you test whether B is extraneous in AB → C?",
+      "options": {
+        "A": "Check whether C is in B⁺, computed with all of F",
+        "B": "Check whether AB is a candidate key of the relation",
+        "C": "Check whether C is in A⁺, computed with all of F",
+        "D": "Check whether B is in C⁺, computed with all of F"
+      },
+      "answer": "C",
+      "explanation": "B is extraneous on the left if A alone still determines C. So compute A⁺ using F and see if it contains C. Example: with F = {A → B, AB → C}, A⁺ = {A, B, C}, so B is extraneous and AB → C becomes A → C.",
+      "why": {
+        "A": "That tests whether A is extraneous, not B.",
+        "B": "Keys are a different question; extraneous attributes are about one FD.",
+        "C": "Correct: B can go if A alone already gives C.",
+        "D": "This tests the reverse direction, C → B, which is irrelevant."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Car(reg_no, chassis_no, owner_cnic, model, maker) has reg_no → chassis_no, chassis_no → reg_no, chassis_no → model, model → maker and reg_no → owner_cnic. What are the candidate keys?",
+      "options": {
+        "A": "reg_no only",
+        "B": "{reg_no, chassis_no} together",
+        "C": "model and chassis_no, each alone",
+        "D": "reg_no and chassis_no, each alone"
+      },
+      "answer": "D",
+      "explanation": "reg_no⁺: chassis_no, owner_cnic, then model, then maker = all attributes. chassis_no⁺: reg_no, model, then owner_cnic and maker = all attributes. Both are single attributes, so both are minimal keys. The pair is a superkey but not minimal. model⁺ = {model, maker}.",
+      "why": {
+        "A": "chassis_no → reg_no makes chassis_no a key too.",
+        "B": "The pair is a superkey, but each half alone is already a key, so it is not minimal.",
+        "C": "model⁺ = {model, maker}; many cars share a model.",
+        "D": "Correct: each one alone determines every attribute."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Emp(emp_id, dept, dept_phone) has 50 employees, 12 of them in CS, with emp_id → dept and dept → dept_phone. If CS gets a new phone number, how many rows must be updated?",
+      "options": {
+        "A": "12",
+        "B": "1",
+        "C": "50",
+        "D": "38"
+      },
+      "answer": "A",
+      "explanation": "Because of the transitive dependency emp_id → dept → dept_phone, the CS phone is stored once per CS employee, i.e. in 12 rows. All 12 must change, or the table becomes inconsistent (an update anomaly). Moving dept_phone to a separate Dept table makes it a 1-row update.",
+      "why": {
+        "A": "Correct: the phone is repeated in all 12 CS rows.",
+        "B": "One row would be enough only after splitting out a Dept table.",
+        "C": "Only CS rows hold the CS phone, not all 50 employees.",
+        "D": "38 is the number of employees outside CS, whose rows do not change."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Given A → B and BC → D. Step 1: from A → B infer AC → BC. Step 2: from AC → BC and BC → D infer AC → D. Which axioms are used in steps 1 and 2?",
+      "options": {
+        "A": "Reflexivity, then transitivity",
+        "B": "Augmentation, then transitivity",
+        "C": "Transitivity, then augmentation",
+        "D": "Union, then decomposition"
+      },
+      "answer": "B",
+      "explanation": "Step 1 adds C to both sides of A → B: that is augmentation (X → Y gives XZ → YZ). Step 2 chains AC → BC with BC → D: that is transitivity. Together these two steps are how pseudo-transitivity is proved.",
+      "why": {
+        "A": "Reflexivity only gives FDs like AC → C; it cannot add B.",
+        "B": "Correct: add C to both sides, then chain.",
+        "C": "The order is reversed: augmentation comes first.",
+        "D": "No right sides are combined or split in these steps."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This Python function computes an attribute closure. What does it print?",
+      "code": "def closure(attrs, fds):\n    result = set(attrs)\n    changed = True\n    while changed:\n        changed = False\n        for left, right in fds:\n            if left <= result and not right <= result:\n                result |= right\n                changed = True\n    return result\n\nfds = [({'C', 'D'}, {'E'}), ({'A'}, {'C'}), ({'B'}, {'D'})]\nprint(sorted(closure({'A', 'B'}, fds)))",
+      "lang": "python",
+      "options": {
+        "A": "['A', 'B', 'C', 'D']",
+        "B": "['C', 'D', 'E']",
+        "C": "['A', 'B', 'C', 'D', 'E']",
+        "D": "['A', 'B']"
+      },
+      "answer": "C",
+      "explanation": "<= on sets means 'is a subset of'. Pass 1: {C, D} is not inside {A, B}; A → C adds C; B → D adds D; changed is True. Pass 2: {C, D} is now inside, so E is added. Pass 3 changes nothing and the loop ends. sorted gives ['A', 'B', 'C', 'D', 'E'].",
+      "why": {
+        "A": "The while loop runs again because changed was True, so E is added.",
+        "B": "result starts as set(attrs), so A and B stay in the closure.",
+        "C": "Correct: the while loop repeats until CD → E has fired.",
+        "D": "A → C and B → D fire in the very first pass."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python closure function has a bug. What does it print?",
+      "code": "def closure(attrs, fds):\n    result = set(attrs)\n    for left, right in fds:   # one pass only\n        if left <= result:\n            result |= right\n    return result\n\nfds = [({'C'}, {'D'}), ({'B'}, {'C'}), ({'A'}, {'B'})]\nprint(''.join(sorted(closure({'A'}, fds))))",
+      "lang": "python",
+      "options": {
+        "A": "ABCD",
+        "B": "A",
+        "C": "ABC",
+        "D": "AB"
+      },
+      "answer": "D",
+      "explanation": "The loop visits each FD once, in list order. C → D: C is not in {A}, skip. B → C: B is not in {A}, skip. A → B: adds B. The loop ends, giving AB. The true A⁺ is ABCD; the fix is to repeat the pass until nothing changes.",
+      "why": {
+        "A": "ABCD is the true closure, which needs repeated passes.",
+        "B": "A → B is checked last and does fire, so B is added.",
+        "C": "B → C was checked before B was added, so C is never added.",
+        "D": "Correct: only A → B fires in the single pass."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D, E) has F = {AB → C, C → D, D → E, E → A}. How many candidate keys does R have?",
+      "options": {
+        "A": "4",
+        "B": "1",
+        "C": "2",
+        "D": "5"
+      },
+      "answer": "A",
+      "explanation": "B never appears on a right side, so B is in every key, and B⁺ = {B}. AB: C, D, E follow, so all. BC: D, E, A, so all. BD: E, A, then AB → C, so all. BE: A, then C, D, so all. Each pair is minimal, so the keys are AB, BC, BD and BE: 4 keys.",
+      "why": {
+        "A": "Correct: AB, BC, BD and BE.",
+        "B": "AB is not the only key; C, D and E all lead back to A.",
+        "C": "Every one of C, D and E reaches A, so BD and BE count too.",
+        "D": "B alone is not a key, so at most the four pairs qualify."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Which of these is a canonical cover of F = {A → BC, B → C, AC → D}?",
+      "options": {
+        "A": "{A → B, A → C, AC → D}",
+        "B": "{A → B, B → C, A → D}",
+        "C": "{A → B, B → C, AC → D}",
+        "D": "{A → BC, A → D}"
+      },
+      "answer": "B",
+      "explanation": "Split: A → B, A → C, B → C, AC → D. In AC → D, C is extraneous because A⁺ = {A, B, C, D} contains D, so it becomes A → D. Now A → C is redundant (A → B and B → C give it). Result: {A → B, B → C, A → D}.",
+      "why": {
+        "A": "A → C is redundant and C is extraneous in AC → D.",
+        "B": "Correct: single right sides, no extraneous attributes, no redundant FDs.",
+        "C": "C is extraneous in AC → D because A already gives C.",
+        "D": "A → BC is not split, and A → C inside it is redundant."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Table R(A, B, C) holds (1, p, x), (1, p, y), (2, q, x), (3, q, z). How many of the FDs A → B, B → C, C → A and AB → C does this data violate?",
+      "options": {
+        "A": "2",
+        "B": "1",
+        "C": "3",
+        "D": "4"
+      },
+      "answer": "C",
+      "explanation": "A → B holds: 1 → p (twice), 2 → q, 3 → q. B → C is violated: p gives x and y. C → A is violated: x gives 1 and 2. AB → C is violated: (1, p) gives x and y. So 3 of the 4 are violated.",
+      "why": {
+        "A": "AB → C is also violated by the two (1, p) rows.",
+        "B": "Count again: three FDs have a conflicting pair of rows.",
+        "C": "Correct: B → C, C → A and AB → C are violated.",
+        "D": "A → B holds: two different A values may share B = q."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "F = {A → B, C → D, BD → E, E → C}. Which FD is NOT implied by F?",
+      "options": {
+        "A": "AC → E",
+        "B": "BC → E",
+        "C": "AE → D",
+        "D": "A → E"
+      },
+      "answer": "D",
+      "explanation": "A⁺ = {A, B}: BD → E needs D, which only comes from C. So A → E is not implied. (AC)⁺ = {A, C, B, D, E}. (BC)⁺ = {B, C, D, E}. (AE)⁺: E → C, C → D, so D is included.",
+      "why": {
+        "A": "(AC)⁺ gets B from A and D from C, then BD gives E.",
+        "B": "(BC)⁺: C gives D, then BD gives E.",
+        "C": "(AE)⁺: E gives C, and C gives D.",
+        "D": "Correct: A⁺ = {A, B} has no D, so BD → E never fires."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "In R(A, B, C, D), the only candidate keys are A and B. How many superkeys does R have?",
+      "options": {
+        "A": "12",
+        "B": "8",
+        "C": "16",
+        "D": "10"
+      },
+      "answer": "A",
+      "explanation": "A superkey must contain A or B. There are 2⁴ = 16 subsets of {A, B, C, D}. Those with neither A nor B are the subsets of {C, D}: 4 of them. So 16 - 4 = 12 superkeys. Adding 8 (with A) and 8 (with B) would count the 4 sets with both twice.",
+      "why": {
+        "A": "Correct: 16 subsets minus the 4 that contain neither A nor B.",
+        "B": "8 counts only the supersets of A and ignores those that contain B only.",
+        "C": "16 includes sets like {C, D} and the empty set, which are not superkeys.",
+        "D": "10 is not a count from any valid method; inclusion-exclusion gives 8 + 8 - 4."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D, E) has F = {AB → C, C → B, C → D, D → E}. Which attributes are prime (part of at least one candidate key)?",
+      "options": {
+        "A": "A only",
+        "B": "A, B and C",
+        "C": "A and B",
+        "D": "A, B, C and D"
+      },
+      "answer": "B",
+      "explanation": "A is never on a right side, so it is in every key; A⁺ = {A}. (AB)⁺ = all, so AB is a key. (AC)⁺: C gives B, D, then E, so AC is a key. (AD)⁺ = {A, D, E} and (AE)⁺ = {A, E} are not. Keys are AB and AC, so the prime attributes are A, B and C.",
+      "why": {
+        "A": "A alone is not a key; B and C appear in keys too.",
+        "B": "Correct: the keys AB and AC use A, B and C.",
+        "C": "AC is also a key, since C gives back B, so C is prime.",
+        "D": "(AD)⁺ = {A, D, E}; D is in no candidate key."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Section(course, section, room, time_slot, instructor). The rule is: a room can hold only one section in a time slot. Which FD captures this rule?",
+      "options": {
+        "A": "{course, section} → {room, time_slot}",
+        "B": "room → time_slot",
+        "C": "{room, time_slot} → {course, section}",
+        "D": "instructor → room"
+      },
+      "answer": "C",
+      "explanation": "'No double booking' means: if two rows have the same room and time slot, they must be the same section. That is exactly {room, time_slot} → {course, section}. The reverse FD says each section meets in one room and slot, a different rule. room → time_slot would mean a room is used in only one slot all week.",
+      "why": {
+        "A": "This says a section has one room and slot; it still allows double booking.",
+        "B": "A room is used in many slots, so room → time_slot is far too strong.",
+        "C": "Correct: same room and slot must mean the same section.",
+        "D": "This says an instructor always uses one room, which is not the rule."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "R(A, B, C, D) has F = {A → C, BC → D}. A student says ABD is a candidate key. Is that right?",
+      "options": {
+        "A": "Yes: (ABD)⁺ contains every attribute of R",
+        "B": "No: (ABD)⁺ does not contain C",
+        "C": "Yes: A and B never appear on a right side, so ABD must be a key",
+        "D": "No: ABD is a superkey, but AB alone is a key"
+      },
+      "answer": "D",
+      "explanation": "(ABD)⁺ = all attributes, so ABD is a superkey. But a candidate key must be minimal. (AB)⁺: A → C, then BC → D, so AB already covers everything, and D in ABD is unnecessary. The only candidate key is AB.",
+      "why": {
+        "A": "Covering all attributes makes a superkey; a candidate key must also be minimal.",
+        "B": "A → C puts C in the closure.",
+        "C": "That rule says A and B are in every key, not that ABD is a key.",
+        "D": "Correct: D can be removed, so ABD is not minimal."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "F = {ABC → D, A → B}. Which attribute is extraneous on the left side of ABC → D?",
+      "options": {
+        "A": "B",
+        "B": "A",
+        "C": "C",
+        "D": "No attribute is extraneous"
+      },
+      "answer": "A",
+      "explanation": "Test each attribute by removing it and checking whether the rest still gives D. Remove B: (AC)⁺ = {A, C, B, D} (A → B, then ABC → D), so B is extraneous. Remove A: (BC)⁺ = {B, C}. Remove C: (AB)⁺ = {A, B}. So ABC → D simplifies to AC → D.",
+      "why": {
+        "A": "Correct: A already gives B, so AC is enough.",
+        "B": "(BC)⁺ = {B, C}; without A there is no D.",
+        "C": "(AB)⁺ = {A, B}; without C the FD cannot fire.",
+        "D": "B can be removed, because A → B supplies it."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Section(course, sec, room) holds (CS101, A, R1), (CS101, A, R1), (CS101, B, R2), (CS102, A, R3), (CS102, A, R4), (CS102, B, R3). This SQL query checks {course, sec} → room. What does it return?",
+      "code": "SELECT course, sec\nFROM Section\nGROUP BY course, sec\nHAVING COUNT(DISTINCT room) > 1;",
+      "lang": "sql",
+      "options": {
+        "A": "Two rows: CS101 and CS102",
+        "B": "One row: CS102, A",
+        "C": "Two rows: CS102 A and CS102 B",
+        "D": "No rows"
+      },
+      "answer": "B",
+      "explanation": "The groups are (CS101, A): R1 only; (CS101, B): R2; (CS102, A): R3 and R4; (CS102, B): R3. Only (CS102, A) has two distinct rooms, so it is the one violation. Grouping by course alone would wrongly flag CS101 as well, because its two sections use different rooms.",
+      "why": {
+        "A": "That would be grouping by course alone; the FD's left side is {course, sec}.",
+        "B": "Correct: only section A of CS102 has two different rooms.",
+        "C": "CS102 B has only room R3, so it is not a violation.",
+        "D": "(CS102, A) really appears with R3 and R4, so one row comes back."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Dept(dept, building) holds (Physics, B1), (Physics, NULL), (Maths, B2), (Maths, B2). What does this SQL check for dept → building return?",
+      "code": "SELECT dept\nFROM Dept\nGROUP BY dept\nHAVING COUNT(DISTINCT building) > 1;",
+      "lang": "sql",
+      "options": {
+        "A": "Physics",
+        "B": "Physics and Maths",
+        "C": "No rows",
+        "D": "Maths"
+      },
+      "answer": "C",
+      "explanation": "COUNT(DISTINCT building) ignores NULLs. For Physics it counts only B1, giving 1; for Maths it counts B2 once, giving 1. No group passes > 1, so nothing is returned, even though the Physics rows disagree. A careful FD check must handle NULLs separately (for example, count NULL rows too).",
+      "why": {
+        "A": "COUNT(DISTINCT) skips the NULL, so Physics counts only B1.",
+        "B": "Maths has B2 twice, which DISTINCT counts once.",
+        "C": "Correct: the NULL is not counted, so every group has a count of 1.",
+        "D": "Maths repeats the same building; repeated values never break an FD."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Are F = {A → B, B → C, C → A} and G = {A → C, C → B, B → A} equivalent?",
+      "options": {
+        "A": "No: every arrow of G points the opposite way to the arrow in F",
+        "B": "No: G cannot derive A → B from its three FDs",
+        "C": "Yes: any two sets with three FDs are equivalent",
+        "D": "Yes: in both, each attribute's closure is {A, B, C}"
+      },
+      "answer": "D",
+      "explanation": "Both sets form a cycle through A, B and C. In F, A⁺ = B⁺ = C⁺ = {A, B, C}; in G the same is true (A → C → B, and so on). So every FD of either set is implied by the other: for example, G gives A → B as A → C, C → B.",
+      "why": {
+        "A": "Direction of each arrow differs, but the cycles imply the same FDs.",
+        "B": "In G, A → C and C → B give A → B by transitivity.",
+        "C": "Equivalence depends on what the FDs imply, not on how many there are.",
+        "D": "Correct: each set implies every FD of the other."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Which sequence correctly derives the union rule A → BC from A → B and A → C, using only Armstrong's three axioms?",
+      "options": {
+        "A": "Augment A → C to A → AC; augment A → B to AC → BC; then transitivity",
+        "B": "Augment A → B to AB → BC; augment A → C to AC → BC; then transitivity",
+        "C": "Apply reflexivity to get A → BC; then check it with augmentation",
+        "D": "Apply transitivity to A → B and A → C directly to get A → BC"
+      },
+      "answer": "A",
+      "explanation": "Augment A → C with A: AA → AC, i.e. A → AC. Augment A → B with C: AC → BC. Chain A → AC and AC → BC by transitivity: A → BC. This is why union is a derived rule, not a fourth axiom.",
+      "why": {
+        "A": "Correct: A → AC and AC → BC chain to A → BC.",
+        "B": "AB → BC and AC → BC do not chain, because neither right side is A.",
+        "C": "Reflexivity only gives FDs whose right side is inside the left side.",
+        "D": "Transitivity needs the right side of one FD to be the left of the other."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Which inference is NOT valid under Armstrong's rules?",
+      "options": {
+        "A": "From AB → C and A → B infer A → C",
+        "B": "From AB → CD infer A → C",
+        "C": "From A → C infer AB → BC",
+        "D": "From A → B and BC → D infer AC → D"
+      },
+      "answer": "B",
+      "explanation": "With F = {AB → CD}, A⁺ = {A}, so A → C does not follow (a left side cannot be shrunk). The others are valid: with A → B, A⁺ = {A, B, C}; augmenting A → C with B gives AB → BC; and A → B, BC → D give AC → D by pseudo-transitivity.",
+      "why": {
+        "A": "Valid: A gives B, so AB → C can fire from A alone.",
+        "B": "Correct: A⁺ = {A}, so C is not reached.",
+        "C": "Valid: this is augmentation with B.",
+        "D": "Valid: this is pseudo-transitivity."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D, E, F, G) has FDs {A → B, BC → D, D → E, E → F, CF → G}. What is (AD)⁺?",
+      "options": {
+        "A": "{A, B, C, D, E, F, G}",
+        "B": "{A, B, D, E}",
+        "C": "{A, B, D, E, F}",
+        "D": "{A, B, D, E, F, G}"
+      },
+      "answer": "C",
+      "explanation": "Start {A, D}. A → B adds B. D → E adds E. E → F adds F. BC → D and CF → G both need C, which nothing produces from AD. So (AD)⁺ = {A, B, D, E, F}.",
+      "why": {
+        "A": "C is never produced, so G cannot be reached and C is not in the set.",
+        "B": "E → F also fires once E is present.",
+        "C": "Correct: C is never added, so BC → D and CF → G add nothing.",
+        "D": "CF → G needs C as well as F."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D, E) has F = {A → BC, CD → E, B → D, E → A}. Which list gives all candidate keys?",
+      "options": {
+        "A": "A and E only",
+        "B": "A, E, BD and CD",
+        "C": "A, E and BC",
+        "D": "A, E, BC and CD"
+      },
+      "answer": "D",
+      "explanation": "Every attribute appears on some right side, so test small sets. A⁺: B, C, then D, then E = all. E⁺: A, then all. (BC)⁺: B → D, CD → E, E → A = all. (CD)⁺: E, A, B = all. B⁺ = {B, D}, C⁺ = {C}, D⁺ = {D}, (BD)⁺ = {B, D}. So the keys are A, E, BC and CD.",
+      "why": {
+        "A": "BC and CD also reach E, and E gives A, so they are keys too.",
+        "B": "(BD)⁺ = {B, D}; it is BC, not BD, that reaches all attributes.",
+        "C": "CD also works: CD gives E, E gives A.",
+        "D": "Correct: these four are minimal sets whose closure is all of R."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "R(A, B, C, D) has F = {A → B, B → C, C → A, A → D}. Which attribute cannot belong to any candidate key?",
+      "options": {
+        "A": "D",
+        "B": "A",
+        "C": "B",
+        "D": "C"
+      },
+      "answer": "A",
+      "explanation": "A, B and C form a cycle, and A → D, so A⁺ = B⁺ = C⁺ = {A, B, C, D}: each of A, B, C is a key. D appears only on a right side and never on a left side, so it determines nothing and D⁺ = {D}. Adding D to a key never keeps it minimal.",
+      "why": {
+        "A": "Correct: D only appears on a right side, so it is never needed in a key.",
+        "B": "A⁺ is all of R, so A is a candidate key by itself.",
+        "C": "B → C → A → D, so B is a candidate key.",
+        "D": "C → A and A gives the rest, so C is a candidate key."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "F = {A → B, B → A, A → C, B → C}. Which set is a minimal cover of F?",
+      "options": {
+        "A": "{A → B, A → C}",
+        "B": "{A → B, B → A, A → C}",
+        "C": "{A → C, B → C}",
+        "D": "{A → B, B → A, A → C, B → C}"
+      },
+      "answer": "B",
+      "explanation": "B → C is redundant: B → A and A → C give it. After removing it, no other FD can go (each is the only source of what it gives), so {A → B, B → A, A → C} is minimal. Removing A → C instead would also work, which is why minimal covers are not unique.",
+      "why": {
+        "A": "This drops B → A, which nothing else can give.",
+        "B": "Correct: B → C follows from B → A and A → C.",
+        "C": "This drops A → B and B → A, losing that A and B determine each other.",
+        "D": "B → C is still there, and it is redundant."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "T(a, b) holds (1, x), (1, y), (2, z), (2, z). This SQL self-join counts pairs that break a → b. What does it print?",
+      "code": "SELECT COUNT(*)\nFROM T t1 JOIN T t2\n  ON t1.a = t2.a AND t1.b <> t2.b;",
+      "lang": "sql",
+      "options": {
+        "A": "1",
+        "B": "0",
+        "C": "2",
+        "D": "4"
+      },
+      "answer": "C",
+      "explanation": "The join pairs every row with every row that has the same a but a different b. For a = 1 that gives (x, y) and (y, x): 2 ordered pairs. For a = 2 both rows have b = z, so no pairs. The count is 2; each violating pair is counted twice, once in each order.",
+      "why": {
+        "A": "The join produces ordered pairs, so one violating pair is counted twice.",
+        "B": "a = 1 has b = x and b = y, which is a real violation.",
+        "C": "Correct: the pair (x, y) is counted in both orders.",
+        "D": "The a = 2 rows have equal b values, so <> filters them out."
+      },
+      "topic": "Functional dependencies"
+    },
+    {
+      "id": "s05-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D, E, G) has F = {A → B, B → C, C → A, D → E}. G appears in no FD. Which list gives all candidate keys?",
+      "options": {
+        "A": "AD, BD and CD",
+        "B": "ADG, BDG and CDE",
+        "C": "ABCDG",
+        "D": "ADG, BDG and CDG"
+      },
+      "answer": "D",
+      "explanation": "G appears on no right side (it appears nowhere), so it must be in every key. D also never appears on a right side. A, B and C form a cycle, so any one of them gives the other two. (ADG)⁺ = {A, B, C, D, E, G}, and the same holds for BDG and CDG.",
+      "why": {
+        "A": "Without G no closure can contain G, so these are not even superkeys.",
+        "B": "CDE lacks G, which appears in no FD, so its closure can never contain G.",
+        "C": "ABCDG is a superkey but not minimal: one of A, B, C is enough.",
+        "D": "Correct: each key needs G, D and one attribute from the A-B-C cycle."
+      },
+      "topic": "Functional dependencies"
+    }
+  ]
+}

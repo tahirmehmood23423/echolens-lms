@@ -1,0 +1,1460 @@
+{
+  "course": "DB",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s06-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Contact(id, name, phone1, phone2, phone3) keeps up to three phone numbers per person in three columns. Which change best fixes this design?",
+      "options": {
+        "A": "Move phones to Phone(id, phone) with one row for each number",
+        "B": "Add a phone4 column so people with four numbers also fit",
+        "C": "Merge the three columns into one column holding \"0300-1, 0321-2\"",
+        "D": "Make phone1 the primary key so that every phone is unique"
+      },
+      "answer": "A",
+      "explanation": "phone1, phone2 and phone3 are a repeating group spread across columns: the same kind of fact stored in numbered slots. It limits each person to three numbers, leaves NULLs for people with fewer, and makes 'who owns 0300-1?' a search over three columns. The normalised fix gives each number its own row in a separate table keyed by (id, phone).",
+      "why": {
+        "A": "Correct: one row per phone removes the repeating group and any fixed limit.",
+        "B": "A fourth column keeps the repeating group and just moves the limit to four.",
+        "C": "A comma list in one cell is a non-atomic value, which breaks 1NF outright.",
+        "D": "Choosing a key does not remove the repeated phone columns, and phone1 can be NULL."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A Student table stores phones in one cell: Ali has \"0300, 0321\", Sara has \"0333\" and Bilal has \"0345, 0301, 0312\". After converting to 1NF with one row per (student, phone), how many rows are there?",
+      "options": {
+        "A": "3",
+        "B": "6",
+        "C": "4",
+        "D": "9"
+      },
+      "answer": "B",
+      "explanation": "1NF needs one atomic value per cell, so every phone gets its own row. Count the phones: Ali 2 + Sara 1 + Bilal 3 = 6 rows. The student's name repeats on each of that student's rows, which is fine because each row is now a different (student, phone) fact.",
+      "why": {
+        "A": "3 is the number of students; that is the old, non-atomic table.",
+        "B": "Correct: 2 + 1 + 3 = 6 phone values, one row each.",
+        "C": "4 counts each extra phone once but forgets one of Bilal's numbers.",
+        "D": "9 is 3 students x 3 phones, as if everyone had the maximum number."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "In the memory aid \"the key, the whole key, and nothing but the key\", which normal form does the phrase \"the whole key\" stand for?",
+      "options": {
+        "A": "1NF",
+        "B": "3NF",
+        "C": "2NF",
+        "D": "BCNF"
+      },
+      "answer": "C",
+      "explanation": "'The key' (1NF) means every row is identified by a key and cells are atomic. 'The whole key' (2NF) means a non-key attribute must depend on all of a composite key, not part of it, so partial dependencies are banned. 'Nothing but the key' (3NF/BCNF) bans dependencies on other non-key attributes.",
+      "why": {
+        "A": "1NF is 'the key': atomic cells and identifiable rows, not the whole-key rule.",
+        "B": "3NF is 'nothing but the key': it bans transitive dependencies.",
+        "C": "Correct: depending on the whole key means no partial dependency, which is 2NF.",
+        "D": "BCNF strengthens 'nothing but the key' so every determinant is a superkey."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A designer proves that relation R is in BCNF. Which statement must also be true?",
+      "options": {
+        "A": "R is also in 4NF and 5NF",
+        "B": "R has exactly one candidate key",
+        "C": "R has no functional dependencies",
+        "D": "R is also in 3NF, 2NF and 1NF"
+      },
+      "answer": "D",
+      "explanation": "The normal forms are nested: every BCNF relation satisfies the 3NF test (X is a superkey, so the first half of the 3NF 'or' is met), and every 3NF relation is in 2NF and 1NF. The nesting does not go the other way: 4NF and 5NF are stricter than BCNF, so BCNF alone does not promise them.",
+      "why": {
+        "A": "4NF and 5NF are stronger; a BCNF table can still hold a multivalued dependency.",
+        "B": "BCNF allows several candidate keys as long as every determinant is a superkey.",
+        "C": "BCNF tables have FDs too; their left sides are just always superkeys.",
+        "D": "Correct: BCNF sits inside 3NF, which sits inside 2NF and 1NF."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "R(A, B, C, D) has the FDs A -> BCD and C -> D, and A is the only candidate key. What is the highest normal form of R?",
+      "options": {
+        "A": "2NF",
+        "B": "1NF",
+        "C": "3NF",
+        "D": "BCNF"
+      },
+      "answer": "A",
+      "explanation": "The only key A is a single attribute, so no attribute can depend on part of it: R is in 2NF. For 3NF check C -> D: C+ = {C, D}, so C is not a superkey, and D is not in any key, so D is not prime. The transitive chain A -> C -> D breaks 3NF. Highest form: 2NF.",
+      "why": {
+        "A": "Correct: no partial dependency is possible, but C -> D is transitive.",
+        "B": "1NF would need a partial dependency, which a single-attribute key cannot have.",
+        "C": "3NF fails: C is not a superkey and D is not prime.",
+        "D": "BCNF fails for the same FD, C -> D, since C is not a superkey."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "R(A, B, C, D) has the FDs AB -> CD and C -> B. Its candidate keys are {A, B} and {A, C}. Which attributes are prime?",
+      "options": {
+        "A": "A only",
+        "B": "A, B and C",
+        "C": "A and B only",
+        "D": "A, B, C and D"
+      },
+      "answer": "B",
+      "explanation": "A prime attribute is one that appears in at least one candidate key. {A, B} contributes A and B, and {A, C} contributes C. D appears in no candidate key, so it is the only non-prime attribute. (Check: A+ = {A}, so A alone is not a key, and AC+ = {A, C, B, D}, so AC is a key.)",
+      "why": {
+        "A": "A is in both keys, but being in any one key is enough to be prime.",
+        "B": "Correct: A and B come from {A, B} and C comes from {A, C}.",
+        "C": "This looks only at the primary key {A, B} and forgets the other key {A, C}.",
+        "D": "D appears in no candidate key, so it is non-prime."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Booking(booking_id, guest, room_no, room_type, rate) has room_type -> rate. The hotel raises the Deluxe rate, but the clerk's UPDATE only changes the rows for March. Which problem has happened?",
+      "options": {
+        "A": "An insertion anomaly: a new room type cannot be added",
+        "B": "A deletion anomaly: old bookings lost the rate value",
+        "C": "An update anomaly: Deluxe now has two different rates",
+        "D": "A lost update caused by two concurrent transactions"
+      },
+      "answer": "C",
+      "explanation": "The fact 'Deluxe costs X' is copied into every Deluxe booking. Changing it means changing many rows; missing some leaves two different rates for the same room type, which is an update anomaly. The cure is to store (room_type, rate) once in its own table.",
+      "why": {
+        "A": "Nothing is being inserted; the problem comes from changing existing rows.",
+        "B": "No rows were deleted, so no information was lost through deletion.",
+        "C": "Correct: one fact stored in many rows was changed in only some of them.",
+        "D": "A lost update is a concurrency problem; here one clerk simply missed rows."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Employee(emp_id, name, grade, basic_pay) has key emp_id and the FDs emp_id -> name, emp_id -> grade and grade -> basic_pay. Which FD breaks 3NF?",
+      "options": {
+        "A": "emp_id -> grade",
+        "B": "emp_id -> name",
+        "C": "{emp_id, grade} -> basic_pay",
+        "D": "grade -> basic_pay"
+      },
+      "answer": "D",
+      "explanation": "3NF needs every FD X -> A to have X as a superkey or A as a prime attribute. grade is not a superkey (many employees share a grade) and basic_pay is not prime, so grade -> basic_pay breaks 3NF. The FDs with emp_id on the left are fine because emp_id is the key.",
+      "why": {
+        "A": "emp_id is the key, so an FD from emp_id never breaks 3NF.",
+        "B": "emp_id is the key, so emp_id -> name is exactly what 3NF wants.",
+        "C": "{emp_id, grade} contains the key, so it is a superkey and allowed.",
+        "D": "Correct: grade is not a superkey and basic_pay is not prime."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "R(A, B) has only two attributes. Whatever non-trivial FDs hold on it, what is the highest normal form R is guaranteed to reach?",
+      "options": {
+        "A": "BCNF",
+        "B": "3NF",
+        "C": "2NF",
+        "D": "1NF"
+      },
+      "answer": "A",
+      "explanation": "With two attributes the only possible non-trivial FDs are A -> B and B -> A. If A -> B holds, A+ = {A, B}, so A is a superkey; the same goes for B -> A. With no FDs, the key is {A, B} and nothing breaks BCNF. Every case passes, so every two-attribute relation is in BCNF.",
+      "why": {
+        "A": "Correct: any determinant in a two-attribute relation is automatically a superkey.",
+        "B": "BCNF is also always met, so stopping at 3NF undersells the guarantee.",
+        "C": "There is no room for a transitive chain, so 3NF and BCNF hold as well.",
+        "D": "A two-attribute relation cannot have a partial or transitive dependency."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Enrollment(student_id, course_id, student_name, grade, grade_point) has key (student_id, course_id). Which FD is a partial dependency?",
+      "options": {
+        "A": "{student_id, course_id} -> grade",
+        "B": "student_id -> student_name",
+        "C": "grade -> grade_point",
+        "D": "student_name -> student_name"
+      },
+      "answer": "B",
+      "explanation": "A partial dependency is a non-prime attribute that depends on a proper part of a composite key. student_name depends on student_id alone, which is only half of (student_id, course_id). grade depends on the whole key, and grade -> grade_point is a transitive dependency, not a partial one.",
+      "why": {
+        "A": "This FD uses the whole key, which is a full dependency.",
+        "B": "Correct: student_name depends on only half of the composite key.",
+        "C": "grade is not part of the key; this is a transitive dependency (a 3NF issue).",
+        "D": "A trivial FD (attribute determines itself) is never a violation."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Which statement about 3NF is always true?",
+      "options": {
+        "A": "A relation in which every attribute is prime is in BCNF",
+        "B": "A relation with a composite primary key cannot be in 3NF",
+        "C": "A relation in which every attribute is prime is in 3NF",
+        "D": "A relation in 3NF has no redundant data of any kind left"
+      },
+      "answer": "C",
+      "explanation": "The 3NF test for X -> A passes when X is a superkey OR A is prime. If every attribute is prime, the second half is always true, so 3NF holds. BCNF drops the 'A is prime' escape, so all-prime relations such as Teaching(Student, Course, Teacher) with Teacher -> Course can still fail BCNF.",
+      "why": {
+        "A": "BCNF ignores whether A is prime; Teacher -> Course still breaks it.",
+        "B": "Composite keys are allowed in 3NF; only partial and transitive FDs are banned.",
+        "C": "Correct: if every A is prime, the 3NF condition is met for every FD.",
+        "D": "3NF can still repeat data, e.g. a teacher's course in a 3NF-not-BCNF table."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In which situation is denormalising a set of tables most reasonable?",
+      "options": {
+        "A": "An order-entry system where prices and stock levels change many times per second",
+        "B": "A users table where every query already looks a row up by its primary key",
+        "C": "A table that is new and small, so the designer does not want to plan keys",
+        "D": "A sales report table loaded once a night and read thousands of times a day"
+      },
+      "answer": "D",
+      "explanation": "Denormalisation trades extra storage and a risk of inconsistency for fewer joins on reads. That trade pays off when reads are frequent and writes are rare and controlled, as with a nightly-loaded report. Write-heavy systems suffer most from duplicated data, because every change must reach every copy.",
+      "why": {
+        "A": "Frequent writes would have to update every duplicated copy, inviting anomalies.",
+        "B": "Primary-key lookups do not need joins, so there is nothing to speed up.",
+        "C": "Denormalisation is a deliberate tuning step, not a reason to skip design.",
+        "D": "Correct: rare writes keep copies in sync cheaply, and many reads gain from fewer joins."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Student(roll, name, city) is split into S1(roll, name) and S2(name, city). Two different students are both named Ali. What is wrong with this split?",
+      "options": {
+        "A": "Joining S1 and S2 on name can create rows that never existed",
+        "B": "The split loses the dependency roll -> name from the whole design",
+        "C": "S1 and S2 are not in 1NF because name is repeated in both",
+        "D": "Nothing is wrong, because every attribute is still stored"
+      },
+      "answer": "A",
+      "explanation": "A split is lossless only if the shared attributes form a key of one part. Here the shared attribute is name, which is not unique, so name is a key of neither S1 nor S2. Each Ali in S1 matches every Ali city in S2, producing spurious rows, so the decomposition is lossy.",
+      "why": {
+        "A": "Correct: name is not a key of either part, so the join adds spurious rows.",
+        "B": "roll -> name is still checkable inside S1, so that FD is preserved.",
+        "C": "Sharing a column between tables is normal and has nothing to do with 1NF.",
+        "D": "Keeping every column is not enough; the join must rebuild exactly the original rows."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "R(A, B, C) has the FDs A -> B, B -> A and A -> C. What is the highest normal form of R?",
+      "options": {
+        "A": "3NF",
+        "B": "BCNF",
+        "C": "2NF",
+        "D": "1NF"
+      },
+      "answer": "B",
+      "explanation": "A+ = {A, B, C}, so A is a key. B+ = {B, A, C}, so B is also a key. Every FD has A or B on the left, and both are superkeys, so the BCNF condition holds for every FD. Two keys that determine each other do not create a violation.",
+      "why": {
+        "A": "B -> A looks like a non-key FD, but B is itself a candidate key.",
+        "B": "Correct: every left side (A or B) is a candidate key, so BCNF holds.",
+        "C": "Both keys are single attributes, so there is no partial dependency to stop at 2NF.",
+        "D": "Nothing in R breaks 2NF or 3NF, so 1NF is far too low."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A course has a set of textbooks that does not depend on which lecturers teach it. How is this written as a dependency?",
+      "options": {
+        "A": "course -> book",
+        "B": "book -> course",
+        "C": "course ->> book",
+        "D": "course, book -> lecturer"
+      },
+      "answer": "C",
+      "explanation": "The double arrow ->> marks a multivalued dependency: one course value determines a whole set of book values, independent of the other attributes. A single arrow -> would claim each course has exactly one book. Multivalued dependencies are what 4NF removes.",
+      "why": {
+        "A": "A single arrow means each course has only one book, which is false here.",
+        "B": "This claims each book belongs to only one course, which was not stated.",
+        "C": "Correct: ->> says a course determines a set of books, independent of lecturers.",
+        "D": "Lecturers are independent of books, so books cannot determine a lecturer."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Assignment(emp_id, project_id, project_budget) has primary key (emp_id, project_id) and project_id -> project_budget. A new project is approved before anyone is assigned. Why can its budget not be stored?",
+      "options": {
+        "A": "project_budget is a non-key column, so it cannot be NULL",
+        "B": "The table is in BCNF, and BCNF blocks inserts of new projects",
+        "C": "project_id would need a foreign key to an Employee table first",
+        "D": "emp_id is part of the primary key, so it cannot be left NULL"
+      },
+      "answer": "D",
+      "explanation": "To store the budget you need a row, and every row needs a full primary key. With no employee yet, emp_id would be NULL, but primary key columns cannot be NULL (entity integrity). This is the insertion anomaly caused by the partial dependency project_id -> project_budget.",
+      "why": {
+        "A": "Non-key columns may be NULL; the problem is the missing key value.",
+        "B": "The table is not in BCNF (project_id is not a superkey), and BCNF never blocks inserts.",
+        "C": "No foreign key was described; the blocker is the NULL in the key.",
+        "D": "Correct: entity integrity forbids a NULL in any primary key column."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "R(A, B, C, D) has the FDs A -> BCD, BC -> A and B -> D, so its candidate keys are A and {B, C}. Is R automatically in 2NF because it has a single-attribute key?",
+      "options": {
+        "A": "No; D depends on B, which is part of the composite key {B, C}",
+        "B": "Yes; one single-attribute key is enough to guarantee 2NF",
+        "C": "Yes; any relation with a declared primary key is in 2NF",
+        "D": "No; a relation with two candidate keys can never be in 2NF at all"
+      },
+      "answer": "A",
+      "explanation": "The shortcut 'single-attribute key means 2NF' only works when every candidate key is a single attribute. Here {B, C} is composite. D is non-prime (it is in neither key) and B -> D makes it depend on part of {B, C}, which is a partial dependency. So R is only in 1NF.",
+      "why": {
+        "A": "Correct: B -> D is a partial dependency on the candidate key {B, C}.",
+        "B": "2NF checks every candidate key, not just the one chosen as primary key.",
+        "C": "Declaring a primary key does not stop partial dependencies on another key.",
+        "D": "Many relations with two keys are in 2NF or even BCNF, e.g. A <-> B with A -> C."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Supply(s_id, s_city, p_id, qty) has key (s_id, p_id) and s_id -> s_city. Which event is a deletion anomaly?",
+      "options": {
+        "A": "Changing a supplier's city requires editing every one of its shipment rows",
+        "B": "Removing a supplier's only shipment row also erases the supplier's city",
+        "C": "A new supplier with no shipments yet cannot be added to the table",
+        "D": "Deleting a supplier fails because shipment rows still refer to it"
+      },
+      "answer": "B",
+      "explanation": "A deletion anomaly is losing a fact you wanted to keep because it was stored only inside rows about something else. The supplier's city lives only in shipment rows, so deleting the last shipment deletes the city too. Moving (s_id, s_city) into a Supplier table fixes it.",
+      "why": {
+        "A": "Many-row edits describe an update anomaly, not a deletion anomaly.",
+        "B": "Correct: the city disappears together with the last shipment row.",
+        "C": "Being unable to add a fact describes an insertion anomaly.",
+        "D": "A blocked delete is a foreign-key (referential integrity) rule, not an anomaly."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "During a BCNF check you must decide whether a set of attributes X is a superkey of R. Which test is correct?",
+      "options": {
+        "A": "Check that X appears on the left side of at least one given FD",
+        "B": "Check that X+ contains at least one attribute that is non-prime",
+        "C": "Compute X+ and check that it contains every attribute of R",
+        "D": "Check that no proper subset of X appears on any FD's left side"
+      },
+      "answer": "C",
+      "explanation": "X is a superkey exactly when X determines every attribute, which is the same as X+ = all attributes of R. Being on the left of some FD only shows X determines something. Minimality (no proper subset works) is what separates a candidate key from a superkey, and it is not needed for the BCNF test.",
+      "why": {
+        "A": "Determining one attribute is not determining all of R.",
+        "B": "Determining a non-prime attribute says nothing about covering every attribute.",
+        "C": "Correct: X+ = R is the definition of a superkey.",
+        "D": "This is about minimality; superkeys do not have to be minimal."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "A table can be split into three projections that rebuild it exactly when all three are joined, yet no two of them rebuild it. Which normal form deals with this?",
+      "options": {
+        "A": "4NF",
+        "B": "BCNF",
+        "C": "3NF",
+        "D": "5NF"
+      },
+      "answer": "D",
+      "explanation": "A rule that the table equals the join of several projections is a join dependency. When it involves three or more parts and is not implied by the candidate keys, only 5NF (project-join normal form) removes it. 4NF handles multivalued dependencies, which are the two-part special case.",
+      "why": {
+        "A": "4NF handles multivalued dependencies, which are two-way splits.",
+        "B": "BCNF is about functional dependencies and cannot see join dependencies.",
+        "C": "3NF deals with transitive functional dependencies only.",
+        "D": "Correct: 5NF removes join dependencies not implied by candidate keys."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "R(A, B, C, D) has key {A, B} and the FDs AB -> C and C -> D. What is the highest normal form of R?",
+      "options": {
+        "A": "2NF",
+        "B": "1NF",
+        "C": "3NF",
+        "D": "BCNF"
+      },
+      "answer": "A",
+      "explanation": "Check 2NF: A+ = {A} and B+ = {B}, so neither half of the key determines a non-prime attribute: no partial dependency. Check 3NF: C -> D has C+ = {C, D}, not a superkey, and D is not prime, so it is a transitive dependency. R is in 2NF but not 3NF.",
+      "why": {
+        "A": "Correct: no partial dependency, but C -> D is transitive.",
+        "B": "1NF would need A or B alone to determine something; neither does.",
+        "C": "C -> D breaks 3NF: C is not a superkey and D is not prime.",
+        "D": "BCNF also fails on C -> D."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "R(A, B, C, D, E) has the FDs A -> B, BC -> E and ED -> A. What are all the candidate keys of R?",
+      "options": {
+        "A": "{A, C, D} only",
+        "B": "{A, C, D}, {B, C, D} and {C, D, E}",
+        "C": "{C, D} only",
+        "D": "{A, C, D}, {B, C, D} and {A, B, C, D}"
+      },
+      "answer": "B",
+      "explanation": "C and D never appear on a right side, so every key contains C and D. CD+ = {C, D} alone is not enough. Try adding one attribute: ACD+ -> A gives B, BC gives E: all five. BCD+ -> E, then ED gives A: all five. CDE+ -> ED gives A, A gives B: all five. Each is minimal because CD alone fails.",
+      "why": {
+        "A": "ACD is a key, but BCD and CDE also reach every attribute.",
+        "B": "Correct: CD must be in every key, and adding A, B or E each completes it.",
+        "C": "CD+ is just {C, D}, so CD needs one more attribute to be a key.",
+        "D": "ABCD is a superkey but not minimal (ACD is inside it), and CDE is missing."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Staff(roll, name, dept, hod) should satisfy dept -> hod. Rows: (1,Ali,CS,Dr. Khan), (2,Sara,CS,Dr. Khan), (3,Omar,EE,Dr. Butt), (4,Hina,CS,Dr. Rana), (5,Zain,EE,Dr. Butt), (6,Iqra,ME,Dr. Shah). What does this SQL query return?",
+      "code": "SELECT dept, COUNT(DISTINCT hod)\nFROM Staff\nGROUP BY dept\nHAVING COUNT(DISTINCT hod) > 1;",
+      "lang": "sql",
+      "options": {
+        "A": "One row: CS, 3",
+        "B": "Two rows: CS, 2 and EE, 2",
+        "C": "One row: CS, 2",
+        "D": "No rows, because dept -> hod holds"
+      },
+      "answer": "C",
+      "explanation": "The query groups by dept and counts different hod values per group. CS has Dr. Khan, Dr. Khan, Dr. Rana: 2 distinct. EE has only Dr. Butt (1) and ME only Dr. Shah (1). Only CS passes > 1. This is how you find rows that break an FD, the usual result of an update anomaly.",
+      "why": {
+        "A": "3 is COUNT(*) for CS; DISTINCT counts Dr. Khan only once.",
+        "B": "EE has two rows but one HOD; COUNT(DISTINCT hod) for EE is 1.",
+        "C": "Correct: CS has two distinct HODs; every other department has one.",
+        "D": "Hina's row gives CS a second HOD, so the FD is broken in the data."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Student(roll, name, city) holds (1, Ali, Lahore), (2, Ali, Multan), (3, Sara, Lahore). It is split by name into two tables as below. What does the last SQL query return?",
+      "code": "CREATE TABLE S1 AS SELECT DISTINCT roll, name FROM Student;\nCREATE TABLE S2 AS SELECT DISTINCT name, city FROM Student;\nSELECT COUNT(*) FROM S1 JOIN S2 ON S1.name = S2.name;",
+      "lang": "sql",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "9",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "S1 has 3 rows and S2 has 3 rows: (Ali, Lahore), (Ali, Multan), (Sara, Lahore). Roll 1 (Ali) matches both Ali rows, roll 2 (Ali) matches both too, and roll 3 (Sara) matches one: 2 + 2 + 1 = 5. Two of these rows never existed, so splitting on the non-key name is a lossy decomposition.",
+      "why": {
+        "A": "3 would mean the join rebuilt the original exactly, which needs name to be a key.",
+        "B": "4 counts the Ali rows but forgets Sara's match.",
+        "C": "9 is 3 x 3, a cross join with no ON condition.",
+        "D": "Correct: each Ali matches both Ali cities, giving 2 + 2 + 1 = 5 rows."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "CourseInfo(course, lecturer, book) lists every lecturer with every book, since they are independent. CS101 has 3 lecturers and 4 books. How many rows does CS101 need after splitting into 4NF tables (course, lecturer) and (course, book)?",
+      "options": {
+        "A": "7",
+        "B": "12",
+        "C": "4",
+        "D": "3"
+      },
+      "answer": "A",
+      "explanation": "Before the split every lecturer is paired with every book: 3 x 4 = 12 rows. After the 4NF split, CourseLecturer holds 3 rows and CourseBook holds 4 rows: 3 + 4 = 7. Independent facts are added, not multiplied, once they live in separate tables.",
+      "why": {
+        "A": "Correct: 3 lecturer rows + 4 book rows = 7.",
+        "B": "12 is the unsplit table, where independent facts multiply.",
+        "C": "4 counts only the book table and forgets the lecturer rows.",
+        "D": "3 counts only the lecturer table and forgets the book rows."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Design A stores city only in Customer. Design B keeps city in Customer and also copies it into each Orders row. Customer C7 has 120 orders and moves. How many rows must change in A and in B?",
+      "options": {
+        "A": "A: 1 row, B: 120 rows",
+        "B": "A: 1 row, B: 121 rows",
+        "C": "A: 120 rows, B: 1 row",
+        "D": "A: 1 row, B: 1 row"
+      },
+      "answer": "B",
+      "explanation": "In A the city lives in one place, the C7 row of Customer: 1 update. In B the same fact is stored 121 times: once in Customer plus once in each of the 120 orders, and all copies must change together. This is the write cost of denormalisation.",
+      "why": {
+        "A": "This forgets that B still keeps city in the Customer row too.",
+        "B": "Correct: 1 in A; 1 Customer row + 120 order rows = 121 in B.",
+        "C": "This swaps the designs; the normalised design is the cheap one to update.",
+        "D": "The DBMS does not sync copied values by itself; every copy must be updated."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "R(A, B, C, D, E) has the FDs A -> B, C -> D and AC -> E; its key is {A, C}. Which decomposition is the 3NF synthesis result?",
+      "options": {
+        "A": "(A, B), (C, D)",
+        "B": "(A, B, C, D, E) left unchanged",
+        "C": "(A, B), (C, D), (A, C, E)",
+        "D": "(A, B), (C, D), (A, E), (C, E)"
+      },
+      "answer": "C",
+      "explanation": "3NF synthesis makes one table per FD of the minimal cover: (A, B), (C, D) and (A, C, E). One of them must contain a candidate key; (A, C, E) holds the key AC, so no extra table is needed. The result is lossless and keeps every FD, and each table is in BCNF here.",
+      "why": {
+        "A": "Without a table holding the key AC, the join is lossy and AC -> E is lost.",
+        "B": "R is only 1NF: A -> B and C -> D are partial dependencies on key AC.",
+        "C": "Correct: one table per FD, and (A, C, E) also holds the key.",
+        "D": "E depends on A and C together; splitting it into (A, E) and (C, E) loses AC -> E."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Lecture(room, time_slot, course) has {room, time_slot} -> course, and every course is always held in one room (course -> room). What is the highest normal form of Lecture?",
+      "options": {
+        "A": "BCNF",
+        "B": "2NF",
+        "C": "1NF",
+        "D": "3NF"
+      },
+      "answer": "D",
+      "explanation": "Keys: {room, time_slot} and {course, time_slot} (course gives room, then room with time_slot gives everything). All three attributes are prime. course -> room has a non-superkey on the left, so BCNF fails, but room is prime, so 3NF holds.",
+      "why": {
+        "A": "course is not a superkey, so course -> room breaks BCNF.",
+        "B": "Every attribute is prime, so there is no partial dependency of a non-prime attribute.",
+        "C": "course -> room is not partial: 2NF only restricts non-prime attributes.",
+        "D": "Correct: course -> room breaks BCNF, but room is prime, so 3NF holds."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "R(A, B, C, D) with FDs A -> B, B -> C and C -> D is decomposed into (A, B), (A, C) and (A, D). Which statement is correct?",
+      "options": {
+        "A": "Lossless, but B -> C and C -> D cannot be checked in any one table",
+        "B": "Lossy, because the three tables have no attribute other than A in common",
+        "C": "Lossless and dependency preserving, because A is a key of R",
+        "D": "Dependency preserving, but lossy because A is repeated three times"
+      },
+      "answer": "A",
+      "explanation": "All three tables share A, and A+ = {A, B, C, D}, so A is a key of each part: the join is lossless. But B and C never sit together in one table, nor do C and D, so B -> C and C -> D can only be checked after a join. Only A -> B is preserved.",
+      "why": {
+        "A": "Correct: A is a key of every part, but two FDs are split across tables.",
+        "B": "A shared key attribute is exactly what makes the join lossless.",
+        "C": "Being lossless does not make it dependency preserving; B -> C is split.",
+        "D": "Repeating a key attribute is how decompositions link tables; it is not lossy."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Order(order_id, cust_id, cust_name, item, qty) has key (order_id, item) and FDs order_id -> cust_id, cust_id -> cust_name, {order_id, item} -> qty. A student splits it into Orders(order_id, cust_id, cust_name) and Lines(order_id, item, qty). What is the highest normal form of Orders?",
+      "options": {
+        "A": "1NF",
+        "B": "2NF",
+        "C": "3NF",
+        "D": "BCNF"
+      },
+      "answer": "B",
+      "explanation": "The split removed the partial dependency, and Orders now has the single key order_id, so it is in 2NF. But inside Orders, cust_id -> cust_name still holds: cust_id is not a superkey and cust_name is not prime. That transitive dependency means Orders needs one more split, into Customer(cust_id, cust_name).",
+      "why": {
+        "A": "Orders has a single key order_id, so it cannot have a partial dependency.",
+        "B": "Correct: single-attribute key gives 2NF, but cust_id -> cust_name is transitive.",
+        "C": "cust_id -> cust_name breaks 3NF inside Orders.",
+        "D": "BCNF also fails, since cust_id is not a superkey of Orders."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "R(A, B, C, D, E, F) has the FDs A -> BC, CD -> E, B -> D and E -> A. What is the closure {A}+?",
+      "options": {
+        "A": "{A, B, C}",
+        "B": "{A, B, C, D}",
+        "C": "{A, B, C, D, E}",
+        "D": "{A, B, C, D, E, F}"
+      },
+      "answer": "C",
+      "explanation": "Start with {A}. A -> BC adds B, C. B -> D adds D. Now C and D are both present, so CD -> E adds E. E -> A adds nothing new. No FD has F on the right, so F can never be added: {A}+ = {A, B, C, D, E}, and A is not a key of R.",
+      "why": {
+        "A": "This stops after the first FD; closure keeps applying FDs until nothing changes.",
+        "B": "Once D is added, C and D together trigger CD -> E.",
+        "C": "Correct: A gives BC, B gives D, CD gives E, and nothing gives F.",
+        "D": "No FD produces F, so F cannot be in any closure that does not start with F."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Emp(emp_id, name, dept, dept_phone) holds (1, Ali, D1, 555), (2, Sara, D1, 555), (3, Omar, D2, 777), (4, Hina, D1, 555). What does the final SQL query return?",
+      "code": "UPDATE Emp SET dept_phone = '111' WHERE emp_id = 2;\nSELECT DISTINCT dept_phone FROM Emp\nWHERE dept = 'D1'\nORDER BY dept_phone;",
+      "lang": "sql",
+      "options": {
+        "A": "One row: 111",
+        "B": "One row: 555",
+        "C": "Three rows: 111, 555 and 777",
+        "D": "Two rows: 111 and 555"
+      },
+      "answer": "D",
+      "explanation": "The UPDATE changes only emp_id 2, so D1 now has Sara with 111 while Ali and Hina keep 555. DISTINCT over D1's rows gives 111 and 555, sorted as text. One department now has two phone numbers: the update anomaly caused by storing dept_phone in every employee row.",
+      "why": {
+        "A": "The WHERE clause updated one row, not every D1 row.",
+        "B": "Sara's row really was changed to 111, so 555 is not the only value.",
+        "C": "777 belongs to D2, which the WHERE dept = 'D1' filter excludes.",
+        "D": "Correct: only Sara's row changed, so D1 shows both 111 and 555."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Which of these relations is in BCNF?",
+      "options": {
+        "A": "Account(acc_no, cnic, branch) with acc_no -> cnic, branch and cnic -> acc_no",
+        "B": "Ticket(ticket_no, show_id, seat, show_time) with ticket_no -> show_id, seat and show_id -> show_time",
+        "C": "Result(roll, course, marks, credits) with {roll, course} -> marks and course -> credits",
+        "D": "Lecture(room, slot, course) with {room, slot} -> course and course -> room"
+      },
+      "answer": "A",
+      "explanation": "Account: acc_no and cnic are both keys (each determines the other and branch), so every left side is a superkey: BCNF. Ticket: show_id -> show_time is transitive (2NF). Result: course -> credits is partial on key (roll, course) (1NF). Lecture: course -> room has a non-superkey left side (3NF, not BCNF).",
+      "why": {
+        "A": "Correct: both acc_no and cnic are candidate keys, so every determinant is a superkey.",
+        "B": "show_id is not a superkey, so show_id -> show_time breaks 3NF and BCNF.",
+        "C": "credits depends on course alone, a partial dependency, so this is only 1NF.",
+        "D": "course is not a superkey, so this stops at 3NF because room is prime."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Which set of FDs makes R(A, B, C, D) in 3NF but not in BCNF?",
+      "options": {
+        "A": "A -> BCD only",
+        "B": "AB -> CD and D -> A",
+        "C": "AB -> CD and C -> D",
+        "D": "AB -> CD and B -> C"
+      },
+      "answer": "B",
+      "explanation": "With AB -> CD and D -> A, the keys are AB and DB (D gives A, then AB gives the rest). D -> A has a non-superkey left side, so BCNF fails, but A is prime, so 3NF holds. A -> BCD alone is BCNF; C -> D is transitive (2NF); B -> C is partial (1NF).",
+      "why": {
+        "A": "With only A -> BCD, A is the key and every FD is from it: BCNF.",
+        "B": "Correct: D is not a superkey, but A is prime, so 3NF holds and BCNF fails.",
+        "C": "C -> D makes D depend on non-prime C: a transitive dependency, so only 2NF.",
+        "D": "B -> C makes C depend on part of key AB: partial, so only 1NF."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Offering(course_id, semester, course_title, instructor) has key (course_id, semester), course_id -> course_title and {course_id, semester} -> instructor. Which decomposition removes the partial dependency without losing information?",
+      "options": {
+        "A": "Course(course_id, course_title, instructor) and Offering(course_id, semester)",
+        "B": "Offering(course_id, semester) and Title(semester, course_title, instructor)",
+        "C": "Course(course_id, course_title) and Offering(course_id, semester, instructor)",
+        "D": "Offering(course_id, semester, instructor), dropping course_title"
+      },
+      "answer": "C",
+      "explanation": "The partial dependency is course_id -> course_title, so (course_id, course_title) moves to its own table. instructor depends on the whole key and stays with (course_id, semester). The shared course_id is the key of Course, so the join is lossless and both FDs stay checkable.",
+      "why": {
+        "A": "instructor depends on course and semester, so it cannot sit under course_id alone.",
+        "B": "course_title depends on course_id, not semester; joining on semester is lossy.",
+        "C": "Correct: the partial FD gets its own table; the full FD stays with the whole key.",
+        "D": "Dropping course_title throws data away instead of decomposing."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Staff(emp_id, name, dept_id, dept_name) holds (1, Ali, 10, CS), (2, Sara, 10, CS), (3, Omar, 20, EE), (4, Hina, 20, EE), with key emp_id and dept_id -> dept_name. It is split as below. What does the last SQL query return?",
+      "code": "CREATE TABLE E AS SELECT DISTINCT emp_id, name, dept_id FROM Staff;\nCREATE TABLE D AS SELECT DISTINCT dept_id, dept_name FROM Staff;\nSELECT COUNT(*) FROM (\n  SELECT e.emp_id, e.name, e.dept_id, d.dept_name\n  FROM E e JOIN D d ON e.dept_id = d.dept_id\n  EXCEPT\n  SELECT * FROM Staff);",
+      "lang": "sql",
+      "options": {
+        "A": "4",
+        "B": "2",
+        "C": "8",
+        "D": "0"
+      },
+      "answer": "D",
+      "explanation": "The shared column dept_id is the key of D, so the split is lossless. Each employee row in E matches exactly one D row, rebuilding the 4 original rows. EXCEPT removes every rebuilt row that is also in Staff, leaving 0 extra rows: the join added nothing spurious.",
+      "why": {
+        "A": "4 is the size of the join itself, not the number of rows missing from Staff.",
+        "B": "2 is the number of departments in D, which EXCEPT does not count.",
+        "C": "8 would be a cross join of 4 employees with 2 departments.",
+        "D": "Correct: the join rebuilds exactly the 4 original rows, so EXCEPT leaves none."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Student(roll, name, dept, hod) is split into Student(roll, name, dept) and Dept(dept, hod). Which action becomes possible that was not possible before?",
+      "options": {
+        "A": "Recording a new department and its HOD before any student joins it",
+        "B": "Storing two different HODs for the same department at the same time",
+        "C": "Deleting a student row without having to give any WHERE condition",
+        "D": "Changing a student's roll number without updating their department"
+      },
+      "answer": "A",
+      "explanation": "Before the split, a department's HOD could only be stored inside a student row, so a department with no students had nowhere to go (insertion anomaly). After the split, Dept(dept, hod) can hold that row on its own. The split also makes two HODs per department impossible, since dept is Dept's key.",
+      "why": {
+        "A": "Correct: Dept can hold a department row with no students, curing the insertion anomaly.",
+        "B": "dept is the key of Dept, so two HODs for one department are now prevented.",
+        "C": "Normalisation has nothing to do with WHERE clauses in DELETE.",
+        "D": "Roll number changes were never tied to the department in either design."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "R(A, B, C, D, E) has key {A, B} and the FDs AB -> C, C -> D and B -> E. What is the highest normal form of R?",
+      "options": {
+        "A": "2NF",
+        "B": "1NF",
+        "C": "3NF",
+        "D": "BCNF"
+      },
+      "answer": "B",
+      "explanation": "Check 2NF first: B -> E makes E (non-prime) depend on B, which is only part of the key {A, B}. That is a partial dependency, so R fails 2NF. (C -> D is also transitive, but once 2NF fails the highest form is already 1NF.)",
+      "why": {
+        "A": "2NF fails because E depends on part of the key.",
+        "B": "Correct: B -> E is a partial dependency, so R stops at 1NF.",
+        "C": "3NF needs 2NF first, and C -> D is transitive anyway.",
+        "D": "BCNF fails on both B -> E and C -> D."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "R(A, B, C, D, E) has key A and the FDs A -> BCDE and BC -> D. Which decomposition is in BCNF, lossless and dependency preserving?",
+      "options": {
+        "A": "(B, C, D) and (A, D, E)",
+        "B": "(A, B, C, D) and (A, E)",
+        "C": "(B, C, D) and (A, B, C, E)",
+        "D": "(A, D) and (B, C, E)"
+      },
+      "answer": "C",
+      "explanation": "The violation is BC -> D (BC is not a superkey). Split on it: (B, C, D) with key BC, and the rest (A, B, C, E) with key A. They share BC, a key of the first part, so the join is lossless, and both FDs live inside one table each. Both parts are in BCNF.",
+      "why": {
+        "A": "(A, D, E) drops B and C, so the join on D is lossy and A -> BC is lost.",
+        "B": "(A, B, C, D) still contains BC -> D with BC not a superkey: only 2NF.",
+        "C": "Correct: splitting on BC -> D gives two BCNF tables sharing the key BC.",
+        "D": "They share no attribute at all, so the join is a lossy cross product."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this Python code (an attribute-closure routine) print?",
+      "code": "fds = [(\"A\", \"B\"), (\"B\", \"C\"), (\"CD\", \"E\"), (\"E\", \"A\")]\nc = set(\"AD\")\nchanged = True\nwhile changed:\n    changed = False\n    for lhs, rhs in fds:\n        if set(lhs) <= c and not set(rhs) <= c:\n            c |= set(rhs)\n            changed = True\nprint(\"\".join(sorted(c)))",
+      "lang": "python",
+      "options": {
+        "A": "ABD",
+        "B": "ABCD",
+        "C": "AD",
+        "D": "ABCDE"
+      },
+      "answer": "D",
+      "explanation": "Start with {A, D}. A -> B adds B. B -> C adds C. Now C and D are both in c, so CD -> E adds E. E -> A adds nothing new. The next pass changes nothing, so the loop stops and prints ABCDE: AD is a key of R(A, B, C, D, E).",
+      "why": {
+        "A": "The loop does not stop after one FD; B -> C fires in the same pass.",
+        "B": "CD -> E fires as soon as C and D are both present.",
+        "C": "A -> B applies right away because A is in the starting set.",
+        "D": "Correct: A gives B, B gives C, then CD gives E."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D, E) has the FDs A -> B, BC -> E and ED -> A, and candidate keys {A, C, D}, {B, C, D} and {C, D, E}. What is the highest normal form of R?",
+      "options": {
+        "A": "3NF",
+        "B": "BCNF",
+        "C": "2NF",
+        "D": "1NF"
+      },
+      "answer": "A",
+      "explanation": "Every attribute appears in some key (A, C, D in ACD; B in BCD; E in CDE), so all attributes are prime and 3NF holds automatically. BCNF fails because A -> B has A+ = {A, B}, which is not a superkey (BC -> E and ED -> A fail the same way).",
+      "why": {
+        "A": "Correct: all attributes are prime (3NF holds) but A is not a superkey (BCNF fails).",
+        "B": "A -> B has a non-superkey left side, so BCNF fails.",
+        "C": "2NF only restricts non-prime attributes, and there are none here.",
+        "D": "There is no non-prime attribute, so no partial dependency can exist."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D) has key {A, D} and the FDs A -> B and B -> C. Which BCNF decomposition is lossless and also preserves both FDs?",
+      "options": {
+        "A": "(A, B), (A, C), (A, D)",
+        "B": "(A, B), (B, C), (A, D)",
+        "C": "(A, B, C), (A, D)",
+        "D": "(A, B), (B, C), (C, D)"
+      },
+      "answer": "B",
+      "explanation": "Split on B -> C first: (B, C) and (A, B, D); then split (A, B, D) on A -> B: (A, B) and (A, D). Each split shares a key of one part, so the result is lossless, and A -> B and B -> C each sit in one table. Splitting on A -> C first gives (A, C), which loses B -> C.",
+      "why": {
+        "A": "It is BCNF and lossless, but B and C never share a table, so B -> C is lost.",
+        "B": "Correct: lossless, all three tables in BCNF, and both FDs stay inside one table.",
+        "C": "(A, B, C) still has B -> C with B not a superkey, so it is not in BCNF.",
+        "D": "D is attached to C, which is not a key; the chase shows this join is lossy."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D) has the FDs A -> B and C -> D (key {A, C}). It is decomposed into R1(A, B) and R2(A, C, D). Which statement is correct?",
+      "options": {
+        "A": "Lossy, because R1 and R2 share only A",
+        "B": "Lossless, and both tables are in BCNF",
+        "C": "Lossless, but R2 is still not in 2NF",
+        "D": "Lossy, because C -> D is not preserved"
+      },
+      "answer": "C",
+      "explanation": "R1 and R2 share A, and A -> B makes A the key of R1, so the join is lossless. Inside R2(A, C, D) the key is {A, C}, and C -> D makes D depend on only part of it: a partial dependency. R2 needs one more split into (C, D) and (A, C).",
+      "why": {
+        "A": "Sharing one attribute is enough when it is a key of one part, as A is of R1.",
+        "B": "R1 is in BCNF, but R2 has the partial dependency C -> D.",
+        "C": "Correct: the shared A is a key of R1, but C -> D is partial inside R2.",
+        "D": "C -> D is inside R2, so it is preserved; and preservation is not losslessness."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D) has the FDs A -> B and C -> D. Which decomposition is lossless?",
+      "options": {
+        "A": "(A, B), (C, D)",
+        "B": "(A, B), (B, C), (C, D)",
+        "C": "(A, B, C), (B, D)",
+        "D": "(A, B), (C, D), (A, C)"
+      },
+      "answer": "D",
+      "explanation": "The key of R is {A, C}. In (A, B), (C, D), (A, C), the table (A, C) holds the key; A brings in B and C brings in D, so the chase (or the 3NF synthesis rule) shows the join is lossless. The others either share nothing, or link through B, which determines nothing.",
+      "why": {
+        "A": "The two tables share no attribute, so joining them is a cross product.",
+        "B": "B links (A, B) to (B, C), but B determines nothing, so rows mix up.",
+        "C": "The shared B is not a key of either part; D actually depends on C.",
+        "D": "Correct: (A, C) holds the key, and A -> B and C -> D attach the rest."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D, E) has the FDs AB -> C, C -> D, D -> B and D -> E. Its candidate keys are {A, B}, {A, C} and {A, D}. What is the highest normal form of R?",
+      "options": {
+        "A": "1NF",
+        "B": "2NF",
+        "C": "3NF",
+        "D": "BCNF"
+      },
+      "answer": "A",
+      "explanation": "E is the only non-prime attribute. C+ = {C, D, B, E}, so C (part of key {A, C}) determines E: a partial dependency on that key. D -> E is likewise partial on key {A, D}. So R fails 2NF and stays at 1NF, even though no FD is partial on the primary key {A, B}.",
+      "why": {
+        "A": "Correct: C -> E (via C -> D -> E) is partial on the key {A, C}.",
+        "B": "2NF must hold for every candidate key; {A, C} and {A, D} both break it.",
+        "C": "3NF also fails: D -> E has a non-superkey left side and E is not prime.",
+        "D": "BCNF fails on C -> D, D -> B and D -> E."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Addr(id, zip, city) holds (1, 54000, Lahore), (2, 54000, Lahore), (3, 54000, Lhr), (4, 60000, Multan). A self-join is used to find zips that break zip -> city. What does this SQL query return?",
+      "code": "SELECT a.zip\nFROM Addr a JOIN Addr b\n  ON a.zip = b.zip AND a.city <> b.city;",
+      "lang": "sql",
+      "options": {
+        "A": "54000 once",
+        "B": "54000 four times",
+        "C": "54000 twice",
+        "D": "No rows, since each row has one city"
+      },
+      "answer": "B",
+      "explanation": "The join pairs rows with the same zip and different cities. Row 1 pairs with row 3, row 2 with row 3, and in the other direction row 3 pairs with row 1 and with row 2: 4 pairs, each printing 54000. Use SELECT DISTINCT a.zip to list each bad zip once.",
+      "why": {
+        "A": "Without DISTINCT every matching pair is a separate output row.",
+        "B": "Correct: pairs (1,3), (2,3), (3,1) and (3,2) each return 54000.",
+        "C": "Twice counts only one direction of each pair; the join returns both directions.",
+        "D": "The self-join compares different rows, and Lahore <> Lhr for rows 1, 2 and 3."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "An online shop stores order_total in Orders, even though it can be computed from OrderLines, to make the order list page fast. Which control best keeps this denormalised value correct?",
+      "options": {
+        "A": "Add an index on order_total so that the stored value is always accurate",
+        "B": "Normalise Orders to BCNF so the DBMS flags any wrong order_total",
+        "C": "Recompute order_total in the same transaction that changes the lines",
+        "D": "Make order_total part of the primary key of the Orders table"
+      },
+      "answer": "C",
+      "explanation": "A derived copy is only safe if every change to its source updates it atomically. Updating order_total in the same transaction as the line change (by application code or a trigger) means no reader can see lines and total disagree. Indexes, keys and normal forms do not compute derived values.",
+      "why": {
+        "A": "An index speeds up lookups; it never checks or fixes the stored value.",
+        "B": "A sum over another table is not an FD inside Orders, so BCNF cannot catch it.",
+        "C": "Correct: updating both in one transaction keeps the copy in step with its source.",
+        "D": "Putting a changing total in the key would make updates harder, not safer."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Lecture(room, time_slot, course) has {room, time_slot} -> course and course -> room, and is in 3NF but not BCNF. What redundancy remains in it?",
+      "options": {
+        "A": "A room's time slots are repeated once for each different course taught there",
+        "B": "Each time slot appears with every course, multiplying the rows",
+        "C": "None, because a 3NF relation can never contain redundant data",
+        "D": "A course's room is repeated in every row for each slot it is taught"
+      },
+      "answer": "D",
+      "explanation": "course -> room means the fact 'course X uses room R' is fixed, yet it is stored in every (room, time_slot, course) row for X. A course taught in five slots stores its room five times, so changing the course's room needs five updates. This is the leftover redundancy that BCNF would remove.",
+      "why": {
+        "A": "Slots are not determined by the room, so nothing about slots is a repeated fact.",
+        "B": "There is no multivalued dependency between slots and courses here.",
+        "C": "3NF allows this kind of redundancy when the dependent attribute is prime.",
+        "D": "Correct: course -> room is restated in every row for that course."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Lecture(room, time_slot, course) with {room, time_slot} -> course and course -> room is decomposed into (course, room) and (course, time_slot). Which FD can no longer be checked in a single table?",
+      "options": {
+        "A": "{room, time_slot} -> course",
+        "B": "course -> room",
+        "C": "{course, time_slot} -> room",
+        "D": "time_slot -> course"
+      },
+      "answer": "A",
+      "explanation": "The split is lossless (course is the key of (course, room)) and both tables are in BCNF. But room and time_slot now sit in different tables, so 'one course per room per slot' can only be checked by joining them. course -> room lives in (course, room), and time_slot -> course was never an FD.",
+      "why": {
+        "A": "Correct: room and time_slot are in different tables, so this FD needs a join.",
+        "B": "course -> room is fully inside the (course, room) table.",
+        "C": "This follows from course -> room, which (course, room) still enforces.",
+        "D": "time_slot alone never determined the course; this FD was never given."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D) has the FDs AB -> C, C -> D and D -> A. What is the highest normal form of R?",
+      "options": {
+        "A": "BCNF",
+        "B": "3NF",
+        "C": "2NF",
+        "D": "1NF"
+      },
+      "answer": "B",
+      "explanation": "B is on no right side, so every key contains B. AB+, CB+ and DB+ all reach {A, B, C, D}, so the keys are AB, BC and BD. Every attribute appears in some key, so all are prime and 3NF holds. C -> D (C+ = {C, D, A}) has a non-superkey left side, so BCNF fails.",
+      "why": {
+        "A": "C -> D and D -> A have non-superkey left sides, so BCNF fails.",
+        "B": "Correct: all attributes are prime, but C and D are not superkeys.",
+        "C": "There are no non-prime attributes, so nothing can break 2NF or 3NF.",
+        "D": "Partial dependencies need a non-prime attribute, and there is none."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "This Python code lists the FDs of R(A, B, C, D) that break BCNF. What does it print?",
+      "code": "def closure(x, fds):\n    c = set(x)\n    changed = True\n    while changed:\n        changed = False\n        for l, r in fds:\n            if set(l) <= c and not set(r) <= c:\n                c |= set(r)\n                changed = True\n    return c\n\nR = set(\"ABCD\")\nfds = [(\"A\", \"B\"), (\"B\", \"C\"), (\"CD\", \"A\")]\nprint([l + \"->\" + r for l, r in fds if closure(l, fds) != R])",
+      "lang": "python",
+      "options": {
+        "A": "['A->B']",
+        "B": "['A->B', 'B->C', 'CD->A']",
+        "C": "['A->B', 'B->C']",
+        "D": "[]"
+      },
+      "answer": "C",
+      "explanation": "An FD breaks BCNF when its left side is not a superkey, i.e. its closure is not all of R. A+ = {A, B, C}, missing D: violation. B+ = {B, C}: violation. CD+ = {C, D, A, B} = R: CD is a superkey, so CD -> A is fine. The list printed is ['A->B', 'B->C'].",
+      "why": {
+        "A": "B+ = {B, C} is not R either, so B -> C is also listed.",
+        "B": "CD+ reaches A and then B, so CD is a superkey and is not listed.",
+        "C": "Correct: A+ and B+ miss D, while CD+ covers all of R.",
+        "D": "A and B are not superkeys, so the list cannot be empty."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A timetable must never put two courses in the same room at the same time. Lecture(room, time_slot, course) with course -> room is in 3NF; its BCNF split loses {room, time_slot} -> course. Which choice best fits this requirement?",
+      "options": {
+        "A": "Use the BCNF split and trust the application code to avoid any room clashes",
+        "B": "Use the BCNF split, because BCNF always enforces more FDs than a 3NF design",
+        "C": "Merge everything into one 1NF table so no FD needs to be checked",
+        "D": "Keep the 3NF table with UNIQUE(room, time_slot) and accept the repeated rooms"
+      },
+      "answer": "D",
+      "explanation": "The clash rule is the FD {room, time_slot} -> course. In the 3NF table it is a simple UNIQUE constraint. The BCNF split removes the repeated course -> room facts but scatters room and time_slot across tables, so the clash rule would need a join-based check. When a key business rule is at stake, 3NF is the better balance.",
+      "why": {
+        "A": "Leaving a key rule to application code risks clashes the database cannot stop.",
+        "B": "BCNF removes more redundancy but can lose FDs, as it does here.",
+        "C": "A 1NF table still has the same rule; it just stores more redundant data.",
+        "D": "Correct: a one-table UNIQUE constraint enforces the clash rule cheaply."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D) has the single FD A -> BCD. How many superkeys does R have (counting the candidate key itself)?",
+      "options": {
+        "A": "8",
+        "B": "1",
+        "C": "4",
+        "D": "15"
+      },
+      "answer": "A",
+      "explanation": "A set is a superkey exactly when it contains A, since nothing else determines A. Each of B, C and D can be either in or out of the set, giving 2 x 2 x 2 = 8 superkeys: A, AB, AC, AD, ABC, ABD, ACD and ABCD. Only one of them, A, is a candidate key.",
+      "why": {
+        "A": "Correct: A plus any subset of {B, C, D} gives 2^3 = 8 superkeys.",
+        "B": "1 counts only the candidate key, which is the minimal superkey.",
+        "C": "4 counts A and its three two-attribute supersets, missing the larger ones.",
+        "D": "15 is every non-empty subset of R, but sets without A do not determine A."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Teaching(student, course, teacher) has {student, course} -> teacher and teacher -> course. A classmate says it is not even in 2NF because course depends on teacher, which is part of the key {student, teacher}. What is the right response?",
+      "options": {
+        "A": "The classmate is right: Teaching is only in 1NF",
+        "B": "2NF limits only non-prime attributes, and course is prime",
+        "C": "teacher -> course is a transitive dependency, so it breaks 3NF only",
+        "D": "2NF is checked only against the primary key {student, course}"
+      },
+      "answer": "B",
+      "explanation": "The keys are {student, course} and {student, teacher}, so student, course and teacher are all prime. 2NF (and 3NF) only forbid a non-prime attribute depending on part of a key or on a non-key. Since course is prime, Teaching is in 3NF. It fails only BCNF, because teacher is not a superkey.",
+      "why": {
+        "A": "The rule targets non-prime attributes; Teaching is actually in 3NF.",
+        "B": "Correct: course is in the key {student, course}, so 2NF and 3NF ignore it.",
+        "C": "3NF allows X -> A when A is prime, so this FD does not break 3NF.",
+        "D": "2NF is checked against every candidate key, not only the primary key."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "A table is decomposed into projections, and the decomposition turns out to be lossy. When the projections are joined back, what can the result look like?",
+      "options": {
+        "A": "Fewer rows than the original, because some rows get dropped",
+        "B": "Exactly the original rows, only returned in a different order",
+        "C": "Extra spurious rows, but never fewer rows than the original",
+        "D": "An error from the DBMS, because lossy joins are not allowed"
+      },
+      "answer": "C",
+      "explanation": "Every original row agrees with its own projections, so every original row always reappears in the join. What a lossy decomposition adds is spurious rows built from pieces that did not belong together. 'Lossy' means information is lost: you can no longer tell which rows are real.",
+      "why": {
+        "A": "Each original row matches its own pieces, so no original row is dropped.",
+        "B": "That describes a lossless decomposition, not a lossy one.",
+        "C": "Correct: originals always come back; the danger is extra, fake rows.",
+        "D": "The DBMS happily joins any tables; it cannot know the result is wrong."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "EmpSkillLang(emp, skill, language) has no FDs (the key is all three attributes), and an employee's skills are independent of the languages they speak (emp ->> skill). What is its highest normal form?",
+      "options": {
+        "A": "4NF",
+        "B": "3NF",
+        "C": "1NF",
+        "D": "BCNF"
+      },
+      "answer": "D",
+      "explanation": "With no non-trivial FDs and the whole row as the key, there is nothing for 2NF, 3NF or BCNF to object to, so the table is in BCNF. But emp ->> skill is a non-trivial multivalued dependency and emp is not a superkey, so 4NF fails. The fix is EmpSkill(emp, skill) and EmpLang(emp, language).",
+      "why": {
+        "A": "4NF fails because emp ->> skill holds and emp is not a superkey.",
+        "B": "With no non-trivial FDs at all, BCNF holds as well as 3NF.",
+        "C": "An all-key table with atomic values is far above 1NF.",
+        "D": "Correct: no FD breaks BCNF, but the MVD emp ->> skill breaks 4NF."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D) has the FDs A -> B, A -> C, B -> C and C -> D (key A). What does 3NF synthesis produce after first finding a minimal cover?",
+      "options": {
+        "A": "(A, B), (B, C), (C, D)",
+        "B": "(A, B, C), (B, C), (C, D)",
+        "C": "(A, B, C, D) left as it is",
+        "D": "(A, B), (A, C), (C, D)"
+      },
+      "answer": "A",
+      "explanation": "A -> C is redundant: A -> B and B -> C already give it. The minimal cover is A -> B, B -> C, C -> D, so synthesis makes (A, B), (B, C) and (C, D). (A, B) contains the key A, so no extra key table is needed. Keeping A -> C would merge into (A, B, C), which still has B -> C as a transitive FD.",
+      "why": {
+        "A": "Correct: drop the redundant A -> C, then one table per remaining FD.",
+        "B": "Without removing A -> C, (A, B, C) keeps B -> C, so it is only 2NF.",
+        "C": "R is only 2NF: B -> C and C -> D are transitive dependencies.",
+        "D": "This keeps the redundant A -> C and drops B -> C, which is then lost."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Orders(id, order_no, cust_id, cust_name) has an auto-increment id, a unique order_no and cust_id -> cust_name. A developer says: \"It has a single-column surrogate key, so it is in 3NF.\" Is that right?",
+      "options": {
+        "A": "Yes; a surrogate key removes every partial and every transitive dependency there is",
+        "B": "No; one-column keys guarantee only 2NF, and cust_id -> cust_name is transitive",
+        "C": "No; having both id and order_no as keys means the table breaks 2NF",
+        "D": "Yes; cust_name depends on id through cust_id, so it does depend on the key"
+      },
+      "answer": "B",
+      "explanation": "The keys are id and order_no, both single attributes, so 2NF holds. But cust_id is not a key: cust_id -> cust_name has a non-superkey left side and a non-prime right side. A surrogate key changes how rows are identified, not which facts depend on which, so the table is only in 2NF.",
+      "why": {
+        "A": "A surrogate key does not change the real-world FD cust_id -> cust_name.",
+        "B": "Correct: single-column keys rule out partial dependencies only, not transitive ones.",
+        "C": "Two single-attribute candidate keys are fine and cannot cause a partial dependency.",
+        "D": "Depending on the key through a non-key attribute is exactly a transitive dependency."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "R(A, B, C, D, E) has the FDs A -> B, B -> C, C -> A, A -> D and D -> E. What is the highest normal form of R?",
+      "options": {
+        "A": "3NF",
+        "B": "BCNF",
+        "C": "2NF",
+        "D": "1NF"
+      },
+      "answer": "C",
+      "explanation": "A, B and C determine each other and, through A -> D -> E, everything: the candidate keys are A, B and C, all single attributes, so 2NF holds. D -> E fails 3NF: D+ = {D, E} is not a superkey and E is not prime. The FDs within the A-B-C cycle are fine because each left side is a key.",
+      "why": {
+        "A": "D -> E has a non-superkey left side and a non-prime right side, breaking 3NF.",
+        "B": "BCNF fails on D -> E too; only the A-B-C cycle FDs pass.",
+        "C": "Correct: all keys are single attributes (2NF), but D -> E is transitive.",
+        "D": "Single-attribute keys rule out partial dependencies, so it is at least 2NF."
+      },
+      "topic": "Normal forms"
+    },
+    {
+      "id": "s06-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A data warehouse dimension DateDim(date_key, full_date, month_no, quarter) has date_key <-> full_date and month_no -> quarter. What is its highest normal form, and why is this usually accepted?",
+      "options": {
+        "A": "3NF; month_no -> quarter is allowed because quarter is a prime attribute",
+        "B": "1NF; the two keys date_key and full_date create a partial dependency",
+        "C": "BCNF; dimension tables are exempt from the normal form rules entirely",
+        "D": "2NF; keeping month_no -> quarter saves a join in read-only analytics"
+      },
+      "answer": "D",
+      "explanation": "The keys are date_key and full_date, both single attributes, so 2NF holds. month_no -> quarter has a non-superkey left side and non-prime right side, so 3NF fails. In a warehouse the table is loaded once and only read, so the redundancy causes no update anomalies and saves a join: deliberate denormalisation.",
+      "why": {
+        "A": "quarter is not part of any key, so it is not prime and 3NF fails.",
+        "B": "Single-attribute keys cannot produce a partial dependency.",
+        "C": "Normal form rules apply to every table; warehouses just choose to break them.",
+        "D": "Correct: 2NF, and read-only warehouse use makes the redundancy safe and fast."
+      },
+      "topic": "Normal forms"
+    }
+  ]
+}

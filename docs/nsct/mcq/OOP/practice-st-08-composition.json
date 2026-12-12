@@ -1,0 +1,1514 @@
+{
+  "course": "OOP",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s08-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which pair of classes is an is-a relationship (inheritance) rather than a has-a relationship?",
+      "options": {
+        "A": "Circle and Shape",
+        "B": "Car and Wheel",
+        "C": "Library and Book",
+        "D": "Body and Heart"
+      },
+      "answer": "A",
+      "explanation": "Apply the is-a test: 'A Circle is a Shape' is true, so Circle should inherit from Shape. For the other pairs the true sentence is 'has a': a car has wheels, a library has books, a body has a heart. Those are composition or aggregation, not inheritance.",
+      "why": {
+        "A": "Correct: a circle is a kind of shape, so the is-a test passes.",
+        "B": "A car is not a wheel; a car has wheels, which is composition.",
+        "C": "A library is not a book; it holds books, which is aggregation.",
+        "D": "A body is not a heart; the heart is a part, which is composition."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Inside a C++ class Computer, which member best models a Motherboard that is created and destroyed together with each computer?",
+      "options": {
+        "A": "Motherboard* board; set from a constructor argument",
+        "B": "Motherboard board;",
+        "C": "Motherboard& board; bound to an outside object",
+        "D": "static Motherboard board; shared by the class"
+      },
+      "answer": "B",
+      "explanation": "A plain member object is built when the Computer is built and destroyed when the Computer is destroyed, which is composition. A pointer or reference to an outside object only refers to a part that someone else owns (aggregation). A static member is one object shared by all computers, so it is not tied to any single computer's lifetime.",
+      "why": {
+        "A": "A pointer passed in refers to an outside object: aggregation, not ownership.",
+        "B": "Correct: a member object lives and dies with its owner.",
+        "C": "A reference to an outside object does not control its lifetime.",
+        "D": "A static member is one shared object, not one board per computer."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "struct Heart { Heart() { cout << \"H\"; } ~Heart() { cout << \"h\"; } };\nstruct Body {\n    Heart heart;\n    Body()  { cout << \"B\"; }\n    ~Body() { cout << \"b\"; }\n};\nint main() { Body x; cout << \"-\"; }",
+      "lang": "cpp",
+      "options": {
+        "A": "BH-hb",
+        "B": "HB-hb",
+        "C": "HB-bh",
+        "D": "BH-bh"
+      },
+      "answer": "C",
+      "explanation": "The member object heart is built before the Body constructor body runs, so H then B. Then main prints -. When x goes out of scope, the ~Body() body runs first (b) and the member heart is destroyed after it (h). Destruction is the mirror of construction.",
+      "why": {
+        "A": "Members are built before the owner's constructor body, not after it.",
+        "B": "The owner's destructor body runs before its members are destroyed.",
+        "C": "Correct: part, whole, -, then whole's destructor body, then part.",
+        "D": "The order is reversed at both ends; the part is built first."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In a UML class diagram, the line between School and Classroom has a filled diamond at the School end. What happens to a school's Classroom objects when that School object is deleted?",
+      "options": {
+        "A": "They stay, because a filled diamond means a weak link",
+        "B": "They move to the next school object in the system",
+        "C": "They stay, because the diamond is at the wrong end",
+        "D": "They are deleted too, because the school owns them"
+      },
+      "answer": "D",
+      "explanation": "A filled (black) diamond means composition, and it is drawn at the end of the whole (School). Composition means the whole owns the parts: the classrooms are created with the school and destroyed with it. A hollow diamond would mean aggregation, where the parts survive.",
+      "why": {
+        "A": "The weak link (aggregation) is the hollow diamond, not the filled one.",
+        "B": "Composed parts are not handed over; they are destroyed with the whole.",
+        "C": "The diamond belongs at the whole's end, which is where it is here.",
+        "D": "Correct: filled diamond = composition, so the parts die with the whole."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A Doctor object treats Patient objects, but neither owns the other and both exist on their own. Which UML relationship, drawn as a plain line, fits?",
+      "options": {
+        "A": "Association",
+        "B": "Aggregation",
+        "C": "Composition",
+        "D": "Generalisation"
+      },
+      "answer": "A",
+      "explanation": "When two classes are linked but there is no whole-part idea at all, the relationship is a plain association, drawn as a plain line. Aggregation (hollow diamond) and composition (filled diamond) both mean whole-part. Generalisation is inheritance, drawn with a hollow triangle.",
+      "why": {
+        "A": "Correct: a plain 'uses' link with no owner is an association.",
+        "B": "Aggregation still has a whole and a part, drawn with a hollow diamond.",
+        "C": "Composition means one owns the other; a doctor does not own patients.",
+        "D": "Generalisation is inheritance; a doctor is not a kind of patient."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "struct Player { string name; };\nstruct Team { Player* captain; };\nint main() {\n    Player p{\"Babar\"};\n    Team* t = new Team{&p};\n    delete t;\n    cout << p.name;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Nothing, because deleting t also deleted the player",
+        "B": "Babar",
+        "C": "Undefined behaviour, because the captain pointer was freed",
+        "D": "Compilation error, because Team has no constructor"
+      },
+      "answer": "B",
+      "explanation": "Team holds only a pointer to a Player that main owns (aggregation). delete t destroys the Team object and its pointer member, but destroying a pointer does nothing to the object it points to. The player p is still alive, so p.name prints Babar.",
+      "why": {
+        "A": "Deleting a pointer member's owner does not delete the pointed-to object.",
+        "B": "Correct: the team dies, the separately owned player survives.",
+        "C": "Nothing touches p after delete t, so using p is fine.",
+        "D": "Team{&p} is aggregate initialisation; no constructor is needed."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Why is class Car : public Engine { ... }; a poor design?",
+      "options": {
+        "A": "C++ forbids inheriting from a class that has its own constructor",
+        "B": "Public inheritance would hide Engine's public methods from Car users",
+        "C": "A car is not a kind of engine, so Car should have an Engine member",
+        "D": "Engine's destructor would never run when a Car object is destroyed"
+      },
+      "answer": "C",
+      "explanation": "Inheritance should pass the is-a test. 'A car is an engine' is false; 'a car has an engine' is true, so the right model is composition (an Engine member). Inheriting would also give Car every public Engine method, which makes no sense for a car.",
+      "why": {
+        "A": "Classes with constructors can be inherited from without any problem.",
+        "B": "Public inheritance exposes the base's public methods, it does not hide them.",
+        "C": "Correct: the is-a test fails; this is a has-a relationship.",
+        "D": "Base destructors do run when a derived object is destroyed."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Why does this C++ code fail to compile when a Student is created with Student s(5, 9);?",
+      "code": "struct Date {\n    int d, m;\n    Date(int a, int b) : d(a), m(b) {}\n};\nstruct Student {\n    Date dob;\n    Student(int d, int m) { dob = Date(d, m); }\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "A member object cannot be assigned with = inside any constructor body",
+        "B": "Date objects can only be created with new when they are class members",
+        "C": "The parameter names d and m clash with the members of class Date",
+        "D": "dob must be built before the body runs, and Date has no default constructor"
+      },
+      "answer": "D",
+      "explanation": "Member objects are built before the constructor body starts. Because dob is not in the initializer list, C++ tries Date(), which does not exist, so compilation fails. The fix is Student(int d, int m) : dob(d, m) {}. The assignment in the body would be legal if Date had a default constructor.",
+      "why": {
+        "A": "Assignment in the body is legal when the member was already built.",
+        "B": "Member objects are normal objects; they do not need new.",
+        "C": "Parameters of Student do not clash with members of another class.",
+        "D": "Correct: dob needs Date(), which does not exist, before the body runs."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A hotel system has Hotel objects with Rooms that are created with the hotel and never move to another hotel. Guests register at a hotel but keep their accounts after the hotel record is removed. Which pair of relationships fits?",
+      "options": {
+        "A": "Hotel-Room is composition; Hotel-Guest is aggregation",
+        "B": "Hotel-Room is aggregation; Hotel-Guest is composition",
+        "C": "Both are composition, because the hotel holds both lists",
+        "D": "Both are inheritance, because a room and a guest are hotel data"
+      },
+      "answer": "A",
+      "explanation": "Use the quick test: if the hotel is deleted, should the part go too? Rooms: yes, they exist only as part of that hotel, so composition. Guests: no, their accounts survive, so aggregation.",
+      "why": {
+        "A": "Correct: rooms die with the hotel; guests outlive it.",
+        "B": "This swaps the two: rooms are owned, guests are independent.",
+        "C": "Holding a list does not make it composition; guests survive.",
+        "D": "Neither a room nor a guest is a kind of hotel, so no is-a."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In C++, in what order are a class's member objects constructed?",
+      "options": {
+        "A": "In the order written in the initializer list",
+        "B": "In the order they are declared in the class",
+        "C": "In alphabetical order of their member names",
+        "D": "In reverse of the order they are declared in"
+      },
+      "answer": "B",
+      "explanation": "C++ always builds member objects in declaration order, whatever order the constructor's initializer list uses (the compiler warns with -Wreorder when they differ). They are destroyed in reverse declaration order.",
+      "why": {
+        "A": "The initializer list order is ignored for build order.",
+        "B": "Correct: declaration order decides construction order.",
+        "C": "Names play no part in the order of construction.",
+        "D": "Reverse declaration order is the destruction order, not construction."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Java code print?",
+      "code": "class Battery { int level = 80; }\nclass Phone { Battery b = new Battery(); }\nPhone p1 = new Phone(), p2 = new Phone();\np1.b.level = 10;\nSystem.out.println(p2.b.level);",
+      "lang": "java",
+      "options": {
+        "A": "10",
+        "B": "0",
+        "C": "80",
+        "D": "NullPointerException"
+      },
+      "answer": "C",
+      "explanation": "Each Phone creates its own Battery with new Battery() when it is constructed, so p1 and p2 hold two different Battery objects (composition). Changing p1's battery to 10 does not touch p2's battery, which is still 80.",
+      "why": {
+        "A": "10 would need both phones to share one battery object.",
+        "B": "level is initialised to 80, not left at the default 0.",
+        "C": "Correct: each phone made its own battery, so p2's is unchanged.",
+        "D": "b is assigned by its initializer, so it is never null."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "class Coach:\n    def __init__(self, name): self.name = name\n\nclass Team:\n    def __init__(self, coach): self.coach = coach\n\nc = Coach(\"Ali\")\nred, blue = Team(c), Team(c)\nblue.coach.name = \"Misbah\"\nprint(red.coach.name)",
+      "lang": "python",
+      "options": {
+        "A": "Ali",
+        "B": "AttributeError",
+        "C": "None",
+        "D": "Misbah"
+      },
+      "answer": "D",
+      "explanation": "The Coach is created outside and passed in, so both teams refer to the same Coach object (aggregation). Changing the name through blue changes that one object, so reading it through red also gives Misbah.",
+      "why": {
+        "A": "Ali would need each team to hold its own copy of the coach.",
+        "B": "Both teams have a coach attribute set in __init__.",
+        "C": "The name was set to a string, never to None.",
+        "D": "Correct: red and blue share one Coach object."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which single question best decides between composition and aggregation for a has-a link?",
+      "options": {
+        "A": "If the whole is deleted, should the part be deleted too?",
+        "B": "Does the part class have more methods than the whole class?",
+        "C": "Is the part declared as public or private inside the whole?",
+        "D": "Can the whole class be used wherever the part class is used?"
+      },
+      "answer": "A",
+      "explanation": "The difference between the two is lifetime. If deleting the whole should also delete the part, it is composition; if the part survives, it is aggregation. The number of methods and the access level do not decide it, and 'usable wherever the part is used' is the is-a (inheritance) test.",
+      "why": {
+        "A": "Correct: lifetime dependence is the deciding question.",
+        "B": "Method count says nothing about who owns the part.",
+        "C": "Access level is encapsulation, not ownership.",
+        "D": "Substitutability tests inheritance, not composition or aggregation."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "struct Tank { int litres = 40; };\nstruct Car { Tank tank; };\nint main() {\n    Car a;\n    Car b = a;\n    b.tank.litres -= 15;\n    cout << a.tank.litres << \" \" << b.tank.litres;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "25 25",
+        "B": "40 25",
+        "C": "40 40",
+        "D": "25 40"
+      },
+      "answer": "B",
+      "explanation": "tank is a member object, so Car b = a copies the whole Tank into b. Now a and b have separate tanks. b.tank.litres -= 15 changes only b's tank: 40 - 15 = 25. a's tank stays 40.",
+      "why": {
+        "A": "25 25 would need both cars to share one tank, as with a pointer.",
+        "B": "Correct: copying a composed part gives b its own tank.",
+        "C": "The change to b's tank does happen; 40 - 15 = 25.",
+        "D": "The values are swapped; only b was changed."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In composition, how many whole objects can own one particular part object at the same time?",
+      "options": {
+        "A": "Any number, as long as they share it",
+        "B": "At least two, so the part is never lost",
+        "C": "Exactly one",
+        "D": "One per class that declares the part"
+      },
+      "answer": "C",
+      "explanation": "Composition means exclusive ownership: a part object belongs to one whole and dies with it, so at most one whole owns it at any moment. If several wholes share a part, none of them can destroy it alone, which is aggregation. Different classes can each compose their own part objects of the same type, but not the same object.",
+      "why": {
+        "A": "Shared parts are aggregation; no single whole controls the lifetime.",
+        "B": "Composition does not require two owners; it allows only one.",
+        "C": "Correct: composition is exclusive ownership by a single whole.",
+        "D": "Several classes may compose the type, but each object has one owner."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A C++ Course class stores Instructor* lecturer; the instructor is created by the HR module and may teach many courses. What should ~Course() do with lecturer?",
+      "options": {
+        "A": "delete lecturer, so that no memory is leaked",
+        "B": "Call lecturer->~Instructor() to end the object",
+        "C": "delete lecturer only if this is the last course",
+        "D": "Nothing; the course does not own the instructor"
+      },
+      "answer": "D",
+      "explanation": "This is aggregation: the instructor is created and owned elsewhere and shared by several courses. A course must not destroy it, either with delete or by calling the destructor. HR, the owner, is responsible for its lifetime. A Course cannot know reliably whether it is the 'last' course, so that rule just moves the bug.",
+      "why": {
+        "A": "Deleting would destroy an instructor other courses still use.",
+        "B": "Calling the destructor by hand also destroys a shared object.",
+        "C": "Counting courses is guesswork; ownership belongs to HR.",
+        "D": "Correct: in aggregation the whole leaves the part alone."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "struct Key { Key() { cout << \"k\"; } };\nstruct Keyboard {\n    Key keys[3];\n    Keyboard() { cout << \"K\"; }\n};\nint main() { Keyboard kb; }",
+      "lang": "cpp",
+      "options": {
+        "A": "kkkK",
+        "B": "Kkkk",
+        "C": "kK",
+        "D": "K"
+      },
+      "answer": "A",
+      "explanation": "keys is an array of three member objects. All three are built (in index order) before the Keyboard constructor body runs, so k is printed three times and then K.",
+      "why": {
+        "A": "Correct: three Key objects are built, then the Keyboard body runs.",
+        "B": "Member objects are built before the owner's body, not after it.",
+        "C": "An array of 3 builds 3 objects, so k appears three times.",
+        "D": "Member objects are always built; their constructors print k."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which pair is best modelled as aggregation rather than composition?",
+      "options": {
+        "A": "A building and the floors inside it",
+        "B": "A university and its visiting lecturers",
+        "C": "An email message and its subject line",
+        "D": "A human body and its beating heart"
+      },
+      "answer": "B",
+      "explanation": "Visiting lecturers exist on their own and work for other universities too; closing the university does not end them, so it is aggregation. Floors, a subject line and a heart all exist only as part of their whole and go with it, so those are composition.",
+      "why": {
+        "A": "Floors are destroyed with the building: composition.",
+        "B": "Correct: lecturers outlive the university, so the link is weak.",
+        "C": "A subject line means nothing without its email: composition.",
+        "D": "The heart lives and dies with the body: composition."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "class Wheel: pass\n\nclass Bike:\n    def __init__(self): self.wheels = [Wheel(), Wheel()]\n\nbikes = [Bike() for _ in range(3)]\nprint(len({id(w) for b in bikes for w in b.wheels}))",
+      "lang": "python",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "6",
+        "D": "1"
+      },
+      "answer": "C",
+      "explanation": "Each Bike's __init__ creates two new Wheel objects, so every bike owns its own wheels (composition). 3 bikes x 2 wheels = 6 different Wheel objects, all alive at once, so the set of their ids has 6 members.",
+      "why": {
+        "A": "2 would mean all bikes share the same two wheels.",
+        "B": "3 counts bikes, not wheels.",
+        "C": "Correct: 3 bikes each make 2 wheels, giving 6 objects.",
+        "D": "1 would mean every bike shares a single wheel object."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A Printer class holds a Queue member, and Printer::addJob(j) contains only queue.push(j). What is this technique called?",
+      "options": {
+        "A": "Method overriding",
+        "B": "Multiple inheritance",
+        "C": "Operator overloading",
+        "D": "Delegation"
+      },
+      "answer": "D",
+      "explanation": "The Printer does not do the work itself; it passes the request to a part it holds. That is delegation, the usual way a composed class reuses its part's behaviour without inheriting from it.",
+      "why": {
+        "A": "Overriding replaces a base class method; there is no base class here.",
+        "B": "Printer inherits from nothing; it holds a Queue member.",
+        "C": "No operator such as + or << is being redefined.",
+        "D": "Correct: the whole forwards the request to its part."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Lens { Lens() { cout << \"L\"; } ~Lens() { cout << \"l\"; } };\nstruct Camera {\n    Lens lens;\n    Camera()  { cout << \"C\"; }\n    ~Camera() { cout << \"c\"; }\n};\nint main() { Camera a, b; cout << \"|\"; }",
+      "lang": "cpp",
+      "options": {
+        "A": "LCLC|clcl",
+        "B": "LCLC|lclc",
+        "C": "LLCC|ccll",
+        "D": "LCLC|clcL"
+      },
+      "answer": "A",
+      "explanation": "a is built (L then C), then b (L then C). After | is printed, locals are destroyed in reverse order: b first (~Camera body c, then its lens l), then a (c, l). So the end is clcl.",
+      "why": {
+        "A": "Correct: build a then b; destroy b then a, each whole before its part.",
+        "B": "Within each object the destructor body (c) runs before the part (l).",
+        "C": "Each Camera is fully built before the next one starts.",
+        "D": "The lens destructor prints a lowercase l, not L."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Log { Log(char c) { cout << c; } };\nstruct Report {\n    Log title, body, footer;\n    Report() : footer('F'), body('B'), title('T') { cout << \"!\"; }\n};\nint main() { Report r; }",
+      "lang": "cpp",
+      "options": {
+        "A": "FBT!",
+        "B": "TBF!",
+        "C": "!TBF",
+        "D": "!FBT"
+      },
+      "answer": "B",
+      "explanation": "Members are built in declaration order: title, body, footer. The initializer list only says which argument each one gets; its order is ignored. So T, B, F are printed, then the constructor body prints !.",
+      "why": {
+        "A": "FBT follows the initializer list, which does not set the order.",
+        "B": "Correct: declaration order title, body, footer, then the body.",
+        "C": "The constructor body runs after the members are built.",
+        "D": "This uses both wrong rules: list order and body first."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Frame { Frame() { cout << \"Frame \"; } };\nstruct Motor { Motor() { cout << \"Motor \"; } };\nstruct Drone : Frame {\n    Motor m;\n    Drone() { cout << \"Drone\"; }\n};\nint main() { Drone d; }",
+      "lang": "cpp",
+      "options": {
+        "A": "Motor Frame Drone",
+        "B": "Drone Frame Motor",
+        "C": "Frame Motor Drone",
+        "D": "Frame Drone Motor"
+      },
+      "answer": "C",
+      "explanation": "The full construction order is: base class first (Frame), then member objects in declaration order (Motor), then the derived class's constructor body (Drone).",
+      "why": {
+        "A": "The base class is built before any member object.",
+        "B": "The constructor body runs last, after base and members.",
+        "C": "Correct: base, then members, then the constructor body.",
+        "D": "Members are built before the constructor body, not after."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "class Author { String name; Author(String n) { name = n; } }\nclass Book { Author a; Book(Author a) { this.a = a; } }\nAuthor x = new Author(\"Ishfaq\");\nBook b1 = new Book(x);\nBook b2 = new Book(new Author(\"Ishfaq\"));\nSystem.out.println((b1.a == x) + \" \" + (b2.a == x));",
+      "lang": "java",
+      "options": {
+        "A": "true true",
+        "B": "false false",
+        "C": "false true",
+        "D": "true false"
+      },
+      "answer": "D",
+      "explanation": "b1 was given the reference x, so b1.a and x refer to the same object: true. b2 was given a new Author object with the same name, which is a different object. == on objects compares references, not contents, so b2.a == x is false.",
+      "why": {
+        "A": "== compares references; equal names do not make objects identical.",
+        "B": "b1.a was assigned x itself, so that comparison is true.",
+        "C": "The results are swapped: only b1 holds the same object as x.",
+        "D": "Correct: b1 shares x; b2 holds a different object with equal data."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Account { int balance; };\nstruct Card { Account* acc; };\nint main() {\n    Account a{500};\n    Card c1{&a};\n    Card c2 = c1;\n    c2.acc->balance -= 200;\n    cout << c1.acc->balance;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "300",
+        "B": "500",
+        "C": "200",
+        "D": "700"
+      },
+      "answer": "A",
+      "explanation": "Card c2 = c1 copies only the pointer member, so both cards point to the same Account a (aggregation shares the part). Taking 200 through c2 changes a: 500 - 200 = 300. Reading through c1 shows the same account, 300.",
+      "why": {
+        "A": "Correct: both cards point to one account, which is now 300.",
+        "B": "500 assumes the copy made a separate account; it copied a pointer.",
+        "C": "200 is the amount taken out, not the balance left.",
+        "D": "The 200 is subtracted, not added to the balance."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A shop sells phones in 4 colours and 3 storage sizes. Design A makes one subclass of Phone per combination. Design B gives Phone a Colour member and a Storage member, with one small class per colour and per size. How many classes (not counting Phone) does each design need?",
+      "options": {
+        "A": "A needs 7, B needs 12",
+        "B": "A needs 12, B needs 7",
+        "C": "A needs 12, B needs 12",
+        "D": "A needs 24, B needs 7"
+      },
+      "answer": "B",
+      "explanation": "Design A needs one subclass for every pair: 4 x 3 = 12. Design B adds the options instead of multiplying them: 4 colour classes + 3 storage classes = 7. This 'class explosion' is a main reason to prefer composition; adding a 5th colour costs A three new classes but B only one.",
+      "why": {
+        "A": "The two answers are swapped: subclasses multiply, parts add.",
+        "B": "Correct: inheritance multiplies (4 x 3), composition adds (4 + 3).",
+        "C": "Composition does not need a class per combination.",
+        "D": "24 doubles the real count of 4 x 3 = 12 combinations."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this C++ program runs?",
+      "code": "struct Teacher { string name; };\nstruct Dept {\n    Teacher* t;\n    ~Dept() { delete t; }\n};\nint main() {\n    Teacher k{\"Khan\"};\n    { Dept d{&k}; }\n    cout << k.name;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints Khan, because delete on a pointer member is ignored",
+        "B": "It prints nothing, because k was deleted safely by Dept",
+        "C": "Undefined behaviour: Dept deletes a Teacher it does not own",
+        "D": "Compilation error: delete cannot be used inside a destructor"
+      },
+      "answer": "C",
+      "explanation": "Dept only refers to k (aggregation), yet its destructor calls delete t when d leaves the inner block. k is a local object that was never created with new, and main still owns it, so delete on its address is undefined behaviour (often a crash). An aggregating class must not delete parts it does not own.",
+      "why": {
+        "A": "delete is not ignored; it really tries to free k's memory.",
+        "B": "k was never allocated with new, so it cannot be deleted safely.",
+        "C": "Correct: deleting a non-owned, non-new object is undefined.",
+        "D": "delete is legal in a destructor; that is where owners free parts."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "class Album { vector<Photo*> photos; public: void add(Photo* p) { photos.push_back(p); } }; Photos are created elsewhere. Which change turns this aggregation into composition?",
+      "options": {
+        "A": "Make the stored pointers const so they cannot be changed",
+        "B": "Draw a hollow diamond at the Album end of the UML line",
+        "C": "Make Album inherit publicly from the Photo class instead",
+        "D": "Store vector<Photo> and create each photo inside Album"
+      },
+      "answer": "D",
+      "explanation": "Composition means the whole owns its parts: they are created with it and destroyed with it. Storing Photo objects by value (or as unique_ptr made by Album) gives Album that ownership. const pointers still point to photos owned elsewhere, a hollow diamond is the symbol for aggregation, and inheritance is an is-a link.",
+      "why": {
+        "A": "const pointers still refer to photos someone else owns.",
+        "B": "A hollow diamond is the UML symbol for aggregation itself.",
+        "C": "An album is not a kind of photo; inheritance is the wrong link.",
+        "D": "Correct: owning the photos by value ties their life to the album."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "class Cart:\n    items = []\n    def add(self, x): self.items.append(x)\n\na, b = Cart(), Cart()\na.add(\"pen\")\nprint(len(b.items))",
+      "lang": "python",
+      "options": {
+        "A": "1",
+        "B": "0",
+        "C": "2",
+        "D": "AttributeError"
+      },
+      "answer": "A",
+      "explanation": "items is a class attribute, so there is one list shared by every Cart. a.add appends to that shared list, and b.items reads the same list, which has 1 item. To give each cart its own list (composition), create it in __init__: self.items = [].",
+      "why": {
+        "A": "Correct: both carts read one shared class-level list.",
+        "B": "0 assumes each cart owns its own list; here they share one.",
+        "C": "Only one item was added in total.",
+        "D": "self.items finds the class attribute, so no error occurs."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Room { ~Room() { cout << \"R\"; } };\nstruct House {\n    unique_ptr<Room> r = make_unique<Room>();\n    ~House() { cout << \"H\"; }\n};\nint main() { { House h; } cout << \".\"; }",
+      "lang": "cpp",
+      "options": {
+        "A": "RH.",
+        "B": "HR.",
+        "C": "H.",
+        "D": ".HR"
+      },
+      "answer": "B",
+      "explanation": "House owns its Room through a unique_ptr member, which is composition. When h leaves the inner block, ~House() runs first (H), then the member r is destroyed, and unique_ptr deletes the Room (R). Then main prints the dot.",
+      "why": {
+        "A": "Members are destroyed after the owner's destructor body, not before.",
+        "B": "Correct: owner's destructor body, then the member deletes the Room.",
+        "C": "unique_ptr deletes the Room automatically, so R is printed.",
+        "D": "h is destroyed at the end of the inner block, before the dot."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Room { ~Room() { cout << \"R\"; } };\nstruct House {\n    Room* r = new Room;\n    ~House() { cout << \"H\"; }\n};\nint main() { { House h; } cout << \".\"; }",
+      "lang": "cpp",
+      "options": {
+        "A": "HR.",
+        "B": "RH.",
+        "C": "H.",
+        "D": "R.H"
+      },
+      "answer": "C",
+      "explanation": "House creates a Room with new but its destructor never calls delete r. Destroying the raw pointer member does not delete the Room, so ~Room never runs and the Room is leaked. Only H and the dot are printed. Owning through a raw pointer needs delete r in ~House(), or better a unique_ptr.",
+      "why": {
+        "A": "A raw pointer member does not delete its object automatically.",
+        "B": "~Room never runs at all, so R cannot appear.",
+        "C": "Correct: the raw pointer is dropped, the Room is never deleted.",
+        "D": "Nothing deletes the Room, even at the end of main."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A UML diagram shows Car with a filled diamond to Wheel, multiplicity 1 at the Car end and 4 at the Wheel end. A fleet has 25 cars. How many Wheel objects exist, and what happens when 5 cars are scrapped?",
+      "options": {
+        "A": "100 wheels; none are destroyed, wheels are independent",
+        "B": "25 wheels; the 5 wheels of those cars are destroyed",
+        "C": "100 wheels; all 100 are destroyed with the 5 cars",
+        "D": "100 wheels; the 20 wheels of those cars are destroyed"
+      },
+      "answer": "D",
+      "explanation": "Each car owns exactly 4 wheels, so 25 x 4 = 100 Wheel objects. The filled diamond means composition, so each car's wheels die with that car: 5 x 4 = 20 wheels are destroyed and 80 remain.",
+      "why": {
+        "A": "Independent parts would be a hollow diamond; this one is filled.",
+        "B": "Multiplicity 4 at the Wheel end means 4 wheels per car, not 1.",
+        "C": "Only the scrapped cars' own wheels die, not every wheel.",
+        "D": "Correct: 25 x 4 = 100, and 5 x 4 = 20 die with their cars."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Logger { string tag; };\nstruct Service {\n    Logger& log;\n    Service(Logger& l) : log(l) {}\n};\nint main() {\n    Logger g{\"A\"};\n    Service s1(g), s2(g);\n    s2.log.tag = \"B\";\n    cout << s1.log.tag << g.tag;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "BB",
+        "B": "AB",
+        "C": "AA",
+        "D": "BA"
+      },
+      "answer": "A",
+      "explanation": "log is a reference member, so s1.log and s2.log are other names for the same Logger g (aggregation through a reference). Setting the tag to B through s2 changes g itself, so both s1.log.tag and g.tag print B.",
+      "why": {
+        "A": "Correct: both services and g name one Logger, now tagged B.",
+        "B": "s1 does not hold a copy; its reference is bound to g.",
+        "C": "The change through s2 is made to g, which everyone shares.",
+        "D": "g and s1.log are the same object, so they cannot differ."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An Invoice stores LineItem* pointers to items kept in a global list, and deleting an invoice frees nothing. Reports now show line items belonging to invoices that were deleted. Which fix matches the real-world relationship?",
+      "options": {
+        "A": "Keep the pointers but also copy every item into the report",
+        "B": "Make Invoice own its LineItems so they are destroyed with it",
+        "C": "Make LineItem inherit from Invoice so the link is stronger",
+        "D": "Store the items in a static vector shared by all invoices"
+      },
+      "answer": "B",
+      "explanation": "A line item has no meaning without its invoice, so the relationship is composition. The code models it as aggregation (pointers into a global list), so items outlive their invoice. Owning the items (by value or unique_ptr) ties their lifetime to the invoice.",
+      "why": {
+        "A": "Copying items into the report hides the bug; orphans remain.",
+        "B": "Correct: line items are parts that should die with the invoice.",
+        "C": "A line item is not a kind of invoice; inheritance is wrong here.",
+        "D": "A shared static vector makes items outlive every invoice."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What is the result of running this C++ program?",
+      "code": "struct Pet { string name; };\nstruct Owner { Pet* p = nullptr; };\nint main() {\n    Owner o;\n    { Pet cat{\"Mano\"}; o.p = &cat; }\n    cout << o.p->name;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It prints Mano, because o still holds the address of the cat",
+        "B": "It prints an empty line, because cat's name was cleared",
+        "C": "Undefined behaviour, because o.p dangles after cat is destroyed",
+        "D": "Compilation error, because cat is not visible outside the block"
+      },
+      "answer": "C",
+      "explanation": "cat is a local in the inner block, so it is destroyed at the closing brace. o.p still holds its old address, which is now a dangling pointer. Reading o.p->name uses a dead object, which is undefined behaviour. In aggregation the part must outlive the whole that points to it.",
+      "why": {
+        "A": "Holding an address does not keep the object alive.",
+        "B": "Nothing defines what the dead object's memory now holds.",
+        "C": "Correct: the part died first, leaving a dangling pointer.",
+        "D": "The code uses o.p, which is in scope; it compiles."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In this Java code, after t = null; runs, how many objects become eligible for garbage collection?",
+      "code": "class Engine {}\nclass Car { Engine e = new Engine(); }\nclass Driver {}\nclass Taxi {\n    Car car = new Car();\n    Driver d;\n    Taxi(Driver d) { this.d = d; }\n}\nDriver ali = new Driver();\nTaxi t = new Taxi(ali);\nt = null;",
+      "lang": "java",
+      "options": {
+        "A": "4",
+        "B": "1",
+        "C": "2",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "The Taxi created its own Car, and the Car created its own Engine (composition), so nothing else refers to them. Once t is null, the Taxi, its Car and that Car's Engine are unreachable: 3 objects. The Driver was passed in (aggregation) and ali still refers to it, so it stays.",
+      "why": {
+        "A": "4 counts the Driver, but ali still refers to it.",
+        "B": "1 counts only the Taxi; its composed parts go with it.",
+        "C": "2 forgets that the Car's Engine also becomes unreachable.",
+        "D": "Correct: Taxi, Car and Engine become unreachable; the Driver does not."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "On a typical 64-bit system (4-byte int, 8-byte pointers, usual alignment), what does this C++ program print?",
+      "code": "struct A { int x, y; };\nstruct B { A a;  int z; };\nstruct C { A* a; int z; };\nint main() { cout << sizeof(B) << \" \" << sizeof(C); }",
+      "lang": "cpp",
+      "options": {
+        "A": "12 16",
+        "B": "12 12",
+        "C": "8 12",
+        "D": "16 16"
+      },
+      "answer": "A",
+      "explanation": "B contains a whole A object (8 bytes) plus z (4 bytes) = 12, with 4-byte alignment and no padding. C holds only a pointer (8 bytes) plus z (4) = 12, but a pointer needs 8-byte alignment, so C is padded to 16. A composed member object is stored inside its owner; an aggregated part costs only a pointer.",
+      "why": {
+        "A": "Correct: B embeds A (8 + 4); C is pointer + int padded to 16.",
+        "B": "C needs padding to a multiple of 8 because of the pointer.",
+        "C": "B stores all of A, so A's two ints count as 8 bytes, not 4.",
+        "D": "B has only 4-byte members, so it needs no padding to 16."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Counter { int n = 0; };\nstruct Gate {\n    Counter* c;\n    void push() { c->n++; }\n};\nint main() {\n    Counter shared, own;\n    Gate g[3] = {{&shared}, {&shared}, {&own}};\n    for (auto& x : g) { x.push(); x.push(); }\n    cout << shared.n << \" \" << own.n;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "6 2",
+        "B": "4 2",
+        "C": "2 2",
+        "D": "2 4"
+      },
+      "answer": "B",
+      "explanation": "Gates 0 and 1 point to the same Counter shared; gate 2 points to own. Each gate pushes twice. shared gets 2 + 2 = 4 pushes; own gets 2. The aggregated counter collects counts from every gate that refers to it.",
+      "why": {
+        "A": "6 counts all three gates, but gate 2 uses its own counter.",
+        "B": "Correct: two gates add 2 each to shared, one gate adds 2 to own.",
+        "C": "2 assumes each gate counts separately; two gates share one counter.",
+        "D": "The two counters are swapped: shared is the busier one."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In a library system, a Library composes Shelf objects, and each Shelf aggregates Book objects that can be moved between shelves and libraries. A library branch is closed and its object deleted. What happens?",
+      "options": {
+        "A": "Its shelves and every book on them are destroyed with the branch",
+        "B": "Nothing is destroyed, because shelves only point to the library",
+        "C": "Its shelves are destroyed, but the books survive and can be moved",
+        "D": "The books are destroyed, but the shelves survive for reuse"
+      },
+      "answer": "C",
+      "explanation": "Library to Shelf is composition, so the shelves die with the library. Shelf to Book is aggregation, so destroying a shelf does not destroy its books; they still exist and can be placed elsewhere. Ownership follows each link separately.",
+      "why": {
+        "A": "Books are only aggregated by shelves, so they are not destroyed.",
+        "B": "Composition means the library owns its shelves, which die with it.",
+        "C": "Correct: owned shelves go, aggregated books survive.",
+        "D": "This reverses the two links: shelves are owned, books are not."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Engine { int hp = 100; };\nclass Car {\n    Engine e;\npublic:\n    Engine  copyOf() { return e; }\n    Engine& refTo()  { return e; }\n    int hp() const { return e.hp; }\n};\nint main() {\n    Car c;\n    Engine x = c.copyOf();\n    x.hp = 50;\n    cout << c.hp() << \" \";\n    c.refTo().hp = 7;\n    cout << c.hp();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "50 7",
+        "B": "100 100",
+        "C": "50 50",
+        "D": "100 7"
+      },
+      "answer": "D",
+      "explanation": "copyOf returns the engine by value, so x is a separate copy; setting x.hp = 50 leaves the car's engine at 100. refTo returns a reference to the car's own member, so setting hp = 7 through it changes the car's engine. Returning a reference lets outside code change a composed part.",
+      "why": {
+        "A": "x is a copy, so changing it does not reach the car's engine.",
+        "B": "refTo returns a reference, so the change to 7 does reach the car.",
+        "C": "Only the reference changes the car; the copy never does.",
+        "D": "Correct: the copy is changed first (car unaffected), then the real part."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print? (c + 32 turns an uppercase letter into lowercase.)",
+      "code": "struct P {\n    char c;\n    P(char x) : c(x) { cout << c; }\n    ~P() { cout << (char)(c + 32); }\n};\nstruct Base { Base() { cout << \"X\"; } ~Base() { cout << \"x\"; } };\nstruct D : Base {\n    P b, a;\n    D() : a('A'), b('B') { cout << \"D\"; }\n    ~D() { cout << \"d\"; }\n};\nint main() { D obj; }",
+      "lang": "cpp",
+      "options": {
+        "A": "XBADdabx",
+        "B": "XABDdbax",
+        "C": "BAXDdxab",
+        "D": "XBADdbax"
+      },
+      "answer": "A",
+      "explanation": "Construction: base first (X), then members in declaration order b then a (B, A; the list order a, b is ignored), then the body (D). Destruction is the exact reverse: body (d), members in reverse declaration order a then b (a, b), then the base (x). Result XBAD dabx.",
+      "why": {
+        "A": "Correct: base, b, a, body; then body, a, b, base.",
+        "B": "This follows the initializer list order, which does not set the order.",
+        "C": "The base class is built before members, not after them.",
+        "D": "Members are destroyed in reverse order, so a goes before b."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "struct C { C() { cout << \"C\"; } ~C() { cout << \"c\"; } };\nstruct B { C c; B() { cout << \"B\"; } ~B() { cout << \"b\"; } };\nstruct A {\n    B b;\n    C c;\n    A()  { cout << \"A\"; }\n    ~A() { cout << \"a\"; }\n};\nint main() { A x; }",
+      "lang": "cpp",
+      "options": {
+        "A": "CBCAcbca",
+        "B": "CBCAacbc",
+        "C": "CCBAacbc",
+        "D": "ABCCccba"
+      },
+      "answer": "B",
+      "explanation": "Build A's members in order. b first: B's own member C is built (C), then B's body (B). Then A's member c (C). Then A's body (A): CBCA. Destroy in reverse: A's body (a), then A's c (c), then b: B's body (b) then B's C (c): acbc.",
+      "why": {
+        "A": "Destruction must mirror construction; it does not repeat the build order.",
+        "B": "Correct: CBCA on the way in, acbc as the exact mirror.",
+        "C": "B's own C and body finish before A's second member c is built.",
+        "D": "Parts are built before the whole's body, so A cannot come first."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ code compiles, but when a Car is created, g.maxHp is not reliably 150 (it may be 0 or garbage). What is the cause?",
+      "code": "struct Engine  { int hp; Engine(int h) : hp(h) {} };\nstruct Gearbox { int maxHp; Gearbox(const Engine& e) : maxHp(e.hp) {} };\nstruct Car {\n    Gearbox g;\n    Engine  e;\n    Car() : e(150), g(e) {}\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "Gearbox takes a const reference, so it gets a copy of zero",
+        "B": "e(150) is skipped because g already uses e in the list",
+        "C": "g is declared first, so it reads e.hp before e is built",
+        "D": "Engine must be created with new before a Gearbox can use it"
+      },
+      "answer": "C",
+      "explanation": "Members are built in declaration order, so g is built before e, even though the list writes e(150) first. g's constructor reads e.hp from an Engine that has not been built yet, which is undefined behaviour and usually gives garbage. Fix: declare Engine e; before Gearbox g;.",
+      "why": {
+        "A": "A const reference does not copy; it refers to the unbuilt e.",
+        "B": "e(150) does run, but only after g has already read e.hp.",
+        "C": "Correct: declaration order builds g first, reading an unbuilt e.",
+        "D": "Member objects need no new; the problem is the build order."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "struct Part {\n    Part() { cout << \"P\"; }\n    Part(const Part&) { cout << \"C\"; }\n};\nstruct Kit { Part p; };\nint main() {\n    Kit a;\n    Kit b = a;\n    Kit c;\n    c = b;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "PCPC",
+        "B": "PPP",
+        "C": "PCC",
+        "D": "PCP"
+      },
+      "answer": "D",
+      "explanation": "Kit a builds its part with the default constructor (P). Kit b = a is a new object made by copying, so Kit's implicit copy constructor copies the part with Part's copy constructor (C). Kit c prints P. c = b is assignment between existing objects, which uses the implicit copy assignment operator; that prints nothing.",
+      "why": {
+        "A": "c = b is assignment, which does not call the copy constructor.",
+        "B": "Kit b = a copies the part, which calls Part's copy constructor.",
+        "C": "Kit c is a new default object, so its part prints P.",
+        "D": "Correct: P, then copy construction C, then P; the assignment prints nothing."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A C++ Document must own its Pages exclusively. Several Viewer objects show pages but must never keep a page alive after its document is gone. Which members fit best?",
+      "options": {
+        "A": "Document: vector<unique_ptr<Page>>; Viewer: a non-owning Page*",
+        "B": "Document: vector<Page*>; Viewer: a unique_ptr<Page> to its page",
+        "C": "Document and Viewer both hold shared_ptr<Page> to the same page",
+        "D": "Document and Viewer both hold unique_ptr<Page> to the same page"
+      },
+      "answer": "A",
+      "explanation": "Exclusive ownership is exactly what unique_ptr expresses, so Document should hold unique_ptr<Page> (composition). A viewer only refers to a page and must not extend its life, so it uses a non-owning raw pointer or reference (aggregation). shared_ptr in viewers would keep pages alive, and two unique_ptrs to one page would delete it twice.",
+      "why": {
+        "A": "Correct: unique_ptr for the owner, a plain pointer for observers.",
+        "B": "This makes a viewer the owner, which reverses the relationship.",
+        "C": "Viewers holding shared_ptr would keep pages alive after the document.",
+        "D": "Two unique_ptrs to one object would delete it twice."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Java code print?",
+      "code": "class Engine { int hp = 100; }\nclass Car {\n    private final Engine e = new Engine();\n    Engine getEngine() { return e; }\n    int hp() { return e.hp; }\n}\nCar c = new Car();\nc.getEngine().hp = 0;\nSystem.out.println(c.hp());",
+      "lang": "java",
+      "options": {
+        "A": "100, because e is final",
+        "B": "0",
+        "C": "100, because getEngine returns a copy",
+        "D": "Compilation error, because e is private"
+      },
+      "answer": "B",
+      "explanation": "getEngine returns the reference to the car's own Engine, not a copy (Java never copies objects on return). So outside code changes the car's engine to 0. final only stops e from being pointed at a different Engine; the object itself can still change. This leak breaks the encapsulation of the composed part.",
+      "why": {
+        "A": "final fixes the reference, not the contents of the object.",
+        "B": "Correct: the returned reference reaches the car's own engine.",
+        "C": "Java returns object references; no copy is made.",
+        "D": "e is only read inside Car; outside code uses the public getter."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Each Car object holds an Engine member object of 200 bytes and a Driver* pointer of 8 bytes (ignore other fields and padding). 1,000 cars share 50 Driver objects of 120 bytes each. How much memory do the cars and drivers use in total?",
+      "options": {
+        "A": "320,000 bytes",
+        "B": "208,000 bytes",
+        "C": "214,000 bytes",
+        "D": "206,000 bytes"
+      },
+      "answer": "C",
+      "explanation": "Each car stores its whole engine plus one pointer: 200 + 8 = 208 bytes, so 1,000 x 208 = 208,000. The drivers are separate shared objects: 50 x 120 = 6,000. Total 208,000 + 6,000 = 214,000 bytes. If each car composed its own driver instead, it would be 1,000 x (200 + 120) = 320,000.",
+      "why": {
+        "A": "320,000 gives every car its own driver, but the 50 drivers are shared.",
+        "B": "208,000 counts the cars but forgets the 50 Driver objects.",
+        "C": "Correct: 1,000 x 208 + 50 x 120 = 214,000.",
+        "D": "206,000 forgets the 8-byte pointer stored in every car."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Which design claim breaks the rules of composition?",
+      "options": {
+        "A": "A Car class and a Truck class each compose Wheels of their own",
+        "B": "A Car composes its Wheels and also aggregates its current Driver",
+        "C": "A Wheel composes a Tyre, while a Car in turn composes its Wheels",
+        "D": "One Wheel object is a composed part of two Car objects at once"
+      },
+      "answer": "D",
+      "explanation": "In composition a part object has exactly one owner, which destroys it. If one Wheel object belonged to two cars, each car would destroy it, or one car would leave the other with a dead part. Different classes may compose objects of the same type, one class can mix composition and aggregation, and composition can be nested.",
+      "why": {
+        "A": "Each class owns separate Wheel objects, which is allowed.",
+        "B": "Mixing a composed part and an aggregated part is normal design.",
+        "C": "Nested composition (car, wheel, tyre) is allowed.",
+        "D": "Correct: a composed part object cannot have two owners."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code print?",
+      "code": "import copy\n\nclass Engine:\n    def __init__(self): self.hp = 100\n\nclass Car:\n    def __init__(self): self.engine = Engine()\n\na = Car()\nb = copy.copy(a)\nc = copy.deepcopy(a)\na.engine.hp = 60\nprint(b.engine.hp, c.engine.hp)",
+      "lang": "python",
+      "options": {
+        "A": "60 100",
+        "B": "100 100",
+        "C": "60 60",
+        "D": "100 60"
+      },
+      "answer": "A",
+      "explanation": "copy.copy makes a shallow copy: b is a new Car, but b.engine refers to the same Engine as a.engine. copy.deepcopy also copies the Engine, so c has its own. Setting a.engine.hp = 60 is seen through b (60) but not through c (100). Deep copy is how a Python copy keeps true composition.",
+      "why": {
+        "A": "Correct: the shallow copy shares the engine; the deep copy does not.",
+        "B": "copy.copy does not copy the Engine, so b sees the change.",
+        "C": "deepcopy gives c its own Engine, which stays at 100.",
+        "D": "The two results are swapped: b shares, c is independent."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Which situation is the strongest reason to choose inheritance instead of composition?",
+      "options": {
+        "A": "Report wants to reuse three helper methods found in Logger",
+        "B": "SavingsAccount must work anywhere an Account is expected",
+        "C": "Robot needs to switch its movement behaviour while running",
+        "D": "Stack needs only push and pop from a general list class"
+      },
+      "answer": "B",
+      "explanation": "Inheritance is right when the child truly is a kind of the parent and can replace it everywhere (substitutability). Reusing a few helpers, changing behaviour at run time, and using a small part of another class's interface are all cases for composition, where the class holds a part and delegates to it.",
+      "why": {
+        "A": "Reusing helper methods is code reuse; hold or receive a Logger.",
+        "B": "Correct: a savings account is an account and can replace one.",
+        "C": "Run-time switching needs a swappable part, i.e. composition.",
+        "D": "Inheriting would expose the whole list interface; wrap it instead."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C++ class is meant to aggregate an outside Teacher. What is the bug?",
+      "code": "struct Teacher { string name; };\nstruct Dept {\n    Teacher* t;\n    Dept(Teacher x) : t(&x) {}\n    string who() { return t->name; }\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "t must be a reference member, because pointers cannot be members",
+        "B": "Dept needs a destructor that deletes t, or the Teacher is leaked",
+        "C": "t points to the parameter x, a copy that dies when the constructor ends",
+        "D": "The initializer list cannot take an address with the & operator"
+      },
+      "answer": "C",
+      "explanation": "x is passed by value, so it is a local copy that is destroyed when the constructor returns. t keeps the address of that dead copy, so who() reads a dangling pointer (undefined behaviour). The constructor should take Teacher* or Teacher& so t refers to the caller's real teacher.",
+      "why": {
+        "A": "Pointer members are allowed; the problem is what t points to.",
+        "B": "Dept does not own the teacher, so it must not delete it.",
+        "C": "Correct: t stores the address of a temporary parameter copy.",
+        "D": "Taking an address in the initializer list is legal."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Seat {\n    static int alive;\n    Seat()  { ++alive; }\n    ~Seat() { --alive; }\n};\nint Seat::alive = 0;\nstruct Bus { Seat seats[40]; };\nint main() {\n    Bus* b1 = new Bus;\n    Bus b2;\n    { Bus b3; }\n    cout << Seat::alive << \" \";\n    delete b1;\n    cout << Seat::alive;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "120 80",
+        "B": "80 80",
+        "C": "120 40",
+        "D": "80 40"
+      },
+      "answer": "D",
+      "explanation": "Each Bus composes 40 seats. b1 and b2 add 40 each (80). b3 adds 40 but is destroyed at the end of its block, taking its seats with it, so 80 are alive. delete b1 destroys that bus and its 40 seats, leaving 40.",
+      "why": {
+        "A": "b3's seats are destroyed with b3 when its block ends.",
+        "B": "delete b1 destroys its 40 composed seats.",
+        "C": "b3 is already gone when the first count is printed.",
+        "D": "Correct: 80 after b3's block ends, 40 after deleting b1."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A Hospital composes Wards, each Ward composes Beds, and Doctor objects are aggregated by hospitals because doctors may work at several hospitals. When a Hospital object is deleted, which objects are also deleted?",
+      "options": {
+        "A": "Its wards and their beds, but not the doctors",
+        "B": "Only its wards; the beds belong to the wards",
+        "C": "Its wards, their beds and all of its doctors",
+        "D": "Nothing, since parts are never deleted by OOP"
+      },
+      "answer": "A",
+      "explanation": "Composition chains: deleting the hospital deletes its wards, and deleting each ward deletes its beds. Doctors are aggregated, so the hospital does not own them and they survive to work elsewhere.",
+      "why": {
+        "A": "Correct: owned parts go, including parts of parts; doctors stay.",
+        "B": "When a ward is deleted, its own composed beds go with it.",
+        "C": "Doctors are aggregated, so the hospital does not delete them.",
+        "D": "Composition exactly means parts are destroyed with the whole."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Java code print?",
+      "code": "class Team {\n    private final java.util.List<String> members;\n    Team(java.util.List<String> m) { members = new java.util.ArrayList<>(m); }\n    int size() { return members.size(); }\n}\njava.util.List<String> src = new java.util.ArrayList<>(java.util.List.of(\"A\", \"B\"));\nTeam t = new Team(src);\nsrc.add(\"C\");\nSystem.out.println(t.size() + \" \" + src.size());",
+      "lang": "java",
+      "options": {
+        "A": "3 3",
+        "B": "2 3",
+        "C": "2 2",
+        "D": "3 2"
+      },
+      "answer": "B",
+      "explanation": "The constructor makes a defensive copy: new ArrayList<>(m) creates a separate list that the Team owns (composition), instead of keeping the caller's list (aggregation). Adding C to src changes only src, so the team still has 2 members and src has 3.",
+      "why": {
+        "A": "3 3 would happen if Team stored the caller's list itself.",
+        "B": "Correct: the team owns its own copy, so it stays at 2.",
+        "C": "src does get the new element, so its size is 3.",
+        "D": "The sizes are swapped: only src grew."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "struct Engine { Engine(int hp) {} }; struct Car { Engine e; }; With these C++ definitions, Car c; does not compile. Which one change to Car makes it compile?",
+      "options": {
+        "A": "Engine e = Engine();",
+        "B": "Engine* e = new Engine;",
+        "C": "Engine e{150};",
+        "D": "Engine e; Car() { e = Engine(150); }"
+      },
+      "answer": "C",
+      "explanation": "Engine has no default constructor, so Car's implicit default constructor cannot build e. A default member initializer such as Engine e{150}; tells C++ how to build e, so Car c; works. Engine() and new Engine both need the missing default constructor, and assigning in the body is too late because e must already be built.",
+      "why": {
+        "A": "Engine() still calls the missing default constructor.",
+        "B": "new Engine also needs a default constructor, which does not exist.",
+        "C": "Correct: the default member initializer builds e with 150.",
+        "D": "e must be built before the body, which again needs Engine()."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "struct Song { ~Song() { cout << \"S\"; } };\nstruct Playlist {\n    vector<shared_ptr<Song>> songs;\n    ~Playlist() { cout << \"P\"; }\n};\nint main() {\n    auto s = make_shared<Song>();\n    {\n        Playlist a, b;\n        a.songs.push_back(s);\n        b.songs.push_back(s);\n    }\n    cout << \"|\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "PSP|",
+        "B": "PP|",
+        "C": "SPP|",
+        "D": "PP|S"
+      },
+      "answer": "D",
+      "explanation": "The Song is shared by s and both playlists (use count 3). At the end of the inner block b then a are destroyed (P, P), and each drops its share, but s still holds one, so the Song lives. After | is printed, main ends, s is destroyed, the count reaches 0 and the Song is deleted (S).",
+      "why": {
+        "A": "Destroying one playlist does not delete a song others still share.",
+        "B": "s is destroyed at the end of main, so the song's S does appear.",
+        "C": "The song cannot die before the playlists that still share it.",
+        "D": "Correct: playlists die first; the song dies when s, the last owner, goes."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A Library object composes 10,000 Book objects, and each Book composes 300 Page objects. How many destructor calls run in total when the Library object is destroyed (count the Library too)?",
+      "options": {
+        "A": "3,010,001",
+        "B": "3,000,000",
+        "C": "10,001",
+        "D": "3,010,000"
+      },
+      "answer": "A",
+      "explanation": "Composition cascades: the Library (1), its 10,000 books, and each book's 300 pages: 10,000 x 300 = 3,000,000. Total 1 + 10,000 + 3,000,000 = 3,010,001 destructor calls.",
+      "why": {
+        "A": "Correct: 1 + 10,000 + 3,000,000 = 3,010,001.",
+        "B": "3,000,000 counts only the pages, not the books or the library.",
+        "C": "10,001 forgets that each book destroys its own pages.",
+        "D": "3,010,000 leaves out the Library's own destructor."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "class Car { Engine* e; public: Car() { e = new Engine; } ~Car() { delete e; } }; has no copy constructor of its own. What goes wrong with Car a; Car b = a; at the end of the scope?",
+      "options": {
+        "A": "b gets its own Engine, so two engines leak at the end",
+        "B": "Both cars point to one Engine, so it is deleted twice",
+        "C": "b's e is a null pointer, so deleting it crashes at once",
+        "D": "Nothing; the compiler writes a deep copy automatically"
+      },
+      "answer": "B",
+      "explanation": "The implicit copy constructor copies the pointer, not the Engine, so a.e and b.e point to the same Engine. At the end of the scope both destructors run delete on it: a double delete, which is undefined behaviour. A class that owns a raw pointer needs its own copy constructor and copy assignment (rule of three), or a unique_ptr member.",
+      "why": {
+        "A": "The implicit copy does not create a new Engine; it copies the address.",
+        "B": "Correct: a shallow pointer copy leads to two deletes of one Engine.",
+        "C": "b.e is copied from a.e, so it is not null (and delete on null is safe).",
+        "D": "The implicit copy is shallow; it copies the pointer value only."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code print?",
+      "code": "class Team:\n    def __init__(self, players=[]):\n        self.players = players\n\na = Team()\nb = Team()\na.players.append(\"Ali\")\nprint(b.players)",
+      "lang": "python",
+      "options": {
+        "A": "[]",
+        "B": "None",
+        "C": "['Ali']",
+        "D": "['Ali', 'Ali']"
+      },
+      "answer": "C",
+      "explanation": "The default list [] is created once, when the function is defined, not on each call. Both a and b get that same list, so the 'own' list is really shared. Appending through a shows up in b. Fix: use players=None and create self.players = [] inside __init__ when it is None.",
+      "why": {
+        "A": "[] assumes a fresh list per call, but the default is made once.",
+        "B": "players is a list, not None, because the default is [].",
+        "C": "Correct: both teams share the single default list object.",
+        "D": "Only one append happened, so the list holds one name."
+      },
+      "topic": "Composition and aggregation"
+    },
+    {
+      "id": "s08-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A Car class must let the same car use a PetrolEngine today and an ElectricEngine after a refit, without creating a new Car object. Which C++ design fits best?",
+      "options": {
+        "A": "Car inherits from PetrolEngine and later from ElectricEngine instead",
+        "B": "Car holds a PetrolEngine member and an ElectricEngine member always",
+        "C": "Car is a template Car<EngineType>, fixed when the car is created",
+        "D": "Car holds unique_ptr<Engine> to an abstract Engine and can replace it"
+      },
+      "answer": "D",
+      "explanation": "The engine must change while the same Car object lives on, so it must be a swappable part. Holding a pointer to an abstract Engine (composition, owned by unique_ptr) lets the car replace it with any subclass at run time. Inheritance and templates fix the engine type when the object is created; holding both engines wastes space and is not a swap.",
+      "why": {
+        "A": "A class's base is fixed at compile time; it cannot change later.",
+        "B": "Holding both engines all the time is not replacing one engine.",
+        "C": "A template argument is fixed for the life of the object.",
+        "D": "Correct: an owned pointer to an abstract part can be swapped at run time."
+      },
+      "topic": "Composition and aggregation"
+    }
+  ]
+}

@@ -1,0 +1,1474 @@
+{
+  "course": "DB",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s04-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In Chen ER notation, how is a weak entity set such as Dependent drawn?",
+      "options": {
+        "A": "As a double rectangle",
+        "B": "As a double oval",
+        "C": "As a double diamond",
+        "D": "As a rectangle with a dashed border"
+      },
+      "answer": "A",
+      "explanation": "A weak entity cannot be identified by its own attributes, and Chen notation marks this by doubling the border of its rectangle. The doubled diamond is kept for the identifying relationship that links it to its owner, and the double oval is for a multivalued attribute.",
+      "why": {
+        "A": "Correct: a weak entity is a rectangle with a double border.",
+        "B": "A double oval marks a multivalued attribute such as phone numbers, not an entity.",
+        "C": "A double diamond is the identifying relationship, not the weak entity itself.",
+        "D": "Dashed lines are used for derived attributes; weak entities use double lines."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In an ER diagram, an attribute age is drawn as a dashed oval next to date_of_birth. What does the dashed border tell you?",
+      "options": {
+        "A": "age is optional and may be left empty for some rows",
+        "B": "age is derived: it is computed from date_of_birth",
+        "C": "age is multivalued, so one person can have many ages",
+        "D": "age is a partial key that needs date_of_birth to be unique"
+      },
+      "answer": "B",
+      "explanation": "A dashed oval is the symbol for a derived attribute. Its value is not entered directly but worked out from other data, here from date_of_birth and today's date. Because it can be computed, it is usually not stored as a column.",
+      "why": {
+        "A": "Optional (nullable) values have no special oval in Chen notation; the dash means derived.",
+        "B": "Correct: dashed oval = derived attribute, computed from other attributes.",
+        "C": "Multivalued attributes are drawn with a double oval, not a dashed one.",
+        "D": "A partial key is shown with a dashed underline on a weak entity's attribute, not a dashed oval."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "An ER diagram shows Employee and Dependent joined by a double diamond named Has. What is Has?",
+      "options": {
+        "A": "An M:N relationship that needs its own junction table",
+        "B": "A relationship with total participation on both of its sides",
+        "C": "The identifying relationship of the weak entity Dependent",
+        "D": "A ternary relationship hidden inside a binary one"
+      },
+      "answer": "C",
+      "explanation": "A double diamond marks an identifying relationship: the link through which a weak entity gets its owner's key. Dependent borrows emp_id through Has, so its full key becomes (emp_id, dependent_name).",
+      "why": {
+        "A": "Cardinality is written as 1, N or M on the lines; a double diamond says nothing about M:N.",
+        "B": "Total participation is shown with a double line, not a double diamond.",
+        "C": "Correct: the double diamond links the weak entity to its owner.",
+        "D": "The number of lines from the diamond gives the degree; two lines mean binary."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A Student entity stores full_name, which is always entered as first name, middle name and last name. What kind of attribute is full_name?",
+      "options": {
+        "A": "Multivalued",
+        "B": "Derived",
+        "C": "Key",
+        "D": "Composite"
+      },
+      "answer": "D",
+      "explanation": "full_name is made of smaller parts (first, middle, last) that each have meaning on their own, so it is a composite attribute. Each student still has only one full name, so it is single-valued, not multivalued.",
+      "why": {
+        "A": "Multivalued means many values per entity; a student has one full name with three parts.",
+        "B": "Derived means computed from other data; the name is typed in, not calculated.",
+        "C": "Two students can share a full name, so it cannot be a key.",
+        "D": "Correct: it is made of parts, so it is composite."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which attribute of a Customer entity is best modelled as multivalued?",
+      "options": {
+        "A": "email_addresses, since a customer may give several",
+        "B": "date_of_birth, since it is split into day, month, year",
+        "C": "cnic, since every customer has exactly one",
+        "D": "total_spent, since it is added up from orders"
+      },
+      "answer": "A",
+      "explanation": "A multivalued attribute can hold several values for one entity. A customer can have a work and a personal email, so email_addresses is multivalued. date_of_birth is composite, cnic is a key and total_spent is derived.",
+      "why": {
+        "A": "Correct: one customer can have many email addresses.",
+        "B": "Having parts (day, month, year) makes it composite, not multivalued.",
+        "C": "One value per customer that is unique makes cnic a key attribute.",
+        "D": "A value computed from orders is derived, not multivalued."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "What is the degree of the relationship 'Employee supervises Employee'?",
+      "options": {
+        "A": "2 (binary), as two employees take part in each pair",
+        "B": "1 (unary), as only the Employee entity set takes part",
+        "C": "3 (ternary), as supervisor, worker and the link are three",
+        "D": "0, as an entity set cannot be related to itself at all"
+      },
+      "answer": "B",
+      "explanation": "Degree counts the entity sets that take part, not the individual entities in one pair. Only Employee is involved, so the degree is 1 (a unary or recursive relationship). Role names such as supervisor and supervisee tell the two ends apart.",
+      "why": {
+        "A": "Counting the two employees in a pair confuses entities with entity sets.",
+        "B": "Correct: one entity set means degree 1.",
+        "C": "The relationship itself is not counted; only entity sets are.",
+        "D": "Recursive relationships are allowed and common, e.g. manager_id in Employee."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Each flight is operated by exactly one airline, and an airline operates many flights. What is the cardinality of Airline operates Flight?",
+      "options": {
+        "A": "1:N, with Flight on the 1 side",
+        "B": "M:N, since both sides have many rows",
+        "C": "1:N, with Airline on the 1 side",
+        "D": "1:1, since each flight has one airline"
+      },
+      "answer": "C",
+      "explanation": "Ask two questions. One airline, many flights? Yes. One flight, many airlines? No. A yes and a no give 1:N, and the side that is linked to many (Airline) is the 1 side.",
+      "why": {
+        "A": "This reverses the sides: one flight does not have many airlines.",
+        "B": "M:N needs many on both sides, but a flight has only one airline.",
+        "C": "Correct: one airline to many flights.",
+        "D": "Looking at one side only; an airline has many flights, so it is not 1:1."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "An author can write many books, and a book can have several co-authors. What is the cardinality of Author writes Book?",
+      "options": {
+        "A": "1:N",
+        "B": "N:1",
+        "C": "1:1",
+        "D": "M:N"
+      },
+      "answer": "D",
+      "explanation": "One author, many books? Yes. One book, many authors? Yes (co-authors). Many on both sides gives M:N, which will need its own table (author_id, isbn) when mapped.",
+      "why": {
+        "A": "1:N would mean each book has only one author, but co-authors exist.",
+        "B": "N:1 would mean each author writes only one book.",
+        "C": "1:1 ignores both the many books and the many authors.",
+        "D": "Correct: many on both sides."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A bank rule says every Loan must belong to some Customer, but a Customer may have no loans. In Chen notation, how is the line between Loan and the Borrows diamond drawn?",
+      "options": {
+        "A": "A double line, for total participation of Loan",
+        "B": "A single line, for partial participation of Loan",
+        "C": "A dashed line, since some customers have no loans",
+        "D": "An arrow, since each loan is held by one customer"
+      },
+      "answer": "A",
+      "explanation": "Participation asks whether every entity must take part. Every loan must have a customer, so Loan has total participation, drawn as a double line. Customer may have no loans, so its line is single (partial).",
+      "why": {
+        "A": "Correct: every loan takes part, so its line is double.",
+        "B": "Single line means optional, but every loan must have a customer.",
+        "C": "Chen notation has no dashed relationship lines; the customer side is just a single line.",
+        "D": "Arrows (in some notations) show cardinality, not whether taking part is required."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "A Student entity has the attributes name, city, cgpa and roll_no. Which one should be underlined as the key attribute?",
+      "options": {
+        "A": "full_name",
+        "B": "roll_no",
+        "C": "cgpa",
+        "D": "city"
+      },
+      "answer": "B",
+      "explanation": "A key attribute must have a different value for every entity. Many students share a name, a city or a cgpa, but the university gives each student a unique roll number, so roll_no is the key.",
+      "why": {
+        "A": "Two students can both be named Ali Khan, so full_name repeats.",
+        "B": "Correct: roll_no is issued uniquely to each student.",
+        "C": "Several students can have the same cgpa, such as 3.50.",
+        "D": "Many students come from the same city."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Student and Course are linked by an M:N relationship Enrols. Where should the attribute grade be drawn in the ER diagram?",
+      "options": {
+        "A": "On Student, since each student receives a grade",
+        "B": "On Course, since every course gives out grades",
+        "C": "On the Enrols diamond itself",
+        "D": "As a separate entity Grade linked to both of them"
+      },
+      "answer": "C",
+      "explanation": "A grade describes one student in one course: Ali has an A in DB and a B in OOP. It is not a property of Ali alone or of DB alone, so it is attached to the relationship diamond. When mapped, it becomes a column of the Enrolment table.",
+      "why": {
+        "A": "On Student, one student could only have one grade for all courses.",
+        "B": "On Course, one course could only have one grade for all students.",
+        "C": "Correct: grade depends on both the student and the course.",
+        "D": "A single value with no attributes of its own does not need an entity."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A designer notices that Car and Truck both have reg_no, make and model, so the designer creates a new super-class Vehicle above them. What is this process called?",
+      "options": {
+        "A": "Specialisation",
+        "B": "Aggregation",
+        "C": "Normalisation",
+        "D": "Generalisation"
+      },
+      "answer": "D",
+      "explanation": "Starting from existing entities and combining their shared attributes into a super-class is bottom-up, which is generalisation. Specialisation goes the other way: starting from Vehicle and splitting it into Car and Truck.",
+      "why": {
+        "A": "Specialisation is top-down: splitting a super-class into sub-classes.",
+        "B": "Aggregation treats a relationship as an entity; it does not build a super-class.",
+        "C": "Normalisation splits tables to remove redundancy; it is not an EER step.",
+        "D": "Correct: combining sub-classes upwards into a super-class is generalisation."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Customer has a composite attribute address made of street, city and postal_code. How is it usually mapped in the Customer table?",
+      "options": {
+        "A": "As three columns: street, city and postal_code",
+        "B": "As one text column holding the whole address",
+        "C": "As a separate table CustomerAddress(cust_id, address)",
+        "D": "As nothing, because composite values are derived"
+      },
+      "answer": "A",
+      "explanation": "A composite attribute is mapped to its component (simple) columns. The Customer table gets street, city and postal_code, so you can search by city later. A separate table is only needed for a multivalued attribute.",
+      "why": {
+        "A": "Correct: the parts become separate columns.",
+        "B": "One text column loses the parts, so searching by city becomes hard.",
+        "C": "A separate table is for multivalued attributes; a customer has one address here.",
+        "D": "Composite and derived are different kinds; the address is entered, not computed."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Employee has date_of_birth and a derived attribute age. What do most designs store in the Employee table?",
+      "options": {
+        "A": "Only age, as it is shorter and quicker to search on",
+        "B": "Only date_of_birth; age is worked out when needed",
+        "C": "Both, so that age never has to be calculated",
+        "D": "Neither; both go to a separate EmployeeAge table"
+      },
+      "answer": "B",
+      "explanation": "A derived attribute is usually not stored because it can be computed from the stored data. A stored age would be wrong after the next birthday unless someone updated it. Storing date_of_birth keeps one fact in one place.",
+      "why": {
+        "A": "A stored age goes out of date every year; date_of_birth never changes.",
+        "B": "Correct: store the base fact and compute the derived value.",
+        "C": "Storing both risks the two disagreeing when age is not updated.",
+        "D": "A separate table is for multivalued attributes, not derived ones."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Weak entity Dependent(dependent_name, age) belongs to Employee. Two different employees may each have a child named Ali. What is dependent_name called?",
+      "options": {
+        "A": "The primary key of Dependent",
+        "B": "A foreign key to Employee",
+        "C": "The partial key (discriminator)",
+        "D": "A multivalued attribute"
+      },
+      "answer": "C",
+      "explanation": "dependent_name tells apart the dependents of one employee, but it repeats across employees, so it is only a partial key (also called a discriminator). The full key is (emp_id, dependent_name).",
+      "why": {
+        "A": "It repeats across employees, so on its own it cannot be the primary key.",
+        "B": "The foreign key is emp_id, which points to Employee.",
+        "C": "Correct: it identifies a dependent only within one owner.",
+        "D": "Each dependent has one name, so it is single-valued."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "At a university, a Person can be a Student, an Employee, or both at the same time. Which specialisation constraint is this?",
+      "options": {
+        "A": "Disjoint",
+        "B": "Partial",
+        "C": "Generalisation",
+        "D": "Overlapping"
+      },
+      "answer": "D",
+      "explanation": "If one entity may belong to more than one sub-class at once, the specialisation is overlapping. A teaching assistant who studies and is paid is both a Student and an Employee. Disjoint would allow only one sub-class.",
+      "why": {
+        "A": "Disjoint means at most one sub-class, which this rule breaks.",
+        "B": "Partial is about being in no sub-class; the rule here is about being in two.",
+        "C": "Generalisation is a design direction, not a membership constraint.",
+        "D": "Correct: a person may be in both sub-classes."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A bank rule says every Account must be either a Savings account or a Current account, never both and never neither. Which constraints describe this specialisation?",
+      "options": {
+        "A": "Total and disjoint",
+        "B": "Partial and disjoint",
+        "C": "Total and overlapping",
+        "D": "Partial and overlapping"
+      },
+      "answer": "A",
+      "explanation": "'Never neither' means every account is in at least one sub-class: total. 'Never both' means at most one sub-class: disjoint. Together, each account is exactly one of the two types.",
+      "why": {
+        "A": "Correct: at least one (total) and at most one (disjoint).",
+        "B": "Partial would allow an account that is neither type.",
+        "C": "Overlapping would allow an account that is both types.",
+        "D": "This allows both 'neither' and 'both', the opposite of the rule."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "When an ER diagram is mapped to tables, which kind of binary relationship always needs a table of its own?",
+      "options": {
+        "A": "1:N",
+        "B": "M:N",
+        "C": "1:1",
+        "D": "One with total participation"
+      },
+      "answer": "B",
+      "explanation": "In an M:N relationship both sides are 'many', so neither entity table can hold the link in one column. A new table with one row per pair is needed. 1:N and 1:1 relationships only add a foreign key column.",
+      "why": {
+        "A": "1:N is mapped by adding a foreign key on the N side.",
+        "B": "Correct: many-to-many needs a junction table.",
+        "C": "1:1 is mapped by a foreign key on one side, or by merging the two tables.",
+        "D": "Total participation becomes NOT NULL on a foreign key, not a new table."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "easy",
+      "stem": "Enrolment(roll_no, course_id, grade) was mapped from Student M:N Course and holds the rows (1,10,'A'), (1,20,'B'), (2,10,'A'), (2,30,'C'), (3,20,'B'). What does this SQL query return?",
+      "code": "SELECT course_id FROM Enrolment WHERE roll_no = 2 ORDER BY course_id;",
+      "lang": "sql",
+      "options": {
+        "A": "10 only",
+        "B": "20 and 30",
+        "C": "10 and 30",
+        "D": "A and C"
+      },
+      "answer": "C",
+      "explanation": "The junction table stores one row per (student, course) pair. Student 2 has two rows: (2,10,'A') and (2,30,'C'). The query lists their course_id values in order: 10, then 30.",
+      "why": {
+        "A": "Stops at the first match, as if each student could take only one course.",
+        "B": "20 belongs to students 1 and 3, not student 2.",
+        "C": "Correct: student 2 appears in two rows, courses 10 and 30.",
+        "D": "A and C are the grades; the query selects course_id."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In a hospital, one Prescription records which Doctor prescribed which Medicine to which Patient, all in a single relationship. What is the degree of this relationship?",
+      "options": {
+        "A": "2 (binary)",
+        "B": "1 (unary)",
+        "C": "4, if Prescription is counted",
+        "D": "3 (ternary)"
+      },
+      "answer": "D",
+      "explanation": "Degree is the number of entity sets in the relationship. Doctor, Medicine and Patient take part together, so the degree is 3 (ternary). The relationship itself is not counted.",
+      "why": {
+        "A": "Binary links only two entity sets; here three take part together.",
+        "B": "Unary links an entity set with itself.",
+        "C": "The relationship (diamond) is not one of the participants.",
+        "D": "Correct: three entity sets take part."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "An ER diagram has entities Student, Course and Teacher. Student enrols in Course (M:N), Teacher teaches Course (1:N) and Student has a multivalued attribute phones. How many tables does the standard mapping give?",
+      "options": {
+        "A": "5",
+        "B": "4",
+        "C": "6",
+        "D": "3"
+      },
+      "answer": "A",
+      "explanation": "Count: one table per entity (Student, Course, Teacher) = 3. One for the M:N Enrols = 4. One for the multivalued phones (roll_no, phone) = 5. The 1:N Teaches only adds teacher_id to Course, so no extra table: total 5.",
+      "why": {
+        "A": "Correct: 3 entities + 1 M:N + 1 multivalued = 5.",
+        "B": "Forgets the separate table for the multivalued phones.",
+        "C": "Gives the 1:N relationship its own table, which it does not need.",
+        "D": "Counts only the entities and ignores the M:N and multivalued tables."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "For Customer 1:N Order, a designer adds a column order_id to the Customer table instead of customer_id to Order. What goes wrong?",
+      "options": {
+        "A": "Nothing; a 1:N foreign key may sit on either side",
+        "B": "A customer with many orders needs many order_ids in one row",
+        "C": "Each order could then belong to many different customers",
+        "D": "The Order table would need a composite primary key"
+      },
+      "answer": "B",
+      "explanation": "A column holds one value per row. Each order has one customer, so customer_id in Order works. A customer can have many orders, so order_id in Customer would need many values in one cell, or a repeated customer row for each order. The FK belongs on the N side (Order).",
+      "why": {
+        "A": "Only 1:1 allows either side; 1:N needs the FK on the N side.",
+        "B": "Correct: the 1 side cannot hold many values in one column.",
+        "C": "Putting order_id in Customer limits customers, not orders; the problem is the opposite.",
+        "D": "Order keeps its simple key order_id; the problem is in Customer."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Every Department must have exactly one manager, an Employee. An employee manages at most one department, and most employees manage none. Where is the foreign key for Manages best placed?",
+      "options": {
+        "A": "In Employee, as manages_dept_id UNIQUE",
+        "B": "In a new table Manages(dept_id, emp_id)",
+        "C": "In Department, as manager_id UNIQUE NOT NULL",
+        "D": "In both tables, each pointing to the other one"
+      },
+      "answer": "C",
+      "explanation": "For 1:1, put the FK on the side with total participation. Every department has a manager, so manager_id in Department is never NULL. In Employee the column would be NULL for most rows. UNIQUE keeps it 1:1 (one employee manages at most one department).",
+      "why": {
+        "A": "Most employees manage nothing, so this column would be mostly NULL.",
+        "B": "A 1:1 relationship does not need its own table.",
+        "C": "Correct: the total side gets the FK, so there are no NULLs.",
+        "D": "Two FKs store the same fact twice and can disagree."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "InvoiceLine is a weak entity of Invoice: lines are numbered 1, 2, 3 inside every invoice. What is the primary key of the InvoiceLine table?",
+      "options": {
+        "A": "line_no",
+        "B": "invoice_id",
+        "C": "(line_no, product_id)",
+        "D": "(invoice_id, line_no)"
+      },
+      "answer": "D",
+      "explanation": "A weak entity's key is the owner's key plus its partial key. line_no repeats in every invoice (each has a line 1), so it is only the partial key. invoice_id alone repeats for each line of the same invoice. Together they are unique.",
+      "why": {
+        "A": "Every invoice has a line 1, so line_no repeats.",
+        "B": "One invoice has many lines, so invoice_id repeats.",
+        "C": "The same product can appear on line 1 of many invoices, so this pair repeats too.",
+        "D": "Correct: owner key + partial key."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "The multivalued attribute phones of Person was mapped to PersonPhone(person_id, phone). Person holds (1,'Ali'), (2,'Sara'), (3,'Omar'). PersonPhone holds (1,'0300-1'), (1,'0321-2'), (2,'0333-3'), (1,'042-4'). What does this SQL query return?",
+      "code": "SELECT p.name, COUNT(*)\nFROM Person p JOIN PersonPhone ph ON ph.person_id = p.person_id\nGROUP BY p.person_id, p.name\nORDER BY p.person_id;",
+      "lang": "sql",
+      "options": {
+        "A": "Ali 3, Sara 1",
+        "B": "Ali 3, Sara 1, Omar 0",
+        "C": "Ali 1, Sara 1, Omar 1",
+        "D": "Ali 3"
+      },
+      "answer": "A",
+      "explanation": "The multivalued attribute is stored as one row per phone, so Ali has 3 rows and Sara 1. The inner JOIN keeps only persons with at least one matching phone row, so Omar (no phones) disappears. Result: Ali 3, Sara 1.",
+      "why": {
+        "A": "Correct: one row per phone; Omar has no rows to join.",
+        "B": "An inner join drops Omar; showing Omar 0 needs a LEFT JOIN.",
+        "C": "Treats the phones as single-valued, one per person.",
+        "D": "Sara's one phone row still forms a group of its own."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "The recursive relationship 'Employee manages Employee' was mapped as Employee(emp_id, name, manager_id). The rows are (1,'Ayesha',NULL), (2,'Bilal',1), (3,'Hamza',1), (4,'Noor',2). What does this SQL query return?",
+      "code": "SELECT e.name, m.name\nFROM Employee e JOIN Employee m ON e.manager_id = m.emp_id\nORDER BY e.emp_id;",
+      "lang": "sql",
+      "options": {
+        "A": "(Ayesha, NULL), (Bilal, Ayesha), (Hamza, Ayesha), (Noor, Bilal)",
+        "B": "(Bilal, Ayesha), (Hamza, Ayesha), (Noor, Bilal)",
+        "C": "(Ayesha, Bilal), (Ayesha, Hamza), (Bilal, Noor)",
+        "D": "(Bilal, 1), (Hamza, 1), (Noor, 2)"
+      },
+      "answer": "B",
+      "explanation": "The table is joined to itself: e is the employee and m is the manager found through manager_id. Bilal and Hamza point to 1 (Ayesha) and Noor points to 2 (Bilal). Ayesha's manager_id is NULL, which matches nothing, so the inner join drops her row.",
+      "why": {
+        "A": "NULL never equals anything, so an inner join drops Ayesha.",
+        "B": "Correct: each employee is paired with the manager their manager_id points to.",
+        "C": "Swaps the roles: the first column is the employee, the second the manager.",
+        "D": "m.name gives the manager's name, not the manager_id number."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Employee is specialised into Teacher (subject) and Clerk (typing_speed). It is mapped to one table Employee(emp_id, name, type, subject, typing_speed). What is the main drawback?",
+      "options": {
+        "A": "A join is needed every time a teacher's name is read",
+        "B": "Shared attributes such as name are repeated in two tables",
+        "C": "Columns of the other sub-class are NULL in every row",
+        "D": "Teachers and clerks can no longer share one emp_id range"
+      },
+      "answer": "C",
+      "explanation": "In the one-table option, a teacher's row has no typing_speed and a clerk's row has no subject, so those cells are NULL. With many sub-class attributes, most of the table is NULL. Its advantage is that no join is needed.",
+      "why": {
+        "A": "That is the drawback of the table-per-class option; one table needs no join.",
+        "B": "Repeating shared attributes happens with sub-class-only tables, not one table.",
+        "C": "Correct: every row leaves the other sub-class's columns empty.",
+        "D": "One table gives every employee one emp_id from the same key, which is fine."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Weak entity Dependent is mapped with emp_id REFERENCES Employee(emp_id) ON DELETE CASCADE, and foreign keys are enforced. Employee holds 101 and 102. Dependent holds (101,'Ali',8), (101,'Sana',5), (102,'Ali',3). What does the final SELECT print?",
+      "code": "DELETE FROM Employee WHERE emp_id = 101;\nSELECT COUNT(*) FROM Dependent;",
+      "lang": "sql",
+      "options": {
+        "A": "3",
+        "B": "2",
+        "C": "0",
+        "D": "1"
+      },
+      "answer": "D",
+      "explanation": "A weak entity cannot exist without its owner, and ON DELETE CASCADE carries this out. Deleting employee 101 also deletes both of 101's dependents (Ali and Sana). Only (102,'Ali',3) is left, so the count is 1.",
+      "why": {
+        "A": "Ignores the cascade: the dependents of 101 are deleted with their owner.",
+        "B": "Deletes only one dependent of 101; the cascade removes every matching row.",
+        "C": "Deletes 102's dependent too; the cascade only follows emp_id 101.",
+        "D": "Correct: both of 101's dependents go; only 102's child remains."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Enrolment has PRIMARY KEY (roll_no, course_id) and holds the rows (1,10,'A'), (1,20,'B'), (2,10,'A'). Which of these SQL statements is rejected?",
+      "code": "CREATE TABLE Enrolment (\n    roll_no   INT,\n    course_id INT,\n    grade     CHAR(2),\n    PRIMARY KEY (roll_no, course_id)\n);",
+      "lang": "sql",
+      "options": {
+        "A": "INSERT INTO Enrolment VALUES (1, 10, 'B');",
+        "B": "INSERT INTO Enrolment VALUES (2, 20, 'A');",
+        "C": "INSERT INTO Enrolment VALUES (3, 10, 'C');",
+        "D": "INSERT INTO Enrolment VALUES (1, 30, 'A');"
+      },
+      "answer": "A",
+      "explanation": "The composite key means the pair (roll_no, course_id) must be unique; each value alone may repeat. (1, 10) already exists, so that insert breaks the key. (2, 20), (3, 10) and (1, 30) are new pairs, even though 1, 2 and 10 already appear in other rows.",
+      "why": {
+        "A": "Correct: the pair (1, 10) is already in the table.",
+        "B": "(2, 20) is a new pair; roll_no 2 may appear again with another course.",
+        "C": "(3, 10) is a new pair; course 10 may have many students.",
+        "D": "(1, 30) is a new pair; student 1 may take many courses."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which of these is NOT a weak entity?",
+      "options": {
+        "A": "A Seat numbered 1 to 40 inside every Bus",
+        "B": "A Course with a unique code such as CS-201",
+        "C": "An Instalment numbered 1, 2, 3 inside every Loan",
+        "D": "An Apartment numbered 1A, 1B inside every Building"
+      },
+      "answer": "B",
+      "explanation": "A weak entity has only a number or name that is unique within its owner. Seat 1, instalment 1 and apartment 1A repeat in every bus, loan and building. A course code like CS-201 is unique on its own, so Course is a strong entity.",
+      "why": {
+        "A": "Seat 1 exists in every bus, so Seat needs the bus id: weak.",
+        "B": "Correct: a code unique across the university makes Course strong.",
+        "C": "Instalment 1 exists in every loan, so it needs the loan id: weak.",
+        "D": "Apartment 1A exists in many buildings, so it needs the building id: weak."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In crow's foot notation, the line between Order and OrderLine ends at OrderLine with a bar and a crow's foot. What does that end say?",
+      "options": {
+        "A": "Each order has zero or many order lines",
+        "B": "Each order has exactly one order line",
+        "C": "Each order has one or many order lines",
+        "D": "Each order has zero or one order line"
+      },
+      "answer": "C",
+      "explanation": "In crow's foot notation the inner mark is the minimum and the outer mark the maximum. A bar means at least one and the crow's foot means many. So every order has at least one line and may have many.",
+      "why": {
+        "A": "Zero or many would use a circle instead of the bar.",
+        "B": "Exactly one is two bars, with no crow's foot.",
+        "C": "Correct: bar = at least one, crow's foot = many.",
+        "D": "Zero or one is a circle and a bar, with no crow's foot."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Every Employee must work in a Department (total participation; Employee is the N side of the 1:N relationship). How is this rule enforced in the mapped Employee table?",
+      "options": {
+        "A": "dept_id is a foreign key declared UNIQUE",
+        "B": "dept_id is made the primary key of Employee",
+        "C": "Department gets a NOT NULL emp_id column",
+        "D": "dept_id is a foreign key declared NOT NULL"
+      },
+      "answer": "D",
+      "explanation": "Total participation means no employee may be left without a department. In the table this means the FK column dept_id cannot be NULL. UNIQUE would wrongly allow only one employee per department.",
+      "why": {
+        "A": "UNIQUE would allow only one employee per department, turning 1:N into 1:1.",
+        "B": "Many employees share a department, so dept_id cannot be Employee's key.",
+        "C": "The FK of a 1:N goes on the N side (Employee), not in Department.",
+        "D": "Correct: NOT NULL forces every employee to have a department."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Employee has: key emp_id, composite name (first, last), composite address (street, city), multivalued phones and derived age. How many columns does the Employee table get in the standard mapping?",
+      "options": {
+        "A": "5",
+        "B": "7",
+        "C": "8",
+        "D": "4"
+      },
+      "answer": "A",
+      "explanation": "emp_id = 1 column. name gives first and last = 2 more (3). address gives street and city = 2 more (5). phones goes to its own table and age is derived, so neither adds a column. Total: 5.",
+      "why": {
+        "A": "Correct: emp_id, first, last, street, city.",
+        "B": "Adds phones and age as columns; phones get their own table and age is not stored.",
+        "C": "Counts the composite names as columns as well as their parts, plus phones.",
+        "D": "Keeps address as one column instead of street and city."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Person 1:1 Passport is mapped by putting person_id (UNIQUE NOT NULL) in the Passport table. The relationship Holds has an attribute issue_date. Where does issue_date go?",
+      "options": {
+        "A": "In Person, since the person receives the passport",
+        "B": "In Passport, next to the person_id foreign key",
+        "C": "In a new table Holds(person_id, passport_no, issue_date)",
+        "D": "In both Person and Passport, so either can be read"
+      },
+      "answer": "B",
+      "explanation": "A relationship attribute of a 1:1 or 1:N relationship goes in the same table as the foreign key that represents the relationship. Here that is Passport. Each passport row then records who holds it and when it was issued.",
+      "why": {
+        "A": "Person does not hold the relationship's FK, so the fact would be split from the link.",
+        "B": "Correct: the attribute travels with the foreign key.",
+        "C": "A 1:1 relationship does not need its own table.",
+        "D": "Storing it twice creates redundancy that can disagree."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Employee is specialised (partial, disjoint) into Teacher and Clerk, mapped as one table per class. Employee: (1,'Ali'), (2,'Sara'), (3,'Omar'), (4,'Hina'). Teacher: (1,'Maths'), (3,'Physics'). Clerk: (2,60). What does this SQL query return?",
+      "code": "SELECT e.name, t.subject\nFROM Employee e JOIN Teacher t ON t.emp_id = e.emp_id\nORDER BY e.emp_id;",
+      "lang": "sql",
+      "options": {
+        "A": "(Ali, Maths), (Sara, NULL), (Omar, Physics), (Hina, NULL)",
+        "B": "(1, Maths), (3, Physics)",
+        "C": "(Ali, Maths), (Omar, Physics)",
+        "D": "(Ali, Maths), (Sara, Physics)"
+      },
+      "answer": "C",
+      "explanation": "In table-per-class mapping, the sub-class table shares the super-class key. Joining on emp_id brings each teacher's inherited name together with the subject. Only ids 1 and 3 are in Teacher, so the inner join returns Ali-Maths and Omar-Physics.",
+      "why": {
+        "A": "Keeping all employees with NULL subjects needs a LEFT JOIN.",
+        "B": "e.name returns the inherited name, not the emp_id.",
+        "C": "Correct: only employees 1 and 3 have a Teacher row.",
+        "D": "Rows are matched by emp_id, not by their position in each table."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Using the guide's sample tables (Department: 1 HR, 2 IT, 3 Sales; Employee dept_id values: Ali 2, Sara 2, Omar 1, Zoya NULL, Hina 1), the 1:N relationship is stored as dept_id in Employee. What does this SQL query return?",
+      "code": "SELECT d.dept_name, COUNT(e.emp_id)\nFROM Department d LEFT JOIN Employee e ON e.dept_id = d.dept_id\nGROUP BY d.dept_id, d.dept_name\nORDER BY d.dept_id;",
+      "lang": "sql",
+      "options": {
+        "A": "HR 2, IT 2",
+        "B": "HR 2, IT 2, Sales 1",
+        "C": "HR 2, IT 2, Sales 0, NULL 1",
+        "D": "HR 2, IT 2, Sales 0"
+      },
+      "answer": "D",
+      "explanation": "Because the FK sits on the N side, counting employees per department means grouping Employee rows by dept_id. The LEFT JOIN keeps Sales with a NULL employee, and COUNT(e.emp_id) ignores that NULL, giving 0. Zoya has no department, so she matches no Department row and is not listed.",
+      "why": {
+        "A": "An inner join would drop Sales; the LEFT JOIN keeps it.",
+        "B": "COUNT(*) would give 1 for Sales; COUNT(e.emp_id) skips the NULL.",
+        "C": "Zoya's NULL dept_id matches no department, and Department is the left table.",
+        "D": "Correct: LEFT JOIN keeps Sales, and COUNT(column) skips its NULL."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Every Car has exactly one Engine, and every Engine is fitted in exactly one Car (total participation on both sides, 1:1). Engines have only engine_no and power. What is the simplest correct mapping?",
+      "options": {
+        "A": "Merge them into one table Car(reg_no, ..., engine_no, power)",
+        "B": "A new table Fitted(reg_no, engine_no) plus the two entity tables",
+        "C": "Put reg_no in Engine without UNIQUE, so engines can be moved",
+        "D": "Make Engine a weak entity whose key is (reg_no, power)"
+      },
+      "answer": "A",
+      "explanation": "When a 1:1 relationship has total participation on both sides, every car row would match exactly one engine row and vice versa. Merging them into one table loses nothing and avoids a join. A separate table is only needed for M:N.",
+      "why": {
+        "A": "Correct: both sides total in 1:1, so the two can be merged.",
+        "B": "A 1:1 relationship never needs a junction table.",
+        "C": "Without UNIQUE, one car could get many engines, breaking 1:1.",
+        "D": "Engines have their own engine_no, so Engine is not weak; power is not a key."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An Order entity has total_amount, which is always the sum of quantity x price over its order lines. How should total_amount be drawn in Chen notation?",
+      "options": {
+        "A": "As a double oval, since it adds up many values",
+        "B": "As a dashed oval, since it is a derived attribute",
+        "C": "As an underlined oval, since it identifies the order",
+        "D": "As a separate entity linked to every OrderLine"
+      },
+      "answer": "B",
+      "explanation": "total_amount can always be computed from the order lines, so it is derived and drawn with a dashed oval. Being calculated from many lines does not make it multivalued: each order still has one total.",
+      "why": {
+        "A": "Each order has one total; summing many lines does not make it multivalued.",
+        "B": "Correct: computed from other data, so derived (dashed).",
+        "C": "Two orders can have the same total, so it is not a key.",
+        "D": "One number with no attributes of its own does not need to be an entity."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "The multivalued attribute skills was mapped to EmployeeSkill(emp_id, skill). Employee: (1,'Ali'), (2,'Sara'), (3,'Omar'). EmployeeSkill: (1,'SQL'), (1,'Python'), (2,'Java'), (3,'SQL'), (3,'Excel'), (3,'Java'). What does this SQL query return?",
+      "code": "SELECT e.name\nFROM Employee e JOIN EmployeeSkill s ON s.emp_id = e.emp_id\nGROUP BY e.emp_id, e.name\nHAVING COUNT(*) >= 2\nORDER BY e.name;",
+      "lang": "sql",
+      "options": {
+        "A": "Omar only",
+        "B": "Ali, Sara and Omar",
+        "C": "Ali and Omar",
+        "D": "Ali only"
+      },
+      "answer": "C",
+      "explanation": "Each skill is one row, so the groups have Ali 2 rows, Sara 1 row and Omar 3 rows. HAVING COUNT(*) >= 2 keeps Ali (2) and Omar (3). Sorted by name: Ali, Omar.",
+      "why": {
+        "A": "Reads >= 2 as > 2; Ali's 2 skills also qualify.",
+        "B": "Sara has only one skill row, so HAVING removes her.",
+        "C": "Correct: Ali has 2 skills and Omar has 3; both are at least 2.",
+        "D": "Omar has 3 skills, which also passes the test."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In the guide's sample data, Zoya's dept_id is NULL and the Sales department has no employees. What does this tell you about Employee works-in Department?",
+      "options": {
+        "A": "Employee has total participation and Department has partial",
+        "B": "Department has total participation and Employee has partial",
+        "C": "The relationship must be M:N because NULLs appear on both sides",
+        "D": "Participation is partial on both sides"
+      },
+      "answer": "D",
+      "explanation": "Total participation would mean every entity takes part. Zoya works in no department, so Employee's participation is partial. Sales has no employees, so Department's participation is partial too. Cardinality (1:N) is not changed by this.",
+      "why": {
+        "A": "Zoya has no department, so Employee cannot be total.",
+        "B": "Sales has no employees, so Department cannot be total.",
+        "C": "NULLs show optional participation, not many-to-many cardinality.",
+        "D": "Correct: an employee without a department and a department without employees."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "A library diagram has entities Member, Book, Author and Publisher. Book-Author is M:N, Publisher-Book is 1:N, Member borrows Book is M:N with issue_date, Book has a multivalued keywords, Member has a composite address and a derived books_on_loan. How many tables does the standard mapping give?",
+      "options": {
+        "A": "7",
+        "B": "6",
+        "C": "8",
+        "D": "9"
+      },
+      "answer": "A",
+      "explanation": "Entities: Member, Book, Author, Publisher = 4. M:N relationships: Writes and Borrows = 2 more (6). Multivalued keywords = 1 more (7). The 1:N Publishes adds publisher_id to Book, the composite address adds columns and the derived attribute is not stored. Total: 7.",
+      "why": {
+        "A": "Correct: 4 entities + 2 M:N + 1 multivalued = 7.",
+        "B": "Forgets the table for the multivalued keywords.",
+        "C": "Gives the 1:N Publisher-Book its own table.",
+        "D": "Also makes tables for the composite address or the derived attribute."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "A company diagram has Employee, Department, Project and weak entity Dependent. Employee works for Department (N:1), an Employee manages a Department (1:1), Employee works on Project (M:N with hours), Department controls Project (1:N), Dependent belongs to Employee, and Department has a multivalued locations. How many tables?",
+      "options": {
+        "A": "5",
+        "B": "6",
+        "C": "8",
+        "D": "7"
+      },
+      "answer": "B",
+      "explanation": "Entities including the weak one: Employee, Department, Project, Dependent = 4. M:N Works_on = 5. Multivalued locations = 6. Works for (N:1), Manages (1:1), Controls (1:N) and the identifying relationship only add foreign keys. Total: 6.",
+      "why": {
+        "A": "Forgets the separate table for the multivalued locations.",
+        "B": "Correct: 4 entity tables + 1 M:N + 1 multivalued = 6.",
+        "C": "Gives Manages and Controls their own tables, but 1:1 and 1:N only add FKs.",
+        "D": "Gives the identifying relationship its own table; it is the FK inside Dependent."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "A ternary relationship Supplies(Supplier, Part, Project) is mapped to Supplies(supplier_id, part_id, project_id). A business rule says each project gets a given part from only one supplier. What is the smallest correct primary key?",
+      "options": {
+        "A": "(supplier_id, part_id, project_id)",
+        "B": "(supplier_id, project_id)",
+        "C": "(part_id, project_id)",
+        "D": "(supplier_id, part_id)"
+      },
+      "answer": "C",
+      "explanation": "The rule means a (part, project) pair fixes the supplier, so that pair can never appear twice. It is therefore unique on its own, and adding supplier_id would make the key bigger than needed. Without the rule, all three ids would be the key.",
+      "why": {
+        "A": "Unique, but not smallest; the rule lets supplier_id be dropped.",
+        "B": "One supplier can send several parts to the same project, so this pair repeats.",
+        "C": "Correct: (part, project) decides the supplier, so the pair is unique.",
+        "D": "One supplier can send the same part to several projects, so this pair repeats."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Teacher teaches Course is M:N with attribute semester, mapped to Teaches(teacher_id, course_id, semester) with PRIMARY KEY (teacher_id, course_id). A teacher teaches DB in Fall 2025 and again in Fall 2026. What happens?",
+      "options": {
+        "A": "Both rows are stored, since the semesters are different",
+        "B": "The first row is silently replaced by the second one",
+        "C": "The second row is stored, but its semester becomes NULL",
+        "D": "The second offering is rejected; semester must join the key"
+      },
+      "answer": "D",
+      "explanation": "The key (teacher_id, course_id) allows each teacher-course pair once. The Fall 2026 row has the same pair as the Fall 2025 row, so the insert breaks the key. If repeats over time must be kept, semester must be part of the key: (teacher_id, course_id, semester).",
+      "why": {
+        "A": "A different non-key column does not make the key unique.",
+        "B": "A key violation rejects the insert; it does not overwrite the old row.",
+        "C": "The DBMS rejects the row; it does not change the value to NULL.",
+        "D": "Correct: the same (teacher, course) pair cannot appear twice."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This SQL is meant to map the M:N relationship Student enrols in Course. What is wrong with it?",
+      "code": "CREATE TABLE Enrolment (\n    roll_no   INT PRIMARY KEY REFERENCES Student(roll_no),\n    course_id INT REFERENCES Course(course_id),\n    grade     CHAR(2)\n);",
+      "lang": "sql",
+      "options": {
+        "A": "Each student can then be enrolled in only one course",
+        "B": "Each course can then have only one enrolled student",
+        "C": "grade must be part of the primary key as well",
+        "D": "Foreign keys are not allowed in a junction table"
+      },
+      "answer": "A",
+      "explanation": "With roll_no alone as the key, each student can appear in only one row, which turns the relationship into N:1 (many students, one course each). The key of an M:N junction table must be the pair: PRIMARY KEY (roll_no, course_id).",
+      "why": {
+        "A": "Correct: roll_no alone can appear only once.",
+        "B": "course_id is not a key here, so it may repeat; the limit is on students.",
+        "C": "grade is a relationship attribute; it does not belong in the key.",
+        "D": "A junction table is made of foreign keys; they are required, not forbidden."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This SQL is meant to map the weak entity Dependent of Employee. What is the design error?",
+      "code": "CREATE TABLE Dependent (\n    dep_name VARCHAR(50) PRIMARY KEY,\n    emp_id   INT REFERENCES Employee(emp_id),\n    age      INT\n);",
+      "lang": "sql",
+      "options": {
+        "A": "One employee can then have only one dependent in total",
+        "B": "Two employees cannot both have a dependent named Ali",
+        "C": "emp_id must not be a foreign key in a weak entity",
+        "D": "age should be the partial key instead of dep_name"
+      },
+      "answer": "B",
+      "explanation": "dep_name is only a partial key: it is unique among one employee's dependents, not across the company. As the full primary key, it blocks a second dependent called Ali for any employee. The correct key is PRIMARY KEY (emp_id, dep_name).",
+      "why": {
+        "A": "emp_id is not a key here, so one employee may have many dependents with different names.",
+        "B": "Correct: the partial key alone repeats across owners.",
+        "C": "The owner's key must be a foreign key; that is how the weak entity is identified.",
+        "D": "Ages repeat even more than names; the key must still include emp_id."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Person is specialised (overlapping) into Student and Employee. A designer maps it to Person(id, name, type, roll_no, salary) where type is 'S' or 'E'. Why is this design weak?",
+      "options": {
+        "A": "Overlapping specialisation cannot be mapped to tables",
+        "B": "It needs a join to read a student's name and roll_no",
+        "C": "One type value cannot record a person who is both",
+        "D": "The id column can no longer be the primary key"
+      },
+      "answer": "C",
+      "explanation": "Overlapping means one person may be a student and an employee at the same time. A single type column holds one value, so a teaching assistant cannot be marked as both. Use one flag per sub-class (is_student, is_employee) or a table per class.",
+      "why": {
+        "A": "It can be mapped, for example with flags or a table per class.",
+        "B": "One table needs no join; that is a cost of table-per-class.",
+        "C": "Correct: a single code cannot say 'both'.",
+        "D": "Each person still has one row, so id stays a valid key."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Vehicle(reg_no, make) is specialised into Car(seats) and Truck(load). A designer maps it to only two tables, Car(reg_no, make, seats) and Truck(reg_no, make, load), with no Vehicle table. When does this option fail?",
+      "options": {
+        "A": "When the specialisation is disjoint: no car may also be a truck",
+        "B": "When make is a composite attribute with several parts",
+        "C": "When Car and Truck have different numbers of attributes",
+        "D": "When it is partial: a vehicle in neither class has no table"
+      },
+      "answer": "D",
+      "explanation": "With no super-class table, every vehicle must be stored in a sub-class table. If the specialisation is partial, a vehicle that is neither a car nor a truck (a bus) has nowhere to go. The option needs total specialisation, and overlapping would also store shared attributes twice.",
+      "why": {
+        "A": "Disjoint is the easy case for this option; each vehicle is stored once.",
+        "B": "Composite attributes just become columns in each table.",
+        "C": "Sub-classes may have any number of their own attributes.",
+        "D": "Correct: a vehicle in no sub-class cannot be stored."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Employee(emp_id, name, manager_id) holds (1,'Ayesha',NULL), (2,'Bilal',1), (3,'Hamza',1), (4,'Noor',2), (5,'Zain',1). What does this SQL query return?",
+      "code": "SELECT m.name, COUNT(*)\nFROM Employee e JOIN Employee m ON e.manager_id = m.emp_id\nGROUP BY m.emp_id, m.name\nORDER BY m.emp_id;",
+      "lang": "sql",
+      "options": {
+        "A": "Ayesha 3, Bilal 1",
+        "B": "Ayesha 4, Bilal 1",
+        "C": "Ayesha 3, Bilal 1, Hamza 0, Noor 0, Zain 0",
+        "D": "Bilal 1, Hamza 1, Noor 1, Zain 1"
+      },
+      "answer": "A",
+      "explanation": "The self-join pairs each employee e with their manager m. Bilal, Hamza and Zain point to Ayesha (3 rows); Noor points to Bilal (1 row). Grouping by the manager counts direct reports only, and managers with no reports produce no join rows.",
+      "why": {
+        "A": "Correct: Ayesha has 3 direct reports and Bilal has 1.",
+        "B": "Counts Noor under Ayesha too; the join only follows one level of manager_id.",
+        "C": "An inner join gives no rows for employees who manage nobody.",
+        "D": "Groups by the employee instead of by the manager m."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Enrolment(roll_no, course_id) holds (1,10), (1,20), (2,10), (3,10), (3,20), (3,30). What does this SQL query return?",
+      "code": "SELECT COUNT(*), COUNT(DISTINCT roll_no), COUNT(DISTINCT course_id)\nFROM Enrolment;",
+      "lang": "sql",
+      "options": {
+        "A": "3, 3, 3",
+        "B": "6, 3, 3",
+        "C": "6, 6, 6",
+        "D": "6, 3, 6"
+      },
+      "answer": "B",
+      "explanation": "A junction table has one row per pair, so there are 6 rows. Those rows mention 3 different students (1, 2, 3) and 3 different courses (10, 20, 30). Students and courses repeat across rows, which is exactly how M:N is stored.",
+      "why": {
+        "A": "COUNT(*) counts rows (pairs), not students.",
+        "B": "Correct: 6 pairs, 3 students, 3 courses.",
+        "C": "DISTINCT removes the repeated students and courses.",
+        "D": "Course ids repeat too (10 appears three times), so only 3 are distinct."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "The real supplies are (S1,P1,J2), (S1,P2,J1), (S2,P1,J1). A designer stored them as three binary tables: SupplierPart {S1-P1, S1-P2, S2-P1}, PartProject {P1-J2, P2-J1, P1-J1}, SupplierProject {S1-J2, S1-J1, S2-J1}. How many triples does this SQL query return?",
+      "code": "SELECT COUNT(*)\nFROM SupplierPart sp\nJOIN PartProject pj ON pj.part = sp.part\nJOIN SupplierProject sj ON sj.supplier = sp.supplier AND sj.project = pj.project;",
+      "lang": "sql",
+      "options": {
+        "A": "3",
+        "B": "9",
+        "C": "4",
+        "D": "2"
+      },
+      "answer": "C",
+      "explanation": "Check every candidate: (S1,P1,J2), (S1,P2,J1) and (S2,P1,J1) pass all three tables, but so does (S1,P1,J1): S1-P1, P1-J1 and S1-J1 all exist. (S2,P1,J2) fails because S2-J2 is missing. So 4 triples come back, one of them false. This is why a ternary relationship needs one table with all three keys.",
+      "why": {
+        "A": "Assumes the pair tables rebuild the facts exactly; they add a false triple.",
+        "B": "3 x 3 is a full cross product; the join conditions remove most of it.",
+        "C": "Correct: the 3 real triples plus the false (S1,P1,J1).",
+        "D": "All 3 real triples still pass every condition, so at least 3 come back."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "To save a table, a designer stores grade as a column of Student instead of in an Enrolment table for the M:N Student-Course relationship. What is the consequence?",
+      "options": {
+        "A": "Every course must now give the same grade to all students",
+        "B": "Students can no longer be stored without any courses",
+        "C": "The Course table now needs a grade column as well",
+        "D": "A student can then have only one grade for all courses"
+      },
+      "answer": "D",
+      "explanation": "A column in Student holds one value per student. But a grade belongs to a student in a particular course, and a student takes many courses. Putting grade in Student keeps only one grade per student, so the other grades are lost. It belongs in the junction table keyed by (roll_no, course_id).",
+      "why": {
+        "A": "The column is in Student, so the limit is per student, not per course.",
+        "B": "A NULL grade would still allow a student without courses.",
+        "C": "Adding grade to Course has the same flaw for courses; it fixes nothing.",
+        "D": "Correct: one column per student row means one grade per student."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A car rental database must keep the full rental history. At any moment a car is rented by at most one customer, but over the years many customers rent each car. What cardinality should Customer rents Car have?",
+      "options": {
+        "A": "M:N, with the rental dates stored on the relationship",
+        "B": "1:N, since a car has only one renter at a time",
+        "C": "1:1, since one customer drives one car at a time",
+        "D": "N:1, since many customers share a car at once"
+      },
+      "answer": "A",
+      "explanation": "Cardinality is judged over all the data the database keeps. With history, one car is linked to many customers and one customer to many cars over time, so it is M:N. The dates go on the relationship (or a Rental entity), and the 'one at a time' rule is checked with the dates.",
+      "why": {
+        "A": "Correct: over the stored history both sides are many.",
+        "B": "Looks only at one moment; the history links a car to many customers.",
+        "C": "Also looks at one moment, and ignores repeat rentals.",
+        "D": "Customers do not share a car at once; they share it over time, which needs M:N."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "medium",
+      "stem": "Course has a prerequisite relationship with itself: a course can have many prerequisites and be a prerequisite of many courses. How is this mapped?",
+      "options": {
+        "A": "A column prereq_id in Course pointing back to Course",
+        "B": "A new table Prerequisite(course_id, prereq_id)",
+        "C": "Two tables, CourseA and CourseB, joined by a foreign key",
+        "D": "A multivalued attribute prereqs stored as a list in Course"
+      },
+      "answer": "B",
+      "explanation": "It is a unary relationship with M:N cardinality. Like any M:N, it needs a new table with one row per pair; here both columns refer to the same Course table. A single prereq_id column would allow only one prerequisite per course (that is the 1:N case).",
+      "why": {
+        "A": "One column allows only one prerequisite per course; that fits 1:N only.",
+        "B": "Correct: an M:N unary relationship needs its own table.",
+        "C": "Splitting the same entity into two tables duplicates every course.",
+        "D": "A list in one cell is not atomic; multivalued data needs rows in a table."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Course: (1,'PF'), (2,'OOP'), (3,'DS'), (4,'DB'). Prerequisite(course_id, prereq_id): (2,1), (3,2), (4,3), (4,1). What does this SQL query return?",
+      "code": "SELECT p.title\nFROM Prerequisite r\nJOIN Course c ON c.course_id = r.course_id\nJOIN Course p ON p.course_id = r.prereq_id\nWHERE c.title = 'DB'\nORDER BY p.title;",
+      "lang": "sql",
+      "options": {
+        "A": "DS only",
+        "B": "DS, OOP and PF",
+        "C": "DS and PF",
+        "D": "OOP and PF"
+      },
+      "answer": "C",
+      "explanation": "Course appears twice: c is the course and p is its prerequisite. The rows for DB (id 4) are (4,3) and (4,1), so p is DS and PF. The join follows only direct links, so OOP (a prerequisite of DS) is not included. Sorted: DS, PF.",
+      "why": {
+        "A": "Stops at the first row, as if each course had one prerequisite.",
+        "B": "Follows the chain DB to DS to OOP; one join only gives direct prerequisites.",
+        "C": "Correct: DB's two rows point to DS and PF.",
+        "D": "OOP is a prerequisite of DS, not of DB."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A company has 1000 employees and 20 company cars. Each car is given to at most one employee and each employee gets at most one car (1:1, partial on both sides). If the FK is put in Employee instead of Car, how many NULLs does Employee hold at minimum?",
+      "options": {
+        "A": "20",
+        "B": "0",
+        "C": "1000",
+        "D": "980"
+      },
+      "answer": "D",
+      "explanation": "With the FK car_id in Employee, only employees who have a car get a value. At most 20 employees have a car, so at least 1000 - 20 = 980 rows hold NULL. Putting emp_id (UNIQUE) in Car instead gives at most 20 NULLs, so Car is the better side.",
+      "why": {
+        "A": "20 is the number of cars; it counts filled values, not NULLs.",
+        "B": "Most employees have no car, so their FK must be NULL.",
+        "C": "The 20 employees who have cars hold a value, not NULL.",
+        "D": "Correct: 1000 rows minus at most 20 filled = 980 NULLs."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "data management and SQL",
+      "difficulty": "hard",
+      "stem": "Flight has the composite key (airline_code, flight_no). FlightLeg is a weak entity of Flight with partial key leg_no. How many columns make up the primary key of the FlightLeg table?",
+      "options": {
+        "A": "3",
+        "B": "2",
+        "C": "1",
+        "D": "4"
+      },
+      "answer": "A",
+      "explanation": "A weak entity's key is the owner's full key plus its partial key. The owner's key already has two columns (airline_code, flight_no), and leg_no adds one, so the key is (airline_code, flight_no, leg_no): 3 columns.",
+      "why": {
+        "A": "Correct: 2 owner key columns + 1 partial key.",
+        "B": "Uses only one column of the owner's key, which is not unique on its own.",
+        "C": "leg_no alone repeats in every flight, so it cannot be the key.",
+        "D": "Counts a surrogate id as well; no extra column is needed."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A designer stores num_students in the Course table, although it can always be counted from the Enrolment table. What is the main risk?",
+      "options": {
+        "A": "Course can no longer be linked to Enrolment by a foreign key",
+        "B": "It can disagree with Enrolment if it is not updated on every change",
+        "C": "Enrolment rows would then have to repeat num_students too",
+        "D": "COUNT can no longer be used on the Enrolment table later"
+      },
+      "answer": "B",
+      "explanation": "num_students is a derived attribute. Storing it means every enrol and drop must also update Course; if one update is missed, the stored number is wrong. That is why derived values are usually computed, or kept in step by a trigger or a clear rule.",
+      "why": {
+        "A": "Storing an extra column does not affect foreign keys.",
+        "B": "Correct: a stored derived value can go out of date.",
+        "C": "Enrolment keeps its own rows; nothing forces it to copy the count.",
+        "D": "COUNT still works on Enrolment; the stored copy is simply extra."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "The M:N relationship Student enrols in Course is redrawn with Enrolment as an entity of its own (an associative entity). Which relationships replace the M:N?",
+      "options": {
+        "A": "Student M:N Enrolment and Course M:N Enrolment",
+        "B": "Student 1:1 Enrolment and Course 1:1 Enrolment",
+        "C": "Student 1:N Enrolment and Course 1:N Enrolment",
+        "D": "Enrolment 1:N Student and Enrolment 1:N Course"
+      },
+      "answer": "C",
+      "explanation": "Each Enrolment is one student-course pair. A student has many enrolments but each enrolment has one student, which is 1:N with Enrolment on the N side; the same holds for Course. This is exactly the junction table from the mapping, with two foreign keys.",
+      "why": {
+        "A": "Each enrolment row belongs to one student and one course, not many.",
+        "B": "A student has many enrolments, so it is not 1:1.",
+        "C": "Correct: Enrolment is on the many side of two 1:N links.",
+        "D": "The sides are reversed: one enrolment cannot have many students."
+      },
+      "topic": "ER modelling"
+    },
+    {
+      "id": "s04-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A Customer entity has the attribute city, and each city also has a province, population and area code that must be stored. What is the better ER design?",
+      "options": {
+        "A": "Keep city in Customer and add province, population and area_code beside it",
+        "B": "Make city a multivalued attribute of Customer with double oval",
+        "C": "Make City a weak entity identified by Customer's key",
+        "D": "Make City an entity with its own attributes, linked to Customer by N:1"
+      },
+      "answer": "D",
+      "explanation": "When a noun has attributes of its own, it should be an entity. Keeping the city details in Customer would repeat Lahore's province and population in every Lahore customer's row. A City entity linked N:1 (many customers, one city) stores each city's facts once.",
+      "why": {
+        "A": "Repeats the same city facts in every customer row (redundancy).",
+        "B": "Each customer lives in one city; the problem is the extra facts, not many values.",
+        "C": "Cities exist on their own and have their own names; they do not depend on a customer.",
+        "D": "Correct: City has its own attributes, so it becomes an entity."
+      },
+      "topic": "ER modelling"
+    }
+  ]
+}

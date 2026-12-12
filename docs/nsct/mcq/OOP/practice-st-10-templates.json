@@ -1,0 +1,1538 @@
+{
+  "course": "OOP",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s10-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "template <typename T>\nT twice(T x) { return x + x; }\n\nint main() {\n    cout << twice(5) << \" \" << twice(2.5) << \" \" << twice(string(\"ab\"));\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "10 5 abab",
+        "B": "10 5.0 abab",
+        "C": "10 4 abab",
+        "D": "It does not compile"
+      },
+      "answer": "A",
+      "explanation": "The compiler makes one version of twice for each argument type. twice(5) uses T = int: 5 + 5 = 10. twice(2.5) uses T = double: 2.5 + 2.5 = 5.0, and cout prints the double 5.0 as 5. twice(string(\"ab\")) uses T = string, and + on strings joins them: \"abab\".",
+      "why": {
+        "A": "Correct: int gives 10, double gives 5.0 (printed as 5), string gives abab.",
+        "B": "cout prints the double 5.0 as 5 by default; it does not add .0.",
+        "C": "T is deduced as double from 2.5, so nothing is truncated to an int.",
+        "D": "string supports +, so twice<string> is a valid instantiation."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In a C++ template header, what is the difference between template <typename T> and template <class T>?",
+      "options": {
+        "A": "class T accepts only class types, so T cannot be int",
+        "B": "None; both declare a type parameter T",
+        "C": "typename T is checked at run time, class T at compile time",
+        "D": "class T makes every member of T public inside the template"
+      },
+      "answer": "B",
+      "explanation": "In a template parameter list the keywords typename and class are interchangeable. Both say 'T stands for some type', and that type can be a built-in type such as int or a user class such as Student. All template checking happens at compile time either way.",
+      "why": {
+        "A": "The word class is misleading: template <class T> still works with int, double or char.",
+        "B": "Correct: the two keywords mean exactly the same thing here.",
+        "C": "Neither keyword involves run-time checks; templates are instantiated at compile time.",
+        "D": "Access rules (public/private) of T are not changed by how the parameter is declared."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "template <typename T>\nT maxOf(T a, T b) { return (a > b) ? a : b; }\n\nint main() { cout << maxOf<double>(3, 2.5); }",
+      "lang": "cpp",
+      "options": {
+        "A": "3.0",
+        "B": "2.5",
+        "C": "3",
+        "D": "It does not compile"
+      },
+      "answer": "C",
+      "explanation": "maxOf(3, 2.5) alone would fail, because T cannot be both int and double. Writing maxOf<double> fixes T as double, so no deduction is needed: 3 is converted to 3.0 and 2.5 stays 2.5. 3.0 > 2.5, so 3.0 is returned, and cout prints it as 3.",
+      "why": {
+        "A": "cout does not show a trailing .0 for a whole-valued double unless asked to.",
+        "B": "2.5 is the smaller value; the template returns the larger one.",
+        "C": "Correct: T is double, 3.0 is larger, and cout prints 3.0 as 3.",
+        "D": "The explicit <double> removes the int/double deduction conflict, so it compiles."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "std::pair is a class template from the STL. What does this C++ code print?",
+      "code": "pair<string, int> p = {\"Ali\", 21};\np.second += 1;\ncout << p.first << \" \" << p.second;",
+      "lang": "cpp",
+      "options": {
+        "A": "Ali 21",
+        "B": "22 Ali",
+        "C": "Ali 211",
+        "D": "Ali 22"
+      },
+      "answer": "D",
+      "explanation": "pair<string, int> has two members: first (a string) and second (an int). p.first is \"Ali\" and p.second starts at 21. p.second += 1 makes it 22. Printing first then second gives Ali 22.",
+      "why": {
+        "A": "p.second += 1 changes the pair's own member, so 21 becomes 22.",
+        "B": "first is the string and second is the int, in the order given in pair<string, int>.",
+        "C": "second is an int, so += 1 adds 1; it does not append the character 1.",
+        "D": "Correct: second is the int 21, and += 1 makes it 22."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which marked line of this C++ code fails to compile?",
+      "code": "template <typename T>\nclass Box {\n    T v;\npublic:\n    Box(T x) : v(x) {}\n    T get() const { return v; }\n};\n\nint main() {\n    Box<int> a(1);        // line A\n    Box<string> b(\"hi\");  // line B\n    Box c;                // line C\n    Box<double> d(2);     // line D\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Line C",
+        "B": "Line B",
+        "C": "Line D",
+        "D": "Line A"
+      },
+      "answer": "A",
+      "explanation": "A class template needs its type argument. Line C gives no type and no constructor argument, so the compiler cannot know what T is (and Box has no default constructor anyway). Line B converts \"hi\" to a string, line D converts 2 to 2.0, and line A is the normal case.",
+      "why": {
+        "A": "Correct: Box c; gives the compiler no way to know T, and there is no default constructor.",
+        "B": "\"hi\" converts to std::string, so Box<string> b(\"hi\") is fine.",
+        "C": "The int 2 converts to the double 2.0 for Box<double>, so this compiles.",
+        "D": "Box<int> a(1) names the type and passes a matching int; it is the normal use."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "set<int> s = {5, 1, 5, 3, 1};\ncout << s.size() << \":\";\nfor (int x : s) cout << \" \" << x;",
+      "lang": "cpp",
+      "options": {
+        "A": "5: 5 1 5 3 1",
+        "B": "3: 1 3 5",
+        "C": "3: 5 1 3",
+        "D": "5: 1 1 3 5 5"
+      },
+      "answer": "B",
+      "explanation": "A set keeps only unique keys and stores them sorted (it is a balanced binary search tree). The duplicates 5 and 1 are dropped, leaving {1, 3, 5}, so size() is 3, and a range-for visits the keys in increasing order: 1 3 5.",
+      "why": {
+        "A": "That is how a vector would behave; a set drops duplicates and sorts.",
+        "B": "Correct: duplicates are removed and the keys are visited in sorted order.",
+        "C": "A set does not keep insertion order; it keeps keys sorted.",
+        "D": "Sorting is right, but a set never stores the same key twice (multiset would)."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "priority_queue<int> pq;\nfor (int x : {4, 9, 2, 7}) pq.push(x);\ncout << pq.top() << \" \";\npq.pop();\ncout << pq.top();",
+      "lang": "cpp",
+      "options": {
+        "A": "4 9",
+        "B": "2 4",
+        "C": "9 7",
+        "D": "7 2"
+      },
+      "answer": "C",
+      "explanation": "By default priority_queue is a max heap: top() is always the largest element. After pushing 4, 9, 2, 7 the top is 9. pop() removes 9, and the new largest is 7.",
+      "why": {
+        "A": "That is first-in first-out order, which is std::queue, not priority_queue.",
+        "B": "That is a min heap; you need greater<int> as the comparator to get it.",
+        "C": "Correct: the largest (9) comes out first, then the next largest (7).",
+        "D": "That is last-in first-out order, which is std::stack."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A program stores each student's roll number with their marks. Roll numbers are unique and must be printed in increasing order. Which STL container fits best?",
+      "options": {
+        "A": "vector<int>",
+        "B": "unordered_map<int, int>",
+        "C": "priority_queue<int>",
+        "D": "map<int, int>"
+      },
+      "answer": "D",
+      "explanation": "We need key -> value pairs (roll number -> marks), unique keys, and keys in sorted order. std::map is a balanced BST keyed on the roll number, so it gives all three. Iterating it visits roll numbers in increasing order.",
+      "why": {
+        "A": "A vector holds one value per slot and does not keep keys unique or sorted.",
+        "B": "unordered_map gives fast lookup but iterates in no particular order.",
+        "C": "A priority_queue only gives the largest item; it cannot store marks per roll number or list all in order.",
+        "D": "Correct: map stores unique keys with values and keeps the keys sorted."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "template <int N>\nint times(int x) { return x * N; }\n\nint main() { cout << times<3>(5) << \" \" << times<2>(1); }",
+      "lang": "cpp",
+      "options": {
+        "A": "15 2",
+        "B": "8 3",
+        "C": "5 1",
+        "D": "It does not compile"
+      },
+      "answer": "A",
+      "explanation": "N is a non-type template parameter: a constant value fixed at compile time. times<3> is a function that returns x * 3, so times<3>(5) = 15. times<2> returns x * 2, so times<2>(1) = 2.",
+      "why": {
+        "A": "Correct: 5 x 3 = 15 and 1 x 2 = 2.",
+        "B": "The body multiplies by N; it does not add N (5 + 3, 1 + 2).",
+        "C": "N is used in the body, so the result changes with N.",
+        "D": "Function templates can have non-type parameters such as int N."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "void show(int) { cout << \"normal \"; }\n\ntemplate <typename T>\nvoid show(T) { cout << \"template \"; }\n\nint main() { show(5); show(5.0); }",
+      "lang": "cpp",
+      "options": {
+        "A": "template template",
+        "B": "normal template",
+        "C": "normal normal",
+        "D": "It does not compile"
+      },
+      "answer": "B",
+      "explanation": "For show(5) both the normal function show(int) and the template (with T = int) are exact matches. When they tie, C++ prefers the normal function, so it prints normal. For show(5.0) the template gives an exact match with T = double, while show(int) would need a conversion, so the template wins.",
+      "why": {
+        "A": "On an exact tie the non-template function is preferred, so show(5) prints normal.",
+        "B": "Correct: the normal function wins the tie for 5; the template is the better match for 5.0.",
+        "C": "show(int) would need a double-to-int conversion; the template matches 5.0 exactly.",
+        "D": "A normal function and a template with the same name can overload each other."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A student says: 'Like virtual functions, a C++ template picks the right version while the program is running.' Which correction is right?",
+      "options": {
+        "A": "Templates use a vtable that is built when the program starts",
+        "B": "The linker picks the version by comparing types at link time",
+        "C": "Each version is made and picked at compile time",
+        "D": "It is right; the type of T is checked on every call"
+      },
+      "answer": "C",
+      "explanation": "Templates are static polymorphism. When the compiler sees maxOf(3, 7) it creates maxOf<int> and calls it directly, so there is no run-time lookup. Virtual functions are dynamic polymorphism: the version is chosen at run time through the vtable.",
+      "why": {
+        "A": "vtables belong to virtual functions; template calls are direct calls.",
+        "B": "The compiler, not the linker, decides which instantiation each call uses.",
+        "C": "Correct: instantiation and the choice of version both happen at compile time.",
+        "D": "No type check happens at run time; T is fixed when the code is compiled."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "stack<int> st;\nst.push(1); st.push(2); st.push(3);\nst.pop();\ncout << st.top() << \" \" << st.size();",
+      "lang": "cpp",
+      "options": {
+        "A": "1 2",
+        "B": "3 3",
+        "C": "2 3",
+        "D": "2 2"
+      },
+      "answer": "D",
+      "explanation": "stack is last-in first-out. After pushing 1, 2, 3 the top is 3. pop() removes 3, so the top becomes 2 and two elements (1 and 2) are left.",
+      "why": {
+        "A": "1 would be on top only for a queue (first-in first-out).",
+        "B": "pop() removes the top element, so 3 is gone and the size drops.",
+        "C": "pop() reduces the size; only 2 elements remain.",
+        "D": "Correct: 3 is removed, 2 is now on top, and the size is 2."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "queue<string> q;\nq.push(\"a\"); q.push(\"b\"); q.push(\"c\");\nq.pop();\ncout << q.front() << \" \" << q.back();",
+      "lang": "cpp",
+      "options": {
+        "A": "b c",
+        "B": "a b",
+        "C": "c b",
+        "D": "a c"
+      },
+      "answer": "A",
+      "explanation": "queue is first-in first-out. pop() removes the oldest element, \"a\". The front is now \"b\" and the back (newest) is still \"c\".",
+      "why": {
+        "A": "Correct: a leaves first, so b is at the front and c at the back.",
+        "B": "This treats pop() as removing the newest item, which is stack behaviour.",
+        "C": "front() is the oldest remaining item (b) and back() the newest (c), not the reverse.",
+        "D": "a has already been removed by pop()."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "What does this C++ code print?",
+      "code": "vector<int> v = {4, 1, 3};\nsort(v.begin(), v.end());\nreverse(v.begin(), v.end());\nfor (int x : v) cout << x << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "1 3 4",
+        "B": "4 3 1",
+        "C": "3 1 4",
+        "D": "4 1 3"
+      },
+      "answer": "B",
+      "explanation": "sort puts the vector in increasing order: 1 3 4. reverse then flips the whole range: 4 3 1. Both are generic STL algorithms that work through the iterators begin() and end().",
+      "why": {
+        "A": "That is only the sorted order; reverse then flips it.",
+        "B": "Correct: sorted to 1 3 4, then reversed to 4 3 1.",
+        "C": "That is the original vector reversed without sorting first.",
+        "D": "That is the original order; both algorithms change the vector in place."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Class template Stack<T> declares void push(T x); inside the class. Which C++ definition outside the class is correct?",
+      "options": {
+        "A": "void Stack<T>::push(T x) { data[++top] = x; }",
+        "B": "template <typename T> void Stack::push(T x) { data[++top] = x; }",
+        "C": "template <typename T> void Stack<T>::push(T x) { data[++top] = x; }",
+        "D": "template <typename T> void Stack<T>::push<T>(T x) { data[++top] = x; }"
+      },
+      "answer": "C",
+      "explanation": "Outside the class, two things must be repeated: the template header template <typename T>, so the compiler knows what T is, and the full class name Stack<T>, because Stack alone is a template, not a class. push itself is an ordinary member, so it takes no <T> of its own.",
+      "why": {
+        "A": "Without the template header, T is an unknown name here.",
+        "B": "Stack on its own is a template name; the class is Stack<T>.",
+        "C": "Correct: it repeats the template header and names the class as Stack<T>.",
+        "D": "push is not a member template, so push<T> is wrong."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "List<String> a = new ArrayList<>();\nList<Integer> b = new ArrayList<>();\nSystem.out.println(a.getClass() == b.getClass());",
+      "lang": "java",
+      "options": {
+        "A": "false",
+        "B": "It does not compile",
+        "C": "It throws ClassCastException",
+        "D": "true"
+      },
+      "answer": "D",
+      "explanation": "Java generics use type erasure: the type argument is checked by the compiler and then removed. At run time both objects are just ArrayList, so getClass() returns the same Class object and the comparison is true. In C++, vector<string> and vector<int> would be two different classes.",
+      "why": {
+        "A": "false is the C++ way of thinking, where each type argument gives a separate class.",
+        "B": "Comparing two Class objects with == is legal Java.",
+        "C": "Nothing is cast here, so no ClassCastException can happen.",
+        "D": "Correct: after erasure both are plain ArrayList objects."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "map<string, int> m;\nint v = m[\"x\"];\ncout << v << \" \" << m.size();",
+      "lang": "cpp",
+      "options": {
+        "A": "0 1",
+        "B": "0 0",
+        "C": "It throws out_of_range",
+        "D": "1 1"
+      },
+      "answer": "A",
+      "explanation": "map::operator[] never fails: if the key is missing, it inserts it with a value-initialised value (0 for int) and returns that. So v is 0, and the map now holds one entry, \"x\" -> 0. To look up without inserting, use find() or count().",
+      "why": {
+        "A": "Correct: reading m[\"x\"] inserts the key with value 0.",
+        "B": "operator[] inserts the missing key, so the size becomes 1.",
+        "C": "m.at(\"x\") would throw out_of_range; operator[] inserts instead.",
+        "D": "The new value is value-initialised to 0, not 1."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A C++ struct Point has int members x and y and no operators. sort(pts.begin(), pts.end()) on a vector<Point> fails to compile. Which change fixes it?",
+      "options": {
+        "A": "Add a default constructor and a copy constructor to Point",
+        "B": "Define operator< for Point, or pass sort a comparator",
+        "C": "Make x and y private and add getter functions",
+        "D": "Write the call as sort<Point>(pts.begin(), pts.end())"
+      },
+      "answer": "B",
+      "explanation": "sort is a template that compares elements with <. A template only compiles for types that support the operations its body uses, and Point has no <. Giving Point an operator< (or passing a comparison function as the third argument) supplies the missing operation.",
+      "why": {
+        "A": "Point already gets these from the compiler; the missing piece is the < comparison.",
+        "B": "Correct: sort needs a way to compare two Points.",
+        "C": "Access control does not help; sort still has no way to compare Points.",
+        "D": "sort's template parameter is the iterator type, not Point, and the comparison is still missing."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Python has no templates; any function works with any type that supports the operations it uses. What does this Python code print?",
+      "code": "def add(a, b):\n    return a + b\n\nprint(add(1, 2), add(\"a\", \"b\"), add([1], [2]))",
+      "lang": "python",
+      "options": {
+        "A": "3 ab [3]",
+        "B": "3 a b [1] [2]",
+        "C": "3 ab [1, 2]",
+        "D": "TypeError: add needs type hints"
+      },
+      "answer": "C",
+      "explanation": "Python uses duck typing: add simply runs a + b on whatever it receives. 1 + 2 = 3, \"a\" + \"b\" = \"ab\", and [1] + [2] joins the lists into [1, 2]. print separates its arguments with spaces.",
+      "why": {
+        "A": "+ on lists joins them; it does not add the elements together.",
+        "B": "+ joins the strings and the lists into single values before printing.",
+        "C": "Correct: each + does what that type defines: add, join strings, join lists.",
+        "D": "Python needs no type hints; the function works for any type with +."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "std::find(c.begin(), c.end(), 9) works on a vector, a list or a deque without change. Which STL part is find, and what lets it work on all three?",
+      "options": {
+        "A": "A container; each container keeps its own copy of find",
+        "B": "An iterator; it is a pointer type that only vectors provide",
+        "C": "An adapter; it wraps a container the way stack wraps deque",
+        "D": "An algorithm; it only uses iterators to reach elements"
+      },
+      "answer": "D",
+      "explanation": "The STL has containers (store data), iterators (walk a container) and algorithms (work on any iterator range). find is an algorithm. It only needs to move an iterator forward and compare *it with 9, and every container provides such iterators, so the same find works for all of them.",
+      "why": {
+        "A": "Containers do not each carry find; one generic find serves them all.",
+        "B": "find uses iterators, but it is an algorithm; every container provides iterators.",
+        "C": "Adapters are stack, queue and priority_queue; find is an algorithm.",
+        "D": "Correct: find is a generic algorithm written only in terms of iterators."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "template <typename T>\nT maxOf(T a, T b) { return (a > b) ? a : b; }\n\nint main() { cout << maxOf<int>(3.9, 2) << \" \" << maxOf<char>(65, 'B'); }",
+      "lang": "cpp",
+      "options": {
+        "A": "3 B",
+        "B": "3.9 B",
+        "C": "4 B",
+        "D": "3 66"
+      },
+      "answer": "A",
+      "explanation": "With maxOf<int>, T is int, so 3.9 is converted to int by truncation: 3. 3 > 2, so 3 is returned. With maxOf<char>, 65 becomes the char 'A' and 'B' is 66, so 'B' is larger and is returned as a char, which cout prints as B.",
+      "why": {
+        "A": "Correct: 3.9 is truncated to 3, and the larger char is 'B'.",
+        "B": "T is int, so 3.9 cannot survive; it becomes 3 before the comparison.",
+        "C": "Converting a double to int truncates; it does not round 3.9 up to 4.",
+        "D": "The return type is char, so cout prints the character B, not its code 66."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "template <typename T, typename U>\nT add(T a, U b) { return a + b; }\n\nint main() { cout << add(1, 2.5) << \" \" << add(2.5, 1); }",
+      "lang": "cpp",
+      "options": {
+        "A": "3.5 3.5",
+        "B": "3 3.5",
+        "C": "3 3",
+        "D": "It does not compile"
+      },
+      "answer": "B",
+      "explanation": "T and U are deduced separately, so mixed types are allowed. In add(1, 2.5), T = int and U = double: 1 + 2.5 = 3.5, but the return type is T (int), so 3.5 is truncated to 3. In add(2.5, 1), T = double, so 3.5 is returned unchanged.",
+      "why": {
+        "A": "The sum is 3.5 both times, but the first call returns int, which drops the .5.",
+        "B": "Correct: the result is converted to T, which is int first and double second.",
+        "C": "In the second call T is double, so 3.5 is returned whole.",
+        "D": "Two type parameters let a and b have different types, so it compiles."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "template <typename T>\nT half(T x) { return x / 2; }\n\nint main() { cout << half(7) << \" \" << half(7.0) << \" \" << half(-7); }",
+      "lang": "cpp",
+      "options": {
+        "A": "3.5 3.5 -3.5",
+        "B": "3 3.5 -4",
+        "C": "3 3.5 -3",
+        "D": "3 3 -3"
+      },
+      "answer": "C",
+      "explanation": "The same source line x / 2 behaves differently in each instantiation. half<int>(7) does integer division: 3. half<double>(7.0) does real division: 3.5. half<int>(-7) truncates toward zero: -3.",
+      "why": {
+        "A": "For T = int, x / 2 is integer division, so the .5 is lost.",
+        "B": "C++ integer division truncates toward zero, so -7 / 2 is -3, not -4.",
+        "C": "Correct: int division for 7 and -7, real division for 7.0.",
+        "D": "7.0 makes T double, so half(7.0) divides as a double and gives 3.5."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "template <typename T> void setV(T x)  { x = 10; }\ntemplate <typename T> void setR(T& x) { x = 10; }\n\nint main() {\n    int a = 5, b = 5;\n    setV(a);\n    setR(b);\n    cout << a << \" \" << b;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "10 10",
+        "B": "5 5",
+        "C": "10 5",
+        "D": "5 10"
+      },
+      "answer": "D",
+      "explanation": "Templates follow the normal parameter rules. setV takes T by value, so it changes a copy and a stays 5. setR takes T& (a reference), so x is another name for b and b becomes 10.",
+      "why": {
+        "A": "setV receives a copy, so the original a is not changed.",
+        "B": "setR takes a reference, so assigning to x changes b.",
+        "C": "The effects are swapped: a is passed by value and b by reference.",
+        "D": "Correct: the by-value version changes a copy; the reference version changes b."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C++ swap template has a bug. What does the program print?",
+      "code": "template <typename T>\nvoid mySwap(T a, T b) { T t = a; a = b; b = t; }\n\nint main() {\n    string x = \"left\", y = \"right\";\n    mySwap(x, y);\n    cout << x << \" \" << y;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "left right",
+        "B": "right left",
+        "C": "right right",
+        "D": "left left"
+      },
+      "answer": "A",
+      "explanation": "mySwap takes a and b by value, so it swaps two copies that are destroyed when the function returns. x and y are untouched. The fix is void mySwap(T& a, T& b).",
+      "why": {
+        "A": "Correct: only the copies were swapped, so x and y are unchanged.",
+        "B": "That would need T& parameters; by-value parameters swap copies.",
+        "C": "The swap uses a temporary t correctly; the bug is the missing references.",
+        "D": "No assignment reaches the caller's variables, so neither value changes."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "template <typename T>\nstruct Counter {\n    static int n;\n    Counter() { n++; }\n};\ntemplate <typename T> int Counter<T>::n = 0;\n\nint main() {\n    Counter<int> a, b;\n    Counter<double> c;\n    cout << Counter<int>::n << \" \" << Counter<double>::n;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3 3",
+        "B": "2 1",
+        "C": "1 1",
+        "D": "2 0"
+      },
+      "answer": "B",
+      "explanation": "Counter<int> and Counter<double> are two completely separate classes generated from one template, and each has its own static member n. Two Counter<int> objects make Counter<int>::n = 2; one Counter<double> makes Counter<double>::n = 1.",
+      "why": {
+        "A": "That treats n as shared by all Counter types; it is per instantiation in C++.",
+        "B": "Correct: each instantiation has its own static n.",
+        "C": "n is static, so it is shared by all objects of the same Counter<int> class.",
+        "D": "Creating c runs the Counter<double> constructor, which increments its own n."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print? (Compare it with C++, where each Counter<T> class gets its own static n.)",
+      "code": "class Counter<T> {\n    static int n = 0;\n    Counter() { n++; }\n}\n// in main:\nnew Counter<String>();\nnew Counter<String>();\nnew Counter<Integer>();\nSystem.out.println(Counter.n);",
+      "lang": "java",
+      "options": {
+        "A": "2",
+        "B": "1",
+        "C": "3",
+        "D": "It does not compile"
+      },
+      "answer": "C",
+      "explanation": "Because of type erasure, Java compiles Counter<T> into one class only. Counter<String> and Counter<Integer> share that class and therefore share one static n. Three constructor calls make n = 3.",
+      "why": {
+        "A": "2 counts only the Counter<String> objects, as if each type argument had its own n (the C++ rule).",
+        "B": "1 counts only the Counter<Integer> object.",
+        "C": "Correct: one erased class, one shared static n, three increments.",
+        "D": "A generic class may have static fields; they just cannot have the type T."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Assume char is 1 byte. What does this C++ code print?",
+      "code": "template <typename T, int N>\nstruct Array {\n    T a[N];\n    int size() const { return N; }\n};\n\nint main() {\n    Array<double, 4> x;\n    cout << x.size() << \" \" << sizeof(Array<char, 3>);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "32 3",
+        "B": "4 1",
+        "C": "It does not compile",
+        "D": "4 3"
+      },
+      "answer": "D",
+      "explanation": "N is a compile-time constant that sets the array length. x has N = 4, so size() returns 4 (the number of elements, not bytes). Array<char, 3> holds char a[3] and nothing else, so its size is 3 x 1 = 3 bytes.",
+      "why": {
+        "A": "size() returns N, the element count; 32 would be the bytes of 4 doubles.",
+        "B": "The struct holds an array of 3 chars, so it is 3 bytes, not 1.",
+        "C": "N is a constant template argument, so T a[N] is a legal fixed-size array.",
+        "D": "Correct: 4 elements in x, and Array<char, 3> takes 3 bytes."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "template <typename T> string kind(T) { return \"T\"; }\ntemplate <> string kind<double>(double) { return \"double\"; }\n\nint main() { cout << kind(1) << \" \" << kind(1.0) << \" \" << kind(1.0f); }",
+      "lang": "cpp",
+      "options": {
+        "A": "T double T",
+        "B": "T double double",
+        "C": "double double double",
+        "D": "T T T"
+      },
+      "answer": "A",
+      "explanation": "The template <> line is a full specialization used only when T is exactly double. kind(1) deduces T = int (general version), kind(1.0) deduces T = double (specialization), and kind(1.0f) deduces T = float. float is a different type from double, so it uses the general version.",
+      "why": {
+        "A": "Correct: only the exact type double picks the specialization.",
+        "B": "1.0f is a float; T is deduced as float, not promoted to double.",
+        "C": "int and float do not match the double specialization.",
+        "D": "1.0 deduces T = double, so the specialization is chosen for it."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "How many different functions does the compiler generate from the maxOf template for this C++ program?",
+      "code": "template <typename T>\nT maxOf(T a, T b) { return (a > b) ? a : b; }\n\nint main() {\n    maxOf(1, 2);\n    maxOf(5, 9);\n    maxOf(1.5, 2.5);\n    maxOf('a', 'b');\n    maxOf<double>(1, 2.5);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "5",
+        "B": "3",
+        "C": "4",
+        "D": "1"
+      },
+      "answer": "B",
+      "explanation": "One instantiation is made per distinct T, not per call. The calls use T = int (twice), T = double, T = char, and T = double again (explicitly). The distinct types are int, double and char, so 3 functions are generated: maxOf<int>, maxOf<double> and maxOf<char>.",
+      "why": {
+        "A": "5 counts calls; repeated types reuse the same instantiation.",
+        "B": "Correct: int, double and char give three instantiations.",
+        "C": "maxOf<double>(1, 2.5) reuses maxOf<double>; writing <double> does not create a new copy.",
+        "D": "A template is not one shared function; each distinct T gets its own copy."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "vector<int> v(3);\nv.push_back(5);\ncout << v.size() << \" \" << v[0] << \" \" << v[3];",
+      "lang": "cpp",
+      "options": {
+        "A": "4 3 5",
+        "B": "1 5 0",
+        "C": "4 0 5",
+        "D": "3 0 5"
+      },
+      "answer": "C",
+      "explanation": "vector<int> v(3) creates three elements, each value-initialised to 0. push_back(5) adds a fourth element at index 3. So size() is 4, v[0] is 0 and v[3] is 5.",
+      "why": {
+        "A": "v(3) means three elements of value 0, not one element holding 3.",
+        "B": "v(3) is not an empty vector with room for 3; it already has 3 elements.",
+        "C": "Correct: three zeros, then 5 is appended at index 3.",
+        "D": "push_back adds a new element, so the size grows from 3 to 4."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "vector<int> v = {2, 4, 6};\nauto it = find(v.begin(), v.end(), 5);\ncout << (it == v.end()) << \" \" << (find(v.begin(), v.end(), 6) - v.begin());",
+      "lang": "cpp",
+      "options": {
+        "A": "0 2",
+        "B": "1 3",
+        "C": "-1 2",
+        "D": "1 2"
+      },
+      "answer": "D",
+      "explanation": "When find does not find the value it returns end(), the position one past the last element. 5 is missing, so it == v.end() is true and prints 1. 6 is found at index 2, and subtracting begin() from that iterator gives the index 2.",
+      "why": {
+        "A": "A failed find returns end(), so the comparison is true (1).",
+        "B": "Indexes start at 0, so 6 is at index 2, not 3.",
+        "C": "find returns an iterator, not -1; -1 for 'not found' is a Java indexOf habit.",
+        "D": "Correct: a miss returns end(), and 6 is at index 2."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++17 code print?",
+      "code": "map<string, int> age;\nage[\"Zara\"] = 20; age[\"Ali\"] = 22; age[\"Sara\"] = 21;\nfor (const auto& [name, a] : age) cout << name << \" \";",
+      "lang": "cpp",
+      "options": {
+        "A": "Ali Sara Zara",
+        "B": "Zara Ali Sara",
+        "C": "Zara Sara Ali",
+        "D": "Ali Zara Sara"
+      },
+      "answer": "A",
+      "explanation": "std::map keeps its keys sorted, whatever order they were inserted in. Strings compare alphabetically, so the loop visits Ali, Sara, Zara. The values (22, 21, 20) do not affect the order.",
+      "why": {
+        "A": "Correct: map iterates keys in sorted (alphabetical) order.",
+        "B": "That is insertion order; map does not keep it.",
+        "C": "That is reverse alphabetical order; map sorts ascending by default.",
+        "D": "Sara comes before Zara alphabetically."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "vector<int> v = {3, 7, 3, 1, 7, 7};\ncout << count(v.begin(), v.end(), 3) << \" \" << *max_element(v.begin(), v.end());",
+      "lang": "cpp",
+      "options": {
+        "A": "3 7",
+        "B": "2 7",
+        "C": "2 1",
+        "D": "2 3"
+      },
+      "answer": "B",
+      "explanation": "count returns how many elements equal 3: there are two. max_element returns an iterator to the first largest element; dereferencing it with * gives the value 7.",
+      "why": {
+        "A": "3 is the count of 7s; count was asked about the value 3.",
+        "B": "Correct: 3 appears twice, and the largest value is 7.",
+        "C": "1 is the index of the first 7; the * gives the value, not the position.",
+        "D": "3 is the first element, not the largest one."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A music player keeps a playlist. Songs are often inserted and removed in the middle, at a position the program already holds an iterator to, and the list is always played from start to end. Which STL container fits best?",
+      "options": {
+        "A": "vector",
+        "B": "set",
+        "C": "list",
+        "D": "priority_queue"
+      },
+      "answer": "C",
+      "explanation": "list is a doubly linked list: with an iterator to the spot, insert and erase are O(1) because only a few links change. Playing start to end needs only sequential access, which a list gives. A vector would shift every later element on each middle insert (O(n)).",
+      "why": {
+        "A": "vector insert or erase in the middle shifts all later elements, which is O(n).",
+        "B": "set sorts songs by value and drops duplicates, so the user's order is lost.",
+        "C": "Correct: O(1) insert and erase anywhere, given an iterator.",
+        "D": "priority_queue only gives access to the top element, not to a position in the middle."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A hospital triage system must always treat the most urgent patient next, while new patients keep arriving. Which STL choice fits best?",
+      "options": {
+        "A": "queue (push and front are both O(1))",
+        "B": "vector sorted again after every insert (O(n log n) each)",
+        "C": "stack (push and top are both O(1))",
+        "D": "priority_queue (push O(log n), top O(1))"
+      },
+      "answer": "D",
+      "explanation": "We need 'give me the largest (most urgent) each time' with frequent inserts. priority_queue is a binary max heap: inserting is O(log n) and reading the top is O(1). A queue serves by arrival time, not urgency, and re-sorting a vector after every insert is far slower.",
+      "why": {
+        "A": "A queue serves patients in arrival order, ignoring urgency.",
+        "B": "It works, but re-sorting after each insert costs O(n log n) instead of O(log n).",
+        "C": "A stack serves the newest arrival first, ignoring urgency.",
+        "D": "Correct: a max heap always keeps the most urgent patient on top."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "process, testing and tooling",
+      "difficulty": "medium",
+      "stem": "stack.h declares template <typename T> class Stack, with push only declared. stack.cpp holds the body of Stack<T>::push. main.cpp includes stack.h and calls push on a Stack<int>. Each .cpp file compiles. What happens when the program is linked?",
+      "options": {
+        "A": "The linker reports an undefined reference to Stack<int>::push",
+        "B": "It links and runs; the linker takes the body from stack.cpp",
+        "C": "main.cpp fails to compile because Stack<int> is unknown",
+        "D": "It links, but push crashes the first time it is called"
+      },
+      "answer": "A",
+      "explanation": "A template body is only a blueprint. When stack.cpp was compiled, nothing there used Stack<int>, so Stack<int>::push was never generated. main.cpp saw only the declaration, so it expects the function from elsewhere. At link time nobody has it: undefined reference. The usual fix is to put template bodies in the header.",
+      "why": {
+        "A": "Correct: no file ever instantiated Stack<int>::push, so the linker cannot find it.",
+        "B": "stack.cpp holds only the template, not a compiled Stack<int>::push for the linker to use.",
+        "C": "The declaration in stack.h is enough for main.cpp to compile; the failure is at link time.",
+        "D": "The build stops at the link step, so there is no program to run."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "List<Integer> xs = new ArrayList<>(List.of(10, 20, 30));\nxs.remove(1);\nSystem.out.println(xs);",
+      "lang": "java",
+      "options": {
+        "A": "[10, 20, 30]",
+        "B": "[10, 30]",
+        "C": "[20, 30]",
+        "D": "It does not compile"
+      },
+      "answer": "B",
+      "explanation": "List<Integer> has two remove methods: remove(int index) and remove(Object value). The argument 1 is an int, so Java picks remove(int index) without boxing it, and removes the element at index 1, which is 20. To remove the value 1 you would write xs.remove(Integer.valueOf(1)).",
+      "why": {
+        "A": "That assumes remove(Object) was called for the value 1; the int overload wins.",
+        "B": "Correct: remove(1) removes index 1, the element 20.",
+        "C": "Indexes start at 0, so index 1 is 20, not 10.",
+        "D": "Both remove overloads exist, and an int argument picks remove(int)."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "def total_len(xs: list[int]) -> int:\n    return len(xs)\n\nprint(total_len(\"hello\"))",
+      "lang": "python",
+      "options": {
+        "A": "TypeError: expected list[int]",
+        "B": "1",
+        "C": "5",
+        "D": "None"
+      },
+      "answer": "C",
+      "explanation": "Python type hints such as list[int] are notes for readers and tools like mypy; the interpreter does not check them. total_len just calls len on the string \"hello\", which is 5. A C++ template or a Java generic would reject the wrong type at compile time.",
+      "why": {
+        "A": "Hints are not enforced when the program runs; only a type checker would complain.",
+        "B": "len counts the characters of the string, not one 'item'.",
+        "C": "Correct: the hint is ignored at run time and len(\"hello\") is 5.",
+        "D": "The function returns len(xs), so it does return a value."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "priority_queue<int, vector<int>, greater<int>> pq;\nfor (int x : {4, 9, 2, 7}) pq.push(x);\npq.pop();\ncout << pq.top() << \" \" << pq.size();",
+      "lang": "cpp",
+      "options": {
+        "A": "7 3",
+        "B": "2 4",
+        "C": "4 4",
+        "D": "4 3"
+      },
+      "answer": "D",
+      "explanation": "The third template argument greater<int> turns the heap into a min heap, so top() is the smallest element. The smallest is 2; pop() removes it. The new smallest is 4, and 3 elements (4, 7, 9) remain.",
+      "why": {
+        "A": "7 would be the top of a default max heap after popping 9.",
+        "B": "2 has already been removed by pop().",
+        "C": "pop() removes an element, so the size drops from 4 to 3.",
+        "D": "Correct: 2 is popped, 4 is the new minimum, and 3 elements remain."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "void show(int) { cout << \"normal \"; }\n\ntemplate <typename T>\nvoid show(T) { cout << \"template \"; }\n\nint main() { show(5); show('c'); show<>(5); }",
+      "lang": "cpp",
+      "options": {
+        "A": "normal template template",
+        "B": "normal normal template",
+        "C": "normal normal normal",
+        "D": "template template template"
+      },
+      "answer": "A",
+      "explanation": "show(5): the normal function and the template both match exactly, and the normal function wins the tie. show('c'): the template with T = char is an exact match, while show(int) needs a char-to-int promotion, so the template wins. show<>(5): the empty <> forces the template to be used, so T = int from the template.",
+      "why": {
+        "A": "Correct: tie goes to the normal function; char matches the template exactly; <> forces the template.",
+        "B": "char to int is a promotion; an exact match with T = char beats it.",
+        "C": "Both 'c' and the explicit <> lead to the template.",
+        "D": "For show(5) both match exactly and the non-template is preferred."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "template <typename T>\nint calls() { static int c = 0; return ++c; }\n\nint main() {\n    calls<int>();\n    calls<int>();\n    cout << calls<int>() << \" \" << calls<double>();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3 4",
+        "B": "3 1",
+        "C": "1 1",
+        "D": "2 1"
+      },
+      "answer": "B",
+      "explanation": "calls<int> and calls<double> are two separate functions, and each has its own static local c. calls<int> runs three times, so its c reaches 3. calls<double> runs once, so its own c is 1.",
+      "why": {
+        "A": "4 would mean both versions share one counter; they do not.",
+        "B": "Correct: each instantiation keeps its own static counter.",
+        "C": "A static local keeps its value between calls, so it does not restart at 1.",
+        "D": "The third call to calls<int> is the one printed, so its counter is 3."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print, and when is the value worked out?",
+      "code": "template <int N>\nstruct Fact { static const int v = N * Fact<N - 1>::v; };\n\ntemplate <>\nstruct Fact<0> { static const int v = 1; };\n\nint main() { cout << Fact<5>::v; }",
+      "lang": "cpp",
+      "options": {
+        "A": "120, worked out by recursive calls at run time",
+        "B": "Nothing: the compiler recurses forever with no base case",
+        "C": "120, worked out by the compiler at compile time",
+        "D": "5, because the compiler expands only the first level"
+      },
+      "answer": "C",
+      "explanation": "Fact<5> needs Fact<4>, which needs Fact<3>, down to Fact<0>. The full specialization Fact<0> stops the chain with v = 1. Going back up: 1 x 1 x 2 x 3 x 4 x 5 = 120. All of this is template instantiation, so the compiler computes 120 and the program only prints a constant.",
+      "why": {
+        "A": "There are no function calls here; the values are static constants made at compile time.",
+        "B": "The specialization Fact<0> is the base case that stops the recursion.",
+        "C": "Correct: the instantiation chain ends at Fact<0> and the value is a compile-time constant.",
+        "D": "The compiler instantiates every level it needs, all the way down to Fact<0>."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "template <typename T> struct IsPtr     { static const bool v = false; };\ntemplate <typename T> struct IsPtr<T*> { static const bool v = true;  };\n\nint main() { cout << IsPtr<int>::v << IsPtr<int*>::v << IsPtr<char**>::v; }",
+      "lang": "cpp",
+      "options": {
+        "A": "010",
+        "B": "000",
+        "C": "It does not compile",
+        "D": "011"
+      },
+      "answer": "D",
+      "explanation": "The second line is a partial specialization: it is chosen for any type of the form T*. int is not a pointer, so the general version gives false (0). int* matches with T = int, giving true (1). char** also matches T* with T = char*, giving true (1). bool prints as 0 or 1.",
+      "why": {
+        "A": "char** is T* with T = char*, so it matches the pointer version too.",
+        "B": "The pointer specialization is chosen for int* and char**.",
+        "C": "Partial specialization of a class template for T* is legal C++.",
+        "D": "Correct: int gives 0, int* and char** both match T* and give 1."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ code print?",
+      "code": "template <typename T, int N>\nint len(T (&arr)[N]) { return N; }\n\nint main() {\n    int a[7];\n    char s[] = \"hi\";\n    cout << len(a) << \" \" << len(s);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "7 3",
+        "B": "7 2",
+        "C": "28 3",
+        "D": "It does not compile"
+      },
+      "answer": "A",
+      "explanation": "The parameter is a reference to an array, so the array does not decay to a pointer and the compiler can deduce its length N. For a, N = 7. The string literal \"hi\" fills s with 'h', 'i' and the terminating '\\0', so s has 3 elements and N = 3.",
+      "why": {
+        "A": "Correct: N is deduced as the element count: 7, and 3 including the '\\0'.",
+        "B": "char s[] = \"hi\" also stores the '\\0', so it has 3 elements, not 2.",
+        "C": "N counts elements; 28 would be the bytes of 7 four-byte ints.",
+        "D": "Both T and N can be deduced from an array passed by reference."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "On a typical 64-bit system (char 1 byte, int and float 4 bytes, double 8 bytes), what does this C++ code print?",
+      "code": "template <typename T>\nint bytes(T) { return sizeof(T); }\n\nint main() { cout << bytes('a') << \" \" << bytes(1) << \" \" << bytes(1.0) << \" \" << bytes(1.0f); }",
+      "lang": "cpp",
+      "options": {
+        "A": "4 4 8 8",
+        "B": "1 4 8 4",
+        "C": "1 4 8 8",
+        "D": "1 4 4 4"
+      },
+      "answer": "B",
+      "explanation": "T is deduced from each argument, and sizeof(T) is the size of that type. 'a' is a char (1), 1 is an int (4), 1.0 is a double (8) and 1.0f is a float (4).",
+      "why": {
+        "A": "'a' deduces T = char (1 byte); it is not promoted to int here, and 1.0f is a float.",
+        "B": "Correct: char, int, double, float give 1, 4, 8, 4.",
+        "C": "The f suffix makes 1.0f a float, which is 4 bytes, not a double.",
+        "D": "A literal like 1.0 with no suffix is a double, which is 8 bytes."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "The template half uses x / 2, which std::string does not support. This C++ program also uses a string. What happens?",
+      "code": "template <typename T>\nT half(T x) { return x / 2; }\n\nint main() {\n    string s = \"abcd\";\n    cout << half(10) << \" \" << s.size() / 2;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Compile error: half cannot handle string",
+        "B": "It prints 5 ab",
+        "C": "It prints 5 2",
+        "D": "Run-time error when the string is halved"
+      },
+      "answer": "C",
+      "explanation": "A template body is only checked for a type when it is instantiated with that type. The program calls half only with an int, so only half<int> is generated: 10 / 2 = 5. s is never passed to half; s.size() / 2 is 4 / 2 = 2.",
+      "why": {
+        "A": "half<string> is never instantiated, because half is never called with a string.",
+        "B": "s.size() / 2 divides the length (4) and gives the number 2, not half the text.",
+        "C": "Correct: only half<int> is generated, and s.size() / 2 is 2.",
+        "D": "Nothing divides the string itself, so there is no error at run time."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ code print?",
+      "code": "set<int> s = {1, 5, 9};\nbool a = s.insert(5).second;\nbool b = s.insert(7).second;\ncout << a << \" \" << b << \" \" << s.size();",
+      "lang": "cpp",
+      "options": {
+        "A": "1 1 5",
+        "B": "0 1 5",
+        "C": "1 0 4",
+        "D": "0 1 4"
+      },
+      "answer": "D",
+      "explanation": "set::insert returns a pair: an iterator and a bool that says whether the key was new. 5 is already present, so nothing is added and .second is false (0). 7 is new, so it is added and .second is true (1). The set grows from 3 to 4 keys.",
+      "why": {
+        "A": "A set never stores 5 twice, so the first insert reports false.",
+        "B": "The duplicate 5 is not added, so only one key is gained.",
+        "C": "The results are reversed: the duplicate fails and the new key succeeds.",
+        "D": "Correct: 5 is rejected as a duplicate, 7 is added, size becomes 4."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What is the result of this C++ code?",
+      "code": "vector<int> v = {1, 2, 3};\nint* p = &v[0];\nfor (int i = 0; i < 100; i++) v.push_back(i);\ncout << *p;",
+      "lang": "cpp",
+      "options": {
+        "A": "Undefined behaviour: p may point to the old, freed array",
+        "B": "It always prints 1, because v[0] never changes its value",
+        "C": "It always prints 0, because new vector memory is zeroed",
+        "D": "Compile error: a pointer cannot point into a vector"
+      },
+      "answer": "A",
+      "explanation": "When push_back needs more room than the current capacity, the vector allocates a bigger array, copies the elements and frees the old one. Pushing 100 elements onto a vector of size 3 forces this. p still points into the freed array, so *p is undefined behaviour: it may print 1, garbage, or crash.",
+      "why": {
+        "A": "Correct: growth reallocates and invalidates old pointers and iterators.",
+        "B": "The value moved to a new array, but p still points at the old one.",
+        "C": "Nothing guarantees zeroed memory; reading freed memory is undefined.",
+        "D": "&v[0] is a valid int*; the problem only appears after the vector grows."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A program inserts 1,000 numbers one at a time at the front of an empty vector<int> using v.insert(v.begin(), x). Each insert shifts every stored element one place. How many element moves happen in total, and what does a deque do instead?",
+      "options": {
+        "A": "1,000 moves, one per insert; deque shifts the same number",
+        "B": "499,500 moves; deque::push_front does each insert in O(1)",
+        "C": "500,500 moves; deque::push_front is O(log n) per insert",
+        "D": "1,000,000 moves; a deque also shifts every stored element"
+      },
+      "answer": "B",
+      "explanation": "Insert k (counting from 0) finds k elements already stored and shifts all of them. Total = 0 + 1 + 2 + ... + 999 = 999 x 1000 / 2 = 499,500 moves, which is O(n^2) overall. A deque keeps blocks with free space at both ends, so push_front is O(1) and needs no shifting.",
+      "why": {
+        "A": "Each insert moves all stored elements, not just one, and a deque moves none.",
+        "B": "Correct: the sum 0 + 1 + ... + 999 is 499,500, and a deque inserts at the front in O(1).",
+        "C": "500,500 is 1 + 2 + ... + 1000; the first insert moves nothing. deque front insert is O(1), not O(log n).",
+        "D": "1,000 x 1,000 overcounts, since early inserts move few elements, and a deque does not shift."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A std::map<int, string> holds 1,000,000 entries in a balanced binary search tree. Roughly how many key comparisons does one find() take (order of magnitude)?",
+      "options": {
+        "A": "About 1,000, the square root of 1,000,000",
+        "B": "About 500,000, half of the entries on average",
+        "C": "About 20, since log2(1,000,000) is about 20",
+        "D": "Exactly 1, because map looks keys up by hashing"
+      },
+      "answer": "C",
+      "explanation": "Each comparison in a balanced BST moves one level down and roughly halves what is left, so find() takes about log2(n) steps. 2^20 = 1,048,576, so log2(1,000,000) is about 20. That is why map lookup is O(log n).",
+      "why": {
+        "A": "Square root has nothing to do with a balanced tree's height.",
+        "B": "Half the entries is a linear search through a list, O(n).",
+        "C": "Correct: the tree height grows like log2 n, about 20 here.",
+        "D": "Hashing is unordered_map; map is a tree and needs about log2 n comparisons."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A drawing app keeps Circle, Square and Triangle objects in one container, and which shape an object is becomes known only when the user draws it. Which design fits?",
+      "options": {
+        "A": "A function template draw<T>() called once for each shape type",
+        "B": "A class template Canvas<T> where T is the type of all the shapes",
+        "C": "A full specialization draw<Shape>() written for every shape",
+        "D": "A Shape base class with a virtual draw(), stored as Shape*"
+      },
+      "answer": "D",
+      "explanation": "The shape type is decided at run time and different types must share one container. Templates fix T at compile time and Canvas<T> holds only one type. Run-time polymorphism (a base class with virtual draw(), stored through Shape pointers) is the tool for that.",
+      "why": {
+        "A": "Template arguments are fixed at compile time, but the type here is known only at run time.",
+        "B": "One Canvas<T> holds only one type, so it cannot mix circles and squares.",
+        "C": "Specializations are still chosen at compile time and do not let one container hold mixed types.",
+        "D": "Correct: mixed types decided at run time need virtual functions through a base pointer."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An old C++ container stores void* pointers, and callers cast every element back to its real type. Why is a class template Box<T> a better design?",
+      "options": {
+        "A": "Wrong types are caught at compile time and no casts are needed",
+        "B": "All types share one copy of the code, so the program is smaller",
+        "C": "The element type is decided at run time, so it is more flexible",
+        "D": "It removes the need to put the code in a header file"
+      },
+      "answer": "A",
+      "explanation": "With void*, the compiler cannot tell what is stored, so a wrong cast is only discovered (if at all) when the program misbehaves. Box<T> knows its element type, so the compiler rejects wrong types and no casts are written. The cost is one instantiation per type, not a smaller program.",
+      "why": {
+        "A": "Correct: templates give type safety with no casts and no run-time cost.",
+        "B": "Templates make one copy per type, which can make the program larger, not smaller.",
+        "C": "T is fixed at compile time; that is what gives the type safety.",
+        "D": "Template code normally has to go in headers, so this is backwards."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A Java method must add the Integers 1, 2 and 3 to whatever list it is given, and it should accept a List<Integer>, a List<Number> or a List<Object>. Which parameter type allows this?",
+      "options": {
+        "A": "List<? extends Integer>",
+        "B": "List<? super Integer>",
+        "C": "List<Integer>",
+        "D": "List<?>"
+      },
+      "answer": "B",
+      "explanation": "? super Integer means 'a list of Integer or of some supertype of Integer', which covers List<Integer>, List<Number> and List<Object>, and any of them can safely receive an Integer, so add is allowed. ? extends Integer only allows reading, List<Integer> rejects a List<Number> (generics are invariant), and List<?> allows no adds except null.",
+      "why": {
+        "A": "With ? extends you can read Integers but cannot add, and it rejects List<Number>.",
+        "B": "Correct: a lower-bounded wildcard accepts supertypes and allows adding Integers.",
+        "C": "Generics are invariant, so a List<Number> is not a List<Integer>.",
+        "D": "An unbounded wildcard accepts any list but lets you add nothing except null."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "static <T extends Number> double sum(List<T> xs) {\n    double s = 0;\n    for (T x : xs) s += x.doubleValue();\n    return s;\n}\n// in main:\nSystem.out.println(sum(List.of(1, 2, 3)));",
+      "lang": "java",
+      "options": {
+        "A": "6",
+        "B": "It does not compile",
+        "C": "6.0",
+        "D": "123"
+      },
+      "answer": "C",
+      "explanation": "The bound T extends Number means every T has doubleValue(), so the method compiles. Here T = Integer, and the sum 1.0 + 2.0 + 3.0 = 6.0 is a double. Java's println always shows a double with a decimal part, so it prints 6.0 (C++ cout would print 6).",
+      "why": {
+        "A": "That is how C++ cout shows a whole double; Java's println adds .0.",
+        "B": "The bound Number guarantees doubleValue() exists, so the call compiles.",
+        "C": "Correct: the result is a double, and Java prints doubles as 6.0.",
+        "D": "The values are added as numbers, not joined as text."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this Python code runs? (In C++, a vector<int> could not even hold \"a\"; the compiler would reject it.)",
+      "code": "print(sorted([3, \"a\", 1]))",
+      "lang": "python",
+      "options": {
+        "A": "It prints [1, 3, 'a']",
+        "B": "It prints ['a', 1, 3]",
+        "C": "A SyntaxError is reported before the program starts running",
+        "D": "A TypeError at run time: str and int cannot be compared"
+      },
+      "answer": "D",
+      "explanation": "Python lists can mix types, so building the list is fine. sorted then compares the elements with <, and Python 3 refuses to compare a str with an int, so a TypeError is raised while the program runs. Python finds type errors at run time; C++ templates find them at compile time.",
+      "why": {
+        "A": "Python 3 does not put numbers before strings; it refuses to compare them.",
+        "B": "Python 3 has no rule that strings come first; the comparison itself fails.",
+        "C": "The code is valid Python syntax; the error only appears while sorting.",
+        "D": "Correct: Python 3 cannot order an int against a str, so sorting fails at run time."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Assume char is 1 byte. What does this C++ code print?",
+      "code": "template <typename T = int, int N = 3>\nstruct Buf {\n    T a[N];\n    int size() const { return N; }\n};\n\nint main() {\n    Buf<> x;\n    Buf<double> y;\n    Buf<char, 8> z;\n    cout << x.size() << \" \" << y.size() << \" \" << z.size() << \" \" << sizeof(z);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3 3 8 8",
+        "B": "0 3 8 8",
+        "C": "3 3 8 1",
+        "D": "It does not compile"
+      },
+      "answer": "A",
+      "explanation": "Template parameters can have defaults. Buf<> uses both defaults (T = int, N = 3), so size() is 3. Buf<double> gives T and keeps N = 3. Buf<char, 8> gives both, so size() is 8, and the struct holds char a[8], which is 8 bytes.",
+      "why": {
+        "A": "Correct: defaults give N = 3 twice, then N = 8 and 8 bytes of chars.",
+        "B": "Buf<> is not empty; it uses the default N = 3.",
+        "C": "sizeof(z) counts the whole array of 8 chars, not one char.",
+        "D": "Default template arguments are allowed, and Buf<> uses them."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This code is compiled as C++17. What does it print?",
+      "code": "template <typename T>\nclass Box {\n    T v;\npublic:\n    Box(T x) : v(x) {}\n    T get() const { return v; }\n};\n\nint main() {\n    Box b(2.5);\n    cout << b.get() / 2;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1",
+        "B": "1.25",
+        "C": "It does not compile: Box needs <double>",
+        "D": "2.5"
+      },
+      "answer": "B",
+      "explanation": "Since C++17, class template argument deduction (CTAD) lets the compiler deduce T from the constructor argument, just as it does for function templates. 2.5 is a double, so Box b(2.5) means Box<double>. get() returns 2.5, and 2.5 / 2 = 1.25.",
+      "why": {
+        "A": "T is deduced from 2.5, so it is double, not int; nothing is truncated.",
+        "B": "Correct: T is deduced as double, and 2.5 / 2 = 1.25.",
+        "C": "That was true before C++17; C++17 deduces T from the constructor argument.",
+        "D": "get() / 2 divides the stored 2.5 by 2."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++17 code print?",
+      "code": "map<string, int> marks = {{\"Ali\", 82}, {\"Sara\", 90}};\nmarks[\"Ali\"] = 70;\nmarks[\"Zain\"];\nint total = 0;\nfor (const auto& [name, m] : marks) total += m;\ncout << marks.size() << \" \" << total;",
+      "lang": "cpp",
+      "options": {
+        "A": "2 160",
+        "B": "3 242",
+        "C": "3 160",
+        "D": "2 172"
+      },
+      "answer": "C",
+      "explanation": "marks[\"Ali\"] = 70 updates the existing key (keys are unique), so Ali is now 70. marks[\"Zain\"] on its own still inserts Zain with value 0. The map holds Ali 70, Sara 90, Zain 0: size 3 and total 70 + 90 + 0 = 160.",
+      "why": {
+        "A": "Merely writing marks[\"Zain\"] inserts the key, so the size is 3.",
+        "B": "A map keeps one value per key, so the old 82 is replaced, not kept beside 70.",
+        "C": "Correct: Ali is updated, Zain is inserted with 0, total 160.",
+        "D": "The update to 70 counts, and Zain is added; 172 uses the old 82."
+      },
+      "topic": "Templates and generics"
+    },
+    {
+      "id": "s10-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Why does this C++ code fail to compile?",
+      "code": "vector<bool> flags(8, false);\nbool* p = &flags[0];",
+      "lang": "cpp",
+      "options": {
+        "A": "A vector cannot hold bool, because bool is not a class type",
+        "B": "&flags[0] has type const bool*, so it needs a const_cast first",
+        "C": "flags must be sized with flags.reserve(8) before taking an address",
+        "D": "vector<bool> is specialized to pack bits, so no bool object exists"
+      },
+      "answer": "D",
+      "explanation": "The standard library gives vector a full specialization for bool that stores each value as a single bit. A bit has no address of its own, so flags[0] returns a proxy object, not a bool&, and &flags[0] is not a bool*. This is a real-world example of template specialization changing behaviour.",
+      "why": {
+        "A": "vector works with built-in types such as int and bool; T need not be a class.",
+        "B": "flags is not const; the real issue is that flags[0] is a proxy, not a bool.",
+        "C": "flags(8, false) already creates 8 elements; reserve has nothing to do with it.",
+        "D": "Correct: the bool specialization stores bits, so elements have no bool address."
+      },
+      "topic": "Templates and generics"
+    }
+  ]
+}

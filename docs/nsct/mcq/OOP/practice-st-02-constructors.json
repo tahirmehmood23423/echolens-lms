@@ -1,0 +1,1536 @@
+{
+  "course": "OOP",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s02-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which line is a valid constructor declaration inside the C++ class Car?",
+      "options": {
+        "A": "Car(int speed);",
+        "B": "void Car(int speed);",
+        "C": "int Car(int speed);",
+        "D": "~Car(int speed);"
+      },
+      "answer": "A",
+      "explanation": "A constructor has exactly the class name and no return type at all, not even void. So Car(int speed); is a constructor. Adding void or int turns it into an (illegal) member function with the class's name, and a name starting with ~ is a destructor, which can never take parameters.",
+      "why": {
+        "A": "Correct: class name, a parameter list and no return type.",
+        "B": "Writing void is still a return type; a constructor has none, so this does not compile.",
+        "C": "A constructor returns nothing; giving it int makes the declaration illegal.",
+        "D": "~Car is the destructor, and a destructor cannot take any parameters."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "Which statement about C++ destructors is true?",
+      "options": {
+        "A": "A destructor can be overloaded by giving it different parameters",
+        "B": "A class has at most one destructor, and it takes no parameters",
+        "C": "A destructor must be written with an explicit void return type",
+        "D": "A destructor must be called by hand before a local object goes"
+      },
+      "answer": "B",
+      "explanation": "A destructor is named ~ClassName(), has no parameters and no return type. Because it takes no parameters there is nothing to overload on, so each class has only one. It runs automatically when the object dies; you do not call it yourself for local objects.",
+      "why": {
+        "A": "Overloading needs different parameter lists, but a destructor has no parameters at all.",
+        "B": "Correct: one destructor per class, with an empty parameter list.",
+        "C": "Like a constructor, a destructor has no return type, not even void.",
+        "D": "Local objects are destroyed automatically at the end of their scope."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "class Lamp {\npublic:\n    Lamp() { cout << \"D\"; }\n    Lamp(int w) { cout << \"P\" << w; }\n};\nint main() {\n    Lamp a;\n    Lamp b(60);\n    Lamp c = 40;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "DP60",
+        "B": "DP60D",
+        "C": "DP60P40",
+        "D": "Compilation error"
+      },
+      "answer": "C",
+      "explanation": "Lamp a; has no arguments, so the default constructor prints D. Lamp b(60); matches Lamp(int) and prints P60. Lamp c = 40; is copy-initialisation from an int: because Lamp(int) is not marked explicit, it is used to build c, printing P40. Total: DP60P40.",
+      "why": {
+        "A": "Lamp c = 40; does create an object; the int is converted through Lamp(int).",
+        "B": "The = 40 gives an argument, so the int constructor runs, not the default one.",
+        "C": "Correct: D, then P60, then P40 from the non-explicit Lamp(int).",
+        "D": "A one-argument constructor that is not explicit allows Lamp c = 40;."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Lamp { Lamp() { cout << \"on \"; } };\nint main() {\n    Lamp a;\n    Lamp b();\n    Lamp c{};\n    cout << \"end\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "on on on end",
+        "B": "on end",
+        "C": "Compilation error",
+        "D": "on on end"
+      },
+      "answer": "D",
+      "explanation": "Lamp a; and Lamp c{}; both create objects with the default constructor. Lamp b(); does not create anything: C++ reads it as the declaration of a function b that takes no arguments and returns a Lamp (the 'most vexing parse'). So the constructor runs twice: on on end.",
+      "why": {
+        "A": "Lamp b(); declares a function named b, so no third object is made.",
+        "B": "Lamp c{}; with empty braces does create an object and runs the constructor.",
+        "C": "Declaring a function inside main is legal, so the code compiles.",
+        "D": "Correct: a and c are objects; b() only declares a function."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct T {\n    int id;\n    T(int i) : id(i) { cout << \"+\" << id; }\n    ~T() { cout << \"-\" << id; }\n};\nint main() {\n    T a(1);\n    { T b(2); }\n    T c(3);\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "+1+2-2+3-3-1",
+        "B": "+1+2+3-3-2-1",
+        "C": "+1+2-2+3-1-3",
+        "D": "+1+2+3-1-2-3"
+      },
+      "answer": "A",
+      "explanation": "b lives only inside the inner braces, so it is destroyed (-2) as soon as that block ends, before c is created. At the end of main the remaining locals die in reverse order of creation: c (-3) first, then a (-1). Output: +1+2-2+3-3-1.",
+      "why": {
+        "A": "Correct: b dies at its closing brace; then c and a die in reverse order.",
+        "B": "b's scope is the inner block, so it cannot survive until the end of main.",
+        "C": "Locals die in reverse order: c was made after a, so c dies first.",
+        "D": "Destruction is last-in first-out, not the same order as construction."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "struct G {\n    G() { cout << \"G\"; }\n    ~G() { cout << \"g\"; }\n};\nG glob;\nint main() { cout << \"M\"; }",
+      "lang": "cpp",
+      "options": {
+        "A": "MGg",
+        "B": "GMg",
+        "C": "GM",
+        "D": "MG"
+      },
+      "answer": "B",
+      "explanation": "A global object is constructed before main starts, so G is printed first. main prints M. When main returns, the program cleans up global objects, so the destructor prints g. Output: GMg.",
+      "why": {
+        "A": "Global objects are created before main runs, not when first used.",
+        "B": "Correct: built before main, destroyed after main returns.",
+        "C": "Global objects are destroyed at normal program end, so g is printed.",
+        "D": "The global constructor runs before main, so G comes first."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "When does a C++ compiler generate a default constructor for a class automatically?",
+      "options": {
+        "A": "Always, even when a parameterized constructor exists",
+        "B": "Only when all data members of the class are public",
+        "C": "Only when the class declares no constructors at all",
+        "D": "Only when the class also declares its own destructor"
+      },
+      "answer": "C",
+      "explanation": "The compiler supplies a default constructor only if you write none. As soon as you declare any constructor, for example Box(int, int), the automatic one disappears, and Box b; no longer compiles unless you add Box() yourself or write Box() = default;.",
+      "why": {
+        "A": "Declaring a parameterized constructor removes the generated default one.",
+        "B": "Member access (public or private) has nothing to do with this rule.",
+        "C": "Correct: writing any constructor switches the generated one off.",
+        "D": "Declaring a destructor does not affect whether a default constructor exists."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A C++ class Cell has exactly one constructor, Cell(int v). Which line fails to compile?",
+      "options": {
+        "A": "Cell a(5);",
+        "B": "Cell b = 7;",
+        "C": "Cell c{9};",
+        "D": "Cell grid[3];"
+      },
+      "answer": "D",
+      "explanation": "Cell grid[3]; must default-construct three Cell objects, but Cell has no default constructor (writing Cell(int) removed it). The other three lines all pass an int, so they use Cell(int). Fix the array with Cell grid[3] = {1, 2, 3}; or add Cell() = default.",
+      "why": {
+        "A": "Cell a(5); calls Cell(int) directly, which exists.",
+        "B": "Cell b = 7; converts 7 through the non-explicit Cell(int).",
+        "C": "Cell c{9}; is brace initialisation that also calls Cell(int).",
+        "D": "Correct: an array without initialisers needs a default constructor."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Why must a C++ copy constructor take its parameter by reference, as in Box(const Box& o), and not as Box(Box o)?",
+      "options": {
+        "A": "Passing by value would need a copy to make the copy, so it is rejected",
+        "B": "By value is allowed, but the copy is then shallow instead of deep",
+        "C": "By value is allowed, but only for classes without pointer members",
+        "D": "A reference parameter is needed so the destructor runs only once"
+      },
+      "answer": "A",
+      "explanation": "Passing an object by value calls the copy constructor to make the parameter. If the copy constructor itself took its argument by value, each call would need another copy first, without end. So C++ forbids Box(Box o) as a copy constructor; the compiler reports an error.",
+      "why": {
+        "A": "Correct: by value would call itself forever, so the compiler rejects it.",
+        "B": "It is not allowed at all; shallow versus deep depends on the body you write.",
+        "C": "The rule applies to every class, with or without pointer members.",
+        "D": "The destructor count is not the reason; the problem is endless self-calls."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "struct R {\n    R() { cout << \"open \"; }\n    ~R() { cout << \"close \"; }\n};\nint main() {\n    R* p = new R;\n    cout << \"use \";\n    delete p;\n    cout << \"done\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "open use done close",
+        "B": "open use close done",
+        "C": "open use done",
+        "D": "use open close done"
+      },
+      "answer": "B",
+      "explanation": "new R creates the object on the heap and runs the constructor (open). main prints use. delete p runs the destructor right there (close) and then frees the memory. Finally done is printed. A heap object's lifetime ends at delete, not at the end of main.",
+      "why": {
+        "A": "delete calls the destructor immediately, not at the end of main.",
+        "B": "Correct: delete runs the destructor at that point in the program.",
+        "C": "delete always runs the destructor before freeing the memory.",
+        "D": "new runs the constructor at once, so open comes before use."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "struct R {\n    R() { cout << \"open \"; }\n    ~R() { cout << \"close \"; }\n};\nint main() {\n    R* p = new R;\n    cout << \"use\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "open use close",
+        "B": "open close use",
+        "C": "open use",
+        "D": "use"
+      },
+      "answer": "C",
+      "explanation": "The constructor runs at new R and prints open, then use is printed. There is no delete, so the heap object is never destroyed: when main ends only the pointer p (a local variable) disappears, not the object it points to. The destructor never runs and the memory leaks.",
+      "why": {
+        "A": "Only the pointer goes out of scope; the heap object is not destroyed.",
+        "B": "Nothing destroys the object between new and the next line.",
+        "C": "Correct: without delete the heap object's destructor never runs.",
+        "D": "new R does run the constructor, so open is printed."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A C++ class has the members int count; int& total; string name;. Which member must be set in the constructor's member initializer list?",
+      "options": {
+        "A": "count, because an int member has no value until it is assigned",
+        "B": "name, because a string member has its own class constructor",
+        "C": "Any of them, since all three can be assigned in the body",
+        "D": "total, because a reference must be bound when it is created"
+      },
+      "answer": "D",
+      "explanation": "A reference must refer to something from the moment it exists and can never be re-seated, so it has to be bound in the initializer list: : total(t). count and name can be default-initialised and then assigned in the body (though the list is still better style). The same rule applies to const members and members without a default constructor.",
+      "why": {
+        "A": "An int can be left uninitialised and assigned later in the body.",
+        "B": "string has a default constructor, so it can be assigned in the body.",
+        "C": "Assigning in the body is too late for a reference; it is already created.",
+        "D": "Correct: reference members must be bound in the initializer list."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class Timer {\n    int s;\npublic:\n    Timer(int sec) : s(sec) { cout << \"T\" << s << \" \"; }\n    Timer() : Timer(30) { cout << \"default\"; }\n};\nint main() { Timer t; }",
+      "lang": "cpp",
+      "options": {
+        "A": "T30 default",
+        "B": "default T30",
+        "C": "default",
+        "D": "T30"
+      },
+      "answer": "A",
+      "explanation": "Timer() is a delegating constructor: before its own body runs, it hands construction to Timer(30). That target constructor finishes completely (prints T30) and only then does the body of Timer() run (prints default).",
+      "why": {
+        "A": "Correct: the target constructor runs first, then the delegating body.",
+        "B": "The delegated-to constructor finishes before the delegating body starts.",
+        "C": "The delegation really calls Timer(30), whose body prints T30.",
+        "D": "After delegation, the body of Timer() still runs and prints default."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "class Pen {\n    int ink = 5;\n    void Pen() { ink = 100; }\n}\n// in main:\nSystem.out.println(new Pen().ink);",
+      "lang": "java",
+      "options": {
+        "A": "100",
+        "B": "5",
+        "C": "0",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "In Java, void Pen() has a return type, so it is an ordinary method that happens to share the class name, not a constructor. Java then supplies the default constructor, which only runs the field initialiser ink = 5. The method is never called, so 5 is printed. (In C++ this declaration would not compile.)",
+      "why": {
+        "A": "100 would need void Pen() to be a constructor, but a return type stops that.",
+        "B": "Correct: void Pen() is a plain method, so only ink = 5 runs.",
+        "C": "The field initialiser ink = 5 runs, so ink is not left at 0.",
+        "D": "Java allows a method named like its class; the code is legal."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct C {\n    C() {}\n    C(const C&) { cout << \"copy \"; }\n};\nvoid byRef(const C& x) {}\nvoid byVal(C x) {}\nint main() {\n    C a;\n    byRef(a);\n    byVal(a);\n    C b = a;\n    C d;\n    d = a;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "copy copy copy",
+        "B": "copy copy copy copy",
+        "C": "copy copy",
+        "D": "copy"
+      },
+      "answer": "C",
+      "explanation": "Go line by line. byRef(a) binds a reference, so nothing is copied. byVal(a) copies a into the parameter x: copy. C b = a; creates b from a: copy. d = a; is assignment to an object that already exists, so the copy assignment operator runs, not the copy constructor. Two copies in total.",
+      "why": {
+        "A": "d = a; assigns to an existing object, which uses operator=, not the copy constructor.",
+        "B": "Passing by const reference makes no copy, and d = a; is assignment.",
+        "C": "Correct: only byVal(a) and C b = a; call the copy constructor.",
+        "D": "C b = a; is initialisation of a new object, so it calls the copy constructor too."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What happens when this C++ program is built and run?",
+      "code": "class Key {\npublic:\n    Key() = default;\n    Key(const Key&) = delete;\n};\nint main() {\n    Key a;\n    Key b = a;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "It runs and b is a copy of a",
+        "B": "It compiles but crashes at run time",
+        "C": "It runs; = delete only blocks assignment",
+        "D": "Compilation error"
+      },
+      "answer": "D",
+      "explanation": "= delete removes the copy constructor on purpose. Key b = a; needs exactly that constructor, so the compiler reports an error at that line. This is how classes such as unique_ptr or a file handle forbid copying. Key a; is fine because = default kept the default constructor.",
+      "why": {
+        "A": "The copy constructor is deleted, so no copy can be made.",
+        "B": "Using a deleted function is caught at compile time, not at run time.",
+        "C": "= delete was put on the copy constructor, which Key b = a; needs.",
+        "D": "Correct: Key b = a; uses the deleted copy constructor."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C++ program print?",
+      "code": "struct S { ~S() { cout << \"x\"; } };\nint main() {\n    S* arr = new S[3];\n    delete[] arr;\n    cout << \"|\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "xxx|",
+        "B": "x|",
+        "C": "|",
+        "D": "|xxx"
+      },
+      "answer": "A",
+      "explanation": "new S[3] builds three objects. delete[] destroys every element of the array, so the destructor runs three times (xxx), and only then does the program print |. Using plain delete on an array would be undefined behaviour, which is why new[] must be paired with delete[].",
+      "why": {
+        "A": "Correct: delete[] runs the destructor once per element, before the |.",
+        "B": "delete[] destroys all three elements, not only the first one.",
+        "C": "delete[] does run the destructors, at that line of the program.",
+        "D": "The destructors run at delete[], which comes before the |."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this Python code runs?",
+      "code": "class Pt:\n    def __init__(self):\n        self.x = 0\n    def __init__(self, x):\n        self.x = x\n\np = Pt()",
+      "lang": "python",
+      "options": {
+        "A": "p.x is 0, because Pt() picks the no-argument __init__",
+        "B": "TypeError: the second __init__ replaced the first",
+        "C": "p.x is None, because the missing x defaults to None",
+        "D": "SyntaxError: a class cannot define __init__ twice"
+      },
+      "answer": "B",
+      "explanation": "Python has no constructor overloading. A def inside a class just binds a name, so the second __init__ replaces the first. The only __init__ left needs an x, and Pt() gives none, so Python raises TypeError. Use a default value instead: def __init__(self, x=0).",
+      "why": {
+        "A": "That is C++-style overloading; Python keeps only the last __init__.",
+        "B": "Correct: the later def overwrites the earlier one, so x is required.",
+        "C": "A missing argument is an error in Python, not a silent None.",
+        "D": "Defining the same name twice is legal Python; the later one simply wins."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class Conn {\npublic:\n    static int live;\n    Conn() { live++; }\n    ~Conn() { live--; }\n};\nint Conn::live = 0;\nint main() {\n    Conn a;\n    { Conn b, c; cout << Conn::live << \" \"; }\n    cout << Conn::live;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "3 3",
+        "B": "2 1",
+        "C": "3 1",
+        "D": "3 0"
+      },
+      "answer": "C",
+      "explanation": "Inside the inner block a, b and c are all alive, so live is 3. At the closing brace b and c are destroyed and each destructor subtracts 1, leaving 1 (only a). a is still alive at the second print. This counter pattern is a common way to track how many objects exist.",
+      "why": {
+        "A": "b and c die at their closing brace, so their destructors lower the count.",
+        "B": "a was created earlier and is still alive inside the block, making 3.",
+        "C": "Correct: 3 inside the block, 1 after b and c are destroyed.",
+        "D": "a is destroyed only when main ends, after the second print."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In which situation is NO C++ destructor called?",
+      "options": {
+        "A": "A local object reaches the closing brace of its block",
+        "B": "delete is applied to a pointer to an object made with new",
+        "C": "The program ends normally and a global object is cleaned up",
+        "D": "A raw pointer to an object made with new goes out of scope"
+      },
+      "answer": "D",
+      "explanation": "When a raw pointer goes out of scope, only the pointer variable disappears; the heap object it pointed to is untouched and its destructor does not run (a memory leak). Destructors do run for locals at the end of their block, for heap objects at delete, and for globals at normal program end.",
+      "why": {
+        "A": "Local objects are always destroyed at the end of their block.",
+        "B": "delete runs the destructor and then frees the memory.",
+        "C": "Global objects are destroyed after main returns normally.",
+        "D": "Correct: destroying a raw pointer does not destroy what it points to."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print? (Box has no copy constructor of its own.)",
+      "code": "class Box {\npublic:\n    int* v;\n    Box(int x) { v = new int(x); }\n};\nint main() {\n    Box a(5);\n    Box b = a;\n    *b.v = 9;\n    cout << *a.v;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "9",
+        "B": "5",
+        "C": "0",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "The compiler-made copy constructor copies each member as it is, so b.v gets the same address as a.v (a shallow copy). Both pointers share one int. Writing 9 through b.v changes that shared int, so *a.v is also 9.",
+      "why": {
+        "A": "Correct: a.v and b.v point to the same int after a shallow copy.",
+        "B": "5 would need a deep copy that gives b its own int.",
+        "C": "Nothing resets the shared int to 0; it was set to 9.",
+        "D": "The implicit copy constructor exists, so Box b = a; compiles."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Box now has a copy constructor. What does this C++ program print?",
+      "code": "class Box {\npublic:\n    int* v;\n    Box(int x) { v = new int(x); }\n    Box(const Box& o) { v = new int(*o.v); }\n};\nint main() {\n    Box a(5);\n    Box b = a;\n    *b.v = 9;\n    cout << *a.v << *b.v;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "99",
+        "B": "59",
+        "C": "55",
+        "D": "95"
+      },
+      "answer": "B",
+      "explanation": "The copy constructor allocates a new int and copies the value into it (a deep copy). Now a.v and b.v point to different ints. Changing *b.v to 9 leaves *a.v at 5, so the program prints 5 then 9.",
+      "why": {
+        "A": "99 is the shallow-copy result; this copy constructor allocates new memory.",
+        "B": "Correct: each object owns its own int, so only b's value changes.",
+        "C": "The line *b.v = 9 does change b's own int to 9.",
+        "D": "The order is a then b: 5 for a, 9 for b."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Engine { Engine() { cout << \"E\"; } ~Engine() { cout << \"e\"; } };\nstruct Wheel  { Wheel()  { cout << \"W\"; } ~Wheel()  { cout << \"w\"; } };\nstruct Car {\n    Wheel w;\n    Engine e;\n    Car() { cout << \"C\"; }\n    ~Car() { cout << \"c\"; }\n};\nint main() { Car c; }",
+      "lang": "cpp",
+      "options": {
+        "A": "CWEcew",
+        "B": "WECcwe",
+        "C": "WECcew",
+        "D": "WECewc"
+      },
+      "answer": "C",
+      "explanation": "Members are built before the constructor body runs, in the order they are declared: w (W) then e (E), then the Car body (C). Destruction is the exact reverse: the Car destructor body first (c), then members in reverse declaration order: e (e), then w (w).",
+      "why": {
+        "A": "Members are constructed before the constructor body, not after it.",
+        "B": "Members are destroyed in reverse order, so e goes before w.",
+        "C": "Correct: members W, E, body C; then body c, members e, w.",
+        "D": "The destructor body runs first; members are destroyed after it."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Log  { Log()  { cout << \"L\"; } ~Log()  { cout << \"l\"; } };\nstruct Base { Base() { cout << \"B\"; } ~Base() { cout << \"b\"; } };\nstruct App : Base {\n    Log lg;\n    App() { cout << \"A\"; }\n    ~App() { cout << \"a\"; }\n};\nint main() { App x; }",
+      "lang": "cpp",
+      "options": {
+        "A": "LBAabl",
+        "B": "BLAabl",
+        "C": "BALalb",
+        "D": "BLAalb"
+      },
+      "answer": "D",
+      "explanation": "Construction order is: base class first (B), then members (L), then the derived constructor body (A). Destruction is the exact reverse: derived body (a), members (l), base (b). So the output is BLA followed by alb.",
+      "why": {
+        "A": "Base classes are built before members, not after them.",
+        "B": "The member lg is destroyed before the base, not after it.",
+        "C": "The member is built before the derived constructor body runs.",
+        "D": "Correct: base, member, body; then body, member, base."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class Counter {\n    int& ref;\npublic:\n    Counter(int& r) : ref(r) {}\n    void bump() { ref++; }\n};\nint main() {\n    int n = 5;\n    Counter c(n);\n    c.bump();\n    c.bump();\n    cout << n;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "7",
+        "B": "5",
+        "C": "6",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "The initializer list binds the reference member ref to the caller's variable n. Each bump() increments n itself through ref, so after two calls n is 5 + 2 = 7. A reference member must be bound in the initializer list, which this code does correctly.",
+      "why": {
+        "A": "Correct: ref is another name for n, which is bumped twice.",
+        "B": "ref is a reference, not a copy, so n itself changes.",
+        "C": "bump() is called twice, so n goes up by 2.",
+        "D": "Binding the reference in the initializer list is exactly what is required."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class Pixel {\npublic:\n    int x, y;\n    Pixel(int a = 0, int b = 0) : x(a), y(b) {}\n};\nint main() {\n    Pixel p, q(4), r(2, 3);\n    cout << p.x + p.y << \" \" << q.x + q.y << \" \" << r.x + r.y;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "0 8 5",
+        "B": "0 4 5",
+        "C": "Compilation error",
+        "D": "0 4 6"
+      },
+      "answer": "B",
+      "explanation": "A constructor whose parameters all have default values can be called with no arguments, so it also serves as the default constructor. p gets (0, 0), sum 0. q(4) gets (4, 0), sum 4. r(2, 3) gets (2, 3), sum 5.",
+      "why": {
+        "A": "Only the first parameter receives 4; b keeps its default 0.",
+        "B": "Correct: sums are 0+0, 4+0 and 2+3.",
+        "C": "With all defaults, this constructor works as a default constructor too.",
+        "D": "2 + 3 is 5; the arguments are added, not multiplied."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Why does this C++ code fail to compile?",
+      "code": "class Pixel {\npublic:\n    Pixel() {}\n    Pixel(int a = 0) {}\n};\nint main() { Pixel p; }",
+      "lang": "cpp",
+      "options": {
+        "A": "A class cannot have two constructors with the same name",
+        "B": "A default value is not allowed on a constructor parameter",
+        "C": "Pixel p; matches both constructors, so the call is ambiguous",
+        "D": "Pixel(int a = 0) removes the compiler's default constructor"
+      },
+      "answer": "C",
+      "explanation": "Both Pixel() and Pixel(int a = 0) can be called with zero arguments. For Pixel p; the compiler finds two equally good matches and reports an ambiguous call. Keep only one of them, for example only Pixel(int a = 0).",
+      "why": {
+        "A": "Overloaded constructors are normal; the problem is that both fit an empty call.",
+        "B": "Default arguments on constructor parameters are legal C++.",
+        "C": "Correct: two constructors can be called with no arguments.",
+        "D": "Pixel() is written by hand here, so no generated one is needed."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Tmp {\n    Tmp() { cout << \"[\"; }\n    ~Tmp() { cout << \"]\"; }\n};\nint main() {\n    Tmp();\n    cout << \"a\";\n    Tmp t;\n    cout << \"b\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "[a[b]]",
+        "B": "[]a[]b",
+        "C": "[a]b[]",
+        "D": "[]a[b]"
+      },
+      "answer": "D",
+      "explanation": "Tmp(); creates a nameless temporary object, which is destroyed at the end of that statement, so it prints [] at once. Then a. The named object t is built ([) and lives until the end of main, so b is printed before its destructor (]).",
+      "why": {
+        "A": "A nameless temporary does not live to the end of main.",
+        "B": "The named object t lives until the closing brace, so ] comes after b.",
+        "C": "The temporary is destroyed at the end of its own statement, before a.",
+        "D": "Correct: the temporary dies at its semicolon; t dies at the end of main."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which of these C++ classes needs a user-written destructor?",
+      "options": {
+        "A": "A Logger that opens a FILE* with fopen in its constructor",
+        "B": "A Point that holds two double members, x and y",
+        "C": "A Student that holds a string name and an int roll",
+        "D": "A Matrix that stores its cells in a vector<double>"
+      },
+      "answer": "A",
+      "explanation": "A destructor is needed when the object owns a resource that the compiler cannot release by itself. A FILE* from fopen must be closed with fclose, so Logger needs ~Logger(). double, int, string and vector members clean themselves up, so the compiler-made destructor is already correct for the others.",
+      "why": {
+        "A": "Correct: the raw FILE* must be closed with fclose in the destructor.",
+        "B": "Plain double members own nothing that needs releasing.",
+        "C": "string frees its own memory, and an int needs no cleanup.",
+        "D": "vector already frees its storage in its own destructor."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "class A { A() { System.out.print(\"A\"); } }\nclass B extends A {\n    B() { this(1); System.out.print(\"B\"); }\n    B(int x) { System.out.print(\"b\" + x); }\n}\n// in main:\nnew B();",
+      "lang": "java",
+      "options": {
+        "A": "b1AB",
+        "B": "Ab1B",
+        "C": "AB",
+        "D": "Ab1AB"
+      },
+      "answer": "B",
+      "explanation": "new B() runs B(), whose first statement this(1) passes control to B(int). B(int) starts with an implicit super(), so A's constructor prints A. Then B(int) prints b1, and finally the rest of B() prints B. super() runs only once, in the constructor that does not delegate.",
+      "why": {
+        "A": "super() runs at the very start of B(int), before b1 is printed.",
+        "B": "Correct: A from super(), b1 from B(int), then B from B().",
+        "C": "this(1) really calls B(int), so b1 is printed in the middle.",
+        "D": "A constructor that calls this(...) does not also call super()."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print in CPython?",
+      "code": "class R:\n    def __init__(self, n):\n        self.n = n\n        print(\"open\", n, end=\"; \")\n    def __del__(self):\n        print(\"close\", self.n, end=\"; \")\n\na = R(1)\nb = a\ndel a\nprint(\"after del\", end=\"; \")\nb = None\nprint(\"end\")",
+      "lang": "python",
+      "options": {
+        "A": "open 1; close 1; after del; end",
+        "B": "open 1; after del; end; close 1",
+        "C": "open 1; after del; close 1; end",
+        "D": "open 1; close 1; after del; close 1; end"
+      },
+      "answer": "C",
+      "explanation": "del a only removes the name a; the object is still referenced by b, so it stays alive. When b = None drops the last reference, CPython's reference count reaches 0 and __del__ runs at once, printing close 1 before end.",
+      "why": {
+        "A": "del removes a name, not the object; b still refers to it.",
+        "B": "CPython frees the object as soon as the count hits 0, before end.",
+        "C": "Correct: the object dies only when its last name, b, lets go.",
+        "D": "There is only one object, so __del__ runs only once."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class Stack {\npublic:\n    int cap;\n    Stack(int n) : cap(n) { cout << \"S\" << n << \" \"; }\n};\nvoid push(Stack s) { cout << s.cap; }\nint main() { push(8); }",
+      "lang": "cpp",
+      "options": {
+        "A": "8",
+        "B": "Compilation error",
+        "C": "S8 S8 8",
+        "D": "S8 8"
+      },
+      "answer": "D",
+      "explanation": "push expects a Stack, but gets the int 8. Because Stack(int) is not explicit, the compiler silently builds a Stack from 8, which prints S8, and then push prints 8. Marking the constructor explicit would turn this surprising conversion into a compile error.",
+      "why": {
+        "A": "Building the parameter from 8 runs Stack(int), which prints S8.",
+        "B": "A non-explicit one-argument constructor allows this conversion.",
+        "C": "The parameter is built directly from 8 once; no second S8 appears.",
+        "D": "Correct: 8 is converted to a Stack through Stack(int), then printed."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "class Rect {\n    int w, h, area;\npublic:\n    Rect(int a, int b) : area(w * h), w(a), h(b) {}\n    int get() const { return area; }\n};\nint main() {\n    Rect r(3, 4);\n    cout << r.get();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "12",
+        "B": "Garbage, because area is listed first",
+        "C": "0",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "Members are initialised in the order they are declared in the class (w, h, area), not the order written in the list. So w becomes 3, h becomes 4, and only then area becomes w * h = 12. The list order looks wrong, but the declaration order saves it (compilers may still warn).",
+      "why": {
+        "A": "Correct: declaration order w, h, area means w and h are ready first.",
+        "B": "Initialisation follows declaration order, where area comes last.",
+        "C": "w and h hold 3 and 4 when area is computed, so it is not 0.",
+        "D": "Listing members out of order is allowed; at most it gives a warning."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct D {\n    D() {}\n    D(const D&) {}\n    ~D() { cout << \"~\"; }\n};\nvoid f(D x) { cout << \"f\"; }\nint main() {\n    D a;\n    f(a);\n    cout << \"m\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "fm~",
+        "B": "f~m~",
+        "C": "fm~~",
+        "D": "f~m"
+      },
+      "answer": "B",
+      "explanation": "f(a) copies a into the parameter x. x is a local of f, so it is destroyed when f returns: f then ~. Back in main, m is printed, and a is destroyed at the end of main: ~. Each pass by value creates one more object that must also be destroyed.",
+      "why": {
+        "A": "The by-value parameter is a real object with its own destructor call.",
+        "B": "Correct: the copy x dies when f returns, and a dies at the end of main.",
+        "C": "The copy x is destroyed when f returns, before m, not at the end of main.",
+        "D": "a is a local of main, so it is destroyed too, after m."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Shape { virtual ~Shape() { cout << \"S\"; } };\nstruct Circle : Shape { ~Circle() { cout << \"C\"; } };\nint main() {\n    Shape* p = new Circle;\n    delete p;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "S",
+        "B": "SC",
+        "C": "CS",
+        "D": "C"
+      },
+      "answer": "C",
+      "explanation": "Because ~Shape is virtual, delete p looks at the real type of the object (Circle) and runs ~Circle first, then the base destructor ~Shape automatically. Destruction goes from derived to base, so the output is CS.",
+      "why": {
+        "A": "Only S would print if ~Shape were not virtual.",
+        "B": "Destruction runs derived first, base last, not the other way.",
+        "C": "Correct: the virtual destructor runs ~Circle, then ~Shape.",
+        "D": "After ~Circle, the base destructor ~Shape always runs as well."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct V {\n    V() { cout << \"d\"; }\n    V(const V&) { cout << \"c\"; }\n    V& operator=(const V&) { cout << \"a\"; return *this; }\n};\nint main() {\n    V x;\n    V y(x);\n    V z = x;\n    y = z;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "dcaa",
+        "B": "dccc",
+        "C": "dca",
+        "D": "dcca"
+      },
+      "answer": "D",
+      "explanation": "V x; uses the default constructor (d). V y(x); builds a new object from x (c). V z = x; also builds a new object, even though it has an = sign, so it is copy construction too (c). y = z; changes an object that already exists, so the copy assignment operator runs (a).",
+      "why": {
+        "A": "V z = x; creates z, so it is copy construction, not assignment.",
+        "B": "y = z; assigns to an existing object, so operator= runs.",
+        "C": "Both y(x) and z = x create new objects, so c is printed twice.",
+        "D": "Correct: d, c, c, then a for assignment to the existing y."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Cfg {\n    Cfg() { cout << \"load \"; }\n    ~Cfg() { cout << \"save\"; }\n};\nvoid get() {\n    static Cfg c;\n    cout << \"get \";\n}\nint main() {\n    get();\n    get();\n    cout << \"end \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "load get get end save",
+        "B": "load get load get end save",
+        "C": "load get get save end",
+        "D": "get get end"
+      },
+      "answer": "A",
+      "explanation": "A static local object is constructed the first time control passes its declaration, and never again, so load appears once. It is not destroyed when get() returns; it lives until the program ends, so save is printed after end.",
+      "why": {
+        "A": "Correct: built on the first call only, destroyed at program end.",
+        "B": "A static local is initialised once, not on every call.",
+        "C": "A static local outlives main's last statement, so save comes after end.",
+        "D": "The constructor does run, on the first call to get()."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Base {\n    int v;\n    Base(int x) : v(x) { cout << \"B\" << v; }\n};\nstruct Der : Base {\n    Der(int x) : Base(x * 2) { cout << \"D\"; }\n};\nint main() { Der d(3); }",
+      "lang": "cpp",
+      "options": {
+        "A": "B3D",
+        "B": "B6D",
+        "C": "DB6",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "Base has no default constructor, so Der must choose a Base constructor in its initializer list, and it passes x * 2 = 6. The base part is built first (B6), then the Der body runs (D).",
+      "why": {
+        "A": "The argument passed to Base is x * 2, not x.",
+        "B": "Correct: Base gets 3 * 2 = 6 and is built before the Der body.",
+        "C": "The base constructor runs before the derived body.",
+        "D": "Calling Base(x * 2) in the initializer list is the legal way to do this."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What is wrong with this C++ constructor?",
+      "code": "class Temp {\n    int deg;\npublic:\n    Temp(int deg) { deg = deg; }\n    int get() const { return deg; }\n};",
+      "lang": "cpp",
+      "options": {
+        "A": "A constructor parameter may not share a name with a data member",
+        "B": "deg must be declared const before a constructor can set it",
+        "C": "deg = deg assigns the parameter to itself; the member stays unset",
+        "D": "The constructor must return deg so that get() can read it"
+      },
+      "answer": "C",
+      "explanation": "Inside the body, the name deg means the parameter, because it hides the member. So deg = deg copies the parameter onto itself and the member deg is never set; get() then reads an uninitialised value. Fix it with this->deg = deg; or, better, : deg(deg) in the initializer list.",
+      "why": {
+        "A": "Sharing the name is legal; it only hides the member inside the body.",
+        "B": "A const member could not be assigned at all; that is not the fix.",
+        "C": "Correct: the parameter hides the member, so the member is never set.",
+        "D": "Constructors have no return value; the member must be set instead."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class Temp {\n    int deg;\npublic:\n    Temp(int deg) : deg(deg) {}\n    int get() const { return deg; }\n};\nint main() {\n    Temp t(30);\n    cout << t.get();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Garbage value",
+        "B": "0",
+        "C": "Compilation error",
+        "D": "30"
+      },
+      "answer": "D",
+      "explanation": "In a member initializer list, the name outside the brackets always means a member and the name inside means whatever is in scope, here the parameter. So deg(deg) sets the member from the parameter, and get() returns 30.",
+      "why": {
+        "A": "Unlike deg = deg in the body, the initializer list does set the member.",
+        "B": "The member is set from the argument 30, not left at 0.",
+        "C": "Using the same name in the initializer list is legal and common.",
+        "D": "Correct: in deg(deg) the outer name is the member, the inner is the parameter."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "Compiled as C++17, what does this program print?",
+      "code": "struct M {\n    M() { cout << \"M \"; }\n    M(const M&) { cout << \"copy \"; }\n    ~M() { cout << \"~ \"; }\n};\nM make() { return M(); }\nint main() {\n    M m = make();\n    cout << \"| \";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "M | ~",
+        "B": "M copy ~ | ~",
+        "C": "M copy copy ~ ~ | ~",
+        "D": "M ~ | ~"
+      },
+      "answer": "A",
+      "explanation": "Since C++17, returning a temporary (a prvalue) and initialising m from the result is guaranteed copy elision: the object is built once, directly in m. So only M is printed, then |, and m is destroyed at the end of main (~). No copy and no extra destructor happen.",
+      "why": {
+        "A": "Correct: C++17 builds the object straight into m, with no copy.",
+        "B": "Copying the return value is the pre-C++17 picture; C++17 removes it.",
+        "C": "There are no temporaries to copy twice; elision is guaranteed here.",
+        "D": "No separate temporary exists, so no extra ~ appears before the |."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "struct Part { Part() { cout << \"p\"; } ~Part() { cout << \"~p\"; } };\nstruct Gadget {\n    Part a;\n    Gadget() { cout << \"g\"; throw 1; }\n    ~Gadget() { cout << \"~g\"; }\n};\nint main() {\n    try { Gadget x; }\n    catch (int) { cout << \"!\"; }\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "pg~g~p!",
+        "B": "pg~p!",
+        "C": "pg!",
+        "D": "pg~p~g!"
+      },
+      "answer": "B",
+      "explanation": "The member a is fully built (p) before the body prints g and throws. Because the Gadget constructor never finished, x was never a complete object, so ~Gadget does not run. Members that were already built are destroyed, though, so ~p is printed before the catch block prints !.",
+      "why": {
+        "A": "The destructor runs only for objects whose constructor completed.",
+        "B": "Correct: the finished member is destroyed; ~Gadget never runs.",
+        "C": "Members that were fully constructed are still destroyed during unwinding.",
+        "D": "~Gadget is not called at all, before or after ~p."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-03",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A C++ class Grid stores its cells in a raw int* allocated with new[] and has a destructor that calls delete[]. Copies of Grid crash with a double free. Which fix is best?",
+      "options": {
+        "A": "Add only a deep copy constructor; the default assignment is then safe",
+        "B": "Remove the destructor so the shared array is never deleted twice",
+        "C": "Store cells in a vector<int>, so all copy and cleanup code is automatic",
+        "D": "Make the destructor virtual so that each copy deletes its own array"
+      },
+      "answer": "C",
+      "explanation": "Replacing the raw pointer with vector<int> follows the 'rule of zero': vector already copies deeply, assigns safely and frees its memory, so Grid needs no hand-written copy constructor, assignment or destructor. Adding only a copy constructor leaves the default assignment still sharing the pointer (rule of three), and removing the destructor just swaps the crash for a leak.",
+      "why": {
+        "A": "a = b; would still copy the pointer; the rule of three needs assignment too.",
+        "B": "Removing the destructor turns the double free into a memory leak.",
+        "C": "Correct: a vector owns the memory, so the compiler-made functions are right.",
+        "D": "virtual only matters for deleting through a base pointer, not for copies."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What goes wrong when b = b; is executed with this C++ copy assignment operator?",
+      "code": "Buf& operator=(const Buf& o) {\n    delete[] d;\n    n = o.n;\n    d = new int[n];\n    for (int i = 0; i < n; i++) d[i] = o.d[i];\n    return *this;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "Nothing; assigning an object to itself always leaves it unchanged",
+        "B": "It leaks memory, because the old array is never deleted at all",
+        "C": "It fails to compile, because o and *this are the same object",
+        "D": "Its old data is deleted first, so b is left holding garbage values"
+      },
+      "answer": "D",
+      "explanation": "When o and *this are the same object, delete[] d throws away the only copy of the data. d then points to a fresh, uninitialised array, and because o.d is the same member, the loop just copies that garbage onto itself. b loses its values. Guard with if (this == &o) return *this; or use copy-and-swap.",
+      "why": {
+        "A": "This operator deletes before copying, so self-assignment is not safe.",
+        "B": "The old array is deleted on the first line, so there is no leak.",
+        "C": "Self-assignment compiles fine; the bug only shows at run time.",
+        "D": "Correct: o is b itself, so its data is destroyed before it is copied."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "class Buf {\npublic:\n    int* d;\n    Buf(int x) : d(new int(x)) {}\n    Buf(Buf&& o) noexcept : d(o.d) { o.d = nullptr; }\n    ~Buf() { delete d; }\n};\nint main() {\n    Buf a(4);\n    Buf b = std::move(a);\n    cout << (a.d == nullptr) << \" \" << *b.d;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "1 4",
+        "B": "0 4",
+        "C": "1 0",
+        "D": "Compilation error"
+      },
+      "answer": "A",
+      "explanation": "std::move(a) lets the move constructor run. It takes over a's pointer (b.d now points to the 4) and sets a.d to nullptr, so a's destructor later deletes nothing and there is no double free. a.d == nullptr prints 1 and *b.d prints 4.",
+      "why": {
+        "A": "Correct: b steals the pointer and a is left holding nullptr.",
+        "B": "The move constructor sets o.d to nullptr, so the comparison is true (1).",
+        "C": "The value 4 moved with the pointer into b; it was not reset.",
+        "D": "std::move with a move constructor is valid C++11 and later."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "struct X { X() { cout << \"X\"; } ~X() { cout << \"x\"; } };\nstruct Y { Y() { cout << \"Y\"; } ~Y() { cout << \"y\"; } };\nstruct W { W() { cout << \"W\"; } ~W() { cout << \"w\"; } };\nstruct Z : Y, X {\n    W m;\n    Z() { cout << \"Z\"; }\n    ~Z() { cout << \"z\"; }\n};\nint main() { Z obj; }",
+      "lang": "cpp",
+      "options": {
+        "A": "XYWZzwyx",
+        "B": "YXWZzwxy",
+        "C": "WYXZzyxw",
+        "D": "YXWZyxwz"
+      },
+      "answer": "B",
+      "explanation": "Base classes are built first, in the order they appear in the class head (Y then X), then members (W), then the Z body. Destruction is the exact reverse: z, w, x, y.",
+      "why": {
+        "A": "Bases follow the order written after the colon (Y, X), not alphabetical order.",
+        "B": "Correct: bases in listed order, then member, then body; reverse to destroy.",
+        "C": "Base classes are built before members, not after them.",
+        "D": "Destruction is the reverse of construction, starting with the Z body."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A C++ class Packet allocates a 1 KB (1024-byte) buffer with new[] in its constructor and frees it in its destructor. A server runs Packet* p = new Packet; 10,000 times and never calls delete. About how much buffer memory is leaked?",
+      "options": {
+        "A": "About 1 KB, since each new object replaces the previous one",
+        "B": "None, since the pointer p is freed each time it is reassigned",
+        "C": "About 10 MB, since none of the 10,000 destructors ever runs",
+        "D": "About 20 MB, since the pointer and the buffer both leak twice"
+      },
+      "answer": "C",
+      "explanation": "Without delete, no Packet destructor runs, so every buffer stays allocated. 10,000 x 1,024 bytes = 10,240,000 bytes, which is about 10 MB (9.8 MiB). Reassigning p only loses the address of the old object; it frees nothing.",
+      "why": {
+        "A": "Reassigning the pointer does not free the old object.",
+        "B": "Overwriting a raw pointer never deletes what it pointed to.",
+        "C": "Correct: 10,000 x 1 KB stay allocated, about 10 MB.",
+        "D": "Each buffer is allocated once, so it leaks once, not twice."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A C++ class Image deep-copies its 1 MB pixel buffer in its copy constructor. The function void show(Image img) is called 500 times. How much pixel data is copied, and what is the fix?",
+      "options": {
+        "A": "About 1 MB; only the first call makes a copy of the buffer",
+        "B": "Nothing; passing an object never calls its copy constructor",
+        "C": "About 500 MB; make the destructor virtual to avoid the copy",
+        "D": "About 500 MB; take the parameter as const Image& instead"
+      },
+      "answer": "D",
+      "explanation": "Passing by value calls the copy constructor on every call, so 500 calls x 1 MB = 500 MB of copying (plus 500 destructor calls freeing it). Taking the parameter as const Image& passes a reference, so nothing is copied and show still cannot change the image.",
+      "why": {
+        "A": "Every call by value makes a fresh copy, not only the first one.",
+        "B": "Pass by value is exactly the case that calls the copy constructor.",
+        "C": "A virtual destructor does not stop copies; the parameter type does.",
+        "D": "Correct: 500 deep copies; a const reference avoids all of them."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens when this Python code runs?",
+      "code": "class Account:\n    def __init__(self):\n        self.balance = 0\n\nclass Savings(Account):\n    def __init__(self, rate):\n        self.rate = rate\n\ns = Savings(5)\nprint(s.balance)",
+      "lang": "python",
+      "options": {
+        "A": "AttributeError, because Account.__init__ never ran",
+        "B": "0, because the parent __init__ always runs first",
+        "C": "5, because rate is stored in the balance field",
+        "D": "None, because a missing attribute reads as None"
+      },
+      "answer": "A",
+      "explanation": "Savings defines its own __init__, which replaces the parent's. Python does not call the parent constructor automatically, so self.balance is never created and reading it raises AttributeError. Add super().__init__() as the first line of Savings.__init__.",
+      "why": {
+        "A": "Correct: without super().__init__() the balance attribute never exists.",
+        "B": "That is the C++ and Java rule; Python only calls the parent if you ask.",
+        "C": "rate and balance are different attributes; nothing links them.",
+        "D": "Reading a missing attribute raises an error; it never returns None."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Java code print?",
+      "code": "class P {\n    P() { show(); }\n    void show() { System.out.print(\"P\"); }\n}\nclass C extends P {\n    int x = 7;\n    void show() { System.out.print(x); }\n}\n// in main:\nnew C();",
+      "lang": "java",
+      "options": {
+        "A": "7",
+        "B": "0",
+        "C": "P",
+        "D": "P7"
+      },
+      "answer": "B",
+      "explanation": "new C() first runs P's constructor. In Java, a method call in a constructor is dynamically dispatched, so show() runs C's version. But C's field initialiser x = 7 runs only after P's constructor returns, so x still has its default value 0. The program prints 0.",
+      "why": {
+        "A": "x = 7 is applied after the parent constructor finishes, too late here.",
+        "B": "Correct: C.show() runs before x = 7 is applied, so x is still 0.",
+        "C": "Java dispatches to the overriding method even inside a constructor.",
+        "D": "show() is called only once, from P's constructor."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "struct P {\n    P() { show(); }\n    virtual void show() { cout << \"P\"; }\n};\nstruct C : P {\n    int x = 7;\n    void show() override { cout << x; }\n};\nint main() {\n    C c;\n    c.show();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "77",
+        "B": "07",
+        "C": "P7",
+        "D": "7P"
+      },
+      "answer": "C",
+      "explanation": "While P's constructor runs, the object is still only a P, so a virtual call there uses P::show and prints P. C++ does this on purpose, to avoid reading C members that are not built yet (unlike Java). After construction, c.show() calls C::show, printing 7.",
+      "why": {
+        "A": "During base construction the derived override is not used in C++.",
+        "B": "C++ does not call C::show early with an unset x; that is Java's behaviour.",
+        "C": "Correct: inside P's constructor the call resolves to P::show.",
+        "D": "The constructor's call happens first, so P comes before 7."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Several C++ threads update a shared counter. A function locks a mutex, may throw an exception, then unlocks it. Which design guarantees the mutex is always released?",
+      "options": {
+        "A": "Call unlock() at the end of the function and hope nothing throws",
+        "B": "Unlock the mutex inside the class constructor of the counter",
+        "C": "Put the unlock() call in a global object's destructor at exit",
+        "D": "Lock in a guard object's constructor and unlock in its destructor"
+      },
+      "answer": "D",
+      "explanation": "This is RAII (resource acquisition is initialisation). A guard such as std::lock_guard locks in its constructor and unlocks in its destructor. Its destructor runs whenever the guard leaves scope, by return or by exception, so the mutex can never stay locked.",
+      "why": {
+        "A": "An exception skips the unlock() line and leaves the mutex locked.",
+        "B": "The counter's constructor runs once, long before any update locks it.",
+        "C": "Waiting until program exit keeps every other thread blocked until then.",
+        "D": "Correct: the guard's destructor runs on every exit path, even a throw."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A C++ class Socket declares Socket(const Socket&) = delete;. Which function can still be called with an existing Socket s, as in send(s)?",
+      "options": {
+        "A": "void send(Socket& sock)",
+        "B": "void send(Socket sock)",
+        "C": "void send(const Socket sock)",
+        "D": "Socket send(Socket sock)"
+      },
+      "answer": "A",
+      "explanation": "Passing by value, with or without const, must copy s into the parameter, which needs the deleted copy constructor. A reference parameter binds to s directly, so no copy is made and the call compiles. This is why non-copyable types are passed by reference.",
+      "why": {
+        "A": "Correct: a reference binds to s without making a copy.",
+        "B": "By value needs the copy constructor, which is deleted.",
+        "C": "const on a by-value parameter still makes a copy first.",
+        "D": "The by-value parameter needs a copy whatever the return type is."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "How many times does this C++ program print ~ (that is, how many destructor calls)?",
+      "code": "struct Item { ~Item() { cout << \"~\"; } };\nint main() {\n    Item arr[2];\n    Item x = arr[0];\n    Item* p = new Item[3];\n    delete[] p;\n    Item* q = new Item;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "7",
+        "B": "6",
+        "C": "5",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "delete[] p destroys 3 objects. At the end of main, x (a copy) and the 2 array elements are destroyed: 3 more. The object from new Item is never deleted, so its destructor never runs. Total: 3 + 3 = 6.",
+      "why": {
+        "A": "The object made by new Item is never deleted, so it adds nothing.",
+        "B": "Correct: 3 from delete[], then x and the 2 array elements.",
+        "C": "x is a real object made by copying, and it is destroyed too.",
+        "D": "The stack objects (arr and x) are destroyed at the end of main as well."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A class Connection has an empty constructor and a separate init() that must be called before any other method. Bugs keep appearing because callers forget init(). What is the best redesign?",
+      "options": {
+        "A": "Add a comment telling every caller to call init() first",
+        "B": "Call init() inside the destructor so it always runs",
+        "C": "Do the setup in the constructor and throw if it fails",
+        "D": "Make init() static so it can run before any object exists"
+      },
+      "answer": "C",
+      "explanation": "A constructor's job is to leave the object in a valid, usable state. Moving the setup into the constructor (and throwing if it cannot connect) means an unusable Connection can never exist, so callers cannot forget a step. Comments do not enforce anything, and the destructor runs far too late.",
+      "why": {
+        "A": "A comment does not stop anyone from forgetting the call.",
+        "B": "The destructor runs at the end of the object's life, too late for setup.",
+        "C": "Correct: a constructed object is then always ready to use.",
+        "D": "A static init() cannot set up the members of each object."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C++ program print?",
+      "code": "struct Base {\n    int id;\n    Base() : id(0) {}\n    Base(int i) : id(i) {}\n    Base(const Base& o) : id(o.id) {}\n};\nstruct Der : Base {\n    Der(int i) : Base(i) {}\n    Der(const Der& o) {}\n};\nint main() {\n    Der a(9);\n    Der b = a;\n    cout << b.id;\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "9",
+        "B": "Garbage value",
+        "C": "Compilation error",
+        "D": "0"
+      },
+      "answer": "D",
+      "explanation": "Der's copy constructor does not name a Base constructor in its initializer list, so the base part of b is built with the default constructor Base(), which sets id to 0. The base copy constructor is not called automatically. Fix: Der(const Der& o) : Base(o) {}.",
+      "why": {
+        "A": "Base's copy constructor runs only if Der's copy constructor calls it.",
+        "B": "Base() sets id to 0, so the value is defined, not garbage.",
+        "C": "Leaving out the base call is legal; it silently uses Base().",
+        "D": "Correct: the base part is default-constructed, giving id 0."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java code print?",
+      "code": "class Pt {\n    int x; String s; boolean ok;\n    Pt(int x) { x = x; }\n}\n// in main:\nPt p = new Pt(4);\nSystem.out.println(p.x + \" \" + p.s + \" \" + p.ok);",
+      "lang": "java",
+      "options": {
+        "A": "0 null false",
+        "B": "4 null false",
+        "C": "Compilation error",
+        "D": "0 null true"
+      },
+      "answer": "A",
+      "explanation": "Inside the constructor, x means the parameter, so x = x changes nothing and the field stays unset. Unlike C++, Java fields always start with default values: 0 for int, null for references and false for boolean. So the output is 0 null false. Use this.x = x to set the field.",
+      "why": {
+        "A": "Correct: the field keeps Java's default values.",
+        "B": "x = x assigns the parameter to itself; the field never gets 4.",
+        "C": "A parameter may share a field's name in Java; it compiles.",
+        "D": "A boolean field defaults to false, not true."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "struct Node {\n    int v;\n    Node(int x) : v(x) {}\n    ~Node() { cout << \"free\" << v << \" \"; }\n};\nint main() {\n    {\n        auto p = make_unique<Node>(1);\n        auto q = make_unique<Node>(2);\n    }\n    cout << \"end\";\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "free1 free2 end",
+        "B": "free2 free1 end",
+        "C": "end",
+        "D": "end free2 free1"
+      },
+      "answer": "B",
+      "explanation": "A unique_ptr deletes the object it owns in its own destructor. p and q are local objects in the inner block, so at the closing brace they are destroyed in reverse order (q, then p), each deleting its Node. That prints free2 free1 before end.",
+      "why": {
+        "A": "Locals die in reverse order of creation, so q's Node is freed first.",
+        "B": "Correct: q then p are destroyed at the brace, each freeing its Node.",
+        "C": "unique_ptr deletes its object automatically; nothing leaks.",
+        "D": "The smart pointers die at the inner brace, before end is printed."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C++ program print?",
+      "code": "class Ticket {\n    const int no;\npublic:\n    Ticket(int n) : no(n) {}\n    int get() const { return no; }\n};\nint main() {\n    Ticket a(101), b(202);\n    cout << a.get() + b.get();\n}",
+      "lang": "cpp",
+      "options": {
+        "A": "202",
+        "B": "Compilation error",
+        "C": "303",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "A const member is set once, when each object is created, through the initializer list. Different objects can hold different const values: a.no is 101 and b.no is 202, so the sum is 303. What const forbids is changing the value after construction.",
+      "why": {
+        "A": "Each object has its own no, so b does not overwrite a.",
+        "B": "Setting a const member in the initializer list is the legal way.",
+        "C": "Correct: each object gets its own const value; 101 + 202 = 303.",
+        "D": "The const members are initialised from the arguments, not to 0."
+      },
+      "topic": "Constructors and destructors"
+    },
+    {
+      "id": "s02-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Why should a C++ destructor not let an exception escape?",
+      "options": {
+        "A": "A destructor cannot contain a try block, so the error can't be caught",
+        "B": "The exception is silently ignored, so the error is lost without notice",
+        "C": "Throwing would call the same destructor again and loop without end",
+        "D": "If it throws while another exception is unwinding, terminate is called"
+      },
+      "answer": "D",
+      "explanation": "During stack unwinding the destructors of local objects run. If one of them throws while another exception is already in flight, C++ calls std::terminate and the program stops. Also, since C++11 destructors are noexcept by default, so even a single escaping exception ends the program. Catch and handle errors inside the destructor instead.",
+      "why": {
+        "A": "A destructor can use try and catch; that is how errors are handled there.",
+        "B": "The exception is not ignored; it ends the program via terminate.",
+        "C": "Throwing does not call the destructor again; it ends the program.",
+        "D": "Correct: two exceptions at once make C++ call std::terminate."
+      },
+      "topic": "Constructors and destructors"
+    }
+  ]
+}

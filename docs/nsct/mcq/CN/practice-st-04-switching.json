@@ -1,0 +1,1452 @@
+{
+  "course": "CN",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s04-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Before any voice reaches the other end of an old landline call, the exchanges set up and reserve a path. Which switching method is this?",
+      "options": {
+        "A": "Circuit switching",
+        "B": "Datagram packet switching",
+        "C": "Message switching",
+        "D": "Cut-through switching"
+      },
+      "answer": "A",
+      "explanation": "Circuit switching has three phases: setup, transfer and teardown. During setup a dedicated end-to-end path is reserved, and it stays reserved for the whole call even during silence. That is exactly how the classic telephone network works.",
+      "why": {
+        "A": "Correct: a dedicated path is reserved before data flows, then released at teardown.",
+        "B": "Datagram switching sets up nothing; each packet is routed on its own using its address.",
+        "C": "Message switching stores the whole message at each node; it reserves no end-to-end path.",
+        "D": "Cut-through is a way a LAN switch forwards frames, not a way to build a call path."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Office users browse the web in short bursts with long idle gaps. Why does packet switching use the shared link better than circuit switching for this traffic?",
+      "options": {
+        "A": "Packets are always smaller, so they never need to wait in a queue",
+        "B": "Idle users reserve nothing, so busy users can use the free capacity",
+        "C": "Each user gets a guaranteed fixed share that nobody else can touch",
+        "D": "Packet switching needs no headers, so every bit on the link is data"
+      },
+      "answer": "B",
+      "explanation": "This is statistical multiplexing. In packet switching a link is shared packet by packet, so capacity is used only when someone actually sends. In circuit switching each user's reserved slot sits idle during silence and nobody else may use it.",
+      "why": {
+        "A": "Packets do queue at busy links; queuing delay is a known cost of packet switching.",
+        "B": "Correct: capacity is shared on demand, so idle gaps are filled by other users' packets.",
+        "C": "A guaranteed fixed share is the circuit-switching feature that wastes idle capacity.",
+        "D": "Every packet carries a header with addresses, which is overhead, not a saving."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Packets 1, 2 and 3 of one file leave a host in order but arrive as 2, 1, 3, because each router chose a path for each packet on its own. Which kind of network is this?",
+      "options": {
+        "A": "A virtual-circuit network, like ATM",
+        "B": "A circuit-switched telephone network",
+        "C": "A datagram network, like IP",
+        "D": "A single hub-based Ethernet segment"
+      },
+      "answer": "C",
+      "explanation": "In a datagram (connectionless) network every packet is routed independently using its destination address, so packets can take different paths and arrive out of order. A virtual circuit fixes one path at setup, so packets stay in order. IP works the datagram way.",
+      "why": {
+        "A": "A virtual circuit sends every packet along the same pre-set path, so order is kept.",
+        "B": "A circuit carries one continuous bit stream on one path, so nothing is reordered.",
+        "C": "Correct: independent routing per packet is what lets packets overtake each other.",
+        "D": "A hub repeats bits on one shared wire; there are no routers choosing paths there."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "In a virtual-circuit network such as MPLS or Frame Relay, what does each data packet carry so that switches know where to send it?",
+      "options": {
+        "A": "The full source and destination addresses in every hop's table",
+        "B": "A list of every switch on the path, written by the sender",
+        "C": "Nothing; the switches forward it out of every port",
+        "D": "A short VC number set up when the connection was made"
+      },
+      "answer": "D",
+      "explanation": "A virtual circuit is set up first. During setup each switch records which incoming VC number maps to which outgoing port. After that, packets only need a short VC number (label), which is quick to look up.",
+      "why": {
+        "A": "Carrying and looking up full addresses at every hop is the datagram approach.",
+        "B": "A full list of hops is source routing, which is not how virtual circuits work.",
+        "C": "Sending out every port is flooding, which a virtual circuit is designed to avoid.",
+        "D": "Correct: the short VC identifier is looked up in the table built at setup time."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A laptop's NIC has the MAC address 3C-52-82-1A-07-FF. Which part identifies the company that made the NIC?",
+      "options": {
+        "A": "3C-52-82",
+        "B": "1A-07-FF",
+        "C": "3C-52",
+        "D": "07-FF"
+      },
+      "answer": "A",
+      "explanation": "A MAC address is 48 bits, which is 6 bytes. The first 24 bits (3 bytes) are the OUI, assigned to the vendor. The last 24 bits (3 bytes) are the serial number the vendor gives that card. So the OUI is 3C-52-82.",
+      "why": {
+        "A": "Correct: the first three bytes (24 bits) are the vendor's OUI.",
+        "B": "The last three bytes are the device serial chosen by the vendor, not the vendor ID.",
+        "C": "Two bytes is only 16 bits; the OUI is 24 bits long.",
+        "D": "These are the last two bytes, which are part of the device serial."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A PC sends an ARP request because it does not yet know the MAC address it needs. What destination MAC address does that request frame carry?",
+      "options": {
+        "A": "00-00-00-00-00-00",
+        "B": "FF-FF-FF-FF-FF-FF",
+        "C": "The router's MAC address",
+        "D": "The PC's own MAC address"
+      },
+      "answer": "B",
+      "explanation": "The PC does not know the target's MAC yet, so it cannot address the frame to it. It sends the request to the Ethernet broadcast address FF-FF-FF-FF-FF-FF, so every host on the LAN receives it. Only the owner of the asked-for IP replies.",
+      "why": {
+        "A": "All-zeros is not the broadcast address; a frame to it reaches nobody useful.",
+        "B": "Correct: an ARP request is a broadcast, and all-ones is the broadcast MAC.",
+        "C": "The PC asks this question precisely because it may not know any MAC yet.",
+        "D": "Its own MAC goes in the source field; sending to itself would reach nobody."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "An application hands only 20 bytes of data to Ethernet for one frame. How many padding bytes are added so the frame meets the minimum size?",
+      "options": {
+        "A": "44",
+        "B": "46",
+        "C": "26",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "The minimum Ethernet frame is 64 bytes = 14 header + 46 data + 4 FCS. So the data field must hold at least 46 bytes. With 20 bytes of data, padding = 46 - 20 = 26 bytes, and the frame becomes exactly 64 bytes.",
+      "why": {
+        "A": "44 is 64 - 20, which forgets that the header and FCS already fill 18 of the 64 bytes.",
+        "B": "46 is the minimum data size itself, not how much has to be added to 20 bytes.",
+        "C": "Correct: the data field must reach 46 bytes, and 46 - 20 = 26.",
+        "D": "Ethernet does not accept short frames as they are; it pads them up to the minimum."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A frame enters port 2 of an 8-port hub. Out of which ports does the hub send it?",
+      "options": {
+        "A": "Only the destination's port",
+        "B": "All 8 ports, including port 2",
+        "C": "None until it learns the MAC",
+        "D": "All other 7 ports"
+      },
+      "answer": "D",
+      "explanation": "A hub is a Layer-1 repeater. It does not read MAC addresses at all; it simply regenerates the bits out of every other port. So the frame goes out of the 7 ports other than the one it came in on.",
+      "why": {
+        "A": "Picking only the destination's port needs a MAC table, which only a switch keeps.",
+        "B": "Sending back out of the incoming port would only echo the frame to the sender.",
+        "C": "A hub never learns MAC addresses; learning is a switch feature.",
+        "D": "Correct: a hub repeats bits out of every port except the incoming one."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A frame arrives at a switch on port 4. What does the switch write into its MAC address table from this frame?",
+      "options": {
+        "A": "The frame's source MAC, mapped to port 4",
+        "B": "The frame's destination MAC, mapped to port 4",
+        "C": "The frame's source IP address, mapped to port 4",
+        "D": "The destination MAC, mapped to the port it leaves by"
+      },
+      "answer": "A",
+      "explanation": "A switch learns from the source address only. If a frame from MAC X came in on port 4, then X must be reachable through port 4. The destination address tells the switch nothing about where that host is.",
+      "why": {
+        "A": "Correct: the source MAC proves where the sender sits, so it is linked to port 4.",
+        "B": "The destination host may be anywhere; a frame arriving on port 4 says nothing about it.",
+        "C": "A Layer-2 switch works with MAC addresses; IP addresses are a Layer-3 matter.",
+        "D": "The switch does not yet know where the destination is; that is why it may flood."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A 12-port switch receives a frame on port 5 for a MAC address that is not in its table. Out of how many ports does it send the frame?",
+      "options": {
+        "A": "12",
+        "B": "11",
+        "C": "1",
+        "D": "0"
+      },
+      "answer": "B",
+      "explanation": "An unknown destination is flooded: the switch sends the frame out of every port except the one it arrived on. With 12 ports that is 12 - 1 = 11 ports. When the destination replies, the switch learns its port and stops flooding.",
+      "why": {
+        "A": "12 includes port 5; a switch never floods back out of the incoming port.",
+        "B": "Correct: flood to all ports except the incoming one, 12 - 1 = 11.",
+        "C": "Sending out one port needs a table entry, which this MAC does not have yet.",
+        "D": "Unknown unicast frames are flooded, not dropped."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Hosts A and B both connect to an old hub, and the hub plugs into port 1 of a switch. The switch already lists B on port 1. A sends a frame to B. What does the switch do with it?",
+      "options": {
+        "A": "Floods it, since two hosts share port 1",
+        "B": "Sends it back out of port 1 so that B gets it",
+        "C": "Discards it, since B sits on the port it came in on",
+        "D": "Sends it out of every port, B's port included"
+      },
+      "answer": "C",
+      "explanation": "The switch learns A on port 1, then looks up B and finds port 1 too. The destination is on the same port as the source, so B has already received the frame through the hub. Sending it anywhere would be wasted, so the switch filters (drops) it.",
+      "why": {
+        "A": "Several MACs on one port is normal; the switch still has a definite entry for B.",
+        "B": "B already got the frame from the hub; sending it back would deliver it twice.",
+        "C": "Correct: same incoming and outgoing port means filter; B already heard it via the hub.",
+        "D": "Flooding is only for unknown or broadcast destinations, and B is known."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Which switching method starts sending a frame out as soon as it has read the destination MAC, and may therefore pass on frames with bad CRCs?",
+      "options": {
+        "A": "Store-and-forward",
+        "B": "Fragment-free",
+        "C": "Circuit switching",
+        "D": "Cut-through"
+      },
+      "answer": "D",
+      "explanation": "A cut-through switch reads just the destination MAC at the front of the frame and begins forwarding at once. The FCS (CRC) is at the end of the frame, so by the time it arrives the frame is already on its way. That is why cut-through is fast but can forward corrupted frames.",
+      "why": {
+        "A": "Store-and-forward receives the whole frame and checks the CRC before sending it.",
+        "B": "Fragment-free waits for the first 64 bytes, so it catches collision fragments.",
+        "C": "Circuit switching reserves a path for a call; it does not forward Ethernet frames.",
+        "D": "Correct: forwarding starts after the destination MAC, before the CRC is checked."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A 16-port switch has one PC on each port, with no VLANs and no router. How many collision domains and broadcast domains does this LAN have?",
+      "options": {
+        "A": "16 collision domains and 1 broadcast domain",
+        "B": "1 collision domain and 16 broadcast domains",
+        "C": "16 collision domains and 16 broadcast domains",
+        "D": "1 collision domain and 1 broadcast domain"
+      },
+      "answer": "A",
+      "explanation": "Each switch port is its own collision domain, so 16 ports with a PC each give 16 collision domains. A switch forwards broadcasts out of all ports, so without VLANs or a router all 16 PCs are in one broadcast domain.",
+      "why": {
+        "A": "Correct: one collision domain per port, and the switch keeps one broadcast domain.",
+        "B": "This swaps the two rules; a switch splits collisions, not broadcasts.",
+        "C": "A switch floods broadcasts to every port, so they are not split per port.",
+        "D": "One collision domain for all is how a hub behaves, not a switch."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Six PCs are joined by a single hub and nothing else. How many collision domains and broadcast domains are there?",
+      "options": {
+        "A": "6 and 1",
+        "B": "1 and 1",
+        "C": "6 and 6",
+        "D": "1 and 6"
+      },
+      "answer": "B",
+      "explanation": "A hub repeats every signal to every port, so if two PCs send at once their signals collide everywhere: one collision domain. A broadcast also reaches all six PCs: one broadcast domain.",
+      "why": {
+        "A": "One collision domain per port is a switch feature; a hub does not split them.",
+        "B": "Correct: a hub shares one wire logically, so it is one of each.",
+        "C": "Only routers (or VLANs) split broadcast domains; a hub splits nothing.",
+        "D": "Broadcasts from a hub reach every PC, so they cannot form six separate domains."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "On one switch, PC1 is in VLAN 10 and PC2 is in VLAN 20. PC1 pings PC2 and gets no reply, though both cables work. What must be added for them to talk?",
+      "options": {
+        "A": "A hub between the two switch ports to join them",
+        "B": "A second cable from PC1 to the same switch",
+        "C": "A router or Layer-3 switch to route between the VLANs",
+        "D": "A larger MAC table on the switch"
+      },
+      "answer": "C",
+      "explanation": "Each VLAN is a separate broadcast domain and, in effect, a separate LAN. A Layer-2 switch never forwards frames from one VLAN to another. Traffic between VLANs must be routed, by a router (for example router-on-a-stick) or a Layer-3 switch.",
+      "why": {
+        "A": "A hub only repeats bits inside one segment; it cannot route between networks.",
+        "B": "Another cable keeps PC1 in its VLAN; the problem is the VLAN boundary, not the link.",
+        "C": "Correct: different VLANs are different networks, so a Layer-3 device must route between them.",
+        "D": "Table size is not the issue; the switch is deliberately keeping the VLANs apart."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "The cable between two floor switches must carry traffic for VLANs 10, 20 and 30. How should the switch ports at both ends of that cable be set up?",
+      "options": {
+        "A": "As access ports in VLAN 10",
+        "B": "As access ports in VLAN 30",
+        "C": "As hub ports with no VLAN",
+        "D": "As 802.1Q trunk ports"
+      },
+      "answer": "D",
+      "explanation": "An access port belongs to exactly one VLAN and is used for end devices. A trunk port carries frames from many VLANs, each marked with a 4-byte IEEE 802.1Q tag that says which VLAN it belongs to. Links between switches that carry several VLANs are trunks.",
+      "why": {
+        "A": "An access port in VLAN 10 would carry only VLAN 10 traffic across the link.",
+        "B": "An access port in VLAN 30 would carry only VLAN 30 and drop the other two.",
+        "C": "A hub knows nothing about VLANs and would mix all the traffic together.",
+        "D": "Correct: a trunk carries many VLANs, using the 802.1Q tag to keep them apart."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A network team adds a second cable between two switches for backup. What problem does the Spanning Tree Protocol prevent in this setup?",
+      "options": {
+        "A": "Broadcast frames looping forever and causing a storm",
+        "B": "IP addresses being given to two hosts at once",
+        "C": "Frames being dropped because the cable is too long",
+        "D": "VLAN tags being stripped off frames at the access ports"
+      },
+      "answer": "A",
+      "explanation": "Two links between the same switches form a loop. A broadcast is flooded out of both links, comes back, and is flooded again forever, because Ethernet frames have no hop limit. STP blocks one port so that the active topology is a loop-free tree, and opens it again only if the main link fails.",
+      "why": {
+        "A": "Correct: STP blocks redundant ports so frames cannot circle and multiply.",
+        "B": "Duplicate IP addresses are an addressing problem; STP works only on switch loops.",
+        "C": "Cable length limits are a physical-layer matter, not something STP fixes.",
+        "D": "Tags are added and removed by trunk and access port rules, not by STP."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Three switches all keep the default STP priority 32768. Their MACs are SW-A 00-1A-2B-3C-4D-10, SW-B 00-1A-2B-3C-4D-02 and SW-C 00-1A-2B-3C-4D-0F. Which becomes the root bridge?",
+      "options": {
+        "A": "SW-A",
+        "B": "SW-B",
+        "C": "SW-C",
+        "D": "No root; all tie"
+      },
+      "answer": "B",
+      "explanation": "The root bridge is the switch with the lowest Bridge ID, which is priority first, then MAC address. All priorities are equal, so the lowest MAC wins. Comparing the last byte: 0x02 < 0x0F < 0x10, so SW-B is root.",
+      "why": {
+        "A": "SW-A has the highest MAC (last byte 0x10 = 16); the lowest wins, not the highest.",
+        "B": "Correct: equal priorities, and 4D-02 is the lowest MAC.",
+        "C": "0x0F is 15, which is still higher than 0x02.",
+        "D": "MAC addresses are unique, so the tie on priority is always broken by the MAC."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "How are the two messages of an ARP exchange sent on the LAN?",
+      "options": {
+        "A": "The request is unicast; the reply is broadcast",
+        "B": "Both the request and the reply are broadcast",
+        "C": "The request is broadcast; the reply is unicast",
+        "D": "Both the request and the reply are unicast"
+      },
+      "answer": "C",
+      "explanation": "The asker does not know the target's MAC, so the request goes to everyone (broadcast). The target learns the asker's MAC from the request itself, so it sends the reply straight back to the asker (unicast).",
+      "why": {
+        "A": "The asker cannot unicast because it does not yet know the target's MAC.",
+        "B": "The reply has no need to disturb every host; the target knows the asker's MAC.",
+        "C": "Correct: the asker must broadcast; the target already knows whom to answer.",
+        "D": "A unicast request is impossible without the very MAC that ARP is looking for."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Host 192.168.1.10/24, with default gateway 192.168.1.1, wants to send a packet to 8.8.8.8 and its ARP cache is empty. Which IP address does its ARP request ask about?",
+      "options": {
+        "A": "8.8.8.8",
+        "B": "192.168.1.255",
+        "C": "192.168.1.10",
+        "D": "192.168.1.1"
+      },
+      "answer": "D",
+      "explanation": "8.8.8.8 is not in 192.168.1.0/24, so the packet must go through the default gateway. The frame only travels to the next hop, so the host needs the gateway's MAC. ARP never crosses a router, so asking for 8.8.8.8 would get no answer.",
+      "why": {
+        "A": "8.8.8.8 is on another network; ARP broadcasts stay on the local LAN.",
+        "B": "192.168.1.255 is the subnet's broadcast IP, not a host that forwards packets.",
+        "C": "That is the host's own address; it already knows its own MAC.",
+        "D": "Correct: for a remote destination the next hop is the gateway, so ARP asks for it."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A 4-port switch starts with an empty MAC table. Three frames arrive in this order: A on port 1 to B, then B on port 2 to A, then C on port 3 to A. How many of the three frames are flooded?",
+      "options": {
+        "A": "1",
+        "B": "0",
+        "C": "2",
+        "D": "3"
+      },
+      "answer": "A",
+      "explanation": "Frame 1: learn A on port 1; B is unknown, so flood. Frame 2: learn B on port 2; A is known on port 1, so forward to port 1 only. Frame 3: learn C on port 3; A is known, so forward to port 1. Only frame 1 is flooded.",
+      "why": {
+        "A": "Correct: only the first frame meets an unknown destination.",
+        "B": "The table starts empty, so the first destination cannot be known yet.",
+        "C": "Frame 3 goes to A, which was learned from frame 1; C being new does not matter.",
+        "D": "Learning from frames 1 and 2 lets the switch forward the later frames directly."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "An empty 4-port switch sees: A (port 1) broadcasts; B (port 2) sends to A; A sends to B; D (port 4) sends to C. Out of which ports does the last frame leave?",
+      "options": {
+        "A": "Port 3 only",
+        "B": "Ports 1, 2 and 3",
+        "C": "Ports 1 and 2 only",
+        "D": "Ports 1, 2, 3 and 4"
+      },
+      "answer": "B",
+      "explanation": "After the first three frames the table holds A on port 1 and B on port 2. The fourth frame teaches the switch D on port 4, but C has never sent anything, so C is unknown. The frame is flooded out of every port except port 4: ports 1, 2 and 3.",
+      "why": {
+        "A": "Port 3 is free, but the switch has never learned C there, so it cannot pick it.",
+        "B": "Correct: C is unknown, so flood to all ports except incoming port 4.",
+        "C": "Flooding goes to every other port, including unused port 3, not just known hosts.",
+        "D": "Port 4 is the incoming port; a switch never floods back out of it."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Laptop L was on switch port 1 and is moved to port 5. It has not sent any frame since the move, and its old entry has not aged out. A frame for L arrives. Where does the switch send it?",
+      "options": {
+        "A": "Out of port 5, since L now sits there",
+        "B": "Out of every port, since L has moved",
+        "C": "Out of port 1, using the stale entry",
+        "D": "Nowhere; the frame is dropped at once"
+      },
+      "answer": "C",
+      "explanation": "The switch only updates an entry when it sees a frame from that MAC on a new port. Until L sends something, or the old entry ages out, the table still says port 1. So the frame goes to port 1 and L misses it. As soon as L transmits, the entry is corrected to port 5.",
+      "why": {
+        "A": "The switch cannot know about the move until a frame from L arrives on port 5.",
+        "B": "Flooding happens only for unknown MACs, and L is still listed (on the old port).",
+        "C": "Correct: the table still says port 1 until L sends or the entry ages out.",
+        "D": "A known destination is forwarded, not dropped; the entry just points the wrong way."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This Python sketch imitates a learning switch. What does it print?",
+      "code": "table = {}\nframes = [(\"A\", 1, \"B\"), (\"B\", 2, \"A\"), (\"C\", 3, \"B\"), (\"A\", 1, \"C\")]\nfor src, port, dst in frames:\n    table[src] = port\n    print(table.get(dst, \"flood\"), end=\" \")",
+      "lang": "python",
+      "options": {
+        "A": "flood flood 2 3",
+        "B": "flood 1 flood 3",
+        "C": "1 2 3 flood",
+        "D": "flood 1 2 3"
+      },
+      "answer": "D",
+      "explanation": "Each loop learns src first, then looks up dst. Frame 1: A=1, B unknown, prints flood. Frame 2: B=2, A is 1, prints 1. Frame 3: C=3, B is 2, prints 2. Frame 4: A=1, C is 3, prints 3. Output: flood 1 2 3.",
+      "why": {
+        "A": "B was learned from frame 2, so frame 3 finds it on port 2.",
+        "B": "C was learned from frame 3, so frame 4 finds it on port 3.",
+        "C": "The table is empty at the start, so the first lookup cannot succeed.",
+        "D": "Correct: learn then look up gives flood, 1, 2, 3."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Two switches are joined by one cable, and each switch also has 7 PCs plugged in. Counting each cable segment, how many collision domains are there?",
+      "options": {
+        "A": "15",
+        "B": "14",
+        "C": "16",
+        "D": "2"
+      },
+      "answer": "A",
+      "explanation": "Every segment that ends on a switch port is its own collision domain. There are 7 + 7 = 14 PC cables, plus the 1 cable between the switches, which is one more segment. Total 15. There is still only 1 broadcast domain.",
+      "why": {
+        "A": "Correct: 14 PC segments + 1 switch-to-switch segment = 15.",
+        "B": "14 forgets the cable between the switches, which is also a separate segment.",
+        "C": "16 counts the inter-switch cable twice, once per end; it is one segment.",
+        "D": "2 counts switches, but each switch port starts its own collision domain."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A router has two interfaces. One goes to switch A with 5 PCs; the other goes to switch B with 3 PCs. How many collision domains and broadcast domains are there?",
+      "options": {
+        "A": "8 collision, 2 broadcast",
+        "B": "10 collision, 2 broadcast",
+        "C": "10 collision, 1 broadcast",
+        "D": "2 collision, 2 broadcast"
+      },
+      "answer": "B",
+      "explanation": "Collision domains: 5 + 3 = 8 PC cables, plus the router-to-switch-A and router-to-switch-B cables = 10. Broadcast domains: a router does not forward broadcasts, so each router interface is one broadcast domain: 2.",
+      "why": {
+        "A": "8 leaves out the two cables between the router and the switches.",
+        "B": "Correct: 8 PC segments + 2 router links = 10; 2 router interfaces = 2 broadcast domains.",
+        "C": "A router stops broadcasts, so the two sides cannot be one broadcast domain.",
+        "D": "2 counts router interfaces only; each switch port is a collision domain too."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Switch port 1 connects to a hub with 4 PCs. Ports 2 and 3 each connect to one PC. How many collision domains does this network have?",
+      "options": {
+        "A": "6",
+        "B": "7",
+        "C": "3",
+        "D": "1"
+      },
+      "answer": "C",
+      "explanation": "The hub and its 4 PCs all hang off switch port 1, and a hub does not split collisions, so that whole group is one collision domain. Ports 2 and 3 add one each. Total = 1 + 1 + 1 = 3.",
+      "why": {
+        "A": "6 counts every PC separately, but the 4 PCs on the hub share one domain.",
+        "B": "7 also counts the hub as a device; a hub merges its segments into one.",
+        "C": "Correct: the hub group counts as one, plus ports 2 and 3.",
+        "D": "1 treats the switch like a hub; each switch port starts a separate domain."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A 24-port switch has ports 1-12 in VLAN 10 and ports 13-24 in VLAN 20. A PC on port 3 sends a broadcast. Which ports receive it?",
+      "options": {
+        "A": "All ports except port 3",
+        "B": "Ports 13-24 only",
+        "C": "Port 3 only",
+        "D": "Ports 1-12 except 3"
+      },
+      "answer": "D",
+      "explanation": "A VLAN is its own broadcast domain. The switch floods the broadcast only to the other ports of the same VLAN, which are ports 1-12 without the incoming port 3. VLAN 20 hosts never see it.",
+      "why": {
+        "A": "That is what happens with no VLANs; VLANs split the broadcast domain.",
+        "B": "Ports 13-24 are VLAN 20, a different broadcast domain from the sender.",
+        "C": "A broadcast is sent to the other members, never only back to the sender.",
+        "D": "Correct: broadcasts stay inside VLAN 10 and skip the incoming port."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 1500-byte packet crosses two store-and-forward switches between hosts, so it uses 3 links of 10 Mbps each. Ignoring propagation, queuing and processing, what is the end-to-end delay?",
+      "options": {
+        "A": "3.6 ms",
+        "B": "1.2 ms",
+        "C": "0.45 ms",
+        "D": "2.4 ms"
+      },
+      "answer": "A",
+      "explanation": "Each link needs L/R = (1500 x 8) / 10,000,000 = 12,000 / 10^7 = 1.2 ms. With store-and-forward, each switch receives the whole packet before it starts sending, so the packet is transmitted once per link: 3 x 1.2 = 3.6 ms.",
+      "why": {
+        "A": "Correct: 3 links x 1.2 ms each = 3.6 ms.",
+        "B": "1.2 ms is one link; store-and-forward re-sends the packet on each of the 3 links.",
+        "C": "0.45 ms forgets to convert bytes to bits: 3 x 1500 / 10^7 s.",
+        "D": "2.4 ms counts 2 links; two switches between two hosts means 3 links."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "On a 1 Gbps port, how long must a store-and-forward switch wait, from the first bit to the last, before it can start forwarding a maximum-size 1518-byte frame?",
+      "options": {
+        "A": "1.518 microseconds",
+        "B": "12.144 microseconds",
+        "C": "12.144 milliseconds",
+        "D": "0.512 microseconds"
+      },
+      "answer": "B",
+      "explanation": "Store-and-forward must receive the whole frame first. Time = bits / rate = 1518 x 8 / 10^9 = 12,144 / 10^9 s = 12.144 microseconds. A cut-through switch would only wait for the first few bytes.",
+      "why": {
+        "A": "1.518 forgets to multiply bytes by 8 to get bits.",
+        "B": "Correct: 12,144 bits at 10^9 bit/s is 12.144 microseconds.",
+        "C": "Milliseconds is 1000 times too big; 10^9 bit/s makes this microseconds.",
+        "D": "0.512 is the 64-byte minimum frame time at 1 Gbps, not the 1518-byte frame."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A 1 Mbit message crosses 3 links of 1 Mbps (2 store-and-forward routers). It is split into 10 packets of 100 kbit. Ignoring headers and propagation, when does the last bit arrive?",
+      "options": {
+        "A": "3 s",
+        "B": "1 s",
+        "C": "1.2 s",
+        "D": "0.3 s"
+      },
+      "answer": "C",
+      "explanation": "One packet takes 100,000 / 10^6 = 0.1 s per link. The first packet needs 3 x 0.1 = 0.3 s to reach the end; then the other 9 follow one every 0.1 s because the links work in parallel (pipelining). Total = (10 + 3 - 1) x 0.1 = 12 x 0.1 = 1.2 s. Sending it as one whole message would take 3 x 1 = 3 s.",
+      "why": {
+        "A": "3 s is message switching, where the whole message is stored at each router.",
+        "B": "1 s is the time to push the message onto one link; the last packet still has 2 more hops.",
+        "C": "Correct: (packets + links - 1) x 0.1 s = 12 x 0.1 = 1.2 s.",
+        "D": "0.3 s is when the first packet arrives, not the last."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A circuit-switched link of 2 Mbps needs 0.5 s to set up the call. How long does it take to deliver a 10 Mbit file, ignoring propagation and teardown?",
+      "options": {
+        "A": "5 s",
+        "B": "20.5 s",
+        "C": "0.5 s",
+        "D": "5.5 s"
+      },
+      "answer": "D",
+      "explanation": "First the setup: 0.5 s. Then the file flows at the reserved rate: 10 Mbit / 2 Mbps = 5 s. With a dedicated circuit there is no store-and-forward at the switches, so total = 0.5 + 5 = 5.5 s.",
+      "why": {
+        "A": "5 s forgets the setup phase that every circuit-switched call needs first.",
+        "B": "20.5 s multiplies size by rate (10 x 2) instead of dividing; 10 / 2 = 5 s.",
+        "C": "0.5 s is only the setup; the file still has to be sent afterwards.",
+        "D": "Correct: 0.5 s setup + 5 s transfer = 5.5 s."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A trunk link carries an 802.1Q-tagged frame with the full 1500-byte payload. Excluding preamble and SFD, how big is the frame?",
+      "options": {
+        "A": "1522 bytes",
+        "B": "1518 bytes",
+        "C": "1526 bytes",
+        "D": "1504 bytes"
+      },
+      "answer": "A",
+      "explanation": "An untagged maximum frame is 14 header + 1500 data + 4 FCS = 1518 bytes. The 802.1Q tag inserts 4 more bytes after the source MAC, so the tagged maximum is 1518 + 4 = 1522 bytes.",
+      "why": {
+        "A": "Correct: 1518 + the 4-byte 802.1Q tag = 1522.",
+        "B": "1518 is the untagged maximum; the tag adds 4 bytes.",
+        "C": "1526 adds the 8 bytes of preamble and SFD instead of the 4-byte tag.",
+        "D": "1504 is just payload plus tag, leaving out the header and FCS."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "How long does it take to transmit a minimum-size 64-byte Ethernet frame on classic 10 Mbps Ethernet (preamble not counted)?",
+      "options": {
+        "A": "6.4 microseconds",
+        "B": "51.2 microseconds",
+        "C": "5.12 microseconds",
+        "D": "512 microseconds"
+      },
+      "answer": "B",
+      "explanation": "64 bytes = 64 x 8 = 512 bits. At 10 Mbps, 512 / 10^7 s = 51.2 microseconds. This 512-bit time is the classic Ethernet slot time: a sender must still be transmitting when news of a collision gets back to it.",
+      "why": {
+        "A": "6.4 forgets the bytes-to-bits step (64 / 10^7 s).",
+        "B": "Correct: 512 bits / 10^7 bit/s = 51.2 microseconds.",
+        "C": "5.12 is the time at 100 Mbps, ten times faster.",
+        "D": "512 microseconds uses 1 Mbps, ten times too slow."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "On a half-duplex 100 Mbps CSMA/CD segment, the one-way propagation delay between the two farthest stations is 2.56 microseconds. What minimum frame size lets a sender always detect a collision?",
+      "options": {
+        "A": "32 bytes",
+        "B": "512 bytes",
+        "C": "64 bytes",
+        "D": "128 bytes"
+      },
+      "answer": "C",
+      "explanation": "A sender must still be transmitting when the collision news returns, which takes one round trip: 2 x 2.56 = 5.12 microseconds. Minimum frame = rate x round trip = 10^8 x 5.12 x 10^-6 = 512 bits = 64 bytes.",
+      "why": {
+        "A": "32 bytes uses the one-way delay only; the collision signal must travel back too.",
+        "B": "512 is the answer in bits; dividing by 8 gives 64 bytes.",
+        "C": "Correct: 10^8 x (2 x 2.56 microseconds) = 512 bits = 64 bytes.",
+        "D": "128 bytes counts the round trip twice (4 x the one-way delay)."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Why does a PC connected to a modern switch port in full-duplex mode have no need for CSMA/CD?",
+      "options": {
+        "A": "The switch buffers every frame, so it retries collisions for the PC",
+        "B": "Full-duplex links run so fast that collisions finish before they matter",
+        "C": "The PC must ask the switch for permission before every transmission",
+        "D": "Sending and receiving use separate paths on a link shared with no one"
+      },
+      "answer": "D",
+      "explanation": "A full-duplex link is point-to-point between the PC and its own switch port, with separate transmit and receive paths. Nobody else shares that wire, and the two directions never meet, so collisions cannot happen. With no collisions, there is nothing for CSMA/CD to detect.",
+      "why": {
+        "A": "Collisions are not retried by the switch; they simply cannot occur in full duplex.",
+        "B": "Speed does not prevent collisions; separate paths and no sharing do.",
+        "C": "Ethernet has no permission-request step; the PC can send whenever it wants.",
+        "D": "Correct: a private link with separate send and receive paths cannot have collisions."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Host 192.168.1.10/24 (gateway 192.168.1.1) starts with an empty ARP cache. It sends packets to 192.168.1.20, then 8.8.8.8, then 1.1.1.1, then 192.168.1.20 again. How many ARP requests does it send?",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "3",
+        "D": "1"
+      },
+      "answer": "A",
+      "explanation": "To 192.168.1.20 (local): ARP for .20, request 1. To 8.8.8.8 (remote): ARP for the gateway .1, request 2. To 1.1.1.1: also via the gateway, already cached. Back to .20: cached. Total 2.",
+      "why": {
+        "A": "Correct: one ARP for .20 and one for the gateway; both are then cached.",
+        "B": "4 ignores the ARP cache; repeated next hops are answered from the cache.",
+        "C": "3 ARPs for each remote IP; both remote packets use the same gateway MAC.",
+        "D": "1 forgets that a local host and the gateway are two different next hops."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "PC A on 192.168.1.0/24 sends a packet to a web server at 203.0.113.5 through its gateway. As the frame leaves PC A, what are its destination IP and destination MAC?",
+      "options": {
+        "A": "IP of the gateway; MAC of the gateway",
+        "B": "IP of the server; MAC of the gateway",
+        "C": "IP of the server; MAC of the server",
+        "D": "IP of the gateway; MAC of the server"
+      },
+      "answer": "B",
+      "explanation": "The IP header names the final destination and stays the same end to end, so it holds 203.0.113.5. The Ethernet frame only carries the packet one hop, to the gateway, so its destination MAC is the gateway's (found by ARP). Each router puts a new frame around the same packet.",
+      "why": {
+        "A": "The gateway's IP is only used to find its MAC; it is not put in the IP header.",
+        "B": "Correct: IP addresses name the end points; MAC addresses name the next hop.",
+        "C": "The server's MAC is unknown and unreachable at Layer 2; it is on another network.",
+        "D": "This swaps the layers: the IP stays end-to-end and the MAC changes per hop."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A server's IP address is changed by an admin. Right after the change, the server sends an ARP message about its own new IP, without anyone asking. What is this called?",
+      "options": {
+        "A": "Reverse ARP",
+        "B": "Proxy ARP",
+        "C": "Gratuitous ARP",
+        "D": "ARP cache flush"
+      },
+      "answer": "C",
+      "explanation": "A gratuitous ARP is sent unasked to announce one's own IP-to-MAC mapping, so other hosts update their caches. It also helps spot a duplicate IP: if someone answers, the address is already in use.",
+      "why": {
+        "A": "RARP asked for an IP given a MAC; it is obsolete and replaced by DHCP.",
+        "B": "Proxy ARP is a router answering for hosts on another network, not a self-announcement.",
+        "C": "Correct: an unrequested announcement of one's own mapping is gratuitous ARP.",
+        "D": "A cache flush is a local clean-up command; it sends nothing onto the LAN."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This Python function returns the Ethernet frame size (header 14 B, FCS 4 B, preamble excluded) for a given data size. What is printed?",
+      "code": "def frame_size(data):\n    return 14 + max(data, 46) + 4\n\nprint(frame_size(20), frame_size(46), frame_size(1500))",
+      "lang": "python",
+      "options": {
+        "A": "38 64 1518",
+        "B": "64 64 1500",
+        "C": "84 110 1564",
+        "D": "64 64 1518"
+      },
+      "answer": "D",
+      "explanation": "max(data, 46) applies padding. For 20 bytes: 14 + 46 + 4 = 64. For 46 bytes: 14 + 46 + 4 = 64. For 1500 bytes: 14 + 1500 + 4 = 1518. These are the Ethernet minimum and maximum frame sizes.",
+      "why": {
+        "A": "38 is 14 + 20 + 4 without padding; max(data, 46) pads up to 46.",
+        "B": "1500 is the payload (MTU); the frame adds 18 bytes of header and FCS.",
+        "C": "84, 110, 1564 wrongly add 46 extra bytes every time instead of taking the max.",
+        "D": "Correct: short data is padded to 46, so the sizes are 64, 64 and 1518."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A router has three interfaces: one to a switch with 20 PCs, one to a hub with 5 PCs, and one straight to a single PC. How many collision domains and broadcast domains exist?",
+      "options": {
+        "A": "23 collision, 3 broadcast",
+        "B": "27 collision, 3 broadcast",
+        "C": "23 collision, 1 broadcast",
+        "D": "22 collision, 3 broadcast"
+      },
+      "answer": "A",
+      "explanation": "Switch side: 20 PC cables + 1 router-switch cable = 21. Hub side: the hub, its 5 PCs and the router link are one collision domain = 1. Direct PC link = 1. Total 21 + 1 + 1 = 23. Each router interface is a broadcast domain, so 3.",
+      "why": {
+        "A": "Correct: 21 + 1 + 1 = 23 collision domains; 3 router interfaces = 3 broadcast domains.",
+        "B": "27 counts the 5 hub PCs as separate domains; a hub keeps them in one.",
+        "C": "A router does not forward broadcasts, so it gives one broadcast domain per interface.",
+        "D": "22 forgets the cable between the router and the switch."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Two switches are linked by an 802.1Q trunk. Each switch has 3 hosts in VLAN 10 and 3 hosts in VLAN 20. How many broadcast domains are there?",
+      "options": {
+        "A": "4",
+        "B": "2",
+        "C": "1",
+        "D": "13"
+      },
+      "answer": "B",
+      "explanation": "A trunk carries each VLAN across to the other switch, so VLAN 10 on switch 1 and VLAN 10 on switch 2 form one broadcast domain. The same holds for VLAN 20. So there are 2 broadcast domains (and 12 + 1 = 13 collision domains).",
+      "why": {
+        "A": "4 treats each VLAN on each switch separately; the trunk joins them.",
+        "B": "Correct: one broadcast domain per VLAN, and the trunk joins each VLAN across both switches.",
+        "C": "1 ignores the VLANs; each VLAN is its own broadcast domain.",
+        "D": "13 is the collision domain count (12 host links + 1 trunk), not broadcast domains."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "S1 has STP priority 32768 and MAC ending 0A; S2 has priority 4096 and MAC ending FF; S3 has priority 32768 and MAC ending 01. Which switch becomes root bridge?",
+      "options": {
+        "A": "S3",
+        "B": "S1",
+        "C": "S2",
+        "D": "Whichever booted first"
+      },
+      "answer": "C",
+      "explanation": "The Bridge ID is compared priority first and MAC only to break a tie. S2's priority 4096 is lower than 32768, so S2 wins even though its MAC is the highest. Admins lower a switch's priority exactly to force it to be root.",
+      "why": {
+        "A": "S3 has the lowest MAC, but MAC is only a tie-breaker between equal priorities.",
+        "B": "S1 has neither the lowest priority nor the lowest MAC.",
+        "C": "Correct: the lowest priority wins before MAC addresses are even compared.",
+        "D": "Boot order plays no part; the election uses only the Bridge ID."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Three switches are wired in a triangle, each linked directly to the other two, and STP has converged. How many switch ports end up blocked?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "0",
+        "D": "1"
+      },
+      "answer": "D",
+      "explanation": "A tree joining 3 switches needs only 2 links, so one of the 3 links must be cut. STP cuts a link by blocking the port at just one end; the other end stays designated. So exactly 1 port is blocked, and it opens if an active link fails.",
+      "why": {
+        "A": "2 blocks both ends of the spare link; blocking one end already breaks the loop.",
+        "B": "3 would cut every link and split the network apart.",
+        "C": "0 leaves the triangle a loop, which is exactly what STP must prevent.",
+        "D": "Correct: one redundant link, blocked at one end only."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "S3 can reach root S1 directly over a link of STP cost 19, or through S2 over two links of cost 4 each. Which port does S3 choose as its root port?",
+      "options": {
+        "A": "The port toward S2, total cost 8",
+        "B": "The direct port to S1, which is one hop",
+        "C": "The direct port to S1, total cost 19",
+        "D": "Both ports, sharing the load"
+      },
+      "answer": "A",
+      "explanation": "The root port is the port with the lowest total path cost to the root, not the fewest hops. Via S2 the cost is 4 + 4 = 8, which beats the direct link's 19. So S3's root port faces S2, and the direct link to S1 is blocked at one end.",
+      "why": {
+        "A": "Correct: 4 + 4 = 8 is less than 19, and STP picks the lowest total cost.",
+        "B": "STP counts link cost, not hops; one slow hop can cost more than two fast ones.",
+        "C": "19 is the higher of the two costs; STP wants the lowest.",
+        "D": "STP keeps exactly one root port per non-root switch; it does not load-share."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Someone joins two switches with two cables and STP is turned off. A PC then sends one ARP broadcast. What happens next?",
+      "options": {
+        "A": "The second cable is ignored because switches pick one link by default",
+        "B": "The broadcast is copied around the loop endlessly and swamps the LAN",
+        "C": "The broadcast is dropped after a few hops when its TTL reaches zero",
+        "D": "The ARP request is answered twice, but the LAN keeps working normally"
+      },
+      "answer": "B",
+      "explanation": "Each switch floods the broadcast out of both cables, the other switch floods it back, and copies multiply. Ethernet frames have no TTL, so nothing ever removes them. The storm eats all bandwidth, and MAC tables keep flipping as the same source MAC appears on different ports.",
+      "why": {
+        "A": "Without STP, switches do not disable a redundant link on their own.",
+        "B": "Correct: with no TTL in Ethernet, copies circulate and multiply into a broadcast storm.",
+        "C": "TTL is an IP header field; Ethernet frames have no hop limit.",
+        "D": "The extra copies never stop, so the network soon fails rather than working normally."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "An attacker on a switch port sends thousands of frames per second, each with a new random source MAC. Soon the attacker can capture other users' traffic. Why?",
+      "options": {
+        "A": "The fake MACs replace the router's address in every host's ARP cache",
+        "B": "The switch shuts its other ports and sends all traffic to the attacker",
+        "C": "The full MAC table forces the switch to flood frames like a hub",
+        "D": "The random MACs create new VLANs that include the attacker's port"
+      },
+      "answer": "C",
+      "explanation": "This is MAC flooding. The CAM table has limited space, and the fake source MACs fill it. Real hosts' entries age out and cannot be relearned, so frames for them become unknown unicast and are flooded out of every port, including the attacker's. Port security, which limits MACs per port, stops it.",
+      "why": {
+        "A": "Changing ARP caches is ARP spoofing, which uses forged ARP replies, not random source MACs.",
+        "B": "The switch does not shut ports; it keeps working but floods traffic.",
+        "C": "Correct: with the table full, unknown destinations are flooded to every port.",
+        "D": "VLAN membership is set by configuration, not created by source addresses."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A lab switch port is set with port security to allow at most 2 MAC addresses. Two PCs already work through a small hub on that port. A student plugs a third laptop into the hub. What happens?",
+      "options": {
+        "A": "The oldest PC is removed so that the laptop can join",
+        "B": "The laptop is given its own VLAN on the same port",
+        "C": "Nothing; port security only checks IP addresses",
+        "D": "A security violation is triggered when the third MAC appears"
+      },
+      "answer": "D",
+      "explanation": "Port security counts the source MACs learned on a port. A third MAC exceeds the limit of 2, so the switch takes its violation action, such as dropping that MAC's frames or shutting the port, depending on configuration. This stops unknown devices and MAC flooding.",
+      "why": {
+        "A": "Port security does not evict known devices to make room for new ones.",
+        "B": "A port's VLAN is set by configuration; port security does not create VLANs.",
+        "C": "Port security works on MAC addresses, which is Layer 2, not on IP addresses.",
+        "D": "Correct: a third source MAC breaks the 2-MAC limit and triggers a violation."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "On a LAN, an attacker keeps sending unasked ARP replies saying the gateway's IP belongs to the attacker's MAC. What is the result, and which switch feature defends against it?",
+      "options": {
+        "A": "Hosts send gateway traffic to the attacker; Dynamic ARP Inspection blocks it",
+        "B": "The switch's MAC table overflows; port security limits it to one address",
+        "C": "A broadcast storm starts; Spanning Tree Protocol blocks the loop it uses",
+        "D": "The VLANs merge into one; an 802.1Q trunk keeps the VLANs separated"
+      },
+      "answer": "A",
+      "explanation": "This is ARP spoofing (poisoning). ARP has no authentication, so hosts accept the false reply and cache the attacker's MAC for the gateway IP. Their traffic then goes to the attacker, a man-in-the-middle. Dynamic ARP Inspection checks ARP replies against trusted IP-MAC bindings and drops forged ones; static ARP entries also help.",
+      "why": {
+        "A": "Correct: poisoned caches send traffic via the attacker; DAI drops forged ARP replies.",
+        "B": "Table overflow comes from MAC flooding with many random source MACs, not ARP replies.",
+        "C": "Forged ARP replies create no switching loop, so STP has nothing to block.",
+        "D": "ARP replies do not change VLAN membership, which is set on the switch."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "This Python function applies a switch's forwarding rules. What does the program print?",
+      "code": "def decide(table, in_port, dst):\n    if dst == \"FF:FF:FF:FF:FF:FF\" or dst not in table:\n        return \"flood\"\n    if table[dst] == in_port:\n        return \"filter\"\n    return \"port \" + str(table[dst])\n\nt = {\"AA\": 1, \"BB\": 2, \"CC\": 2}\nprint(decide(t, 2, \"CC\"), decide(t, 1, \"CC\"), decide(t, 2, \"DD\"))",
+      "lang": "python",
+      "options": {
+        "A": "port 2 port 2 flood",
+        "B": "filter port 2 flood",
+        "C": "filter filter flood",
+        "D": "filter port 2 port 2"
+      },
+      "answer": "B",
+      "explanation": "Call 1: CC is on port 2 and the frame came in on port 2, so filter. Call 2: CC is on port 2 and the frame came in on port 1, so port 2. Call 3: DD is not in the table, so flood. Output: filter port 2 flood.",
+      "why": {
+        "A": "The first call came in on CC's own port, so it is filtered, not forwarded.",
+        "B": "Correct: same port gives filter, a known other port gives forward, unknown gives flood.",
+        "C": "The second frame came in on port 1, which differs from CC's port 2.",
+        "D": "DD is not in the table; an unknown MAC is flooded, not sent to port 2."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A 4 Mbit file is sent as 1000-byte packets over a path of 4 links of 2 Mbps each, using store-and-forward. Ignoring headers and propagation, when does the last bit arrive?",
+      "options": {
+        "A": "8 s",
+        "B": "2 s",
+        "C": "2.012 s",
+        "D": "2.016 s"
+      },
+      "answer": "C",
+      "explanation": "Packet = 8000 bits, so 4,000,000 / 8000 = 500 packets. One packet per link takes 8000 / 2,000,000 = 4 ms. Pipelined time = (500 + 4 - 1) x 4 ms = 503 x 4 ms = 2.012 s. As one whole message it would take 4 x 2 s = 8 s.",
+      "why": {
+        "A": "8 s is message switching, storing the whole file at each of the 4 links.",
+        "B": "2 s is the time on one link only; the last packet still needs 3 more hops.",
+        "C": "Correct: (500 + 3) x 4 ms = 2.012 s.",
+        "D": "2.016 s uses (500 + 4) packets; the extra term is links minus 1, which is 3."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 1000-byte packet crosses one store-and-forward switch, so 2 links. Each link is 1 Mbps with 5 ms propagation delay. Ignoring queuing and processing, what is the total delay?",
+      "options": {
+        "A": "18 ms",
+        "B": "13 ms",
+        "C": "21 ms",
+        "D": "26 ms"
+      },
+      "answer": "D",
+      "explanation": "Transmission per link = 8000 bits / 10^6 bit/s = 8 ms. Store-and-forward pays it on each link: 2 x 8 = 16 ms. Propagation is also paid on each link: 2 x 5 = 10 ms. Total = 16 + 10 = 26 ms.",
+      "why": {
+        "A": "18 ms counts transmission once and propagation twice, as if the switch were cut-through.",
+        "B": "13 ms is one link only (8 + 5); the packet crosses two links.",
+        "C": "21 ms counts transmission on both links but propagation on only one.",
+        "D": "Correct: 2 x 8 ms transmission + 2 x 5 ms propagation = 26 ms."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A carrier must offer a video link where packets always arrive in order and each flow has resources set aside along one fixed path. Which switching design suits this best?",
+      "options": {
+        "A": "Virtual-circuit packet switching, such as MPLS",
+        "B": "Datagram packet switching, such as plain IP",
+        "C": "Message switching with storage at each node",
+        "D": "A single shared hub with CSMA/CD"
+      },
+      "answer": "A",
+      "explanation": "A virtual circuit sets up one path in advance, so every packet follows it and arrives in order, and switches can reserve resources per circuit. It still shares links packet by packet, unlike a full circuit. Datagram IP routes each packet alone and promises neither order nor reservation.",
+      "why": {
+        "A": "Correct: a pre-set path gives in-order delivery and allows per-flow reservation.",
+        "B": "Datagram routing treats every packet separately, so order and reservation are not given.",
+        "C": "Storing whole messages at each node adds large, varying delay, which video cannot accept.",
+        "D": "A hub is one shared LAN segment with collisions; it offers no reserved paths."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Eight PCs at 100 Mbps form four pairs, and in each pair one PC sends to the other at full speed, all at once. What total throughput is possible with a full-duplex switch versus a hub?",
+      "options": {
+        "A": "Switch 100 Mbps; hub 400 Mbps total",
+        "B": "Switch 400 Mbps; hub 100 Mbps",
+        "C": "Switch 800 Mbps; hub 800 Mbps total",
+        "D": "Switch 400 Mbps; hub 400 Mbps total"
+      },
+      "answer": "B",
+      "explanation": "A switch connects each pair through its own ports at the same time, so four 100 Mbps flows run in parallel: 4 x 100 = 400 Mbps. A hub is one shared collision domain, so only one PC can send at a time and the total is about 100 Mbps.",
+      "why": {
+        "A": "This swaps them; the hub is the device that forces everyone to share.",
+        "B": "Correct: the switch runs the 4 flows in parallel; the hub shares one 100 Mbps medium.",
+        "C": "800 would need both PCs of every pair sending; here only one side of each pair sends.",
+        "D": "A hub cannot carry four flows at once; simultaneous senders collide."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Why does a fragment-free switch wait for exactly the first 64 bytes of a frame before forwarding it?",
+      "options": {
+        "A": "The CRC sits in the first 64 bytes, so all bit errors are caught",
+        "B": "The destination MAC is only known after 64 bytes have arrived",
+        "C": "Collisions show up within the first 64 bytes, so runts are caught",
+        "D": "VLAN tags are placed after byte 64, so it must wait to see them"
+      },
+      "answer": "C",
+      "explanation": "On a correctly built Ethernet, a collision is always detected within the first 64 bytes (the slot time). A collision fragment (runt) is therefore shorter than 64 bytes. Waiting for 64 bytes filters out runts while still being faster than store-and-forward. Errors later in the frame are not caught.",
+      "why": {
+        "A": "The CRC is the last 4 bytes of the frame; only store-and-forward checks it.",
+        "B": "The destination MAC is the first 6 bytes, which is what cut-through waits for.",
+        "C": "Correct: collision fragments are under 64 bytes, so waiting that long filters them.",
+        "D": "The 802.1Q tag sits right after the source MAC, around byte 13, not after byte 64."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A printer has sent nothing for longer than the switch's MAC ageing time, so its entry has been removed. A PC now sends a frame to the printer. What does the switch do?",
+      "options": {
+        "A": "Sends it to the printer's last known port number",
+        "B": "Drops it until the printer sends a frame",
+        "C": "Replies to the PC with an error message",
+        "D": "Floods it out of all ports except the PC's"
+      },
+      "answer": "D",
+      "explanation": "Once the entry ages out, the printer's MAC is unknown again. An unknown unicast is flooded out of every port except the incoming one, so the printer still gets it. When the printer replies, the switch learns its port again.",
+      "why": {
+        "A": "The entry was deleted, so the switch has no last known port to use.",
+        "B": "Switches flood unknown destinations; they do not drop them while waiting.",
+        "C": "A Layer-2 switch sends no error messages back for unknown MACs.",
+        "D": "Correct: an aged-out MAC is unknown, and unknown unicast is flooded."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A router-on-a-stick has one trunk cable to the switch. A PC in VLAN 10 sends a file to a PC in VLAN 20 on that same switch. How many times does each frame cross the trunk cable?",
+      "options": {
+        "A": "Twice: up in VLAN 10, back down in VLAN 20",
+        "B": "Once: the router forwards it inside the switch",
+        "C": "Never: the switch sends it between VLANs itself",
+        "D": "Four times: once per VLAN in each direction"
+      },
+      "answer": "A",
+      "explanation": "The switch cannot move frames between VLANs, so it sends the frame up the trunk tagged VLAN 10. The router routes it and sends it back down the same cable tagged VLAN 20. So it crosses twice, which is why this single link can become a bottleneck.",
+      "why": {
+        "A": "Correct: up to the router in VLAN 10, back to the switch in VLAN 20.",
+        "B": "The router sits at the far end of the trunk, so the frame must come back down it.",
+        "C": "A Layer-2 switch never forwards between VLANs; that is the router's job here.",
+        "D": "One data frame goes up once and down once; its VLAN tag changes on the way."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A PC on an access port in VLAN 30 sends a frame that leaves the switch over a trunk and reaches another switch's access port in VLAN 30. What happens to the VLAN tag?",
+      "options": {
+        "A": "Added by the PC's NIC and kept until the end",
+        "B": "Added on the trunk, removed at the far access port",
+        "C": "Never added, since VLAN 30 is chosen by the IP",
+        "D": "Added at the first switch and kept at the PC"
+      },
+      "answer": "B",
+      "explanation": "End devices normally send and receive untagged frames. The first switch knows the access port is VLAN 30, so it inserts a 4-byte 802.1Q tag with VLAN ID 30 when the frame goes onto the trunk. The second switch reads the tag, then removes it before sending the frame out of the VLAN 30 access port.",
+      "why": {
+        "A": "An ordinary PC NIC does not tag frames; the switch port's setting decides the VLAN.",
+        "B": "Correct: tags exist only on trunks; access ports send and receive untagged frames.",
+        "C": "VLANs are a Layer-2 feature chosen by port; the IP address does not set the tag.",
+        "D": "The tag is stripped before an access port, so the receiving PC gets an untagged frame."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "The VLAN ID field inside an 802.1Q tag is 12 bits long. How many different values can it hold?",
+      "options": {
+        "A": "4094",
+        "B": "1024",
+        "C": "4096",
+        "D": "65536"
+      },
+      "answer": "C",
+      "explanation": "A 12-bit field holds 2^12 = 4096 different values, 0 to 4095. Two of them (0 and 4095) are reserved, which is why only 4094 can be used as real VLANs, but the field itself has 4096 values.",
+      "why": {
+        "A": "4094 is the usable VLAN count after 0 and 4095 are reserved, not the field's range.",
+        "B": "1024 is 2^10, which would need only a 10-bit field.",
+        "C": "Correct: 2^12 = 4096 values, from 0 to 4095.",
+        "D": "65536 is 2^16, the size of a 16-bit field such as the whole TCI."
+      },
+      "topic": "Switching and LANs"
+    },
+    {
+      "id": "s04-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A school's admin, teacher and student PCs share the same switches on three floors. Students must not see admin broadcasts or reach admin PCs freely, and no rewiring is allowed. Which design fits best?",
+      "options": {
+        "A": "A hub on each floor so traffic is easy to watch",
+        "B": "One flat LAN with bigger MAC tables everywhere",
+        "C": "STP on all switches to block student ports",
+        "D": "One VLAN per group, routed with access rules"
+      },
+      "answer": "D",
+      "explanation": "VLANs group devices by role, not by floor, without rewiring: each group becomes its own broadcast domain, so student PCs never see admin broadcasts. Traffic between groups must go through a router or Layer-3 switch, where access rules (ACLs) can allow or block it.",
+      "why": {
+        "A": "Hubs send everything everywhere, which removes privacy instead of adding it.",
+        "B": "A flat LAN keeps one broadcast domain, so students still see admin broadcasts.",
+        "C": "STP only blocks redundant loop ports; it is not an access-control tool.",
+        "D": "Correct: VLANs split broadcasts by role; routing with rules controls who reaches whom."
+      },
+      "topic": "Switching and LANs"
+    }
+  ]
+}

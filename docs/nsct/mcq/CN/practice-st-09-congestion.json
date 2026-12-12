@@ -1,0 +1,1454 @@
+{
+  "course": "CN",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s09-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A fast file server streams data to an old phone whose app reads slowly, and the phone's TCP receive buffer keeps filling up. Which TCP mechanism exists to stop this?",
+      "options": {
+        "A": "Flow control, using the window the receiver advertises (rwnd)",
+        "B": "Congestion control, using the sender's congestion window (cwnd)",
+        "C": "Fast retransmit, triggered by three duplicate ACKs",
+        "D": "Random Early Detection running in the routers"
+      },
+      "answer": "A",
+      "explanation": "The problem is a slow receiver, not a busy network, so it is a flow-control problem. The phone puts its free buffer space in the Window field of every ACK (rwnd), and the server keeps its unacknowledged data at or below rwnd. cwnd, fast retransmit and RED all deal with congestion inside the network.",
+      "why": {
+        "A": "Correct: the receiver's advertised window stops the sender from overflowing its buffer.",
+        "B": "cwnd protects the routers in the network; it knows nothing about the phone's buffer.",
+        "C": "Fast retransmit resends a lost segment; it does not slow a sender for a slow reader.",
+        "D": "RED is a router queue policy for network congestion, not for a full end-host buffer."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Where do TCP's two window values, rwnd and cwnd, come from?",
+      "options": {
+        "A": "rwnd is kept privately by the sender; cwnd is carried in the TCP header of each ACK",
+        "B": "rwnd is advertised by the receiver in each ACK; cwnd is kept privately by the sender",
+        "C": "Both values are set by the routers on the path and written into the IP header",
+        "D": "cwnd is advertised by the receiver in each ACK; rwnd is calculated by the routers"
+      },
+      "answer": "B",
+      "explanation": "rwnd is the receiver's free buffer space and travels in the 16-bit Window field of every TCP segment the receiver sends. cwnd is a variable inside the sender's TCP; it is never sent anywhere. The sender then limits itself to min(rwnd, cwnd).",
+      "why": {
+        "A": "This swaps the two: the header's Window field carries rwnd, not cwnd.",
+        "B": "Correct: rwnd travels in the header, while cwnd lives only inside the sender.",
+        "C": "Ordinary routers do not set TCP windows; they only queue, drop or ECN-mark packets.",
+        "D": "The receiver cannot know the network's state, so it cannot advertise cwnd."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A TCP sender has rwnd = 12,000 bytes and cwnd = 8,000 bytes. What is the most unacknowledged data it may have in flight?",
+      "options": {
+        "A": "12,000 bytes",
+        "B": "20,000 bytes",
+        "C": "8,000 bytes",
+        "D": "4,000 bytes"
+      },
+      "answer": "C",
+      "explanation": "The sender must obey both limits at once, so its window is min(rwnd, cwnd) = min(12,000, 8,000) = 8,000 bytes. Here the network (cwnd) is the tighter limit, so congestion control decides the rate.",
+      "why": {
+        "A": "12,000 is rwnd alone; sending that much would ignore the congestion window.",
+        "B": "The two windows are not added; the sender takes the smaller one.",
+        "C": "Correct: min(12,000, 8,000) = 8,000 bytes.",
+        "D": "4,000 is the difference between the windows, which has no meaning in TCP."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A TCP receiver has RcvBuffer = 20,000 bytes, LastByteRcvd = 15,000 and LastByteRead = 9,000. What rwnd does it advertise?",
+      "options": {
+        "A": "5,000 bytes",
+        "B": "11,000 bytes",
+        "C": "6,000 bytes",
+        "D": "14,000 bytes"
+      },
+      "answer": "D",
+      "explanation": "Bytes still waiting in the buffer = LastByteRcvd - LastByteRead = 15,000 - 9,000 = 6,000. Free space is rwnd = RcvBuffer - 6,000 = 20,000 - 6,000 = 14,000 bytes. Bytes the application has already read no longer take buffer space.",
+      "why": {
+        "A": "20,000 - 15,000 forgets that the app has already read 9,000 bytes out.",
+        "B": "20,000 - 9,000 subtracts the read bytes, which have already left the buffer.",
+        "C": "6,000 is the data still in the buffer, not the free space.",
+        "D": "Correct: 20,000 - (15,000 - 9,000) = 14,000 bytes."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A TCP receiver advertises rwnd = 0. What does a standard TCP sender do next?",
+      "options": {
+        "A": "Stops sending data but sends a small probe each time its persist timer expires",
+        "B": "Closes the connection with a RST segment because the receiver has failed",
+        "C": "Keeps sending at its current cwnd because rwnd only matters in slow start",
+        "D": "Halves cwnd and keeps sending, treating the zero window as packet loss"
+      },
+      "answer": "A",
+      "explanation": "A zero window means the receiver has no free buffer space, so the sender must stop sending new data. It does not just wait silently: the persist timer makes it send a tiny (1-byte) probe from time to time, so it learns about a reopened window even if the receiver's update was lost.",
+      "why": {
+        "A": "Correct: sending pauses, and persist-timer probes discover when space opens.",
+        "B": "A zero window is normal flow control, not a failure, so the connection stays open.",
+        "C": "rwnd limits the sender in every phase, not only during slow start.",
+        "D": "A zero window says nothing about network loss, so cwnd is not cut."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "TCP 'slow start' actually makes cwnd grow very quickly. Why is it still called slow?",
+      "options": {
+        "A": "It adds just 1 MSS per RTT, so it takes a long time to fill the link",
+        "B": "It begins from a tiny window of 1 MSS, then doubles it every RTT",
+        "C": "It waits for one full timeout before sending its very first segment",
+        "D": "It sends exactly one segment per RTT until the receiver asks for more"
+      },
+      "answer": "B",
+      "explanation": "Slow start begins with cwnd = 1 MSS, which is slow compared with blasting a whole window at once. After that every ACK adds 1 MSS, so cwnd doubles each RTT: 1, 2, 4, 8, 16... That is exponential growth, not slow growth.",
+      "why": {
+        "A": "+1 MSS per RTT is congestion avoidance, the phase that follows slow start.",
+        "B": "Correct: only the starting point is small; the growth is exponential.",
+        "C": "No timeout wait happens before the first segment; sending starts at once.",
+        "D": "One segment per RTT would be stop-and-wait; slow start doubles each RTT."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A TCP connection starts slow start with cwnd = 1 MSS and ssthresh = 64 MSS. If no loss occurs, what is cwnd after 4 RTTs?",
+      "options": {
+        "A": "8 MSS",
+        "B": "5 MSS",
+        "C": "16 MSS",
+        "D": "32 MSS"
+      },
+      "answer": "C",
+      "explanation": "Each RTT doubles cwnd while it is below ssthresh: start 1, after 1 RTT 2, after 2 RTTs 4, after 3 RTTs 8, after 4 RTTs 16. That is 2^4 = 16, still below ssthresh = 64, so slow start is still running.",
+      "why": {
+        "A": "8 is cwnd after 3 RTTs; this counts the starting value as the first RTT.",
+        "B": "5 is linear growth (+1 per RTT), which only starts at ssthresh.",
+        "C": "Correct: 1 x 2^4 = 16 MSS.",
+        "D": "32 is cwnd after 5 RTTs; one doubling too many."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Once cwnd has reached ssthresh, how does TCP Reno grow cwnd while no loss occurs?",
+      "options": {
+        "A": "By 1 MSS for every ACK, doubling it each RTT",
+        "B": "It stays fixed at ssthresh until a loss happens",
+        "C": "By ssthresh MSS per RTT, jumping in big steps",
+        "D": "By about 1 MSS per RTT (linear growth)"
+      },
+      "answer": "D",
+      "explanation": "At ssthresh TCP switches to congestion avoidance, the additive-increase part of AIMD. Each ACK adds MSS x MSS/cwnd, and over one RTT (about cwnd ACKs) these add up to roughly 1 MSS. So cwnd climbs 16, 17, 18... instead of doubling.",
+      "why": {
+        "A": "+1 MSS per ACK is the slow-start rule, used only below ssthresh.",
+        "B": "cwnd keeps probing upward for spare capacity; it does not freeze.",
+        "C": "No standard phase adds ssthresh each RTT; growth above ssthresh is gentle.",
+        "D": "Correct: congestion avoidance adds roughly 1 MSS per RTT."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A TCP Reno sender has cwnd = 24 MSS when its retransmission timer expires. What are ssthresh and cwnd straight after the timeout?",
+      "options": {
+        "A": "ssthresh = 12, cwnd = 1",
+        "B": "ssthresh = 12, cwnd = 12",
+        "C": "ssthresh = 24, cwnd = 1",
+        "D": "ssthresh = 6, cwnd = 1"
+      },
+      "answer": "A",
+      "explanation": "A timeout is treated as severe congestion by both Tahoe and Reno: ssthresh = cwnd / 2 = 24 / 2 = 12, and cwnd drops to 1 MSS. Slow start then runs again until cwnd reaches 12, after which growth is linear.",
+      "why": {
+        "A": "Correct: halve into ssthresh (12) and restart from cwnd = 1.",
+        "B": "cwnd = ssthresh is Reno's reaction to three duplicate ACKs, not to a timeout.",
+        "C": "ssthresh must be halved; keeping 24 forgets the multiplicative decrease.",
+        "D": "6 halves twice; ssthresh is set to half of cwnd only once."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Why does TCP Reno treat three duplicate ACKs as milder congestion than a retransmission timeout?",
+      "options": {
+        "A": "Duplicate ACKs are only sent by routers that still have spare buffer space",
+        "B": "Duplicate ACKs prove that later segments are still reaching the receiver",
+        "C": "A timeout always means a broken link, while duplicates mean a slow receiver",
+        "D": "Three duplicate ACKs show that the receiver's buffer is completely full"
+      },
+      "answer": "B",
+      "explanation": "Each duplicate ACK is generated by the receiver when an out-of-order segment arrives. So three of them mean at least three later segments got through: one segment was lost but the path is still delivering. A timeout means nothing came back at all, which points to heavy congestion, so TCP cuts cwnd to 1 there.",
+      "why": {
+        "A": "Routers do not generate TCP ACKs; the receiving host sends them.",
+        "B": "Correct: segments behind the lost one are arriving, so the pipe still flows.",
+        "C": "A timeout usually means heavy queue loss, not a broken link; and duplicates do not signal a slow receiver.",
+        "D": "A full receiver buffer is signalled by rwnd = 0, not by duplicate ACKs."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Plotted against time, what shape does cwnd follow for a long-running TCP Reno flow that obeys AIMD?",
+      "options": {
+        "A": "A smooth exponential curve that keeps rising until the transfer ends",
+        "B": "A square wave that jumps between 1 MSS and the full rwnd value",
+        "C": "A sawtooth: slow straight climbs, each ended by a sudden halving",
+        "D": "A flat line at ssthresh with small random dips caused by delay"
+      },
+      "answer": "C",
+      "explanation": "Additive increase adds 1 MSS per RTT, which draws a straight rising line. Each loss (signalled by duplicate ACKs) halves cwnd, a sudden vertical drop. Repeating climb-drop-climb gives the famous sawtooth, which also pushes competing flows toward fair shares.",
+      "why": {
+        "A": "Exponential growth is only slow start; AIMD cuts cwnd on every loss.",
+        "B": "Reno halves cwnd on duplicate ACKs; it does not fall to 1 each time.",
+        "C": "Correct: linear rise plus halving on loss draws a sawtooth.",
+        "D": "cwnd does not settle at ssthresh; it keeps probing past it until a loss."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "An SSH client hands TCP every keystroke as a separate 1-byte write. Which sender-side technique cuts down the number of tiny segments?",
+      "options": {
+        "A": "Clark's solution: wait until the receiver has a large window to advertise",
+        "B": "The persist timer: send a 1-byte probe whenever the window is reported zero",
+        "C": "Fast retransmit: resend data as soon as three duplicate ACKs come back",
+        "D": "Nagle's algorithm: hold small writes while earlier data is unacknowledged"
+      },
+      "answer": "D",
+      "explanation": "Nagle's algorithm lets the first small piece go, then buffers further small writes until the ACK returns or a full MSS has built up. The buffered keystrokes then leave together in one segment, so far fewer 40-byte headers carry 1 byte each. Clark's solution is the matching fix on the receiver side.",
+      "why": {
+        "A": "Clark's solution is a receiver-side rule about advertising tiny windows.",
+        "B": "The persist timer handles a zero window; it does not merge keystrokes.",
+        "C": "Fast retransmit is loss recovery and has nothing to do with small writes.",
+        "D": "Correct: Nagle's algorithm is the sender-side fix for many small writes."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A receiving application reads only 1 byte at a time from a nearly full TCP buffer. What does Clark's solution tell the receiver to do?",
+      "options": {
+        "A": "Keep advertising a zero window until min(MSS, half the buffer) is free",
+        "B": "Advertise every single byte of free space as soon as it opens up",
+        "C": "Ask the sender to switch on Nagle's algorithm with a special flag",
+        "D": "Drop the next segment so the sender's timer expires and it slows"
+      },
+      "answer": "A",
+      "explanation": "If the receiver announced each freed byte, the sender would send 1-byte segments: silly window syndrome. Clark's solution makes the receiver keep saying 'window 0' until a useful amount of space is free, either one MSS or half the buffer, whichever is smaller. Then the sender can send a full-sized segment.",
+      "why": {
+        "A": "Correct: the receiver waits for a useful amount of free space before reopening.",
+        "B": "Announcing every freed byte is exactly what causes silly window syndrome.",
+        "C": "There is no TCP flag for asking the sender to use Nagle's algorithm.",
+        "D": "Deliberately dropping data would waste bandwidth and is not part of TCP."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "During silly window syndrome a segment carries 1 byte of data with a 20-byte TCP header and a 20-byte IP header. What share of the bytes sent is useful data?",
+      "options": {
+        "A": "About 4.8%",
+        "B": "About 2.4%",
+        "C": "About 5.0%",
+        "D": "About 50%"
+      },
+      "answer": "B",
+      "explanation": "The packet is 1 + 20 + 20 = 41 bytes long, and only 1 byte is data. Efficiency = 1 / 41 = 0.0244, about 2.4%. Over 97% of the bandwidth carries headers, which is why both Nagle and Clark try to avoid tiny segments.",
+      "why": {
+        "A": "1 / 21 = 4.8% counts only the TCP header and forgets the IP header.",
+        "B": "Correct: 1 / 41 is about 2.4%.",
+        "C": "1 / 20 = 5% divides by one header and leaves the data byte out of the total.",
+        "D": "50% would need the data to be as large as the headers; here it is 1 byte."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Traffic entering a router comes in bursts, but the ISP needs it to leave at a perfectly constant rate. Which traffic shaper fits?",
+      "options": {
+        "A": "Token bucket",
+        "B": "Random Early Detection",
+        "C": "Leaky bucket",
+        "D": "Explicit Congestion Notification"
+      },
+      "answer": "C",
+      "explanation": "A leaky bucket queues arriving packets and lets them out at one fixed rate, like water dripping from a hole, however fast it is poured in. A token bucket deliberately allows bursts up to its saved tokens, so it does not give a constant output rate.",
+      "why": {
+        "A": "A token bucket lets saved tokens release a burst, so its output is not constant.",
+        "B": "RED is an early-drop queue policy; it does not smooth the output rate.",
+        "C": "Correct: a leaky bucket's output rate is fixed regardless of the input.",
+        "D": "ECN marks packets to warn senders; it does not shape traffic."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "With Explicit Congestion Notification switched on, what does a router do as its queue starts to build up?",
+      "options": {
+        "A": "Sends an ICMP message straight back to every sender asking it to slow down",
+        "B": "Lowers the Window field in passing TCP headers so senders see a smaller rwnd",
+        "C": "Drops arriving packets at random so senders notice the loss and back off",
+        "D": "Sets congestion bits in the IP header; the receiver echoes them to the sender"
+      },
+      "answer": "D",
+      "explanation": "ECN replaces a drop with a mark: the router sets the congestion bits in the IP header and forwards the packet. The receiver echoes the mark back in its TCP ACKs, and the sender reduces cwnd as if a loss had occurred, but without losing the packet or retransmitting it.",
+      "why": {
+        "A": "This describes the old ICMP source quench, not ECN.",
+        "B": "Routers do not rewrite TCP's Window field; rwnd belongs to the receiver.",
+        "C": "Random dropping is RED without ECN; ECN's point is to avoid the drop.",
+        "D": "Correct: mark instead of drop, and the receiver reflects the mark to the sender."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "With drop-tail queues, many TCP flows lose packets at the same moment and all cut cwnd together. What does Random Early Detection change?",
+      "options": {
+        "A": "It drops or marks a few packets at random as the average queue grows",
+        "B": "It drops packets only when the buffer is completely full, like before",
+        "C": "It reserves a fixed share of the link for each flow ahead of time",
+        "D": "It reorders the queue so the smallest packets are always sent first"
+      },
+      "answer": "A",
+      "explanation": "RED starts dropping (or ECN-marking) a small random fraction of packets once the average queue passes a threshold, before the buffer is full. Only a few flows slow down at a time, so they do not all halve together (global synchronisation) and the queue stays short.",
+      "why": {
+        "A": "Correct: random early drops spread the slow-downs over time.",
+        "B": "Dropping only when full is drop-tail, the very behaviour RED replaces.",
+        "C": "Fixed reservations are a QoS scheme, not what RED does.",
+        "D": "Reordering by size is a scheduling idea; RED decides which packets to drop."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code models cwnd once per RTT. What does it print?",
+      "code": "cwnd, ssthresh = 1, 8\ntrace = []\nfor rtt in range(7):\n    trace.append(cwnd)\n    if cwnd < ssthresh:\n        cwnd = min(cwnd * 2, ssthresh)\n    else:\n        cwnd += 1\nprint(trace)",
+      "lang": "python",
+      "options": {
+        "A": "[1, 2, 4, 8, 16, 32, 64]",
+        "B": "[1, 2, 4, 8, 9, 10, 11]",
+        "C": "[1, 2, 3, 4, 5, 6, 7]",
+        "D": "[1, 2, 4, 8, 16, 17, 18]"
+      },
+      "answer": "B",
+      "explanation": "Below ssthresh the window doubles: 1, 2, 4, 8. At 8, cwnd < ssthresh is False, so the else branch adds 1 each RTT: 9, 10, 11. Seven values are recorded, giving [1, 2, 4, 8, 9, 10, 11]. This is slow start followed by congestion avoidance.",
+      "why": {
+        "A": "This keeps doubling forever and ignores the switch at ssthresh.",
+        "B": "Correct: doubling to ssthresh = 8, then +1 per RTT.",
+        "C": "This adds 1 from the start; slow start doubles while cwnd < ssthresh.",
+        "D": "This doubles once past ssthresh to 16 before turning linear."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Why can network congestion feed on itself and end in 'congestion collapse' if senders keep pushing at full speed?",
+      "options": {
+        "A": "Routers switch off their buffers when they are busy, so every packet gets dropped",
+        "B": "Receivers advertise ever larger windows when they see delay rising in the network",
+        "C": "Dropped packets are resent, adding even more load to queues that are already full",
+        "D": "Each packet's TTL is cut in half while it waits in a long router queue somewhere"
+      },
+      "answer": "C",
+      "explanation": "Full queues mean long delays and dropped packets. Senders retransmit the dropped packets (and some that were only delayed), so the offered load grows while useful throughput shrinks. In the worst case links stay busy carrying copies, and almost no new data gets through.",
+      "why": {
+        "A": "Router buffers do not switch off under load; they simply fill up.",
+        "B": "rwnd reflects the receiver's buffer, not network delay, and does not grow with it.",
+        "C": "Correct: retransmissions add load exactly when the network can least take it.",
+        "D": "TTL drops by one per hop, not by half in a queue; it is not why collapse happens."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Frames 0, 1, 3 reach a Go-Back-N receiver, because frame 2 was lost. What does the receiver do with frame 3?",
+      "options": {
+        "A": "Buffers it and sends a separate ACK for frame 3 only, like Selective Repeat",
+        "B": "Passes it up to the application at once and then waits for frame 2",
+        "C": "Sends a NAK for frame 3 so the sender resends only that frame",
+        "D": "Discards it and repeats the ACK for frame 1, the last in-order frame"
+      },
+      "answer": "D",
+      "explanation": "A Go-Back-N receiver has a window of size 1: it accepts only the next in-order frame. Frame 3 is out of order, so it is thrown away, and the receiver re-sends the cumulative ACK for frame 1. When the sender times out on frame 2, it resends 2, 3 and everything after.",
+      "why": {
+        "A": "Buffering and individual ACKs are what Selective Repeat does, not GBN.",
+        "B": "Data must reach the application in order, so frame 3 cannot go up before 2.",
+        "C": "Frame 3 arrived fine; the problem frame is 2, and GBN resends from 2 onward.",
+        "D": "Correct: GBN keeps no out-of-order frames and re-ACKs the last good one."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A TCP Tahoe connection is at cwnd = 36 MSS when three duplicate ACKs arrive. What are ssthresh and cwnd right after Tahoe reacts?",
+      "options": {
+        "A": "ssthresh = 18, cwnd = 1",
+        "B": "ssthresh = 18, cwnd = 18",
+        "C": "ssthresh = 18, cwnd = 21",
+        "D": "ssthresh = 36, cwnd = 1"
+      },
+      "answer": "A",
+      "explanation": "Tahoe has no fast recovery, so it treats three duplicate ACKs exactly like a timeout: ssthresh = 36 / 2 = 18 and cwnd = 1 MSS, then slow start again. It does use fast retransmit, so the missing segment is resent at once.",
+      "why": {
+        "A": "Correct: Tahoe halves into ssthresh and drops cwnd to 1 for any loss.",
+        "B": "cwnd = ssthresh is Reno's fast recovery; Tahoe does not have it.",
+        "C": "18 + 3 = 21 is Reno's temporary inflation during fast recovery.",
+        "D": "ssthresh must be halved; leaving it at 36 skips the multiplicative decrease."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "TCP starts with cwnd = 1 MSS in round 0 and ssthresh = 32 MSS, and no loss occurs. In which RTT round does cwnd first equal 36 MSS?",
+      "options": {
+        "A": "Round 6",
+        "B": "Round 9",
+        "C": "Round 8",
+        "D": "Round 5"
+      },
+      "answer": "B",
+      "explanation": "Slow start: round 0 = 1, 1 = 2, 2 = 4, 3 = 8, 4 = 16, 5 = 32 (= ssthresh). From now on +1 per RTT: round 6 = 33, 7 = 34, 8 = 35, 9 = 36.",
+      "why": {
+        "A": "Round 6 assumes doubling continues past ssthresh to 64.",
+        "B": "Correct: 32 is reached in round 5, then four +1 steps give 36 in round 9.",
+        "C": "Round 8 has cwnd = 35; this is one step short.",
+        "D": "Round 5 is when cwnd reaches ssthresh = 32, not 36."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A TCP Reno sender times out at cwnd = 28 MSS. Which cwnd values does it use for the next six RTTs if nothing else is lost?",
+      "options": {
+        "A": "1, 2, 4, 8, 16, 17",
+        "B": "14, 15, 16, 17, 18, 19",
+        "C": "1, 2, 4, 8, 14, 15",
+        "D": "1, 2, 4, 8, 16, 32"
+      },
+      "answer": "C",
+      "explanation": "Timeout: ssthresh = 28 / 2 = 14 and cwnd = 1. Slow start doubles: 1, 2, 4, 8. The next doubling would give 16, but cwnd stops at ssthresh = 14. After that growth is linear: 15.",
+      "why": {
+        "A": "Doubling to 16 overshoots; slow start is capped at ssthresh = 14.",
+        "B": "Starting at 14 is Reno's reaction to duplicate ACKs, not to a timeout.",
+        "C": "Correct: double up to the new ssthresh of 14, then add 1.",
+        "D": "This keeps doubling and never notices the new ssthresh."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A TCP Reno sender at cwnd = 30 MSS gets three duplicate ACKs, finishes fast recovery, and then has 4 loss-free RTTs. What is cwnd at the end?",
+      "options": {
+        "A": "15 MSS",
+        "B": "22 MSS",
+        "C": "34 MSS",
+        "D": "19 MSS"
+      },
+      "answer": "D",
+      "explanation": "Duplicate ACKs: ssthresh = 30 / 2 = 15, and after fast recovery cwnd = ssthresh = 15. cwnd is now at ssthresh, so growth is linear: 16, 17, 18, 19 after 4 RTTs.",
+      "why": {
+        "A": "15 is what Tahoe would reach (1, 2, 4, 8, then 15) after 4 RTTs.",
+        "B": "22 keeps the temporary +3 inflation (18 + 4); it is removed after recovery.",
+        "C": "34 forgets to halve cwnd at all and just adds 4.",
+        "D": "Correct: 15 + 4 x 1 = 19."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A long TCP flow's window swings between W/2 and W, with W = 40 segments, MSS = 1,500 bytes and RTT = 120 ms. What is its average throughput?",
+      "options": {
+        "A": "3 Mbps",
+        "B": "4 Mbps",
+        "C": "2 Mbps",
+        "D": "375 kbps"
+      },
+      "answer": "A",
+      "explanation": "Peak rate = W x MSS / RTT = 40 x 1,500 x 8 bits / 0.12 s = 480,000 / 0.12 = 4 Mbps. The window averages 3/4 of W, so average throughput = 0.75 x 4 = 3 Mbps.",
+      "why": {
+        "A": "Correct: 0.75 x 40 x 12,000 bits / 0.12 s = 3 Mbps.",
+        "B": "4 Mbps is the peak rate at window W; the average is only 3/4 of it.",
+        "C": "2 Mbps is the rate at the bottom of the sawtooth, W/2.",
+        "D": "375 is 3 Mbps / 8: it converts to bytes (375 kB/s) but keeps the bit unit."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Using throughput = 1.22 x MSS / (RTT x sqrt(p)), estimate a TCP flow's throughput for MSS = 1,460 bytes, RTT = 100 ms and loss rate p = 0.0001.",
+      "options": {
+        "A": "About 1.78 Mbps",
+        "B": "About 14.2 Mbps",
+        "C": "About 1,425 Mbps",
+        "D": "About 142 Mbps"
+      },
+      "answer": "B",
+      "explanation": "sqrt(0.0001) = 0.01. MSS in bits = 1,460 x 8 = 11,680. Throughput = 1.22 x 11,680 / (0.1 x 0.01) = 14,249.6 / 0.001 = 14,249,600 bit/s, about 14.2 Mbps.",
+      "why": {
+        "A": "1.78 is the answer in megabytes per second, mislabelled as megabits.",
+        "B": "Correct: 1.22 x 11,680 / 0.001 is about 14.2 Mbps.",
+        "C": "1,425 Mbps uses p = 0.0001 directly and forgets the square root.",
+        "D": "142 Mbps slips a decimal place in RTT x sqrt(p), using 0.0001 instead of 0.001."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A path has plenty of bandwidth, but the receiver's rwnd is fixed at 32,768 bytes and RTT = 50 ms. What is the most throughput one TCP connection can reach?",
+      "options": {
+        "A": "About 0.66 Mbps",
+        "B": "About 2.62 Mbps",
+        "C": "About 5.24 Mbps",
+        "D": "About 10.5 Mbps"
+      },
+      "answer": "C",
+      "explanation": "At most one window can be sent per RTT. Throughput = rwnd / RTT = 32,768 x 8 bits / 0.05 s = 262,144 / 0.05 = 5,242,880 bit/s, about 5.24 Mbps, no matter how fast the link is.",
+      "why": {
+        "A": "0.66 forgets to convert bytes to bits (it is about 0.66 MB/s).",
+        "B": "2.62 Mbps divides by 100 ms, doubling the RTT that was given.",
+        "C": "Correct: 262,144 bits per 0.05 s is about 5.24 Mbps.",
+        "D": "10.5 Mbps divides by 25 ms, as if one window went out every half RTT."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 100 Mbps path has an RTT of 40 ms. How large must a TCP receive window be for one connection to keep the path fully busy?",
+      "options": {
+        "A": "About 4 MB",
+        "B": "About 250 KB",
+        "C": "About 64 KB",
+        "D": "About 500 KB"
+      },
+      "answer": "D",
+      "explanation": "The window must cover the bandwidth-delay product: 100,000,000 bit/s x 0.04 s = 4,000,000 bits = 500,000 bytes, about 500 KB. That is far above the 64 KB a plain 16-bit Window field allows, so window scaling is needed.",
+      "why": {
+        "A": "4 MB treats the 4,000,000 bits as bytes.",
+        "B": "250 KB uses the one-way delay of 20 ms instead of the full RTT.",
+        "C": "64 KB is the largest window without scaling, which would leave the pipe mostly empty.",
+        "D": "Correct: 4,000,000 bits / 8 = 500,000 bytes."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A TCP sender has LastByteSent = 9,000, LastByteAcked = 5,000, rwnd = 6,000 bytes and cwnd = 10,000 bytes. How many more new bytes may it send right now?",
+      "options": {
+        "A": "2,000 bytes",
+        "B": "6,000 bytes",
+        "C": "4,000 bytes",
+        "D": "5,000 bytes"
+      },
+      "answer": "A",
+      "explanation": "Window = min(rwnd, cwnd) = min(6,000, 10,000) = 6,000 bytes. Already in flight = 9,000 - 5,000 = 4,000 bytes. Room left = 6,000 - 4,000 = 2,000 bytes.",
+      "why": {
+        "A": "Correct: min(6,000, 10,000) - 4,000 in flight = 2,000 bytes.",
+        "B": "6,000 is the whole window; 4,000 bytes of it are already in flight.",
+        "C": "4,000 is the data already in flight, not the room that is left.",
+        "D": "5,000 is LastByteAcked, which is a sequence position, not a byte count to send."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Go-Back-N sends frames 0 to 7 with window size 4. Only frame 3 is lost, once, and its timer fires after the sender has filled its window. How many frame transmissions happen in total?",
+      "options": {
+        "A": "9",
+        "B": "12",
+        "C": "11",
+        "D": "16"
+      },
+      "answer": "B",
+      "explanation": "ACKs for 0, 1 and 2 slide the window, so 4, 5 and 6 are sent too. The receiver discards 4, 5 and 6 because 3 is missing. On timeout the sender goes back and resends 3, 4, 5, 6 (4 frames), then sends 7. Total = 8 originals + 4 resends = 12.",
+      "why": {
+        "A": "9 is the Selective Repeat count, where only frame 3 is resent.",
+        "B": "Correct: 8 first sends plus the 4 frames 3-6 sent again.",
+        "C": "11 resends only 3 frames; the whole window of 4 (frames 3-6) goes again.",
+        "D": "16 resends all 8 frames; GBN goes back only to the lost frame, not to 0."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Selective Repeat sends frames 0 to 9 with window size 5. Frames 2 and 6 are each lost once. How many frame transmissions happen in total?",
+      "options": {
+        "A": "15",
+        "B": "20",
+        "C": "12",
+        "D": "11"
+      },
+      "answer": "C",
+      "explanation": "Selective Repeat buffers out-of-order frames and resends only the frames that were lost. So there are 10 first sends plus 1 resend of frame 2 and 1 resend of frame 6: 12 in total.",
+      "why": {
+        "A": "15 is the Go-Back-N count: it resends frames 2-6, and that resend covers 6 as well.",
+        "B": "20 resends two full windows; SR never resends frames that arrived.",
+        "C": "Correct: 10 originals plus one resend each for frames 2 and 6.",
+        "D": "11 counts only one retransmission, but two different frames were lost."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A link-layer protocol numbers its frames with 3-bit sequence numbers (0 to 7). What are the largest safe sender windows for Go-Back-N and for Selective Repeat?",
+      "options": {
+        "A": "GBN 8, SR 8",
+        "B": "GBN 7, SR 7",
+        "C": "GBN 8, SR 4",
+        "D": "GBN 7, SR 4"
+      },
+      "answer": "D",
+      "explanation": "With m bits there are 2^m = 8 numbers. Go-Back-N can use at most 2^m - 1 = 7, so a full window of retransmissions cannot be mistaken for new frames. Selective Repeat needs the sender and receiver windows not to overlap, so at most 2^(m-1) = 4.",
+      "why": {
+        "A": "A window of 8 makes old and new frame numbers identical after a lost ACK.",
+        "B": "SR with 7 lets the receiver window overlap the old numbers; it needs at most half.",
+        "C": "GBN with 8 is unsafe: after all ACKs are lost, frame 0 could be accepted twice.",
+        "D": "Correct: GBN up to 2^3 - 1 = 7 and SR up to 2^2 = 4."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Selective Repeat uses 2-bit sequence numbers (0 to 3) with window size 3. Frames 0, 1, 2 arrive and are accepted, but all three ACKs are lost. What goes wrong?",
+      "options": {
+        "A": "The receiver now expects 3, 0, 1, so the resent old frame 0 is taken as new data",
+        "B": "The sender's timer cannot run with 2-bit numbers, so nothing is ever resent",
+        "C": "The receiver rejects every later frame because its buffer of 3 frames is full",
+        "D": "Nothing goes wrong: the resent frames are duplicates and are always discarded"
+      },
+      "answer": "A",
+      "explanation": "After accepting 0, 1, 2 the receiver window moves to 3, 0, 1. The sender heard no ACKs, so it times out and resends the old frame 0. That number is inside the receiver's window, so the old frame is accepted as a new frame 0: wrong data is delivered. This is why the SR window must be at most 2^(m-1) = 2.",
+      "why": {
+        "A": "Correct: the old and new windows overlap, so a duplicate looks like fresh data.",
+        "B": "Timers do not depend on the sequence number size; the sender does resend.",
+        "C": "The frames were passed up, so the buffer is empty; it is not a buffer problem.",
+        "D": "The duplicate cannot be recognised because its number is inside the new window."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A sliding-window protocol sends 4,000-bit frames on a 2 Mbps link with 25 ms one-way propagation delay and window size 8. What is the sender's utilisation (ignore ACK size and processing)?",
+      "options": {
+        "A": "About 64%",
+        "B": "About 31%",
+        "C": "About 3.8%",
+        "D": "About 16%"
+      },
+      "answer": "B",
+      "explanation": "Transmission time Tt = 4,000 / 2,000,000 = 2 ms. a = Tp / Tt = 25 / 2 = 12.5. One cycle lasts Tt + 2Tp = 2 + 50 = 52 ms, i.e. 1 + 2a = 26 frame times. With 8 frames per cycle, U = 8 / 26 = 0.308, about 31%.",
+      "why": {
+        "A": "64% divides by a = 12.5, forgetting that the ACK must also travel back.",
+        "B": "Correct: 8 / (1 + 2 x 12.5) = 8 / 26, about 31%.",
+        "C": "3.8% is 1 / 26, the stop-and-wait utilisation with a window of 1.",
+        "D": "16% divides 8 frames by 2Tp in frame times (50) and forgets the frame's own 2 ms."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A token bucket has rate 1 Mbps and bucket size 500 kbit, and it starts full. What is the most data it lets through in the next 2 seconds (link speed is not a limit)?",
+      "options": {
+        "A": "2.0 Mbit",
+        "B": "0.5 Mbit",
+        "C": "2.5 Mbit",
+        "D": "3.0 Mbit"
+      },
+      "answer": "C",
+      "explanation": "Over any time t a token bucket allows at most b + r x t. Here b = 0.5 Mbit and r x t = 1 Mbps x 2 s = 2 Mbit, so 0.5 + 2 = 2.5 Mbit. The saved tokens give a burst, and new tokens arrive at the steady rate.",
+      "why": {
+        "A": "2.0 Mbit is the leaky-bucket view; it ignores the tokens already saved.",
+        "B": "0.5 Mbit is only the starting burst; tokens keep arriving at 1 Mbps.",
+        "C": "Correct: 0.5 Mbit saved plus 2 Mbit of new tokens = 2.5 Mbit.",
+        "D": "3.0 Mbit adds the full bucket once per second; the bucket's content is spent only once."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code tracks what a TCP receiver advertises after each segment. What does it print?",
+      "code": "buf, rcvd, read = 4096, 0, 0\nfor seg, app_reads in [(1000, 0), (1500, 500), (1200, 0), (800, 2000)]:\n    rcvd += seg\n    read += app_reads\n    print(buf - (rcvd - read), end=\" \")",
+      "lang": "python",
+      "options": {
+        "A": "3096 1596 396 -404",
+        "B": "1000 2000 3200 2000",
+        "C": "3096 2096 896 896",
+        "D": "3096 2096 896 2096"
+      },
+      "answer": "D",
+      "explanation": "rwnd = buf - (rcvd - read). Step 1: 4096 - (1000 - 0) = 3096. Step 2: rcvd 2500, read 500, so 4096 - 2000 = 2096. Step 3: rcvd 3700, read 500, so 4096 - 3200 = 896. Step 4: rcvd 4500, read 2500, so 4096 - 2000 = 2096. The window reopens when the application reads.",
+      "why": {
+        "A": "This ignores the application reads after step 1 and wrongly goes negative.",
+        "B": "These are the bytes still in the buffer (rcvd - read), not the free space.",
+        "C": "rwnd can grow again; the last read of 2000 bytes frees space.",
+        "D": "Correct: the free space is 3096, 2096, 896, then 2096 after the big read."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code models a token bucket that sends at most the tokens it holds each tick. What does it print?",
+      "code": "cap, rate = 4, 2\ntokens, queue = 4, 0\nfor arriving in [6, 0, 5, 1]:\n    queue += arriving\n    send = min(queue, tokens)\n    queue -= send\n    tokens = min(cap, tokens - send + rate)\n    print(send, end=\" \")",
+      "lang": "python",
+      "options": {
+        "A": "4 2 2 2",
+        "B": "6 0 5 1",
+        "C": "4 2 4 2",
+        "D": "2 2 2 2"
+      },
+      "answer": "A",
+      "explanation": "Tick 1: queue 6, tokens 4, send 4; queue 2; tokens = min(4, 0 + 2) = 2. Tick 2: queue 2, send 2; queue 0; tokens 2. Tick 3: queue 5, send 2; queue 3; tokens 2. Tick 4: queue 3 + 1 = 4, send 2; tokens 2. Output 4 2 2 2: one burst from the full bucket, then the token rate.",
+      "why": {
+        "A": "Correct: a burst of 4 from the full bucket, then 2 per tick.",
+        "B": "6 0 5 1 is the raw input; the bucket stops the bursts from passing straight through.",
+        "C": "The bucket never refills to 4 after tick 1, because each tick spends what arrives.",
+        "D": "2 2 2 2 is a leaky bucket; the full starting bucket allows a first burst of 4."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A TCP Reno trace shows cwnd per RTT as 1, 2, 4, 8, 16, 17, 18, 9, 10, 11, 12, 1, 2, 4, 6, 7. Which loss events explain it?",
+      "options": {
+        "A": "A timeout at cwnd 18, then triple duplicate ACKs at cwnd 12",
+        "B": "Triple duplicate ACKs at cwnd 18, then a timeout at cwnd 12",
+        "C": "Two timeouts in a row, the first at 18 and the second at 12",
+        "D": "Triple duplicate ACKs twice, the first at 18 and then at 12"
+      },
+      "answer": "B",
+      "explanation": "18 to 9 halves cwnd without falling to 1, which is Reno's fast recovery after three duplicate ACKs (ssthresh = 9). 12 to 1 is a timeout: ssthresh = 6 and slow start runs 1, 2, 4, then stops at 6 and grows linearly to 7.",
+      "why": {
+        "A": "A timeout at 18 would drop cwnd to 1, not to 9.",
+        "B": "Correct: halving to 9 marks duplicate ACKs; dropping to 1 marks a timeout.",
+        "C": "The first drop goes to 9, not 1, so it cannot be a timeout.",
+        "D": "Duplicate ACKs at 12 would give cwnd 6, not a restart at 1."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A sender in slow start (cwnd = 1 MSS at first, ssthresh very large, no loss) sends one full window each RTT. How many RTTs does it take to send 100 segments?",
+      "options": {
+        "A": "6",
+        "B": "14",
+        "C": "7",
+        "D": "100"
+      },
+      "answer": "C",
+      "explanation": "Segments per RTT: 1, 2, 4, 8, 16, 32, 64. Running totals: 1, 3, 7, 15, 31, 63, 127. After 6 RTTs only 63 have gone, and the 7th RTT takes the total past 100. So 7 RTTs.",
+      "why": {
+        "A": "6 RTTs send only 1 + 2 + 4 + 8 + 16 + 32 = 63 segments.",
+        "B": "14 assumes cwnd grows by 1 per RTT (1 + 2 + ... + 14 = 105).",
+        "C": "Correct: 63 after 6 RTTs is short of 100; the 7th RTT finishes it.",
+        "D": "100 is stop-and-wait, one segment per RTT with no window growth."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt2-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An ISP wants customers to send short bursts above their contracted rate while still holding their long-term average to that rate. Which design fits best?",
+      "options": {
+        "A": "A leaky bucket that releases traffic at exactly the contracted rate",
+        "B": "A larger drop-tail buffer at the ISP's edge router for every customer",
+        "C": "ECN marking on the core routers whenever a customer exceeds the rate",
+        "D": "A token bucket at the contracted rate, sized to the burst allowed"
+      },
+      "answer": "D",
+      "explanation": "A token bucket fills at the contracted rate r and holds up to b tokens. An idle customer saves tokens and can later burst above r, but over any period the data is limited to b + r x t, so the long-term average stays at r. A leaky bucket would forbid all bursts.",
+      "why": {
+        "A": "A leaky bucket smooths everything to a constant rate, so no bursts are allowed.",
+        "B": "A bigger buffer only adds delay; it does not police an average rate.",
+        "C": "ECN warns senders about congestion; it does not enforce a per-customer contract.",
+        "D": "Correct: saved tokens permit bursts while the token rate caps the average."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "TCP Reno starts with cwnd = 1 in round 0 and ssthresh = 8. Three duplicate ACKs end round 7, and a timeout ends round 10. What are cwnd and ssthresh in round 14?",
+      "options": {
+        "A": "cwnd = 5, ssthresh = 4",
+        "B": "cwnd = 4, ssthresh = 2",
+        "C": "cwnd = 8, ssthresh = 4",
+        "D": "cwnd = 5, ssthresh = 6"
+      },
+      "answer": "A",
+      "explanation": "Rounds 0-3: 1, 2, 4, 8; then linear: 9, 10, 11, 12 (round 7). Duplicate ACKs: ssthresh = 6, cwnd = 6 (round 8), then 7, 8 (round 10). Timeout at 8: ssthresh = 4, cwnd = 1 (round 11), 2 (round 12), 4 (round 13, capped at ssthresh), 5 (round 14).",
+      "why": {
+        "A": "Correct: after the timeout, ssthresh = 4 and cwnd runs 1, 2, 4, 5.",
+        "B": "This is Tahoe, which also drops to 1 after the duplicate ACKs and ends with ssthresh 2.",
+        "C": "8 lets slow start double past the new ssthresh of 4.",
+        "D": "ssthresh must be updated again at the timeout: 8 / 2 = 4, not the old 6."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A Tahoe connection and a Reno connection are both at cwnd = 32 MSS when three duplicate ACKs arrive. What is each one's cwnd after 6 more loss-free RTTs?",
+      "options": {
+        "A": "Tahoe 22, Reno 22",
+        "B": "Tahoe 18, Reno 22",
+        "C": "Tahoe 18, Reno 38",
+        "D": "Tahoe 64, Reno 22"
+      },
+      "answer": "B",
+      "explanation": "Both set ssthresh = 16. Reno: cwnd = 16, then +1 per RTT: 17 ... 22 after 6 RTTs. Tahoe: cwnd = 1, then 2, 4, 8, 16 (capped at ssthresh) after 4 RTTs, then 17, 18. So Tahoe 18, Reno 22.",
+      "why": {
+        "A": "Tahoe has no fast recovery, so it cannot start from 16 like Reno.",
+        "B": "Correct: Reno climbs linearly from 16; Tahoe must slow-start from 1.",
+        "C": "38 forgets to halve Reno's window at all (32 + 6).",
+        "D": "64 keeps doubling and ignores the new ssthresh of 16."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A 30-segment file is sent over a new TCP connection with cwnd = 1 and ssthresh = 8. Each RTT carries one full window and there is no loss. How many RTTs are needed?",
+      "options": {
+        "A": "5",
+        "B": "4",
+        "C": "6",
+        "D": "30"
+      },
+      "answer": "C",
+      "explanation": "Windows per RTT: 1, 2, 4, 8 (= ssthresh), then linear 9, 10. Running totals: 1, 3, 7, 15, 24, 34. The total passes 30 in the 6th RTT. Without the ssthresh cap the windows 1, 2, 4, 8, 16 would finish in 5.",
+      "why": {
+        "A": "5 RTTs assumes doubling continues past ssthresh to 16.",
+        "B": "4 RTTs carry only 1 + 2 + 4 + 8 = 15 segments.",
+        "C": "Correct: 15 + 9 = 24 after 5 RTTs, and the 6th RTT completes the file.",
+        "D": "30 is one segment per RTT, ignoring window growth entirely."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Go-Back-N with window 4 sends frames 0 to 9. Frames 1 and 6 are each lost once, and each timer fires only after the sender has filled its window. How many transmissions in total?",
+      "options": {
+        "A": "12",
+        "B": "14",
+        "C": "16",
+        "D": "18"
+      },
+      "answer": "D",
+      "explanation": "Loss of 1: the ACK for 0 lets frame 4 go, so frames 1-4 are outstanding and all 4 are resent. Later, loss of 6: ACK 5 lets frame 9 go, so 6-9 are outstanding and all 4 are resent. Total = 10 + 4 + 4 = 18. Selective Repeat would need only 12.",
+      "why": {
+        "A": "12 is the Selective Repeat count, which resends only frames 1 and 6.",
+        "B": "14 counts only one window resend; frame 6 is not inside the first resend (1-4).",
+        "C": "16 resends only 3 frames each time; GBN resends all 4 outstanding frames.",
+        "D": "Correct: two separate full-window resends of 4 frames: 10 + 8 = 18."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A satellite path offers 50 Mbps with RTT = 600 ms. Without window scaling the window is capped at 65,535 bytes. What is the most one TCP connection can reach?",
+      "options": {
+        "A": "About 0.87 Mbps",
+        "B": "About 109 kbps",
+        "C": "About 1.75 Mbps",
+        "D": "About 50 Mbps"
+      },
+      "answer": "A",
+      "explanation": "Throughput <= window / RTT = 65,535 x 8 / 0.6 = 524,280 / 0.6 = 873,800 bit/s, about 0.87 Mbps, under 2% of the link. Filling the pipe needs 50,000,000 x 0.6 / 8 = 3.75 MB of window, which is why window scaling exists.",
+      "why": {
+        "A": "Correct: 524,280 bits per 0.6 s is about 0.87 Mbps.",
+        "B": "109 comes from 65,535 / 0.6 in bytes per second (about 109 KB/s), mislabelled as kbps.",
+        "C": "1.75 Mbps divides by the one-way 300 ms instead of the 600 ms RTT.",
+        "D": "50 Mbps assumes the link speed is reachable; the window caps the rate far below it."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Using throughput = 1.22 x MSS / (RTT x sqrt(p)) with MSS = 1,500 bytes and RTT = 100 ms, what loss rate p would still allow 1 Gbps?",
+      "options": {
+        "A": "About 1.5 x 10^-4",
+        "B": "About 2.1 x 10^-8",
+        "C": "About 3.3 x 10^-10",
+        "D": "About 1.4 x 10^-8"
+      },
+      "answer": "B",
+      "explanation": "Rearrange: sqrt(p) = 1.22 x MSS / (RTT x T) = 1.22 x 12,000 / (0.1 x 10^9) = 14,640 / 10^8 = 1.464 x 10^-4. Square it: p = 2.14 x 10^-8, about one loss in 47 million segments.",
+      "why": {
+        "A": "1.5 x 10^-4 is sqrt(p); it still has to be squared.",
+        "B": "Correct: (1.464 x 10^-4)^2 is about 2.1 x 10^-8.",
+        "C": "3.3 x 10^-10 uses the MSS in bytes (1,500) against a rate in bits.",
+        "D": "1.4 x 10^-8 drops the constant 1.22 from the formula."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Two AIMD flows share a 40-unit link, starting at 30 and 10. Each adds 1 per RTT, and both halve whenever the total reaches 40 (as it does at the start). What is the gap after the third halving?",
+      "options": {
+        "A": "5 units",
+        "B": "10 units",
+        "C": "2.5 units",
+        "D": "0 units"
+      },
+      "answer": "C",
+      "explanation": "Additive increase adds the same amount to both, so it never changes the gap; halving halves it. Halving 1: (15, 5), gap 10. Grow to (25, 15) and halve: (12.5, 7.5), gap 5. Grow to (22.5, 17.5) and halve: (11.25, 8.75), gap 2.5. The flows move toward an equal share.",
+      "why": {
+        "A": "5 is the gap after the second halving.",
+        "B": "10 is the gap after the first halving.",
+        "C": "Correct: the gap goes 20, 10, 5, 2.5, halving each time.",
+        "D": "AIMD only approaches equal shares; the gap halves but never becomes exactly 0."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A multiplayer game sends tiny position updates over TCP every 20 ms, and players report stalls of about 200 ms. The receiver uses delayed ACKs. What change fits best?",
+      "options": {
+        "A": "Enable Nagle's algorithm so the updates are packed into full segments",
+        "B": "Make the receiver use Clark's solution before it reopens the window",
+        "C": "Raise the receive buffer so the advertised rwnd is much larger than now",
+        "D": "Disable Nagle's algorithm (TCP_NODELAY) so small writes go out at once"
+      },
+      "answer": "D",
+      "explanation": "With Nagle on, a small write waits until earlier data is ACKed. The receiver delays its ACK (often up to about 200 ms), so each update can wait that long. For latency-sensitive small messages the usual fix is TCP_NODELAY, which turns Nagle off.",
+      "why": {
+        "A": "Nagle is the cause of the waiting; turning it on makes the stalls worse.",
+        "B": "Clark's solution delays window updates and does nothing for the sender's waiting.",
+        "C": "The window is not the limit here; tiny updates never fill even a small rwnd.",
+        "D": "Correct: turning Nagle off stops small writes waiting for a delayed ACK."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Over three RTTs a sender sees (rwnd, cwnd) = (30, 10), then (18, 20), then (6, 40) segments. What window does it use each RTT, and what limits it?",
+      "options": {
+        "A": "10, 18, 6: cwnd limits the first RTT, rwnd the other two",
+        "B": "10, 18, 6: rwnd, the receiver's window, limits all three RTTs",
+        "C": "30, 20, 40: the larger window is used, since both are upper bounds",
+        "D": "40, 38, 46: the sender may use rwnd and cwnd added together"
+      },
+      "answer": "A",
+      "explanation": "The usable window is min(rwnd, cwnd) each time: min(30, 10) = 10 (cwnd smaller, so congestion control limits), min(18, 20) = 18 and min(6, 40) = 6 (rwnd smaller, so flow control limits). The receiver is slowing down while the network has room.",
+      "why": {
+        "A": "Correct: the smaller value wins each RTT, and which one it is changes.",
+        "B": "The numbers are right, but in the first RTT cwnd (10) is the smaller value.",
+        "C": "Both windows are upper bounds, so the sender must respect the smaller.",
+        "D": "The two windows are separate limits and are never added."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code simulates TCP Reno per RTT with one duplicate-ACK event and one timeout. What does it print?",
+      "code": "cwnd, ssthresh = 1, 16\nevents = {6: \"dup\", 10: \"timeout\"}\nout = []\nfor rtt in range(14):\n    out.append(cwnd)\n    ev = events.get(rtt)\n    if ev == \"timeout\":\n        ssthresh, cwnd = cwnd // 2, 1\n    elif ev == \"dup\":\n        ssthresh = cwnd // 2\n        cwnd = ssthresh\n    elif cwnd < ssthresh:\n        cwnd = min(2 * cwnd, ssthresh)\n    else:\n        cwnd += 1\nprint(out[-4:], ssthresh)",
+      "lang": "python",
+      "options": {
+        "A": "[8, 1, 2, 4] 4",
+        "B": "[12, 1, 2, 4] 6",
+        "C": "[12, 1, 2, 4] 9",
+        "D": "[12, 6, 7, 8] 6"
+      },
+      "answer": "B",
+      "explanation": "Rounds 0-6: 1, 2, 4, 8, 16, 17, 18. dup at 18: ssthresh = 9, cwnd = 9. Rounds 7-10: 9, 10, 11, 12. timeout at 12: ssthresh = 6, cwnd = 1. Rounds 11-13: 1, 2, 4. The last four values are [12, 1, 2, 4] and ssthresh is 6.",
+      "why": {
+        "A": "This treats the duplicate ACKs like Tahoe, dropping cwnd to 1 at round 6.",
+        "B": "Correct: round 10 holds 12, then the timeout restarts at 1 with ssthresh 6.",
+        "C": "The timeout branch sets ssthresh = 12 // 2 = 6, replacing the old 9.",
+        "D": "This treats the timeout like duplicate ACKs, setting cwnd to 6 instead of 1."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A sliding-window link needs a window of 60 frames to fill its pipe. What is the smallest sequence-number field for Go-Back-N and for Selective Repeat?",
+      "options": {
+        "A": "GBN 6 bits, SR 6 bits",
+        "B": "GBN 7 bits, SR 8 bits",
+        "C": "GBN 6 bits, SR 7 bits",
+        "D": "GBN 5 bits, SR 6 bits"
+      },
+      "answer": "C",
+      "explanation": "GBN needs 2^m - 1 >= 60: m = 6 gives 63, which is enough. SR needs 2^(m-1) >= 60, i.e. 2^m >= 120: m = 6 gives 64 (too few), m = 7 gives 128. So 6 bits for GBN and 7 bits for SR.",
+      "why": {
+        "A": "SR needs at least twice the window in sequence numbers; 64 < 120.",
+        "B": "This adds a spare bit to each; 6 bits already suffice for GBN.",
+        "C": "Correct: 63 >= 60 for GBN, and 128 >= 2 x 60 for SR.",
+        "D": "5 bits give only 31 usable GBN numbers, fewer than 60."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "On an 8 Mbps link with 1,000-byte frames and 15 ms one-way propagation delay, what is the smallest window that gives at least 80% utilisation?",
+      "options": {
+        "A": "31 frames",
+        "B": "24 frames",
+        "C": "13 frames",
+        "D": "25 frames"
+      },
+      "answer": "D",
+      "explanation": "Tt = 8,000 bits / 8,000,000 = 1 ms, so a = 15. A cycle is 1 + 2a = 31 frame times. Utilisation N / 31 >= 0.8 needs N >= 24.8, so N = 25 (24 gives only 77%).",
+      "why": {
+        "A": "31 frames gives 100%, more window than 80% needs.",
+        "B": "24 / 31 is about 77%, just under the target; 24.8 must round up.",
+        "C": "13 uses 1 + a = 16 instead of 1 + 2a, forgetting the ACK's trip back.",
+        "D": "Correct: 0.8 x 31 = 24.8, rounded up to 25."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A RED router uses min_th = 20 packets, max_th = 60 packets and max_p = 0.1, with drop probability rising linearly between the two thresholds. The average queue is 40 packets. What is the drop probability?",
+      "options": {
+        "A": "5%",
+        "B": "10%",
+        "C": "50%",
+        "D": "2.5%"
+      },
+      "answer": "A",
+      "explanation": "Between the thresholds p = max_p x (avg - min_th) / (max_th - min_th) = 0.1 x (40 - 20) / (60 - 20) = 0.1 x 20 / 40 = 0.05, so 5%. An average of 40 is halfway between 20 and 60, so p is half of max_p.",
+      "why": {
+        "A": "Correct: halfway between the thresholds gives half of max_p = 5%.",
+        "B": "10% is max_p, which is reached only at max_th = 60.",
+        "C": "50% is the fraction of the way between thresholds, not the probability.",
+        "D": "2.5% divides by 80 instead of max_th - min_th = 40."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A receiver advertised rwnd = 0. Later it frees space and sends an ACK with rwnd = 8,000, but that ACK is lost. If TCP had no persist timer, what would happen?",
+      "options": {
+        "A": "The sender's retransmission timer fires and resends its last data segment",
+        "B": "Deadlock: the sender waits for a window update, the receiver waits for data",
+        "C": "The receiver keeps resending its window update every RTT until data arrives",
+        "D": "A router on the path notices the idle flow and resets the TCP connection"
+      },
+      "answer": "B",
+      "explanation": "The sender has no data outstanding, so no retransmission timer is running, and pure ACKs are never retransmitted. Each side waits for the other forever. The persist timer breaks this by making the sender probe the zero window, which forces the receiver to repeat its current rwnd.",
+      "why": {
+        "A": "With nothing unacknowledged in flight, no retransmission timer is running.",
+        "B": "Correct: neither side acts, so both wait forever.",
+        "C": "TCP does not retransmit pure ACKs, so a lost window update is not resent.",
+        "D": "Routers do not reset idle TCP connections as part of flow control."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Segments 1 to 8 are sent and segment 3 is lost. The receiver ACKs with the number of the next segment it expects. Which arriving segment triggers the third duplicate ACK and fast retransmit?",
+      "options": {
+        "A": "Segment 5",
+        "B": "Segment 4",
+        "C": "Segment 6",
+        "D": "Segment 7"
+      },
+      "answer": "C",
+      "explanation": "Segment 1 gives ACK 2; segment 2 gives ACK 3 (the original ACK 3). Segment 4 gives ACK 3 (duplicate 1), segment 5 ACK 3 (duplicate 2), segment 6 ACK 3 (duplicate 3). On that third duplicate the sender resends segment 3 without waiting for a timeout.",
+      "why": {
+        "A": "Segment 5 makes only the second duplicate.",
+        "B": "Segment 4 makes the first duplicate; the ACK after segment 2 is the original.",
+        "C": "Correct: segments 4, 5 and 6 produce the three duplicate ACK 3s.",
+        "D": "Segment 7 makes a fourth duplicate; fast retransmit has already happened."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A host with a full token bucket of 400 kbit, token rate 10 Mbps, sits on a 50 Mbps link. For how long can it send at the full 50 Mbps?",
+      "options": {
+        "A": "8 ms",
+        "B": "40 ms",
+        "C": "6.7 ms",
+        "D": "10 ms"
+      },
+      "answer": "D",
+      "explanation": "During a burst of length S the host sends M x S bits, which must equal the saved tokens plus new tokens: M x S = b + r x S. So S = b / (M - r) = 400,000 / (50,000,000 - 10,000,000) = 0.01 s = 10 ms.",
+      "why": {
+        "A": "8 ms is b / M, forgetting that tokens keep arriving during the burst.",
+        "B": "40 ms is b / r, the time to refill the bucket, not the burst length.",
+        "C": "6.7 ms adds the token rate to the link speed instead of subtracting it.",
+        "D": "Correct: 400 kbit / (50 - 10) Mbps = 10 ms."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A TCP sender starts slow start with cwnd = 1 MSS, RTT = 50 ms, a very large ssthresh and rwnd = 64 MSS. About how long until rwnd rather than cwnd limits it?",
+      "options": {
+        "A": "300 ms",
+        "B": "3.15 s",
+        "C": "350 ms",
+        "D": "250 ms"
+      },
+      "answer": "A",
+      "explanation": "cwnd doubles each RTT: 1, 2, 4, 8, 16, 32, 64. Reaching 64 = 2^6 takes 6 RTTs = 6 x 50 = 300 ms. After that cwnd would exceed rwnd, so the receiver's window becomes the limit.",
+      "why": {
+        "A": "Correct: 2^6 = 64 after 6 RTTs, 6 x 50 ms = 300 ms.",
+        "B": "3.15 s assumes +1 MSS per RTT (63 RTTs); slow start doubles.",
+        "C": "350 ms counts 7 RTTs, one doubling too many.",
+        "D": "250 ms counts 5 RTTs, which reaches only cwnd = 32."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Two TCP Reno flows share one bottleneck; flow A has RTT 20 ms and flow B has RTT 200 ms. Which statement about their shares is most accurate?",
+      "options": {
+        "A": "AIMD gives both flows exactly equal shares, whatever their round-trip times",
+        "B": "A grows its window ten times as often, so it tends to take the larger share",
+        "C": "B takes the larger share, since its longer RTT lets it build a larger window",
+        "D": "Both get equal shares only if they start sending at exactly the same moment"
+      },
+      "answer": "B",
+      "explanation": "Additive increase adds 1 MSS per RTT, so A climbs every 20 ms and B only every 200 ms. A also recovers from each halving ten times faster. AIMD's fairness argument assumes equal RTTs; with different RTTs, throughput is roughly proportional to 1 / RTT, so the short-RTT flow wins.",
+      "why": {
+        "A": "Equal shares need equal RTTs; AIMD does not correct for RTT differences.",
+        "B": "Correct: shorter RTT means faster additive increase and a bigger share.",
+        "C": "A longer RTT slows window growth; it does not earn a larger share.",
+        "D": "Start time does not matter in the long run; the RTT difference does."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Under RFC 5681 Reno, cwnd = ssthresh + 3 on the third duplicate ACK and +1 per extra duplicate. A sender at cwnd = 20 gets 3 duplicate ACKs, 4 more, then a new ACK. What is cwnd just before and just after that new ACK?",
+      "options": {
+        "A": "13 before, 10 after",
+        "B": "10 before, 10 after",
+        "C": "17 before, 10 after",
+        "D": "17 before, 17 after"
+      },
+      "answer": "C",
+      "explanation": "Third duplicate: ssthresh = 20 / 2 = 10 and cwnd = 10 + 3 = 13. Each of the 4 further duplicates adds 1: cwnd = 17 just before the new ACK. The new ACK ends fast recovery and deflates cwnd to ssthresh = 10, after which congestion avoidance continues.",
+      "why": {
+        "A": "13 stops inflating after the third duplicate, forgetting the 4 extra ones.",
+        "B": "10 before ignores the +3 and +1 inflation used during fast recovery.",
+        "C": "Correct: 10 + 3 + 4 = 17 during recovery, deflated to 10 by the new ACK.",
+        "D": "The inflated window is temporary; the new ACK resets cwnd to ssthresh."
+      },
+      "topic": "Flow and congestion control"
+    },
+    {
+      "id": "s09-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A campus router has very large drop-tail buffers. Under load, video calls suffer half a second of delay even though throughput looks fine. Which change best keeps delay low?",
+      "options": {
+        "A": "Make the drop-tail buffers even larger so that no packet ever has to be dropped",
+        "B": "Switch every host to a fixed cwnd so TCP stops probing for more bandwidth",
+        "C": "Increase every receiver's rwnd so that senders can keep more data in flight",
+        "D": "Use active queue management such as RED with ECN to signal congestion early"
+      },
+      "answer": "D",
+      "explanation": "Huge drop-tail buffers let TCP fill a long queue before any loss signal arrives (bufferbloat), so every packet waits behind it. RED with ECN marks or drops early as the average queue grows, so senders back off while the queue is still short. Throughput stays high and delay falls.",
+      "why": {
+        "A": "Bigger buffers make the standing queue, and the delay, even longer.",
+        "B": "A fixed cwnd ignores changing conditions and can overload or waste the link.",
+        "C": "A larger rwnd lets senders push more into the queue, adding delay.",
+        "D": "Correct: early congestion signals keep queues, and so delay, short."
+      },
+      "topic": "Flow and congestion control"
+    }
+  ]
+}

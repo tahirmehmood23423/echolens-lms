@@ -1,0 +1,1460 @@
+{
+  "course": "CN",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s08-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A developer runs a test web server at http://localhost:8080. In which IANA port range does port 8080 fall?",
+      "options": {
+        "A": "Registered ports (1024 to 49151)",
+        "B": "Well-known ports (0 to 1023)",
+        "C": "Dynamic or ephemeral ports (49152 to 65535)",
+        "D": "Reserved ports (above 65535)"
+      },
+      "answer": "A",
+      "explanation": "The three ranges are well-known 0-1023, registered 1024-49151 and dynamic/ephemeral 49152-65535. 8080 is bigger than 1023 and smaller than 49152, so it is in the registered range. It is a popular alternative to port 80 precisely because it is not a well-known port.",
+      "why": {
+        "A": "Correct: 1024 <= 8080 <= 49151, the registered range.",
+        "B": "Well-known ports stop at 1023; 8080 only looks like 80 with digits added.",
+        "C": "Ephemeral ports start at 49152, far above 8080.",
+        "D": "Port numbers are 16 bits, so nothing above 65535 exists at all."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A firewall must let administrators log in remotely to Linux servers with SSH. Which rule opens the right service?",
+      "options": {
+        "A": "Allow UDP to port 22",
+        "B": "Allow TCP to port 22",
+        "C": "Allow TCP to port 23",
+        "D": "Allow TCP to port 21"
+      },
+      "answer": "B",
+      "explanation": "SSH is a well-known service on port 22, and it runs over TCP because a login session needs every keystroke delivered reliably and in order. Port 23 is Telnet (the old unencrypted login) and port 21 is FTP control.",
+      "why": {
+        "A": "SSH needs a reliable ordered stream, so it runs over TCP, not UDP.",
+        "B": "Correct: SSH uses TCP port 22.",
+        "C": "Port 23 is Telnet, the unencrypted login that SSH replaced.",
+        "D": "Port 21 is the FTP control connection, not SSH."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A DNS query carries 40 bytes of DNS data inside one UDP datagram. What value is in the UDP Length field?",
+      "options": {
+        "A": "40",
+        "B": "68",
+        "C": "48",
+        "D": "60"
+      },
+      "answer": "C",
+      "explanation": "The UDP Length field counts the UDP header plus the data, in bytes. The UDP header is always 8 bytes, so Length = 8 + 40 = 48. The 20-byte IP header is not part of the UDP length.",
+      "why": {
+        "A": "40 counts only the data; the Length field also includes the 8-byte header.",
+        "B": "68 adds the 20-byte IP header too, which belongs to the IP length, not UDP's.",
+        "C": "Correct: 8-byte header + 40 bytes of data = 48.",
+        "D": "60 adds a 20-byte header, which is the IP or TCP header size, not UDP's."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "In a packet capture, a TCP segment's HLEN (data offset) field holds the value 5. How long is this segment's TCP header?",
+      "options": {
+        "A": "5 bytes",
+        "B": "40 bytes",
+        "C": "10 bytes",
+        "D": "20 bytes"
+      },
+      "answer": "D",
+      "explanation": "HLEN counts the header in 32-bit words, which are 4 bytes each. So 5 words x 4 bytes = 20 bytes, the smallest TCP header (no options). This is why HLEN can never legally be below 5.",
+      "why": {
+        "A": "HLEN is not in bytes; a 5-byte header could not even hold the two ports and the sequence number.",
+        "B": "40 bytes would be HLEN = 10; it also equals the maximum option space, not this header.",
+        "C": "10 bytes treats each unit as 2 bytes (16 bits); the unit is a 32-bit word.",
+        "D": "Correct: 5 words x 4 bytes = 20 bytes."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Host B has received every byte before 12000. A segment then arrives with seq = 12000 carrying 536 bytes of data. What acknowledgement number does B send?",
+      "options": {
+        "A": "12536",
+        "B": "12535",
+        "C": "12537",
+        "D": "536"
+      },
+      "answer": "A",
+      "explanation": "The segment holds bytes 12000 to 12000 + 536 - 1 = 12535. The ACK number is the next byte B expects, which is 12535 + 1 = 12536. Shortcut: ACK = seq + data length when no SYN or FIN is present.",
+      "why": {
+        "A": "Correct: bytes 12000-12535 arrived, so B expects 12536 next.",
+        "B": "12535 is the last byte received; the ACK names the next byte expected.",
+        "C": "12537 adds an extra 1 as if the segment carried a SYN or FIN; it carries neither.",
+        "D": "536 is the data length; TCP acknowledges byte positions, not counts."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A client opens a TCP connection with initial sequence number 500. The server's initial sequence number is 9000. What acknowledgement number is in the server's SYN+ACK?",
+      "options": {
+        "A": "500",
+        "B": "501",
+        "C": "9001",
+        "D": "502"
+      },
+      "answer": "B",
+      "explanation": "The client's SYN has seq = 500 and the SYN itself uses up one sequence number. So the server now expects byte 501 from the client and puts ack = 501 in its SYN+ACK. 9001 is what the client will later acknowledge for the server's SYN.",
+      "why": {
+        "A": "500 is the client's SYN itself; the SYN consumes that number.",
+        "B": "Correct: the SYN used number 500, so the server expects 501.",
+        "C": "9001 is the client's ACK of the server's SYN, in the third message.",
+        "D": "Only one number is consumed by a SYN, not two."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A server was in LISTEN. A SYN arrives and the server answers with SYN+ACK, but the client's final ACK has not come yet. Which state is the server's connection in?",
+      "options": {
+        "A": "LISTEN",
+        "B": "SYN_SENT",
+        "C": "SYN_RCVD",
+        "D": "ESTABLISHED"
+      },
+      "answer": "C",
+      "explanation": "After receiving a SYN and replying with SYN+ACK, the server moves from LISTEN to SYN_RCVD (a half-open connection). It becomes ESTABLISHED only when the client's ACK arrives. SYN_SENT is the client's state after sending its SYN.",
+      "why": {
+        "A": "LISTEN is before any SYN arrives; the server has already replied.",
+        "B": "SYN_SENT is the client's state after it sends the first SYN.",
+        "C": "Correct: SYN received and answered, final ACK still awaited.",
+        "D": "ESTABLISHED needs the third message, the client's ACK, which has not arrived."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Two browser tabs on the same laptop (IP 10.0.0.5) open TCP connections to the same web server at 203.0.113.10:443. How does the server keep the two connections apart?",
+      "options": {
+        "A": "The server gives each tab its own port instead of 443",
+        "B": "The tabs use different laptop IP addresses",
+        "C": "The server cannot tell them apart and merges both",
+        "D": "The two connections use different client source ports"
+      },
+      "answer": "D",
+      "explanation": "A TCP connection is identified by the 4-tuple (src IP, src port, dst IP, dst port). Here three values are the same: 10.0.0.5, 203.0.113.10 and 443. The laptop's operating system picks a different ephemeral source port for each connection, for example 50001 and 50002, so the 4-tuples differ.",
+      "why": {
+        "A": "Both connections stay on server port 443; a server does not move clients to new ports.",
+        "B": "The laptop has one IP address here; both tabs share it.",
+        "C": "TCP keeps them apart easily because one value in the 4-tuple differs.",
+        "D": "Correct: different source ports make the two 4-tuples different."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Two hosts use IPv4 and TCP without options over Ethernet with an MTU of 1500 bytes. What is the most application data one TCP segment can carry?",
+      "options": {
+        "A": "1460 bytes",
+        "B": "1500 bytes",
+        "C": "1480 bytes",
+        "D": "1440 bytes"
+      },
+      "answer": "A",
+      "explanation": "The 1500-byte MTU must hold the IP header, the TCP header and the data. MSS = 1500 - 20 (IPv4) - 20 (TCP) = 1460 bytes of data.",
+      "why": {
+        "A": "Correct: 1500 - 20 - 20 = 1460.",
+        "B": "1500 is the whole IP packet; the two headers must fit inside it too.",
+        "C": "1480 subtracts only one 20-byte header.",
+        "D": "1440 is the IPv6 figure, where the IP header is 40 bytes."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Why does DHCP, which gives a new laptop its IP address, run over UDP rather than TCP?",
+      "options": {
+        "A": "DHCP offers are too large to fit inside TCP segments",
+        "B": "The laptop has no IP yet and must broadcast, which TCP cannot do",
+        "C": "TCP is not permitted on well-known ports such as 67 and 68",
+        "D": "UDP makes sure the DHCP offer is received exactly once"
+      },
+      "answer": "B",
+      "explanation": "A laptop asking for an address has no IP address of its own and does not know the server's address, so it broadcasts a DHCP Discover. TCP is unicast only and needs a handshake between two known addresses, so it cannot be used. UDP can broadcast.",
+      "why": {
+        "A": "DHCP messages are small; size is not the reason.",
+        "B": "Correct: discovery needs broadcast, and TCP is one-to-one only.",
+        "C": "Many TCP services use well-known ports, such as HTTP on 80.",
+        "D": "UDP guarantees nothing about delivery; DHCP retries on its own."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A client sends a TCP SYN to port 8443 on a host where no program is listening on that port and no firewall is in the way. What does the client receive?",
+      "options": {
+        "A": "A TCP segment with the FIN flag set",
+        "B": "A SYN+ACK, followed later by a FIN",
+        "C": "A TCP segment with the RST flag set",
+        "D": "Nothing; the host silently ignores it"
+      },
+      "answer": "C",
+      "explanation": "When a SYN arrives for a port with no listening socket, the receiving TCP replies with a reset (RST) to say the connection is refused. The client's connect() then fails at once with 'connection refused'. Silence happens only when a firewall drops the SYN.",
+      "why": {
+        "A": "FIN closes an established connection; here none ever existed.",
+        "B": "SYN+ACK means a program is listening, which is not the case.",
+        "C": "Correct: a closed TCP port answers a SYN with RST.",
+        "D": "Silent dropping is what a firewall does; the stem says there is none."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "To save CPU time, a developer sends UDP datagrams with the checksum field set to 0 (meaning 'no checksum'). In which case is this NOT allowed?",
+      "options": {
+        "A": "When the datagrams travel over IPv4",
+        "B": "When a datagram is longer than 512 bytes",
+        "C": "When the destination is a well-known port",
+        "D": "When the datagrams travel over IPv6"
+      },
+      "answer": "D",
+      "explanation": "The UDP checksum is optional in IPv4 because the IPv4 header has its own checksum. The IPv6 header has no checksum, so IPv6 makes the UDP checksum mandatory; otherwise nothing would catch corrupted addresses.",
+      "why": {
+        "A": "IPv4 is exactly where a zero (absent) UDP checksum is allowed.",
+        "B": "Datagram size has nothing to do with whether the checksum is required.",
+        "C": "The port number does not change the checksum rule.",
+        "D": "Correct: IPv6 has no header checksum, so UDP's checksum is mandatory there."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A client calls send() three times on one TCP socket, each time with a 100-byte message. The server's first recv(4096) returns. What can it return?",
+      "options": {
+        "A": "Possibly all 300 bytes together, since TCP keeps no message boundaries",
+        "B": "Exactly the first 100 bytes, since TCP keeps each send() separate",
+        "C": "Exactly 100 bytes, but only after the server sends its own ACK",
+        "D": "Nothing at all until a full 4096 bytes have arrived to fill the buffer"
+      },
+      "answer": "A",
+      "explanation": "TCP is a byte stream. It numbers bytes, not messages, and may combine or split the data from several send() calls. A recv() returns whatever bytes are ready, up to the buffer size, so it may return all 300 bytes in one call (or fewer). Applications must mark message boundaries themselves.",
+      "why": {
+        "A": "Correct: TCP is a byte stream, so the three sends may arrive merged.",
+        "B": "Keeping each send() as one unit is UDP's behaviour, not TCP's.",
+        "C": "ACKs are handled by TCP itself and do not make recv() return message-sized pieces.",
+        "D": "recv() returns what is available; it does not wait for the buffer to fill."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A web server finishes sending a page and closes the TCP connection first by sending FIN. When the four-way close is complete, which side waits in TIME_WAIT?",
+      "options": {
+        "A": "The client, because it sent the last FIN",
+        "B": "The server, because it sent the first FIN",
+        "C": "Both sides, each for 2 x MSL",
+        "D": "Neither side, because the close used FIN, not RST"
+      },
+      "answer": "B",
+      "explanation": "Only the active closer, the side that sends the first FIN, goes through FIN_WAIT_1, FIN_WAIT_2 and then TIME_WAIT. The passive closer (the client here) goes through CLOSE_WAIT and LAST_ACK and then straight to CLOSED.",
+      "why": {
+        "A": "The client is the passive closer; it goes CLOSE_WAIT then LAST_ACK, not TIME_WAIT.",
+        "B": "Correct: the active closer, here the server, enters TIME_WAIT.",
+        "C": "Only one side waits; the passive closer closes as soon as its FIN is ACKed.",
+        "D": "TIME_WAIT is part of the normal FIN close; it is RST that skips it."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Host A sends a FIN segment with seq = 9000 and no data. What acknowledgement number does B put in its ACK of this FIN?",
+      "options": {
+        "A": "9000",
+        "B": "8999",
+        "C": "9001",
+        "D": "9002"
+      },
+      "answer": "C",
+      "explanation": "A FIN uses up one sequence number, just like a SYN. The FIN occupies number 9000, so B acknowledges it with 9000 + 1 = 9001.",
+      "why": {
+        "A": "9000 would mean B is still waiting for the FIN itself.",
+        "B": "8999 is the last data byte before the FIN; ACKs never go backwards.",
+        "C": "Correct: the FIN consumes 9000, so B expects 9001.",
+        "D": "A FIN consumes one number, not two."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A UDP datagram is sent to port 5005 on a host where no program has that UDP port open. What normally comes back to the sender?",
+      "options": {
+        "A": "A UDP datagram with the RST flag set",
+        "B": "A TCP segment with the RST flag set",
+        "C": "An empty UDP datagram with Length 8",
+        "D": "An ICMP Port Unreachable message"
+      },
+      "answer": "D",
+      "explanation": "UDP has no flags and no way to refuse a datagram, so the host's IP layer reports the problem with an ICMP Destination Unreachable (Port Unreachable) message. TCP would answer a SYN to a closed port with RST, but that is TCP's mechanism.",
+      "why": {
+        "A": "The UDP header has no flags field at all, so there is no UDP RST.",
+        "B": "A TCP RST answers TCP segments; this was a UDP datagram.",
+        "C": "UDP never sends automatic empty replies.",
+        "D": "Correct: closed UDP ports are reported with ICMP Port Unreachable."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A greenhouse sensor sends the current temperature to a server once every second. A missing reading does not matter because the next one arrives a second later. Which transport protocol fits best, and why?",
+      "options": {
+        "A": "UDP, because a lost reading is soon replaced by a newer one",
+        "B": "TCP, because each reading must be resent until it is acknowledged",
+        "C": "UDP, because UDP makes sure each reading arrives exactly once",
+        "D": "TCP, because UDP cannot carry small messages of a few bytes"
+      },
+      "answer": "A",
+      "explanation": "Each reading is small and quickly out of date. Resending an old reading is pointless when a fresh one comes every second, and TCP's handshake, ACKs and retransmissions add cost for no benefit. UDP sends each reading as one datagram with only 8 bytes of header.",
+      "why": {
+        "A": "Correct: newer data replaces lost data, so retransmission is wasted effort.",
+        "B": "Resending a stale temperature is useless when a new one comes each second.",
+        "C": "UDP guarantees nothing; it may lose or duplicate datagrams.",
+        "D": "UDP is ideal for small messages; there is no minimum size problem."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A university wants to send one live announcement video to 300 classroom screens at the same time using IP multicast. Which transport protocol must carry the stream?",
+      "options": {
+        "A": "TCP, with one shared connection that all 300 screens join",
+        "B": "UDP, because a TCP connection always links exactly two endpoints",
+        "C": "TCP, because live video must arrive complete and in order",
+        "D": "UDP, because UDP resends lost frames to each screen separately"
+      },
+      "answer": "B",
+      "explanation": "Multicast sends one packet to a group address. TCP is connection-oriented and unicast only: each connection has exactly two endpoints with their own sequence numbers and ACKs, so 300 receivers cannot share one. UDP has no connection and can be sent to a multicast group.",
+      "why": {
+        "A": "A TCP connection cannot be shared; it has exactly two endpoints.",
+        "B": "Correct: TCP is unicast only, so multicast must use UDP.",
+        "C": "Ordering does not help if TCP cannot multicast at all.",
+        "D": "UDP never retransmits anything, to anyone."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "The client's initial sequence number is 2000. The three-way handshake completes normally, and then the client sends its first segment of data. What sequence number does that data segment carry?",
+      "options": {
+        "A": "2002",
+        "B": "2000",
+        "C": "2001",
+        "D": "2003"
+      },
+      "answer": "C",
+      "explanation": "The SYN uses number 2000. The client's third handshake message is a pure ACK with no data and no SYN/FIN, so it uses no sequence number (it carries seq = 2001 but consumes nothing). The first data byte therefore also has seq = 2001.",
+      "why": {
+        "A": "2002 wrongly gives the pure ACK its own sequence number.",
+        "B": "2000 was used by the SYN itself.",
+        "C": "Correct: SYN used 2000; the pure ACK used none, so data starts at 2001.",
+        "D": "2003 counts all three handshake messages as consuming a number."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What happens on the network when this Python code runs?",
+      "code": "import socket\ns = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\ns.sendto(b\"hello\", (\"192.0.2.7\", 9999))",
+      "lang": "python",
+      "options": {
+        "A": "A TCP handshake runs first, then the 5 bytes are sent",
+        "B": "Nothing is sent until connect() is called on the socket",
+        "C": "An error is raised because the server has not answered",
+        "D": "One UDP datagram is sent at once, with no handshake"
+      },
+      "answer": "D",
+      "explanation": "SOCK_DGRAM with AF_INET creates a UDP socket. UDP is connectionless, so sendto() simply builds one datagram (8-byte header + 5 bytes) and sends it immediately. There is no handshake and no reply is expected. A TCP socket would use SOCK_STREAM and connect().",
+      "why": {
+        "A": "A handshake belongs to SOCK_STREAM (TCP) sockets.",
+        "B": "UDP needs no connect(); sendto() names the destination directly.",
+        "C": "UDP does not wait for any reply, so no error comes from the far end here.",
+        "D": "Correct: SOCK_DGRAM means UDP, which sends immediately without a connection."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A client's first data byte has seq = 1001. It sends 4000 bytes of data with MSS = 1460, filling each segment as much as possible. What sequence number does the third segment carry?",
+      "options": {
+        "A": "3921",
+        "B": "3920",
+        "C": "2461",
+        "D": "5001"
+      },
+      "answer": "A",
+      "explanation": "Segment 1: seq 1001, bytes 1001-2460. Segment 2: seq 2461, bytes 2461-3920. Segment 3: seq 2461 + 1460 = 3921, carrying the last 4000 - 2920 = 1080 bytes (3921-5000).",
+      "why": {
+        "A": "Correct: 1001 + 1460 + 1460 = 3921.",
+        "B": "3920 is the last byte of segment 2; seq names the first byte of segment 3.",
+        "C": "2461 is the second segment's sequence number.",
+        "D": "5001 is the final ACK number after all 4000 bytes, not a segment's seq."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Client ISN = 40000, server ISN = 15000. After the handshake the client sends one segment with 1200 bytes of data. What acknowledgement number does the server put in its next segment?",
+      "options": {
+        "A": "41200",
+        "B": "41201",
+        "C": "40000",
+        "D": "16201"
+      },
+      "answer": "B",
+      "explanation": "The SYN used 40000, so the first data byte is 40001. The 1200 bytes are 40001 to 41200. The server expects 41201 next, so it acknowledges 41201.",
+      "why": {
+        "A": "41200 forgets that data starts at ISN + 1, after the SYN.",
+        "B": "Correct: data covers 40001-41200, so the server expects 41201.",
+        "C": "40000 is the client's SYN number, already acknowledged in the handshake.",
+        "D": "16201 mixes up the two directions by adding 1200 to the server's ISN."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A's next sequence number is 9000 and B's is 4000. A sends FIN and B ACKs it. B then sends 250 more bytes of data (half-close) before sending its own FIN. What sequence number does B's FIN carry?",
+      "options": {
+        "A": "4251",
+        "B": "4000",
+        "C": "4250",
+        "D": "4249"
+      },
+      "answer": "C",
+      "explanation": "B's plain ACK of A's FIN uses no sequence number, so B's data starts at 4000 and covers 4000-4249. The next number, 4250, is given to B's FIN. A will then acknowledge it with 4251.",
+      "why": {
+        "A": "4251 is A's ACK of the FIN, one past the FIN's own number.",
+        "B": "4000 ignores the 250 data bytes B sent during the half-close.",
+        "C": "Correct: data 4000-4249, so the FIN takes 4250.",
+        "D": "4249 is B's last data byte; the FIN needs a new number."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Host B has received a FIN from A and sent the ACK, but B's application is still sending its last data to A. Which TCP state is B in?",
+      "options": {
+        "A": "FIN_WAIT_2",
+        "B": "TIME_WAIT",
+        "C": "LAST_ACK",
+        "D": "CLOSE_WAIT"
+      },
+      "answer": "D",
+      "explanation": "The passive closer enters CLOSE_WAIT when it receives and ACKs the other side's FIN. It stays there, still able to send (half-close), until its own application closes; then it sends FIN and moves to LAST_ACK. FIN_WAIT_2 and TIME_WAIT are states of the active closer, A.",
+      "why": {
+        "A": "FIN_WAIT_2 is A's state: its FIN was ACKed and it waits for B's FIN.",
+        "B": "TIME_WAIT is only for the active closer after the final exchange.",
+        "C": "LAST_ACK comes after B sends its own FIN, which has not happened yet.",
+        "D": "Correct: B received A's FIN and is waiting for its own app to close."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A TCP SYN carries 12 bytes of options (MSS, window scale and padding). What value is in its HLEN (data offset) field?",
+      "options": {
+        "A": "8",
+        "B": "32",
+        "C": "12",
+        "D": "3"
+      },
+      "answer": "A",
+      "explanation": "Header length = 20 fixed bytes + 12 option bytes = 32 bytes. HLEN counts 4-byte words, so HLEN = 32 / 4 = 8.",
+      "why": {
+        "A": "Correct: (20 + 12) / 4 = 8 words.",
+        "B": "32 is the header length in bytes; HLEN stores words of 4 bytes.",
+        "C": "12 is only the option length, and it is in bytes.",
+        "D": "3 counts only the options in words (12 / 4) and leaves out the fixed 20 bytes."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An IPv4 packet has Total Length = 1052 bytes and a 20-byte IP header. The TCP header inside has HLEN = 8. How many bytes of application data does the segment carry?",
+      "options": {
+        "A": "1024",
+        "B": "1000",
+        "C": "1020",
+        "D": "1012"
+      },
+      "answer": "B",
+      "explanation": "TCP header = 8 x 4 = 32 bytes. Data = IP total length - IP header - TCP header = 1052 - 20 - 32 = 1000 bytes. TCP has no length field of its own, so this subtraction is how the data size is found.",
+      "why": {
+        "A": "1024 reads HLEN = 8 as 8 bytes instead of 8 words of 4 bytes.",
+        "B": "Correct: 1052 - 20 - 32 = 1000.",
+        "C": "1020 subtracts the TCP header but forgets the 20-byte IP header.",
+        "D": "1012 assumes a 20-byte TCP header and ignores the 12 bytes of options."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Over IPv4 (20-byte header, no options), what is the largest amount of data one UDP datagram can carry? (Both the IPv4 Total Length and UDP Length fields are 16 bits.)",
+      "options": {
+        "A": "65535 bytes",
+        "B": "65527 bytes",
+        "C": "65507 bytes",
+        "D": "65515 bytes"
+      },
+      "answer": "C",
+      "explanation": "The IPv4 Total Length field is 16 bits, so the whole IP packet is at most 65535 bytes. Take away the 20-byte IP header and the 8-byte UDP header: 65535 - 20 - 8 = 65507 bytes of data.",
+      "why": {
+        "A": "65535 is the largest packet; both headers must fit inside it.",
+        "B": "65527 removes only the UDP header (65535 - 8).",
+        "C": "Correct: 65535 - 20 - 8 = 65507.",
+        "D": "65515 removes only the IP header (65535 - 20)."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An app sends 100-byte messages over UDP and IPv4 (no options). Roughly what share of each IP packet is application data?",
+      "options": {
+        "A": "About 93%",
+        "B": "About 83%",
+        "C": "About 71%",
+        "D": "About 78%"
+      },
+      "answer": "D",
+      "explanation": "IP packet = 100 data + 8 UDP + 20 IP = 128 bytes. Data share = 100 / 128 = 0.78, about 78%. Over TCP it would be 100 / (100 + 20 + 20) = 100 / 140, about 71%.",
+      "why": {
+        "A": "93% counts only the UDP header (100 / 108) and forgets the IP header.",
+        "B": "83% uses 20 bytes of overhead in total (100 / 120), missing the UDP header.",
+        "C": "71% is the TCP figure, with a 20-byte TCP header instead of UDP's 8.",
+        "D": "Correct: 100 / 128 = 0.78."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A sender sends eight 500-byte segments with seq 1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500. Segment 3 (seq 2000) is lost; the rest arrive in order. The receiver ACKs every segment. Which arrival makes the receiver send the ACK that triggers fast retransmit?",
+      "options": {
+        "A": "Segment 6",
+        "B": "Segment 5",
+        "C": "Segment 7",
+        "D": "Segment 4"
+      },
+      "answer": "A",
+      "explanation": "Segment 1 gives ACK 1500 and segment 2 gives ACK 2000 (a new ACK, not a duplicate). Segment 4 gives the first duplicate ACK 2000, segment 5 the second and segment 6 the third. Three duplicate ACKs trigger fast retransmit of seq 2000.",
+      "why": {
+        "A": "Correct: segments 4, 5 and 6 produce duplicates 1, 2 and 3.",
+        "B": "Segment 5 counts segment 2's original ACK 2000 as a duplicate; it is the first copy.",
+        "C": "Segment 7 counts one duplicate too many.",
+        "D": "Segment 4 gives only the first duplicate; fast retransmit waits for three."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Same transfer: eight 500-byte segments starting at seq 1000. Segments 1, 2 and 4 to 8 have arrived and are buffered; then the retransmitted segment 3 (seq 2000) arrives. What ACK number does the receiver send?",
+      "options": {
+        "A": "2500",
+        "B": "5000",
+        "C": "4999",
+        "D": "4500"
+      },
+      "answer": "B",
+      "explanation": "With segment 3 filled in, the receiver holds every byte from 1000 to 4999 with no gap (segment 8 covers 4500-4999). A cumulative ACK names the next byte expected, so it is 5000. One ACK acknowledges all the buffered segments at once.",
+      "why": {
+        "A": "2500 acknowledges only segment 3 and ignores the buffered segments.",
+        "B": "Correct: all bytes 1000-4999 are present, so the next expected is 5000.",
+        "C": "4999 is the last byte received; ACK numbers name the next byte.",
+        "D": "4500 is segment 8's sequence number, not one past its last byte."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A receiver holds bytes 0-999, 2000-2999 and 4000-4999. Bytes 1000-1999 and 3000-3999 are missing. Now the segment with bytes 1000-1999 arrives. What cumulative ACK does it send?",
+      "options": {
+        "A": "5000",
+        "B": "2000",
+        "C": "3000",
+        "D": "4000"
+      },
+      "answer": "C",
+      "explanation": "After the new segment the receiver has 0-2999 with no gap, then a hole at 3000-3999. A cumulative ACK can only move up to the first missing byte, which is 3000. The bytes 4000-4999 stay buffered.",
+      "why": {
+        "A": "5000 would need 3000-3999 too, which is still missing.",
+        "B": "2000 ignores the buffered bytes 2000-2999 that now join the stream.",
+        "C": "Correct: 0-2999 is complete; the first missing byte is 3000.",
+        "D": "4000 skips over the hole at 3000-3999."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "With the SACK option on, a receiver holds bytes 8000-8999 and 10000-12999 but not 9000-9999. What does its ACK segment report?",
+      "options": {
+        "A": "ACK 13000 with a SACK block for bytes 9000-9999",
+        "B": "ACK 10000 with a SACK block for bytes 8000-8999",
+        "C": "ACK 9000 alone; SACK can only list missing bytes",
+        "D": "ACK 9000 with a SACK block for bytes 10000-12999"
+      },
+      "answer": "D",
+      "explanation": "The cumulative ACK field still stops at the first missing byte, 9000. The SACK option adds the blocks received beyond the gap, here 10000-12999, so the sender resends only 9000-9999.",
+      "why": {
+        "A": "The ACK field cannot jump past a gap; SACK lists received blocks, not missing ones.",
+        "B": "10000 is not the next expected byte, and 8000-8999 is already covered by the ACK.",
+        "C": "SACK reports blocks that were received, not the missing ones.",
+        "D": "Correct: cumulative ACK at the gap plus SACK for the block beyond it."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "TCP's EstimatedRTT is 200 ms and a new SampleRTT of 120 ms is measured. Using EstimatedRTT = (1 - a) x EstimatedRTT + a x SampleRTT with a = 0.125, what is the new EstimatedRTT?",
+      "options": {
+        "A": "190 ms",
+        "B": "160 ms",
+        "C": "130 ms",
+        "D": "210 ms"
+      },
+      "answer": "A",
+      "explanation": "New EstimatedRTT = 0.875 x 200 + 0.125 x 120 = 175 + 15 = 190 ms. The estimate moves only one eighth of the way from 200 towards the new sample 120.",
+      "why": {
+        "A": "Correct: 175 + 15 = 190 ms.",
+        "B": "160 ms is the plain average of 200 and 120; TCP weights the old value at 0.875.",
+        "C": "130 ms swaps the weights, giving the new sample 87.5%.",
+        "D": "210 ms moves the estimate up, away from the lower sample."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A TCP sender has EstimatedRTT = 120 ms and DevRTT = 15 ms. What retransmission timeout (RTO) does it use?",
+      "options": {
+        "A": "135 ms",
+        "B": "180 ms",
+        "C": "150 ms",
+        "D": "480 ms"
+      },
+      "answer": "B",
+      "explanation": "RTO = EstimatedRTT + 4 x DevRTT = 120 + 4 x 15 = 120 + 60 = 180 ms. The 4 x DevRTT margin grows when RTT samples vary a lot.",
+      "why": {
+        "A": "135 ms adds DevRTT once and forgets the factor 4.",
+        "B": "Correct: 120 + 60 = 180 ms.",
+        "C": "150 ms uses 2 x DevRTT instead of 4 x DevRTT.",
+        "D": "480 ms multiplies EstimatedRTT by 4 instead of DevRTT."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A segment is first sent at t = 0 with RTO = 0.5 s. No ACK ever comes back, and TCP doubles the RTO after each timeout. At what time is the third retransmission sent?",
+      "options": {
+        "A": "t = 1.5 s",
+        "B": "t = 2.0 s",
+        "C": "t = 3.5 s",
+        "D": "t = 7.5 s"
+      },
+      "answer": "C",
+      "explanation": "First timeout at 0.5 s (retransmission 1), RTO becomes 1 s. Second timeout at 0.5 + 1 = 1.5 s (retransmission 2), RTO becomes 2 s. Third timeout at 1.5 + 2 = 3.5 s (retransmission 3).",
+      "why": {
+        "A": "1.5 s keeps the RTO at 0.5 s every time; it doubles instead.",
+        "B": "2.0 s is the RTO length before the third timeout, not the time it fires.",
+        "C": "Correct: 0.5 + 1 + 2 = 3.5 s.",
+        "D": "7.5 s adds one more doubled interval (4 s), which is the fourth retransmission."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A segment is sent at t = 0 ms, times out, and is retransmitted at t = 300 ms. An ACK for it arrives at t = 380 ms. Following Karn's algorithm, which RTT sample does TCP record?",
+      "options": {
+        "A": "380 ms, measured from the first transmission",
+        "B": "80 ms, measured from the retransmitted copy",
+        "C": "230 ms, the average of the two measurements",
+        "D": "No sample; the ACK might belong to either copy"
+      },
+      "answer": "D",
+      "explanation": "The sender cannot tell whether the ACK answers the original (RTT 380 ms) or the retransmission (RTT 80 ms). Using either could badly distort EstimatedRTT, so Karn's algorithm takes no RTT sample from a retransmitted segment.",
+      "why": {
+        "A": "380 ms may be far too long if the ACK is for the second copy.",
+        "B": "80 ms may be far too short if the ACK is for the first copy.",
+        "C": "Averaging two guesses does not fix the ambiguity; no sample is taken.",
+        "D": "Correct: Karn's algorithm skips samples from retransmitted segments."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A load-testing tool on one PC (one IP address) opens TCP connections to a single server at 203.0.113.10:443. The PC uses only the ephemeral port range 49152-65535 for source ports. At most how many connections can be open at once?",
+      "options": {
+        "A": "16384",
+        "B": "16383",
+        "C": "65535",
+        "D": "48128"
+      },
+      "answer": "A",
+      "explanation": "Client IP, server IP and server port are fixed, so only the source port can make each 4-tuple unique. The range 49152-65535 holds 65535 - 49152 + 1 = 16384 ports, so at most 16384 connections.",
+      "why": {
+        "A": "Correct: 65535 - 49152 + 1 = 16384.",
+        "B": "16383 forgets to count both ends of the range (the +1).",
+        "C": "65535 assumes every port number is available as a source port.",
+        "D": "48128 is the size of the registered range, 1024-49151."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A game server has one UDP socket bound to port 5000. Two players on different PCs each send a datagram to the server's port 5000. Where do the datagrams go?",
+      "options": {
+        "A": "Each player is given a separate socket, just as TCP accept() does",
+        "B": "Both reach the same socket; the server reads each sender's address",
+        "C": "The second datagram is refused because port 5000 is already busy",
+        "D": "Neither arrives until the server has sent a SYN to each player"
+      },
+      "answer": "B",
+      "explanation": "A UDP socket is found using only the destination IP and destination port, so both datagrams arrive at the one socket on port 5000. recvfrom() returns each datagram with the sender's IP and port so the server knows whom to answer. TCP is different: each connection gets its own socket, chosen by the full 4-tuple.",
+      "why": {
+        "A": "Separate sockets per client is TCP behaviour with accept().",
+        "B": "Correct: UDP demultiplexes on destination IP and port only.",
+        "C": "Any number of senders can send to one UDP port.",
+        "D": "UDP has no SYN and no handshake."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "On a system where the Maximum Segment Lifetime (MSL) is 30 seconds, how long does a socket stay in TIME_WAIT after the final ACK is sent?",
+      "options": {
+        "A": "30 seconds",
+        "B": "120 seconds",
+        "C": "60 seconds",
+        "D": "240 seconds"
+      },
+      "answer": "C",
+      "explanation": "TIME_WAIT lasts 2 x MSL so that a lost final ACK can be resent and old duplicate segments die out. With MSL = 30 s, that is 2 x 30 = 60 s.",
+      "why": {
+        "A": "30 s is one MSL; TIME_WAIT waits twice that.",
+        "B": "120 s is the RFC 793 MSL of 2 minutes, not 2 x 30 s.",
+        "C": "Correct: 2 x 30 s = 60 s.",
+        "D": "240 s is 2 x MSL for MSL = 2 minutes, not 30 seconds."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code decodes an 8-byte UDP header captured from the network (network byte order). What does it print?",
+      "code": "import struct\nhdr = bytes.fromhex(\"d43100350024abcd\")\nsp, dp, length, cks = struct.unpack(\"!HHHH\", hdr)\nprint(sp, dp, length - 8)",
+      "lang": "python",
+      "options": {
+        "A": "54321 53 36",
+        "B": "12756 13568 28",
+        "C": "54321 53 16",
+        "D": "54321 53 28"
+      },
+      "answer": "D",
+      "explanation": "'!HHHH' reads four 16-bit unsigned numbers in network (big-endian) order. 0xD431 = 54321 (source port), 0x0035 = 53 (destination port, DNS), 0x0024 = 36 (Length). Length includes the 8-byte header, so the data is 36 - 8 = 28 bytes.",
+      "why": {
+        "A": "36 is the full Length field; the code subtracts the 8-byte header.",
+        "B": "12756 and 13568 come from reading the bytes little-endian; '!' means big-endian.",
+        "C": "16 subtracts 20 as if UDP had a 20-byte header like TCP.",
+        "D": "Correct: ports 54321 and 53, and 36 - 8 = 28 bytes of data."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A client's ISN is 4,294,967,000. After the handshake it sends exactly 1000 bytes of data, which all arrive. Sequence numbers are 32 bits. What acknowledgement number does the server send?",
+      "options": {
+        "A": "705",
+        "B": "4,294,968,001",
+        "C": "704",
+        "D": "1001"
+      },
+      "answer": "A",
+      "explanation": "The first data byte is ISN + 1 = 4,294,967,001. After 1000 bytes the next expected byte is 4,294,968,001, but sequence numbers are taken modulo 2^32 = 4,294,967,296. So the ACK is 4,294,968,001 - 4,294,967,296 = 705.",
+      "why": {
+        "A": "Correct: 4,294,968,001 mod 2^32 = 705.",
+        "B": "That value does not fit in 32 bits; the number wraps around to 705.",
+        "C": "704 forgets the SYN's sequence number when finding the first data byte.",
+        "D": "1001 restarts the count at 1 instead of wrapping modulo 2^32."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "On a 10 Gbit/s link, roughly how long does a single TCP connection take to use up the whole 32-bit sequence number space (each number is one byte)? This is why fast links also use the timestamps option.",
+      "options": {
+        "A": "About 0.43 seconds",
+        "B": "About 3.4 seconds",
+        "C": "About 34 seconds",
+        "D": "About 1.7 seconds"
+      },
+      "answer": "B",
+      "explanation": "The space holds 2^32 = 4,294,967,296 bytes = 34,359,738,368 bits. At 10^10 bits per second: 34.36 x 10^9 / 10^10 = 3.4 s. A segment delayed longer than that could be confused with new data, so timestamps (PAWS) are used to tell them apart.",
+      "why": {
+        "A": "0.43 s treats 2^32 as bits; each sequence number is a byte, so multiply by 8.",
+        "B": "Correct: 2^32 x 8 bits / 10^10 bit/s = 3.4 s.",
+        "C": "34 s is the time at 1 Gbit/s, ten times slower.",
+        "D": "1.7 s uses 2^31, as if the sequence number were a signed 32-bit value."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Without the window scale option, the 16-bit Window field allows at most 65,535 unacknowledged bytes. On a path with RTT = 50 ms, roughly what is the highest throughput one TCP connection can reach?",
+      "options": {
+        "A": "About 1.3 Mbit/s",
+        "B": "About 21 Mbit/s",
+        "C": "About 10.5 Mbit/s",
+        "D": "About 0.52 Mbit/s"
+      },
+      "answer": "C",
+      "explanation": "At most one window can be sent per round trip. Throughput = 65,535 bytes x 8 / 0.05 s = 524,280 / 0.05 = 10,485,600 bit/s, about 10.5 Mbit/s. To go faster on such a path, the window scale option is needed.",
+      "why": {
+        "A": "1.3 is the result in megabytes per second; it was not converted to bits.",
+        "B": "21 Mbit/s divides by half the RTT; a window needs a full round trip.",
+        "C": "Correct: 65,535 x 8 / 0.05 s = 10.5 Mbit/s.",
+        "D": "0.52 Mbit/s is one window per second, ignoring the 50 ms RTT."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-04",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A server under a SYN flood turns on SYN cookies. Why does this let real clients connect again?",
+      "options": {
+        "A": "Each client must solve a small puzzle before it can send a SYN segment",
+        "B": "The backlog queue is made much larger so that it can never fill up",
+        "C": "Every SYN that comes from an IP address seen before is dropped at once",
+        "D": "The server stores nothing per SYN; it rebuilds state from a valid final ACK"
+      },
+      "answer": "D",
+      "explanation": "A SYN flood fills the queue of half-open (SYN_RCVD) connections. With SYN cookies the server keeps no record for a new SYN; it encodes the needed facts in its own ISN as a keyed hash. Only a real client that completes the handshake returns that number + 1 in its ACK, and then the server builds the connection. The fake SYNs cost no memory.",
+      "why": {
+        "A": "SYN cookies need no change on the client side; there is no puzzle.",
+        "B": "A bigger queue only delays the problem; attackers can send more SYNs.",
+        "C": "Flood SYNs usually use spoofed, changing addresses, and real clients would be blocked too.",
+        "D": "Correct: no per-SYN state is kept until a valid ACK proves the client is real."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A student traced a connection where the client sends 200 bytes after the handshake. Which line contains the mistake?",
+      "code": "1  C -> S  SYN       seq=100\n2  S -> C  SYN+ACK   seq=800  ack=101\n3  C -> S  ACK       seq=101  ack=801\n4  C -> S  data      seq=102  ack=801  (200 bytes)\n5  S -> C  ACK       seq=801  ack=302",
+      "lang": null,
+      "options": {
+        "A": "Line 4: the data should start at seq = 101",
+        "B": "Line 2: the ack should be 100, the SYN number",
+        "C": "Line 3: the ack should be 800, the server ISN",
+        "D": "Line 5: the ack should be 301, not 302"
+      },
+      "answer": "A",
+      "explanation": "Lines 1-3 are correct: the SYN uses 100, so the server acks 101; the server's SYN uses 800, so the client acks 801. Line 3 is a pure ACK, which uses no sequence number, so the data in line 4 must start at 101, not 102. Then the 200 bytes cover 101-300 and the server should ack 301 (line 5's 302 only follows from line 4's error).",
+      "why": {
+        "A": "Correct: a pure ACK consumes no number, so data starts at 101.",
+        "B": "The SYN consumes 100, so acknowledging 101 is right.",
+        "C": "The server's SYN consumes 800, so ack = 801 is right.",
+        "D": "301 would be right after fixing line 4, but line 5 is consistent with line 4; line 4 is where the error starts."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A host sends one segment with seq = 7000 that carries the last 300 bytes of data and also has the FIN flag set. What acknowledgement number confirms everything in this segment?",
+      "options": {
+        "A": "7300",
+        "B": "7301",
+        "C": "7302",
+        "D": "7001"
+      },
+      "answer": "B",
+      "explanation": "The 300 data bytes use numbers 7000-7299. The FIN takes the next number, 7300. The receiver acknowledges everything by naming the next number after the FIN: 7301.",
+      "why": {
+        "A": "7300 acknowledges the data but not the FIN, which uses its own number.",
+        "B": "Correct: data 7000-7299, FIN 7300, so ACK 7301.",
+        "C": "7302 gives the FIN two numbers; it uses one.",
+        "D": "7001 treats the segment as a bare FIN and ignores the 300 data bytes."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A secondary DNS server copies the complete zone file from the primary DNS server (a zone transfer). Which transport and port does this normally use?",
+      "options": {
+        "A": "UDP port 53, since every DNS message travels over UDP",
+        "B": "UDP port 69, since copying a file is the job of TFTP",
+        "C": "TCP port 53, since the large zone must arrive complete",
+        "D": "TCP port 21, since zone files are always copied by FTP"
+      },
+      "answer": "C",
+      "explanation": "Ordinary DNS queries use UDP port 53 because they are small. A zone transfer moves a large amount of data that must arrive complete and in order, so DNS uses TCP port 53 for it (and for replies too large for UDP).",
+      "why": {
+        "A": "DNS uses UDP for small queries, but not for zone transfers.",
+        "B": "TFTP (UDP 69) is a separate file protocol; DNS does not use it.",
+        "C": "Correct: DNS uses TCP 53 for zone transfers and large replies.",
+        "D": "FTP is a different service; DNS servers transfer zones themselves."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "QUIC (used by HTTP/3) provides reliable, ordered, encrypted streams. Why was it built on top of UDP instead of as a brand-new transport protocol next to TCP and UDP?",
+      "options": {
+        "A": "UDP already supplies the reliability and ordering that QUIC needs underneath",
+        "B": "The 8-byte UDP header has spare room for carrying QUIC's encryption keys",
+        "C": "TCP cannot carry encrypted data, so a UDP-based design was the only option",
+        "D": "Firewalls and NATs already pass UDP, and apps can update QUIC without OS changes"
+      },
+      "answer": "D",
+      "explanation": "A new IP protocol number would be blocked by many firewalls and NAT devices, which only understand TCP and UDP. Building on UDP lets QUIC pass through them, and because QUIC runs in user space (in the browser or app), it can be improved without waiting for operating-system kernels to change. QUIC adds its own reliability and encryption on top.",
+      "why": {
+        "A": "UDP provides no reliability or ordering; QUIC adds them itself.",
+        "B": "The UDP header has only ports, length and checksum; no spare room.",
+        "C": "TCP carries encrypted data all the time (TLS over TCP is HTTPS).",
+        "D": "Correct: UDP gets through existing middleboxes and keeps QUIC in user space."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In TCP's flags byte, bit 0 is FIN, bit 1 SYN, bit 2 RST, bit 3 PSH, bit 4 ACK and bit 5 URG. What does this Python code print?",
+      "code": "flags = 0x14\nnames = [\"FIN\", \"SYN\", \"RST\", \"PSH\", \"ACK\", \"URG\"]\nprint([n for i, n in enumerate(names) if flags & (1 << i)])",
+      "lang": "python",
+      "options": {
+        "A": "['RST', 'ACK']",
+        "B": "['SYN', 'RST', 'PSH']",
+        "C": "['PSH', 'ACK']",
+        "D": "['SYN', 'ACK']"
+      },
+      "answer": "A",
+      "explanation": "0x14 is hexadecimal: 1 x 16 + 4 = 20 = 0b010100. Bits 2 (value 4) and 4 (value 16) are set, which are RST and ACK. An RST+ACK segment is the usual reply to a SYN sent to a closed port.",
+      "why": {
+        "A": "Correct: 0x14 = 16 + 4, so bits 4 (ACK) and 2 (RST) are set.",
+        "B": "This reads 0x14 as decimal 14 = 8 + 4 + 2; the 0x makes it hexadecimal 20.",
+        "C": "PSH+ACK is 8 + 16 = 24 = 0x18, not 0x14.",
+        "D": "SYN+ACK is 2 + 16 = 18 = 0x12, not 0x14."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "A UDP checksum is computed over three 16-bit words: 0xC0A8, 0x4E21 and 0x1F35 (ones' complement sum with end-around carry, then ones' complement). What is the checksum?",
+      "options": {
+        "A": "0x2DFF",
+        "B": "0xD200",
+        "C": "0xD201",
+        "D": "0x2DFE"
+      },
+      "answer": "B",
+      "explanation": "0xC0A8 + 0x4E21 = 0x10EC9: a carry out of 16 bits, so wrap it: 0x0EC9 + 1 = 0x0ECA. Then 0x0ECA + 0x1F35 = 0x2DFF. Flip every bit: ~0x2DFF = 0xD200. Check: 0x2DFF + 0xD200 = 0xFFFF.",
+      "why": {
+        "A": "0x2DFF is the sum before the final ones' complement step.",
+        "B": "Correct: wrapped sum 0x2DFF, complemented to 0xD200.",
+        "C": "0xD201 drops the carry instead of adding it back, then complements.",
+        "D": "0x2DFE drops the carry and also skips the complement."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python checksum function print?",
+      "code": "def csum(words):\n    s = 0\n    for w in words:\n        s += w\n        s = (s & 0xFFFF) + (s >> 16)\n    return ~s & 0xFFFF\n\nprint(hex(csum([0xF000, 0x2000])))",
+      "lang": "python",
+      "options": {
+        "A": "0x1001",
+        "B": "0xefff",
+        "C": "0xeffe",
+        "D": "-0x1002"
+      },
+      "answer": "C",
+      "explanation": "0xF000 + 0x2000 = 0x11000. The end-around carry gives 0x1000 + 0x1 = 0x1001. Then ~0x1001 in Python is -0x1002, and & 0xFFFF keeps the low 16 bits: 0xEFFE, printed as 0xeffe.",
+      "why": {
+        "A": "0x1001 is the sum before the ~ (complement) step.",
+        "B": "0xefff drops the carry (0x1000) instead of adding it back.",
+        "C": "Correct: wrapped sum 0x1001, complemented within 16 bits is 0xeffe.",
+        "D": "-0x1002 is ~0x1001 without the & 0xFFFF mask; the mask makes it positive."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "EstimatedRTT = 80 ms, DevRTT = 8 ms, and a SampleRTT of 112 ms arrives. Update EstimatedRTT first (a = 0.125), then DevRTT using the NEW EstimatedRTT (b = 0.25), then compute RTO = EstimatedRTT + 4 x DevRTT. What is the new RTO?",
+      "options": {
+        "A": "140 ms",
+        "B": "97 ms",
+        "C": "132 ms",
+        "D": "136 ms"
+      },
+      "answer": "D",
+      "explanation": "EstimatedRTT = 0.875 x 80 + 0.125 x 112 = 70 + 14 = 84 ms. DevRTT = 0.75 x 8 + 0.25 x |112 - 84| = 6 + 7 = 13 ms. RTO = 84 + 4 x 13 = 84 + 52 = 136 ms.",
+      "why": {
+        "A": "140 ms uses the old EstimatedRTT (80) in DevRTT, giving 14; the stem says use the new one.",
+        "B": "97 ms adds DevRTT once and forgets the factor 4.",
+        "C": "132 ms adds 4 x DevRTT to the old EstimatedRTT (80) instead of the new 84.",
+        "D": "Correct: 84 + 4 x 13 = 136 ms."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A server reboots and loses all its TCP connection state. A client that did not notice sends the next data segment on its old connection. How does the server's TCP respond?",
+      "options": {
+        "A": "It sends RST, since it has no connection matching the segment",
+        "B": "It sends FIN to close the old connection in the normal way",
+        "C": "It ACKs the data and quietly re-creates the old connection",
+        "D": "It sends SYN+ACK so that the old connection can resume"
+      },
+      "answer": "A",
+      "explanation": "After the reboot the server has no socket matching the segment's 4-tuple, so the segment is invalid for it. TCP answers such a segment with RST, and the client's application sees 'connection reset by peer'. A normal FIN close needs an existing connection.",
+      "why": {
+        "A": "Correct: a segment for an unknown connection is answered with RST.",
+        "B": "FIN is part of a normal close of a connection that still exists.",
+        "C": "The lost state (sequence numbers, buffers) cannot be guessed back.",
+        "D": "SYN+ACK answers only a SYN; this was a data segment."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "During an authorised scan, a tester sends a TCP SYN to ports 22, 23 and 25 of one server. Port 22 answers SYN+ACK, port 23 answers RST, and port 25 never answers. What is the best conclusion?",
+      "options": {
+        "A": "22 is closed, 23 is open, 25 is probably filtered by a firewall",
+        "B": "22 is open, 23 is closed, 25 is probably filtered by a firewall",
+        "C": "22 is open, 23 is filtered by a firewall, 25 is simply closed",
+        "D": "All three are open; only the server's reply speeds differ"
+      },
+      "answer": "B",
+      "explanation": "SYN+ACK means a program is listening, so 22 is open. RST is how a host's TCP refuses a SYN on a port with no listener, so 23 is closed. No reply at all usually means a firewall dropped the SYN, so 25 is filtered (or the reply was lost).",
+      "why": {
+        "A": "This swaps the meanings: SYN+ACK accepts, RST refuses.",
+        "B": "Correct: SYN+ACK = open, RST = closed, silence = filtered.",
+        "C": "A closed port with no firewall replies RST; silence points to a firewall.",
+        "D": "RST is a refusal, not a slow acceptance."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A home DSL link uses PPPoE, which lowers the MTU to 1492 bytes. With IPv4 and TCP without options, what MSS should be used so that segments are not fragmented?",
+      "options": {
+        "A": "1460 bytes",
+        "B": "1472 bytes",
+        "C": "1452 bytes",
+        "D": "1432 bytes"
+      },
+      "answer": "C",
+      "explanation": "MSS = MTU - IP header - TCP header = 1492 - 20 - 20 = 1452 bytes. Using the usual 1460 would create 1500-byte packets that do not fit the 1492-byte link.",
+      "why": {
+        "A": "1460 assumes the normal 1500-byte Ethernet MTU.",
+        "B": "1472 subtracts only one 20-byte header.",
+        "C": "Correct: 1492 - 20 - 20 = 1452.",
+        "D": "1432 subtracts a 40-byte IPv6 header, but the link uses IPv4."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Over Ethernet (MTU 1500) using IPv6, every TCP segment carries the 12-byte timestamps option. How many bytes of application data fit in one full-sized segment?",
+      "options": {
+        "A": "1440",
+        "B": "1448",
+        "C": "1460",
+        "D": "1428"
+      },
+      "answer": "D",
+      "explanation": "IPv6 header = 40 bytes; TCP header = 20 + 12 = 32 bytes. Data = 1500 - 40 - 32 = 1428 bytes.",
+      "why": {
+        "A": "1440 is the IPv6 MSS without counting the 12-byte option.",
+        "B": "1448 uses a 20-byte IPv4 header instead of IPv6's 40 bytes.",
+        "C": "1460 is the IPv4 figure with no options.",
+        "D": "Correct: 1500 - 40 - 32 = 1428."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code decodes the first 16 bytes of a captured TCP header. What does it print?",
+      "code": "import struct\nhdr = bytes.fromhex(\"01bbc35000000064000003e980120fa0\")\nsp, dp, seq, ack = struct.unpack(\"!HHII\", hdr[:12])\nprint(sp, seq, ack, (hdr[12] >> 4) * 4)",
+      "lang": "python",
+      "options": {
+        "A": "443 100 1001 32",
+        "B": "443 100 1001 8",
+        "C": "50000 100 1001 32",
+        "D": "443 100 1001 128"
+      },
+      "answer": "A",
+      "explanation": "0x01BB = 443 (source port), 0xC350 = 50000 (destination port, not printed), seq = 0x64 = 100, ack = 0x3E9 = 1001. Byte 12 is 0x80; its top 4 bits are 8 (HLEN), and 8 x 4 = 32 bytes. Byte 13 (0x12) shows this is a SYN+ACK.",
+      "why": {
+        "A": "Correct: port 443, seq 100, ack 1001, header 8 x 4 = 32 bytes.",
+        "B": "8 is the raw HLEN; the code multiplies it by 4 to get bytes.",
+        "C": "50000 is dp, the destination port; the code prints sp.",
+        "D": "128 is the whole byte 0x80; the >> 4 keeps only the top 4 bits."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code models a TCP receiver sending cumulative ACKs. Each segment carries 100 bytes, and segments arrive with seq 0, 200, 300, 100 in that order. What does it print?",
+      "code": "expected = 0\nbuf = set()\nfor seq in [0, 200, 300, 100]:\n    buf.add(seq)\n    while expected in buf:\n        expected += 100\n    print(expected, end=\" \")",
+      "lang": "python",
+      "options": {
+        "A": "100 300 400 400",
+        "B": "100 100 100 400",
+        "C": "100 100 100 200",
+        "D": "100 200 300 400"
+      },
+      "answer": "B",
+      "explanation": "Seq 0 arrives: expected moves to 100, ACK 100. Seq 200 and 300 arrive out of order and are buffered, but 100 is still missing, so ACK stays 100 (two duplicates). Seq 100 arrives: the while loop moves expected through 200, 300 and 400, so the last ACK is 400.",
+      "why": {
+        "A": "This acknowledges past the gap at 100, which cumulative ACKs never do.",
+        "B": "Correct: duplicates at 100 until the gap fills, then a jump to 400.",
+        "C": "200 stops after filling the gap and ignores the buffered segments 200 and 300.",
+        "D": "This assumes the segments arrived in order with no gap."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A chat app sends each message with one send() on a TCP socket and expects each recv() to return exactly one message. Under load, users see two messages glued together or one message cut in half. What is the right fix?",
+      "options": {
+        "A": "Set the PSH flag on every send() so that each message becomes one segment",
+        "B": "Call recv() with a buffer exactly as long as the longest possible message",
+        "C": "Put a length prefix or delimiter on each message and split them when reading",
+        "D": "Increase the MSS so that every chat message always fits in one segment"
+      },
+      "answer": "C",
+      "explanation": "TCP is a byte stream with no message boundaries, so recv() can return part of a message or several at once, whatever the segment sizes. The application must frame its own messages, for example a 4-byte length before each message, then read until that many bytes have arrived.",
+      "why": {
+        "A": "PSH only asks for prompt delivery; recv() can still merge or split data.",
+        "B": "recv() may still return fewer bytes, or parts of two messages.",
+        "C": "Correct: the app must frame messages because TCP keeps no boundaries.",
+        "D": "Segment size does not control how recv() groups bytes for the app."
+      },
+      "topic": "TCP and UDP"
+    },
+    {
+      "id": "s08-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A busy web server always closes connections first. An administrator sees about 20,000 of its sockets in TIME_WAIT at once. Which explanation is correct?",
+      "options": {
+        "A": "The clients never sent their final ACK, so each socket is stuck half-open",
+        "B": "A SYN flood is in progress, since flood connections all end up in TIME_WAIT",
+        "C": "The server forgot to call listen(), so finished sockets cannot be released",
+        "D": "The server closes first, so each closed connection waits 2 x MSL there"
+      },
+      "answer": "D",
+      "explanation": "TIME_WAIT is entered by the side that sends the first FIN. Because the server closes first, every finished connection spends 2 x MSL in TIME_WAIT on the server. At thousands of connections per minute, tens of thousands of TIME_WAIT sockets are normal, not a fault.",
+      "why": {
+        "A": "TIME_WAIT is entered after the close completes normally, not when an ACK is missing.",
+        "B": "A SYN flood leaves connections in SYN_RCVD, not TIME_WAIT.",
+        "C": "Without listen() the server would accept no connections at all.",
+        "D": "Correct: the active closer holds TIME_WAIT for 2 x MSL per connection."
+      },
+      "topic": "TCP and UDP"
+    }
+  ]
+}

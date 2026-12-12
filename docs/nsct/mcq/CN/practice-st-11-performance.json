@@ -1,0 +1,1456 @@
+{
+  "course": "CN",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s11-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A packet is sent over a link. The cable is replaced by one twice as long, but the link rate (bps) and the packet size stay the same. What happens to the delays?",
+      "options": {
+        "A": "Only the propagation delay doubles",
+        "B": "Only the transmission delay doubles",
+        "C": "Both transmission and propagation delays double",
+        "D": "Neither changes, since delay depends on bandwidth alone"
+      },
+      "answer": "A",
+      "explanation": "Propagation delay is d / s, so doubling the distance d doubles it. Transmission delay is L / R: it depends only on the packet length and the link rate, which did not change. So only the propagation part grows.",
+      "why": {
+        "A": "Correct: d doubles in d / s, while L / R has no distance term.",
+        "B": "Transmission delay L / R has no distance in it, so it stays the same.",
+        "C": "Only d / s contains the distance; L / R is not affected by cable length.",
+        "D": "Distance is in the propagation formula d / s, so a longer cable does add delay."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A link runs at 1 Mbps (1 Mbps = 10^6 bps). How many bits can it put onto the wire in 1 ms?",
+      "options": {
+        "A": "1,024 bits",
+        "B": "1,000 bits",
+        "C": "1,000,000 bits",
+        "D": "125 bits"
+      },
+      "answer": "B",
+      "explanation": "Bits sent = rate x time = 10^6 bits/s x 10^-3 s = 1,000 bits. Networking rates use powers of 10, so 1 Mbps is exactly one million bits per second. (1,000 bits is 125 bytes.)",
+      "why": {
+        "A": "1,024 uses the storage power of 2; link rates use powers of 10.",
+        "B": "Correct: 10^6 x 10^-3 = 1,000 bits.",
+        "C": "1,000,000 bits is what the link sends in a whole second, not in 1 ms.",
+        "D": "125 is the same amount counted in bytes, not in bits."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "What is the transmission delay of a 64-byte Ethernet frame on a 10 Mbps link (1 Mbps = 10^6 bps)?",
+      "options": {
+        "A": "6.4 µs",
+        "B": "5.12 µs",
+        "C": "51.2 µs",
+        "D": "512 µs"
+      },
+      "answer": "C",
+      "explanation": "L = 64 x 8 = 512 bits. Transmission delay = L / R = 512 / 10^7 s = 51.2 x 10^-6 s = 51.2 µs. This is also the classic Ethernet slot time.",
+      "why": {
+        "A": "6.4 µs divides 64 bytes by the bit rate; the bytes were not turned into bits.",
+        "B": "5.12 µs is ten times too small, the time the frame takes on 100 Mbps.",
+        "C": "Correct: 512 bits / 10^7 bps = 51.2 µs.",
+        "D": "512 µs is ten times too large, the time the frame takes at 1 Mbps."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A point-to-point microwave link through air is 30 km long. Taking the speed of radio waves in air as 3 x 10^8 m/s, what is the propagation delay?",
+      "options": {
+        "A": "150 µs",
+        "B": "10 µs",
+        "C": "1 ms",
+        "D": "100 µs"
+      },
+      "answer": "D",
+      "explanation": "Propagation delay = d / s = 30,000 m / (3 x 10^8 m/s) = 10^-4 s = 100 µs. In air the signal travels at about the speed of light, faster than the 2 x 10^8 m/s used for copper and fibre.",
+      "why": {
+        "A": "150 µs uses 2 x 10^8 m/s, the speed for copper or fibre, not air.",
+        "B": "10 µs comes from losing one power of ten when converting km to m.",
+        "C": "1 ms is ten times too big; 30 km is 3 x 10^4 m, not 3 x 10^5 m.",
+        "D": "Correct: 3 x 10^4 / 3 x 10^8 = 10^-4 s = 100 µs."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A geostationary satellite is about 36,000 km above the equator. A signal goes from ground station A up to the satellite and straight back down to ground station B (assume both stations are directly below it). At 3 x 10^8 m/s, what is the propagation delay from A to B?",
+      "options": {
+        "A": "240 ms",
+        "B": "120 ms",
+        "C": "360 ms",
+        "D": "480 ms"
+      },
+      "answer": "A",
+      "explanation": "The path is up and down: 2 x 36,000 km = 72,000 km = 7.2 x 10^7 m. Delay = 7.2 x 10^7 / 3 x 10^8 = 0.24 s = 240 ms. This is why satellite links feel slow even when their bandwidth is high.",
+      "why": {
+        "A": "Correct: 72,000 km / 3 x 10^8 m/s = 240 ms.",
+        "B": "120 ms covers only the trip up to the satellite, not the trip back down.",
+        "C": "360 ms uses 2 x 10^8 m/s, the speed in cable, for a signal in free space.",
+        "D": "480 ms is a full round trip A to B and back to A, not the one-way delay."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A router examines a packet's header, checks it for bit errors and looks up which output link to use. Which of the four nodal delays is this time?",
+      "options": {
+        "A": "Queuing delay",
+        "B": "Processing delay",
+        "C": "Transmission delay",
+        "D": "Propagation delay"
+      },
+      "answer": "B",
+      "explanation": "Total nodal delay = d_proc + d_queue + d_trans + d_prop. Reading the header, checking errors and choosing the output link is processing, usually microseconds. Queuing is waiting in the buffer, transmission is pushing bits onto the link (L / R), and propagation is travel time on the wire (d / s).",
+      "why": {
+        "A": "Queuing delay is time spent waiting in the buffer for the link to be free.",
+        "B": "Correct: header checks and the forwarding decision are processing.",
+        "C": "Transmission delay is the time to push all L bits onto the link, L / R.",
+        "D": "Propagation delay is the travel time of a bit along the wire, d / s."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 4 KB file (here 1 KB = 1024 bytes) is sent over a 32 kbps link (1 kbps = 1000 bps). Ignoring all other delays, how long does the transmission take?",
+      "options": {
+        "A": "1.000 s",
+        "B": "0.128 s",
+        "C": "1.024 s",
+        "D": "0.977 s"
+      },
+      "answer": "C",
+      "explanation": "File size = 4 x 1024 = 4096 bytes = 4096 x 8 = 32,768 bits. Link rate = 32 x 1000 = 32,000 bps. Time = 32,768 / 32,000 = 1.024 s. The file uses the storage power of 2, but the link uses the networking power of 10.",
+      "why": {
+        "A": "1.000 s treats both sizes the same way (both 1000 or both 1024), mixing up the two conventions.",
+        "B": "0.128 s divides bytes by bits per second; the 4096 bytes were never multiplied by 8.",
+        "C": "Correct: 32,768 bits / 32,000 bps = 1.024 s.",
+        "D": "0.977 s swaps the conventions: 4000 bytes over a link of 32 x 1024 bps."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Packets of 1000 bits arrive at a router's output link at an average of 800 packets per second. The link runs at 1 Mbps (10^6 bps). What is the traffic intensity, and what does it mean for the queue?",
+      "options": {
+        "A": "1.25; arrivals outpace the link, so the queue grows without bound",
+        "B": "0.08; the link is nearly idle, so queuing delay is close to zero",
+        "C": "0.8; any intensity below 1 means queuing delay is always zero",
+        "D": "0.8; the queue stays bounded but delay is already noticeable"
+      },
+      "answer": "D",
+      "explanation": "Traffic intensity = L x a / R = 1000 x 800 / 10^6 = 0.8. Because it is below 1, the link can keep up on average and the queue stays bounded. But as intensity approaches 1, delay rises sharply, so at 0.8 packets often wait.",
+      "why": {
+        "A": "1.25 is R / (L x a), the formula turned upside down.",
+        "B": "0.08 slips a power of ten; 1000 x 800 is 800,000 bits per second.",
+        "C": "Below 1 the queue is bounded, but bursts still make packets wait; delay is not zero.",
+        "D": "Correct: L x a / R = 800,000 / 1,000,000 = 0.8, below 1 but close."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "In the water-pipe analogy for a network link, the width of the pipe stands for bandwidth. What does the length of the pipe stand for?",
+      "options": {
+        "A": "Latency (delay)",
+        "B": "Throughput",
+        "C": "Bandwidth",
+        "D": "Jitter"
+      },
+      "answer": "A",
+      "explanation": "Width is how much can flow at once (bandwidth). Length is how long the first drop takes to reach the other end, which is latency. Throughput is the water actually flowing, and jitter is variation in delay.",
+      "why": {
+        "A": "Correct: a longer pipe means the first drop takes longer to arrive.",
+        "B": "Throughput is the water actually flowing, not the pipe's length.",
+        "C": "Bandwidth is the pipe's width, already given in the stem.",
+        "D": "Jitter is how much the delay varies, not the delay itself."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "An ISP sells a 40 Mbps connection (1 Mbps = 10^6 bps). A download manager shows speed in MB/s with 1 MB = 10^6 bytes. What is the best speed it can show?",
+      "options": {
+        "A": "40 MB/s",
+        "B": "5 MB/s",
+        "C": "4.77 MB/s",
+        "D": "320 MB/s"
+      },
+      "answer": "B",
+      "explanation": "40 Mbps = 40 x 10^6 bits per second. Divide by 8 bits per byte: 5 x 10^6 bytes per second = 5 MB/s with 1 MB = 10^6 bytes. Lower-case b is bits, upper-case B is bytes.",
+      "why": {
+        "A": "40 MB/s ignores the difference between bits (b) and bytes (B).",
+        "B": "Correct: 40 x 10^6 / 8 = 5 x 10^6 bytes per second.",
+        "C": "4.77 MB/s uses 1 MB = 2^20 bytes, but the stem fixes 1 MB = 10^6 bytes.",
+        "D": "320 MB/s multiplies by 8 instead of dividing; bytes are bigger than bits."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A 50 Mbit file (1 Mbit = 10^6 bits) takes 10 s to arrive over a 10 Mbps link. What were the throughput and the link utilisation?",
+      "options": {
+        "A": "Throughput 10 Mbps; utilisation 100%",
+        "B": "Throughput 5 Mbps; utilisation 5%",
+        "C": "Throughput 5 Mbps; utilisation 50%",
+        "D": "Throughput 50 Mbps; utilisation 500%"
+      },
+      "answer": "C",
+      "explanation": "Throughput = data / time = 50 Mbit / 10 s = 5 Mbps. Utilisation = throughput / bandwidth = 5 / 10 = 50%. Throughput is what was actually achieved and can never exceed the 10 Mbps bandwidth.",
+      "why": {
+        "A": "10 Mbps is the bandwidth; the transfer actually achieved only half of it.",
+        "B": "5% divides 5 Mbps by 100 instead of by the 10 Mbps link rate.",
+        "C": "Correct: 50 / 10 = 5 Mbps, and 5 / 10 = 50% of the link.",
+        "D": "50 Mbps is the file size, not a rate; throughput can never exceed bandwidth."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "What is the maximum throughput of Pure ALOHA, and at what offered load G does it occur?",
+      "options": {
+        "A": "36.8% at G = 1",
+        "B": "18.4% at G = 1",
+        "C": "36.8% at G = 0.5",
+        "D": "18.4% at G = 0.5"
+      },
+      "answer": "D",
+      "explanation": "Pure ALOHA: S = G·e^(-2G). Its maximum is at G = 0.5, giving 0.5 x e^-1 ≈ 0.184 (18.4%). Slotted ALOHA (S = G·e^(-G)) doubles this to 36.8% at G = 1, because slots halve the vulnerable period.",
+      "why": {
+        "A": "36.8% at G = 1 is the slotted ALOHA maximum, not pure ALOHA.",
+        "B": "At G = 1, pure ALOHA gives e^-2 ≈ 0.135; the peak is at G = 0.5.",
+        "C": "This mixes the slotted maximum with the pure ALOHA load.",
+        "D": "Correct: S = G·e^(-2G) peaks at G = 0.5 with S ≈ 0.184."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A shared 2 Mbps channel (1 Mbps = 10^6 bps) uses Slotted ALOHA at its best load, G = 1. What useful throughput does the channel deliver?",
+      "options": {
+        "A": "About 0.736 Mbps",
+        "B": "About 0.368 Mbps",
+        "C": "About 0.271 Mbps",
+        "D": "The full 2 Mbps"
+      },
+      "answer": "A",
+      "explanation": "Slotted ALOHA at G = 1: S = 1 x e^-1 ≈ 0.368 of the channel. Throughput = 0.368 x 2 Mbps ≈ 0.736 Mbps. The other 63% of slots are empty or hold collisions.",
+      "why": {
+        "A": "Correct: 0.368 x 2 Mbps ≈ 0.736 Mbps.",
+        "B": "0.368 is the fraction; it still has to be multiplied by the 2 Mbps rate.",
+        "C": "0.271 Mbps uses pure ALOHA at G = 1 (2 x e^-2), not slotted ALOHA.",
+        "D": "Collisions and empty slots waste most of the channel; it never carries 2 Mbps of useful data."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A stop-and-wait link has frame transmission time Tt = 5 ms and one-way propagation delay Tp = 10 ms. Ignoring ACK time and processing, what is the sender's utilisation?",
+      "options": {
+        "A": "33.3%",
+        "B": "20%",
+        "C": "11.1%",
+        "D": "50%"
+      },
+      "answer": "B",
+      "explanation": "a = Tp / Tt = 10 / 5 = 2. Utilisation = 1 / (1 + 2a) = 1 / 5 = 20%. In time terms: Tt / (Tt + 2Tp) = 5 / (5 + 20) = 20%. The 2 is there because the sender waits for the frame to go AND the ACK to come back.",
+      "why": {
+        "A": "33.3% is 1 / (1 + a): it counts the propagation delay only once, not for the ACK too.",
+        "B": "Correct: 5 / (5 + 2 x 10) = 5 / 25 = 20%.",
+        "C": "11.1% is 1 / (1 + 4a): it counts the propagation delay four times.",
+        "D": "50% is Tt / Tp, which is not a utilisation formula."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "On a sliding window link, Tt = 2 ms per frame and Tp = 9 ms. What is the smallest window (in frames) that gives 100% utilisation?",
+      "options": {
+        "A": "5 frames",
+        "B": "19 frames",
+        "C": "10 frames",
+        "D": "9 frames"
+      },
+      "answer": "C",
+      "explanation": "a = Tp / Tt = 9 / 2 = 4.5. Window needed = 1 + 2a = 1 + 9 = 10 frames. In time: the first ACK returns after Tt + 2Tp = 20 ms, and the sender needs 20 / 2 = 10 frames to stay busy until then.",
+      "why": {
+        "A": "5 frames is 1 + a; the ACK's return trip was not counted.",
+        "B": "19 frames uses a = 9 (Tp as if it were a); a is Tp / Tt = 4.5.",
+        "C": "Correct: 1 + 2 x 4.5 = 10 frames.",
+        "D": "9 frames is 2a; the frame being sent itself (the 1) was left out."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A 10 Mbps link (1 Mbps = 10^6 bps) has a round-trip time of 80 ms. What is its bandwidth-delay product (using RTT) in bytes?",
+      "options": {
+        "A": "800,000 bytes",
+        "B": "50,000 bytes",
+        "C": "12,500 bytes",
+        "D": "100,000 bytes"
+      },
+      "answer": "D",
+      "explanation": "BDP = R x RTT = 10^7 x 0.08 = 800,000 bits. In bytes: 800,000 / 8 = 100,000 bytes. This is how much data a sender must have in flight to keep the pipe full.",
+      "why": {
+        "A": "800,000 is the answer in bits; it was not divided by 8.",
+        "B": "50,000 bytes uses the one-way delay (40 ms), but the question asked for RTT.",
+        "C": "12,500 bytes divides by 8 twice, or uses 10 ms instead of 80 ms.",
+        "D": "Correct: 10^7 x 0.08 = 800,000 bits = 100,000 bytes."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A noiseless channel has bandwidth B = 4 kHz and the signal uses L = 4 voltage levels. What is the Nyquist maximum bit rate (1 kbps = 1000 bps)?",
+      "options": {
+        "A": "16 kbps",
+        "B": "8 kbps",
+        "C": "32 kbps",
+        "D": "4 kbps"
+      },
+      "answer": "A",
+      "explanation": "Nyquist: max bit rate = 2 x B x log2(L) = 2 x 4000 x log2(4) = 2 x 4000 x 2 = 16,000 bps = 16 kbps. Four levels carry 2 bits per symbol, and the channel allows 2B = 8000 symbols per second.",
+      "why": {
+        "A": "Correct: 2 x 4000 x 2 = 16 kbps.",
+        "B": "8 kbps is 2B alone; it assumes only 1 bit per symbol (2 levels).",
+        "C": "32 kbps multiplies by L = 4 instead of log2(4) = 2.",
+        "D": "4 kbps treats the bandwidth in Hz as if it were the bit rate."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A student works out the transmission delay of a 1500-byte packet on a 10 Mbps link (10^6 bps per Mbps) as 1500 / 10^7 = 0.15 ms. What is wrong, and what is the right value?",
+      "options": {
+        "A": "The rate should be in bytes; it should be 0.019 ms",
+        "B": "Bytes were not turned into bits; it should be 1.2 ms",
+        "C": "Propagation delay was left out; it should be 10.15 ms",
+        "D": "1 Mbps is 2^20 bps; it should be about 0.14 ms"
+      },
+      "answer": "B",
+      "explanation": "L / R needs L in bits because R is in bits per second. L = 1500 x 8 = 12,000 bits, so delay = 12,000 / 10^7 = 1.2 x 10^-3 s = 1.2 ms. The student's answer is 8 times too small.",
+      "why": {
+        "A": "Dividing the rate by 8 again makes the error worse; L must go into bits instead.",
+        "B": "Correct: 12,000 bits / 10^7 bps = 1.2 ms, 8 times the student's value.",
+        "C": "The question asks only for transmission delay; no distance is given.",
+        "D": "Link rates use powers of 10; the real fault is the missing factor of 8."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 10 Mbps link (1 Mbps = 10^6 bps) is kept fully busy with 1500-byte packets, each carrying 40 bytes of TCP/IP headers. What is the goodput (useful application data rate)?",
+      "options": {
+        "A": "10.00 Mbps",
+        "B": "About 9.97 Mbps",
+        "C": "About 9.73 Mbps",
+        "D": "About 10.27 Mbps"
+      },
+      "answer": "C",
+      "explanation": "Each packet carries 1500 - 40 = 1460 bytes of useful data. Goodput = 10 Mbps x 1460 / 1500 ≈ 9.73 Mbps. Goodput leaves out headers (and retransmissions), so it is always below throughput.",
+      "why": {
+        "A": "10 Mbps is the raw link rate; goodput must drop the header bytes.",
+        "B": "9.97 Mbps subtracts 40 bits, not 40 bytes, from each 12,000-bit packet.",
+        "C": "Correct: 10 x 1460 / 1500 ≈ 9.73 Mbps.",
+        "D": "10.27 Mbps divides the wrong way round (1500 / 1460); goodput cannot exceed the link rate."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An Ethernet frame carries 100 bytes of payload plus 18 bytes of header and trailer. What is the frame (header) efficiency?",
+      "options": {
+        "A": "82.0%",
+        "B": "About 15.3%",
+        "C": "About 97.8%",
+        "D": "About 84.7%"
+      },
+      "answer": "D",
+      "explanation": "Frame efficiency = payload / (payload + overhead) = 100 / (100 + 18) = 100 / 118 ≈ 84.7%. Small payloads waste a larger share of each frame on overhead; a 1500-byte payload gives about 98.8%.",
+      "why": {
+        "A": "82.0% is 1 - 18/100: the overhead was divided by the payload, not the whole frame.",
+        "B": "15.3% is the overhead share 18 / 118, the opposite of efficiency.",
+        "C": "97.8% treats the 18 bytes of overhead as 18 bits.",
+        "D": "Correct: 100 / 118 ≈ 0.847."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 1000-byte packet crosses one 2 Mbps link (1 Mbps = 10^6 bps) that is 500 km long, with propagation speed 2 x 10^8 m/s. The router adds 0.1 ms processing and 0.4 ms queuing delay. What is the total nodal delay?",
+      "options": {
+        "A": "7.0 ms",
+        "B": "6.5 ms",
+        "C": "3.5 ms",
+        "D": "6.2 ms"
+      },
+      "answer": "A",
+      "explanation": "Transmission = 8000 bits / 2 x 10^6 = 4 ms. Propagation = 5 x 10^5 m / 2 x 10^8 = 2.5 ms. Total = 0.1 + 0.4 + 4 + 2.5 = 7.0 ms. All four delays add together.",
+      "why": {
+        "A": "Correct: 0.1 + 0.4 + 4 + 2.5 = 7.0 ms.",
+        "B": "6.5 ms is transmission plus propagation only; processing and queuing were dropped.",
+        "C": "3.5 ms uses 1000 bytes as 1000 bits, giving 0.5 ms transmission instead of 4 ms.",
+        "D": "6.2 ms uses 3 x 10^8 m/s (air) for the propagation speed instead of the given 2 x 10^8."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 1250-byte packet is sent on a 100 Mbps link (1 Mbps = 10^6 bps) with propagation speed 2 x 10^8 m/s. At what link length does the propagation delay equal the transmission delay?",
+      "options": {
+        "A": "2.5 km",
+        "B": "20 km",
+        "C": "30 km",
+        "D": "200 km"
+      },
+      "answer": "B",
+      "explanation": "Transmission = 10,000 bits / 10^8 bps = 100 µs. Set d / s = 100 µs: d = 100 x 10^-6 x 2 x 10^8 = 20,000 m = 20 km. Shorter links are transmission-dominated; longer ones are propagation-dominated.",
+      "why": {
+        "A": "2.5 km uses 1250 bits instead of 10,000 bits for the packet.",
+        "B": "Correct: d = 10^-4 s x 2 x 10^8 m/s = 20 km.",
+        "C": "30 km uses 3 x 10^8 m/s instead of the given 2 x 10^8 m/s.",
+        "D": "200 km is ten times too big; 100 µs is 10^-4 s, not 10^-3 s."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "1500-byte packets arrive at a 10 Mbps output link (1 Mbps = 10^6 bps) at an average of 1000 packets per second. What happens to the queue?",
+      "options": {
+        "A": "Intensity 0.15: the link is lightly loaded and the queue stays short",
+        "B": "Intensity 0.83: the queue stays bounded because it is below 1",
+        "C": "Intensity 1.2: the queue grows without bound and packets get dropped",
+        "D": "Intensity 1.2: the queue stays bounded because buffers absorb it"
+      },
+      "answer": "C",
+      "explanation": "Traffic intensity = L x a / R = 12,000 x 1000 / 10^7 = 1.2. Bits arrive faster than the link can send them, so the queue keeps growing; with a finite buffer, packets are dropped. A design should keep intensity well below 1.",
+      "why": {
+        "A": "0.15 uses 1500 bits per packet; each packet is 1500 x 8 = 12,000 bits.",
+        "B": "0.83 is R / (L x a), the ratio turned upside down.",
+        "C": "Correct: 12,000,000 bits/s arrive for a 10,000,000 bits/s link: intensity 1.2.",
+        "D": "Above 1 no buffer is big enough; the excess keeps building up."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A telephone line has bandwidth 3 kHz and a signal-to-noise ratio of 30 dB. What is its Shannon capacity (1 kbps = 1000 bps)?",
+      "options": {
+        "A": "About 14.9 kbps",
+        "B": "About 9.0 kbps",
+        "C": "About 90 kbps",
+        "D": "About 29.9 kbps"
+      },
+      "answer": "D",
+      "explanation": "Convert dB first: 30 = 10 log10(SNR), so SNR = 10^3 = 1000. C = B log2(1 + SNR) = 3000 x log2(1001) ≈ 3000 x 9.97 ≈ 29,900 bps ≈ 29.9 kbps.",
+      "why": {
+        "A": "14.9 kbps uses SNR = 30; the decibel value was not converted first.",
+        "B": "9.0 kbps uses log10 instead of log2 in Shannon's formula.",
+        "C": "90 kbps multiplies the bandwidth by the dB figure, which is not Shannon's formula.",
+        "D": "Correct: SNR = 1000, and 3000 x log2(1001) ≈ 29.9 kbps."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 12,000-bit message crosses 4 store-and-forward links, each 1 Mbps (10^6 bps). It is split into 6 equal packets of 2000 bits. Ignoring propagation, processing and queuing, how long until the last packet arrives?",
+      "options": {
+        "A": "18 ms",
+        "B": "48 ms",
+        "C": "20 ms",
+        "D": "12 ms"
+      },
+      "answer": "A",
+      "explanation": "Each packet takes 2000 / 10^6 = 2 ms per link. Pipelined delay = (N + P - 1) x L/R = (4 + 6 - 1) x 2 = 9 x 2 = 18 ms. The first packet needs 4 slots to arrive; each of the other 5 arrives one slot later.",
+      "why": {
+        "A": "Correct: (4 + 6 - 1) x 2 ms = 18 ms.",
+        "B": "48 ms is the time if the whole message went as one packet: 4 x 12 ms.",
+        "C": "20 ms is (N + P) x 2 ms; it forgets the minus one, counting one slot twice.",
+        "D": "12 ms counts all 6 packets on one link only, ignoring the other 3 hops."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An 8000-bit packet goes from host A through one store-and-forward router to host B. The first link is 2 Mbps and the second is 4 Mbps (1 Mbps = 10^6 bps). Ignoring propagation, processing and queuing, what is the end-to-end delay?",
+      "options": {
+        "A": "4 ms",
+        "B": "6 ms",
+        "C": "8 ms",
+        "D": "2 ms"
+      },
+      "answer": "B",
+      "explanation": "The router must receive the whole packet before forwarding it, so each link's transmission time adds. Link 1: 8000 / 2 x 10^6 = 4 ms. Link 2: 8000 / 4 x 10^6 = 2 ms. Total = 6 ms. N x L/R only applies when every link has the same rate.",
+      "why": {
+        "A": "4 ms counts only the slowest link; store-and-forward pays every link's time.",
+        "B": "Correct: 4 ms + 2 ms = 6 ms.",
+        "C": "8 ms uses the slow 2 Mbps rate for both links.",
+        "D": "2 ms counts only the fast link."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 10,000-bit packet crosses two store-and-forward links. Each link is 10 Mbps (1 Mbps = 10^6 bps) and 100 km long, with propagation speed 2 x 10^8 m/s. Ignoring processing and queuing, what is the end-to-end delay?",
+      "options": {
+        "A": "2.0 ms",
+        "B": "1.5 ms",
+        "C": "3.0 ms",
+        "D": "2.5 ms"
+      },
+      "answer": "C",
+      "explanation": "Per link: transmission = 10,000 / 10^7 = 1 ms, propagation = 10^5 / 2 x 10^8 = 0.5 ms. With store-and-forward each link costs both: 2 x (1 + 0.5) = 3.0 ms.",
+      "why": {
+        "A": "2.0 ms transmits only once; the router re-transmits the packet on link 2.",
+        "B": "1.5 ms is the delay of one link; there are two.",
+        "C": "Correct: 2 x (1 ms + 0.5 ms) = 3.0 ms.",
+        "D": "2.5 ms counts transmission twice but propagation only once."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "With non-persistent HTTP and no parallel connections, a page has a base HTML file plus 3 images. RTT = 50 ms and each object takes 10 ms to transmit. Using 2·RTT + transmission time per object, how long does the whole page take?",
+      "options": {
+        "A": "240 ms",
+        "B": "330 ms",
+        "C": "410 ms",
+        "D": "440 ms"
+      },
+      "answer": "D",
+      "explanation": "Each object needs one RTT for the TCP handshake and one RTT for the request/response, plus its transmission time: 2 x 50 + 10 = 110 ms. There are 3 + 1 = 4 objects, fetched one after another: 4 x 110 = 440 ms.",
+      "why": {
+        "A": "240 ms uses one RTT per object; non-persistent HTTP also needs a new TCP handshake each time.",
+        "B": "330 ms counts only the 3 images and forgets the base HTML file.",
+        "C": "410 ms adds the transmission time once instead of once per object.",
+        "D": "Correct: (3 + 1) x (2 x 50 + 10) = 440 ms."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A stop-and-wait protocol sends 4000-bit frames on a 4 Mbps link (1 Mbps = 10^6 bps) that is 3000 km long, with propagation speed 2 x 10^8 m/s. Ignoring ACK time, what is the sender's utilisation?",
+      "options": {
+        "A": "About 3.2%",
+        "B": "6.25%",
+        "C": "About 96.8%",
+        "D": "About 1.6%"
+      },
+      "answer": "A",
+      "explanation": "Tt = 4000 / 4 x 10^6 = 1 ms. Tp = 3 x 10^6 / 2 x 10^8 = 15 ms. a = 15. Utilisation = 1 / (1 + 2a) = 1 / 31 ≈ 3.2%. The sender is idle almost all the time, waiting for ACKs.",
+      "why": {
+        "A": "Correct: 1 / (1 + 30) ≈ 3.2%.",
+        "B": "6.25% is 1 / (1 + a) = 1/16; it ignores the ACK's return trip.",
+        "C": "96.8% is the fraction of time the sender is idle, not busy.",
+        "D": "1.6% is 1 / (1 + 4a); propagation was counted four times."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "For the same stop-and-wait link (4000-bit frames, 4 Mbps, Tt = 1 ms, Tp = 15 ms), what is the effective throughput? (1 kbps = 1000 bps.)",
+      "options": {
+        "A": "250 kbps",
+        "B": "About 129 kbps",
+        "C": "About 3.87 Mbps",
+        "D": "4 Mbps"
+      },
+      "answer": "B",
+      "explanation": "One 4000-bit frame is delivered every Tt + 2Tp = 1 + 30 = 31 ms. Throughput = 4000 / 0.031 ≈ 129,000 bps ≈ 129 kbps. Same as efficiency x bandwidth: 4 Mbps / 31.",
+      "why": {
+        "A": "250 kbps divides by 16 (1 + a); the ACK's return trip was not counted.",
+        "B": "Correct: 4000 bits every 31 ms ≈ 129 kbps.",
+        "C": "3.87 Mbps uses the idle fraction (30/31) instead of the busy fraction.",
+        "D": "4 Mbps is the link rate; stop-and-wait wastes most of it waiting for ACKs."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "The same link (a = Tp / Tt = 15) now uses a sliding window of N = 10 frames. What is the link utilisation?",
+      "options": {
+        "A": "62.5%",
+        "B": "100%",
+        "C": "About 32.3%",
+        "D": "About 3.2%"
+      },
+      "answer": "C",
+      "explanation": "1 + 2a = 31, and N = 10 is smaller than 31, so utilisation = N / (1 + 2a) = 10 / 31 ≈ 32.3%. A window of 31 frames would be needed for 100%.",
+      "why": {
+        "A": "62.5% is 10 / (1 + a) = 10/16; it forgets the factor 2.",
+        "B": "100% needs N ≥ 1 + 2a = 31; a window of 10 is too small.",
+        "C": "Correct: 10 / 31 ≈ 32.3%.",
+        "D": "3.2% is the stop-and-wait value (N = 1); the window of 10 multiplies it."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A link needs a window of 31 frames for full utilisation. What is the minimum number of sequence-number bits k for Go-Back-N and for Selective Repeat with that window?",
+      "options": {
+        "A": "GBN 6 bits; SR 5 bits",
+        "B": "GBN 5 bits; SR 5 bits",
+        "C": "GBN 6 bits; SR 7 bits",
+        "D": "GBN 5 bits; SR 6 bits"
+      },
+      "answer": "D",
+      "explanation": "GBN needs 2^k ≥ N + 1 = 32, so k = 5 (window up to 2^5 - 1 = 31). SR needs 2^k ≥ 2N = 62, so k = 6 (window up to 2^5 = 32). SR needs more bits because the receiver buffers out-of-order frames, so old and new windows must not overlap.",
+      "why": {
+        "A": "This swaps the rules; SR, not GBN, needs the larger sequence space.",
+        "B": "With 5 bits SR can use a window of only 2^4 = 16, not 31.",
+        "C": "Each is one bit more than needed; 2^k equal to N + 1 (or 2N rounded up) is already enough.",
+        "D": "Correct: 2^5 = 32 ≥ 32 for GBN and 2^6 = 64 ≥ 62 for SR."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A protocol uses 3-bit sequence numbers (0 to 7). What is the largest allowed sending window for Go-Back-N and for Selective Repeat?",
+      "options": {
+        "A": "GBN 7; SR 4",
+        "B": "GBN 8; SR 8",
+        "C": "GBN 7; SR 7",
+        "D": "GBN 4; SR 7"
+      },
+      "answer": "A",
+      "explanation": "With k bits there are 2^k = 8 sequence numbers. GBN: window ≤ 2^k - 1 = 7. SR: window ≤ 2^(k-1) = 4. A larger window would let a retransmitted old frame be mistaken for a new one.",
+      "why": {
+        "A": "Correct: 2^3 - 1 = 7 for GBN and 2^2 = 4 for SR.",
+        "B": "A window of 8 uses all 8 numbers, so a lost-ACK case becomes ambiguous.",
+        "C": "SR cannot use 7; its window must be at most half the sequence space.",
+        "D": "This swaps the two limits; GBN allows the larger window."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A TCP connection has a fixed receive window of 32 KB (here 1 KB = 1024 bytes, so 32,768 bytes) and an RTT of 20 ms. The link is much faster. What is the maximum throughput? (1 Mbps = 10^6 bps.)",
+      "options": {
+        "A": "About 1.64 Mbps",
+        "B": "About 13.1 Mbps",
+        "C": "12.8 Mbps",
+        "D": "About 6.55 Mbps"
+      },
+      "answer": "B",
+      "explanation": "Window-limited throughput = window / RTT = 32,768 x 8 bits / 0.02 s = 262,144 / 0.02 ≈ 13,107,200 bps ≈ 13.1 Mbps. The sender can have at most one window in flight per RTT.",
+      "why": {
+        "A": "1.64 Mbps divides bytes by seconds; the window was not turned into bits.",
+        "B": "Correct: 262,144 bits / 0.02 s ≈ 13.1 Mbps.",
+        "C": "12.8 Mbps takes 32 KB as 32,000 bytes, but the stem says 1 KB = 1024 bytes.",
+        "D": "6.55 Mbps divides by 40 ms; one window is sent per RTT (20 ms), not per two RTTs."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A data-centre link runs at 1 Gbps (10^9 bps) with RTT = 30 ms. What TCP window is needed to keep it full, and can the plain 16-bit window field (max 65,535 bytes) express it?",
+      "options": {
+        "A": "30,000,000 bytes; window scaling is needed",
+        "B": "3,750,000 bytes; it fits in the 16-bit field",
+        "C": "3,750,000 bytes; window scaling is needed",
+        "D": "65,535 bytes; the plain maximum is enough"
+      },
+      "answer": "C",
+      "explanation": "Window needed = BDP = 10^9 x 0.03 = 3 x 10^7 bits = 3,750,000 bytes. That is far above 65,535 bytes, so TCP must use the window scale option. Without it, throughput would be capped at 65,535 x 8 / 0.03 ≈ 17.5 Mbps.",
+      "why": {
+        "A": "30,000,000 is the BDP in bits, not bytes.",
+        "B": "A 16-bit field holds at most 65,535; 3.75 million does not fit.",
+        "C": "Correct: 3 x 10^7 bits / 8 = 3.75 x 10^6 bytes, far above 65,535.",
+        "D": "65,535 bytes per 30 ms gives only about 17.5 Mbps, under 2% of the link."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A TCP flow is limited by a 65,536-byte window. RTT = 50 ms and the bottleneck link is 100 Mbps (1 Mbps = 10^6 bps). What is the link utilisation?",
+      "options": {
+        "A": "About 1.3%",
+        "B": "About 21.0%",
+        "C": "100%",
+        "D": "About 10.5%"
+      },
+      "answer": "D",
+      "explanation": "Window / RTT = 65,536 x 8 / 0.05 = 524,288 / 0.05 ≈ 10.49 Mbps. Utilisation = 10.49 / 100 ≈ 10.5%. The link is mostly idle because the window is far smaller than the BDP (100 x 10^6 x 0.05 = 5 Mbit).",
+      "why": {
+        "A": "1.3% forgets to turn the window bytes into bits.",
+        "B": "21.0% uses the one-way delay (25 ms) instead of the RTT.",
+        "C": "100% needs a window of at least the BDP, 625,000 bytes.",
+        "D": "Correct: 10.49 Mbps out of 100 Mbps ≈ 10.5%."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A CSMA/CD network runs at 1 Gbps (10^9 bps) over a 1 km cable with propagation speed 2 x 10^8 m/s. What minimum frame size lets a sender always detect a collision?",
+      "options": {
+        "A": "1,250 bytes",
+        "B": "625 bytes",
+        "C": "10,000 bytes",
+        "D": "About 833 bytes"
+      },
+      "answer": "A",
+      "explanation": "Tp = 1000 / 2 x 10^8 = 5 µs. Minimum frame = 2 x Tp x R = 2 x 5 x 10^-6 x 10^9 = 10,000 bits = 1,250 bytes. The sender must still be transmitting when news of a collision at the far end comes back.",
+      "why": {
+        "A": "Correct: 2 x 5 µs x 10^9 bps = 10,000 bits = 1,250 bytes.",
+        "B": "625 bytes uses Tp once; the collision signal must also travel back (2 x Tp).",
+        "C": "10,000 is the answer in bits, not bytes.",
+        "D": "833 bytes uses 3 x 10^8 m/s, the speed in air, for a cable."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Fast Ethernet keeps the 512-bit minimum frame but runs at 100 Mbps (1 Mbps = 10^6 bps). With propagation speed 2 x 10^8 m/s, what is the theoretical maximum one-way cable length for collision detection?",
+      "options": {
+        "A": "1,024 m",
+        "B": "512 m",
+        "C": "5.12 km",
+        "D": "256 m"
+      },
+      "answer": "B",
+      "explanation": "Tt = 512 / 10^8 = 5.12 µs. The round trip must fit inside Tt, so one-way time = 2.56 µs and length = 2.56 x 10^-6 x 2 x 10^8 = 512 m. Ten times the speed gives one tenth of the 10 Mbps length (5.12 km).",
+      "why": {
+        "A": "1,024 m forgets to halve: the signal must go out and come back within Tt.",
+        "B": "Correct: (5.12 µs / 2) x 2 x 10^8 m/s = 512 m.",
+        "C": "5.12 km is the 10 Mbps result; the faster rate shrinks the distance tenfold.",
+        "D": "256 m halves twice; only one halving is needed for the round trip."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Using the textbook approximation Efficiency ≈ 1 / (1 + 6.44a), what is the efficiency of a CSMA/CD LAN with a = Tp / Tt = 0.1?",
+      "options": {
+        "A": "About 83.3%",
+        "B": "About 39.2%",
+        "C": "About 60.8%",
+        "D": "About 13.4%"
+      },
+      "answer": "C",
+      "explanation": "6.44 x 0.1 = 0.644. Efficiency = 1 / 1.644 ≈ 0.608 = 60.8%. Larger a (longer cables or faster links) means more time lost to collisions.",
+      "why": {
+        "A": "83.3% uses the stop-and-wait formula 1 / (1 + 2a), not the CSMA/CD one.",
+        "B": "39.2% is 1 - efficiency, the share of time lost.",
+        "C": "Correct: 1 / (1 + 0.644) ≈ 60.8%.",
+        "D": "13.4% is 1 / 7.44; it uses 6.44 without multiplying by a."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "TCP has EstimatedRTT = 80 ms and DevRTT = 10 ms. A new SampleRTT of 120 ms arrives. Using α = 0.125, β = 0.25, computing DevRTT with the OLD EstimatedRTT, and RTO = EstRTT + 4·DevRTT, what is the new RTO?",
+      "options": {
+        "A": "125 ms",
+        "B": "150 ms",
+        "C": "102.5 ms",
+        "D": "155 ms"
+      },
+      "answer": "D",
+      "explanation": "New Est = 0.875 x 80 + 0.125 x 120 = 70 + 15 = 85 ms. New Dev = 0.75 x 10 + 0.25 x |120 - 80| = 7.5 + 10 = 17.5 ms. RTO = 85 + 4 x 17.5 = 85 + 70 = 155 ms.",
+      "why": {
+        "A": "125 ms keeps the old DevRTT (10 ms); the deviation must be updated too.",
+        "B": "150 ms uses the NEW Est (85) in |Sample - Est|, but the stem says use the old one.",
+        "C": "102.5 ms adds DevRTT only once; RTO uses 4 x DevRTT.",
+        "D": "Correct: 85 + 4 x 17.5 = 155 ms."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "L = 1500 * 8            # packet size in bits\nR = 10 * 10**6          # link rate in bps\nd, s = 4000e3, 2e8      # distance (m), speed (m/s)\nprint(round((L / R + d / s) * 1000, 2), \"ms\")",
+      "lang": "python",
+      "options": {
+        "A": "21.2 ms",
+        "B": "20.15 ms",
+        "C": "1.2 ms",
+        "D": "0.0212 ms"
+      },
+      "answer": "A",
+      "explanation": "L / R = 12,000 / 10^7 = 0.0012 s (transmission). d / s = 4 x 10^6 / 2 x 10^8 = 0.02 s (propagation). The sum 0.0212 s times 1000 gives 21.2 ms. In Python 3, / is real division, so nothing is truncated.",
+      "why": {
+        "A": "Correct: (0.0012 + 0.02) x 1000 = 21.2.",
+        "B": "20.15 would need L in bytes (1500); the code already multiplies by 8.",
+        "C": "1.2 ms is the transmission part only; d / s adds 20 ms.",
+        "D": "The code multiplies by 1000, turning seconds into ms before printing."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? (It computes sliding-window utilisation in percent.)",
+      "code": "Tt, Tp = 2, 18          # ms\na = Tp / Tt\nfor N in (1, 8, 19, 32):\n    print(round(100 * min(1.0, N / (1 + 2 * a)), 1), end=\" \")",
+      "lang": "python",
+      "options": {
+        "A": "5.3 42.1 100.0 168.4",
+        "B": "5.3 42.1 100.0 100.0",
+        "C": "10.0 80.0 100.0 100.0",
+        "D": "5.3 5.3 5.3 5.3"
+      },
+      "answer": "B",
+      "explanation": "a = 18 / 2 = 9, so 1 + 2a = 19. N = 1: 1/19 = 5.3%. N = 8: 8/19 = 42.1%. N = 19 and N = 32: the ratio is 1 or more, and min(1.0, ...) caps it at 100.0. A window larger than 1 + 2a cannot push utilisation past 100%.",
+      "why": {
+        "A": "168.4 ignores the min(1.0, ...) cap; 32/19 is limited to 100%.",
+        "B": "Correct: 1/19, 8/19, then capped at 1.0 for 19 and 32.",
+        "C": "These divide by 1 + a = 10 instead of 1 + 2a = 19.",
+        "D": "The loop changes N each time, so the utilisation changes too."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-03",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code estimates the time to send a 2,000,000-byte file over a 16 Mbps link. What does it print, and is the result right under the networking convention 1 Mbps = 10^6 bps?",
+      "code": "size_bytes = 2_000_000\nrate_mbps = 16\nt = size_bytes * 8 / (rate_mbps * 1024 * 1024)\nprint(round(t, 3))",
+      "lang": "python",
+      "options": {
+        "A": "It prints 1.0; the code already uses the networking units",
+        "B": "It prints 0.119; the code never turns bytes into bits",
+        "C": "It prints 0.954; wrong, since with 10^6 bps the time is 1.0 s",
+        "D": "It prints 0.954; right, because 1 Mbps means 2^20 bps"
+      },
+      "answer": "C",
+      "explanation": "The code divides 16,000,000 bits by 16 x 1,048,576 = 16,777,216 bps, giving 0.9537, printed as 0.954. Link rates use powers of 10, so the true rate is 16,000,000 bps and the time is exactly 1.0 s. The bug is the 1024 x 1024 in the denominator.",
+      "why": {
+        "A": "The 1024 * 1024 factor makes the rate too big, so the output is not 1.0.",
+        "B": "The code does multiply by 8; 0.119 would need that step missing.",
+        "C": "Correct: 16,000,000 / 16,777,216 ≈ 0.954, but the true answer is 1.0 s.",
+        "D": "Powers of 2 are for storage sizes; Mbps means 10^6 bits per second."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? (It evaluates the Pure ALOHA throughput formula.)",
+      "code": "import math\nfor G in (0.25, 0.5, 1.0):\n    print(round(G * math.exp(-2 * G), 3), end=\" \")",
+      "lang": "python",
+      "options": {
+        "A": "0.195 0.303 0.368",
+        "B": "0.152 0.184 0.184",
+        "C": "0.25 0.5 1.0",
+        "D": "0.152 0.184 0.135"
+      },
+      "answer": "D",
+      "explanation": "S = G·e^(-2G). G = 0.25: 0.25 x e^-0.5 ≈ 0.152. G = 0.5: 0.5 x e^-1 ≈ 0.184 (the maximum). G = 1: e^-2 ≈ 0.135. Past G = 0.5, more traffic means more collisions and LESS throughput.",
+      "why": {
+        "A": "These are slotted ALOHA values G·e^(-G); the code uses e^(-2G).",
+        "B": "Throughput does not stay at its peak; at G = 1 it drops to e^-2.",
+        "C": "S = G would mean no collisions at all; the e^(-2G) factor removes them.",
+        "D": "Correct: 0.152, 0.184, then it falls to 0.135."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? (It finds how much data must be in flight on a link.)",
+      "code": "R = 50_000_000      # 50 Mbps in bps\nrtt_ms = 60\nbdp_bits = R * rtt_ms // 1000\nprint(bdp_bits // 8, \"bytes,\", bdp_bits // 12000, \"packets of 1500 B\")",
+      "lang": "python",
+      "options": {
+        "A": "375000 bytes, 250 packets of 1500 B",
+        "B": "187500 bytes, 125 packets of 1500 B",
+        "C": "375000 bytes, 2000 packets of 1500 B",
+        "D": "375000000 bytes, 250000 packets of 1500 B"
+      },
+      "answer": "A",
+      "explanation": "BDP = 50,000,000 x 60 // 1000 = 3,000,000 bits. 3,000,000 // 8 = 375,000 bytes. A 1500-byte packet is 12,000 bits, so 3,000,000 // 12,000 = 250 packets must be in flight to fill the pipe.",
+      "why": {
+        "A": "Correct: 3,000,000 bits = 375,000 bytes = 250 full-size packets.",
+        "B": "These halve the result as if a one-way delay were used; the code uses the full 60 ms.",
+        "C": "2000 would be 3,000,000 / 1500; the code divides by 12,000 bits per packet.",
+        "D": "These skip the // 1000 that turns milliseconds into seconds."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A satellite link runs at 1 Mbps (10^6 bps) with one-way propagation delay 270 ms. Frames are 1000 bytes. What is the stop-and-wait utilisation, and what is the smallest whole window that gives 100%?",
+      "options": {
+        "A": "About 2.88%, and 35 frames",
+        "B": "About 1.46%, and 69 frames",
+        "C": "About 1.46%, and 68 frames",
+        "D": "About 0.18%, and 541 frames"
+      },
+      "answer": "B",
+      "explanation": "Tt = 8000 / 10^6 = 8 ms, a = 270 / 8 = 33.75. Utilisation = 1 / (1 + 2a) = 1 / 68.5 ≈ 1.46%. The window must be at least 1 + 2a = 68.5 frames, so the smallest whole window is 69.",
+      "why": {
+        "A": "These use 1 + a = 34.75; the ACK's return trip is missing.",
+        "B": "Correct: 1 / 68.5 ≈ 1.46%, and 68.5 rounds UP to 69.",
+        "C": "68 frames is below 68.5, so the pipe still empties; round up.",
+        "D": "These use 1000 bits per frame instead of 8000 bits."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A stop-and-wait link runs at 1 Mbps (10^6 bps) with one-way propagation delay 10 ms. Ignoring ACK time, what is the smallest frame size that gives at least 50% utilisation?",
+      "options": {
+        "A": "10,000 bits",
+        "B": "40,000 bits",
+        "C": "20,000 bits",
+        "D": "5,000 bits"
+      },
+      "answer": "C",
+      "explanation": "Utilisation = Tt / (Tt + 2Tp) ≥ 0.5 means Tt ≥ 2Tp = 20 ms. Frame size L = Tt x R = 0.02 x 10^6 = 20,000 bits. Bigger frames keep the sender busy longer for each wait.",
+      "why": {
+        "A": "10,000 bits gives Tt = Tp, which is only 1/3 = 33% utilisation.",
+        "B": "40,000 bits gives 4/(4 + 2) = 67%; it is more than the minimum needed.",
+        "C": "Correct: Tt must be at least 2Tp = 20 ms, so L = 20,000 bits.",
+        "D": "5,000 bits gives Tt = 5 ms and utilisation of only 20%."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A long-distance link runs stop-and-wait and has very low utilisation. The protocol cannot be changed. Which single change raises utilisation the most?",
+      "options": {
+        "A": "Upgrade to a faster link with the same frame size",
+        "B": "Install a faster CPU at the receiver to cut processing",
+        "C": "Move to a link medium with lower bandwidth but less noise",
+        "D": "Send larger frames so Tt grows relative to Tp"
+      },
+      "answer": "D",
+      "explanation": "Utilisation = 1 / (1 + 2a) with a = Tp / Tt. Larger frames increase Tt, so a falls and utilisation rises. A faster link shrinks Tt, which makes a bigger and utilisation worse. Processing time is tiny next to propagation on a long link.",
+      "why": {
+        "A": "A faster link makes Tt smaller, so a grows and utilisation drops.",
+        "B": "Processing is microseconds; propagation on a long link is milliseconds.",
+        "C": "Lower bandwidth raises utilisation slightly but cuts throughput; bigger frames do better at full speed.",
+        "D": "Correct: bigger L means bigger Tt, smaller a, higher 1 / (1 + 2a)."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A TCP flow has a 256 KB window (1 KB = 1024 bytes, so 262,144 bytes) and RTT = 40 ms. The bottleneck link on the path is 100 Mbps (1 Mbps = 10^6 bps). What is the maximum throughput?",
+      "options": {
+        "A": "About 52.4 Mbps",
+        "B": "100 Mbps",
+        "C": "About 6.55 Mbps",
+        "D": "About 26.2 Mbps"
+      },
+      "answer": "A",
+      "explanation": "Throughput ≤ min(window / RTT, bottleneck). Window / RTT = 262,144 x 8 / 0.04 ≈ 52.4 Mbps, which is below 100 Mbps. So the window, not the link, is the limit: about 52.4 Mbps.",
+      "why": {
+        "A": "Correct: min(52.4, 100) = 52.4 Mbps; the window is the limit.",
+        "B": "The window allows only 52.4 Mbps, so the 100 Mbps link is never filled.",
+        "C": "6.55 Mbps forgets to turn the window bytes into bits.",
+        "D": "26.2 Mbps divides by 80 ms (two RTTs) instead of one RTT."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A channel has bandwidth 2 MHz and SNR = 255 (not in dB). What is the Shannon capacity, and how many signal levels does Nyquist say are needed to reach it? (1 Mbps = 10^6 bps.)",
+      "options": {
+        "A": "16 Mbps with 4 levels",
+        "B": "16 Mbps with 16 levels",
+        "C": "510 Mbps with 16 levels",
+        "D": "16 Mbps with 256 levels"
+      },
+      "answer": "B",
+      "explanation": "Shannon: C = 2 x 10^6 x log2(1 + 255) = 2 x 10^6 x 8 = 16 Mbps. Nyquist: 16 x 10^6 = 2 x 2 x 10^6 x log2(L), so log2(L) = 4 and L = 2^4 = 16 levels.",
+      "why": {
+        "A": "4 is log2(L), the bits per symbol; the number of levels is 2^4 = 16.",
+        "B": "Correct: log2(256) = 8 gives 16 Mbps; then log2(L) = 4 gives 16 levels.",
+        "C": "510 Mbps multiplies B by the SNR; Shannon takes log2(1 + SNR), which is only 8.",
+        "D": "256 levels drops the 2 in Nyquist's 2B log2(L), giving log2(L) = 8 instead of 4."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A 10,000-bit message crosses 3 store-and-forward links of 1 Mbps (10^6 bps). It is sent as 10 packets, each with 1000 data bits plus a 100-bit header. Ignoring propagation and queuing, how long until the last packet arrives?",
+      "options": {
+        "A": "12.0 ms",
+        "B": "33.0 ms",
+        "C": "13.2 ms",
+        "D": "30.3 ms"
+      },
+      "answer": "C",
+      "explanation": "Each packet is 1100 bits, taking 1.1 ms per link. Pipelined delay = (N + P - 1) x L/R = (3 + 10 - 1) x 1.1 = 12 x 1.1 = 13.2 ms. Even with the extra headers, this beats one big 10,100-bit packet (3 x 10.1 = 30.3 ms).",
+      "why": {
+        "A": "12.0 ms ignores the 100-bit headers; each packet is 1100 bits, not 1000.",
+        "B": "33.0 ms sends each packet across all 3 links before starting the next, with no pipelining.",
+        "C": "Correct: 12 slots of 1.1 ms each = 13.2 ms.",
+        "D": "30.3 ms is the time for one big packet with a single header, not 10 packets."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A host sends 1000 packets of 1500 bytes back to back across 5 store-and-forward links, each 100 Mbps (1 Mbps = 10^6 bps). Ignoring propagation and queuing, how long until the last packet arrives?",
+      "options": {
+        "A": "600 ms",
+        "B": "120 ms",
+        "C": "0.6 ms",
+        "D": "120.48 ms"
+      },
+      "answer": "D",
+      "explanation": "L/R = 12,000 / 10^8 = 0.12 ms. Delay = (N + P - 1) x L/R = (5 + 1000 - 1) x 0.12 = 1004 x 0.12 = 120.48 ms. Once the pipe is full, one packet arrives every 0.12 ms.",
+      "why": {
+        "A": "600 ms multiplies N x P; the links work on different packets at the same time.",
+        "B": "120 ms is P x L/R; it forgets the 4 extra slots for the last packet to cross the other links.",
+        "C": "0.6 ms is the delay of one packet over 5 links, not 1000 packets.",
+        "D": "Correct: 1004 x 0.12 ms = 120.48 ms."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 1 KB packet (1024 bytes) crosses a 10,000 km fibre link at 1 Gbps (10^9 bps), with propagation speed 2 x 10^8 m/s. Which delay dominates?",
+      "options": {
+        "A": "Propagation: about 50 ms against about 8.2 µs",
+        "B": "Transmission: about 8.2 ms against about 50 µs",
+        "C": "Propagation: about 33 ms against about 8.2 µs",
+        "D": "Transmission: about 50 ms against about 8.2 µs"
+      },
+      "answer": "A",
+      "explanation": "Transmission = 8192 bits / 10^9 = 8.192 µs. Propagation = 10^7 m / 2 x 10^8 = 0.05 s = 50 ms. Propagation is about 6000 times larger, so on long fast links distance, not bandwidth, sets the delay.",
+      "why": {
+        "A": "Correct: 50 ms of propagation against 8.2 µs of transmission.",
+        "B": "This slips units: 8192 / 10^9 is microseconds, and 10^7 / 2 x 10^8 is milliseconds.",
+        "C": "33 ms uses 3 x 10^8 m/s, the speed in air, for fibre.",
+        "D": "This puts the right numbers on the wrong names; 50 ms is the distance term d / s."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A 1 GB backup (10^9 bytes) is sent over a 100 Mbps path (1 Mbps = 10^6 bps) with RTT = 20 ms, and the window is large enough. Which single upgrade cuts the transfer time more?",
+      "options": {
+        "A": "Halving RTT: saves about 40 s, while doubling bandwidth saves about 10 ms",
+        "B": "Doubling bandwidth: saves about 40 s, while halving RTT saves about 10 ms",
+        "C": "Both save the same, because delay and bandwidth matter equally",
+        "D": "Halving RTT: transfer time is dominated by propagation delay"
+      },
+      "answer": "B",
+      "explanation": "Transmission = 8 x 10^9 bits / 10^8 bps = 80 s. Doubling bandwidth makes it 40 s, saving 40 s. Halving RTT saves only about 10 ms. For bulk transfers bandwidth dominates; for short messages RTT dominates.",
+      "why": {
+        "A": "This swaps the two effects; RTT is a tiny part of an 80-second transfer.",
+        "B": "Correct: 80 s falls to 40 s; RTT is only milliseconds of the total.",
+        "C": "80 s of transmission dwarfs 20 ms of RTT; the two do not matter equally here.",
+        "D": "Propagation dominates short messages, not a gigabyte transfer."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Two protocols use 4-bit sequence numbers on a link with a = Tp / Tt = 7. Each uses the largest window it is allowed. Which gives higher utilisation?",
+      "options": {
+        "A": "SR at 100% versus GBN at about 53.3%",
+        "B": "Both reach 100%, as both windows exceed 1 + 2a",
+        "C": "GBN at 100% versus SR at about 53.3%",
+        "D": "GBN at about 93.8% versus SR at 50%"
+      },
+      "answer": "C",
+      "explanation": "Full utilisation needs 1 + 2a = 15 frames. With k = 4, GBN allows 2^4 - 1 = 15 frames, giving 100%. SR allows only 2^3 = 8 frames, giving 8 / 15 ≈ 53.3%. (SR still wins when errors are common, since it resends less.)",
+      "why": {
+        "A": "This swaps the limits; GBN allows 15 frames and SR only 8.",
+        "B": "SR's maximum window of 8 is less than the 15 needed.",
+        "C": "Correct: GBN's window of 15 meets 1 + 2a; SR's 8 gives 8/15.",
+        "D": "These divide by 16 (all sequence numbers) instead of 1 + 2a = 15."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A web page has a base HTML file and 5 small images. Non-persistent HTTP is used with no parallel connections, RTT = 20 ms, and transmission times are negligible. How long does the page take to load?",
+      "options": {
+        "A": "120 ms",
+        "B": "200 ms",
+        "C": "140 ms",
+        "D": "240 ms"
+      },
+      "answer": "D",
+      "explanation": "Each object costs 2 RTTs (TCP handshake + request/response) = 40 ms. There are 6 objects fetched one after another: 6 x 40 = 240 ms.",
+      "why": {
+        "A": "120 ms counts one RTT per object and forgets each new TCP handshake.",
+        "B": "200 ms counts only the 5 images and forgets the base HTML file.",
+        "C": "140 ms is closer to persistent HTTP, where only the first object pays for a handshake.",
+        "D": "Correct: 6 objects x 2 x 20 ms = 240 ms."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "After an update, TCP has EstimatedRTT = 105 ms and DevRTT = 25 ms. The next SampleRTT is 85 ms. Using α = 0.125, β = 0.25, DevRTT computed with the OLD EstimatedRTT, and RTO = EstRTT + 4·DevRTT, what is the new RTO?",
+      "options": {
+        "A": "197.5 ms",
+        "B": "205 ms",
+        "C": "195 ms",
+        "D": "126.25 ms"
+      },
+      "answer": "A",
+      "explanation": "New Est = 0.875 x 105 + 0.125 x 85 = 91.875 + 10.625 = 102.5 ms. New Dev = 0.75 x 25 + 0.25 x |85 - 105| = 18.75 + 5 = 23.75 ms. RTO = 102.5 + 4 x 23.75 = 102.5 + 95 = 197.5 ms.",
+      "why": {
+        "A": "Correct: 102.5 + 95 = 197.5 ms.",
+        "B": "205 ms is the old RTO (105 + 4 x 25); the new sample changes both values.",
+        "C": "195 ms uses the NEW Est in |Sample - Est|, but the stem says use the old one.",
+        "D": "126.25 ms adds DevRTT once instead of four times."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A CSMA/CD design keeps the same minimum frame size and cable type, but the bit rate is raised tenfold. What happens to the maximum cable length that still guarantees collision detection?",
+      "options": {
+        "A": "It stays the same, since signal speed is unchanged",
+        "B": "It drops to one tenth of the old length",
+        "C": "It becomes ten times longer than before",
+        "D": "It halves, since only the round trip is affected"
+      },
+      "answer": "B",
+      "explanation": "Max length ≈ (Lmin / R) / 2 x v. With Lmin and v fixed, length is proportional to 1 / R. Ten times the rate means each frame is on the wire one tenth as long, so the round trip must be ten times shorter. That is why faster Ethernets needed shorter cables or bigger minimum frames.",
+      "why": {
+        "A": "Signal speed is the same, but the frame now finishes ten times sooner.",
+        "B": "Correct: length is proportional to Lmin / R, so 10x R gives 1/10 the length.",
+        "C": "This inverts the relation; higher R shrinks the allowed distance.",
+        "D": "The halving for the round trip is already in the formula; the 10x rate is what changes."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A 100 Mbps Ethernet port (1 Mbps = 10^6 bps) sends only 64-byte minimum frames. Each frame also needs an 8-byte preamble and a 12-byte inter-frame gap. What is the maximum frame rate?",
+      "options": {
+        "A": "About 195,313 frames/s",
+        "B": "About 173,611 frames/s",
+        "C": "About 148,810 frames/s",
+        "D": "About 1,190,476 frames/s"
+      },
+      "answer": "C",
+      "explanation": "Each frame uses 64 + 8 + 12 = 84 bytes = 672 bits of line time. Frame rate = 10^8 / 672 ≈ 148,810 frames per second. This is the well-known wire-speed figure for Fast Ethernet.",
+      "why": {
+        "A": "195,313 counts only the 64-byte frame and ignores the preamble and gap.",
+        "B": "173,611 adds the preamble but forgets the 12-byte inter-frame gap.",
+        "C": "Correct: 10^8 / (84 x 8) ≈ 148,810.",
+        "D": "1,190,476 divides by 84 bytes without turning them into bits."
+      },
+      "topic": "Performance calculations"
+    },
+    {
+      "id": "s11-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Stations share a 9.6 kbps channel (1 kbps = 1000 bps) using Slotted ALOHA with 1000-bit frames, at the best offered load. About how many frames per second get through successfully?",
+      "options": {
+        "A": "About 1.8 frames per second",
+        "B": "About 9.6 frames per second",
+        "C": "About 3,533 frames per second",
+        "D": "About 3.5 frames per second"
+      },
+      "answer": "D",
+      "explanation": "The channel can carry 9600 / 1000 = 9.6 frame slots per second. At G = 1, Slotted ALOHA succeeds in 36.8% of slots: 0.368 x 9.6 ≈ 3.5 frames per second.",
+      "why": {
+        "A": "1.8 frames/s uses the pure ALOHA maximum, 18.4%, not slotted ALOHA.",
+        "B": "9.6 frames/s assumes every slot succeeds, with no collisions or empty slots.",
+        "C": "3,533 multiplies 0.368 by 9600 bits, forgetting each frame is 1000 bits.",
+        "D": "Correct: 0.368 x 9.6 slots/s ≈ 3.5 frames/s."
+      },
+      "topic": "Performance calculations"
+    }
+  ]
+}

@@ -1,0 +1,1460 @@
+{
+  "course": "CN",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s10-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A firewall admin must let office PCs send ordinary DNS name lookups to the company resolver. Which rule covers normal queries?",
+      "options": {
+        "A": "Allow UDP to port 53 on the resolver",
+        "B": "Allow TCP to port 25 on the resolver",
+        "C": "Allow UDP to port 67 on the resolver",
+        "D": "Allow TCP to port 443 on the resolver"
+      },
+      "answer": "A",
+      "explanation": "DNS servers listen on port 53. A normal query and its answer each fit in one small packet, so they are sent over UDP to avoid the extra RTT of a TCP handshake. TCP 53 is only needed for zone transfers and very large answers. Port 25 is SMTP, UDP 67 is DHCP and TCP 443 is HTTPS.",
+      "why": {
+        "A": "Correct: ordinary DNS queries use UDP port 53.",
+        "B": "TCP 25 is SMTP, the mail-sending protocol, not name lookups.",
+        "C": "UDP 67 is the DHCP server port that hands out IP addresses.",
+        "D": "TCP 443 is HTTPS; classic DNS does not run over web ports."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A web server gets two GET requests from the same browser five seconds apart. No cookies, tokens or sessions are used. What does plain HTTP let the server know about the first request while handling the second?",
+      "options": {
+        "A": "The first URL, because HTTP/1.1 keeps a history of each client",
+        "B": "Nothing, because HTTP is stateless and treats each request alone",
+        "C": "The user's identity, because the TCP connection carries a login",
+        "D": "The first request's headers, because the Host line links them"
+      },
+      "answer": "B",
+      "explanation": "HTTP is stateless: the server keeps no memory of earlier requests, and each request must carry everything needed to answer it. To link requests (for logins or carts) the server must add state itself, usually with a cookie. Reusing a persistent TCP connection does not give HTTP any memory.",
+      "why": {
+        "A": "HTTP/1.1 adds persistent connections, not a per-client request history.",
+        "B": "Correct: without cookies or similar, each request stands alone.",
+        "C": "TCP carries bytes; it has no idea of a logged-in user.",
+        "D": "The Host header names the website, not an earlier request."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A university moves its admissions page from /admit-2025 to /admissions for good and wants browsers and search engines to update their saved links. Which HTTP status code should the old URL return?",
+      "options": {
+        "A": "302 Found",
+        "B": "304 Not Modified",
+        "C": "301 Moved Permanently",
+        "D": "404 Not Found"
+      },
+      "answer": "C",
+      "explanation": "A 3xx code tells the client to look elsewhere. 301 means the move is permanent, so browsers may cache the redirect and search engines replace the old link. 302 means the move is only temporary. 304 is the answer to a conditional GET, and 404 would lose the visitors instead of redirecting them.",
+      "why": {
+        "A": "302 is a temporary redirect; clients keep using the old URL later.",
+        "B": "304 tells a cache its copy is still valid; it redirects nobody.",
+        "C": "Correct: 301 signals a permanent move, so saved links get updated.",
+        "D": "404 says the page does not exist and sends no new location."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A browser requests /grades on a portal without sending any login credentials. The server wants the user to authenticate before it decides anything. Which status code fits?",
+      "options": {
+        "A": "403 Forbidden",
+        "B": "400 Bad Request",
+        "C": "500 Internal Server Error",
+        "D": "401 Unauthorized"
+      },
+      "answer": "D",
+      "explanation": "401 means the request lacks valid authentication: the client should log in and try again. 403 is for a client whose identity is known (or irrelevant) but who is not allowed to see the resource, so logging in would not help. 400 is for a malformed request, and 500 is a failure inside the server.",
+      "why": {
+        "A": "403 refuses even after login; the user is known but not allowed.",
+        "B": "400 means the request itself is badly formed, not unauthenticated.",
+        "C": "500 is a server-side failure, not a missing login.",
+        "D": "Correct: 401 asks the client to authenticate first."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Hina reads her email on a phone, a laptop and in webmail. She wants folders and read/unread marks to look the same everywhere. Which retrieval protocol should her mail clients use?",
+      "options": {
+        "A": "IMAP",
+        "B": "POP3",
+        "C": "SMTP",
+        "D": "FTP"
+      },
+      "answer": "A",
+      "explanation": "IMAP keeps the mail on the server and synchronises folders and message state, so every device sees the same mailbox. POP3 usually downloads mail to one device and deletes it from the server. SMTP only sends and relays mail, and FTP transfers files.",
+      "why": {
+        "A": "Correct: IMAP keeps mail on the server and syncs state across devices.",
+        "B": "POP3 downloads (and usually deletes), so the devices drift apart.",
+        "C": "SMTP pushes outgoing mail; it is not used to read a mailbox.",
+        "D": "FTP moves files and knows nothing about mail folders."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Bilal's old desktop mail program uses its default settings. When he later opens webmail, his inbox is empty although mail was arriving all week. Which explanation fits best?",
+      "options": {
+        "A": "The desktop client uses IMAP, which moved every message into a local folder",
+        "B": "The desktop client uses POP3, which downloaded and then deleted the mail",
+        "C": "The mail server uses SMTP pull mode, so mail waits on the sender's server",
+        "D": "Webmail uses DNS caching, so it shows an inbox state from last week"
+      },
+      "answer": "B",
+      "explanation": "POP3 in its usual mode downloads each message to the client and removes it from the server. Any other client that checks the server later finds nothing. IMAP leaves mail on the server, SMTP only pushes mail between servers, and DNS caching has nothing to do with mailbox contents.",
+      "why": {
+        "A": "IMAP keeps messages on the server, so webmail would still see them.",
+        "B": "Correct: POP3 download-and-delete empties the server mailbox.",
+        "C": "SMTP is a push protocol; there is no pull mode that holds mail back.",
+        "D": "DNS caches name lookups, not the messages in a mailbox."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "During an active-mode FTP session a client downloads report.pdf. Which connection carries the RETR command, and which carries the file's bytes?",
+      "options": {
+        "A": "RETR and the file both travel on the TCP 21 control link, one after the other",
+        "B": "RETR goes on the TCP 20 link; the file comes back on the TCP 21 control link",
+        "C": "RETR goes on the TCP 21 control link; the file uses a new link from server port 20",
+        "D": "RETR goes on UDP 69; the file is then sent on a TCP connection to port 21"
+      },
+      "answer": "C",
+      "explanation": "FTP keeps commands and data apart (out-of-band control). Commands such as USER, PASS and RETR travel on the control connection to port 21, which stays open for the session. In active mode the server opens a separate data connection from its port 20 for each file transfer.",
+      "why": {
+        "A": "FTP does not mix data into the control link; that is HTTP's style.",
+        "B": "This swaps the ports: 21 is control and 20 is data.",
+        "C": "Correct: commands use port 21; each file gets its own data link from port 20.",
+        "D": "UDP 69 is TFTP, a different, simpler protocol."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Mail sent to any address @alif.pk must be delivered to the host mail.alif.pk. Which DNS record does the domain owner add?",
+      "options": {
+        "A": "A CNAME record for alif.pk pointing to mail.alif.pk",
+        "B": "A PTR record for alif.pk pointing to mail.alif.pk",
+        "C": "An NS record for alif.pk pointing to mail.alif.pk",
+        "D": "An MX record for alif.pk pointing to mail.alif.pk"
+      },
+      "answer": "D",
+      "explanation": "Sending mail servers look up the MX (mail exchanger) record of the recipient's domain to find where to deliver. CNAME only makes one name an alias of another, PTR maps an IP address back to a name, and NS names the domain's DNS servers, not its mail server.",
+      "why": {
+        "A": "CNAME makes an alias; mail servers look for MX, not CNAME.",
+        "B": "PTR is for reverse lookups from an IP address to a name.",
+        "C": "NS lists the domain's name servers, which answer DNS queries.",
+        "D": "Correct: MX names the mail server for a domain."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A web server already has an A record. It now also gets the address 2001:db8::5 so that IPv6 users can reach it. Which record type maps the name to that address?",
+      "options": {
+        "A": "AAAA",
+        "B": "A",
+        "C": "PTR",
+        "D": "SOA"
+      },
+      "answer": "A",
+      "explanation": "An A record holds a 32-bit IPv4 address. An IPv6 address is 128 bits, four times as long, so it has its own record type, AAAA (four A's). PTR is for reverse lookups and SOA holds the zone's administrative information.",
+      "why": {
+        "A": "Correct: AAAA maps a name to an IPv6 address.",
+        "B": "A records hold only IPv4 addresses, not 128-bit IPv6 ones.",
+        "C": "PTR maps an address back to a name, the reverse direction.",
+        "D": "SOA describes the zone (serial, timers), not a host address."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A receiving mail server gets a connection from 203.0.113.9 and wants to check which host name that address belongs to before accepting mail. Which DNS lookup does it perform?",
+      "options": {
+        "A": "An A lookup on the address itself",
+        "B": "A PTR (reverse) lookup on the address",
+        "C": "An MX lookup on the sending address",
+        "D": "A CNAME lookup on the address itself"
+      },
+      "answer": "B",
+      "explanation": "Going from an IP address to a name is a reverse lookup, answered by PTR records (under in-addr.arpa for IPv4). An A record goes the other way, from name to address. MX finds the mail server of a domain, and CNAME follows an alias between names.",
+      "why": {
+        "A": "A records go from a name to an address, not the reverse.",
+        "B": "Correct: PTR records map an IP address back to a name.",
+        "C": "MX tells where to deliver a domain's mail, not who owns an IP.",
+        "D": "CNAME links one name to another; it never starts from an IP."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A shop wants www.shop.pk to always follow whatever address its CDN gives for shop.cdnprovider.net, even when the CDN changes it. Which record should the shop create for www.shop.pk?",
+      "options": {
+        "A": "A record copying today's CDN address",
+        "B": "MX to shop.cdnprovider.net",
+        "C": "CNAME to shop.cdnprovider.net",
+        "D": "TXT holding shop.cdnprovider.net"
+      },
+      "answer": "C",
+      "explanation": "A CNAME says that one name is an alias of another (the canonical name). Resolvers follow it and use whatever A/AAAA records the target has at that moment, so the shop never has to update anything when the CDN changes addresses. A fixed A record would go stale, MX is for mail, and TXT is free text that resolvers do not follow.",
+      "why": {
+        "A": "A copied A record breaks as soon as the CDN changes its address.",
+        "B": "MX names a mail server; browsers do not use it.",
+        "C": "Correct: a CNAME follows the target name, so it tracks CDN changes.",
+        "D": "TXT stores text for checks such as SPF; it is never followed."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A packet capture on the office LAN shows a router's admin password in readable plain text inside a remote-login session. Which protocol was most likely used for that session?",
+      "options": {
+        "A": "SSH on TCP 22",
+        "B": "HTTPS on TCP 443",
+        "C": "SFTP on TCP 22",
+        "D": "Telnet on TCP 23"
+      },
+      "answer": "D",
+      "explanation": "Telnet sends everything, including the username and password, as plain text, so anyone capturing packets can read it. SSH, HTTPS and SFTP all encrypt the session, so a capture would show only unreadable ciphertext. This is why Telnet should be replaced with SSH.",
+      "why": {
+        "A": "SSH encrypts the whole session, so the password is hidden.",
+        "B": "HTTPS wraps traffic in TLS, so a capture shows ciphertext.",
+        "C": "SFTP runs inside SSH and is encrypted too.",
+        "D": "Correct: Telnet is unencrypted remote login on port 23."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In a file-sharing system each of 1000 users downloads chunks of a file and at the same time uploads chunks to other users. No single machine sends the file to everyone. What architecture is this?",
+      "options": {
+        "A": "Peer-to-peer",
+        "B": "Client-server",
+        "C": "Hybrid with a central file server",
+        "D": "Three-tier web"
+      },
+      "answer": "A",
+      "explanation": "When every device acts as both client and server, exchanging pieces directly with others, the architecture is peer-to-peer (as in BitTorrent). Client-server would have one always-on server sending to every user. A hybrid design uses a central directory but still transfers peer to peer; here nothing central is described.",
+      "why": {
+        "A": "Correct: every user both downloads and uploads, like BitTorrent.",
+        "B": "Client-server needs one server sending to all users, which is ruled out.",
+        "C": "No central server is described; the transfers are all between users.",
+        "D": "Three-tier describes web app layers, not who shares the file."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A team builds a live video-call app. Losing an occasional frame is acceptable, but a frame arriving 500 ms late is useless. Which transport choice fits, and why?",
+      "options": {
+        "A": "TCP, because its retransmissions make late frames arrive on time",
+        "B": "UDP, because it never stalls later data to wait for retransmissions",
+        "C": "TCP, because the three-way handshake lowers delay for each frame",
+        "D": "UDP, because it guarantees that every frame arrives in order"
+      },
+      "answer": "B",
+      "explanation": "TCP delivers bytes reliably and in order, so after a loss it holds back later data until the missing segment is resent, which adds delay. A live call prefers to skip a lost frame and play the next one on time, so it uses UDP (usually with RTP). UDP gives no ordering or delivery guarantee at all.",
+      "why": {
+        "A": "Retransmission adds at least an RTT, so it makes frames later, not on time.",
+        "B": "Correct: UDP delivers what arrives without waiting for lost packets.",
+        "C": "The handshake adds an RTT at setup; it never lowers per-frame delay.",
+        "D": "UDP guarantees neither delivery nor order."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? (urlparse splits a URL into its parts; no network access is made.)",
+      "code": "from urllib.parse import urlparse\nu = urlparse(\"https://www.example.com:8443/path/page.html?id=5#top\")\nprint(u.hostname, u.port, u.query)",
+      "lang": "python",
+      "options": {
+        "A": "www.example.com:8443 None id=5",
+        "B": "www.example.com 443 id=5#top",
+        "C": "www.example.com 8443 id=5",
+        "D": "www.example.com 8443 ?id=5"
+      },
+      "answer": "C",
+      "explanation": "The URL splits into scheme https, host www.example.com, port 8443, path /path/page.html, query id=5 and fragment top. hostname gives the host without the port, port gives the number written in the URL (8443, not the https default 443), and query is the text after ? up to # without the ? itself.",
+      "why": {
+        "A": "hostname drops the port; www.example.com:8443 is the netloc field.",
+        "B": "An explicit port overrides the default 443, and #top is the fragment.",
+        "C": "Correct: host, the explicit port 8443 and the query text id=5.",
+        "D": "The ? is only a separator; it is not part of the query value."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A download manager wants to learn a file's Content-Length and Last-Modified date without downloading the file itself. Which HTTP method should it send?",
+      "options": {
+        "A": "GET",
+        "B": "OPTIONS",
+        "C": "PUT",
+        "D": "HEAD"
+      },
+      "answer": "D",
+      "explanation": "HEAD asks for exactly the same response as GET but without the body, so the client receives the headers (Content-Length, Last-Modified, Content-Type) and none of the file. GET would download the whole file, OPTIONS lists which methods the server allows, and PUT uploads data.",
+      "why": {
+        "A": "GET downloads the whole body, which the manager wants to avoid.",
+        "B": "OPTIONS reports allowed methods, not the file's size or date.",
+        "C": "PUT uploads or replaces a resource on the server.",
+        "D": "Correct: HEAD returns only the headers of a GET response."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "In a TCP server written with sockets, which call blocks until a client connects and then returns a brand-new socket for talking to that client?",
+      "options": {
+        "A": "accept()",
+        "B": "listen()",
+        "C": "bind()",
+        "D": "connect()"
+      },
+      "answer": "A",
+      "explanation": "The server order is socket() -> bind() -> listen() -> accept(). bind() attaches the socket to a port, listen() marks it as a welcoming socket and sets a queue size, and accept() waits for a client, then returns a new connection socket for it. connect() is the client-side call.",
+      "why": {
+        "A": "Correct: accept() waits for a client and returns a new connection socket.",
+        "B": "listen() only marks the socket as passive; it does not wait or return a socket.",
+        "C": "bind() attaches the socket to an address and port.",
+        "D": "connect() is called by the client to reach the server."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "An online store must know that a shopper's third page request belongs to the same cart as the first two, even though HTTP is stateless. Which mechanism usually does this?",
+      "options": {
+        "A": "The TCP port number, which stays fixed for each shopper",
+        "B": "A cookie ID set by Set-Cookie and returned in later requests",
+        "C": "A 304 Not Modified response that reminds the browser of the cart",
+        "D": "The DNS TTL, which keeps the shopper's session alive on the server"
+      },
+      "answer": "B",
+      "explanation": "The server sends Set-Cookie: cart=8812 (for example) in a response. The browser stores it and sends Cookie: cart=8812 with every later request to that site, and the server looks up cart 8812 in its database. Ports change between connections, 304 is about cached copies, and DNS TTL is about name caching.",
+      "why": {
+        "A": "The client's port changes with each new connection, so it cannot identify a shopper.",
+        "B": "Correct: the cookie ID links each request to the cart in the database.",
+        "C": "304 tells a cache its copy is still valid; it stores no cart.",
+        "D": "TTL controls how long DNS answers are cached, not shopping sessions."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A monitoring server polls every switch and router every minute for interface traffic counters. Which protocol and transport is it using?",
+      "options": {
+        "A": "SMTP over TCP port 25",
+        "B": "NTP over UDP port 123",
+        "C": "SNMP over UDP port 161",
+        "D": "LDAP over TCP port 389"
+      },
+      "answer": "C",
+      "explanation": "SNMP (Simple Network Management Protocol) is used to read and set values on network devices, such as interface counters. The manager sends requests to the agent on UDP 161; devices send alerts (traps) to UDP 162. SMTP sends mail, NTP synchronises clocks and LDAP queries directories.",
+      "why": {
+        "A": "SMTP is mail delivery; it does not read device counters.",
+        "B": "NTP sets clocks; it carries time, not traffic counters.",
+        "C": "Correct: SNMP on UDP 161 reads counters from devices.",
+        "D": "LDAP looks up users and groups in a directory."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Sana logs in to a bank's website over HTTPS on café Wi-Fi. What does HTTPS protect against another person capturing the café's traffic?",
+      "options": {
+        "A": "Learning the bank server's IP address that her laptop connected to",
+        "B": "Noticing how many bytes moved between her laptop and the server",
+        "C": "Seeing that her laptop sent any packets at all on the café network",
+        "D": "Reading or quietly changing her password, cookies and page content"
+      },
+      "answer": "D",
+      "explanation": "HTTPS is HTTP inside TLS. TLS encrypts the requests and responses (confidentiality), detects tampering (integrity) and checks the bank's certificate (server authentication). It cannot hide the IP addresses in packet headers, nor the size and timing of the traffic, nor the fact that packets are being sent.",
+      "why": {
+        "A": "IP headers are outside TLS, so the server's address stays visible.",
+        "B": "Traffic volume and timing can still be measured by an observer.",
+        "C": "Encryption hides content, not the existence of her packets.",
+        "D": "Correct: TLS gives confidentiality and integrity for the HTTP content."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A page has a base HTML file and 5 small images on one server. RTT = 20 ms and transmission time is ignored. With non-persistent HTTP and one connection at a time, how long until the whole page has arrived?",
+      "options": {
+        "A": "240 ms",
+        "B": "140 ms",
+        "C": "120 ms",
+        "D": "60 ms"
+      },
+      "answer": "A",
+      "explanation": "Non-persistent HTTP opens a new TCP connection for every object, and each object costs 2 RTT (1 for the handshake, 1 for the request and response). There are 1 + 5 = 6 objects, so the time is 6 x 2 x 20 = 240 ms.",
+      "why": {
+        "A": "Correct: 6 objects x 2 RTT x 20 ms = 240 ms.",
+        "B": "140 ms (7 RTT) is the persistent, non-pipelined time.",
+        "C": "120 ms counts only 1 RTT per object and forgets each handshake.",
+        "D": "60 ms (3 RTT) is the persistent time with pipelining."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Base HTML plus 8 small objects come from one server, RTT = 50 ms, transmission time ignored. The browser uses persistent HTTP with pipelining. How long does the full page take?",
+      "options": {
+        "A": "500 ms",
+        "B": "150 ms",
+        "C": "900 ms",
+        "D": "100 ms"
+      },
+      "answer": "B",
+      "explanation": "With a persistent connection the handshake happens once. Fetching the base file costs 2 RTT (handshake + request). With pipelining the browser then sends all 8 requests back to back and the responses come back in about 1 more RTT. Total = 3 RTT = 3 x 50 = 150 ms.",
+      "why": {
+        "A": "500 ms (10 RTT) is persistent without pipelining: one RTT per object.",
+        "B": "Correct: 2 RTT for the base file + 1 RTT for all pipelined objects = 150 ms.",
+        "C": "900 ms (18 RTT) is non-persistent: 2 RTT for each of 9 objects.",
+        "D": "100 ms covers only the base file and forgets the 8 objects."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A page has base HTML and 12 small images. RTT = 30 ms, transmission ignored. After the base file arrives, the browser opens up to 4 parallel non-persistent connections for the images. What is the total page-load time?",
+      "options": {
+        "A": "780 ms",
+        "B": "180 ms",
+        "C": "240 ms",
+        "D": "120 ms"
+      },
+      "answer": "C",
+      "explanation": "The base file needs its own connection first: 2 RTT = 60 ms. The 12 images go 4 at a time, so ceil(12 / 4) = 3 rounds. Each round opens new connections, so it costs 2 RTT = 60 ms, giving 3 x 60 = 180 ms. Total = 60 + 180 = 240 ms (8 RTT).",
+      "why": {
+        "A": "780 ms (26 RTT) ignores the parallel connections and fetches serially.",
+        "B": "180 ms counts the image rounds but forgets the base file's 2 RTT.",
+        "C": "Correct: 2 RTT for the base + 3 rounds x 2 RTT = 8 RTT = 240 ms.",
+        "D": "120 ms charges 1 RTT per round and forgets the base file."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A client fetches one 500 KB file (1 KB = 1000 bytes) over a new TCP connection. RTT = 40 ms and the link rate is 10 Mbps. Using the non-persistent HTTP model, how long does the transfer take?",
+      "options": {
+        "A": "440 ms",
+        "B": "80 ms",
+        "C": "120 ms",
+        "D": "480 ms"
+      },
+      "answer": "D",
+      "explanation": "Transmission time = bits / rate = 500 x 1000 x 8 / (10 x 10^6) = 4,000,000 / 10,000,000 = 0.4 s = 400 ms. The non-persistent model adds 2 RTT (handshake + request/response) = 80 ms. Total = 80 + 400 = 480 ms.",
+      "why": {
+        "A": "440 ms counts only 1 RTT and forgets the TCP handshake.",
+        "B": "80 ms ignores the 400 ms needed to send 4 million bits.",
+        "C": "120 ms uses 3 RTT and leaves out the transmission time entirely.",
+        "D": "Correct: 2 RTT (80 ms) + 400 ms transmission = 480 ms."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Before fetching a page, a client's name lookup visits three DNS servers in turn, with round-trip times of 10 ms, 30 ms and 40 ms. The page is a single small HTML file; the web server's RTT is 25 ms and HTTP is non-persistent. Ignoring transmission, how long from typing the URL to receiving the page?",
+      "options": {
+        "A": "130 ms",
+        "B": "105 ms",
+        "C": "50 ms",
+        "D": "155 ms"
+      },
+      "answer": "A",
+      "explanation": "The DNS lookup must finish first: 10 + 30 + 40 = 80 ms. Then the HTTP fetch needs 2 RTT to the web server: 1 for the TCP handshake and 1 for the request and response, 2 x 25 = 50 ms. Total = 80 + 50 = 130 ms.",
+      "why": {
+        "A": "Correct: 80 ms of DNS + 2 x 25 ms of HTTP = 130 ms.",
+        "B": "105 ms charges only 1 RTT for HTTP and forgets the TCP handshake.",
+        "C": "50 ms ignores the DNS lookup, which must happen before connecting.",
+        "D": "155 ms charges 3 RTT to the web server instead of 2."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A local resolver has an empty cache and resolves www.example.com using iterative queries. How many queries does the resolver itself send before it can answer the client?",
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "2",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "With nothing cached, the resolver asks a root server (which refers it to the .com TLD servers), then a .com TLD server (which refers it to example.com's authoritative server), then the authoritative server (which returns the A record). That is 3 queries.",
+      "why": {
+        "A": "1 query would work only if the resolver already knew the authoritative server.",
+        "B": "Correct: root, then .com TLD, then the authoritative server.",
+        "C": "2 queries skips either the root or the TLD step, which needs a cached referral.",
+        "D": "4 counts the client's own query to the resolver as a resolver query."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A resolver still has a valid cached NS record for the .pk TLD servers, but nothing about example.pk. A client asks for www.example.pk. How many queries does the resolver send?",
+      "options": {
+        "A": "3",
+        "B": "1",
+        "C": "2",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "Because the .pk servers are already known, the resolver skips the root and asks a .pk TLD server first, which refers it to example.pk's authoritative server. A second query to that server returns the address. Total = 2.",
+      "why": {
+        "A": "3 queries would include the root, which the cached NS record makes unnecessary.",
+        "B": "1 query would need example.pk's own servers to be cached already.",
+        "C": "Correct: the .pk TLD server, then example.pk's authoritative server.",
+        "D": "0 queries would need the www.example.pk answer itself in the cache."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "At 10:00:00 a resolver caches the A record for portal.uni.pk with TTL = 3600. Which later client query is the first of these that forces the resolver to ask the authoritative server again?",
+      "options": {
+        "A": "10:59:59",
+        "B": "10:30:00",
+        "C": "10:00:30",
+        "D": "11:05:00"
+      },
+      "answer": "D",
+      "explanation": "TTL is in seconds: 3600 s = 1 hour, so the entry is valid until 11:00:00. Queries at 10:00:30, 10:30:00 and 10:59:59 are all younger than 3600 s and are answered from the cache. At 11:05:00 the entry is 3900 s old, so it has expired and the resolver must look the name up again.",
+      "why": {
+        "A": "Only 3599 s have passed, so the entry is still valid by one second.",
+        "B": "1800 s is half the TTL; that would fit only if TTL were 30 minutes.",
+        "C": "30 s would expire only if TTL were in milliseconds (3.6 s).",
+        "D": "Correct: 3900 s have passed, more than the 3600 s TTL."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A laptop looks up www.example.com through its ISP's resolver, which has nothing cached. Which description of the queries in this lookup is correct?",
+      "options": {
+        "A": "Laptop to resolver is recursive; resolver to root, TLD and authoritative is iterative",
+        "B": "Laptop to resolver is iterative; resolver to root, TLD and authoritative is recursive",
+        "C": "Every query is recursive, so the root server fetches the final address itself",
+        "D": "Every query is iterative, so the laptop itself contacts root, TLD and authoritative"
+      },
+      "answer": "A",
+      "explanation": "The laptop wants a final answer, so it sends a recursive query and waits. The resolver then does the work with iterative queries: root and TLD servers answer with a referral (the next server to ask), and the authoritative server answers with the address. Root servers do not do recursion for clients, which keeps their load low.",
+      "why": {
+        "A": "Correct: the client asks recursively; the resolver walks the tree iteratively.",
+        "B": "This swaps the two kinds: the laptop does not walk the hierarchy itself.",
+        "C": "Root servers only give referrals; doing recursion for everyone would overload them.",
+        "D": "Ordinary clients rely on the resolver; they do not contact root servers."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A proxy cache holds a copy of /logo.png fetched on Monday. It sends the origin server a GET with If-Modified-Since set to Monday's date, and the image has not changed. What does the origin server send back?",
+      "options": {
+        "A": "200 OK, with the full image so the cache can compare",
+        "B": "304 Not Modified, with no image in the body",
+        "C": "301 Moved Permanently, pointing to the cached copy",
+        "D": "404 Not Found, because the copy already exists"
+      },
+      "answer": "B",
+      "explanation": "This is a conditional GET. If the object has not changed since the given date, the server answers 304 Not Modified with no body, and the proxy serves its cached copy. Only if the object had changed would the server send 200 OK with the new image.",
+      "why": {
+        "A": "200 with the full body is sent only when the object has changed.",
+        "B": "Correct: 304 with no body tells the proxy its copy is still valid.",
+        "C": "301 is a permanent redirect; nothing has moved here.",
+        "D": "404 means the resource is missing, which is not the case."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A campus proxy answers cache hits in 10 ms. A miss goes to the origin server and takes 2 s in total. The hit rate is 60%. What is the average response time per request?",
+      "options": {
+        "A": "1204 ms",
+        "B": "2010 ms",
+        "C": "806 ms",
+        "D": "800 ms"
+      },
+      "answer": "C",
+      "explanation": "Average = hit rate x hit time + miss rate x miss time = 0.6 x 10 ms + 0.4 x 2000 ms = 6 + 800 = 806 ms. The misses dominate the average even though they are only 40% of requests.",
+      "why": {
+        "A": "1204 ms swaps the rates: 0.4 x 10 + 0.6 x 2000.",
+        "B": "2010 ms adds both times together instead of weighting them.",
+        "C": "Correct: 0.6 x 10 + 0.4 x 2000 = 806 ms.",
+        "D": "800 ms forgets the 6 ms contributed by the cache hits."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A school's users make 20 web requests per second for objects of 0.5 Mbit each over a 12 Mbps access link. A proxy cache with a 30% hit rate is installed. What is the access-link utilisation after the cache is added?",
+      "options": {
+        "A": "About 83%",
+        "B": "About 25%",
+        "C": "About 70%",
+        "D": "About 58%"
+      },
+      "answer": "D",
+      "explanation": "Without the cache the traffic is 20 x 0.5 = 10 Mbps, i.e. 10 / 12 = about 83% utilisation. With a 30% hit rate only the 70% misses cross the link: 0.7 x 10 = 7 Mbps. Utilisation = 7 / 12 = about 58%.",
+      "why": {
+        "A": "83% is the utilisation before the cache was installed.",
+        "B": "25% is the hits' share (3 Mbps / 12); hits never cross the link.",
+        "C": "70% is the miss rate, not the share of the link's capacity.",
+        "D": "Correct: 7 Mbps of misses / 12 Mbps = about 58%."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Ali sends an email from his Gmail account to Sara at uni.edu.pk, who reads mail with IMAP. Which protocol carries the message from Gmail's mail server to the uni.edu.pk mail server?",
+      "options": {
+        "A": "SMTP",
+        "B": "IMAP",
+        "C": "POP3",
+        "D": "FTP"
+      },
+      "answer": "A",
+      "explanation": "Mail moves between mail servers by SMTP, a push protocol (TCP port 25). The sending server finds the receiving server through the domain's MX record. IMAP and POP3 are only used by the recipient to pull mail from her own server, and FTP is for files.",
+      "why": {
+        "A": "Correct: server-to-server delivery always uses SMTP.",
+        "B": "IMAP is Sara's way of reading her mailbox, not server relay.",
+        "C": "POP3 is a retrieval protocol used by a mail client.",
+        "D": "FTP transfers files, not email between servers."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This SMTP session has one client line hidden as ?????. Which command belongs there?",
+      "code": "S: 220 mail.uni.edu.pk ESMTP ready\nC: EHLO mail.gmail.com\nS: 250 Hello mail.gmail.com\nC: MAIL FROM:<ali@gmail.com>\nS: 250 OK\nC: ?????\nS: 250 OK\nC: DATA\nS: 354 End data with <CR><LF>.<CR><LF>",
+      "lang": null,
+      "options": {
+        "A": "HELO mail.uni.edu.pk",
+        "B": "RCPT TO:<sara@uni.edu.pk>",
+        "C": "MAIL TO:<sara@uni.edu.pk>",
+        "D": "QUIT"
+      },
+      "answer": "B",
+      "explanation": "The SMTP order is greet (EHLO/HELO), sender (MAIL FROM), recipient (RCPT TO, once per recipient), message (DATA), then QUIT. The session has already greeted and given the sender, and DATA comes next, so the missing line must name the recipient with RCPT TO.",
+      "why": {
+        "A": "The client already greeted with EHLO; it does not greet again.",
+        "B": "Correct: RCPT TO names the recipient between MAIL FROM and DATA.",
+        "C": "SMTP has no MAIL TO command; the recipient uses RCPT TO.",
+        "D": "QUIT ends the session, but DATA still follows here."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A student behind a home NAT router connects to an FTP server in active mode. Login and the LIST command are accepted, but the directory listing never arrives. What change is most likely to fix it?",
+      "options": {
+        "A": "Switch the control connection from port 21 to port 20",
+        "B": "Switch to TFTP, so the listing comes back over UDP port 69",
+        "C": "Switch to passive mode, so the client opens the data connection",
+        "D": "Switch to active mode with a larger TCP window on port 21"
+      },
+      "answer": "C",
+      "explanation": "In active mode the server opens the data connection back to the client. A NAT router drops this unexpected incoming connection, so commands on port 21 work but the data never arrives. In passive mode the client opens the data connection as well, which the router allows because it starts from inside.",
+      "why": {
+        "A": "Port 20 is the data port; moving control there does not help.",
+        "B": "TFTP has no login or directory listing and is a different protocol.",
+        "C": "Correct: passive mode makes the client open the data connection outward.",
+        "D": "The window size is not the problem; the incoming connection is blocked."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A new mail server must receive mail from other mail servers on the internet and let staff read their mailboxes with IMAP over TLS. Which inbound TCP ports must the firewall open?",
+      "options": {
+        "A": "587 and 143",
+        "B": "25 and 995",
+        "C": "110 and 993",
+        "D": "25 and 993"
+      },
+      "answer": "D",
+      "explanation": "Other mail servers deliver to it with SMTP on port 25. IMAP over TLS (IMAPS) uses port 993. Port 587 is for users submitting outgoing mail, 143 is IMAP without TLS, 995 is POP3 over TLS and 110 is plain POP3.",
+      "why": {
+        "A": "587 is user submission and 143 is IMAP without TLS.",
+        "B": "995 is POP3 over TLS, not IMAP over TLS.",
+        "C": "110 is POP3 for reading mail, not for receiving from servers.",
+        "D": "Correct: SMTP relay on 25 and IMAPS on 993."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python UDP server stops with an error before it receives any data. Which line is the mistake, and what should the server do instead?",
+      "code": "import socket\ns = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\ns.bind((\"0.0.0.0\", 9999))\ns.listen(5)\nconn, addr = s.accept()\ndata = conn.recv(1024)",
+      "lang": "python",
+      "options": {
+        "A": "s.listen(5): UDP has no connections, so after bind() it should call s.recvfrom()",
+        "B": "s.bind(): a UDP server must call s.connect() to its clients before it can receive",
+        "C": "socket(): SOCK_DGRAM is the TCP type, so it should use SOCK_STREAM for UDP",
+        "D": "conn.recv(): it should be conn.recvfrom(), and listen and accept are fine"
+      },
+      "answer": "A",
+      "explanation": "SOCK_DGRAM creates a UDP socket. listen() and accept() belong to connection-oriented TCP sockets, so s.listen(5) fails with 'operation not supported'. A UDP server binds to its port and then loops on recvfrom(), which returns the data and the sender's address; it replies with sendto().",
+      "why": {
+        "A": "Correct: listen/accept are TCP calls; a UDP server uses recvfrom().",
+        "B": "UDP servers just bind and receive; they do not connect to clients.",
+        "C": "This swaps the types: SOCK_DGRAM is UDP and SOCK_STREAM is TCP.",
+        "D": "The program fails earlier, at listen(), which UDP sockets do not support."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? It parses a raw HTTP response held in a string.",
+      "code": "raw = \"HTTP/1.1 404 Not Found\\r\\nContent-Type: text/html\\r\\nContent-Length: 120\\r\\n\\r\\n<html>...</html>\"\nhead, body = raw.split(\"\\r\\n\\r\\n\", 1)\nlines = head.split(\"\\r\\n\")\nversion, code, reason = lines[0].split(\" \", 2)\nheaders = dict(l.split(\": \", 1) for l in lines[1:])\nprint(code, reason, headers[\"Content-Length\"], len(body))",
+      "lang": "python",
+      "options": {
+        "A": "404 Not 120 16",
+        "B": "404 Not Found 120 16",
+        "C": "404 Not Found 120 120",
+        "D": "HTTP/1.1 404 120 16"
+      },
+      "answer": "B",
+      "explanation": "The blank line (\\r\\n\\r\\n) separates the headers from the body, so body is '<html>...</html>', which has 16 characters. The status line split with maxsplit 2 gives 'HTTP/1.1', '404' and 'Not Found'. The Content-Length header is the string '120'; the code prints what the header says, not the real body length.",
+      "why": {
+        "A": "split(' ', 2) keeps 'Not Found' together as the third part.",
+        "B": "Correct: code 404, reason 'Not Found', header value 120, body length 16.",
+        "C": "len(body) counts the actual string (16); the header value is just text.",
+        "D": "The variable code holds the second part, 404, not the version."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A page at http://a.pk/docs/guide/intro.html contains <img src=\"../img/logo.png\">. What does this Python code print for the URL the browser will request?",
+      "code": "from urllib.parse import urljoin\nprint(urljoin(\"http://a.pk/docs/guide/intro.html\", \"../img/logo.png\"))",
+      "lang": "python",
+      "options": {
+        "A": "http://a.pk/img/logo.png",
+        "B": "http://a.pk/docs/guide/img/logo.png",
+        "C": "http://a.pk/docs/img/logo.png",
+        "D": "http://a.pk/docs/guide/intro.html/../img/logo.png"
+      },
+      "answer": "C",
+      "explanation": "A relative link is resolved against the folder of the page, /docs/guide/. The .. moves up one level to /docs/, then img/logo.png is added, giving http://a.pk/docs/img/logo.png. The browser then sends a separate GET for this object.",
+      "why": {
+        "A": "This goes up two levels; .. moves up only one folder.",
+        "B": "This ignores the .., which means the parent folder.",
+        "C": "Correct: start in /docs/guide/, go up to /docs/, then add img/logo.png.",
+        "D": "The page's file name is dropped first; it is not a folder."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code models a resolver cache with a 300-second TTL. What does it print?",
+      "code": "cache = {}\ndef lookup(name, now):\n    if name in cache and cache[name][1] > now:\n        return \"hit\"\n    cache[name] = (\"203.0.113.5\", now + 300)\n    return \"miss\"\nprint(lookup(\"a.pk\", 0), lookup(\"a.pk\", 200), lookup(\"a.pk\", 300), lookup(\"a.pk\", 450))",
+      "lang": "python",
+      "options": {
+        "A": "miss hit hit hit",
+        "B": "miss hit hit miss",
+        "C": "miss miss miss miss",
+        "D": "miss hit miss hit"
+      },
+      "answer": "D",
+      "explanation": "At time 0 the cache is empty: miss, and the entry expires at 300. At 200, 300 > 200: hit. At 300, 300 > 300 is false, so the entry has expired: miss, and the new entry expires at 600. At 450, 600 > 450: hit.",
+      "why": {
+        "A": "At time 300 the test 300 > 300 is false, so it is not a hit.",
+        "B": "The miss at 300 stores a new expiry of 600, so 450 is a hit.",
+        "C": "Entries are stored on a miss, so later lookups inside the TTL hit.",
+        "D": "Correct: the entry expires exactly at 300 and is refreshed until 600."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-01",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A page has base HTML and 10 small images, RTT = 100 ms, transmission ignored. Design X: non-persistent HTTP with up to 5 parallel connections after the base file. Design Y: one persistent connection with pipelining. Which is faster, and what are the two times?",
+      "options": {
+        "A": "Y is faster: 300 ms against 600 ms for X",
+        "B": "X is faster: 400 ms against 1200 ms for Y",
+        "C": "They tie, because each design needs 6 RTTs",
+        "D": "Y is faster: 300 ms against 2200 ms for X"
+      },
+      "answer": "A",
+      "explanation": "X: base file 2 RTT, then ceil(10 / 5) = 2 rounds of new connections at 2 RTT each = 4 RTT, total 6 RTT = 600 ms. Y: base file 2 RTT, then all 10 pipelined requests in 1 RTT, total 3 RTT = 300 ms. So Y wins by 300 ms.",
+      "why": {
+        "A": "Correct: X = 2 + 2 x 2 = 6 RTT; Y = 2 + 1 = 3 RTT.",
+        "B": "400 ms drops a handshake per round; 1200 ms is Y without pipelining.",
+        "C": "Only X takes 6 RTT; pipelining needs only 3.",
+        "D": "2200 ms (22 RTT) is X with no parallel connections at all."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Opening a page needs a DNS lookup that takes 60 ms. The page is base HTML plus 4 small objects on one server, RTT = 20 ms, persistent HTTP without pipelining, transmission ignored. What is the total time?",
+      "options": {
+        "A": "120 ms",
+        "B": "180 ms",
+        "C": "260 ms",
+        "D": "160 ms"
+      },
+      "answer": "B",
+      "explanation": "DNS comes first: 60 ms. On the persistent connection the base file costs 2 RTT (handshake + request) = 40 ms, and each of the 4 objects then costs 1 RTT = 80 ms. Total = 60 + 40 + 80 = 180 ms.",
+      "why": {
+        "A": "120 ms is the HTTP part alone; the DNS lookup is left out.",
+        "B": "Correct: 60 + 2 x 20 + 4 x 20 = 180 ms.",
+        "C": "260 ms uses non-persistent HTTP: 60 + 5 x 2 x 20.",
+        "D": "160 ms forgets the handshake: 60 + 5 x 20."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A busy server delivers pages of base HTML plus 15 objects. How many TCP connections must it set up for one page load under HTTP/1.0 (non-persistent) and under HTTP/1.1 (persistent, single connection)?",
+      "options": {
+        "A": "15 under HTTP/1.0 and 1 under HTTP/1.1",
+        "B": "16 under HTTP/1.0 and 16 under HTTP/1.1",
+        "C": "16 under HTTP/1.0 and 1 under HTTP/1.1",
+        "D": "32 under HTTP/1.0 and 2 under HTTP/1.1"
+      },
+      "answer": "C",
+      "explanation": "Non-persistent HTTP opens a new TCP connection for every object: 1 base file + 15 objects = 16 connections, each with its own handshake and server buffers. Persistent HTTP/1.1 sends all 16 requests over one connection. This is a big reason persistent connections reduce server load.",
+      "why": {
+        "A": "The base HTML file needs its own connection too, so it is 16, not 15.",
+        "B": "HTTP/1.1 reuses the connection; it does not open one per object.",
+        "C": "Correct: one connection per object (16) versus one shared connection.",
+        "D": "Each connection is counted once, not once per side."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A client looks up www.cs.uni.edu.pk through its resolver; all caches are empty. edu.pk, uni.edu.pk and cs.uni.edu.pk are separate zones, each with its own name servers, and the resolver queries iteratively. Counting the client's query and the final reply, how many DNS messages cross the network?",
+      "options": {
+        "A": "10",
+        "B": "8",
+        "C": "6",
+        "D": "12"
+      },
+      "answer": "D",
+      "explanation": "The resolver must ask root, the .pk TLD, edu.pk, uni.edu.pk and finally cs.uni.edu.pk, which holds the A record: 5 queries and 5 replies = 10 messages. Add the client's query to the resolver and the resolver's reply = 2. Total = 12.",
+      "why": {
+        "A": "10 counts the resolver's exchanges but leaves out the client's query and reply.",
+        "B": "8 is the answer for a name with only root, TLD and one authoritative zone.",
+        "C": "6 counts only the queries (5) plus one message, not the replies.",
+        "D": "Correct: 2 client messages + 5 queries x 2 = 12."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Shortly after the www.cs.uni.edu.pk lookup, another client asks the same resolver for mail.uni.edu.pk, a host inside the uni.edu.pk zone. The cached NS records for uni.edu.pk have not expired. How many queries does the resolver send?",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "4",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": "The resolver already knows the name servers of uni.edu.pk from the earlier lookup, so it skips root, .pk and edu.pk and sends one query straight to uni.edu.pk's server, which returns the address. Caching referrals like this is why root and TLD servers see only a small share of all lookups.",
+      "why": {
+        "A": "Correct: one query, directly to uni.edu.pk's authoritative server.",
+        "B": "2 would add an edu.pk query, but uni.edu.pk's servers are already cached.",
+        "C": "4 repeats the whole walk from root, ignoring the cached NS records.",
+        "D": "0 needs the mail.uni.edu.pk record itself, which was never cached."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-06",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A company's website A record has TTL = 86400. Next Saturday the site moves to a new IP address and users must reach the new server within minutes of the switch. What is the best plan?",
+      "options": {
+        "A": "Change the A record on Saturday and lower its TTL to 300 s at the same moment",
+        "B": "Lower the TTL to about 300 s at least a day before, then change the A record",
+        "C": "Keep TTL 86400 and add an MX record that points to the new server",
+        "D": "Raise the TTL to 604800 so resolvers learn the new address faster"
+      },
+      "answer": "B",
+      "explanation": "Resolvers that cached the record with TTL 86400 (24 hours) keep the old address for up to a day, whatever the zone says later. Lowering the TTL to 300 s at least 24 hours before the move lets those old entries expire first; after the switch, caches hold the old address for at most 5 minutes. Changing TTL at the moment of the move is too late, MX is for mail, and a longer TTL makes updates slower.",
+      "why": {
+        "A": "Entries cached before Saturday still last up to 24 hours.",
+        "B": "Correct: old 24-hour entries expire first, so the switch spreads in minutes.",
+        "C": "MX tells mail servers where to deliver; browsers ignore it.",
+        "D": "A longer TTL keeps stale answers in caches for longer."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A DNS query shows: www.shop.pk CNAME shop.cdnprov.net, and shop.cdnprov.net A 198.51.100.7. The shop's own server is at 203.0.113.20. Which IP address does the browser connect to for www.shop.pk?",
+      "options": {
+        "A": "203.0.113.20",
+        "B": "The address of the server named shop.pk",
+        "C": "198.51.100.7",
+        "D": "The address in the MX record of shop.pk"
+      },
+      "answer": "C",
+      "explanation": "A CNAME says www.shop.pk is an alias for shop.cdnprov.net, so the resolver follows the chain and returns that name's A record, 198.51.100.7. This is how a CDN sends visitors to its nearby copy instead of the shop's own server. MX records are used only for mail.",
+      "why": {
+        "A": "The shop's own server is not in this answer; the alias points to the CDN.",
+        "B": "www.shop.pk is an alias of the CDN name, not of shop.pk.",
+        "C": "Correct: the CNAME is followed to the CDN's A record.",
+        "D": "MX records are looked up by mail servers, never by browsers."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A site runs nginx as a reverse proxy in front of an application server. The application process crashes, so nginx gets no valid answer from it. Which status code do users most likely see?",
+      "options": {
+        "A": "500 Internal Server Error",
+        "B": "404 Not Found",
+        "C": "301 Moved Permanently",
+        "D": "502 Bad Gateway"
+      },
+      "answer": "D",
+      "explanation": "502 Bad Gateway means a server acting as a gateway or proxy got an invalid response (or none) from the upstream server behind it. nginx is still running, but the application behind it is down. 500 is produced by an application that runs but fails while handling the request, and 404 means the resource does not exist.",
+      "why": {
+        "A": "500 comes from a running application that hits an error itself.",
+        "B": "404 means the URL is unknown; the page exists but its server is down.",
+        "C": "301 is a permanent redirect, not a failure.",
+        "D": "Correct: the proxy could not get a valid answer from the server behind it."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A checkout form creates a new order every time it is submitted, and order details must not appear in browser history or proxy logs. Which HTTP method should the form use?",
+      "options": {
+        "A": "POST",
+        "B": "GET",
+        "C": "HEAD",
+        "D": "PUT to a fixed /order URL"
+      },
+      "answer": "A",
+      "explanation": "POST sends the data in the request body and is meant for actions that create something, so caches and browsers do not repeat it silently. GET puts form fields in the URL (visible in history and logs) and should be safe to repeat. HEAD returns only headers, and PUT replaces the resource at a known URL, so repeated PUTs to /order would overwrite one order instead of creating new ones.",
+      "why": {
+        "A": "Correct: POST carries data in the body and creates a new resource.",
+        "B": "GET puts the fields into the URL, which ends up in history and logs.",
+        "C": "HEAD fetches headers only; it cannot submit order data.",
+        "D": "PUT replaces whatever is at that URL instead of adding a new order."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A proxy holds a cached 1.5 MB logo. During one day it revalidates the logo 40 times with conditional GETs; the logo never changes and each 304 response is 400 bytes. How many response bytes cross the access link that day, compared with fetching the logo in full 40 times? (1 MB = 10^6 bytes, 1 KB = 1000 bytes)",
+      "options": {
+        "A": "0 bytes instead of 60 MB",
+        "B": "16 KB instead of 60 MB",
+        "C": "60 MB either way, since the logo is resent",
+        "D": "16 KB instead of 1.5 MB"
+      },
+      "answer": "B",
+      "explanation": "Each revalidation returns a 304 of 400 bytes with no body: 40 x 400 = 16,000 bytes = 16 KB. Fetching in full would move 40 x 1.5 MB = 60 MB. Conditional GET still costs a small response per check, but it avoids resending the unchanged body.",
+      "why": {
+        "A": "Each 304 is still a real response of 400 bytes, so it is not zero.",
+        "B": "Correct: 40 x 400 B = 16 KB versus 40 x 1.5 MB = 60 MB.",
+        "C": "A 304 carries no body, so the logo is not resent.",
+        "D": "Full fetching would cost 1.5 MB each time, 60 MB in total."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A clinic's front-desk PC is the only device that reads the clinic mailbox. The provider's server quota is tiny and staff want every message archived on that PC. Which retrieval setup fits best?",
+      "options": {
+        "A": "IMAP, keeping every message and folder on the provider's server",
+        "B": "SMTP, pulling messages from the server whenever the PC starts",
+        "C": "POP3, downloading each message and deleting it from the server",
+        "D": "IMAP with sync, so the server's quota grows with each download"
+      },
+      "answer": "C",
+      "explanation": "With one device and a small quota, POP3's download-and-delete model is a good fit: messages are archived locally and the server stays nearly empty. IMAP keeps mail on the server, which would quickly fill the tiny quota. SMTP only pushes mail, and syncing does not enlarge a provider's quota.",
+      "why": {
+        "A": "IMAP stores mail on the server, which fills the tiny quota.",
+        "B": "SMTP is a push protocol; it cannot retrieve a mailbox.",
+        "C": "Correct: one device and a tiny quota suit POP3 download-and-delete.",
+        "D": "Quota is set by the provider; syncing more data uses it up faster."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Ayesha writes an email in Gmail's web page; the recipient reads it in the Outlook phone app, which is set to IMAP. In order, which protocols carry the message on its three hops?",
+      "options": {
+        "A": "SMTP, then SMTP, then POP3",
+        "B": "HTTPS, then IMAP, then SMTP",
+        "C": "SMTP, then HTTPS, then IMAP",
+        "D": "HTTPS, then SMTP, then IMAP"
+      },
+      "answer": "D",
+      "explanation": "Webmail runs in the browser, so Ayesha's message reaches Gmail's server over HTTPS. Gmail's server then delivers it to the recipient's mail server with SMTP (after an MX lookup). Finally the recipient's app pulls it from her server with IMAP.",
+      "why": {
+        "A": "A webmail user does not send with SMTP, and the reader uses IMAP, not POP3.",
+        "B": "Servers relay with SMTP, not IMAP, and the reader does not use SMTP.",
+        "C": "The first hop is the web page (HTTPS); servers never relay mail over HTTPS here.",
+        "D": "Correct: browser to Gmail by HTTPS, server to server by SMTP, app by IMAP."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A security audit finds plain FTP (21), Telnet (23) and POP3 (110) open on a server. The admin replaces each with its standard encrypted alternative: SFTP, SSH and POP3 over TLS. Which ports are now open, in the same order?",
+      "options": {
+        "A": "22, 22, 995",
+        "B": "20, 22, 143",
+        "C": "22, 443, 993",
+        "D": "443, 22, 110"
+      },
+      "answer": "A",
+      "explanation": "SFTP is a file-transfer subsystem of SSH, so it uses SSH's port 22, as does SSH remote login itself. POP3 over TLS (POP3S) uses 995. Port 20 is FTP data, 143 is plain IMAP, 993 is IMAP over TLS and 443 is HTTPS.",
+      "why": {
+        "A": "Correct: SFTP and SSH share 22; POP3S is 995.",
+        "B": "20 is plain FTP data and 143 is plain IMAP, both unencrypted.",
+        "C": "443 is HTTPS, and 993 belongs to IMAP over TLS, not POP3.",
+        "D": "SFTP does not use 443, and 110 is the plain POP3 being replaced."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A secondary DNS server keeps failing to copy the full zone from the primary. Ordinary lookups to the primary work, and the firewall between them allows only UDP port 53. What should be added?",
+      "options": {
+        "A": "Allow UDP port 853, because zone transfers use a separate UDP port",
+        "B": "Allow TCP port 53, because zone transfers run over TCP",
+        "C": "Allow TCP port 21, because the zone file is copied with FTP",
+        "D": "Allow UDP port 67, because secondaries get the zone through DHCP"
+      },
+      "answer": "B",
+      "explanation": "Single queries fit in a UDP packet, which is why ordinary lookups work. A zone transfer copies the whole zone, which is large and must arrive complete and in order, so it uses TCP on port 53. With TCP 53 blocked the transfer cannot run.",
+      "why": {
+        "A": "Zone transfers do not use a separate UDP port; they run on TCP 53.",
+        "B": "Correct: zone transfers (AXFR/IXFR) use TCP port 53.",
+        "C": "DNS replication is part of DNS itself; FTP is not involved.",
+        "D": "UDP 67 is DHCP, which hands out addresses, not DNS zones."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A Python TCP chat server has called listen() and then accept() three times, and three clients are now connected at once. How many sockets does the server process hold open?",
+      "options": {
+        "A": "3",
+        "B": "1",
+        "C": "4",
+        "D": "6"
+      },
+      "answer": "C",
+      "explanation": "The welcoming (listening) socket stays open to accept new clients, and each accept() returned a new connection socket for one client. So the server holds 1 welcoming socket + 3 connection sockets = 4.",
+      "why": {
+        "A": "3 forgets the listening socket, which stays open for new clients.",
+        "B": "1 assumes all clients share the listening socket, but accept() makes new ones.",
+        "C": "Correct: 1 welcoming socket plus 3 connection sockets.",
+        "D": "6 counts the clients' sockets too, which live in the client processes."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A 100 Mbit file must reach 10 peers. The server uploads at 50 Mbps; each peer downloads at 20 Mbps and uploads at 5 Mbps. Using the standard minimum-distribution-time model, what is the P2P time?",
+      "options": {
+        "A": "20 s",
+        "B": "5 s",
+        "C": "2 s",
+        "D": "10 s"
+      },
+      "answer": "D",
+      "explanation": "P2P time = max(F/us, F/d, N x F / (us + N x u)). F/us = 100/50 = 2 s, F/d = 100/20 = 5 s, N x F / (us + N x u) = 1000 / (50 + 50) = 10 s. The largest is 10 s. Client-server would need max(N x F/us, F/d) = max(20, 5) = 20 s.",
+      "why": {
+        "A": "20 s is the client-server time, where only the server uploads.",
+        "B": "5 s is only the slowest-download bound, F/d.",
+        "C": "2 s is only the time for the server to send one copy.",
+        "D": "Correct: the total-upload bound 1000 / 100 = 10 s is the largest term."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A DASH video is stored in chunks at 1, 2.5, 4 and 6 Mbps. The player measures the available bandwidth as 3.2 Mbps. Which rate should it request for the next chunk to avoid stalling?",
+      "options": {
+        "A": "2.5 Mbps",
+        "B": "4 Mbps",
+        "C": "1 Mbps",
+        "D": "6 Mbps"
+      },
+      "answer": "A",
+      "explanation": "A DASH client picks the highest encoding that fits under the measured bandwidth. 4 and 6 Mbps exceed 3.2 Mbps, so chunks would arrive more slowly than they play and the buffer would drain. 2.5 Mbps is the best quality that fits; 1 Mbps also fits but wastes available quality.",
+      "why": {
+        "A": "Correct: 2.5 Mbps is the highest rate below 3.2 Mbps.",
+        "B": "4 Mbps is above the bandwidth, so the buffer would drain and stall.",
+        "C": "1 Mbps fits but gives lower quality than the link can carry.",
+        "D": "6 Mbps is almost double the bandwidth and would stall quickly."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "In a VoIP call, one protocol rings the other phone, announces the caller and agrees on a codec; another carries the actual voice packets. Which pair is it?",
+      "options": {
+        "A": "RTP sets up the call; SIP over TCP carries the voice",
+        "B": "SIP sets up the call; RTP over UDP carries the voice",
+        "C": "SMTP sets up the call; RTP over TCP carries the voice",
+        "D": "SIP sets up the call; HTTP over TCP carries the voice"
+      },
+      "answer": "B",
+      "explanation": "SIP is the signalling protocol: it invites the other party, rings, negotiates codecs and ends the call. The voice itself travels in RTP packets over UDP, which add sequence numbers and timestamps but never wait for retransmissions.",
+      "why": {
+        "A": "This swaps the roles of SIP and RTP.",
+        "B": "Correct: SIP for signalling, RTP over UDP for the media.",
+        "C": "SMTP is for email, and RTP normally runs over UDP, not TCP.",
+        "D": "HTTP over TCP would stall on losses, which live voice cannot tolerate."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "MIME encodes email attachments with base64. What does this Python code print?",
+      "code": "import base64\nprint(base64.b64encode(b\"Hi!\").decode(), len(base64.b64encode(bytes(300))))",
+      "lang": "python",
+      "options": {
+        "A": "SGkh 300",
+        "B": "SGkh== 400",
+        "C": "SGkh 400",
+        "D": "SGkh 600"
+      },
+      "answer": "C",
+      "explanation": "Base64 turns every 3 bytes into 4 text characters. 'Hi!' is exactly 3 bytes, so it becomes 4 characters, SGkh, with no padding. A 300-byte attachment has 100 groups of 3 bytes, giving 100 x 4 = 400 characters, about a third larger.",
+      "why": {
+        "A": "Base64 adds about one third; the size does not stay at 300.",
+        "B": "Padding = appears only when the input length is not a multiple of 3.",
+        "C": "Correct: 3 bytes give 4 characters, and 300 bytes give 400.",
+        "D": "Base64 is 4/3 the size, not double like hexadecimal."
+      },
+      "topic": "Application layer protocols"
+    },
+    {
+      "id": "s10-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "On a lossy mobile network, a page loaded over HTTP/2 freezes all its images whenever one TCP segment is lost. Why does moving the site to HTTP/3 reduce this problem?",
+      "options": {
+        "A": "HTTP/3 opens a new TCP connection per image, so each loss is isolated",
+        "B": "HTTP/3 disables encryption, so retransmissions travel much faster",
+        "C": "QUIC retransmits every packet twice, so losses never happen on mobile",
+        "D": "QUIC over UDP orders each stream on its own, so a loss stalls only its stream"
+      },
+      "answer": "D",
+      "explanation": "HTTP/2 multiplexes many streams over one TCP connection, but TCP delivers bytes strictly in order, so one lost segment holds back every stream (head-of-line blocking). HTTP/3 runs over QUIC on UDP, and QUIC tracks ordering per stream, so a loss delays only the stream that lost data. QUIC is always encrypted with TLS 1.3.",
+      "why": {
+        "A": "HTTP/3 does not use TCP at all, and one connection per image is HTTP/1.0 style.",
+        "B": "QUIC always encrypts; encryption is not what causes the freeze.",
+        "C": "QUIC still loses packets; it simply recovers each stream separately.",
+        "D": "Correct: per-stream ordering in QUIC removes TCP head-of-line blocking."
+      },
+      "topic": "Application layer protocols"
+    }
+  ]
+}

@@ -1,0 +1,1470 @@
+{
+  "course": "CN",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s01-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "How long is an IPv4 address, and roughly how many different IPv4 addresses exist in total?",
+      "options": {
+        "A": "32 bits, about 4.29 billion addresses",
+        "B": "32 bits, about 16.7 million addresses",
+        "C": "64 bits, about 18.4 quintillion addresses",
+        "D": "128 bits, about 4.29 billion addresses"
+      },
+      "answer": "A",
+      "explanation": "An IPv4 address has 4 octets of 8 bits each, so 4 x 8 = 32 bits. Each bit doubles the number of patterns, so there are 2^32 = 4,294,967,296 addresses, about 4.29 billion.",
+      "why": {
+        "A": "Correct: 4 octets x 8 bits = 32 bits, and 2^32 is about 4.29 billion.",
+        "B": "16.7 million is 2^24, the host count of one Class A network, not the whole IPv4 space.",
+        "C": "IPv4 is not 64 bits; 2^64 is the size of an IPv6 interface ID, not the IPv4 space.",
+        "D": "128 bits is the IPv6 address length, and it would give far more than 4.29 billion addresses."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "What is the octet value 236 written in 8-bit binary?",
+      "options": {
+        "A": "11011100",
+        "B": "11101100",
+        "C": "11101010",
+        "D": "11100110"
+      },
+      "answer": "B",
+      "explanation": "Subtract weights from the largest down: 236 - 128 = 108, 108 - 64 = 44, 44 - 32 = 12, 16 does not fit, 12 - 8 = 4, 4 - 4 = 0, then 2 and 1 do not fit. Bits: 1 1 1 0 1 1 0 0 = 11101100. Check: 128 + 64 + 32 + 8 + 4 = 236.",
+      "why": {
+        "A": "11011100 skips the 32 place and uses 16 instead, which is 220.",
+        "B": "Correct: 128 + 64 + 32 + 8 + 4 = 236.",
+        "C": "11101010 puts a 1 in the 2 place instead of the 4 place, which is 234.",
+        "D": "11100110 uses 4 + 2 instead of 8 + 4 for the last 12, which is 230."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A subnet mask octet is shown in binary as 10111011. What is its decimal value?",
+      "options": {
+        "A": "189",
+        "B": "219",
+        "C": "187",
+        "D": "171"
+      },
+      "answer": "C",
+      "explanation": "Write the weights 128 64 32 16 8 4 2 1 above the bits 1 0 1 1 1 0 1 1 and add the weights that have a 1: 128 + 32 + 16 + 8 + 2 + 1 = 187. Shortcut: 255 minus the 0 places (64 and 4) = 255 - 68 = 187.",
+      "why": {
+        "A": "189 is 10111101; it swaps the last two weights (4 instead of 2).",
+        "B": "219 is 11011011; it reads the second bit as 64 instead of 0.",
+        "C": "Correct: 128 + 32 + 16 + 8 + 2 + 1 = 187.",
+        "D": "171 is 10101011; it drops the 16 that the fourth bit stands for."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Using classful rules, which class does the address 223.5.5.5 belong to?",
+      "options": {
+        "A": "Class D",
+        "B": "Class B",
+        "C": "Class E",
+        "D": "Class C"
+      },
+      "answer": "D",
+      "explanation": "Only the first octet decides the class. Class C covers 192 to 223 (leading bits 110). 223 = 11011111 still starts with 110, so it is the last Class C value; Class D starts at 224 = 11100000.",
+      "why": {
+        "A": "Class D (multicast) starts at 224, one value above 223.",
+        "B": "Class B ends at 191; 223 is well past that boundary.",
+        "C": "Class E starts at 240; 223 starts with bits 110, not 1111.",
+        "D": "Correct: 223 is the last first-octet value of Class C (192 to 223)."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A student unplugs the network cable and runs ping 127.0.0.1. Replies still come back. Why?",
+      "options": {
+        "A": "127.0.0.0/8 is loopback, so the packets never leave the machine's own network stack",
+        "B": "127.0.0.1 is the default gateway that every network card answers for, even offline",
+        "C": "127.0.0.1 is a private Class A address that the nearest router answers from its cache",
+        "D": "127.0.0.1 is the limited broadcast address, so the machine answers its own broadcast"
+      },
+      "answer": "A",
+      "explanation": "The whole 127.0.0.0/8 block is reserved for loopback, meaning 'this machine'. Packets sent to 127.0.0.1 are turned around inside the operating system's TCP/IP stack and never reach the cable, so a reply proves the local stack works even with no network at all.",
+      "why": {
+        "A": "Correct: loopback traffic is handled inside the host, so no cable or router is needed.",
+        "B": "A default gateway is a router on the LAN; it is configured per network and is never 127.0.0.1.",
+        "C": "127.0.0.0/8 is not one of the private ranges (10/8, 172.16/12, 192.168/16), and no router is involved.",
+        "D": "The limited broadcast address is 255.255.255.255, not 127.0.0.1."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Which of these addresses is a private (RFC 1918) address?",
+      "options": {
+        "A": "172.32.14.3",
+        "B": "172.20.14.3",
+        "C": "192.169.14.3",
+        "D": "11.20.14.3"
+      },
+      "answer": "B",
+      "explanation": "The private ranges are 10.0.0.0/8, 172.16.0.0/12 (172.16.x.x to 172.31.x.x) and 192.168.0.0/16. 172.20 has a second octet between 16 and 31, so it is private. 172.32 is just outside, 192.169 is not 192.168, and 11.x is not 10.x.",
+      "why": {
+        "A": "172.16.0.0/12 ends at 172.31; 172.32 is a public address.",
+        "B": "Correct: 172.20 lies inside 172.16.0.0 to 172.31.255.255.",
+        "C": "Only 192.168.x.x is private; 192.169 is one value outside that block.",
+        "D": "Only 10.x.x.x is the private Class A block; 11.x.x.x is public."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A laptop on the office Wi-Fi shows the IP address 169.254.33.7 and cannot open any website. What most likely happened?",
+      "options": {
+        "A": "The router gave it a public address that the ISP has not activated yet",
+        "B": "It received a private Class B address from the DHCP server as normal",
+        "C": "It got no reply from a DHCP server, so it gave itself an APIPA address",
+        "D": "Its loopback interface was selected instead of the Wi-Fi interface"
+      },
+      "answer": "C",
+      "explanation": "169.254.0.0/16 is the APIPA (link-local) range. A computer picks an address from it by itself when it asks for an address and no DHCP server answers. It can talk only to other self-assigned hosts on the same link and has no gateway, so it cannot reach the Internet.",
+      "why": {
+        "A": "169.254.0.0/16 is not a public block handed out by an ISP; it is reserved for self-assignment.",
+        "B": "The private Class B block is 172.16.0.0/12; 169.254 is not in it and is not given by DHCP.",
+        "C": "Correct: 169.254.x.x is self-assigned when DHCP fails.",
+        "D": "Loopback is 127.0.0.0/8, not 169.254.0.0/16."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "How many usable host addresses does a /27 subnet provide?",
+      "options": {
+        "A": "32",
+        "B": "31",
+        "C": "62",
+        "D": "30"
+      },
+      "answer": "D",
+      "explanation": "A /27 leaves 32 - 27 = 5 host bits, so the block has 2^5 = 32 addresses. Two are reserved: the network address (host bits all 0) and the broadcast address (host bits all 1). Usable hosts = 32 - 2 = 30.",
+      "why": {
+        "A": "32 is the total block size; it forgets to remove the network and broadcast addresses.",
+        "B": "31 removes only one reserved address; both network and broadcast must go.",
+        "C": "62 is the host count of a /26 (6 host bits), one bit too many.",
+        "D": "Correct: 2^5 - 2 = 30."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "What is the /26 prefix written as a dotted-decimal subnet mask?",
+      "options": {
+        "A": "255.255.255.192",
+        "B": "255.255.255.224",
+        "C": "255.255.255.128",
+        "D": "255.255.255.64"
+      },
+      "answer": "A",
+      "explanation": "/26 means 26 ones: 8 + 8 + 8 in the first three octets and 2 ones in the last octet. 11000000 = 128 + 64 = 192, so the mask is 255.255.255.192.",
+      "why": {
+        "A": "Correct: two 1-bits in the last octet give 128 + 64 = 192.",
+        "B": "224 has three 1-bits, which is /27.",
+        "C": "128 has one 1-bit, which is /25.",
+        "D": "64 is the block size of a /26, not its mask; 01000000 is not even a valid mask octet."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A router interface is configured with the mask 255.255.248.0. What is the prefix length?",
+      "options": {
+        "A": "/29",
+        "B": "/21",
+        "C": "/20",
+        "D": "/11"
+      },
+      "answer": "B",
+      "explanation": "Count the 1-bits: 255 gives 8, the next 255 gives 8, and 248 = 11111000 gives 5. 8 + 8 + 5 = 21, so the prefix is /21.",
+      "why": {
+        "A": "/29 is the prefix when 248 appears in the LAST octet (255.255.255.248).",
+        "B": "Correct: 8 + 8 + 5 = 21 network bits.",
+        "C": "/20 would need 240 (four 1-bits) in the third octet, not 248.",
+        "D": "11 is the number of 0-bits (host bits), not the number of network bits."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "What is the network address of the host 192.168.5.130/25?",
+      "options": {
+        "A": "192.168.5.0",
+        "B": "192.168.5.129",
+        "C": "192.168.5.128",
+        "D": "192.168.5.127"
+      },
+      "answer": "C",
+      "explanation": "/25 has block size 128 in the last octet, so subnets start at .0 and .128. 130 is between 128 and 255, so the network address is 192.168.5.128. In binary: 130 = 10000010 AND 10000000 = 10000000 = 128.",
+      "why": {
+        "A": "192.168.5.0 is the network of the FIRST /25 (.0 to .127), which does not contain .130.",
+        "B": "192.168.5.129 is the first usable host, not the network address.",
+        "C": "Correct: 130 AND 128 = 128, the start of the second /25 block.",
+        "D": "192.168.5.127 is the broadcast address of the first /25."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "What is the broadcast address of the network 10.0.8.0/22?",
+      "options": {
+        "A": "10.0.8.255",
+        "B": "10.0.12.255",
+        "C": "10.0.11.254",
+        "D": "10.0.11.255"
+      },
+      "answer": "D",
+      "explanation": "/22 = 255.255.252.0, so the interesting octet is the third one with block size 256 - 252 = 4. The block starts at 8 and covers third-octet values 8, 9, 10, 11. The broadcast is the last address: 10.0.11.255.",
+      "why": {
+        "A": "10.0.8.255 treats the network like a /24; a /22 also spans 9, 10 and 11 in the third octet.",
+        "B": "10.0.12.0 is the start of the NEXT /22, so 10.0.12.255 is outside this network.",
+        "C": "10.0.11.254 is the last usable host; the broadcast is one higher.",
+        "D": "Correct: the block covers 10.0.8.0 to 10.0.11.255."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Under classful addressing, what is the default subnet mask of the address 150.10.4.1?",
+      "options": {
+        "A": "255.255.0.0",
+        "B": "255.0.0.0",
+        "C": "255.255.255.0",
+        "D": "255.255.240.0"
+      },
+      "answer": "A",
+      "explanation": "The first octet 150 lies in 128 to 191, so the address is Class B. Class B uses 16 network bits by default, which is 255.255.0.0 (/16).",
+      "why": {
+        "A": "Correct: 150 is Class B, whose default mask is /16.",
+        "B": "255.0.0.0 is the Class A default; Class A ends at 126.",
+        "C": "255.255.255.0 is the Class C default; Class C starts at 192.",
+        "D": "Classful default masks are only /8, /16 or /24; /20 is a CIDR choice."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "In the formula usable hosts = 2^h - 2, which two addresses are being removed?",
+      "options": {
+        "A": "The default gateway address and the DNS server address of that subnet",
+        "B": "The network address (host bits all 0) and the broadcast address (host bits all 1)",
+        "C": "The first subnet (subnet zero) and the last subnet (the all-ones subnet)",
+        "D": "The loopback address 127.0.0.1 and the limited broadcast 255.255.255.255"
+      },
+      "answer": "B",
+      "explanation": "Inside any subnet, the host-bit pattern of all 0s names the network and the pattern of all 1s is the broadcast address. Neither can be given to a device. With h host bits there are 2^h patterns, so 2^h - 2 are left for hosts.",
+      "why": {
+        "A": "A gateway and DNS server are ordinary hosts that use usable addresses; they are not subtracted.",
+        "B": "Correct: all-0s and all-1s host patterns are reserved in every subnet.",
+        "C": "Subnet zero and the all-ones subnet are about the SUBNET count (an old 2^n - 2 rule), not hosts.",
+        "D": "Loopback and limited broadcast are outside every normal subnet, so they are not part of 2^h."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This Python code works on the last octet of 192.168.10.77/26. What does it print?",
+      "code": "ip, mask = 77, 192\nprint(ip & mask, ip | (~mask & 255))",
+      "lang": "python",
+      "options": {
+        "A": "64 255",
+        "B": "77 127",
+        "C": "64 127",
+        "D": "192 255"
+      },
+      "answer": "C",
+      "explanation": "77 = 01001101 and 192 = 11000000. ip & mask keeps only the network bits: 01000000 = 64 (the network). ~mask & 255 = 00111111 = 63 (the host bits). ip | 63 sets every host bit to 1: 01111111 = 127 (the broadcast).",
+      "why": {
+        "A": "255 would be the broadcast of the whole /24; a /26 starting at .64 ends at .127.",
+        "B": "AND with the mask clears the host bits, so 77 cannot survive unchanged.",
+        "C": "Correct: AND gives the network (64) and OR with the inverted mask gives the broadcast (127).",
+        "D": "AND keeps the address bits where the mask is 1; it does not return the mask itself."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "The network 192.168.4.0/24 is divided into /29 subnets. Which address is the network address of one of these subnets?",
+      "options": {
+        "A": "192.168.4.44",
+        "B": "192.168.4.36",
+        "C": "192.168.4.50",
+        "D": "192.168.4.40"
+      },
+      "answer": "D",
+      "explanation": "/29 = 255.255.255.248, so the block size is 256 - 248 = 8. Every subnet starts at a multiple of 8: 0, 8, 16, 24, 32, 40, 48 ... 40 = 8 x 5 is a subnet start. 44, 36 and 50 are not multiples of 8.",
+      "why": {
+        "A": "44 is a multiple of 4 (a /30 boundary), but not of 8; it is a host inside 192.168.4.40/29.",
+        "B": "36 is a multiple of 4, not 8; it sits inside the subnet 192.168.4.32/29.",
+        "C": "50 is not a multiple of 8; it is a host inside 192.168.4.48/29.",
+        "D": "Correct: 40 is a multiple of the block size 8."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "The network 192.168.1.0/24 is split into equal /28 subnets. How many subnets are created?",
+      "options": {
+        "A": "16",
+        "B": "14",
+        "C": "28",
+        "D": "4"
+      },
+      "answer": "A",
+      "explanation": "Going from /24 to /28 borrows 28 - 24 = 4 bits. Each borrowed bit doubles the subnet count, so there are 2^4 = 16 subnets, each with 16 addresses (14 usable hosts).",
+      "why": {
+        "A": "Correct: 4 borrowed bits give 2^4 = 16 subnets.",
+        "B": "14 is the usable HOST count per /28, or the old rule that discarded two subnets; modern CIDR uses all 16.",
+        "C": "28 is the prefix length, not a count of subnets.",
+        "D": "4 is the number of borrowed bits; the subnet count is 2 to that power."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "What main problem did CIDR solve compared with classful addressing?",
+      "options": {
+        "A": "Classful addresses could not be written in binary, so routers could not read them at all",
+        "B": "Networks were stuck at /8, /16 or /24 sizes, wasting addresses; CIDR allows any prefix length",
+        "C": "Classful addressing had no broadcast address, so CIDR added one to every network",
+        "D": "Private addresses could not reach the Internet, so CIDR made 10.0.0.0/8 public"
+      },
+      "answer": "B",
+      "explanation": "With classes, an organisation that needed 300 hosts was too big for a Class C (254) and had to take a Class B (65,534), wasting most of it. CIDR lets the prefix be any length, so it can get a /23 (510 hosts). CIDR also makes VLSM and route summarisation possible.",
+      "why": {
+        "A": "Every IPv4 address is 32 bits of binary; dotted decimal is just a way to write it.",
+        "B": "Correct: CIDR removed the fixed class sizes so blocks can match real needs.",
+        "C": "Classful networks already had network and broadcast addresses.",
+        "D": "Private addresses still need NAT; CIDR did not change which ranges are private."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print?",
+      "code": "import ipaddress\nn = ipaddress.ip_network(\"192.168.10.0/26\")\nprint(n.num_addresses, len(list(n.hosts())))",
+      "lang": "python",
+      "options": {
+        "A": "62 62",
+        "B": "64 64",
+        "C": "64 62",
+        "D": "62 60"
+      },
+      "answer": "C",
+      "explanation": "A /26 has 32 - 26 = 6 host bits, so num_addresses is 2^6 = 64. hosts() lists only the usable addresses, leaving out the network (.0) and broadcast (.63) addresses, so it has 64 - 2 = 62 entries.",
+      "why": {
+        "A": "num_addresses counts every address in the block, including network and broadcast.",
+        "B": "hosts() skips the network and broadcast addresses, so it cannot return all 64.",
+        "C": "Correct: 64 addresses in total, 62 of them usable hosts.",
+        "D": "The 2 reserved addresses are removed only once, not twice."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A video server sends one stream to the destination 239.1.1.5 so that every subscribed receiver gets it. What kind of address is 239.1.1.5?",
+      "options": {
+        "A": "A Class E experimental address",
+        "B": "A directed broadcast address",
+        "C": "A private Class C host address",
+        "D": "A Class D multicast address"
+      },
+      "answer": "D",
+      "explanation": "The first octet 239 lies in 224 to 239 (leading bits 1110), which is Class D. Class D addresses are multicast group addresses: one packet is delivered to every host that has joined the group.",
+      "why": {
+        "A": "Class E starts at 240; 239 is the last Class D value.",
+        "B": "A directed broadcast has all host bits set to 1 in a normal subnet, and reaches every host there, not only subscribers.",
+        "C": "Private Class C addresses are 192.168.x.x; 239 is not even in Class C.",
+        "D": "Correct: 224 to 239 is Class D, used for multicast groups."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "What is the usable host range of the subnet that contains 172.18.9.100/27?",
+      "options": {
+        "A": "172.18.9.97 to 172.18.9.126",
+        "B": "172.18.9.96 to 172.18.9.127",
+        "C": "172.18.9.97 to 172.18.9.127",
+        "D": "172.18.9.101 to 172.18.9.130"
+      },
+      "answer": "A",
+      "explanation": "/27 has block size 32: subnets start at 0, 32, 64, 96, 128 ... 100 lies in 96 to 127. The network is .96 and the broadcast is .127, so the usable hosts are .97 to .126 (30 hosts).",
+      "why": {
+        "A": "Correct: network .96 and broadcast .127 are excluded, leaving .97 to .126.",
+        "B": "This is the whole block; .96 (network) and .127 (broadcast) cannot be given to hosts.",
+        "C": ".127 is the broadcast address, so it cannot be the last usable host.",
+        "D": "Subnets start at multiples of 32, not at the host's own address."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A department has 60 PCs today and expects 25% growth, so the subnet must hold 75 hosts. Which prefix is the longest (smallest block) that fits?",
+      "options": {
+        "A": "/26",
+        "B": "/25",
+        "C": "/24",
+        "D": "/27"
+      },
+      "answer": "B",
+      "explanation": "Find the smallest h with 2^h - 2 >= 75. h = 6 gives 62 (too few); h = 7 gives 126 (enough). Prefix = 32 - 7 = /25.",
+      "why": {
+        "A": "/26 gives 62 hosts: enough for today's 60 but not for 75.",
+        "B": "Correct: /25 gives 126 usable hosts, the smallest block holding 75.",
+        "C": "/24 (254 hosts) fits but is not the longest prefix that works.",
+        "D": "/27 gives only 30 usable hosts."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Host A is 192.168.1.60/26 and Host B is 192.168.1.70/26, on the same switch. Can they talk directly without a router?",
+      "options": {
+        "A": "Yes: both addresses start with 192.168.1, so they share a network",
+        "B": "Yes: they are on the same switch, so the mask does not matter",
+        "C": "No: A is in 192.168.1.0/26 and B is in 192.168.1.64/26",
+        "D": "No: 192.168.1.60 is the broadcast address of its /26 subnet"
+      },
+      "answer": "C",
+      "explanation": "/26 has block size 64, so the subnets are .0-.63, .64-.127, .128-.191, .192-.255. 60 is in .0/26 and 70 is in .64/26. Each host decides 'local or remote' using its own mask, so A sees B as remote and sends to its gateway.",
+      "why": {
+        "A": "With a /26 the network part is 26 bits, not 24; the first three octets alone do not decide it.",
+        "B": "Hosts use the IP and mask to decide where to send; being on one switch does not make them one IP subnet.",
+        "C": "Correct: 60 and 70 fall in different /26 blocks (.0 and .64).",
+        "D": "The broadcast of 192.168.1.0/26 is .63, not .60."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "172.16.0.0/16 must be split into at least 20 subnets, each as large as possible. Which subnet mask should be used?",
+      "options": {
+        "A": "255.255.240.0",
+        "B": "255.255.252.0",
+        "C": "255.255.255.224",
+        "D": "255.255.248.0"
+      },
+      "answer": "D",
+      "explanation": "Borrow the fewest bits b with 2^b >= 20: b = 4 gives 16 (too few), b = 5 gives 32. New prefix = 16 + 5 = /21 = 255.255.248.0, with 2^11 - 2 = 2046 hosts per subnet.",
+      "why": {
+        "A": "/20 (255.255.240.0) gives only 2^4 = 16 subnets, fewer than 20.",
+        "B": "/22 gives 64 subnets but smaller ones (1022 hosts); it borrows more bits than needed.",
+        "C": "This borrows bits in the last octet as if the network were a /24, giving tiny subnets.",
+        "D": "Correct: 5 borrowed bits give 32 subnets of 2046 hosts each."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "import ipaddress\nnets = list(ipaddress.ip_network(\"10.0.0.0/24\").subnets(new_prefix=27))\nprint(len(nets), nets[2])",
+      "lang": "python",
+      "options": {
+        "A": "8 10.0.0.64/27",
+        "B": "8 10.0.0.96/27",
+        "C": "3 10.0.0.64/27",
+        "D": "8 10.0.0.32/27"
+      },
+      "answer": "A",
+      "explanation": "From /24 to /27 borrows 3 bits, so there are 2^3 = 8 subnets with block size 32: 10.0.0.0, .32, .64, .96 ... Lists start at index 0, so nets[2] is the third subnet, 10.0.0.64/27.",
+      "why": {
+        "A": "Correct: 8 subnets, and index 2 is the third one, 10.0.0.64/27.",
+        "B": "10.0.0.96/27 is nets[3]; the index counts from 0.",
+        "C": "3 is the number of borrowed bits; the subnet count is 2^3 = 8.",
+        "D": "10.0.0.32/27 is nets[1], the second subnet."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A technician gives a PC the address 192.168.3.63 with mask 255.255.255.192 and gateway 192.168.3.1. The PC cannot communicate. What is wrong?",
+      "options": {
+        "A": "192.168.3.63 is the network address of 192.168.3.0/26",
+        "B": "192.168.3.63 is the broadcast address of 192.168.3.0/26",
+        "C": "The gateway 192.168.3.1 is outside the PC's /26 subnet",
+        "D": "255.255.255.192 is not a valid mask for a 192.168 address"
+      },
+      "answer": "B",
+      "explanation": "255.255.255.192 is /26 with block size 64. The first subnet runs from .0 to .63, so .63 has all six host bits set to 1: it is the broadcast address and cannot be assigned to a host. The gateway .1 is in the same subnet and the mask is valid.",
+      "why": {
+        "A": "The network address of that subnet is .0, the first address, not .63.",
+        "B": "Correct: .63 is the last address of the .0 to .63 block, the broadcast.",
+        "C": ".1 lies inside .0 to .63, so the gateway is in the PC's subnet.",
+        "D": "CIDR allows any valid mask on any address; 192 is a valid mask octet."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "What is the last usable host address of the network 10.10.96.0/19?",
+      "options": {
+        "A": "10.10.127.255",
+        "B": "10.10.111.254",
+        "C": "10.10.127.254",
+        "D": "10.10.96.254"
+      },
+      "answer": "C",
+      "explanation": "/19 = 255.255.224.0, so the block size is 32 in the third octet. 96 is a multiple of 32, so the block covers third-octet values 96 to 127. The broadcast is 10.10.127.255 and the last usable host is one less: 10.10.127.254.",
+      "why": {
+        "A": "10.10.127.255 is the broadcast address, which hosts cannot use.",
+        "B": "10.10.111.254 would be right for a /20 (block 16), not a /19 (block 32).",
+        "C": "Correct: the broadcast is 10.10.127.255, so the last host is .254.",
+        "D": "This treats the network as a /24; a /19 spans 32 values in the third octet."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Campus Wi-Fi uses one subnet, 10.50.0.0/21. How many usable host addresses does it provide?",
+      "options": {
+        "A": "2048",
+        "B": "2047",
+        "C": "1022",
+        "D": "2046"
+      },
+      "answer": "D",
+      "explanation": "/21 leaves 32 - 21 = 11 host bits. 2^11 = 2048 addresses, minus the network and broadcast addresses = 2046 usable hosts.",
+      "why": {
+        "A": "2048 is the total block; network and broadcast cannot be given to devices.",
+        "B": "2047 removes only one reserved address instead of two.",
+        "C": "1022 is 2^10 - 2, the host count of a /22.",
+        "D": "Correct: 2^11 - 2 = 2046."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Using VLSM on 192.168.30.0/24, an admin allocates subnets for 100, 25 and 10 hosts, largest first, starting at .0. Which subnet does the 10-host LAN get?",
+      "options": {
+        "A": "192.168.30.160/28",
+        "B": "192.168.30.160/27",
+        "C": "192.168.30.152/28",
+        "D": "192.168.30.128/28"
+      },
+      "answer": "A",
+      "explanation": "100 hosts need /25 (126 hosts): 192.168.30.0/25, next free .128. 25 hosts need /27 (30 hosts): 192.168.30.128/27, next free .160. 10 hosts need /28 (14 hosts): 192.168.30.160/28. 160 is a multiple of 16, so it is a valid /28 start.",
+      "why": {
+        "A": "Correct: after .0/25 and .128/27, the next free /28 starts at .160.",
+        "B": "A /27 gives 30 hosts; the smallest block for 10 hosts is a /28 (14 hosts).",
+        "C": "152 is not a multiple of 16, so it cannot start a /28, and it overlaps the /27.",
+        "D": ".128 is already used by the 25-host /27 subnet."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A router has routes to 172.20.8.0/24 through 172.20.15.0/24 (eight contiguous networks). What single summary route covers exactly these eight?",
+      "options": {
+        "A": "172.20.8.0/22",
+        "B": "172.20.8.0/21",
+        "C": "172.20.0.0/20",
+        "D": "172.20.8.0/16"
+      },
+      "answer": "B",
+      "explanation": "Eight /24s are 2^3 networks, so 3 bits are given back: /24 becomes /21. Check alignment: a /21 has block size 8 in the third octet and 8 is a multiple of 8, so 172.20.8.0/21 covers exactly 8 to 15.",
+      "why": {
+        "A": "A /22 covers only four /24s (8 to 11), leaving 12 to 15 out.",
+        "B": "Correct: 8 = 00001000 and 15 = 00001111 share the first 5 bits, so 16 + 5 = /21.",
+        "C": "172.20.0.0/20 covers 0 to 15, sixteen networks, not exactly these eight.",
+        "D": "/16 covers the whole 172.20.x.x range, far more than the eight networks."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "For the network 172.16.0.0/21, what is the block size, and in which octet does it apply?",
+      "options": {
+        "A": "8, in the fourth octet",
+        "B": "16, in the third octet",
+        "C": "8, in the third octet",
+        "D": "2048, in the fourth octet"
+      },
+      "answer": "C",
+      "explanation": "/21 = 255.255.248.0. The interesting octet (neither 255 nor 0) is the third, with value 248. Block size = 256 - 248 = 8, so subnets are 172.16.0.0, 172.16.8.0, 172.16.16.0 ...",
+      "why": {
+        "A": "The fourth octet of a /21 mask is 0, so all of it is host bits; the steps happen in the third octet.",
+        "B": "16 is the block size of a /20 (240); a /21 has one more network bit, so the block halves to 8.",
+        "C": "Correct: 256 - 248 = 8, counted in the third octet.",
+        "D": "2048 is the total number of addresses, not the step in one octet."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "import ipaddress\nn = ipaddress.ip_network(\"10.0.0.0/20\")\nprint(n.netmask, n.hostmask)",
+      "lang": "python",
+      "options": {
+        "A": "255.255.240.0 0.0.0.255",
+        "B": "255.255.255.240 0.0.0.15",
+        "C": "255.255.248.0 0.0.7.255",
+        "D": "255.255.240.0 0.0.15.255"
+      },
+      "answer": "D",
+      "explanation": "/20 has 20 ones: 255.255.240.0 (240 = 11110000). The hostmask is the inverse, with 1s in the 12 host bits: the third octet 00001111 = 15 and the fourth 11111111 = 255, so 0.0.15.255.",
+      "why": {
+        "A": "The last four bits of the third octet are host bits too, so the hostmask third octet is 15, not 0.",
+        "B": "This puts the 240 in the last octet, which is /28, not /20.",
+        "C": "255.255.248.0 and 0.0.7.255 belong to a /21, one bit longer.",
+        "D": "Correct: the netmask is 255.255.240.0 and its inverse is 0.0.15.255."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "import ipaddress\ntry:\n    print(ipaddress.ip_network(\"192.168.1.77/26\"))\nexcept ValueError:\n    print(\"ValueError\")",
+      "lang": "python",
+      "options": {
+        "A": "ValueError",
+        "B": "192.168.1.64/26",
+        "C": "192.168.1.77/26",
+        "D": "192.168.1.0/26"
+      },
+      "answer": "A",
+      "explanation": "ip_network expects a network address, with all host bits 0. In 192.168.1.77/26 the host bits are not 0 (the network would be .64), so in strict mode (the default) it raises ValueError. ip_interface, or strict=False, would accept a host address.",
+      "why": {
+        "A": "Correct: host bits are set, so strict mode raises ValueError.",
+        "B": "192.168.1.64/26 is what you get with strict=False or ip_interface(...).network, not with the default call.",
+        "C": "ip_network does not store a host address as a network; it rejects it.",
+        "D": ".0 is the start of the first /26; .77 belongs to the .64 block anyway."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "172.20.0.0/16 is divided into /23 subnets. How many subnets are there, and how many usable hosts does each have?",
+      "options": {
+        "A": "128 subnets, 512 hosts each",
+        "B": "128 subnets, 510 hosts each",
+        "C": "64 subnets, 1022 hosts each",
+        "D": "7 subnets, 510 hosts each"
+      },
+      "answer": "B",
+      "explanation": "/16 to /23 borrows 7 bits: 2^7 = 128 subnets. Each /23 has 32 - 23 = 9 host bits: 2^9 - 2 = 510 usable hosts.",
+      "why": {
+        "A": "512 is the block size; network and broadcast must be removed.",
+        "B": "Correct: 2^7 = 128 subnets and 2^9 - 2 = 510 hosts.",
+        "C": "64 subnets of 1022 hosts is a /22, one bit shorter.",
+        "D": "7 is the number of borrowed bits; the subnet count is 2^7."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Which of these addresses can be assigned to a host in the network 10.10.20.0/22?",
+      "options": {
+        "A": "10.10.20.0",
+        "B": "10.10.23.255",
+        "C": "10.10.22.255",
+        "D": "10.10.24.1"
+      },
+      "answer": "C",
+      "explanation": "/22 has block size 4 in the third octet, so 10.10.20.0/22 covers 10.10.20.0 to 10.10.23.255. Only the first address (.20.0, network) and the last (.23.255, broadcast) are reserved. 10.10.22.255 is in the middle, so it is an ordinary host even though it ends in 255.",
+      "why": {
+        "A": "10.10.20.0 is the network address of the /22.",
+        "B": "10.10.23.255 is the broadcast address of the /22.",
+        "C": "Correct: 10.10.22.255 is inside the block and is neither the first nor the last address.",
+        "D": "10.10.24.0 starts the next /22, so 10.10.24.1 is outside this network."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Which of these is NOT a valid subnet mask?",
+      "options": {
+        "A": "255.255.252.0",
+        "B": "255.255.255.248",
+        "C": "255.254.0.0",
+        "D": "255.255.250.0"
+      },
+      "answer": "D",
+      "explanation": "A mask must be a run of 1s followed by a run of 0s. 250 = 11111010 has a 0 between 1s, so 255.255.250.0 is invalid. 252 = 11111100 (/22), 248 = 11111000 (/29) and 254 = 11111110 (/15) are all contiguous.",
+      "why": {
+        "A": "252 = 11111100 is contiguous; this is a valid /22 mask.",
+        "B": "248 = 11111000 is contiguous; this is a valid /29 mask.",
+        "C": "254 = 11111110 is contiguous; this is a valid /15 mask.",
+        "D": "Correct: 250 = 11111010 breaks the run of 1s."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "What is the broadcast address of the network that contains 10.37.90.1/12?",
+      "options": {
+        "A": "10.47.255.255",
+        "B": "10.37.255.255",
+        "C": "10.31.255.255",
+        "D": "10.47.255.254"
+      },
+      "answer": "A",
+      "explanation": "/12 = 255.240.0.0, so the interesting octet is the second, with block size 256 - 240 = 16. Blocks in the second octet: 0, 16, 32, 48 ... 37 lies in 32 to 47. The network is 10.32.0.0 and the broadcast is 10.47.255.255.",
+      "why": {
+        "A": "Correct: the block runs from 10.32.0.0 to 10.47.255.255.",
+        "B": "This treats the network as a /16; a /12 spans 16 values in the second octet.",
+        "C": "10.31.255.255 is the broadcast of the PREVIOUS block (10.16.0.0/12).",
+        "D": "10.47.255.254 is the last usable host, not the broadcast."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "import ipaddress\na = ipaddress.ip_address(\"192.168.1.130\")\nprint(a in ipaddress.ip_network(\"192.168.1.64/26\"), a in ipaddress.ip_network(\"192.168.1.128/25\"))",
+      "lang": "python",
+      "options": {
+        "A": "True True",
+        "B": "False True",
+        "C": "True False",
+        "D": "False False"
+      },
+      "answer": "B",
+      "explanation": "192.168.1.64/26 covers .64 to .127, so .130 is not in it (False). 192.168.1.128/25 covers .128 to .255, so .130 is in it (True).",
+      "why": {
+        "A": "The /26 block starting at .64 ends at .127, so .130 is not in it.",
+        "B": "Correct: .130 is outside .64-.127 but inside .128-.255.",
+        "C": "This reverses the two results; .130 is past the end of the /26.",
+        "D": ".130 lies between .128 and .255, so it is inside the /25."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "10.0.0.0/24 is divided with VLSM, largest first from .0, for LANs of 50, 50, 25 and 10 hosts. How many addresses of the /24 are left unallocated?",
+      "options": {
+        "A": "121",
+        "B": "76",
+        "C": "80",
+        "D": "96"
+      },
+      "answer": "C",
+      "explanation": "50 hosts need /26 (64 addresses) each: .0/26 and .64/26. 25 hosts need /27 (32): .128/27. 10 hosts need /28 (16): .160/28. Used = 64 + 64 + 32 + 16 = 176, so 256 - 176 = 80 addresses are free (.176 to .255).",
+      "why": {
+        "A": "121 subtracts the host counts (50 + 50 + 25 + 10), but each LAN takes a whole power-of-two block.",
+        "B": "76 wrongly removes 4 more addresses for network and broadcast; free space has no subnets yet.",
+        "C": "Correct: blocks of 64 + 64 + 32 + 16 = 176 are used, leaving 80.",
+        "D": "96 forgets one of the subnets; all four blocks must be counted."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt2-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Two PCs use the gateway 10.1.1.30. PC1 is 10.1.1.20/28 and PC2 is 10.1.1.40/28. Which PC is misconfigured?",
+      "options": {
+        "A": "PC1, because 10.1.1.20 is in 10.1.1.0/28 but the gateway is in 10.1.1.16/28",
+        "B": "Neither, because all three addresses are inside the network 10.1.1.0/24",
+        "C": "Both, because a gateway must always use the first usable address, .1",
+        "D": "PC2, because 10.1.1.40 is in 10.1.1.32/28 but the gateway is in 10.1.1.16/28"
+      },
+      "answer": "D",
+      "explanation": "/28 has block size 16: .0-.15, .16-.31, .32-.47 ... The gateway .30 and PC1 (.20) are both in .16/28. PC2 (.40) is in .32/28, so its gateway is not on its own subnet and it cannot reach it.",
+      "why": {
+        "A": ".20 is in the .16 to .31 block, the same block as the gateway .30.",
+        "B": "Hosts use their own /28 mask, not /24, to decide what is local.",
+        "C": "Any usable address in the subnet can be the gateway; .1 is only a habit.",
+        "D": "Correct: .40 is in the .32 block, while the gateway .30 is in the .16 block."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A host is 10.130.77.200 with mask 255.255.248.0. What is the broadcast address of its subnet, and how many usable hosts does that subnet have?",
+      "options": {
+        "A": "10.130.79.255, 2046 hosts",
+        "B": "10.130.77.255, 254 hosts",
+        "C": "10.130.79.255, 2048 hosts",
+        "D": "10.130.72.255, 2046 hosts"
+      },
+      "answer": "A",
+      "explanation": "248 in the third octet gives block size 8 and prefix /21. Blocks: 72, 80 ... 77 lies in 72 to 79, so the broadcast is 10.130.79.255. Host bits = 11, so 2^11 - 2 = 2046 usable hosts.",
+      "why": {
+        "A": "Correct: the block is 72 to 79 in the third octet, with 2^11 - 2 = 2046 hosts.",
+        "B": "This treats the mask as a /24 and ignores the 3 host bits in the third octet.",
+        "C": "2048 is the block size; the network and broadcast addresses are not usable.",
+        "D": "This keeps the third octet at 72; the 3 host bits in the third octet must also be 1, giving 79."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "From 172.16.0.0/16 an engineer needs at least 40 subnets, each with at least 1000 usable hosts. Which prefix meets both needs?",
+      "options": {
+        "A": "/21",
+        "B": "/22",
+        "C": "/23",
+        "D": "/26"
+      },
+      "answer": "B",
+      "explanation": "40 subnets need b bits with 2^b >= 40: b = 6 (64 subnets), so the prefix is at least /22. A /22 has 10 host bits: 2^10 - 2 = 1022 >= 1000. A /21 gives only 32 subnets and a /23 only 510 hosts, so /22 is the one prefix that meets both.",
+      "why": {
+        "A": "/21 gives 2046 hosts but only 2^5 = 32 subnets, fewer than 40.",
+        "B": "Correct: /22 gives 64 subnets of 1022 hosts each.",
+        "C": "/23 gives 128 subnets but only 510 hosts each, fewer than 1000.",
+        "D": "/26 gives 62 hosts per subnet; it reads 40 subnets as a last-octet split."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A /24 network must be divided into equal subnets that each hold at least 25 hosts. What is the largest number of subnets possible?",
+      "options": {
+        "A": "10",
+        "B": "4",
+        "C": "8",
+        "D": "9"
+      },
+      "answer": "C",
+      "explanation": "25 hosts need 2^h - 2 >= 25, so h = 5 (30 hosts) and the prefix is /27. A /24 holds 256 / 32 = 8 blocks of 32, so 8 subnets.",
+      "why": {
+        "A": "256 / 25 ignores that subnets must be power-of-two blocks (and lose 2 addresses each).",
+        "B": "4 subnets means /26 blocks of 64, larger than needed.",
+        "C": "Correct: each subnet is a /27 block of 32, and 256 / 32 = 8.",
+        "D": "Subnet counts in equal subnetting are powers of 2; 9 is not possible."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "import ipaddress\ni = ipaddress.ip_interface(\"172.16.200.9/18\")\nprint(i.network, i.network.broadcast_address)",
+      "lang": "python",
+      "options": {
+        "A": "172.16.200.0/18 172.16.200.255",
+        "B": "172.16.128.0/18 172.16.191.255",
+        "C": "172.16.192.0/18 172.16.223.255",
+        "D": "172.16.192.0/18 172.16.255.255"
+      },
+      "answer": "D",
+      "explanation": "/18 = 255.255.192.0, block size 64 in the third octet: 0, 64, 128, 192. 200 lies in 192 to 255, so the network is 172.16.192.0/18 and the broadcast is 172.16.255.255. ip_interface accepts a host address and .network gives its network.",
+      "why": {
+        "A": "This zeroes only the last octet, as if the prefix were /24.",
+        "B": "172.16.128.0/18 is the previous block (128-191), which does not contain 200.",
+        "C": "223 would be the end of a /19 block (192-223); a /18 block is 64 wide.",
+        "D": "Correct: 200 falls in the 192-255 block of a /18."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "By the formula 2^h - 2, a /31 should have 0 usable hosts, yet /31 subnets are used on links between two routers. Why does this work?",
+      "options": {
+        "A": "A point-to-point link needs no network or broadcast address, so RFC 3021 lets both be used",
+        "B": "Routers ignore the subnet mask, so any prefix length gives every address to the interfaces",
+        "C": "A /31 actually has 4 addresses, so 2 remain after network and broadcast are removed",
+        "D": "Each router borrows the broadcast address of the other router's LAN subnet instead"
+      },
+      "answer": "A",
+      "explanation": "A /31 has 2^1 = 2 addresses. On a link with exactly two ends, nothing needs to be broadcast to 'everyone else' and the subnet never needs to be named by a host, so RFC 3021 allows both addresses to be assigned, one to each router. Ordinary LANs still use 2^h - 2.",
+      "why": {
+        "A": "Correct: with only two endpoints, the reserved network and broadcast roles are not needed.",
+        "B": "Routers do use the mask to decide which addresses are on the link.",
+        "C": "A /31 has 2^1 = 2 addresses, not 4; 4 is a /30.",
+        "D": "Each link has its own addresses; borrowing another subnet's broadcast is not a real mechanism."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A router must advertise 172.16.3.0/24, 172.16.4.0/24, 172.16.5.0/24 and 172.16.6.0/24 with ONE route. What is the smallest single summary that covers all four?",
+      "options": {
+        "A": "172.16.3.0/22",
+        "B": "172.16.0.0/21",
+        "C": "172.16.0.0/22",
+        "D": "172.16.4.0/22"
+      },
+      "answer": "B",
+      "explanation": "Write the third octets in binary: 3 = 00000011, 4 = 00000100, 5 = 00000101, 6 = 00000110. They share only the first 5 bits (00000), so the summary is 16 + 5 = /21: 172.16.0.0/21, covering 0 to 7. A /22 cannot work because 3 and 4 fall in different /22 blocks (0-3 and 4-7).",
+      "why": {
+        "A": "3 is not a multiple of 4, so 172.16.3.0 cannot start a /22 block.",
+        "B": "Correct: the common prefix is 21 bits, giving 172.16.0.0/21 (0 to 7).",
+        "C": "172.16.0.0/22 covers 0 to 3 and misses 4, 5 and 6.",
+        "D": "172.16.4.0/22 covers 4 to 7 and misses 3."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A neighbour advertises the summary route 192.168.32.0/21. Which network is NOT covered by this route?",
+      "options": {
+        "A": "192.168.39.0/24",
+        "B": "192.168.32.128/25",
+        "C": "192.168.40.0/24",
+        "D": "192.168.36.0/22"
+      },
+      "answer": "C",
+      "explanation": "/21 has block size 8 in the third octet, so 192.168.32.0/21 covers third-octet values 32 to 39. 192.168.40.0 is the start of the next /21 block, so it is not covered. The other three lie inside 32 to 39.",
+      "why": {
+        "A": "39 is the last third-octet value inside 32-39, so it is covered.",
+        "B": "192.168.32.128/25 is half of 192.168.32.0/24, which is inside the summary.",
+        "C": "Correct: 40 is outside the 32-39 range of the /21.",
+        "D": "192.168.36.0/22 covers 36-39, the upper half of the /21."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "An address plan for 10.0.0.0/24 lists four subnets: 10.0.0.0/25, 10.0.0.96/27, 10.0.0.128/26 and 10.0.0.192/26. What is wrong with it?",
+      "options": {
+        "A": "10.0.0.128/26 overlaps 10.0.0.192/26, which starts inside the .128 block",
+        "B": "10.0.0.96/27 is invalid because 96 is not a multiple of 32",
+        "C": "The plan leaves .128 to .255 unused, wasting half of the /24",
+        "D": "10.0.0.96/27 overlaps 10.0.0.0/25, which already covers .0 to .127"
+      },
+      "answer": "D",
+      "explanation": "10.0.0.0/25 spans .0 to .127. 10.0.0.96/27 spans .96 to .127, which is inside that range, so two subnets would share addresses. 10.0.0.128/26 (.128-.191) and 10.0.0.192/26 (.192-.255) sit side by side, and 96 = 32 x 3 is a valid /27 start.",
+      "why": {
+        "A": ".128/26 ends at .191, and .192/26 starts right after, so they do not overlap.",
+        "B": "96 = 3 x 32, so 10.0.0.96 is a correct /27 boundary; the issue is overlap, not alignment.",
+        "C": ".128 to .255 is used by the two /26 subnets.",
+        "D": "Correct: .96 to .127 lies inside the /25's range .0 to .127."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code print?",
+      "code": "import ipaddress\nnets = [ipaddress.ip_network(f\"192.168.{i}.0/24\") for i in range(2, 6)]\nprint(*ipaddress.collapse_addresses(nets), sep=\", \")",
+      "lang": "python",
+      "options": {
+        "A": "192.168.2.0/23, 192.168.4.0/23",
+        "B": "192.168.2.0/22",
+        "C": "192.168.0.0/21",
+        "D": "192.168.2.0/24, 192.168.4.0/22"
+      },
+      "answer": "A",
+      "explanation": "range(2, 6) gives the networks 2, 3, 4 and 5. collapse_addresses merges them into the fewest exact blocks. 2-3 form a valid /23 (2 is a multiple of 2) and 4-5 form another /23. They cannot become one /22, because a /22 must start at a multiple of 4 (0-3 or 4-7).",
+      "why": {
+        "A": "Correct: 2-3 and 4-5 are two aligned /23 blocks.",
+        "B": "2 is not a multiple of 4, so 192.168.2.0 cannot start a /22.",
+        "C": "collapse_addresses merges exactly; a /21 would add networks 0, 1, 6 and 7 that were not in the list.",
+        "D": "A /22 at 4 would cover 4-7, but 6 and 7 are not in the list."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "The Class B network 172.16.0.0 is subnetted with the mask 255.255.255.224. Compared with its classful /16, how many subnets are there, and how many usable hosts are in each?",
+      "options": {
+        "A": "8 subnets, 30 hosts each",
+        "B": "2048 subnets, 30 hosts each",
+        "C": "2048 subnets, 32 hosts each",
+        "D": "1024 subnets, 62 hosts each"
+      },
+      "answer": "B",
+      "explanation": "255.255.255.224 is /27. From /16 to /27 borrows 11 bits: 2^11 = 2048 subnets. Host bits = 5: 2^5 - 2 = 30 usable hosts each.",
+      "why": {
+        "A": "8 subnets counts only the 3 bits in the last octet, as if the network were a /24.",
+        "B": "Correct: 11 borrowed bits give 2048 subnets of 30 hosts.",
+        "C": "32 is the block size; network and broadcast must be removed.",
+        "D": "1024 subnets of 62 hosts is a /26, one bit shorter."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Which of these is a valid network address for a /22 subnet?",
+      "options": {
+        "A": "172.16.54.0/22",
+        "B": "172.16.50.0/22",
+        "C": "172.16.52.0/22",
+        "D": "172.16.57.0/22"
+      },
+      "answer": "C",
+      "explanation": "A /22 has block size 4 in the third octet, so its network address must have a third octet that is a multiple of 4 and a fourth octet of 0. 52 = 4 x 13 qualifies. 54, 50 and 57 are not multiples of 4, so they are addresses inside other /22 blocks.",
+      "why": {
+        "A": "54 is even but not a multiple of 4; it lies inside 172.16.52.0/22.",
+        "B": "50 is a multiple of 2 (a /23 boundary), not of 4; it lies inside 172.16.48.0/22.",
+        "C": "Correct: 52 is a multiple of 4, so it starts a /22 block (52 to 55).",
+        "D": "57 is odd; it lies inside 172.16.56.0/22."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "This C code (32-bit unsigned int) computes values for 192.168.10.200/27. What does it print?",
+      "code": "unsigned int ip = (192u << 24) | (168u << 16) | (10u << 8) | 200u;\nint prefix = 27;\nunsigned int mask = 0xFFFFFFFFu << (32 - prefix);\nunsigned int net = ip & mask, bc = net | ~mask;\nprintf(\"%u %u\", net & 255, bc & 255);",
+      "lang": "c",
+      "options": {
+        "A": "200 231",
+        "B": "192 255",
+        "C": "224 255",
+        "D": "192 223"
+      },
+      "answer": "D",
+      "explanation": "The mask has 27 ones, so its last octet is 11100000 = 224. net = ip & mask: 200 = 11001000 AND 11100000 = 11000000 = 192. ~mask has 1s in the 5 host bits, so bc = net | 31 = 192 + 31 = 223. & 255 keeps only the last octet.",
+      "why": {
+        "A": "200 is the host itself; AND with the mask clears its host bits, and 231 is 200 + 31.",
+        "B": "255 is the broadcast of a /24; a /27 block of 32 ends at 223.",
+        "C": "224 is the mask's last octet, not the network address.",
+        "D": "Correct: the network ends in 192 and the broadcast ends in 192 + 31 = 223."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A student writes this Python helper for usable hosts. What does it print?",
+      "code": "def usable(prefix):\n    return 2 ** (32 - prefix) - 2\nprint(usable(30), usable(31), usable(32))",
+      "lang": "python",
+      "options": {
+        "A": "2 0 -1",
+        "B": "2 2 1",
+        "C": "4 2 1",
+        "D": "2 1 0"
+      },
+      "answer": "A",
+      "explanation": "usable(30) = 2^2 - 2 = 2. usable(31) = 2^1 - 2 = 0. usable(32) = 2^0 - 2 = 1 - 2 = -1. The formula is right for normal LANs but breaks for /31 (2 usable on point-to-point links, RFC 3021) and /32 (a single host route).",
+      "why": {
+        "A": "Correct: 4 - 2, 2 - 2 and 1 - 2 give 2, 0 and -1.",
+        "B": "These are the real-world values from the chapter table; the plain formula does not handle /31 and /32.",
+        "C": "4, 2 and 1 are the block sizes 2^(32 - prefix) before subtracting 2.",
+        "D": "2^0 is 1, not 2, so usable(32) is -1, not 0."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print?",
+      "code": "import ipaddress\nprint(ipaddress.ip_network(\"10.1.6.0/23\").supernet(new_prefix=21))",
+      "lang": "python",
+      "options": {
+        "A": "10.1.6.0/21",
+        "B": "10.1.0.0/21",
+        "C": "10.1.4.0/21",
+        "D": "10.0.0.0/21"
+      },
+      "answer": "B",
+      "explanation": "supernet(new_prefix=21) returns the /21 block that contains this /23. A /21 has block size 8 in the third octet: 0-7, 8-15 ... 6 lies in 0-7, so the supernet is 10.1.0.0/21.",
+      "why": {
+        "A": "6 is not a multiple of 8, so 10.1.6.0 cannot start a /21.",
+        "B": "Correct: third octet 6 belongs to the 0-7 block of a /21.",
+        "C": "10.1.4.0 starts a /22 (block 4), not a /21 (block 8).",
+        "D": "A /21 still fixes the second octet; only the third octet's low 3 bits change."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A company owns 203.0.113.0/26 and needs a 25-host LAN, a 12-host LAN and two router-to-router links (2 hosts each). Which allocation is valid?",
+      "options": {
+        "A": "LAN1 .0/27, LAN2 .32/28, links .46/30 and .50/30",
+        "B": "LAN1 .0/28, LAN2 .16/28, links .32/30 and .36/30",
+        "C": "LAN1 .0/27, LAN2 .32/28, links .48/30 and .52/30",
+        "D": "LAN1 .0/27, LAN2 .24/28, links .40/30 and .44/30"
+      },
+      "answer": "C",
+      "explanation": "25 hosts need /27 (30 hosts): .0-.31. 12 hosts need /28 (14 hosts): .32-.47 (32 is a multiple of 16). Each link needs /30 (block 4): .48-.51 and .52-.55, both multiples of 4. Everything fits inside .0-.63 with no overlap, leaving .56-.63 free.",
+      "why": {
+        "A": "46 and 50 are not multiples of 4, and .46 overlaps the end of LAN2 (.32-.47).",
+        "B": "A /28 gives only 14 hosts, too few for the 25-host LAN.",
+        "C": "Correct: every block is the right size, aligned, and non-overlapping.",
+        "D": "24 is not a multiple of 16, so .24/28 is misaligned and overlaps LAN1 (.0-.31)."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A router's table contains the entry 0.0.0.0/0. What does this entry mean?",
+      "options": {
+        "A": "A loopback route that sends packets back to the router's own interfaces",
+        "B": "A broadcast route that floods the packet out of every router interface",
+        "C": "An invalid entry, because 0.0.0.0 can never appear in a routing table",
+        "D": "A default route: with 0 network bits it matches every destination address"
+      },
+      "answer": "D",
+      "explanation": "A /0 prefix fixes no bits at all, so every one of the 2^32 IPv4 addresses matches it. It is used as the default route: packets that match no more specific route are sent to its next hop.",
+      "why": {
+        "A": "Loopback is 127.0.0.0/8, not 0.0.0.0/0.",
+        "B": "Routers do not forward broadcasts by flooding all interfaces; 0.0.0.0/0 is not a broadcast.",
+        "C": "0.0.0.0/0 is the standard way to write the default route in a routing table.",
+        "D": "Correct: /0 has no network bits, so it matches all addresses and acts as the default."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A small lab LAN has 7 PCs plus 1 router interface. The admin plans to use the mask 255.255.255.248. Will it work?",
+      "options": {
+        "A": "No: a /29 gives only 6 usable addresses, but 8 are needed",
+        "B": "Yes: a /29 has 8 addresses, exactly one for each device",
+        "C": "Yes: the router interface does not need an address in the LAN",
+        "D": "No: 255.255.255.248 is only valid for point-to-point links"
+      },
+      "answer": "A",
+      "explanation": "255.255.255.248 is /29: 2^3 = 8 addresses, minus network and broadcast = 6 usable. The LAN needs 7 + 1 = 8 host addresses, so a /28 (14 usable) is required.",
+      "why": {
+        "A": "Correct: 6 usable addresses cannot serve 8 devices.",
+        "B": "Two of the 8 addresses are the network and broadcast addresses, which devices cannot use.",
+        "C": "The router interface is the PCs' gateway, so it needs an address in the same subnet.",
+        "D": "/29 is an ordinary mask for small LANs; /30 or /31 is typical for links."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "On a LAN that uses 192.168.1.0/24 with gateway 192.168.1.1, one PC is set to 192.168.1.200 with mask 255.255.255.128 by mistake. It cannot reach the Internet. Why?",
+      "options": {
+        "A": "With /25 the address .200 becomes the broadcast address, so the PC cannot send",
+        "B": "With /25 the PC thinks its subnet is .128 to .255, so the gateway .1 looks off-link",
+        "C": "A /25 mask has no room for a default gateway on any subnet of that network",
+        "D": "With /25 the PC thinks its subnet is .0 to .127, so its own address is invalid"
+      },
+      "answer": "B",
+      "explanation": "With mask 255.255.255.128 (/25) the PC computes its network as 200 AND 128 = 128, so it believes its subnet is .128 to .255. The gateway .1 is outside that range, so the PC treats it as unreachable on the local link and cannot use it.",
+      "why": {
+        "A": "The broadcast of 192.168.1.128/25 is .255, not .200.",
+        "B": "Correct: .1 falls outside the PC's own idea of its subnet (.128 to .255).",
+        "C": "Each /25 has 126 usable addresses, and any of them can be a gateway.",
+        "D": "200 AND 128 = 128, so the PC places itself in .128 to .255, not .0 to .127."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "How many /26 subnets fit in 10.0.16.0/20, and what is the network address of the last one?",
+      "options": {
+        "A": "64, 10.0.32.192/26",
+        "B": "16, 10.0.19.192/26",
+        "C": "64, 10.0.31.192/26",
+        "D": "62, 10.0.31.128/26"
+      },
+      "answer": "C",
+      "explanation": "/20 to /26 borrows 6 bits: 2^6 = 64 subnets. The /20 covers 10.0.16.0 to 10.0.31.255. The last /26 is the final block of 64 addresses: 10.0.31.192/26 (.192 to .255).",
+      "why": {
+        "A": "10.0.32.0 is outside the /20, which ends at 10.0.31.255.",
+        "B": "16 is the count for /24 subnets; four /26s fit in each /24, so the count is 64.",
+        "C": "Correct: 64 subnets, and the last block of 64 addresses starts at 10.0.31.192.",
+        "D": "Subnet counts are 2^b with no subtraction; 62 is a host count, and .128 is not the last block."
+      },
+      "topic": "IP Addressing and Subnetting"
+    },
+    {
+      "id": "s01-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? (int(True) is 1 and int(False) is 0.)",
+      "code": "import ipaddress\nfor a in [\"172.15.0.1\", \"172.16.0.1\", \"172.31.255.1\", \"172.32.0.1\"]:\n    print(int(ipaddress.ip_address(a).is_private), end=\"\")",
+      "lang": "python",
+      "options": {
+        "A": "0111",
+        "B": "1110",
+        "C": "1111",
+        "D": "0110"
+      },
+      "answer": "D",
+      "explanation": "The private block 172.16.0.0/12 covers 172.16.0.0 to 172.31.255.255. 172.15.0.1 is just below it (public, 0), 172.16.0.1 and 172.31.255.1 are inside (1, 1), and 172.32.0.1 is just above it (public, 0). So the output is 0110.",
+      "why": {
+        "A": "172.32 is outside 172.16.0.0/12; the block ends at 172.31.255.255.",
+        "B": "172.15 is below 172.16, so it is public.",
+        "C": "Not all of 172.x.x.x is private; only 172.16 to 172.31.",
+        "D": "Correct: only the second-octet values 16 to 31 are private."
+      },
+      "topic": "IP Addressing and Subnetting"
+    }
+  ]
+}

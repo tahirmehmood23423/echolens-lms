@@ -1,0 +1,1464 @@
+{
+  "course": "CN",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s05-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This Python snippet models how an 802.11 station grows its contention window after each failed attempt. What does it print?",
+      "code": "cw = 15\nfor attempt in range(4):\n    print(cw, end=\" \")\n    cw = min(2 * cw + 1, 1023)",
+      "lang": "python",
+      "options": {
+        "A": "15 31 63 127",
+        "B": "15 30 60 120",
+        "C": "16 32 64 128",
+        "D": "15 31 63 1023"
+      },
+      "answer": "A",
+      "explanation": "The loop prints cw, then updates it with 2 * cw + 1. Starting at 15: 2 x 15 + 1 = 31, 2 x 31 + 1 = 63, 2 x 63 + 1 = 127. The cap of 1023 is never reached in four rounds. This is binary exponential backoff: the window size plus one doubles (16, 32, 64, 128) after every failed attempt.",
+      "why": {
+        "A": "Correct: 15, then 2x15+1 = 31, 2x31+1 = 63, 2x63+1 = 127.",
+        "B": "Plain doubling forgets the + 1 in the update rule.",
+        "C": "These are the window sizes plus one; the code prints cw itself.",
+        "D": "min() only caps at 1023 when 2*cw+1 is bigger; 127 is far below it."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "In 802.11 CSMA/CA, which inter-frame space is the shortest, so that frames sent after it (such as an ACK) win the channel first?",
+      "options": {
+        "A": "DIFS",
+        "B": "SIFS",
+        "C": "PIFS",
+        "D": "EIFS"
+      },
+      "answer": "B",
+      "explanation": "The rule is SIFS < PIFS < DIFS (< EIFS). A shorter wait means higher priority, because a station that waits less starts sending before others can sense an idle channel. The receiver sends its ACK after only SIFS, so no station that is waiting DIFS can jump in between the data frame and its ACK.",
+      "why": {
+        "A": "DIFS is the long gap ordinary data frames wait; it gives the lowest priority.",
+        "B": "Correct: SIFS is the shortest gap, used for ACK, CTS and data after CTS.",
+        "C": "PIFS sits between SIFS and DIFS and is used by an AP in polling mode.",
+        "D": "EIFS is the extra-long wait used after a corrupted frame, not the shortest."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A laptop turns on Wi-Fi and its list of nearby networks fills in without the laptop transmitting anything. How did it learn the network names?",
+      "options": {
+        "A": "It sent probe requests and read the probe responses",
+        "B": "It asked the DHCP server for a list of local SSIDs",
+        "C": "It heard beacon frames that each AP broadcasts regularly",
+        "D": "It received the list from the nearest cellular base station"
+      },
+      "answer": "C",
+      "explanation": "Passive scanning means listening only. Every AP broadcasts a beacon frame about every 102.4 ms carrying its SSID, BSSID, supported rates and security settings. Active scanning would need the laptop to send probe requests, which the question rules out. DHCP comes later, after the laptop has joined a network.",
+      "why": {
+        "A": "Probe requests are active scanning, which needs the laptop to transmit.",
+        "B": "DHCP runs only after association and hands out IP settings, not SSIDs.",
+        "C": "Correct: passive scanning collects SSIDs from beacons without transmitting.",
+        "D": "Wi-Fi networks are not listed by cell towers; that mixes up two systems."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "In what order does a station carry out the steps to join an infrastructure-mode Wi-Fi network?",
+      "options": {
+        "A": "Associate, then scan, then authenticate",
+        "B": "Authenticate, then scan, then associate",
+        "C": "Scan, then associate, then authenticate",
+        "D": "Scan, then authenticate, then associate"
+      },
+      "answer": "D",
+      "explanation": "A station must first find the network (scanning, by beacons or probe requests). It then performs 802.11 authentication with the chosen AP, and only after that sends an association request so the AP adds it to its BSS. With WPA2 or WPA3 the key handshake follows association.",
+      "why": {
+        "A": "A station cannot associate with an AP it has not found yet.",
+        "B": "Authentication needs a chosen AP, so scanning must come first.",
+        "C": "802.11 authentication comes before the association request, not after.",
+        "D": "Correct: find the AP, authenticate to it, then associate with it."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "2.4 GHz Wi-Fi channel n has its centre at 2407 + 5n MHz. What does this Python code print?",
+      "code": "for ch in (1, 6, 11):\n    print(2407 + 5 * ch, end=\" \")",
+      "lang": "python",
+      "options": {
+        "A": "2412 2437 2462",
+        "B": "2412 2417 2422",
+        "C": "2407 2432 2457",
+        "D": "2400 2450 2500"
+      },
+      "answer": "A",
+      "explanation": "Apply the formula to each channel: 2407 + 5 x 1 = 2412, 2407 + 5 x 6 = 2437, 2407 + 5 x 11 = 2462 MHz. The centres are 25 MHz apart, which is more than one channel width (about 20 to 22 MHz), so channels 1, 6 and 11 do not overlap.",
+      "why": {
+        "A": "Correct: 2407 + 5, 2407 + 30 and 2407 + 55 MHz.",
+        "B": "These are channels 1, 2 and 3; the loop uses 1, 6 and 11.",
+        "C": "This adds 5 x (ch - 1), forgetting that channel 1 is already 2407 + 5.",
+        "D": "These assume 10 MHz per channel step instead of 5 MHz."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A mobile network carries voice digitally using GSM and supports SMS, but offers no real mobile data service. Which generation is it?",
+      "options": {
+        "A": "1G",
+        "B": "2G",
+        "C": "3G",
+        "D": "4G"
+      },
+      "answer": "B",
+      "explanation": "1G was analog voice. 2G (GSM) moved voice to digital and added SMS. 3G (UMTS, CDMA2000) added proper mobile data and video calls, and 4G (LTE) made the whole network all-IP broadband. Digital voice plus SMS without mobile data matches 2G.",
+      "why": {
+        "A": "1G was analog voice and had no SMS.",
+        "B": "Correct: GSM is the classic 2G system with digital voice and SMS.",
+        "C": "3G is the generation that added real mobile data and video calls.",
+        "D": "4G is all-IP broadband; voice runs as packets, not classic GSM."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A shop wants customers to pay by holding a phone a few centimetres from the card terminal. Which wireless technology is built for this?",
+      "options": {
+        "A": "Bluetooth",
+        "B": "Zigbee",
+        "C": "NFC",
+        "D": "Wi-Fi Direct"
+      },
+      "answer": "C",
+      "explanation": "NFC (Near Field Communication) works only over about 4 cm. That tiny range is a feature for payments: the phone must be deliberately tapped on the terminal, so a passer-by cannot start a payment from across the room. Bluetooth reaches about 10 m and Zigbee 10 to 100 m.",
+      "why": {
+        "A": "Bluetooth reaches about 10 m, too far for a deliberate tap gesture.",
+        "B": "Zigbee is for low-power IoT meshes over 10 to 100 m, not payments.",
+        "C": "Correct: NFC works at about 4 cm, which suits deliberate tap-to-pay.",
+        "D": "Wi-Fi Direct links devices over tens of metres, not a short tap."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "What does the Network Allocation Vector (NAV) allow an 802.11 station to do?",
+      "options": {
+        "A": "Measure the energy on the channel before it transmits",
+        "B": "Pick a random number of backoff slots after DIFS",
+        "C": "Choose the least crowded channel when it powers up",
+        "D": "Stay silent for a time announced in frames it overhears"
+      },
+      "answer": "D",
+      "explanation": "Each 802.11 frame (RTS, CTS, data) carries a duration field. A station that overhears it loads that value into its NAV timer and treats the channel as busy until the timer runs out, even if it hears no signal. This is called virtual carrier sensing; listening for real energy is physical carrier sensing.",
+      "why": {
+        "A": "That is physical carrier sensing, which the NAV adds to.",
+        "B": "The backoff counter is a separate random choice, not the NAV.",
+        "C": "Channel selection is an AP setting, unrelated to the NAV.",
+        "D": "Correct: the NAV is a timer set from overheard duration fields."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A Bluetooth piconet has one master. What is the largest number of devices, counting the master, that can be active in it at the same time?",
+      "options": {
+        "A": "8",
+        "B": "7",
+        "C": "255",
+        "D": "10"
+      },
+      "answer": "A",
+      "explanation": "A piconet has 1 master and at most 7 active slaves, giving 8 active devices. The limit comes from the 3-bit active member address: 3 bits give 8 values, and one is reserved for broadcast, leaving 7 for slaves. More devices can stay parked, but they are not active.",
+      "why": {
+        "A": "Correct: 1 master + 7 active slaves = 8 devices.",
+        "B": "7 counts only the slaves and leaves out the master.",
+        "C": "255 is the number of parked (inactive) devices, not active ones.",
+        "D": "10 m is Bluetooth's typical range, not its device limit."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A radio changes its carrier frequency many times per second, following a pattern both ends know. Which technique is this?",
+      "options": {
+        "A": "DSSS",
+        "B": "FHSS",
+        "C": "OFDM",
+        "D": "MIMO"
+      },
+      "answer": "B",
+      "explanation": "Frequency Hopping Spread Spectrum jumps between narrow channels in a pseudo-random order that sender and receiver share. Bluetooth hops 1600 times a second over 79 channels. DSSS instead spreads each bit over a wide band with a code, and OFDM sends on many subcarriers at once.",
+      "why": {
+        "A": "DSSS stays on one wide band and spreads each bit with a chip code.",
+        "B": "Correct: hopping between frequencies is FHSS, as Bluetooth does.",
+        "C": "OFDM sends on many orthogonal subcarriers at the same time; it does not hop.",
+        "D": "MIMO means several antennas; it says nothing about hopping."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "On a campus ESS, a student walks from the library AP to the cafeteria AP and stays connected. Which identifier changes on the way?",
+      "options": {
+        "A": "The SSID changes to the new AP's name; the BSSID stays",
+        "B": "Neither changes, because one ESS has a single BSSID",
+        "C": "The BSSID changes to the new AP's MAC; the SSID stays",
+        "D": "Both change, so the laptop must rejoin by hand"
+      },
+      "answer": "C",
+      "explanation": "An ESS is several BSSs joined by a distribution system, all advertising the same SSID (network name). Each BSS is identified by its own BSSID, which is the MAC address of that AP's radio. When the student roams, the laptop re-associates with a new AP, so the BSSID changes while the SSID it sees stays the same.",
+      "why": {
+        "A": "This swaps the two: the SSID is shared and the BSSID is per AP.",
+        "B": "Each BSS in an ESS has its own BSSID; only the SSID is common.",
+        "C": "Correct: every AP has its own BSSID, while the ESS shares one SSID.",
+        "D": "Roaming exists precisely so the SSID stays and no manual rejoin is needed."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A sensor sits in a basement storeroom behind two concrete walls, far from the AP, and needs only a few Mbps. Which band suits it better?",
+      "options": {
+        "A": "5 GHz, since higher frequencies pass concrete more easily",
+        "B": "5 GHz, since it has more non-overlapping channels",
+        "C": "2.4 GHz, since it offers higher peak rates than 5 GHz",
+        "D": "2.4 GHz, since lower frequencies go further through walls"
+      },
+      "answer": "D",
+      "explanation": "Higher frequencies lose more strength over distance and through obstacles. 2.4 GHz therefore reaches further and penetrates walls better, which matters most here because the sensor needs range, not speed. 5 GHz really does have more channels and higher speeds, but neither helps a weak, far-away link.",
+      "why": {
+        "A": "It is the other way round: higher frequencies are absorbed more by walls.",
+        "B": "More channels is true of 5 GHz but does not fix a weak signal.",
+        "C": "5 GHz usually gives the higher peak rates, not 2.4 GHz.",
+        "D": "Correct: 2.4 GHz attenuates less, and the sensor needs range, not speed."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Radio waves travel at about 3 x 10^8 m/s. Using wavelength = speed / frequency, what is the wavelength of a 2.4 GHz Wi-Fi signal?",
+      "options": {
+        "A": "12.5 cm",
+        "B": "1.25 cm",
+        "C": "125 cm",
+        "D": "8 cm"
+      },
+      "answer": "A",
+      "explanation": "wavelength = (3 x 10^8 m/s) / (2.4 x 10^9 Hz) = 0.125 m = 12.5 cm. At 5 GHz the same formula gives 6 cm. Shorter waves are absorbed more by walls, which is one reason 5 GHz has the shorter range.",
+      "why": {
+        "A": "Correct: 3e8 / 2.4e9 = 0.125 m, which is 12.5 cm.",
+        "B": "1.25 cm comes from slipping one power of ten in 10^9 Hz.",
+        "C": "125 cm is 1.25 m, again one power of ten off, the other way.",
+        "D": "8 cm divides 2.4 into 3 the wrong way round and guesses the unit."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "With Mobile IP, which entity in the device's home network catches packets sent to its permanent address and forwards them while it is away?",
+      "options": {
+        "A": "The foreign agent",
+        "B": "The home agent",
+        "C": "The care-of address",
+        "D": "The visited network's DHCP server"
+      },
+      "answer": "B",
+      "explanation": "The home agent sits in the home network and keeps track of where the mobile device currently is. It intercepts packets addressed to the permanent home IP and tunnels them to the care-of address, which is often handled by a foreign agent in the visited network. The device therefore keeps one IP address while it moves.",
+      "why": {
+        "A": "The foreign agent is in the visited network and receives the tunnel there.",
+        "B": "Correct: the home agent intercepts and tunnels packets to the device.",
+        "C": "The care-of address is a location address, not an entity that forwards.",
+        "D": "DHCP may give a local address, but it never forwards the device's packets."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Laptops A and C sit on opposite sides of access point B. Each can reach B, but neither hears the other. Both sense an idle channel and send. Where does the collision occur?",
+      "options": {
+        "A": "At A and C, which each detect it while sending",
+        "B": "Nowhere, because carrier sensing prevents it",
+        "C": "At B, the receiver, where both signals overlap",
+        "D": "On the wired uplink behind access point B"
+      },
+      "answer": "C",
+      "explanation": "A collision matters where frames are received. A and C each sense silence because they cannot hear each other, so carrier sensing does not stop them. Their signals overlap at B, which receives garbage. Neither sender can notice this while transmitting, so they only learn of it when no ACK arrives.",
+      "why": {
+        "A": "Wi-Fi radios cannot detect collisions while sending, and here none occurs at A or C.",
+        "B": "Carrier sensing fails because A and C cannot hear each other.",
+        "C": "Correct: the two signals overlap at the receiver B.",
+        "D": "The radio frames collide in the air at B, before anything reaches the wire."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Which pairing of a Wi-Fi security standard with its core protection is correct?",
+      "options": {
+        "A": "WEP with the SAE handshake",
+        "B": "WPA3 with TKIP encryption",
+        "C": "WPA with 802.1X and no encryption",
+        "D": "WPA2 with AES-CCMP encryption"
+      },
+      "answer": "D",
+      "explanation": "WEP used RC4 with short IVs and is broken. WPA was an interim fix based on TKIP. WPA2 made AES-CCMP the standard cipher. WPA3 added SAE, a stronger handshake that resists password guessing. Only the WPA2 and AES-CCMP pairing is right.",
+      "why": {
+        "A": "SAE belongs to WPA3; WEP is the old broken RC4 scheme.",
+        "B": "TKIP belongs to WPA; WPA3 uses AES with SAE.",
+        "C": "WPA always encrypts (with TKIP); 802.1X is only one way to log in.",
+        "D": "Correct: WPA2 is defined around AES-CCMP."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Office Wi-Fi on 2.4 GHz channel 6 drops each time someone runs the kitchen microwave. What is the most practical fix?",
+      "options": {
+        "A": "Move the clients to the 5 GHz band",
+        "B": "Switch from channel 6 to channel 7",
+        "C": "Turn on RTS/CTS so the oven waits",
+        "D": "Hide the SSID so the oven ignores it"
+      },
+      "answer": "A",
+      "explanation": "Microwave ovens leak energy across much of the 2.4 GHz band. Moving one channel shifts the signal by only 5 MHz, which is still inside the oven's noise. The oven does not follow Wi-Fi rules, so RTS/CTS and SSID settings do nothing to it. The 5 GHz band is outside its range.",
+      "why": {
+        "A": "Correct: 5 GHz is outside the oven's 2.4 GHz noise.",
+        "B": "Channel 7 is only 5 MHz away and overlaps channel 6 and the oven's noise.",
+        "C": "An oven is not a Wi-Fi station; it never hears or obeys a CTS.",
+        "D": "Hiding the SSID changes nothing about radio interference."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "An operator has 420 duplex channels and spreads them evenly over each cluster of N cells. What does this Python code print?",
+      "code": "total = 420\nfor N in (4, 7, 12):\n    print(total // N, end=\" \")",
+      "lang": "python",
+      "options": {
+        "A": "35 60 105",
+        "B": "105 60 35",
+        "C": "1680 2940 5040",
+        "D": "420 420 420"
+      },
+      "answer": "B",
+      "explanation": "Each cluster uses the full set of 420 channels once, divided among its N cells, so each cell gets 420 // N: 420 // 4 = 105, 420 // 7 = 60, 420 // 12 = 35. A smaller cluster gives each cell more channels, but co-channel cells are then closer together.",
+      "why": {
+        "A": "This is the right numbers in the wrong order; the loop starts with N = 4.",
+        "B": "Correct: 420 divided by 4, 7 and 12 gives 105, 60 and 35.",
+        "C": "This multiplies by N instead of dividing the channels among cells.",
+        "D": "Neighbouring cells cannot all reuse every channel; the set is split."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Which technique do 802.11a/g/n/ac/ax and 4G LTE share for splitting a fast data stream into many slower parallel ones?",
+      "options": {
+        "A": "FHSS",
+        "B": "DSSS",
+        "C": "OFDM",
+        "D": "CSMA/CA"
+      },
+      "answer": "C",
+      "explanation": "OFDM (Orthogonal Frequency Division Multiplexing) splits the data over many closely spaced subcarriers that do not interfere because they are orthogonal. Each subcarrier carries a slow stream, and together they give a high rate. Wi-Fi from 802.11a onwards and LTE both use it; 802.11b used DSSS and Bluetooth uses FHSS.",
+      "why": {
+        "A": "FHSS hops one narrow carrier around; it is Bluetooth's method.",
+        "B": "DSSS spreads each bit with a code; 802.11b used it, not a/g/n.",
+        "C": "Correct: OFDM uses many orthogonal subcarriers in parallel.",
+        "D": "CSMA/CA is a medium access rule, not a modulation technique."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt1-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Station B hears A sending to some other node. B wants to send to C, which is out of A's range, but B waits anyway. Which problem is this?",
+      "options": {
+        "A": "The hidden terminal problem",
+        "B": "Multipath fading",
+        "C": "Co-channel interference",
+        "D": "The exposed terminal problem"
+      },
+      "answer": "D",
+      "explanation": "B's frame to C would not harm A's receiver, and A's signal does not reach C, so both transmissions could go on together. B defers only because it senses A's carrier. Holding back without need is the exposed terminal problem; the hidden terminal problem is the reverse, where stations that should defer cannot hear each other.",
+      "why": {
+        "A": "Hidden terminals cannot hear each other and collide; here B hears A.",
+        "B": "Multipath is a signal arriving several times by reflection.",
+        "C": "Co-channel interference is noise from other cells or APs on the same channel.",
+        "D": "Correct: B defers needlessly because it is exposed to A's signal."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An 802.11 station finds the channel idle. DIFS is 34 µs, a slot is 9 µs and it draws a backoff of 5 slots. If the channel stays idle, when does it start sending?",
+      "options": {
+        "A": "79 µs after the channel went idle",
+        "B": "45 µs after the channel went idle",
+        "C": "43 µs after the channel went idle",
+        "D": "170 µs after the channel went idle"
+      },
+      "answer": "A",
+      "explanation": "The station first waits DIFS, then counts down its backoff, one slot at a time, while the channel stays idle. Total = DIFS + backoff = 34 + 5 x 9 = 34 + 45 = 79 µs.",
+      "why": {
+        "A": "Correct: 34 µs DIFS + 5 x 9 µs backoff = 79 µs.",
+        "B": "45 µs is the backoff alone; the DIFS wait comes first.",
+        "C": "43 µs counts only one slot after DIFS instead of five.",
+        "D": "170 µs multiplies DIFS by the number of slots."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "In 802.11b, SIFS is 10 µs and a slot is 20 µs. With PIFS = SIFS + 1 slot and DIFS = SIFS + 2 slots, what are PIFS and DIFS?",
+      "options": {
+        "A": "20 µs and 40 µs",
+        "B": "30 µs and 50 µs",
+        "C": "30 µs and 40 µs",
+        "D": "50 µs and 30 µs"
+      },
+      "answer": "B",
+      "explanation": "PIFS = 10 + 20 = 30 µs and DIFS = 10 + 2 x 20 = 50 µs. This keeps the order SIFS (10) < PIFS (30) < DIFS (50): a shorter gap means higher priority.",
+      "why": {
+        "A": "This forgets to add SIFS and uses only the slots.",
+        "B": "Correct: 10 + 20 = 30 and 10 + 40 = 50.",
+        "C": "PIFS is right, but DIFS adds two slots to SIFS: 10 + 40 = 50, not 40.",
+        "D": "This swaps them; PIFS must be shorter than DIFS."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code traces a CSMA/CA backoff counter of 6 that freezes in busy slots. How many slots pass before the station transmits?",
+      "code": "counter = 6\nbusy = [False, False, True, True, False, False, False, False]\nslots = 0\nfor b in busy:\n    slots += 1\n    if not b:\n        counter -= 1\n    if counter == 0:\n        break\nprint(slots)",
+      "lang": "python",
+      "options": {
+        "A": "6",
+        "B": "10",
+        "C": "8",
+        "D": "4"
+      },
+      "answer": "C",
+      "explanation": "The counter goes down only in idle slots. Slots 1 and 2 are idle (6 to 4), slots 3 and 4 are busy (frozen at 4), slots 5 to 8 are idle (4 to 0). It reaches 0 in slot 8. In real 802.11 the counter also freezes and later resumes from where it stopped; it is not reset.",
+      "why": {
+        "A": "6 ignores the two busy slots in which the counter is frozen.",
+        "B": "10 adds the busy slots twice, as if the countdown went backwards.",
+        "C": "Correct: 6 idle slots are needed, plus 2 frozen busy slots = 8.",
+        "D": "4 is the counter's value while frozen, not the number of slots."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "2.4 GHz channels overlap when their numbers differ by less than 5. What does this Python code print?",
+      "code": "def overlap(a, b):\n    return abs(a - b) < 5\npairs = [(1, 6), (3, 6), (6, 11), (4, 9)]\nprint([p for p in pairs if overlap(*p)])",
+      "lang": "python",
+      "options": {
+        "A": "[(1, 6), (3, 6), (6, 11)]",
+        "B": "[]",
+        "C": "[(1, 6), (3, 6), (6, 11), (4, 9)]",
+        "D": "[(3, 6)]"
+      },
+      "answer": "D",
+      "explanation": "Only pairs with a difference below 5 are kept. 6 - 1 = 5, 11 - 6 = 5 and 9 - 4 = 5 are not below 5, so they do not overlap. 6 - 3 = 3 is below 5, so (3, 6) overlaps. This is why channels five apart, such as 1, 6 and 11 or 4 and 9, can work side by side.",
+      "why": {
+        "A": "This treats a difference of exactly 5 as overlapping (<= instead of <).",
+        "B": "(3, 6) differs by 3, which is below 5, so the list is not empty.",
+        "C": "This keeps every pair, ignoring the condition in the filter.",
+        "D": "Correct: only 6 - 3 = 3 is less than 5."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "An AP's RTS threshold is set to 1000 bytes. Which of these frames is preceded by an RTS/CTS exchange?",
+      "options": {
+        "A": "A 1400-byte unicast data frame",
+        "B": "A 300-byte unicast data frame",
+        "C": "The 14-byte ACK for a received frame",
+        "D": "A beacon broadcast to every station"
+      },
+      "answer": "A",
+      "explanation": "RTS/CTS is used only for unicast frames longer than the threshold, because long frames waste the most airtime if they collide. 1400 > 1000, so that frame uses RTS/CTS. The 300-byte frame is under the threshold. ACKs follow SIFS directly, and broadcasts like beacons have no single receiver to answer with a CTS.",
+      "why": {
+        "A": "Correct: 1400 bytes is above the 1000-byte threshold.",
+        "B": "300 bytes is below the threshold, so it is sent directly.",
+        "C": "An ACK is sent right after SIFS and never uses RTS/CTS.",
+        "D": "A broadcast has no single receiver that could reply with CTS."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Station D hears a CTS from the AP announcing 400 µs, but D cannot hear the station that sent the RTS. What does D do?",
+      "options": {
+        "A": "Sends at once, as it senses no carrier from the sender",
+        "B": "Sets its NAV and stays silent for 400 µs",
+        "C": "Answers with its own CTS so the AP knows it waits",
+        "D": "Counts down its backoff during the 400 µs"
+      },
+      "answer": "B",
+      "explanation": "The CTS carries a duration field covering the data frame and its ACK. Any station that hears the CTS sets its NAV and treats the medium as busy for that time, even if physical carrier sensing finds nothing. This is exactly how RTS/CTS protects against hidden terminals like D.",
+      "why": {
+        "A": "Physical sensing misses the hidden sender; the NAV covers that gap.",
+        "B": "Correct: the CTS duration loads D's NAV for 400 µs.",
+        "C": "Only the addressed receiver replies with CTS; others stay quiet.",
+        "D": "The backoff counter freezes while the medium is busy, including by NAV."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code works out how long a 1500-byte frame occupies the air (bits / Mbps gives µs). What does it print?",
+      "code": "bits = 1500 * 8\nfor rate in (54, 6):\n    print(round(bits / rate), end=\" \")",
+      "lang": "python",
+      "options": {
+        "A": "28 250",
+        "B": "222 250",
+        "C": "222 2000",
+        "D": "1500 1500"
+      },
+      "answer": "C",
+      "explanation": "1500 bytes = 12,000 bits. At 54 Mbps: 12,000 / 54 = 222.2, so 222 µs. At 6 Mbps: 12,000 / 6 = 2000 µs. The slow client holds the shared channel about nine times longer for the same frame, which slows every station on the AP.",
+      "why": {
+        "A": "This divides bytes, not bits, by the rate (forgets x 8).",
+        "B": "250 is 1500 / 6 in bytes; only the second value forgets x 8.",
+        "C": "Correct: 12000 / 54 = 222 and 12000 / 6 = 2000.",
+        "D": "Frame size in bytes is not its airtime; the rate matters."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A data frame takes 200 µs at 54 Mbps, and DIFS, backoff, SIFS and the ACK add 100 µs per frame. Ignoring collisions, what throughput does one station achieve?",
+      "options": {
+        "A": "54 Mbps",
+        "B": "18 Mbps",
+        "C": "27 Mbps",
+        "D": "36 Mbps"
+      },
+      "answer": "D",
+      "explanation": "Each cycle lasts 200 + 100 = 300 µs, but data is sent for only 200 µs of it. Efficiency = 200 / 300 = 2/3, so throughput = 54 x 2/3 = 36 Mbps. This is why real Wi-Fi speeds fall well below the advertised rate.",
+      "why": {
+        "A": "54 Mbps is the raw rate; it ignores the 100 µs of overhead per frame.",
+        "B": "18 Mbps takes 54 x 100 / 300, the overhead share instead of the data share.",
+        "C": "27 Mbps assumes overhead and data split the time 50:50.",
+        "D": "Correct: 54 x 200 / 300 = 36 Mbps."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An 802.11n AP with four antennas offers 150 Mbps per spatial stream. A phone supports only two streams. What is the phone's top theoretical rate?",
+      "options": {
+        "A": "300 Mbps",
+        "B": "600 Mbps",
+        "C": "150 Mbps",
+        "D": "450 Mbps"
+      },
+      "answer": "A",
+      "explanation": "MIMO sends one spatial stream per antenna pair, so the link uses the smaller of the two sides' stream counts. min(4, 2) = 2 streams, and 2 x 150 = 300 Mbps. The AP's full 600 Mbps (4 x 150) is reachable only with a four-stream client.",
+      "why": {
+        "A": "Correct: min(4, 2) = 2 streams x 150 Mbps = 300 Mbps.",
+        "B": "600 Mbps needs four streams on both ends; the phone has two.",
+        "C": "150 Mbps is one stream; the phone can use two.",
+        "D": "450 Mbps would need three streams, which neither side matches."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A Wi-Fi radio transmits at 100 mW and receives a distant station at 0.000001 mW. This Python code finds how many dB stronger its own signal is. What does it print?",
+      "code": "import math\ntx_mw, rx_mw = 100, 0.000001\nprint(round(10 * math.log10(tx_mw / rx_mw)))",
+      "lang": "python",
+      "options": {
+        "A": "8",
+        "B": "80",
+        "C": "100",
+        "D": "60"
+      },
+      "answer": "B",
+      "explanation": "100 / 0.000001 = 10^8. 10 x log10(10^8) = 10 x 8 = 80 dB. The station's own signal is a hundred million times stronger than the one it is trying to hear, so while transmitting it cannot detect a collision. That is why Wi-Fi avoids collisions (CSMA/CA) instead of detecting them (CSMA/CD).",
+      "why": {
+        "A": "8 is log10 of the ratio; decibels multiply it by 10.",
+        "B": "Correct: 10 x log10(10^8) = 80 dB.",
+        "C": "100 is the transmit power in mW, not the ratio in dB.",
+        "D": "60 dB would be a ratio of 10^6; the true ratio is 10^8."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A WPS PIN has 8 digits; the 8th is a checksum, and the AP confirms the first four digits separately. What does this Python code print?",
+      "code": "first_half = 10 ** 4\nsecond_half = 10 ** 3   # 8th digit is a checksum\nprint(first_half + second_half, 10 ** 7)",
+      "lang": "python",
+      "options": {
+        "A": "10000000 11000",
+        "B": "100000000 11000",
+        "C": "11000 10000000",
+        "D": "11000 100000000"
+      },
+      "answer": "C",
+      "explanation": "Because the AP reports whether the first half is right, an attacker guesses it alone: 10^4 = 10,000 tries. The second half has only 3 free digits (the 4th is the checksum): 10^3 = 1,000 tries. The worst case is 11,000 guesses instead of 10^7 = 10,000,000, which is why WPS should be disabled.",
+      "why": {
+        "A": "This swaps the two printed values; the sum is printed first.",
+        "B": "10^8 ignores the checksum digit; the code prints 10 ** 7 second.",
+        "C": "Correct: 10^4 + 10^3 = 11,000, against 10^7 for a single 7-digit guess.",
+        "D": "The second value printed is 10 ** 7, which is 10,000,000, not 10^8."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A manager hides the office SSID and announces that the Wi-Fi is now secure. Why is that claim wrong?",
+      "options": {
+        "A": "Hiding the SSID switches the AP back to WEP encryption",
+        "B": "The BSSID is the real network name and stays in every beacon",
+        "C": "SSID hiding works on 5 GHz only, so 2.4 GHz still shows it",
+        "D": "Clients still send the SSID in probe and association frames"
+      },
+      "answer": "D",
+      "explanation": "A hidden network only leaves its name out of beacons. Every client that connects must name the SSID in its probe requests and association request, in clear text, so anyone with a sniffer learns it within minutes. Real protection comes from WPA2 or WPA3 with a strong passphrase.",
+      "why": {
+        "A": "Hiding the name does not change the encryption setting.",
+        "B": "The BSSID is the AP's MAC address, not the network name.",
+        "C": "Hiding is band-independent, and it is weak on both bands.",
+        "D": "Correct: the SSID leaks in clear text whenever a client connects."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Why does a MAC address allow-list on an AP stop only casual users, not a determined attacker?",
+      "options": {
+        "A": "An allowed MAC can be sniffed from the air and copied",
+        "B": "WPA2 encrypts MAC addresses, so the AP cannot read them",
+        "C": "The allow-list holds at most 7 addresses, like a piconet",
+        "D": "MAC filtering only applies to the AP's wired ports"
+      },
+      "answer": "A",
+      "explanation": "MAC addresses travel unencrypted in every 802.11 frame header, even on a WPA2 network. An attacker can watch traffic, note an allowed address and set the same MAC on their own card in seconds. MAC filtering is therefore an inconvenience, not real access control.",
+      "why": {
+        "A": "Correct: MAC addresses are visible in the clear and easy to spoof.",
+        "B": "WPA2 encrypts the payload; frame headers with MACs stay readable.",
+        "C": "The 7-device limit is Bluetooth's; allow-lists hold far more.",
+        "D": "Wireless MAC filtering applies to wireless clients, which is the point."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A farm needs hundreds of battery-powered soil sensors that send a few bytes each minute, relay through each other in 50 m hops, and last years on one battery. Which technology fits?",
+      "options": {
+        "A": "Wi-Fi 6 (802.11ax)",
+        "B": "Zigbee (802.15.4)",
+        "C": "Bluetooth Classic",
+        "D": "NFC"
+      },
+      "answer": "B",
+      "explanation": "Zigbee is designed for low-power, low-rate IoT devices with a range of 10 to 100 m, and it supports mesh networks where nodes relay for each other. Wi-Fi uses far more power, Bluetooth Classic is a short-range piconet of 8 active devices, and NFC works only at a few centimetres.",
+      "why": {
+        "A": "Wi-Fi drains batteries quickly and is overkill for a few bytes.",
+        "B": "Correct: Zigbee is low power, low rate, 10-100 m and supports mesh.",
+        "C": "A piconet allows only 8 active devices over about 10 m.",
+        "D": "NFC reaches about 4 cm, so sensors 50 m apart cannot talk."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A GEO satellite orbits 35,786 km above the equator. This Python code finds the ground-to-ground delay (up and down) and the round trip in ms. What does it print?",
+      "code": "alt_km = 35786\nc_km_s = 300000\none_hop = 2 * alt_km / c_km_s * 1000\nprint(round(one_hop), round(2 * one_hop))",
+      "lang": "python",
+      "options": {
+        "A": "119 239",
+        "B": "477 954",
+        "C": "239 477",
+        "D": "12 24"
+      },
+      "answer": "C",
+      "explanation": "Up and down is 2 x 35,786 = 71,572 km. At 300,000 km/s that takes 71,572 / 300,000 = 0.2386 s, which is 239 ms. A request and its reply each make that trip, so the round trip is about 477 ms. This is why the guide says GEO is about 250+ ms one way.",
+      "why": {
+        "A": "119 ms is only the uplink to the satellite; the code doubles alt_km.",
+        "B": "This doubles once too often; one_hop already includes up and down.",
+        "C": "Correct: 71,572 km / 300,000 km/s = 239 ms, and twice that is 477 ms.",
+        "D": "This misplaces the decimal point when converting seconds to ms."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A LEO satellite is directly overhead at 550 km. Ignoring processing, about how long does a signal take to go up to it and back down to Earth (speed 3 x 10^5 km/s)?",
+      "options": {
+        "A": "About 1.8 ms",
+        "B": "About 239 ms",
+        "C": "About 37 ms",
+        "D": "About 3.7 ms"
+      },
+      "answer": "D",
+      "explanation": "Up and down is 2 x 550 = 1100 km. 1100 / 300,000 = 0.00367 s, which is about 3.7 ms. That is about 65 times less than a GEO satellite (about 239 ms), which is why LEO constellations can carry video calls and online games.",
+      "why": {
+        "A": "1.8 ms covers only the uplink, not the trip back down.",
+        "B": "239 ms is the GEO figure at 35,786 km, not LEO at 550 km.",
+        "C": "37 ms slips one decimal place in the division.",
+        "D": "Correct: 1100 km / 300,000 km/s = 3.7 ms."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A server sends packets to a phone that has moved from its home network to a café network using Mobile IP. What path do the packets take?",
+      "options": {
+        "A": "Server, home agent, tunnel to the care-of address, phone",
+        "B": "Server, foreign agent directly, after DNS gives the new IP",
+        "C": "Server, home agent, which holds them until the phone returns",
+        "D": "Server, nearest cell tower, phone, with no agents involved"
+      },
+      "answer": "A",
+      "explanation": "The server only knows the phone's permanent home address, so packets go to the home network. The home agent intercepts them and tunnels them to the care-of address in the café network, often via a foreign agent, which delivers them to the phone. The phone keeps its IP address, so open connections survive the move.",
+      "why": {
+        "A": "Correct: the home agent tunnels traffic to the care-of address.",
+        "B": "The server keeps using the home address; DNS is not updated by Mobile IP.",
+        "C": "The home agent forwards packets at once; it does not store them.",
+        "D": "Mobile IP works at the IP layer, over any access network, using agents."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "An operator carries voice calls as packets over an all-IP core and uses OFDMA on the radio side. Which is the earliest generation this describes?",
+      "options": {
+        "A": "3G (UMTS)",
+        "B": "4G (LTE)",
+        "C": "2G (GSM)",
+        "D": "1G (AMPS)"
+      },
+      "answer": "B",
+      "explanation": "4G LTE was the first generation to be all-IP, carrying even voice as packets (VoLTE), with OFDMA on the downlink. 3G still used circuit-switched voice alongside its data service, 2G was digital circuit voice, and 1G was analog. 5G is also all-IP, but the question asks for the earliest.",
+      "why": {
+        "A": "3G kept circuit-switched voice and used CDMA, not OFDMA.",
+        "B": "Correct: LTE introduced the all-IP core and OFDMA radio.",
+        "C": "2G GSM is circuit-switched digital voice with TDMA.",
+        "D": "1G was analog voice with no packets at all."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Hexagonal cellular cluster sizes must fit N = i^2 + ij + j^2 for whole numbers i, j >= 0. Which of these cannot be a cluster size?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "5",
+        "D": "7"
+      },
+      "answer": "C",
+      "explanation": "Try small values: (1,0) gives 1, (1,1) gives 3, (2,0) gives 4, (2,1) gives 4 + 2 + 1 = 7, (2,2) gives 12, (3,0) gives 9. The valid sizes run 1, 3, 4, 7, 9, 12, 13 and so on; 5 never appears, so no hexagon pattern can repeat with 5 cells per cluster.",
+      "why": {
+        "A": "i = 1, j = 1 gives 1 + 1 + 1 = 3.",
+        "B": "i = 2, j = 0 gives 4 + 0 + 0 = 4.",
+        "C": "Correct: no whole numbers i, j give i^2 + ij + j^2 = 5.",
+        "D": "i = 2, j = 1 gives 4 + 2 + 1 = 7, the classic cluster size."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "An old printer's spec sheet says: 2.4 GHz only, maximum 54 Mbps, OFDM. Which Wi-Fi standard does it use?",
+      "options": {
+        "A": "802.11a",
+        "B": "802.11b",
+        "C": "802.11n",
+        "D": "802.11g"
+      },
+      "answer": "D",
+      "explanation": "802.11g runs at 2.4 GHz with OFDM and a top rate of 54 Mbps. 802.11a also reaches 54 Mbps with OFDM but on 5 GHz. 802.11b is 2.4 GHz but tops out at 11 Mbps with DSSS. 802.11n goes far beyond 54 Mbps using MIMO.",
+      "why": {
+        "A": "802.11a has the same 54 Mbps but runs on 5 GHz.",
+        "B": "802.11b is 2.4 GHz but only 11 Mbps with DSSS.",
+        "C": "802.11n reaches up to 600 Mbps with MIMO, not 54 Mbps.",
+        "D": "Correct: 2.4 GHz plus 54 Mbps plus OFDM is 802.11g."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A laptop sends a frame through its AP to a server on the wired LAN (To DS = 1, From DS = 0). What do Address 1, Address 2 and Address 3 hold, in that order?",
+      "options": {
+        "A": "AP's BSSID, laptop's MAC, server's MAC",
+        "B": "Server's MAC, laptop's MAC, AP's BSSID",
+        "C": "Laptop's MAC, AP's BSSID, server's MAC",
+        "D": "AP's BSSID, server's MAC, laptop's MAC"
+      },
+      "answer": "A",
+      "explanation": "Address 1 is always the radio receiver and Address 2 the radio transmitter. Going to the distribution system, the receiver is the AP (its BSSID) and the transmitter is the laptop. Address 3 then carries the address the AP cannot see from the radio hop: the final destination, the server.",
+      "why": {
+        "A": "Correct: receiver (AP), transmitter (laptop), final destination (server).",
+        "B": "This puts the final destination first, as Ethernet does; 802.11 puts the receiver first.",
+        "C": "This puts the transmitter first; Address 1 is the receiver.",
+        "D": "Address 2 is the transmitter, which is the laptop, not the server."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "An AP delivers to a wireless laptop a frame that came from the wired router (To DS = 0, From DS = 1). What does Address 1 hold?",
+      "options": {
+        "A": "The AP's BSSID, since the AP transmits the frame",
+        "B": "The laptop's MAC, since Address 1 is the receiver",
+        "C": "The router's MAC, since it is the original source",
+        "D": "The broadcast address, since APs flood downlink"
+      },
+      "answer": "B",
+      "explanation": "Address 1 is always the station that must receive the frame over the air. On the downlink that is the laptop. The AP's BSSID goes in Address 2 as the transmitter, and the router's MAC goes in Address 3 as the original source.",
+      "why": {
+        "A": "The BSSID is the transmitter here, which is Address 2.",
+        "B": "Correct: the laptop is the radio receiver, so it is Address 1.",
+        "C": "The original source (the router) goes in Address 3.",
+        "D": "An AP sends unicast frames to the known client, not as broadcasts."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Two APs bridge two buildings wirelessly, so frames between them have To DS = 1 and From DS = 1. Why do these frames need a fourth address field?",
+      "options": {
+        "A": "The fourth field carries the SSID for the second building",
+        "B": "It holds the NAV duration for both APs on the link",
+        "C": "Transmitter, receiver, source and destination all differ",
+        "D": "It stores the WPA2 key index used by the bridge"
+      },
+      "answer": "C",
+      "explanation": "On a wireless bridge the radio transmitter (AP 1) and radio receiver (AP 2) are both different from the original source and the final destination, which sit behind the APs. Four different stations need four address fields: receiver, transmitter, destination and source.",
+      "why": {
+        "A": "The SSID is not carried in data frame address fields.",
+        "B": "The NAV duration has its own duration field in the header.",
+        "C": "Correct: four different stations need four address fields.",
+        "D": "Key information is in the security header, not an address field."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "An 802.11 station uses CWmin = 15 and CWmax = 1023, and after each failed attempt sets CW to (CW + 1) x 2 - 1, capped at CWmax. What is CW after the 7th failure in a row?",
+      "options": {
+        "A": "2047",
+        "B": "1920",
+        "C": "511",
+        "D": "1023"
+      },
+      "answer": "D",
+      "explanation": "Apply the rule step by step: 15, then 31 (1st failure), 63 (2nd), 127 (3rd), 255 (4th), 511 (5th), 1023 (6th). At the 7th failure (1023 + 1) x 2 - 1 = 2047, but the cap holds it at 1023. The window stops growing once it reaches CWmax.",
+      "why": {
+        "A": "2047 forgets that CW is capped at CWmax = 1023.",
+        "B": "1920 is 15 x 2^7, which doubles CW instead of CW + 1 and ignores the cap.",
+        "C": "511 is the value after the 5th failure, two steps short.",
+        "D": "Correct: CW reaches 1023 at the 6th failure and the cap keeps it there."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Neighbour APs you hear are on channels 1, 6 and 11 with similar traffic. Your 2.4 GHz AP is on channel 3. What is the better move and why?",
+      "options": {
+        "A": "Move to 1, 6 or 11: CSMA/CA shares a channel, but overlap is noise",
+        "B": "Stay on 3: it sits between channels and so avoids all of them",
+        "C": "Move to 13: it is free of overlap in every country's band plan",
+        "D": "Stay on 3 and raise transmit power so its signal always wins"
+      },
+      "answer": "A",
+      "explanation": "On the same channel, APs hear each other's frames and take turns using CSMA/CA, so the cost is shared airtime. On channel 3 your AP overlaps channels 1 and 6 without being able to decode them, so their energy is just noise that corrupts frames on both sides. Co-channel sharing is usually better than adjacent-channel overlap.",
+      "why": {
+        "A": "Correct: same-channel APs coordinate; overlapping ones only interfere.",
+        "B": "Channel 3 overlaps both 1 and 6, so it gets noise from two networks.",
+        "C": "Channel 13 is not allowed everywhere and still overlaps channel 11.",
+        "D": "More power adds more noise for neighbours and does not stop the overlap."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "WEP uses a 24-bit IV. By the birthday bound, after roughly how many frames is there about a 50% chance that some IV value has repeated?",
+      "options": {
+        "A": "About 16.8 million frames",
+        "B": "About 4,800 frames",
+        "C": "About 8.4 million frames",
+        "D": "About 24 frames"
+      },
+      "answer": "B",
+      "explanation": "There are 2^24 = 16,777,216 possible IVs. The birthday bound says a repeat becomes 50% likely after about 1.18 x sqrt(N) samples: 1.18 x sqrt(16,777,216) = 1.18 x 4096, which is about 4,800. A busy WEP network sends that many frames in seconds, and repeated IVs let attackers recover the keystream.",
+      "why": {
+        "A": "16.8 million is all 2^24 IVs, the point where a repeat is certain.",
+        "B": "Correct: 1.18 x sqrt(2^24) = 1.18 x 4096, about 4,800.",
+        "C": "8.4 million is half the IV space; repeats come far sooner than that.",
+        "D": "24 is the IV length in bits, not a number of frames."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "An attacker records a WPA2-Personal 4-way handshake and later tests millions of passphrases per second on a GPU. What does WPA3-Personal change about this attack?",
+      "options": {
+        "A": "It doubles the length of every passphrase automatically",
+        "B": "It returns to TKIP, which keeps the handshake hidden",
+        "C": "SAE makes each guess need a live exchange with the AP",
+        "D": "It hides the SSID, so the handshake cannot be captured"
+      },
+      "answer": "C",
+      "explanation": "With WPA2-PSK, a captured handshake lets the attacker check guesses offline as fast as their hardware allows. WPA3's SAE (Simultaneous Authentication of Equals) handshake reveals nothing that can be tested offline, so each guess needs a fresh online attempt against the AP, which is slow and noticeable.",
+      "why": {
+        "A": "WPA3 does not change the passphrase; a weak one is still weak online.",
+        "B": "TKIP is the old WPA cipher; WPA3 uses AES and SAE.",
+        "C": "Correct: SAE removes offline guessing; each try must go through the AP.",
+        "D": "Hiding the SSID is not part of WPA3 and would not stop a capture."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A university with 20,000 Wi-Fi users must cut off one departing staff member without changing anyone else's settings. Which setup achieves this?",
+      "options": {
+        "A": "WPA2-Personal, changing the shared passphrase each time",
+        "B": "WEP with a separate static key for each building floor",
+        "C": "An open network with a hidden SSID and MAC filtering",
+        "D": "WPA2/WPA3-Enterprise, with 802.1X and a RADIUS server"
+      },
+      "answer": "D",
+      "explanation": "Enterprise mode gives every user their own login checked by a RADIUS server through 802.1X, so disabling one account removes one person only. With a shared passphrase, cutting off one person means giving all 20,000 users a new one. WEP is broken, and hidden SSIDs with MAC filters are easily bypassed.",
+      "why": {
+        "A": "Changing a shared key forces all 20,000 users to update.",
+        "B": "WEP is broken, and a floor key is still shared by many people.",
+        "C": "Both tricks are easily bypassed and give no real per-user control.",
+        "D": "Correct: per-user accounts mean one account can be disabled alone."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Hexagonal cells have radius R = 2 km and the cluster size is N = 3. Using the co-channel reuse distance D = R x sqrt(3N), what is D?",
+      "options": {
+        "A": "6 km",
+        "B": "3.46 km",
+        "C": "18 km",
+        "D": "4.9 km"
+      },
+      "answer": "A",
+      "explanation": "3N = 3 x 3 = 9, and sqrt(9) = 3. D = 2 km x 3 = 6 km. The reuse ratio D / R = 3 means co-channel cells are three radii apart; a bigger N pushes them further apart and lowers interference, but leaves fewer channels per cell.",
+      "why": {
+        "A": "Correct: 2 x sqrt(9) = 2 x 3 = 6 km.",
+        "B": "3.46 km is R x sqrt(3), leaving N out of the formula.",
+        "C": "18 km multiplies R by 3N instead of by its square root.",
+        "D": "4.9 km is R x sqrt(6), using 2N in place of 3N."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "An operator with 420 channels cuts its cluster size from N = 7 to N = 4. What is the trade-off?",
+      "options": {
+        "A": "Fewer channels per cell than before, but less co-channel interference",
+        "B": "105 channels per cell instead of 60, but more co-channel interference",
+        "C": "The same channels per cell; only the number of towers changes",
+        "D": "105 channels per cell, and less interference since cells shrink"
+      },
+      "answer": "B",
+      "explanation": "Channels per cell = 420 / N: 420 / 7 = 60 and 420 / 4 = 105, so capacity per cell rises. But a smaller cluster places cells using the same frequencies closer together (D = R x sqrt(3N) falls from 4.58R to 3.46R), so co-channel interference rises. Choosing N balances capacity against interference.",
+      "why": {
+        "A": "Smaller N gives more channels per cell, not fewer.",
+        "B": "Correct: 420/4 = 105 per cell, but co-channel cells move closer.",
+        "C": "Channels per cell is 420 / N, so it changes with N.",
+        "D": "Cell size is not set by N; co-channel cells get closer, so interference rises."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Four nodes stand in a line A - B - C - D, and each hears only its direct neighbours. While B is sending to A, which statement is true?",
+      "options": {
+        "A": "C is a hidden terminal for B's transmission to A",
+        "B": "D must defer too, because it can hear B transmitting",
+        "C": "C is exposed: it could send to D safely, yet it defers",
+        "D": "If C sends to D now, its signal will corrupt the frame at A"
+      },
+      "answer": "C",
+      "explanation": "C hears B, so carrier sensing makes C wait. But A cannot hear C, so a frame from C to D would not disturb A's reception, and D cannot hear B. The deferral is unnecessary, which is the exposed terminal problem. D hears only C, so D is unaffected by B.",
+      "why": {
+        "A": "A hidden terminal cannot hear the sender; C does hear B.",
+        "B": "D hears only C, so it cannot hear B at all.",
+        "C": "Correct: C's sending would not reach A, so its wait is needless.",
+        "D": "A hears only B, so C's signal cannot reach A."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A and C are hidden from each other. A sends an RTS to access point B, and B answers with a CTS. Why does this stop C from colliding with A's data?",
+      "options": {
+        "A": "C hears A's RTS and starts a longer backoff than usual",
+        "B": "B sends C a deauthentication frame until A has finished",
+        "C": "The CTS moves C to another channel until A has finished",
+        "D": "C hears B's CTS and sets its NAV, though it never heard A"
+      },
+      "answer": "D",
+      "explanation": "C cannot hear A, so it misses the RTS. But C can hear B, so it receives the CTS and reads its duration field. C sets its NAV and stays silent for the data frame and the ACK, which removes the collision at B.",
+      "why": {
+        "A": "C is hidden from A, so it cannot hear A's RTS.",
+        "B": "Deauthentication disconnects a client; it is not part of RTS/CTS.",
+        "C": "A CTS has no field that changes another station's channel.",
+        "D": "Correct: the CTS reaches everyone near B, including C."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Why do most Wi-Fi networks use RTS/CTS only for large frames instead of switching it on for every frame?",
+      "options": {
+        "A": "For short frames the extra RTS, CTS and SIFS gaps cost more than a collision",
+        "B": "RTS/CTS works only on 5 GHz channels, so 2.4 GHz frames must skip it",
+        "C": "RTS/CTS breaks WPA2 encryption on frames shorter than the threshold",
+        "D": "Short frames carry no duration field, so the NAV cannot be set for them"
+      },
+      "answer": "A",
+      "explanation": "RTS/CTS adds two control frames and two SIFS gaps before every data frame. If the data frame is short, a collision wastes little airtime, so the handshake would cost more than it saves. For long frames, a collision wastes a lot, so a short RTS that might collide is a cheap insurance.",
+      "why": {
+        "A": "Correct: the handshake overhead outweighs the saving on short frames.",
+        "B": "RTS/CTS works on every 802.11 band.",
+        "C": "Encryption is unrelated to RTS/CTS; it protects the payload either way.",
+        "D": "Every 802.11 data frame header has a duration field."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A stadium AP serves thousands of phones that each send small packets. Why does Wi-Fi 6's OFDMA help more here than a higher peak data rate?",
+      "options": {
+        "A": "OFDMA doubles each phone's transmit power so packets get through",
+        "B": "Small packets are mostly overhead; OFDMA shares one frame's overhead",
+        "C": "OFDMA lets each phone use its own 20 MHz channel outside the band",
+        "D": "OFDMA removes ACK frames, so each small packet takes no extra time"
+      },
+      "answer": "B",
+      "explanation": "For a small packet, the fixed costs (preamble, DIFS, backoff, SIFS, ACK) take far longer than the data itself, so a faster rate shortens only the small data part. OFDMA splits one transmission into resource units for several clients, so they share one set of overheads and one contention round.",
+      "why": {
+        "A": "OFDMA divides subcarriers; it does not change transmit power.",
+        "B": "Correct: OFDMA spreads fixed per-frame costs over several clients.",
+        "C": "Resource units are slices of the AP's own channel, not new channels.",
+        "D": "Acknowledgements are still needed; they are grouped, not removed."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "In a metal-walled warehouse, reflections make copies of each symbol arrive a few microseconds apart. Why does OFDM cope better than one fast single-carrier stream?",
+      "options": {
+        "A": "OFDM hops away from reflected frequencies 1600 times every second",
+        "B": "OFDM uses collision detection to notice each echo and resend",
+        "C": "Each subcarrier sends long, slow symbols, so the echo smears a small part",
+        "D": "OFDM sends on one very narrow carrier that walls cannot reflect"
+      },
+      "answer": "C",
+      "explanation": "A single fast carrier has very short symbols, so a delay of a few microseconds spreads each symbol across many later ones. OFDM splits the data over many subcarriers, each carrying slow symbols that last much longer than the echo delay. The echo then affects only a small fraction of each symbol, and a short guard interval absorbs it.",
+      "why": {
+        "A": "Hopping 1600 times a second is Bluetooth's FHSS, not OFDM.",
+        "B": "Wi-Fi cannot detect collisions or echoes while sending.",
+        "C": "Correct: long symbols per subcarrier make a short echo harmless.",
+        "D": "OFDM uses many subcarriers, and any frequency reflects off metal."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Five clients at 54 Mbps and one at 6 Mbps take turns sending equal numbers of 1500-byte frames. Roughly what share of the airtime does the slow client use?",
+      "options": {
+        "A": "About 17%",
+        "B": "About 11%",
+        "C": "About 90%",
+        "D": "About 64%"
+      },
+      "answer": "D",
+      "explanation": "A 1500-byte frame is 12,000 bits: 222 µs at 54 Mbps and 2000 µs at 6 Mbps. In one round all six send once: 5 x 222 + 2000 = 3111 µs. The slow client's share is 2000 / 3111, about 64%. Equal frame counts do not mean equal airtime, which is the 802.11 performance anomaly.",
+      "why": {
+        "A": "17% is 1 out of 6 clients; it assumes every frame takes the same time.",
+        "B": "11% is 6 / 54, the rate ratio, not the airtime share.",
+        "C": "90% would need the slow frames to be far longer than 2000 µs.",
+        "D": "Correct: 2000 / (5 x 222 + 2000) = 2000 / 3111, about 64%."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Bluetooth Classic hops 1600 times per second across 79 channels of 1 MHz each. How long does it stay on one frequency (one slot)?",
+      "options": {
+        "A": "625 µs",
+        "B": "1.6 ms",
+        "C": "79 µs",
+        "D": "12.7 ms"
+      },
+      "answer": "A",
+      "explanation": "Dwell time = 1 / 1600 s = 0.000625 s = 625 µs. The number of channels (79) decides how many frequencies the pattern visits, not how long each hop lasts. Short dwell times mean interference on one frequency spoils only a tiny slice of the link.",
+      "why": {
+        "A": "Correct: 1 / 1600 s = 625 µs.",
+        "B": "1.6 ms mixes up the 1600 hops with milliseconds.",
+        "C": "79 µs uses the channel count, which does not set the dwell time.",
+        "D": "12.7 ms is 1 / 79 s, dividing by the channel count instead of the hop rate."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A teacher needs 12 Bluetooth devices active at the same time. What is the fewest number of piconets, and what is the joined structure called?",
+      "options": {
+        "A": "One piconet, which allows up to 255 devices",
+        "B": "Two piconets, joined into a scatternet",
+        "C": "Two piconets, joined into an ESS",
+        "D": "Three piconets, joined into a mesh BSS"
+      },
+      "answer": "B",
+      "explanation": "One piconet allows only 8 active devices (1 master + 7 slaves). Two piconets give 8 + 8 = 16 places; even if one bridge device belongs to both, that is 15 devices, enough for 12. Piconets linked through shared devices form a scatternet. ESS and BSS are Wi-Fi terms.",
+      "why": {
+        "A": "255 is the parked limit; only 8 can be active in one piconet.",
+        "B": "Correct: 2 piconets cover 12 active devices, linked as a scatternet.",
+        "C": "An ESS joins Wi-Fi BSSs, not Bluetooth piconets.",
+        "D": "Two piconets are enough, and a BSS is a Wi-Fi term."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "APs send beacons every 102.4 ms. A station passively scans all 11 channels of the 2.4 GHz band, listening for one beacon interval on each. About how long does the scan take?",
+      "options": {
+        "A": "About 102 ms",
+        "B": "About 0.31 s",
+        "C": "About 1.13 s",
+        "D": "About 11 s"
+      },
+      "answer": "C",
+      "explanation": "11 channels x 102.4 ms = 1126.4 ms, about 1.13 s. Passive scanning is slow because the station must wait for beacons. Active scanning with probe requests is faster, which is why devices that roam often use it.",
+      "why": {
+        "A": "102 ms covers only one channel, not all 11.",
+        "B": "0.31 s scans only channels 1, 6 and 11 (3 x 102.4 ms).",
+        "C": "Correct: 11 x 102.4 ms = 1126 ms, about 1.13 s.",
+        "D": "11 s treats each beacon interval as a full second."
+      },
+      "topic": "Wireless networks"
+    },
+    {
+      "id": "s05-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Users near an AP show full signal bars but get very poor throughput at lunchtime. A survey finds 14 other APs on the same 2.4 GHz channel. What is the best fix?",
+      "options": {
+        "A": "Raise the AP's transmit power so its clients hear it better",
+        "B": "Enable RTS/CTS on every frame to remove all contention",
+        "C": "Switch to WPA3, since stronger encryption speeds things up",
+        "D": "Move capable clients to 5 GHz, which has more clear channels"
+      },
+      "answer": "D",
+      "explanation": "Full bars mean the signal is strong, so power is not the problem. Fifteen APs on one channel share its airtime through CSMA/CA, so each gets a small slice when everyone is busy. 2.4 GHz has only three non-overlapping channels, while 5 GHz has many more, so moving clients there spreads the load.",
+      "why": {
+        "A": "Signal is already strong; more power only adds interference for others.",
+        "B": "RTS/CTS adds overhead and does not create more airtime to share.",
+        "C": "Encryption choice does not change channel congestion.",
+        "D": "Correct: congestion, not weak signal, is the problem; 5 GHz has more channels."
+      },
+      "topic": "Wireless networks"
+    }
+  ]
+}

@@ -1,0 +1,1454 @@
+{
+  "course": "CN",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s02-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Which OSI layer chooses the path a packet takes across several networks, using logical (IP) addresses?",
+      "options": {
+        "A": "Network layer",
+        "B": "Data link layer",
+        "C": "Transport layer",
+        "D": "Session layer"
+      },
+      "answer": "A",
+      "explanation": "Routing and logical addressing are the job of layer 3, the network layer. The data link layer only moves a frame across one link to the next node, the transport layer works end to end between two processes, and the session layer manages dialogues. A router, the layer-3 device, is the one that picks paths.",
+      "why": {
+        "A": "Correct: logical addressing and path selection are layer-3 jobs.",
+        "B": "The data link layer moves frames one hop using MAC addresses; it does not pick routes.",
+        "C": "Transport works end to end between processes using ports, not router to router paths.",
+        "D": "The session layer opens and closes dialogues; it knows nothing about network paths."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "What is the name of the protocol data unit (PDU) at the OSI data link layer?",
+      "options": {
+        "A": "Packet",
+        "B": "Frame",
+        "C": "Segment",
+        "D": "Bits"
+      },
+      "answer": "B",
+      "explanation": "Going up the stack the PDU names are bits (layer 1), frame (layer 2), packet (layer 3), segment or datagram (layer 4) and data (layers 5 to 7). The data link layer wraps the packet in a header and an FCS trailer, and the result is called a frame.",
+      "why": {
+        "A": "Packet is the layer-3 PDU, the thing a frame carries inside it.",
+        "B": "Correct: layer 2 adds a header and trailer to make a frame.",
+        "C": "Segment is the layer-4 PDU for TCP, two layers higher.",
+        "D": "Bits are what the physical layer sends; there is no framing at layer 1."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A server runs a web service on port 443 and a mail service on port 25 at the same IP address. Which OSI layer uses these port numbers to hand data to the right program?",
+      "options": {
+        "A": "Network layer",
+        "B": "Session layer",
+        "C": "Transport layer",
+        "D": "Application layer"
+      },
+      "answer": "C",
+      "explanation": "The IP address (layer 3) gets the data to the right host. Once it is there, the port number in the TCP or UDP header (layer 4) tells the operating system which process should receive it. So ports belong to the transport layer, even though we often write them next to the IP address.",
+      "why": {
+        "A": "The network layer delivers to a host by IP address; it has no idea which program is meant.",
+        "B": "Sessions sit above transport and rely on ports; they do not define them.",
+        "C": "Correct: port numbers live in the TCP/UDP header at layer 4.",
+        "D": "Applications are reached through ports, but the port field is added by the transport layer."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Using the bottom-to-top memory aid 'Please Do Not Throw Sausage Pizza Away', which OSI layer is fifth from the bottom?",
+      "options": {
+        "A": "Transport",
+        "B": "Presentation",
+        "C": "Network",
+        "D": "Session"
+      },
+      "answer": "D",
+      "explanation": "Count the words from the bottom: Please = Physical (1), Do = Data link (2), Not = Network (3), Throw = Transport (4), Sausage = Session (5), Pizza = Presentation (6), Away = Application (7). The fifth word is Sausage, so the fifth layer is Session.",
+      "why": {
+        "A": "Transport is the fourth word (Throw), one place too low.",
+        "B": "Presentation is the sixth word (Pizza); both start with P and S-words get mixed up.",
+        "C": "Network is the third word (Not); counting from the top would also not give it.",
+        "D": "Correct: the fifth word, Sausage, stands for Session."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Which OSI layer is responsible for translating data formats, compressing data and encrypting it before it is handed down for delivery?",
+      "options": {
+        "A": "Presentation layer",
+        "B": "Session layer",
+        "C": "Application layer",
+        "D": "Transport layer"
+      },
+      "answer": "A",
+      "explanation": "Layer 6, the presentation layer, makes sure both sides understand the data's format: translation (for example character codes), compression and encryption. JPEG, ASCII and SSL/TLS are the usual examples. The application layer above it is the interface for user programs, and the session layer below it manages dialogues.",
+      "why": {
+        "A": "Correct: translation, compression and encryption are layer-6 jobs.",
+        "B": "The session layer opens, manages and closes dialogues; it does not change the data's format.",
+        "C": "The application layer offers services such as HTTP to programs; formatting is pushed down to layer 6.",
+        "D": "The transport layer moves segments end to end and does not encode or compress them."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A hub receives a signal on one port and repeats it out of every other port. At which OSI layer does a hub work?",
+      "options": {
+        "A": "Layer 2 (Data Link)",
+        "B": "Layer 1 (Physical)",
+        "C": "Layer 3 (Network)",
+        "D": "Layer 4 (Transport)"
+      },
+      "answer": "B",
+      "explanation": "A hub is a multi-port repeater: it copies bits out of every port without reading any address. Working only with bits and signals makes it a layer-1 device. Because it never reads MAC addresses, all its ports share one collision domain.",
+      "why": {
+        "A": "Layer 2 devices (switches, bridges) read MAC addresses; a hub reads nothing.",
+        "B": "Correct: a hub only regenerates bits, which is physical-layer work.",
+        "C": "Layer 3 devices (routers) read IP addresses and connect different networks.",
+        "D": "No common LAN box forwards by port number; a hub is far below layer 4."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "In the 4-layer TCP/IP model, which single layer covers the work of OSI layers 5, 6 and 7?",
+      "options": {
+        "A": "Transport layer",
+        "B": "Internet layer",
+        "C": "Application layer",
+        "D": "Network access layer"
+      },
+      "answer": "C",
+      "explanation": "TCP/IP merges OSI session (5), presentation (6) and application (7) into one application layer. Its transport layer matches OSI layer 4, its internet layer matches OSI layer 3, and its network access (link) layer covers OSI layers 1 and 2.",
+      "why": {
+        "A": "TCP/IP transport matches only OSI layer 4; session work is not moved down into it.",
+        "B": "The internet layer matches OSI layer 3 (IP, ICMP), not the top three layers.",
+        "C": "Correct: TCP/IP folds session, presentation and application into one layer.",
+        "D": "Network access covers OSI layers 1 and 2, the bottom of the stack, not the top."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "What happens to a message as it moves down the protocol stack on the sending host?",
+      "options": {
+        "A": "Each layer removes the header that the layer above it added, so only raw data is sent",
+        "B": "Only the application layer adds a header; lower layers pass the data down unchanged",
+        "C": "The physical layer adds all of the headers at once just before the bits leave",
+        "D": "Each layer wraps what it gets from above in its own header, and layer 2 adds a trailer"
+      },
+      "answer": "D",
+      "explanation": "This is encapsulation. HTTP data gets a TCP header (segment), then an IP header (packet), then an Ethernet header and FCS trailer (frame), and finally it is sent as bits. Removing headers is decapsulation, which happens at the receiver going up.",
+      "why": {
+        "A": "Removing headers is decapsulation, and it happens on the receiver going up, not the sender.",
+        "B": "Every layer that has a protocol (TCP, IP, Ethernet) adds its own header, not just layer 7.",
+        "C": "The physical layer only sends bits; each header is added by its own layer.",
+        "D": "Correct: encapsulation adds one header per layer, plus the layer-2 trailer."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Eight routers are to be connected in a full mesh, with a separate link between every pair. How many links are needed?",
+      "options": {
+        "A": "28",
+        "B": "56",
+        "C": "36",
+        "D": "7"
+      },
+      "answer": "A",
+      "explanation": "A full mesh needs n(n-1)/2 links. With n = 8: 8 x 7 = 56, and each link joins two routers so it was counted twice; 56 / 2 = 28. Each router has n - 1 = 7 ports, but that is ports per device, not links.",
+      "why": {
+        "A": "Correct: 8 x 7 / 2 = 28 links.",
+        "B": "56 = 8 x 7 counts every link twice, once from each end; divide by 2.",
+        "C": "36 = 8 x 9 / 2 uses n + 1 instead of n - 1 in the formula.",
+        "D": "7 is the number of ports on each router (n - 1), not the total links."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code counts connections for a full mesh of 5 devices. What does it print, and which printed number is the real number of cables needed?",
+      "code": "n, links = 5, 0\nfor i in range(n):\n    for j in range(n):\n        if i != j:\n            links += 1\nprint(links, links // 2)",
+      "lang": "python",
+      "options": {
+        "A": "20 10, and the first number is the cable count",
+        "B": "20 10, and the second number is the cable count",
+        "C": "25 12, and the second number is the cable count",
+        "D": "10 5, and the first number is the cable count"
+      },
+      "answer": "B",
+      "explanation": "The loops visit every ordered pair (i, j) with i != j: 5 x 4 = 20 pairs. But the pair (0,1) and the pair (1,0) are the same cable, so each cable is counted twice. links // 2 = 10 is the real count, which matches n(n-1)/2 = 5 x 4 / 2 = 10.",
+      "why": {
+        "A": "The output is right, but 20 counts each cable from both ends.",
+        "B": "Correct: 20 ordered pairs, and each cable appears twice, so 10 cables.",
+        "C": "25 would need the i != j test removed (5 x 5); 25 // 2 would then be 12.",
+        "D": "10 is what a loop starting j at i + 1 would print, not this nested loop."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Every PC in a computer lab is cabled to one central switch. Which topology is this, and what is its main weakness?",
+      "options": {
+        "A": "Star; if any one PC's cable breaks, every other PC also loses access",
+        "B": "Bus; one fault anywhere on the shared cable stops all of the PCs",
+        "C": "Star; if the central switch fails, the whole lab loses connectivity",
+        "D": "Mesh; it needs n(n-1)/2 cables, which makes it very expensive"
+      },
+      "answer": "C",
+      "explanation": "All devices joined to one central device is a star. One PC's cable failing affects only that PC, which is a strength of the star. The weak point is the centre: if the switch dies, nobody can talk, so the switch is a single point of failure.",
+      "why": {
+        "A": "The topology is right, but a broken PC cable only cuts off that one PC in a star.",
+        "B": "A bus uses one shared cable with no central switch, which is not what the lab has.",
+        "C": "Correct: star topology, with the central switch as a single point of failure.",
+        "D": "In a mesh every device links to every other; here the PCs link only to the switch."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A phone streams music to wireless earbuds over Bluetooth, a few centimetres away. What kind of network is this?",
+      "options": {
+        "A": "LAN (local area network)",
+        "B": "MAN (metropolitan area network)",
+        "C": "WAN (wide area network)",
+        "D": "PAN (personal area network)"
+      },
+      "answer": "D",
+      "explanation": "Networks are grouped by size: PAN around one person, LAN for a home, office or campus, MAN for a city and WAN for countries or the Internet. Bluetooth between one person's phone and earbuds is the standard PAN example.",
+      "why": {
+        "A": "A LAN covers a home, office or campus with many users, larger than one person's devices.",
+        "B": "A MAN covers a whole city, far larger than a few centimetres.",
+        "C": "A WAN spans countries, like bank branches or the Internet.",
+        "D": "Correct: devices around one person, such as phone and earbuds, form a PAN."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Which device stops broadcast frames from spreading from one network to another, so that each of its interfaces is a separate broadcast domain?",
+      "options": {
+        "A": "Router",
+        "B": "Switch",
+        "C": "Hub",
+        "D": "Repeater"
+      },
+      "answer": "A",
+      "explanation": "A router works at layer 3 and connects different networks. It does not forward layer-2 broadcasts, so each router interface is its own broadcast domain. A switch splits collision domains (one per port) but still floods broadcasts out of every port; hubs and repeaters split nothing.",
+      "why": {
+        "A": "Correct: routers do not forward broadcasts, so each interface is its own broadcast domain.",
+        "B": "A switch gives each port its own collision domain but still floods broadcasts to all ports.",
+        "C": "A hub repeats everything, broadcasts included, out of every port.",
+        "D": "A repeater only regenerates the signal; it cannot tell a broadcast from any other frame."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Which of these protocols belongs to the internet layer of the TCP/IP model?",
+      "options": {
+        "A": "UDP",
+        "B": "ICMP",
+        "C": "DNS",
+        "D": "Ethernet"
+      },
+      "answer": "B",
+      "explanation": "The internet layer holds IP and its helpers such as ICMP (used by ping), IGMP and routing protocols. UDP is a transport-layer protocol, DNS is an application-layer protocol, and Ethernet is a network access (link) layer technology.",
+      "why": {
+        "A": "UDP is a transport protocol, one layer above the internet layer.",
+        "B": "Correct: ICMP sits with IP in the internet layer.",
+        "C": "DNS is an application protocol that runs over UDP or TCP.",
+        "D": "Ethernet is a link (network access) technology below the internet layer."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Host A sends a TCP segment to host B through two routers. At which point is the TCP header that A added actually read and acted on?",
+      "options": {
+        "A": "By the network layer of each router, which needs it to choose the path",
+        "B": "By the data link layer of the first router, which checks it for errors",
+        "C": "By the transport layer on host B, the peer of A's transport layer",
+        "D": "By the application on host B, which reads it before the transport layer"
+      },
+      "answer": "C",
+      "explanation": "Layering works peer to peer: layer n on the sender talks logically to layer n on the receiver. Routers work up to layer 3, so they read the IP header and leave the TCP header alone. Only B's transport layer reads the TCP header, then strips it and passes the data up to the application.",
+      "why": {
+        "A": "Routers choose paths from the IP header and do not need TCP fields.",
+        "B": "Layer 2 checks the frame's FCS, and that check covers the frame, not the TCP header's meaning.",
+        "C": "Correct: layer 4 on A talks to its peer, layer 4 on B.",
+        "D": "The transport layer strips the TCP header before the application ever sees the data."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Every Ethernet frame carries an FCS that catches bit errors on one link. Which OSI layer makes sure data lost anywhere between the two end hosts is detected and sent again?",
+      "options": {
+        "A": "Data link layer",
+        "B": "Network layer",
+        "C": "Physical layer",
+        "D": "Transport layer"
+      },
+      "answer": "D",
+      "explanation": "The rule to remember: error checking per hop is layer 2, end-to-end reliability is layer 4. A frame can pass every per-link FCS check and still be dropped later in a busy router. Only the end hosts' transport layer (for example TCP with sequence numbers and acknowledgements) sees that the data never arrived and resends it.",
+      "why": {
+        "A": "Layer 2 only checks each link; a packet dropped inside a router is invisible to it.",
+        "B": "IP at layer 3 is best effort; it forwards packets but does not resend lost ones.",
+        "C": "The physical layer moves bits and has no idea whether data arrived.",
+        "D": "Correct: end-to-end reliability (retransmission) is a layer-4 job."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "In the TCP/IP model, what kind of service do the internet layer and the transport layer offer?",
+      "options": {
+        "A": "Internet layer: connectionless only; transport layer: both kinds",
+        "B": "Internet layer: both kinds; transport layer: connection-oriented only",
+        "C": "Internet layer: connection-oriented only; transport layer: both kinds",
+        "D": "Internet layer: both kinds; transport layer: connectionless only"
+      },
+      "answer": "A",
+      "explanation": "IP is connectionless: every packet is sent on its own with no setup. At the transport layer, TCP is connection-oriented and UDP is connectionless, so both kinds are offered. The OSI design is the reverse: both kinds at the network layer, only connection-oriented at transport.",
+      "why": {
+        "A": "Correct: IP is connectionless; TCP and UDP give both kinds at transport.",
+        "B": "This is the OSI arrangement, not TCP/IP's.",
+        "C": "IP never sets up a connection before sending, so it is not connection-oriented.",
+        "D": "TCP sets up a connection, so the TCP/IP transport layer is not connectionless only."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "In an old telephone exchange, a dedicated path between the two phones is reserved for the whole call, even during silences. Which switching technique is this?",
+      "options": {
+        "A": "Packet switching",
+        "B": "Circuit switching",
+        "C": "Message switching",
+        "D": "Cell switching"
+      },
+      "answer": "B",
+      "explanation": "Reserving one dedicated path for the whole conversation is circuit switching. The path stays reserved even when nobody speaks, which wastes capacity. Packet switching, used by the Internet, cuts data into packets that share links and are routed independently.",
+      "why": {
+        "A": "Packet switching shares links between packets and reserves no path in advance.",
+        "B": "Correct: a path reserved end to end for the whole call is circuit switching.",
+        "C": "Message switching stores and forwards whole messages hop by hop without reserving a path.",
+        "D": "Cell switching (as in ATM) sends small fixed-size cells over shared links, not a reserved line."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A home user connects to an ISP over a telephone line using a modem. Which statement correctly gives the modem's layer and job?",
+      "options": {
+        "A": "Layer 3: it routes packets between the home network and the ISP",
+        "B": "Layer 2: it forwards frames using the MAC addresses it has learned",
+        "C": "Layer 1: it converts digital signals to analog for the line and back",
+        "D": "Layer 7: it translates between two completely different protocol stacks"
+      },
+      "answer": "C",
+      "explanation": "A modem (modulator-demodulator) changes the computer's digital signal into an analog signal the line can carry, and back again at the other end. That is signal conversion, a physical-layer job. Many home 'modems' also contain a router, but the modem function itself is layer 1.",
+      "why": {
+        "A": "Routing between networks is a router's layer-3 job, even if the box also has a router in it.",
+        "B": "Forwarding by learned MAC addresses is what a switch does at layer 2.",
+        "C": "Correct: modulation and demodulation of signals is layer-1 work.",
+        "D": "Translating between protocol stacks is a gateway's job."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Why are network protocols designed as a stack of layers rather than as one large program?",
+      "options": {
+        "A": "Layering removes the need for headers, so every message carries less extra data",
+        "B": "Each layer can talk directly to every other layer, so fewer rules are needed",
+        "C": "Layering makes every protocol run faster than one combined program could run",
+        "D": "A layer can be changed without changing the others, such as swapping Wi-Fi for cable"
+      },
+      "answer": "D",
+      "explanation": "Each layer does one job and talks only to the layers next to it through a standard interface. So you can replace the physical link (Wi-Fi to cable) and the web browser keeps working. Layering also simplifies troubleshooting and lets vendors interoperate. The price is extra headers, not fewer.",
+      "why": {
+        "A": "Layering adds a header at each layer, so it increases overhead rather than removing it.",
+        "B": "Each layer talks only to the layers directly above and below it.",
+        "C": "Layering is about simplicity and independence; the extra processing can make it slower.",
+        "D": "Correct: independent layers with standard interfaces can be swapped one at a time."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 500-byte DNS message is sent over UDP and IPv4 (no options) inside an Ethernet frame with a 14-byte header and 4-byte FCS. What is the frame size, excluding preamble?",
+      "options": {
+        "A": "546 bytes",
+        "B": "542 bytes",
+        "C": "558 bytes",
+        "D": "526 bytes"
+      },
+      "answer": "A",
+      "explanation": "Add one header per layer: 500 (data) + 8 (UDP) + 20 (IPv4) = 528-byte packet. Ethernet adds 14 + 4 = 18 bytes: 528 + 18 = 546 bytes. No padding is needed because the packet is longer than 46 bytes.",
+      "why": {
+        "A": "Correct: 500 + 8 + 20 + 14 + 4 = 546.",
+        "B": "542 forgets the 4-byte FCS trailer that Ethernet adds at the end.",
+        "C": "558 uses a 20-byte TCP header instead of the 8-byte UDP header.",
+        "D": "526 leaves out the 20-byte IPv4 header."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A full-size Ethernet frame (14-byte header, 4-byte FCS) carries 1460 bytes of application data over TCP and IPv4, both 20-byte headers. What percentage of the frame is application data?",
+      "options": {
+        "A": "About 97.3%",
+        "B": "About 96.2%",
+        "C": "About 98.8%",
+        "D": "About 3.8%"
+      },
+      "answer": "B",
+      "explanation": "Frame size = 1460 + 20 + 20 + 14 + 4 = 1518 bytes. Data share = 1460 / 1518 = 0.9618, about 96.2%. The other 58 bytes (3.8%) are headers and trailer.",
+      "why": {
+        "A": "97.3% is 1460 / 1500; it ignores the 18 bytes of Ethernet header and FCS.",
+        "B": "Correct: 1460 / 1518 is about 96.2%.",
+        "C": "98.8% is 1460 / 1478; it counts Ethernet but forgets the TCP and IP headers.",
+        "D": "3.8% is the overhead share (58 / 1518), not the data share."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 100-byte message is sent over UDP and IPv6 (fixed 40-byte header, no extension headers) inside an Ethernet frame with a 14-byte header and 4-byte FCS. What is the frame size?",
+      "options": {
+        "A": "146 bytes",
+        "B": "178 bytes",
+        "C": "166 bytes",
+        "D": "148 bytes"
+      },
+      "answer": "C",
+      "explanation": "100 (data) + 8 (UDP) + 40 (IPv6) = 148-byte packet, which is above the 46-byte minimum so no padding. Add Ethernet 14 + 4: 148 + 18 = 166 bytes.",
+      "why": {
+        "A": "146 uses the 20-byte IPv4 header; IPv6's base header is 40 bytes.",
+        "B": "178 uses a 20-byte TCP header instead of the 8-byte UDP header.",
+        "C": "Correct: 100 + 8 + 40 + 18 = 166.",
+        "D": "148 is the IPv6 packet; the 18 bytes of Ethernet header and FCS are missing."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An application sends 10 bytes over UDP and IPv4 (no options). Ethernet needs at least 46 bytes of payload per frame. How many bytes of padding does Ethernet add?",
+      "options": {
+        "A": "0 bytes",
+        "B": "26 bytes",
+        "C": "36 bytes",
+        "D": "8 bytes"
+      },
+      "answer": "D",
+      "explanation": "The Ethernet payload is the whole IP packet, not just the application data: 10 + 8 (UDP) + 20 (IPv4) = 38 bytes. 46 - 38 = 8 bytes of padding. The frame is then 46 + 18 = 64 bytes, the Ethernet minimum.",
+      "why": {
+        "A": "0 assumes 38 bytes is enough, but the minimum payload is 46 bytes.",
+        "B": "26 is 64 - 38; it pads to the minimum frame size while forgetting the header and FCS.",
+        "C": "36 is 46 - 10; it treats the 10 bytes of data alone as the Ethernet payload.",
+        "D": "Correct: the 38-byte packet is padded up to 46 bytes, so 8 bytes are added."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A TCP acknowledgement with no data is sent over IPv4 (TCP and IP headers 20 bytes each, no options) on Ethernet. What is the frame size from destination MAC address to the end of the FCS?",
+      "options": {
+        "A": "64 bytes",
+        "B": "58 bytes",
+        "C": "54 bytes",
+        "D": "60 bytes"
+      },
+      "answer": "A",
+      "explanation": "The packet is 20 + 20 = 40 bytes, below the 46-byte minimum payload, so 6 bytes of padding are added. Frame = 14 (header) + 46 (payload) + 4 (FCS) = 64 bytes. Capture tools often show 54 or 60 because they do not show the FCS or the padding.",
+      "why": {
+        "A": "Correct: 40 bytes padded to 46, plus 14 + 4, gives 64.",
+        "B": "58 = 40 + 18 forgets that Ethernet pads the payload up to 46 bytes.",
+        "C": "54 = 40 + 14 forgets both the padding and the FCS.",
+        "D": "60 includes the padding but leaves out the 4-byte FCS."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An Ethernet link has an MTU of 1500 bytes. With IPv4 and TCP headers of 20 bytes each and no options, what is the largest amount of application data one TCP segment can carry without fragmentation?",
+      "options": {
+        "A": "1480 bytes",
+        "B": "1460 bytes",
+        "C": "1500 bytes",
+        "D": "1442 bytes"
+      },
+      "answer": "B",
+      "explanation": "The MTU is the largest IP packet the link carries, so the Ethernet header and FCS are not part of it. Subtract the headers inside the packet: 1500 - 20 (IP) - 20 (TCP) = 1460 bytes. This value is the usual TCP MSS on Ethernet.",
+      "why": {
+        "A": "1480 subtracts only the IP header and forgets that TCP also adds 20 bytes.",
+        "B": "Correct: 1500 - 20 - 20 = 1460.",
+        "C": "1500 is the whole packet size; the headers must fit inside it.",
+        "D": "1442 also subtracts the 18-byte Ethernet header and FCS, which sit outside the MTU."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "With an MTU of 1500 bytes, IPv6 with no extension headers and TCP with no options, what is the largest TCP payload that fits in one packet?",
+      "options": {
+        "A": "1460 bytes",
+        "B": "1452 bytes",
+        "C": "1440 bytes",
+        "D": "1422 bytes"
+      },
+      "answer": "C",
+      "explanation": "IPv6's base header is 40 bytes, twice the IPv4 minimum. Payload = 1500 - 40 (IPv6) - 20 (TCP) = 1440 bytes, 20 bytes less than over IPv4.",
+      "why": {
+        "A": "1460 uses the 20-byte IPv4 header instead of the 40-byte IPv6 header.",
+        "B": "1452 subtracts the 8-byte UDP header; this question uses TCP (20 bytes).",
+        "C": "Correct: 1500 - 40 - 20 = 1440.",
+        "D": "1422 also subtracts the Ethernet header and FCS, which lie outside the MTU."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A frame carries a full 1500-byte IP packet and also has a 4-byte 802.1Q VLAN tag inserted in its header. What is the frame size from destination MAC through FCS?",
+      "options": {
+        "A": "1518 bytes",
+        "B": "1530 bytes",
+        "C": "1514 bytes",
+        "D": "1522 bytes"
+      },
+      "answer": "D",
+      "explanation": "An untagged full frame is 14 + 1500 + 4 = 1518 bytes. The VLAN tag adds 4 bytes: 1518 + 4 = 1522 bytes. The 8-byte preamble is sent before the frame but is not counted in this size.",
+      "why": {
+        "A": "1518 is the untagged size; the 4-byte VLAN tag is missing.",
+        "B": "1530 adds the 8-byte preamble, which is not counted from destination MAC to FCS.",
+        "C": "1514 forgets both the VLAN tag and the FCS.",
+        "D": "Correct: 14 + 4 (tag) + 1500 + 4 (FCS) = 1522."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A web page request arrives at the server as an Ethernet frame. In what order are the headers removed as the data moves up the server's stack?",
+      "options": {
+        "A": "Ethernet, then IP, then TCP, leaving the HTTP data",
+        "B": "TCP, then IP, then Ethernet, leaving the HTTP data",
+        "C": "HTTP, then TCP, then IP, leaving the Ethernet frame",
+        "D": "IP, then Ethernet, then TCP, leaving the HTTP data"
+      },
+      "answer": "A",
+      "explanation": "Decapsulation is the reverse of encapsulation. The outermost wrapper was added last (Ethernet at layer 2), so it is removed first. Then the network layer removes the IP header, the transport layer removes the TCP header, and the HTTP data reaches the application.",
+      "why": {
+        "A": "Correct: the outermost header (Ethernet) comes off first, the innermost (TCP) last.",
+        "B": "This is the order the headers were added on the sender, not removed on the receiver.",
+        "C": "HTTP is the data itself; the Ethernet header is the first thing stripped, not the last.",
+        "D": "The IP header is inside the frame, so the Ethernet header must come off before it."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A router receives a frame on one interface and forwards the packet inside it to another Ethernet network. What does the router do to the headers?",
+      "options": {
+        "A": "Keeps the old Ethernet header but rewrites the destination IP address to the next router's address",
+        "B": "Strips the old Ethernet header and trailer and builds a new one; the IP addresses and TCP header stay",
+        "C": "Removes the TCP header to read the port number, then adds a fresh TCP header before sending it on",
+        "D": "Forwards the frame completely unchanged, because a router only needs to read the IP header"
+      },
+      "answer": "B",
+      "explanation": "A frame only lives for one hop. The router decapsulates to layer 3, reads the destination IP to pick the next hop, then encapsulates the packet in a new frame with new source and destination MACs and a new FCS. The source and destination IP addresses stay the same end to end (without NAT), and the TCP header is not touched. Only small IP fields like TTL and checksum change.",
+      "why": {
+        "A": "MAC addresses change per hop; the destination IP stays the final host's address.",
+        "B": "Correct: layer-2 headers change every hop; IP addresses and TCP stay end to end.",
+        "C": "A plain router works up to layer 3 and does not open or rebuild the TCP header.",
+        "D": "The old frame's MACs are for the previous link, so a new frame must be built."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A 4-port switch has three PCs on three of its ports. Its fourth port goes to a hub that has five more PCs. How many collision domains and broadcast domains are there?",
+      "options": {
+        "A": "8 collision domains, 1 broadcast domain",
+        "B": "4 collision domains, 4 broadcast domains",
+        "C": "4 collision domains, 1 broadcast domain",
+        "D": "1 collision domain, 1 broadcast domain"
+      },
+      "answer": "C",
+      "explanation": "Each switch port is its own collision domain: three PC ports + one port to the hub = 4. The hub does not split collision domains, so its five PCs share the one domain on that switch port. No router is involved, and a switch floods broadcasts everywhere, so there is 1 broadcast domain.",
+      "why": {
+        "A": "8 gives every PC its own domain, but the five PCs on the hub share one.",
+        "B": "A switch does not split broadcast domains; only a router (or VLANs) does.",
+        "C": "Correct: one collision domain per switch port (4), and one broadcast domain.",
+        "D": "1 collision domain would be true for a hub alone; the switch splits them per port."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "During a long file transfer the connection drops. When it is restored, the transfer continues from the last checkpoint instead of starting over. Which OSI layer function is this?",
+      "options": {
+        "A": "Transport layer retransmission of lost segments",
+        "B": "Presentation layer compression of the file data",
+        "C": "Network layer rerouting of packets around a fault",
+        "D": "Session layer synchronisation and checkpoints"
+      },
+      "answer": "D",
+      "explanation": "The OSI session layer opens, manages and closes sessions and inserts synchronisation points (checkpoints) into long dialogues. After a failure, only the data after the last checkpoint is sent again. Transport retransmission recovers single lost segments inside a live connection; it cannot resume a connection that was torn down.",
+      "why": {
+        "A": "Transport resends lost segments inside a live connection; it does not resume after one drops.",
+        "B": "Compression reduces the data size but has nothing to do with resuming.",
+        "C": "Rerouting changes the path of packets; it does not remember how far a transfer got.",
+        "D": "Correct: checkpoints for resuming a dialogue are a session-layer job."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A user can ping 8.8.8.8 successfully, but typing www.google.com in the browser gives 'server not found'. Which layer is the most likely place of the fault?",
+      "options": {
+        "A": "Application layer: name resolution (DNS) is failing",
+        "B": "Physical layer: the network cable is loose or damaged",
+        "C": "Network layer: the default gateway address is wrong",
+        "D": "Data link layer: the switch's MAC table has overflowed"
+      },
+      "answer": "A",
+      "explanation": "A successful ping to a public IP proves layers 1 to 3 work: the cable, the local link and routing through the gateway are all fine. What fails is turning a name into an address, which is DNS, an application-layer protocol. Working bottom up, the lower layers are already ruled out.",
+      "why": {
+        "A": "Correct: IP reachability works, so the name lookup (DNS) is the problem.",
+        "B": "A loose cable would make the ping to 8.8.8.8 fail too.",
+        "C": "With a wrong gateway, packets could not reach 8.8.8.8 on another network.",
+        "D": "A full MAC table makes a switch flood frames; traffic still flows, as the ping shows."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A PC shows 'network cable unplugged' and the link light on its network port is dark. Using bottom-up troubleshooting, which layer should be checked first and is most likely at fault?",
+      "options": {
+        "A": "Data link layer",
+        "B": "Physical layer",
+        "C": "Network layer",
+        "D": "Transport layer"
+      },
+      "answer": "B",
+      "explanation": "No link light means no signal is detected on the medium: the cable, connector or port. That is layer 1. Bottom-up troubleshooting starts there because nothing above it can work without a physical link.",
+      "why": {
+        "A": "Layer 2 problems (like a wrong VLAN) still show a link light; here there is none.",
+        "B": "Correct: no link signal points to the cable, connector or port, which is layer 1.",
+        "C": "IP settings are irrelevant until the physical link is up.",
+        "D": "Ports and TCP connections need a working link first; they are not the first check."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An office has two LANs, 192.168.1.0/24 and 192.168.2.0/24. Traffic must pass between them, but broadcasts from one LAN must not reach the other. Which device should connect them?",
+      "options": {
+        "A": "A switch",
+        "B": "A hub",
+        "C": "A router",
+        "D": "A repeater"
+      },
+      "answer": "C",
+      "explanation": "The two LANs are different IP networks, so packets need layer-3 forwarding by IP address. A router does that and also blocks broadcasts, making each LAN its own broadcast domain. A plain switch, hub or repeater would join them into one broadcast domain and cannot route between subnets.",
+      "why": {
+        "A": "A layer-2 switch forwards broadcasts to every port and does not route between subnets.",
+        "B": "A hub repeats all traffic, broadcasts included, to every port.",
+        "C": "Correct: a router forwards between IP networks and keeps broadcasts local.",
+        "D": "A repeater only boosts the signal on one segment; it does not connect networks."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A cable run between two buildings is too long, and the signal arrives too weak to read. The fix must simply regenerate the signal without reading or filtering any addresses. Which device fits?",
+      "options": {
+        "A": "A bridge",
+        "B": "A router",
+        "C": "A gateway",
+        "D": "A repeater"
+      },
+      "answer": "D",
+      "explanation": "A repeater is a layer-1 device that regenerates (or amplifies) the signal so it can travel further. It does not look at MAC or IP addresses at all, which is exactly what the question asks for. Bridges filter by MAC, routers forward by IP, and gateways translate protocols.",
+      "why": {
+        "A": "A bridge reads MAC addresses to filter frames, which the question rules out.",
+        "B": "A router reads IP addresses and is far more than the job needs.",
+        "C": "A gateway translates between protocol stacks; the problem is only a weak signal.",
+        "D": "Correct: a repeater regenerates the signal and reads no addresses."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Five branch routers are already connected in a full mesh. A sixth branch joins and must also be linked directly to every other branch. How many new links must be installed?",
+      "options": {
+        "A": "5",
+        "B": "15",
+        "C": "6",
+        "D": "10"
+      },
+      "answer": "A",
+      "explanation": "The new router needs one link to each existing router: 5 new links. Check with the formula: 6 x 5 / 2 = 15 links in total, minus the 5 x 4 / 2 = 10 already installed, gives 5.",
+      "why": {
+        "A": "Correct: one new link to each of the 5 existing routers (15 - 10 = 5).",
+        "B": "15 is the total for six routers, including the 10 links that already exist.",
+        "C": "6 counts the new router itself; it does not need a link to itself.",
+        "D": "10 is the number of links the five routers already had."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A network diagram shows a full mesh with 45 point-to-point links in total. How many devices are in the mesh?",
+      "options": {
+        "A": "9",
+        "B": "10",
+        "C": "11",
+        "D": "7"
+      },
+      "answer": "B",
+      "explanation": "Solve n(n-1)/2 = 45, so n(n-1) = 90. Since 10 x 9 = 90, n = 10. Check: 10 x 9 / 2 = 45 links.",
+      "why": {
+        "A": "9 comes from using n(n+1)/2 = 45; the mesh formula uses n - 1, not n + 1.",
+        "B": "Correct: 10 x 9 / 2 = 45.",
+        "C": "11 gives 11 x 10 / 2 = 55 links, too many.",
+        "D": "7 comes from taking the square root of 45 (about 6.7), as if links were n squared."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python function imitates encapsulation on the sender. What does it print?",
+      "code": "def encapsulate(data):\n    for layer in [\"TCP\", \"IP\", \"Eth\"]:\n        data = \"[\" + layer + \"]\" + data\n    return data + \"[FCS]\"\n\nprint(encapsulate(\"GET\"))",
+      "lang": "python",
+      "options": {
+        "A": "[TCP][IP][Eth]GET[FCS]",
+        "B": "[Eth][IP][TCP][FCS]GET",
+        "C": "[Eth][IP][TCP]GET[FCS]",
+        "D": "[TCP][IP][Eth]GET"
+      },
+      "answer": "C",
+      "explanation": "Each pass puts the new header in front of what is already there. After TCP: [TCP]GET. After IP: [IP][TCP]GET. After Eth: [Eth][IP][TCP]GET. Then the trailer is added at the end: [Eth][IP][TCP]GET[FCS]. The header added last (the outermost, layer 2) ends up first, just like a real frame.",
+      "why": {
+        "A": "This is the order of the loop, but each header is added to the front, which reverses it.",
+        "B": "The FCS is concatenated after the data, so it cannot appear before GET.",
+        "C": "Correct: each new header is put in front, so Eth (added last) is outermost.",
+        "D": "The return statement adds [FCS] at the end, and the header order is also reversed here."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code works out a frame size and the share of the frame that is useful data. What does it print?",
+      "code": "headers = {\"Ethernet\": 14, \"IPv4\": 20, \"TCP\": 20}\npayload = 1200\nframe = payload + sum(headers.values()) + 4   # + FCS\nprint(frame, round(payload / frame * 100, 1))",
+      "lang": "python",
+      "options": {
+        "A": "1254 95.7",
+        "B": "1258 4.6",
+        "C": "1240 96.8",
+        "D": "1258 95.4"
+      },
+      "answer": "D",
+      "explanation": "sum(headers.values()) = 14 + 20 + 20 = 54. frame = 1200 + 54 + 4 = 1258. Data share = 1200 / 1258 x 100 = 95.39..., rounded to one decimal place = 95.4.",
+      "why": {
+        "A": "1254 leaves out the + 4 for the FCS that the code adds.",
+        "B": "4.6 is the overhead share; the code divides payload by frame, which gives the data share.",
+        "C": "1240 adds only the IP and TCP headers and ignores the Ethernet header and FCS.",
+        "D": "Correct: 1200 + 54 + 4 = 1258 and 1200 / 1258 is 95.4%."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A 3000-byte HTTP response is sent over TCP/IPv4 (20-byte headers each) with an MSS of 1460 bytes. Each frame adds 14 bytes of Ethernet header and a 4-byte FCS. How many frames are sent, and how many bytes in total?",
+      "options": {
+        "A": "3 frames, 3174 bytes",
+        "B": "3 frames, 3058 bytes",
+        "C": "2 frames, 3116 bytes",
+        "D": "3 frames, 3138 bytes"
+      },
+      "answer": "A",
+      "explanation": "Split the data by the MSS: 1460 + 1460 + 80 = 3000, so 3 segments. Every segment gets its own 58 bytes of headers (20 + 20 + 14 + 4): frames of 1518, 1518 and 138 bytes. Total = 3174 bytes, which is 3000 + 3 x 58.",
+      "why": {
+        "A": "Correct: 3 segments, each with 58 bytes of overhead: 3000 + 174 = 3174.",
+        "B": "3058 adds the 58 bytes of headers only once, but every frame carries its own headers.",
+        "C": "2 frames assumes 1500 bytes of data per frame; the MSS limits data to 1460.",
+        "D": "3138 counts TCP and IP per segment but the Ethernet 18 bytes only once."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "On a 100 Mbps Ethernet link, full-size frames each carry 1460 bytes of data over TCP/IPv4 (20-byte headers each). Every frame also has a 14-byte header, 4-byte FCS, 8-byte preamble and 12-byte gap. What is the best possible data throughput?",
+      "options": {
+        "A": "About 96.2 Mbps",
+        "B": "About 94.9 Mbps",
+        "C": "About 97.3 Mbps",
+        "D": "Exactly 100 Mbps"
+      },
+      "answer": "B",
+      "explanation": "Each frame uses 1460 + 20 + 20 + 14 + 4 = 1518 bytes, plus 8 + 12 = 20 bytes of preamble and gap, so 1538 byte-times on the wire. Only 1460 of them are data: 100 x 1460 / 1538 = 94.93 Mbps.",
+      "why": {
+        "A": "96.2 Mbps uses 1460 / 1518 and forgets the preamble and inter-frame gap that also use link time.",
+        "B": "Correct: 100 x 1460 / 1538 is about 94.9 Mbps.",
+        "C": "97.3 Mbps uses 1460 / 1500 and ignores all of the Ethernet overhead.",
+        "D": "100 Mbps is the raw bit rate; headers, preamble and gaps take part of it."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A VoIP call puts 20 bytes of voice in each packet, behind a 12-byte RTP header, UDP and IPv4 (no options), in an Ethernet frame with a 14-byte header and 4-byte FCS. What share of each frame is voice?",
+      "options": {
+        "A": "About 33.3%",
+        "B": "About 50.0%",
+        "C": "About 25.6%",
+        "D": "About 74.4%"
+      },
+      "answer": "C",
+      "explanation": "Frame = 20 (voice) + 12 (RTP) + 8 (UDP) + 20 (IPv4) + 14 + 4 = 78 bytes. Voice share = 20 / 78 = 25.6%. Small payloads make headers dominate, which is why VoIP links use header compression.",
+      "why": {
+        "A": "33.3% is 20 / 60; it stops at the IP packet and forgets the Ethernet 18 bytes.",
+        "B": "50% is 20 / 40; it counts only the IP header next to the voice.",
+        "C": "Correct: 20 / 78 is about 25.6%.",
+        "D": "74.4% is the overhead share (58 / 78), not the voice share."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A VoIP stream sends 50 frames per second in one direction. Each frame is 78 bytes from destination MAC to FCS and carries 20 bytes of voice. What bandwidth does the stream use at layer 2 (frame bytes only)?",
+      "options": {
+        "A": "8.0 kbps",
+        "B": "24.0 kbps",
+        "C": "39.2 kbps",
+        "D": "31.2 kbps"
+      },
+      "answer": "D",
+      "explanation": "Bandwidth = frames per second x bytes per frame x 8 bits. 50 x 78 x 8 = 31,200 bits per second = 31.2 kbps. The voice alone is only 50 x 20 x 8 = 8 kbps; the rest is header overhead.",
+      "why": {
+        "A": "8 kbps counts only the 20 voice bytes per frame and ignores every header.",
+        "B": "24 kbps uses the 60-byte IP packet and leaves out the Ethernet header and FCS.",
+        "C": "39.2 kbps adds 20 bytes of preamble and gap, which the stem excludes.",
+        "D": "Correct: 50 x 78 x 8 = 31,200 bps = 31.2 kbps."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Which statement matches a function to the WRONG OSI layer?",
+      "options": {
+        "A": "Session layer: picks the path each packet takes through the routers",
+        "B": "Data link layer: detects bit errors on each hop using the frame's FCS",
+        "C": "Transport layer: delivers data to the right process using port numbers",
+        "D": "Presentation layer: compresses and encrypts data for the application"
+      },
+      "answer": "A",
+      "explanation": "Path selection (routing) belongs to the network layer, layer 3. The session layer opens, manages and closes dialogues and adds checkpoints. The other three statements are all correct matches from the OSI table.",
+      "why": {
+        "A": "Correct (this is the wrong match): routing is a network-layer job, not a session job.",
+        "B": "This is a correct match: per-hop error detection with the FCS is a layer-2 job.",
+        "C": "This is a correct match: ports are the transport layer's way to reach a process.",
+        "D": "This is a correct match: compression and encryption are presentation-layer jobs."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An old company mail system uses its own proprietary protocol stack, not TCP/IP. It must exchange mail with Internet SMTP servers. Which device or system is needed between them?",
+      "options": {
+        "A": "A layer-3 switch",
+        "B": "A gateway",
+        "C": "A router",
+        "D": "A bridge"
+      },
+      "answer": "B",
+      "explanation": "When two sides use completely different protocol stacks, something must translate the messages, not just forward them. That is a gateway, which can work at all layers and often at layer 7. Routers and layer-3 switches forward IP packets but assume both sides speak IP; a bridge forwards frames within one LAN.",
+      "why": {
+        "A": "A layer-3 switch routes IP at hardware speed but cannot translate a non-IP mail protocol.",
+        "B": "Correct: translating between different protocol stacks is a gateway's job.",
+        "C": "A router forwards IP packets between IP networks and assumes both sides use IP.",
+        "D": "A bridge forwards frames by MAC address inside one LAN and translates nothing."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A campus has 20 VLANs, and heavy traffic must be routed between them at full wire speed inside the core. Which device is the best fit?",
+      "options": {
+        "A": "An unmanaged layer-2 switch",
+        "B": "A gateway translating protocols",
+        "C": "A layer-3 switch",
+        "D": "A wireless access point"
+      },
+      "answer": "C",
+      "explanation": "Routing between VLANs needs layer-3 forwarding, and doing it at wire speed for many VLANs needs switching hardware. A layer-3 switch combines switching and routing in hardware, which is exactly this job. A plain layer-2 switch cannot route between VLANs at all.",
+      "why": {
+        "A": "A layer-2 switch cannot move traffic between VLANs, which are separate IP subnets.",
+        "B": "A gateway translates between different stacks; all the VLANs here already use IP.",
+        "C": "Correct: it routes between VLANs in hardware at switching speed.",
+        "D": "An access point joins Wi-Fi clients to the wired LAN; it is not a core router."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A firewall rule blocks any HTTP request whose URL path contains '/admin', while other pages on the same server and port stay reachable. At which OSI layer must this firewall inspect traffic?",
+      "options": {
+        "A": "Layer 3 (Network)",
+        "B": "Layer 4 (Transport)",
+        "C": "Layer 2 (Data Link)",
+        "D": "Layer 7 (Application)"
+      },
+      "answer": "D",
+      "explanation": "The URL path is inside the HTTP request, which is application data. Blocking by IP address (layer 3) or by port 80/443 (layer 4) would block the whole server, not just one path. Firewalls can work from layer 3 up to 7, and this rule needs layer 7 inspection.",
+      "why": {
+        "A": "IP addresses are the same for /admin and other pages, so layer 3 cannot tell them apart.",
+        "B": "Both kinds of request use the same port, so a layer-4 rule would block everything or nothing.",
+        "C": "MAC addresses identify the next hop and say nothing about which page was asked for.",
+        "D": "Correct: the URL path is only visible in the HTTP data at layer 7."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "In the OSI mapping used in this course, SSL/TLS is listed at the presentation layer. In which layer of the 4-layer TCP/IP model does TLS then fall?",
+      "options": {
+        "A": "Application layer",
+        "B": "Transport layer",
+        "C": "Internet layer",
+        "D": "Network access layer"
+      },
+      "answer": "A",
+      "explanation": "TCP/IP's application layer covers OSI layers 5, 6 and 7. Since TLS is mapped to OSI layer 6, it falls in the TCP/IP application layer. TLS also runs on top of TCP, which agrees: it sits above the transport layer.",
+      "why": {
+        "A": "Correct: OSI layers 5 to 7, presentation included, merge into TCP/IP's application layer.",
+        "B": "TLS runs over TCP, so it sits above the transport layer, not in it.",
+        "C": "The internet layer matches OSI layer 3 (IP), far below presentation.",
+        "D": "Network access covers OSI layers 1 and 2, the opposite end of the stack."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Why is ARP often described as sitting between layer 2 and layer 3 rather than neatly inside one of them?",
+      "options": {
+        "A": "It carries IP packets between routers, and travels inside a TCP segment on port 80",
+        "B": "It finds the MAC address for an IP address, and travels directly in an Ethernet frame",
+        "C": "It assigns IP addresses to new hosts, and travels inside a UDP datagram on port 67",
+        "D": "It maps port numbers to MAC addresses, and travels inside an IP packet with a header"
+      },
+      "answer": "B",
+      "explanation": "ARP serves layer 3 (it starts from an IP address) but its answer is a layer-2 MAC address. Its messages are not put inside IP packets; they go straight inside Ethernet frames. Using layer-3 information while being carried at layer 2 is why books place it between the two.",
+      "why": {
+        "A": "ARP does not carry IP packets, and it never uses TCP or port 80.",
+        "B": "Correct: it resolves IP to MAC and its messages ride directly in Ethernet frames.",
+        "C": "Assigning addresses over UDP port 67 is what DHCP does, not ARP.",
+        "D": "ARP has nothing to do with ports, and it is not carried inside an IP packet."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A router has two LAN interfaces. Interface A goes to a switch with 6 PCs. Interface B goes to a hub with 6 PCs. How many collision domains and broadcast domains are there?",
+      "options": {
+        "A": "13 collision domains, 2 broadcast domains",
+        "B": "7 collision domains, 1 broadcast domain",
+        "C": "8 collision domains, 2 broadcast domains",
+        "D": "2 collision domains, 2 broadcast domains"
+      },
+      "answer": "C",
+      "explanation": "Switch side: each switch port is a collision domain, so 6 PC ports + 1 port to the router = 7. Hub side: the hub, its 6 PCs and router interface B all share 1 collision domain. Total 7 + 1 = 8. The router splits broadcasts, one broadcast domain per interface: 2.",
+      "why": {
+        "A": "13 gives a domain to every link (7 + 6), but the 6 hub PCs share one collision domain.",
+        "B": "7 counts only the switch side and forgets that the router splits broadcast domains.",
+        "C": "Correct: 7 on the switch side, 1 on the hub side, and 2 broadcast domains.",
+        "D": "2 treats each router side as one collision domain, but the switch splits its side per port."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Wireshark shows a captured frame length of 1514 bytes. Wireshark does not capture the FCS. The frame holds TCP over IPv4, both 20-byte headers. How many bytes of application data does it carry?",
+      "options": {
+        "A": "1456 bytes",
+        "B": "1474 bytes",
+        "C": "1500 bytes",
+        "D": "1460 bytes"
+      },
+      "answer": "D",
+      "explanation": "The captured 1514 bytes are the 14-byte Ethernet header plus the IP packet; the 4-byte FCS was never in the capture. 1514 - 14 = 1500-byte IP packet; 1500 - 20 (IP) - 20 (TCP) = 1460 bytes of data.",
+      "why": {
+        "A": "1456 also subtracts the 4-byte FCS, which the stem says is not in the 1514 bytes.",
+        "B": "1474 subtracts the TCP and IP headers but forgets the 14-byte Ethernet header.",
+        "C": "1500 is the whole IP packet, still including the TCP and IP headers.",
+        "D": "Correct: 1514 - 14 - 20 - 20 = 1460."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "The IPv4 header carries 4 bytes of options, and the TCP header carries 12 bytes of timestamp options. With an MTU of 1500 bytes, what is the largest TCP payload per packet?",
+      "options": {
+        "A": "1444 bytes",
+        "B": "1460 bytes",
+        "C": "1448 bytes",
+        "D": "1426 bytes"
+      },
+      "answer": "A",
+      "explanation": "Options make headers longer than their 20-byte minimum: IPv4 = 20 + 4 = 24 bytes, TCP = 20 + 12 = 32 bytes. Payload = 1500 - 24 - 32 = 1444 bytes.",
+      "why": {
+        "A": "Correct: 1500 - 24 - 32 = 1444.",
+        "B": "1460 uses the minimum 20-byte headers and ignores both sets of options.",
+        "C": "1448 adds the TCP options but forgets the 4 bytes of IPv4 options.",
+        "D": "1426 also subtracts the 18-byte Ethernet header and FCS, which lie outside the MTU."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "IPv6 packets are tunnelled across an IPv4 network by putting each one inside an extra 20-byte IPv4 header. The IPv4 path has an MTU of 1500. What is the largest TCP payload an inner IPv6 packet (no extension headers) can carry?",
+      "options": {
+        "A": "1440 bytes",
+        "B": "1420 bytes",
+        "C": "1460 bytes",
+        "D": "1402 bytes"
+      },
+      "answer": "B",
+      "explanation": "Tunnelling is just one more layer of encapsulation, so the outer header also has to fit inside the 1500-byte MTU. 1500 - 20 (outer IPv4) - 40 (inner IPv6) - 20 (TCP) = 1420 bytes.",
+      "why": {
+        "A": "1440 is plain IPv6 over Ethernet; it forgets the extra 20-byte tunnel header.",
+        "B": "Correct: 1500 - 20 - 40 - 20 = 1420.",
+        "C": "1460 uses only an IPv4 header and TCP, ignoring the inner 40-byte IPv6 header.",
+        "D": "1402 also subtracts the 18-byte Ethernet header and FCS, which are outside the MTU."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A frame passes through a hub, then a switch, then a router. What is the highest-layer header each device must read to forward it?",
+      "options": {
+        "A": "Hub: Ethernet header; switch: IP header; router: TCP header",
+        "B": "Hub: none, only bits; switch: IP header; router: IP header",
+        "C": "Hub: none, only bits; switch: Ethernet header; router: IP header",
+        "D": "Hub: Ethernet header; switch: Ethernet header; router: TCP header"
+      },
+      "answer": "C",
+      "explanation": "A device reads headers up to the layer it works at. The hub (layer 1) repeats bits and reads no header. The switch (layer 2) reads the destination MAC in the Ethernet header. The router (layer 3) reads the destination IP in the IP header. None of them needs the TCP header to forward.",
+      "why": {
+        "A": "Each device here is placed one layer too high; a hub does not read MAC addresses.",
+        "B": "A plain switch forwards by MAC address and does not need the IP header.",
+        "C": "Correct: layer 1 reads nothing, layer 2 reads MACs, layer 3 reads IPs.",
+        "D": "A hub reads no header, and a router forwards by IP, not by TCP port."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Which statement comparing the OSI model with the TCP/IP model is correct?",
+      "options": {
+        "A": "TCP/IP keeps separate session and presentation layers, while OSI merges them into one layer",
+        "B": "OSI's network layer is connectionless only, while TCP/IP's internet layer offers both kinds",
+        "C": "TCP/IP uses strict layering, while OSI lets protocols skip layers whenever it is convenient",
+        "D": "OSI is a protocol-independent reference model; TCP/IP grew around protocols already in use"
+      },
+      "answer": "D",
+      "explanation": "OSI was designed first as a general reference model, independent of any protocol, with strict layering. TCP/IP was built around protocols that were already working (TCP and IP), with looser layering. TCP/IP is the one that merges session and presentation into its application layer.",
+      "why": {
+        "A": "This is reversed: OSI keeps session and presentation separate; TCP/IP merges them.",
+        "B": "This is reversed: OSI's network layer offers both kinds; IP is connectionless only.",
+        "C": "This is reversed: OSI uses strict layering; TCP/IP's layering is looser.",
+        "D": "Correct: OSI is a theoretical reference; TCP/IP is practical and protocol-based."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "An office from the 1990s connects 12 PCs with one shared coaxial cable in a bus. A technician cuts the cable in the middle to add a connector. What happens while the cable is cut?",
+      "options": {
+        "A": "All 12 PCs lose the network until the cable is restored",
+        "B": "Only the PCs on the far side of the cut lose the network",
+        "C": "Nothing happens, since traffic flows the other way round",
+        "D": "Only the two PCs next to the cut lose network access"
+      },
+      "answer": "A",
+      "explanation": "In a bus every PC shares one cable, and the cable needs a terminator at each end. Cutting it leaves two unterminated halves; signals reflect from the open ends and corrupt every transmission. That is why the bus's weakness is that one cable fault stops everyone.",
+      "why": {
+        "A": "Correct: a cut bus stops every PC, because the shared cable fails as a whole.",
+        "B": "The near side does not keep working, because its open end is no longer terminated.",
+        "C": "There is no 'other way round' in a bus; that idea belongs to a dual ring.",
+        "D": "The fault is in the one shared cable, so it is not limited to the nearest PCs."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Eight stations form a single ring, each linked to its two neighbours, and traffic travels one way. One link between two stations breaks. What is the effect, and what is the usual fix?",
+      "options": {
+        "A": "Only the two stations at the break are cut off; the others keep talking normally",
+        "B": "The ring is broken for everyone; a dual ring can wrap traffic back around the break",
+        "C": "Nothing changes, since every station has a direct link to all of the other stations",
+        "D": "The ring is broken for everyone; the only fix is to rewire it as a bus on one cable"
+      },
+      "answer": "B",
+      "explanation": "In a single one-way ring every frame must pass every station in order, so one broken link stops the circulation for all of them. A dual ring (a second ring going the other way) lets stations next to the break loop traffic back, so the network keeps working.",
+      "why": {
+        "A": "In a one-way ring frames must travel through the break, so all stations are affected.",
+        "B": "Correct: one break stops a single ring, and a dual ring routes around it.",
+        "C": "Direct links to every station describe a mesh, not a ring.",
+        "D": "A bus is no fix: one cable fault would still stop everyone."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A bank's 4 data centres must stay connected to each other even if any two inter-site links fail at the same time. Which design meets this with the fewest links?",
+      "options": {
+        "A": "A ring of 4 links",
+        "B": "A star of 3 links",
+        "C": "A full mesh of 6 links",
+        "D": "A full mesh of 12 links"
+      },
+      "answer": "C",
+      "explanation": "A full mesh of 4 sites needs 4 x 3 / 2 = 6 links, and each site has 3 links, so cutting any 2 links cannot isolate a site or split the network. A ring of 4 survives one cut but two cuts split it in two. A star dies if any one link (or the hub) fails. 12 = 4 x 3 counts every link twice.",
+      "why": {
+        "A": "A ring survives one cut, but two cuts split it into two separate parts.",
+        "B": "A star loses a site as soon as its single link fails.",
+        "C": "Correct: 6 links, 3 per site, survive any two link failures.",
+        "D": "12 = 4 x 3 counts every link from both ends; a 4-site full mesh needs only 6."
+      },
+      "topic": "Network models and layers"
+    },
+    {
+      "id": "s02-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code lists the OSI layer numbers of the protocols in a captured HTTPS packet. What does it print?",
+      "code": "layer = {\"HTTP\": 7, \"TLS\": 6, \"TCP\": 4, \"IP\": 3, \"Ethernet\": 2}\npkt = [\"Ethernet\", \"IP\", \"TCP\", \"TLS\", \"HTTP\"]\nprint([layer[p] for p in pkt if layer[p] >= 4])",
+      "lang": "python",
+      "options": {
+        "A": "[7, 6, 4]",
+        "B": "[4, 6]",
+        "C": "[3, 4, 6, 7]",
+        "D": "[4, 6, 7]"
+      },
+      "answer": "D",
+      "explanation": "The list comprehension walks pkt in order (outermost header first) and keeps a layer number only if it is 4 or more. Ethernet (2) and IP (3) are dropped; TCP (4), TLS (6) and HTTP (7) are kept in that order: [4, 6, 7].",
+      "why": {
+        "A": "The comprehension keeps pkt's order (outermost first); it does not sort from the top layer down.",
+        "B": "[4, 6] drops HTTP, but 7 >= 4 is true, so HTTP stays in the list.",
+        "C": "IP is layer 3, and 3 >= 4 is false, so it is filtered out.",
+        "D": "Correct: the order follows pkt, and only layers 4 and above are kept."
+      },
+      "topic": "Network models and layers"
+    }
+  ]
+}

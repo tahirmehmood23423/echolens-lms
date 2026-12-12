@@ -1,0 +1,1458 @@
+{
+  "course": "CN",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s03-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A modem changes its signal 2400 times per second, and each signal element carries 4 bits. What is its bit rate?",
+      "options": {
+        "A": "9600 bps",
+        "B": "2400 bps",
+        "C": "600 bps",
+        "D": "4800 bps"
+      },
+      "answer": "A",
+      "explanation": "The baud rate is the number of signal changes per second, here 2400 baud. Each change carries 4 bits (so the modem uses 2^4 = 16 different signal levels). Bit rate = baud rate x bits per signal element = 2400 x 4 = 9600 bps.",
+      "why": {
+        "A": "Correct: 2400 baud x 4 bits per element = 9600 bps.",
+        "B": "2400 is the baud rate; it equals the bit rate only when each element carries 1 bit.",
+        "C": "600 comes from dividing 2400 by 4; the bits per element multiply the baud rate, not divide it.",
+        "D": "4800 uses 2 bits per element (the Nyquist factor of 2 has crept in); here each element carries 4 bits."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A signal leaves a switch strong but arrives 300 m down a copper cable too weak for the receiver to read. Which impairment is this, and what is the usual fix?",
+      "options": {
+        "A": "Distortion; send every frequency at one speed",
+        "B": "Attenuation; add a repeater or amplifier",
+        "C": "Thermal noise; cool the cable down",
+        "D": "Crosstalk; untwist the wire pairs"
+      },
+      "answer": "B",
+      "explanation": "The signal did not change shape and nothing was added to it; it simply lost strength over distance. Loss of energy with distance is attenuation. The standard fix is to regenerate or boost the signal part-way with a repeater (digital) or an amplifier (analog), or to keep links short.",
+      "why": {
+        "A": "Distortion changes the shape of the signal because frequencies travel at different speeds; here the signal only got weaker.",
+        "B": "Correct: weakening with distance is attenuation, fixed by repeaters or amplifiers.",
+        "C": "Thermal noise is random energy added to the signal; the problem described is lost energy, not added energy.",
+        "D": "Crosstalk is pick-up from a neighbouring wire, and twisting pairs reduces it, so untwisting would make things worse."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A square pulse goes into a long cable and comes out smeared and rounded, because its high- and low-frequency parts reach the far end at slightly different times. What is this impairment called?",
+      "options": {
+        "A": "Attenuation",
+        "B": "Impulse noise",
+        "C": "Distortion",
+        "D": "Crosstalk"
+      },
+      "answer": "C",
+      "explanation": "A square pulse is made of many frequency components. If they travel at different speeds, they arrive out of step and the pulse shape is changed. A change of shape caused by different frequency components arriving at different times is distortion.",
+      "why": {
+        "A": "Attenuation is loss of strength; the shape can stay the same while the signal just gets smaller.",
+        "B": "Impulse noise is a sudden spike from outside (lightning, switching), not a steady change of shape.",
+        "C": "Correct: different frequencies arriving at different times change the shape; that is distortion.",
+        "D": "Crosstalk is a signal leaking in from a nearby wire; nothing here comes from another wire."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A noiseless channel has a bandwidth of 4000 Hz and the sender uses 8 signal levels. What is the maximum bit rate by the Nyquist formula?",
+      "options": {
+        "A": "32,000 bps",
+        "B": "8,000 bps",
+        "C": "64,000 bps",
+        "D": "24,000 bps"
+      },
+      "answer": "D",
+      "explanation": "Nyquist: max bit rate = 2 x B x log2(L). Here B = 4000 Hz and L = 8, so log2(8) = 3 bits per level. Max bit rate = 2 x 4000 x 3 = 24,000 bps.",
+      "why": {
+        "A": "32,000 is 4000 x 8: it multiplies by the number of levels instead of log2(levels), and drops the factor 2.",
+        "B": "8,000 is just 2 x B, which is the rate for 2 levels (1 bit each); the 8 levels add 3 bits per element.",
+        "C": "64,000 is 2 x 4000 x 8; the formula uses log2(8) = 3, not 8 itself.",
+        "D": "Correct: 2 x 4000 x log2(8) = 2 x 4000 x 3 = 24,000 bps."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A link's signal-to-noise ratio is quoted as 20 dB. What SNR value must be put into the Shannon formula C = B log2(1 + SNR)?",
+      "options": {
+        "A": "100",
+        "B": "20",
+        "C": "200",
+        "D": "2"
+      },
+      "answer": "A",
+      "explanation": "Shannon's formula needs SNR as a plain power ratio, not in decibels. SNR(dB) = 10 log10(SNR), so SNR = 10^(dB/10) = 10^(20/10) = 10^2 = 100.",
+      "why": {
+        "A": "Correct: 10^(20/10) = 10^2 = 100.",
+        "B": "20 is the decibel value; putting dB straight into the formula is the classic Shannon mistake.",
+        "C": "200 multiplies 20 by 10 instead of raising 10 to the power 20/10.",
+        "D": "2 is only the exponent 20/10; the ratio is 10 raised to that exponent."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "An office plans one Cat6 UTP cable run of 150 m from the switch to a far room. What is the problem with this plan?",
+      "options": {
+        "A": "Cat6 cannot carry Ethernet; it is only for telephone lines",
+        "B": "It is past the 100 m segment limit for twisted pair",
+        "C": "UTP needs a BNC connector, not RJ-45, above 100 Mbps",
+        "D": "Twisted pair needs at least 200 m between devices"
+      },
+      "answer": "B",
+      "explanation": "Twisted-pair Ethernet (Cat5e, Cat6) has a maximum segment length of 100 m between devices. A 150 m run exceeds it, so the signal may be too weak or too distorted. Fixes: put a switch part-way along the run, or use optical fibre for the long stretch.",
+      "why": {
+        "A": "Cat6 is a data cable made for Ethernet (up to 10 Gbps over short runs); it is not phone-only.",
+        "B": "Correct: twisted-pair segments are limited to 100 m.",
+        "C": "Twisted pair uses RJ-45 connectors; BNC connectors belong to coaxial cable.",
+        "D": "There is a maximum length (100 m), not a minimum of 200 m."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Two university campuses 40 km apart need a single very high-speed cable link with no repeaters in between. Which medium fits best?",
+      "options": {
+        "A": "Multi-mode optical fibre",
+        "B": "Cat6 unshielded twisted pair",
+        "C": "Single-mode optical fibre",
+        "D": "Thin coaxial cable"
+      },
+      "answer": "C",
+      "explanation": "Only fibre carries very high data rates over tens of kilometres without repeaters, and it is immune to electrical interference. Single-mode fibre uses a laser and a thin core, so the light travels in one path with little spreading; it is the type for very long distances. Multi-mode (LED light, wider core) is for shorter runs inside buildings or campuses.",
+      "why": {
+        "A": "Multi-mode fibre spreads the light over many paths, which limits it to shorter distances.",
+        "B": "UTP is limited to about 100 m per segment, far short of 40 km.",
+        "C": "Correct: single-mode fibre is built for very long, high-speed links.",
+        "D": "Coaxial cable loses too much signal over 40 km and needs amplifiers or repeaters."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Why did classic 10 Mbps Ethernet use Manchester encoding instead of plain NRZ-L?",
+      "options": {
+        "A": "It needs only half the bandwidth of NRZ-L for the same bit rate, saving cable cost",
+        "B": "It adds a parity bit to every byte so that errors can be corrected",
+        "C": "It sends two bits per signal element, doubling the data rate",
+        "D": "Every bit has a mid-bit transition, so the receiver can recover the clock"
+      },
+      "answer": "D",
+      "explanation": "In NRZ-L a long run of identical bits is a flat line, and the receiver can lose count of the bits. Manchester puts a transition in the middle of every bit, so there is always an edge to lock the receiver's clock onto. The price is bandwidth: Manchester needs about twice the bandwidth of NRZ.",
+      "why": {
+        "A": "Manchester needs about double the bandwidth of NRZ, not half.",
+        "B": "Line coding adds no parity bits; error checking is done by the data link layer (CRC).",
+        "C": "Manchester carries one bit per bit period using two half-bit levels; it does not double the data rate.",
+        "D": "Correct: the guaranteed mid-bit transition makes Manchester self-synchronising."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A sender using NRZ-L transmits a long run of 0s. What problem can the receiver face?",
+      "options": {
+        "A": "It can lose bit synchronisation and miscount the 0s",
+        "B": "It reads the 0s as 1s because NRZ-L inverts each bit",
+        "C": "The voltage alternates on every 0, merging the bits together",
+        "D": "It gets twice as many bits because of mid-bit transitions"
+      },
+      "answer": "A",
+      "explanation": "In NRZ-L the level stays the same for as long as the bit value stays the same. A long run of 0s is one flat low level with no transitions, so the receiver has no edges to keep its clock aligned. If its clock drifts a little, it may count 99 or 101 zeros instead of 100.",
+      "why": {
+        "A": "Correct: no transitions means no timing reference, so synchronisation can be lost.",
+        "B": "NRZ-L maps a level straight to a bit (high = 1, low = 0); it does not invert bits.",
+        "C": "In NRZ-L the voltage stays constant through a run of 0s; alternating levels describe AMI for 1s.",
+        "D": "Mid-bit transitions belong to Manchester encoding, which NRZ-L does not have."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Wi-Fi and cable modems pack several bits into each symbol by changing both the amplitude and the phase of the carrier. Which modulation is this?",
+      "options": {
+        "A": "ASK",
+        "B": "QAM",
+        "C": "FSK",
+        "D": "PSK"
+      },
+      "answer": "B",
+      "explanation": "ASK changes only amplitude, FSK only frequency and PSK only phase. QAM (Quadrature Amplitude Modulation) changes amplitude and phase together, which gives many distinct symbols (for example 64-QAM has 64, so 6 bits per symbol). That is why Wi-Fi and cable use it.",
+      "why": {
+        "A": "ASK varies amplitude only, so it cannot use phase to carry extra bits.",
+        "B": "Correct: QAM varies both amplitude and phase.",
+        "C": "FSK varies the frequency of the carrier, not its amplitude or phase.",
+        "D": "PSK varies phase only; adding amplitude changes turns it into QAM."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Ten bank terminals share one line to the head office. Each terminal is idle most of the day and sends only short bursts. Which multiplexing wastes the fewest time slots?",
+      "options": {
+        "A": "Synchronous TDM",
+        "B": "FDM",
+        "C": "Statistical TDM",
+        "D": "WDM"
+      },
+      "answer": "C",
+      "explanation": "Synchronous TDM gives every terminal a fixed slot in every frame, so an idle terminal's slot goes out empty. Statistical TDM hands slots only to terminals that have data, so for bursty, mostly idle users far fewer slots are wasted. FDM gives each a permanent frequency band, which also sits idle, and WDM is FDM for light in fibre.",
+      "why": {
+        "A": "Synchronous TDM keeps a fixed slot for every terminal, so idle terminals leave empty slots.",
+        "B": "FDM reserves a frequency band for each terminal all the time, wasted while it is idle.",
+        "C": "Correct: statistical TDM gives slots only to active terminals, so idle ones waste nothing.",
+        "D": "WDM is wavelength multiplexing for optical fibre and still reserves a channel per user."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An asynchronous serial link frames every 8-bit character with 1 start bit and 1 stop bit. What fraction of the transmitted bits is actual data?",
+      "options": {
+        "A": "88.9%",
+        "B": "90%",
+        "C": "100%",
+        "D": "80%"
+      },
+      "answer": "D",
+      "explanation": "Each character costs 1 start + 8 data + 1 stop = 10 bits on the line. Only 8 of them are data, so efficiency = 8 / 10 = 80%. Synchronous transmission avoids this per-character overhead by sending long blocks with one header.",
+      "why": {
+        "A": "88.9% is 8 / 9, which counts only one of the two framing bits.",
+        "B": "90% is 9 / 10, as if 9 of the 10 bits were data.",
+        "C": "100% ignores the start and stop bits, which are sent with every character.",
+        "D": "Correct: 8 data bits out of 10 sent = 80%."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A packet travels laptop -> Wi-Fi access point -> router -> server. What is the scope of each data link layer delivery on this path?",
+      "options": {
+        "A": "One hop, between two directly connected nodes",
+        "B": "End to end, from the laptop all the way to the server",
+        "C": "Process to process, between two applications",
+        "D": "Network wide, from the laptop to every router"
+      },
+      "answer": "A",
+      "explanation": "The data link layer is hop-to-hop: it moves a frame across one link between two directly connected nodes. Here that happens three times (laptop to AP, AP to router, router to server), each with its own frame. End-to-end delivery across the whole path is the network layer's job, and process-to-process delivery is the transport layer's.",
+      "why": {
+        "A": "Correct: each data link delivery covers one link between neighbours.",
+        "B": "End-to-end host delivery is the network layer (IP), not the data link layer.",
+        "C": "Process-to-process delivery uses ports and belongs to the transport layer.",
+        "D": "The data link layer sends to one neighbour per frame, not to every router at once."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Wired Ethernet used CSMA/CD, but Wi-Fi uses CSMA/CA. What is the main reason a Wi-Fi station cannot simply detect collisions?",
+      "options": {
+        "A": "Radio waves travel too slowly for a collision ever to be noticed in time",
+        "B": "Its own strong transmission drowns out others, and hidden stations may be out of range",
+        "C": "Wi-Fi frames are always too short for a collision to happen at all",
+        "D": "Wi-Fi uses token passing, so collisions are impossible by design"
+      },
+      "answer": "B",
+      "explanation": "A radio transmitting is far louder at its own antenna than any distant signal, so it cannot listen for a collision while it sends. Also, two stations may both reach the access point but not hear each other (the hidden station problem), so a collision at the AP is invisible to both senders. So Wi-Fi tries to avoid collisions (CSMA/CA) instead of detecting them.",
+      "why": {
+        "A": "Radio signals travel at nearly the speed of light, faster than signals in copper; speed is not the issue.",
+        "B": "Correct: a radio cannot hear others while sending, and hidden stations make collisions invisible.",
+        "C": "Short frames make collision detection harder, but Wi-Fi frames can still collide; they are not always too short.",
+        "D": "Wi-Fi does not use token passing; it is a random-access (contention) network."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Using odd parity, what parity bit is added to the 7-bit data 1100101?",
+      "options": {
+        "A": "0",
+        "B": "4",
+        "C": "1",
+        "D": "No parity bit is needed"
+      },
+      "answer": "C",
+      "explanation": "Count the 1s in 1100101: 1, 1, 0, 0, 1, 0, 1 gives four 1s. Odd parity needs the total number of 1s, including the parity bit, to be odd. Four is even, so the parity bit is 1, making five 1s. The sent byte is 11001011.",
+      "why": {
+        "A": "0 would be right for even parity; odd parity needs the total to be odd.",
+        "B": "4 is the count of 1s; the parity bit itself is always a single 0 or 1.",
+        "C": "Correct: four 1s plus a parity 1 gives five, an odd total.",
+        "D": "A parity bit is always added; it is just 0 or 1 depending on the count."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A protocol frames data with a length field at the start of each frame. Noise flips a bit in one frame's length field. What happens?",
+      "options": {
+        "A": "Only that frame is lost; the next frame is still found at its normal start",
+        "B": "The receiver ignores the field and finds the next flag byte instead",
+        "C": "Nothing; the length field is protected by bit stuffing",
+        "D": "The receiver loses its place and misreads the frames that follow"
+      },
+      "answer": "D",
+      "explanation": "With character/byte-count framing, the receiver finds the start of the next frame only by counting the bytes the length field promised. A wrong count makes it start the next frame at the wrong byte, and every frame after that is misread too. That fragility is why flag-based framing is preferred.",
+      "why": {
+        "A": "The next frame's start is found from the corrupted count, so it is not found at its normal place.",
+        "B": "Pure byte-count framing has no flag bytes to fall back on.",
+        "C": "Bit stuffing belongs to flag-based framing; it does not protect a length field.",
+        "D": "Correct: a wrong count shifts every later frame boundary, so the receiver loses sync."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "In byte-stuffed framing, the data happens to contain a byte equal to the FLAG byte. What does the sender do?",
+      "options": {
+        "A": "Inserts an ESC byte just before it",
+        "B": "Inserts a 0 bit after five 1s inside it",
+        "C": "Drops that byte from the payload",
+        "D": "Ends the frame early at that byte"
+      },
+      "answer": "A",
+      "explanation": "In byte stuffing a special ESC byte is placed before any data byte that looks like FLAG (or like ESC itself). The receiver sees ESC, removes it, and treats the next byte as plain data, not as a frame boundary. Inserting a 0 after five 1s is bit stuffing, a different method.",
+      "why": {
+        "A": "Correct: an ESC byte before the FLAG-like byte marks it as data.",
+        "B": "Inserting a 0 after five 1s is bit stuffing, used with the bit flag 01111110.",
+        "C": "Dropping data would corrupt the message; stuffing must keep every data byte.",
+        "D": "Ending the frame there is exactly the mistake stuffing exists to prevent."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python Hamming-distance snippet print?",
+      "code": "a, b = 0b1011010, 0b0110110\nprint(bin(a ^ b).count(\"1\"))",
+      "lang": "python",
+      "options": {
+        "A": "108",
+        "B": "4",
+        "C": "1101100",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "XOR gives 1 exactly where the two codewords differ: 1011010 XOR 0110110 = 1101100. bin() turns that into the string '0b1101100', and counting the '1' characters gives 4. The Hamming distance between the codewords is 4.",
+      "why": {
+        "A": "108 is the decimal value of the XOR 1101100; the code counts its 1s instead of printing it.",
+        "B": "Correct: the XOR 1101100 has four 1s, so the distance is 4.",
+        "C": "1101100 is the XOR pattern itself; .count('1') turns it into the number of differing bits.",
+        "D": "3 miscounts the differing positions; line the two codewords up bit by bit to see four differences."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "In stop-and-wait ARQ with 1-bit sequence numbers, frame 0 arrives safely but its ACK is lost. What happens next?",
+      "options": {
+        "A": "The sender moves on to frame 1, since the receiver already holds frame 0 in its buffer",
+        "B": "The receiver keeps the second copy of frame 0 as new data, so the data arrives twice",
+        "C": "The sender times out and resends frame 0; the receiver discards the copy and ACKs again",
+        "D": "The link stops for good, because a lost ACK can never be replaced by the receiver"
+      },
+      "answer": "C",
+      "explanation": "The sender never sees the ACK, so its timer expires and it resends frame 0. The receiver is now expecting frame 1, so the sequence number 0 tells it this is a duplicate: it throws the copy away but sends the ACK again. The 1-bit sequence number exists exactly to catch such duplicates.",
+      "why": {
+        "A": "The sender cannot know frame 0 arrived without an ACK, so it must not move on.",
+        "B": "The sequence number lets the receiver spot the duplicate, so it is not delivered twice.",
+        "C": "Correct: timeout, resend frame 0, receiver drops the duplicate and re-ACKs.",
+        "D": "The resent frame triggers a fresh ACK, so the link recovers."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Frames on an ALOHA channel take T = 2 ms to transmit. What are the vulnerable periods for pure ALOHA and for slotted ALOHA?",
+      "options": {
+        "A": "Pure 2 ms, slotted 1 ms",
+        "B": "Pure 2 ms, slotted 4 ms",
+        "C": "Pure 4 ms, slotted 4 ms",
+        "D": "Pure 4 ms, slotted 2 ms"
+      },
+      "answer": "D",
+      "explanation": "In pure ALOHA a frame collides with any frame that started up to T before it or up to T after it, so the vulnerable period is 2T = 4 ms. Slotted ALOHA lets frames start only at slot boundaries, so only frames in the same slot collide: the vulnerable period is T = 2 ms.",
+      "why": {
+        "A": "This halves both values; pure ALOHA's window is 2T, and slotted's is T, not T/2.",
+        "B": "This swaps them; slotting shrinks the vulnerable period, it does not grow it.",
+        "C": "Slotting halves the vulnerable period to T, so slotted cannot equal pure.",
+        "D": "Correct: pure 2T = 4 ms; slotted T = 2 ms."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "With bit stuffing (flag 01111110), what does the sender transmit for the data 1111111111 (ten 1s)?",
+      "options": {
+        "A": "111110111110",
+        "B": "11111011111",
+        "C": "1111110111110",
+        "D": "011111111110"
+      },
+      "answer": "A",
+      "explanation": "The sender inserts a 0 after every run of five consecutive 1s. Ten 1s are two runs of five: 11111 -> 111110, then 11111 -> 111110. The counter resets after each inserted 0. Result: 111110 111110 = 111110111110 (12 bits). A 0 is stuffed even after the last run, because the receiver always removes the 0 that follows five 1s.",
+      "why": {
+        "A": "Correct: a 0 after each group of five 1s gives 111110111110.",
+        "B": "This skips the 0 after the second run; the rule applies even at the end of the data.",
+        "C": "This waits for six 1s before stuffing; the 0 goes in after five.",
+        "D": "Wrapping the data in 0s is not stuffing; the inserted 0s go after each five 1s."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A receiver using bit stuffing gets the payload 01111101111100 between two flags. What were the original data bits?",
+      "options": {
+        "A": "01111101111100",
+        "B": "011111111110",
+        "C": "0111111111100",
+        "D": "01111111111"
+      },
+      "answer": "B",
+      "explanation": "The receiver deletes the 0 that follows every five consecutive 1s. Read 0 11111 [0] 11111 [0] 0: after the first five 1s the next 0 is a stuffed bit, so it is removed; the count restarts, and after the next five 1s the following 0 is removed too. The last 0 is real data. Original: 0 11111 11111 0 = 011111111110.",
+      "why": {
+        "A": "This keeps the stuffed bits; the receiver must remove them.",
+        "B": "Correct: removing the two stuffed 0s gives 011111111110.",
+        "C": "This removes only the first stuffed 0; the second run of five 1s is also followed by one.",
+        "D": "This also deletes the final 0, which is real data, not a stuffed bit."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Data 101110 is sent with CRC generator 1001 (x^3 + 1). What frame is transmitted?",
+      "options": {
+        "A": "101110000",
+        "B": "101110110",
+        "C": "101110011",
+        "D": "1011100110"
+      },
+      "answer": "C",
+      "explanation": "The generator has 4 bits, so r = 3: append 000 to get 101110000. Divide by 1001 with XOR: 1011 XOR 1001 = 0010; bring bits down: 1010 XOR 1001 = 0011; 1100 XOR 1001 = 0101; 1010 XOR 1001 = 0011. The remainder is the last 3 bits, 011. Replace the three 0s with it: transmitted frame = 101110 011 = 101110011.",
+      "why": {
+        "A": "This sends the appended zeros instead of the remainder; the receiver's check would fail.",
+        "B": "110 is the remainder written backwards; the bits stay in the order the division produces.",
+        "C": "Correct: remainder 011 replaces the appended zeros, giving 101110011.",
+        "D": "This appends 4 bits; r is the generator length minus 1, so the CRC is 3 bits."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A CRC uses generator polynomial x^5 + x^2 + 1, and each data block is 10 bits long. How many CRC bits are added, and how long is the sent frame?",
+      "options": {
+        "A": "6 bits; 16-bit frame",
+        "B": "3 bits; 13-bit frame",
+        "C": "5 bits; 16-bit frame",
+        "D": "5 bits; 15-bit frame"
+      },
+      "answer": "D",
+      "explanation": "The number of CRC bits r equals the degree of the generator polynomial, the highest power: x^5, so r = 5. (As a bit string, x^5 + x^2 + 1 is 100101, which is r + 1 = 6 bits long.) Frame = 10 data bits + 5 CRC bits = 15 bits.",
+      "why": {
+        "A": "6 is the length of the generator bit string 100101; the CRC is one bit shorter.",
+        "B": "3 counts the terms in the polynomial; r is the highest power, not the number of terms.",
+        "C": "5 CRC bits is right, but 10 + 5 is 15, not 16.",
+        "D": "Correct: degree 5 means 5 CRC bits, so 10 + 5 = 15."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A receiver uses CRC generator 1011 and gets the 7-bit frame 1101011. What remainder does it compute, and what does it conclude?",
+      "options": {
+        "A": "Remainder 010; an error is detected",
+        "B": "Remainder 000; the frame is accepted",
+        "C": "Remainder 011; the error is corrected",
+        "D": "Remainder 001; the data is 1101"
+      },
+      "answer": "A",
+      "explanation": "The receiver divides the whole frame by 1011 using XOR: 1101 XOR 1011 = 0110; bring down a bit: 1100 XOR 1011 = 0111; then 1111 XOR 1011 = 0100; then 1001 XOR 1011 = 0010, leaving remainder 010. A non-zero remainder means the frame was damaged. (The correct codeword for data 1101 would be 1101001; one bit has flipped.) CRC only detects; the frame is discarded or resent.",
+      "why": {
+        "A": "Correct: 1101011 divided by 1011 leaves 010, which is not zero, so an error is detected.",
+        "B": "A zero remainder needs a valid codeword such as 1101001; this frame leaves 010.",
+        "C": "CRC cannot correct errors; a non-zero remainder only says the frame is damaged.",
+        "D": "The remainder is 010, and a non-zero remainder means the data cannot be trusted."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "The Internet checksum is computed over two 16-bit words, 0xF0F0 and 0x1F1F. What checksum is sent?",
+      "options": {
+        "A": "0x1010",
+        "B": "0xEFEF",
+        "C": "0xEFF0",
+        "D": "0x100F"
+      },
+      "answer": "B",
+      "explanation": "Add in one's complement: 0xF0F0 + 0x1F1F = 0x1100F, which is 17 bits. Wrap the carry around: 0x100F + 0x1 = 0x1010. The checksum is the one's complement of that sum: flip every bit of 0x1010 to get 0xEFEF.",
+      "why": {
+        "A": "0x1010 is the sum; the checksum is its one's complement.",
+        "B": "Correct: sum 0x1010 after the wrap, complemented to 0xEFEF.",
+        "C": "0xEFF0 complements 0x100F, i.e. the carry was dropped instead of wrapped around.",
+        "D": "0x100F drops the carry and also forgets to complement."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "How many Hamming parity bits are needed to protect 11 data bits so that any single-bit error can be corrected?",
+      "options": {
+        "A": "3",
+        "B": "5",
+        "C": "4",
+        "D": "6"
+      },
+      "answer": "C",
+      "explanation": "Find the smallest r with 2^r >= m + r + 1, where m = 11. r = 3: 8 >= 15? No. r = 4: 16 >= 16? Yes. So 4 parity bits are needed, giving the (15,11) Hamming code.",
+      "why": {
+        "A": "3 bits give 2^3 = 8 patterns, fewer than the 15 positions they would have to name.",
+        "B": "5 bits would work but are more than needed; the question asks for the minimum that satisfies the rule.",
+        "C": "Correct: 2^4 = 16 >= 11 + 4 + 1 = 16.",
+        "D": "6 is far more than needed; 4 already satisfies 2^r >= m + r + 1."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A block code has minimum Hamming distance 5. How many bit errors can it always detect, and how many can it always correct?",
+      "options": {
+        "A": "Detect 5, correct 2",
+        "B": "Detect 4, correct 4",
+        "C": "Detect 2, correct 4",
+        "D": "Detect 4, correct 2"
+      },
+      "answer": "D",
+      "explanation": "To detect d errors you need distance d + 1, so d + 1 = 5 gives d = 4. To correct t errors you need distance 2t + 1, so 2t + 1 = 5 gives t = 2. Correction is always weaker than detection for the same code.",
+      "why": {
+        "A": "With distance 5, five errors can turn one codeword into another, so 5 cannot always be detected.",
+        "B": "Correcting needs 2t + 1, so distance 5 corrects only 2.",
+        "C": "This swaps the two; a code always detects at least as many errors as it corrects.",
+        "D": "Correct: 5 = 4 + 1 for detection and 5 = 2(2) + 1 for correction."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A (7,4) Hamming code uses even parity with check bits at positions 1, 2 and 4 (positions numbered 1 to 7 from the left). The receiver gets 0110001. Which bit position is in error?",
+      "options": {
+        "A": "Position 6",
+        "B": "Position 3",
+        "C": "Position 5",
+        "D": "No bit is in error"
+      },
+      "answer": "A",
+      "explanation": "Recheck each parity group. p1 covers 1,3,5,7: bits 0,1,0,1 have two 1s, even, OK (0). p2 covers 2,3,6,7: bits 1,1,0,1 have three 1s, odd, fails (1). p4 covers 4,5,6,7: bits 0,0,0,1 have one 1, odd, fails (1). Syndrome = p4 p2 p1 = 110 = 6, so bit 6 is wrong. Flipping it gives the valid codeword 0110011.",
+      "why": {
+        "A": "Correct: checks 2 and 4 fail, and 2 + 4 = 6.",
+        "B": "Position 3 would make checks 1 and 2 fail; here check 1 passes.",
+        "C": "Position 5 would make checks 1 and 4 fail; here check 2 fails, not check 1.",
+        "D": "Two of the parity checks fail, so the word cannot be error-free."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A noisy channel has a bandwidth of 2 MHz and an SNR of 255 (as a ratio). What is its Shannon capacity?",
+      "options": {
+        "A": "510 Mbps",
+        "B": "16 Mbps",
+        "C": "32 Mbps",
+        "D": "8 Mbps"
+      },
+      "answer": "B",
+      "explanation": "C = B log2(1 + SNR) = 2 x 10^6 x log2(256). Since 256 = 2^8, log2(256) = 8. C = 2 x 10^6 x 8 = 16 x 10^6 bps = 16 Mbps.",
+      "why": {
+        "A": "510 multiplies B by the SNR directly; Shannon uses log2(1 + SNR).",
+        "B": "Correct: 2 MHz x log2(256) = 2 MHz x 8 = 16 Mbps.",
+        "C": "32 adds Nyquist's factor of 2; Shannon's formula has no 2 in front.",
+        "D": "8 is log2(256) alone; it still has to be multiplied by the 2 MHz bandwidth."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A designer needs 64 kbps over a noiseless channel of bandwidth 8 kHz. By Nyquist, how many signal levels are needed?",
+      "options": {
+        "A": "4",
+        "B": "8",
+        "C": "16",
+        "D": "64"
+      },
+      "answer": "C",
+      "explanation": "Nyquist: 64,000 = 2 x 8000 x log2(L). So log2(L) = 64,000 / 16,000 = 4, and L = 2^4 = 16 levels.",
+      "why": {
+        "A": "4 is log2(L), the bits per level; the number of levels is 2^4.",
+        "B": "8 comes from 64 / 8 without the factor 2 and without the log.",
+        "C": "Correct: log2(L) = 4, so L = 16.",
+        "D": "64 confuses the data rate in kbps with the number of levels."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A channel has B = 1 MHz and SNR = 63. A designer takes the upper limit from Shannon, then uses Nyquist to pick the number of signal levels for that rate. Which pair results?",
+      "options": {
+        "A": "6 Mbps with 64 levels",
+        "B": "12 Mbps with 8 levels",
+        "C": "6 Mbps with 3 levels",
+        "D": "6 Mbps with 8 levels"
+      },
+      "answer": "D",
+      "explanation": "Shannon: C = 10^6 x log2(1 + 63) = 10^6 x log2(64) = 6 Mbps; this is the upper limit. Nyquist: 6 x 10^6 = 2 x 10^6 x log2(L), so log2(L) = 3 and L = 2^3 = 8 levels. (In practice a slightly lower rate, e.g. 4 Mbps with 4 levels, is chosen for safety.)",
+      "why": {
+        "A": "64 is 1 + SNR from Shannon's formula, not the number of signal levels.",
+        "B": "12 Mbps adds Nyquist's factor 2 to Shannon's formula; Shannon gives 6 Mbps.",
+        "C": "3 is log2(L), the bits per level; the levels are 2^3 = 8.",
+        "D": "Correct: Shannon gives 6 Mbps; Nyquist then needs log2(L) = 3, so L = 8."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A sliding-window link uses 3-bit sequence numbers (0 to 7). What is the largest sender window for Go-Back-N and for Selective Repeat?",
+      "options": {
+        "A": "GBN 7, SR 4",
+        "B": "GBN 8, SR 8",
+        "C": "GBN 7, SR 7",
+        "D": "GBN 4, SR 7"
+      },
+      "answer": "A",
+      "explanation": "With k = 3 there are 2^3 = 8 sequence numbers. Go-Back-N allows at most 2^k - 1 = 7 outstanding frames. Selective Repeat allows at most 2^(k-1) = 4, because its receiver also has a window and the old and new windows must not overlap.",
+      "why": {
+        "A": "Correct: GBN 2^3 - 1 = 7, SR 2^2 = 4.",
+        "B": "A window of 8 would reuse a sequence number while the old frame is still unacknowledged.",
+        "C": "SR needs the stricter limit 2^(k-1) = 4, because its receiver window is also larger than 1.",
+        "D": "This swaps the two; GBN allows the larger window, SR the smaller one."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 10 Mbps link uses Manchester encoding. In the worst case (for example a long run of 1s), what signal rate in baud must the line support?",
+      "options": {
+        "A": "10 Mbaud",
+        "B": "20 Mbaud",
+        "C": "5 Mbaud",
+        "D": "40 Mbaud"
+      },
+      "answer": "B",
+      "explanation": "Manchester splits every bit into two half-bit levels with a transition in the middle. For a run of identical bits there is also a transition at every bit boundary, so the line changes level twice per bit. 10 Mbps x 2 = 20 million signal changes per second, i.e. 20 Mbaud. This is the 'double bandwidth' cost of Manchester.",
+      "why": {
+        "A": "10 Mbaud is the NRZ figure, one signal element per bit; Manchester uses two.",
+        "B": "Correct: two signal elements per bit gives 2 x 10 = 20 Mbaud.",
+        "C": "5 Mbaud would mean two bits per signal element; Manchester is the opposite.",
+        "D": "40 Mbaud doubles once too often; Manchester has two half-bit elements per bit, not four."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A sender has sent frames 0 to 6 when frame 2 is lost; every other frame arrives. How many frames does Go-Back-N resend, and how many does Selective Repeat resend?",
+      "options": {
+        "A": "GBN 1, SR 5",
+        "B": "GBN 7, SR 1",
+        "C": "GBN 5, SR 1",
+        "D": "GBN 4, SR 1"
+      },
+      "answer": "C",
+      "explanation": "The GBN receiver accepts only in order, so it discards frames 3 to 6 after the gap; the sender goes back and resends 2, 3, 4, 5, 6 = 5 frames. The SR receiver buffers 3 to 6, so only frame 2 is resent = 1 frame.",
+      "why": {
+        "A": "This swaps the two protocols; GBN is the one that resends everything after the loss.",
+        "B": "Frames 0 and 1 were already received and acknowledged; GBN goes back to 2, not 0.",
+        "C": "Correct: GBN resends frames 2 to 6 (5 frames); SR resends only frame 2.",
+        "D": "4 leaves out the lost frame itself; GBN resends frame 2 and the four after it."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A pure ALOHA network carries 200-bit frames on a 200 kbps channel. All stations together offer 1000 frames per second. About how many frames per second get through?",
+      "options": {
+        "A": "About 368",
+        "B": "About 184",
+        "C": "About 1000",
+        "D": "About 135"
+      },
+      "answer": "D",
+      "explanation": "Frame time T = 200 bits / 200,000 bps = 1 ms. Load G = frames offered per frame time = 1000 x 0.001 = 1. Pure ALOHA throughput S = G e^(-2G) = 1 x e^(-2) = 0.135. Successful frames = 0.135 x 1000 = about 135 per second.",
+      "why": {
+        "A": "368 uses the slotted ALOHA formula G e^-G; this network is pure ALOHA.",
+        "B": "184 is pure ALOHA's maximum, reached at G = 0.5; here G = 1.",
+        "C": "Not every frame succeeds; collisions destroy most of the offered load.",
+        "D": "Correct: G = 1, so S = e^-2 = 0.135, i.e. about 135 frames/s."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A CSMA/CD network runs at 100 Mbps over a maximum cable length of 1 km, with signals travelling at 2 x 10^8 m/s. What is the minimum frame size?",
+      "options": {
+        "A": "1000 bits (125 bytes)",
+        "B": "500 bits (62.5 bytes)",
+        "C": "64 bytes (512 bits)",
+        "D": "2000 bits (250 bytes)"
+      },
+      "answer": "A",
+      "explanation": "Propagation delay Tp = 1000 m / (2 x 10^8 m/s) = 5 microseconds. The sender must still be transmitting when news of a collision returns, so transmission time >= 2Tp = 10 microseconds. Minimum frame = 2 x Tp x B = 10 x 10^-6 s x 10^8 bps = 1000 bits = 125 bytes.",
+      "why": {
+        "A": "Correct: 2 x 5 microseconds x 100 Mbps = 1000 bits.",
+        "B": "500 bits uses Tp once; the collision signal needs a round trip, 2Tp.",
+        "C": "64 bytes is the classic 10 Mbps Ethernet value; it does not follow from these numbers.",
+        "D": "2000 bits counts the round trip twice; the rule is 2Tp, not 4Tp."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "On 10 Mbps Ethernet (slot time 51.2 microseconds), a station has just had its 3rd collision for the same frame. From what range does binary exponential backoff pick, and what is the longest possible wait?",
+      "options": {
+        "A": "0 to 3 slots; at most 153.6 microseconds",
+        "B": "0 to 7 slots; at most 358.4 microseconds",
+        "C": "0 to 8 slots; at most 409.6 microseconds",
+        "D": "1 to 3 slots; at most 153.6 microseconds"
+      },
+      "answer": "B",
+      "explanation": "After the n-th collision the station picks K at random from 0 to 2^n - 1 slots. For n = 3: 0 to 7. The longest wait is 7 x 51.2 = 358.4 microseconds. Each extra collision doubles the range, which spreads the stations out.",
+      "why": {
+        "A": "0 to 3 is the range after the 2nd collision (2^2 - 1).",
+        "B": "Correct: 2^3 - 1 = 7, and 7 x 51.2 = 358.4 microseconds.",
+        "C": "The top of the range is 2^n - 1 = 7, not 2^n = 8.",
+        "D": "The range starts at 0, so a station may retry at once, and n = 3 gives up to 7, not 3."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python even-parity helper print?",
+      "code": "def even_parity(bits):\n    return bits + str(bits.count('1') % 2)\n\nprint(even_parity('1101001'))",
+      "lang": "python",
+      "options": {
+        "A": "11010011",
+        "B": "01101001",
+        "C": "11010010",
+        "D": "1101001"
+      },
+      "answer": "C",
+      "explanation": "'1101001' contains four 1s, so bits.count('1') % 2 = 4 % 2 = 0. The function appends '0', giving '11010010'. The total number of 1s stays four, which is even, as even parity requires.",
+      "why": {
+        "A": "Appending '1' is odd parity (it would make five 1s); 4 % 2 is 0.",
+        "B": "The function appends the bit at the end; it does not put it in front.",
+        "C": "Correct: four 1s, 4 % 2 = 0, so '0' is appended.",
+        "D": "The return value adds one character; the original string alone is not what is printed."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python bit-stuffing function print?",
+      "code": "def stuff(bits):\n    out, run = \"\", 0\n    for b in bits:\n        out += b\n        run = run + 1 if b == \"1\" else 0\n        if run == 5:\n            out += \"0\"\n            run = 0\n    return out\n\nprint(stuff(\"011111101111110\"))",
+      "lang": "python",
+      "options": {
+        "A": "01111110011111100",
+        "B": "011111101111110",
+        "C": "011111001111100",
+        "D": "01111101011111010"
+      },
+      "answer": "D",
+      "explanation": "The input is 0, six 1s, 0, six 1s, 0. In each group of six 1s, a 0 is added after the fifth 1 and the counter resets, so the sixth 1 starts a new run of one: 11111 0 1. Output: 0 111110 1 0 111110 1 0 = 01111101011111010 (17 bits, two stuffed 0s).",
+      "why": {
+        "A": "This stuffs after the sixth 1; the code adds the 0 when run reaches 5.",
+        "B": "The input contains five 1s in a row twice, so it cannot pass through unchanged.",
+        "C": "This turns the sixth 1 into a 0; stuffing inserts a bit and keeps every data bit.",
+        "D": "Correct: a 0 goes in after each fifth 1, giving 01111101011111010."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python modulo-2 CRC function print?",
+      "code": "def crc(data, gen):\n    r = len(gen) - 1\n    bits = list(data + \"0\" * r)\n    for i in range(len(data)):\n        if bits[i] == \"1\":\n            for j in range(len(gen)):\n                bits[i + j] = \"0\" if bits[i + j] == gen[j] else \"1\"\n    return \"\".join(bits[-r:])\n\nprint(crc(\"11010011\", \"1011\"))",
+      "lang": "python",
+      "options": {
+        "A": "011",
+        "B": "11010011011",
+        "C": "110",
+        "D": "0110"
+      },
+      "answer": "A",
+      "explanation": "r = 3, so three 0s are appended: 11010011000. The inner loop is XOR (equal bits give 0, different give 1), applied wherever the leading bit is 1. After all 8 data positions the last 3 bits are the remainder: 011. The function returns only those r bits, not the whole frame.",
+      "why": {
+        "A": "Correct: the 3-bit remainder of the modulo-2 division is 011.",
+        "B": "This is the full frame (data + CRC); the function returns only bits[-r:].",
+        "C": "110 is the remainder read backwards; the slice keeps the original order.",
+        "D": "The remainder has r = len(gen) - 1 = 3 bits, not 4."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Ethernet protects each frame with CRC-32. A lightning spike corrupts a burst of 20 consecutive bits in one frame. What can be said about detection?",
+      "options": {
+        "A": "It may slip through, because a CRC is only guaranteed to catch single-bit and double-bit errors",
+        "B": "It is always detected, since CRC-32 catches every burst of 32 bits or fewer",
+        "C": "It is detected only if an odd number of the 20 bits were flipped",
+        "D": "It is corrected on arrival, since CRC-32 can locate the damaged burst"
+      },
+      "answer": "B",
+      "explanation": "A CRC with r check bits detects every burst error of length r or less. CRC-32 has r = 32, and 20 <= 32, so this burst is always detected. Longer bursts are still caught with very high probability. CRC detects but does not correct; the frame is discarded.",
+      "why": {
+        "A": "CRC also guarantees all bursts up to length r, not just single and double errors.",
+        "B": "Correct: every burst of length <= r = 32 is detected.",
+        "C": "The 'odd number of errors' rule is about parity (or a factor x + 1); burst detection does not depend on it.",
+        "D": "CRC only detects; Ethernet discards a bad frame rather than repairing it."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Data 1011001 is sent with an even parity bit as 10110010. Noise flips the 2nd and 5th bits on the way. What does the receiver's parity check report?",
+      "options": {
+        "A": "An error: the count of 1s changed from four to six, so it is caught",
+        "B": "An error, and the two flipped bits are found and corrected",
+        "C": "No error: the count of 1s is six, still even, so the damage slips through",
+        "D": "An error, because a parity bit catches every two-bit burst"
+      },
+      "answer": "C",
+      "explanation": "10110010 becomes 11111010 (bit 2: 0 -> 1, bit 5: 0 -> 1). It now has six 1s. The receiver checks only whether the count is even, and 6 is even, so the frame passes. A single parity bit detects any odd number of flipped bits but misses every even number.",
+      "why": {
+        "A": "The receiver does not know the original count was four; it only checks even or odd.",
+        "B": "A single parity bit cannot locate errors, let alone correct two of them.",
+        "C": "Correct: six 1s is even, so the two-bit error goes unnoticed.",
+        "D": "Parity misses every even number of errors, including two-bit bursts."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A 2D even-parity block was sent as data rows 1011, 0110, 1101 with row parity bits 1, 0, 1 and column parity row 0000. The receiver gets data rows 1011, 0100, 1101 with the same parity bits. Where is the error?",
+      "options": {
+        "A": "Row 2, column 2",
+        "B": "Row 3, column 3",
+        "C": "Two bits in row 2",
+        "D": "Row 2, column 3"
+      },
+      "answer": "D",
+      "explanation": "Check rows: 1011 + 1 has four 1s (OK); 0100 + 0 has one 1 (odd, fails); 1101 + 1 has four 1s (OK). Check columns over the three rows plus the parity row: column 1 = 1,0,1,0 (OK), column 2 = 0,1,1,0 (OK), column 3 = 1,0,0,0 (odd, fails), column 4 = 1,0,1,0 (OK). The failing row and column cross at row 2, column 3; flipping that bit back gives 0110.",
+      "why": {
+        "A": "Column 2 still has an even count (0,1,1,0); only column 3 fails.",
+        "B": "Row 3 passes its check (1101 with parity 1 has four 1s).",
+        "C": "Only one row and one column fail, which points to a single flipped bit.",
+        "D": "Correct: row 2 and column 3 fail, so the bad bit is where they cross."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A sender computed checksum 0xBACF over the words 0x4500 and 0x0030. The receiver gets 0x4500, 0x0031 and 0xBACF. What does its one's complement check show?",
+      "options": {
+        "A": "Sum is 0x0001 after the carry wraps; not all 1s, so it is rejected",
+        "B": "Sum is 0xFFFF; all 1s, so the data is accepted",
+        "C": "Sum is 0x0000 once the carry is dropped, so the data is accepted",
+        "D": "Sum is 0x10000; the extra carry bit proves the data is correct"
+      },
+      "answer": "A",
+      "explanation": "Add all three words: 0x4500 + 0x0031 = 0x4531; 0x4531 + 0xBACF = 0x10000. Wrap the carry: 0x0000 + 0x1 = 0x0001. A good segment sums to 0xFFFF (complement 0x0000). 0x0001 is not all 1s, so the receiver rejects it. Had the second word arrived as 0x0030, the sum would have been 0xFFFF.",
+      "why": {
+        "A": "Correct: the wrapped sum is 0x0001, not 0xFFFF, so an error is detected.",
+        "B": "0xFFFF is what the original words 0x4500 and 0x0030 give; 0x0031 changes the sum.",
+        "C": "One's complement addition wraps the carry back in; dropping it gives the wrong sum.",
+        "D": "A 17th bit is not a pass mark; it must be wrapped into the 16-bit sum."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Using a (7,4) Hamming code with even parity, check bits at positions 1, 2, 4 and data bits at positions 3, 5, 6, 7, what codeword is sent for the data 1011?",
+      "options": {
+        "A": "1011010",
+        "B": "0110011",
+        "C": "1010101",
+        "D": "0111011"
+      },
+      "answer": "B",
+      "explanation": "Place data: d3 = 1, d5 = 0, d6 = 1, d7 = 1. p1 covers 3,5,7: 1 + 0 + 1 = 2, even, so p1 = 0. p2 covers 3,6,7: 1 + 1 + 1 = 3, odd, so p2 = 1. p4 covers 5,6,7: 0 + 1 + 1 = 2, even, so p4 = 0. Codeword (positions 1 to 7) = p1 p2 d3 p4 d5 d6 d7 = 0 1 1 0 0 1 1.",
+      "why": {
+        "A": "This puts the data first and parity after; Hamming places parity at positions 1, 2 and 4.",
+        "B": "Correct: p1 = 0, p2 = 1, p4 = 0 around the data gives 0110011.",
+        "C": "This alternates bits; the parity values must come from the groups each check bit covers.",
+        "D": "This sets p4 = 1, but positions 5, 6, 7 already hold two 1s, so p4 must be 0."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A slotted ALOHA channel has 1000 slots per second, and all stations together offer 500 frames per second. About how many frames per second succeed?",
+      "options": {
+        "A": "About 184",
+        "B": "About 368",
+        "C": "About 303",
+        "D": "About 500"
+      },
+      "answer": "C",
+      "explanation": "Each frame takes one slot, so the load per slot is G = 500 / 1000 = 0.5. Slotted ALOHA throughput S = G e^(-G) = 0.5 x e^(-0.5) = 0.5 x 0.607 = 0.303. Successful frames = 0.303 x 1000 slots/s = about 303 per second.",
+      "why": {
+        "A": "184 uses the pure ALOHA formula G e^-2G at G = 0.5; this channel is slotted.",
+        "B": "368 is slotted ALOHA's maximum, reached only at G = 1.",
+        "C": "Correct: S = 0.5 e^-0.5 = 0.303, so about 303 frames/s.",
+        "D": "Collisions still happen at G = 0.5, so not all 500 frames succeed."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A code has exactly four codewords: 00000, 01011, 10101 and 11110. What is its minimum Hamming distance, and what can it guarantee?",
+      "options": {
+        "A": "Distance 4: it can detect up to 3 errors or correct 1",
+        "B": "Distance 3: it can detect up to 3 errors or correct 2",
+        "C": "Distance 2: it can detect 1 error and correct none",
+        "D": "Distance 3: it can detect up to 2 errors or correct 1"
+      },
+      "answer": "D",
+      "explanation": "Compare every pair (XOR and count 1s): 00000-01011 = 3, 00000-10101 = 3, 00000-11110 = 4, 01011-10101 = 4, 01011-11110 = 3, 10101-11110 = 3. The minimum is 3. Detect d needs d + 1 <= 3, so d = 2. Correct t needs 2t + 1 <= 3, so t = 1.",
+      "why": {
+        "A": "4 is the largest pair distance here; the guarantee comes from the smallest one, 3.",
+        "B": "With distance 3, three errors can turn one codeword into another, and correcting 2 needs distance 5.",
+        "C": "No pair of these codewords is only 2 apart; the smallest gap is 3.",
+        "D": "Correct: minimum distance 3 gives detect 2 or correct 1."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 20 MHz radio channel has an SNR of 30 dB. Roughly what is its Shannon capacity?",
+      "options": {
+        "A": "About 199 Mbps",
+        "B": "About 600 Mbps",
+        "C": "About 99 Mbps",
+        "D": "About 20 Gbps"
+      },
+      "answer": "A",
+      "explanation": "Convert first: SNR = 10^(30/10) = 1000. C = B log2(1 + SNR) = 20 x 10^6 x log2(1001). log2(1001) is about 9.97, so C is about 20 x 9.97 = 199.3 Mbps.",
+      "why": {
+        "A": "Correct: 20 MHz x log2(1001), about 20 x 9.97 = 199 Mbps.",
+        "B": "600 multiplies the bandwidth by 30, using the dB figure as if it were bits per hertz.",
+        "C": "99 puts 30 straight into log2(1 + 30); the dB value must first become the ratio 1000.",
+        "D": "20 Gbps multiplies the bandwidth by the SNR ratio 1000 and forgets the log2."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A very noisy 3000 Hz telephone channel has an SNR of 0 dB. What is its Shannon capacity?",
+      "options": {
+        "A": "0 bps",
+        "B": "3000 bps",
+        "C": "6000 bps",
+        "D": "1500 bps"
+      },
+      "answer": "B",
+      "explanation": "0 dB does not mean zero signal. SNR = 10^(0/10) = 10^0 = 1, so signal power equals noise power. C = 3000 x log2(1 + 1) = 3000 x 1 = 3000 bps. Data can still flow, just slowly.",
+      "why": {
+        "A": "0 bps treats 0 dB as an SNR ratio of 0; 10^0 is 1, not 0.",
+        "B": "Correct: 0 dB means a ratio of 1, so C = 3000 x log2(2) = 3000 bps.",
+        "C": "6000 uses Nyquist's 2B for 2 levels; Shannon has no factor 2.",
+        "D": "1500 halves the bandwidth; log2(2) is exactly 1, so C equals B."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A 1 Mbps link carries 1000-bit frames and has a one-way propagation delay of 20 ms. What is the stop-and-wait utilisation, and how many sequence-number bits does Go-Back-N need to keep the link fully busy?",
+      "options": {
+        "A": "About 4.8%; 6 bits",
+        "B": "About 2.4%; 5 bits",
+        "C": "About 2.4%; 6 bits",
+        "D": "About 4.8%; 7 bits"
+      },
+      "answer": "C",
+      "explanation": "Transmission time Tt = 1000 / 10^6 = 1 ms, so a = Tp / Tt = 20. Stop-and-wait utilisation = 1 / (1 + 2a) = 1 / 41, about 2.4%. To fill the pipe the window must be at least 1 + 2a = 41 frames. GBN allows 2^k - 1 frames: k = 5 gives 31 (too small), k = 6 gives 63, so 6 bits.",
+      "why": {
+        "A": "4.8% is 1 / (1 + a) = 1/21; the ACK must also come back, so the cycle is 1 + 2a.",
+        "B": "5 bits allow a GBN window of only 2^5 - 1 = 31, less than the 41 frames needed.",
+        "C": "Correct: 1/41 is about 2.4%, and 2^6 - 1 = 63 >= 41.",
+        "D": "4.8% forgets the return trip, and 7 bits is the Selective Repeat answer (2^6 = 64 >= 41)."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Selective Repeat is run with 2-bit sequence numbers (0 to 3) and a window of 3. Frames 0, 1, 2 arrive and are accepted, but all three ACKs are lost. The sender times out and resends frame 0. What goes wrong?",
+      "options": {
+        "A": "Nothing: frame 0 is outside the receiver's window, so it is discarded",
+        "B": "The receiver crashes, because SR does not allow sequence numbers to repeat",
+        "C": "The sender resends all three frames, so only bandwidth is wasted",
+        "D": "The receiver, whose window is now 3, 0, 1, accepts the old frame 0 as new data"
+      },
+      "answer": "D",
+      "explanation": "After accepting 0, 1, 2 the receiver slides its window to 3, 0, 1. The resent old frame 0 carries number 0, which is inside the new window, so the receiver wrongly stores it as the next new frame 0: duplicate data is delivered. With a window of 2^(k-1) = 2, the old and new windows never overlap and this cannot happen.",
+      "why": {
+        "A": "Number 0 is inside the receiver's new window (3, 0, 1), so it is not discarded.",
+        "B": "Sequence numbers always wrap around in SR; the problem is overlapping windows, not repetition.",
+        "C": "SR resends only timed-out frames, and the real harm is corrupted data, not just wasted bandwidth.",
+        "D": "Correct: the new window reuses 0, so the stale frame is taken as new data."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Two stations on a 1-persistent CSMA bus are both waiting while a third station finishes a long frame. What happens the moment the line goes idle?",
+      "options": {
+        "A": "Both send at once and collide, since each transmits as soon as it senses idle",
+        "B": "Only the station that began waiting first sends; the other keeps listening",
+        "C": "Each waits a random time first, so a collision is unlikely",
+        "D": "Each sends with probability p, so they usually take turns"
+      },
+      "answer": "A",
+      "explanation": "1-persistent means: if the line is busy, keep listening and send with probability 1 the instant it becomes idle. Both waiting stations sense idle at almost the same moment and both transmit, so they collide. Non-persistent (random wait) and p-persistent (send with probability p) were designed to reduce exactly this.",
+      "why": {
+        "A": "Correct: both send immediately when idle, so a collision is certain.",
+        "B": "CSMA keeps no queue of who waited first; every waiting station sends at once.",
+        "C": "Waiting a random time is non-persistent CSMA, not 1-persistent.",
+        "D": "Sending with probability p is p-persistent CSMA; 1-persistent always sends."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Classic 10 Mbps Ethernet uses a 64-byte minimum frame. If the same CSMA/CD rules run at 100 Mbps and the 64-byte minimum is kept, what must change?",
+      "options": {
+        "A": "The maximum cable length can grow to ten times longer",
+        "B": "The maximum cable length must shrink to about one tenth",
+        "C": "The jam signal must become ten times longer to reach every station",
+        "D": "Nothing changes, because propagation speed does not depend on bit rate"
+      },
+      "answer": "B",
+      "explanation": "Rule: frame size >= 2 x Tp x B. At 10 times the bit rate, a 64-byte frame takes one tenth as long to send. For the sender to still be transmitting when a collision comes back, the round-trip delay 2Tp must also be one tenth, so the network can be only about one tenth as long. That is why Fast Ethernet's collision domain is much smaller.",
+      "why": {
+        "A": "Faster sending shortens the frame time, so the network must get shorter, not longer.",
+        "B": "Correct: 10x the bit rate with the same frame size allows only one tenth of the delay, so one tenth the length.",
+        "C": "The jam signal only announces a collision; it does not fix the frame-time rule.",
+        "D": "Propagation speed is unchanged, but the frame time is ten times shorter, so the length must shrink."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A factory control network must guarantee that every machine can send within a fixed maximum time, even at full load. Which medium access method fits best?",
+      "options": {
+        "A": "Pure ALOHA",
+        "B": "1-persistent CSMA",
+        "C": "Token passing",
+        "D": "CSMA/CD with backoff"
+      },
+      "answer": "C",
+      "explanation": "Random-access methods (ALOHA, CSMA, CSMA/CD) can, by bad luck, make a station collide and back off again and again, so there is no fixed upper bound on delay, and they get worse under heavy load. With token passing each station gets the token in turn, so the worst-case wait is bounded: about one full circuit of the token.",
+      "why": {
+        "A": "Pure ALOHA has heavy collisions and no bound on delay; its throughput peaks at 18.4%.",
+        "B": "1-persistent CSMA collides whenever two stations wait, and gives no delay guarantee.",
+        "C": "Correct: the token visits every station in turn, so the waiting time has a fixed bound.",
+        "D": "Binary exponential backoff is random, so a station can be unlucky many times in a row."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python ALOHA throughput script print?",
+      "code": "import math\nG = 1.0\npure = G * math.exp(-2 * G)\nslotted = G * math.exp(-G)\nprint(round(pure, 3), round(slotted, 3))",
+      "lang": "python",
+      "options": {
+        "A": "0.184 0.368",
+        "B": "0.368 0.135",
+        "C": "0.184 0.303",
+        "D": "0.135 0.368"
+      },
+      "answer": "D",
+      "explanation": "With G = 1: pure = 1 x e^-2 = 0.1353, which rounds to 0.135; slotted = 1 x e^-1 = 0.3679, which rounds to 0.368. At G = 1 slotted ALOHA is at its peak (36.8%), while pure ALOHA is already past its peak (18.4% at G = 0.5).",
+      "why": {
+        "A": "0.184 is pure ALOHA's maximum at G = 0.5; at G = 1 it falls to 0.135.",
+        "B": "This swaps the two; the print statement lists pure first, then slotted.",
+        "C": "These are the values at G = 0.5, but the script sets G = 1.0.",
+        "D": "Correct: e^-2 = 0.135 and e^-1 = 0.368."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Fast Ethernet carries 100 Mbps of user data using 4B/5B block coding. What rate must the line carry after encoding?",
+      "options": {
+        "A": "125 Mbps",
+        "B": "100 Mbps",
+        "C": "80 Mbps",
+        "D": "500 Mbps"
+      },
+      "answer": "A",
+      "explanation": "4B/5B replaces every 4 data bits with a 5-bit code chosen to have enough transitions. The line must therefore carry 5/4 as many bits: 100 x 5 / 4 = 125 Mbps. The extra 25% is the price of guaranteed transitions (it is cheaper than Manchester's 100%).",
+      "why": {
+        "A": "Correct: 100 x 5/4 = 125 Mbps on the line.",
+        "B": "100 Mbps ignores the extra bit added to every 4-bit group.",
+        "C": "80 Mbps applies the ratio upside down (4/5); coding adds bits, so the line rate goes up.",
+        "D": "500 Mbps multiplies by 5 instead of by 5/4."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Using AMI (bipolar) line coding, where the first 1 is sent as +V, what voltage sequence represents the bits 1 0 1 1 0 1?",
+      "options": {
+        "A": "+V, -V, +V, +V, -V, +V",
+        "B": "+V, 0, -V, +V, 0, -V",
+        "C": "+V, 0, +V, +V, 0, +V",
+        "D": "+V, 0, -V, -V, 0, +V"
+      },
+      "answer": "B",
+      "explanation": "In AMI a 0 is sent as 0 V, and each 1 is sent with the opposite polarity to the previous 1. Ones in order: +V, -V, +V, -V. Fill in the bits: 1 -> +V, 0 -> 0, 1 -> -V, 1 -> +V, 0 -> 0, 1 -> -V. Two 1s with the same polarity in a row would signal an error.",
+      "why": {
+        "A": "In AMI 0 is sent as zero volts; it is not a negative pulse.",
+        "B": "Correct: 0s are 0 V and the 1s alternate +V, -V, +V, -V.",
+        "C": "The 1s must alternate polarity; all +V is unipolar NRZ, not AMI.",
+        "D": "The two adjacent 1s must have opposite polarity; repeating -V breaks the AMI rule."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "In a CDMA system, station A has chip code [+1 +1 +1 +1] and B has [+1 -1 +1 -1]. A sends bit 1 (its code) and B sends bit 0 (its code negated), so the channel carries [0 +2 0 +2]. What does the receiver get when it decodes B?",
+      "options": {
+        "A": "+1, so B sent bit 1",
+        "B": "0, so B was silent",
+        "C": "-1, so B sent bit 0",
+        "D": "+2, so a collision occurred"
+      },
+      "answer": "C",
+      "explanation": "Multiply the channel signal by B's code chip by chip and add: 0(+1) + 2(-1) + 0(+1) + 2(-1) = -4. Divide by the 4 chips: -1. A result of -1 means bit 0, +1 means bit 1, and 0 means silent. A's signal cancels out because A's and B's codes are orthogonal.",
+      "why": {
+        "A": "+1 would come from multiplying by A's code; B's code gives -1.",
+        "B": "0 would mean B sent nothing, but B's contribution is still in the channel.",
+        "C": "Correct: (0 - 2 + 0 - 2) / 4 = -1, which decodes as bit 0.",
+        "D": "In CDMA overlapping signals are expected and separated by orthogonal codes; it is not a collision."
+      },
+      "topic": "Physical and data link layers"
+    },
+    {
+      "id": "s03-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C program fragment for a 16-bit Internet checksum print?",
+      "code": "unsigned int words[] = {0xA1B2, 0x7C3D, 0x9E8F};\nunsigned int sum = 0;\nfor (int i = 0; i < 3; i++) {\n    sum += words[i];\n    sum = (sum & 0xFFFF) + (sum >> 16);\n}\nprintf(\"%04X\", ~sum & 0xFFFF);",
+      "lang": "c",
+      "options": {
+        "A": "BC7F",
+        "B": "4381",
+        "C": "1BC7E",
+        "D": "4380"
+      },
+      "answer": "D",
+      "explanation": "Step 1: 0xA1B2 fits in 16 bits. Step 2: 0xA1B2 + 0x7C3D = 0x11DEF; wrap: 0x1DEF + 1 = 0x1DF0. Step 3: 0x1DF0 + 0x9E8F = 0xBC7F (no carry). The checksum is ~0xBC7F & 0xFFFF = 0x4380, printed as 4380.",
+      "why": {
+        "A": "BC7F is the sum; the code prints its one's complement (~sum).",
+        "B": "4381 is what you get if the carry is thrown away instead of added back in.",
+        "C": "1BC7E is the plain 32-bit sum without wrap-around or complement.",
+        "D": "Correct: the wrapped sum is 0xBC7F and its complement is 0x4380."
+      },
+      "topic": "Physical and data link layers"
+    }
+  ]
+}

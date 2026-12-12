@@ -1,0 +1,1460 @@
+{
+  "course": "CN",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s06-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A router's queue is full, so it silently drops an IPv4 packet that belongs to a file download. What does IP itself do about the lost packet?",
+      "options": {
+        "A": "Nothing; IP is best-effort, so recovery is left to TCP at the end hosts",
+        "B": "The router stores a copy and resends the packet once the queue has room",
+        "C": "The destination's IP layer asks the previous router to resend the packet",
+        "D": "IP sends an acknowledgement timeout to the source, which then resends it"
+      },
+      "answer": "A",
+      "explanation": "IP is connectionless and best-effort: it tries to deliver each datagram but keeps no copies and sends no acknowledgements. If a packet is lost, the end hosts must notice and recover. For a download, TCP sees the missing bytes and retransmits them. Keeping routers free of this work is what keeps them fast.",
+      "why": {
+        "A": "Correct: IP gives no delivery guarantee; TCP at the ends retransmits.",
+        "B": "Routers keep no copies of forwarded packets; that would be reliability, which IP lacks.",
+        "C": "IP has no hop-by-hop retransmission; the destination's IP layer cannot request a resend.",
+        "D": "IP has no acknowledgements or timers at all; those belong to TCP."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C code extracts two fields from the first byte of a captured IPv4 header. What does it print?",
+      "code": "unsigned char b = 0x46;\nprintf(\"%d %d\", b >> 4, (b & 0x0F) * 4);",
+      "lang": "c",
+      "options": {
+        "A": "4 6",
+        "B": "4 24",
+        "C": "6 24",
+        "D": "4 20"
+      },
+      "answer": "B",
+      "explanation": "The high 4 bits of 0x46 are 4 (the Version) and the low 4 bits are 6 (the IHL). IHL counts 32-bit words, so the code multiplies by 4: 6 x 4 = 24 bytes. A 24-byte header means 4 bytes of options after the fixed 20 bytes.",
+      "why": {
+        "A": "6 is the raw IHL value; the code multiplies it by 4 to get bytes.",
+        "B": "Correct: Version 4 and a header of 6 x 4 = 24 bytes.",
+        "C": "b >> 4 keeps the high nibble, 4; the version is not the low nibble.",
+        "D": "20 is the minimum header; IHL 6 means one extra word of options."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Wireshark shows an IPv4 packet whose Protocol field is 17. Which protocol's data is inside it?",
+      "options": {
+        "A": "TCP",
+        "B": "ICMP",
+        "C": "UDP",
+        "D": "IPv6"
+      },
+      "answer": "C",
+      "explanation": "The Protocol field names the upper-layer protocol the receiver must hand the data to. The common values are 1 = ICMP, 6 = TCP and 17 = UDP. So 17 means the data is a UDP datagram, such as a DNS query.",
+      "why": {
+        "A": "TCP is protocol number 6, not 17.",
+        "B": "ICMP is protocol number 1.",
+        "C": "Correct: protocol number 17 is UDP.",
+        "D": "IPv6 carried inside IPv4 (a tunnel) uses protocol number 41."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Why does the IPv4 Fragment Offset field count in units of 8 bytes instead of single bytes?",
+      "options": {
+        "A": "Ethernet frames always carry data in 8-byte blocks, so the offset follows the frame size",
+        "B": "The header checksum is calculated on 8-byte blocks, so offsets must line up with them",
+        "C": "Routers can copy data only in 8-byte chunks, so smaller offsets would slow forwarding",
+        "D": "It has only 13 bits, so byte counting could not reach the end of a 65,535-byte datagram"
+      },
+      "answer": "D",
+      "explanation": "The 16 bits after Identification are shared: 3 bits for flags and 13 bits for the offset. 13 bits count only up to 8191, far short of 65,535. Counting in 8-byte blocks gives 8191 x 8 = 65,528, enough to point anywhere in the largest datagram. That is also why every fragment except the last carries a multiple of 8 data bytes.",
+      "why": {
+        "A": "Ethernet carries any whole number of bytes from 46 to 1500; there is no 8-byte block rule.",
+        "B": "The header checksum is added in 16-bit words and covers only the header.",
+        "C": "Router copying speed has nothing to do with the unit chosen for the field.",
+        "D": "Correct: 13 bits x 8-byte units reach 65,528 bytes."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "What is the largest possible IPv4 header, and which field sets that limit?",
+      "options": {
+        "A": "60 bytes, because the 4-bit IHL can be at most 15 words of 4 bytes",
+        "B": "40 bytes, because options may add at most 20 bytes to the fixed header",
+        "C": "15 bytes, because the 4-bit IHL field can hold a value of at most 15",
+        "D": "65,535 bytes, because the 16-bit Total Length field limits the header"
+      },
+      "answer": "A",
+      "explanation": "IHL is a 4-bit field, so its largest value is 15. It counts 32-bit (4-byte) words, so the largest header is 15 x 4 = 60 bytes: 20 fixed bytes plus up to 40 bytes of options. Total Length limits the whole datagram, not the header.",
+      "why": {
+        "A": "Correct: 15 words x 4 bytes = 60 bytes.",
+        "B": "Options can add up to 40 bytes, not 20, giving 60 in total.",
+        "C": "IHL counts 4-byte words, not bytes, so 15 means 60 bytes.",
+        "D": "Total Length limits header plus data together, not the header alone."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "An IPv4 datagram has Total Length = 576 and IHL = 6. How many bytes of data (payload) does it carry?",
+      "options": {
+        "A": "570",
+        "B": "552",
+        "C": "556",
+        "D": "548"
+      },
+      "answer": "B",
+      "explanation": "First turn IHL into bytes: 6 words x 4 = 24 bytes of header. Total Length counts header plus data, so data = 576 - 24 = 552 bytes.",
+      "why": {
+        "A": "570 subtracts the raw IHL value 6 instead of 6 x 4 = 24 bytes.",
+        "B": "Correct: 576 - (6 x 4) = 576 - 24 = 552.",
+        "C": "556 assumes the minimum 20-byte header and ignores the 4 bytes of options.",
+        "D": "548 treats the header as 28 bytes; IHL 6 is 24 bytes."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A host sends an IPv4 packet with TTL = 64. It passes through 9 routers before reaching the destination host. What TTL does the destination see?",
+      "options": {
+        "A": "64",
+        "B": "54",
+        "C": "55",
+        "D": "56"
+      },
+      "answer": "C",
+      "explanation": "Every router decrements TTL by 1 before forwarding. Nine routers take it from 64 to 64 - 9 = 55. The sending host and the receiving host do not change it.",
+      "why": {
+        "A": "TTL is changed at every router, so it cannot still be 64.",
+        "B": "54 subtracts one extra for the destination host, which does not decrement TTL.",
+        "C": "Correct: 64 - 9 = 55.",
+        "D": "56 is one router short; each of the 9 routers lowers it by 1."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Why must every IPv4 router recompute the header checksum before forwarding a packet?",
+      "options": {
+        "A": "The checksum also covers the data, which the router re-encodes for the next link",
+        "B": "Each router uses its own secret key in the checksum so the next router can trust it",
+        "C": "The checksum includes the router's MAC address, which is different on every hop",
+        "D": "TTL drops by 1 at each hop, so the header changes and the old checksum no longer fits"
+      },
+      "answer": "D",
+      "explanation": "The IPv4 header checksum covers the header only. At every hop the router decrements TTL, so one header field changes and the checksum must be recalculated. This per-hop work is one reason IPv6 dropped the header checksum.",
+      "why": {
+        "A": "The IPv4 checksum covers only the header, not the data.",
+        "B": "The checksum is a plain ones' complement sum; there is no key.",
+        "C": "MAC addresses are in the link-layer frame, not in the IP header.",
+        "D": "Correct: the TTL change alters the header, so the checksum is redone."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "An IPv4 datagram is fragmented by the first router on its path. Where are the fragments put back together?",
+      "options": {
+        "A": "Only at the destination host",
+        "B": "At the router that fragmented them",
+        "C": "At every router along the rest of the path",
+        "D": "At the last router before the destination"
+      },
+      "answer": "A",
+      "explanation": "Routers only fragment; the destination host reassembles, using the Identification, Offset and MF fields. Fragments may take different routes, so no router is sure to see them all, and storing pieces would slow routers down.",
+      "why": {
+        "A": "Correct: IPv4 reassembly happens only at the destination.",
+        "B": "The fragmenting router forwards the pieces at once; it never rejoins them.",
+        "C": "Reassembling at every hop would need every fragment to pass every router, which is not guaranteed.",
+        "D": "Fragments can arrive by different last routers, so no single last router can rejoin them."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "traceroute sends probes with TTL = 1, 2, 3 and so on. Which ICMP message lets it learn the address of each router on the path?",
+      "options": {
+        "A": "Echo Reply",
+        "B": "Time Exceeded",
+        "C": "Redirect",
+        "D": "Destination Unreachable"
+      },
+      "answer": "B",
+      "explanation": "A router that lowers a probe's TTL to 0 drops it and sends an ICMP Time Exceeded message back to the source. That message comes from the router's own address, so probe 1 reveals router 1, probe 2 reveals router 2, and so on.",
+      "why": {
+        "A": "Echo Reply comes only from the final destination when it answers a ping.",
+        "B": "Correct: each router that drops a probe at TTL 0 replies with Time Exceeded.",
+        "C": "Redirect tells a host to use a better first-hop router; it does not list hops.",
+        "D": "Destination Unreachable says a host, port or network cannot be reached; it does not name each hop."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A new laptop joins a network and has no IP address yet. Which DHCP message does it send first, and to which destination address?",
+      "options": {
+        "A": "Request, sent to the default gateway",
+        "B": "Discover, unicast to the DHCP server",
+        "C": "Discover, broadcast to 255.255.255.255",
+        "D": "Offer, broadcast to 255.255.255.255"
+      },
+      "answer": "C",
+      "explanation": "DORA starts with Discover. The laptop has no address and does not know where any DHCP server is, so it sends from 0.0.0.0 to the broadcast address 255.255.255.255. Servers answer with Offer, the client sends Request, and the server confirms with Acknowledge.",
+      "why": {
+        "A": "Request is the third step, and the client does not know the gateway yet.",
+        "B": "The client does not know the server's address, so it cannot unicast.",
+        "C": "Correct: Discover is first and must be broadcast.",
+        "D": "Offer is sent by the server, not by the new client."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A firewall must allow DHCP traffic. Which transport protocol and ports does DHCP use?",
+      "options": {
+        "A": "TCP, port 67 for the server and port 68 for the client",
+        "B": "UDP, port 68 for the server and port 67 for the client",
+        "C": "UDP, port 53 for the server and port 53 for the client",
+        "D": "UDP, port 67 for the server and port 68 for the client"
+      },
+      "answer": "D",
+      "explanation": "DHCP runs over UDP because the client has no address yet and must broadcast, which TCP cannot do. The server listens on UDP 67 and the client on UDP 68.",
+      "why": {
+        "A": "TCP needs a connection between two known addresses; a client with no address cannot open one.",
+        "B": "The ports are swapped; the server is 67.",
+        "C": "Port 53 is DNS, not DHCP.",
+        "D": "Correct: UDP, server 67, client 68."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Twenty laptops in an office share one public IPv4 address using PAT (NAT overload). How does the router tell their return traffic apart?",
+      "options": {
+        "A": "It gives each connection its own public source port and records it in a table",
+        "B": "It adds each laptop's private address as an IPv4 option in the outgoing header",
+        "C": "It matches the reply's TTL value against the TTL each laptop originally used",
+        "D": "It sends each reply to all twenty laptops and lets the right one accept it"
+      },
+      "answer": "A",
+      "explanation": "PAT rewrites the private source address and port to the public address and a unique public port, for example 192.168.1.5:50000 to 203.0.113.9:40001. The translation table maps that public port back, so a reply to port 40001 goes to 192.168.1.5:50000.",
+      "why": {
+        "A": "Correct: unique public ports in the translation table identify each inside host.",
+        "B": "PAT does not add options; the private address never leaves the network.",
+        "C": "TTL changes at every hop, so it cannot identify a host.",
+        "D": "The router delivers each reply only to the matching host, not to everyone."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "How is a full IPv6 address written, and how many bits does each part hold?",
+      "options": {
+        "A": "4 groups of 8 hex digits, each group holding 32 bits",
+        "B": "8 groups of 4 hex digits, each group holding 16 bits",
+        "C": "16 groups of 2 hex digits, each group holding 8 bits",
+        "D": "8 groups of 4 decimal digits, each group holding 16 bits"
+      },
+      "answer": "B",
+      "explanation": "An IPv6 address is 128 bits. One hex digit is 4 bits, so a group of 4 hex digits is 16 bits, and 8 groups x 16 bits = 128 bits. Groups are separated by colons.",
+      "why": {
+        "A": "4 groups of 32 bits also give 128, but that is not how IPv6 is written.",
+        "B": "Correct: 8 x 16 = 128 bits, written as 8 colon-separated hex groups.",
+        "C": "16 one-byte groups is the raw byte view, not the written form.",
+        "D": "The digits are hexadecimal; decimal is used in dotted IPv4."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Which one of these is a valid IPv6 address?",
+      "options": {
+        "A": "2001::db8::1",
+        "B": "2001:db8:0:0:0:0:0:0:1",
+        "C": "2001:db8::7:0:1",
+        "D": "2001:dg8::1"
+      },
+      "answer": "C",
+      "explanation": "2001:db8::7:0:1 has 5 visible groups and one '::', which stands for 3 zero groups, giving exactly 8. '2001::db8::1' uses '::' twice, which is ambiguous. The third option has 9 groups (144 bits). 'dg8' contains g, which is not a hex digit.",
+      "why": {
+        "A": "'::' may appear only once; two gaps cannot be expanded uniquely.",
+        "B": "This has 9 groups, one too many for a 128-bit address.",
+        "C": "Correct: one '::' and 5 visible groups expand cleanly to 8 groups.",
+        "D": "g is not a hexadecimal digit; only 0-9 and a-f are allowed."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A PC shows the address fe80::21a:2bff:fe3c:4d5e on its Ethernet card. What kind of address is this?",
+      "options": {
+        "A": "Global unicast: reachable from anywhere on the Internet",
+        "B": "Unique local: private and routed inside the organisation",
+        "C": "Multicast: delivered to every host in a group",
+        "D": "Link-local: usable only on that link and never routed"
+      },
+      "answer": "D",
+      "explanation": "Addresses starting with fe80 fall in fe80::/10, the link-local range. Every IPv6 interface builds one automatically and uses it for NDP and router discovery. Routers never forward link-local traffic off the link.",
+      "why": {
+        "A": "Global unicast addresses start with 2 or 3 (2000::/3).",
+        "B": "Unique local addresses start with fc or fd (fc00::/7).",
+        "C": "Multicast addresses start with ff (ff00::/8).",
+        "D": "Correct: fe80::/10 is link-local."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "IPv6 has no broadcast. What does a host use instead when it must reach every node on its link?",
+      "options": {
+        "A": "The all-nodes multicast address ff02::1",
+        "B": "The unspecified address :: as destination",
+        "C": "The anycast address of the nearest router",
+        "D": "The loopback address ::1 on every interface"
+      },
+      "answer": "A",
+      "explanation": "IPv6 replaced broadcast with multicast. ff02::1 is the link-local all-nodes group, so a packet sent there reaches every IPv6 node on the link, which is the job broadcast did in IPv4.",
+      "why": {
+        "A": "Correct: ff02::1 reaches all nodes on the link.",
+        "B": ":: means 'no address' and is used only as a source before a host has one.",
+        "C": "Anycast reaches only the single nearest member of a group.",
+        "D": "::1 is the host's own loopback; it never leaves the host."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Which field of the IPv4 header has no counterpart at all in the IPv6 base header?",
+      "options": {
+        "A": "TTL",
+        "B": "Header checksum",
+        "C": "Protocol",
+        "D": "Type of Service"
+      },
+      "answer": "B",
+      "explanation": "IPv6 removed the header checksum entirely, because the link layer and the transport layer already check for errors. The others survive with new names: TTL became Hop limit, Protocol became Next header, and Type of Service became Traffic class.",
+      "why": {
+        "A": "TTL lives on as the Hop limit field.",
+        "B": "Correct: IPv6 has no header checksum.",
+        "C": "Protocol lives on as the Next header field.",
+        "D": "Type of Service lives on as the Traffic class field."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "With SLAAC, where does an IPv6 host learn the 64-bit network prefix for its global address?",
+      "options": {
+        "A": "From a DHCPv6 server's Acknowledge message to the host",
+        "B": "From its own MAC address using EUI-64",
+        "C": "From a Router Advertisement on the link",
+        "D": "From a DNS query for its host name"
+      },
+      "answer": "C",
+      "explanation": "In SLAAC the router sends Router Advertisements (on request after a Router Solicitation, or periodically) that contain the /64 prefix. The host adds its own 64-bit interface ID to make a full address, with no DHCP server needed.",
+      "why": {
+        "A": "SLAAC works without any DHCP server; that is its point.",
+        "B": "EUI-64 builds the interface ID (the second half), not the prefix.",
+        "C": "Correct: the prefix comes from the Router Advertisement.",
+        "D": "DNS maps names to addresses; it does not hand out prefixes."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "An IPv6 host needs the MAC address of its default router. Which protocol does it use, given that IPv6 has no ARP?",
+      "options": {
+        "A": "ARP, which works unchanged once IPv6 is enabled",
+        "B": "DHCPv6, which hands out MAC addresses along with the lease",
+        "C": "IGMP, by joining the router's multicast group",
+        "D": "NDP, using ICMPv6 Neighbour Solicitation messages"
+      },
+      "answer": "D",
+      "explanation": "IPv6 replaces ARP with the Neighbour Discovery Protocol, which runs over ICMPv6. The host sends a Neighbour Solicitation to a multicast group for the target address, and the router answers with a Neighbour Advertisement carrying its MAC.",
+      "why": {
+        "A": "ARP relies on broadcast, which IPv6 does not have.",
+        "B": "DHCPv6 gives out addresses and settings, not neighbours' MAC addresses.",
+        "C": "IGMP manages IPv4 multicast groups; IPv6 uses MLD, and neither resolves MACs.",
+        "D": "Correct: NDP over ICMPv6 does address resolution in IPv6."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 5000-byte IPv4 datagram (20-byte header) must cross an Ethernet link with MTU 1500. How many fragments are made, and what is the Total Length of the last one?",
+      "options": {
+        "A": "4 fragments; the last has Total Length 560",
+        "B": "4 fragments; the last has Total Length 540",
+        "C": "3 fragments; the last has Total Length 2060",
+        "D": "4 fragments; the last has Total Length 580"
+      },
+      "answer": "A",
+      "explanation": "Data = 5000 - 20 = 4980 bytes. Each fragment can carry 1500 - 20 = 1480 data bytes (a multiple of 8). 4980 = 1480 + 1480 + 1480 + 540, so there are 4 fragments. The last carries 540 data bytes plus its own 20-byte header: Total Length 560.",
+      "why": {
+        "A": "Correct: 540 data bytes + 20-byte header = 560.",
+        "B": "540 is the last fragment's data only; Total Length includes its header.",
+        "C": "No fragment may exceed the 1500-byte MTU, so 2060 is impossible.",
+        "D": "580 splits the full 5000 bytes, header included, as if it were data."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 1500-byte IPv4 datagram (20-byte header) is forwarded onto a link with MTU 576. What is the Fragment Offset field of the third fragment?",
+      "options": {
+        "A": "1104",
+        "B": "138",
+        "C": "139",
+        "D": "69"
+      },
+      "answer": "B",
+      "explanation": "Data = 1480 bytes. Max data per fragment = 576 - 20 = 556, rounded down to a multiple of 8 = 552. Fragments carry 552, 552 and 376 bytes. The third starts after 552 + 552 = 1104 bytes, and the offset is 1104 / 8 = 138.",
+      "why": {
+        "A": "1104 is the byte position; the field stores it in 8-byte units.",
+        "B": "Correct: 1104 bytes before it / 8 = 138.",
+        "C": "139 comes from using 556 bytes per fragment, which is not a multiple of 8.",
+        "D": "69 is the offset of the second fragment, not the third."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A destination receives the last fragment of a datagram: Fragment Offset = 185, MF = 0, Total Length = 1060, 20-byte header. What was the Total Length of the original datagram?",
+      "options": {
+        "A": "2520",
+        "B": "1245",
+        "C": "2540",
+        "D": "2560"
+      },
+      "answer": "C",
+      "explanation": "The last fragment's data starts at byte 185 x 8 = 1480 of the original data and carries 1060 - 20 = 1040 bytes. So the original data was 1480 + 1040 = 2520 bytes. Adding the original 20-byte header gives a Total Length of 2540.",
+      "why": {
+        "A": "2520 is the original data only; Total Length includes the header.",
+        "B": "1245 adds the raw offset 185 to 1060 without multiplying by 8.",
+        "C": "Correct: 1480 + 1040 = 2520 data bytes, plus one 20-byte header = 2540.",
+        "D": "2560 adds a 20-byte header for each fragment; the original datagram had only one header."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C code decodes the 16-bit Flags + Fragment Offset word of an IPv4 header. What does it print?",
+      "code": "unsigned short f = 0x20B9;\nint df = (f >> 14) & 1;\nint mf = (f >> 13) & 1;\nint start = (f & 0x1FFF) * 8;\nprintf(\"%d %d %d\", df, mf, start);",
+      "lang": "c",
+      "options": {
+        "A": "1 0 1480",
+        "B": "0 1 185",
+        "C": "1 1 1480",
+        "D": "0 1 1480"
+      },
+      "answer": "D",
+      "explanation": "0x20B9 in binary is 0010 0000 1011 1001. Bit 14 (DF) is 0 and bit 13 (MF) is 1. The low 13 bits are 0x0B9 = 185, and 185 x 8 = 1480. So this is a middle fragment whose data starts at byte 1480.",
+      "why": {
+        "A": "This swaps the two flags; 0x2000 is the MF bit, 0x4000 would be DF.",
+        "B": "185 is the raw offset; the code multiplies it by 8.",
+        "C": "Only the 0x2000 bit is set, so DF is 0.",
+        "D": "Correct: DF 0, MF 1, data starting at byte 185 x 8 = 1480."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A host sends a 1500-byte IPv4 packet with the DF bit set. A router on the path must forward it onto a link with MTU 1400. What does the router do?",
+      "options": {
+        "A": "Drops it and returns ICMP 'Fragmentation needed' giving MTU 1400",
+        "B": "Fragments it anyway, because the MTU rule takes priority over the DF bit",
+        "C": "Truncates the packet to 1400 bytes and forwards it with an error flag",
+        "D": "Forwards it whole and lets the next link layer split the frame"
+      },
+      "answer": "A",
+      "explanation": "DF means 'do not fragment'. A router that cannot forward the packet whole must drop it and return an ICMP Destination Unreachable, 'Fragmentation needed and DF set', which carries the next-hop MTU. The host then sends smaller packets. This is how Path MTU Discovery works.",
+      "why": {
+        "A": "Correct: DF forbids fragmenting, so the router drops it and reports the MTU.",
+        "B": "The DF bit exists precisely to stop routers from fragmenting.",
+        "C": "Routers never cut off part of a packet's data; that would corrupt it.",
+        "D": "A link cannot send a frame larger than its MTU; nothing below IP splits it."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "There are exactly 5 routers between a host and a server. What is the smallest TTL a traceroute probe needs to reach the server itself?",
+      "options": {
+        "A": "5",
+        "B": "6",
+        "C": "4",
+        "D": "7"
+      },
+      "answer": "B",
+      "explanation": "Each router decrements TTL and drops the packet if it reaches 0. With TTL = 5, the fifth router lowers it to 0 and sends Time Exceeded. With TTL = 6, the five routers bring it down to 1 and the server receives it. So the smallest TTL that reaches the server is 6.",
+      "why": {
+        "A": "With TTL 5 the fifth router lowers it to 0 and drops it.",
+        "B": "Correct: 5 routers use up 5, so TTL must start at 6.",
+        "C": "With TTL 4 the probe dies at the fourth router.",
+        "D": "7 would also arrive, but it is not the smallest value."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A PAT router (public address 203.0.113.9) has this table: 192.168.1.5:50000 <-> 203.0.113.9:40001 and 192.168.1.6:50000 <-> 203.0.113.9:40002. A reply arrives addressed to 203.0.113.9:40002. Where does the router send it?",
+      "options": {
+        "A": "To 192.168.1.5 on port 50000",
+        "B": "To 192.168.1.6 on port 40002",
+        "C": "To 192.168.1.6 on port 50000",
+        "D": "To both hosts on port 50000"
+      },
+      "answer": "C",
+      "explanation": "The router looks up the public port 40002 in its table and finds 192.168.1.6:50000. It rewrites the destination address and port to those values and forwards the packet to that host only.",
+      "why": {
+        "A": "192.168.1.5 owns public port 40001, not 40002.",
+        "B": "The port is translated back too; the host expects its own port 50000.",
+        "C": "Correct: public port 40002 maps to 192.168.1.6:50000.",
+        "D": "Each public port maps to one host, so there is no doubt about the target."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A web server at 192.168.1.20 sits behind a home NAT router. Visitors from the Internet cannot open its pages, though the server works inside the LAN. What is the usual fix?",
+      "options": {
+        "A": "Give the server a second private address in the 10.0.0.0/8 range",
+        "B": "Lower the TTL of the server's replies so they leave the LAN sooner",
+        "C": "Turn on DHCP on the router so it leases the server a public address",
+        "D": "Add a port-forwarding rule mapping the public port 80 to 192.168.1.20:80"
+      },
+      "answer": "D",
+      "explanation": "NAT creates table entries only for connections started from inside. A new connection from outside matches no entry, so the router cannot tell which host should get it. A static port-forwarding rule adds a fixed mapping, such as public port 80 to 192.168.1.20:80.",
+      "why": {
+        "A": "Any private address is still hidden behind NAT, so this changes nothing.",
+        "B": "TTL has nothing to do with the router choosing an inside host.",
+        "C": "The router's DHCP hands out private LAN addresses, not public ones.",
+        "D": "Correct: a static mapping lets outside connections reach the server."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "What is the standard shortest form of 2001:0db8:0a00:0000:0000:0000:0000:00f0?",
+      "options": {
+        "A": "2001:db8:a00::f0",
+        "B": "2001:db8:a::f0",
+        "C": "2001:db8:a00::f",
+        "D": "2001:db8:a00:0::f0"
+      },
+      "answer": "A",
+      "explanation": "Drop leading zeros in each group: 2001:db8:a00:0:0:0:0:f0. Groups 4 to 7 are a run of four zero groups, so replace them with '::': 2001:db8:a00::f0. Only leading zeros may go, so a00 and f0 keep their trailing zeros.",
+      "why": {
+        "A": "Correct: leading zeros dropped and the run of four zero groups shown as '::'.",
+        "B": "a00 cannot become a; that drops trailing zeros and changes the value.",
+        "C": "f0 cannot become f; trailing zeros carry meaning.",
+        "D": "'::' must take the whole zero run; leaving one 0 behind is not the shortest form."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "How many all-zero 16-bit groups does the '::' stand for in 2001:db8::8:800:200c:417a?",
+      "options": {
+        "A": "3",
+        "B": "2",
+        "C": "1",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "Count the groups you can see: 2001, db8, 8, 800, 200c, 417a = 6 groups. An address has 8, so '::' stands for 8 - 6 = 2 groups of 0000. Full form: 2001:0db8:0000:0000:0008:0800:200c:417a.",
+      "why": {
+        "A": "3 miscounts the visible groups as 5.",
+        "B": "Correct: 8 - 6 visible groups = 2 zero groups.",
+        "C": "1 would need 7 visible groups, but only 6 are shown.",
+        "D": "4 would give 10 groups in total, more than 128 bits."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Following RFC 5952, what is the shortest form of 2001:0db8:0000:0000:abcd:0000:0000:0001?",
+      "options": {
+        "A": "2001:db8:0:0:abcd::1",
+        "B": "2001:db8::abcd::1",
+        "C": "2001:db8::abcd:0:0:1",
+        "D": "2001:db8:0:abcd::1"
+      },
+      "answer": "C",
+      "explanation": "After dropping leading zeros: 2001:db8:0:0:abcd:0:0:1. There are two runs of two zero groups, the same length. '::' may be used only once, and on a tie RFC 5952 says to compress the first run, giving 2001:db8::abcd:0:0:1.",
+      "why": {
+        "A": "This is a valid address, but on a tie the standard compresses the first run, not the second.",
+        "B": "Two '::' make the address ambiguous and invalid.",
+        "C": "Correct: equal runs, so the first one becomes '::'.",
+        "D": "This drops a zero group: it expands to a different address."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A small business receives the IPv6 prefix 2001:db8:5:10::/60 from its ISP. How many /64 LAN subnets can it create?",
+      "options": {
+        "A": "4",
+        "B": "60",
+        "C": "256",
+        "D": "16"
+      },
+      "answer": "D",
+      "explanation": "The bits between the given prefix and /64 are free for numbering subnets: 64 - 60 = 4 bits. 2^4 = 16 subnets, from 2001:db8:5:10::/64 up to 2001:db8:5:1f::/64.",
+      "why": {
+        "A": "4 is the number of subnet bits, not the number of subnets.",
+        "B": "60 is the prefix length, not a count.",
+        "C": "256 is what a /56 gives (2^8).",
+        "D": "Correct: 2^(64-60) = 2^4 = 16."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code finds the network that an IPv6 interface address belongs to. What does it print?",
+      "code": "import ipaddress\nifc = ipaddress.ip_interface(\"2001:db8:aaaa:bbcc:1::5/56\")\nprint(ifc.network)",
+      "lang": "python",
+      "options": {
+        "A": "2001:db8:aaaa:bb00::/56",
+        "B": "2001:db8:aaaa:bbcc::/56",
+        "C": "2001:db8:aaaa::/56",
+        "D": "2001:db8:aaaa:bbcc:1::/56"
+      },
+      "answer": "A",
+      "explanation": "A /56 keeps the first 56 bits: three full groups (48 bits) plus the first 8 bits of the fourth group. The fourth group bbcc keeps its first two hex digits bb and the rest become 0, giving bb00. All later bits are zero: 2001:db8:aaaa:bb00::/56.",
+      "why": {
+        "A": "Correct: 56 bits = 3 groups plus 2 hex digits, so bbcc becomes bb00.",
+        "B": "This keeps the whole fourth group, which would be a /64.",
+        "C": "This keeps only three groups, which would be a /48.",
+        "D": "This keeps five groups, far more than 56 bits."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Using modified EUI-64, what interface ID does a host build from the MAC address 3c:52:82:11:22:33?",
+      "options": {
+        "A": "3c52:82ff:fe11:2233",
+        "B": "3e52:82ff:fe11:2233",
+        "C": "3e52:82fe:ff11:2233",
+        "D": "3c52:8211:22ff:fe33"
+      },
+      "answer": "B",
+      "explanation": "Split the MAC into 3c:52:82 and 11:22:33 and insert ff:fe between them: 3c:52:82:ff:fe:11:22:33. Then flip the universal/local bit (bit value 0x02) of the first byte: 3c = 0011 1100 becomes 0011 1110 = 3e. Result: 3e52:82ff:fe11:2233.",
+      "why": {
+        "A": "This forgets to flip the U/L bit in the first byte.",
+        "B": "Correct: ff:fe inserted in the middle and 3c flipped to 3e.",
+        "C": "The inserted bytes are ff then fe, not fe then ff.",
+        "D": "ff:fe goes exactly in the middle, after the first three bytes."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A log lists the IPv6 address fd12:3456:789a:1::25. What kind of address is it?",
+      "options": {
+        "A": "Link-local: valid only on one link, built by every interface",
+        "B": "Global unicast: public, routable across the whole Internet",
+        "C": "Unique local: private, routed only inside a site",
+        "D": "Multicast: one packet delivered to every member of a group"
+      },
+      "answer": "C",
+      "explanation": "fd begins with the bits 1111 110, which falls in fc00::/7, the unique local range. These are IPv6's answer to private addresses like 10.0.0.0/8: routed inside an organisation but not on the public Internet.",
+      "why": {
+        "A": "Link-local addresses start with fe80.",
+        "B": "Global unicast starts with 2 or 3.",
+        "C": "Correct: fd... is in fc00::/7, unique local.",
+        "D": "Multicast starts with ff."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A host sends 1000 bytes of TCP segment with no options or extension headers. What is the IPv6 Payload Length, and what would the IPv4 Total Length be for the same segment?",
+      "options": {
+        "A": "IPv6 Payload Length 1040; IPv4 Total Length 1020",
+        "B": "IPv6 Payload Length 1040; IPv4 Total Length 1000",
+        "C": "IPv6 Payload Length 1000; IPv4 Total Length 1000",
+        "D": "IPv6 Payload Length 1000; IPv4 Total Length 1020"
+      },
+      "answer": "D",
+      "explanation": "IPv6 Payload Length counts only what follows the 40-byte base header, so it is 1000. IPv4 Total Length counts header plus data, so it is 20 + 1000 = 1020.",
+      "why": {
+        "A": "1040 adds the IPv6 header, which Payload Length leaves out.",
+        "B": "Both halves are swapped: IPv6 excludes its header, IPv4 includes its own.",
+        "C": "IPv4 Total Length always includes at least the 20-byte header.",
+        "D": "Correct: IPv6 excludes its 40-byte header; IPv4 includes its 20-byte header."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A mobile operator runs an IPv6-only network. Its customers must still reach a website that has only an IPv4 address. Which transition method fits?",
+      "options": {
+        "A": "NAT64 with DNS64, translating between IPv6 and IPv4",
+        "B": "Dual stack on the phones, giving each an IPv4 address",
+        "C": "A 6in4 tunnel from each phone to the website's server",
+        "D": "SLAAC, so the phones build an IPv4 address from the prefix"
+      },
+      "answer": "A",
+      "explanation": "When one side speaks only IPv6 and the other only IPv4, something must translate. DNS64 makes up an IPv6 address for the IPv4-only site, and the NAT64 gateway rewrites the packets between the two versions. Dual stack would need IPv4 addresses, which the operator has chosen not to use.",
+      "why": {
+        "A": "Correct: translation is the only way two single-version ends can talk.",
+        "B": "Dual stack needs IPv4 addresses in the network, which an IPv6-only operator lacks.",
+        "C": "A tunnel carries IPv6 across IPv4; the website cannot read IPv6 at all.",
+        "D": "SLAAC builds IPv6 addresses only; it never creates IPv4 addresses."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Two branch offices run IPv6 internally, but the ISP link between them carries only IPv4. Which transition method lets the branches exchange IPv6 packets?",
+      "options": {
+        "A": "NAT64: translate every IPv6 packet into an IPv4 packet and back",
+        "B": "Tunnelling: wrap each IPv6 packet inside an IPv4 packet (protocol 41)",
+        "C": "PAT: share one public IPv4 address between the two branch routers",
+        "D": "DHCPv6 relay: forward the branches' address requests across the ISP"
+      },
+      "answer": "B",
+      "explanation": "Both ends already speak IPv6; only the middle does not. A tunnel puts each IPv6 packet into the data part of an IPv4 packet with Protocol = 41, sends it across the IPv4 network, and unwraps it at the far end, unchanged.",
+      "why": {
+        "A": "Translation loses IPv6 features and is meant for IPv6 talking to IPv4-only hosts.",
+        "B": "Correct: tunnelling carries IPv6 unchanged across an IPv4-only path.",
+        "C": "PAT shares IPv4 addresses; it does not carry IPv6 at all.",
+        "D": "A DHCPv6 relay passes address requests; it does not move user traffic."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "An IPv6 router receives a 1500-byte packet that must leave through a link with MTU 1280. What does the router do?",
+      "options": {
+        "A": "Splits it into two fragments with a Fragment header",
+        "B": "Sets the MF flag and forwards the first 1280 bytes",
+        "C": "Drops it and sends ICMPv6 Packet Too Big to the source",
+        "D": "Passes it to IPv4, which is allowed to fragment it"
+      },
+      "answer": "C",
+      "explanation": "IPv6 routers never fragment. The router drops the packet and returns an ICMPv6 Packet Too Big message with the MTU of 1280. The source then sends smaller packets, or fragments them itself using a Fragment extension header.",
+      "why": {
+        "A": "Only the source may add a Fragment header in IPv6.",
+        "B": "The IPv6 base header has no MF flag, and routers never cut packets.",
+        "C": "Correct: IPv6 routers drop and report; only the source fragments.",
+        "D": "IPv6 traffic is not handed to IPv4 to get around the rule."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "PCs on VLAN 20 (10.0.20.0/24) must get addresses from a DHCP server at 10.0.99.5 on another subnet. Their Discover messages never reach it. What should the router between them be set up to do?",
+      "options": {
+        "A": "Forward all broadcasts from VLAN 20 onto every other subnet",
+        "B": "Use NAT so the PCs appear to sit on the server's own subnet",
+        "C": "Run SLAAC so the PCs build IPv4 addresses without a server",
+        "D": "Run a DHCP relay agent that forwards Discovers to 10.0.99.5"
+      },
+      "answer": "D",
+      "explanation": "Routers do not forward broadcasts, so a Discover stays on its own subnet. A DHCP relay agent on the router picks up the broadcast and sends it as a unicast message to 10.0.99.5, noting which subnet it came from so the server offers an address from the right pool.",
+      "why": {
+        "A": "Forwarding all broadcasts would flood every subnet and defeats the point of routers.",
+        "B": "NAT rewrites addresses of packets that already have one; these PCs have none yet.",
+        "C": "SLAAC is an IPv6 feature; it cannot give out IPv4 addresses.",
+        "D": "Correct: a relay agent carries DHCP across subnets as unicast."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A 2820-byte IPv4 datagram (20-byte header) must cross a link with MTU 1400. What are the Fragment Offset and Total Length of the last fragment?",
+      "options": {
+        "A": "Offset 344, Total Length 68",
+        "B": "Offset 345, Total Length 40",
+        "C": "Offset 2752, Total Length 68",
+        "D": "Offset 344, Total Length 48"
+      },
+      "answer": "A",
+      "explanation": "Data = 2800 bytes. MTU - 20 = 1380, which is not a multiple of 8, so round down: 1376. 2800 = 1376 + 1376 + 48. The last fragment starts after 2752 bytes, so its offset is 2752 / 8 = 344, and its Total Length is 48 + 20 = 68.",
+      "why": {
+        "A": "Correct: 2752 / 8 = 344 and 48 + 20 = 68.",
+        "B": "This uses 1380 bytes per fragment, which breaks the multiple-of-8 rule.",
+        "C": "2752 is the byte position; the field holds it divided by 8.",
+        "D": "48 is the data only; every fragment adds its own 20-byte header."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A 3220-byte datagram (20-byte header) is split on an MTU-1300 link into fragments carrying 1280, 1280 and 640 data bytes. The second fragment later meets an MTU-580 link and is split again. What are the offset and MF bit of the last piece made from that second fragment?",
+      "options": {
+        "A": "Offset 300, MF = 0",
+        "B": "Offset 300, MF = 1",
+        "C": "Offset 140, MF = 0",
+        "D": "Offset 160, MF = 1"
+      },
+      "answer": "B",
+      "explanation": "The second fragment has offset 1280/8 = 160 and MF = 1. On the MTU-580 link each piece can carry 560 bytes (a multiple of 8), so its 1280 bytes become 560 + 560 + 160. Offsets stay relative to the original datagram: 160, 160 + 70 = 230, and 230 + 70 = 300. The last piece keeps MF = 1, because the original third fragment still follows it.",
+      "why": {
+        "A": "MF = 0 is only for the end of the original datagram, and this piece is not it.",
+        "B": "Correct: offset 300, and MF stays 1 because more of the original follows.",
+        "C": "Offsets count from the original datagram, not from the start of the second fragment.",
+        "D": "160 is the offset of the first piece, not the last."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 6000-byte IPv4 datagram (20-byte header) is fragmented for an MTU-1500 link. How many bytes in total, headers included, cross that link?",
+      "options": {
+        "A": "6000",
+        "B": "6100",
+        "C": "6080",
+        "D": "5980"
+      },
+      "answer": "C",
+      "explanation": "Data = 5980 bytes, split into 1480 x 4 + 60, so 5 fragments. Each fragment has its own 20-byte header: 5 x 20 = 100 header bytes. Total = 5980 + 100 = 6080, which is 80 bytes more than the unfragmented datagram.",
+      "why": {
+        "A": "6000 counts only one header, but each of the 5 fragments has its own.",
+        "B": "6100 adds 5 new headers but also keeps the original 20 bytes as data.",
+        "C": "Correct: 5980 data + 5 x 20 header bytes = 6080.",
+        "D": "5980 is the data alone, with no headers at all."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code computes the IPv4 header checksum of a 20-byte header whose checksum field is set to zero. What does it print?",
+      "code": "h = bytes.fromhex(\"450000730000400040110000c0a80001c0a800c7\")\ns = sum(int.from_bytes(h[i:i+2], \"big\") for i in range(0, 20, 2))\nwhile s > 0xFFFF:\n    s = (s & 0xFFFF) + (s >> 16)\nprint(format(~s & 0xFFFF, \"04x\"))",
+      "lang": "python",
+      "options": {
+        "A": "479e",
+        "B": "b863",
+        "C": "2479c",
+        "D": "b861"
+      },
+      "answer": "D",
+      "explanation": "The ten 16-bit words add to 0x2479c. Folding the carry gives 0x479c + 0x2 = 0x479e. The checksum is the ones' complement (every bit flipped) of that: ~0x479e & 0xFFFF = 0xb861.",
+      "why": {
+        "A": "479e is the folded sum before the final bit flip.",
+        "B": "b863 flips the sum without folding the carry back in first.",
+        "C": "2479c is the raw sum, still holding the carry above 16 bits.",
+        "D": "Correct: the folded sum 0x479e flipped bit by bit is 0xb861."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "The first 10 bytes of an IPv4 header are 45 00 00 54 a1 b2 40 00 3f 01. Which statement about this packet is correct?",
+      "options": {
+        "A": "It is an 84-byte ICMP packet with DF set and TTL 63",
+        "B": "It is a 54-byte UDP packet with MF set and TTL 63",
+        "C": "It is an 84-byte TCP packet with DF set and TTL 64",
+        "D": "It is an 84-byte ICMP fragment at offset 0x4000"
+      },
+      "answer": "A",
+      "explanation": "45: version 4, header 20 bytes. 00 54: Total Length 0x54 = 84 bytes. a1 b2: Identification. 40 00: binary 0100 0000 0000 0000, so DF = 1, MF = 0, offset 0. 3f: TTL 63. 01: Protocol 1 = ICMP. This is a typical ping packet with 64 bytes of ICMP data.",
+      "why": {
+        "A": "Correct: 0x54 = 84 bytes, 0x40 sets DF, TTL 0x3f = 63, protocol 1 = ICMP.",
+        "B": "0x54 is hex for 84, protocol 1 is ICMP not UDP, and 0x4000 is DF not MF.",
+        "C": "Protocol 1 is ICMP (TCP is 6), and 0x3f is 63 not 64.",
+        "D": "0x4000 is the DF bit; the offset bits are all zero, so it is not a fragment."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A packet with no options crosses one router and is not fragmented. Which header fields does the router change in IPv4, and which in IPv6?",
+      "options": {
+        "A": "IPv4: TTL only; IPv6: Hop limit and header checksum",
+        "B": "IPv4: TTL and header checksum; IPv6: Hop limit only",
+        "C": "IPv4: TTL, checksum and Identification; IPv6: Hop limit and Flow label",
+        "D": "IPv4: TTL and source address; IPv6: Hop limit and source address"
+      },
+      "answer": "B",
+      "explanation": "An IPv4 router decrements TTL, and because the header has changed it must recompute the header checksum. An IPv6 router decrements the Hop limit, and since IPv6 has no header checksum there is nothing else to update. This saves work at every hop.",
+      "why": {
+        "A": "IPv4 must also redo its checksum, and IPv6 has no checksum to change.",
+        "B": "Correct: IPv4 updates TTL and checksum; IPv6 only the Hop limit.",
+        "C": "Identification is set by the source and never changed; Flow label is also set by the source.",
+        "D": "Ordinary routers never change source addresses; only NAT does that."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A student argues that removing the header checksum made IPv6 less safe against bit errors. Which reply best explains why the designers removed it?",
+      "options": {
+        "A": "IPv6 addresses are long enough that a flipped bit always produces an invalid, droppable address",
+        "B": "IPsec encryption is mandatory in IPv6, so corrupted packets always fail to decrypt and are dropped",
+        "C": "Link CRCs and TCP/UDP checksums already catch errors, and routers skip per-hop rework",
+        "D": "IPv6 routers resend any packet that arrives damaged, so a header checksum would add nothing"
+      },
+      "answer": "C",
+      "explanation": "Errors are already detected by the link layer (for example the Ethernet CRC on every hop) and by the TCP or UDP checksum end to end; in IPv6 the UDP checksum became mandatory for this reason. Dropping the header checksum also means a router does not have to recompute anything when it lowers the Hop limit, which makes forwarding faster.",
+      "why": {
+        "A": "A flipped bit in a 128-bit address usually gives another valid address, not an invalid one.",
+        "B": "IPv6 requires IPsec support, not its use, so most packets are not encrypted.",
+        "C": "Correct: other layers check for errors, and routers avoid per-hop work.",
+        "D": "IP never resends anything; routers just drop damaged packets."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A TCP segment is carried in an IPv4 datagram that is split into 4 fragments. Fragment 3 is lost on the way. What is the end result?",
+      "options": {
+        "A": "The destination keeps fragments 1, 2 and 4, and the source resends only fragment 3 when asked",
+        "B": "The router that made the fragments notices the loss and resends fragment 3 from its buffer",
+        "C": "The destination passes fragments 1, 2 and 4 to TCP, which asks for only the missing bytes",
+        "D": "The destination drops fragments 1, 2 and 4 when its timer expires; TCP resends the segment"
+      },
+      "answer": "D",
+      "explanation": "IP has no way to ask for one fragment again. The destination holds the pieces it has until its reassembly timer expires, then throws them all away. TCP at the sender never gets an acknowledgement for the segment and resends it, which is fragmented again. One lost fragment costs the whole datagram, which is why fragmentation is avoided.",
+      "why": {
+        "A": "IP has no request for a single fragment, and the source IP keeps no copies.",
+        "B": "Routers keep no copies of what they forward.",
+        "C": "IP hands only complete datagrams up to TCP; partial data never reaches it.",
+        "D": "Correct: incomplete datagrams are discarded and TCP resends the whole segment."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code asks the ipaddress module for an IPv6 address's standard text form. What does it print?",
+      "code": "import ipaddress\nprint(ipaddress.ip_address(\"2001:0db8:0000:00ff:0000:0000:0000:0000\"))",
+      "lang": "python",
+      "options": {
+        "A": "2001:db8:0:ff::",
+        "B": "2001:db8::ff:0:0:0:0",
+        "C": "2001:db8::ff::",
+        "D": "2001:db8:0:ff00::"
+      },
+      "answer": "A",
+      "explanation": "Leading zeros go first: 2001:db8:0:ff:0:0:0:0. The longest zero run is groups 5 to 8 (four groups), so it becomes '::' at the end: 2001:db8:0:ff::. The single zero group in position 3 stays as 0.",
+      "why": {
+        "A": "Correct: the four-group run at the end becomes '::'.",
+        "B": "This compresses the single zero group instead of the longer run of four.",
+        "C": "'::' may appear only once, so this form is invalid.",
+        "D": "00ff becomes ff, not ff00; only leading zeros are dropped."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code tests three addresses against the link-local range. What does it print?",
+      "code": "import ipaddress\nnet = ipaddress.ip_network(\"fe80::/10\")\nfor a in [\"fe80::1\", \"febf::1\", \"fec0::1\"]:\n    print(ipaddress.ip_address(a) in net, end=\" \")",
+      "lang": "python",
+      "options": {
+        "A": "True False False",
+        "B": "True True False",
+        "C": "True True True",
+        "D": "True False True"
+      },
+      "answer": "B",
+      "explanation": "A /10 fixes only the first 10 bits: 1111 1110 10. In hex, the first group can be fe80 to febf (the next 6 bits are free). fe80 and febf are inside the range; fec0 begins 1111 1110 11, so it is outside.",
+      "why": {
+        "A": "This treats the range as fe80::/16; a /10 also includes febf.",
+        "B": "Correct: fe80::/10 covers fe80 to febf, so fec0 is outside.",
+        "C": "fec0 starts with the bits 1111 1110 11, so its 10th bit differs from fe80::/10.",
+        "D": "febf is inside and fec0 is outside, not the other way round."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code counts the smaller subnets inside an IPv6 site prefix. What does it print?",
+      "code": "import ipaddress\nsite = ipaddress.ip_network(\"2001:db8:cafe::/48\")\nprint(len(list(site.subnets(new_prefix=52))))",
+      "lang": "python",
+      "options": {
+        "A": "4",
+        "B": "65536",
+        "C": "16",
+        "D": "52"
+      },
+      "answer": "C",
+      "explanation": "Going from /48 to /52 adds 4 bits to the prefix. Each extra bit doubles the number of subnets, so there are 2^4 = 16 subnets of size /52.",
+      "why": {
+        "A": "4 is the number of extra bits, not 2^4.",
+        "B": "65536 is the number of /64 subnets in a /48.",
+        "C": "Correct: 2^(52-48) = 16.",
+        "D": "52 is the new prefix length, not a count."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Behind a PAT router, two laptops each open a connection from the same private source port, 51000, to the same web server. What must the router do?",
+      "options": {
+        "A": "Reject the second connection until the first one closes and frees up port 51000",
+        "B": "Use port 51000 for both and rely on the private addresses inside the replies",
+        "C": "Send the second connection out with the laptop's private address as source",
+        "D": "Give each connection its own public source port so replies can be told apart"
+      },
+      "answer": "D",
+      "explanation": "Replies from the server will carry only the public address and public port. If both connections used public port 51000, the router could not know which laptop a reply belongs to. So PAT assigns a different public port to the second connection and records both mappings.",
+      "why": {
+        "A": "PAT is built to handle this; it does not block clashing inside ports.",
+        "B": "Replies contain no private addresses, so the router would have no way to choose.",
+        "C": "Private addresses are not routed on the Internet, so the reply could never return.",
+        "D": "Correct: unique public ports keep the two mappings separate."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A company tries to run an IPsec VPN in AH (Authentication Header) mode through a NAT router, and every packet fails its integrity check. What is the cause?",
+      "options": {
+        "A": "AH authenticates the IP header, including the source address that NAT rewrites",
+        "B": "AH encrypts the TCP ports, so the NAT router cannot read them to build its table",
+        "C": "NAT lowers the TTL by two instead of one, which AH treats as tampering",
+        "D": "AH packets are larger than the MTU, so NAT fragments and corrupts them"
+      },
+      "answer": "A",
+      "explanation": "AH computes its integrity check over the IP header fields that should not change in transit, including the source address. NAT changes that address, so the receiver's check no longer matches and the packet is rejected. This is a classic case of NAT breaking the end-to-end principle; ESP with NAT traversal is used instead.",
+      "why": {
+        "A": "Correct: NAT changes an address that AH protects, so the check fails.",
+        "B": "AH does not encrypt anything; that is ESP's job.",
+        "C": "NAT routers lower TTL by one like any router, and AH ignores TTL as a mutable field.",
+        "D": "Packet size has nothing to do with AH failing its integrity check."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A client receives DHCP Offers from two servers, A and B, and decides to take A's offer. How does server B learn that its offer was turned down?",
+      "options": {
+        "A": "The client sends B a DHCP Decline message saying it prefers another server",
+        "B": "Its broadcast Request names server A, so B sees it and withdraws its offer",
+        "C": "Server A sends B a message after it acknowledges the client",
+        "D": "B never learns; it keeps the address reserved until the lease time ends"
+      },
+      "answer": "B",
+      "explanation": "The Request is broadcast and contains the identifier of the chosen server. Every server that made an offer hears it; A sees its own identifier and sends the Acknowledge, while B sees a different one and puts its offered address back in the pool.",
+      "why": {
+        "A": "Decline is used when an assigned address is found to be in use, not to turn down an offer.",
+        "B": "Correct: the broadcast Request tells every server which offer was chosen.",
+        "C": "DHCP servers do not message each other about clients.",
+        "D": "B frees the offer as soon as it sees the Request for another server."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "With default DHCP timers, a laptop receives an 8-hour lease at 9:00 am. When does it first try to renew, and how?",
+      "options": {
+        "A": "At 5:00 pm, by broadcasting a new Discover when the lease ends",
+        "B": "At 1:00 pm, by broadcasting a Discover to find any server",
+        "C": "At 1:00 pm, by sending a Request directly to its DHCP server",
+        "D": "At 4:00 pm, by sending a Request directly to its DHCP server"
+      },
+      "answer": "C",
+      "explanation": "The default renewal time (T1) is half the lease: 8 / 2 = 4 hours, so 9:00 am + 4 h = 1:00 pm. The client already knows its server and has a valid address, so it sends a unicast Request straight to that server. Only if that fails does it later broadcast.",
+      "why": {
+        "A": "Waiting until expiry would cut the laptop off; renewal starts at half time.",
+        "B": "The client renews with its known server; it does not start DORA again.",
+        "C": "Correct: T1 = half of 8 hours, and renewal is a unicast Request.",
+        "D": "4:00 pm is 7 hours in; the default first renewal is at 4 hours."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A host sends IPv4 TCP segments of 1500 bytes with DF set. A router returns ICMP 'Fragmentation needed' reporting a next-hop MTU of 1400. With 20-byte IP and 20-byte TCP headers and no options, what is the largest TCP payload (MSS) it should now use?",
+      "options": {
+        "A": "1380",
+        "B": "1400",
+        "C": "1460",
+        "D": "1360"
+      },
+      "answer": "D",
+      "explanation": "The whole IP packet must fit in 1400 bytes. Take away the 20-byte IP header and the 20-byte TCP header: 1400 - 40 = 1360 bytes of TCP payload.",
+      "why": {
+        "A": "1380 subtracts only one of the two headers.",
+        "B": "1400 is the packet size limit, not the room left for data.",
+        "C": "1460 is the MSS for the old 1500-byte MTU, which is now too big.",
+        "D": "Correct: 1400 - 20 (IP) - 20 (TCP) = 1360."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A privacy review notes that laptops build their IPv6 interface IDs with EUI-64. Why do many operating systems use random interface IDs instead?",
+      "options": {
+        "A": "EUI-64 embeds the fixed MAC, so one device can be tracked across networks",
+        "B": "EUI-64 IDs are too short to fill the 64-bit interface ID, so they fail SLAAC",
+        "C": "EUI-64 makes the address link-local only, so it cannot reach the Internet",
+        "D": "EUI-64 skips Duplicate Address Detection, so it causes address conflicts"
+      },
+      "answer": "A",
+      "explanation": "An EUI-64 interface ID is the MAC address with ff:fe inserted and one bit flipped. The MAC never changes, so the same interface ID shows up on every network the laptop joins, letting websites and observers follow it. Random (privacy) IDs change over time and break that link.",
+      "why": {
+        "A": "Correct: a stable, MAC-based ID lets observers follow one device everywhere.",
+        "B": "EUI-64 pads the 48-bit MAC to exactly 64 bits; length is not a problem.",
+        "C": "EUI-64 IDs are used with global prefixes too, not only fe80.",
+        "D": "Hosts run DAD on every address they build, EUI-64 or random."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "By what factor does the IPv6 address space exceed the IPv4 address space?",
+      "options": {
+        "A": "4, because 128 bits is 4 x 32 bits",
+        "B": "2^96, about 7.9 x 10^28",
+        "C": "2^4, because the address has 4 times as many bits",
+        "D": "2^128, about 3.4 x 10^38"
+      },
+      "answer": "B",
+      "explanation": "IPv4 has 2^32 addresses and IPv6 has 2^128. The ratio is 2^128 / 2^32 = 2^(128-32) = 2^96, which is about 7.9 x 10^28. Every extra bit doubles the count, so 4 times the bits is far more than 4 times the addresses.",
+      "why": {
+        "A": "4 times the bits means 2^96 times the addresses, not 4 times.",
+        "B": "Correct: 2^128 / 2^32 = 2^96.",
+        "C": "The exponents are subtracted (128 - 32), not divided.",
+        "D": "2^128 is the total IPv6 space, not the ratio to IPv4."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A public DNS service gives the same IPv6 address to servers in Karachi, Dubai and Frankfurt. A user in Lahore sends a query to that address. What happens, and what kind of address is it?",
+      "options": {
+        "A": "Multicast: all three servers get the query and the fastest one replies",
+        "B": "Unicast: one server truly owns the address and the other two drop it",
+        "C": "Anycast: routing delivers it to the nearest server, most likely Karachi",
+        "D": "Broadcast: every server along the path receives a copy of the query"
+      },
+      "answer": "C",
+      "explanation": "Giving one address to several servers and letting routing pick the closest is anycast. Routers simply follow the shortest path they know, so the query from Lahore reaches one server, normally the nearest (Karachi). This spreads load and cuts delay; the other servers never see this query.",
+      "why": {
+        "A": "Multicast sends a copy to every member; anycast reaches just one.",
+        "B": "With anycast every server really holds the address; none of them drops the query.",
+        "C": "Correct: one shared address, delivered to the nearest member only.",
+        "D": "IPv6 has no broadcast at all, and routers never copy packets along the path."
+      },
+      "topic": "IPv4 and IPv6"
+    },
+    {
+      "id": "s06-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "An IPv6 packet's base header has Next Header = 44 (Fragment). The Fragment extension header that follows has Next Header = 6. What comes after the Fragment header?",
+      "options": {
+        "A": "Another Fragment header, because 6 means 'more fragments'",
+        "B": "An IPv4 header, because the packet is being tunnelled",
+        "C": "Nothing; 6 marks the last fragment of the original packet",
+        "D": "A TCP segment (or the part of one carried in this fragment)"
+      },
+      "answer": "D",
+      "explanation": "Next Header values form a chain: each header says what the next one is. 44 says a Fragment header follows the base header; that Fragment header's Next Header of 6 says the data after it is TCP, the same number IPv4 uses in its Protocol field.",
+      "why": {
+        "A": "'More fragments' is the M flag inside the Fragment header, not the Next Header value.",
+        "B": "An IPv4 header inside IPv6 would use Next Header 4, not 6.",
+        "C": "The last fragment is marked by M = 0, not by a Next Header value.",
+        "D": "Correct: 6 is TCP, the same value IPv4 uses for Protocol."
+      },
+      "topic": "IPv4 and IPv6"
+    }
+  ]
+}

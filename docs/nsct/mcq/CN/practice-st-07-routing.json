@@ -1,0 +1,1454 @@
+{
+  "course": "CN",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s07-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A packet arrives on port 2 of a router. The router looks up the destination in its table and sends the packet out of port 4. Which job is the router doing at that moment?",
+      "options": {
+        "A": "Forwarding: moving the packet from an input port to an output port",
+        "B": "Routing: running an algorithm to work out the best paths in the network",
+        "C": "Flooding: copying the packet out of every port except the one it came in on",
+        "D": "Switching by MAC address: reading the frame's Ethernet destination field"
+      },
+      "answer": "A",
+      "explanation": "Routing is the slow, network-wide job of building the table (running RIP, OSPF, Dijkstra and so on). Forwarding is the fast, per-packet job of looking up the table and pushing the packet to the right output port. One table lookup and one output port is forwarding.",
+      "why": {
+        "A": "Correct: a single lookup followed by sending the packet out of one port is forwarding.",
+        "B": "Routing builds the table in advance; it is not the per-packet lookup.",
+        "C": "Flooding sends copies out of many ports; here the packet leaves by one port only.",
+        "D": "A router decides by the IP destination, not by the Ethernet MAC address."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A router has these entries: 172.16.0.0/12 -> R1, 172.16.4.0/22 -> R2, 172.16.5.0/24 -> R3, 0.0.0.0/0 -> R4. Which next hop does it use for a packet to 172.16.6.10?",
+      "options": {
+        "A": "R3",
+        "B": "R2",
+        "C": "R1",
+        "D": "R4"
+      },
+      "answer": "B",
+      "explanation": "Check each entry. /12 covers 172.16.0.0 to 172.31.255.255: match. /22 covers 172.16.4.0 to 172.16.7.255 (the third byte 4, 5, 6, 7): 6 is inside, so match. /24 covers only 172.16.5.x: no match. Default always matches. The longest matching prefix is /22, so the next hop is R2.",
+      "why": {
+        "A": "172.16.5.0/24 covers only 172.16.5.x; the third byte here is 6.",
+        "B": "Correct: 172.16.6.10 falls inside 172.16.4.0/22 (third byte 4 to 7), the longest match.",
+        "C": "The /12 does match, but a longer matching prefix (/22) exists.",
+        "D": "The default route is used only when no more specific entry matches."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A router has no default route, and no entry in its routing table matches the destination of an arriving packet. What does the router do?",
+      "options": {
+        "A": "Floods the packet out of every interface so the destination can answer",
+        "B": "Sends the packet back out of the interface it arrived on, to the sender",
+        "C": "Drops the packet and may send an ICMP Destination Unreachable back",
+        "D": "Holds the packet in a queue until a matching route is learned later"
+      },
+      "answer": "C",
+      "explanation": "With no matching entry and no 0.0.0.0/0 entry, the router has nowhere to send the packet. IP routers do not flood or bounce packets. They discard the packet and usually report the problem to the source with an ICMP Destination Unreachable message.",
+      "why": {
+        "A": "Flooding unknown destinations is what a switch does with MAC addresses, not what a router does with IP.",
+        "B": "Routers do not return packets to the sender; that would only create loops.",
+        "C": "Correct: no route means the packet is discarded, usually with an ICMP Unreachable to the source.",
+        "D": "Routers do not park packets waiting for routes; buffers hold packets only briefly for an output port."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A small branch office has one LAN and a single WAN link to head office. All traffic leaving the LAN must go over that one link. What is the simplest sensible routing setup on the branch router?",
+      "options": {
+        "A": "OSPF with several areas so the branch learns every company route",
+        "B": "BGP sessions with head office so the branch can apply route policies",
+        "C": "RIP with a hop limit of 16 so the branch hears updates every 30 s",
+        "D": "A static default route pointing at the head-office router"
+      },
+      "answer": "D",
+      "explanation": "A stub network with only one exit has exactly one possible path, so there is nothing for a routing protocol to choose. One static route 0.0.0.0/0 -> head office sends everything out of the link with no CPU, bandwidth or configuration overhead.",
+      "why": {
+        "A": "OSPF areas add flooding and SPF work for a site that has no choice of paths.",
+        "B": "BGP is for policy between autonomous systems, far too heavy for a stub branch.",
+        "C": "RIP would send periodic updates over the slow link to learn a path that never changes.",
+        "D": "Correct: with one exit there is one path, so a single static default route is enough."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Two internet service providers, each its own autonomous system, need to exchange routes with each other. Which protocol is used between them?",
+      "options": {
+        "A": "BGP",
+        "B": "OSPF",
+        "C": "RIP",
+        "D": "IS-IS"
+      },
+      "answer": "A",
+      "explanation": "Routing between autonomous systems is the job of an Exterior Gateway Protocol, and the one used on the Internet is BGP. OSPF, RIP and IS-IS are Interior Gateway Protocols that run inside one AS.",
+      "why": {
+        "A": "Correct: BGP is the exterior protocol that carries routes between autonomous systems.",
+        "B": "OSPF is an interior link-state protocol used inside one AS.",
+        "C": "RIP is an interior distance-vector protocol limited to small networks.",
+        "D": "IS-IS is an interior link-state protocol, used inside large ISPs but not between them."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A RIP router receives an update from a neighbour saying network 10.5.0.0/16 now has metric 16. What does the router conclude?",
+      "options": {
+        "A": "The network is 16 hops away and still usable",
+        "B": "The network is unreachable through that neighbour",
+        "C": "The network is 17 hops away after adding its own hop",
+        "D": "The neighbour is asking it to raise its own hop limit"
+      },
+      "answer": "B",
+      "explanation": "RIP counts hops and allows at most 15. The value 16 is RIP's 'infinity': it means unreachable. So the route is dead through that neighbour, and the router will mark it unreachable (and later remove it) unless another path exists.",
+      "why": {
+        "A": "16 is not a usable distance in RIP; the largest usable metric is 15.",
+        "B": "Correct: in RIP a metric of 16 means infinity, so the network cannot be reached that way.",
+        "C": "Adding 1 to infinity is still infinity; RIP never stores 17.",
+        "D": "RIP has no message that changes another router's hop limit; 16 is fixed as infinity."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "How does RIP carry its routing updates between neighbouring routers?",
+      "options": {
+        "A": "In TCP segments on port 179, sending only changes after a session opens",
+        "B": "Directly inside IP as protocol 89, flooding link-state adverts to all",
+        "C": "In UDP datagrams on port 520, with the full table every 30 seconds",
+        "D": "In UDP datagrams on port 53, sending one route each time it is asked"
+      },
+      "answer": "C",
+      "explanation": "RIP is simple: every 30 seconds each router puts its whole distance table into UDP datagrams to port 520 and sends them to its neighbours. TCP 179 belongs to BGP, IP protocol 89 to OSPF, and UDP 53 to DNS.",
+      "why": {
+        "A": "TCP port 179 with incremental updates describes BGP.",
+        "B": "IP protocol 89 with flooded adverts describes OSPF.",
+        "C": "Correct: RIP uses UDP port 520 and sends its full table every 30 seconds.",
+        "D": "UDP port 53 is DNS; RIP does not answer per-route queries this way."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Which transport does OSPF use for its packets?",
+      "options": {
+        "A": "It runs over UDP port 520 like other IGPs do",
+        "B": "It runs over TCP port 179 for reliable delivery",
+        "C": "It runs over UDP port 89 with multicast to all",
+        "D": "It runs directly over IP as protocol number 89"
+      },
+      "answer": "D",
+      "explanation": "OSPF does not use TCP or UDP at all. Its packets go straight inside IP with protocol number 89, and OSPF handles its own acknowledgements. It uses the multicast addresses 224.0.0.5 (all OSPF routers) and 224.0.0.6 (DR/BDR).",
+      "why": {
+        "A": "UDP 520 is RIP's port; OSPF does not use UDP.",
+        "B": "TCP 179 is BGP's port; OSPF has its own reliability.",
+        "C": "89 is an IP protocol number, not a UDP port number.",
+        "D": "Correct: OSPF is carried directly in IP with protocol number 89."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Which list contains only Interior Gateway Protocols (protocols used inside one autonomous system)?",
+      "options": {
+        "A": "RIP, OSPF, EIGRP, IS-IS",
+        "B": "RIP, OSPF, BGP, IS-IS",
+        "C": "OSPF, EIGRP, BGP, RIP",
+        "D": "BGP, IS-IS, EIGRP, OSPF"
+      },
+      "answer": "A",
+      "explanation": "RIP, OSPF, EIGRP and IS-IS all route inside one AS. BGP is the Exterior Gateway Protocol that routes between ASes, so any list that contains BGP is not all-interior.",
+      "why": {
+        "A": "Correct: all four are interior protocols.",
+        "B": "BGP is an exterior protocol, so this list is mixed.",
+        "C": "BGP routes between ASes, so this list is mixed.",
+        "D": "BGP is in this list, and it is not an IGP."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Router X uses distance-vector routing. Its links cost X-A = 1, X-B = 4, X-C = 2. The neighbours advertise these distances to network Y: A says 6, B says 2, C says 5. What cost and next hop does X choose for Y?",
+      "options": {
+        "A": "Cost 2, via B",
+        "B": "Cost 6, via B",
+        "C": "Cost 7, via A",
+        "D": "Cost 5, via C"
+      },
+      "answer": "B",
+      "explanation": "Bellman-Ford rule: D_X(Y) = min over neighbours of (link cost + neighbour's distance). Via A: 1 + 6 = 7. Via B: 4 + 2 = 6. Via C: 2 + 5 = 7. The smallest is 6 through B.",
+      "why": {
+        "A": "2 is B's own distance; the 4 for the X-B link must be added.",
+        "B": "Correct: via B costs 4 + 2 = 6, smaller than 7 via A or via C.",
+        "C": "Via A is 1 + 6 = 7; choosing the cheapest link alone ignores the rest of the path.",
+        "D": "5 is C's advertised distance without the X-C link; via C really costs 7."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "In link-state routing such as OSPF, what does each router flood to every other router in its area?",
+      "options": {
+        "A": "Its full table of distances to every destination network",
+        "B": "Only the next hop it has chosen for each destination prefix",
+        "C": "A description of its own links and their costs (an LSA)",
+        "D": "A list of autonomous systems on the path to each prefix"
+      },
+      "answer": "C",
+      "explanation": "A link-state router describes only what it knows first-hand: its neighbours and the cost of each link. It floods this LSA to all routers. Each router collects every LSA, builds the same full map, and runs Dijkstra itself. Sending whole distance tables to neighbours is the distance-vector method.",
+      "why": {
+        "A": "Whole distance tables sent to neighbours is distance-vector behaviour.",
+        "B": "Next hops are each router's own result; link state shares raw link data, not results.",
+        "C": "Correct: an LSA lists the router's own links and costs, and it goes to every router in the area.",
+        "D": "A list of ASes on the path is BGP's AS-PATH, not an OSPF advert."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "After a link fails in a distance-vector network, two routers keep advertising the dead route to each other, and the cost rises 3, 4, 5, ... until it reaches the protocol's maximum. What is this problem called?",
+      "options": {
+        "A": "Split horizon",
+        "B": "Route flapping",
+        "C": "Black-hole routing",
+        "D": "Count-to-infinity"
+      },
+      "answer": "D",
+      "explanation": "Each router believes the other still has a path, so each adds its link cost to the other's stale distance. The cost climbs slowly until it hits 'infinity' (16 in RIP). This is count-to-infinity, the classic weakness of distance-vector routing: bad news travels slowly.",
+      "why": {
+        "A": "Split horizon is one of the fixes for this problem, not the name of the problem.",
+        "B": "Route flapping is a route repeatedly going up and down, not a steadily rising cost.",
+        "C": "A black hole silently drops traffic; here the routers keep a rising but wrong route.",
+        "D": "Correct: stale routes bounced back and forth, rising step by step, is count-to-infinity."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Router B learned its route to network N from neighbour A. B uses split horizon. What does B say about N in the updates it sends to A?",
+      "options": {
+        "A": "Nothing: B leaves N out of its updates to A",
+        "B": "N with B's own cost, so A can compare paths",
+        "C": "N with cost 16 (infinity), telling A not to use B",
+        "D": "N with A's original cost, copied back unchanged"
+      },
+      "answer": "A",
+      "explanation": "Split horizon says: never advertise a route back out of the interface you learned it from. A already knows the path because it told B, so B simply omits N in updates to A. Advertising it with infinity instead is the stronger variant called poison reverse.",
+      "why": {
+        "A": "Correct: split horizon removes the route from updates sent back towards its source.",
+        "B": "Advertising B's own cost back to A is exactly what lets the count-to-infinity loop form.",
+        "C": "Sending the route with infinity is poison reverse, not plain split horizon.",
+        "D": "Copying A's own number back would still mislead A after a failure."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Router B reaches network N through neighbour A. Both run RIP with poison reverse. In its updates to A, what metric does B give for N?",
+      "options": {
+        "A": "Its real hop count to N",
+        "B": "16",
+        "C": "0",
+        "D": "15"
+      },
+      "answer": "B",
+      "explanation": "Poison reverse means: advertise the route back to the neighbour you learned it from, but with infinite cost. In RIP infinity is 16. So A hears 'N is unreachable through B' and will never try to use B to reach N.",
+      "why": {
+        "A": "Sending the real hop count back to A is the behaviour that causes loops.",
+        "B": "Correct: poison reverse sends the route back with infinity, which is 16 in RIP.",
+        "C": "0 would claim B is directly on N, the opposite of a poisoned route.",
+        "D": "15 is the largest usable RIP metric, so A would still treat the route as valid."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A router runs both OSPF and RIP. Each protocol offers a route to exactly the same prefix, 10.8.0.0/16. Using the usual administrative distances (OSPF 110, RIP 120), which route goes into the routing table?",
+      "options": {
+        "A": "The RIP route, because 120 is higher than 110",
+        "B": "Both routes, with traffic split between them",
+        "C": "The OSPF route, because 110 is lower than 120",
+        "D": "Whichever route has the smaller metric number"
+      },
+      "answer": "C",
+      "explanation": "When two different protocols offer the same prefix, the router cannot compare a RIP hop count with an OSPF cost. It uses administrative distance, a trust ranking where lower is better. OSPF (110) beats RIP (120), so the OSPF route is installed.",
+      "why": {
+        "A": "For administrative distance a higher number means less trusted, not better.",
+        "B": "Load sharing applies to equal-cost paths from the same protocol, not to routes from two protocols.",
+        "C": "Correct: lower administrative distance means more trusted, and 110 < 120.",
+        "D": "Hop counts and OSPF costs are different units, so metrics cannot be compared across protocols."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "BGP is described as a path-vector protocol. What does that mean?",
+      "options": {
+        "A": "Each router floods a map of every link so all can run Dijkstra",
+        "B": "Each route carries only a hop count and the address of the next hop",
+        "C": "Each router picks the path with the fewest routers to the destination",
+        "D": "Each route carries the list of autonomous systems it passes through"
+      },
+      "answer": "D",
+      "explanation": "A BGP advertisement for a prefix includes the AS-PATH, the full list of ASes the route travels through. Carrying the whole path lets a router spot loops (its own AS number in the list) and apply policy, for example avoiding a certain AS.",
+      "why": {
+        "A": "Flooding a full link map describes link-state routing such as OSPF.",
+        "B": "A hop count with a next hop is plain distance vector, like RIP.",
+        "C": "BGP is policy-based; it does not simply choose the fewest routers.",
+        "D": "Correct: the 'path' in path vector is the AS-PATH carried with each route."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A link in a network goes down. For the next 40 seconds some routers still send packets along the dead link while others have already switched paths. Those 40 seconds measure which property?",
+      "options": {
+        "A": "Convergence time",
+        "B": "Administrative distance",
+        "C": "Propagation delay",
+        "D": "Hold-down metric"
+      },
+      "answer": "A",
+      "explanation": "Convergence is the process of all routers agreeing on the new state of the network after a change. The time from the failure until every router has a consistent, correct table is the convergence time. Link-state protocols usually converge faster than distance-vector ones.",
+      "why": {
+        "A": "Correct: the time for all routers to agree after a change is the convergence time.",
+        "B": "Administrative distance ranks route sources; it is not a time.",
+        "C": "Propagation delay is signal travel time on one link, measured in micro- or milliseconds.",
+        "D": "There is no standard 'hold-down metric'; a hold-down timer is one tool used during convergence."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A network engineer splits a large OSPF network into several areas. To which area must every other area connect?",
+      "options": {
+        "A": "Area 1, the first area made",
+        "B": "Area 0, the backbone area",
+        "C": "The area holding the DR",
+        "D": "The area with most routers"
+      },
+      "answer": "B",
+      "explanation": "OSPF uses a two-level hierarchy. Area 0 is the backbone, and every other area must attach to it (traffic between areas passes through Area 0). Areas limit how far LSAs are flooded and shrink each router's map.",
+      "why": {
+        "A": "Area numbers are labels; only Area 0 has the special backbone role.",
+        "B": "Correct: OSPF requires all areas to connect to the backbone, Area 0.",
+        "C": "A DR is elected per LAN segment and has nothing to do with area structure.",
+        "D": "Size does not decide the backbone; it is always Area 0."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Link costs: A-B 1, A-C 5, B-C 2, C-D 1, B-D 6. Using Dijkstra from A, what is the shortest-path cost from A to D, and which path gives it?",
+      "options": {
+        "A": "6, via A-C-D",
+        "B": "7, via A-B-D",
+        "C": "4, via A-B-C-D",
+        "D": "5, via A-B-C-D"
+      },
+      "answer": "C",
+      "explanation": "Start A = 0, B = 1, C = 5. Make B permanent (1): C = min(5, 1 + 2) = 3, D = 1 + 6 = 7. Make C permanent (3): D = min(7, 3 + 1) = 4. So D = 4 along A-B-C-D (1 + 2 + 1). The path with fewer links is not the cheapest.",
+      "why": {
+        "A": "A-C-D costs 5 + 1 = 6; the direct A-C link is expensive.",
+        "B": "A-B-D has only two links but costs 1 + 6 = 7.",
+        "C": "Correct: A-B-C-D costs 1 + 2 + 1 = 4, the minimum.",
+        "D": "This is the right path with an addition slip; 1 + 2 + 1 is 4."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Which statement is true of link-state routing but not of distance-vector routing?",
+      "options": {
+        "A": "Every router sends its whole distance table to its neighbours on a timer",
+        "B": "Every router trusts its neighbours' distances without seeing the network",
+        "C": "Every router uses Bellman-Ford and fixes loops with split horizon rules",
+        "D": "Every router holds the whole topology and computes its own shortest paths"
+      },
+      "answer": "D",
+      "explanation": "In link state, LSAs are flooded so each router has the complete map and runs Dijkstra itself. Periodic full tables to neighbours, trusting neighbours' numbers ('routing by rumour'), Bellman-Ford and split horizon all belong to distance vector.",
+      "why": {
+        "A": "Periodic whole tables to neighbours is distance-vector behaviour (RIP every 30 s).",
+        "B": "Trusting neighbours' distances is 'routing by rumour', which is distance vector.",
+        "C": "Bellman-Ford and split horizon belong to the distance-vector family.",
+        "D": "Correct: a full topology map with each router running Dijkstra is the link-state idea."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Routing table: 192.168.0.0/16 -> R1, 192.168.32.0/19 -> R2, 192.168.40.0/21 -> R3, 0.0.0.0/0 -> R4. Which next hop is used for 192.168.47.200?",
+      "options": {
+        "A": "R3",
+        "B": "R2",
+        "C": "R1",
+        "D": "R4"
+      },
+      "answer": "A",
+      "explanation": "/19 has a block size of 32 in the third byte, so 192.168.32.0/19 covers third bytes 32-63: match. /21 has a block size of 8, so 192.168.40.0/21 covers 40-47: 47 is inside, match. /16 also matches. The longest match is /21, so R3.",
+      "why": {
+        "A": "Correct: 47 is in the /21 range 40-47, the longest matching prefix.",
+        "B": "The /19 (32-63) matches too, but the /21 is longer and wins.",
+        "C": "The /16 matches, but two longer prefixes also match.",
+        "D": "The default is only for destinations with no other match."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Routing table: 10.0.0.0/8 -> R1, 172.16.0.0/12 -> R2, 192.168.1.0/24 -> R3, 0.0.0.0/0 -> R4. Which destination is sent to R4 (the default route)?",
+      "options": {
+        "A": "172.31.255.1",
+        "B": "172.32.0.5",
+        "C": "10.200.1.1",
+        "D": "192.168.1.254"
+      },
+      "answer": "B",
+      "explanation": "172.16.0.0/12 covers second bytes 16-31 (block of 16), that is 172.16.0.0 to 172.31.255.255. So 172.31.255.1 goes to R2, but 172.32.0.5 is just outside and matches only the default. 10.200.1.1 is in 10.0.0.0/8 (R1) and 192.168.1.254 is in 192.168.1.0/24 (R3).",
+      "why": {
+        "A": "172.31.255.1 is the last block of 172.16.0.0/12, so it goes to R2.",
+        "B": "Correct: 172.32 is past the end of 172.16.0.0/12 (which stops at 172.31), so only the default matches.",
+        "C": "Any 10.x.x.x address is inside 10.0.0.0/8, so it goes to R1.",
+        "D": "192.168.1.254 is inside 192.168.1.0/24, so it goes to R3."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Link costs: S-A 3, S-B 1, B-A 1, A-C 2, B-C 6, C-D 1, A-D 7. Running Dijkstra from S, in what order are the nodes made permanent?",
+      "options": {
+        "A": "S, A, B, C, D",
+        "B": "S, B, C, A, D",
+        "C": "S, B, A, C, D",
+        "D": "S, B, A, D, C"
+      },
+      "answer": "C",
+      "explanation": "Start S = 0, A = 3, B = 1. Pick B (1): A = min(3, 1 + 1) = 2, C = 1 + 6 = 7. Pick A (2): C = min(7, 2 + 2) = 4, D = 2 + 7 = 9. Pick C (4): D = min(9, 4 + 1) = 5. Pick D (5). Order: S, B, A, C, D.",
+      "why": {
+        "A": "Alphabetical order is not Dijkstra's order; B (1) is closer than A.",
+        "B": "C's best distance is 4, which is only found after A (2) is fixed.",
+        "C": "Correct: nodes are fixed in order of final distance 0, 1, 2, 4, 5.",
+        "D": "D is 5 and C is 4, so C must be fixed before D."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Link costs: A-B 6, A-C 2, C-B 3, B-E 2, C-D 7, D-E 1, C-E 9. Router A runs Dijkstra. What next hop and cost does A put in its forwarding table for E?",
+      "options": {
+        "A": "Next hop B, cost 8",
+        "B": "Next hop C, cost 11",
+        "C": "Next hop B, cost 7",
+        "D": "Next hop C, cost 7"
+      },
+      "answer": "D",
+      "explanation": "A = 0, B = 6, C = 2. Fix C (2): B = min(6, 2 + 3) = 5, D = 9, E = 11. Fix B (5): E = min(11, 5 + 2) = 7. Fix E (7). The path is A-C-B-E. The forwarding table stores only the first router on that path, which is C.",
+      "why": {
+        "A": "A-B-E costs 6 + 2 = 8, worse than going round through C.",
+        "B": "A-C-E using the direct C-E link costs 2 + 9 = 11.",
+        "C": "The cost is right, but the first hop on A-C-B-E is C; B is the second router.",
+        "D": "Correct: the best path A-C-B-E costs 2 + 3 + 2 = 7, and its first hop is C."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Router X has links X-A cost 2 and X-B cost 1. A advertises distances (to A, B, C, D) = (0, 3, 1, 5). B advertises (3, 0, 4, 2). Using the distance-vector update rule, what are X's costs to C and D?",
+      "options": {
+        "A": "C = 3 via A, D = 3 via B",
+        "B": "C = 1 via A, D = 2 via B",
+        "C": "C = 5 via B, D = 3 via B",
+        "D": "C = 3 via A, D = 7 via A"
+      },
+      "answer": "A",
+      "explanation": "D_X(C) = min(2 + 1 via A, 1 + 4 via B) = min(3, 5) = 3 via A. D_X(D) = min(2 + 5 via A, 1 + 2 via B) = min(7, 3) = 3 via B. Each candidate is link cost plus the neighbour's advertised distance.",
+      "why": {
+        "A": "Correct: C = min(3, 5) = 3 via A and D = min(7, 3) = 3 via B.",
+        "B": "These copy the neighbours' numbers and forget to add the link costs.",
+        "C": "Via B, C costs 1 + 4 = 5, but via A it costs only 3.",
+        "D": "Via A, D costs 2 + 5 = 7, but via B it costs only 1 + 2 = 3."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Router X currently reaches D through B (link X-B cost 1; B used to advertise D = 2). B now advertises D = 10. Neighbour C (link X-C cost 3) advertises D = 4. What does X's route to D become?",
+      "options": {
+        "A": "Cost 11 via B",
+        "B": "Cost 7 via C",
+        "C": "Cost 3 via B",
+        "D": "Cost 4 via C"
+      },
+      "answer": "B",
+      "explanation": "X recomputes the minimum over all neighbours with the new numbers. Via B: 1 + 10 = 11. Via C: 3 + 4 = 7. The new best is 7 via C. The old value 3 (1 + 2) is no longer valid because B's distance changed.",
+      "why": {
+        "A": "X does not have to stay with its old next hop when a cheaper neighbour exists.",
+        "B": "Correct: min(1 + 10, 3 + 4) = 7, through C.",
+        "C": "3 is the old cost built on B's old distance of 2, which has changed.",
+        "D": "4 is C's distance; the 3 for the X-C link must be added."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Three routers form a chain A - B - C, every link cost 1. The B-C link fails. Before B can tell anyone, it receives A's old advertisement 'C is at distance 2'. With no split horizon, what cost does B now record for C, and what does A record after it next hears from B?",
+      "options": {
+        "A": "B records 16, then A records 16",
+        "B": "B records 2, then A records 3",
+        "C": "B records 3, then A records 4",
+        "D": "B records 3, then A records 3"
+      },
+      "answer": "C",
+      "explanation": "B no longer has a direct path, so it trusts A: 1 (B-A link) + 2 = 3, via A. A's route to C is via B, so when B says 3, A updates to 1 + 3 = 4. The two keep raising each other (5, 6, ...) until RIP's infinity, 16: count-to-infinity.",
+      "why": {
+        "A": "Jumping straight to 16 is what poison reverse or split horizon would help achieve, not what happens here.",
+        "B": "B must add its own link cost to A's 2, giving 3, not 2.",
+        "C": "Correct: B computes 1 + 2 = 3 via A, then A computes 1 + 3 = 4 via B.",
+        "D": "A also adds its link cost to B's new 3, so A records 4."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A RIP router receives a route from a neighbour with metric 15. It adds 1 for the link to that neighbour. What happens to this route?",
+      "options": {
+        "A": "It becomes 16, which is still within RIP's limit, so it is installed",
+        "B": "It stays at 15, because RIP never adds a hop for a directly learned route",
+        "C": "It becomes 16 and is passed on to other neighbours as a normal route",
+        "D": "It becomes 16, which RIP treats as unreachable, so it is not used"
+      },
+      "answer": "D",
+      "explanation": "RIP's largest usable metric is 15. Adding 1 gives 16, RIP's infinity. So the network is out of RIP's reach from this router; the route cannot be used. This 15-hop limit is why RIP suits only small networks.",
+      "why": {
+        "A": "RIP's limit is 15 usable hops; 16 is not within it.",
+        "B": "Every RIP router adds 1 for the hop to the neighbour it learned the route from.",
+        "C": "A route with metric 16 is advertised only as unreachable, not as a usable route.",
+        "D": "Correct: 15 + 1 = 16, and 16 means unreachable in RIP."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A company uses variable-length subnet masks: 10.1.1.0/26 for one office and 10.1.1.64/27 for another. It wants to keep RIP. Which RIP version does it need, and why?",
+      "options": {
+        "A": "RIPv2, because its updates carry the subnet mask with each route",
+        "B": "RIPv1, because it sends routes to the 224.0.0.9 multicast address",
+        "C": "RIPv1, because it uses hop count, which ignores how long masks are",
+        "D": "RIPv2, because it raises the hop limit from 15 to 255 for larger sites"
+      },
+      "answer": "A",
+      "explanation": "RIPv1 is classful: its updates carry no mask, so a receiver assumes the class mask and cannot tell /26 from /27. RIPv2 is classless: each route carries its mask, so VLSM and CIDR work. RIPv2 also uses multicast 224.0.0.9. Both versions keep the 15-hop limit.",
+      "why": {
+        "A": "Correct: VLSM needs the mask in every update, which RIPv2 provides.",
+        "B": "224.0.0.9 multicast belongs to RIPv2, and RIPv1 still cannot carry masks.",
+        "C": "The metric is not the issue; without masks RIPv1 cannot describe /26 and /27 subnets.",
+        "D": "RIPv2 keeps the same 15-hop limit; 16 is still infinity."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A company network has 300 routers from several vendors inside one organisation. It needs fast recovery from link failures and paths chosen by link bandwidth. Which routing protocol fits best?",
+      "options": {
+        "A": "RIP, a distance-vector IGP that is simple to configure",
+        "B": "OSPF, an open link-state IGP with bandwidth-based cost",
+        "C": "BGP, a path-vector EGP built for policies between ASes",
+        "D": "Static routes typed on all routers by the network team"
+      },
+      "answer": "B",
+      "explanation": "Inside one organisation an IGP is needed. RIP fails on size (15 hops), speed (slow convergence) and metric (hops, not bandwidth). BGP is meant for routing between ASes. Static routes do not adapt to failures. OSPF is an open standard, link state (fast, loop-free convergence), scales with areas, and uses a bandwidth-based cost.",
+      "why": {
+        "A": "RIP counts hops only, converges slowly and is limited to 15 hops.",
+        "B": "Correct: OSPF meets every need: open standard, fast convergence, scalable, bandwidth cost.",
+        "C": "BGP is for policy routing between autonomous systems, not fast internal recovery.",
+        "D": "Static routes cannot react to failures and are unmanageable on 300 routers."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A university with its own AS number connects to two different upstream ISPs. It wants to choose which ISP carries which traffic and to fail over if one ISP goes down. Which protocol does it run with the ISPs?",
+      "options": {
+        "A": "OSPF",
+        "B": "RIPv2",
+        "C": "eBGP",
+        "D": "iBGP"
+      },
+      "answer": "C",
+      "explanation": "Exchanging routes with other autonomous systems, with policy control over which path is preferred, is exactly what BGP between ASes (external BGP, eBGP) is for. iBGP carries BGP routes between routers inside the same AS, and OSPF/RIP are interior protocols.",
+      "why": {
+        "A": "OSPF is an interior protocol and is not run between separate organisations.",
+        "B": "RIPv2 is an interior protocol with no policy controls for choosing ISPs.",
+        "C": "Correct: eBGP runs between different autonomous systems and supports routing policy.",
+        "D": "iBGP runs between routers of the same AS, not between the university and the ISPs."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A BGP router in AS 65010 receives an advertisement for 198.51.100.0/24 with AS-PATH 65020 65030 65010 65040. What does it do with this route?",
+      "options": {
+        "A": "Accepts it, because the path has only four autonomous systems",
+        "B": "Accepts it, but prepends 65010 again before passing it on",
+        "C": "Rejects it, because the path does not end with AS 65010",
+        "D": "Rejects it, because its own AS number is already in the path"
+      },
+      "answer": "D",
+      "explanation": "BGP prevents loops with the AS-PATH. If a router sees its own AS number in the path, the route has already passed through its AS, and using it would create a loop. So it discards the route. Path length matters only when choosing between valid routes.",
+      "why": {
+        "A": "Path length is used later to choose among valid routes; a looped route is never valid.",
+        "B": "Prepending its AS again would make the loop worse; the route is rejected outright.",
+        "C": "The AS-PATH ends with the origin AS (65040 here); it never has to end with the receiver.",
+        "D": "Correct: seeing its own AS (65010) in the AS-PATH means a loop, so the route is dropped."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Six OSPF routers share one Ethernet LAN. How many full adjacencies are needed if every router pairs with every other, and how many when a DR and BDR are elected?",
+      "options": {
+        "A": "15 without, 9 with DR and BDR",
+        "B": "30 without, 10 with DR and BDR",
+        "C": "15 without, 5 with DR and BDR",
+        "D": "36 without, 9 with DR and BDR"
+      },
+      "answer": "A",
+      "explanation": "Full mesh: n(n - 1)/2 = 6 x 5 / 2 = 15. With a DR and BDR, each of the other 4 routers forms full adjacencies only with the DR and the BDR (4 x 2 = 8), plus one between the DR and BDR: 8 + 1 = 9. This is why OSPF elects a DR on multi-access networks.",
+      "why": {
+        "A": "Correct: 6 x 5 / 2 = 15 pairs, and with DR/BDR 4 x 2 + 1 = 9.",
+        "B": "30 counts each pair twice; and 10 counts the DR-BDR link twice as well.",
+        "C": "5 counts only links to the DR and forgets the BDR adjacencies.",
+        "D": "36 is 6 x 6, which pairs routers with themselves and double counts."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "OSPF cost per link = 100 Mbps / link bandwidth. From R1 to a server network there are three paths: via R2 over links of 10 Mbps then 100 Mbps; via R3 over three 100 Mbps links; via R5 over two 50 Mbps links. Which path does OSPF choose?",
+      "options": {
+        "A": "Via R2, total cost 2",
+        "B": "Via R3, total cost 3",
+        "C": "Via R5, total cost 1",
+        "D": "Via R2, total cost 11"
+      },
+      "answer": "B",
+      "explanation": "Link costs: 10 Mbps -> 10, 100 Mbps -> 1, 50 Mbps -> 2. Path costs: via R2 = 10 + 1 = 11; via R3 = 1 + 1 + 1 = 3; via R5 = 2 + 2 = 4. The lowest total is 3 via R3, even though it has the most links.",
+      "why": {
+        "A": "2 is the number of links via R2, a hop count, not the OSPF cost.",
+        "B": "Correct: 1 + 1 + 1 = 3 beats 11 (via R2) and 4 (via R5).",
+        "C": "1 comes from bandwidth / 100 (inverted formula), which would wrongly favour slow links.",
+        "D": "11 is the right cost of the R2 path, but it is the worst path, not the chosen one."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "From R1 to network N there are two paths. Path P has 2 links of 1 Mbps. Path Q has 4 links of 100 Mbps. RIP uses hop count; OSPF uses cost = 100 Mbps / bandwidth. Which path does each protocol pick?",
+      "options": {
+        "A": "Both pick P",
+        "B": "Both pick Q",
+        "C": "RIP picks P; OSPF picks Q",
+        "D": "RIP picks Q; OSPF picks P"
+      },
+      "answer": "C",
+      "explanation": "RIP counts hops: P = 2, Q = 4, so RIP picks P. OSPF costs: P = 100 + 100 = 200, Q = 1 + 1 + 1 + 1 = 4, so OSPF picks Q. RIP is blind to bandwidth, which is a main reason to prefer OSPF in networks with mixed link speeds.",
+      "why": {
+        "A": "OSPF's cost makes the two slow links (cost 200) far worse than the four fast ones.",
+        "B": "RIP knows nothing of bandwidth, so it prefers the 2-hop path.",
+        "C": "Correct: RIP sees 2 hops vs 4; OSPF sees cost 200 vs 4.",
+        "D": "This reverses both rules: RIP minimises hops, OSPF minimises bandwidth-based cost."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A distance-vector router marks a route as possibly down and, for the next 180 seconds, ignores any update that offers the same network with a worse metric. What is this mechanism, and what does it prevent?",
+      "options": {
+        "A": "A triggered update, which sends news of the change at once instead of waiting",
+        "B": "Split horizon, which blocks a route from being sent back towards its source",
+        "C": "Route summarisation, which merges several prefixes into one shorter prefix",
+        "D": "A hold-down timer, which stops stale routes being re-learned during convergence"
+      },
+      "answer": "D",
+      "explanation": "After a route goes bad, a hold-down timer makes the router distrust worse news about that network for a while. This gives the real 'down' information time to spread, so a neighbour's stale route is not accepted and a loop does not start.",
+      "why": {
+        "A": "A triggered update speeds news up; it does not make the router ignore updates.",
+        "B": "Split horizon controls what is sent to a neighbour, not what is accepted for a time.",
+        "C": "Summarisation shrinks routing tables; it has nothing to do with timers.",
+        "D": "Correct: ignoring worse updates for a fixed time is hold-down, a guard against re-learning stale routes."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python program print?",
+      "code": "import ipaddress\n\ntable = {\"10.0.0.0/8\": \"R1\", \"10.20.0.0/14\": \"R2\",\n         \"10.22.0.0/16\": \"R3\", \"0.0.0.0/0\": \"R4\"}\ndst = ipaddress.ip_address(\"10.23.4.5\")\nbest_len, hop = -1, None\nfor prefix, nh in table.items():\n    net = ipaddress.ip_network(prefix)\n    if dst in net and net.prefixlen > best_len:\n        best_len, hop = net.prefixlen, nh\nprint(hop, best_len)",
+      "lang": "python",
+      "options": {
+        "A": "R2 14",
+        "B": "R3 16",
+        "C": "R1 8",
+        "D": "R4 0"
+      },
+      "answer": "A",
+      "explanation": "The loop keeps the matching entry with the largest prefix length. /8 matches (R1, 8). /14 has a block of 4 in the second byte, so 10.20.0.0/14 covers 10.20 to 10.23: 10.23 matches (R2, 14). 10.22.0.0/16 covers only 10.22.x.x: no match. /0 matches but 0 < 14. It prints R2 14.",
+      "why": {
+        "A": "Correct: 10.23.4.5 is inside 10.20.0.0/14 (10.20-10.23), the longest match.",
+        "B": "10.22.0.0/16 covers only 10.22.x.x, and the destination is 10.23.x.x.",
+        "C": "The /8 matches but is replaced by the longer /14 match.",
+        "D": "The default matches everything but has the shortest length, so it never wins here."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python program applies the distance-vector update rule for one router. What does it print?",
+      "code": "cost = {\"A\": 2, \"B\": 5}\nvec = {\"A\": {\"D\": 6, \"E\": 1}, \"B\": {\"D\": 2, \"E\": 7}}\nresult = {}\nfor dest in [\"D\", \"E\"]:\n    result[dest] = min(cost[n] + vec[n][dest] for n in cost)\nprint(result)",
+      "lang": "python",
+      "options": {
+        "A": "{'D': 2, 'E': 1}",
+        "B": "{'D': 7, 'E': 3}",
+        "C": "{'D': 8, 'E': 3}",
+        "D": "{'D': 7, 'E': 12}"
+      },
+      "answer": "B",
+      "explanation": "For D: via A = 2 + 6 = 8, via B = 5 + 2 = 7, minimum 7. For E: via A = 2 + 1 = 3, via B = 5 + 7 = 12, minimum 3. The dict prints as {'D': 7, 'E': 3}.",
+      "why": {
+        "A": "These are the smallest advertised distances with the link costs left out.",
+        "B": "Correct: D = min(8, 7) = 7 and E = min(3, 12) = 3.",
+        "C": "8 is the cost via A for D; via B is cheaper at 7.",
+        "D": "12 is the cost via B for E; via A is cheaper at 3."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A RIP router's link to a neighbour fails one second after it sent its regular update. Without triggered updates, what is the longest it may wait before telling its other neighbours about the change in a regular update?",
+      "options": {
+        "A": "About 1 second, as RIP reports changes at once",
+        "B": "About 180 seconds, until the route's timer expires",
+        "C": "About 29 seconds, until the next 30-second update",
+        "D": "About 16 seconds, one second per hop of the limit"
+      },
+      "answer": "C",
+      "explanation": "RIP's regular updates go out every 30 seconds. The update was sent 1 second before the failure, so the next regular update is about 29 seconds away. Triggered updates fix this by sending news of a change immediately, which speeds convergence.",
+      "why": {
+        "A": "Reporting a change at once is what triggered updates add; without them RIP waits for its timer.",
+        "B": "180 seconds is the timeout used when a neighbour falls silent, not the update interval.",
+        "C": "Correct: the next periodic update comes 30 - 1 = 29 seconds later.",
+        "D": "16 is RIP's infinity metric, not a number of seconds."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt2-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Which pairing of routing protocol and algorithm family is correct?",
+      "options": {
+        "A": "IS-IS: distance vector; EIGRP: link state",
+        "B": "IS-IS: path vector; EIGRP: link state",
+        "C": "IS-IS: link state; EIGRP: path vector",
+        "D": "IS-IS: link state; EIGRP: advanced distance vector"
+      },
+      "answer": "D",
+      "explanation": "IS-IS, like OSPF, floods link-state packets and runs Dijkstra. EIGRP is a Cisco protocol that exchanges distances with neighbours like distance vector, with extra features (it is often called advanced distance vector or hybrid). Path vector is BGP's family.",
+      "why": {
+        "A": "IS-IS floods link-state packets and runs Dijkstra; it is not distance vector.",
+        "B": "Path vector describes BGP, not IS-IS, and EIGRP does not flood a full map.",
+        "C": "EIGRP shares distances with neighbours; it carries no AS path.",
+        "D": "Correct: IS-IS is link state and EIGRP is an advanced distance-vector protocol."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A router has a static route 10.0.0.0/8 via R1 (administrative distance 1) and an OSPF route 10.1.0.0/16 via R2 (administrative distance 110). Where does it send a packet for 10.1.5.5?",
+      "options": {
+        "A": "To R2, because the /16 is the longer prefix that matches",
+        "B": "To R1, because a static route has the lower distance of 1",
+        "C": "To R1 and R2 in turn, because both routes match the packet",
+        "D": "To R2, because OSPF routes always override static routes"
+      },
+      "answer": "A",
+      "explanation": "Administrative distance only decides between routes to the same prefix. Here the prefixes differ (/8 and /16), so both are in the table. For each packet the router then uses longest prefix match: 10.1.5.5 matches both, and /16 is longer, so it goes to R2.",
+      "why": {
+        "A": "Correct: both routes are installed, and longest prefix match picks the /16.",
+        "B": "AD is compared only between routes to the same prefix; /8 and /16 are different prefixes.",
+        "C": "Load sharing happens only between equal routes to the same prefix, not across /8 and /16.",
+        "D": "OSPF (110) is less trusted than static (1); R2 wins only because of the longer prefix."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Link costs: S-A 2, S-B 5, A-B 2, A-C 6, B-C 1, B-D 4, C-D 2, C-T 4, D-T 1. What is the shortest-path cost from S to T, and which path gives it?",
+      "options": {
+        "A": "9, via S-A-B-C-T",
+        "B": "8, via S-A-B-C-D-T",
+        "C": "10, via S-B-D-T",
+        "D": "8, via S-A-B-D-T"
+      },
+      "answer": "B",
+      "explanation": "Dijkstra from S: A = 2; B = min(5, 2 + 2) = 4; C = min(2 + 6, 4 + 1) = 5; D = min(4 + 4, 5 + 2) = 7; T = min(5 + 4, 7 + 1) = 8. Tracing back: T from D, D from C, C from B, B from A, A from S. Path S-A-B-C-D-T = 2 + 2 + 1 + 2 + 1 = 8.",
+      "why": {
+        "A": "S-A-B-C-T costs 2 + 2 + 1 + 4 = 9; going through D saves 1.",
+        "B": "Correct: S-A-B-C-D-T costs 2 + 2 + 1 + 2 + 1 = 8.",
+        "C": "S-B-D-T has the fewest links but costs 5 + 4 + 1 = 10.",
+        "D": "S-A-B-D-T costs 2 + 2 + 4 + 1 = 9, not 8."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Link costs: P-Q 4, P-R 1, R-Q 2, Q-S 1, R-S 5, S-U 3, Q-U 7. Dijkstra runs from P. What tentative distance does U hold just after Q is made permanent and Q's links are relaxed?",
+      "options": {
+        "A": "7",
+        "B": "Infinity",
+        "C": "10",
+        "D": "11"
+      },
+      "answer": "C",
+      "explanation": "P = 0; R = 1, Q = 4. Fix R (1): Q = min(4, 3) = 3, S = 6. Fix Q (3): S = min(6, 3 + 1) = 4, U = 3 + 7 = 10. So right after Q, U = 10. Only later, when S (4) is fixed, does U drop to 4 + 3 = 7.",
+      "why": {
+        "A": "7 is U's final distance, found only after S is made permanent.",
+        "B": "Q has a direct link to U, so U is no longer infinity after Q is relaxed.",
+        "C": "Correct: Q's relaxation sets U = 3 + 7 = 10 at that moment.",
+        "D": "11 uses Q's first tentative value 4 instead of its permanent value 3."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Five routers form a chain A - B - C - D - E (each link cost 1). Each starts knowing only its own links. In every round all routers send their distance vectors to their neighbours at the same time and then update. After how many rounds does A first have a finite distance to E?",
+      "options": {
+        "A": "4",
+        "B": "2",
+        "C": "5",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "E is known to D from the start. Round 1: C hears D's vector and learns E. Round 2: B learns E from C. Round 3: A learns E from B, with distance 4. News moves one router per round, and A is 4 links from E but D already knew at round 0, so it takes 3 rounds.",
+      "why": {
+        "A": "4 is the distance (hops) from A to E, not the number of rounds.",
+        "B": "After 2 rounds only B has learned E; A needs one more exchange.",
+        "C": "5 is the number of routers, which has no direct link to the rounds needed.",
+        "D": "Correct: D knows E at the start, then C, B and A learn it in rounds 1, 2 and 3."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Three routers: x-y cost 4, y-z cost 1, x-z cost 50. Distance vectors have converged (y reaches x at 4, z reaches x at 5 via y). The x-y cost suddenly rises to 60. Using z's last advertised distance, what new cost and next hop does y compute for x?",
+      "options": {
+        "A": "6 via z",
+        "B": "60 via x",
+        "C": "51 via z",
+        "D": "50 via z"
+      },
+      "answer": "A",
+      "explanation": "y computes min(c(y,x) + 0, c(y,z) + D_z(x)) = min(60, 1 + 5) = 6 via z. But z's 5 was itself a path through y, so y and z now point at each other: a routing loop. Costs then rise slowly, the 'bad news travels slowly' case of count-to-infinity.",
+      "why": {
+        "A": "Correct: 1 + 5 = 6 is less than 60, so y picks z, based on z's stale path through y.",
+        "B": "60 via x would be right only if y ignored z's advertisement.",
+        "C": "51 is where y ends up after many exchanges, not its first new value.",
+        "D": "50 is z's own direct link cost to x, and y must add its link to z."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "In the same three-router network (x-y now 60, y-z 1, x-z 50), the distance vectors are allowed to run until they settle. What are y's final cost and next hop to x?",
+      "options": {
+        "A": "60 via x",
+        "B": "51 via z",
+        "C": "50 via z",
+        "D": "61 via z"
+      },
+      "answer": "B",
+      "explanation": "After the counting finishes, z uses its direct link: D_z(x) = 50. Then D_y(x) = min(60 direct, 1 + 50 via z) = 51 via z. So y still sends through z, but now on the real path y-z-x.",
+      "why": {
+        "A": "The direct link costs 60, more than 51 through z.",
+        "B": "Correct: z settles on its direct 50, and y prefers 1 + 50 = 51 over 60.",
+        "C": "50 is z's cost; y must add its own link cost of 1.",
+        "D": "61 would be the direct link plus one, which no route uses."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A network team turns on poison reverse in its RIP network and claims count-to-infinity can no longer happen anywhere. Which judgement is right?",
+      "options": {
+        "A": "Right: poison reverse sends infinity back to every neighbour, so no stale route can ever survive",
+        "B": "Wrong: poison reverse only helps link-state protocols, so RIP gets no protection from it at all",
+        "C": "Wrong: poison reverse stops two-router loops but loops through three or more routers can still count up",
+        "D": "Right: poison reverse lowers RIP's infinity from 16 to 2, so any loop is cut off almost at once"
+      },
+      "answer": "C",
+      "explanation": "Poison reverse tells only the neighbour you learned a route from that the route is infinite. That breaks the simple A-B ping-pong. In a loop of three routers, A can learn a stale route from C, which learned it from B, and none of them sends a poisoned route along that cycle, so counting to infinity can still happen. Hold-down timers and the small infinity (16) limit the damage.",
+      "why": {
+        "A": "The poisoned route goes only back to the neighbour it came from, not to every neighbour.",
+        "B": "Poison reverse is a distance-vector technique; link-state protocols do not need it.",
+        "C": "Correct: poison reverse fixes two-node loops only; longer cycles can still count to infinity.",
+        "D": "RIP's infinity stays at 16; poison reverse does not change it."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "A BGP router has two valid routes to 203.0.113.0/24. Route 1: LOCAL-PREF 200, AS-PATH of 4 ASes. Route 2: LOCAL-PREF 100, AS-PATH of 2 ASes. Which route does it select?",
+      "options": {
+        "A": "Route 2, because a shorter AS-PATH always wins in BGP route selection",
+        "B": "Route 2, because a lower LOCAL-PREF value means a more preferred route",
+        "C": "Route 1, because a longer AS-PATH gives more choice of backup paths",
+        "D": "Route 1, because higher LOCAL-PREF is checked before AS-PATH length"
+      },
+      "answer": "D",
+      "explanation": "BGP's decision process checks LOCAL-PREF (higher is better) before AS-PATH length. Route 1's LOCAL-PREF of 200 beats 100, so Route 1 is chosen even though its path is longer. AS-PATH length is only the tie-breaker when LOCAL-PREF is equal.",
+      "why": {
+        "A": "AS-PATH length is checked only when LOCAL-PREF is equal.",
+        "B": "For LOCAL-PREF, higher is preferred, not lower.",
+        "C": "A longer AS-PATH is never preferred for its own sake; Route 1 wins on LOCAL-PREF.",
+        "D": "Correct: LOCAL-PREF is compared first, and 200 beats 100."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Why does BGP run over a TCP connection (port 179) instead of sending periodic UDP broadcasts like RIP?",
+      "options": {
+        "A": "TCP delivers updates reliably and in order, so only changes need to be sent",
+        "B": "TCP lets BGP flood link-state adverts to every router on the Internet",
+        "C": "TCP makes BGP choose the shortest path, measured by the number of hops",
+        "D": "TCP lets BGP skip the AS-PATH because loops are blocked by the transport"
+      },
+      "answer": "A",
+      "explanation": "The Internet table holds hundreds of thousands of prefixes. Resending all of it periodically would waste huge bandwidth. Because TCP guarantees reliable, ordered delivery, BGP sends the full table once when a session starts and then only incremental changes, with keepalives to check the neighbour.",
+      "why": {
+        "A": "Correct: reliable delivery lets BGP send the full table once, then only updates.",
+        "B": "BGP does not flood link-state adverts; it is a path-vector protocol between peers.",
+        "C": "The transport has nothing to do with path choice; BGP selects by policy and attributes.",
+        "D": "BGP still needs the AS-PATH for loop prevention; TCP cannot detect routing loops."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A router advertises eight networks, 172.16.8.0/24 through 172.16.15.0/24. Which single summary route covers exactly these eight networks and nothing else?",
+      "options": {
+        "A": "172.16.0.0/20",
+        "B": "172.16.8.0/21",
+        "C": "172.16.8.0/22",
+        "D": "172.16.8.0/20"
+      },
+      "answer": "B",
+      "explanation": "Eight /24s need 3 fewer prefix bits: 24 - 3 = 21. A /21 block is 8 values of the third byte, and 8 is a multiple of 8, so 172.16.8.0/21 covers 8-15 exactly. Summaries keep routing tables small, which is how hierarchical routing scales.",
+      "why": {
+        "A": "172.16.0.0/20 covers 0-15, so it also claims eight networks the router does not have.",
+        "B": "Correct: /21 covers third bytes 8 to 15, exactly the eight networks.",
+        "C": "172.16.8.0/22 covers only 8-11, half of the networks.",
+        "D": "A /20 block starts on a multiple of 16, so 172.16.8.0 is not a valid /20 network address."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "Routing table: 10.1.0.0/23 -> R1, 10.1.0.0/16 -> R2, 10.0.0.0/8 -> R3, 0.0.0.0/0 -> R4. Which next hop is used for a packet to 10.1.2.1?",
+      "options": {
+        "A": "R1",
+        "B": "R3",
+        "C": "R2",
+        "D": "R4"
+      },
+      "answer": "C",
+      "explanation": "A /23 has a block of 2 in the third byte, so 10.1.0.0/23 covers 10.1.0.0 to 10.1.1.255. The third byte 2 is outside it. 10.1.0.0/16 covers 10.1.x.x: match. /8 and /0 match too but are shorter. So R2.",
+      "why": {
+        "A": "10.1.0.0/23 ends at 10.1.1.255, so 10.1.2.1 is not inside it.",
+        "B": "The /8 matches but the /16 is longer.",
+        "C": "Correct: 10.1.2.1 is outside the /23 (third byte 0-1) but inside the /16.",
+        "D": "The default is used only if nothing else matches."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "OSPF finds three paths from R1 to network N: path 1 with link costs 10 + 5, path 2 with 5 + 5 + 5, path 3 with 20. What does OSPF install for N?",
+      "options": {
+        "A": "Only path 1, as it has fewer links than path 2",
+        "B": "Only path 2, as it was found later in the SPF run",
+        "C": "Only path 3, as it uses a single link to reach N",
+        "D": "Paths 1 and 2, sharing traffic, as both cost 15"
+      },
+      "answer": "D",
+      "explanation": "Totals: path 1 = 15, path 2 = 15, path 3 = 20. OSPF supports equal-cost multipath (ECMP): when two best paths have the same lowest cost, it installs both and shares traffic between them. Number of links does not break the tie.",
+      "why": {
+        "A": "OSPF compares total cost, not number of links, so the 15-15 tie stands.",
+        "B": "The order in which SPF finds paths does not decide between equal costs.",
+        "C": "Path 3 costs 20, more than 15, even though it is a single link.",
+        "D": "Correct: paths 1 and 2 tie at 15, the minimum, so OSPF uses both (ECMP)."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "In a single-area OSPF network of 40 routers, the link between R3 and R4 fails. Which routers run Dijkstra again?",
+      "options": {
+        "A": "All 40 routers, after receiving the flooded LSAs",
+        "B": "Only R3 and R4, the routers at the two ends",
+        "C": "Only the Designated Router, which then tells others",
+        "D": "Only routers whose next hop used the failed link"
+      },
+      "answer": "A",
+      "explanation": "R3 and R4 flood new LSAs describing their changed links. Every router in the area updates the same link-state database and recomputes its own shortest-path tree, because each router computes routes for itself. This is part of why link state uses more CPU.",
+      "why": {
+        "A": "Correct: every router in the area gets the new LSAs and reruns SPF on its own copy of the map.",
+        "B": "Other routers also hold the map and must update their own paths.",
+        "C": "A DR reduces flooding on a LAN, but it does not compute routes for other routers.",
+        "D": "Routers do not know in advance which paths will change, so all recompute."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A single-area OSPF network has grown to 500 routers. A flapping link anywhere causes every router to reflood and rerun SPF, and CPU load is high. What is the best design fix?",
+      "options": {
+        "A": "Replace OSPF with RIP, which uses less CPU because it counts only hops",
+        "B": "Split it into areas attached to Area 0 so LSAs stay inside each area",
+        "C": "Raise every link's OSPF cost so SPF has fewer equal paths to compare",
+        "D": "Run BGP between all 500 routers so each one can apply its own policy"
+      },
+      "answer": "B",
+      "explanation": "OSPF areas limit the flooding of detailed LSAs to one area; other areas see only summaries. A flap in one area then makes only that area's routers rerun full SPF, and each router's database is smaller. RIP cannot handle 500 routers (15-hop limit, slow convergence).",
+      "why": {
+        "A": "RIP would bring the 15-hop limit and slow convergence to a 500-router network.",
+        "B": "Correct: areas contain flooding and SPF work, which is what they were designed for.",
+        "C": "Changing costs does not stop flooding; every router still reruns SPF.",
+        "D": "BGP is for policy between ASes and does not fix internal OSPF flooding."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A router learns 10.9.0.0/16 from OSPF (administrative distance 110). An engineer also adds a static route to 10.9.0.0/16 via a backup link with administrative distance 130. What happens?",
+      "options": {
+        "A": "The static route is used, because static routes always beat dynamic ones",
+        "B": "Both routes are installed and traffic is shared equally between the two links",
+        "C": "OSPF's route is used; the static one is installed only if OSPF loses the route",
+        "D": "The static route is rejected for good, because its distance is higher"
+      },
+      "answer": "C",
+      "explanation": "For the same prefix, the lower administrative distance wins: 110 < 130, so OSPF's route is installed. The static route waits in the background (a 'floating static route'). If the OSPF route disappears, the static route is installed and traffic moves to the backup link.",
+      "why": {
+        "A": "A static route normally has AD 1, but this one was set to 130, so it loses to OSPF.",
+        "B": "Routes from different sources with different AD are not load-shared.",
+        "C": "Correct: AD 110 beats 130, so the static route floats as a backup.",
+        "D": "The static route is kept in configuration and becomes active when OSPF's route is lost."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A bank's AS announces 203.0.112.0/20 by BGP. Another AS wrongly starts announcing 203.0.115.0/24. Routers worldwide accept both routes. Where does traffic for 203.0.115.77 go?",
+      "options": {
+        "A": "To the bank, because the bank's route was announced first",
+        "B": "To the bank, because the /20 covers more addresses than the /24",
+        "C": "To both, split evenly, because the two routes overlap",
+        "D": "To the other AS, because the /24 is the longer matching prefix"
+      },
+      "answer": "D",
+      "explanation": "203.0.112.0/20 covers 203.0.112.0 to 203.0.127.255, and 203.0.115.0/24 covers 203.0.115.x. Both match 203.0.115.77, and longest prefix match picks the /24. This is a BGP prefix hijack: a more specific announcement pulls traffic away. Route filtering and RPKI origin validation are the defences.",
+      "why": {
+        "A": "Routers do not prefer the older route; the more specific prefix wins.",
+        "B": "A shorter prefix covers more addresses but is less specific, so it loses.",
+        "C": "Different prefixes are not load-shared; the longest match takes all the traffic.",
+        "D": "Correct: longest prefix match sends it to the more specific /24, which is how a hijack works."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code tries to compute shortest paths from S, but has a bug. What does it print?",
+      "code": "import heapq\n\ng = {\"S\": {\"A\": 5, \"B\": 1}, \"A\": {\"S\": 5, \"B\": 2, \"T\": 1},\n     \"B\": {\"S\": 1, \"A\": 2, \"T\": 7}, \"T\": {\"A\": 1, \"B\": 7}}\ndist = {\"S\": 0}\npq = [(0, \"S\")]\nwhile pq:\n    d, u = heapq.heappop(pq)\n    for v, w in g[u].items():\n        if v not in dist:\n            dist[v] = d + w\n            heapq.heappush(pq, (d + w, v))\nprint(dist[\"A\"], dist[\"T\"])",
+      "lang": "python",
+      "options": {
+        "A": "5 8",
+        "B": "3 4",
+        "C": "3 8",
+        "D": "5 6"
+      },
+      "answer": "A",
+      "explanation": "The code fixes a node's distance the first time it is seen and never lowers it. From S it sets A = 5 and B = 1. Popping B (1): A is already set, so A stays 5; T = 1 + 7 = 8. Popping A (5): T is already set. It prints 5 8. Real Dijkstra would update A to 1 + 2 = 3 and T to 3 + 1 = 4.",
+      "why": {
+        "A": "Correct: the first offer is kept forever, so A = 5 and T = 8.",
+        "B": "3 4 are the true shortest distances, which this code never reaches because it never relaxes.",
+        "C": "A is never updated to 3, because A is already in dist when B is processed.",
+        "D": "T is set to 8 via B and never changed; 6 would need A's later value."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python function is meant to perform longest prefix match. What does it print, and is that the right next hop?",
+      "code": "import ipaddress\n\ntable = [(\"10.0.0.0/8\", \"R1\"), (\"10.1.0.0/16\", \"R2\"),\n         (\"10.1.2.0/24\", \"R3\"), (\"0.0.0.0/0\", \"R4\")]\ndef lookup(ip):\n    for prefix, nh in table:\n        if ipaddress.ip_address(ip) in ipaddress.ip_network(prefix):\n            return nh\nprint(lookup(\"10.1.2.55\"))",
+      "lang": "python",
+      "options": {
+        "A": "R3, which is right: the /24 is the most specific matching entry",
+        "B": "R1, which is wrong: it returns the first match, not the longest (R3)",
+        "C": "R2, which is wrong: it should have chosen the /24 entry R3",
+        "D": "R4, which is wrong: the default should only be a last resort"
+      },
+      "answer": "B",
+      "explanation": "The function returns on the first entry that matches. The list starts with 10.0.0.0/8, which contains 10.1.2.55, so it returns R1 at once. Longest prefix match must check all entries (or sort by prefix length, longest first) and would pick 10.1.2.0/24 -> R3.",
+      "why": {
+        "A": "R3 is the correct answer for LPM, but this code never reaches the /24 entry.",
+        "B": "Correct: the loop stops at the /8 because it is first in the list, so it prints R1 instead of R3.",
+        "C": "The /16 is never reached either; the loop returns at the first entry.",
+        "D": "The default is last in the list and is never reached for this address."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Because of a routing loop, routers A and B each think the other is the next hop to network N. A host sends a packet for N to A with TTL = 6. Each router decrements the TTL and discards the packet if it reaches 0. How many times does the packet cross the A-B link?",
+      "options": {
+        "A": "6",
+        "B": "3",
+        "C": "5",
+        "D": "Unlimited"
+      },
+      "answer": "C",
+      "explanation": "A: TTL 6 -> 5, sends to B (crossing 1). B: 5 -> 4, to A (2). A: 4 -> 3, to B (3). B: 3 -> 2, to A (4). A: 2 -> 1, to B (5). B: 1 -> 0, discards. So 5 crossings. TTL exists so that looping packets die instead of circling forever.",
+      "why": {
+        "A": "6 forgets that the last router decrements to 0 and drops the packet instead of sending it.",
+        "B": "3 counts only the trips from A to B, not the trips back.",
+        "C": "Correct: the packet crosses 5 times and B discards it when TTL reaches 0.",
+        "D": "TTL guarantees the packet dies; it cannot loop forever."
+      },
+      "topic": "Routing protocols"
+    },
+    {
+      "id": "s07-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A router uses reverse path forwarding (RPF) for broadcast and multicast. Its shortest route back to source S is through interface 1. A packet from S arrives on interface 3. What does the router do?",
+      "options": {
+        "A": "Forwards it on all interfaces except interface 3 where it arrived",
+        "B": "Sends it back out of interface 1 so it travels towards S instead",
+        "C": "Forwards it, after updating its route to S to use interface 3",
+        "D": "Drops it, because it did not arrive on the interface towards S"
+      },
+      "answer": "D",
+      "explanation": "RPF accepts and forwards a broadcast or multicast packet only if it came in on the interface the router itself would use to reach the source. That copy took the shortest path from S. A copy arriving on another interface (here 3) is a duplicate on a longer path, so it is dropped. This stops endless flooding loops.",
+      "why": {
+        "A": "That would be plain flooding, which RPF exists to avoid for packets failing the check.",
+        "B": "RPF never sends packets back towards the source.",
+        "C": "RPF uses the unicast routing table as it is; one arriving packet does not change routes.",
+        "D": "Correct: the RPF check fails on interface 3, so the duplicate is dropped."
+      },
+      "topic": "Routing protocols"
+    }
+  ]
+}

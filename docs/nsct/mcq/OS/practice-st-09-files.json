@@ -1,0 +1,1456 @@
+{
+  "course": "OS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s09-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In a UNIX file system, which structure stores a file's permissions, size, timestamps and data-block pointers, but NOT the file's name?",
+      "options": {
+        "A": "The file's inode",
+        "B": "The directory entry",
+        "C": "The superblock",
+        "D": "The boot control block"
+      },
+      "answer": "A",
+      "explanation": "UNIX splits a file's information in two. The directory entry holds only the name and the inode number. The inode (the UNIX file control block) holds everything else: owner, permissions, size, dates and the pointers to the data blocks. That split is what makes hard links possible: two names can point to one inode.",
+      "why": {
+        "A": "Correct: the inode holds all metadata except the name.",
+        "B": "The directory entry is the one place the name IS kept, with the inode number.",
+        "C": "The superblock describes the whole volume (block count, free count), not one file.",
+        "D": "The boot control block only holds what is needed to boot an OS from the volume."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which on-disk structure records the total number of blocks, the block size and the free-block count for a whole volume?",
+      "options": {
+        "A": "The file control block (inode)",
+        "B": "The volume control block (superblock)",
+        "C": "The boot control block",
+        "D": "The system-wide open-file table"
+      },
+      "answer": "B",
+      "explanation": "There is one volume control block per file system; UNIX calls it the superblock and NTFS keeps it in the master file table. It describes the volume as a whole: how many blocks, how big each block is and how many are free. Per-file details live in each file's FCB or inode instead.",
+      "why": {
+        "A": "An inode describes one file, not the whole volume.",
+        "B": "Correct: the superblock describes the whole volume.",
+        "C": "The boot control block holds boot code, not block counts.",
+        "D": "The open-file table is an in-memory structure for open files, not an on-disk volume record."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Under contiguous allocation a file starts at disk block 19 and has length 6. Which disk block holds logical block 4 (logical blocks are counted from 0)?",
+      "options": {
+        "A": "22",
+        "B": "24",
+        "C": "23",
+        "D": "25"
+      },
+      "answer": "C",
+      "explanation": "With contiguous allocation the address is simply start + logical block number. The file occupies blocks 19, 20, 21, 22, 23, 24. Logical block 4 is 19 + 4 = 23. This one addition is why contiguous allocation gives fast direct access.",
+      "why": {
+        "A": "22 treats logical block 4 as the fourth block counted from 1.",
+        "B": "24 is the file's last block (logical block 5).",
+        "C": "Correct: 19 + 4 = 23.",
+        "D": "25 is start + length, the first block AFTER the file."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? It shows how the file pointer moves on read and seek.",
+      "code": "with open(\"data.txt\", \"w\") as f:\n    f.write(\"ABCDEFGHIJ\")\nwith open(\"data.txt\") as f:\n    f.read(3)\n    f.seek(6)\n    print(f.read(2), f.tell())",
+      "lang": "python",
+      "options": {
+        "A": "DE 5",
+        "B": "J 10",
+        "C": "GH 6",
+        "D": "GH 8"
+      },
+      "answer": "D",
+      "explanation": "After read(3) the file pointer is at offset 3. seek(6) moves it to absolute offset 6 (seek with one argument counts from the start, not from the current position). read(2) returns the characters at offsets 6 and 7, which are G and H, and leaves the pointer at 8, so tell() gives 8.",
+      "why": {
+        "A": "DE 5 ignores the seek and keeps reading sequentially from offset 3.",
+        "B": "J 10 treats seek(6) as relative to the current position (3 + 6 = 9).",
+        "C": "GH 6 forgets that read(2) also advances the pointer after the seek.",
+        "D": "Correct: seek(6) jumps to G; reading 2 characters leaves the pointer at 8."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A large student file must find the record for a given roll-number key quickly, without scanning records one by one and without knowing the record's position in advance. Which access method fits?",
+      "options": {
+        "A": "Indexed access",
+        "B": "Sequential access",
+        "C": "Direct access by record number",
+        "D": "Contiguous allocation"
+      },
+      "answer": "A",
+      "explanation": "The program knows a key, not a position. Indexed access keeps an index that maps each key to a record position; the program looks the key up in the index and then jumps straight there with direct access. Plain direct access needs the record number already, and sequential access reads everything before it.",
+      "why": {
+        "A": "Correct: the index turns the key into a position, then a direct read fetches it.",
+        "B": "Sequential access reads every record before the wanted one, which is slow.",
+        "C": "Direct access needs the record number; here only the key is known.",
+        "D": "Contiguous allocation is how blocks are placed on disk, not an access method."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "On an old server every user has a separate directory, so two users can both own notes.txt, but nobody can create subdirectories or share a file. Which directory structure is this?",
+      "options": {
+        "A": "Single-level directory",
+        "B": "Two-level directory",
+        "C": "Tree-structured directory",
+        "D": "Acyclic-graph directory"
+      },
+      "answer": "B",
+      "explanation": "A two-level structure has a master directory with one user directory under it per user. This fixes the naming clash of a single-level directory, but the user directories cannot hold subdirectories and there is no sharing. Trees add subdirectories; acyclic graphs add sharing through links.",
+      "why": {
+        "A": "Single-level would forbid two users from both having notes.txt.",
+        "B": "Correct: one directory per user, with no subdirectories and no sharing.",
+        "C": "A tree structure allows subdirectories, which this server does not.",
+        "D": "An acyclic graph allows sharing through links, which this server does not."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which directory structure may need garbage collection to reclaim space, because a deleted subtree can still be reachable only from itself?",
+      "options": {
+        "A": "Acyclic-graph directory",
+        "B": "Tree-structured directory",
+        "C": "General-graph directory",
+        "D": "Two-level directory"
+      },
+      "answer": "C",
+      "explanation": "A general graph allows cycles. If a directory refers back to one of its ancestors, deleting it from its parent can leave a loop of directories whose reference counts never reach 0, even though no path from the root reaches them. Garbage collection walks from the root, marks what is reachable and frees the rest.",
+      "why": {
+        "A": "Acyclic graphs have no cycles, so reference counts alone are enough.",
+        "B": "A tree has exactly one path to each node and needs no garbage collection.",
+        "C": "Correct: cycles can keep unreachable directories alive, so garbage collection is needed.",
+        "D": "A two-level directory has no links or cycles at all."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "The current directory is /home/ali/projects. Which file does the relative path ../notes.txt name?",
+      "options": {
+        "A": "/home/notes.txt",
+        "B": "/home/ali/projects/notes.txt",
+        "C": "/notes.txt",
+        "D": "/home/ali/notes.txt"
+      },
+      "answer": "D",
+      "explanation": "A relative path starts from the current directory. '..' means the parent of the current directory: the parent of /home/ali/projects is /home/ali. Then notes.txt is looked up there, giving /home/ali/notes.txt.",
+      "why": {
+        "A": "/home/notes.txt goes up two levels; one .. goes up only one.",
+        "B": "This ignores the .. and stays in the current directory.",
+        "C": "/notes.txt treats the relative path as if it started at the root.",
+        "D": "Correct: .. goes up one level to /home/ali."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A UNIX file shows the permission string rw-r-----. What is its octal mode?",
+      "options": {
+        "A": "640",
+        "B": "644",
+        "C": "460",
+        "D": "750"
+      },
+      "answer": "A",
+      "explanation": "Split the string into owner, group and others, and add r = 4, w = 2, x = 1 in each part. Owner rw- = 4 + 2 = 6. Group r-- = 4. Others --- = 0. So the mode is 640.",
+      "why": {
+        "A": "Correct: 6 for rw-, 4 for r--, 0 for ---.",
+        "B": "644 would give others read (r--), but the last part is ---.",
+        "C": "460 puts the group value before the owner; the order is owner, group, others.",
+        "D": "750 would mean rwx for the owner and r-x for the group."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Which permission string does the command chmod 751 run.sh give the file?",
+      "options": {
+        "A": "rwxr-xr-x",
+        "B": "rwxr-x--x",
+        "C": "rwxrw---x",
+        "D": "--xr-xrwx"
+      },
+      "answer": "B",
+      "explanation": "Each digit is one class: owner, group, others. 7 = 4 + 2 + 1 = rwx. 5 = 4 + 1 = r-x. 1 = --x. Putting them together gives rwxr-x--x: the owner can do everything, the group can read and run, and others can only run the file.",
+      "why": {
+        "A": "rwxr-xr-x is 755; the last digit 1 gives others execute only.",
+        "B": "Correct: 7 = rwx, 5 = r-x, 1 = --x.",
+        "C": "5 is r + x (4 + 1), not r + w; rw- would be 6.",
+        "D": "This reads the digits from right to left; the first digit is the owner's."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A log file has grown to 2 GB. An admin TRUNCATES it instead of deleting it. What is the result?",
+      "options": {
+        "A": "The file, its name and its directory entry are all removed from disk",
+        "B": "Its contents stay but its size attribute is reset to 0 bytes only",
+        "C": "Its data blocks are freed but the file, its name and its attributes remain",
+        "D": "Its data is compressed so the file keeps its contents in less space"
+      },
+      "answer": "C",
+      "explanation": "Truncate erases a file's contents and sets its length to 0, but keeps the file itself: its name, owner, permissions and other attributes stay. Delete removes the directory entry and, once nothing refers to the file, frees the inode and blocks. Truncating is handy for log files that programs keep open.",
+      "why": {
+        "A": "Removing the name and directory entry is what delete does.",
+        "B": "Truncate really frees the data; it does not just change the size field.",
+        "C": "Correct: truncate empties the file but keeps the file and its attributes.",
+        "D": "Truncate is not compression; the old contents are gone."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Why must a program call open() before it can read() a file many times?",
+      "options": {
+        "A": "open() copies the whole file into RAM so that every later read() is served from memory",
+        "B": "open() locks the file so no other process can read it until close() is called",
+        "C": "open() moves the file's blocks next to each other so later reads become sequential",
+        "D": "open() searches the directory once and caches the file's FCB in the open-file table"
+      },
+      "answer": "D",
+      "explanation": "Searching directories on disk is slow. open() does the search once, copies the file's control block into the open-file table and returns a handle (file descriptor). Each read() then uses the handle and the cached FCB, plus the per-process file pointer, with no new directory search. close() removes the entry.",
+      "why": {
+        "A": "open() does not load the whole file; data blocks are read when needed.",
+        "B": "Normal open() does not lock out other readers; many processes can open one file.",
+        "C": "open() never rearranges blocks on disk; that would be defragmentation.",
+        "D": "Correct: one directory search, then reads use the cached entry."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A USB drive is plugged into a Linux PC and its files appear under /media/usb. What has the OS done?",
+      "options": {
+        "A": "Mounted the drive's file system at a mount point",
+        "B": "Formatted the drive with a new file system",
+        "C": "Copied the drive's files into the home directory",
+        "D": "Created a hard link from the drive to /media"
+      },
+      "answer": "A",
+      "explanation": "Mounting attaches a file system to the existing directory tree at a mount point, here /media/usb. After that, paths under /media/usb lead into the drive's own file system. Nothing is copied or formatted; unmounting detaches it again.",
+      "why": {
+        "A": "Correct: the file system is attached at the mount point /media/usb.",
+        "B": "Formatting would erase the drive; mounting keeps its files.",
+        "C": "Nothing is copied; the files are read from the drive itself.",
+        "D": "Hard links cannot cross file systems, and mounting is not a link."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which allocation method suffers from EXTERNAL fragmentation, so that free space may be split into gaps too small for a new file?",
+      "options": {
+        "A": "Linked allocation",
+        "B": "Contiguous allocation",
+        "C": "Indexed allocation",
+        "D": "FAT-based allocation"
+      },
+      "answer": "B",
+      "explanation": "Contiguous allocation needs one unbroken run of free blocks for each file. As files are created and deleted, free space breaks into scattered holes; a new file may not fit in any single hole even when the total free space is enough. Linked, FAT and indexed schemes can use any free block, so they have no external fragmentation.",
+      "why": {
+        "A": "Linked allocation can use any free block anywhere, so no external fragmentation.",
+        "B": "Correct: each file needs one unbroken run, so the holes between files go to waste.",
+        "C": "Indexed allocation lists any blocks in its index block, so no external fragmentation.",
+        "D": "FAT is linked allocation with the pointers in a table; it uses any free block."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which statement about plain linked allocation (each block stores a pointer to the next) is TRUE?",
+      "options": {
+        "A": "The directory stores the address of every block, so any block is one read away",
+        "B": "Files must declare their final size at creation, because chains cannot grow",
+        "C": "To reach block n the OS must follow the chain from the file's first block",
+        "D": "Losing one pointer loses only that block; the rest of the file is still found"
+      },
+      "answer": "C",
+      "explanation": "The directory stores only the first (and last) block. Each block names the next one, so reaching block n means reading all the blocks before it. Files grow easily by adding a block at the end, but a damaged pointer cuts the chain and everything after it is lost.",
+      "why": {
+        "A": "Storing every address is indexed allocation; linked keeps only the first and last.",
+        "B": "Linked chains grow easily; knowing the size in advance is a contiguous problem.",
+        "C": "Correct: the chain must be followed from the start, so direct access is slow.",
+        "D": "A broken pointer loses every block after it, not just one block."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In a FAT (File Allocation Table) file system, where are the 'next block' pointers of each file kept?",
+      "options": {
+        "A": "At the end of every data block",
+        "B": "In the inode's indirect blocks",
+        "C": "In each file's directory entry",
+        "D": "In one table at the start of the volume"
+      },
+      "answer": "D",
+      "explanation": "FAT is linked allocation with the pointers moved out of the data blocks into one table near the start of the volume. Entry i holds the number of the block that follows block i in its file (or an end-of-file mark). The table can be cached in memory, so finding block n means following entries in RAM instead of reading every data block.",
+      "why": {
+        "A": "Pointers inside each data block is plain linked allocation, not FAT.",
+        "B": "Inodes and indirect blocks belong to UNIX indexed allocation.",
+        "C": "The directory entry stores only the first block number.",
+        "D": "Correct: all next-block pointers sit in one table near the start."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Disk blocks are 2 KB and a block pointer is 4 bytes. How many pointers fit in one index block?",
+      "options": {
+        "A": "512",
+        "B": "1024",
+        "C": "256",
+        "D": "2048"
+      },
+      "answer": "A",
+      "explanation": "Pointers per index block = block size / pointer size. 2 KB = 2048 bytes, and 2048 / 4 = 512. A full index block can therefore point to 512 data blocks.",
+      "why": {
+        "A": "Correct: 2048 / 4 = 512.",
+        "B": "1024 is the answer for 4 KB blocks, which the chapter example uses.",
+        "C": "256 is the answer for 1 KB blocks.",
+        "D": "2048 is the block size in bytes, before dividing by the pointer size."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "An ext4 server loses power in the middle of a file update. Why does it come back up much faster than an old file system without a journal?",
+      "options": {
+        "A": "It never writes metadata to disk, so there is nothing to repair after a crash",
+        "B": "It replays the short journal instead of checking every block on the disk",
+        "C": "It keeps a full second copy of the disk and simply switches over to that copy",
+        "D": "It skips all checks and trusts whatever happens to be on the disk at that moment"
+      },
+      "answer": "B",
+      "explanation": "A journaling file system first writes the planned change to a log, then applies it. After a crash it only reads the journal: changes that were fully logged are replayed, unfinished ones are dropped. A non-journaling system must run fsck over the whole disk to find inconsistencies, which can take hours on a large volume.",
+      "why": {
+        "A": "Metadata is written to disk; the journal just records it first.",
+        "B": "Correct: replaying a small log is fast; a full fsck scans everything.",
+        "C": "A full second copy is mirroring (RAID 1), not journaling.",
+        "D": "Skipping checks would leave inconsistencies; the journal is what makes recovery safe."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "Copying a 6 GB video to a USB stick fails with 'file too large', even though the stick has 20 GB free. Which file system is the stick most likely using?",
+      "options": {
+        "A": "NTFS",
+        "B": "exFAT",
+        "C": "FAT32",
+        "D": "ext4"
+      },
+      "answer": "C",
+      "explanation": "FAT32 stores a file's size in a 32-bit field, so a single file can be at most 4 GB (minus one byte). Free space does not matter; the 6 GB file simply cannot be described. exFAT, NTFS and ext4 all allow far larger files, so reformatting the stick as exFAT is the usual fix.",
+      "why": {
+        "A": "NTFS supports files far larger than 6 GB.",
+        "B": "exFAT was designed for flash drives precisely to remove the 4 GB limit.",
+        "C": "Correct: FAT32 caps a single file at 4 GB.",
+        "D": "ext4 supports files of many terabytes."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In the layered file-system design, which layer manages metadata such as the directory structure and file control blocks, and checks protection?",
+      "options": {
+        "A": "The file-organisation module",
+        "B": "The basic file system",
+        "C": "The I/O control layer",
+        "D": "The logical file system"
+      },
+      "answer": "D",
+      "explanation": "From top to bottom the layers are: application programs, logical file system, file-organisation module, basic file system, I/O control (device drivers), devices. The logical file system handles names, directories, FCBs and protection. The file-organisation module maps logical blocks to physical blocks and tracks free space; the basic file system issues generic block reads and writes; I/O control drives the hardware.",
+      "why": {
+        "A": "The file-organisation module maps logical to physical blocks and tracks free space.",
+        "B": "The basic file system issues generic block reads and writes and manages buffers.",
+        "C": "I/O control is the device-driver layer that talks to the hardware.",
+        "D": "Correct: the logical file system owns directories, FCBs and protection."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An inode has 12 direct pointers, 1 single-indirect and 1 double-indirect pointer (no triple). Blocks are 1 KB and pointers are 4 bytes. What is the maximum file size?",
+      "options": {
+        "A": "65,804 KB",
+        "B": "65,792 KB",
+        "C": "65,548 KB",
+        "D": "1,049,612 KB"
+      },
+      "answer": "A",
+      "explanation": "Pointers per block = 1024 / 4 = 256. Direct: 12 x 1 KB = 12 KB. Single indirect: 256 x 1 KB = 256 KB. Double indirect: 256 x 256 x 1 KB = 65,536 KB. Total = 12 + 256 + 65,536 = 65,804 KB (about 64 MB).",
+      "why": {
+        "A": "Correct: 12 + 256 + 65,536 = 65,804 KB.",
+        "B": "65,792 KB adds the indirect parts but forgets the 12 KB of direct blocks.",
+        "C": "65,548 KB forgets the 256 KB reached through the single-indirect block.",
+        "D": "1,049,612 KB uses 1024 pointers per block, which is right only for 4 KB blocks."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Blocks are 4 KB but block pointers are 8 bytes (64-bit). How much file data can the double-indirect pointer of an inode reach?",
+      "options": {
+        "A": "4 GB",
+        "B": "1 GB",
+        "C": "2 MB",
+        "D": "512 GB"
+      },
+      "answer": "B",
+      "explanation": "Pointers per block = 4096 / 8 = 512. The double-indirect pointer reaches 512 index blocks of 512 pointers each: 512 x 512 = 262,144 data blocks. 262,144 x 4 KB = 1,048,576 KB = 1 GB.",
+      "why": {
+        "A": "4 GB is the chapter answer for 4-byte pointers (1024 per block).",
+        "B": "Correct: 512 x 512 x 4 KB = 1 GB.",
+        "C": "2 MB is the single-indirect region: 512 x 4 KB.",
+        "D": "512 GB is the triple-indirect region: 512 x 512 x 512 x 4 KB."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Using the chapter's inode (12 direct pointers, 4 KB blocks, 4-byte pointers), which pointer leads to the block that holds byte 5,000,000 of a file?",
+      "options": {
+        "A": "The single-indirect pointer",
+        "B": "One of the 12 direct pointers",
+        "C": "The double-indirect pointer",
+        "D": "The triple-indirect pointer"
+      },
+      "answer": "C",
+      "explanation": "Byte 5,000,000 is in logical block 5,000,000 / 4096 = 1220 (integer part). Blocks 0 to 11 are direct. The single-indirect block covers the next 1024 blocks, 12 to 1035. Block 1220 is past 1035, so it is reached through the double-indirect pointer, which covers blocks 1036 up to 1036 + 1024 x 1024 - 1.",
+      "why": {
+        "A": "Single indirect stops at logical block 1035 (about 4.05 MB into the file).",
+        "B": "Direct pointers cover only the first 48 KB of the file.",
+        "C": "Correct: block 1220 is beyond 1035, the last single-indirect block.",
+        "D": "Triple indirect starts only after about 4 GB of data."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "The inode is already in memory and nothing else is cached. How many disk reads does it take to read ONE data block that is reached through the double-indirect pointer?",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "1",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "Follow the path: (1) read the double-indirect block to find the right single-indirect block, (2) read that single-indirect block to find the data block's address, (3) read the data block. That is 3 reads. A direct block needs 1 read and a single-indirect block needs 2.",
+      "why": {
+        "A": "2 reads is the cost for a block under the single-indirect pointer.",
+        "B": "4 reads would also count the inode, but it is already in memory.",
+        "C": "1 read is the cost only for blocks under a direct pointer.",
+        "D": "Correct: two index blocks plus the data block make 3 reads."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "The directory entry is in memory and nothing is cached. How many disk reads are needed to read the 10th block of a file under linked allocation, and under contiguous allocation?",
+      "options": {
+        "A": "10 reads with linked, 1 read with contiguous",
+        "B": "9 reads with linked, 1 read with contiguous",
+        "C": "10 reads with linked, 10 reads with contiguous",
+        "D": "1 read with linked, 10 reads with contiguous"
+      },
+      "answer": "A",
+      "explanation": "Linked: the address of block 10 is stored only inside block 9, whose address is inside block 8, and so on. The OS must read blocks 1 to 9 to follow the chain and then block 10 itself: 10 reads. Contiguous: the address is start + 9, computed in memory, so 1 read.",
+      "why": {
+        "A": "Correct: linked follows 9 pointers then reads block 10; contiguous computes the address.",
+        "B": "9 counts the pointers followed but forgets to read the 10th block itself.",
+        "C": "Contiguous allocation computes the address directly; it needs no chain.",
+        "D": "This swaps the two methods: linked is the slow one for direct access."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Linked allocation uses 1 KB blocks, and each block gives 4 bytes to the next-block pointer. How many blocks does a 3,070-byte file need?",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "5",
+        "D": "2"
+      },
+      "answer": "B",
+      "explanation": "Each block holds 1024 - 4 = 1020 bytes of data. Three blocks hold 3 x 1020 = 3,060 bytes, which is 10 bytes short of 3,070. So a fourth block is needed. Without the pointers, 3 blocks (3,072 bytes) would have been enough: the pointer overhead costs a whole block here.",
+      "why": {
+        "A": "3 blocks would work only if each block held the full 1024 bytes of data.",
+        "B": "Correct: 1020 data bytes per block, so 3,070 bytes need 4 blocks.",
+        "C": "5 blocks is one more than needed; 4 x 1020 = 4,080 bytes already fits.",
+        "D": "2 blocks hold only 2,040 bytes of data."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 10,000-byte file is stored in 4 KB (4096-byte) blocks. How many bytes are lost to internal fragmentation in its last block?",
+      "options": {
+        "A": "1,808 bytes",
+        "B": "6,384 bytes",
+        "C": "2,288 bytes",
+        "D": "2,000 bytes"
+      },
+      "answer": "C",
+      "explanation": "Blocks needed = ceiling(10,000 / 4096) = 3, giving 3 x 4096 = 12,288 bytes of space. Wasted = 12,288 - 10,000 = 2,288 bytes. The last block holds only 10,000 - 8,192 = 1,808 bytes of data, so 4096 - 1,808 = 2,288 bytes of it is unused.",
+      "why": {
+        "A": "1,808 bytes is the data that IS stored in the last block, not the waste.",
+        "B": "6,384 bytes assumes 4 blocks (16,384 bytes) are given to the file.",
+        "C": "Correct: 12,288 - 10,000 = 2,288 bytes unused.",
+        "D": "2,000 bytes treats a block as 4,000 bytes (1 KB = 1000); blocks here are 4096 bytes."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 256 GB disk uses 4 KB blocks and a bit vector (one bit per block) for free-space management. How large is the bitmap?",
+      "options": {
+        "A": "64 MB",
+        "B": "32 MB",
+        "C": "2 MB",
+        "D": "8 MB"
+      },
+      "answer": "D",
+      "explanation": "Number of blocks = 256 GB / 4 KB = 2^38 / 2^12 = 2^26 blocks. One bit each gives 2^26 bits. Divide by 8 to get bytes: 2^23 bytes = 8 MB.",
+      "why": {
+        "A": "64 MB is the block count read as bytes; each block needs one bit, not one byte.",
+        "B": "32 MB is the chapter's answer for a 1 TB disk, four times larger.",
+        "C": "2 MB divides by 32 instead of 8, as if 4 blocks shared one bit.",
+        "D": "Correct: 2^26 bits / 8 = 2^23 bytes = 8 MB."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "The free blocks of a small disk are 3, 4, 5, 6, 10, 11 and 20. What does the COUNTING method store?",
+      "options": {
+        "A": "(3, 4), (10, 2), (20, 1)",
+        "B": "(3, 6), (10, 11), (20, 20)",
+        "C": "(3, 4), (10, 2)",
+        "D": "(4, 3), (2, 10), (1, 20)"
+      },
+      "answer": "A",
+      "explanation": "Counting stores one pair per run of consecutive free blocks: (first free block, number of blocks in the run). The runs are 3-6 (4 blocks), 10-11 (2 blocks) and 20 alone (1 block), giving (3, 4), (10, 2), (20, 1).",
+      "why": {
+        "A": "Correct: each pair is (first block, count) for one run.",
+        "B": "(3, 6) style pairs give the last block, not the count of blocks.",
+        "C": "A single free block still forms a run, so (20, 1) must be stored.",
+        "D": "This writes each pair as (count, first block), the wrong order."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Blocks 0-9 have the free-space bitmap 0001100111, where 1 means FREE. A first-fit search needs 3 consecutive free blocks. At which block does the chosen run start?",
+      "options": {
+        "A": "3",
+        "B": "7",
+        "C": "0",
+        "D": "8"
+      },
+      "answer": "B",
+      "explanation": "Read the bits by position: blocks 3 and 4 are free (a run of only 2), blocks 7, 8 and 9 are free (a run of 3). The first run long enough starts at block 7. Blocks 0, 1, 2 are allocated, because 0 means allocated in this bitmap.",
+      "why": {
+        "A": "Block 3 starts a free run of only 2 blocks (3 and 4).",
+        "B": "Correct: blocks 7, 8, 9 form the first free run of length 3.",
+        "C": "Blocks 0-2 are 0s, which this bitmap uses for ALLOCATED blocks.",
+        "D": "8 counts block positions from 1 instead of from 0."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A file's directory entry says it starts at block 5. The FAT entries are: FAT[2] = EOF, FAT[3] = 7, FAT[5] = 9, FAT[7] = EOF, FAT[9] = 2. In what order are the file's blocks read?",
+      "options": {
+        "A": "2, 5, 9",
+        "B": "5, 9",
+        "C": "5, 9, 2",
+        "D": "5, 9, 2, 3, 7"
+      },
+      "answer": "C",
+      "explanation": "Start at the block named in the directory entry and keep looking up FAT[current]. FAT[5] = 9, so block 9 is next. FAT[9] = 2, so block 2 follows. FAT[2] = EOF, so block 2 is the last block. The file is 5, 9, 2. Blocks 3 and 7 belong to some other file.",
+      "why": {
+        "A": "Sorting by block number ignores the chain; the file's order is set by the FAT.",
+        "B": "Block 2 holds data too; EOF in FAT[2] means it is the LAST block, not excluded.",
+        "C": "Correct: 5, then FAT[5] = 9, then FAT[9] = 2, which is marked EOF.",
+        "D": "Blocks 3 and 7 form a separate chain that no entry of this file points to."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 2 GB volume uses 4 KB clusters and a FAT with one 4-byte entry per cluster. How big is the FAT?",
+      "options": {
+        "A": "512 KB",
+        "B": "1 MB",
+        "C": "8 MB",
+        "D": "2 MB"
+      },
+      "answer": "D",
+      "explanation": "Clusters = 2 GB / 4 KB = 2^31 / 2^12 = 2^19 = 524,288. Each needs a 4-byte entry: 524,288 x 4 = 2,097,152 bytes = 2 MB. Because the whole table must be scanned and cached, big volumes with small clusters give big FATs.",
+      "why": {
+        "A": "512 KB counts the entries but forgets that each takes 4 bytes.",
+        "B": "1 MB would be right for 2-byte (16-bit) entries.",
+        "C": "8 MB would need 1 KB clusters or 16-byte entries.",
+        "D": "Correct: 524,288 entries x 4 bytes = 2 MB."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "deploy.sh must be readable, writable and runnable by its owner, readable and runnable by its group, and give nothing to anyone else. Which chmod command sets this?",
+      "options": {
+        "A": "chmod 750 deploy.sh",
+        "B": "chmod 755 deploy.sh",
+        "C": "chmod 570 deploy.sh",
+        "D": "chmod 740 deploy.sh"
+      },
+      "answer": "A",
+      "explanation": "Owner rwx = 4 + 2 + 1 = 7. Group r-x = 4 + 1 = 5. Others --- = 0. So the mode is 750. Giving others no rights at all follows least privilege for a deployment script.",
+      "why": {
+        "A": "Correct: 7 for rwx, 5 for r-x, 0 for nothing.",
+        "B": "755 also lets others read and run the script.",
+        "C": "570 swaps the owner and group digits.",
+        "D": "740 gives the group read only, so the group cannot run the script."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "report.txt has mode 640, owner ali, group staff. sara is in staff; omar is not. What can each of them do with the file?",
+      "options": {
+        "A": "sara can read and write; omar can read only",
+        "B": "sara can read but not write; omar can do nothing",
+        "C": "sara can do nothing; omar can read but not write",
+        "D": "both can read it, and neither of them can write it"
+      },
+      "answer": "B",
+      "explanation": "640 means owner rw- (6), group r-- (4), others --- (0). sara is not the owner but is in the group, so the group bits apply: read only. omar is neither owner nor in the group, so the others bits apply: no access.",
+      "why": {
+        "A": "Write (w) is only in the owner's digit 6; the group digit 4 is read only.",
+        "B": "Correct: sara gets the group's r--, omar gets the others' ---.",
+        "C": "This swaps the group and others digits.",
+        "D": "Others have 0, so omar cannot even read."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print on Linux? (os.link creates a hard link.)",
+      "code": "import os\nopen(\"a.txt\", \"w\").write(\"hello\")\nos.link(\"a.txt\", \"b.txt\")\nos.link(\"a.txt\", \"c.txt\")\nos.remove(\"a.txt\")\nprint(os.stat(\"b.txt\").st_nlink, open(\"c.txt\").read())",
+      "lang": "python",
+      "options": {
+        "A": "3 hello",
+        "B": "1 hello",
+        "C": "2 hello",
+        "D": "0 (data deleted)"
+      },
+      "answer": "C",
+      "explanation": "A hard link is another name for the same inode. After the two os.link calls the inode has 3 names, so its link count is 3. os.remove deletes only the name a.txt and drops the count to 2. The data is freed only when the count reaches 0, so c.txt still reads hello.",
+      "why": {
+        "A": "Removing a name does lower the link count; 3 ignores the os.remove.",
+        "B": "Only one of the three names was removed, so the count is 2, not 1.",
+        "C": "Correct: three names minus one removed leaves a link count of 2, data intact.",
+        "D": "The data survives because b.txt and c.txt still point to the inode."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print on Linux? (os.symlink creates a symbolic link.)",
+      "code": "import os\nopen(\"t.txt\", \"w\").write(\"data\")\nos.symlink(\"t.txt\", \"s.txt\")\nos.remove(\"t.txt\")\nprint(os.path.islink(\"s.txt\"), os.path.exists(\"s.txt\"))",
+      "lang": "python",
+      "options": {
+        "A": "False False",
+        "B": "True True",
+        "C": "False True",
+        "D": "True False"
+      },
+      "answer": "D",
+      "explanation": "A symbolic link is a small file that stores the target's PATH. Deleting t.txt does not touch the link, so s.txt is still a symlink and islink is True. But os.path.exists follows the link, finds no t.txt and returns False: the link is now dangling (broken).",
+      "why": {
+        "A": "Deleting the target does not delete the link file itself.",
+        "B": "exists() follows the link, and the target is gone, so it is False.",
+        "C": "Both parts are reversed: the link exists, its target does not.",
+        "D": "Correct: the link file remains, but the path it holds leads nowhere."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A file holds fixed-size 128-byte records numbered from 0. To read record 52 with direct access, at which byte offset must the OS start?",
+      "options": {
+        "A": "6,656",
+        "B": "6,528",
+        "C": "6,784",
+        "D": "52"
+      },
+      "answer": "A",
+      "explanation": "With fixed-size records, offset = record number x record size. Records 0 to 51 come before record 52, which is 52 x 128 = 6,656 bytes. The OS seeks to byte 6,656 and reads 128 bytes. This simple multiplication is what makes direct access possible.",
+      "why": {
+        "A": "Correct: 52 x 128 = 6,656.",
+        "B": "6,528 = 51 x 128, which treats the records as numbered from 1.",
+        "C": "6,784 = 53 x 128, the offset of the record AFTER record 52.",
+        "D": "The OS seeks in bytes; it must convert the record number to a byte offset."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A video archive is written once to a disc and then only read; every file's size is known when the disc is written. Which allocation method suits it best?",
+      "options": {
+        "A": "Linked allocation",
+        "B": "Contiguous allocation",
+        "C": "Indexed allocation",
+        "D": "FAT-based allocation"
+      },
+      "answer": "B",
+      "explanation": "The usual weaknesses of contiguous allocation are growth and external fragmentation, and neither happens here: sizes are known and nothing is deleted or appended. What remains are its strengths: the fastest sequential reads (no seeks between blocks) and one-step direct access. CD and DVD file systems use contiguous files for this reason.",
+      "why": {
+        "A": "Linked allocation adds pointer overhead and slow seeking for no benefit here.",
+        "B": "Correct: no growth or deletion, so contiguous gives the fastest reads.",
+        "C": "Indexed allocation adds an index block per file that this case does not need.",
+        "D": "A FAT is useful for growing files; here it is only extra table lookups."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A database file grows unpredictably and needs fast random access to any of its blocks. Which allocation method fits best?",
+      "options": {
+        "A": "Contiguous allocation",
+        "B": "Linked allocation",
+        "C": "Indexed allocation",
+        "D": "A single-level directory"
+      },
+      "answer": "C",
+      "explanation": "Indexed allocation keeps all block addresses in an index block, so block n is found with one lookup (random access), and new blocks can be taken from anywhere on disk (easy growth, no external fragmentation). Contiguous fails on growth; linked fails on random access.",
+      "why": {
+        "A": "Contiguous files are hard to grow without moving them.",
+        "B": "Linked allocation must walk the chain to reach block n.",
+        "C": "Correct: an index block gives random access and lets the file grow anywhere.",
+        "D": "A directory structure is about naming, not about placing blocks."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A server takes a full backup on Sunday and incremental backups Monday to Thursday. The disk fails on Friday morning. What must be restored?",
+      "options": {
+        "A": "Sunday's full backup, then only Thursday's backup, which holds all changes",
+        "B": "Only Thursday's incremental backup, since it is the newest copy available",
+        "C": "Only Sunday's full backup, because incrementals cannot be restored alone",
+        "D": "Sunday's full backup, then Monday, Tuesday, Wednesday and Thursday in order"
+      },
+      "answer": "D",
+      "explanation": "An incremental backup stores only what changed since the PREVIOUS backup of any kind. Monday's holds Monday's changes, Tuesday's holds Tuesday's, and so on. To rebuild Thursday night's state you restore the full backup and then every incremental in order. Restoring the full plus only the last one is the rule for differential backups.",
+      "why": {
+        "A": "Full plus the latest one works for differential backups, not incremental.",
+        "B": "An incremental alone holds only one day's changes, not the whole disk.",
+        "C": "The full backup alone would lose all of Monday to Thursday's changes.",
+        "D": "Correct: each incremental holds one day's changes, so all are needed in order."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "An inode has 10 direct pointers plus single, double and triple indirect pointers. Blocks are 1 KB and pointers are 4 bytes. What is the maximum file size?",
+      "options": {
+        "A": "16,843,018 KB",
+        "B": "16,843,020 KB",
+        "C": "16,777,226 KB",
+        "D": "65,802 KB"
+      },
+      "answer": "A",
+      "explanation": "Pointers per block = 1024 / 4 = 256. Direct: 10 x 1 KB = 10 KB. Single: 256 KB. Double: 256^2 = 65,536 KB. Triple: 256^3 = 16,777,216 KB. Total = 10 + 256 + 65,536 + 16,777,216 = 16,843,018 KB, a little over 16 GB.",
+      "why": {
+        "A": "Correct: 10 + 256 + 65,536 + 16,777,216 = 16,843,018 KB.",
+        "B": "16,843,020 KB uses 12 direct pointers, the chapter's number, not this inode's 10.",
+        "C": "16,777,226 KB adds only the direct and triple parts and skips single and double.",
+        "D": "65,802 KB leaves out the triple-indirect region, which is by far the largest."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Using the chapter's inode (12 direct pointers, 4 KB blocks), which pointer leads to byte 49,000 of a file? Take care with what '48 KB' means.",
+      "options": {
+        "A": "The single-indirect pointer (its first entry)",
+        "B": "The last direct pointer (logical block 11)",
+        "C": "The first direct pointer (logical block 0)",
+        "D": "The double-indirect pointer (its first entry)"
+      },
+      "answer": "B",
+      "explanation": "Logical block = 49,000 / 4096 = 11 (integer part), and blocks 0 to 11 are direct. The direct region ends at 12 x 4096 = 49,152 bytes, not 48,000. Since 49,000 < 49,152, the byte is still in the last direct block. Treating 48 KB as 48,000 bytes would wrongly send it to the single-indirect block.",
+      "why": {
+        "A": "This treats 48 KB as 48,000 bytes; 48 KB is really 49,152 bytes.",
+        "B": "Correct: 49,000 / 4096 = 11, the last of the 12 direct blocks.",
+        "C": "Block 0 holds only bytes 0 to 4,095.",
+        "D": "Double indirect starts only after about 4 MB of data."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "With the chapter's inode (12 direct, 4 KB blocks, 4-byte pointers), how many index blocks (single-indirect, double-indirect and second-level blocks) does a 10 MB file need, not counting the inode?",
+      "options": {
+        "A": "3",
+        "B": "2",
+        "C": "4",
+        "D": "5"
+      },
+      "answer": "C",
+      "explanation": "10 MB / 4 KB = 2,560 data blocks. The 12 direct pointers cover 12, leaving 2,548. The single-indirect block (1 index block) covers 1,024, leaving 1,524. Those go under the double-indirect pointer: 1 double-indirect block plus ceiling(1,524 / 1,024) = 2 second-level blocks. Total = 1 + 1 + 2 = 4 index blocks.",
+      "why": {
+        "A": "3 forgets that the double-indirect block itself is an index block.",
+        "B": "2 assumes the single-indirect block alone covers the rest of the file.",
+        "C": "Correct: 1 single + 1 double + 2 second-level blocks = 4.",
+        "D": "5 assumes 3 second-level blocks, but 1,524 blocks need only 2."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A designer keeps 4 KB blocks but switches from 4-byte to 8-byte block pointers. What happens to the amount of data reachable through the double-indirect pointer?",
+      "options": {
+        "A": "It halves: from 4 GB to 2 GB",
+        "B": "It stays at 4 GB, because the block size is unchanged",
+        "C": "It doubles: from 4 GB to 8 GB",
+        "D": "It drops to a quarter: from 4 GB to 1 GB"
+      },
+      "answer": "D",
+      "explanation": "Pointers per block fall from 4096 / 4 = 1024 to 4096 / 8 = 512, which is half. The double-indirect region uses pointers-per-block twice: 1024^2 x 4 KB = 4 GB before, 512^2 x 4 KB = 1 GB after. Halving the pointers per block divides it by 2 x 2 = 4.",
+      "why": {
+        "A": "Halving is what happens to the single-indirect region (4 MB to 2 MB), which uses one level.",
+        "B": "Fewer pointers fit in each index block, so the reach does change.",
+        "C": "Bigger pointers address more blocks in theory, but fewer of them fit in each index block.",
+        "D": "Correct: (1/2)^2 = 1/4, so 4 GB becomes 1 GB."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A designer proposes removing the 12 direct pointers and the single and double indirect pointers, keeping only the triple-indirect pointer, 'since it already reaches 4 TB'. What is the main cost?",
+      "options": {
+        "A": "Every read of a small file needs 3 extra index-block reads",
+        "B": "The largest possible file shrinks from about 4 TB to 4 GB",
+        "C": "Files can no longer grow once their first block is allocated",
+        "D": "Contiguous runs of free blocks now become impossible to find"
+      },
+      "answer": "A",
+      "explanation": "Most files are small. With direct pointers, their blocks are found straight from the inode (1 read per data block). Through a triple-indirect pointer, every data block needs 3 index-block reads first. The maximum size barely changes (the triple region is almost all of the 4 TB), so the design wastes time and space on exactly the files that are most common.",
+      "why": {
+        "A": "Correct: small files lose their one-step access and pay 3 extra reads.",
+        "B": "The triple region alone is 4 TB, so the maximum size hardly changes.",
+        "C": "Indexed schemes grow by adding blocks to the index; that still works.",
+        "D": "Free-space management is separate from how an inode points to blocks."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Opening /home/ali/a.txt: the root inode is in memory, every directory fits in one block, and nothing else is cached. How many disk reads are needed to open the file and read its first data block?",
+      "options": {
+        "A": "6",
+        "B": "7",
+        "C": "4",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "Each path step needs the directory's block, then the next inode. (1) root directory block, (2) home's inode, (3) home's directory block, (4) ali's inode, (5) ali's directory block, (6) a.txt's inode, (7) a.txt's first data block. Opening takes 6 reads and the data read makes 7. This is why directory caches matter.",
+      "why": {
+        "A": "6 resolves the path but forgets to read the data block itself.",
+        "B": "Correct: 6 reads to resolve the path plus 1 data read.",
+        "C": "4 counts one read per path name, forgetting that inodes and directory blocks are separate.",
+        "D": "3 counts only the three names in the path."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "ln /mnt/usb/report.pdf ~/report.pdf fails because /mnt/usb is a different file system, yet ln -s with the same paths works. Why?",
+      "options": {
+        "A": "A hard link copies the file's data blocks, and the home disk has run out of room",
+        "B": "Hard links need root privileges, while any user is allowed to make soft links",
+        "C": "A hard link stores an inode number, which only has meaning inside one file system",
+        "D": "A soft link also stores an inode number, but one that is valid on every volume"
+      },
+      "answer": "C",
+      "explanation": "A hard link is a directory entry holding an inode number. Inode numbers are local to each file system: inode 5,123 on the USB drive is unrelated to inode 5,123 on the home disk. A symbolic link stores a path name instead, and a path can point anywhere in the mounted tree, even to another file system.",
+      "why": {
+        "A": "A hard link copies nothing; it is just another name for the same inode.",
+        "B": "Ordinary users can make hard links to their own files on the same file system.",
+        "C": "Correct: inode numbers are per file system, so a hard link cannot cross one.",
+        "D": "A soft link stores a path, not an inode number."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Why do UNIX systems forbid ordinary users from creating hard links to directories?",
+      "options": {
+        "A": "Directories have no inode, so a hard link would have nothing to point to at all",
+        "B": "A directory hard link would double the disk space used by every file inside it",
+        "C": "Directories are always stored contiguously, so they cannot have a second name",
+        "D": "They could create cycles, turning the tree into a general graph that needs garbage collection"
+      },
+      "answer": "D",
+      "explanation": "If a directory could be hard-linked into one of its own subdirectories, the hierarchy would contain a cycle. Then a search like find could loop forever, and a deleted subtree could keep a non-zero link count while being unreachable, needing garbage collection. Banning directory hard links keeps the structure an acyclic graph, where link counts are enough.",
+      "why": {
+        "A": "Directories do have inodes in UNIX; that is not the reason.",
+        "B": "A link is just a name; it copies no data at all.",
+        "C": "Directories are not required to be contiguous on disk.",
+        "D": "Correct: directory hard links allow cycles, which break traversal and deletion."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A media server streams large videos from start to end; a database server does random 4 KB lookups all over its files. Which one gains most from read-ahead, and why?",
+      "options": {
+        "A": "The media server, because its next blocks are predictable",
+        "B": "The database, because random reads have the longest seeks",
+        "C": "Both equally, because read-ahead halves every disk access",
+        "D": "Neither, because the buffer cache already holds each file"
+      },
+      "answer": "A",
+      "explanation": "Read-ahead fetches the blocks after the one just requested, betting that they will be needed next. For sequential streaming that bet almost always wins, so data is already in memory when the player asks. For random lookups the next block requested is rarely the next on disk, so read-ahead mostly wastes disk time and cache space.",
+      "why": {
+        "A": "Correct: sequential access makes the next blocks easy to predict.",
+        "B": "Random reads do seek a lot, but read-ahead cannot guess where they go next.",
+        "C": "Read-ahead helps only when the next blocks are actually used.",
+        "D": "A buffer cache holds recently used blocks, not whole files in advance."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A file uses 10 blocks under plain linked allocation. The next-block pointer stored in its 3rd block is corrupted. How many of the file's blocks can no longer be found?",
+      "options": {
+        "A": "8",
+        "B": "7",
+        "C": "1",
+        "D": "0"
+      },
+      "answer": "B",
+      "explanation": "Blocks 1, 2 and 3 are still reached from the directory entry, because the pointers in blocks 1 and 2 are fine. Only the 3rd block's pointer is bad, so blocks 4 to 10 cannot be located: 10 - 3 = 7 blocks. FAT keeps the pointers in a table instead, which can be mirrored for safety.",
+      "why": {
+        "A": "8 also counts the 3rd block, but its data is still reachable; only its pointer is bad.",
+        "B": "Correct: blocks 4 to 10, which is 7 blocks, are cut off.",
+        "C": "A broken link loses every block after it, not just one.",
+        "D": "With no other path to blocks 4 to 10, they are lost from this file."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "hard",
+      "stem": "After a crash, the journal holds transaction T1 with its commit record and transaction T2 whose commit record was never written. What does recovery do?",
+      "options": {
+        "A": "Replays both T1 and T2",
+        "B": "Discards both, then runs a full fsck",
+        "C": "Replays T1 and discards T2",
+        "D": "Replays T2 and discards T1"
+      },
+      "answer": "C",
+      "explanation": "A transaction counts only once its commit record is safely in the journal. T1 committed, so recovery replays it to make sure all its changes reached their final places. T2 never committed, so it is thrown away, as if it never started. This keeps each update all-or-nothing.",
+      "why": {
+        "A": "Replaying T2 could apply a half-written update, which journaling exists to prevent.",
+        "B": "The journal makes a full fsck unnecessary; T1 is safe to replay.",
+        "C": "Correct: committed T1 is replayed; uncommitted T2 is dropped.",
+        "D": "This reverses the rule: only committed transactions are replayed."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A buggy file system applies each metadata change to its final place on disk FIRST and writes the journal record AFTERWARDS. What can go wrong?",
+      "options": {
+        "A": "Every journal record would be written twice, which only doubles the disk space it needs",
+        "B": "The journal would replay each committed change twice, corrupting all the finished files",
+        "C": "Nothing goes wrong, because the order of the two writes does not affect crash recovery",
+        "D": "A crash between the two steps leaves a half-done change with no log entry to repair it"
+      },
+      "answer": "D",
+      "explanation": "Journaling depends on write-ahead logging: the intent must be in the log before the real change starts. If the change goes first and the crash comes before the log record, the disk holds a partial update and the journal has no record of it, so recovery cannot finish or undo it. A full fsck would be needed again.",
+      "why": {
+        "A": "Each record is still written once; the problem is when, not how often.",
+        "B": "Replaying a committed change is safe because replay writes the same final values.",
+        "C": "The order is the whole point: the log must be written before the change.",
+        "D": "Correct: without the log record first, recovery cannot know what to fix."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Processes P1 and P2 each open log.txt for reading. P1 then reads 100 bytes. Where is P2's file pointer, and what is the open count in the system-wide open-file table?",
+      "options": {
+        "A": "P2's pointer is at 0; the open count is 2",
+        "B": "P2's pointer is at 100; the open count is 2",
+        "C": "P2's pointer is at 0; the open count is 1",
+        "D": "P2's pointer is at 100; the open count is 1"
+      },
+      "answer": "A",
+      "explanation": "Each process has its own entry in its per-process open-file table, with its own file pointer; P1's read moves only P1's pointer, so P2 stays at 0. Both entries point to one shared system-wide entry for the file, whose open count is 2 (one per open). The entry is removed only when the count drops to 0.",
+      "why": {
+        "A": "Correct: separate pointers per process; the shared entry counts two opens.",
+        "B": "File pointers are per process, so P1's read does not move P2's pointer.",
+        "C": "Two separate opens of one file make the open count 2, not 1.",
+        "D": "Both parts are wrong: pointers are per process and the count is 2."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print on Linux? stat.filemode turns a mode into an ls-style string.",
+      "code": "import os, stat\nopen(\"r.sh\", \"w\").close()\nos.chmod(\"r.sh\", 0o705)\nprint(stat.filemode(os.stat(\"r.sh\").st_mode))",
+      "lang": "python",
+      "options": {
+        "A": "-r-x---rwx",
+        "B": "-rwx---r-x",
+        "C": "-rwxr-xr-x",
+        "D": "-rwx---rw-"
+      },
+      "answer": "B",
+      "explanation": "The leading - means a regular file. 0o705 gives owner 7 = rwx, group 0 = ---, others 5 = 4 + 1 = r-x. Joined: -rwx---r-x. Others can read and run the file while the group has no access, which is unusual but legal.",
+      "why": {
+        "A": "This reads the digits from right to left; the first digit is the owner's.",
+        "B": "Correct: 7, 0, 5 map to rwx, ---, r-x.",
+        "C": "This is mode 755; the middle digit 0 gives the group nothing.",
+        "D": "5 is r + x (4 + 1); rw- would be 6."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A FAT variant has 16-bit entries, so it can address at most 2^16 clusters. With 32 KB clusters, what is the largest volume it can manage?",
+      "options": {
+        "A": "4 GB",
+        "B": "64 MB",
+        "C": "2 GB",
+        "D": "512 MB"
+      },
+      "answer": "C",
+      "explanation": "Largest volume = number of clusters x cluster size = 2^16 x 32 KB = 65,536 x 32 KB = 2,097,152 KB = 2 GB. The only ways to address a bigger disk are larger clusters (more internal fragmentation) or wider entries, which is why FAT32 was introduced.",
+      "why": {
+        "A": "4 GB needs 64 KB clusters.",
+        "B": "64 MB is the result with 1 KB clusters.",
+        "C": "Correct: 65,536 x 32 KB = 2 GB.",
+        "D": "512 MB is the result with 8 KB clusters."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A pure indexed scheme gives every file its own full index block. It stores 100,000 files, each holding one block of data. How many disk blocks do the files use in total?",
+      "options": {
+        "A": "100,000",
+        "B": "100,001",
+        "C": "1,100,000",
+        "D": "200,000"
+      },
+      "answer": "D",
+      "explanation": "Each file needs 1 data block plus 1 index block, so 2 blocks per file: 100,000 x 2 = 200,000 blocks. Half the space is index overhead. This is why the UNIX inode keeps direct pointers inside the inode itself: small files then need no separate index block.",
+      "why": {
+        "A": "100,000 counts only the data and ignores each file's index block.",
+        "B": "100,001 assumes one shared index block, but each file has its own.",
+        "C": "1,100,000 assumes 10 index blocks per file; one is enough for a one-block file.",
+        "D": "Correct: 1 data block + 1 index block per file, times 100,000."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Why is the grouping method faster than a plain free-block linked list when the OS must allocate 100 free blocks?",
+      "options": {
+        "A": "One read of a group block gives the addresses of many free blocks",
+        "B": "Grouping keeps one bit per block, so the map always fits in RAM",
+        "C": "Grouping stores only the first block and count of each free run",
+        "D": "Grouping moves all the free blocks together, so no seeks occur"
+      },
+      "answer": "A",
+      "explanation": "In a plain free list, each free block names only the next one, so finding 100 free blocks means 100 disk reads. With grouping, the first free block stores the addresses of n free blocks (the last of which stores the next group). One read reveals up to n addresses, so 100 blocks need only a few reads.",
+      "why": {
+        "A": "Correct: each group block lists many free addresses at once.",
+        "B": "One bit per block describes the bitmap method, not grouping.",
+        "C": "First block plus count describes the counting method.",
+        "D": "Grouping does not move blocks; it only changes how their addresses are recorded."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C code print? The file d.bin holds the 10 bytes a to j.",
+      "code": "FILE *f = fopen(\"d.bin\", \"wb\");\nfor (int i = 0; i < 10; i++) fputc('a' + i, f);\nfclose(f);\nf = fopen(\"d.bin\", \"rb\");\nfseek(f, -3, SEEK_END);\nint c = fgetc(f);\nprintf(\"%c %ld\\n\", c, ftell(f));\nfclose(f);",
+      "lang": "c",
+      "options": {
+        "A": "g 7",
+        "B": "h 8",
+        "C": "j 10",
+        "D": "h 7"
+      },
+      "answer": "B",
+      "explanation": "SEEK_END means 'count from the end of the file', which is offset 10. Going back 3 gives offset 7. The byte at offset 7 is 'a' + 7 = 'h'. fgetc reads it and moves the pointer to 8, so ftell returns 8.",
+      "why": {
+        "A": "g 7 counts back 3 from the last byte (offset 9) instead of from the end (10).",
+        "B": "Correct: offset 10 - 3 = 7 holds h, and reading it moves the pointer to 8.",
+        "C": "j 10 ignores the negative offset and treats the seek as going to the end.",
+        "D": "h 7 forgets that fgetc advances the file pointer after reading."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A freshly formatted 1 TB disk (4 KB blocks) has all 2^28 blocks free in one long run. How do a bitmap and a counting list compare in size?",
+      "options": {
+        "A": "Bitmap 256 MB; counting needs one entry per free block",
+        "B": "Both need 32 MB, since each must cover every block once",
+        "C": "Bitmap 32 MB; counting needs only one (start, count) entry",
+        "D": "Bitmap 32 MB; counting needs 2^28 entries of one block each"
+      },
+      "answer": "C",
+      "explanation": "The bitmap always needs one bit per block: 2^28 bits / 8 = 2^25 bytes = 32 MB, whether the blocks are free or not. Counting stores one (first block, count) pair per RUN of free blocks. Here there is one run, so one pair of a few bytes describes the whole disk. Counting shines when free space comes in long runs.",
+      "why": {
+        "A": "256 MB treats the block count as bytes, and counting stores runs, not blocks.",
+        "B": "Counting's size depends on the number of runs, not on the number of blocks.",
+        "C": "Correct: 2^28 bits = 32 MB, versus a single (start, count) pair.",
+        "D": "One long run is a single entry; one entry per block is the plain free list."
+      },
+      "topic": "File systems"
+    },
+    {
+      "id": "s09-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Under contiguous allocation a file occupies blocks 100-149 and another file starts at block 150. Blocks 300-399 are free. To append 10 blocks, how many existing blocks must be copied at minimum?",
+      "options": {
+        "A": "60",
+        "B": "10",
+        "C": "0",
+        "D": "50"
+      },
+      "answer": "D",
+      "explanation": "The file cannot grow in place because block 150 is taken. It needs a run of 50 + 10 = 60 free blocks, so it moves to blocks 300-359: its existing 50 blocks (100-149) are copied there, and the 10 new blocks are written fresh at 350-359. Copying is the price contiguous allocation pays for growth.",
+      "why": {
+        "A": "60 is the size of the new run, but the 10 new blocks are not copies.",
+        "B": "10 is the number of new blocks, which are written, not copied.",
+        "C": "Block 150 belongs to another file, so the file cannot grow in place.",
+        "D": "Correct: the 50 existing blocks are copied; the 10 new ones are just written."
+      },
+      "topic": "File systems"
+    }
+  ]
+}

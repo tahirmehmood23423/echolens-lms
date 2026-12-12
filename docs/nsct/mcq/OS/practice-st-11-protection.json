@@ -1,0 +1,1460 @@
+{
+  "course": "OS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s11-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "On a university server, the OS stops a student's process from opening another student's marks file, and a firewall blocks password-guessing traffic coming from the internet. Which statement classifies these two controls correctly?",
+      "options": {
+        "A": "Refusing the file is protection; blocking the outside attack is security",
+        "B": "Refusing the file is security; blocking the outside attack is protection",
+        "C": "Both are protection, because the operating system is involved in each one",
+        "D": "Both are security, because each one stops a person who could do harm"
+      },
+      "answer": "A",
+      "explanation": "Protection is internal access control: the OS decides which process or user may use which resource, such as the marks file. Security is the wider defence of the whole system against outside threats, using authentication, firewalls and encryption. So the refused open() is protection and the firewall is security.",
+      "why": {
+        "A": "Correct: inside access control is protection; defence against the outside attacker is security.",
+        "B": "This swaps the two terms: the room-key check inside the hotel is protection, the front-door guard is security.",
+        "C": "The firewall defends against an outside attacker, which is security even though the OS may host it.",
+        "D": "Stopping one student from opening another's file is the OS enforcing access rights, which is protection."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A nightly backup program must copy every file in /home to a tape drive. Which set of rights follows the principle of least privilege?",
+      "options": {
+        "A": "Full administrator (root) rights so that no protected file is ever skipped",
+        "B": "Read access to the files in /home and write access to the tape drive only",
+        "C": "Read and write access to /home so it can also repair any damaged files",
+        "D": "The same rights as the administrator account that scheduled the job"
+      },
+      "answer": "B",
+      "explanation": "Least privilege means giving only the minimum rights the job needs. Copying files needs read on the source and write on the destination, nothing more. If the backup program is ever hijacked, it then cannot change or delete anything in /home.",
+      "why": {
+        "A": "Root rights are far more than copying needs; a bug in the program would then have total power.",
+        "B": "Correct: read on the source plus write on the tape is exactly what copying needs.",
+        "C": "Repairing files is not the program's job, so write access to /home breaks least privilege.",
+        "D": "Copying the admin's rights hands the program every power the admin has, not the minimum."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "An access matrix has these entries: D1: Report = read, write; Script = execute. D2: Report = read. D3: Script = read, execute; Printer = print. A process running in domain D2 tries to write to Report. What happens?",
+      "options": {
+        "A": "Allowed, because D1 holds write on Report and shares it",
+        "B": "Allowed, because holding read on a file implies write",
+        "C": "Refused, because entry (D2, Report) holds only read",
+        "D": "Refused, because D2 has no entry in the Report column"
+      },
+      "answer": "C",
+      "explanation": "The OS looks only at the one cell for the process's own domain and the object: row D2, column Report. That cell holds read. Write is not in it, so the write is refused. Rights held by D1 in the same column do not help a process running in D2.",
+      "why": {
+        "A": "Rights belong to the domain that holds them; D2 cannot use D1's write.",
+        "B": "Read and write are separate rights; one never implies the other.",
+        "C": "Correct: the (D2, Report) cell holds read only, so write is denied.",
+        "D": "D2 does have an entry in that column (read); the reason is that write is missing."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "An access matrix has one row per domain and one column per object. If the OS stores the matrix as access control lists (ACLs), what does each ACL hold?",
+      "options": {
+        "A": "One row: for one domain, each object and the rights it holds there",
+        "B": "One cell: the rights of a single domain on a single object only",
+        "C": "The whole matrix, copied into the header of every single file on the disk",
+        "D": "One column: for one object, each domain and the rights it holds there"
+      },
+      "answer": "D",
+      "explanation": "An ACL is kept with an object (for example a file) and lists every domain that may use it with its rights. That is exactly one column of the matrix, stored by column. Storing by row, per domain, gives a capability list instead.",
+      "why": {
+        "A": "A row per domain is a capability list, the other way of storing the matrix.",
+        "B": "One cell is a single entry; an ACL gathers every non-empty cell of a column.",
+        "C": "Copying the whole matrix into each file would waste space; an ACL keeps only that file's column.",
+        "D": "Correct: an ACL is one object's column of (domain, rights) pairs."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "In a research OS, a process holds a protected list of unforgeable tokens. Each token names one object and the operations allowed on it, and the process shows the token on every access. Which access-matrix implementation is this?",
+      "options": {
+        "A": "A capability list, which stores the matrix by row for each domain",
+        "B": "An access control list, which stores the matrix by column per object",
+        "C": "A lock-key scheme, because each token is simply one of the keys",
+        "D": "A global table of (domain, object, rights) triples searched each time"
+      },
+      "answer": "A",
+      "explanation": "The rights travel with the process (the domain), and each token names an object plus its allowed operations. That is a capability list: one row of the matrix held by the subject, like a bunch of keys. Checking is fast because the process presents the right token; revoking is harder because copies are spread out.",
+      "why": {
+        "A": "Correct: tokens held by the subject, naming object and rights, are capabilities (stored by row).",
+        "B": "An ACL is kept with the object and lists domains; here the list is kept with the process.",
+        "C": "In lock-key a key is a bit pattern matched against an object's locks; it does not name the object and its operations.",
+        "D": "A global table sits in one place and is searched; here each process carries its own tokens."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "In UNIX, /etc/shadow can be written only by root, yet an ordinary user can run passwd to change their own password. Why does this work?",
+      "options": {
+        "A": "The kernel lets every user write /etc/shadow as long as they change only their own line",
+        "B": "passwd is owned by root and has the setuid bit, so it runs with root's effective user ID",
+        "C": "passwd asks the user for the root password first and then writes the file as that user",
+        "D": "passwd runs in ring 0 like the kernel, so file permission bits are not checked for it"
+      },
+      "answer": "B",
+      "explanation": "In UNIX the protection domain is the user ID. The passwd program file is owned by root and has the setuid bit set, so while it runs the process takes the file owner's (root's) effective user ID. It can therefore write /etc/shadow, but only in the careful way the program allows. When passwd exits, the user is back in their own domain.",
+      "why": {
+        "A": "The kernel has no per-line rule; only root may write /etc/shadow at all.",
+        "B": "Correct: setuid switches the domain to the owner (root) for that one program.",
+        "C": "Ordinary users never type the root password to run passwd; the setuid bit does the work.",
+        "D": "passwd is an ordinary user-mode program in ring 3; the setuid bit changes its user ID, not its ring."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "On x86, the kernel runs in ring 0 and ordinary applications run in ring 3. Which statement is correct?",
+      "options": {
+        "A": "Ring 3 is the most privileged, because a higher ring number means more rights",
+        "B": "All rings have equal rights; the ring number sets only the scheduling priority",
+        "C": "Ring 0 is the most privileged; ring 3 code cannot run privileged instructions",
+        "D": "Ring 3 code may run privileged instructions if it was started by the root user"
+      },
+      "answer": "C",
+      "explanation": "Rings of protection go from ring 0 (kernel, most privileged) outwards to less privileged rings. Code in ring 3 that tries a privileged instruction causes a trap to the kernel. Being root is a user ID (a software domain); root's programs still run in ring 3.",
+      "why": {
+        "A": "The order is the other way round: a lower ring number means more privilege.",
+        "B": "Rings are about privilege, not about how often the scheduler picks a process.",
+        "C": "Correct: ring 0 is the kernel ring; outer rings have fewer rights.",
+        "D": "Root is a user ID; its programs still run in ring 3 and still trap on privileged instructions."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print? (stat.filemode turns a numeric mode into the ls -l style string; 0o100000 marks a regular file.)",
+      "code": "import stat\nprint(stat.filemode(0o100640))",
+      "lang": "python",
+      "options": {
+        "A": "-rw-r--r--",
+        "B": "-rwxr-----",
+        "C": "----r--rw-",
+        "D": "-rw-r-----"
+      },
+      "answer": "D",
+      "explanation": "The permission digits are 6, 4, 0 for owner, group and others. 6 = 4 + 2 = rw-, 4 = r--, 0 = ---. The leading - means a regular file, so the string is -rw-r-----.",
+      "why": {
+        "A": "-rw-r--r-- is mode 644; the last digit here is 0, so others get nothing.",
+        "B": "-rwxr----- is mode 740; 6 is r + w only, there is no x (1) in it.",
+        "C": "This reads the digits from right to left; the first digit is always the owner's.",
+        "D": "Correct: 6 = rw-, 4 = r--, 0 = ---."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A program copies itself from computer to computer across a campus network by exploiting a flaw in a network service. No user has to open a file or run a host program for it to spread. What is it?",
+      "options": {
+        "A": "A worm",
+        "B": "A virus",
+        "C": "A Trojan horse",
+        "D": "A logic bomb"
+      },
+      "answer": "A",
+      "explanation": "A worm is a self-replicating program that spreads over networks on its own. A virus needs a host program to be run before it spreads. The key words are 'by itself' and 'no host program'.",
+      "why": {
+        "A": "Correct: spreading by itself over the network is what defines a worm.",
+        "B": "A virus attaches to a host program and spreads only when that host is run.",
+        "C": "A Trojan horse relies on the user installing it because it looks useful; it does not self-replicate.",
+        "D": "A logic bomb waits for a trigger condition inside one system; it does not travel the network."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A free 'PDF to Word converter' downloaded from a forum really does convert files, but it also quietly sends the user's contact list to an advertiser. It does not copy itself to other files or machines. Which threat is this?",
+      "options": {
+        "A": "Worm",
+        "B": "Trojan horse",
+        "C": "Virus",
+        "D": "Logic bomb"
+      },
+      "answer": "B",
+      "explanation": "A Trojan horse looks useful (it even does the useful job) but hides a harmful action, just like the wooden horse hid soldiers. It does not replicate, which rules out viruses and worms, and nothing waits for a trigger condition.",
+      "why": {
+        "A": "A worm copies itself across the network; this program does not copy itself at all.",
+        "B": "Correct: useful on the outside, secretly harmful on the inside.",
+        "C": "A virus attaches copies of itself to other programs; the stem says it does not.",
+        "D": "A logic bomb fires when a condition is met; this harm happens every time the tool is used."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A payroll programmer hides code in the salary system that deletes all salary records on the first payroll run after the programmer's own employee ID disappears from the staff table. What kind of threat is the hidden code?",
+      "options": {
+        "A": "A worm",
+        "B": "A denial-of-service attack",
+        "C": "A logic bomb",
+        "D": "A man-in-the-middle attack"
+      },
+      "answer": "C",
+      "explanation": "A logic bomb is code that triggers when a condition becomes true, here 'my ID is no longer in the staff table'. It sits quietly until then. It does not spread and it does not flood or intercept anything.",
+      "why": {
+        "A": "A worm spreads itself between machines; this code stays inside one system.",
+        "B": "DoS floods a service from outside with traffic; here the harm comes from planted code.",
+        "C": "Correct: hidden code that fires when a condition is met is a logic bomb.",
+        "D": "MITM intercepts messages between two parties; nothing is intercepted here."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Which login combination is true multi-factor authentication?",
+      "options": {
+        "A": "A password plus the answer to a secret security question",
+        "B": "A fingerprint scan plus a face scan taken by the same laptop",
+        "C": "Two different passwords, typed one after the other at the login screen",
+        "D": "A password plus a one-time code from an app on the user's phone"
+      },
+      "answer": "D",
+      "explanation": "Multi-factor means combining different kinds of factor: something you know, have, or are. A password is something you know; the phone that generates the code is something you have. A security question, a second password, or a second body scan only repeats a factor type.",
+      "why": {
+        "A": "The security answer is also something you know, so this is still one factor type.",
+        "B": "Fingerprint and face are both something you are, so only one factor type is used.",
+        "C": "Two passwords are two pieces of the same factor type (know).",
+        "D": "Correct: know (password) plus have (phone) are two different factor types."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A system stores each password as hash(salt + password), with a different random salt for every user. What does the salt add?",
+      "options": {
+        "A": "Equal passwords get different stored hashes, so precomputed hash tables no longer work",
+        "B": "The admin can decrypt any stored password later, because the salt works as the decryption key",
+        "C": "Logins become faster, because the salt lets the system skip hashing very short passwords",
+        "D": "Passwords no longer need hashing at all, because the random salt already hides each one"
+      },
+      "answer": "A",
+      "explanation": "Without a salt, two users with the password pak123 have the same hash, and an attacker can look hashes up in a precomputed (rainbow) table. A unique salt per user makes each stored hash different, so the attacker would need a separate table for every salt. The hash is still one-way: nothing can be decrypted.",
+      "why": {
+        "A": "Correct: unique salts make equal passwords hash differently and defeat precomputed tables.",
+        "B": "A hash is one-way; the salt is stored openly and is not a key that undoes the hash.",
+        "C": "The salt adds work, if anything; every password is still hashed in full.",
+        "D": "The salt is stored in plain sight next to the hash; without hashing, the password would be exposed."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "Which statement about AES and RSA is correct?",
+      "options": {
+        "A": "AES uses a public/private key pair; RSA uses one shared key to encrypt and decrypt",
+        "B": "AES uses one shared key to encrypt and decrypt; RSA uses a public/private key pair",
+        "C": "Both use a public/private key pair, but RSA is the faster one for large files",
+        "D": "Both are hash functions, so neither can turn the ciphertext back into plaintext"
+      },
+      "answer": "B",
+      "explanation": "AES is symmetric: the same secret key encrypts and decrypts, and it is fast. RSA is asymmetric: data locked with the public key opens only with the matching private key. RSA is much slower, which is why it is used for key exchange and signatures rather than bulk data.",
+      "why": {
+        "A": "This swaps the two algorithms.",
+        "B": "Correct: AES is symmetric and RSA is asymmetric.",
+        "C": "AES has no key pair, and RSA is the slower of the two, not the faster.",
+        "D": "SHA-256 is a hash; AES and RSA are reversible encryption algorithms."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A student's laptop runs Windows 11. The student wants to run Ubuntu in a window for a lab while Windows and its apps keep running. Which setup fits?",
+      "options": {
+        "A": "A Type 1 (bare-metal) hypervisor such as ESXi, installed in place of Windows",
+        "B": "A Docker container, which boots its own Ubuntu kernel on top of the Windows kernel",
+        "C": "A Type 2 (hosted) hypervisor such as VirtualBox, installed as an app on Windows",
+        "D": "The Java Virtual Machine, which runs any operating system as bytecode"
+      },
+      "answer": "C",
+      "explanation": "A Type 2 hypervisor runs as an ordinary application on a host OS. Windows stays the host and Ubuntu runs as a guest in a window, which is exactly the desktop and learning use case. A Type 1 hypervisor would replace Windows on the bare hardware.",
+      "why": {
+        "A": "ESXi runs directly on the hardware, so Windows would no longer be the running OS.",
+        "B": "A container shares the host kernel; it never boots its own kernel.",
+        "C": "Correct: a hosted hypervisor keeps Windows as the host and runs Ubuntu as a guest.",
+        "D": "The JVM runs Java bytecode only; it cannot boot an operating system."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Ubuntu runs inside VirtualBox on a Windows 11 laptop. Which naming is correct?",
+      "options": {
+        "A": "Ubuntu is the host OS, Windows 11 is the guest OS, VirtualBox is the hypervisor",
+        "B": "Windows 11 is the hypervisor, Ubuntu is the guest OS, VirtualBox is the host OS",
+        "C": "VirtualBox is the guest OS, Ubuntu is the hypervisor, Windows 11 is the host OS",
+        "D": "Windows 11 is the host OS, Ubuntu is the guest OS, VirtualBox is the hypervisor"
+      },
+      "answer": "D",
+      "explanation": "The host is the physical machine and the OS that runs on it (Windows 11). The guest is the OS inside the VM (Ubuntu). The hypervisor, or VMM, is the software that creates and manages the VM (VirtualBox).",
+      "why": {
+        "A": "Host and guest are swapped: Ubuntu runs inside the VM, so it is the guest.",
+        "B": "Windows 11 is an ordinary OS here; VirtualBox is the program that manages the VM.",
+        "C": "VirtualBox is not an OS at all; it is the VMM that runs the guest.",
+        "D": "Correct: host = Windows 11, guest = Ubuntu, hypervisor = VirtualBox."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A developer runs an Android app built for ARM processors on an x86 desktop using an ARM emulator, and it runs much slower than on a phone. What best explains the slowness?",
+      "options": {
+        "A": "The emulator must translate each ARM instruction into x86 instructions in software",
+        "B": "The app runs directly on the x86 CPU, but the hypervisor traps every single line of code",
+        "C": "The guest is paravirtualized, so every app instruction becomes a slow hypercall",
+        "D": "The emulator shares the host kernel, so the app waits behind desktop processes"
+      },
+      "answer": "A",
+      "explanation": "Emulation runs software built for a different CPU architecture. The x86 CPU cannot run ARM instructions, so the emulator translates or interprets them in software, and that costs time. Virtualization is fast because the guest's instructions are the same type as the host CPU's.",
+      "why": {
+        "A": "Correct: translating a different instruction set in software is what makes emulation slow.",
+        "B": "x86 hardware cannot run ARM instructions directly at all; that is why an emulator is needed.",
+        "C": "Paravirtualization is about a guest of the same architecture calling the hypervisor, not ARM on x86.",
+        "D": "Sharing the host kernel describes containers, not instruction-set emulation."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A web team must start 50 copies of the same Linux service within a few seconds on one Linux server, and each copy should use only tens of MB. Which choice fits best?",
+      "options": {
+        "A": "Virtual machines, because each one boots its own small guest kernel in seconds",
+        "B": "Containers, because they share the host kernel and do not boot a full OS each",
+        "C": "Type 2 hypervisor VMs, because hosted hypervisors avoid booting any guest OS",
+        "D": "Emulators, because translating instructions makes each copy smaller in memory"
+      },
+      "answer": "B",
+      "explanation": "Containers virtualise the OS: they share the host kernel, so each copy is only the app and its libraries (MBs) and starts in seconds. VMs each carry a full guest OS (GBs) and take much longer to boot, whichever hypervisor type runs them.",
+      "why": {
+        "A": "Each VM carries a whole guest OS, typically GBs and much slower to boot than a container.",
+        "B": "Correct: sharing the host kernel keeps containers light and quick to start.",
+        "C": "A Type 2 hypervisor still boots a full guest OS inside every VM.",
+        "D": "Emulation adds translation work and memory; it makes copies slower, not smaller."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "How does the Java Virtual Machine (JVM) differ from a VirtualBox virtual machine?",
+      "options": {
+        "A": "The JVM is a Type 1 hypervisor that boots on the hardware before the host OS",
+        "B": "The JVM gives each Java program its own complete guest OS and its own virtual disk",
+        "C": "The JVM runs Java bytecode as one process on the host OS and boots no guest OS",
+        "D": "The JVM translates the host kernel so that Java programs can share it safely"
+      },
+      "answer": "C",
+      "explanation": "The JVM is a process-level VM: it is one program on the host OS that runs platform-independent bytecode ('write once, run anywhere'). VirtualBox emulates a whole computer, so a full guest OS boots inside it.",
+      "why": {
+        "A": "The JVM starts as an ordinary program on an already-running OS; it is not a hypervisor.",
+        "B": "Giving each program a full guest OS describes system VMs; the JVM has no guest OS.",
+        "C": "Correct: the JVM is a process VM for bytecode, not a full-system VM.",
+        "D": "The JVM interprets or compiles bytecode; it does not translate or share out the kernel."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "On result day, thousands of infected home computers each send many requests per second to a university results portal, so real students cannot load it. Which attack is this?",
+      "options": {
+        "A": "Phishing",
+        "B": "Man-in-the-middle",
+        "C": "Buffer overflow",
+        "D": "Distributed denial of service (DDoS)"
+      },
+      "answer": "D",
+      "explanation": "Flooding a service so legitimate users cannot use it is denial of service. When the flood comes from many machines at once (here thousands of infected computers, a botnet), it is distributed DoS.",
+      "why": {
+        "A": "Phishing tricks people with fake emails or sites to steal passwords; nothing is faked here.",
+        "B": "MITM secretly intercepts traffic between two parties; here the server is simply overwhelmed.",
+        "C": "A buffer overflow writes past a buffer to run attacker code; here the requests are just too many.",
+        "D": "Correct: many machines flooding one service is a DDoS."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Use this access matrix (rows = domains, columns = objects): D1: F1 = read; F2 = read, write; Printer = print. D2: F2 = read; F3 = execute. D3: F1 = read, write; F3 = read; Printer = print. Empty cells mean no rights. What is the access control list (ACL) for object F2?",
+      "options": {
+        "A": "(D1: read, write), (D2: read)",
+        "B": "(D1: read, write), (D2: read), (D3: read, write)",
+        "C": "(D1: read), (D3: read, write)",
+        "D": "(F1: read), (F2: read, write), (Printer: print)"
+      },
+      "answer": "A",
+      "explanation": "An ACL is one column of the matrix. Read down column F2: D1 has read, write; D2 has read; D3's cell is empty. Empty cells are left out, so the ACL is (D1: read, write), (D2: read).",
+      "why": {
+        "A": "Correct: column F2 holds D1 (read, write) and D2 (read) only.",
+        "B": "D3's read, write is in column F1, not F2; D3's F2 cell is empty.",
+        "C": "This is column F1, the wrong object.",
+        "D": "This is row D1, which is D1's capability list, not an ACL."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Use this access matrix (rows = domains, columns = objects): D1: F1 = read; F2 = read, write; Printer = print. D2: F2 = read; F3 = execute. D3: F1 = read, write; F3 = read; Printer = print. Empty cells mean no rights. What is the capability list of domain D3?",
+      "options": {
+        "A": "(F1: read, write), (F3: read)",
+        "B": "(F1: read, write), (F3: read), (Printer: print)",
+        "C": "(D2: execute), (D3: read)",
+        "D": "(F1: read, write), (F2: read, write), (Printer: print)"
+      },
+      "answer": "B",
+      "explanation": "A capability list is one row of the matrix. Read across row D3: F1 = read, write; F2 empty; F3 = read; Printer = print. Leaving out the empty cell gives (F1: read, write), (F3: read), (Printer: print).",
+      "why": {
+        "A": "The Printer entry is also in row D3 and must be included; devices are objects too.",
+        "B": "Correct: row D3 has three non-empty cells: F1, F3 and Printer.",
+        "C": "This is column F3, which is F3's ACL, not D3's capability list.",
+        "D": "F2 = read, write belongs to D1; D3's F2 cell is empty."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "An admin removes only the write right of user Ali on report.docx (Ali keeps read) for one week while an audit runs. Nobody else's rights change. How is this revocation described?",
+      "options": {
+        "A": "General, total and permanent",
+        "B": "Selective, total and temporary",
+        "C": "Selective, partial and temporary",
+        "D": "General, partial and permanent"
+      },
+      "answer": "C",
+      "explanation": "Check each choice in turn. Only one user is affected, so it is selective (not general). Only write is removed and read stays, so it is partial (not total). The right comes back after a week, so it is temporary (not permanent). It also happens at once, so it is immediate.",
+      "why": {
+        "A": "General would affect every user, total would remove all rights, and permanent would never restore them.",
+        "B": "Total would remove read as well; Ali keeps read, so it is partial.",
+        "C": "Correct: one user (selective), one of the rights (partial), for a week (temporary).",
+        "D": "General would remove write from every user, and the change is undone after a week, so it is not permanent."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A university LMS has 3,000 students, and every student needs the same 12 permissions. Without roles, the admin stores one entry per student per permission. With RBAC, the admin stores the 12 permissions once for a 'student' role and gives each student that role (one assignment each). How many entries are stored in each case?",
+      "options": {
+        "A": "36,000 without roles; 36,012 with RBAC",
+        "B": "3,012 without roles; 36,000 with RBAC",
+        "C": "36,000 without roles; 3,000 with RBAC",
+        "D": "36,000 without roles; 3,012 with RBAC"
+      },
+      "answer": "D",
+      "explanation": "Without roles: 3,000 students x 12 permissions = 36,000 entries. With RBAC: 12 role-permission entries + 3,000 user-role assignments = 3,012 entries. Adding a new student then costs one assignment instead of 12 entries.",
+      "why": {
+        "A": "RBAC does not store each student's 12 permissions again; that is the whole point of the role.",
+        "B": "The two answers are swapped; the per-user scheme is the large one.",
+        "C": "This forgets the 12 permission entries attached to the role itself.",
+        "D": "Correct: 3,000 x 12 = 36,000 versus 12 + 3,000 = 3,012."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print on Linux? It does the same job as running chmod 640 and then chmod g+w,o+r on the file.",
+      "code": "import os, stat\nopen(\"notes.txt\", \"w\").close()\nos.chmod(\"notes.txt\", 0o640)\nm = os.stat(\"notes.txt\").st_mode\nos.chmod(\"notes.txt\", m | stat.S_IWGRP | stat.S_IROTH)\nprint(oct(os.stat(\"notes.txt\").st_mode & 0o777))",
+      "lang": "python",
+      "options": {
+        "A": "0o664",
+        "B": "0o646",
+        "C": "0o662",
+        "D": "0o674"
+      },
+      "answer": "A",
+      "explanation": "Start from 640: owner rw- (6), group r-- (4), others --- (0). g+w adds 2 to the group digit: 4 + 2 = 6. o+r adds 4 to the others digit: 0 + 4 = 4. The new mode is 664 (rw-rw-r--). OR-ing bits only adds rights; nothing is removed.",
+      "why": {
+        "A": "Correct: group 4 + 2 = 6 and others 0 + 4 = 4 give 664.",
+        "B": "646 puts the extra rights in the wrong digits: w went to others and the group was left as 4.",
+        "C": "662 gives others w (2) instead of r (4); S_IROTH is the read bit for others.",
+        "D": "674 adds x as well as w to the group; S_IWGRP is the single write bit (2)."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A user's umask is 027. A program creates a regular file asking for mode 666 and a directory asking for mode 777. What permissions do they actually get?",
+      "options": {
+        "A": "File 637 (rw--wxrwx), directory 750 (rwxr-x---)",
+        "B": "File 640 (rw-r-----), directory 750 (rwxr-x---)",
+        "C": "File 640 (rw-r-----), directory 640 (rw-r-----)",
+        "D": "File 027 (----w-rwx), directory 027 (----w-rwx)"
+      },
+      "answer": "B",
+      "explanation": "The umask lists bits to switch OFF: final = requested AND NOT umask. 027 removes w (2) from the group and r, w, x (7) from others. File: 666 becomes rw- r-- --- = 640. Directory: 777 becomes rwx r-x --- = 750. Subtracting digits looks the same for 777 but gives the wrong 637 for 666.",
+      "why": {
+        "A": "637 comes from subtracting 027 from 666; the umask clears bits, it does not subtract, and 637 even adds x bits.",
+        "B": "Correct: 666 AND NOT 027 = 640 and 777 AND NOT 027 = 750.",
+        "C": "Directories start from 777, so they keep the x bits the file never had.",
+        "D": "027 is the mask of bits removed, not the mode that is granted."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "File exam.pdf has mode 474 (r--rwxr--). Its owner is ali, its group is staff, and ali is also a member of staff. ali tries to write to the file. What happens on a standard UNIX system?",
+      "options": {
+        "A": "Allowed: ali is in group staff, and the group bits rwx include w",
+        "B": "Allowed: the kernel joins the owner and group bits, giving rwx",
+        "C": "Refused: ali is the owner, so only the owner bits r-- are checked",
+        "D": "Refused: the others bits r-- apply to everyone, even the owner"
+      },
+      "answer": "C",
+      "explanation": "UNIX picks ONE class in order: if you are the owner, the owner bits decide; else if you are in the group, the group bits decide; else the others bits decide. ali is the owner, so only r-- applies and the write is refused, even though the group bits would allow it.",
+      "why": {
+        "A": "The group class is used only for users who are not the owner.",
+        "B": "The classes are never combined; one class is picked.",
+        "C": "Correct: the first matching class (owner) is the only one used.",
+        "D": "Others bits apply only to users who are neither the owner nor in the group."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Directory /home/zara/share has mode 711 (rwx--x--x). Inside it, report.txt has mode 644. Another user, who is not zara and not in zara's group, knows the file's name. What can that user do?",
+      "options": {
+        "A": "List the directory's contents, but not read report.txt even by its path",
+        "B": "Neither list the directory nor read report.txt, since others lack r on it",
+        "C": "List the directory and read report.txt, because x on a directory includes r",
+        "D": "Read report.txt by its full path, but not list the directory's contents"
+      },
+      "answer": "D",
+      "explanation": "On a directory, r lets you list the names and x lets you pass through it to reach a name you already know. Others have x but not r on the directory, so they can reach report.txt but cannot list. The file itself is 644, so others may read it.",
+      "why": {
+        "A": "This swaps the meanings: listing needs r on the directory, which others do not have.",
+        "B": "Reaching a known name needs only x on the directory; r is needed only for listing.",
+        "C": "x and r are separate rights on a directory; x does not include listing.",
+        "D": "Correct: x on the directory allows reaching the file; the file's r for others allows reading; no r means no listing."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? (0o040000 marks a directory; the leading 1 in 1777 is the sticky bit.)",
+      "code": "import stat\nprint(stat.filemode(0o041777))",
+      "lang": "python",
+      "options": {
+        "A": "drwxrwxrwt",
+        "B": "drwxrwxrwx",
+        "C": "drwxrwxrws",
+        "D": "-rwxrwxrwt"
+      },
+      "answer": "A",
+      "explanation": "The type bits 0o040000 give the leading d. 777 gives rwx for all three classes. The sticky bit replaces the others' x with t (a lower-case t because x is also set). This is the usual mode of /tmp.",
+      "why": {
+        "A": "Correct: d, then rwxrwxrwx with the last x shown as t.",
+        "B": "This ignores the sticky bit, which ls shows in the others' x position.",
+        "C": "s in the others position is not used; s marks setuid or setgid in the owner or group position.",
+        "D": "The 0o040000 bits mark a directory, so the first character is d, not -."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "/tmp has mode 1777 (drwxrwxrwt). User sara creates /tmp/s.log with mode 666. User omar (not root) tries first to rename it and then to delete it. What happens?",
+      "options": {
+        "A": "Both are allowed: the directory is writable by everyone, so anyone may delete its entries",
+        "B": "Both are refused: with the sticky bit only the file's owner (or root) may remove or rename it",
+        "C": "The rename is allowed but the delete is refused, because the sticky bit guards only deletion",
+        "D": "Both are refused, and omar cannot even read s.log, since the sticky bit hides other files"
+      },
+      "answer": "B",
+      "explanation": "Normally, write permission on a directory lets you delete or rename any entry in it. The sticky bit on a shared directory adds a rule: only the file's owner, the directory's owner or root may delete or rename an entry. omar may still read and even write s.log's contents, because the file itself is 666.",
+      "why": {
+        "A": "That would be true without the sticky bit; the t is exactly what stops it.",
+        "B": "Correct: the sticky bit limits removing and renaming to the owner (or root).",
+        "C": "Renaming removes the old name, so the sticky bit blocks it too.",
+        "D": "The sticky bit does not hide files; omar can still read s.log because it is 666."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Four programs each contain the same buffer-overflow bug. If an ordinary local user exploits the bug, which program gives that user the most power?",
+      "options": {
+        "A": "A text editor the user starts from their own account",
+        "B": "A game installed in the user's own home directory",
+        "C": "A setuid-root program such as a password changer",
+        "D": "A script that runs with the user's own group rights"
+      },
+      "answer": "C",
+      "explanation": "Exploited code runs with the rights of the process it hijacks. A setuid-root program runs with root's effective user ID, so the attacker gains root. The other three already run in the user's own domain, so the attacker gains nothing beyond what they had.",
+      "why": {
+        "A": "The editor runs with the user's own rights, so exploiting it gives no new power.",
+        "B": "A game in the user's home runs as that user; there is no privilege to steal.",
+        "C": "Correct: a hijacked setuid-root program hands the attacker root's domain.",
+        "D": "The script has only the user's own group rights, which the user already holds."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A program on a USB stick attaches its code to other .exe files on a PC whenever the infected program is run, and those files infect more files when they run. It does not spread over the network by itself. What is it?",
+      "options": {
+        "A": "A worm",
+        "B": "A Trojan horse",
+        "C": "Ransomware",
+        "D": "A virus"
+      },
+      "answer": "D",
+      "explanation": "A virus is malicious code attached to a host program; it spreads when the host is run. Needing a host and a user action is what separates it from a worm, which spreads over networks on its own.",
+      "why": {
+        "A": "A worm spreads over the network by itself; this one needs infected programs to be run.",
+        "B": "A Trojan horse pretends to be useful and does not copy itself into other files.",
+        "C": "Ransomware encrypts files and demands payment; nothing here is encrypted.",
+        "D": "Correct: code that rides on host programs and spreads when they run is a virus."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C function copies a user-supplied name into a local buffer. Which change removes the buffer overflow?",
+      "code": "void greet(const char *name) {\n    char buf[8];\n    strcpy(buf, name);\n    printf(\"Hello %s\\n\", buf);\n}",
+      "lang": "c",
+      "options": {
+        "A": "Replace the strcpy line with snprintf(buf, sizeof buf, \"%s\", name);",
+        "B": "Keep strcpy, and add buf[7] = '\\0'; on the line right after it",
+        "C": "Change char buf[8]; to char buf[64]; and keep the strcpy line",
+        "D": "Replace strcpy with strcat(buf, name); after setting buf[0] = '\\0';"
+      },
+      "answer": "A",
+      "explanation": "strcpy copies until it finds the end of name, with no idea that buf holds only 8 bytes. A longer name overwrites the stack beyond buf, which can include the return address. snprintf with sizeof buf writes at most 7 characters plus the terminating null, so it can never pass the end of buf.",
+      "why": {
+        "A": "Correct: snprintf is told the buffer size and truncates safely.",
+        "B": "Adding a null after strcpy is too late; the overflow has already overwritten memory.",
+        "C": "A bigger buffer only moves the limit; a 100-character name still overflows it.",
+        "D": "strcat has no size limit either, so a long name still runs past buf."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "On a cafe's open Wi-Fi, an attacker silently captures packets and reads the passwords other customers type into a site that uses plain HTTP. The attacker changes nothing and pretends to be no one. Which threat is this?",
+      "options": {
+        "A": "Spoofing",
+        "B": "Sniffing",
+        "C": "Phishing",
+        "D": "Denial of service"
+      },
+      "answer": "B",
+      "explanation": "Sniffing is capturing network traffic. Plain HTTP sends data unencrypted, so captured packets show the passwords. The attacker is passive: nothing is faked (spoofing), no fake site is used (phishing) and nothing is flooded (DoS). HTTPS would prevent it.",
+      "why": {
+        "A": "Spoofing means pretending to be someone else; the stem says the attacker does not.",
+        "B": "Correct: passively capturing traffic is sniffing.",
+        "C": "Phishing uses fake emails or sites; here the real site is used.",
+        "D": "DoS stops users reaching a service; here everyone's traffic still flows."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A phone app is protected by a 6-digit numeric PIN (000000 to 999999). An attacker can try 50 PINs per second and there is no lockout. In the worst case, how long does it take to try every PIN?",
+      "options": {
+        "A": "About 5.6 minutes (333 seconds)",
+        "B": "About 2.3 days (200,000 seconds)",
+        "C": "About 5.6 hours (20,000 seconds)",
+        "D": "About 33 minutes (2,000 seconds)"
+      },
+      "answer": "C",
+      "explanation": "There are 10^6 = 1,000,000 possible PINs. At 50 per second: 1,000,000 / 50 = 20,000 seconds. 20,000 / 3,600 = about 5.6 hours. A lockout after a few wrong tries is what really protects short PINs.",
+      "why": {
+        "A": "This mixes up the units: 20,000 seconds is 333 minutes, which is 5.6 hours, not 5.6 minutes.",
+        "B": "200,000 seconds uses 10,000,000 PINs (a 7-digit PIN) instead of 1,000,000.",
+        "C": "Correct: 1,000,000 / 50 = 20,000 s, about 5.6 hours.",
+        "D": "2,000 seconds uses 100,000 PINs (a 5-digit PIN) instead of 1,000,000."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A team of 10 people wants every pair to be able to talk privately. How many keys are needed in total with symmetric encryption (one shared secret key per pair), and with asymmetric encryption (one key pair per person)?",
+      "options": {
+        "A": "90 symmetric keys; 20 asymmetric keys (10 key pairs)",
+        "B": "10 symmetric keys; 45 asymmetric keys (one per pair)",
+        "C": "45 symmetric keys; 10 asymmetric keys (one per person)",
+        "D": "45 symmetric keys; 20 asymmetric keys (10 key pairs)"
+      },
+      "answer": "D",
+      "explanation": "Symmetric: each pair shares one key, and the number of pairs is n(n-1)/2 = 10 x 9 / 2 = 45. Asymmetric: each person needs one public key and one private key, so 10 x 2 = 20 keys (10 key pairs), and anyone can use a person's public key.",
+      "why": {
+        "A": "90 counts each pair twice (A-B and B-A); one shared key serves both directions.",
+        "B": "Symmetric keys grow with the number of pairs, not people, and key pairs are per person.",
+        "C": "Each person needs both a public and a private key, so 10 people hold 20 keys.",
+        "D": "Correct: 10 x 9 / 2 = 45 shared keys; 10 x 2 = 20 asymmetric keys."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Ayesha digitally signs a contract file and sends it to Bilal. Which key does Bilal use to verify the signature?",
+      "options": {
+        "A": "Ayesha's public key",
+        "B": "Ayesha's private key",
+        "C": "Bilal's private key",
+        "D": "Bilal's public key"
+      },
+      "answer": "A",
+      "explanation": "A signature is made with the signer's private key, which only the signer holds. Anyone can check it with the signer's matching public key. So Ayesha signs with Ayesha's private key, and Bilal verifies with Ayesha's public key.",
+      "why": {
+        "A": "Correct: the signer's public key checks a signature made with the signer's private key.",
+        "B": "Only Ayesha holds Ayesha's private key; Bilal never has it.",
+        "C": "Bilal's keys have nothing to do with a signature that Ayesha made.",
+        "D": "Bilal's public key is used to encrypt messages TO Bilal, not to check Ayesha's signature."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Under trap-and-emulate, a guest kernel (which really runs in user mode) executes a privileged instruction to disable interrupts. What happens next?",
+      "options": {
+        "A": "The instruction runs on the real CPU and turns off interrupts for every VM on the host",
+        "B": "The CPU traps to the hypervisor, which changes only that guest's virtual CPU state",
+        "C": "The instruction is skipped silently, and the guest wrongly believes interrupts are off",
+        "D": "The guest is shut down at once, because guests may never run privileged instructions"
+      },
+      "answer": "B",
+      "explanation": "The guest kernel thinks it is in kernel mode, but it really runs in user mode (virtual kernel mode). A privileged instruction in user mode causes a trap. The hypervisor catches the trap, does the equivalent action on that guest's virtual CPU (marks its virtual interrupts as off), and returns to the guest.",
+      "why": {
+        "A": "The guest is in user mode, so the instruction cannot touch the real CPU's interrupt state.",
+        "B": "Correct: trap to the VMM, then emulate on the guest's virtual state only.",
+        "C": "Trap-and-emulate depends on the instruction trapping, not on being skipped.",
+        "D": "Guests are allowed privileged instructions; the hypervisor emulates them instead of stopping the guest."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An open-source Linux guest kernel is modified so that, instead of running privileged instructions that would trap, it calls the hypervisor directly (hypercalls). Which technique is this, and what is its main benefit?",
+      "options": {
+        "A": "Full virtualization; the guest stays unmodified, so it is fully compatible",
+        "B": "Emulation; each guest instruction is translated for a different CPU type",
+        "C": "Paravirtualization; it avoids many costly traps, so it usually runs faster",
+        "D": "Containerization; the guest now shares the host kernel's system calls"
+      },
+      "answer": "C",
+      "explanation": "Paravirtualization means the guest OS knows it is virtual and cooperates with the hypervisor. Calling the hypervisor directly replaces slow trap-and-emulate round trips, so it is usually faster. The cost is that the guest kernel must be changed, which is possible here because Linux is open source.",
+      "why": {
+        "A": "Full virtualization runs the guest unmodified; this guest was modified.",
+        "B": "Emulation is for a different CPU architecture; here the guest runs on the same CPU type.",
+        "C": "Correct: a modified, cooperating guest is paravirtualization, chosen for speed.",
+        "D": "A container has no guest kernel at all; here the guest still has its own kernel."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "An admin must install a risky database patch on a production VM and wants to get back to the exact pre-patch state within minutes if the patch fails. Which VM feature fits best?",
+      "options": {
+        "A": "Live-migrate the VM to another host first, and then apply the patch",
+        "B": "Clone the hypervisor itself so a second copy keeps the old version",
+        "C": "Convert the VM into a container first so the patch can be undone",
+        "D": "Take a snapshot before patching, and revert to it if the patch fails"
+      },
+      "answer": "D",
+      "explanation": "A snapshot saves the VM's state (disk and, optionally, memory) at one moment. If the patch breaks something, reverting to the snapshot restores the exact earlier state in minutes. Live migration moves the VM but does not undo changes.",
+      "why": {
+        "A": "Live migration moves a running VM between hosts; the patch would still be applied to it.",
+        "B": "The hypervisor is not what changes; the patch is inside the VM.",
+        "C": "Converting to a container is a big rebuild and gives no rollback point.",
+        "D": "Correct: a snapshot is a saved state you can roll back to."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "In an access matrix, an asterisk after a right (read*) means the domain may copy that right into another domain's entry in the same column, and a copied right is written WITHOUT the asterisk. D1 holds read* on file F; D2 and D3 hold nothing on F. D1 copies read to D2. Then D2 tries to copy read to D3. What is the result?",
+      "options": {
+        "A": "D2 now has read on F, but its copy to D3 fails because D2's read has no asterisk",
+        "B": "D2 and D3 both end up with read on F, because a copied right can be copied again",
+        "C": "D2 gets read* on F and D3 gets read, because the asterisk passes on exactly once",
+        "D": "D1 loses read on F when it copies it, so D2 holds read and D3 gets it from D2"
+      },
+      "answer": "A",
+      "explanation": "Step 1: D1 has read*, so it may copy. D2 receives plain read (no asterisk, as the stem says). Step 2: D2 tries to copy, but copying needs the asterisk, which D2's right lacks. So D3 gets nothing. Final column F: D1 = read*, D2 = read, D3 = empty.",
+      "why": {
+        "A": "Correct: the copy reaches D2 without the asterisk, so D2 cannot pass it on.",
+        "B": "Only rights marked with an asterisk can be copied, and D2's copy has none.",
+        "C": "The stem says a copied right is written without the asterisk, so D2 never gets read*.",
+        "D": "Copying keeps D1's right; losing it would be a transfer, and D2 still could not copy on."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "Domains are also columns of this access matrix, and a process may move from Di to Dj only if entry (Di, Dj) contains switch. The entries are: (D1, D2) = switch; (D2, D3) = switch; (D3, F) = write. D1 and D2 have no rights on F, and there are no other switch entries. A process starts in D1. Can it write F?",
+      "options": {
+        "A": "No: (D1, D3) has no switch entry, so the process can never reach D3",
+        "B": "Yes: switch from D1 to D2, then from D2 to D3, and write F from D3",
+        "C": "Yes: D1 may write F directly, since D1 can reach a domain that writes F",
+        "D": "No: a process may switch protection domains only once in its lifetime"
+      },
+      "answer": "B",
+      "explanation": "Follow the switch entries like arrows: D1 -> D2 (allowed by (D1, D2)) and D2 -> D3 (allowed by (D2, D3)). Once the process is in D3, the cell (D3, F) holds write, so the write succeeds. A direct (D1, D3) entry is not needed when a chain exists. The process uses D3's rights only while it is running in D3.",
+      "why": {
+        "A": "Switching one step at a time is allowed; each step only needs its own switch entry.",
+        "B": "Correct: two allowed switches reach D3, whose row holds write on F.",
+        "C": "Rights are checked in the current domain; D1's own cell for F is empty, so it must switch first.",
+        "D": "Nothing limits the number of switches; each one only needs a switch entry."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-03",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "On Linux, user omar's process opens shared.txt for reading (the file is mode 644 at that time) and keeps the file descriptor. The owner then runs chmod 600 shared.txt. omar's process calls read() on the same descriptor again. What happens, and why?",
+      "options": {
+        "A": "The read fails: the kernel re-checks the file's mode bits on every read() call",
+        "B": "The read fails: chmod closes every open descriptor that no longer has access",
+        "C": "The read succeeds: rights are checked at open(), and the descriptor keeps them",
+        "D": "The read succeeds only once more, and then the kernel closes the descriptor"
+      },
+      "answer": "C",
+      "explanation": "UNIX checks the permission bits once, in open(). If the check passes, the access mode is stored in the open-file table entry, and later read() calls use that entry, much like a capability. So changing the mode afterwards does not affect descriptors that are already open; omar must close and reopen to be refused. This is why revocation in such systems is delayed rather than immediate.",
+      "why": {
+        "A": "Checking every read() would be slow; Linux checks only when the file is opened.",
+        "B": "chmod changes the inode's mode bits; it never closes other processes' descriptors.",
+        "C": "Correct: the check happens at open(); the open descriptor acts like a capability.",
+        "D": "There is no 'one more read' rule; the descriptor keeps working until it is closed."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "File plan.txt has mode 604 (rw----r--), owner ali, group staff. sara is in group staff. kamran is not ali and not in staff. Who can read the file?",
+      "options": {
+        "A": "ali, sara and kamran",
+        "B": "ali only",
+        "C": "ali and sara, but not kamran",
+        "D": "ali and kamran, but not sara"
+      },
+      "answer": "D",
+      "explanation": "Pick one class per user, in order owner -> group -> others. ali is the owner: rw-, so ali can read. sara is not the owner but is in staff: group bits --- apply, so sara cannot read, even though others have r. kamran falls into others: r--, so kamran can read.",
+      "why": {
+        "A": "sara matches the group class first, so the others bits never apply to sara.",
+        "B": "kamran is in the others class, which has r.",
+        "C": "This swaps the group and others digits: 604 gives the group nothing and others r.",
+        "D": "Correct: owner rw-, group ---, others r--, and each user gets exactly one class."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code print? (The 4 in 4644 is the setuid bit; 0o100000 marks a regular file.)",
+      "code": "import stat\nprint(stat.filemode(0o104644))",
+      "lang": "python",
+      "options": {
+        "A": "-rwSr--r--",
+        "B": "-rwsr--r--",
+        "C": "-rw-r--r--",
+        "D": "-rwxr--r--"
+      },
+      "answer": "A",
+      "explanation": "644 gives rw- r-- r--. The setuid bit is shown in the owner's x position. When x is also set it shows as a small s; here the owner has no x (6 = r + w), so it shows as a capital S, which warns that setuid is set but the file is not executable by its owner.",
+      "why": {
+        "A": "Correct: setuid without owner execute is shown as capital S.",
+        "B": "Small s means setuid AND owner x; the owner digit 6 has no x.",
+        "C": "This ignores the setuid bit, which ls always shows in the owner's x slot.",
+        "D": "Setting setuid does not add an execute right; it only changes how the slot is shown."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print on Linux? (os.mkdir asks for mode 777 and open asks for mode 666 by default.)",
+      "code": "import os\nos.umask(0o077)\nos.mkdir(\"d\")\nopen(\"f.txt\", \"w\").close()\nprint(oct(os.stat(\"d\").st_mode & 0o777), oct(os.stat(\"f.txt\").st_mode & 0o777))",
+      "lang": "python",
+      "options": {
+        "A": "0o077 0o077",
+        "B": "0o700 0o600",
+        "C": "0o700 0o700",
+        "D": "0o600 0o600"
+      },
+      "answer": "B",
+      "explanation": "umask 077 clears every group and others bit. Directory: 777 AND NOT 077 = 700 (rwx------). File: 666 AND NOT 077 = 600 (rw-------). The file never had x bits to begin with, so it cannot end up with 700.",
+      "why": {
+        "A": "077 is the mask of removed bits, not the resulting mode.",
+        "B": "Correct: 777 -> 700 for the directory and 666 -> 600 for the file.",
+        "C": "Files are created from 666, not 777, so the owner gets rw- only.",
+        "D": "Directories start from 777, so the owner keeps x and the result is 700."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A web server must bind TCP port 80 (allowed only for root on this system) and then serve files for days. Which design best follows the principle of least privilege?",
+      "options": {
+        "A": "Run as root for its whole lifetime, so the server never hits a permission error on any request",
+        "B": "Run as an ordinary user and give that user write access to every file it might have to serve",
+        "C": "Start as root, bind port 80, then permanently switch to an unprivileged user before serving",
+        "D": "Start as an ordinary user and switch to root whenever a request needs a protected file"
+      },
+      "answer": "C",
+      "explanation": "Root is needed for one step only, binding the port. Least privilege says hold that power for the shortest time: bind, then drop to an unprivileged user for the days of serving. If an attacker later exploits the server, they get the weak account, not root.",
+      "why": {
+        "A": "Serving files never needs root; a bug would then hand an attacker full control for days.",
+        "B": "Serving needs read access, not write; giving write to every file adds needless power.",
+        "C": "Correct: keep root only for the bind, then drop privileges for good.",
+        "D": "Switching up to root for requests gives attackers root again, and the bind would fail anyway."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A compiler process is run by user hina, who owns 2,000 files. Which arrangement follows the need-to-know principle most closely?",
+      "options": {
+        "A": "The compiler may read and write all 2,000 of hina's files, because hina is the one who started it",
+        "B": "The compiler may open every file on the whole system, as long as it opens them only for reading",
+        "C": "The compiler may access any of hina's files, but only during the working hours of the day",
+        "D": "The compiler may access only the current build's source and output files while it runs"
+      },
+      "answer": "D",
+      "explanation": "Need-to-know says that at any moment a process should be able to access only the objects it needs for its current task. For a compile, that is the source files being compiled and the output files. Rights based on who started the program, or on the time of day, are much wider than the task needs.",
+      "why": {
+        "A": "Starting the program does not mean it needs all of the user's files.",
+        "B": "Read-only access to everything still exposes far more than the task needs.",
+        "C": "A time limit narrows when, not what; the compiler could still read all of hina's files.",
+        "D": "Correct: access is limited to the objects the current task needs."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Separation of mechanism and policy is a goal of protection. Which of these is a protection POLICY rather than a MECHANISM?",
+      "options": {
+        "A": "Only lab assistants may print on the colour printer",
+        "B": "The kernel checks the access matrix on every open()",
+        "C": "Each file carries an ACL that the OS looks up",
+        "D": "The hardware traps privileged instructions in user mode"
+      },
+      "answer": "A",
+      "explanation": "A mechanism is HOW the system enforces rules (ACL checks, traps, rings). A policy is WHAT the rules are (who may do what). 'Only lab assistants may print in colour' is a decision about who gets which right; the ACL and the open() check are the mechanisms that would enforce it. Keeping them separate lets policies change without changing the kernel.",
+      "why": {
+        "A": "Correct: deciding who may use the printer is a policy.",
+        "B": "Checking the matrix on open() is the enforcement step, a mechanism.",
+        "C": "Storing and looking up an ACL is a mechanism for holding rights.",
+        "D": "Trapping privileged instructions is a hardware mechanism, not a rule about users."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A bank's login asks for a password, then a fingerprint scan, then the answer to 'What was your first school?'. How many DIFFERENT authentication factor types does it use?",
+      "options": {
+        "A": "3 (one factor type for each of the three steps)",
+        "B": "2 (something you know and something you are)",
+        "C": "1 (all three are things only the user can supply)",
+        "D": "2 (something you have and something you know)"
+      },
+      "answer": "B",
+      "explanation": "Sort each step: password = know; fingerprint = are; school answer = know again. The distinct types are know and are, so 2. Three steps do not make three factor types.",
+      "why": {
+        "A": "The password and the school answer are the same type (know), so there are only two types.",
+        "B": "Correct: know (password, school answer) and are (fingerprint).",
+        "C": "A fingerprint (are) is a different type from a password (know).",
+        "D": "None of the steps uses something you have, such as a card or phone."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print? It stores salted SHA-256 hashes.",
+      "code": "import hashlib\ndef h(pw, salt):\n    return hashlib.sha256((salt + pw).encode()).hexdigest()\na = h(\"pak123\", \"x9\")\nb = h(\"pak123\", \"q4\")\nc = h(\"pak123\", \"x9\")\nprint(a == b, a == c)",
+      "lang": "python",
+      "options": {
+        "A": "True True",
+        "B": "False False",
+        "C": "False True",
+        "D": "True False"
+      },
+      "answer": "C",
+      "explanation": "A hash is deterministic: the same input always gives the same output. a and c hash the same string x9pak123, so a == c is True. b hashes q4pak123, a different input, so its hash differs and a == b is False. This is why each user gets their own salt.",
+      "why": {
+        "A": "The salt is part of the hashed input, so a different salt gives a different hash.",
+        "B": "SHA-256 is deterministic; hashing the same input twice gives the same result.",
+        "C": "Correct: a different salt changes the hash; the same salt repeats it.",
+        "D": "This has both comparisons the wrong way round."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "Ayesha wants to send Bilal a message that only Bilal can read and that Bilal can prove came from Ayesha. Using public-key cryptography, what should be done?",
+      "options": {
+        "A": "Sign it with Bilal's public key, then encrypt it with Ayesha's private key",
+        "B": "Sign it with Ayesha's public key, then encrypt it with Bilal's private key",
+        "C": "Encrypt it twice with Ayesha's private key so only the two of them can open it",
+        "D": "Sign it with Ayesha's private key, then encrypt it with Bilal's public key"
+      },
+      "answer": "D",
+      "explanation": "Proof of origin needs a signature only Ayesha can make: Ayesha's private key. Secrecy for Bilal needs encryption only Bilal can undo: Bilal's public key, so only Bilal's private key decrypts. Bilal decrypts with Bilal's private key and verifies with Ayesha's public key.",
+      "why": {
+        "A": "Anyone can use Bilal's public key, so it proves nothing about Ayesha; and anyone could decrypt with Ayesha's public key.",
+        "B": "Ayesha's public key is known to everyone, so it cannot prove origin, and Ayesha does not hold Bilal's private key.",
+        "C": "Anything locked with Ayesha's private key opens with Ayesha's public key, which everyone has.",
+        "D": "Correct: sign with the sender's private key, encrypt with the receiver's public key."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "In HTTPS (TLS), public-key cryptography is used at the start of a session, and then AES encrypts all the page data. Why not use public-key encryption such as RSA for all of the data?",
+      "options": {
+        "A": "Symmetric AES is far faster for bulk data; public-key methods only set up the session key",
+        "B": "RSA cannot encrypt data at all; it can only produce hash values of the downloaded page content",
+        "C": "AES is stronger than every public-key method, so RSA serves only as a backup cipher",
+        "D": "RSA needs a different key pair for each web page, so a site would run out of keys"
+      },
+      "answer": "A",
+      "explanation": "Public-key operations are slow, so TLS uses them only to authenticate the server and agree a fresh symmetric session key. All the page data is then encrypted with fast AES using that key. This mix is called hybrid encryption.",
+      "why": {
+        "A": "Correct: hybrid encryption uses slow public-key steps once and fast AES for the data.",
+        "B": "RSA is an encryption and signature algorithm; hashing is done by functions such as SHA-256.",
+        "C": "The two do different jobs; AES is not a replacement because it cannot set up a shared key by itself.",
+        "D": "One key pair serves the whole site; nothing runs out."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "A download mirror lists an ISO file and its SHA-256 hash on the same page. An attacker who controls the mirror replaces both the ISO and the listed hash. The user's computed hash matches the listed one. What would have detected the attack?",
+      "options": {
+        "A": "Computing the SHA-256 hash twice, since a tampered file gives a different hash on each run",
+        "B": "A hash signed by the publisher's private key and checked with the publisher's public key",
+        "C": "Using MD5 instead of SHA-256, because MD5 values are shorter and easier to compare by eye",
+        "D": "Downloading the ISO again from the same mirror and comparing the two copies byte by byte"
+      },
+      "answer": "B",
+      "explanation": "A hash shows that the file matches the listed value, but not WHO listed it. The attacker changed both, so they match. A digital signature made with the publisher's private key cannot be forged by the mirror, and the user checks it with the publisher's public key from a trusted source.",
+      "why": {
+        "A": "Hashing is deterministic; the tampered file gives the same (wrong) hash every time.",
+        "B": "Correct: a signature proves who published the hash, which the mirror cannot fake.",
+        "C": "MD5 is weaker, and the attacker could replace an MD5 value just as easily.",
+        "D": "The same mirror serves the same tampered file again, so both copies match."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A security device sits inline between the internet and the web servers. When it sees a known SQL-injection pattern inside a request, it drops that request before it reaches the servers and logs the event. What is it?",
+      "options": {
+        "A": "An intrusion detection system (IDS)",
+        "B": "A packet filter that checks only IP addresses and ports",
+        "C": "An intrusion prevention system (IPS)",
+        "D": "An antivirus scanner installed on each web server"
+      },
+      "answer": "C",
+      "explanation": "Two clues decide it. It looks inside the request for an attack pattern (detection), and it sits inline and blocks the request (prevention). An IDS would only raise an alert; a plain packet filter never reads the request contents.",
+      "why": {
+        "A": "An IDS watches and alerts but does not drop traffic itself.",
+        "B": "A plain packet filter judges addresses and ports, not the SQL text inside a request.",
+        "C": "Correct: inline, detects and blocks, so it is an IPS.",
+        "D": "Antivirus scans files on a host; it does not sit in front of the servers filtering requests."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A cloud provider must run unmodified Windows Server guests (the provider cannot change their kernel) on x86 hosts that have Intel VT-x. Which virtualization technique fits?",
+      "options": {
+        "A": "Paravirtualization, after rewriting the Windows kernel so that it makes hypercalls",
+        "B": "Containers, so every Windows guest shares the Linux host's kernel and system calls",
+        "C": "Emulation, translating every guest instruction for a different CPU architecture",
+        "D": "Hardware-assisted full virtualization (VT-x), since the guest needs no changes"
+      },
+      "answer": "D",
+      "explanation": "Full virtualization runs an unmodified guest, and VT-x lets the CPU trap and handle guest privileged operations efficiently. Paravirtualization needs a modified guest kernel, which the stem rules out. Containers cannot run a different kernel, and emulation is for a different CPU type.",
+      "why": {
+        "A": "The provider cannot change the kernel, so a rewritten (paravirtualized) kernel is not possible.",
+        "B": "Containers share the host kernel, so a Linux host cannot run a Windows kernel in one.",
+        "C": "The guest and host are both x86, so slow cross-architecture emulation is unnecessary.",
+        "D": "Correct: an unmodified guest on VT-x hardware is hardware-assisted full virtualization."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A data centre has 24 old servers, each using on average 15% of the CPU of one new host. The admin will consolidate them as VMs and keep every new host at or below 70% average CPU. What is the minimum number of new hosts? (Consider CPU only.)",
+      "options": {
+        "A": "6",
+        "B": "5",
+        "C": "4",
+        "D": "24"
+      },
+      "answer": "A",
+      "explanation": "Total load = 24 x 15% = 360% of one host. Each host may carry at most 70%, so 360 / 70 = 5.14 hosts. Hosts come in whole numbers and 5 hosts give only 350%, so round UP to 6.",
+      "why": {
+        "A": "Correct: 360 / 70 = 5.14, rounded up to 6.",
+        "B": "5 rounds 5.14 down; 5 hosts x 70% = 350%, which is less than the 360% needed.",
+        "C": "4 fills hosts to 100% (360 / 100 = 3.6, rounded up), ignoring the 70% limit.",
+        "D": "24 keeps one VM per host, which throws away the whole point of consolidation."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A Linux server runs kernel 5.15. A team wants to run, on this same server, an application that needs a kernel feature added only in Linux 6.8. Why will putting the application in a Docker container NOT solve this?",
+      "options": {
+        "A": "Containers boot their own kernel, but Docker allows only older kernel versions",
+        "B": "Containers share the host kernel, so the app would still run on kernel 5.15",
+        "C": "Containers on a Linux server can run only Windows applications, not Linux ones",
+        "D": "Containers translate system calls, but only for programs built for ARM CPUs"
+      },
+      "answer": "B",
+      "explanation": "A container virtualises the OS, not the hardware. Every container on the server uses the one host kernel, 5.15, so a feature missing from that kernel is missing in every container. A VM with its own 6.8 guest kernel, or upgrading the host, would solve it.",
+      "why": {
+        "A": "Containers never boot a kernel of their own; that is what VMs do.",
+        "B": "Correct: the shared kernel is the host's 5.15, whatever the container image contains.",
+        "C": "Containers on Linux run Linux applications; this has the facts backwards.",
+        "D": "Containers do not translate system calls or architectures; programs call the host kernel directly."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "Eight VMs run on one Type 1 hypervisor. Which single event is most likely to affect all eight VMs at once?",
+      "options": {
+        "A": "Ransomware encrypts the virtual disk of one guest after a user there opens a bad attachment",
+        "B": "One guest's kernel panics after a driver bug, and the admin has to reboot that guest",
+        "C": "An attacker in one guest exploits a hypervisor bug and escapes to the host",
+        "D": "A user with admin rights in one guest deletes all of that guest's system files"
+      },
+      "answer": "C",
+      "explanation": "VMs are isolated from each other by the hypervisor, so a crash, malware or deleted files inside one guest stay in that guest. The hypervisor itself is shared by all eight, so a bug that lets an attacker break out of a guest (VM escape) can reach every VM. That is the main drawback of putting everything on one hypervisor.",
+      "why": {
+        "A": "Isolation keeps ransomware in one guest from reaching the other guests' virtual disks.",
+        "B": "A guest kernel panic stops only that guest; the others keep running.",
+        "C": "Correct: the hypervisor is shared, so compromising it threatens every VM.",
+        "D": "Admin rights inside a guest stop at that guest's boundary."
+      },
+      "topic": "Protection and virtual machines"
+    },
+    {
+      "id": "s11-pt3-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A physical host needs a memory upgrade during working hours, but its 6 VMs run a 24/7 hospital booking system that must stay available. What should the admin do?",
+      "options": {
+        "A": "Snapshot the VMs, power the host down, and revert them after the upgrade",
+        "B": "Convert each VM into a Type 2 guest so it can run without any hardware",
+        "C": "Pause the VMs in memory while the host is powered off for the upgrade",
+        "D": "Live-migrate the running VMs to another host, then power this host down"
+      },
+      "answer": "D",
+      "explanation": "Live migration copies a running VM's memory and state to another host while it keeps working, then switches over with only a tiny pause. After all 6 VMs have moved, the old host can be powered down and upgraded with no outage.",
+      "why": {
+        "A": "Powering the host down with the VMs on it stops the booking system until the upgrade ends.",
+        "B": "Every VM needs physical hardware somewhere; a Type 2 hypervisor still runs on a real machine.",
+        "C": "Paused VMs live in the host's RAM, which is lost when the host is powered off.",
+        "D": "Correct: live migration moves running VMs with very little downtime."
+      },
+      "topic": "Protection and virtual machines"
+    }
+  ]
+}

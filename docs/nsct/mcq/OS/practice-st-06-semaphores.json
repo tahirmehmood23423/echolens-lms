@@ -1,0 +1,1468 @@
+{
+  "course": "OS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s06-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "Two ATM threads update the same account at almost the same moment. On most runs the final balance is right, but now and then one update disappears, depending on which thread the CPU happens to run first. What is this problem called?",
+      "options": {
+        "A": "A race condition",
+        "B": "A deadlock",
+        "C": "Starvation",
+        "D": "Priority inversion"
+      },
+      "answer": "A",
+      "explanation": "The result depends on the order in which the two threads happen to run, and the shared balance is read and written without protection. That is the definition of a race condition. Nothing is stuck (so it is not deadlock or starvation) and priorities play no part.",
+      "why": {
+        "A": "Correct: an order-dependent result on shared data is a race condition.",
+        "B": "In a deadlock the threads stop for ever; here both threads finish, only the answer is wrong.",
+        "C": "Starvation means one thread never gets to run; both ATM threads do run here.",
+        "D": "Priority inversion needs a high-priority task blocked behind a low one; no priorities are involved."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This Python code replays, by hand, one interleaving of two threads that each run count += 1 as load, add, store. What does it print?",
+      "code": "count = 0\nr1 = count      # thread 1 loads\nr2 = count      # thread 2 loads\nr1 = r1 + 1     # thread 1 adds\nr2 = r2 + 1     # thread 2 adds\ncount = r1      # thread 1 stores\ncount = r2      # thread 2 stores\nprint(count)",
+      "lang": "python",
+      "options": {
+        "A": "2",
+        "B": "1",
+        "C": "0",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "Both threads load count while it is still 0, so r1 = 0 and r2 = 0. Each adds 1 to its own copy (r1 = 1, r2 = 1). Thread 1 stores 1, then thread 2 stores 1 over it. The final value is 1: one increment was lost.",
+      "why": {
+        "A": "2 needs one thread to load after the other stored; here both loaded the old value 0.",
+        "B": "Correct: both copies started from 0, so the second store just writes 1 again.",
+        "C": "Each thread did add 1 to its copy, so count cannot stay 0.",
+        "D": "Only two increments exist in total, so 3 is impossible."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "A print-server thread does four things: (1) counts pages of its own job in a local variable, (2) adds the job to the queue shared by all threads, (3) increments the shared counter jobs_waiting, (4) writes a message to its own private log buffer. Which steps form the critical section?",
+      "options": {
+        "A": "Steps 1 and 4, which use local data",
+        "B": "Only step 3, the counter update",
+        "C": "Steps 2 and 3, which change shared data",
+        "D": "All four steps, from start to finish"
+      },
+      "answer": "C",
+      "explanation": "A critical section is the code that touches shared resources. The queue (step 2) and jobs_waiting (step 3) are shared by all threads; the page count and the private log are owned by one thread. Protecting only steps 2 and 3 keeps the critical section short, which lets other threads run more.",
+      "why": {
+        "A": "Local variables and a private buffer cannot be changed by other threads.",
+        "B": "The shared queue in step 2 can be corrupted just as easily as the counter.",
+        "C": "Correct: only the shared queue and shared counter need protection.",
+        "D": "Locking everything is safe but makes the critical section needlessly long."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "Two processes share only int turn = 0. P0 does: while (turn != 0); CS; turn = 1;  P1 does: while (turn != 1); CS; turn = 0;  P0 leaves its CS and wants to enter again, but P1 is busy in its remainder section and does not want the CS. Which requirement is broken?",
+      "options": {
+        "A": "Mutual exclusion",
+        "B": "Bounded waiting",
+        "C": "Atomicity of turn",
+        "D": "Progress"
+      },
+      "answer": "D",
+      "explanation": "After P0 leaves, turn = 1, so P0 must wait until P1 enters and sets turn back to 0. P1 does not want the CS, so the free CS stays empty while P0 waits. Progress says a free CS must go to someone who wants it, so progress fails. Mutual exclusion still holds because turn is 0 or 1, never both.",
+      "why": {
+        "A": "Only the process whose number equals turn can pass, so two can never be inside together.",
+        "B": "P0 is not being overtaken again and again; the CS is simply empty, which is a progress failure.",
+        "C": "Reading or writing one int is already a single step; the problem is the design, not atomicity.",
+        "D": "Correct: a process that does not want the CS is blocking one that does."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A lock lets only one thread in at a time, and whenever it is free some waiting thread always gets it. But on each release any waiting thread may grab it, so an unlucky thread can lose the race every single time. Which critical-section requirement is NOT met?",
+      "options": {
+        "A": "Bounded waiting",
+        "B": "Mutual exclusion",
+        "C": "Progress",
+        "D": "None, because the lock is never free while threads wait"
+      },
+      "answer": "A",
+      "explanation": "One thread at a time means mutual exclusion holds. A free lock is always taken by some waiting thread, so progress holds. But there is no limit on how many times others can enter before the unlucky thread, so it may starve. That is a bounded-waiting failure.",
+      "why": {
+        "A": "Correct: there is no upper limit on how often a waiting thread can be overtaken.",
+        "B": "The stem says only one thread is inside at a time, so mutual exclusion holds.",
+        "C": "Progress holds: the free lock is always handed to some thread that wants it.",
+        "D": "The lock is free at each release, and that free moment is exactly when the unlucky thread loses."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "Which list gives three names for the semaphore operation that INCREMENTS the value and may wake a waiting process?",
+      "options": {
+        "A": "wait(), P(), down()",
+        "B": "signal(), V(), up()",
+        "C": "signal(), P(), up()",
+        "D": "wait(), V(), down()"
+      },
+      "answer": "B",
+      "explanation": "The incrementing operation is signal, also written V (from Dijkstra's Dutch term) or up. The decrementing operation that may block is wait, also written P or down. Mixing P and V is a common slip, so learn the two lists as pairs.",
+      "why": {
+        "A": "These three are the decrementing operation that may block the caller.",
+        "B": "Correct: signal, V and up all mean increment and wake one waiter.",
+        "C": "P belongs with wait and down, not with signal.",
+        "D": "wait and down decrement; only V in this list increments."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "A counting semaphore S uses the blocking implementation (wait always decrements; a negative value counts sleeping processes). S starts at 3 and four processes each call wait(S) once. What is S, and how many processes are blocked?",
+      "options": {
+        "A": "S = 0 and one process is blocked",
+        "B": "S = -1 and no process is blocked",
+        "C": "S = -1 and one process is blocked",
+        "D": "S = 0 and no process is blocked"
+      },
+      "answer": "C",
+      "explanation": "Each wait subtracts 1: 3 -> 2 -> 1 -> 0 -> -1. The first three callers find the value still 0 or above after decrementing and pass. The fourth makes it -1, so it is added to the queue and blocks. In this implementation |S| = 1 sleeping process.",
+      "why": {
+        "A": "In the blocking version the fourth wait still decrements, so S goes below 0.",
+        "B": "A negative value in this implementation means exactly that many processes are waiting.",
+        "C": "Correct: 3 - 4 = -1, and a value of -1 means one process is asleep.",
+        "D": "S = 0 with nobody blocked would need only three waits, not four."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A lab has 4 identical printers, and any number of student processes may ask for a printer. Which semaphore should control access to the printers?",
+      "options": {
+        "A": "A binary semaphore initialised to 1",
+        "B": "A counting semaphore initialised to 0",
+        "C": "Four binary semaphores, each initialised to 0",
+        "D": "A counting semaphore initialised to 4"
+      },
+      "answer": "D",
+      "explanation": "There are N = 4 identical resources, so a counting semaphore starting at 4 fits: each request does wait (4 -> 3 -> ...), each release does signal. When all 4 are busy the value is 0 and the next process waits. A binary semaphore would let only one printer be used at a time.",
+      "why": {
+        "A": "A binary semaphore allows only one holder, so three printers would sit idle.",
+        "B": "Starting at 0 means no printer is free, so the very first request would block.",
+        "C": "Binary semaphores starting at 0 all begin 'taken', so nobody could ever print.",
+        "D": "Correct: a counting semaphore set to the number of identical resources."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "Every process runs wait(mutex); critical section; signal(mutex). To what value must the semaphore mutex be initialised so that the CS works correctly?",
+      "options": {
+        "A": "1",
+        "B": "0",
+        "C": "-1",
+        "D": "The number of processes"
+      },
+      "answer": "A",
+      "explanation": "Starting at 1 lets exactly one process pass wait (1 -> 0); others block until signal brings it back. Starting at 0 would block even the first process, so nobody ever enters. Starting at the number of processes would let all of them in together.",
+      "why": {
+        "A": "Correct: 1 means 'the CS is free', and only one wait can succeed.",
+        "B": "With 0 the very first wait blocks and no process ever enters the CS.",
+        "C": "A negative start means the CS is 'owed' a signal that never comes, so all block.",
+        "D": "That many permits would let every process into the CS at the same time."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Statement S2 in process P2 must never run before statement S1 in process P1 has finished. Using a semaphore sync, which code is correct?",
+      "options": {
+        "A": "sync = 1;  P1: S1; signal(sync);   P2: wait(sync); S2;",
+        "B": "sync = 0;  P1: S1; signal(sync);   P2: wait(sync); S2;",
+        "C": "sync = 0;  P1: wait(sync); S1;   P2: S2; signal(sync);",
+        "D": "sync = 0;  P1: signal(sync); S1;   P2: wait(sync); S2;"
+      },
+      "answer": "B",
+      "explanation": "sync = 0 means 'S1 has not happened yet'. If P2 arrives first, wait(sync) blocks it. P1 signals only after S1 has finished, which lets P2 pass to S2. A signal sent early is remembered in the value, so the order is safe whichever process starts first.",
+      "why": {
+        "A": "Starting at 1 lets P2 pass wait at once, so S2 could run before S1.",
+        "B": "Correct: start at 0, signal after S1, wait before S2.",
+        "C": "This makes S1 wait for S2, the opposite of the required order.",
+        "D": "Signalling before S1 lets P2 continue while S1 is still running."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "A kernel developer protects a short critical section by disabling interrupts on entry and enabling them on exit. On which kind of machine does this give mutual exclusion?",
+      "options": {
+        "A": "Only on a multi-core machine",
+        "B": "On any machine with a timer interrupt",
+        "C": "Only on a single-processor machine",
+        "D": "On any machine, because interrupts stop all CPUs"
+      },
+      "answer": "C",
+      "explanation": "On one CPU a running thread can only lose the CPU through an interrupt, so blocking interrupts keeps it running alone. On a multi-core machine the other cores keep executing and can reach the same data; disabling interrupts on one core does not stop them.",
+      "why": {
+        "A": "On multi-core, other cores run in parallel whatever this core's interrupt flag says.",
+        "B": "Having a timer does not help; other cores still run regardless of this core's interrupts.",
+        "C": "Correct: with one CPU, no interrupt means no switch and no other thread running.",
+        "D": "Disabling interrupts affects only the core that executes the instruction."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This C program calls a (non-atomic, single-threaded) model of TestAndSet. What does it print?",
+      "code": "#include <stdio.h>\nint lock = 0;\nint TestAndSet(int *l) {\n    int old = *l;\n    *l = 1;\n    return old;\n}\nint main(void) {\n    int a = TestAndSet(&lock);\n    int b = TestAndSet(&lock);\n    lock = 0;\n    int c = TestAndSet(&lock);\n    printf(\"%d %d %d\\n\", a, b, c);\n    return 0;\n}",
+      "lang": "c",
+      "options": {
+        "A": "1 1 1",
+        "B": "0 0 0",
+        "C": "1 0 1",
+        "D": "0 1 0"
+      },
+      "answer": "D",
+      "explanation": "TestAndSet returns the OLD value and then sets the lock to 1. First call: old 0, lock becomes 1 (a = 0, 'it was free'). Second call: old 1 (b = 1, 'it was taken'). After lock = 0 (release), the third call again sees 0 (c = 0).",
+      "why": {
+        "A": "The function returns the old value, not the new value 1 it writes.",
+        "B": "The second call finds lock already 1, so it must return 1.",
+        "C": "This mixes up old and new values: the first call sees the initial 0.",
+        "D": "Correct: free, taken, then free again after the release."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "In the bounded-buffer (producer-consumer) solution with a buffer of N slots, what are the initial values of the three semaphores?",
+      "options": {
+        "A": "mutex = 1, empty = N, full = 0",
+        "B": "mutex = 0, empty = N, full = 0",
+        "C": "mutex = 1, empty = 0, full = N",
+        "D": "mutex = 1, empty = N, full = N"
+      },
+      "answer": "A",
+      "explanation": "At the start nobody is using the buffer (mutex = 1), all N slots are free (empty = N) and there are no items (full = 0). Note that empty + full = N at every quiet moment.",
+      "why": {
+        "A": "Correct: buffer free, all slots empty, no items.",
+        "B": "mutex = 0 would block the first producer at wait(mutex) for ever.",
+        "C": "This describes a buffer that starts completely full.",
+        "D": "empty + full must equal N, but here they add up to 2N."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "In the first readers-writers problem, readers have priority: a new reader may enter whenever other readers are already reading. What is the known weakness of this rule?",
+      "options": {
+        "A": "Two writers can end up writing the shared data at the same time",
+        "B": "A writer can wait for ever while new readers keep arriving",
+        "C": "Readers can starve because writers are favoured",
+        "D": "A reader and a writer can be inside together"
+      },
+      "answer": "B",
+      "explanation": "The writer needs the group of readers to empty out completely. If new readers keep joining before read_count drops to 0, the writer never gets in. This is writer starvation. Mutual exclusion between writers, and between readers and writers, still holds.",
+      "why": {
+        "A": "Writers still take rw_mutex one at a time, so two writers are never inside together.",
+        "B": "Correct: a steady stream of readers can starve a writer.",
+        "C": "Reader starvation is the weakness of the second (writer-priority) version.",
+        "D": "rw_mutex keeps a writer out while any reader holds it, so they never overlap."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "Five dining philosophers each pick up their LEFT chopstick first and then wait for the right one. All five sit down at the same moment. What can happen?",
+      "options": {
+        "A": "Only the philosopher who sat first can eat",
+        "B": "Two neighbours eat at the same time using a shared chopstick",
+        "C": "Deadlock: each holds one chopstick and waits for a neighbour's",
+        "D": "Nothing goes wrong as long as they eat quickly"
+      },
+      "answer": "C",
+      "explanation": "If all five pick up their left chopstick together, every chopstick is held and each philosopher waits for the one on the right, which a neighbour holds. That is a circular wait, so all five wait for ever: deadlock. Eating speed does not matter, because nobody ever gets the second chopstick.",
+      "why": {
+        "A": "Nobody can eat: every right chopstick is already held by a neighbour.",
+        "B": "A chopstick is a semaphore of 1, so two philosophers cannot use it together.",
+        "C": "Correct: five held chopsticks and five waiting philosophers form a circular wait.",
+        "D": "Speed cannot help when no philosopher can get a second chopstick at all."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "What is the key property of a monitor that makes it easier to use than raw semaphores?",
+      "options": {
+        "A": "It lets any number of processes run its procedures at the same time",
+        "B": "It replaces condition variables with a single counting semaphore",
+        "C": "It guarantees that no program using it can ever deadlock, however badly it is written",
+        "D": "Only one process can be active inside it at a time, and the locking is automatic"
+      },
+      "answer": "D",
+      "explanation": "A monitor is a language-level module where the compiler or runtime adds the lock: entering a procedure takes it, leaving releases it. So only one process is inside at a time and the programmer cannot forget a signal. Condition variables handle waiting inside it. A monitor can still deadlock if used badly.",
+      "why": {
+        "A": "That is the opposite: a monitor allows only one active process inside.",
+        "B": "Monitors use condition variables for waiting; they are not replaced.",
+        "C": "Two monitors calling each other can still deadlock; a monitor does not prevent it.",
+        "D": "Correct: built-in mutual exclusion with no hand-written wait/signal for the lock."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "What is the main difference between a mutex lock and a binary semaphore?",
+      "options": {
+        "A": "Only the thread that acquired a mutex may release it; any process may signal a semaphore",
+        "B": "A mutex can count up to N resources; a binary semaphore can only count to 1",
+        "C": "A binary semaphore always busy-waits; a mutex never does",
+        "D": "A mutex must always start in the locked state 0, while a binary semaphore must always start at 1"
+      },
+      "answer": "A",
+      "explanation": "Both hold the values 'free' and 'taken'. A mutex has an owner: the thread that locked it is the one that must unlock it. A semaphore has no owner, so one process may wait and another may signal; that is how semaphores are used for ordering between processes.",
+      "why": {
+        "A": "Correct: ownership is the difference; semaphores can be signalled by anyone.",
+        "B": "Counting to N is a counting semaphore, not a mutex.",
+        "C": "Either one can be built with busy waiting or with a sleep queue.",
+        "D": "A mutex starts unlocked (free), the same idea as a semaphore starting at 1."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A low-priority logging task holds a lock. A high-priority control task blocks waiting for that lock. Meanwhile a medium-priority task that never uses the lock keeps preempting the logging task. What is this, and what is the standard fix?",
+      "options": {
+        "A": "Deadlock; fixed by taking locks in a fixed order",
+        "B": "Priority inversion; fixed by priority inheritance",
+        "C": "Starvation; fixed by ageing the control task's priority",
+        "D": "Race condition; fixed by making the lock a counting semaphore"
+      },
+      "answer": "B",
+      "explanation": "The high-priority task is in effect waiting for the medium one, because the medium task stops the lock holder from running: priority inversion. With priority inheritance, the logging task temporarily gets the control task's high priority, so the medium task cannot preempt it; it finishes its CS and releases the lock quickly.",
+      "why": {
+        "A": "No circular wait exists; the logging task can still finish once it gets the CPU.",
+        "B": "Correct: a medium task indirectly delays a high one; inheritance lifts the holder.",
+        "C": "Ageing raises a waiting task's priority, but the control task already has the highest one.",
+        "D": "The lock works correctly; the problem is scheduling, not unprotected data."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Balance = 500. Thread A deposits 200 and thread B withdraws 50, each as read balance -> change -> write balance, with no lock. Which set lists every possible final balance?",
+      "options": {
+        "A": "650 only",
+        "B": "450 and 700 only",
+        "C": "450, 650 and 700",
+        "D": "450, 500, 650 and 700"
+      },
+      "answer": "C",
+      "explanation": "Run one after the other: 500 + 200 - 50 = 650. If both read 500 first, the last writer wins: A writes last gives 700 (withdrawal lost), B writes last gives 450 (deposit lost). Trying all orders of the six steps gives exactly {450, 650, 700}.",
+      "why": {
+        "A": "Without a lock the steps can interleave, so lost updates are possible.",
+        "B": "The correct serial result 650 also happens when one thread finishes first.",
+        "C": "Correct: the serial answer 650 plus the two lost-update answers.",
+        "D": "500 would need both updates lost, but the last writer always stores one change."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python code print when it asks a two-permit semaphore for three permits?",
+      "code": "import threading\ns = threading.Semaphore(2)\na = s.acquire()\nb = s.acquire()\nc = s.acquire(blocking=False)\nprint(a, b, c)",
+      "lang": "python",
+      "options": {
+        "A": "True True True",
+        "B": "True False False",
+        "C": "2 1 0",
+        "D": "True True False"
+      },
+      "answer": "D",
+      "explanation": "Semaphore(2) starts with 2 permits. The first two acquire calls take them (value 2 -> 1 -> 0) and return True. The third call asks without blocking; the value is 0, so instead of waiting it returns False at once.",
+      "why": {
+        "A": "Only 2 permits exist; a third success would need a value of 3.",
+        "B": "The second acquire still finds 1 permit left, so it succeeds.",
+        "C": "acquire returns True or False, not the remaining count.",
+        "D": "Correct: two permits are granted, the non-blocking third request is refused."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "x = 0. Three threads each run x++ once, where x++ is load, add 1, store, with no lock. Which set lists every possible final value of x?",
+      "options": {
+        "A": "1, 2 and 3",
+        "B": "3 only",
+        "C": "0, 1, 2 and 3",
+        "D": "1 and 3 only"
+      },
+      "answer": "A",
+      "explanation": "If the threads run one after another, x = 3. If two load the same value before either stores, one increment is lost (x = 2). If all three load 0 before any store, all write 1 (x = 1). Every thread stores at least 1, so 0 is impossible. Trying every interleaving gives {1, 2, 3}.",
+      "why": {
+        "A": "Correct: zero, one or two increments can be lost, giving 3, 2 or 1.",
+        "B": "Without a lock, loads and stores can interleave and lose updates.",
+        "C": "Each store writes a loaded value plus 1, so x is at least 1 at the end.",
+        "D": "Losing exactly one update (x = 2) is possible too."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "x = 5. Thread 1 runs x = x + 1 and thread 2 runs x = x * 2, each as load, compute, store, with no lock. Which set lists every possible final value?",
+      "options": {
+        "A": "11 and 12 only",
+        "B": "6, 10, 11 and 12",
+        "C": "6 and 10 only",
+        "D": "6, 10, 11, 12 and 13"
+      },
+      "answer": "B",
+      "explanation": "Serial orders: (5 + 1) x 2 = 12, or 5 x 2 + 1 = 11. If both load 5 first, the last store wins: thread 1 last gives 6, thread 2 last gives 10. Checking all interleavings gives exactly {6, 10, 11, 12}.",
+      "why": {
+        "A": "These are only the serial orders; interleaving can lose either update.",
+        "B": "Correct: two serial results plus two lost-update results.",
+        "C": "These are only the lost-update cases; a thread can also finish before the other loads.",
+        "D": "13 would need both operations to add, but one of them doubles."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Semaphore S (blocking version) starts at 2. In order: P1 wait(S), P2 wait(S), P3 wait(S), P1 signal(S), P4 wait(S). What is S at the end, and who is blocked?",
+      "options": {
+        "A": "S = -1; P3 is blocked",
+        "B": "S = 0; nobody is blocked",
+        "C": "S = -1; P4 is blocked",
+        "D": "S = -2; P3 and P4 are blocked"
+      },
+      "answer": "C",
+      "explanation": "2 -> 1 (P1 passes) -> 0 (P2 passes) -> -1 (P3 blocks). P1's signal raises S to 0; since S <= 0, P3 is woken and continues. P4's wait makes S = -1, so P4 blocks. Check: 2 - 4 waits + 1 signal = -1.",
+      "why": {
+        "A": "P1's signal removed P3 from the queue, so P3 is no longer blocked.",
+        "B": "Four waits and one signal from 2 give -1, not 0.",
+        "C": "Correct: the signal woke P3, then P4 became the only sleeper.",
+        "D": "Only one sleeper is left; the signal already released P3."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A car park has 50 slots guarded by a counting semaphore (blocking version) that starts at 50. 47 cars enter, then 5 more cars arrive, then 2 cars leave. What is the semaphore value now, and how many cars are waiting at the gate?",
+      "options": {
+        "A": "-2, with 2 cars waiting",
+        "B": "1, with no car waiting",
+        "C": "0, with 2 cars waiting",
+        "D": "0, with no car waiting"
+      },
+      "answer": "D",
+      "explanation": "After 47 cars: 50 - 47 = 3. Five arrive: three get in (0) and two wait (-2). Two cars leave: each signal adds 1 and wakes one waiting car (-1, then 0). Value 0, nobody waiting, 50 cars inside. Check: 50 - 52 waits + 2 signals = 0.",
+      "why": {
+        "A": "This is the state before the two cars leave.",
+        "B": "The freed slots went to the waiting cars, so none is left over.",
+        "C": "A value of 0 in the blocking version means nobody is in the queue.",
+        "D": "Correct: the two departures let the two waiting cars in."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A bounded buffer has N = 5 slots (mutex = 1, empty = 5, full = 0 at the start). The producer has added 7 items and the consumer has removed 4, and both are now outside their code. What are empty and full?",
+      "options": {
+        "A": "empty = 2, full = 3",
+        "B": "empty = 3, full = 2",
+        "C": "empty = -2, full = 7",
+        "D": "empty = 1, full = 4"
+      },
+      "answer": "A",
+      "explanation": "Each added item does wait(empty) and signal(full); each removed item does wait(full) and signal(empty). full = 0 + 7 - 4 = 3 items in the buffer; empty = 5 - 7 + 4 = 2 free slots. Check: 3 + 2 = 5 = N.",
+      "why": {
+        "A": "Correct: 3 items in the buffer and 2 free slots.",
+        "B": "The two values are swapped: 7 added minus 4 removed leaves 3 items.",
+        "C": "This ignores the 4 removals; full counts items currently held.",
+        "D": "1 + 4 = 5, but 7 - 4 is 3 items, not 4."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "In the standard bounded-buffer producer (wait(empty); wait(mutex); add; signal(mutex); signal(full);), which single change is harmless?",
+      "options": {
+        "A": "Swapping the two wait calls at the start",
+        "B": "Swapping the two signal calls at the end",
+        "C": "Deleting wait(mutex) and signal(mutex) when there are two producers",
+        "D": "Starting full at N instead of 0"
+      },
+      "answer": "B",
+      "explanation": "Releasing mutex and full in either order only changes who may wake first; nothing is held while waiting. Swapping the waits can deadlock (a producer holds mutex while waiting for empty). Removing mutex lets two producers write the same slot. Starting full at N lets consumers remove items that do not exist.",
+      "why": {
+        "A": "Holding mutex while blocked on empty stops every consumer: deadlock.",
+        "B": "Correct: signals never block, so their order cannot cause deadlock.",
+        "C": "Two producers could both write slot 'in', losing an item.",
+        "D": "Consumers would take N 'items' from an empty buffer."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "S = Q = 1. P0 runs wait(S); wait(Q); ...; signal(Q); signal(S);  P1 runs wait(Q); wait(S); ...; signal(S); signal(Q);  The system sometimes freezes. Which change removes the problem?",
+      "options": {
+        "A": "Initialise S and Q to 0 instead of 1",
+        "B": "Make P1 signal S before it signals Q",
+        "C": "Make P1 take S first and then Q, the same order as P0",
+        "D": "Make P0 take Q first and P1 take S first"
+      },
+      "answer": "C",
+      "explanation": "If P0 gets S and P1 gets Q, each then waits for the other's semaphore: a circular wait (deadlock). When both take S before Q, whoever gets S first can also get Q, so no circle can form. The order of the signals does not matter.",
+      "why": {
+        "A": "Starting at 0 blocks both processes at their first wait.",
+        "B": "Signals never block; the deadlock happens earlier, in the waits.",
+        "C": "Correct: one global lock order makes a circular wait impossible.",
+        "D": "Swapping both orders still leaves the two processes in opposite orders."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "mutex = 1. By mistake, each of three processes runs: signal(mutex); critical section; wait(mutex);  What can happen?",
+      "options": {
+        "A": "The first process deadlocks at signal(mutex)",
+        "B": "At most two processes can be inside together",
+        "C": "It still works correctly, because wait and signal are both atomic operations",
+        "D": "All three processes can be inside the critical section together"
+      },
+      "answer": "D",
+      "explanation": "signal never blocks; it raises mutex (1 -> 2 -> 3 -> 4 as the processes arrive). Nothing stops any of them, so all three can be in the CS at once and mutual exclusion is lost. Trying every interleaving confirms that 3 processes can be inside together.",
+      "why": {
+        "A": "signal never blocks, so nothing can deadlock at that call.",
+        "B": "Each signal adds a permit, so there is no limit of two.",
+        "C": "The operations are atomic, but in the wrong order they protect nothing.",
+        "D": "Correct: signal only increases the value and never blocks anyone."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "A student changes Peterson's algorithm so that process i writes turn = i (instead of turn = j) before while (flag[j] && turn == j);. What happens?",
+      "options": {
+        "A": "Mutual exclusion fails: both processes can be in the CS",
+        "B": "Nothing changes; the algorithm is symmetric",
+        "C": "Both processes can wait for ever (deadlock)",
+        "D": "Only bounded waiting fails; mutual exclusion still holds"
+      },
+      "answer": "A",
+      "explanation": "Trace: P0 sets flag[0], turn = 0, and enters (flag[1] is false). P1 sets flag[1], turn = 1, then checks flag[0] && turn == 0: turn is 1, so the test is false and P1 enters too. Each process now 'insists on itself', so the tie-break lets both in. An exhaustive check confirms two processes can be in the CS.",
+      "why": {
+        "A": "Correct: writing your own number makes your partner's wait test false.",
+        "B": "The direction of the tie-break is the whole point of turn; reversing it breaks it.",
+        "C": "Neither process waits in the failing trace; both walk straight in.",
+        "D": "Two processes in the CS together is a mutual exclusion failure."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "In Peterson's algorithm both processes want the CS. The steps happen in this order: P0 sets flag[0] = true, P1 sets flag[1] = true, P0 sets turn = 1, P1 sets turn = 0. Who enters first?",
+      "options": {
+        "A": "P1",
+        "B": "P0",
+        "C": "Neither, they deadlock",
+        "D": "Both, at the same time"
+      },
+      "answer": "B",
+      "explanation": "After the last write, turn = 0. P0 checks flag[1] && turn == 1: turn is 0, so the test is false and P0 enters. P1 checks flag[0] && turn == 0: true, so P1 waits. The process that wrote turn FIRST enters, because the later write gave way.",
+      "why": {
+        "A": "The last writer of turn waits; that is P1 here.",
+        "B": "Correct: P1 wrote turn last, so P1 is the one that gave way.",
+        "C": "turn has one value, so exactly one of the two tests is false.",
+        "D": "Peterson's algorithm guarantees mutual exclusion; only one can enter."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "A simplified lock for two processes drops turn and keeps only flags: flag[i] = true; while (flag[j]); CS; flag[i] = false;  Which statement is correct?",
+      "options": {
+        "A": "Mutual exclusion fails, but it never deadlocks",
+        "B": "It is correct, because flags alone break ties",
+        "C": "Mutual exclusion holds, but both can wait for ever",
+        "D": "It fails both mutual exclusion and progress"
+      },
+      "answer": "C",
+      "explanation": "Each process raises its flag before checking the other's, so they can never both pass the loop: mutual exclusion holds. But if both set their flags before either checks, each sees the other's flag true and both spin for ever. turn is what breaks this tie in Peterson's algorithm.",
+      "why": {
+        "A": "Setting your own flag before checking prevents both entering together.",
+        "B": "With no turn variable nothing decides who goes first in a tie.",
+        "C": "Correct: safe, but both flags up means both spin for ever.",
+        "D": "Mutual exclusion is still guaranteed; only progress is lost."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "First readers-writers solution, blocking semaphores (rw_mutex = 1 at the start). Readers R1, R2, R3 enter and start reading. Writer W arrives. Then R1 finishes and leaves. What are read_count and rw_mutex now?",
+      "options": {
+        "A": "read_count = 2, rw_mutex = 0 (W writing)",
+        "B": "read_count = 3, rw_mutex = -1 (W waiting)",
+        "C": "read_count = 0, rw_mutex = 1 (no one inside)",
+        "D": "read_count = 2, rw_mutex = -1 (W waiting)"
+      },
+      "answer": "D",
+      "explanation": "Only the first reader (R1) waits on rw_mutex: 1 -> 0. R2 and R3 just raise read_count to 3. W's wait(rw_mutex) gives -1 and W sleeps. R1 leaving makes read_count 2; it is not the last reader, so it does not signal rw_mutex. W keeps waiting.",
+      "why": {
+        "A": "Only the LAST reader signals rw_mutex; two readers are still reading.",
+        "B": "R1's exit lowered read_count from 3 to 2.",
+        "C": "R2 and R3 are still inside, so the count cannot be 0.",
+        "D": "Correct: two readers remain, so the writer is still asleep."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "One fix for the dining philosophers (5 philosophers, 5 chopsticks) is to let at most 4 philosophers sit at the table at once. Why does this prevent deadlock?",
+      "options": {
+        "A": "With 4 seated and 5 chopsticks, at least one seated philosopher can get both chopsticks",
+        "B": "Each philosopher now has a private pair of chopsticks",
+        "C": "The empty seat lets philosophers pick up both chopsticks in one atomic step",
+        "D": "Philosophers eat in a fixed rotation, so nobody ever waits"
+      },
+      "answer": "A",
+      "explanation": "Even if each of the 4 holds one chopstick, the fifth chopstick is free and lies next to a seated philosopher, who can take it, eat and then release both (pigeonhole principle). So a full circle of waiting cannot form. A check of every order with 4 philosophers finds no deadlock.",
+      "why": {
+        "A": "Correct: 5 chopsticks among 4 people leaves one spare for someone.",
+        "B": "Chopsticks are still shared between neighbours; nobody gets a private pair.",
+        "C": "Picking both at once is a different fix; this rule only limits seating.",
+        "D": "Philosophers still compete freely; the rule simply stops a full circle."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A web server must allow at most 3 threads to run the download routine at the same time. Which design is correct?",
+      "options": {
+        "A": "sem = 1; each thread: wait(sem); download; signal(sem);",
+        "B": "sem = 3; each thread: wait(sem); download; signal(sem);",
+        "C": "sem = 0; each thread: signal(sem); download; wait(sem);",
+        "D": "sem = 3; each thread: signal(sem); download; wait(sem);"
+      },
+      "answer": "B",
+      "explanation": "A counting semaphore set to 3 gives 3 permits. Each wait takes one (3 -> 2 -> 1 -> 0) and the fourth thread blocks until someone finishes and signals. A semaphore of 1 would allow only one download at a time, and putting signal first adds permits instead of taking them.",
+      "why": {
+        "A": "Starting at 1 allows only one download at a time.",
+        "B": "Correct: 3 permits, taken before the routine and returned after it.",
+        "C": "signal first raises the value, so any number of threads can enter.",
+        "D": "Signal-first adds permits, so the limit of 3 is never enforced."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A simple spinlock is built as: entry while (TestAndSet(&lock)); exit lock = false;. Which critical-section requirement does it NOT guarantee?",
+      "options": {
+        "A": "Mutual exclusion",
+        "B": "Progress",
+        "C": "Bounded waiting",
+        "D": "Atomicity of the lock update"
+      },
+      "answer": "C",
+      "explanation": "TestAndSet reads and sets the lock in one atomic step, so only one thread can get 'false': mutual exclusion holds. When the lock is free, some spinning thread gets it: progress holds. But nothing decides WHICH thread wins, so a thread can lose every time: no bounded waiting.",
+      "why": {
+        "A": "Only one TestAndSet call can return false, so two threads cannot enter.",
+        "B": "A free lock is always grabbed by some spinning thread.",
+        "C": "Correct: the winner after each release is random, so a thread may starve.",
+        "D": "TestAndSet is a hardware atomic instruction; atomicity is exactly what it gives."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print when a BoundedSemaphore is released one time too many?",
+      "code": "import threading\ns = threading.BoundedSemaphore(1)\ns.acquire()\ns.release()\ntry:\n    s.release()\n    print(\"released twice\")\nexcept ValueError:\n    print(\"ValueError\")",
+      "lang": "python",
+      "options": {
+        "A": "released twice",
+        "B": "RuntimeError",
+        "C": "Nothing; the program hangs",
+        "D": "ValueError"
+      },
+      "answer": "D",
+      "explanation": "A BoundedSemaphore remembers its starting value (1). After acquire and release the value is back to 1. A second release would push it to 2, above the bound, so Python raises ValueError. This catches the bug of signalling more often than waiting.",
+      "why": {
+        "A": "A plain Semaphore would allow this; BoundedSemaphore refuses it.",
+        "B": "RuntimeError is what releasing an unlocked threading.Lock raises.",
+        "C": "release never blocks, so it cannot hang.",
+        "D": "Correct: releasing above the initial value raises ValueError."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C code uses a POSIX semaphore on Linux (headers semaphore.h and stdio.h included). sem_trywait returns 0 on success and -1 if the semaphore is 0. What does it print?",
+      "code": "sem_t s;\nsem_init(&s, 0, 1);\nint a = sem_trywait(&s);\nint b = sem_trywait(&s);\nint v;\nsem_getvalue(&s, &v);\nprintf(\"%d %d %d\\n\", a, b, v);",
+      "lang": "c",
+      "options": {
+        "A": "0 -1 0",
+        "B": "0 0 -1",
+        "C": "-1 -1 1",
+        "D": "0 -1 -1"
+      },
+      "answer": "A",
+      "explanation": "The semaphore starts at 1. The first sem_trywait succeeds (returns 0, value 1 -> 0). The second finds 0; a try-wait does not block or decrement, it just returns -1. sem_getvalue then reports 0.",
+      "why": {
+        "A": "Correct: success, refusal, and the value stays at 0.",
+        "B": "The second call cannot succeed when the value is already 0.",
+        "C": "The first call finds a value of 1, so it succeeds.",
+        "D": "A failed try-wait does not decrement, so the value cannot go to -1."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Three processes print A, B and C. The output must always be ABC. Semaphores x and y both start at 0. Which placement is correct?",
+      "options": {
+        "A": "P1: wait(x); print A.   P2: print B; signal(x); signal(y).   P3: wait(y); print C.",
+        "B": "P1: print A; signal(x).   P2: wait(x); print B; signal(y).   P3: wait(y); print C.",
+        "C": "P1: print A; signal(x).   P2: wait(x); print B.   P3: wait(x); print C.",
+        "D": "P1: print A; signal(y).   P2: wait(x); print B; signal(y).   P3: wait(y); print C."
+      },
+      "answer": "B",
+      "explanation": "Chain the events: A must signal the event B waits for (x), and B must signal the event C waits for (y). Both start at 0, so B cannot run before A, and C cannot run before B. An exhaustive check of this placement finds ABC as the only output.",
+      "why": {
+        "A": "Here B runs first and releases A and C together, so BAC or BCA can appear.",
+        "B": "Correct: each print waits for the one before it and signals the next.",
+        "C": "One signal on x releases only one of P2 and P3; the other waits for ever.",
+        "D": "C can run right after A (y is signalled by P1) and nobody signals x, so P2 never runs."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this Python code print? It signals a semaphore and notifies a condition variable before anyone waits (no other threads exist).",
+      "code": "import threading\ns = threading.Semaphore(0)\nc = threading.Condition()\ns.release()\nwith c:\n    c.notify()\na = s.acquire(timeout=0.1)\nwith c:\n    b = c.wait(timeout=0.1)\nprint(a, b)",
+      "lang": "python",
+      "options": {
+        "A": "True True",
+        "B": "False False",
+        "C": "True False",
+        "D": "False True"
+      },
+      "answer": "C",
+      "explanation": "s.release() raises the semaphore from 0 to 1, and that permit is remembered, so the later acquire succeeds (a = True). c.notify() with nobody waiting does nothing: condition-variable signals are not stored. So the later c.wait times out and returns False.",
+      "why": {
+        "A": "A condition variable has no counter, so the early notify is lost.",
+        "B": "The release before acquire left a permit, so acquire does not time out.",
+        "C": "Correct: the semaphore remembered its signal; the condition variable lost it.",
+        "D": "This reverses the two behaviours of semaphores and condition variables."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "On a multi-core machine a thread finds a lock held. The holder, running on another core, will release it in about 1 microsecond. Blocking would need two context switches of 3 microseconds each. Which choice wastes less CPU time, and roughly by how much?",
+      "options": {
+        "A": "Blocking, by about 2 microseconds",
+        "B": "Spinning, by about 2 microseconds",
+        "C": "Blocking, by about 5 microseconds",
+        "D": "Spinning, by about 5 microseconds"
+      },
+      "answer": "D",
+      "explanation": "Spinning costs about the wait itself: 1 microsecond. Blocking costs two context switches: 2 x 3 = 6 microseconds. Spinning saves 6 - 1 = 5 microseconds. Spinning pays off when the expected wait is shorter than two context switches on a multi-core machine.",
+      "why": {
+        "A": "Blocking costs 6 microseconds here, more than the 1 microsecond wait.",
+        "B": "This counts only one context switch (3 - 1); blocking needs two.",
+        "C": "Blocking is the more expensive choice for such a short wait.",
+        "D": "Correct: 1 microsecond of spinning against 6 of switching."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "count = 0. Two threads each run count++ TWICE (each count++ is load, add 1, store), with no lock. What is the smallest possible final value of count?",
+      "options": {
+        "A": "2",
+        "B": "1",
+        "C": "3",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": "Trace for 2: T1 loads 0; T2 does one full increment (count = 1); T1 stores 1; T2 loads 1; T1 does its second increment fully (count = 2); T2 adds 1 to its stale 1 and stores 2. 1 is impossible: each thread's second load comes after its own first store, so it reads at least 1 and writes at least 2, and the very last store is some thread's second store. An exhaustive search gives {2, 3, 4}.",
+      "why": {
+        "A": "Correct: the classic interleaving above loses two increments and ends at 2.",
+        "B": "The last store is a second store, which always writes at least 2.",
+        "C": "3 is possible but not the smallest; 2 can also happen.",
+        "D": "Every store writes a loaded value plus 1, so 0 is impossible."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "a = b = 0. Thread 1 runs a = 1; r1 = b;  Thread 2 runs b = 1; r2 = a;  Assume every step happens in some single global order (sequential consistency). Which pair (r1, r2) can NEVER occur?",
+      "options": {
+        "A": "(0, 1)",
+        "B": "(0, 0)",
+        "C": "(1, 0)",
+        "D": "(1, 1)"
+      },
+      "answer": "B",
+      "explanation": "For r1 = 0, thread 1 must read b before b = 1, so thread 2's write comes after thread 1's write of a; then thread 2 reads a = 1, giving r2 = 1. By the same logic r2 = 0 forces r1 = 1. So (0, 0) is impossible; the other three pairs all occur in some order.",
+      "why": {
+        "A": "Thread 1 runs fully first: r1 = 0, then thread 2 reads a = 1.",
+        "B": "Correct: whichever thread reads first, the other has already written.",
+        "C": "Thread 2 runs fully first: r2 = 0, then thread 1 reads b = 1.",
+        "D": "Both writes happen before both reads, so both read 1."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "S = 1 and T = 1. Each thread loops twice. Which output can NEVER appear?",
+      "code": "S = 1; T = 1;\nThread A:  wait(S); print \"A\"; signal(T);\nThread B:  wait(T); print \"B\"; signal(S);",
+      "lang": null,
+      "options": {
+        "A": "ABBA",
+        "B": "BAAB",
+        "C": "AABB",
+        "D": "BABA"
+      },
+      "answer": "C",
+      "explanation": "For AABB, A must pass wait(S) twice before B prints. S starts at 1 and only B's signal(S) raises it, so A's second wait blocks until B has printed once. Hence two A's cannot come first. The same argument stops BB from coming first. An exhaustive search gives exactly {ABAB, ABBA, BAAB, BABA}.",
+      "why": {
+        "A": "A, then B (T was 1), then B again (A's signal gave T a second permit), then A.",
+        "B": "B first (T = 1), then A twice is fine because B's signal raised S to 2.",
+        "C": "Correct: A cannot print twice before B has signalled S once.",
+        "D": "B and A simply alternate, each using a permit the other just gave."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "S = 2 and T = 0. Each thread loops twice. Which set lists every possible output?",
+      "code": "S = 2; T = 0;\nThread A:  wait(S); print \"A\"; signal(T);\nThread B:  wait(T); print \"B\"; signal(S);",
+      "lang": null,
+      "options": {
+        "A": "ABAB only",
+        "B": "AABB, ABAB and ABBA",
+        "C": "AABB only",
+        "D": "AABB and ABAB"
+      },
+      "answer": "D",
+      "explanation": "T = 0, so B cannot print first. S = 2 lets A print twice in a row (AA..) or alternate with B (AB..). After AB, B cannot print again until A signals T a second time, so ABBA is impossible. Exhaustive search: {AABB, ABAB}.",
+      "why": {
+        "A": "With S = 2, A can also print twice before B starts.",
+        "B": "ABBA needs B twice in a row, but after one A only one permit on T exists.",
+        "C": "ABAB is also possible: B may run right after the first A.",
+        "D": "Correct: A may print once or twice before the first B."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "a = b = 0. What is printed?",
+      "code": "P1:  wait(a); print \"A\"; signal(b);\nP2:  print \"B\"; signal(a); wait(b); print \"C\";",
+      "lang": null,
+      "options": {
+        "A": "BAC, every time",
+        "B": "ABC, every time",
+        "C": "BAC or BCA, depending on scheduling",
+        "D": "Nothing, the processes deadlock"
+      },
+      "answer": "A",
+      "explanation": "P1 is stuck at wait(a) until P2 prints B and signals a. P2 then waits at wait(b), which only P1's signal(b) releases, after it prints A. So C must come after A. The only possible output is BAC, and no deadlock is possible.",
+      "why": {
+        "A": "Correct: B, then A (released by a), then C (released by b).",
+        "B": "P1 cannot print A until P2 has printed B and signalled a.",
+        "C": "C waits on b, which is signalled only after A is printed.",
+        "D": "Each wait is matched by a signal from the other process, so both finish."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A semaphore (blocking version) starts at 4. Over time, 11 wait and 5 signal operations are performed, in some unknown order. What is its value now, and how many processes are blocked?",
+      "options": {
+        "A": "0, with 2 processes blocked",
+        "B": "-2, with 2 processes blocked",
+        "C": "2, with no process blocked",
+        "D": "It cannot be known without the order"
+      },
+      "answer": "B",
+      "explanation": "In the blocking version every wait subtracts 1 and every signal adds 1, whatever the order: 4 - 11 + 5 = -2. A negative value counts the sleepers, so 2 processes are blocked. The order changes who sleeps, not the final value.",
+      "why": {
+        "A": "In this implementation the value goes negative; it does not stop at 0.",
+        "B": "Correct: 4 - 11 + 5 = -2, and |-2| processes are asleep.",
+        "C": "This flips the sign (11 - 5 - 4 = 2); waits subtract from the start value.",
+        "D": "Each operation changes the value by exactly 1, so the order does not matter."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "Two producers share a bounded buffer but the programmer removed wait(mutex)/signal(mutex). Each producer does: wait(empty); buffer[in] = item; in = in + 1; signal(full);  (in starts at 0; in = in + 1 is load, add, store). Which outcome is possible?",
+      "options": {
+        "A": "The producers deadlock on empty",
+        "B": "Each item always gets its own slot, because empty is still used",
+        "C": "Both write slot 0, one item is lost, yet full says 2 items",
+        "D": "full can never exceed 1, so consumers are safe"
+      },
+      "answer": "C",
+      "explanation": "empty only counts free slots; it does not stop both producers from reading in = 0 at the same moment. Both write buffer[0], so one item overwrites the other, and both still signal full. A consumer then believes there are 2 items. An exhaustive search shows this outcome.",
+      "why": {
+        "A": "empty starts with enough free slots, so neither producer blocks.",
+        "B": "empty counts slots but does not protect the shared index in.",
+        "C": "Correct: without mutex, both can use the same index and both signal full.",
+        "D": "Each producer signals full, so it reaches 2 even when an item was lost."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "seats = 1. Two booking threads each run: if (seats > 0) { seats = seats - 1; sold++; }  with no lock (the decrement is load, subtract, store). What can happen?",
+      "options": {
+        "A": "At most 1 ticket is sold, because each thread checks seats > 0 first",
+        "B": "2 tickets can be sold, but seats always ends at exactly 0",
+        "C": "No ticket is sold, because the threads block each other",
+        "D": "2 tickets can be sold, and seats can end at -1"
+      },
+      "answer": "D",
+      "explanation": "Both threads can test seats > 0 while it is still 1 (check-then-act race), so both sell. If the decrements run one after the other, seats = -1; if they interleave, one decrement is lost and seats = 0. An exhaustive search gives (seats, sold) in {(0, 1), (0, 2), (-1, 2)}.",
+      "why": {
+        "A": "The check and the update are separate steps, so both can see 1.",
+        "B": "Seats ends at 0 only if a decrement is lost; it can also reach -1.",
+        "C": "There is no lock or semaphore here, so nothing can block.",
+        "D": "Correct: both can pass the check, and two serial decrements give -1."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "L (low priority) locks a mutex at t = 0 and needs 3 ms in its critical section. H (high) arrives at t = 1 and needs the same mutex. M (medium) arrives at t = 2 and needs 4 ms of CPU, no lock. Preemptive priority scheduling, one CPU. When does H get the mutex without and with priority inheritance?",
+      "options": {
+        "A": "t = 7 without, t = 3 with",
+        "B": "t = 3 without, t = 3 with",
+        "C": "t = 7 without, t = 6 with",
+        "D": "t = 6 without, t = 2 with"
+      },
+      "answer": "A",
+      "explanation": "Without: L runs 0-1, H blocks at 1, L runs 1-2, M preempts and runs 2-6, L finishes its last 1 ms at 6-7 and unlocks; H gets it at t = 7. With inheritance: L runs at H's priority from t = 1, M cannot preempt, L finishes at t = 3 and H gets the mutex at t = 3.",
+      "why": {
+        "A": "Correct: M's 4 ms push H back to t = 7 unless L inherits H's priority.",
+        "B": "Without inheritance M preempts L, so H waits extra time.",
+        "C": "With inheritance M cannot preempt L, so H does not wait for M at all.",
+        "D": "L still needs its full 3 ms of CS work before releasing the mutex."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "One CPU, round robin with a 10 ms quantum. Thread A holds a spinlock and is preempted. Threads B, C and D each spin on that lock for their whole quantum before A runs again. How much CPU time is wasted by spinning, and what is the better design?",
+      "options": {
+        "A": "10 ms; use a spinlock with a shorter loop",
+        "B": "30 ms; use a blocking lock so waiters sleep",
+        "C": "30 ms; give the spinning threads a bigger quantum",
+        "D": "0 ms; spinning costs nothing while A waits"
+      },
+      "answer": "B",
+      "explanation": "Each of B, C and D burns a full 10 ms quantum: 3 x 10 = 30 ms. On one CPU, A cannot release the lock while others spin, so spinning can never succeed. A blocking lock puts waiters to sleep, so A gets the CPU back sooner.",
+      "why": {
+        "A": "All three spinners waste a quantum, not just one.",
+        "B": "Correct: 3 x 10 ms wasted, and sleeping is right on a single CPU.",
+        "C": "A bigger quantum makes each spinner waste more time, not less.",
+        "D": "Spinning keeps the CPU busy doing nothing useful; that is the waste."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "Threads A and B must meet: neither may run its second step (a2, b2) before the other has finished its first step (a1, b1). aDone = bDone = 0. Which version can deadlock?",
+      "options": {
+        "A": "A: a1; signal(aDone); wait(bDone); a2.   B: b1; signal(bDone); wait(aDone); b2.",
+        "B": "A: a1; signal(aDone); wait(bDone); a2.   B: b1; wait(aDone); signal(bDone); b2.",
+        "C": "A: a1; wait(bDone); signal(aDone); a2.   B: b1; wait(aDone); signal(bDone); b2.",
+        "D": "A: a1; wait(bDone); signal(aDone); a2.   B: b1; signal(bDone); wait(aDone); b2."
+      },
+      "answer": "C",
+      "explanation": "In the first version both threads wait before signalling. Each waits for a signal that the other will send only after its own wait, so both block for ever. In every other version at least one thread signals before it waits, so the other is always released. An exhaustive check confirms only the first can deadlock.",
+      "why": {
+        "A": "Both signal first, so each wait finds a permit already there.",
+        "B": "A signals before waiting, so B's wait passes and B then signals A.",
+        "C": "Correct: both wait first, so neither ever reaches its signal.",
+        "D": "B signals before waiting, so A's wait passes and A then signals B."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Peterson's algorithm is proven correct, yet plain Peterson's code can let two threads into the critical section on a modern multi-core CPU. Why?",
+      "options": {
+        "A": "Peterson's proof only covers more than two processes",
+        "B": "Multi-core CPUs cannot run busy-waiting loops",
+        "C": "The turn variable overflows after many entries",
+        "D": "The CPU or compiler may reorder the writes and reads of flag and turn"
+      },
+      "answer": "D",
+      "explanation": "The proof assumes each process's reads and writes happen in program order. Modern CPUs and compilers may reorder independent memory operations, so a thread might read flag[j] before its own write to flag[i] is visible. Memory barriers or atomic instructions are needed.",
+      "why": {
+        "A": "Peterson's algorithm is designed for exactly two processes.",
+        "B": "Spin loops run fine on multi-core; they are common there.",
+        "C": "turn only holds 0 or 1; it is assigned, never counted up.",
+        "D": "Correct: memory reordering breaks the program-order assumption."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "In the first readers-writers solution, a programmer deletes the line if (read_count == 0) signal(rw_mutex); from the reader's exit code. Everything else is unchanged. What happens?",
+      "options": {
+        "A": "Once any reader has entered, writers wait for ever, even after all readers leave",
+        "B": "A writer can now slip in and write while several readers are still reading the data",
+        "C": "Two readers can no longer read at the same time",
+        "D": "Nothing changes, because signal(mutex) still runs"
+      },
+      "answer": "A",
+      "explanation": "The first reader takes rw_mutex (1 -> 0) and nobody ever gives it back. Every writer's wait(rw_mutex) then blocks for ever. A writer that arrives before any reader can still write. An exhaustive check finds the deadlock whenever a reader goes first.",
+      "why": {
+        "A": "Correct: rw_mutex is taken by the readers and never returned.",
+        "B": "rw_mutex is still taken, so a writer cannot join the readers.",
+        "C": "Later readers skip wait(rw_mutex), so they can still read together.",
+        "D": "mutex only protects read_count; it does not release rw_mutex."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-14",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "A Java class has synchronized void a(), synchronized void b(), and static synchronized void c(). Two threads share one object obj. Which pair of calls CAN run at the same time?",
+      "options": {
+        "A": "obj.a() in one thread and obj.b() in the other",
+        "B": "obj.a() in one thread and c() in the other",
+        "C": "obj.a() in both threads",
+        "D": "obj.b() in one thread while it sleeps, and obj.a() in the other"
+      },
+      "answer": "B",
+      "explanation": "Instance synchronized methods lock the object obj, so a() and b() on obj exclude each other (and a() excludes itself). A static synchronized method locks the class object, which is a different lock, so c() can run at the same time as obj.a(). Thread.sleep does not release the lock.",
+      "why": {
+        "A": "Both lock the same object obj, so one must wait.",
+        "B": "Correct: the instance lock and the class lock are different monitors.",
+        "C": "The same method on the same object uses the same lock.",
+        "D": "sleep keeps the monitor; only wait() would release it."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print when a thread tries to re-acquire a Lock and an RLock it already holds?",
+      "code": "import threading\nl = threading.Lock()\nr = threading.RLock()\nl.acquire()\nr.acquire()\nprint(l.acquire(blocking=False), r.acquire(blocking=False))",
+      "lang": "python",
+      "options": {
+        "A": "True True",
+        "B": "False False",
+        "C": "False True",
+        "D": "True False"
+      },
+      "answer": "C",
+      "explanation": "A plain Lock does not care who holds it: a second acquire by the same thread fails (False without blocking; with blocking it would deadlock itself). An RLock is re-entrant: the owning thread may acquire it again, and it counts the depth, so the call returns True.",
+      "why": {
+        "A": "A plain Lock is already held, so a second acquire cannot succeed.",
+        "B": "RLock allows the owning thread to acquire it again.",
+        "C": "Correct: Lock refuses the second acquire; RLock lets its owner re-enter.",
+        "D": "This swaps the behaviour of Lock and RLock."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A pool of 3 database connections is guarded by a counting semaphore set to 3. A bug makes each thread call signal TWICE when it returns its connection (it calls wait once). After two threads have each used and returned a connection, how many threads can hold connections at the same time?",
+      "options": {
+        "A": "3, the pool size",
+        "B": "4, one extra per bug",
+        "C": "1, because the semaphore is now confused",
+        "D": "5, although only 3 connections exist"
+      },
+      "answer": "D",
+      "explanation": "Each buggy thread does one wait (-1) and two signals (+2), a net +1. After two such threads the value is 3 + 2 = 5, so five threads can pass wait together, but only 3 real connections exist. The extra signals have created permits for resources that do not exist.",
+      "why": {
+        "A": "The extra signals raised the value above 3.",
+        "B": "Each of the two buggy threads adds one extra permit, not just one in total.",
+        "C": "A semaphore is just a number; extra signals increase it, they do not break it.",
+        "D": "Correct: 3 + 1 + 1 = 5 permits after two buggy returns."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "mutex = 1. By mistake, each of two processes runs: wait(mutex); critical section; wait(mutex);  What happens?",
+      "options": {
+        "A": "The first process blocks itself after its CS, and nobody can ever enter again",
+        "B": "Both processes enter the CS together",
+        "C": "The program works, only more slowly",
+        "D": "Both processes finish, but the second must wait until the first has run its second wait"
+      },
+      "answer": "A",
+      "explanation": "The first process's wait takes mutex to 0 and it enters. Its second wait finds 0 and blocks, with nobody left to signal. The other process blocks at its first wait. Both wait for ever: deadlock. An exhaustive check finds no order in which both finish.",
+      "why": {
+        "A": "Correct: the missing signal leaves mutex at 0 for ever.",
+        "B": "The first wait still gives mutual exclusion; nobody gets in alongside.",
+        "C": "No process ever signals, so the program cannot finish at all.",
+        "D": "The first process's second wait never succeeds, so the second process never gets in."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python code print after a mix of non-blocking acquires and releases on one semaphore?",
+      "code": "import threading\ns = threading.Semaphore(3)\nresults = [s.acquire(blocking=False) for _ in range(5)]\ns.release()\ns.release()\nresults.append(s.acquire(blocking=False))\nprint(results.count(True))",
+      "lang": "python",
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "5",
+        "D": "6"
+      },
+      "answer": "B",
+      "explanation": "The first three acquires take all 3 permits (True, True, True); the next two find 0 and return False. Two releases raise the value to 2, so the sixth acquire succeeds (True). That is 3 + 1 = 4 True values.",
+      "why": {
+        "A": "This forgets the acquire that runs after the two releases.",
+        "B": "Correct: three early successes plus one after the releases.",
+        "C": "Only 3 permits exist at first, so the fourth and fifth calls fail.",
+        "D": "Two of the six calls fail while the value is 0."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A server keeps a free-list of N identical database connections. Many threads take a connection, use it and put it back. Which synchronisation design is correct and efficient?",
+      "options": {
+        "A": "One mutex held for the whole time a thread uses its connection",
+        "B": "A counting semaphore set to N and no mutex, since the semaphore already limits how many threads touch the pool",
+        "C": "A counting semaphore set to N to wait for a free connection, plus a mutex held only while editing the free-list",
+        "D": "A binary semaphore set to N so that N threads can enter"
+      },
+      "answer": "C",
+      "explanation": "The counting semaphore makes a thread sleep when all N are busy. Several threads may still edit the shared free-list together, so a short mutex protects the list itself (the same idea as producer-consumer). One big mutex would allow only one user at a time.",
+      "why": {
+        "A": "Holding one mutex during use lets only one thread use any connection.",
+        "B": "Up to N threads may edit the free-list together, which is a race.",
+        "C": "Correct: count the resources with a semaphore, protect the list with a short mutex.",
+        "D": "A binary semaphore only holds 0 or 1, so it cannot be set to N."
+      },
+      "topic": "Synchronisation and semaphores"
+    },
+    {
+      "id": "s06-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Five philosophers: philosopher 0 picks up the RIGHT chopstick first, the other four pick up the LEFT one first. Can this table deadlock?",
+      "options": {
+        "A": "Yes, exactly as when all five pick left first",
+        "B": "Yes, but only if philosopher 0 sits down first",
+        "C": "No, because philosopher 0 never competes for any chopstick",
+        "D": "No, because one philosopher reaching the other way breaks the circular wait"
+      },
+      "answer": "D",
+      "explanation": "A deadlock needs a full circle in which every philosopher holds one chopstick and waits for the next. Philosopher 0 competes with philosopher 1 for the same first chopstick, so they cannot both hold one and the circle cannot close. An exhaustive check of all orders finds no deadlock.",
+      "why": {
+        "A": "One reversed philosopher is enough to stop all five holding one each.",
+        "B": "Who sits first does not matter; the circle can never close.",
+        "C": "Philosopher 0 still shares both chopsticks with neighbours and competes for them.",
+        "D": "Correct: the asymmetric order makes a full circle of holders impossible."
+      },
+      "topic": "Synchronisation and semaphores"
+    }
+  ]
+}

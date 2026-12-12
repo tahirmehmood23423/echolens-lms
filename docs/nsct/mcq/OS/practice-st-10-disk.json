@@ -1,0 +1,1456 @@
+{
+  "course": "OS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s10-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "For one random 4 KB read on a typical hard disk, which part of the access time is usually the largest?",
+      "options": {
+        "A": "Seek time",
+        "B": "Rotational latency",
+        "C": "Transfer time",
+        "D": "Copying the data into the page cache"
+      },
+      "answer": "A",
+      "explanation": "A typical seek takes several milliseconds (for example 5 to 10 ms), the average rotational latency of a 7200 RPM disk is about 4.17 ms, and moving 4 KB at 100 MB/s takes only about 0.04 ms. Seek time is the biggest part, which is why disk scheduling tries to cut total head movement.",
+      "why": {
+        "A": "Correct: moving the arm across cylinders takes the most time for a random read.",
+        "B": "Rotational latency is real (about 4 ms at 7200 RPM) but usually smaller than an average seek.",
+        "C": "Transfer of one small block is tiny (hundredths of a millisecond) at modern transfer rates.",
+        "D": "Copying into memory happens at RAM speed and is not one of the three parts of disk access time."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A hard disk has 3 platters, both surfaces of every platter are used, and each surface has 2,000 tracks. How many cylinders does the disk have?",
+      "options": {
+        "A": "12,000",
+        "B": "2,000",
+        "C": "6,000",
+        "D": "4,000"
+      },
+      "answer": "B",
+      "explanation": "A cylinder is the set of tracks at the same arm position on every surface. Track 0 on all 6 surfaces is cylinder 0, track 1 on all 6 surfaces is cylinder 1, and so on. So the number of cylinders equals the number of tracks per surface: 2,000. The total number of tracks is 3 x 2 x 2,000 = 12,000, but that counts tracks, not cylinders.",
+      "why": {
+        "A": "12,000 is the total number of tracks (3 platters x 2 surfaces x 2,000), not cylinders.",
+        "B": "Correct: one cylinder per arm position, and there are 2,000 track positions.",
+        "C": "6,000 multiplies by platters only, as if a cylinder were one track per platter.",
+        "D": "4,000 multiplies by the 2 surfaces of one platter; cylinder count does not grow with surfaces."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A server disk spins at 15,000 RPM. What is its average rotational latency?",
+      "options": {
+        "A": "4 ms",
+        "B": "8 ms",
+        "C": "2 ms",
+        "D": "0.25 ms"
+      },
+      "answer": "C",
+      "explanation": "One rotation takes 60 / 15,000 s = 0.004 s = 4 ms. On average the wanted sector is half a rotation away, so the average rotational latency is 4 / 2 = 2 ms.",
+      "why": {
+        "A": "4 ms is one full rotation; the average wait is only half a turn.",
+        "B": "8 ms doubles the rotation time instead of halving it.",
+        "C": "Correct: 60,000 ms / 15,000 = 4 ms per turn, and half of that is 2 ms.",
+        "D": "0.25 ms comes from dividing 15,000 by 60,000 the wrong way round."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Once the head is over the right sector, a disk transfers data at 125 MB/s. How long does it take to transfer a 500 KB block? (Take 1 MB = 1,000 KB.)",
+      "options": {
+        "A": "0.4 ms",
+        "B": "40 ms",
+        "C": "250 ms",
+        "D": "4 ms"
+      },
+      "answer": "D",
+      "explanation": "Transfer time = data size / transfer rate. 125 MB/s = 125,000 KB/s, so 500 KB takes 500 / 125,000 s = 0.004 s = 4 ms.",
+      "why": {
+        "A": "0.4 ms slips one decimal place when converting seconds to milliseconds.",
+        "B": "40 ms slips a decimal place the other way.",
+        "C": "250 ms divides 125 by 500, putting rate over size instead of size over rate.",
+        "D": "Correct: 500 / 125,000 s = 0.004 s = 4 ms."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "The head is at cylinder 40. Requests arrive in this order: 10, 70, 25, 90. What is the total head movement under FCFS?",
+      "options": {
+        "A": "200 cylinders",
+        "B": "110 cylinders",
+        "C": "50 cylinders",
+        "D": "170 cylinders"
+      },
+      "answer": "A",
+      "explanation": "FCFS serves requests in arrival order. 40 to 10 = 30, 10 to 70 = 60, 70 to 25 = 45, 25 to 90 = 65. Total = 30 + 60 + 45 + 65 = 200 cylinders.",
+      "why": {
+        "A": "Correct: 30 + 60 + 45 + 65 = 200.",
+        "B": "110 sorts the requests (down to 10, then up to 90), which is LOOK, not FCFS.",
+        "C": "50 is only the net distance from the start (40) to the last request (90).",
+        "D": "170 forgets the first move from the starting head position 40 to 10."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "The head is at cylinder 50 and the queue holds 20, 44, 90, 62. In what order does SSTF serve them?",
+      "options": {
+        "A": "44, 62, 20, 90",
+        "B": "44, 62, 90, 20",
+        "C": "44, 20, 62, 90",
+        "D": "20, 44, 62, 90"
+      },
+      "answer": "B",
+      "explanation": "SSTF always picks the request nearest to where the head is NOW. From 50: 44 is 6 away (nearest). From 44: 62 is 18 away, 20 is 24 away, so 62. From 62: 90 is 28 away, 20 is 42 away, so 90. Last is 20.",
+      "why": {
+        "A": "This ranks all requests by distance from the starting position 50 and never updates it.",
+        "B": "Correct: each choice is measured from the head's current position.",
+        "C": "This keeps moving downward after 44 like LOOK; SSTF has no fixed direction.",
+        "D": "This is simply the queue sorted in ascending order, ignoring where the head is."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A disk has cylinders 0 to 99. The head is at 30, moving toward higher cylinders, with requests at 10, 60 and 80. Under SCAN (which runs to the end of the disk before reversing), at which cylinder does the head reverse?",
+      "options": {
+        "A": "80",
+        "B": "60",
+        "C": "99",
+        "D": "0"
+      },
+      "answer": "C",
+      "explanation": "SCAN serves 60 and 80 on the way up, then keeps going to the last cylinder, 99, before it turns round and comes down to 10. Stopping at 80 would be LOOK, which reverses at the last request.",
+      "why": {
+        "A": "80 is the last request in that direction, where LOOK (not SCAN) reverses.",
+        "B": "60 is just the first request served on the way up.",
+        "C": "Correct: SCAN always travels to the disk end (99) in its current direction.",
+        "D": "0 is the other end; C-SCAN jumps there, but this head is moving up, not down."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Same disk (cylinders 0 to 99): head at 30 moving toward higher cylinders, requests at 10, 60 and 80. What is the total head movement under LOOK?",
+      "options": {
+        "A": "158 cylinders",
+        "B": "90 cylinders",
+        "C": "70 cylinders",
+        "D": "120 cylinders"
+      },
+      "answer": "D",
+      "explanation": "LOOK goes up only as far as the last request: 30 to 60 to 80 = 50 cylinders. Then it reverses and goes down to 10 = 70 cylinders. Total = 50 + 70 = 120. SCAN would go on to 99 first: 69 + 89 = 158.",
+      "why": {
+        "A": "158 is SCAN, which wrongly runs on to cylinder 99 under LOOK.",
+        "B": "90 goes DOWN first (30 to 10, then up to 80), ignoring the stated direction.",
+        "C": "70 counts only the return leg from 80 to 10.",
+        "D": "Correct: 50 up to 80, then 70 down to 10."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A request for cylinder 5 has waited a very long time. The head stays busy around cylinders 100 to 120 because new requests keep arriving there. Which algorithm is most likely being used?",
+      "options": {
+        "A": "SSTF",
+        "B": "FCFS",
+        "C": "C-SCAN",
+        "D": "LOOK"
+      },
+      "answer": "A",
+      "explanation": "SSTF always picks the nearest request. As long as new requests keep arriving near the head, the far request at cylinder 5 is never the nearest, so it can wait without limit (starvation). FCFS serves in arrival order, and SCAN-family algorithms sweep the whole range, so cylinder 5 would be reached on the next sweep.",
+      "why": {
+        "A": "Correct: greedy nearest-first lets far requests starve.",
+        "B": "FCFS would serve cylinder 5 once the requests ahead of it in arrival order were done.",
+        "C": "C-SCAN sweeps one way and returns to the start, so it reaches cylinder 5 every cycle.",
+        "D": "LOOK sweeps to the last request in each direction, so cylinder 5 is reached on the next downward pass."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Cylinders are 0 to 199. The head is at 100 moving toward higher cylinders, with requests at 30, 150, 60, 180. In what order does C-SCAN serve them (it runs to 199, jumps to 0 without serving, then continues upward)?",
+      "options": {
+        "A": "150, 180, then 60, 30",
+        "B": "150, 180, then 30, 60",
+        "C": "60, 30, then 150, 180",
+        "D": "30, 60, 150, 180"
+      },
+      "answer": "B",
+      "explanation": "C-SCAN only serves while moving up. From 100 it serves 150 and 180, runs to 199, jumps to 0, and moves up again, serving 30 then 60. Serving 60 before 30 would mean reversing direction, which is SCAN.",
+      "why": {
+        "A": "This reverses and serves on the way down, which is SCAN, not C-SCAN.",
+        "B": "Correct: up to 180, jump to 0, then up again through 30 and 60.",
+        "C": "This starts by moving down, against the stated direction.",
+        "D": "This sorts all requests from 0 upward as if the head started at cylinder 0."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Cylinders 0 to 199, head at 100 moving toward higher cylinders, requests at 30, 150, 60, 180. Under C-LOOK, after serving 180, to which cylinder does the head jump before serving anything else?",
+      "options": {
+        "A": "0",
+        "B": "60",
+        "C": "30",
+        "D": "199"
+      },
+      "answer": "C",
+      "explanation": "C-LOOK goes only as far as the last request (180), then jumps straight to the lowest pending request, 30, and moves upward again to 60. It never visits the disk ends 199 or 0.",
+      "why": {
+        "A": "0 is where C-SCAN jumps; C-LOOK does not go to the disk start.",
+        "B": "60 is the nearest request below 180, as if the head reversed like LOOK.",
+        "C": "Correct: C-LOOK jumps to the first request at the other end, which is 30.",
+        "D": "199 is the disk end, which C-LOOK never visits."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Why is the AVERAGE rotational latency taken as half of one full rotation?",
+      "options": {
+        "A": "The platter slows to half speed while the arm is seeking, so only half of each turn is counted",
+        "B": "Every track stores two copies of each sector, so the nearer copy is never more than half a turn away",
+        "C": "The head reads both halves of the track at the same moment, so a full track passes in half a turn",
+        "D": "The wanted sector is equally likely to be anywhere on the track, so on average it is half a turn away"
+      },
+      "answer": "D",
+      "explanation": "When the head arrives at a track, the wanted sector could be just arriving (0 wait) or just gone (almost a full turn). All positions are equally likely, so the average wait is half a rotation. For 7200 RPM: 8.33 ms per turn, average about 4.17 ms.",
+      "why": {
+        "A": "The platter spins at constant speed; it does not slow down during a seek.",
+        "B": "Ordinary disks store one copy of each sector per track, not two.",
+        "C": "A single head reads one point of the track at a time as it spins past.",
+        "D": "Correct: a uniform position between 0 and 1 turn averages to half a turn."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A brand-new blank hard disk must be made ready to hold files. In what order are these steps done?",
+      "options": {
+        "A": "Low-level formatting, then partitioning, then logical formatting",
+        "B": "Partitioning, then low-level formatting, then logical formatting",
+        "C": "Logical formatting, then partitioning, then low-level formatting",
+        "D": "Low-level formatting, then logical formatting, then partitioning"
+      },
+      "answer": "A",
+      "explanation": "Low-level (physical) formatting divides the surface into sectors with headers and ECC, usually at the factory. The OS then partitions the disk into one or more regions, and finally logical formatting writes a file system into each partition.",
+      "why": {
+        "A": "Correct: sectors first, then partitions, then a file system per partition.",
+        "B": "Partitions are defined in terms of sectors, so sectors must exist first.",
+        "C": "A file system needs a partition (and sectors) to live in; it cannot come first.",
+        "D": "Each file system is created inside a partition, so partitioning comes before logical formatting."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A sector goes bad. The disk controller from now on sends every request for that sector to one of the spare sectors it kept in reserve. What is this technique called?",
+      "options": {
+        "A": "Sector slipping",
+        "B": "Sector sparing (forwarding)",
+        "C": "Logical formatting",
+        "D": "Swap-space management"
+      },
+      "answer": "B",
+      "explanation": "With sector sparing, the controller keeps a pool of spare sectors and remaps the bad sector's number to a spare. With sector slipping, the sectors between the bad one and the spare are all shifted down by one place instead.",
+      "why": {
+        "A": "Slipping shifts a run of sectors by one position rather than redirecting one sector.",
+        "B": "Correct: the bad sector's number is redirected to a reserved spare.",
+        "C": "Logical formatting creates a file system; it does not remap bad sectors.",
+        "D": "Swap space is disk space used as virtual memory, unrelated to bad sectors."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "When a PC starts, which area of the disk holds the bootstrap loader that starts loading the operating system?",
+      "options": {
+        "A": "The swap space",
+        "B": "The spare-sector pool",
+        "C": "The boot block (MBR)",
+        "D": "The last cylinder of the disk"
+      },
+      "answer": "C",
+      "explanation": "The boot block, called the Master Boot Record (MBR) on classic PCs, sits at the start of the disk. It holds the bootstrap loader and the partition table, and the firmware reads it first.",
+      "why": {
+        "A": "Swap space backs virtual memory; it holds no boot code.",
+        "B": "Spare sectors replace bad sectors; they are not read at boot.",
+        "C": "Correct: the boot block / MBR holds the bootstrap code.",
+        "D": "Boot code is at the start of the disk, not at the last cylinder."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "An array uses RAID 6. How many disks can fail at the same time without losing any data?",
+      "options": {
+        "A": "One disk",
+        "B": "Three disks",
+        "C": "Half of the disks",
+        "D": "Two disks"
+      },
+      "answer": "D",
+      "explanation": "RAID 6 stores two independent parity blocks per stripe (double parity). With two pieces of redundant information it can rebuild any two missing disks. RAID 5, with single parity, survives only one.",
+      "why": {
+        "A": "One failure is the limit for RAID 5 (single parity), not RAID 6.",
+        "B": "Three failures would need triple parity, which RAID 6 does not have.",
+        "C": "Half the disks describes a mirror where every failure hits a different pair, not RAID 6.",
+        "D": "Correct: double parity can rebuild two lost disks."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Four 2 TB disks are set up as RAID 10 (mirrored pairs, then striped). What is the usable capacity?",
+      "options": {
+        "A": "4 TB",
+        "B": "8 TB",
+        "C": "6 TB",
+        "D": "2 TB"
+      },
+      "answer": "A",
+      "explanation": "RAID 10 mirrors every block, so half of the raw space holds copies. Raw space is 4 x 2 TB = 8 TB; usable space is 8 / 2 = 4 TB.",
+      "why": {
+        "A": "Correct: mirroring halves the 8 TB raw space.",
+        "B": "8 TB is the raw total, as if there were no mirroring (RAID 0).",
+        "C": "6 TB loses one disk to parity, which is RAID 5, not RAID 10.",
+        "D": "2 TB keeps only one disk's worth, as if all four disks were copies of each other."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A lab stores its data on three 1 TB disks set up as RAID 0. One disk fails. What happens to the data?",
+      "options": {
+        "A": "Only one third of the files are lost, because each file is stored whole on a single disk",
+        "B": "All of the array's data is lost, because every file is striped across all three disks",
+        "C": "Nothing is lost, because the two remaining disks rebuild the third from their parity",
+        "D": "Nothing is lost, because each disk keeps a full mirror copy of one of the other disks"
+      },
+      "answer": "B",
+      "explanation": "RAID 0 is striping only: each file is cut into blocks spread over all disks, and there is no copy and no parity. Losing one disk removes a piece of almost every file, so the whole array is effectively lost.",
+      "why": {
+        "A": "RAID 0 splits files into stripes across disks; files are not kept whole on one disk.",
+        "B": "Correct: striping with no redundancy means one failure ruins the array.",
+        "C": "RAID 0 has no parity; rebuilding from parity needs RAID 5 or 6.",
+        "D": "Mirror copies belong to RAID 1 or RAID 10, not RAID 0."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A batch of disk requests moves 3 MB in total. The time from the first request to the end of the last transfer is 0.05 s. What is the disk bandwidth for this batch?",
+      "options": {
+        "A": "6 MB/s",
+        "B": "150 MB/s",
+        "C": "60 MB/s",
+        "D": "0.15 MB/s"
+      },
+      "answer": "C",
+      "explanation": "Disk bandwidth = total bytes transferred / total time = 3 MB / 0.05 s = 60 MB/s. Better scheduling shortens the total time and so raises the bandwidth.",
+      "why": {
+        "A": "6 MB/s slips a decimal place in the division.",
+        "B": "150 MB/s divides by 0.02 s instead of 0.05 s.",
+        "C": "Correct: 3 / 0.05 = 60.",
+        "D": "0.15 MB/s multiplies size by time (3 x 0.05) instead of dividing."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Files on a disk are stored with contiguous allocation, and programs mostly read whole files. Why does the choice of disk-scheduling algorithm matter less here?",
+      "options": {
+        "A": "Contiguous allocation turns off the disk arm, so seek time is always exactly zero",
+        "B": "Contiguous files are always kept in RAM, so the disk is never read after opening",
+        "C": "The scheduler is forced to use FCFS whenever contiguous allocation is in use",
+        "D": "A file's blocks sit next to each other, so reading it needs very little head movement"
+      },
+      "answer": "D",
+      "explanation": "Disk scheduling exists to cut head movement between scattered requests. If a file's blocks are consecutive, reading it gives a stream of requests to neighbouring sectors, so there is little seek time left to save. The chapter notes that real systems weigh the file allocation method for this reason.",
+      "why": {
+        "A": "The arm still moves to reach the file's first block; seek time is small, not zero.",
+        "B": "Allocation method decides where blocks sit on disk, not whether files stay in RAM.",
+        "C": "The allocation method does not dictate which scheduling algorithm the OS uses.",
+        "D": "Correct: neighbouring blocks mean short or no seeks, leaving little to optimise."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Cylinders 0 to 199, head at 100. Requests arrive in this order: 55, 58, 39, 18, 90, 160, 150, 38, 184. What is the total head movement under FCFS?",
+      "options": {
+        "A": "498 cylinders",
+        "B": "453 cylinders",
+        "C": "248 cylinders",
+        "D": "166 cylinders"
+      },
+      "answer": "A",
+      "explanation": "Follow arrival order: 100-55 = 45, 55-58 = 3, 58-39 = 19, 39-18 = 21, 18-90 = 72, 90-160 = 70, 160-150 = 10, 150-38 = 112, 38-184 = 146. Total = 45 + 3 + 19 + 21 + 72 + 70 + 10 + 112 + 146 = 498.",
+      "why": {
+        "A": "Correct: the nine moves add up to 498.",
+        "B": "453 leaves out the first move from the head (100) to 55.",
+        "C": "248 is the SSTF total for this queue, not FCFS.",
+        "D": "166 is just the span from the lowest (18) to the highest (184) request."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Cylinders 0 to 199, head at 100, queue 55, 58, 39, 18, 90, 160, 150, 38, 184. Under SSTF, what is the average seek length per request?",
+      "options": {
+        "A": "24.8 cylinders",
+        "B": "27.6 cylinders",
+        "C": "31.0 cylinders",
+        "D": "55.3 cylinders"
+      },
+      "answer": "B",
+      "explanation": "SSTF order: 90, 58, 55, 39, 38, 18, 150, 160, 184. Moves: 10 + 32 + 3 + 16 + 1 + 20 + 132 + 10 + 24 = 248. There are 9 requests, so the average is 248 / 9 = 27.6 cylinders.",
+      "why": {
+        "A": "24.8 divides by 10, counting the starting head position as a request.",
+        "B": "Correct: 248 total over 9 requests is about 27.6.",
+        "C": "31.0 divides by 8, one request too few.",
+        "D": "55.3 is the FCFS average (498 / 9), not SSTF."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Cylinders 0 to 199, head at 100 moving toward higher cylinders, queue 55, 58, 39, 18, 90, 160, 150, 38, 184. Under SCAN (runs to cylinder 199, then reverses), what is the total head movement?",
+      "options": {
+        "A": "250 cylinders",
+        "B": "298 cylinders",
+        "C": "280 cylinders",
+        "D": "388 cylinders"
+      },
+      "answer": "C",
+      "explanation": "Up: 100 to 150, 160, 184 and on to the end 199 = 99 cylinders. Then reverse and go down to the lowest request 18 (serving 90, 58, 55, 39, 38 on the way) = 199 - 18 = 181. Total = 99 + 181 = 280.",
+      "why": {
+        "A": "250 reverses at 184 instead of 199, which is LOOK.",
+        "B": "298 also runs down to cylinder 0 after the last request, which SCAN does not need to do.",
+        "C": "Correct: 99 up to the end plus 181 back down to 18.",
+        "D": "388 is C-SCAN with the return jump counted, not SCAN."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Cylinders 0 to 199, head at 100 moving toward higher cylinders, queue 55, 58, 39, 18, 90, 160, 150, 38, 184. Under C-SCAN, counting the return jump from 199 to 0 as head movement, what is the total?",
+      "options": {
+        "A": "189 cylinders",
+        "B": "280 cylinders",
+        "C": "322 cylinders",
+        "D": "388 cylinders"
+      },
+      "answer": "D",
+      "explanation": "Up to the end: 199 - 100 = 99. Return jump 199 to 0 = 199. Then up again from 0 to 90 (serving 18, 38, 39, 55, 58, 90) = 90. Total = 99 + 199 + 90 = 388.",
+      "why": {
+        "A": "189 leaves out the 199-cylinder return jump, against the stated convention.",
+        "B": "280 is SCAN, which serves on the way back instead of jumping.",
+        "C": "322 is C-LOOK (jump from 184 to 18), which does not visit the disk ends.",
+        "D": "Correct: 99 + 199 + 90 = 388."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Cylinders 0 to 199, head at 100 moving toward LOWER cylinders, queue 55, 58, 39, 18, 90, 160, 150, 38, 184. What is the LOOK total, and how does it compare with SSTF for the same queue?",
+      "options": {
+        "A": "248, exactly the same as SSTF",
+        "B": "284, which is 36 more than SSTF",
+        "C": "250, which is 2 more than SSTF",
+        "D": "116, less than half of SSTF"
+      },
+      "answer": "A",
+      "explanation": "LOOK downward: 100 to 18 = 82 (serving 90, 58, 55, 39, 38, 18), then up to 184 = 166. Total = 248. SSTF from 100 picks 90 first and also works all the way down before going up, so it visits the same cylinders in the same order and also totals 248.",
+      "why": {
+        "A": "Correct: both give the order 90, 58, 55, 39, 38, 18, 150, 160, 184 = 248.",
+        "B": "284 is SCAN downward, which runs on to cylinder 0 before going up.",
+        "C": "250 is LOOK moving UP first, not down.",
+        "D": "116 is C-LOOK without its jump; LOOK serves the high requests on the way back up."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Cylinders 0 to 199, head at 100 moving toward lower cylinders, queue 55, 58, 39, 18, 90, 160, 150, 38, 184. Under C-LOOK (serves only while moving down; counts the jump), what is the total head movement?",
+      "options": {
+        "A": "116 cylinders",
+        "B": "282 cylinders",
+        "C": "348 cylinders",
+        "D": "248 cylinders"
+      },
+      "answer": "B",
+      "explanation": "Down from 100 to 18 = 82 (serving 90, 58, 55, 39, 38, 18). Jump to the highest request, 184 = 166. Continue down through 160 to 150 = 34. Total = 82 + 166 + 34 = 282.",
+      "why": {
+        "A": "116 leaves out the 166-cylinder jump.",
+        "B": "Correct: 82 + 166 + 34 = 282.",
+        "C": "348 is C-SCAN, which runs to 0, jumps to 199 and comes down.",
+        "D": "248 jumps to 150 and serves upward, which is LOOK-like, not C-LOOK."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A disk has an average seek time of 5 ms, spins at 10,000 RPM, and transfers data at 100 MB/s. What is the average time to read one 4 KB block? (Take 1 MB = 1,000 KB.)",
+      "options": {
+        "A": "11.04 ms",
+        "B": "5.04 ms",
+        "C": "8.04 ms",
+        "D": "8.40 ms"
+      },
+      "answer": "C",
+      "explanation": "Rotation = 60,000 / 10,000 = 6 ms, so average latency = 3 ms. Transfer = 4 KB / 100,000 KB/s = 0.04 ms. Access time = 5 + 3 + 0.04 = 8.04 ms.",
+      "why": {
+        "A": "11.04 uses a full rotation (6 ms) instead of half a rotation.",
+        "B": "5.04 leaves out rotational latency entirely.",
+        "C": "Correct: seek 5 + latency 3 + transfer 0.04.",
+        "D": "8.40 gets the transfer time ten times too large (0.4 ms)."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Cylinders 0 to 199, head at 25, queue 90, 5, 160, 40, 130. Moving the head costs 0.1 ms per cylinder. What is the total seek time under SSTF?",
+      "options": {
+        "A": "51.5 ms",
+        "B": "29.0 ms",
+        "C": "15.5 ms",
+        "D": "20.5 ms"
+      },
+      "answer": "D",
+      "explanation": "SSTF from 25: 40 (15 away, nearer than 5 which is 20 away), then 5 (35), then 90 (85), 130 (40), 160 (30). Total = 15 + 35 + 85 + 40 + 30 = 205 cylinders. Seek time = 205 x 0.1 = 20.5 ms.",
+      "why": {
+        "A": "51.5 ms is FCFS (515 cylinders), not SSTF.",
+        "B": "29.0 ms is LOOK upward (290 cylinders), which leaves 5 until the end.",
+        "C": "15.5 ms uses only the span from 5 to 160, ignoring the back-and-forth.",
+        "D": "Correct: 205 cylinders x 0.1 ms."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A laptop disk spins at 5,400 RPM. What is its average rotational latency, to two decimal places?",
+      "options": {
+        "A": "5.56 ms",
+        "B": "11.11 ms",
+        "C": "2.78 ms",
+        "D": "90.00 ms"
+      },
+      "answer": "A",
+      "explanation": "One rotation = 60,000 ms / 5,400 = 11.11 ms. Average latency is half a rotation: 11.11 / 2 = 5.56 ms. A slower spin means a longer wait, so this is worse than 4.17 ms at 7200 RPM.",
+      "why": {
+        "A": "Correct: half of 11.11 ms.",
+        "B": "11.11 ms is one full rotation, not the average half-turn wait.",
+        "C": "2.78 ms halves the rotation time twice.",
+        "D": "90 is the number of rotations per second (5,400 / 60), not a time."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Head at 50, queue 40, 60, 75, 20. Use SSTF, and when two requests are the same distance away, pick the LOWER cylinder. What is the total head movement?",
+      "options": {
+        "A": "80 cylinders",
+        "B": "85 cylinders",
+        "C": "100 cylinders",
+        "D": "75 cylinders"
+      },
+      "answer": "B",
+      "explanation": "From 50, 40 and 60 are both 10 away; the tie goes to the lower, 40 (10). From 40, 20 and 60 are both 20 away; tie goes to 20 (20). Then 60 (40), then 75 (15). Total = 10 + 20 + 40 + 15 = 85.",
+      "why": {
+        "A": "80 breaks the ties toward the HIGHER cylinder (60, 75, 40, 20).",
+        "B": "Correct: both ties go to the lower cylinder, giving 40, 20, 60, 75.",
+        "C": "100 is FCFS in the listed order.",
+        "D": "75 adds each request's distance from the START (10 + 10 + 25 + 30) without moving the head."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A server has six 4 TB disks. What is the usable capacity if they form one RAID 5 array, and if they form one RAID 6 array?",
+      "options": {
+        "A": "20 TB with RAID 5, 12 TB with RAID 6",
+        "B": "24 TB with RAID 5, 20 TB with RAID 6",
+        "C": "20 TB with RAID 5, 16 TB with RAID 6",
+        "D": "16 TB with RAID 5, 12 TB with RAID 6"
+      },
+      "answer": "C",
+      "explanation": "RAID 5 gives up one disk's worth of space to parity: (6 - 1) x 4 = 20 TB. RAID 6 gives up two: (6 - 2) x 4 = 16 TB.",
+      "why": {
+        "A": "12 TB would mean RAID 6 loses three disks to parity; it loses two.",
+        "B": "24 TB counts no parity at all for RAID 5.",
+        "C": "Correct: N - 1 disks for RAID 5, N - 2 for RAID 6.",
+        "D": "16 TB for RAID 5 loses two disks to parity, which is RAID 6's cost."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A video editor wants a scratch volume that is as fast and as large as possible from two disks. The originals are backed up elsewhere, so losing the scratch data is acceptable. Which RAID level fits?",
+      "options": {
+        "A": "RAID 1",
+        "B": "RAID 5",
+        "C": "RAID 6",
+        "D": "RAID 0"
+      },
+      "answer": "D",
+      "explanation": "RAID 0 stripes data across both disks, so reads and writes use both at once and all the space is usable. It has no redundancy, but the editor has said that does not matter. RAID 1 halves the space, and RAID 5 and 6 need at least three or four disks and spend space on parity.",
+      "why": {
+        "A": "RAID 1 mirrors, so only half of the space is usable.",
+        "B": "RAID 5 needs at least three disks and gives up one to parity.",
+        "C": "RAID 6 needs at least four disks and gives up two to parity.",
+        "D": "Correct: striping gives full capacity and parallel speed; redundancy is not needed here."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A database server has eight equal disks. The array must survive ANY two disks failing at the same time and should keep as much usable space as possible. Which RAID level fits best?",
+      "options": {
+        "A": "RAID 6",
+        "B": "RAID 10",
+        "C": "RAID 5",
+        "D": "RAID 0"
+      },
+      "answer": "A",
+      "explanation": "RAID 6 survives any two failures and keeps 6 of 8 disks usable. RAID 10 keeps only 4 of 8 and loses data if both disks of the same mirrored pair fail, so it does not survive ANY two. RAID 5 survives only one failure, and RAID 0 survives none.",
+      "why": {
+        "A": "Correct: double parity survives any two failures with 75% usable space.",
+        "B": "RAID 10 has 50% usable space and fails if both halves of one mirror die.",
+        "C": "RAID 5 has single parity and survives only one failure.",
+        "D": "RAID 0 has no redundancy at all."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code models RAID 5 parity on three 4-bit data blocks. What does it print?",
+      "code": "d0 = 0b1011\nd1 = 0b0110\nd2 = 0b1100\np = d0 ^ d1 ^ d2           # parity block\nrebuilt = d0 ^ d2 ^ p       # disk holding d1 has failed\nprint(format(p, \"04b\"), format(rebuilt, \"04b\"))",
+      "lang": "python",
+      "options": {
+        "A": "1101 0110",
+        "B": "0001 0110",
+        "C": "0001 1001",
+        "D": "1111 0110"
+      },
+      "answer": "B",
+      "explanation": "Parity is the XOR of all data blocks: 1011 XOR 0110 = 1101, then 1101 XOR 1100 = 0001. To rebuild the lost block, XOR everything that survives: 1011 XOR 1100 = 0111, then 0111 XOR 0001 = 0110, which is exactly d1.",
+      "why": {
+        "A": "1101 is d0 XOR d1 only; the parity must include d2 as well.",
+        "B": "Correct: p = 0001, and XOR of the survivors gives back 0110.",
+        "C": "1001 is the bitwise NOT of d1; XOR rebuilds the block itself, not its inverse.",
+        "D": "1111 uses OR instead of XOR, which cannot be undone to rebuild data."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Why does C-SCAN give more uniform waiting times than SCAN?",
+      "options": {
+        "A": "C-SCAN serves requests on both the outward and the return trip, so no cylinder is ever skipped",
+        "B": "C-SCAN always picks the nearest request first, so every request waits about the same short time",
+        "C": "SCAN revisits cylinders near the turning point soon but the far end late; C-SCAN always sweeps one way",
+        "D": "SCAN only moves in one direction, so cylinders behind the head must wait for the disk to restart"
+      },
+      "answer": "C",
+      "explanation": "When SCAN reverses at one end, the cylinders it just passed are served again quickly, while requests at the far end have to wait for nearly two full sweeps. C-SCAN treats the cylinders as a circle: it always moves in the same direction and jumps back, so every cylinder is visited once per cycle at a similar interval.",
+      "why": {
+        "A": "C-SCAN serves nothing on the return jump; that describes SCAN.",
+        "B": "Picking the nearest request is SSTF, which actually gives very uneven waits.",
+        "C": "Correct: one-way sweeps give each cylinder the same gap between visits.",
+        "D": "SCAN moves in both directions; it is C-SCAN that serves in one direction only."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this Python function, which computes FCFS head movement, print?",
+      "code": "def fcfs(head, queue):\n    total = 0\n    for c in queue:\n        total += abs(c - head)\n        head = c\n    return total\n\nprint(fcfs(25, [40, 10, 60]))",
+      "lang": "python",
+      "options": {
+        "A": "65",
+        "B": "50",
+        "C": "35",
+        "D": "95"
+      },
+      "answer": "D",
+      "explanation": "The loop moves the head through the queue in order: 25 to 40 = 15, 40 to 10 = 30, 10 to 60 = 50. Total = 15 + 30 + 50 = 95.",
+      "why": {
+        "A": "65 adds each distance from the starting head 25 (15 + 15 + 35), as if the head never moved.",
+        "B": "50 is only the last move, 10 to 60.",
+        "C": "35 is the net displacement from 25 to 60.",
+        "D": "Correct: 15 + 30 + 50 = 95."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python function is meant to compute SSTF head movement but has a bug. What does it print?",
+      "code": "def sstf(head, queue):\n    q = list(queue)\n    total = 0\n    while q:\n        c = min(q, key=lambda x: abs(x - head))\n        total += abs(c - head)\n        q.remove(c)\n    return total\n\nprint(sstf(50, [45, 70, 10]))",
+      "lang": "python",
+      "options": {
+        "A": "65",
+        "B": "90",
+        "C": "40",
+        "D": "Nothing: the loop never ends"
+      },
+      "answer": "A",
+      "explanation": "The loop never sets head = c, so every distance is measured from the original head at 50: 45 gives 5, 70 gives 20, 10 gives 40. It prints 5 + 20 + 40 = 65. Correct SSTF would be 50 to 45 (5), 45 to 70 (25), 70 to 10 (60) = 90.",
+      "why": {
+        "A": "Correct: the missing head update makes it add 5 + 20 + 40.",
+        "B": "90 is what a correct SSTF prints; the bug stops the head from moving.",
+        "C": "40 is only the distance to the last request chosen (10); total keeps adding with +=.",
+        "D": "q.remove(c) shrinks the list every pass, so the loop ends even though head is never updated."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A disk has 4 platters with both surfaces used, 10,000 tracks per surface, 500 sectors per track and 512 bytes per sector. What is its capacity? (1 GB = 10^9 bytes.)",
+      "options": {
+        "A": "10.24 GB",
+        "B": "20.48 GB",
+        "C": "2.56 GB",
+        "D": "40.96 GB"
+      },
+      "answer": "B",
+      "explanation": "Surfaces = 4 x 2 = 8. Capacity = 8 x 10,000 x 500 x 512 = 20,480,000,000 bytes = 20.48 GB.",
+      "why": {
+        "A": "10.24 GB uses one surface per platter instead of two.",
+        "B": "Correct: 8 surfaces x 10,000 x 500 x 512 bytes.",
+        "C": "2.56 GB is the capacity of a single surface only.",
+        "D": "40.96 GB counts 16 surfaces, doubling the surfaces twice."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "Logical block 17 goes bad, and the first spare sector comes right after sector 202. The controller uses sector SLIPPING. Afterwards, which physical sector holds logical block 17?",
+      "options": {
+        "A": "The spare sector after 202",
+        "B": "Sector 202",
+        "C": "Sector 18",
+        "D": "Sector 16"
+      },
+      "answer": "C",
+      "explanation": "Slipping shifts every sector from 17 to 202 down one place: 202 is copied into the spare, 201 into 202, and so on, until 18's old contents move to 19. That frees sector 18, so logical block 17 is mapped to physical sector 18. Neighbouring blocks stay close together.",
+      "why": {
+        "A": "Sending block 17 straight to the spare is sector sparing, not slipping.",
+        "B": "202 now holds the old contents of 201, not block 17.",
+        "C": "Correct: each sector shifts one place, so block 17 lands in sector 18.",
+        "D": "Slipping moves blocks toward the spare (higher numbers), not backward to 16."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Cylinders 0 to 199, head at 75 moving toward higher cylinders, queue 30, 140, 10, 110, 190, 60. Under C-LOOK, counting only movement while serving (do NOT count the return jump), what is the total head movement?",
+      "options": {
+        "A": "345 cylinders",
+        "B": "295 cylinders",
+        "C": "184 cylinders",
+        "D": "165 cylinders"
+      },
+      "answer": "D",
+      "explanation": "Up from 75 through 110, 140 to 190 = 115. Jump from 190 to 10 (not counted here). Up from 10 through 30 to 60 = 50. Total = 115 + 50 = 165.",
+      "why": {
+        "A": "345 adds the 180-cylinder jump, against the stated convention.",
+        "B": "295 is LOOK, which reverses at 190 and serves 60, 30, 10 on the way down.",
+        "C": "184 is C-SCAN without the jump, which runs to 199 and starts again at 0.",
+        "D": "Correct: 115 + 50 with the jump left out."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "A disk has cylinders 0 to 4999. The head is at 143 and the previous request served was at 125. Queue: 86, 1470, 913, 1774, 948, 1509, 1022, 1750, 130. What is the total head movement under SCAN (runs to the disk end before reversing)?",
+      "options": {
+        "A": "9,769 cylinders",
+        "B": "1,917 cylinders",
+        "C": "3,319 cylinders",
+        "D": "9,985 cylinders"
+      },
+      "answer": "A",
+      "explanation": "The head came from 125 to 143, so it is moving toward higher cylinders. Up: 143 to the end 4999 = 4,856 (serving 913 ... 1774). Down: 4999 to 86 = 4,913 (serving 130 and 86). Total = 4,856 + 4,913 = 9,769.",
+      "why": {
+        "A": "Correct: 4,856 up to the end plus 4,913 down to 86.",
+        "B": "1,917 assumes the head is moving DOWN; the move from 125 to 143 shows it is going up.",
+        "C": "3,319 is LOOK, which reverses at 1774 instead of 4999.",
+        "D": "9,985 is C-SCAN with the return jump counted."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-02",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Same disk (cylinders 0 to 4999), head at 143 moving toward higher cylinders, queue 86, 1470, 913, 1774, 948, 1509, 1022, 1750, 130. Compare LOOK with C-LOOK, counting C-LOOK's jump as head movement. Which is smaller, and by how much?",
+      "options": {
+        "A": "C-LOOK, by 44 cylinders",
+        "B": "LOOK, by 44 cylinders",
+        "C": "C-LOOK, by 1,644 cylinders",
+        "D": "They tie at 3,319 cylinders"
+      },
+      "answer": "B",
+      "explanation": "LOOK: up to 1774 = 1,631, then down to 86 = 1,688; total 3,319. C-LOOK: up to 1774 = 1,631, jump to 86 = 1,688, then up to 130 = 44; total 3,363. LOOK is smaller by 3,363 - 3,319 = 44.",
+      "why": {
+        "A": "C-LOOK has the same two long legs plus 44 more, so it cannot be the smaller.",
+        "B": "Correct: 3,319 versus 3,363.",
+        "C": "1,644 compares LOOK with C-LOOK when the jump is NOT counted (1,675), against the stated convention.",
+        "D": "C-LOOK's extra 86-to-130 leg means they do not tie."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Cylinders 0 to 4999, head at 143, queue 86, 1470, 913, 1774, 948, 1509, 1022, 1750, 130. What is the total head movement under SSTF?",
+      "options": {
+        "A": "7,081 cylinders",
+        "B": "1,675 cylinders",
+        "C": "1,745 cylinders",
+        "D": "3,319 cylinders"
+      },
+      "answer": "C",
+      "explanation": "SSTF from 143: 130 (13), 86 (44), then 913 (827), 948 (35), 1022 (74), 1470 (448), 1509 (39), 1750 (241), 1774 (24). Total = 1,745. Going down first is cheap here because 130 and 86 are very close.",
+      "why": {
+        "A": "7,081 is FCFS for this queue.",
+        "B": "1,675 is C-LOOK without its jump, not SSTF.",
+        "C": "Correct: the nine moves add up to 1,745.",
+        "D": "3,319 is LOOK moving up first, which leaves 130 and 86 for a long trip back."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Cylinders 0 to 199, head at 120 moving toward HIGHER cylinders, but every pending request is below it: 30, 80, 100. Under SCAN (runs to the disk end in the current direction before reversing), what is the total head movement?",
+      "options": {
+        "A": "90 cylinders",
+        "B": "169 cylinders",
+        "C": "278 cylinders",
+        "D": "248 cylinders"
+      },
+      "answer": "D",
+      "explanation": "SCAN keeps its direction, so it first runs up to 199 (79 cylinders) with nothing to serve, then reverses and comes down to 30 (169 cylinders), serving 100 and 80 on the way. Total = 79 + 169 = 248. LOOK would see nothing above 120 and go straight down: 90.",
+      "why": {
+        "A": "90 is LOOK, which turns round at once because no request lies above the head.",
+        "B": "169 counts only the downward leg and forgets the trip to 199.",
+        "C": "278 also runs down to cylinder 0, past the last request at 30.",
+        "D": "Correct: 79 wasted cylinders up, then 169 down to 30."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Cylinders 0 to 199, head at 75 moving toward higher cylinders, queue 30, 140, 10, 110, 190, 60. Which algorithm gives the LEAST total head movement? (SCAN runs to 199; C-LOOK's jump is counted.)",
+      "options": {
+        "A": "SSTF",
+        "B": "LOOK",
+        "C": "SCAN",
+        "D": "C-LOOK"
+      },
+      "answer": "A",
+      "explanation": "SSTF: 60, 30, 10, 110, 140, 190 = 15 + 30 + 20 + 100 + 30 + 50 = 245. LOOK (up first): 115 up to 190, then 180 down to 10 = 295. SCAN: 124 up to 199, then 189 down to 10 = 313. C-LOOK: 115 + 180 jump + 50 = 345. SSTF wins because the three low requests are close to the head and cheap to clear first.",
+      "why": {
+        "A": "Correct: SSTF totals 245, the smallest.",
+        "B": "LOOK totals 295; forcing the upward direction first costs a long trip back down.",
+        "C": "SCAN totals 313; it also wastes 9 cylinders going to 199.",
+        "D": "C-LOOK totals 345; the jump from 190 to 10 adds 180 cylinders."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A small disk has cylinders 0 to 149. The head is at 70 moving toward LOWER cylinders, queue 30, 85, 140, 12, 100. Under C-SCAN (serves only while moving down; runs to 0, jumps to 149, continues down; the jump IS counted), what is the total head movement?",
+      "options": {
+        "A": "134 cylinders",
+        "B": "283 cylinders",
+        "C": "210 cylinders",
+        "D": "241 cylinders"
+      },
+      "answer": "B",
+      "explanation": "Down from 70 to 0 = 70 (serving 30, 12). Jump 0 to 149 = 149. Down from 149 to 85 = 64 (serving 140, 100, 85). Total = 70 + 149 + 64 = 283.",
+      "why": {
+        "A": "134 leaves out the 149-cylinder jump, against the stated convention.",
+        "B": "Correct: 70 + 149 + 64 = 283.",
+        "C": "210 is SCAN, which reverses at 0 and serves upward.",
+        "D": "241 is C-LOOK, which jumps from 12 to 140 instead of using the disk ends."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Cylinders 0 to 149, head at 70, queue 30, 85, 140, 12, 100, served by SSTF. Seeking costs 0.1 ms per cylinder. The disk spins at 6,000 RPM, and each request also pays the average rotational latency plus 0.5 ms of transfer. How long does it take to serve the whole queue?",
+      "options": {
+        "A": "25.3 ms",
+        "B": "72.3 ms",
+        "C": "47.3 ms",
+        "D": "27.5 ms"
+      },
+      "answer": "C",
+      "explanation": "SSTF order from 70: 85, 100, 140, 30, 12 = 15 + 15 + 40 + 110 + 18 = 198 cylinders, so seek time = 19.8 ms. Rotation = 60,000 / 6,000 = 10 ms, average latency 5 ms. Each of the 5 requests pays 5 + 0.5 = 5.5 ms, so 27.5 ms. Total = 19.8 + 27.5 = 47.3 ms.",
+      "why": {
+        "A": "25.3 charges latency and transfer only once instead of once per request.",
+        "B": "72.3 uses a full 10 ms rotation per request instead of the 5 ms average.",
+        "C": "Correct: 19.8 ms of seeking plus 5 x 5.5 ms.",
+        "D": "27.5 forgets the 19.8 ms of seek time."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A disk has an average seek of 9 ms, spins at 7,200 RPM and needs 0.1 ms to transfer a block. Which single change cuts the average random access time the MOST?",
+      "options": {
+        "A": "Doubling the spin speed to 14,400 RPM",
+        "B": "Doubling the transfer rate",
+        "C": "Adding one more platter of the same size",
+        "D": "Halving the average seek time"
+      },
+      "answer": "D",
+      "explanation": "Now: 9 + 4.17 + 0.1 = 13.27 ms. Halving seek saves 4.5 ms. Doubling RPM halves the latency from 4.17 to 2.08 ms, saving about 2.08 ms. Doubling the transfer rate saves only 0.05 ms. Another platter adds capacity but does not shorten any part of a random access.",
+      "why": {
+        "A": "Doubling RPM saves only about 2.08 ms of latency.",
+        "B": "Transfer is already tiny; doubling the rate saves 0.05 ms.",
+        "C": "More platters add capacity, not speed, for a single random read.",
+        "D": "Correct: seek is the largest part, so halving it saves 4.5 ms."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Compared with a single disk, how do reads and writes behave on a two-disk RAID 1 mirror?",
+      "options": {
+        "A": "Reads can be shared between the two disks, but every write must be done on both of them",
+        "B": "Writes get twice as fast, because each disk stores only half of the data being written",
+        "C": "Both reads and writes slow down, because the controller must calculate parity each time",
+        "D": "Reads get slower, because each block is read from both disks and the copies are compared"
+      },
+      "answer": "A",
+      "explanation": "A mirror keeps an identical copy on each disk. Any read can be served by either disk, so two reads can run at once. A write must update both copies, so writes are no faster than one disk (often slightly slower). RAID 1 has no parity.",
+      "why": {
+        "A": "Correct: either copy can serve a read; both copies must take every write.",
+        "B": "Splitting data in half across disks is striping (RAID 0), not mirroring.",
+        "C": "RAID 1 uses plain copies; parity is used by RAID 5 and 6.",
+        "D": "Normal reads come from one copy only; they are not compared on every read."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "On a 5-disk RAID 5 array, one data block is updated using read-modify-write. How many disk I/O operations does this small write need?",
+      "options": {
+        "A": "2",
+        "B": "4",
+        "C": "5",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "New parity = old parity XOR old data XOR new data. So the controller must read the old data block (1) and the old parity block (2), then write the new data block (3) and the new parity block (4). This is the RAID 5 small-write penalty.",
+      "why": {
+        "A": "2 counts only the writes; the old data and old parity must be read first.",
+        "B": "Correct: 2 reads (old data, old parity) + 2 writes (new data, new parity).",
+        "C": "5 touches every disk in the stripe, which read-modify-write avoids.",
+        "D": "3 forgets either reading the old data or reading the old parity."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "RAID 4 keeps all parity blocks on one dedicated disk; RAID 5 spreads them over every disk. What is the main reason RAID 5 is preferred?",
+      "options": {
+        "A": "RAID 5 stores two parity blocks per stripe, so it can survive two disk failures instead of one",
+        "B": "Spreading parity removes the need to read old data, so small writes need just one disk I/O",
+        "C": "Every write updates parity, so one parity disk becomes a bottleneck that RAID 5 spreads out",
+        "D": "RAID 4 cannot rebuild a failed data disk, because its parity is kept apart from the data disks"
+      },
+      "answer": "C",
+      "explanation": "In RAID 4, every write anywhere in the array must also update the single parity disk, so that disk is busy all the time and limits write throughput. RAID 5 rotates parity across all disks, so parity updates are shared out. Both survive exactly one failure and both rebuild from parity.",
+      "why": {
+        "A": "Two parity blocks per stripe is RAID 6; RAID 5 still survives one failure.",
+        "B": "Small writes in RAID 5 still need the read-modify-write of data and parity.",
+        "C": "Correct: distributed parity removes the single hot parity disk.",
+        "D": "RAID 4 can rebuild a failed disk from parity just like RAID 5."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Requests arrive evenly across all cylinders and the disk uses SCAN. Just after the head reverses at one end, which requests tend to wait the longest?",
+      "options": {
+        "A": "Requests in the middle cylinders, since SCAN passes over the middle only once per round trip",
+        "B": "Requests at the far end, since SCAN reaches the far end only after jumping back to cylinder 0",
+        "C": "No requests wait longer than others, since SCAN visits every cylinder at exactly equal gaps",
+        "D": "New requests near the end the head just left, since the arm must cross the disk and back"
+      },
+      "answer": "D",
+      "explanation": "After reversing at an end, the head moves away from that end. A request that arrives there now must wait for the head to travel to the other end and come all the way back, nearly two full sweeps. Middle cylinders are passed twice per round trip, so they wait less. This unevenness is why C-SCAN was designed.",
+      "why": {
+        "A": "The middle is crossed twice per round trip (once each way), so it waits the least.",
+        "B": "Jumping back to cylinder 0 is C-SCAN, not SCAN.",
+        "C": "SCAN's gaps are uneven; equal gaps are what C-SCAN aims for.",
+        "D": "Correct: the end just left is revisited only after a full round trip."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python function simulates C-LOOK for a head moving toward higher cylinders. What does it print? (Note what it counts when the head goes from the highest request back to the lowest.)",
+      "code": "def clook_up(head, queue):\n    up = sorted(c for c in queue if c >= head)\n    low = sorted(c for c in queue if c < head)\n    total = 0\n    for c in up + low:\n        total += abs(c - head)\n        head = c\n    return total\n\nprint(clook_up(500, [200, 800, 350, 950, 100, 620]))",
+      "lang": "python",
+      "options": {
+        "A": "1550",
+        "B": "700",
+        "C": "1300",
+        "D": "1848"
+      },
+      "answer": "A",
+      "explanation": "Order: 620, 800, 950, then 100, 200, 350. Moves: 120 + 180 + 150 = 450 up, then the jump 950 to 100 = 850 (the loop counts it because it just adds abs(c - head)), then 100 + 150 = 250. Total = 450 + 850 + 250 = 1550.",
+      "why": {
+        "A": "Correct: the loop includes the 850-cylinder jump, giving 1550.",
+        "B": "700 leaves the jump out, but the code adds every move including 950 to 100.",
+        "C": "1300 is LOOK (reverse at 950 and come down), not this one-way order.",
+        "D": "1848 is C-SCAN to the ends of a 0 to 999 disk; the code never visits the ends."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA5",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python access-time calculation print?",
+      "code": "rpm = 7200\nseek_ms = 8\nturn_ms = 60_000 / rpm\naccess = seek_ms + turn_ms / 2 + 0.05\nprint(round(access, 2))",
+      "lang": "python",
+      "options": {
+        "A": "16.38",
+        "B": "12.22",
+        "C": "8.05",
+        "D": "12.17"
+      },
+      "answer": "B",
+      "explanation": "turn_ms = 60,000 / 7,200 = 8.333 ms. Half of it is 4.1667 ms. access = 8 + 4.1667 + 0.05 = 12.2167, which rounds to 12.22.",
+      "why": {
+        "A": "16.38 adds a full rotation (8.33) instead of half.",
+        "B": "Correct: 8 + 4.17 + 0.05 rounded to two places.",
+        "C": "8.05 leaves out the rotational latency.",
+        "D": "12.17 leaves out the 0.05 ms transfer term."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "On a lightly loaded desktop, the disk queue almost never holds more than one request at a time. Why does the choice of disk-scheduling algorithm hardly matter here?",
+      "options": {
+        "A": "Light load switches the disk into SSD mode, so seek time and rotational latency both vanish",
+        "B": "SCAN and C-SCAN refuse to start until the queue is full, so only FCFS can actually run here",
+        "C": "With one pending request, every algorithm has to serve that same request next, just like FCFS",
+        "D": "With few requests the head parks at cylinder 0, so every seek covers the same fixed distance"
+      },
+      "answer": "C",
+      "explanation": "Scheduling means choosing which pending request to serve next. If there is only one, there is nothing to choose: SSTF, SCAN, LOOK and FCFS all serve it. The algorithms differ only when several requests are waiting, which is why SCAN-type algorithms are recommended for heavy load.",
+      "why": {
+        "A": "A hard disk keeps its moving parts at any load; it never becomes an SSD.",
+        "B": "SCAN and C-SCAN serve whatever is pending; they do not wait for a full queue.",
+        "C": "Correct: with nothing to reorder, all algorithms make the same choice.",
+        "D": "The head stays wherever it last was; it does not park at 0 between requests."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Head at 100, queue 10, 105, 95 (in that arrival order). SSTF is used, ties go to the lower cylinder, and right after each request is served one new request arrives: 102, then 97, then 108, then 93, then no more. How many requests are served BEFORE the request for cylinder 10?",
+      "options": {
+        "A": "2",
+        "B": "0",
+        "C": "5",
+        "D": "6"
+      },
+      "answer": "D",
+      "explanation": "From 100: 95 and 105 tie, so 95 (102 arrives). From 95: 102 is nearest (97 arrives). From 102: 105 (108 arrives). From 105: 108 (93 arrives). From 108: 97. From 97: 93. Only then 10. Served before 10: 95, 102, 105, 108, 97, 93 = 6. Under FCFS, 10 would have been served first.",
+      "why": {
+        "A": "2 counts only the original requests 95 and 105 and forgets the new arrivals.",
+        "B": "0 is FCFS, where 10 is served first because it arrived first.",
+        "C": "5 forgets that 93 is still nearer than 10 when the head is at 97.",
+        "D": "Correct: six nearer requests jump ahead of cylinder 10, showing SSTF starvation."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A disk has a 5 ms average seek, spins at 10,000 RPM and transfers a 4 KB block in 0.04 ms. You read 100 blocks of 4 KB. Case A: the blocks are scattered randomly. Case B: the blocks are consecutive on the same cylinder and are read in one go. About how many times faster is Case B?",
+      "options": {
+        "A": "About 67 times faster",
+        "B": "About 100 times faster",
+        "C": "About 201 times faster",
+        "D": "About 2.6 times faster"
+      },
+      "answer": "A",
+      "explanation": "Average latency = half of 6 ms = 3 ms. Case A: each block pays 5 + 3 + 0.04 = 8.04 ms, so 100 blocks = 804 ms. Case B: one seek and one latency, then 100 transfers: 5 + 3 + 100 x 0.04 = 12 ms. Ratio = 804 / 12 = 67.",
+      "why": {
+        "A": "Correct: 804 ms versus 12 ms.",
+        "B": "100 treats case B as costing one random read (8.04 ms); it also pays 4 ms of transfer.",
+        "C": "201 drops case B's one seek and one latency, leaving only the 4 ms of transfers.",
+        "D": "2.6 makes case B wait a rotational latency for every block instead of once."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "For cylinders 0 to 199, head at 100 moving up, queue 55, 58, 39, 18, 90, 160, 150, 38, 184, one student reports the C-SCAN total as 388 and another as 189. Both added correctly. What explains the difference?",
+      "options": {
+        "A": "One went to the disk end before jumping, and the other jumped at the last request",
+        "B": "One counted the 199-cylinder return jump from 199 to 0, and the other did not",
+        "C": "One started by moving toward cylinder 0, and the other started by moving toward 199",
+        "D": "One served requests on the return trip, and the other served nothing on the way back"
+      },
+      "answer": "B",
+      "explanation": "388 - 189 = 199, exactly the width of the return jump from 199 to 0. Textbooks differ on whether this jump counts as head movement, so a stem must say which convention to use. Jumping at the last request would be C-LOOK (322 or 156), and serving on the way back would be SCAN (280).",
+      "why": {
+        "A": "That is C-LOOK versus C-SCAN, which gives 322 or 156, not 189.",
+        "B": "Correct: the gap of 199 is exactly the return jump.",
+        "C": "C-SCAN moving down first gives 348 or 149, neither of which is 189.",
+        "D": "Serving on the way back is SCAN, which totals 280 here."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Cylinders 0 to 199, head at 60, queue 150, 20, 95, 175, 8, 120, 45. Using SCAN (runs to the disk end before reversing), the total head movement came to 235 cylinders. In which direction was the head moving at the start?",
+      "options": {
+        "A": "Toward higher cylinders (toward 199)",
+        "B": "Either way, since both give 235",
+        "C": "Toward lower cylinders (toward 0)",
+        "D": "The total cannot come from SCAN"
+      },
+      "answer": "C",
+      "explanation": "Moving down: 60 to 0 = 60 (serving 45, 20, 8), then up to 175 = 175; total 235. Moving up: 60 to 199 = 139, then down to 8 = 191; total 330. Only the downward start gives 235.",
+      "why": {
+        "A": "An upward start gives 139 + 191 = 330, not 235.",
+        "B": "The two directions give different totals (235 and 330).",
+        "C": "Correct: 60 + 175 = 235 for a downward start.",
+        "D": "235 is exactly SCAN with a downward start, so it can come from SCAN."
+      },
+      "topic": "Disk scheduling"
+    },
+    {
+      "id": "s10-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Many SATA hard disks support Native Command Queuing (NCQ). How does NCQ change the role of the OS disk scheduler?",
+      "options": {
+        "A": "NCQ removes the moving arm from the drive, so seek time and rotational latency become zero",
+        "B": "NCQ makes the drive serve commands strictly in arrival order, so the OS must use SSTF",
+        "C": "NCQ moves all scheduling into the file system, so files must use contiguous allocation",
+        "D": "The drive itself reorders queued commands using head and spin position, so OS ordering matters less"
+      },
+      "answer": "D",
+      "explanation": "With NCQ the OS can hand several commands to the drive at once. The drive knows exactly where its head is and where each sector is in its rotation, so it can pick an efficient order itself, cutting both seek and rotational delay. The OS scheduler still matters but has less to gain from fine ordering.",
+      "why": {
+        "A": "NCQ is a command protocol; the drive still has a moving arm and spinning platters.",
+        "B": "NCQ exists precisely so the drive can serve commands OUT of arrival order.",
+        "C": "NCQ does not dictate the file allocation method.",
+        "D": "Correct: the drive does its own reordering with information the OS lacks."
+      },
+      "topic": "Disk scheduling"
+    }
+  ]
+}

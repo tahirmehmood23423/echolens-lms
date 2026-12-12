@@ -1,0 +1,1458 @@
+{
+  "course": "OS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s05-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "In CPU scheduling, which measure is calculated as Completion Time minus Arrival Time?",
+      "options": {
+        "A": "Turnaround time",
+        "B": "Waiting time",
+        "C": "Response time",
+        "D": "Elapsed CPU time"
+      },
+      "answer": "A",
+      "explanation": "Turnaround time is the whole time a process spends in the system, from the moment it arrives until it completes, so TAT = CT - AT. Waiting time then removes the time it actually ran: WT = TAT - BT. Response time stops at the first moment the process gets the CPU.",
+      "why": {
+        "A": "Correct: TAT = CT - AT, the total time from arrival to completion.",
+        "B": "Waiting time is TAT - BT; it leaves out the time spent running.",
+        "C": "Response time ends at the first run, not at completion.",
+        "D": "CPU time used is the burst time; CT - AT also includes time spent waiting."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A process arrives at t = 3 ms, needs a CPU burst of 5 ms and completes at t = 14 ms. What is its waiting time?",
+      "options": {
+        "A": "11 ms",
+        "B": "6 ms",
+        "C": "9 ms",
+        "D": "3 ms"
+      },
+      "answer": "B",
+      "explanation": "First find turnaround time: TAT = CT - AT = 14 - 3 = 11 ms. The process ran for 5 of those 11 ms, so it waited WT = TAT - BT = 11 - 5 = 6 ms.",
+      "why": {
+        "A": "11 ms is the turnaround time; the 5 ms of running must be removed.",
+        "B": "Correct: TAT = 14 - 3 = 11, then WT = 11 - 5 = 6 ms.",
+        "C": "9 ms is CT - BT; it forgets that the process only arrived at t = 3.",
+        "D": "3 ms is the arrival time, not a time spent waiting."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Even a purely non-preemptive scheduler must choose a new process at some moments. Which event is one of them?",
+      "options": {
+        "A": "A timer interrupt fires while the process is still running",
+        "B": "A waiting process finishes its I/O and becomes ready",
+        "C": "The running process issues an I/O request and blocks",
+        "D": "A higher-priority process arrives in the ready queue"
+      },
+      "answer": "C",
+      "explanation": "Scheduling decisions happen when a process goes Running to Waiting, Running to Ready, Waiting to Ready, or terminates. Blocking (Running to Waiting) and termination leave the CPU free, so even a non-preemptive scheduler must pick someone. The other three events only matter if the scheduler is allowed to take the CPU away.",
+      "why": {
+        "A": "A timer interrupt moves Running to Ready; only a preemptive scheduler acts on it.",
+        "B": "Waiting to Ready can trigger preemption, but a non-preemptive OS lets the runner continue.",
+        "C": "Correct: the CPU becomes free when the process blocks, so a choice is forced.",
+        "D": "Preempting for a higher-priority arrival is exactly what non-preemptive scheduling never does."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "One CPU-bound job with a 200 ms burst sits ahead of ten I/O-bound jobs that each need only 2 ms of CPU, so the disks sit idle while all ten wait. Which algorithm and problem does this describe?",
+      "options": {
+        "A": "SJF and starvation of long jobs",
+        "B": "Round Robin and context-switch overhead",
+        "C": "Priority scheduling and aging",
+        "D": "FCFS and the convoy effect"
+      },
+      "answer": "D",
+      "explanation": "In FCFS the order of arrival decides everything. A long job at the front makes every short job behind it wait, like small cars stuck behind a truck on a one-lane road. This is the convoy effect, and it lowers both CPU and device utilisation.",
+      "why": {
+        "A": "SJF would run the ten 2 ms jobs first; it starves long jobs, not short ones.",
+        "B": "RR would give each short job a turn after one quantum, breaking the convoy.",
+        "C": "Aging is a fix for starvation in priority scheduling, not the problem shown here.",
+        "D": "Correct: short jobs queue behind one long job in arrival order, the convoy effect."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Under FCFS, P1 (burst 5), P2 (burst 2), P3 (burst 8) and P4 (burst 1) all arrive at t = 0 in that order. What is the average waiting time?",
+      "options": {
+        "A": "6.75 ms",
+        "B": "3.00 ms",
+        "C": "10.75 ms",
+        "D": "4.00 ms"
+      },
+      "answer": "A",
+      "explanation": "Gantt chart: P1 0-5, P2 5-7, P3 7-15, P4 15-16. Each process waits until it starts: 0, 5, 7 and 15 ms. Average = (0 + 5 + 7 + 15) / 4 = 27 / 4 = 6.75 ms.",
+      "why": {
+        "A": "Correct: waits are 0, 5, 7, 15, so 27 / 4 = 6.75 ms.",
+        "B": "3.00 ms is the SJF average for these bursts, not FCFS.",
+        "C": "10.75 ms is the average turnaround time (5, 7, 15, 16).",
+        "D": "4.00 ms is the mean burst time (16 / 4), not a waiting time."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "The same four processes, P1 (5), P2 (2), P3 (8) and P4 (1), all arrive at t = 0 but are now scheduled with non-preemptive SJF. What is the average waiting time?",
+      "options": {
+        "A": "6.75 ms",
+        "B": "3.00 ms",
+        "C": "7.00 ms",
+        "D": "12.00 ms"
+      },
+      "answer": "B",
+      "explanation": "SJF runs the shortest burst first: P4 0-1, P2 1-3, P1 3-8, P3 8-16. Waits are 0 (P4), 1 (P2), 3 (P1) and 8 (P3). Average = 12 / 4 = 3.00 ms, much lower than FCFS on the same jobs.",
+      "why": {
+        "A": "6.75 ms is the FCFS average, using arrival order instead of burst length.",
+        "B": "Correct: waits 0, 1, 3, 8 give 12 / 4 = 3.00 ms.",
+        "C": "7.00 ms is the SJF average turnaround time (1, 3, 8, 16).",
+        "D": "12.00 ms is the total of the waits; it was never divided by 4."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "All jobs in a batch are in the ready queue at time 0 and their burst times are known exactly. Which non-preemptive algorithm gives the minimum possible average waiting time?",
+      "options": {
+        "A": "First-Come, First-Served",
+        "B": "Round Robin with a small quantum",
+        "C": "Shortest Job First",
+        "D": "Priority by arrival order"
+      },
+      "answer": "C",
+      "explanation": "Running shorter jobs first means fewer jobs sit behind each long job. Swapping any long job in front of a short one would add more to the short job's wait than it saves the long job, so SJF is provably optimal for average waiting time.",
+      "why": {
+        "A": "FCFS ignores burst length, so a long first job raises everyone's wait.",
+        "B": "RR improves response time but usually gives a higher average waiting time than SJF.",
+        "C": "Correct: SJF is provably optimal for average waiting time when bursts are known.",
+        "D": "Ordering by arrival is just FCFS again, which is not optimal."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In Round Robin scheduling, the time quantum is set larger than the longest CPU burst of any process. How does the scheduler now behave?",
+      "options": {
+        "A": "Like SJF, since short jobs always finish first",
+        "B": "Like SRTF, since the timer still preempts",
+        "C": "It thrashes, because of constant context switches",
+        "D": "Like FCFS, since no process is ever cut off"
+      },
+      "answer": "D",
+      "explanation": "RR only preempts when a process uses up its quantum. If every burst is shorter than q, each process finishes its burst in its first turn, in queue order. That is exactly FCFS.",
+      "why": {
+        "A": "RR never sorts by burst length; the order stays the arrival order.",
+        "B": "The timer never expires before a burst ends, so no preemption happens.",
+        "C": "Few switches happen with a huge quantum; overhead comes from a tiny quantum.",
+        "D": "Correct: no burst reaches the quantum, so processes run to completion in queue order."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "An administrator sets the Round Robin quantum to 1 ms on a system where each context switch costs about 0.5 ms. What is the main effect?",
+      "options": {
+        "A": "A large share of CPU time is lost to switching",
+        "B": "Average waiting time falls to the SJF minimum",
+        "C": "The system starts behaving exactly like FCFS",
+        "D": "Long processes starve and never get the CPU"
+      },
+      "answer": "A",
+      "explanation": "With q = 1 ms and a 0.5 ms switch, every 1 ms of useful work costs 0.5 ms of overhead, so only 1 / 1.5, about 67%, of CPU time is useful. A very small quantum gives quick response but wastes CPU on context switches.",
+      "why": {
+        "A": "Correct: each 1 ms slice pays a 0.5 ms switch, about one third of the CPU is wasted.",
+        "B": "A tiny quantum does not sort jobs by length; it does not reach the SJF minimum.",
+        "C": "FCFS-like behaviour comes from a very large quantum, not a tiny one.",
+        "D": "RR gives every process a turn each cycle, so nothing starves."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Under priority scheduling, a low-priority report job has waited three days because new high-priority jobs keep arriving. Which technique is designed to fix this?",
+      "options": {
+        "A": "Switch to FCFS for high-priority jobs only",
+        "B": "Aging: raise its priority as it waits",
+        "C": "Give it a larger time quantum when it runs",
+        "D": "Lower the priority of new jobs on arrival"
+      },
+      "answer": "B",
+      "explanation": "The job is starving: it is ready but never chosen. Aging slowly raises the priority of a process the longer it waits, so eventually it becomes the highest priority and runs, like a patient moved up after waiting for hours.",
+      "why": {
+        "A": "Changing order among high-priority jobs still never reaches the low-priority one.",
+        "B": "Correct: aging gradually raises a waiting job's priority until it gets the CPU.",
+        "C": "A bigger quantum only helps once it runs; the problem is that it never runs.",
+        "D": "Penalising all new jobs is not aging and breaks the meaning of priority."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A process arrives at t = 2 ms, first gets the CPU at t = 7 ms, has a burst of 6 ms in total and completes at t = 20 ms. What is its response time?",
+      "options": {
+        "A": "18 ms",
+        "B": "12 ms",
+        "C": "5 ms",
+        "D": "7 ms"
+      },
+      "answer": "C",
+      "explanation": "Response time = first time on CPU - arrival time = 7 - 2 = 5 ms. Turnaround would be 20 - 2 = 18 ms and waiting time 18 - 6 = 12 ms, but the question asks only about the first response.",
+      "why": {
+        "A": "18 ms is the turnaround time (CT - AT).",
+        "B": "12 ms is the waiting time (TAT - BT), which counts all waiting, not just the first.",
+        "C": "Correct: RT = 7 - 2 = 5 ms.",
+        "D": "7 ms is the clock time of the first run; the arrival time must be subtracted."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A Gantt chart runs from t = 0 to t = 25 ms. The CPU is idle from 0 to 2 ms and again from 10 to 13 ms, and busy at every other moment. What is the CPU utilisation?",
+      "options": {
+        "A": "88%",
+        "B": "92%",
+        "C": "20%",
+        "D": "80%"
+      },
+      "answer": "D",
+      "explanation": "Idle time = (2 - 0) + (13 - 10) = 5 ms. Busy time = 25 - 5 = 20 ms. Utilisation = busy / total x 100 = 20 / 25 x 100 = 80%.",
+      "why": {
+        "A": "88% counts only the 3 ms gap (22 / 25) and forgets the idle start.",
+        "B": "92% counts only the first 2 ms gap (23 / 25).",
+        "C": "20% is the idle share (5 / 25), the opposite of utilisation.",
+        "D": "Correct: 20 busy ms out of 25 gives 80%."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Four jobs start at t = 0 and complete at t = 4, 9, 15 and 20 ms. What is the throughput over these 20 ms?",
+      "options": {
+        "A": "0.2 jobs per ms",
+        "B": "5 jobs per ms",
+        "C": "0.25 jobs per ms",
+        "D": "12 ms per job"
+      },
+      "answer": "A",
+      "explanation": "Throughput = jobs completed / time taken = 4 / 20 = 0.2 jobs per ms (200 jobs per second). It counts finished jobs per unit time; it is not an average completion time.",
+      "why": {
+        "A": "Correct: 4 jobs in 20 ms is 0.2 jobs per ms.",
+        "B": "5 is 20 / 4, the time per job, turned upside down and given the wrong unit.",
+        "C": "0.25 divides by 16 ms, but the last job finishes at 20 ms.",
+        "D": "12 ms is the average completion time (4 + 9 + 15 + 20) / 4, not a rate."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which scheduling scheme lets a process move to a lower queue when it uses too much CPU and to a higher queue when it has waited too long?",
+      "options": {
+        "A": "Multilevel queue",
+        "B": "Multilevel feedback queue",
+        "C": "Round Robin",
+        "D": "Fixed-priority preemptive scheduling"
+      },
+      "answer": "B",
+      "explanation": "In a plain multilevel queue a process is assigned to one queue permanently. The multilevel feedback queue adds the 'feedback': CPU-hungry processes sink and long-waiting processes rise (aging). This makes it adaptive, and it is the basis of many real schedulers.",
+      "why": {
+        "A": "In a multilevel queue each process stays in its queue permanently.",
+        "B": "Correct: MLFQ moves processes between queues based on their behaviour.",
+        "C": "Round Robin has a single queue, so there is nowhere to move.",
+        "D": "Priority scheduling keeps one ready queue and has no feedback between levels."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code computes FCFS waiting times for three processes listed in arrival order. What does it print?",
+      "code": "at = [0, 2, 4]\nbt = [5, 3, 2]\nt = 0\nfor i in range(3):\n    t = max(t, at[i]) + bt[i]\n    print(t - at[i] - bt[i], end=\" \")",
+      "lang": "python",
+      "options": {
+        "A": "0 5 8",
+        "B": "5 6 6",
+        "C": "0 3 4",
+        "D": "0 3 6"
+      },
+      "answer": "C",
+      "explanation": "t becomes each process's completion time: P1 0 + 5 = 5, P2 max(5, 2) + 3 = 8, P3 max(8, 4) + 2 = 10. The printed value is CT - AT - BT = TAT - BT: 5 - 0 - 5 = 0, 8 - 2 - 3 = 3, 10 - 4 - 2 = 4.",
+      "why": {
+        "A": "0 5 8 are the start times, which ignore when each process arrived.",
+        "B": "5 6 6 are the turnaround times (CT - AT); the burst was not subtracted.",
+        "C": "Correct: waiting times are 0, 3 and 4.",
+        "D": "0 3 6 forgets that P3 arrived at t = 4 and measures its wait from t = 2."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "On a multicore system, the scheduler tries to keep a thread on the same core it last ran on. What is the main reason?",
+      "options": {
+        "A": "It prevents the thread from ever being preempted",
+        "B": "It lets the thread skip waiting in the ready queue",
+        "C": "It guarantees the thread a fixed share of each core",
+        "D": "Its data is likely still in that core's cache"
+      },
+      "answer": "D",
+      "explanation": "This is processor affinity. When a thread runs, its data fills the core's cache. Moving it to another core means the new cache is cold and the old one must be invalidated, so staying put is faster.",
+      "why": {
+        "A": "Affinity is about where a thread runs, not about whether it can be preempted.",
+        "B": "The thread still waits in a ready queue; affinity only picks which core's queue.",
+        "C": "Fair shares are the job of the scheduling policy, not of affinity.",
+        "D": "Correct: affinity reuses the warm cache on the core the thread last used."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Three periodic real-time tasks have periods of 20 ms, 50 ms and 100 ms. Under Rate Monotonic scheduling, which task gets the highest priority?",
+      "options": {
+        "A": "The task with the 20 ms period",
+        "B": "The task with the 100 ms period",
+        "C": "Whichever task has the nearest deadline",
+        "D": "Whichever task has the longest CPU burst"
+      },
+      "answer": "A",
+      "explanation": "Rate Monotonic gives static priorities by rate: the shorter the period, the more often the task must run, so the higher its priority. The 20 ms task runs 5 times per 100 ms and gets top priority. Choosing by nearest deadline is EDF, a dynamic scheme.",
+      "why": {
+        "A": "Correct: shortest period means highest rate and highest RM priority.",
+        "B": "This reverses the rule; the longest period gets the lowest priority.",
+        "C": "Picking the nearest deadline at each moment is EDF, not Rate Monotonic.",
+        "D": "RM ignores burst length; priority depends only on the period."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "On Linux, which uses the one-to-one thread model, how do threads compete for the CPU?",
+      "options": {
+        "A": "Process contention scope: only within their own process",
+        "B": "System contention scope: against all threads in the system",
+        "C": "Through a user-level library that maps them onto LWPs",
+        "D": "Only one thread of each process may compete at a time"
+      },
+      "answer": "B",
+      "explanation": "In the one-to-one model every user thread is a kernel thread, so the kernel schedules each one directly against every other thread in the system. That is system contention scope (SCS), and Linux and Windows use only SCS. PCS applies to many-to-one and many-to-many models.",
+      "why": {
+        "A": "PCS is used when a thread library schedules threads inside one process (many-to-many).",
+        "B": "Correct: one-to-one systems such as Linux use only SCS.",
+        "C": "LWP mapping by a library belongs to the many-to-many model, not Linux's one-to-one.",
+        "D": "All threads of a process can be scheduled at once, even on different cores."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A process with 5 ms of CPU time left is running when a new process with a 2 ms burst arrives. Which algorithm switches to the new process immediately?",
+      "options": {
+        "A": "Both SJF and SRTF switch immediately",
+        "B": "Only non-preemptive SJF switches",
+        "C": "Only SRTF switches immediately",
+        "D": "Neither switches until the runner blocks"
+      },
+      "answer": "C",
+      "explanation": "SRTF is the preemptive form of SJF: it compares the newcomer's burst (2) with the runner's remaining time (5) and preempts because 2 < 5. Non-preemptive SJF lets the runner finish its burst and only then picks the shortest job.",
+      "why": {
+        "A": "Non-preemptive SJF never takes the CPU from a running process.",
+        "B": "This reverses the two: SJF waits, SRTF switches.",
+        "C": "Correct: SRTF preempts because 2 ms is less than the 5 ms remaining.",
+        "D": "SRTF is preemptive, so it does not wait for the runner to block."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which burst pattern is typical of an I/O-bound process such as a text editor?",
+      "options": {
+        "A": "A few long CPU bursts with short I/O waits between them",
+        "B": "One CPU burst followed by one long I/O burst at the end",
+        "C": "Equal CPU and I/O bursts that alternate at fixed intervals",
+        "D": "Many short CPU bursts with long I/O waits between them"
+      },
+      "answer": "D",
+      "explanation": "Every process alternates CPU bursts and I/O bursts. An I/O-bound process computes briefly and then waits for a key press, disk or network, so it has many short CPU bursts. A CPU-bound process has a few long CPU bursts.",
+      "why": {
+        "A": "Few long CPU bursts describe a CPU-bound process.",
+        "B": "Real processes alternate many times; they do not do all CPU work then all I/O.",
+        "C": "Burst lengths vary with the work; they are not equal or fixed.",
+        "D": "Correct: I/O-bound work computes briefly, then waits for I/O."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "FCFS: P1 (arrival 0, burst 4), P2 (arrival 1, burst 3), P3 (arrival 2, burst 1), P4 (arrival 3, burst 2). What is the average turnaround time?",
+      "options": {
+        "A": "5.75 ms",
+        "B": "3.25 ms",
+        "C": "7.25 ms",
+        "D": "2.50 ms"
+      },
+      "answer": "A",
+      "explanation": "Gantt: P1 0-4, P2 4-7, P3 7-8, P4 8-10. TAT = CT - AT: P1 4 - 0 = 4, P2 7 - 1 = 6, P3 8 - 2 = 6, P4 10 - 3 = 7. Average = 23 / 4 = 5.75 ms.",
+      "why": {
+        "A": "Correct: TATs 4, 6, 6, 7 give 23 / 4 = 5.75 ms.",
+        "B": "3.25 ms is the average waiting time (0, 3, 5, 5).",
+        "C": "7.25 ms averages the completion times (4, 7, 8, 10) and forgets to subtract arrivals.",
+        "D": "2.50 ms is the mean burst time; it ignores all the time spent queuing."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Non-preemptive SJF (ties broken by earlier arrival): P1 (arrival 0, burst 7), P2 (2, 4), P3 (4, 1), P4 (5, 4). What is the average waiting time?",
+      "options": {
+        "A": "3.00 ms",
+        "B": "4.00 ms",
+        "C": "4.75 ms",
+        "D": "8.00 ms"
+      },
+      "answer": "B",
+      "explanation": "Only P1 is present at t = 0, so it runs 0-7 without interruption. At t = 7 the shortest is P3 (1): 7-8. P2 and P4 both need 4; P2 arrived earlier, so P2 8-12, then P4 12-16. WT = start - arrival: P1 0, P2 6, P3 3, P4 7. Average = 16 / 4 = 4.00 ms.",
+      "why": {
+        "A": "3.00 ms is the SRTF answer, which preempts P1 when shorter jobs arrive.",
+        "B": "Correct: waits 0, 6, 3, 7 give 16 / 4 = 4.00 ms.",
+        "C": "4.75 ms is plain FCFS order (P1, P2, P3, P4) on the same jobs.",
+        "D": "8.00 ms is the average turnaround time (7, 10, 4, 11)."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "SRTF (preemptive SJF) on P1 (arrival 0, burst 7), P2 (2, 4), P3 (4, 1), P4 (5, 4). What is the average waiting time?",
+      "options": {
+        "A": "4.00 ms",
+        "B": "7.00 ms",
+        "C": "3.00 ms",
+        "D": "0.50 ms"
+      },
+      "answer": "C",
+      "explanation": "t = 2: P2 (4) < P1 remaining (5), preempt. t = 4: P3 (1) < P2 remaining (2), preempt. Gantt: P1 0-2, P2 2-4, P3 4-5, P2 5-7, P4 7-11, P1 11-16. WT = TAT - BT: P1 16 - 7 = 9, P2 5 - 4 = 1, P3 1 - 1 = 0, P4 6 - 4 = 2. Average = 12 / 4 = 3.00 ms.",
+      "why": {
+        "A": "4.00 ms is non-preemptive SJF, where P1 is never interrupted.",
+        "B": "7.00 ms is the SRTF average turnaround time (16, 5, 1, 6).",
+        "C": "Correct: waits 9, 1, 0, 2 give 12 / 4 = 3.00 ms.",
+        "D": "0.50 ms is the average response time (0, 0, 0, 2); P1 and P2 wait again after being preempted."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Preemptive priority scheduling (smaller number = higher priority): P1 (arrival 0, burst 10, priority 3), P2 (1, 1, 1), P3 (2, 2, 4), P4 (3, 1, 5), P5 (4, 5, 2). What is the average waiting time?",
+      "options": {
+        "A": "9.00 ms",
+        "B": "8.20 ms",
+        "C": "10.80 ms",
+        "D": "7.00 ms"
+      },
+      "answer": "D",
+      "explanation": "Gantt: P1 0-1, P2 1-2 (priority 1 preempts), P1 2-4, P5 4-9 (priority 2 preempts P1), P1 9-16, P3 16-18, P4 18-19. WT = CT - AT - BT: P1 16 - 0 - 10 = 6, P2 0, P3 18 - 2 - 2 = 14, P4 19 - 3 - 1 = 15, P5 0. Average = 35 / 5 = 7.00 ms.",
+      "why": {
+        "A": "9.00 ms is the non-preemptive result, where P1 keeps the CPU until t = 10.",
+        "B": "8.20 ms is the answer if all five arrived at t = 0, ignoring the arrival times.",
+        "C": "10.80 ms is the preemptive average turnaround time, not the waiting time.",
+        "D": "Correct: waits 6, 0, 14, 15, 0 give 35 / 5 = 7.00 ms."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Non-preemptive priority (smaller number = higher priority), all arriving at t = 0: P1 (burst 10, priority 3), P2 (1, 1), P3 (2, 4), P4 (1, 5), P5 (5, 2). What is the average waiting time?",
+      "options": {
+        "A": "8.2 ms",
+        "B": "12.0 ms",
+        "C": "7.0 ms",
+        "D": "3.2 ms"
+      },
+      "answer": "A",
+      "explanation": "Order by priority: P2 (1) 0-1, P5 (2) 1-6, P1 (3) 6-16, P3 (4) 16-18, P4 (5) 18-19. Waits = start times: 0, 1, 6, 16, 18. Average = 41 / 5 = 8.2 ms.",
+      "why": {
+        "A": "Correct: waits 0 + 1 + 6 + 16 + 18 = 41, and 41 / 5 = 8.2 ms.",
+        "B": "12.0 ms is the average turnaround time (1, 6, 16, 18, 19).",
+        "C": "7.0 ms treats a larger number as higher priority (P4 first, P2 last).",
+        "D": "3.2 ms is SJF order on these bursts, which ignores the priorities."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Round Robin, q = 2 ms: P1 (arrival 0, burst 5), P2 (1, 3), P3 (2, 1), P4 (3, 2). A process arriving at the same moment a quantum ends joins the queue before the preempted process. What is the average waiting time?",
+      "options": {
+        "A": "5.00 ms",
+        "B": "4.50 ms",
+        "C": "7.25 ms",
+        "D": "4.00 ms"
+      },
+      "answer": "B",
+      "explanation": "t = 2: P2 waits, P3 arrives now, so queue = P2, P3, P1. Gantt: P1 0-2, P2 2-4, P3 4-5, P1 5-7, P4 7-9, P2 9-10, P1 10-11. CTs: P1 11, P2 10, P3 5, P4 9. WT = CT - AT - BT: 6, 6, 2, 4. Average = 18 / 4 = 4.50 ms.",
+      "why": {
+        "A": "5.00 ms uses the other convention (preempted P1 queued before newcomer P3).",
+        "B": "Correct: waits 6, 6, 2, 4 give 18 / 4 = 4.50 ms.",
+        "C": "7.25 ms is the average turnaround time (11, 9, 3, 6).",
+        "D": "4.00 ms is the FCFS result on the same jobs, with no time slicing."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Round Robin, q = 2 ms: P1 (burst 5), P2 (3) and P3 (2) all arrive at t = 0 in that order. Not counting the first dispatch at t = 0, how many context switches (changes from one process to a different one) occur?",
+      "options": {
+        "A": "6",
+        "B": "4",
+        "C": "5",
+        "D": "3"
+      },
+      "answer": "C",
+      "explanation": "Gantt: P1 0-2, P2 2-4, P3 4-6, P1 6-8, P2 8-9, P1 9-10. There are 6 slices, so 5 changes of process: P1 to P2, P2 to P3, P3 to P1, P1 to P2, P2 to P1.",
+      "why": {
+        "A": "6 counts the slices (dispatches), including the first one at t = 0.",
+        "B": "4 forgets that P2 needs a second, 1 ms slice before P1's last slice.",
+        "C": "Correct: 6 slices mean 5 changes from one process to another.",
+        "D": "3 counts only the switches in the first round of the queue."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Under Round Robin, the quantum is 4 ms and each context switch costs 1 ms. All processes are long, so every quantum is used fully and followed by a switch. What fraction of CPU time does useful work?",
+      "options": {
+        "A": "75%",
+        "B": "20%",
+        "C": "96%",
+        "D": "80%"
+      },
+      "answer": "D",
+      "explanation": "Each cycle is 4 ms of work plus 1 ms of switching, 5 ms in all. Useful share = q / (q + s) = 4 / 5 = 80%. The other 20% is overhead.",
+      "why": {
+        "A": "75% is 1 - 1/4, dividing the switch cost by q instead of by q + s.",
+        "B": "20% is the overhead share, not the useful share.",
+        "C": "96% treats the 1 ms switch as if it were 1/25 of a cycle; it is 1/5.",
+        "D": "Correct: 4 / (4 + 1) = 80% useful."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "SJF predicts the next burst with exponential averaging, tau(n+1) = a*t(n) + (1 - a)*tau(n), with a = 0.5 and an initial guess tau(0) = 10 ms. The next two actual bursts are 6 ms and then 4 ms. What is tau(2)?",
+      "options": {
+        "A": "6 ms",
+        "B": "8 ms",
+        "C": "5 ms",
+        "D": "4 ms"
+      },
+      "answer": "A",
+      "explanation": "tau(1) = 0.5 x 6 + 0.5 x 10 = 3 + 5 = 8 ms. tau(2) = 0.5 x 4 + 0.5 x 8 = 2 + 4 = 6 ms. Each step blends the newest real burst with the previous prediction.",
+      "why": {
+        "A": "Correct: tau(1) = 8, then tau(2) = 0.5 x 4 + 0.5 x 8 = 6 ms.",
+        "B": "8 ms is tau(1); the second burst of 4 ms has not been used yet.",
+        "C": "5 ms is the plain mean of the two real bursts, which drops tau(0).",
+        "D": "4 ms copies the last burst, which is what a = 1 would do, not a = 0.5."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In the exponential-average burst prediction tau(n+1) = a*t(n) + (1 - a)*tau(n), what happens when a = 0?",
+      "options": {
+        "A": "The prediction equals the most recent actual burst",
+        "B": "The prediction never changes; recent bursts are ignored",
+        "C": "Every past burst gets exactly the same weight",
+        "D": "The prediction drops to zero after one step"
+      },
+      "answer": "B",
+      "explanation": "With a = 0 the formula becomes tau(n+1) = 0 x t(n) + 1 x tau(n) = tau(n), so the first guess is kept forever. With a = 1 it becomes tau(n+1) = t(n), only the last burst counts. The usual choice a = 0.5 weighs recent and past history equally.",
+      "why": {
+        "A": "Copying the last burst is what happens when a = 1.",
+        "B": "Correct: a = 0 gives tau(n+1) = tau(n), so measured bursts have no effect.",
+        "C": "Older bursts get weights that shrink by (1 - a) each step; they are never equal for 0 < a < 1.",
+        "D": "The (1 - a)*tau(n) term keeps the old value, so it does not become zero."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code updates an exponential-average burst prediction. What does it print?",
+      "code": "tau, a = 12, 0.25\nfor t in [8, 16]:\n    tau = a * t + (1 - a) * tau\nprint(tau)",
+      "lang": "python",
+      "options": {
+        "A": "11.0",
+        "B": "14.25",
+        "C": "12.25",
+        "D": "12.0"
+      },
+      "answer": "C",
+      "explanation": "First pass: 0.25 x 8 + 0.75 x 12 = 2 + 9 = 11.0. Second pass: 0.25 x 16 + 0.75 x 11 = 4 + 8.25 = 12.25. Only the final value is printed.",
+      "why": {
+        "A": "11.0 is the value after the first burst only; the loop runs twice.",
+        "B": "14.25 swaps the weights: 0.75 x 8 + 0.25 x 12 = 9, then 0.75 x 16 + 0.25 x 9 = 14.25.",
+        "C": "Correct: 11.0 after the first burst, then 4 + 8.25 = 12.25.",
+        "D": "12.0 is the plain mean of 8 and 16, which ignores the starting tau."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A university server is shared by 200 logged-in students typing commands. The goal is that every student sees a reply within a fraction of a second. Which scheduling choice fits best?",
+      "options": {
+        "A": "FCFS, since it has no switch overhead",
+        "B": "Non-preemptive SJF on predicted bursts",
+        "C": "Non-preemptive priority by user ID",
+        "D": "Round Robin with a modest quantum"
+      },
+      "answer": "D",
+      "explanation": "Time-sharing needs good response time for everyone. RR gives every ready process a turn within about (n - 1) x q, so no student waits behind a long job. FCFS and non-preemptive SJF let one long job hold the CPU, and fixed priority by ID would starve some users.",
+      "why": {
+        "A": "FCFS has low overhead but a long job blocks everyone (convoy effect).",
+        "B": "Non-preemptive SJF cannot cut off a long job once it starts, and long jobs may starve.",
+        "C": "Fixed priority by ID would let low-ID users starve high-ID users.",
+        "D": "Correct: RR bounds each user's wait to a few quanta, ideal for time-sharing."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "P1 (burst 24), P2 (3) and P3 (3) all arrive at t = 0 in that order. Using Round Robin with q = 4 ms, what is the average response time?",
+      "options": {
+        "A": "3.67 ms",
+        "B": "17.00 ms",
+        "C": "5.67 ms",
+        "D": "15.67 ms"
+      },
+      "answer": "A",
+      "explanation": "Gantt: P1 0-4, P2 4-7, P3 7-10, then P1 to 30. First run times: P1 0, P2 4, P3 7, all arriving at 0. Average response = (0 + 4 + 7) / 3 = 11 / 3, about 3.67 ms. Under FCFS it would be (0 + 24 + 27) / 3 = 17 ms.",
+      "why": {
+        "A": "Correct: first runs at 0, 4 and 7 give 11 / 3, about 3.67 ms.",
+        "B": "17.00 ms is the FCFS response time, where P2 and P3 wait behind P1.",
+        "C": "5.67 ms is the RR average waiting time, which counts P1's later waits too.",
+        "D": "15.67 ms is the RR average turnaround time (30, 7, 10)."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which group lists only algorithms in which a ready process can starve (wait indefinitely) without an extra fix such as aging?",
+      "options": {
+        "A": "FCFS, Round Robin and SJF",
+        "B": "SJF, SRTF and priority scheduling",
+        "C": "Round Robin, SRTF and FCFS",
+        "D": "FCFS, priority scheduling and Round Robin"
+      },
+      "answer": "B",
+      "explanation": "SJF and SRTF keep choosing shorter jobs, so a long job can wait forever if short ones keep arriving. Priority scheduling does the same to low-priority jobs. FCFS and RR serve every process in turn, so each one eventually runs.",
+      "why": {
+        "A": "FCFS and RR serve everyone in turn; only SJF in this list can starve.",
+        "B": "Correct: all three keep picking 'better' jobs, so others can wait forever.",
+        "C": "RR and FCFS cannot starve; including them is the mistake.",
+        "D": "Priority can starve, but FCFS and RR cannot."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "A multilevel feedback queue has Q0 (RR, q = 8 ms), Q1 (RR, q = 16 ms) and Q2 (FCFS). New jobs enter Q0 and drop one level each time they use a full quantum. A job with a 30 ms CPU burst runs alone. Where does it finish, and how much CPU time does it get in that queue?",
+      "options": {
+        "A": "In Q1, after 16 ms there",
+        "B": "In Q1, after 22 ms there",
+        "C": "In Q2, after 6 ms there",
+        "D": "In Q2, after 14 ms there"
+      },
+      "answer": "C",
+      "explanation": "Q0 gives it 8 ms (22 left) and it drops to Q1. Q1 gives 16 ms (6 left) and it drops to Q2. In Q2 it runs the last 30 - 8 - 16 = 6 ms to completion.",
+      "why": {
+        "A": "16 ms is Q1's full quantum, but the job still has 6 ms left after it.",
+        "B": "22 ms assumes Q1 runs it to the end; Q1's quantum is only 16 ms.",
+        "C": "Correct: 8 + 16 = 24 ms in Q0 and Q1, leaving 6 ms in Q2.",
+        "D": "14 ms subtracts only Q1's quantum from 30 and forgets Q0's 8 ms."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "P1 arrives at t = 0 with a total burst of 9 ms. The Gantt chart shows P1 0-3, P2 3-5, P1 5-9, P3 9-10, P1 10-12. What is P1's waiting time?",
+      "options": {
+        "A": "0 ms",
+        "B": "12 ms",
+        "C": "5 ms",
+        "D": "3 ms"
+      },
+      "answer": "D",
+      "explanation": "P1 completes at 12, so TAT = 12 - 0 = 12 ms and WT = 12 - 9 = 3 ms. Check by adding the gaps when P1 was ready but not running: 3-5 (2 ms) and 9-10 (1 ms), total 3 ms.",
+      "why": {
+        "A": "0 ms is P1's response time; it waited later, between its slices.",
+        "B": "12 ms is the turnaround time; the 9 ms of running must be removed.",
+        "C": "5 ms is the time P1 got the CPU back, not the total time it waited.",
+        "D": "Correct: WT = 12 - 9 = 3 ms, which matches the gaps 2 + 1."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A core often sits idle for hundreds of cycles while one thread waits for data from main memory. Which hardware feature lets the core run a different thread during that wait?",
+      "options": {
+        "A": "Hardware multithreading (hyper-threading)",
+        "B": "Processor affinity for the stalled thread",
+        "C": "Push migration to a less busy core",
+        "D": "A larger Round Robin time quantum"
+      },
+      "answer": "A",
+      "explanation": "This wait is a memory stall. A hardware-multithreaded core keeps the state of two or more threads, so when one stalls it switches to another in a few cycles. The OS sees each hardware thread as a logical CPU.",
+      "why": {
+        "A": "Correct: hardware threads let the core fill memory stalls with other work.",
+        "B": "Affinity keeps a thread on one core; it does nothing about the stall itself.",
+        "C": "Migration moves threads between cores to balance load, not within one stall.",
+        "D": "A quantum is an OS time slice in milliseconds; stalls last nanoseconds."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C code sorts the bursts and computes the SJF average waiting time for four processes that all arrive at t = 0. What does it print?",
+      "code": "int bt[] = {6, 8, 7, 3};\nint n = 4, wait = 0, total = 0;\nfor (int i = 0; i < n - 1; i++)          /* sort bursts */\n    for (int j = 0; j < n - 1 - i; j++)\n        if (bt[j] > bt[j + 1]) { int t = bt[j]; bt[j] = bt[j + 1]; bt[j + 1] = t; }\nfor (int i = 0; i < n; i++) {\n    total += wait;\n    wait += bt[i];\n}\nprintf(\"%.2f\\n\", total / (float)n);",
+      "lang": "c",
+      "options": {
+        "A": "10.25",
+        "B": "7.00",
+        "C": "13.00",
+        "D": "28.00"
+      },
+      "answer": "B",
+      "explanation": "After sorting, bt = {3, 6, 7, 8}. Each loop pass adds the current wait before adding the burst: waits are 0, 3, 9, 16, total 28. 28 / 4.0 = 7.00. The cast to float avoids integer division.",
+      "why": {
+        "A": "10.25 is the FCFS average for the unsorted order 6, 8, 7, 3.",
+        "B": "Correct: waits 0, 3, 9, 16 sum to 28, and 28 / 4 = 7.00.",
+        "C": "13.00 is the average turnaround time (3, 9, 16, 24).",
+        "D": "28.00 is the total waiting time before dividing by n."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A multilevel queue has a foreground queue (RR) for interactive jobs and a background queue (FCFS) for batch jobs, with absolute priority for the foreground queue. Interactive users are busy all day. What happens to a batch job?",
+      "options": {
+        "A": "It moves up to the foreground queue after waiting long enough",
+        "B": "It gets an equal share of CPU time with the interactive jobs",
+        "C": "It may starve, as background runs only when foreground is empty",
+        "D": "It runs first, since FCFS jobs are never preempted"
+      },
+      "answer": "C",
+      "explanation": "In a plain multilevel queue, jobs stay in their queue for good and a lower queue runs only when every higher queue is empty. With a constant stream of interactive work the batch job can wait indefinitely. A time-slice split between queues (for example 80/20) or MLFQ aging avoids this.",
+      "why": {
+        "A": "Moving between queues is MLFQ behaviour; a plain multilevel queue does not do it.",
+        "B": "Equal sharing needs time slicing between the queues, which is not the setup here.",
+        "C": "Correct: with fixed priority between queues, a busy foreground starves the background.",
+        "D": "FCFS applies only inside the background queue; the foreground queue still has priority."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "This C fragment requests process contention scope for new Pthreads. What does it print on Linux with glibc?",
+      "code": "pthread_attr_t attr;\npthread_attr_init(&attr);\nint r = pthread_attr_setscope(&attr, PTHREAD_SCOPE_PROCESS);\nif (r == 0) printf(\"OK\\n\");\nelse if (r == ENOTSUP) printf(\"ENOTSUP\\n\");\nelse if (r == EINVAL) printf(\"EINVAL\\n\");\nelse printf(\"EPERM\\n\");",
+      "lang": "c",
+      "options": {
+        "A": "OK",
+        "B": "EINVAL",
+        "C": "EPERM",
+        "D": "ENOTSUP"
+      },
+      "answer": "D",
+      "explanation": "Linux uses the one-to-one model, so every thread is a kernel thread scheduled with system contention scope. glibc accepts only PTHREAD_SCOPE_SYSTEM; asking for PTHREAD_SCOPE_PROCESS returns ENOTSUP (not supported). The value is valid in the standard, so it is not EINVAL.",
+      "why": {
+        "A": "OK would mean PCS is available, but one-to-one Linux has no user-level thread scheduler.",
+        "B": "EINVAL is for an unknown value; PTHREAD_SCOPE_PROCESS is a valid but unsupported value.",
+        "C": "Scope is not a privilege matter, so no permission error is returned.",
+        "D": "Correct: Linux supports only system scope, so process scope returns ENOTSUP."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "SRTF: P1 (arrival 0, burst 6), P2 (1, 3), P3 (2, 7), P4 (3, 2), P5 (5, 2). What is the average turnaround time?",
+      "options": {
+        "A": "8.0 ms",
+        "B": "9.2 ms",
+        "C": "4.0 ms",
+        "D": "10.2 ms"
+      },
+      "answer": "A",
+      "explanation": "t = 1: P2 (3) < P1 remaining (5), preempt. At t = 3 and t = 5 the newcomers are not shorter than the runner's remaining time (P2 has 1 left; P4 has 1 left). Gantt: P1 0-1, P2 1-4, P4 4-6, P5 6-8, P1 8-13, P3 13-20. TAT = CT - AT: 13, 3, 18, 3, 3. Average = 40 / 5 = 8.0 ms.",
+      "why": {
+        "A": "Correct: TATs 13, 3, 18, 3, 3 give 40 / 5 = 8.0 ms.",
+        "B": "9.2 ms is non-preemptive SJF, where P1 runs 0-6 without interruption.",
+        "C": "4.0 ms is the SRTF average waiting time, not the turnaround time.",
+        "D": "10.2 ms averages the completion times (13, 4, 20, 6, 8) and forgets to subtract arrivals."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Round Robin, q = 3 ms: P1 (arrival 0, burst 7), P2 (2, 4), P3 (3, 5), P4 (6, 2). Convention: a process that arrives at the exact moment a quantum ends joins the queue BEFORE the preempted process. What is the average waiting time?",
+      "options": {
+        "A": "8.25 ms",
+        "B": "8.75 ms",
+        "C": "13.25 ms",
+        "D": "2.50 ms"
+      },
+      "answer": "B",
+      "explanation": "t = 3: queue P2, P3 (arrives now), P1. Gantt: P1 0-3, P2 3-6, P3 6-9, P1 9-12, P4 12-14, P2 14-15, P3 15-17, P1 17-18. (P4 arrived at 6, when P2 was preempted, so it went ahead of P2.) WT = CT - AT - BT: P1 18-0-7 = 11, P2 15-2-4 = 9, P3 17-3-5 = 9, P4 14-6-2 = 6. Average = 35 / 4 = 8.75 ms.",
+      "why": {
+        "A": "8.25 ms uses the opposite convention, putting the preempted process first.",
+        "B": "Correct: waits 11, 9, 9, 6 give 35 / 4 = 8.75 ms.",
+        "C": "13.25 ms is the average turnaround time (18, 13, 14, 8).",
+        "D": "2.50 ms is the average response time (0, 1, 3, 6); later waits in the queue are left out."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Highest Response Ratio Next (non-preemptive; ratio = (waiting + burst) / burst): P1 (arrival 0, burst 3), P2 (2, 6), P3 (4, 4), P4 (6, 5), P5 (8, 2). In what order do the processes run?",
+      "options": {
+        "A": "P1, P2, P5, P3, P4",
+        "B": "P1, P2, P3, P4, P5",
+        "C": "P1, P2, P3, P5, P4",
+        "D": "P1, P2, P4, P3, P5"
+      },
+      "answer": "C",
+      "explanation": "P1 runs 0-3, then only P2 is waiting: 3-9. At t = 9: P3 (5 + 4) / 4 = 2.25, P4 (3 + 5) / 5 = 1.6, P5 (1 + 2) / 2 = 1.5, so P3 runs 9-13. At t = 13: P4 (7 + 5) / 5 = 2.4, P5 (5 + 2) / 2 = 3.5, so P5 runs, then P4.",
+      "why": {
+        "A": "This is SJF order at t = 9; HRRN gives P3's longer wait more weight.",
+        "B": "This is FCFS order; at t = 13, P5's ratio 3.5 beats P4's 2.4.",
+        "C": "Correct: ratios pick P3 at t = 9 (2.25) and P5 at t = 13 (3.5).",
+        "D": "P4's ratio at t = 9 is only 1.6, lower than P3's 2.25."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Preemptive priority (smaller number = higher priority): P1 (arrival 0, burst 4, priority 2), P2 (1, 3, 3), P3 (2, 1, 1), P4 (4, 2, 4), P5 (5, 3, 1). What is the average turnaround time?",
+      "options": {
+        "A": "5.8 ms",
+        "B": "3.0 ms",
+        "C": "8.0 ms",
+        "D": "5.6 ms"
+      },
+      "answer": "D",
+      "explanation": "Gantt: P1 0-2, P3 2-3 (priority 1 preempts), P1 3-5, P5 5-8, P2 8-11, P4 11-13. TAT = CT - AT: P1 5, P2 10, P3 1, P4 9, P5 3. Average = 28 / 5 = 5.6 ms.",
+      "why": {
+        "A": "5.8 ms is the non-preemptive result, where P1 runs 0-4 and P3 waits.",
+        "B": "3.0 ms is the preemptive average waiting time, not turnaround.",
+        "C": "8.0 ms averages the completion times (5, 11, 3, 13, 8) without subtracting arrivals.",
+        "D": "Correct: TATs 5, 10, 1, 9, 3 give 28 / 5 = 5.6 ms."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "P1 (burst 6), P2 (2), P3 (4) and P4 (3) all arrive at t = 0 in that order. Rank FCFS, non-preemptive SJF and Round Robin (q = 2 ms) by average waiting time, lowest first.",
+      "options": {
+        "A": "SJF (4.00), FCFS (6.50), RR (7.25)",
+        "B": "SJF (4.00), RR (7.25), FCFS (6.50)",
+        "C": "RR (3.00), SJF (4.00), FCFS (6.50)",
+        "D": "FCFS (6.50), SJF (4.00), RR (7.25)"
+      },
+      "answer": "A",
+      "explanation": "FCFS: waits 0, 6, 8, 12, average 6.50. SJF: P2, P4, P3, P1 with waits 0, 2, 5, 9, average 4.00. RR q = 2: P1 0-2, P2 2-4, P3 4-6, P4 6-8, P1 8-10, P3 10-12, P4 12-13, P1 13-15; waits 9, 2, 8, 10, average 7.25. RR has the best response time but the worst waiting time here.",
+      "why": {
+        "A": "Correct: 4.00 < 6.50 < 7.25.",
+        "B": "The values are right but RR (7.25) is higher than FCFS (6.50), so the order is wrong.",
+        "C": "3.00 is RR's average response time, not its waiting time.",
+        "D": "This lists FCFS first, but SJF's 4.00 is the lowest."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Measured CPU bursts (ms) are 2, 3, 3, 4, 5, 5, 6, 7, 12, 20. Using the rule of thumb that about 80% of bursts should be shorter than the RR quantum, what is the smallest whole-number quantum that meets it?",
+      "options": {
+        "A": "20 ms",
+        "B": "8 ms",
+        "C": "5 ms",
+        "D": "7 ms"
+      },
+      "answer": "B",
+      "explanation": "We need at least 8 of the 10 bursts strictly shorter than q. With q = 7, only 7 bursts (2 to 6) are shorter, so 70%. With q = 8, the 7 ms burst also counts: 8 of 10 = 80%. Bigger quanta drift towards FCFS; 20 ms would make RR behave exactly like FCFS.",
+      "why": {
+        "A": "20 ms covers every burst, which turns RR into FCFS.",
+        "B": "Correct: q = 8 makes 8 of the 10 bursts shorter, which is 80%.",
+        "C": "5 ms is the median; only 4 of 10 bursts are shorter than 5.",
+        "D": "With 7 ms, the 7 ms burst is not shorter, so only 70% qualify."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Round Robin, q = 2 ms: P1 (burst 6), P2 (3) and P3 (2) all arrive at t = 0 in that order. Each switch to a different process costs 1 ms; there is no switch at t = 0 and none when the same process continues. When does the last process finish?",
+      "options": {
+        "A": "t = 11 ms",
+        "B": "t = 17 ms",
+        "C": "t = 16 ms",
+        "D": "t = 14 ms"
+      },
+      "answer": "C",
+      "explanation": "Slices: P1 0-2, switch, P2 3-5, switch, P3 6-8, switch, P1 9-11, switch, P2 12-13, switch, P1 14-16. That is 11 ms of work plus 5 switches of 1 ms, so the last process (P1) finishes at 16 ms.",
+      "why": {
+        "A": "11 ms ignores the switch overhead completely.",
+        "B": "17 ms adds a switch before the very first slice at t = 0.",
+        "C": "Correct: 11 ms of bursts plus 5 one-millisecond switches ends at 16.",
+        "D": "14 ms counts only the switches in the first round (3 of them)."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A student's answer sheet says: 'P3 arrived at t = 4, burst 6, completed at t = 20, so its waiting time is 20 - 6 = 14 ms.' What is wrong?",
+      "options": {
+        "A": "Burst time should be added, not subtracted; WT is 26 ms",
+        "B": "Waiting time is completion minus arrival; WT is 16 ms",
+        "C": "Nothing; waiting time is always completion minus burst",
+        "D": "The arrival time was not subtracted; WT is 10 ms"
+      },
+      "answer": "D",
+      "explanation": "WT = TAT - BT and TAT = CT - AT. Here TAT = 20 - 4 = 16 and WT = 16 - 6 = 10 ms. Using CT - BT only works when the process arrives at t = 0; P3 did not exist before t = 4, so those 4 ms are not waiting.",
+      "why": {
+        "A": "Adding the burst gives a meaningless number; running time is never waiting time.",
+        "B": "16 ms is the turnaround time; the burst must still be subtracted.",
+        "C": "CT - BT is only right when the arrival time is 0.",
+        "D": "Correct: WT = (20 - 4) - 6 = 10 ms."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C code is meant to print an average waiting time of 6.50. What does it actually print?",
+      "code": "int wt[] = {9, 0, 15, 2};\nint sum = 0;\nfor (int i = 0; i < 4; i++) sum += wt[i];\nfloat avg = sum / 4;\nprintf(\"%.2f\\n\", avg);",
+      "lang": "c",
+      "options": {
+        "A": "6.00",
+        "B": "6.50",
+        "C": "26.00",
+        "D": "6"
+      },
+      "answer": "A",
+      "explanation": "sum = 9 + 0 + 15 + 2 = 26. sum / 4 is int divided by int, so it truncates to 6 before being stored in the float. printf then shows 6.00. Writing sum / 4.0f fixes it.",
+      "why": {
+        "A": "Correct: 26 / 4 is integer division (6), stored as 6.00.",
+        "B": "6.50 needs real division; storing in a float afterwards cannot restore the .5.",
+        "C": "26.00 is the total before dividing.",
+        "D": "%.2f always prints two decimal places, so a bare 6 is never shown."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A print server uses SJF. Every few seconds a short job arrives, and a 40-page report has waited for an hour. Which change best fixes this while keeping most of SJF's benefit?",
+      "options": {
+        "A": "Switch to FCFS so every job runs in arrival order",
+        "B": "Add aging so a job's priority rises with waiting time",
+        "C": "Switch to SRTF so the report can preempt others",
+        "D": "Lower the report's predicted burst by hand each hour"
+      },
+      "answer": "B",
+      "explanation": "The report is starving: SJF keeps picking the newer short jobs. Aging (or a response-ratio rule like HRRN) raises a job's priority as it waits, so the report eventually runs, while short jobs still mostly go first. FCFS fixes starvation but throws away SJF's low average wait.",
+      "why": {
+        "A": "FCFS ends starvation but loses SJF's low average waiting time and brings the convoy effect.",
+        "B": "Correct: aging ends starvation and still favours short jobs most of the time.",
+        "C": "SRTF favours short jobs even more strongly, so the long report starves worse.",
+        "D": "Editing predictions by hand is not a scheduling policy and hides the real burst."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "SRTF: P1 (arrival 0, burst 8), P2 (1, 5), P3 (2, 2), P4 (4, 1). How many times is a running process preempted (taken off the CPU before it finishes)?",
+      "options": {
+        "A": "5",
+        "B": "3",
+        "C": "2",
+        "D": "1"
+      },
+      "answer": "C",
+      "explanation": "t = 1: P2 (5) < P1 remaining (7), so P1 is preempted. t = 2: P3 (2) < P2 remaining (4), so P2 is preempted. P3 finishes at 4, P4 (1) then runs 4-5 because the CPU is free, not by preemption. Gantt: P1 0-1, P2 1-2, P3 2-4, P4 4-5, P2 5-9, P1 9-16. So 2 preemptions, but 5 context switches.",
+      "why": {
+        "A": "5 is the number of context switches, which also counts switches after a job ends.",
+        "B": "3 wrongly treats P4's start at t = 4 as a preemption; P3 had already finished.",
+        "C": "Correct: only P1 at t = 1 and P2 at t = 2 are taken off early.",
+        "D": "1 misses that P3 also preempts P2 at t = 2."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "Two periodic tasks: T1 (C = 2 ms, period 5 ms) and T2 (C = 4 ms, period 7 ms); deadlines equal periods. Total utilisation is 2/5 + 4/7, about 0.97. Which statement is true?",
+      "options": {
+        "A": "RM and EDF both meet all deadlines, since U is under 1",
+        "B": "RM meets all deadlines, but EDF misses T1's deadline",
+        "C": "Both miss deadlines, because U is above the RM bound",
+        "D": "RM misses T2's first deadline; EDF meets all deadlines"
+      },
+      "answer": "D",
+      "explanation": "RM: T1 (shorter period) has priority. In 0-7: T1 0-2, T2 2-5, T1 5-7 (released at 5), so T2 has 3 of 4 ms by its deadline at 7 and misses. EDF is optimal on one CPU and meets every deadline whenever U <= 1, and 0.97 <= 1. A simulation over the hyperperiod (35 ms) confirms both results.",
+      "why": {
+        "A": "U < 1 guarantees EDF only; RM can fail above its bound of about 0.83 for two tasks.",
+        "B": "This reverses the two; EDF is the optimal one on a single CPU.",
+        "C": "Being above the RM bound only removes RM's guarantee; EDF still succeeds.",
+        "D": "Correct: RM fails at t = 7; EDF succeeds because U <= 1."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Two periodic tasks use Rate Monotonic: T1 (C = 20 ms, period 50 ms) and T2 (C = 35 ms, period 100 ms). The Liu-Layland bound for n tasks is n(2^(1/n) - 1). What does the bound test conclude?",
+      "options": {
+        "A": "U = 0.75 is under 0.828, so RM is guaranteed to work",
+        "B": "U = 0.75 is over 0.693, so RM is certain to fail",
+        "C": "U = 1.10 is over 1, so no algorithm can schedule them",
+        "D": "U = 0.75 is over 0.414, so RM is not guaranteed"
+      },
+      "answer": "A",
+      "explanation": "U = 20/50 + 35/100 = 0.40 + 0.35 = 0.75. For n = 2 the bound is 2 x (2^0.5 - 1), about 0.828. Since 0.75 <= 0.828, RM is guaranteed to meet every deadline. 0.693 (ln 2) is the limit as n grows large, not the two-task bound.",
+      "why": {
+        "A": "Correct: 0.75 <= 0.828, the two-task bound, so the task set is safe.",
+        "B": "0.693 is the bound for very many tasks; and exceeding a bound means 'not guaranteed', not 'fails'.",
+        "C": "1.10 divides both C values by 50 ms; each task must use its own period.",
+        "D": "0.414 is 2^(1/2) - 1 without the factor n = 2; the real bound is 0.828."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Linux CFS has three runnable tasks with virtual runtimes A = 120 ms, B = 95 ms and C = 140 ms. Task C has the highest weight (nice value -5). Which task does CFS run next?",
+      "options": {
+        "A": "C, since its higher weight always wins the next pick",
+        "B": "B, since it has the smallest virtual runtime",
+        "C": "A, since it is in the middle of the tree",
+        "D": "C, since it has run the longest so far"
+      },
+      "answer": "B",
+      "explanation": "CFS keeps runnable tasks in a red-black tree ordered by virtual runtime and always runs the leftmost one, the smallest vruntime, which is B. Weight does not choose directly; a heavier task's vruntime grows more slowly, so it gets picked more often over time.",
+      "why": {
+        "A": "Weight only slows how fast vruntime grows; the pick is still by smallest vruntime.",
+        "B": "Correct: CFS runs the leftmost node, the smallest vruntime, which is B.",
+        "C": "CFS takes the leftmost node, not the middle one.",
+        "D": "The largest vruntime means it has had the most (weighted) CPU, so it goes last."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In an MLFQ, a job that uses its whole quantum drops a level, but a job that blocks for I/O before its quantum ends stays at its level. An editor runs 1 ms bursts with q = 8 ms at the top; a simulation runs 500 ms bursts. Where do they end up?",
+      "options": {
+        "A": "Both sink, since every job eventually uses a full quantum",
+        "B": "Simulation stays at the top, since it needs the most CPU",
+        "C": "Editor stays at the top; simulation sinks to the bottom",
+        "D": "Both stay at the top, since MLFQ never demotes a job"
+      },
+      "answer": "C",
+      "explanation": "The editor always blocks after 1 ms, well before its 8 ms quantum ends, so it is never demoted and keeps fast response. The simulation uses every quantum fully and drops one level each time until it reaches the lowest queue. This is how MLFQ approximates SJF without knowing burst lengths.",
+      "why": {
+        "A": "The editor never uses a full 8 ms quantum, so it is never demoted.",
+        "B": "Using a lot of CPU is exactly what MLFQ punishes by demotion.",
+        "C": "Correct: short I/O bursts keep the editor high; full quanta push the simulation down.",
+        "D": "Demotion after a full quantum is the core rule of MLFQ."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "P1 (burst 5), P2 (3) and P3 (8) all arrive at t = 0 in that order. What is the smallest whole-number RR quantum that gives exactly the same completion times as FCFS?",
+      "options": {
+        "A": "8 ms",
+        "B": "3 ms",
+        "C": "6 ms",
+        "D": "5 ms"
+      },
+      "answer": "D",
+      "explanation": "FCFS completes P1 at 5, P2 at 8, P3 at 16. P1 and P2 must not be cut, so q must be at least 5. P3 may be cut, but it is last and alone, so it simply continues and still ends at 16. With q = 4, P1 is cut at 4 and P2 finishes at 7, which differs. So the smallest q is 5.",
+      "why": {
+        "A": "8 ms is the largest burst, but cutting the last process changes nothing.",
+        "B": "With q = 3, P1 is cut at 3 and finishes at 11, not 5.",
+        "C": "6 ms also works, but 5 ms is smaller and already gives the same times.",
+        "D": "Correct: q = 5 lets P1 and P2 finish in one turn; P3 runs on alone."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Why does running the shortest job first minimise average waiting time when all jobs are ready at once?",
+      "options": {
+        "A": "Swapping a short job ahead of a long one cuts the short job's wait by more than it adds to the long one's",
+        "B": "Short jobs need fewer context switches, so the CPU wastes less time on overhead between jobs",
+        "C": "Each job waits only for its own burst, so ordering by length just sums the bursts in a smaller total",
+        "D": "Long jobs are preempted by shorter jobs, so no job ever waits longer than the shortest burst"
+      },
+      "answer": "A",
+      "explanation": "Take two adjacent jobs with bursts L > S. If L runs first, S waits L extra; if S runs first, L waits only S extra. Total waiting falls by L - S > 0, and nothing else changes. Repeating the swap sorts the jobs by length, so SJF order has the smallest total (and average) wait.",
+      "why": {
+        "A": "Correct: an exchange argument; each swap lowers the total wait by L - S.",
+        "B": "Non-preemptive jobs each get one dispatch, so the switch count does not depend on the order.",
+        "C": "A job waits for the bursts of the jobs ahead of it, not for its own burst.",
+        "D": "Non-preemptive SJF never preempts; and waits can be far longer than the shortest burst."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code simulates Round Robin for three jobs that all arrive at t = 0. What does it print?",
+      "code": "from collections import deque\nq = deque([(\"A\", 5), (\"B\", 2), (\"C\", 4)])\nt, Q = 0, 3\nwhile q:\n    name, left = q.popleft()\n    run = min(Q, left)\n    t += run\n    if left > run:\n        q.append((name, left - run))\n    else:\n        print(name, t, end=\"; \")",
+      "lang": "python",
+      "options": {
+        "A": "B 6; C 10; A 11;",
+        "B": "B 5; A 10; C 11;",
+        "C": "A 5; B 7; C 11;",
+        "D": "B 2; C 6; A 11;"
+      },
+      "answer": "B",
+      "explanation": "Q = 3. A runs 0-3 (2 left, re-queued), B runs 3-5 and finishes at 5, C runs 5-8 (1 left), A runs 8-10 and finishes at 10, C runs 10-11 and finishes at 11. Jobs are printed as they finish.",
+      "why": {
+        "A": "These times come from a 4 ms quantum, not Q = 3.",
+        "B": "Correct: B ends at 5, A at 10, C at 11 with a 3 ms quantum.",
+        "C": "This is FCFS: every job runs to completion in turn.",
+        "D": "This is SJF order, shortest job first; the code never sorts."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "On an SMP system, core 2 becomes idle while core 0 has five threads waiting. Core 2's scheduler takes one of core 0's waiting threads. What is this called, and what does it cost?",
+      "options": {
+        "A": "Push migration; the idle core must interrupt core 0",
+        "B": "Processor affinity; the thread is pinned to core 2",
+        "C": "Pull migration; the moved thread loses its warm cache",
+        "D": "Asymmetric multiprocessing; core 2 acts as the master"
+      },
+      "answer": "C",
+      "explanation": "When an idle core takes work from a busy one, it is pull migration; a periodic task that moves work off an overloaded core is push migration. Both balance load, but they work against processor affinity: the moved thread's data is in core 0's cache, not core 2's.",
+      "why": {
+        "A": "Push migration is started by a balancer on the busy side, not by the idle core.",
+        "B": "Affinity keeps threads where they are; moving one is the opposite.",
+        "C": "Correct: the idle core pulls work, at the cost of a cold cache.",
+        "D": "In SMP every core schedules itself; there is no master core."
+      },
+      "topic": "CPU scheduling"
+    },
+    {
+      "id": "s05-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "SJF predicts bursts with a = 0.5. Process A: last actual burst 10 ms, previous prediction 6 ms. Process B: last actual burst 4 ms, previous prediction 14 ms. Both are ready now. Which does SJF run next?",
+      "options": {
+        "A": "B, since its last actual burst of 4 ms is shorter",
+        "B": "B, since its prediction is 7 ms and A's is 8 ms",
+        "C": "A, since its previous prediction of 6 ms is lower",
+        "D": "A, since its prediction is 8 ms and B's is 9 ms"
+      },
+      "answer": "D",
+      "explanation": "SJF uses the new prediction, not the last burst. tau(A) = 0.5 x 10 + 0.5 x 6 = 8 ms. tau(B) = 0.5 x 4 + 0.5 x 14 = 9 ms. A has the smaller prediction, so A runs, even though B's last burst was shorter.",
+      "why": {
+        "A": "SJF does not compare last bursts; it compares the updated predictions.",
+        "B": "B's prediction is 0.5 x 4 + 0.5 x 14 = 9 ms, not 7 ms.",
+        "C": "The old predictions are out of date; the new burst must be blended in first.",
+        "D": "Correct: 8 ms for A is smaller than 9 ms for B."
+      },
+      "topic": "CPU scheduling"
+    }
+  ]
+}

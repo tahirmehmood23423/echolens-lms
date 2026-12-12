@@ -1,0 +1,1460 @@
+{
+  "course": "OS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s08-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A laptop has 8 GB of RAM, yet a game whose code and data take 12 GB runs on it. Which OS feature makes this possible?",
+      "options": {
+        "A": "Virtual memory with demand paging",
+        "B": "Copy-on-write sharing after fork()",
+        "C": "A larger TLB that caches more pages",
+        "D": "Proportional allocation of frames"
+      },
+      "answer": "A",
+      "explanation": "Virtual memory keeps only the pages the game is using right now in RAM and leaves the rest on disk. Pages are brought in on demand when touched. So the program's size is limited by its virtual address space and the disk, not by the 8 GB of RAM.",
+      "why": {
+        "A": "Correct: only the needed pages sit in RAM; the rest wait on disk until touched.",
+        "B": "Copy-on-write only delays copying shared pages after fork(); it does not let one program exceed RAM.",
+        "C": "The TLB only caches address translations; it adds no memory capacity at all.",
+        "D": "Proportional allocation shares out frames between processes; it cannot create more than 8 GB."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A process touches a legal address whose page-table entry has the valid/invalid bit set to invalid. What happens next?",
+      "options": {
+        "A": "The OS terminates the process because the address is illegal",
+        "B": "The CPU traps to the OS with a page fault, and the OS loads the page",
+        "C": "The CPU reads the word straight from disk, without involving the OS at all",
+        "D": "The TLB supplies the frame number, so the access just continues"
+      },
+      "answer": "B",
+      "explanation": "Invalid means 'not in memory right now' (or illegal). The hardware cannot finish the access, so it traps to the OS: a page fault. The OS checks the address; since it is legal, it finds a frame, reads the page from disk, sets the bit to valid and restarts the instruction.",
+      "why": {
+        "A": "Termination happens only when the OS finds the address is illegal; this one is legal.",
+        "B": "Correct: an invalid bit on a legal page means 'on disk', so the OS services a page fault.",
+        "C": "The CPU cannot address the disk like RAM; only the OS can schedule the disk read.",
+        "D": "A page that is not in memory has no frame, so no TLB entry can hold its frame number."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "During page-fault handling, the page has been read into a frame and the page table has been updated. What does the OS do last?",
+      "options": {
+        "A": "Skip the faulting instruction and run the next one",
+        "B": "Terminate the process and reload it from the start",
+        "C": "Restart the instruction that caused the fault",
+        "D": "Write the new page back to disk to keep a safe copy"
+      },
+      "answer": "C",
+      "explanation": "The faulting instruction never completed: it stopped because its page was missing. Now the page is in memory and marked valid, so the OS restarts that same instruction. This time the access succeeds, and the process cannot tell that a fault happened, apart from the delay.",
+      "why": {
+        "A": "Skipping it would lose the instruction's work, such as a load or a store that never happened.",
+        "B": "A page fault is normal; the process carries on, it is not killed or restarted from scratch.",
+        "C": "Correct: the instruction never finished, so it is run again now that the page is present.",
+        "D": "The page was just read from disk and is clean; writing it back would be pointless I/O."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Under pure demand paging, a process has more frames than it needs, so nothing is ever evicted. It makes 50 memory references, all to pages 0, 1, 2, 3 and 7. How many page faults occur?",
+      "options": {
+        "A": "50",
+        "B": "0",
+        "C": "4",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "Pure demand paging starts the process with no pages in memory. The first touch of each distinct page faults; after that the page stays (nothing is evicted), so every later reference is a hit. There are 5 distinct pages (0, 1, 2, 3, 7), so there are 5 faults out of 50 references.",
+      "why": {
+        "A": "Only first touches fault; once loaded, a page is never evicted here, so repeats are hits.",
+        "B": "Pure demand paging loads nothing in advance, so the first touch of each page must fault.",
+        "C": "Page 0 is a real page too; counting the highest number 3 or skipping 7 gives the wrong total.",
+        "D": "Correct: one compulsory fault per distinct page, and 5 distinct pages are used."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Memory access takes 100 ns, servicing a page fault takes 10 ms, and the page-fault rate is p = 0.0001. Using EAT = (1 - p) x t_mem + p x t_fault, what is the effective access time?",
+      "options": {
+        "A": "About 1,100 ns",
+        "B": "About 1,000 ns",
+        "C": "About 101 ns",
+        "D": "About 10,100 ns"
+      },
+      "answer": "A",
+      "explanation": "Convert first: 10 ms = 10,000,000 ns. Then EAT = 0.9999 x 100 + 0.0001 x 10,000,000 = 99.99 + 1,000 = 1,099.99, about 1,100 ns. One fault in 10,000 accesses already makes memory about 11 times slower.",
+      "why": {
+        "A": "Correct: 99.99 ns + 1,000 ns is about 1,100 ns.",
+        "B": "1,000 ns is only the fault part; the (1 - p) x 100 ns of normal accesses is left out.",
+        "C": "101 ns treats 10 ms as 10,000 ns; 10 ms is 10,000,000 ns, so the fault term is 1,000 ns.",
+        "D": "10,100 ns uses p = 0.001, ten times the given rate of 0.0001."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "After fork() with copy-on-write, the child changes one variable that sits on one page, and neither process writes anything else. How many pages get copied?",
+      "options": {
+        "A": "Every page of the parent, at fork() time",
+        "B": "Only the one page the child wrote to",
+        "C": "None, because the child's write goes to disk",
+        "D": "Every page of the child, at its first write"
+      },
+      "answer": "B",
+      "explanation": "With copy-on-write, parent and child share all pages read-only after fork(). A write to a shared page traps, and only then does the OS make a private copy of that single page for the writer. All the other pages stay shared, so exactly one page is copied.",
+      "why": {
+        "A": "Copying everything at fork() is what COW avoids; that was the old, slow behaviour.",
+        "B": "Correct: COW copies a page only when it is written, and only one page was written.",
+        "C": "The write goes to a new private copy in RAM, not to disk.",
+        "D": "The first write copies only the page being written, not the whole address space."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "The victim page chosen for replacement has its dirty (modify) bit = 0. Which step can the OS skip because of this?",
+      "options": {
+        "A": "Reading the new page from disk into the frame that was just freed",
+        "B": "Updating the page-table entry of the incoming page",
+        "C": "Writing the victim back to disk before reusing its frame",
+        "D": "Restarting the instruction that caused the fault"
+      },
+      "answer": "C",
+      "explanation": "Dirty bit 0 means the page has not been changed since it was loaded, so the copy on disk is still correct. The OS can simply overwrite the frame. A dirty page (bit 1) must first be written out, which doubles the disk work of that fault.",
+      "why": {
+        "A": "The new page is not in memory yet, so it must still be read in, whatever the victim's bit.",
+        "B": "The incoming page's entry must always be set to valid with its new frame number.",
+        "C": "Correct: a clean page already matches its disk copy, so no write-back is needed.",
+        "D": "The faulting instruction must always be restarted; the dirty bit has nothing to do with it."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "With 3 frames (initially empty) and FIFO replacement, how many page faults occur for the reference string 1, 2, 3, 1, 4, 1?",
+      "options": {
+        "A": "4",
+        "B": "6",
+        "C": "3",
+        "D": "5"
+      },
+      "answer": "D",
+      "explanation": "1 F [1], 2 F [1,2], 3 F [1,2,3], 1 hit. 4 F: FIFO evicts the oldest page, 1, giving [2,3,4]. 1 F: evict 2, giving [3,4,1]. Total 5 faults. FIFO threw out page 1 even though it had just been used.",
+      "why": {
+        "A": "4 is the LRU answer; LRU would keep the recently used 1 and evict 2 instead.",
+        "B": "6 counts every reference; the 4th reference (1) is a hit because 1 is still loaded then.",
+        "C": "3 counts only the cold-start faults and forgets that 4 and the last 1 also fault.",
+        "D": "Correct: 3 cold faults, then 4 evicts 1 and the next 1 faults again: 5."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Why can a real operating system not implement the Optimal (OPT) page-replacement algorithm?",
+      "options": {
+        "A": "It needs to know which pages will be referenced in the future",
+        "B": "It needs the hardware to write a timestamp on every memory access",
+        "C": "It suffers from Belady's anomaly when frames are added",
+        "D": "It needs a reference bit in every page-table entry"
+      },
+      "answer": "A",
+      "explanation": "OPT evicts the page whose next use is farthest in the future. The OS cannot see the future reference string while the program runs, so OPT can only be computed afterwards on a recorded trace. That is why it is used as a benchmark for other algorithms.",
+      "why": {
+        "A": "Correct: OPT looks ahead at future references, which no running OS can know.",
+        "B": "A timestamp per access is LRU's cost; it is expensive but possible with hardware help.",
+        "C": "OPT is a stack algorithm and never shows Belady's anomaly.",
+        "D": "Reference bits are cheap and common; Clock uses them, and they reveal nothing about the future."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Four frames hold pages A, B, C and D. They were loaded at times 1, 3, 2 and 4, and last used at times 12, 5, 9 and 10. Page E is now needed. Which page does LRU evict?",
+      "options": {
+        "A": "A",
+        "B": "B",
+        "C": "C",
+        "D": "D"
+      },
+      "answer": "B",
+      "explanation": "LRU looks only at the last-use times: A 12, B 5, C 9, D 10. The smallest is B (time 5), so B has gone unused the longest and is evicted. The load times matter only to FIFO, which would evict A (loaded at time 1).",
+      "why": {
+        "A": "A was loaded first, so FIFO would pick it; LRU ignores load time, and A was used most recently.",
+        "B": "Correct: B's last use (time 5) is the oldest of the four.",
+        "C": "C was loaded second-earliest; LRU compares last-use times, and C's (9) is newer than B's.",
+        "D": "D was loaded last; LRU does not evict the newest arrival, it evicts the longest-unused page."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A run of 25 page references causes 10 page faults. What are the page-fault rate and the hit ratio?",
+      "options": {
+        "A": "60% and 40%",
+        "B": "67% and 33%",
+        "C": "40% and 60%",
+        "D": "10% and 90%"
+      },
+      "answer": "C",
+      "explanation": "Fault rate = faults / total references = 10 / 25 = 0.40 = 40%. Hits = 25 - 10 = 15, so hit ratio = 15 / 25 = 60%. The two always add up to 100%.",
+      "why": {
+        "A": "This swaps the two: 60% is the hit ratio, not the fault rate.",
+        "B": "67% is faults / hits (10/15); both rates must be divided by the 25 total references.",
+        "C": "Correct: 10/25 = 40% faults, 15/25 = 60% hits.",
+        "D": "10% treats the fault count as a percentage; it must be divided by 25."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "Which page-replacement algorithm can produce MORE page faults when the number of frames is increased?",
+      "options": {
+        "A": "LRU",
+        "B": "Optimal (OPT)",
+        "C": "None; more frames never add faults",
+        "D": "FIFO"
+      },
+      "answer": "D",
+      "explanation": "This is Belady's anomaly, and FIFO is the classic case: on 1 2 3 4 1 2 5 1 2 3 4 5, FIFO gives 9 faults with 3 frames but 10 with 4. LRU and OPT are stack algorithms, so adding a frame can never increase their faults.",
+      "why": {
+        "A": "LRU is a stack algorithm; more frames never give it more faults.",
+        "B": "OPT is also a stack algorithm and is never hurt by extra frames.",
+        "C": "Belady's anomaly is real for FIFO; the 9-versus-10 example proves it.",
+        "D": "Correct: FIFO can show Belady's anomaly."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "LRU and OPT never show Belady's anomaly. Which property guarantees this?",
+      "options": {
+        "A": "The pages held with n frames are always a subset of those held with n + 1 frames",
+        "B": "They always evict the page that has been in memory the longest time of all",
+        "C": "They use a reference bit that the OS clears periodically to age each page",
+        "D": "They give every process exactly the same number of frames as the others"
+      },
+      "answer": "A",
+      "explanation": "This is the stack (inclusion) property. With n + 1 frames the algorithm always holds everything it would hold with n frames, plus one more page. So any reference that hits with n frames also hits with n + 1, and faults can only stay the same or fall. FIFO lacks this property.",
+      "why": {
+        "A": "Correct: the inclusion (stack) property means extra frames can only add hits.",
+        "B": "Evicting the oldest-loaded page is FIFO, which is exactly the algorithm that shows the anomaly.",
+        "C": "Reference bits belong to the Clock approximation; they are not what prevents the anomaly.",
+        "D": "Equal allocation is about sharing frames between processes, not about one process's fault count."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "In the Clock (second-chance) algorithm, the hand reaches a page whose reference bit is 1 while looking for a victim. What happens?",
+      "options": {
+        "A": "The page is replaced at once because the hand points at it",
+        "B": "The bit is cleared to 0 and the hand moves on to the next page",
+        "C": "The bit stays 1 and the hand stops, since used pages are locked",
+        "D": "The bit is cleared to 0 and that same page is replaced"
+      },
+      "answer": "B",
+      "explanation": "A reference bit of 1 means the page was used recently, so it gets a second chance: the OS clears the bit to 0 and advances the hand. If the hand comes round again and the bit is still 0, the page is replaced. Only a page with bit 0 is chosen.",
+      "why": {
+        "A": "Plain FIFO would replace it at once; Clock first checks the reference bit.",
+        "B": "Correct: bit 1 earns a second chance; it is cleared and the hand moves on.",
+        "C": "Pages with bit 1 are not locked; they lose the bit and can be replaced on the next sweep.",
+        "D": "Clearing the bit and then replacing the page would remove the second chance altogether."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "networking and operations",
+      "difficulty": "easy",
+      "stem": "A server shows CPU utilisation of 8%, its paging disk busy 99% of the time, and processes barely making progress. What is most likely happening?",
+      "options": {
+        "A": "Deadlock: processes wait forever for each other's resources",
+        "B": "Starvation of low-priority processes under priority scheduling",
+        "C": "Thrashing: processes spend more time paging than executing",
+        "D": "The CPU is idle simply because there is no work to do"
+      },
+      "answer": "C",
+      "explanation": "Low CPU use combined with a saturated paging disk is the signature of thrashing. Processes do not have enough frames for their active pages, so almost every few instructions they fault and wait for the disk. The CPU sits idle while the disk works flat out.",
+      "why": {
+        "A": "Deadlocked processes block without doing I/O, so they would not keep the disk 99% busy.",
+        "B": "Starvation leaves some processes waiting while others use the CPU, so CPU use would be high.",
+        "C": "Correct: busy paging disk plus idle CPU is the classic sign of thrashing.",
+        "D": "There is plenty of work; it is stuck waiting on page faults, which is why the disk is saturated."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Most of a program's pages stay on disk under demand paging, yet it usually runs at nearly full speed. Why?",
+      "options": {
+        "A": "Disk reads are now almost as fast as reading a word from RAM",
+        "B": "The TLB keeps a copy of every page of the program",
+        "C": "Copy-on-write avoids having to load pages at all",
+        "D": "Locality: a program uses a small set of pages for a while"
+      },
+      "answer": "D",
+      "explanation": "Programs show locality of reference: loops, functions and nearby data mean that, for a stretch of time, only a small group of pages is used. Once those few pages are loaded, almost every access hits. Faults happen mainly when the program moves to a new locality.",
+      "why": {
+        "A": "A disk read takes milliseconds versus about 100 ns for RAM, tens of thousands of times slower.",
+        "B": "The TLB caches a few dozen address translations, not the pages themselves.",
+        "C": "COW only avoids copying shared pages after fork(); pages still have to be loaded when used.",
+        "D": "Correct: locality keeps the active set small, so faults are rare once it is loaded."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "Two processes of 40 pages and 120 pages share 64 free frames. With proportional allocation a_i = (s_i / S) x m, how many frames does each process get?",
+      "options": {
+        "A": "16 and 48",
+        "B": "32 and 32",
+        "C": "21 and 43",
+        "D": "40 and 24"
+      },
+      "answer": "A",
+      "explanation": "S = 40 + 120 = 160 and m = 64. Process 1 gets (40 / 160) x 64 = 0.25 x 64 = 16 frames. Process 2 gets (120 / 160) x 64 = 0.75 x 64 = 48 frames. Check: 16 + 48 = 64.",
+      "why": {
+        "A": "Correct: a 1 : 3 size ratio splits 64 frames into 16 and 48.",
+        "B": "32 and 32 is equal allocation, which ignores the process sizes.",
+        "C": "21 and 43 splits 64 in a 1 : 2 ratio; the sizes are in a 1 : 3 ratio.",
+        "D": "40 and 24 gives the small process all its pages first and the big one only the rest."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which statement is true of global page replacement?",
+      "options": {
+        "A": "A faulting process may replace only pages among its own frames",
+        "B": "A faulting process may take a frame that belongs to another process",
+        "C": "Every process keeps exactly the frames it was given at the start",
+        "D": "Pages are never replaced; the OS adds a new frame for each fault"
+      },
+      "answer": "B",
+      "explanation": "Global replacement picks the victim from all frames in the system, so a process can take a frame from another process. This usually gives better overall throughput, but one process's paging behaviour can hurt others. Local replacement restricts the choice to the process's own frames.",
+      "why": {
+        "A": "Choosing only among its own frames is the definition of local replacement.",
+        "B": "Correct: global replacement chooses victims from any process's frames.",
+        "C": "A fixed set of frames per process is local replacement with fixed allocation.",
+        "D": "Physical memory is finite; once it is full, some page must be replaced."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A TLB has 64 entries and the page size is 4 KB. What is the TLB reach?",
+      "options": {
+        "A": "68 KB",
+        "B": "16 KB",
+        "C": "256 KB",
+        "D": "256 MB"
+      },
+      "answer": "C",
+      "explanation": "TLB reach = number of TLB entries x page size = 64 x 4 KB = 256 KB. That is how much memory can be accessed with no TLB miss at all.",
+      "why": {
+        "A": "68 adds the two numbers (64 + 4); reach is their product.",
+        "B": "16 divides 64 by 4; reach multiplies entries by page size.",
+        "C": "Correct: 64 x 4 KB = 256 KB.",
+        "D": "4 KB x 64 is kilobytes, not megabytes; the unit has been slipped by a factor of 1024."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "An OS designer halves the page size from 8 KB to 4 KB. What effect should be expected?",
+      "options": {
+        "A": "More internal fragmentation, but page tables with half as many entries",
+        "B": "Fewer page faults, because each page now holds less unused space",
+        "C": "A larger TLB reach, because more pages fit in the same TLB",
+        "D": "Less internal fragmentation, but page tables with twice as many entries"
+      },
+      "answer": "D",
+      "explanation": "Smaller pages waste less space at the end of a process's last page (on average half a page), so internal fragmentation falls. But the same address space now needs twice as many pages, so page tables double in size, and more faults and more I/O operations are needed to load the same data.",
+      "why": {
+        "A": "This is the effect of making pages larger, not smaller.",
+        "B": "More, smaller pages usually mean more faults to load the same amount of data, not fewer.",
+        "C": "TLB reach = entries x page size, so halving the page size halves the reach.",
+        "D": "Correct: half-size pages halve the waste per process but double the number of pages."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "With 3 frames (initially empty) and FIFO replacement, how many page faults occur for 2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2?",
+      "options": {
+        "A": "9",
+        "B": "7",
+        "C": "6",
+        "D": "8"
+      },
+      "answer": "A",
+      "explanation": "2 F, 3 F, 2 hit, 1 F [2,3,1]. 5 F evict 2 [3,1,5]. 2 F evict 3 [1,5,2]. 4 F evict 1 [5,2,4]. 5 hit. 3 F evict 5 [2,4,3]. 2 hit. 5 F evict 2 [4,3,5]. 2 F evict 4 [3,5,2]. Faults: 2,3,1,5,2,4,3,5,2 = 9.",
+      "why": {
+        "A": "Correct: FIFO gives 9 faults on this string.",
+        "B": "7 is the LRU count; LRU keeps page 2 because it keeps being used.",
+        "C": "6 is the OPT count, which needs knowledge of the future.",
+        "D": "8 is what Clock (second chance) gives; plain FIFO ignores reference bits."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "With 3 frames (initially empty) and LRU replacement, how many page faults occur for 6, 5, 4, 5, 6, 3, 6, 5, 4, 3, 6?",
+      "options": {
+        "A": "9",
+        "B": "7",
+        "C": "5",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "6 F, 5 F, 4 F, 5 hit, 6 hit. 3 F: least recently used is 4, giving {5,6,3}. 6 hit. 5 hit. 4 F: LRU is 3 (5 and 6 are newer), giving {6,5,4}. 3 F: LRU is 6, giving {5,4,3}. 6 F: LRU is 5, giving {4,3,6}. Faults: 6,5,4,3,4,3,6 = 7.",
+      "why": {
+        "A": "9 is the FIFO count; FIFO evicts pages 6 and 5 even while they are in use.",
+        "B": "Correct: LRU gives 7 faults on this string.",
+        "C": "5 is the OPT count, which looks ahead to future references.",
+        "D": "4 counts only the first touch of each distinct page; 3 frames cannot hold all 4 pages."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "With 4 frames (initially empty) and Optimal (OPT) replacement, how many page faults occur for 0, 2, 1, 6, 4, 0, 1, 0, 3, 1, 2, 1?",
+      "options": {
+        "A": "8",
+        "B": "9",
+        "C": "6",
+        "D": "7"
+      },
+      "answer": "C",
+      "explanation": "0, 2, 1, 6 fault (4 faults). 4 F: next uses are 0 at ref 6, 1 at ref 7, 2 at ref 11, 6 never, so evict 6: {0,2,1,4}. 0, 1, 0 hit. 3 F: neither 0 nor 4 is used again, so either may go (say 4): {0,2,1,3}. 1, 2, 1 hit. Total 6 faults.",
+      "why": {
+        "A": "8 is the LRU count with 4 frames.",
+        "B": "9 is the FIFO count with 4 frames.",
+        "C": "Correct: OPT needs only 6 faults here.",
+        "D": "7 is the OPT count with only 3 frames; the fourth frame saves one more fault."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "With 3 frames and FIFO replacement, the string 5, 7, 9, 5 has been processed. Page 3 is referenced next. Which page does FIFO evict?",
+      "options": {
+        "A": "7, as it is least recently used",
+        "B": "9, because it was loaded last",
+        "C": "None, since 5 was used just now",
+        "D": "5, because it was loaded first"
+      },
+      "answer": "D",
+      "explanation": "FIFO keeps the pages in load order: 5, 7, 9. The reference to 5 at step 4 was a hit, and a hit does not change the FIFO order. So 5 is still the oldest-loaded page and is evicted, even though it was just used. LRU would evict 7 instead.",
+      "why": {
+        "A": "7 is the LRU victim; FIFO ignores how recently a page was used.",
+        "B": "FIFO evicts the oldest page, never the newest one.",
+        "C": "A recent hit does not protect a page under FIFO; only LRU or Clock would keep it.",
+        "D": "Correct: FIFO evicts by load order, and 5 was loaded first."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "With 3 frames and LRU replacement, the string 3, 8, 2, 3, 9 has been processed. Page 1 is referenced next. Which page does LRU evict?",
+      "options": {
+        "A": "2",
+        "B": "8",
+        "C": "3",
+        "D": "9"
+      },
+      "answer": "A",
+      "explanation": "Trace: 3, 8, 2 fill the frames; 3 is a hit; 9 faults and evicts 8, the least recently used, leaving {3, 2, 9}. Last uses are now 2 at step 3, 3 at step 4, 9 at step 5. When 1 arrives, the oldest last use is page 2, so 2 is evicted.",
+      "why": {
+        "A": "Correct: after 8 has gone, page 2 has the oldest last use (step 3).",
+        "B": "8 was already evicted when 9 arrived; it is not in memory any more.",
+        "C": "3 was used again at step 4, which made it more recent than 2.",
+        "D": "9 was the most recently used page, the last one LRU would choose."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "With 3 frames, the string 4, 1, 5, 4 has been processed and frames hold {4, 1, 5}. The remaining references are 2, 1, 4, 3, 5, 1. At the reference to 2, which page does OPT evict?",
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "1",
+        "D": "2"
+      },
+      "answer": "B",
+      "explanation": "OPT looks at the next use of each resident page after this point: 1 is next used 1 step later, 4 two steps later, 5 four steps later. Page 5 is needed farthest in the future, so OPT evicts 5. FIFO would evict 4 (loaded first) and LRU would evict 1 (oldest last use).",
+      "why": {
+        "A": "4 is the FIFO victim (loaded first); OPT looks forward, not at load order.",
+        "B": "Correct: 5's next use is the farthest away of the three.",
+        "C": "1 is the LRU victim (oldest last use); OPT is about future use, not past use.",
+        "D": "2 is the page being brought in; it is not a candidate for eviction."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Memory access takes 100 ns and a page fault takes 5 ms to service. To keep the effective access time within 10% of 100 ns, how rare must page faults be?",
+      "options": {
+        "A": "About 1 fault per 50,000 accesses",
+        "B": "About 1 fault per 5,000,000 accesses",
+        "C": "About 1 fault per 500,000 accesses",
+        "D": "About 1 fault per 1,000 accesses"
+      },
+      "answer": "C",
+      "explanation": "Need EAT <= 110 ns. EAT = 100 + p x (5,000,000 - 100) = 100 + 4,999,900p. So 4,999,900p <= 10, giving p <= 0.000002, which is 1 fault per about 500,000 accesses.",
+      "why": {
+        "A": "1 in 50,000 gives an extra 100 ns, doubling EAT instead of adding 10%.",
+        "B": "1 in 5,000,000 is safe but ten times stricter than the 10% target needs.",
+        "C": "Correct: p <= 10 / 4,999,900, about 2 x 10^-6, or 1 in 500,000.",
+        "D": "1 in 1,000 adds about 5,000 ns, making memory about 51 times slower."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Memory access takes 200 ns. A page fault takes 8 ms if the victim is clean and 20 ms if it is dirty, and 30% of victims are dirty. If p = 0.00001, what is the effective access time?",
+      "options": {
+        "A": "About 280 ns",
+        "B": "About 400 ns",
+        "C": "About 1,360 ns",
+        "D": "About 316 ns"
+      },
+      "answer": "D",
+      "explanation": "Average fault time = 0.7 x 8 + 0.3 x 20 = 5.6 + 6 = 11.6 ms = 11,600,000 ns. EAT = (1 - 0.00001) x 200 + 0.00001 x 11,600,000 = 199.998 + 116 = about 316 ns.",
+      "why": {
+        "A": "280 ns uses 8 ms for every fault and ignores the dirty-page write-back.",
+        "B": "400 ns treats every fault as dirty (20 ms); only 30% of victims are dirty.",
+        "C": "1,360 ns uses p = 0.0001, ten times the given fault rate.",
+        "D": "Correct: the weighted fault time is 11.6 ms, giving 200 + 116 = about 316 ns."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Clock algorithm: four frames in clock order hold P (bit 1), Q (bit 0), R (bit 1), S (bit 0), and the hand points at P. Page T faults. What happens?",
+      "options": {
+        "A": "Q is replaced by T, and P's reference bit is now 0",
+        "B": "P is replaced by T, because the hand points at it",
+        "C": "Q is replaced by T, and P's reference bit stays 1",
+        "D": "S is replaced by T, as the last page that has bit 0"
+      },
+      "answer": "A",
+      "explanation": "The hand starts at P: bit 1, so P gets a second chance, its bit is cleared to 0 and the hand moves to Q. Q has bit 0, so Q is the victim and T takes its frame. The hand then moves on to R. P keeps its frame but now has bit 0.",
+      "why": {
+        "A": "Correct: P's bit is cleared as the hand passes, and Q (bit 0) is the first victim found.",
+        "B": "P has bit 1, so it is given a second chance instead of being replaced.",
+        "C": "Passing over P clears its bit; that is what 'second chance' means.",
+        "D": "The hand stops at the first bit-0 page it reaches, which is Q, not S."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Reference string at times 1 to 12: 1, 2, 3, 2, 1, 4, 4, 4, 5, 4, 5, 6. With window delta = 6, what is the working set at time 10?",
+      "options": {
+        "A": "{4, 5}",
+        "B": "{1, 4, 5}",
+        "C": "{1, 2, 4, 5}",
+        "D": "{1, 2, 3, 4, 5}"
+      },
+      "answer": "B",
+      "explanation": "The working set at time t is the set of pages in the last delta references ending at t. For t = 10 and delta = 6, that is times 5 to 10: 1, 4, 4, 4, 5, 4. The distinct pages are {1, 4, 5}, so the working-set size is 3.",
+      "why": {
+        "A": "{4, 5} uses a window of 4 or 5 references, which misses the 1 at time 5.",
+        "B": "Correct: times 5-10 reference only pages 1, 4 and 5.",
+        "C": "{1, 2, 4, 5} uses 7 references (times 4-10), one more than delta.",
+        "D": "This lists every page used up to time 10, ignoring the window."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Four processes have working-set sizes of 30, 45, 25 and 40 frames, and 120 frames are free. What should an OS using the working-set model do?",
+      "options": {
+        "A": "Admit another process, because utilisation will soon be low",
+        "B": "Give each process 30 frames (an equal share) and carry on",
+        "C": "Suspend (swap out) a process, since demand of 140 exceeds 120",
+        "D": "Switch every process to FIFO replacement to cut the faults"
+      },
+      "answer": "C",
+      "explanation": "Total demand D = 30 + 45 + 25 + 40 = 140 frames, but only 120 exist. If all four run, at least one cannot hold its working set and will thrash. The working-set policy suspends a process and gives its frames to the others, then resumes it when frames are free.",
+      "why": {
+        "A": "Adding a process raises demand further and makes thrashing worse.",
+        "B": "30 frames each starves the 45- and 40-frame working sets, so those two thrash.",
+        "C": "Correct: D = 140 > 120, so one process must be suspended to prevent thrashing.",
+        "D": "No replacement algorithm can fix demand exceeding supply; FIFO usually faults more."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Under page-fault frequency (PFF) control, one process's fault rate rises above the upper limit, and no free frames are left anywhere. What should the OS do?",
+      "options": {
+        "A": "Take frames away from the process that is faulting a lot",
+        "B": "Admit more processes to push CPU utilisation back up",
+        "C": "Do nothing, since PFF acts only below the lower limit",
+        "D": "Suspend some process and hand its freed frames to others"
+      },
+      "answer": "D",
+      "explanation": "PFF gives more frames to a process whose fault rate is above the upper bound. With no free frames, the only source of frames is another process, so the OS suspends (swaps out) a process and redistributes its frames. Below the lower bound, it would instead take frames away.",
+      "why": {
+        "A": "Taking frames from a process that already faults too often makes its rate even worse.",
+        "B": "More processes mean fewer frames each, which drives fault rates up further.",
+        "C": "PFF acts at both limits: above the upper one it adds frames, below the lower it removes them.",
+        "D": "Correct: with no free frames, suspending a process is the way to supply more."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Three processes of 15, 45 and 90 pages share 60 frames under proportional allocation. How many frames does each process get?",
+      "options": {
+        "A": "6, 18 and 36",
+        "B": "20, 20 and 20",
+        "C": "10, 20 and 30",
+        "D": "15, 20 and 25"
+      },
+      "answer": "A",
+      "explanation": "S = 15 + 45 + 90 = 150 and m = 60, so each process gets s_i x 60 / 150 = 0.4 x s_i. That gives 0.4 x 15 = 6, 0.4 x 45 = 18 and 0.4 x 90 = 36. Check: 6 + 18 + 36 = 60.",
+      "why": {
+        "A": "Correct: each process gets 40% of its size: 6, 18 and 36.",
+        "B": "20 each is equal allocation, which ignores the sizes.",
+        "C": "10, 20 and 30 splits by rank (1 : 2 : 3); the sizes are in a 1 : 3 : 6 ratio.",
+        "D": "15, 20 and 25 gives the smallest process all 15 of its pages and does not follow the formula."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python program simulates 3 page frames with a deque. What does it print?",
+      "code": "from collections import deque\nrefs = [1, 2, 3, 2, 4, 1, 5, 2]\nframes, faults = deque(), 0\nfor p in refs:\n    if p not in frames:\n        faults += 1\n        if len(frames) == 3:\n            frames.popleft()\n        frames.append(p)\nprint(faults, list(frames))",
+      "lang": "python",
+      "options": {
+        "A": "8 [1, 5, 2]",
+        "B": "7 [1, 5, 2]",
+        "C": "7 [2, 5, 1]",
+        "D": "6 [4, 1, 5]"
+      },
+      "answer": "B",
+      "explanation": "A hit does nothing, so this is FIFO. 1, 2, 3 fault [1,2,3]; 2 hit; 4 faults, pop 1 [2,3,4]; 1 faults, pop 2 [3,4,1]; 5 faults, pop 3 [4,1,5]; 2 faults, pop 4 [1,5,2]. Faults = 7 and the deque, oldest first, is [1, 5, 2].",
+      "why": {
+        "A": "8 counts every reference; the second reference to 2 (step 4) is a hit.",
+        "B": "Correct: FIFO gives 7 faults and leaves [1, 5, 2], oldest first.",
+        "C": "append adds at the right, so the newest page 2 is last, not first.",
+        "D": "The final 2 is a fault, because 2 was popped when 1 was loaded."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python program models page frames with an OrderedDict. What does it print?",
+      "code": "from collections import OrderedDict\nrefs = [4, 1, 4, 2, 3, 1, 4, 2]\nmem, faults = OrderedDict(), 0\nfor p in refs:\n    if p in mem:\n        mem.move_to_end(p)\n    else:\n        faults += 1\n        if len(mem) == 3:\n            mem.popitem(last=False)\n        mem[p] = True\nprint(faults, list(mem))",
+      "lang": "python",
+      "options": {
+        "A": "5 [2, 3, 4]",
+        "B": "5 [3, 1, 2]",
+        "C": "7 [1, 4, 2]",
+        "D": "7 [2, 4, 1]"
+      },
+      "answer": "C",
+      "explanation": "move_to_end on a hit plus popitem(last=False) on a fault is LRU. 4,1 F; 4 hit [1,4]; 2 F [1,4,2]; 3 F evict 1 [4,2,3]; 1 F evict 4 [2,3,1]; 4 F evict 2 [3,1,4]; 2 F evict 3 [1,4,2]. 7 faults, listed least recent first: [1, 4, 2]. FIFO would give only 5 here.",
+      "why": {
+        "A": "5 [2, 3, 4] is FIFO, which is what you get if move_to_end is ignored.",
+        "B": "popitem(last=False) removes the oldest entry; removing the newest would give 5 [3, 1, 2].",
+        "C": "Correct: LRU gives 7 faults and the order [1, 4, 2], least recent first.",
+        "D": "list(mem) runs from least to most recently used, so 2, used last, comes at the end."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Using LRU (not FIFO) on the string 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5, how many page faults occur with 3 frames and with 4 frames?",
+      "options": {
+        "A": "9 and 10",
+        "B": "10 and 10",
+        "C": "8 and 10",
+        "D": "10 and 8"
+      },
+      "answer": "D",
+      "explanation": "With 3 frames, LRU hits only on the 1 and 2 after page 5 is loaded, giving 10 faults. With 4 frames it hits on 1, 2, 1, 2 and faults on 5, 3, 4, 5, giving 8. More frames give fewer faults, because LRU is a stack algorithm and has no Belady's anomaly.",
+      "why": {
+        "A": "9 and 10 is FIFO's result on this string, the famous Belady case.",
+        "B": "LRU's 4-frame run hits on four extra references, so it cannot stay at 10.",
+        "C": "This reverses the counts; LRU never gets worse with more frames.",
+        "D": "Correct: LRU gives 10 then 8, falling as frames are added."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Enhanced second chance looks at (reference, modify) pairs. The candidates are W (1,1), X (0,1), Y (1,0) and Z (1,1). Which page is replaced first?",
+      "options": {
+        "A": "X (0,1): not recently used, though it must be written out",
+        "B": "Y (1,0): it is clean, so no disk write would be needed",
+        "C": "W (1,1): the first page that the hand reaches in order",
+        "D": "Z (1,1): recently used and dirty, so it is the oldest"
+      },
+      "answer": "A",
+      "explanation": "The classes in order of preference are (0,0), (0,1), (1,0), (1,1). No page is (0,0), so the best class present is (0,1): X. Not having been used recently matters more than being clean, because a recently used page will probably be needed again soon.",
+      "why": {
+        "A": "Correct: (0,1) is the best class present, ahead of (1,0) and (1,1).",
+        "B": "Y is clean but recently used; (1,0) ranks below (0,1) because it is likely to be used again.",
+        "C": "W is in the worst class (1,1); position only breaks ties within a class.",
+        "D": "(1,1) pages are the last choice: recently used and needing a write-back."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 200-page process calls fork() using copy-on-write. Afterwards the child writes to 6 distinct pages and the parent writes to 4 other distinct pages. How many page copies does the OS make?",
+      "options": {
+        "A": "200",
+        "B": "10",
+        "C": "6",
+        "D": "20"
+      },
+      "answer": "B",
+      "explanation": "All 200 pages start shared and read-only. Each first write to a shared page traps and makes one private copy of that page. The child writes 6 pages and the parent 4 different pages, so 6 + 4 = 10 copies are made. The other 190 pages stay shared.",
+      "why": {
+        "A": "200 is a full copy at fork() time, which COW avoids.",
+        "B": "Correct: one copy per written page, 6 + 4 = 10.",
+        "C": "The parent's writes to shared pages also trigger copies, not just the child's.",
+        "D": "One write needs one new page for the writer; the other process keeps the original."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "CPU utilisation fell from 70% to 20% right after the scheduler admitted three more processes, and the page-fault rate jumped. Which action fixes the problem?",
+      "options": {
+        "A": "Admit even more processes so the CPU is kept busy again",
+        "B": "Lengthen the round-robin time quantum for every process",
+        "C": "Lower the degree of multiprogramming by suspending processes",
+        "D": "Replace the CPU with one that has a higher clock speed"
+      },
+      "answer": "C",
+      "explanation": "The new processes took frames from the others, so the combined working sets no longer fit in memory: the system started thrashing. Admitting more processes would feed the vicious cycle. The fix is to reduce the number of processes competing for frames until each has its working set.",
+      "why": {
+        "A": "This is the vicious cycle of thrashing; more processes means even fewer frames each.",
+        "B": "The CPU is waiting on page faults; a longer quantum does not reduce paging.",
+        "C": "Correct: fewer processes means each can hold its working set again.",
+        "D": "The bottleneck is the paging disk, not CPU speed; a faster CPU would just wait more."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "With 3 frames (initially empty) and LRU, what is the hit ratio for 1, 2, 1, 3, 1, 4, 1, 5, 1, 2?",
+      "options": {
+        "A": "30%",
+        "B": "60%",
+        "C": "50%",
+        "D": "40%"
+      },
+      "answer": "D",
+      "explanation": "LRU keeps page 1 because it is used every other reference. Faults: 1, 2, 3, then 4 (evict 2), 5 (evict 3), 2 (evict 4) = 6 faults. Hits = 10 - 6 = 4, all on page 1. Hit ratio = 4 / 10 = 40%.",
+      "why": {
+        "A": "30% is FIFO's hit ratio; FIFO evicts the busy page 1 and gets only 3 hits.",
+        "B": "60% is LRU's fault rate (6/10), not its hit ratio.",
+        "C": "50% is OPT's hit ratio (5 faults); LRU cannot see the future and gets one hit fewer.",
+        "D": "Correct: 4 hits out of 10 references is 40%."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-01",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "With 3 frames (initially empty), compare FIFO, LRU and OPT on the string 2, 4, 6, 2, 8, 4, 2, 6, 8, 4. How many page faults does each give?",
+      "options": {
+        "A": "FIFO 6, LRU 8, OPT 5",
+        "B": "FIFO 8, LRU 6, OPT 5",
+        "C": "FIFO 6, LRU 6, OPT 5",
+        "D": "FIFO 6, LRU 8, OPT 4"
+      },
+      "answer": "A",
+      "explanation": "FIFO: 2,4,6 F; 2 hit; 8 F (evict 2); 4 hit; 2 F (evict 4); 6 hit; 8 hit; 4 F (evict 6) = 6. LRU: 2,4,6 F; 2 hit; 8 F (evict 4); 4 F (evict 6); 2 hit; 6 F (evict 8); 8 F (evict 4); 4 F (evict 2) = 8. OPT = 5. Here LRU is worse than FIFO: LRU is usually good, not always better.",
+      "why": {
+        "A": "Correct: FIFO 6, LRU 8, OPT 5; on this string LRU loses to FIFO.",
+        "B": "This swaps FIFO and LRU, assuming LRU must always beat FIFO.",
+        "C": "LRU evicts 4 at the reference to 8 and then needs 4 at once, so it faults more than FIFO.",
+        "D": "OPT still pays 4 cold faults plus one replacement fault; 4 is only the number of distinct pages."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "With FIFO replacement on the string 4, 3, 2, 1, 4, 2, 3, 5, 4, 3, 6, 2, 5, how many page faults occur with 3 frames and with 4 frames?",
+      "options": {
+        "A": "10 and 9",
+        "B": "9 and 10",
+        "C": "9 and 9",
+        "D": "11 and 8"
+      },
+      "answer": "B",
+      "explanation": "3 frames: 4,3,2,1 fault (1 evicts 4), 4 F, 2 hit, 3 F, 5 F, 4 hit, 3 hit, 6 F, 2 F, 5 hit = 9. 4 frames: 4,3,2,1 F, 4,2,3 hit, 5 F (evict 4), 4 F, 3 F, 6 F, 2 F, 5 F = 10. Adding a frame added a fault: Belady's anomaly.",
+      "why": {
+        "A": "This assumes more frames must help and swaps the results.",
+        "B": "Correct: FIFO gives 9 with 3 frames and 10 with 4, which is Belady's anomaly.",
+        "C": "The 4-frame run faults on 4, 3, 6, 2 and 5 late in the string, so it cannot equal 9.",
+        "D": "11 and 8 is the LRU result on this string, which falls as frames are added."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "With 4 frames (initially empty) and LRU, how many page faults occur for 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1?",
+      "options": {
+        "A": "12",
+        "B": "10",
+        "C": "8",
+        "D": "9"
+      },
+      "answer": "C",
+      "explanation": "7,0,1,2 fault (4). 0 hit. 3 F evicts 7 (LRU). 0 hit. 4 F evicts 1. 2,3,0,3,2 hit. 1 F evicts 4. 2,0,1 hit. 7 F evicts 3. 0,1 hit. Faults: 7,0,1,2,3,4,1,7 = 8.",
+      "why": {
+        "A": "12 is the LRU count with 3 frames, the textbook version of this string.",
+        "B": "10 is FIFO with 4 frames.",
+        "C": "Correct: LRU with 4 frames gives 8 faults.",
+        "D": "9 is OPT with 3 frames (and also Clock with 4), not LRU with 4."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "With 4 frames (initially empty) and OPT, how many page faults occur for 1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6?",
+      "options": {
+        "A": "10",
+        "B": "11",
+        "C": "7",
+        "D": "8"
+      },
+      "answer": "D",
+      "explanation": "1,2,3,4 F. 2,1 hit. 5 F: evict 4 (never used again). 6 F: evict 5 (never used again). 2,1,2,3 hit. 7 F: evict 1 (next use is farthest). 6,3,2 hit. 1 F: evict 7 (never used again). 2,3,6 hit. Total 8.",
+      "why": {
+        "A": "10 is the LRU count with 4 frames.",
+        "B": "11 is the OPT count with only 3 frames.",
+        "C": "7 is the number of distinct pages; 4 frames cannot hold all 7, so extra faults happen.",
+        "D": "Correct: OPT with 4 frames gives 8 faults."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A system measures an effective access time of 300 ns. Memory access is 200 ns and fault service is 8 ms. Roughly how often does a page fault occur?",
+      "options": {
+        "A": "About 1 fault per 80,000 accesses",
+        "B": "About 1 fault per 40,000 accesses",
+        "C": "About 1 fault per 26,700 accesses",
+        "D": "About 1 fault per 8,000 accesses"
+      },
+      "answer": "A",
+      "explanation": "300 = (1 - p) x 200 + p x 8,000,000 = 200 + 7,999,800p. So 7,999,800p = 100 and p = 0.0000125, which is 1 fault per about 80,000 accesses. A single fault in 80,000 is enough to make memory 1.5 times slower.",
+      "why": {
+        "A": "Correct: p = 100 / 7,999,800, about 1 in 80,000.",
+        "B": "1 in 40,000 sets p x 8 ms = 200 ns; the fault term is only the extra 100 ns (300 - 200).",
+        "C": "1 in 26,700 sets p x 8 ms = 300 ns and forgets the 200 ns of normal accesses.",
+        "D": "1 in 8,000 treats 8 ms as 800,000 ns; 8 ms is 8,000,000 ns."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Clock algorithm, 3 frames, initially empty. A loaded page gets reference bit 1, a hit sets the bit to 1, and the hand moves one past each frame it fills. How many faults for 2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2?",
+      "options": {
+        "A": "9",
+        "B": "8",
+        "C": "7",
+        "D": "6"
+      },
+      "answer": "B",
+      "explanation": "2,3,1 fault and all have bit 1; the hand is back at frame 0. 5 F: the hand clears all three bits, comes round and replaces 2. 2 F replaces 3 (bit 0). 4 F replaces 1 (bit 0). 5 hit. 3 F: clears 5, 2, 4, then replaces 5. 2 hit. 5 F replaces 4 after clearing 2. 2 hit. Faults: 2,3,1,5,2,4,3,5 = 8.",
+      "why": {
+        "A": "9 is plain FIFO; second chances save one fault here.",
+        "B": "Correct: under these rules Clock gives 8 faults, between FIFO and LRU.",
+        "C": "7 is true LRU, which Clock only approximates.",
+        "D": "6 is OPT, which needs future knowledge."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code prints working-set sizes for a reference string. What does it print?",
+      "code": "refs = [1, 2, 1, 3, 4, 4, 3, 5, 1, 2]\ndelta = 4\nfor t in (4, 7, 10):\n    print(len(set(refs[t - delta:t])), end=\" \")",
+      "lang": "python",
+      "options": {
+        "A": "4 4 4",
+        "B": "3 2 5",
+        "C": "3 2 4",
+        "D": "4 3 3"
+      },
+      "answer": "C",
+      "explanation": "refs[t - delta:t] is the window of the last 4 references ending at time t. t=4: [1,2,1,3] has 3 distinct pages. t=7: [3,4,4,3] has 2. t=10: [3,5,1,2] has 4. So it prints 3 2 4. The set removes repeats, which is what makes it a working set and not just a window length.",
+      "why": {
+        "A": "4 4 4 is the window length; set() removes the repeated pages.",
+        "B": "The slice stops before index t, so the window at t=10 is [3,5,1,2], which has 4 pages, not 5.",
+        "C": "Correct: the distinct pages in the three windows are 3, 2 and 4.",
+        "D": "4 3 3 uses windows shifted one place (refs[t-delta+1:t+1]), an off-by-one in the slice."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "One process with a poor access pattern faults constantly. Under global replacement it keeps taking frames, and other processes start thrashing too. Which change best confines the damage?",
+      "options": {
+        "A": "Keep global replacement but use FIFO instead of LRU for victims",
+        "B": "Raise the degree of multiprogramming to spread the load around",
+        "C": "Reduce the TLB size so that fewer translations need to be kept",
+        "D": "Switch to local replacement, so it replaces only its own pages"
+      },
+      "answer": "D",
+      "explanation": "With global replacement, a heavily faulting process takes frames from well-behaved ones, so its thrashing spreads. Local replacement limits each process to its own frames: the bad process still faults, but it can no longer push others into thrashing. It is the standard way to make performance predictable.",
+      "why": {
+        "A": "The victim choice is still global, so the bad process keeps taking others' frames.",
+        "B": "More processes means fewer frames per process, which spreads the thrashing further.",
+        "C": "The TLB caches translations; shrinking it adds misses and frees no page frames.",
+        "D": "Correct: local replacement stops one process from stealing other processes' frames."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A TLB has 64 entries. A large database moves from 4 KB pages to 2 MB huge pages. How does the TLB reach change?",
+      "options": {
+        "A": "From 256 KB to 128 MB",
+        "B": "From 256 KB to 512 KB",
+        "C": "From 4 KB to 2 MB",
+        "D": "From 64 KB to 64 MB"
+      },
+      "answer": "A",
+      "explanation": "TLB reach = entries x page size. Before: 64 x 4 KB = 256 KB. After: 64 x 2 MB = 128 MB. Reach grows 512 times, so many more of the database's accesses avoid TLB misses.",
+      "why": {
+        "A": "Correct: 64 x 4 KB = 256 KB and 64 x 2 MB = 128 MB.",
+        "B": "512 KB doubles the reach; the page size grew 512 times (2 MB / 4 KB), not 2 times.",
+        "C": "These are the page sizes alone; reach multiplies the page size by the 64 entries.",
+        "D": "This multiplies 64 by 1 KB and by 1 MB instead of by the actual page sizes."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "In this C code each row of data (128 ints) fills exactly one page. The array gets 64 frames, initially empty, replaced by LRU. Roughly how many page faults does the loop cause?",
+      "code": "int data[128][128];   /* stored row by row */\nfor (int j = 0; j < 128; j++)\n    for (int i = 0; i < 128; i++)\n        data[i][j] = 0;",
+      "lang": "c",
+      "options": {
+        "A": "128",
+        "B": "16,384",
+        "C": "64",
+        "D": "256"
+      },
+      "answer": "B",
+      "explanation": "The inner loop changes i, so consecutive writes go down a column: row 0, row 1, ..., row 127, which is 128 different pages. With only 64 frames, LRU has always evicted the page needed next by the time the loop comes back to it, so every one of the 128 x 128 = 16,384 writes faults. Swapping the loops (i outer, j inner) would give only 128 faults.",
+      "why": {
+        "A": "128 faults is what row-by-row order (i outer, j inner) would give.",
+        "B": "Correct: column order touches a new page on every write, so all 16,384 writes fault.",
+        "C": "Having 64 frames does not cap the faults at 64; pages are evicted and faulted back in repeatedly.",
+        "D": "256 assumes each page is faulted only twice, but with 64 frames the 128-page cycle misses every time."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-11",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A program starts by reading a 400 MB input file from start to end. The team wants fewer separate page faults during this phase. Which technique fits best?",
+      "options": {
+        "A": "Copy-on-write, so that the file's pages are shared and not copied",
+        "B": "Switching the replacement policy from LRU to plain FIFO",
+        "C": "Prepaging: bring in neighbouring pages before they are touched",
+        "D": "Shrinking the page size so each fault moves less data"
+      },
+      "answer": "C",
+      "explanation": "Sequential reading has a perfectly predictable pattern: after page k comes page k + 1. Prepaging (read-ahead) loads the following pages in one batch before they are touched, turning many single faults into a few larger reads. It pays off when the prepaged pages really are used, as they are here.",
+      "why": {
+        "A": "COW helps after fork(); nothing is being shared or copied here.",
+        "B": "Each page is read once in order, so the victim policy does not change the fault count.",
+        "C": "Correct: a sequential scan is the ideal case for prepaging the following pages.",
+        "D": "Smaller pages mean more pages, so more faults for the same 400 MB, not fewer."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code picks an LFU victim from four resident pages. What does it print?",
+      "code": "from collections import Counter\nuses = Counter(\"ABACDBADA\")   # page names in reference order\nframes = [\"A\", \"B\", \"C\", \"D\"]\nvictim = min(frames, key=lambda p: uses[p])\nprint(victim, uses[victim])",
+      "lang": "python",
+      "options": {
+        "A": "A 4",
+        "B": "B 2",
+        "C": "D 2",
+        "D": "C 1"
+      },
+      "answer": "D",
+      "explanation": "Counting the string ABACDBADA gives A 4, B 2, C 1, D 2. LFU (least frequently used) evicts the page with the smallest count, and min with key=uses picks C, used once. It prints C 1.",
+      "why": {
+        "A": "A is used most often; picking it would be MFU, the opposite policy.",
+        "B": "B has count 2, but C's count of 1 is lower.",
+        "C": "D also has count 2 and was used last, but LFU counts uses and ignores recency.",
+        "D": "Correct: C has the lowest use count, 1."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-13",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "The page size is 512 bytes. A process issues byte addresses 200, 1700, 450, 600, 30, 1100, 500. With 3 frames (initially empty) and LRU, how many page faults occur?",
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "7",
+        "D": "1"
+      },
+      "answer": "A",
+      "explanation": "Page = address / 512 (integer division): 200 -> 0, 1700 -> 3, 450 -> 0, 600 -> 1, 30 -> 0, 1100 -> 2, 500 -> 0. Reference string 0, 3, 0, 1, 0, 2, 0. LRU: 0 F, 3 F, 0 hit, 1 F, 0 hit, 2 F evicts 3 (least recent), 0 hit. 4 faults.",
+      "why": {
+        "A": "Correct: the pages are 0,3,0,1,0,2,0, and LRU faults 4 times.",
+        "B": "5 is the FIFO count: FIFO evicts page 0 when 2 arrives and then faults on the final 0.",
+        "C": "7 treats every address as a new page; 200, 450, 30 and 500 all fall in page 0.",
+        "D": "1 counts only the fault that needed a victim and forgets the 3 cold-start faults."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C code computes an effective access time. What does it print?",
+      "code": "double p = 0.0005, tmem = 200, tfault = 8e6;\ndouble eat = (1 - p) * tmem + p * tfault;\nprintf(\"%.0f ns\\n\", eat);",
+      "lang": "c",
+      "options": {
+        "A": "4199 ns",
+        "B": "4200 ns",
+        "C": "4000 ns",
+        "D": "200 ns"
+      },
+      "answer": "B",
+      "explanation": "(1 - 0.0005) x 200 = 199.9 and 0.0005 x 8,000,000 = 4,000, so eat = 4199.9. The format %.0f prints with no decimals and rounds to the nearest whole number, so it prints 4200 ns.",
+      "why": {
+        "A": "%.0f rounds, it does not truncate, so 4199.9 becomes 4200, not 4199.",
+        "B": "Correct: 4199.9 rounds to 4200 with %.0f.",
+        "C": "4000 is only the fault term; the 199.9 ns of normal accesses is added too.",
+        "D": "200 is the plain memory time; with p = 0.0005 the fault term dominates."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "On a test string, a team's new page-replacement algorithm gives 11 faults. OPT gives 9 and LRU gives 12 on the same string. What is the fair conclusion?",
+      "options": {
+        "A": "It must be buggy, because a correct algorithm would always match OPT exactly",
+        "B": "It beats OPT too, since OPT is only a rough estimate of the best possible",
+        "C": "It beats LRU here, and no algorithm can go below OPT's 9 on this string",
+        "D": "It is worse than LRU, because a higher fault count means better locality"
+      },
+      "answer": "C",
+      "explanation": "OPT is the proven minimum for a given string and frame count, so 9 is a floor that no algorithm can beat. 11 is between that floor and LRU's 12, so the new algorithm did better than LRU on this string, but it should be tested on many strings before any general claim.",
+      "why": {
+        "A": "Real algorithms cannot see the future, so matching OPT is not expected.",
+        "B": "OPT is exact, not an estimate: it is the minimum possible fault count.",
+        "C": "Correct: 11 is better than LRU's 12 and cannot be lower than the OPT floor of 9.",
+        "D": "Fewer faults is better; 11 is fewer than 12, so it beats LRU here."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A program makes 1,000,000 memory references and causes 20 page faults. Memory access is 100 ns and fault service is 6 ms. What is the effective access time?",
+      "options": {
+        "A": "About 120 ns",
+        "B": "About 6,100 ns",
+        "C": "About 100 ns",
+        "D": "About 220 ns"
+      },
+      "answer": "D",
+      "explanation": "p = 20 / 1,000,000 = 0.00002. EAT = (1 - 0.00002) x 100 + 0.00002 x 6,000,000 = 99.998 + 120 = about 220 ns. Just 20 faults in a million references more than double the access time.",
+      "why": {
+        "A": "120 ns is only the fault term; the normal 100 ns accesses are added on top.",
+        "B": "6,100 ns uses p = 0.001; 20 in a million is 0.00002.",
+        "C": "Only 20 faults may look negligible, but each costs 6 ms, so they add 120 ns on average.",
+        "D": "Correct: 99.998 ns + 120 ns is about 220 ns."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "FIFO with 3 frames, initially empty. In the string 1w, 2, 3w, 1, 4, 2w, 5, 1, 3 a 'w' marks a write. How many page faults occur, and how many dirty pages must be written back when evicted?",
+      "options": {
+        "A": "7 faults, 3 write-backs",
+        "B": "7 faults, 4 write-backs",
+        "C": "7 faults, 2 write-backs",
+        "D": "6 faults, 3 write-backs"
+      },
+      "answer": "A",
+      "explanation": "1w F (1 dirty), 2 F, 3w F (3 dirty), 1 hit, 4 F evicts 1: dirty, write back. 2w hit (2 now dirty). 5 F evicts 2: dirty, write back. 1 F evicts 3: dirty, write back. 3 F evicts 4: clean, no write. Faults: 1,2,3,4,5,1,3 = 7. Write-backs: pages 1, 2, 3 = 3.",
+      "why": {
+        "A": "Correct: 7 faults, and only the dirty victims 1, 2 and 3 are written back.",
+        "B": "4 counts every eviction, but page 4 was never written, so it is clean.",
+        "C": "2 misses that the write to page 2 happened on a hit, which still sets its dirty bit.",
+        "D": "The reference to 1 after page 1 was evicted is a fault too, so there are 7 faults, not 6."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python function counts FIFO faults for several frame counts. What does the program print?",
+      "code": "def fifo_faults(refs, n):\n    frames, faults = [], 0\n    for p in refs:\n        if p not in frames:\n            faults += 1\n            if len(frames) == n:\n                frames.pop(0)\n            frames.append(p)\n    return faults\n\nrefs = [2, 3, 1, 5, 2, 3, 6, 3, 2, 3, 1, 4, 1, 6]\nprint([fifo_faults(refs, n) for n in (3, 4, 5)])",
+      "lang": "python",
+      "options": {
+        "A": "[10, 9, 6]",
+        "B": "[9, 10, 6]",
+        "C": "[9, 8, 6]",
+        "D": "[9, 10, 11]"
+      },
+      "answer": "B",
+      "explanation": "frames.pop(0) removes the oldest page, so this is FIFO. Tracing gives 9 faults with 3 frames, 10 with 4 and 6 with 5. Going from 3 to 4 frames adds a fault: Belady's anomaly on a string other than the classic one. With 5 frames almost every page stays, so faults drop to 6.",
+      "why": {
+        "A": "This puts the counts in the 'expected' order; FIFO really gets worse with 4 frames here.",
+        "B": "Correct: 9, 10 and 6, with the anomaly between 3 and 4 frames.",
+        "C": "8 is what LRU gives with 4 frames; this code never moves a page on a hit, so it is FIFO.",
+        "D": "The anomaly does not keep growing; with 5 frames most pages stay resident and faults fall to 6."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "With 3 frames, the string 6, 1, 6, 2 has been processed. The remaining string is 3, 6, 1, 5, 2. At the reference to 3, which page does each algorithm evict?",
+      "options": {
+        "A": "FIFO 6, LRU 2, OPT 1",
+        "B": "FIFO 1, LRU 6, OPT 2",
+        "C": "FIFO 6, LRU 1, OPT 2",
+        "D": "FIFO 6, LRU 1, OPT 6"
+      },
+      "answer": "C",
+      "explanation": "Frames hold 6, 1, 2, loaded in that order. FIFO evicts 6, loaded first (the hit on 6 does not change load order). LRU: last uses are 1 at step 2, 6 at step 3, 2 at step 4, so it evicts 1. OPT: after 3, the next uses are 6 one step later, 1 two steps later and 2 four steps later, so it evicts 2.",
+      "why": {
+        "A": "2 was used most recently, so LRU keeps it; and OPT evicts 2, needed farthest away, not 1.",
+        "B": "FIFO ignores the hit on 6, so 6 is still the oldest-loaded page, and 6 is not the LRU page.",
+        "C": "Correct: FIFO goes by load order, LRU by last use, OPT by next use.",
+        "D": "6 is needed again right after 3, so OPT would never evict it."
+      },
+      "topic": "Virtual memory and page replacement"
+    },
+    {
+      "id": "s08-pt3-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Shells usually call fork() and then exec() at once in the child. Why is copy-on-write especially valuable for this pattern?",
+      "options": {
+        "A": "exec() needs the parent's pages to be writable before it can load a program",
+        "B": "COW lets exec() load the new program without causing any page faults",
+        "C": "Without COW, exec() would fail because the child would have no page table",
+        "D": "exec() discards the copied pages, so COW skips copying that would be wasted"
+      },
+      "answer": "D",
+      "explanation": "exec() replaces the child's whole address space with a new program. Without COW, fork() would first copy every page of the parent, only for exec() to throw them all away a moment later. With COW the child shares the parent's pages until it writes, and since it calls exec() almost immediately, hardly any page is ever copied.",
+      "why": {
+        "A": "exec() builds a new address space; it does not need write access to the parent's pages.",
+        "B": "The new program is still loaded by demand paging, so it still takes page faults.",
+        "C": "Without COW the child gets a full copy and its own page table; exec() works, just after slow copying.",
+        "D": "Correct: copying pages that exec() throws away straight after is pure waste, and COW avoids it."
+      },
+      "topic": "Virtual memory and page replacement"
+    }
+  ]
+}

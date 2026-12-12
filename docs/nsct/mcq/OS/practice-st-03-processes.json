@@ -1,0 +1,1486 @@
+{
+  "course": "OS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s03-pt1-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Ayesha double-clicks the same text-editor icon three times and gets three separate editor windows, each editing a different file. How many programs and how many processes are involved?",
+      "options": {
+        "A": "1 program and 3 processes",
+        "B": "3 programs and 3 processes",
+        "C": "1 program and 1 process",
+        "D": "3 programs and 1 process"
+      },
+      "answer": "A",
+      "explanation": "The editor's executable file on disk is one program. Every time it is started, the OS creates a new process with its own PID, PCB, stack, heap and state. Three launches of one file give 1 program and 3 processes, just like opening Chrome twice gives two Chrome processes.",
+      "why": {
+        "A": "Correct: one file on disk, three running instances of it.",
+        "B": "Three launches do not create three program files; the same executable is reused.",
+        "C": "Each launch is a separate process with its own PID, not one shared process.",
+        "D": "This reverses the idea: one program can give many processes, not the other way round."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which statement best captures the difference between a program and a process?",
+      "options": {
+        "A": "A program runs in user mode; a process is its copy running in the kernel",
+        "B": "A program is a passive file; a process is a program in execution",
+        "C": "A program is the source code; a process is the compiled executable file",
+        "D": "A program has a PID and a PCB; a process is only its stored instructions"
+      },
+      "answer": "B",
+      "explanation": "A program is passive: it is just instructions stored in a file, like a recipe in a book. A process is active: it is the program being executed, with a program counter, registers, a stack, a heap, open files and a state. The PID and PCB belong to the process, not to the file.",
+      "why": {
+        "A": "User mode and kernel mode are CPU privilege levels; both apply to running processes.",
+        "B": "Correct: passive file versus active execution with its own state.",
+        "C": "Source code and executable are both files on disk, so both are still programs.",
+        "D": "This swaps the two: the PID and PCB belong to the running process, not the file."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In this C program, in which part of the process's memory does the int block that p points to live?",
+      "code": "int g = 10;\n\nint main(void) {\n    int local = 5;\n    int *p = malloc(sizeof(int));\n    *p = g + local;\n    free(p);\n    return 0;\n}",
+      "lang": "c",
+      "options": {
+        "A": "Stack",
+        "B": "Data section",
+        "C": "Heap",
+        "D": "Text section"
+      },
+      "answer": "C",
+      "explanation": "malloc() takes memory from the heap, the region for dynamic memory that grows upward. The pointer variable p itself is a local variable, so p (the 8-byte address) is on the stack, but the int block it points to is on the heap. The global g is in the data section and the instructions of main are in the text section.",
+      "why": {
+        "A": "The stack holds p itself and local, but not the block that malloc() returns.",
+        "B": "The data section holds globals and statics such as g, not malloc() blocks.",
+        "C": "Correct: memory returned by malloc() comes from the heap.",
+        "D": "The text section holds the machine instructions of the program, not data."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A C function calls itself forever with no base case, and the program crashes with a stack overflow after many thousands of calls. Which part of the process's memory ran out, and why that part?",
+      "options": {
+        "A": "The heap, because each call allocates a new block for its local variables",
+        "B": "The data section, because each call adds another global copy of the function",
+        "C": "The text section, because each call adds one more copy of the function's code",
+        "D": "The stack, because each call pushes a frame with locals and a return address"
+      },
+      "answer": "D",
+      "explanation": "Every function call pushes a stack frame holding its parameters, local variables and return address, and the frame is popped only when the call returns. With no base case no call ever returns, so frames pile up until the stack (usually about 8 MB on Linux) is full. The code of the function exists once in the text section no matter how many calls are active.",
+      "why": {
+        "A": "Local variables live in stack frames; the heap is used only by malloc/new.",
+        "B": "Globals are created once at load time; calls do not add new globals.",
+        "C": "The function's instructions are stored once and shared by every call.",
+        "D": "Correct: unreturned calls keep pushing stack frames until the stack is full."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "When the OS stops a process to run another one, which item must it save in that process's PCB so the process can later continue from the exact instruction where it stopped?",
+      "options": {
+        "A": "The program counter",
+        "B": "The parent's process ID",
+        "C": "The CPU time used so far",
+        "D": "The list of open files"
+      },
+      "answer": "A",
+      "explanation": "The program counter (PC) holds the address of the next instruction to execute. If it were not saved, the process could not resume where it left off. The OS saves the PC together with the other CPU registers into the PCB, and loads them back when the process is dispatched again.",
+      "why": {
+        "A": "Correct: the saved PC tells the CPU which instruction comes next.",
+        "B": "The parent's PID is stored in the PCB but says nothing about where to resume.",
+        "C": "Accounting information records CPU time used; it cannot restart execution.",
+        "D": "Open files are part of I/O status; they do not mark the next instruction."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which of these is NOT normally kept in a process's PCB?",
+      "options": {
+        "A": "The process state",
+        "B": "The program's source code",
+        "C": "The saved CPU registers",
+        "D": "Memory-management information such as page tables"
+      },
+      "answer": "B",
+      "explanation": "The PCB is the OS's record about a process: PID, state, program counter, CPU registers, scheduling information, memory-management information, accounting information and I/O status. The source code is not part of a running process at all; only the compiled instructions are in memory, in the text section.",
+      "why": {
+        "A": "The state (New, Ready, Running, Waiting, Terminated) is a core PCB field.",
+        "B": "Correct: source code is not part of the process or its PCB.",
+        "C": "Registers are saved in the PCB at every context switch.",
+        "D": "Page tables or base/limit values are the PCB's memory-management information."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A running process calls scanf() and the user has not typed anything yet. Into which state does the OS move the process?",
+      "options": {
+        "A": "Ready",
+        "B": "Running, polling until a key arrives",
+        "C": "Waiting (blocked)",
+        "D": "Terminated"
+      },
+      "answer": "C",
+      "explanation": "The process cannot continue until an event (keyboard input) happens, so the OS moves it from Running to Waiting and gives the CPU to another process. When the key arrives, the process moves to Ready, not straight back to Running.",
+      "why": {
+        "A": "Ready means it could use the CPU right now; this process cannot until input arrives.",
+        "B": "Keeping it Running would waste the CPU; the OS blocks it instead of polling.",
+        "C": "Correct: it waits for an I/O event, so it is blocked.",
+        "D": "Waiting for input is not finishing; the process has not called exit()."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Process P is in the Waiting state for a disk read. The disk controller signals that the read is complete. What happens to P next?",
+      "options": {
+        "A": "It moves straight to Running at once",
+        "B": "It moves to New and is admitted again",
+        "C": "It stays Waiting until its quantum ends",
+        "D": "It moves to Ready and waits to be dispatched"
+      },
+      "answer": "D",
+      "explanation": "When the I/O completes, the interrupt handler moves P from Waiting to Ready. Another process may be using the CPU, so P must wait in the ready queue until the short-term scheduler dispatches it. Waiting to Running directly is not a transition in the state diagram.",
+      "why": {
+        "A": "Waiting never goes directly to Running; the CPU may be busy with another process.",
+        "B": "New is only for a process being created; P already exists.",
+        "C": "A time quantum applies only while running; a waiting process uses no quantum.",
+        "D": "Correct: I/O completion means Waiting to Ready."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A running process uses up its time slice and the timer interrupt fires. Which state transition happens to that process?",
+      "options": {
+        "A": "Running to Ready",
+        "B": "Running to Waiting",
+        "C": "Running to Terminated",
+        "D": "Ready to Waiting"
+      },
+      "answer": "A",
+      "explanation": "A timer interrupt is preemption: the process could still run but its turn is over. It is not waiting for any event, so it goes back to Ready and joins the ready queue. Running to Waiting happens only when the process itself asks for I/O or waits for an event.",
+      "why": {
+        "A": "Correct: preemption sends the process back to the ready queue.",
+        "B": "Waiting is for processes that need an event such as I/O, not for a used-up slice.",
+        "C": "The process has not finished; it is only paused until its next turn.",
+        "D": "The process was Running, not Ready, and Ready to Waiting is never a transition."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which scheduler decides which jobs waiting on disk are admitted into memory, and so controls the degree of multiprogramming?",
+      "options": {
+        "A": "The short-term (CPU) scheduler",
+        "B": "The long-term (job) scheduler",
+        "C": "The medium-term scheduler (swapper)",
+        "D": "The dispatcher"
+      },
+      "answer": "B",
+      "explanation": "The long-term scheduler (job scheduler) performs the New to Ready admission: it chooses which jobs enter memory, so it sets how many processes are in memory at once (the degree of multiprogramming). It runs rarely, every few seconds or minutes. The short-term scheduler picks the next ready process for the CPU every few milliseconds.",
+      "why": {
+        "A": "The CPU scheduler picks among processes already in memory; it does not admit jobs.",
+        "B": "Correct: admission into memory is the job scheduler's role.",
+        "C": "The swapper moves processes already admitted out of and back into memory.",
+        "D": "The dispatcher only hands the CPU to the process the short-term scheduler chose."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "During a context switch from process A to process B, in which order does the OS work with the PCBs?",
+      "options": {
+        "A": "Load B's registers from B's PCB, then save A's registers into A's PCB",
+        "B": "Save A's registers into B's PCB, then load B's state from A's PCB",
+        "C": "Save A's registers and PC into A's PCB, then load B's from B's PCB",
+        "D": "Copy A's whole memory into B's PCB, then start B from its first line"
+      },
+      "answer": "C",
+      "explanation": "The CPU registers still hold A's values, so they must be saved first, into A's own PCB. Only then can the CPU registers be overwritten with B's saved values from B's PCB. Loading first would destroy A's state. Memory itself is not copied; each process keeps its own memory.",
+      "why": {
+        "A": "Loading B first overwrites A's registers before they are saved.",
+        "B": "Each process's state goes in its own PCB; mixing PCBs would lose both states.",
+        "C": "Correct: save the old state first, then load the new one.",
+        "D": "A context switch saves registers, not memory, and B resumes where it stopped."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-12",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Why is context-switch time described as pure overhead?",
+      "options": {
+        "A": "The switch runs in user mode, so it is slower than normal kernel code",
+        "B": "The switch copies the full memory image of both processes to disk",
+        "C": "The CPU is powered down for the length of the switch to save energy",
+        "D": "No user process does useful work while the CPU saves and loads state"
+      },
+      "answer": "D",
+      "explanation": "While the OS saves A's registers and loads B's, the CPU is busy with bookkeeping, not with any program's own work. That time is wasted from the users' point of view. How long it takes depends on the hardware (for example, how many registers must be saved), but it is never useful work.",
+      "why": {
+        "A": "Context switching is done by the kernel in kernel mode, not in user mode.",
+        "B": "A switch saves registers into the PCB; swapping memory to disk is a different job.",
+        "C": "The CPU stays fully powered and busy during the switch; it is just doing bookkeeping.",
+        "D": "Correct: the switch itself produces no user work."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A C program calls fork() and stores the result in pid. In one of the two processes, pid is 0. What does that tell you?",
+      "options": {
+        "A": "This is the child process",
+        "B": "This is the parent process",
+        "C": "fork() failed and no child exists",
+        "D": "The child has already terminated"
+      },
+      "answer": "A",
+      "explanation": "fork() returns twice: once in the parent and once in the new child. The child gets 0, and the parent gets the child's PID (a positive number). A return of -1 means failure. So pid == 0 identifies the child.",
+      "why": {
+        "A": "Correct: fork() returns 0 in the child.",
+        "B": "The parent receives the child's PID, which is a positive number.",
+        "C": "Failure is signalled by -1, not 0.",
+        "D": "fork() returning 0 says nothing about termination; the child is running that line."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In a C program, fork() returns -1. What does this mean?",
+      "options": {
+        "A": "A child was created and its PID is -1",
+        "B": "The call failed and no child process was created",
+        "C": "The child was created but has already exited",
+        "D": "The calling process has become the child"
+      },
+      "answer": "B",
+      "explanation": "-1 is the error return of fork(), for example when the process limit is reached or memory is short. In that case only the original process exists and errno says why. Real PIDs are always positive.",
+      "why": {
+        "A": "PIDs are positive; -1 is the error value, not an ID.",
+        "B": "Correct: -1 means failure, so only the caller exists.",
+        "C": "Even if a child exits quickly, the parent still gets its positive PID.",
+        "D": "The caller is always the parent; a child would see the return value 0."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C program print on Linux? (Assume the echo command is on the PATH.)",
+      "code": "printf(\"start\\n\");\nfflush(stdout);\nexeclp(\"echo\", \"echo\", \"hello\", NULL);\nprintf(\"end\\n\");",
+      "lang": "c",
+      "options": {
+        "A": "start, then hello, then end",
+        "B": "start, then end",
+        "C": "start, then hello",
+        "D": "hello, then end"
+      },
+      "answer": "C",
+      "explanation": "start is printed and flushed. A successful execlp() replaces the whole process image (code, data, heap, stack) with the echo program, which prints hello and exits. The old code is gone, so the printf of end never runs. exec only returns if it fails.",
+      "why": {
+        "A": "exec is not a function call that returns; the old program's code no longer exists.",
+        "B": "echo really runs and prints hello; exec succeeded because echo is on the PATH.",
+        "C": "Correct: exec replaces the program, so nothing after it runs.",
+        "D": "start was printed and flushed before exec, so it appears first."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A child process has called exit(), but its parent has not yet called wait(). The child still has an entry in the process table. What is this child called?",
+      "options": {
+        "A": "An orphan process",
+        "B": "A daemon process",
+        "C": "A blocked process",
+        "D": "A zombie process"
+      },
+      "answer": "D",
+      "explanation": "A terminated child keeps its process-table entry (PID and exit status) until the parent collects it with wait(). Until then it is a zombie: dead, but not yet reaped. ps shows it with state Z.",
+      "why": {
+        "A": "An orphan is a child still running after its parent has died; here the child is dead.",
+        "B": "A daemon is a live background service process, not a dead one.",
+        "C": "A blocked process is alive and waiting for an event; this child has already exited.",
+        "D": "Correct: finished but not yet reaped by wait() is a zombie."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A parent process terminates while its child is still running. On a classic UNIX system, what happens to the child?",
+      "options": {
+        "A": "It becomes an orphan and is adopted by init (PID 1)",
+        "B": "It is killed at once together with its parent",
+        "C": "It becomes a zombie until the system reboots",
+        "D": "It takes over its parent's PID and keeps running"
+      },
+      "answer": "A",
+      "explanation": "The child keeps running; it is now an orphan. UNIX re-parents it to init (PID 1), which regularly calls wait(), so when the orphan finishes it is reaped and does not stay a zombie.",
+      "why": {
+        "A": "Correct: the orphan is re-parented to init, which later reaps it.",
+        "B": "Children are not killed automatically when a parent exits normally.",
+        "C": "Zombies are dead processes; this child is still running, and init reaps it later.",
+        "D": "A process keeps its own PID for its whole life; PIDs are never inherited."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Two processes on the same machine must exchange large video frames many times per second, and the programmers are willing to add their own locking. Which IPC method fits best?",
+      "options": {
+        "A": "Message passing through the kernel",
+        "B": "Shared memory",
+        "C": "Signals",
+        "D": "An ordinary file on disk"
+      },
+      "answer": "B",
+      "explanation": "With shared memory, both processes map the same region, so a frame written by one is instantly visible to the other with no copying through the kernel. That makes it the fastest IPC for big, frequent data. The cost is that the programmer must synchronise access, which the stem says they will do.",
+      "why": {
+        "A": "Message passing copies every frame through the kernel, which is slower for large data.",
+        "B": "Correct: shared memory avoids kernel copies and is fastest for big data.",
+        "C": "Signals carry only a signal number, not megabytes of frame data.",
+        "D": "Writing and reading a disk file each time is far slower than memory."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "In the shell command ls | grep txt, which way does the data flow through the pipe?",
+      "options": {
+        "A": "From grep's output into ls's input",
+        "B": "Both ways, like a two-way socket",
+        "C": "From ls's output into grep's input",
+        "D": "Through a file that ls writes to disk"
+      },
+      "answer": "C",
+      "explanation": "An ordinary pipe is a one-way channel with a write end and a read end. The shell connects ls's standard output to the write end and grep's standard input to the read end. So the list of names flows left to right, and grep keeps the lines containing txt.",
+      "why": {
+        "A": "This reverses the direction; data flows left to right in a shell pipe.",
+        "B": "An ordinary pipe is one-way (half duplex); two-way needs two pipes or a socket.",
+        "C": "Correct: left command writes, right command reads.",
+        "D": "A pipe is a kernel buffer in memory; no file is written to disk."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which of these processes is the best example of an I/O-bound process?",
+      "options": {
+        "A": "A program rendering a 4K video file",
+        "B": "A program finding primes up to 10^9",
+        "C": "A large matrix multiplication job",
+        "D": "A text editor waiting for keystrokes"
+      },
+      "answer": "D",
+      "explanation": "An I/O-bound process spends most of its time waiting for I/O and uses the CPU only in short bursts. A text editor does a tiny amount of work per keystroke and then waits for the next one. Rendering, prime searching and matrix multiplication are long computations, so they are CPU-bound.",
+      "why": {
+        "A": "Video rendering does heavy computation in long CPU bursts, so it is CPU-bound.",
+        "B": "Searching for primes is pure computation with almost no I/O.",
+        "C": "Matrix multiplication keeps the CPU busy with arithmetic for long periods.",
+        "D": "Correct: short CPU bursts between long waits for input."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "How many processes exist in total, including the original, after this C code runs on Linux?",
+      "code": "fork();\nfork();\nfork();",
+      "lang": "c",
+      "options": {
+        "A": "8",
+        "B": "3",
+        "C": "4",
+        "D": "6"
+      },
+      "answer": "A",
+      "explanation": "Every fork() doubles the number of processes, because every existing process runs the next line. After the first fork: 2 processes. After the second: 4. After the third: 8. In general n unconditional forks give 2^n processes, of which 2^n - 1 are children.",
+      "why": {
+        "A": "Correct: 2^3 = 8 processes.",
+        "B": "3 counts the fork() calls, but each call runs in every existing process.",
+        "C": "4 is 2^2, the count after only two forks.",
+        "D": "6 adds 2 per fork instead of doubling the number of processes each time."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "How many NEW (child) processes does this C code create on Linux?",
+      "code": "for (int i = 0; i < 4; i++)\n    fork();",
+      "lang": "c",
+      "options": {
+        "A": "16",
+        "B": "15",
+        "C": "4",
+        "D": "8"
+      },
+      "answer": "B",
+      "explanation": "Each child continues the loop from the same i as its parent, so every pass doubles the processes: 2, 4, 8, 16. The total is 2^4 = 16, but the question asks for new processes only, so subtract the original: 16 - 1 = 15.",
+      "why": {
+        "A": "16 is the total including the original process, not the number of children.",
+        "B": "Correct: 2^4 - 1 = 15 children.",
+        "C": "4 assumes only the original process runs the loop; children also keep forking.",
+        "D": "8 is 2^3, which forgets one pass of the loop."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "How many processes exist in total, including the original, after this C statement runs on Linux?",
+      "code": "if (fork() == 0)\n    fork();",
+      "lang": "c",
+      "options": {
+        "A": "4",
+        "B": "2",
+        "C": "3",
+        "D": "6"
+      },
+      "answer": "C",
+      "explanation": "The first fork() makes a parent P and child C. In P, fork() returned C's PID, so the condition is false and P does nothing more. In C, fork() returned 0, so C calls fork() again and makes a grandchild G. Total: P, C and G = 3.",
+      "why": {
+        "A": "4 would need both processes to fork again, but the parent's condition is false.",
+        "B": "2 ignores the second fork(), which the child does run.",
+        "C": "Correct: parent, child and grandchild.",
+        "D": "6 treats the code as if every process kept doubling, which the if prevents."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C program print on Linux?",
+      "code": "int x = 5;\npid_t pid = fork();\nif (pid == 0) {\n    x = x + 10;\n    printf(\"child %d\\n\", x);\n    exit(0);\n}\nwait(NULL);\nprintf(\"parent %d\\n\", x);",
+      "lang": "c",
+      "options": {
+        "A": "child 15, then parent 15",
+        "B": "parent 5, then child 15",
+        "C": "child 10, then parent 5",
+        "D": "child 15, then parent 5"
+      },
+      "answer": "D",
+      "explanation": "After fork() the child has its own copy of x. The child changes its copy to 15, prints child 15 and exits. The parent's x is still 5. Because the parent calls wait(NULL) before printing, its line always comes after the child's line.",
+      "why": {
+        "A": "The child changed only its own copy; the parent's x stays 5.",
+        "B": "wait(NULL) makes the parent print only after the child has finished.",
+        "C": "The child adds 10 to 5, giving 15, not 10.",
+        "D": "Correct: separate copies of x, and wait() fixes the order."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Process P is running. It asks to read a file, the read completes, the scheduler picks P again, and then P's time slice expires. Which sequence of states does P pass through?",
+      "options": {
+        "A": "Running, Waiting, Ready, Running, Ready",
+        "B": "Running, Waiting, Running, Ready, Running",
+        "C": "Running, Ready, Waiting, Running, Ready",
+        "D": "Running, Waiting, Ready, Running, Waiting"
+      },
+      "answer": "A",
+      "explanation": "Step by step: the read request blocks P (Running to Waiting). Completion of the read makes it Ready (never directly Running). The dispatcher picks it (Ready to Running). The timer interrupt preempts it (Running to Ready). So: Running, Waiting, Ready, Running, Ready.",
+      "why": {
+        "A": "Correct: each event matches exactly one legal transition.",
+        "B": "Waiting to Running directly is not allowed; I/O completion leads to Ready.",
+        "C": "Requesting I/O blocks a running process; it does not first become Ready.",
+        "D": "An expired time slice is preemption, which leads to Ready, not Waiting."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In the five-state process model, which of these transitions can never happen directly?",
+      "options": {
+        "A": "Running to Waiting",
+        "B": "Ready to Waiting",
+        "C": "Waiting to Ready",
+        "D": "Running to Ready"
+      },
+      "answer": "B",
+      "explanation": "A process can only ask for I/O or wait for an event while it is executing instructions, that is, while it is Running. A Ready process is not executing, so it cannot block itself: Ready to Waiting is impossible. The other three are standard transitions: I/O request, I/O completion and preemption.",
+      "why": {
+        "A": "Running to Waiting is the normal result of an I/O request.",
+        "B": "Correct: only a running process can request I/O and block.",
+        "C": "Waiting to Ready is the normal result of I/O completion.",
+        "D": "Running to Ready is the normal result of a timer interrupt or preemption."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Every time slice is 10 ms and every context switch costs 1 ms. If each process always uses its full slice, what fraction of CPU time does useful work?",
+      "options": {
+        "A": "Exactly 90.0%",
+        "B": "About 99.0%",
+        "C": "About 90.9%",
+        "D": "About 9.1%"
+      },
+      "answer": "C",
+      "explanation": "Each cycle is 10 ms of useful work plus 1 ms of switching, so one cycle is 11 ms. Useful fraction = 10 / 11 = 0.909, about 90.9%. The other 1 / 11 (about 9.1%) is overhead.",
+      "why": {
+        "A": "90% treats the 1 ms as part of the 10 ms slice (1 - 1/10); the cycle is really 11 ms.",
+        "B": "99% would need the switch to cost 0.1 ms, not 1 ms.",
+        "C": "Correct: 10 / (10 + 1) = 90.9%.",
+        "D": "9.1% is the overhead share, not the useful share."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A short-term scheduler takes 5 ms to choose a process, and each chosen process then runs for 45 ms before the scheduler runs again. What percentage of CPU time is spent just on scheduling?",
+      "options": {
+        "A": "About 11.1%",
+        "B": "90%",
+        "C": "5%",
+        "D": "10%"
+      },
+      "answer": "D",
+      "explanation": "One cycle is 5 ms deciding plus 45 ms running = 50 ms. Scheduling share = 5 / 50 = 0.10 = 10%. This is why the short-term scheduler must be very fast: it runs so often that even a few milliseconds per decision wastes a noticeable share of the CPU.",
+      "why": {
+        "A": "11.1% divides 5 by 45 only and forgets that the cycle includes the 5 ms itself.",
+        "B": "90% is the useful share (45 / 50), not the scheduling share.",
+        "C": "5% treats the 5 ms as if the cycle were 100 ms long.",
+        "D": "Correct: 5 / (5 + 45) = 10%."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C program print on Linux?",
+      "code": "int fd[2];\npipe(fd);\nif (fork() == 0) {\n    close(fd[1]);\n    char buf[20];\n    int n = read(fd[0], buf, sizeof buf - 1);\n    buf[n] = '\\0';\n    printf(\"child got %s (%d bytes)\\n\", buf, n);\n    exit(0);\n}\nclose(fd[0]);\nwrite(fd[1], \"ping\", 4);\nclose(fd[1]);\nwait(NULL);\nprintf(\"parent done\\n\");",
+      "lang": "c",
+      "options": {
+        "A": "child got ping (4 bytes), then parent done",
+        "B": "parent done, then child got ping (4 bytes)",
+        "C": "child got ping (5 bytes), then parent done",
+        "D": "child got  (0 bytes), then parent done"
+      },
+      "answer": "A",
+      "explanation": "pipe() makes a read end fd[0] and a write end fd[1], and fork() gives both ends to the child. The child's read() blocks until data arrives; the parent writes the 4 bytes p, i, n, g (no '\\0' is sent). So the child prints child got ping (4 bytes). The parent waits for the child before printing parent done.",
+      "why": {
+        "A": "Correct: 4 bytes arrive, and wait() puts parent done last.",
+        "B": "The parent's wait(NULL) blocks until the child has printed and exited.",
+        "C": "write(fd[1], \"ping\", 4) sends exactly 4 bytes; the '\\0' is not written.",
+        "D": "read() blocks until data arrives; it returns 0 only when all write ends are closed with no data."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C program has never called fork(), so it has no children. What does it print on Linux?",
+      "code": "printf(\"%d\\n\", (int) wait(NULL));",
+      "lang": "c",
+      "options": {
+        "A": "0",
+        "B": "-1",
+        "C": "1",
+        "D": "Nothing; it blocks forever"
+      },
+      "answer": "B",
+      "explanation": "wait() blocks only while the caller has at least one child that has not been reaped. With no children at all, it returns -1 at once and sets errno to ECHILD. On success it would return the PID of the child that ended, which is always positive.",
+      "why": {
+        "A": "0 is never returned by wait(); success returns a child's positive PID.",
+        "B": "Correct: no children means wait() fails at once with -1.",
+        "C": "1 is the PID of init, but wait() returns the PID of a child, and there is none.",
+        "D": "wait() blocks only if there is a living child to wait for; here there is none."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C program print on Linux?",
+      "code": "pid_t pid = fork();\nif (pid == 0)\n    exit(3);\nint status;\nwaitpid(pid, &status, 0);\nprintf(\"%d\\n\", WEXITSTATUS(status));",
+      "lang": "c",
+      "options": {
+        "A": "0",
+        "B": "768",
+        "C": "3",
+        "D": "The child's PID"
+      },
+      "answer": "C",
+      "explanation": "The child exits with status 3. waitpid() stores an encoded status word in status, and the macro WEXITSTATUS extracts the exit code from it, which is 3. On Linux the raw word for a normal exit with code 3 is 3 << 8 = 768, which is why the macro is needed.",
+      "why": {
+        "A": "0 would be a normal exit(0); the child passed 3.",
+        "B": "768 is the raw status word (3 << 8); WEXITSTATUS decodes it to 3.",
+        "C": "Correct: WEXITSTATUS gives back the value passed to exit().",
+        "D": "waitpid() returns the PID; the status variable holds the exit information."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C program print on Linux? (A comparison prints 1 when true and 0 when false.)",
+      "code": "pid_t me = getpid();\npid_t pid = fork();\nif (pid == 0) {\n    printf(\"%d\\n\", getppid() == me);\n    exit(0);\n}\nwait(NULL);\nprintf(\"%d\\n\", pid == getpid());",
+      "lang": "c",
+      "options": {
+        "A": "0, then 0",
+        "B": "1, then 1",
+        "C": "0, then 1",
+        "D": "1, then 0"
+      },
+      "answer": "D",
+      "explanation": "me was set before fork(), so the child's copy of me holds the parent's PID. The parent is still alive (it is waiting), so the child's getppid() equals me and prints 1. In the parent, pid holds the child's PID, which is different from the parent's own PID, so it prints 0. wait() makes the child's line come first.",
+      "why": {
+        "A": "The child's copy of me was taken before fork(), so it holds the parent's PID, not the child's.",
+        "B": "In the parent, fork() returned the child's PID, which never equals the parent's own PID.",
+        "C": "Both comparisons are reversed; trace which process holds which PID.",
+        "D": "Correct: the child's me is the parent's PID, and pid in the parent is the child's PID."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which of these jobs is NOT done by the dispatcher?",
+      "options": {
+        "A": "Choosing which ready process should run next",
+        "B": "Switching context to the chosen process",
+        "C": "Switching the CPU back to user mode",
+        "D": "Jumping to the right place in the user program"
+      },
+      "answer": "A",
+      "explanation": "The short-term (CPU) scheduler makes the decision: which ready process runs next. The dispatcher carries out that decision: it does the context switch, switches to user mode and jumps to the saved location in the chosen program. The time this takes is the dispatch latency.",
+      "why": {
+        "A": "Correct: the choice is made by the short-term scheduler, not the dispatcher.",
+        "B": "Doing the context switch is the dispatcher's first job.",
+        "C": "The dispatcher returns the CPU to user mode before the process runs.",
+        "D": "The dispatcher finishes by jumping to the saved program counter of the process."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A 4-core machine has 20 processes in memory, none being created or terminated, and 6 of them are waiting for disk I/O. What is the smallest number of processes that can be in the Ready state at that moment?",
+      "options": {
+        "A": "14",
+        "B": "10",
+        "C": "16",
+        "D": "0"
+      },
+      "answer": "B",
+      "explanation": "20 - 6 waiting = 14 processes that are either Running or Ready. Four cores means at most 4 can be Running at the same moment. So at least 14 - 4 = 10 must be Ready.",
+      "why": {
+        "A": "14 forgets that up to 4 of those processes can be running on the four cores.",
+        "B": "Correct: 14 non-waiting processes minus at most 4 running = 10.",
+        "C": "16 subtracts the 4 running from all 20 and forgets the 6 waiting processes.",
+        "D": "With only 4 cores, 14 runnable processes cannot all be running, so some must be Ready."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A process is in the Ready state. Where does the OS keep the value its program counter had when the process last stopped running?",
+      "options": {
+        "A": "In the CPU's program counter register",
+        "B": "On the process's own heap",
+        "C": "In the process's own PCB",
+        "D": "In the long-term scheduler's job queue"
+      },
+      "answer": "C",
+      "explanation": "When the process was switched out, the OS saved its program counter and other registers into its PCB. The CPU's PC register now holds the PC of whichever process is running. When this process is dispatched again, the saved PC is loaded back from its PCB.",
+      "why": {
+        "A": "The CPU's PC register belongs to whichever process is running now.",
+        "B": "The heap is user memory for malloc(); the kernel does not save registers there.",
+        "C": "Correct: saved CPU state lives in the PCB.",
+        "D": "The job queue holds jobs not yet admitted; a Ready process is already in memory."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A parent forks 5 children. Each child exits immediately. The parent has called wait() exactly twice so far and is still running. How many zombie processes does it have now?",
+      "options": {
+        "A": "5",
+        "B": "2",
+        "C": "0",
+        "D": "3"
+      },
+      "answer": "D",
+      "explanation": "All 5 children have terminated. Each successful wait() reaps one dead child and removes its process-table entry. Two waits reap 2, so 5 - 2 = 3 dead children are still unreaped: 3 zombies.",
+      "why": {
+        "A": "5 ignores the two children already reaped by wait().",
+        "B": "2 counts the reaped children, which are gone, not the zombies.",
+        "C": "Zombies remain until the parent reaps them or the parent itself exits.",
+        "D": "Correct: 5 dead children minus 2 reaped = 3 zombies."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Which statement about the output of this C code on Linux is true?",
+      "code": "pid_t pid = fork();\nif (pid == 0)\n    printf(\"C\\n\");\nelse\n    printf(\"P\\n\");",
+      "lang": "c",
+      "options": {
+        "A": "Both lines appear, but their order can change between runs",
+        "B": "P always comes first, because the parent was already running",
+        "C": "C always comes first, because a new child is run immediately",
+        "D": "Only P appears, because the child has no output stream of its own"
+      },
+      "answer": "A",
+      "explanation": "After fork() there are two independent processes, and the scheduler decides which runs first. With no wait() or other synchronisation, the order of P and C is not fixed. Both lines always appear, because the child inherits the parent's stdout. To force an order, the parent must call wait() before printing.",
+      "why": {
+        "A": "Correct: without wait(), the scheduler decides the order.",
+        "B": "Linux may run either process first; nothing in the code forces the parent first.",
+        "C": "Some systems run the child first, but it is not guaranteed and can change.",
+        "D": "The child inherits the parent's open files, including stdout, so C is printed."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Process A sends a message to process B using a blocking send over a link with zero buffer capacity. B has not yet called receive(). What happens to A?",
+      "options": {
+        "A": "A continues; the kernel keeps the message",
+        "B": "A blocks until B receives the message",
+        "C": "The message is dropped and send returns",
+        "D": "B is forced to run so it can receive it"
+      },
+      "answer": "B",
+      "explanation": "With zero capacity there is nowhere to store the message, so a blocking send must wait until the receiver takes it directly. This meeting point is called a rendezvous. Only with a bounded or unbounded buffer could A continue before B calls receive().",
+      "why": {
+        "A": "With zero capacity the kernel has no buffer in which to keep the message.",
+        "B": "Correct: zero capacity means sender and receiver must meet (rendezvous).",
+        "C": "A blocking send does not drop the message; it waits for delivery.",
+        "D": "send() does not force a scheduling decision for B; A simply waits."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "networking and operations",
+      "difficulty": "medium",
+      "stem": "A process on a laptop must exchange data with a process running on a server in another city. Which IPC mechanism fits?",
+      "options": {
+        "A": "An ordinary (anonymous) pipe",
+        "B": "Shared memory",
+        "C": "A socket",
+        "D": "A named pipe (FIFO)"
+      },
+      "answer": "C",
+      "explanation": "A socket is an endpoint identified by an IP address and port, so it works across a network between different machines. Pipes, named pipes and shared memory all depend on one kernel and one machine.",
+      "why": {
+        "A": "An ordinary pipe connects related processes (parent and child) on one machine.",
+        "B": "Shared memory needs both processes to map RAM on the same machine.",
+        "C": "Correct: sockets work across a network.",
+        "D": "A FIFO is a file-system name on one machine; it cannot cross the network."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python program print on Linux?",
+      "code": "import os\n\ndata = [1, 2]\npid = os.fork()\nif pid == 0:\n    data.append(3)\n    print(len(data), flush=True)\n    os._exit(0)\nos.waitpid(pid, 0)\nprint(len(data))",
+      "lang": "python",
+      "options": {
+        "A": "3, then 3",
+        "B": "2, then 3",
+        "C": "2, then 2",
+        "D": "3, then 2"
+      },
+      "answer": "D",
+      "explanation": "Python's os.fork() is the same system call as in C, so the child gets its own copy of the whole interpreter memory, including the list. The child appends to its copy (length 3) and prints 3. The parent's list is untouched (length 2). waitpid() makes the parent print after the child.",
+      "why": {
+        "A": "Python objects are not shared after fork(); each process has its own list.",
+        "B": "waitpid() forces the child's line first, and the child's list has 3 items.",
+        "C": "The child appended 3 to its list before printing, so it prints 3.",
+        "D": "Correct: the child changes only its own copy of the list."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "How many processes exist in total, including the original, after this C statement runs on Linux?",
+      "code": "if (fork() && fork())\n    fork();",
+      "lang": "c",
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "8",
+        "D": "3"
+      },
+      "answer": "A",
+      "explanation": "&& stops at the first false (0) value. Original P: the first fork() makes C1 and returns a PID (true) in P, so P calls the second fork(), making C2; it returns a PID (true) in P, so P runs the body and makes C3. C1 got 0 from the first fork, so && stops and C1 does nothing more. C2 got 0 from the second fork, so the condition is false and C2 skips the body. Total: P, C1, C2, C3 = 4.",
+      "why": {
+        "A": "Correct: only the original passes both tests, so it forks three times.",
+        "B": "5 assumes one of the children also reaches the body; both get 0 and stop.",
+        "C": "8 ignores short-circuiting and treats it as three unconditional forks.",
+        "D": "3 forgets the fork() in the body, which the original process runs."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "How many lines containing * does this C code print on Linux in total?",
+      "code": "for (int i = 0; i < 3; i++) {\n    fork();\n    printf(\"*\\n\");\n    fflush(stdout);\n}",
+      "lang": "c",
+      "options": {
+        "A": "8",
+        "B": "14",
+        "C": "24",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "Count the processes alive at each print. Pass 0: after fork() there are 2 processes, each prints once = 2 lines. Pass 1: 4 processes print = 4 lines. Pass 2: 8 processes print = 8 lines. Total 2 + 4 + 8 = 14. fflush() empties the buffer at once, so no line is copied into a later child.",
+      "why": {
+        "A": "8 counts only the processes alive at the end, but earlier passes printed too.",
+        "B": "Correct: 2 + 4 + 8 = 14.",
+        "C": "24 assumes each of the 8 final processes prints all 3 lines; fflush stops buffered lines from being copied.",
+        "D": "3 counts loop passes and ignores that every process prints in every pass."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C program print on Linux?",
+      "code": "int i;\nfor (i = 0; i < 3; i++) {\n    if (fork() != 0)\n        break;          /* parent leaves the loop; child carries on */\n}\nwait(NULL);\nprintf(\"%d\\n\", i);",
+      "lang": "c",
+      "options": {
+        "A": "0, 1, 2, 3 (one per line)",
+        "B": "0 only, on a single line",
+        "C": "3, 2, 1, 0 (one per line)",
+        "D": "3, 3, 3, 3 (one per line)"
+      },
+      "answer": "C",
+      "explanation": "This builds a chain: the original breaks with i = 0 after creating child 1; child 1 breaks with i = 1 after creating child 2; child 2 breaks with i = 2 after creating child 3; child 3 finishes the loop with i = 3 and has no child. Each process waits for its own child before printing, so the last one in the chain prints first: 3, then 2, 1 and finally 0 from the original.",
+      "why": {
+        "A": "This is the creation order, but each parent prints only after its child has finished.",
+        "B": "The children do not stop: each child continues the loop and keeps printing.",
+        "C": "Correct: a 4-process chain, printed from the deepest child upward.",
+        "D": "Each process has its own copy of i, frozen at the value where it left the loop."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C code print on Linux, whether stdout is a terminal or a file?",
+      "code": "printf(\"A\");\nfork();\nprintf(\"B\\n\");\nwait(NULL);",
+      "lang": "c",
+      "options": {
+        "A": "A once, then B on two lines",
+        "B": "AB on one line, then B alone",
+        "C": "B on each of two lines, no A",
+        "D": "AB on each of two lines"
+      },
+      "answer": "D",
+      "explanation": "printf(\"A\") puts A in the stdio buffer in user memory; with no newline and no fflush() it is not written yet. fork() copies the whole memory, including that buffer, so both processes hold A. Each then adds B and a newline and flushes, so each writes AB. Result: two lines of AB.",
+      "why": {
+        "A": "This assumes A was already written to the screen; it was still in the buffer at fork().",
+        "B": "The child gets a copy of the buffer holding A, so its line also starts with A.",
+        "C": "A is not lost; it is written when each process flushes its buffer.",
+        "D": "Correct: the unflushed A is copied into the child's buffer."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C program print on Linux?",
+      "code": "pid_t pid = fork();\nif (pid == 0)\n    exit(258);\nint status;\nwaitpid(pid, &status, 0);\nprintf(\"%d\\n\", WEXITSTATUS(status));",
+      "lang": "c",
+      "options": {
+        "A": "2",
+        "B": "258",
+        "C": "0",
+        "D": "255"
+      },
+      "answer": "A",
+      "explanation": "Only the low 8 bits of the exit value reach the parent, so the code is taken modulo 256. 258 = 256 + 2, so 258 & 0xFF = 2. That is why exit codes should stay in the range 0 to 255.",
+      "why": {
+        "A": "Correct: 258 mod 256 = 2.",
+        "B": "The exit status keeps only 8 bits, so 258 cannot be passed back whole.",
+        "C": "0 would be the result for exactly 256, not 258.",
+        "D": "Values are not clamped to the maximum 255; the extra bits are simply cut off."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C program print on Linux, given that no program named no_such_cmd_q7 exists?",
+      "code": "printf(\"A\\n\");\nfflush(stdout);\nif (execlp(\"no_such_cmd_q7\", \"no_such_cmd_q7\", NULL) == -1)\n    printf(\"B\\n\");\nprintf(\"C\\n\");",
+      "lang": "c",
+      "options": {
+        "A": "A only",
+        "B": "A, B, C (one per line)",
+        "C": "A, C (one per line)",
+        "D": "B, C (one per line)"
+      },
+      "answer": "B",
+      "explanation": "exec returns only when it fails. The program cannot be found, so execlp() returns -1 and the process keeps its old code. The condition is true, so B is printed, and then C. A was already printed before the exec attempt.",
+      "why": {
+        "A": "Nothing after exec runs only when exec succeeds; here it fails.",
+        "B": "Correct: a failed exec returns -1 and the old program continues.",
+        "C": "execlp() returned -1, so the if condition is true and B is printed.",
+        "D": "A was printed and flushed before the exec call, so it appears first."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A long-running server forks a child for each client. Children finish quickly, but after a week ps shows thousands of entries in state Z and the process table is nearly full. What is the right fix?",
+      "options": {
+        "A": "Make each child call exit() twice so its table entry is freed",
+        "B": "Send kill -9 to the Z entries regularly from a cron job",
+        "C": "Make the parent reap each child with waitpid(), e.g. on SIGCHLD",
+        "D": "Raise each child's priority so that it finishes sooner"
+      },
+      "answer": "C",
+      "explanation": "State Z means zombie: the children have exited but the parent never collected their exit status. Only the parent's wait()/waitpid() removes a zombie's entry. A SIGCHLD handler that loops on waitpid(-1, &s, WNOHANG) reaps every child as it ends. Killing a zombie does nothing, because it is already dead.",
+      "why": {
+        "A": "exit() is called once and never returns; the entry stays until the parent waits.",
+        "B": "A zombie is already dead, so signals, even SIGKILL, have no effect on it.",
+        "C": "Correct: zombies disappear only when the parent reaps them.",
+        "D": "The children already finish quickly; the problem is that nobody reaps them."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Context-switch cost is 0.5 ms. A designer shortens the time slice from 20 ms to 2 ms so that the system feels more responsive. How does the share of CPU time lost to switching change?",
+      "options": {
+        "A": "From 2.5% to 25%",
+        "B": "It stays at about 2.4%",
+        "C": "From 20% to about 2.4%",
+        "D": "From about 2.4% to 20%"
+      },
+      "answer": "D",
+      "explanation": "Overhead share = switch / (slice + switch). Before: 0.5 / 20.5 = 0.0244, about 2.4%. After: 0.5 / 2.5 = 0.20 = 20%. A shorter slice improves response time but multiplies the overhead, which is why the slice must stay much larger than the switch time.",
+      "why": {
+        "A": "Dividing by the slice alone (0.5/20, 0.5/2) forgets that the cycle includes the switch.",
+        "B": "The switch cost is fixed, so the more often it happens, the larger the share it takes.",
+        "C": "The direction is reversed: shorter slices mean more switches and more overhead.",
+        "D": "Correct: 0.5/20.5 is about 2.4% and 0.5/2.5 is 20%."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-09",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A batch system's long-term scheduler has admitted only CPU-bound jobs. Monitoring shows the CPU at 100% but the disks and printers idle most of the time. What change would improve overall throughput?",
+      "options": {
+        "A": "Admit a mix of I/O-bound and CPU-bound jobs",
+        "B": "Admit only I/O-bound jobs from now on",
+        "C": "Run the short-term scheduler less often",
+        "D": "Admit more CPU-bound jobs to raise the load"
+      },
+      "answer": "A",
+      "explanation": "With only CPU-bound jobs, the CPU is the bottleneck and the devices sit unused. The long-term scheduler should admit a balanced mix: while CPU-bound jobs compute, I/O-bound jobs keep the disks and printers busy, so more total work finishes per hour. Only I/O-bound jobs would just move the problem: the devices would be busy and the CPU idle.",
+      "why": {
+        "A": "Correct: a balanced mix keeps both the CPU and the devices busy.",
+        "B": "Only I/O-bound jobs would leave the CPU idle; the imbalance just flips.",
+        "C": "The short-term scheduler cannot fix a bad job mix; it only orders jobs already admitted.",
+        "D": "More CPU-bound jobs make the CPU queue longer while the devices stay idle."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Memory is overcommitted and the system spends most of its time moving pages in and out. Which scheduler's action directly reduces the load on memory, and how?",
+      "options": {
+        "A": "Short-term: it gives each process a longer CPU time slice",
+        "B": "Medium-term: it swaps some processes out of memory to disk",
+        "C": "Long-term: it swaps running processes out of memory to disk",
+        "D": "The dispatcher: it skips context switches until memory frees"
+      },
+      "answer": "B",
+      "explanation": "The medium-term scheduler (swapper) removes whole processes from memory to disk for a while and brings them back later. That lowers the degree of multiprogramming at once and frees frames for the rest. The long-term scheduler can only stop admitting new jobs; it does not swap out processes already in memory.",
+      "why": {
+        "A": "A longer time slice does not free any memory; every process still needs its pages.",
+        "B": "Correct: swapping out processes is the medium-term scheduler's job.",
+        "C": "The long-term scheduler admits new jobs; swapping out existing ones is the swapper's job.",
+        "D": "The dispatcher only performs context switches; it has no say over memory."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "How many processes exist in total after this C code runs on Linux, and how many children does the original process create directly?",
+      "code": "for (int i = 0; i < 3; i++) {\n    if (fork() == 0)\n        break;          /* child leaves the loop */\n}",
+      "lang": "c",
+      "options": {
+        "A": "8 in total; the original has 3 children",
+        "B": "4 in total; the original has 1 child",
+        "C": "4 in total; the original has 3 children",
+        "D": "8 in total; the original has 7 children"
+      },
+      "answer": "C",
+      "explanation": "This builds a fan. Each child gets 0 from fork() and breaks out at once, so children never fork. Only the original keeps looping and forks on i = 0, 1 and 2, making 3 direct children. Total: 1 + 3 = 4 processes.",
+      "why": {
+        "A": "8 would need the children to keep looping; the break stops them.",
+        "B": "One child would describe a chain, where the parent breaks and the child continues.",
+        "C": "Correct: a fan of 3 children around one parent.",
+        "D": "7 children is the 2^3 - 1 count for forks with no break at all."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A process with PID 4120 calls execlp() successfully to run /bin/ls. Which of these is still the same after the call?",
+      "options": {
+        "A": "The text section",
+        "B": "The heap contents",
+        "C": "The stack contents",
+        "D": "The PID, 4120"
+      },
+      "answer": "D",
+      "explanation": "exec does not create a new process. It loads a new program into the existing process: the text, data, heap and stack are replaced by those of ls. The process keeps its identity, so the PID stays 4120 (open files without close-on-exec also stay open).",
+      "why": {
+        "A": "The text section is replaced by the instructions of ls.",
+        "B": "The old heap is thrown away; ls starts with a fresh heap.",
+        "C": "A new stack is built for ls's main(), with its own arguments.",
+        "D": "Correct: exec keeps the same process, so the PID is unchanged."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "fork() appears to copy the parent's whole memory, yet on Linux a fork() followed at once by exec() is cheap even when the parent uses 2 GB. Why?",
+      "options": {
+        "A": "Pages are shared copy-on-write, so almost nothing is copied before exec",
+        "B": "fork() copies only the stack; the heap stays shared for good",
+        "C": "The compiler sees the exec() and removes the copy entirely",
+        "D": "The 2 GB are copied by DMA, so the CPU does not see the cost"
+      },
+      "answer": "A",
+      "explanation": "Modern kernels use copy-on-write: after fork() parent and child share the same physical pages marked read-only, and a page is copied only when one of them writes to it. The child calls exec() almost at once, which throws its address space away, so hardly any page is ever copied. Only page tables and the PCB are duplicated.",
+      "why": {
+        "A": "Correct: pages are copied lazily, only on a write.",
+        "B": "Logically the child gets its own copy of everything; nothing stays shared for writing.",
+        "C": "fork() and exec() are run-time system calls; the compiler does not remove them.",
+        "D": "Copying 2 GB by DMA would still take memory bandwidth and time; nothing is copied."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "Two processes communicate through a shared-memory buffer. Sometimes one process reads a record while the other is halfway through writing it, and gets a mix of old and new fields. What does this show?",
+      "options": {
+        "A": "Shared memory always goes through the kernel, which reorders writes",
+        "B": "Shared memory needs synchronisation that the programmer must add",
+        "C": "Message passing would fail the same way, since send() is not atomic",
+        "D": "The buffer is too small; a larger region would stop the mixing"
+      },
+      "answer": "B",
+      "explanation": "With shared memory, the kernel only sets up the region; after that, reads and writes are ordinary memory accesses with no protection. If nothing stops the reader during a write, it can see a half-updated record. The programmer must add synchronisation (semaphores, mutexes). Message passing avoids this because the kernel delivers each message whole.",
+      "why": {
+        "A": "After setup, shared-memory accesses do not go through the kernel at all.",
+        "B": "Correct: shared memory is fast but leaves synchronisation to the programmer.",
+        "C": "With message passing the kernel copies each message as a whole unit.",
+        "D": "Size has nothing to do with it; the problem is unsynchronised access."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Two unrelated programs, started separately from different terminals, need a pipe-like channel that they can both find by a name in the file system. Which mechanism fits?",
+      "options": {
+        "A": "An ordinary pipe made with pipe()",
+        "B": "A signal such as SIGUSR1",
+        "C": "A named pipe (FIFO)",
+        "D": "A shared parent made by fork()"
+      },
+      "answer": "C",
+      "explanation": "An ordinary pipe has no name; its two ends are file descriptors that only the creating process and its children (via fork) inherit. A named pipe (FIFO, made with mkfifo) appears as a file name, so any process with permission can open it, even unrelated ones.",
+      "why": {
+        "A": "An ordinary pipe's ends are inherited only by related processes.",
+        "B": "A signal carries only a number, not a stream of data.",
+        "C": "Correct: a FIFO has a file-system name that unrelated processes can open.",
+        "D": "The programs were started separately; fork() cannot make them related afterwards."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "On a single CPU, process P (running) calls read() on a slow disk, and the OS gives the CPU to process Q, which was ready. Which pair of transitions happens?",
+      "options": {
+        "A": "P: Running to Ready; Q: Ready to Running",
+        "B": "P: Running to Waiting; Q: Waiting to Running",
+        "C": "P: Running to Terminated; Q: New to Running",
+        "D": "P: Running to Waiting; Q: Ready to Running"
+      },
+      "answer": "D",
+      "explanation": "P cannot continue until the disk data arrives, so it blocks: Running to Waiting. The CPU is now free, and the dispatcher gives it to Q, which was in the ready queue: Ready to Running. Only one process is Running at a time on one CPU.",
+      "why": {
+        "A": "P is not preempted; it is waiting for an event, so it goes to Waiting.",
+        "B": "Q was Ready, and Waiting to Running directly is never allowed anyway.",
+        "C": "P has not finished, and a New process must be admitted to Ready first.",
+        "D": "Correct: P blocks on I/O and Q is dispatched."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Process X runs CPU bursts of about 2 ms and then waits about 40 ms for I/O. Process Y runs CPU bursts of about 300 ms between short I/O waits. Which description is right for a scheduler that wants both the CPU and the disk busy?",
+      "options": {
+        "A": "X is I/O-bound, Y is CPU-bound; running both together helps",
+        "B": "X is CPU-bound, Y is I/O-bound; running both together helps",
+        "C": "Both are I/O-bound, so the CPU will sit idle most of the time",
+        "D": "Both are CPU-bound, so the disk will stay busy most of the time"
+      },
+      "answer": "A",
+      "explanation": "X uses the CPU for 2 ms out of every 42 ms, under 5% of its time, so it is I/O-bound. Y uses the CPU in long 300 ms bursts, so it is CPU-bound. While Y computes, X's I/O keeps the disk busy, and X's short bursts fit between Y's turns, so the mix uses both resources well.",
+      "why": {
+        "A": "Correct: short bursts mean I/O-bound, long bursts mean CPU-bound.",
+        "B": "This swaps the two: short CPU bursts are the mark of an I/O-bound process.",
+        "C": "Y's 300 ms bursts make it CPU-bound, so the CPU is far from idle.",
+        "D": "X spends most of its time waiting for I/O, so it is not CPU-bound."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-18",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Process A tries to read a variable of process B by using B's address directly in its own code. Why does this not give A the value, and what should A use instead?",
+      "options": {
+        "A": "The address works in A too, but A must first call wait() on process B",
+        "B": "Each process has its own address space; A must use IPC such as a pipe",
+        "C": "B's variables live on its heap, so A must call malloc() to reach them",
+        "D": "Only a parent may read its child's memory, so A must first fork() B"
+      },
+      "answer": "B",
+      "explanation": "Each process has its own (virtual) address space. The same address number in A maps to A's own memory, not B's, and the OS stops A from touching B's memory. This isolation protects processes from each other, which is why they must use IPC (shared memory set up by the OS, pipes, message passing, sockets) to exchange data.",
+      "why": {
+        "A": "wait() only collects a child's exit status; it gives no access to memory.",
+        "B": "Correct: isolated address spaces mean data must be shared through IPC.",
+        "C": "malloc() allocates new memory in A's own heap; it cannot reach B's memory.",
+        "D": "A parent cannot read a child's memory either; after fork() they have separate copies."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "Which statement about the output of this C program on Linux is always true?",
+      "code": "for (int i = 0; i < 3; i++) {\n    if (fork() == 0) {\n        printf(\"child %d\\n\", i);\n        exit(0);\n    }\n}\nwhile (wait(NULL) > 0)\n    ;\nprintf(\"parent\\n\");",
+      "lang": "c",
+      "options": {
+        "A": "child 0, child 1, child 2, parent, always in exactly that order",
+        "B": "parent is printed first, and then the 3 child lines follow it",
+        "C": "parent is printed last, after the 3 child lines in any order",
+        "D": "parent and 7 child lines appear, all in an unpredictable order"
+      },
+      "answer": "C",
+      "explanation": "Each child prints one line and calls exit(), so children never loop or fork: 3 children, 3 child lines. The children run independently, so their lines can come in any order. The parent loops on wait() until it returns -1 (no children left), so parent is always printed after all three child lines.",
+      "why": {
+        "A": "The children are created in order, but the scheduler may run them in any order.",
+        "B": "The parent prints only after wait() has reaped all three children.",
+        "C": "Correct: wait() in a loop guarantees parent comes last; the children are unordered.",
+        "D": "exit(0) stops each child from forking, so there are 3 children, not 7."
+      },
+      "topic": "Processes and states"
+    },
+    {
+      "id": "s03-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A producer process uses non-blocking (asynchronous) send() into a mailbox that has spare buffer space. Which statement is correct?",
+      "options": {
+        "A": "The producer waits until a receiver takes the message (rendezvous)",
+        "B": "A mailbox links exactly one named sender to one named receiver",
+        "C": "Non-blocking send works only when the mailbox has zero capacity",
+        "D": "The producer continues at once; the message waits in the mailbox"
+      },
+      "answer": "D",
+      "explanation": "A non-blocking send hands the message to the mailbox and returns at once, so the producer keeps working. The message sits in the mailbox buffer until a receiver calls receive(). A mailbox is indirect communication: processes name the mailbox, not each other, and many processes may share one.",
+      "why": {
+        "A": "A rendezvous is the behaviour of blocking send with zero capacity.",
+        "B": "That is direct communication; a mailbox (indirect) can be shared by many processes.",
+        "C": "With zero capacity there is nowhere to keep the message, so the sender would have to block.",
+        "D": "Correct: asynchronous send returns immediately and the mailbox buffers the message."
+      },
+      "topic": "Processes and states"
+    }
+  ]
+}

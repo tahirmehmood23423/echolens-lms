@@ -1,0 +1,1488 @@
+{
+  "course": "OS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s01-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "Which statement best defines a deadlock among a set of processes?",
+      "options": {
+        "A": "Each process waits for an event that only another waiting process in the set can cause",
+        "B": "One low-priority process waits a long time while the other processes keep on running",
+        "C": "Processes keep changing state in reply to each other, but none of them finishes its work",
+        "D": "Several processes run so slowly that the CPU spends most of its time switching between them"
+      },
+      "answer": "A",
+      "explanation": "In a deadlock every process in the group is blocked, and the only thing that could unblock it (a release, a message) must come from another blocked member of the same group. Since nobody in the group can run, the event never happens and all of them wait forever.",
+      "why": {
+        "A": "Correct: everyone waits on someone else in the same blocked group, so no one can ever move.",
+        "B": "This is starvation: the others make progress, only one unlucky process keeps waiting.",
+        "C": "This is livelock: the processes are active and changing state, not blocked.",
+        "D": "Heavy context switching (or thrashing) slows work down, but the processes are not waiting on each other."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "Which of these is NOT one of the four Coffman conditions that must all hold for a deadlock to occur?",
+      "options": {
+        "A": "Hold and wait",
+        "B": "Starvation",
+        "C": "No preemption",
+        "D": "Circular wait"
+      },
+      "answer": "B",
+      "explanation": "The four necessary conditions are Mutual exclusion, Hold and wait, No preemption and Circular wait (M.H.N.C.). Starvation is a different problem: one process waits a very long time because others keep being served first. It is not a condition for deadlock.",
+      "why": {
+        "A": "Hold and wait is one of the four: a process keeps what it has while asking for more.",
+        "B": "Correct: starvation is a separate fairness problem, not one of the four conditions.",
+        "C": "No preemption is one of the four: a held resource cannot be forcibly taken away.",
+        "D": "Circular wait is one of the four: P1 waits for P2, ..., and Pn waits for P1."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "A process keeps the printer it already has while it waits to be given the scanner. Which Coffman condition does this describe?",
+      "options": {
+        "A": "Mutual exclusion",
+        "B": "No preemption",
+        "C": "Hold and wait",
+        "D": "Circular wait"
+      },
+      "answer": "C",
+      "explanation": "The process is holding one resource (the printer) and at the same time waiting for another (the scanner). That is exactly the Hold and wait condition. If it had to release the printer before asking for the scanner, this condition would be broken.",
+      "why": {
+        "A": "Mutual exclusion is about one user at a time per resource, not about holding while waiting.",
+        "B": "No preemption is about the OS being unable to take the printer away, which the scenario does not mention.",
+        "C": "Correct: it holds the printer while waiting for the scanner.",
+        "D": "Circular wait needs a closed chain of processes waiting on each other; only one process is described."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "The operating system cannot take a tape drive away from a process; the process has to give it up on its own. Which deadlock condition is this?",
+      "options": {
+        "A": "Mutual exclusion",
+        "B": "Hold and wait",
+        "C": "Circular wait",
+        "D": "No preemption"
+      },
+      "answer": "D",
+      "explanation": "No preemption means a resource can only be released voluntarily by the process holding it; the OS cannot snatch it back. A tape drive in the middle of a backup is a typical non-preemptible resource, because taking it away would ruin the half-written tape.",
+      "why": {
+        "A": "Mutual exclusion says only one process uses the drive at a time; it says nothing about taking it away.",
+        "B": "Hold and wait is about holding one resource while requesting another.",
+        "C": "Circular wait is a loop of waiting processes, not a rule about releasing a single resource.",
+        "D": "Correct: the OS cannot forcibly take the drive back."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-05",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "In a resource-allocation graph, what does an arrow drawn from process P2 to resource type R1 mean?",
+      "options": {
+        "A": "P2 has requested an instance of R1 and is waiting for it",
+        "B": "An instance of R1 is currently assigned to process P2",
+        "C": "P2 has just released its instance of R1 back to the system",
+        "D": "R1 is waiting for P2 to finish before it can be used"
+      },
+      "answer": "A",
+      "explanation": "Edge direction tells you the relationship. A request edge goes from the process to the resource (P -> R): the process wants it. An assignment edge goes from the resource to the process (R -> P): the resource has been given to that process. So P2 -> R1 is a pending request.",
+      "why": {
+        "A": "Correct: P -> R is a request edge.",
+        "B": "An assignment is drawn the other way, R1 -> P2.",
+        "C": "A release removes the assignment edge; it is not drawn as a new arrow.",
+        "D": "Resources do not wait; only processes wait, and the arrow starts at P2."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "A resource-allocation graph contains a cycle, and every resource type in that cycle has exactly one instance. What can you conclude?",
+      "options": {
+        "A": "A deadlock is possible but not certain",
+        "B": "The processes in the cycle are deadlocked",
+        "C": "The system is still in a safe state",
+        "D": "Only the first process in the cycle is blocked"
+      },
+      "answer": "B",
+      "explanation": "With single-instance resources, each resource in the cycle is held by the process before it and wanted by the process after it. No spare instance exists anywhere, so no process in the loop can ever get what it waits for. A cycle is then both necessary and sufficient for deadlock.",
+      "why": {
+        "A": "'Possible but not certain' is the rule for resources with several instances.",
+        "B": "Correct: with one instance per resource, a cycle means deadlock.",
+        "C": "A deadlocked state is never safe.",
+        "D": "Every process in the cycle is waiting; there is no 'first' process that is the only one stuck."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Resource type R2 has three instances, and the resource-allocation graph has a cycle that passes through R2. Which statement is correct?",
+      "options": {
+        "A": "A deadlock certainly exists among the processes in the cycle",
+        "B": "No deadlock can exist, since R2 has more than one instance",
+        "C": "A deadlock may exist, but the cycle alone does not prove it",
+        "D": "The graph is invalid, because a cycle needs single instances"
+      },
+      "answer": "C",
+      "explanation": "When a resource has several instances, another process outside the cycle may hold one of them. If that process can finish, it releases its instance and a process in the cycle can continue, breaking the loop. So a cycle is necessary for deadlock but not sufficient; you must check further (for example with the detection algorithm).",
+      "why": {
+        "A": "Certain deadlock from a cycle holds only when every resource in it has one instance.",
+        "B": "Multiple instances do not rule deadlock out; all instances could be held by blocked processes.",
+        "C": "Correct: with multiple instances a cycle means deadlock is possible, not certain.",
+        "D": "Cycles through multi-instance resources are perfectly valid graphs."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "For Banker's algorithm, process P3 has Max = (5, 3, 2) and Allocation = (2, 1, 0) for resource types A, B and C. What is P3's Need?",
+      "options": {
+        "A": "(7, 4, 2)",
+        "B": "(-3, -2, -2)",
+        "C": "(2, 1, 0)",
+        "D": "(3, 2, 2)"
+      },
+      "answer": "D",
+      "explanation": "Need is what the process may still ask for: Need = Max - Allocation, worked type by type. A: 5 - 2 = 3. B: 3 - 1 = 2. C: 2 - 0 = 2. So Need = (3, 2, 2).",
+      "why": {
+        "A": "(7, 4, 2) adds Max and Allocation instead of subtracting.",
+        "B": "(-3, -2, -2) subtracts the wrong way round (Allocation - Max).",
+        "C": "(2, 1, 0) is the Allocation, what P3 already holds, not what it still needs.",
+        "D": "Correct: (5-2, 3-1, 2-0) = (3, 2, 2)."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "algorithmic problem solving",
+      "difficulty": "easy",
+      "stem": "A system has 9 instances of A, 6 of B and 4 of C. Together the processes hold A = 6, B = 5 and C = 2. What is the Available vector?",
+      "options": {
+        "A": "(3, 1, 2)",
+        "B": "(15, 11, 6)",
+        "C": "(6, 5, 2)",
+        "D": "(9, 6, 4)"
+      },
+      "answer": "A",
+      "explanation": "Available = Total - (sum of all Allocation), type by type. A: 9 - 6 = 3. B: 6 - 5 = 1. C: 4 - 2 = 2. So Available = (3, 1, 2).",
+      "why": {
+        "A": "Correct: (9-6, 6-5, 4-2) = (3, 1, 2).",
+        "B": "(15, 11, 6) adds the held amounts to the totals instead of subtracting them.",
+        "C": "(6, 5, 2) is what is held, not what is still free.",
+        "D": "(9, 6, 4) is the total; it ignores the instances already allocated."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "Which statement about safe and unsafe states in deadlock avoidance is correct?",
+      "options": {
+        "A": "Every unsafe state is already a deadlock, so the OS must abort some process at once",
+        "B": "A safe state is never deadlocked, but an unsafe state only might lead to deadlock",
+        "C": "A safe state is any state in which at least one resource instance is still free",
+        "D": "Safe and unsafe states differ only in how many processes are running at the time"
+      },
+      "answer": "B",
+      "explanation": "A state is safe if some order (a safe sequence) lets every process finish even if each asks for its full Max. Then deadlock cannot happen. An unsafe state has no such guaranteed order, so deadlock may follow, but processes might release resources early and avoid it. Deadlocked states are a subset of unsafe states.",
+      "why": {
+        "A": "Unsafe is not the same as deadlocked; deadlock is only a subset of unsafe states.",
+        "B": "Correct: safe means no deadlock; unsafe means deadlock is possible, not certain.",
+        "C": "Free instances alone do not make a state safe; the remaining Needs must be satisfiable in some order.",
+        "D": "Safety depends on Available, Allocation and Need, not on how many processes are running."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "Why do general-purpose systems such as UNIX and Windows mostly use the ostrich approach to deadlock?",
+      "options": {
+        "A": "The kernel never lets two processes share any resource, so deadlock can never occur",
+        "B": "Banker's algorithm runs automatically in hardware, so the OS has nothing left to do",
+        "C": "Deadlocks are rare there, and preventing or avoiding them costs too much performance",
+        "D": "Every resource on these systems is preemptible, so deadlocks always clear themselves"
+      },
+      "answer": "C",
+      "explanation": "The ostrich approach ignores deadlock. Prevention restricts how programs request resources and avoidance needs every process to declare its maximum needs and adds a check to every request. For a desktop or server OS where deadlocks are rare, that cost is higher than the cost of the occasional restart, so the problem is left to users and applications.",
+      "why": {
+        "A": "These systems share many resources, so deadlock is possible; they simply do not guard against it.",
+        "B": "No hardware runs Banker's algorithm; the ostrich approach means no algorithm at all.",
+        "C": "Correct: it is a cost trade-off for a rare event.",
+        "D": "Many resources (locks, devices) are not preemptible, so deadlocks do not clear themselves."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "A rule says every process must request all the resources it will ever need before it starts running. Which deadlock condition does this rule break?",
+      "options": {
+        "A": "Circular wait",
+        "B": "No preemption",
+        "C": "Mutual exclusion",
+        "D": "Hold and wait"
+      },
+      "answer": "D",
+      "explanation": "If a process gets everything up front, it never holds some resources while waiting for others: either it holds nothing and waits, or it holds all it needs and runs. That removes Hold and wait. The cost is poor utilisation and possible starvation.",
+      "why": {
+        "A": "Circular wait is broken by numbering resources and requesting them in order.",
+        "B": "No preemption is broken by letting the OS take resources back.",
+        "C": "Mutual exclusion is broken by making resources sharable, which this rule does not do.",
+        "D": "Correct: a process never holds one resource while waiting for another."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "Making a resource sharable removes the mutual exclusion condition. For which resource is this approach NOT possible?",
+      "options": {
+        "A": "A printer that prints one whole job at a time",
+        "B": "A read-only file that many processes open at once",
+        "C": "The code pages of a shared library in memory",
+        "D": "A constant lookup table read by many threads"
+      },
+      "answer": "A",
+      "explanation": "Resources that are only read can be used by many processes at once, so no one ever waits for them. A printer is different: two jobs printing at the same time would mix their pages, so it must be used by one process at a time. Mutual exclusion cannot be removed for it.",
+      "why": {
+        "A": "Correct: a printer is inherently one-user-at-a-time.",
+        "B": "A read-only file can be shared safely; readers do not interfere with each other.",
+        "C": "Shared library code is read-only and is shared by many processes every day.",
+        "D": "A table that is only read can be shared safely by many threads."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "On a busy server, a low-priority batch job has waited three hours for the CPU because higher-priority jobs keep arriving and finishing. What is happening to the batch job?",
+      "options": {
+        "A": "Deadlock, because the batch job waits for a resource it cannot get",
+        "B": "Starvation, because other processes keep making progress ahead of it",
+        "C": "Circular wait, because the batch job and new jobs wait for each other",
+        "D": "Livelock, because the batch job keeps changing state without progress"
+      },
+      "answer": "B",
+      "explanation": "The other jobs are finishing, so the system as a whole is making progress; only the batch job is passed over again and again by an unfair (priority) policy. That is starvation. In a deadlock nobody in the group progresses, and there is a circular dependency. Aging (raising priority over time) fixes starvation.",
+      "why": {
+        "A": "Deadlock needs a group of processes all blocked on each other; here the others finish.",
+        "B": "Correct: others progress while one process is postponed indefinitely.",
+        "C": "The new jobs are not waiting for the batch job, so there is no circle.",
+        "D": "The batch job is simply waiting in the ready queue, not busily changing state."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "How is a wait-for graph built from a resource-allocation graph?",
+      "options": {
+        "A": "Remove the process nodes and draw Ri -> Rj when Ri is requested after Rj is held",
+        "B": "Keep all of the nodes but reverse every edge, so that the requests point to processes",
+        "C": "Remove the resource nodes and draw Pi -> Pj when Pi waits for a resource Pj holds",
+        "D": "Keep only the assignment edges and delete every request edge from the graph"
+      },
+      "answer": "C",
+      "explanation": "The pair of edges Pi -> R (request) and R -> Pj (assignment) collapses into one edge Pi -> Pj: Pi waits for Pj. Removing the resource nodes this way gives the wait-for graph. It is used to detect deadlock when every resource has one instance: a cycle in it means deadlock.",
+      "why": {
+        "A": "The graph keeps processes, not resources, because it shows who waits for whom.",
+        "B": "Reversing edges just swaps request and assignment meaning; it removes nothing.",
+        "C": "Correct: Pi -> R -> Pj becomes Pi -> Pj.",
+        "D": "Dropping request edges loses all the waiting information, so no cycle could be found."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-16",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "Which of these is a consumable resource rather than a reusable one?",
+      "options": {
+        "A": "A disk drive that several jobs use in turn",
+        "B": "A block of main memory given to a process",
+        "C": "A CPU core that runs one thread at a time",
+        "D": "A message passed between two processes"
+      },
+      "answer": "D",
+      "explanation": "A reusable resource is used and then released for someone else (CPU, memory, disk, printer). A consumable resource is created by one process and destroyed when another uses it: messages, signals and interrupts. Once a message is received, it is gone.",
+      "why": {
+        "A": "A disk drive is released after use and reused by the next job.",
+        "B": "Memory is returned when the process frees it and is then reused.",
+        "C": "A CPU core is shared over and over; it is the classic reusable resource.",
+        "D": "Correct: a message is produced, then consumed and destroyed."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "During recovery by resource preemption, the OS keeps choosing the same cheap process as the victim. What problem can this cause, and what is the usual fix?",
+      "options": {
+        "A": "Starvation of that process; add its number of rollbacks to the victim cost",
+        "B": "A new deadlock at once; abort every process in the cycle instead of only one",
+        "C": "Lost updates in the other processes; give the victim a higher priority",
+        "D": "Broken mutual exclusion; make the preempted resource sharable for it"
+      },
+      "answer": "A",
+      "explanation": "If victim selection uses only cost (work lost, resources held), the same process may be rolled back every time and never finish. That is starvation. The standard fix is to include the number of times it has already been rolled back in the cost, so it soon stops being the cheapest victim.",
+      "why": {
+        "A": "Correct: repeated victimisation starves the process; counting rollbacks fixes it.",
+        "B": "Picking a victim does not create a new deadlock; it breaks the existing one.",
+        "C": "Rolling back the victim does not corrupt other processes' data.",
+        "D": "Preemption takes the resource away; it does not make the resource sharable."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This Python code computes the Need matrix for Banker's algorithm. What does it print?",
+      "code": "max_ = [[6, 2, 3], [4, 4, 1]]\nalloc = [[1, 2, 0], [3, 1, 1]]\nneed = [[m - a for m, a in zip(mr, ar)] for mr, ar in zip(max_, alloc)]\nprint(need)",
+      "lang": "python",
+      "options": {
+        "A": "[[7, 4, 3], [7, 5, 2]]",
+        "B": "[[5, 0, 3], [1, 3, 0]]",
+        "C": "[[-5, 0, -3], [-1, -3, 0]]",
+        "D": "[[5, 1], [0, 3], [3, 0]]"
+      },
+      "answer": "B",
+      "explanation": "The outer zip pairs each Max row with the matching Allocation row; the inner zip pairs the values type by type and subtracts. Row 0: (6-1, 2-2, 3-0) = (5, 0, 3). Row 1: (4-3, 4-1, 1-1) = (1, 3, 0). The result keeps one row per process.",
+      "why": {
+        "A": "This adds Max and Allocation instead of subtracting.",
+        "B": "Correct: Need = Max - Allocation, row by row.",
+        "C": "This subtracts the wrong way round (Allocation - Max).",
+        "D": "This is the transposed matrix; the comprehension keeps one row per process."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-19",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "Which information must each process declare in advance for Banker's algorithm to work?",
+      "options": {
+        "A": "The exact order in which it will request and release every resource",
+        "B": "The total CPU time it will use from the start until it finishes",
+        "C": "The maximum number of instances of each resource type it may need",
+        "D": "The priority it should get when the OS chooses a deadlock victim"
+      },
+      "answer": "C",
+      "explanation": "Banker's algorithm computes Need = Max - Allocation and checks whether every process could still reach its Max in some order. Without the declared Max it cannot compute Need, so it cannot tell whether a state is safe. It does not need the request order, CPU time or priority.",
+      "why": {
+        "A": "Banker's works with any request order; it only needs the upper bounds.",
+        "B": "CPU burst time matters for scheduling, not for deadlock avoidance.",
+        "C": "Correct: the Max matrix is the required advance information.",
+        "D": "Victim choice belongs to detection and recovery, not to avoidance."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In the resource-request algorithm, process P1 asks for (2, 0, 1) but its Need is (1, 2, 2). What does the OS do?",
+      "options": {
+        "A": "Make P1 wait until two more instances of type A become free for it to use",
+        "B": "Grant the request at once if Available is at least (2, 0, 1)",
+        "C": "Pretend to grant it and run the safety algorithm to decide",
+        "D": "Raise an error, since P1 asked for more than its declared maximum"
+      },
+      "answer": "D",
+      "explanation": "Step 1 of the resource-request algorithm compares Request with Need. Here A: 2 > 1, so P1 is asking for more than Max - Allocation, which breaks its declared maximum claim. That is an error condition; the OS does not even check Available or run the safety test.",
+      "why": {
+        "A": "Waiting is for Request > Available; this request is already invalid against Need.",
+        "B": "Available is only checked after the request passes the Need test.",
+        "C": "The pretend-allocation and safety check happen only for a valid request.",
+        "D": "Correct: Request > Need is an error, checked first."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "One resource type has 10 instances in total. Using the table, which order is a safe sequence?",
+      "code": "Process   Allocation   Max\nP0        4            8\nP1        2            3\nP2        2            7",
+      "lang": "text",
+      "options": {
+        "A": "P1, P0, P2",
+        "B": "P0, P1, P2",
+        "C": "P1, P2, P0",
+        "D": "P2, P1, P0"
+      },
+      "answer": "A",
+      "explanation": "Available = 10 - (4 + 2 + 2) = 2. Need: P0 = 4, P1 = 1, P2 = 5. Work = 2: P1 (1 <= 2) finishes, Work = 2 + 2 = 4. P0 (4 <= 4) finishes, Work = 4 + 4 = 8. P2 (5 <= 8) finishes, Work = 10. So P1, P0, P2 is safe; it is in fact the only safe order.",
+      "why": {
+        "A": "Correct: 1 <= 2, then 4 <= 4, then 5 <= 8.",
+        "B": "P0 needs 4 but only 2 are free at the start.",
+        "C": "After P1, Work is 4 but P2 needs 5.",
+        "D": "P2 needs 5 but only 2 are free at the start."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Five processes share one resource type, and each process may need up to 4 instances. What is the smallest number of instances that guarantees no deadlock?",
+      "options": {
+        "A": "15",
+        "B": "16",
+        "C": "20",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "Worst case: every process holds one less than it needs, 4 - 1 = 3 each, so 5 x 3 = 15 instances are held and all five wait. One more instance lets one process reach 4, finish and release everything. Minimum = n(k - 1) + 1 = 5 x 3 + 1 = 16.",
+      "why": {
+        "A": "With 15, each process can hold 3 and wait for a 4th that never comes.",
+        "B": "Correct: 5 x (4 - 1) + 1 = 16.",
+        "C": "20 is enough but not the smallest; it gives everyone their full maximum at once.",
+        "D": "4 lets one process finish alone, but five processes can split them and all block."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A system has 13 identical tape drives, and every process may need up to 4 drives at once. What is the largest number of processes it can run while staying free of deadlock?",
+      "options": {
+        "A": "3",
+        "B": "5",
+        "C": "4",
+        "D": "6"
+      },
+      "answer": "C",
+      "explanation": "Deadlock is impossible when n(k - 1) + 1 <= total, here n x 3 + 1 <= 13, so n <= 4. Check: 4 processes holding 3 each use 12, leaving 1 drive, so one process can finish. With 5 processes, holdings like 3, 3, 3, 3, 1 use all 13 drives and every process still needs more.",
+      "why": {
+        "A": "3 is safe but not the largest; one more process still fits.",
+        "B": "With 5 processes all 13 drives can be held with every process still waiting.",
+        "C": "Correct: 4 x 3 + 1 = 13 drives is just enough.",
+        "D": "6 x 3 = 18 drives would be needed for the worst case, more than 13."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "Using Banker's algorithm on the state in the table, which order is a safe sequence?",
+      "code": "Total instances: A = 8, B = 6, C = 5\n\nProcess   Allocation   Max\n          A  B  C      A  B  C\nP0        1  1  0      4  3  2\nP1        2  0  1      3  2  2\nP2        1  2  1      5  2  3\nP3        2  1  1      2  4  2",
+      "lang": "text",
+      "options": {
+        "A": "P1, P3, P2, P0",
+        "B": "P0, P1, P2, P3",
+        "C": "P3, P1, P0, P2",
+        "D": "P1, P2, P3, P0"
+      },
+      "answer": "D",
+      "explanation": "Allocation sums to (6, 4, 3), so Available = (8,6,5) - (6,4,3) = (2, 2, 2). Need = Max - Allocation: P0 (3,2,2), P1 (1,2,1), P2 (4,0,2), P3 (0,3,1). Work (2,2,2): P1 fits -> (4,2,3). P2 (4,0,2) fits -> (5,4,4). P3 (0,3,1) fits -> (7,5,5). P0 (3,2,2) fits -> (8,6,5). Safe.",
+      "why": {
+        "A": "After P1, Work is (4,2,3) but P3 needs 3 of B.",
+        "B": "P0 needs 3 of A and only 2 are free at the start.",
+        "C": "P3 needs 3 of B and only 2 are free at the start.",
+        "D": "Correct: each Need fits Work in this order."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In this state only one process can start a safe sequence. Which process is it, and why?",
+      "code": "Available: A = 2, B = 2, C = 2\n\nProcess   Allocation   Need\n          A  B  C      A  B  C\nP0        1  1  0      3  2  2\nP1        2  0  1      1  2  1\nP2        1  2  1      4  0  2\nP3        2  1  1      0  3  1",
+      "lang": "text",
+      "options": {
+        "A": "P1, as its Need (1, 2, 1) fits within Available (2, 2, 2)",
+        "B": "P3, as it holds fewer resources than the other processes",
+        "C": "P0, as the safety algorithm always starts its scan at P0",
+        "D": "P2, as it needs no B, which makes it the easiest to serve"
+      },
+      "answer": "A",
+      "explanation": "A process can go first only if its whole Need fits in Available (2, 2, 2). P0 (3,2,2): A 3 > 2. P1 (1,2,1): fits. P2 (4,0,2): A 4 > 2. P3 (0,3,1): B 3 > 2. So every safe sequence begins with P1.",
+      "why": {
+        "A": "Correct: P1 is the only Need that fits (2, 2, 2).",
+        "B": "Holding little does not matter; P3's Need of 3 B is more than the 2 free.",
+        "C": "The scan may start at P0, but P0 is skipped because 3 A do not fit.",
+        "D": "Needing no B does not help when P2 needs 4 of A and only 2 are free."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "P3 makes the request shown under the table. What does the resource-request algorithm decide?",
+      "code": "Available: A = 2, B = 2, C = 2\n\nProcess   Allocation   Need\n          A  B  C      A  B  C\nP0        1  1  0      3  2  2\nP1        2  0  1      1  2  1\nP2        1  2  1      4  0  2\nP3        2  1  1      0  3  1\n\nRequest: P3 asks for (0, 1, 0)",
+      "lang": "text",
+      "options": {
+        "A": "Granted at once, because (0, 1, 0) fits within the Available vector",
+        "B": "P3 must wait, because granting it leaves no safe sequence",
+        "C": "Error, because P3 has asked for more than its own Need",
+        "D": "Granted, because P3 can then finish first and free all"
+      },
+      "answer": "B",
+      "explanation": "Request (0,1,0) <= Need (0,3,1) and <= Available (2,2,2), so pretend to grant: Available = (2,1,2), P3 Need = (0,2,1). Now check: P0 (3,2,2) no, P1 (1,2,1) B 2 > 1 no, P2 (4,0,2) no, P3 (0,2,1) B 2 > 1 no. No process can finish, the state is unsafe, so the grant is rolled back and P3 waits.",
+      "why": {
+        "A": "Fitting Available is not enough; the new state must also be safe.",
+        "B": "Correct: the pretend state is unsafe, so P3 waits.",
+        "C": "(0,1,0) is within P3's Need (0,3,1), so there is no error.",
+        "D": "After the grant P3 still needs 2 B and only 1 is free, so it cannot finish."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "P1 makes the request shown under the table. What does the resource-request algorithm decide?",
+      "code": "Available: A = 2, B = 2, C = 2\n\nProcess   Allocation   Need\n          A  B  C      A  B  C\nP0        1  1  0      3  2  2\nP1        2  0  1      1  2  1\nP2        1  2  1      4  0  2\nP3        2  1  1      0  3  1\n\nRequest: P1 asks for (1, 1, 0)",
+      "lang": "text",
+      "options": {
+        "A": "P1 must wait: granting it leaves Available too low for P0 to finish",
+        "B": "Error: P1's request is larger than its remaining Need",
+        "C": "Granted: the new state is still safe, and P1 can finish first",
+        "D": "P1 must wait: a request may not take half of Available"
+      },
+      "answer": "C",
+      "explanation": "(1,1,0) <= Need (1,2,1) and <= Available (2,2,2). Pretend: Available = (1,1,2), P1 Allocation = (3,1,1), Need = (0,1,1). P1 fits -> Work = (1,1,2) + (3,1,1) = (4,2,3). Then P0 (3,2,2) -> (5,3,3), P2 (4,0,2) -> (6,5,4), P3 (0,3,1) -> (8,6,5). Safe, so the request is granted.",
+      "why": {
+        "A": "P0 only needs to fit after P1 releases, and then Work (4,2,3) covers it.",
+        "B": "(1,1,0) is within P1's Need (1,2,1), so there is no error.",
+        "C": "Correct: a safe sequence P1, P0, P2, P3 still exists.",
+        "D": "Banker's has no 'half of Available' rule; it only checks safety."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "P2 makes the request shown under the table. What happens to it under Banker's algorithm?",
+      "code": "Total instances: A = 8, B = 6, C = 5\n\nProcess   Allocation   Max\n          A  B  C      A  B  C\nP0        1  1  0      4  3  2\nP1        2  0  1      3  2  2\nP2        1  2  1      5  2  3\nP3        2  1  1      2  4  2\n\nRequest: P2 asks for (0, 1, 0)",
+      "lang": "text",
+      "options": {
+        "A": "P2 must wait, because the new state would become an unsafe one",
+        "B": "Granted at once, because two instances of B are free",
+        "C": "P2 must wait until P1 finishes and gives back its B",
+        "D": "Error: P2 already holds its full B, so it exceeds its Need"
+      },
+      "answer": "D",
+      "explanation": "P2's Need = Max - Allocation = (5,2,3) - (1,2,1) = (4, 0, 2). Its Need for B is 0, because it already holds its declared maximum of 2. A request of 1 B is more than its Need, so step 1 of the algorithm reports an error.",
+      "why": {
+        "A": "The safety test is never reached; the Need check fails first.",
+        "B": "Free instances do not matter once the request exceeds the declared maximum.",
+        "C": "P1 holds no B at all, and anyway the request is invalid, not just delayed.",
+        "D": "Correct: Request B = 1 > Need B = 0."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Each resource has one instance. P1 holds R1 and requests R2, P2 holds R2 and requests R3, P3 holds R3 and requests R1, and P4 holds nothing and requests R2. Which statement is correct?",
+      "options": {
+        "A": "P1, P2 and P3 are deadlocked; P4 is blocked but is not part of the cycle",
+        "B": "Only P1 and P2 are deadlocked; P3 can finish once P4 gives up R2",
+        "C": "There is no deadlock, because P4 does not hold any resource at all",
+        "D": "All four processes form the cycle, because all four of them are now waiting"
+      },
+      "answer": "A",
+      "explanation": "Follow the edges: P1 -> R2 -> P2 -> R3 -> P3 -> R1 -> P1. That is a cycle and every resource has one instance, so P1, P2 and P3 are deadlocked. P4 waits for R2 too, but no edge leads back to P4 (it holds nothing), so it is not in the cycle; it is stuck only because P2 never releases R2.",
+      "why": {
+        "A": "Correct: the cycle is P1, P2, P3; P4 only hangs off it.",
+        "B": "P3 is in the cycle, and P4 holds nothing it could give up.",
+        "C": "A process outside the cycle holding nothing does not break the cycle.",
+        "D": "Waiting is not enough to be in a cycle; nothing points back to P4."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A wait-for graph has the edges P1 -> P2, P2 -> P4, P4 -> P3, P3 -> P2 and P5 -> P1. Which processes form the cycle?",
+      "options": {
+        "A": "P1, P2 and P3",
+        "B": "P2, P3 and P4",
+        "C": "P1, P2, P3, P4 and P5",
+        "D": "P1 and P5"
+      },
+      "answer": "B",
+      "explanation": "Start at P2: P2 -> P4 -> P3 -> P2, back where we started, so P2, P4, P3 form a cycle. P5 -> P1 -> P2 leads into the cycle, but nothing points back to P1 or P5, so they are waiting on the cycle without being part of it.",
+      "why": {
+        "A": "P1 waits for P2 but no edge returns to P1.",
+        "B": "Correct: P2 -> P4 -> P3 -> P2.",
+        "C": "P1 and P5 only lead into the cycle; they are not on it.",
+        "D": "There is no edge from P1 back to P5, so they do not form a loop."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "R1 and R2 each have two instances. P1 holds one R1 and requests R2, P2 holds one R2 and requests R1, P3 holds the other R1 and P4 the other R2; P3 and P4 request nothing. Is the system deadlocked?",
+      "options": {
+        "A": "Yes: any cycle in a resource-allocation graph always means deadlock",
+        "B": "Yes: P1 and P2 are deadlocked, while only P3 and P4 are free to run",
+        "C": "No: P3 and P4 can finish and free the instances that P1 and P2 need",
+        "D": "No: a cycle can never form when every resource has two instances"
+      },
+      "answer": "C",
+      "explanation": "There is a cycle P1 -> R2 -> P2 -> R1 -> P1. But P3 and P4 are not waiting for anything, so they finish and release their R1 and R2. Now P1 can get R2 and P2 can get R1, and everyone finishes. With multiple instances, a cycle shows a possible deadlock only.",
+      "why": {
+        "A": "The 'cycle means deadlock' rule needs single-instance resources.",
+        "B": "P1 and P2 only wait until P3 and P4 release; they are not stuck forever.",
+        "C": "Correct: processes outside the cycle release the needed instances.",
+        "D": "The cycle does exist here; multiple instances just stop it from being a deadlock."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "The deadlock-detection algorithm runs on this state, where Available is (0, 0, 0). What does it report?",
+      "code": "Process   Allocation   Request\n          A  B  C      A  B  C\nP0        1  0  1      0  1  0\nP1        0  1  0      1  0  0\nP2        1  1  0      0  0  1\nP3        0  0  1      0  0  0\nP4        1  0  0      1  1  1",
+      "lang": "text",
+      "options": {
+        "A": "Deadlock of P0, P1 and P2, as none of their requests fits",
+        "B": "Deadlock of all five, because Available is (0, 0, 0)",
+        "C": "Deadlock of P4 alone, as it requests one of every type",
+        "D": "No deadlock: for example P3, P2, P0, P1, P4 can all finish"
+      },
+      "answer": "D",
+      "explanation": "Work = (0,0,0). P3 requests nothing, finishes, Work = (0,0,1). P2 requests (0,0,1) -> fits, Work = (1,1,1). P0 (0,1,0) -> Work = (2,1,2). P1 (1,0,0) -> Work = (2,2,2). P4 (1,1,1) -> Work = (3,2,2). All finish, so there is no deadlock.",
+      "why": {
+        "A": "They do not fit at the start, but they fit after P3 and the others release.",
+        "B": "Zero Available does not mean deadlock; P3 needs nothing and can finish.",
+        "C": "P4's request fits once the others have released their resources.",
+        "D": "Correct: every process can finish in the order P3, P2, P0, P1, P4."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "These two C threads sometimes hang forever. Which change removes the deadlock with the least effect on the rest of the code?",
+      "code": "pthread_mutex_t a, b;\n\nvoid *t1(void *x) {\n    pthread_mutex_lock(&a);\n    pthread_mutex_lock(&b);\n    /* update both lists */\n    pthread_mutex_unlock(&b);\n    pthread_mutex_unlock(&a);\n    return NULL;\n}\n\nvoid *t2(void *x) {\n    pthread_mutex_lock(&b);\n    pthread_mutex_lock(&a);\n    /* update both lists */\n    pthread_mutex_unlock(&a);\n    pthread_mutex_unlock(&b);\n    return NULL;\n}",
+      "lang": "c",
+      "options": {
+        "A": "Make t2 lock a first and then b, the same order as t1",
+        "B": "Make t2 unlock b before a instead of a before b",
+        "C": "Add sleep(1) between the two lock calls in t2",
+        "D": "Make both mutexes recursive so that they can be relocked"
+      },
+      "answer": "A",
+      "explanation": "t1 can hold a and wait for b while t2 holds b and waits for a: a circular wait. If both threads take the locks in the same global order (a then b), the second thread blocks on a while holding nothing, so no circle can form. Unlock order does not matter for deadlock.",
+      "why": {
+        "A": "Correct: one global lock order breaks circular wait.",
+        "B": "The order of unlocking never causes or prevents this deadlock; locking order does.",
+        "C": "A sleep only changes the timing, so the hang becomes rarer but can still happen.",
+        "D": "Recursive mutexes let the same thread relock; the two different threads still block."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Resources are numbered tape = 1, disk = 5 and printer = 12, and must be requested in increasing number order. A process that already holds the disk now needs the tape and the printer. What must it do?",
+      "options": {
+        "A": "Request the tape now and then the printer, while still keeping the disk",
+        "B": "Release the disk, then request tape, disk and printer in that order",
+        "C": "Request the printer first, since it has the highest number of all",
+        "D": "Keep the disk and wait, as any order is allowed once one is held"
+      },
+      "answer": "B",
+      "explanation": "Under resource ordering a process may only request a resource numbered higher than everything it holds. It holds disk (5) and wants tape (1), which is lower, so it must first release the disk and then ask again in order 1, 5, 12. This is what stops a circular wait from forming.",
+      "why": {
+        "A": "Asking for tape (1) while holding disk (5) breaks the increasing-order rule.",
+        "B": "Correct: release, then request 1, 5, 12 in increasing order.",
+        "C": "Asking for the printer first and the tape later would also go downwards.",
+        "D": "The rule applies to every request, including ones made while holding resources."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-15",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Detection finds P2, P5 and P7 deadlocked. P2 has run 2 hours holding 6 resources, P5 has run 3 minutes holding 1, and P7 has run 40 minutes holding 2. Aborting any one breaks the cycle. Which is the best victim?",
+      "options": {
+        "A": "P2, because it holds the most resources and frees the most at once",
+        "B": "P7, because a middle choice balances the lost work and freed resources",
+        "C": "P5, because it has done the least work and is the cheapest to restart",
+        "D": "All three together, so that the recovery finishes in a single step"
+      },
+      "answer": "C",
+      "explanation": "Victim choice aims to minimise cost: work lost, time to rerun, and so on. Aborting any one process breaks this cycle, so there is no reason to throw away 2 hours of P2's work. P5 has run only 3 minutes, so restarting it loses the least.",
+      "why": {
+        "A": "Freeing more resources is not needed here, and it throws away 2 hours of work.",
+        "B": "P7 still loses 40 minutes, far more than P5, for no extra benefit.",
+        "C": "Correct: P5 loses only 3 minutes of work.",
+        "D": "Aborting all three wastes the work of two processes when one is enough."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "One resource type has 11 instances, 2 of them free. P0 makes the request shown under the table. What does Banker's algorithm do?",
+      "code": "Process   Allocation   Max\nP0        4            9\nP1        2            4\nP2        3            7\n\nRequest: P0 asks for 1 instance",
+      "lang": "text",
+      "options": {
+        "A": "Grant it: 2 instances are free, more than the 1 that was requested",
+        "B": "Error: P0 has asked for more than its declared maximum of 9",
+        "C": "Grant it: P0 would then hold 5, which is still below its maximum",
+        "D": "P0 must wait: after the grant no Need fits the single free instance"
+      },
+      "answer": "D",
+      "explanation": "Needs now: P0 = 5, P1 = 2, P2 = 4, with 2 free (safe: P1, P2, P0). Pretend to grant: free = 1, P0 Need = 4. Now P0 needs 4, P1 needs 2, P2 needs 4, and only 1 is free, so no process can finish. The new state is unsafe, so P0 must wait even though instances are free.",
+      "why": {
+        "A": "Free instances are not enough; Banker's also requires the new state to be safe.",
+        "B": "P0's Need is 5, so asking for 1 is within its maximum.",
+        "C": "Staying under Max only passes step 1; the safety test still fails.",
+        "D": "Correct: the pretend state has 1 free and the smallest Need is 2."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This Python code runs a version of the Banker's safety algorithm. What does it print?",
+      "code": "avail = [3, 2]\nalloc = {\"P0\": [1, 1], \"P1\": [2, 0], \"P2\": [0, 2]}\nneed = {\"P0\": [4, 1], \"P1\": [1, 2], \"P2\": [3, 0]}\nwork, done, order = avail[:], set(), []\nwhile len(done) < len(alloc):\n    for p in alloc:\n        if p not in done and all(n <= w for n, w in zip(need[p], work)):\n            work = [w + a for w, a in zip(work, alloc[p])]\n            done.add(p)\n            order.append(p)\n            break\n    else:\n        break\nprint(order, work)",
+      "lang": "python",
+      "options": {
+        "A": "['P1', 'P0', 'P2'] [6, 5]",
+        "B": "['P1', 'P2', 'P0'] [6, 5]",
+        "C": "['P0', 'P1', 'P2'] [6, 5]",
+        "D": "['P1'] [5, 2]"
+      },
+      "answer": "A",
+      "explanation": "Work = [3, 2]. Pass 1: P0 needs [4, 1], 4 > 3, skip; P1 needs [1, 2], fits, Work = [5, 2], then break restarts the scan from P0. Pass 2: P0 [4, 1] fits [5, 2], Work = [6, 3], restart. Pass 3: P2 [3, 0] fits, Work = [6, 5]. Order P1, P0, P2.",
+      "why": {
+        "A": "Correct: the break makes each pass restart at P0.",
+        "B": "This order comes from continuing the scan after P1; the break restarts at P0 instead.",
+        "C": "P0 cannot go first: it needs 4 of the first type and only 3 are free.",
+        "D": "The loop does not stop after P1; P0 fits the new Work [5, 2]."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "This Python code computes the Available vector from the totals and the Allocation matrix. What does it print?",
+      "code": "total = [7, 4, 6]\nalloc = [[2, 0, 1], [1, 2, 0], [3, 1, 2]]\navail = [t - sum(col) for t, col in zip(total, zip(*alloc))]\nprint(avail)",
+      "lang": "python",
+      "options": {
+        "A": "[4, 1, 0]",
+        "B": "[1, 1, 3]",
+        "C": "[13, 7, 9]",
+        "D": "[5, 4, 5]"
+      },
+      "answer": "B",
+      "explanation": "zip(*alloc) turns the rows into columns, one per resource type: (2,1,3), (0,2,1), (1,0,2), with sums 6, 3, 3. Available = (7-6, 4-3, 6-3) = [1, 1, 3].",
+      "why": {
+        "A": "This uses row sums (3, 3, 6), i.e. per process, instead of per resource type.",
+        "B": "Correct: column sums 6, 3, 3 subtracted from 7, 4, 6.",
+        "C": "This adds the column sums to the totals instead of subtracting.",
+        "D": "This subtracts only the first process's row from the totals."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A system preempts memory pages and CPU time easily, yet it cannot use preemption to prevent deadlocks on its printers. Why not?",
+      "options": {
+        "A": "Printers are consumable resources that are destroyed after one use",
+        "B": "Preemption only works for resources that have more than one instance",
+        "C": "A half-printed job cannot be saved and resumed later without a mess",
+        "D": "The OS cannot tell which process is currently holding the printer"
+      },
+      "answer": "C",
+      "explanation": "Breaking No preemption works only when the resource's state can be saved and restored: CPU registers and memory pages can be swapped out and brought back. A printer's state is the paper already printed; taking the printer away in the middle would mix two jobs' pages, so it is not preemptible.",
+      "why": {
+        "A": "Printers are reusable; they are released and used by the next job.",
+        "B": "The CPU in a single-core machine has one instance and is still preempted.",
+        "C": "Correct: its state cannot be saved and restored like CPU or memory.",
+        "D": "The OS does track device ownership; that is not the obstacle."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt2-20",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Transfer jobs lock the source account row and then the destination row. One job moves money from account 7 to account 3 while another moves money from 3 to 7. Which rule removes the deadlock risk and keeps row-level locking?",
+      "options": {
+        "A": "Lock the destination row first and then the source row",
+        "B": "Give the transfer from the larger account higher priority",
+        "C": "Run the deadlock-detection algorithm after each transfer",
+        "D": "Always lock the row with the smaller account number first"
+      },
+      "answer": "D",
+      "explanation": "Job 1 locks 7 then wants 3; job 2 locks 3 then wants 7: a circular wait. Ordering by account number makes both jobs lock 3 first, then 7. Whoever gets 3 first also gets 7; the other waits while holding nothing, so no cycle can form.",
+      "why": {
+        "A": "Destination-first still gives the two jobs opposite orders (3 then 7 versus 7 then 3).",
+        "B": "Priority changes who is scheduled first, not the order locks are taken.",
+        "C": "Detection only finds a deadlock after it has happened; it does not remove the risk.",
+        "D": "Correct: a global lock order breaks circular wait."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "The system below has totals A = 6, B = 3, C = 4, D = 4. Which order is a safe sequence?",
+      "code": "Total instances: A = 6, B = 3, C = 4, D = 4\n\nProcess   Allocation    Max\n          A  B  C  D     A  B  C  D\nP0        2  0  1  1     3  2  1  1\nP1        1  1  0  0     1  2  0  2\nP2        1  0  1  0     3  2  1  0\nP3        0  1  0  1     2  1  3  1\nP4        1  0  1  1     1  1  2  2",
+      "lang": "text",
+      "options": {
+        "A": "P4, P1, P0, P2, P3",
+        "B": "P4, P0, P1, P2, P3",
+        "C": "P1, P4, P0, P2, P3",
+        "D": "P4, P1, P3, P0, P2"
+      },
+      "answer": "A",
+      "explanation": "Allocation sums to (5,2,3,3), so Available = (1,1,1,1). Need: P0 (1,2,0,0), P1 (0,1,0,2), P2 (2,2,0,0), P3 (2,0,3,0), P4 (0,1,1,1). Work (1,1,1,1): P4 -> (2,1,2,2); P1 -> (3,2,2,2); P0 -> (5,2,3,3); P2 -> (6,2,4,3); P3 -> (6,3,4,4). Safe.",
+      "why": {
+        "A": "Correct: each Need fits the Work at its step.",
+        "B": "After P4, Work is (2,1,2,2) but P0 needs 2 of B.",
+        "C": "P1 needs 2 of D and only 1 D is free at the start.",
+        "D": "After P4 and P1, Work is (3,2,2,2) but P3 needs 3 of C."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "With Available = (1, 1, 1, 1), P1 makes the request shown under the table. What does Banker's algorithm decide?",
+      "code": "Process   Allocation    Need\n          A  B  C  D     A  B  C  D\nP0        2  0  1  1     1  2  0  0\nP1        1  1  0  0     0  1  0  2\nP2        1  0  1  0     2  2  0  0\nP3        0  1  0  1     2  0  3  0\nP4        1  0  1  1     0  1  1  1\n\nRequest: P1 asks for (0, 1, 0, 0)",
+      "lang": "text",
+      "options": {
+        "A": "Granted: the request is within both P1's Need and the Available vector",
+        "B": "P1 must wait: after the grant no process's Need fits Available",
+        "C": "Error: P1 has asked for more than its declared maximum",
+        "D": "Granted: P1 can then finish first and release everything"
+      },
+      "answer": "B",
+      "explanation": "(0,1,0,0) <= Need (0,1,0,2) and <= Available. Pretend: Available = (1,0,1,1), P1 Need = (0,0,0,2). Check each: P0 needs B 2 > 0; P1 needs D 2 > 1; P2 needs B 2 > 0; P3 needs C 3 > 1; P4 needs B 1 > 0. Nobody can finish, so the state is unsafe and P1 waits.",
+      "why": {
+        "A": "Passing the Need and Available checks is not enough; safety is checked too.",
+        "B": "Correct: the pretend state is unsafe.",
+        "C": "B Need of P1 is 1, so a request of 1 B is allowed.",
+        "D": "P1 would still need 2 of D with only 1 free, so it cannot finish first."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "For this state Available is (1, 1, 1, x), where x is the number of free D instances. What is the smallest x that makes the state safe?",
+      "code": "Process   Allocation    Need\n          A  B  C  D     A  B  C  D\nP0        2  0  1  1     1  2  0  0\nP1        1  1  0  0     0  1  0  2\nP2        1  0  1  0     2  2  0  0\nP3        0  1  0  1     2  0  3  0\nP4        1  0  1  1     0  1  1  1",
+      "lang": "text",
+      "options": {
+        "A": "0",
+        "B": "2",
+        "C": "1",
+        "D": "3"
+      },
+      "answer": "C",
+      "explanation": "Only P4 can start: its Need (0,1,1,1) needs x >= 1 (P1 needs D = 2, the others need too much A, B or C). With x = 1: P4 -> (2,1,2,2), P1 -> (3,2,2,2), P0 -> (5,2,3,3), P2 -> (6,2,4,3), P3 -> (6,3,4,4): safe. With x = 0 no process fits at all, so 1 is the smallest.",
+      "why": {
+        "A": "With x = 0 no Need fits (1,1,1,0), so the state is unsafe.",
+        "B": "2 is enough but not the smallest; it comes from P1's D Need, yet P1 need not go first.",
+        "C": "Correct: x = 1 lets P4 start and then everyone finishes.",
+        "D": "3 is more than needed; the largest D Need in the table is only 2."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "algorithmic problem solving",
+      "difficulty": "medium",
+      "stem": "In the safety algorithm for this state, P4 finishes first and P1 second. What is the value of Work after both have finished?",
+      "code": "Available: A = 1, B = 1, C = 1, D = 1\n\nProcess   Allocation    Max\n          A  B  C  D     A  B  C  D\nP0        2  0  1  1     3  2  1  1\nP1        1  1  0  0     1  2  0  2\nP2        1  0  1  0     3  2  1  0\nP3        0  1  0  1     2  1  3  1\nP4        1  0  1  1     1  1  2  2",
+      "lang": "text",
+      "options": {
+        "A": "(2, 1, 2, 2)",
+        "B": "(1, 3, 2, 4)",
+        "C": "(3, 4, 3, 5)",
+        "D": "(3, 2, 2, 2)"
+      },
+      "answer": "D",
+      "explanation": "When a process finishes, it returns its Allocation, so Work grows by Allocation. Work = (1,1,1,1) + P4 (1,0,1,1) = (2,1,2,2). Then + P1 (1,1,0,0) = (3,2,2,2).",
+      "why": {
+        "A": "This is Work after P4 only; P1's allocation has not been added.",
+        "B": "This adds the Needs of P4 and P1, but a finished process returns its Allocation.",
+        "C": "This adds the Max rows; a process only gives back what it actually holds.",
+        "D": "Correct: Available plus the Allocations of P4 and P1."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-05",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Totals are A = 5 and B = 3. Which statement correctly describes the state in the table?",
+      "code": "Process   Allocation   Max\n          A  B         A  B\nP0        1  0         3  2\nP1        1  1         2  1\nP2        0  2         2  4\nP3        2  0         2  3",
+      "lang": "text",
+      "options": {
+        "A": "Unsafe: after P1 finishes, Work is (2, 1) and no other Need fits",
+        "B": "Deadlocked: no process can get all the resources it needs right now",
+        "C": "Safe, with P1, P3, P0, P2 as the safe sequence of processes",
+        "D": "Safe, because Available is not the zero vector at this moment"
+      },
+      "answer": "A",
+      "explanation": "Available = (5,3) - (4,3) = (1,0). Need: P0 (2,2), P1 (1,0), P2 (2,2), P3 (0,3). P1 fits -> Work = (2,1). Now P0 needs B 2 > 1, P2 needs B 2 > 1, P3 needs B 3 > 1. No safe sequence exists, so the state is unsafe. It is not deadlocked: P1 can still run, and the others might never ask for their full Max.",
+      "why": {
+        "A": "Correct: only P1 can finish, then nothing else fits.",
+        "B": "P1's Need (1, 0) fits Available now, so the state is not deadlocked.",
+        "C": "After P1, Work is (2, 1) and P3 needs 3 of B, so this sequence fails.",
+        "D": "Free instances alone do not make a state safe; the Needs must fit in some order."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "algorithmic problem solving",
+      "difficulty": "hard",
+      "stem": "Detection runs again after P3 also asks for one instance of A, as shown. Available is (0, 0, 0). Which processes does it report as deadlocked?",
+      "code": "Process   Allocation   Request\n          A  B  C      A  B  C\nP0        1  0  1      0  1  0\nP1        0  1  0      1  0  0\nP2        1  1  0      0  0  1\nP3        0  0  1      1  0  0\nP4        1  0  0      1  1  1",
+      "lang": "text",
+      "options": {
+        "A": "Only P3, the process whose request changed",
+        "B": "All five: P0, P1, P2, P3 and P4",
+        "C": "P0, P1 and P2; P3 and P4 can still finish",
+        "D": "P4 only, since it asks for one of every type"
+      },
+      "answer": "B",
+      "explanation": "Work = (0,0,0). Every process now requests at least one instance, and nothing is free, so no Request fits Work: P0 needs B, P1 needs A, P2 needs C, P3 needs A, P4 needs all three. No process can finish to release anything, so all five stay unfinished and are reported as deadlocked.",
+      "why": {
+        "A": "Before the change P3 started the chain; now everyone waits, not only P3.",
+        "B": "Correct: no Request fits (0,0,0), so nobody can finish.",
+        "C": "P3 now needs A, which is held by blocked processes, so it cannot finish.",
+        "D": "P4 is stuck, but so is every other process."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-07",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code runs the deadlock-detection algorithm. What does it print?",
+      "code": "avail = [0, 0, 0]\nalloc = [[1, 0, 0], [0, 1, 0], [1, 0, 1], [0, 0, 1]]\nreq = [[0, 1, 0], [1, 0, 0], [0, 1, 0], [0, 0, 0]]\nwork, done = avail[:], [False] * 4\nchanged = True\nwhile changed:\n    changed = False\n    for i in range(4):\n        if not done[i] and all(r <= w for r, w in zip(req[i], work)):\n            work = [w + a for w, a in zip(work, alloc[i])]\n            done[i] = changed = True\nprint([f\"P{i}\" for i in range(4) if not done[i]])",
+      "lang": "python",
+      "options": {
+        "A": "[]",
+        "B": "['P0', 'P1', 'P2', 'P3']",
+        "C": "['P0', 'P1', 'P2']",
+        "D": "['P3']"
+      },
+      "answer": "C",
+      "explanation": "P3 requests nothing, so it finishes and Work = [0, 0, 1]. Now P0 needs B, P1 needs A and P2 needs B, and Work has only C. No more progress: P0, P1 and P2 remain unfinished and are printed as deadlocked.",
+      "why": {
+        "A": "Freeing one C does not help anyone who is waiting for A or B.",
+        "B": "P3 requests nothing, so it finishes on the first pass.",
+        "C": "Correct: only P3 finishes; the other three stay blocked.",
+        "D": "P3 is the one that finished; the list prints the unfinished processes."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-08",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "Three processes share 6 identical instances of a resource. Which set of maximum needs guarantees that a deadlock can never occur?",
+      "options": {
+        "A": "3, 3 and 3",
+        "B": "2, 3 and 4",
+        "C": "4, 4 and 1",
+        "D": "2, 3 and 3"
+      },
+      "answer": "D",
+      "explanation": "Deadlock needs every waiting process to hold at least one less than its max with nothing free. Worst case each holds max - 1: for (2,3,3) that is 1 + 2 + 2 = 5 < 6, so one instance is always free for someone to finish. For (3,3,3): 2+2+2 = 6, all held, deadlock. (2,3,4): 1+2+3 = 6. (4,4,1): 3+3 = 6 with P3 holding none.",
+      "why": {
+        "A": "Each can hold 2, using all 6, with every process waiting for a 3rd.",
+        "B": "Holdings 1, 2 and 3 use all 6 while each still needs one more.",
+        "C": "The first two can hold 3 each, using all 6, while both need a 4th.",
+        "D": "Correct: the worst case holds only 5, leaving 1 free."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Five dining philosophers each pick up the left fork and then the right fork. To fix the deadlock, philosopher 4 is changed to pick up the right fork first. Which condition does this break, and how?",
+      "options": {
+        "A": "Circular wait: the chain of waits can no longer close into a loop",
+        "B": "Hold and wait: philosopher 4 no longer holds a fork while waiting",
+        "C": "Mutual exclusion: two philosophers can now share the same fork",
+        "D": "No preemption: philosopher 4 may now take forks from neighbours"
+      },
+      "answer": "A",
+      "explanation": "With everyone left-first, all five can hold their left fork and wait for the right one: a closed loop. If one philosopher goes right-first, that philosopher and a neighbour compete for the same first fork, so the five waits can never all link into a circle. It is the same idea as global resource ordering.",
+      "why": {
+        "A": "Correct: the asymmetric order breaks the circle of waits.",
+        "B": "Philosopher 4 still holds the first fork while waiting for the second.",
+        "C": "A fork is still used by one philosopher at a time.",
+        "D": "Nobody takes forks away from anyone; they are still released voluntarily."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-10",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "To stop the dining philosophers deadlocking, a rule lets at most four of the five philosophers sit at the table at once. Why does this work?",
+      "options": {
+        "A": "Each diner now has a private fork, so forks are no longer shared at all",
+        "B": "With 5 forks and 4 diners, at least one diner can always get both forks",
+        "C": "The rule forces every seated diner to pick up forks in increasing order",
+        "D": "One diner is always preempted and loses forks every few seconds"
+      },
+      "answer": "B",
+      "explanation": "Pigeonhole argument: even if each of the 4 diners holds one fork, 5 - 4 = 1 fork is still on the table, and it sits next to some diner who already holds the other fork. That diner can eat, finish and release two forks, so a full circular wait cannot form.",
+      "why": {
+        "A": "Forks are still shared between neighbours; only the number of diners changed.",
+        "B": "Correct: 5 forks among 4 diners leaves one spare fork for someone.",
+        "C": "The rule limits seating; it says nothing about the order of picking up forks.",
+        "D": "No fork is ever taken away; diners still release forks voluntarily."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "What is the worst-case running time of the Banker's safety algorithm for n processes and m resource types?",
+      "options": {
+        "A": "O(m x n)",
+        "B": "O(n!)",
+        "C": "O(m x n^2)",
+        "D": "O(m^2 x n)"
+      },
+      "answer": "C",
+      "explanation": "Each pass scans up to n processes and compares an m-length Need vector with Work, which costs O(m x n). A pass may mark only one process finished, so up to n passes are needed: n x (m x n) = O(m x n^2).",
+      "why": {
+        "A": "O(m x n) is the cost of one pass; up to n passes are needed.",
+        "B": "The algorithm does not try every ordering; a greedy scan is enough.",
+        "C": "Correct: n passes x n processes x m comparisons.",
+        "D": "Each process check costs m, not m^2; the extra factor is n, not m."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-12",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A system runs deadlock detection after every resource request that cannot be granted at once. What is the main trade-off compared with running it once an hour?",
+      "options": {
+        "A": "Deadlocks become impossible, but processes must declare their maximum needs",
+        "B": "Detection costs nothing extra, but choosing a victim becomes harder",
+        "C": "Fewer checks run in total, but each deadlock takes longer to be found",
+        "D": "Deadlocks are found at once, but the checks add CPU cost to many requests"
+      },
+      "answer": "D",
+      "explanation": "Checking on every blocked request finds a deadlock the moment it forms and even identifies the request that caused it, but it adds overhead to many requests. Running it rarely is cheaper, but deadlocked processes sit idle, holding resources, until the next check, and the cause is harder to pin down.",
+      "why": {
+        "A": "Detection does not stop deadlocks happening, and declared maximums belong to avoidance.",
+        "B": "Frequent detection is the expensive option, not a free one.",
+        "C": "Checking on every blocked request runs more checks, not fewer, and finds deadlocks sooner.",
+        "D": "Correct: faster detection costs more frequent overhead."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "Each transfer job locks two account rows in the order returned by lock_order(). What does this Python code print?",
+      "code": "def lock_order(src, dst):\n    return sorted([src, dst])\n\njobs = [(7, 3), (3, 7), (5, 9)]\nprint([lock_order(s, d) for s, d in jobs])",
+      "lang": "python",
+      "options": {
+        "A": "[[3, 7], [3, 7], [5, 9]]",
+        "B": "[[7, 3], [3, 7], [5, 9]]",
+        "C": "[[3, 7], [7, 3], [5, 9]]",
+        "D": "[[7, 3], [7, 3], [9, 5]]"
+      },
+      "answer": "A",
+      "explanation": "sorted() returns the two account numbers in ascending order whatever the transfer direction, so (7, 3) and (3, 7) both give [3, 7], and (5, 9) gives [5, 9]. Because both opposite transfers lock 3 before 7, they can never hold one row each while waiting for the other.",
+      "why": {
+        "A": "Correct: every pair is put in ascending order.",
+        "B": "This keeps the original (source, destination) order; sorted() reorders it.",
+        "C": "Only the first pair has been sorted here; sorted() is applied to every job.",
+        "D": "This is descending order; sorted() sorts ascending by default."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This Python code checks a wait-for graph for a cycle before and after adding one edge. What does it print?",
+      "code": "graph = {\"T1\": [\"T2\"], \"T2\": [\"T3\"], \"T3\": [], \"T4\": [\"T1\"]}\n\ndef has_cycle(g):\n    state = {}\n    def visit(u):\n        state[u] = \"active\"\n        for v in g[u]:\n            if state.get(v) == \"active\" or (v not in state and visit(v)):\n                return True\n        state[u] = \"done\"\n        return False\n    return any(u not in state and visit(u) for u in g)\n\nprint(has_cycle(graph), end=\" \")\ngraph[\"T3\"].append(\"T4\")\nprint(has_cycle(graph))",
+      "lang": "python",
+      "options": {
+        "A": "True True",
+        "B": "False True",
+        "C": "False False",
+        "D": "True False"
+      },
+      "answer": "B",
+      "explanation": "First graph: T4 -> T1 -> T2 -> T3 and T3 points nowhere, so the depth-first search never meets an 'active' node: False. After adding T3 -> T4 the path is T1 -> T2 -> T3 -> T4 -> T1; the search reaches T1 while it is still active, which means a back edge: True. In a wait-for graph that cycle is a deadlock.",
+      "why": {
+        "A": "The first graph is a chain ending at T3, so it has no cycle.",
+        "B": "Correct: no cycle at first, then T1 -> T2 -> T3 -> T4 -> T1.",
+        "C": "The new edge T3 -> T4 closes the loop back to T1.",
+        "D": "The cycle appears only after the edge is added, not before."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "Two threads each grab one lock, try the other with a try-lock, and on failure release their lock, wait the same fixed time and retry. They keep doing this in step forever. What is this, and what is the usual fix?",
+      "options": {
+        "A": "Deadlock; make each thread keep its lock while it waits",
+        "B": "Starvation; give one thread a higher scheduling priority",
+        "C": "Livelock; add a random back-off delay before each retry",
+        "D": "A race condition; protect both locks with one semaphore"
+      },
+      "answer": "C",
+      "explanation": "The threads are not blocked: they keep acquiring, failing, releasing and retrying, but no useful work is done. That is livelock. Because both wait the same fixed time they stay in step; a random back-off makes one of them retry first and get both locks.",
+      "why": {
+        "A": "They never block forever, and holding the lock while waiting would bring back real deadlock.",
+        "B": "Neither thread is being passed over by the scheduler; both fail in the same way.",
+        "C": "Correct: active but no progress is livelock; randomness breaks the symmetry.",
+        "D": "The locks are working; the problem is the repeated identical retry timing."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "Banker's algorithm would call a state unsafe. The OS ignores this and grants the request anyway, and every process later finishes without trouble. How is that possible?",
+      "options": {
+        "A": "The safety algorithm must have a bug, since an unsafe state always deadlocks",
+        "B": "Granting any request turns an unsafe state back into a safe one automatically later",
+        "C": "Deadlock in an unsafe state only appears once the CPU is fully loaded as well",
+        "D": "Unsafe means deadlock is possible, not certain; processes freed resources early"
+      },
+      "answer": "D",
+      "explanation": "Banker's assumes the worst: every process may ask for its full Max before releasing anything. In practice processes often finish or release resources before reaching Max. So an unsafe state can still end well; it just cannot be guaranteed to.",
+      "why": {
+        "A": "Unsafe states do not always deadlock; deadlocked states are only a subset of them.",
+        "B": "Granting resources reduces Available; it cannot make a state safer by itself.",
+        "C": "Deadlock depends on resource holdings and requests, not on CPU load.",
+        "D": "Correct: unsafe is a worst-case warning, not a guarantee of deadlock."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which of these systems is the best fit for Banker's deadlock avoidance?",
+      "options": {
+        "A": "An embedded controller whose fixed set of tasks have known maximum needs",
+        "B": "A desktop OS where users start and close new programs whenever they like",
+        "C": "A web server where the number of requests changes from second to second",
+        "D": "A database where each query's locks are known only while the query runs"
+      },
+      "answer": "A",
+      "explanation": "Banker's needs a known set of processes and the maximum need of each in advance, and it adds a safety check to every request. A fixed embedded task set meets those conditions. Desktops, busy web servers and ad-hoc database queries have changing process sets or unknown maximums.",
+      "why": {
+        "A": "Correct: fixed tasks with declared maximums are what Banker's requires.",
+        "B": "New programs start at any time with unknown maximum needs.",
+        "C": "The process set changes constantly, and the check would run on every request.",
+        "D": "Maximum needs must be declared up front, not discovered during execution."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Detection finds four deadlocked processes, and the OS recovers by aborting them one at a time. What must it do after each abort?",
+      "options": {
+        "A": "Restart all four of the processes from the beginning straight away",
+        "B": "Run the detection algorithm again to see if the deadlock is gone",
+        "C": "Switch to Banker's algorithm for every future resource request",
+        "D": "Abort the other three as well, since partial recovery fails"
+      },
+      "answer": "B",
+      "explanation": "Aborting one process releases its resources, which may be enough for the others to continue. The OS does not know until it checks, so after each abort it reruns detection; it stops aborting as soon as no deadlock remains. That is why this method has high overhead but loses less work than aborting all.",
+      "why": {
+        "A": "Only the aborted process restarts; the others may continue normally.",
+        "B": "Correct: re-check after each abort and stop when the cycle is broken.",
+        "C": "Recovery does not require switching strategies.",
+        "D": "Aborting one at a time often works and wastes less work than aborting all."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A team prevents deadlock by making every job request all its resources at the start. One job runs for 2 hours but uses the printer only in its last minute. What is the main cost of this design?",
+      "options": {
+        "A": "The job can now deadlock with every other job that also uses the printer",
+        "B": "The OS must preempt the printer from the job every few minutes",
+        "C": "The printer is held but idle for about 2 hours, lowering utilisation",
+        "D": "The job must now request its resources in increasing number order"
+      },
+      "answer": "C",
+      "explanation": "Requesting everything at the start breaks Hold and wait, so deadlock cannot happen. The price is that resources are held long before they are used: the printer is reserved for 2 hours but used for about a minute, and other jobs that want it wait (and may starve).",
+      "why": {
+        "A": "Breaking Hold and wait prevents deadlock; it does not create new ones.",
+        "B": "This design does not preempt anything; resources are kept until released.",
+        "C": "Correct: holding resources long before use wastes them.",
+        "D": "Increasing number order is a different method (resource ordering)."
+      },
+      "topic": "Deadlocks"
+    },
+    {
+      "id": "s01-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "R1 has one instance, held by P1. R2 has two instances, held by P2 and P3. P1 requests R2 and P2 requests R1. Which single change would turn this state into a deadlock?",
+      "options": {
+        "A": "P3 releases its instance of R2",
+        "B": "R2 is given a third instance",
+        "C": "P2 withdraws its request for R1",
+        "D": "P3 also requests R1"
+      },
+      "answer": "D",
+      "explanation": "Now there is a cycle P1 -> R2 -> P2 -> R1 -> P1, but P3 waits for nothing, so it finishes, frees an R2, P1 gets it and finishes, and then P2 gets R1: no deadlock. If P3 also requests R1, which P1 holds, then P3 cannot finish either; no instance will ever be freed and P1, P2 and P3 are all deadlocked.",
+      "why": {
+        "A": "Releasing R2 lets P1 continue, which removes the problem.",
+        "B": "A spare instance of R2 lets P1 continue at once.",
+        "C": "Without P2's request the cycle is broken.",
+        "D": "Correct: P3 becomes blocked too, so no instance of R2 is ever released."
+      },
+      "topic": "Deadlocks"
+    }
+  ]
+}

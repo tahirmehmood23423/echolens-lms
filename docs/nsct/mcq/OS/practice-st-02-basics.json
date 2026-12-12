@@ -1,0 +1,1480 @@
+{
+  "course": "OS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s02-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A student's program calls fopen(\"marks.txt\", \"r\") and never has to know about disk cylinders, sectors or the disk controller's registers. Which role of the operating system does this show?",
+      "options": {
+        "A": "The OS as an extended machine that hides hardware details",
+        "B": "The OS as a resource allocator that shares out the CPU time",
+        "C": "The OS as a batch monitor that runs jobs in groups",
+        "D": "The OS as a real-time controller that meets deadlines"
+      },
+      "answer": "A",
+      "explanation": "The OS has two roles: resource manager (who gets the CPU, memory and devices) and extended machine (a clean, simple interface over messy hardware). Here the program only says 'open this file'; the OS turns that into cylinder, sector and controller commands. Hiding the hardware behind a simple interface is the extended-machine (abstraction) role.",
+      "why": {
+        "A": "Correct: the program sees a simple 'file' and the OS hides the disk details.",
+        "B": "Sharing CPU time is the resource-manager role; nothing here is about who gets the CPU.",
+        "C": "Batch is a type of OS, not a role; this program is not grouped with other jobs.",
+        "D": "No deadline is mentioned; real-time is a type of OS, not the abstraction role."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-02",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "In the usual textbook convention, what is the value of the mode bit while the CPU runs the OS kernel, and what is it while it runs a user application?",
+      "options": {
+        "A": "Kernel mode 1, user mode 0",
+        "B": "Kernel mode 0, user mode 1",
+        "C": "Kernel mode 0, user mode 0 with a separate flag",
+        "D": "There is no bit; file permissions decide the mode"
+      },
+      "answer": "B",
+      "explanation": "The hardware keeps a mode bit so it knows whether privileged instructions are allowed. By the standard convention, 0 means kernel (supervisor) mode and 1 means user mode. On a system call or interrupt the hardware sets it to 0; just before returning to the application the OS sets it back to 1.",
+      "why": {
+        "A": "This swaps the two values; the convention is kernel 0, user 1.",
+        "B": "Correct: 0 is kernel (supervisor) mode and 1 is user mode.",
+        "C": "One bit with two values is enough; a second flag is not part of the model.",
+        "D": "File permissions control access to files; the CPU mode is a hardware bit."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which of these events is a trap (a software-generated interrupt caused by the running program) rather than a hardware interrupt from a device?",
+      "options": {
+        "A": "The disk controller signals that a requested read has finished",
+        "B": "The user presses a key and the keyboard controller signals it",
+        "C": "The running program executes an integer division by zero",
+        "D": "The network card signals that a new packet has just arrived"
+      },
+      "answer": "C",
+      "explanation": "A hardware interrupt comes from a device outside the CPU (disk, keyboard, network card) and has nothing to do with the instruction that is running. A trap (exception) is caused by the running instruction itself: dividing by zero, a page fault, or a deliberate system call. Only the division by zero comes from the program's own instruction.",
+      "why": {
+        "A": "The disk is an external device, so this is a hardware interrupt.",
+        "B": "The keyboard controller is a device, so this is a hardware interrupt.",
+        "C": "Correct: the faulting instruction itself causes the trap.",
+        "D": "The network card is a device, so this is a hardware interrupt."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A process-monitoring tool calls getpid() so it can print its own process ID. In which category of system calls does getpid() belong?",
+      "options": {
+        "A": "Process control",
+        "B": "Device management",
+        "C": "Inter-process communication",
+        "D": "Information maintenance"
+      },
+      "answer": "D",
+      "explanation": "getpid() does not create, stop or change a process; it only asks the kernel for a piece of information about the caller. Calls that get or set system data (process ID, time, date, alarms) are information-maintenance calls. Process control is fork(), exec(), exit() and wait().",
+      "why": {
+        "A": "Process control creates, ends or waits for processes; getpid() changes nothing.",
+        "B": "Device management is ioctl() and device read/write; no device is involved.",
+        "C": "Communication calls (pipe, shared memory, sockets) move data between processes.",
+        "D": "Correct: it only reads a fact (the PID) kept by the kernel."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "A parent process wants to send a stream of bytes to the child it is about to create, so it calls pipe() just before fork(). In which category of system calls does pipe() belong?",
+      "options": {
+        "A": "Communication",
+        "B": "File management",
+        "C": "Process control",
+        "D": "Protection"
+      },
+      "answer": "A",
+      "explanation": "pipe() creates a one-way channel that two related processes use to pass data. Calls that let processes exchange data (pipe, shared memory, mmap, sockets) are communication calls. The fork() that follows is process control, but the question asks about pipe() itself.",
+      "why": {
+        "A": "Correct: pipe() exists to pass data between processes.",
+        "B": "A pipe is read and written like a file, but its purpose is inter-process communication.",
+        "C": "fork() is the process-control call here; pipe() only builds the channel.",
+        "D": "Protection calls such as chmod() change access rights; pipe() grants no rights."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-06",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "What is the main benefit of DMA (Direct Memory Access)?",
+      "options": {
+        "A": "The CPU copies every byte itself but uses faster special block copy instructions",
+        "B": "The device moves a whole block into memory and interrupts the CPU once at the end",
+        "C": "User programs may use I/O device registers directly without a system call",
+        "D": "Part of the disk is used as extra memory so that more programs can fit"
+      },
+      "answer": "B",
+      "explanation": "Without DMA the CPU must move every byte or word between the device and memory, and is interrupted again and again. With DMA the CPU only sets up the transfer (address, count, direction); the DMA controller moves the block by itself and raises one interrupt when the block is done. The CPU is free for other work meanwhile.",
+      "why": {
+        "A": "With DMA the CPU does not copy the bytes at all; that is programmed I/O.",
+        "B": "Correct: the controller does the copying and the CPU is interrupted once per block.",
+        "C": "DMA is set up by the OS in kernel mode; user programs still use system calls.",
+        "D": "Using disk as extra memory is virtual memory, a different idea."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Four systems each miss a deadline once. In which one does the miss count as a failure of the whole system, making it a hard real-time system?",
+      "options": {
+        "A": "A video call shows one frozen frame for a moment",
+        "B": "A music app starts the next song 0.2 s late",
+        "C": "A car's airbag controller fires 40 ms too late",
+        "D": "A payroll batch job finishes an hour later than usual"
+      },
+      "answer": "C",
+      "explanation": "In a hard real-time system a missed deadline is a failure: an airbag that opens late does not protect the driver. In a soft real-time system an occasional miss only lowers quality, like a frozen video frame or a short delay in music. A payroll batch job has no strict deadline at all, so it is not real-time.",
+      "why": {
+        "A": "One frozen frame lowers quality but the call goes on: soft real-time.",
+        "B": "A short delay in music is annoying but harmless: soft real-time at most.",
+        "C": "Correct: a late airbag is useless, so the deadline is hard.",
+        "D": "Batch jobs run without strict deadlines, so this is not real-time."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "A job computes for a short time and then waits a long time for disk I/O. Why does a multiprogramming OS keep several such jobs in memory at once?",
+      "options": {
+        "A": "So each user gets a terminal with an instant response time",
+        "B": "So every job is sure to finish before a strict deadline",
+        "C": "So several CPUs can split the instructions of one job",
+        "D": "So the CPU can run another job while one job waits for I/O"
+      },
+      "answer": "D",
+      "explanation": "With one job in memory, the CPU sits idle every time that job waits for the disk. If several jobs are in memory, the OS switches the CPU to another job whenever the running one starts waiting for I/O, so the CPU stays busy. Better CPU use is the whole point of multiprogramming.",
+      "why": {
+        "A": "Quick interactive response is the goal of time-sharing, built on top of this.",
+        "B": "Guaranteed deadlines belong to real-time systems, not multiprogramming.",
+        "C": "Several CPUs is a multiprocessor system; multiprogramming works with one CPU.",
+        "D": "Correct: while one job waits for I/O, another one uses the CPU."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "When a computer is switched on, what does the bootstrap program stored in the BIOS/UEFI firmware do?",
+      "options": {
+        "A": "Loads the OS kernel from disk into memory and starts it",
+        "B": "Runs the shell so that the user can type the first command",
+        "C": "Scans every file on the disk for viruses before any OS runs",
+        "D": "Switches the CPU from kernel mode into user mode for good"
+      },
+      "answer": "A",
+      "explanation": "At power-on, memory holds no operating system. The firmware's bootstrap program runs first, finds the kernel on disk, loads it into memory and jumps to it. The kernel then sets up the system and later starts programs such as the shell.",
+      "why": {
+        "A": "Correct: its job is to load and start the kernel (booting).",
+        "B": "The shell is started much later, by the OS after it has booted.",
+        "C": "Virus scanning is done by ordinary programs, not by the boot loader.",
+        "D": "The CPU starts in kernel mode and the OS keeps switching modes; nothing is permanent."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "A C program calls printf(\"Hi\\n\"). Which statement about printf() and write() on a UNIX system is correct?",
+      "options": {
+        "A": "printf() is itself the system call, so it traps straight into the kernel",
+        "B": "printf() is a library function that eventually calls the write() system call",
+        "C": "write() is a library function that eventually calls printf() in the kernel",
+        "D": "printf() writes to the screen hardware directly, with no system call made at all"
+      },
+      "answer": "B",
+      "explanation": "printf() belongs to the C library (the API). It formats the text in user mode, keeps it in a buffer, and when the buffer is flushed it calls the write() system call, which is the real entry into the kernel. A user program cannot touch the screen hardware directly, so some system call must be made.",
+      "why": {
+        "A": "printf() runs in user mode; only the write() it calls traps into the kernel.",
+        "B": "Correct: printf() is the friendly API; write() is the kernel entry.",
+        "C": "This reverses the layers: the library calls the system call, not the other way.",
+        "D": "User mode cannot access device hardware; output always goes through a system call."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "Which of these operating systems is built on a microkernel design?",
+      "options": {
+        "A": "Traditional UNIX",
+        "B": "Linux",
+        "C": "QNX",
+        "D": "MS-DOS"
+      },
+      "answer": "C",
+      "explanation": "A microkernel keeps only the minimum (IPC, basic scheduling, basic memory handling) in kernel mode and runs drivers and file systems as user-space servers. QNX, Minix and Mach are the standard examples. Traditional UNIX and Linux are monolithic (Linux is monolithic with loadable modules), and MS-DOS has a simple single-program structure.",
+      "why": {
+        "A": "Traditional UNIX is the textbook example of a monolithic kernel.",
+        "B": "Linux is monolithic with loadable modules, not a microkernel.",
+        "C": "Correct: QNX is a classic microkernel used in embedded and car systems.",
+        "D": "MS-DOS is a simple structure with no separation into user-space servers."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "On a lab server, the OS uses a hardware timer that can interrupt the CPU after any chosen time. The admin decides that staff processes get 40 ms slices and student processes get 20 ms slices. Which statement is correct?",
+      "options": {
+        "A": "The timer is the policy; the 40 ms / 20 ms rule is the mechanism",
+        "B": "The timer and the slice rule are both mechanisms of the kernel",
+        "C": "The timer and the slice rule are both policies chosen by the admin",
+        "D": "The timer is the mechanism; the 40 ms / 20 ms rule is the policy"
+      },
+      "answer": "D",
+      "explanation": "A mechanism answers 'how can it be done?' and a policy answers 'what should be done?'. The timer is how the OS takes the CPU back; the slice lengths decide what each group gets. Keeping them separate means the admin can change the policy (say, 30 ms for students) without touching the timer mechanism.",
+      "why": {
+        "A": "This swaps the two ideas; the timer is the tool, the rule is the decision.",
+        "B": "The slice lengths are a decision that can change, so they are a policy.",
+        "C": "The timer is a fixed tool the OS uses, not a decision, so it is a mechanism.",
+        "D": "Correct: timer = how (mechanism); slice lengths = what (policy)."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "easy",
+      "stem": "A user program running in user mode tries to execute an instruction that sends a command straight to the disk controller's I/O port. What happens?",
+      "options": {
+        "A": "The hardware raises a trap and the OS handles it, usually by ending the program",
+        "B": "The instruction runs, because the program owns the file it wants to change on disk",
+        "C": "The CPU quietly switches to kernel mode and runs the instruction for it",
+        "D": "The instruction is skipped silently and the program carries on as normal"
+      },
+      "answer": "A",
+      "explanation": "I/O instructions are privileged. The CPU checks the mode bit; in user mode (bit 1) a privileged instruction is not executed. Instead the hardware raises a trap, the OS takes over in kernel mode, treats it as an illegal instruction and normally terminates the program. The correct way to do I/O is a system call.",
+      "why": {
+        "A": "Correct: a privileged instruction in user mode causes a trap to the OS.",
+        "B": "Owning a file gives no right to touch hardware; the mode bit decides.",
+        "C": "If the CPU switched modes for any program, protection would be useless.",
+        "D": "The OS must learn about the attempt; it is not silently skipped."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-14",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "What is a shell such as bash or PowerShell?",
+      "options": {
+        "A": "The part of the kernel that schedules processes on the CPU",
+        "B": "A user program that reads commands and runs them using system calls",
+        "C": "The firmware program that loads the kernel from disk at every power-on",
+        "D": "A device driver that controls the keyboard and the screen"
+      },
+      "answer": "B",
+      "explanation": "The shell is the command interpreter. It is an ordinary program running in user mode: it reads a command, and to run it uses system calls such as fork(), exec() and wait(). Because it is not part of the kernel, users can pick a different shell without changing the OS.",
+      "why": {
+        "A": "Scheduling is done by the kernel; the shell is a user program.",
+        "B": "Correct: it interprets commands and asks the kernel to act via system calls.",
+        "C": "Loading the kernel is the bootstrap program's job, long before any shell runs.",
+        "D": "Drivers run in the kernel; the shell only uses them through system calls."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "What does a time-sharing (multitasking) OS add on top of plain multiprogramming?",
+      "options": {
+        "A": "Jobs are collected and run in groups with no interaction from any user",
+        "B": "Several computers on a network work together and appear as one system",
+        "C": "A timer switches the CPU between users often, so each gets quick responses",
+        "D": "Every job is guaranteed to finish before a strict deadline that is set in advance"
+      },
+      "answer": "C",
+      "explanation": "Multiprogramming only switches when a job waits for I/O, so one long CPU-bound job could keep everyone else waiting. Time-sharing also takes the CPU away when a short time slice ends (using the timer). The CPU moves between users so fast that each one feels they have the machine to themselves.",
+      "why": {
+        "A": "That describes a batch system, which has no user interaction at all.",
+        "B": "That describes a distributed system made of many computers.",
+        "C": "Correct: timed switching gives interactive response to many users.",
+        "D": "That describes a real-time system, whose goal is deadlines, not sharing."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Which of these instructions can safely be allowed to run in user mode?",
+      "options": {
+        "A": "Setting the value of the hardware timer",
+        "B": "Turning off interrupts on the CPU",
+        "C": "Sending a command directly to an I/O device",
+        "D": "The trap (system call) instruction"
+      },
+      "answer": "D",
+      "explanation": "An instruction must be privileged if a user program could misuse it to take over the machine. Setting the timer (never give the CPU back), turning off interrupts (OS can never get in) and direct I/O (read anyone's disk) are all dangerous. The trap instruction is safe and must be allowed: it only jumps to a fixed entry point that the OS chose, and it is how user programs ask for services.",
+      "why": {
+        "A": "A program could set a huge timer value and keep the CPU forever.",
+        "B": "With interrupts off, the OS could not regain control from the program.",
+        "C": "Direct I/O would let any program read or overwrite any data on a device.",
+        "D": "Correct: it only enters the kernel at an OS-chosen point, so it cannot be misused."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-17",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which order of steps describes how a system call such as write() is carried out?",
+      "options": {
+        "A": "Library sets syscall number -> trap to kernel mode -> kernel looks up syscall table -> handler runs -> return to user mode",
+        "B": "Trap to kernel mode -> library sets syscall number -> handler runs -> kernel looks up syscall table -> return to user mode",
+        "C": "Kernel looks up syscall table -> library sets syscall number -> trap to kernel mode -> handler runs -> return to user mode",
+        "D": "Library sets syscall number -> kernel looks up syscall table -> handler runs -> trap to kernel mode -> return to user mode"
+      },
+      "answer": "A",
+      "explanation": "The library (in user mode) first puts the system-call number and parameters in registers. The trap instruction then switches to kernel mode. Only now can the kernel use the number as an index into the system call table and run the right handler. Finally the result is returned and the CPU goes back to user mode.",
+      "why": {
+        "A": "Correct: prepare, trap, look up, run, return.",
+        "B": "The number must be set before the trap, because after it the kernel needs it.",
+        "C": "The kernel cannot look anything up before the program has trapped into it.",
+        "D": "The kernel's table and handler run in kernel mode, so the trap must come first."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A system call needs 8 parameters, but the CPU has only 6 registers free for parameters. Which method does Linux use to pass them?",
+      "options": {
+        "A": "Split the request into two system calls of 4 parameters and let the kernel join them",
+        "B": "Put the parameters in a block in memory and pass the block's address in a register",
+        "C": "Write the two extra parameters into a temporary file that the kernel reads back",
+        "D": "Pack all 8 values into the 6 registers by cutting each value down to fewer bits"
+      },
+      "answer": "B",
+      "explanation": "The three methods are registers, a block (table) in memory, and the stack. When there are more parameters than registers, the parameters are stored in a block in memory and only the block's address goes in a register. This keeps one system call and needs only one register.",
+      "why": {
+        "A": "One request is one system call; the kernel does not join separate calls.",
+        "B": "Correct: the block method passes any number of parameters through one address.",
+        "C": "A file would need more system calls just to pass the parameters, which is circular.",
+        "D": "Cutting values down would lose data, such as large sizes or full addresses."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "A buggy Wi-Fi driver follows a bad pointer. On which OS structure is this most likely to crash the whole system, and on which can the driver simply be restarted?",
+      "options": {
+        "A": "Crash on microkernel; restart on monolithic, where drivers run in kernel space",
+        "B": "Crash on both, because every driver always runs in kernel mode on any design",
+        "C": "Crash on monolithic; restart on microkernel, where drivers run in user space",
+        "D": "Crash on neither, because drivers never run with any special privilege at all"
+      },
+      "answer": "C",
+      "explanation": "In a monolithic kernel the driver runs in kernel mode in the same address space as the rest of the OS, so its bad pointer can corrupt anything and bring the system down. In a microkernel the driver is a separate user-space server; the fault only kills that server, and the kernel can restart it. That stability is the main selling point of microkernels.",
+      "why": {
+        "A": "This swaps the designs; it is the microkernel that moves drivers out of the kernel.",
+        "B": "Microkernels deliberately run drivers in user mode, so not every driver is in the kernel.",
+        "C": "Correct: kernel-space drivers can crash everything; user-space drivers are isolated.",
+        "D": "Drivers in a monolithic kernel run with full privilege, so a crash there is serious."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt1-20",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A keyboard interrupt arrives while a program is running. What must happen before the interrupt service routine (ISR) runs?",
+      "options": {
+        "A": "The running program is terminated so the keyboard can be served at once",
+        "B": "The running program's whole memory is first copied to disk to make room for the ISR",
+        "C": "The CPU waits until the running program finishes before it serves the key",
+        "D": "The running program's state, such as its program counter and registers, is saved"
+      },
+      "answer": "D",
+      "explanation": "Like noting your page before answering the phone, the CPU and OS save where the program was (program counter, registers) before running the ISR. After the ISR finishes, that state is restored and the program carries on as if nothing happened. Without the save, the program could not be resumed.",
+      "why": {
+        "A": "An interrupt pauses the program; it does not kill it.",
+        "B": "The ISR is a small part of the kernel already in memory; no swapping is needed.",
+        "C": "Waiting for the program to finish would make interrupts useless for quick events.",
+        "D": "Correct: saving the state lets the program resume exactly where it stopped."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "How many times does this C program print hi? Assume fork() succeeds. Assume <stdio.h>, <unistd.h>, <sys/wait.h> and <fcntl.h> are included and the code is the body of main().",
+      "code": "fork();\nprintf(\"hi\\n\");\nreturn 0;",
+      "lang": "c",
+      "options": {
+        "A": "2",
+        "B": "1",
+        "C": "3",
+        "D": "4"
+      },
+      "answer": "A",
+      "explanation": "fork() creates a copy of the calling process. After it returns there are two processes (parent and child), and both continue with the next line. So each one runs printf once: 2 lines of hi.",
+      "why": {
+        "A": "Correct: parent and child both run the printf after fork().",
+        "B": "1 ignores that the child also continues from the same point.",
+        "C": "There is only one fork(), so there are exactly two processes, not three.",
+        "D": "4 would need two fork() calls (2 x 2 processes)."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "How many x characters does this C program print? Assume every fork() succeeds. Assume <stdio.h>, <unistd.h>, <sys/wait.h> and <fcntl.h> are included and the code is the body of main().",
+      "code": "fork();\nfork();\nfork();\nwrite(1, \"x\", 1);",
+      "lang": "c",
+      "options": {
+        "A": "3",
+        "B": "8",
+        "C": "6",
+        "D": "4"
+      },
+      "answer": "B",
+      "explanation": "Every process that reaches a fork() doubles. Start with 1 process; after the first fork 2, after the second 4, after the third 8. All 8 processes then run write once, so 8 x's are printed. In general n forks in a row give 2^n processes.",
+      "why": {
+        "A": "3 counts the fork() calls, not the processes they create.",
+        "B": "Correct: 2 x 2 x 2 = 8 processes each print one x.",
+        "C": "6 adds 2 + 2 + 2 instead of doubling at each fork().",
+        "D": "4 is the count after only two forks; the third fork doubles it again."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-03",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "What does this C program print? Assume fork() succeeds. Assume <stdio.h>, <unistd.h>, <sys/wait.h> and <fcntl.h> are included and the code is the body of main().",
+      "code": "int x = 5;\nif (fork() == 0) {\n    x = x + 10;\n    printf(\"child %d\\n\", x);\n    return 0;\n}\nwait(NULL);\nprintf(\"parent %d\\n\", x);",
+      "lang": "c",
+      "options": {
+        "A": "child 15, then parent 15",
+        "B": "parent 5, then child 15",
+        "C": "child 15, then parent 5",
+        "D": "child 5, then parent 15"
+      },
+      "answer": "C",
+      "explanation": "fork() gives the child its own copy of the parent's memory. The child adds 10 to its copy (15) and prints it. The parent's x is untouched and stays 5. wait(NULL) makes the parent pause until the child ends, so the child's line always comes first.",
+      "why": {
+        "A": "The child changes only its own copy; parent and child do not share x.",
+        "B": "wait(NULL) makes the parent wait for the child, so the child prints first.",
+        "C": "Correct: separate copies of x, and wait() fixes the order.",
+        "D": "This puts the change in the wrong process; only the child added 10."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C program print? Assume /bin/echo exists and execl() succeeds. Assume <stdio.h>, <unistd.h>, <sys/wait.h> and <fcntl.h> are included and the code is the body of main().",
+      "code": "write(1, \"A\\n\", 2);\nexecl(\"/bin/echo\", \"echo\", \"B\", (char *)NULL);\nwrite(1, \"C\\n\", 2);",
+      "lang": "c",
+      "options": {
+        "A": "A, B and C on three lines",
+        "B": "Only B; A is lost when exec runs",
+        "C": "A then C; echo runs separately",
+        "D": "A then B; C is never printed"
+      },
+      "answer": "D",
+      "explanation": "write() is a system call with no user-space buffer, so A is sent out at once. execl() then replaces the whole program in this process with echo, which prints B. A successful exec never returns, so the line that would print C no longer exists.",
+      "why": {
+        "A": "Code after a successful exec is gone, so C cannot be printed.",
+        "B": "write() is unbuffered, so A was already out before exec replaced the program.",
+        "C": "exec does not create a new process; it replaces the current one, so no C.",
+        "D": "Correct: A is already written, echo prints B, and exec never returns."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C program print? The path does not exist on the system. Assume <stdio.h>, <unistd.h>, <sys/wait.h> and <fcntl.h> are included and the code is the body of main().",
+      "code": "int r = execl(\"/no/such/program\", \"prog\", (char *)NULL);\nprintf(\"r = %d\\n\", r);",
+      "lang": "c",
+      "options": {
+        "A": "r = -1",
+        "B": "r = 0",
+        "C": "Nothing; the process is replaced",
+        "D": "r = 1"
+      },
+      "answer": "A",
+      "explanation": "exec only replaces the program if it can load the new file. Here the file does not exist, so exec fails, the old program keeps running, and execl() returns -1 (with errno set). So the printf runs and prints r = -1. This is why code after exec is usually an error message.",
+      "why": {
+        "A": "Correct: a failed exec returns -1 and the old code continues.",
+        "B": "0 is never returned by exec; success means it does not return at all.",
+        "C": "The process is replaced only when exec succeeds; here the file is missing.",
+        "D": "System calls report failure with -1, not 1."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C program print? Assume <stdio.h>, <unistd.h>, <sys/wait.h> and <fcntl.h> are included and the code is the body of main().",
+      "code": "int n = write(1, \"hello\", 3);\nprintf(\" %d\\n\", n);",
+      "lang": "c",
+      "options": {
+        "A": "hello 5",
+        "B": "hel 3",
+        "C": "hello 3",
+        "D": "hel 0"
+      },
+      "answer": "B",
+      "explanation": "The third argument of write() is the number of bytes to write, so only the first 3 bytes, hel, are sent. write() returns how many bytes it actually wrote, here 3. printf then prints a space and 3. The string length (5) does not matter; write() never looks for a '\\0'.",
+      "why": {
+        "A": "write() writes the count you give it (3), not the whole string.",
+        "B": "Correct: 3 bytes are written and write() returns 3.",
+        "C": "The count limits the output to hel; only the return value 3 is right here.",
+        "D": "write() returns bytes written (3); 0 would mean nothing was written."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A program writes a 10,000-byte report one byte at a time. Version 1 calls write() for every byte. Version 2 keeps a 4,096-byte buffer and calls write() only when the buffer is full and once at the end for what is left. How many write() system calls does each version make?",
+      "options": {
+        "A": "10,000 and 2",
+        "B": "1 and 3",
+        "C": "10,000 and 3",
+        "D": "10,000 and 4,096"
+      },
+      "answer": "C",
+      "explanation": "Version 1 makes one system call per byte: 10,000 calls. Version 2 sends full buffers of 4,096 bytes: 4,096 + 4,096 = 8,192 bytes in 2 calls, then the last 10,000 - 8,192 = 1,808 bytes in a third call. That is ceil(10,000 / 4,096) = 3 calls. This is why library functions like printf buffer output.",
+      "why": {
+        "A": "2 forgets the final call for the last 1,808 bytes.",
+        "B": "Version 1 calls write() for every single byte, so it makes 10,000 calls.",
+        "C": "Correct: 10,000 single-byte calls versus ceil(10,000 / 4,096) = 3.",
+        "D": "4,096 is the buffer size in bytes, not the number of calls."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Each system call costs 0.5 microseconds of overhead for the trap into the kernel and the return. A program reads a 2,000,000-byte file with read() one byte at a time. How much time goes on system-call overhead alone?",
+      "options": {
+        "A": "0.5 seconds",
+        "B": "1 millisecond",
+        "C": "2 seconds",
+        "D": "1 second"
+      },
+      "answer": "D",
+      "explanation": "One byte per call means 2,000,000 read() calls. Overhead = 2,000,000 x 0.5 microseconds = 1,000,000 microseconds = 1 second. Reading 4,096 bytes per call would need only ceil(2,000,000 / 4,096) = 489 calls, about 0.24 ms of overhead.",
+      "why": {
+        "A": "0.5 s uses 1,000,000 calls; there is one call per byte, so 2,000,000.",
+        "B": "1 ms is 1,000 microseconds; the units were mixed up by a factor of 1,000.",
+        "C": "2 s counts 1 microsecond per call instead of 0.5.",
+        "D": "Correct: 2,000,000 x 0.5 microseconds = 1,000,000 microseconds = 1 s."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "The OS sets the hardware timer to interrupt every 10 ms. A CPU-bound program runs for 2.5 seconds with no I/O and no system calls. At least how many times does the timer give control back to the OS during that run?",
+      "options": {
+        "A": "250",
+        "B": "25",
+        "C": "2,500",
+        "D": "0, since it makes no system calls"
+      },
+      "answer": "A",
+      "explanation": "2.5 seconds = 2,500 ms. One timer interrupt every 10 ms gives 2,500 / 10 = 250 interrupts. The timer works even if the program never makes a system call; that is exactly why it exists, so a program cannot keep the CPU forever.",
+      "why": {
+        "A": "Correct: 2,500 ms / 10 ms = 250 timer interrupts.",
+        "B": "25 divides 250 ms (not 2,500 ms) by 10.",
+        "C": "2,500 counts one interrupt per millisecond instead of per 10 ms.",
+        "D": "The timer interrupts by itself; it does not need a system call."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A disk sends an 8 MB file (8 x 1,048,576 bytes) to memory. Without DMA, the CPU is interrupted once for every 4-byte word. With DMA, it is interrupted once for every 4,096-byte block. How many interrupts happen in each case?",
+      "options": {
+        "A": "8,388,608 and 2,048",
+        "B": "2,097,152 and 2,048",
+        "C": "2,097,152 and 4,096",
+        "D": "2,048 and 2,097,152"
+      },
+      "answer": "B",
+      "explanation": "8 MB = 8 x 1,048,576 = 8,388,608 bytes. Without DMA: 8,388,608 / 4 = 2,097,152 interrupts (one per word). With DMA: 8,388,608 / 4,096 = 2,048 interrupts (one per block). DMA cuts the interrupts by a factor of 1,024.",
+      "why": {
+        "A": "8,388,608 is one interrupt per byte, but the CPU is interrupted per 4-byte word.",
+        "B": "Correct: 8,388,608 / 4 and 8,388,608 / 4,096.",
+        "C": "4,096 is the block size, not the number of blocks (that is 2,048).",
+        "D": "This swaps the two cases; DMA is the one with far fewer interrupts."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-11",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "At peak load a network card raises 100,000 interrupts per second, and each interrupt costs the CPU 5 microseconds to handle. What fraction of the CPU's time goes on handling these interrupts?",
+      "options": {
+        "A": "5%",
+        "B": "0.5%",
+        "C": "50%",
+        "D": "20%"
+      },
+      "answer": "C",
+      "explanation": "Time used per second = 100,000 x 5 microseconds = 500,000 microseconds = 0.5 s. Out of 1 s that is 0.5 / 1 = 50% of the CPU. Such a load is why network cards use DMA and group several packets into one interrupt.",
+      "why": {
+        "A": "5% would need only 10,000 interrupts per second.",
+        "B": "0.5% would need only 1,000 interrupts per second.",
+        "C": "Correct: 100,000 x 5 microseconds = 0.5 s in every second.",
+        "D": "20% treats 5 microseconds as one fifth of the time, not 5 millionths of a second each."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "Each job computes for 2 ms and then waits 8 ms for I/O, again and again. Ignore switching cost and assume the jobs' I/O waits overlap perfectly. What is CPU utilisation with 1 job, and how many jobs are needed to keep the CPU 100% busy?",
+      "options": {
+        "A": "80% and 2 jobs",
+        "B": "20% and 4 jobs",
+        "C": "25% and 4 jobs",
+        "D": "20% and 5 jobs"
+      },
+      "answer": "D",
+      "explanation": "One cycle of a job is 2 + 8 = 10 ms, and the CPU is used for 2 ms of it: 2 / 10 = 20%. With perfect overlap each extra job adds 20%, so 100% / 20% = 5 jobs fill the CPU. While one job computes, the other four are waiting for I/O.",
+      "why": {
+        "A": "80% is the share of time spent waiting for I/O, not computing.",
+        "B": "4 jobs give only 4 x 20% = 80% utilisation.",
+        "C": "25% divides by 8 ms instead of the full 10 ms cycle (2 / 8).",
+        "D": "Correct: 2 / (2 + 8) = 20%, and 5 x 20% = 100%."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A program runs in user mode and makes exactly 3 system calls: open(), read() and close(). Ignoring interrupts, how many mode switches (counting user-to-kernel and kernel-to-user separately) happen at minimum?",
+      "options": {
+        "A": "6",
+        "B": "3",
+        "C": "4",
+        "D": "1"
+      },
+      "answer": "A",
+      "explanation": "Each system call enters the kernel once (user to kernel) and leaves it once (kernel to user) to return the result. So each call costs 2 switches, and 3 calls cost 3 x 2 = 6 switches.",
+      "why": {
+        "A": "Correct: 3 calls x 2 switches (in and out) = 6.",
+        "B": "3 counts only the way in; each call also switches back to user mode.",
+        "C": "4 counts the entry for all three but only one return.",
+        "D": "The CPU cannot stay in kernel mode between calls; the program runs in user mode."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which sequence of system calls best describes what the UNIX command cp src dst does?",
+      "options": {
+        "A": "fork(), then exec(src) so that the source file runs, then wait() until it has finished",
+        "B": "open(src), open/create(dst), then repeated read(src) and write(dst), then close both",
+        "C": "read(dst) and write(src) repeatedly first, then open both files at the end",
+        "D": "chmod(src) to unlock the source, then rename it to dst and call exit()"
+      },
+      "answer": "B",
+      "explanation": "Copying needs file-management calls. cp opens the source for reading and opens (creating if needed) the destination for writing. It then loops: read a block from src, write that block to dst, until read() returns 0 (end of file). Finally it closes both files.",
+      "why": {
+        "A": "fork/exec would run src as a program; copying does not execute the file.",
+        "B": "Correct: open both, read/write in a loop, close both.",
+        "C": "A file must be opened before it can be read or written, and the direction is reversed.",
+        "D": "Renaming moves the file instead of copying it, and chmod is not needed to read."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "You type ls in the bash shell and press Enter. Which sequence of system calls does the shell normally make?",
+      "options": {
+        "A": "exec() for ls in the shell itself; then fork() to bring the shell back later",
+        "B": "wait() first; then fork() a child; then the child calls exit() to run ls",
+        "C": "fork() to make a child; the child calls exec() for ls; the shell calls wait()",
+        "D": "fork() twice; both children call exec() for ls; the shell does not call wait()"
+      },
+      "answer": "C",
+      "explanation": "If the shell called exec() itself, the shell would be replaced by ls and gone. So it first forks a child; the child execs ls (replacing only the child), and the parent shell waits until ls finishes, then shows the prompt again.",
+      "why": {
+        "A": "After exec the shell's code is gone, so nothing would be left to fork it back.",
+        "B": "Waiting before any child exists does nothing, and exit() ends a program rather than running one.",
+        "C": "Correct: fork, exec in the child, wait in the parent.",
+        "D": "One child is enough, and without wait() the prompt would come back too early."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-16",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which of these does NOT switch the CPU into kernel mode?",
+      "options": {
+        "A": "Calling read() to read bytes from a file",
+        "B": "A page fault when a page is not in memory",
+        "C": "The timer expiring at the end of a time slice",
+        "D": "Calling strlen() to find a string's length"
+      },
+      "answer": "D",
+      "explanation": "The CPU enters kernel mode in three ways: a system call (read), a trap/exception (page fault), and a hardware interrupt (timer). strlen() only counts characters in the program's own memory, which needs no privilege, so the library does it entirely in user mode.",
+      "why": {
+        "A": "read() is a system call, so it traps into the kernel.",
+        "B": "A page fault is an exception that the kernel must handle.",
+        "C": "A timer interrupt hands control to the kernel's scheduler.",
+        "D": "Correct: strlen() is a pure library function that runs in user mode."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A company builds an insulin pump. It wants a very small kernel that is easy to check for bugs, and a crashing sensor driver must not take down the whole system. Which OS structure fits best?",
+      "options": {
+        "A": "Microkernel",
+        "B": "Monolithic",
+        "C": "Monolithic with all drivers built in",
+        "D": "Simple MS-DOS style"
+      },
+      "answer": "A",
+      "explanation": "Both needs point to a microkernel: the kernel holds only the minimum, so it is small enough to check carefully, and drivers run as separate user-space servers, so a crashing driver can be restarted without stopping the pump. The extra message-passing cost is acceptable for a device that values safety over raw speed.",
+      "why": {
+        "A": "Correct: small checkable kernel and isolated, restartable drivers.",
+        "B": "A monolithic kernel is large and a driver bug can crash it all.",
+        "C": "Building every driver into the kernel makes it bigger and less isolated.",
+        "D": "A simple structure has no protection between parts, the opposite of the goal."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A Linux laptop starts supporting a new USB device as soon as it is plugged in, without rebuilding or rebooting the kernel. Which design feature makes this possible?",
+      "options": {
+        "A": "A layered design that adds one new top layer",
+        "B": "Loadable kernel modules (modular design)",
+        "C": "Running the driver as a batch job in user mode",
+        "D": "A real-time scheduler that meets device deadlines"
+      },
+      "answer": "B",
+      "explanation": "Modern Linux is a monolithic kernel with loadable modules. The driver for the new device is a module that the kernel loads into itself while running. This gives the flexibility of adding code on demand while keeping the speed of running in kernel mode.",
+      "why": {
+        "A": "Layers are fixed when the OS is designed; they are not added on plug-in.",
+        "B": "Correct: the driver is loaded as a module into the running kernel.",
+        "C": "Linux drivers run in kernel mode, and batch has nothing to do with devices.",
+        "D": "Scheduling decides who runs next; it does not add driver code."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "In a layered OS, each file request makes 5 layer crossings in total (down and back up included), and each crossing adds 2 microseconds. A monolithic kernel has no crossing cost. If a program makes 10,000 such requests, how much extra time does the layered design cost?",
+      "options": {
+        "A": "10 ms",
+        "B": "20 ms",
+        "C": "100 ms",
+        "D": "1 s"
+      },
+      "answer": "C",
+      "explanation": "Extra time per request = 5 crossings x 2 microseconds = 10 microseconds. For 10,000 requests: 10,000 x 10 = 100,000 microseconds = 100 ms. This crossing cost is the main disadvantage of the layered approach.",
+      "why": {
+        "A": "10 ms uses 1 microsecond per crossing instead of 2.",
+        "B": "20 ms counts 2 microseconds per request and forgets the 5 crossings.",
+        "C": "Correct: 10,000 x (5 x 2) microseconds = 100,000 microseconds = 100 ms.",
+        "D": "1 s is ten times too large; 100,000 microseconds is 0.1 s."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "What does this Python program print on Linux?",
+      "code": "import os\nr, w = os.pipe()\npid = os.fork()\nif pid == 0:\n    os.write(w, b\"hi\")\n    os._exit(0)\nos.wait()\nprint(os.read(r, 2))",
+      "lang": "python",
+      "options": {
+        "A": "hi",
+        "B": "b''",
+        "C": "Nothing; the child ends first",
+        "D": "b'hi'"
+      },
+      "answer": "D",
+      "explanation": "pipe() makes a channel before fork(), so both processes hold its two ends. The child writes the bytes b\"hi\" and exits. The parent waits, then reads 2 bytes. In Python, os.read returns a bytes object, and print shows bytes as b'hi' (C would just print the characters).",
+      "why": {
+        "A": "hi would need .decode(); os.read returns bytes, not a str.",
+        "B": "b'' would mean the pipe was empty, but the child wrote 2 bytes before exiting.",
+        "C": "Data written to a pipe stays there after the writer exits, until it is read.",
+        "D": "Correct: os.read returns bytes, which print shows as b'hi'."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "The program is run as ./a.out > out.txt, so stdout goes to a file and is fully buffered. What does out.txt contain? Assume fork() succeeds. Assume <stdio.h>, <unistd.h>, <sys/wait.h> and <fcntl.h> are included and the code is the body of main().",
+      "code": "printf(\"start\\n\");\nfork();\nprintf(\"end\\n\");\nreturn 0;",
+      "lang": "c",
+      "options": {
+        "A": "start, end, start, end (start appears twice)",
+        "B": "start, end, end (start appears only once)",
+        "C": "start, start, end, end in that exact order",
+        "D": "start, end (the child prints nothing at all)"
+      },
+      "answer": "A",
+      "explanation": "With output going to a file, printf does not call write() at each newline; it keeps text in a user-space buffer. When fork() runs, \"start\\n\" is still in that buffer, and the child gets a copy of it. Each process then adds \"end\\n\" and flushes its whole buffer at exit, so start appears twice. On a terminal (line buffered) start would be printed once. Fix: fflush(stdout) before fork().",
+      "why": {
+        "A": "Correct: the unflushed buffer holding start is copied into the child.",
+        "B": "start, end, end is what a terminal shows, where the newline flushes start before fork().",
+        "C": "Each process flushes its buffer in one go, so its start and end stay together.",
+        "D": "The child is a full copy and also runs printf(\"end\\n\")."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C program print? Assume fork() succeeds. Assume <stdio.h>, <unistd.h>, <sys/wait.h> and <fcntl.h> are included and the code is the body of main().",
+      "code": "printf(\"A\");\nif (fork() == 0) {\n    printf(\"B\\n\");\n    return 0;\n}\nwait(NULL);\nprintf(\"C\\n\");",
+      "lang": "c",
+      "options": {
+        "A": "AB on one line, then C",
+        "B": "AB on one line, then AC",
+        "C": "A, then B, then C on three lines",
+        "D": "AC on one line, then B"
+      },
+      "answer": "B",
+      "explanation": "\"A\" has no newline, so it is still in the stdio buffer (on a terminal or a file) when fork() runs; the child gets a copy. The child adds \"B\\n\" and its buffer \"AB\\n\" is flushed. The parent waits for the child, then adds \"C\\n\" to its own buffer, which still holds \"A\", and prints AC. So A appears twice.",
+      "why": {
+        "A": "The parent's buffer also still holds A, so its line is AC, not C.",
+        "B": "Correct: both copies of the buffer start with A; wait() puts the child first.",
+        "C": "A was never flushed on its own, so it is not on a separate line.",
+        "D": "wait(NULL) makes the parent wait, so the child's AB comes first."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "The program is run as ./a.out > out.txt (stdout fully buffered) and /bin/echo exists. What does out.txt contain? Assume <stdio.h>, <unistd.h>, <sys/wait.h> and <fcntl.h> are included and the code is the body of main().",
+      "code": "printf(\"A\\n\");\nexecl(\"/bin/echo\", \"echo\", \"B\", (char *)NULL);\nreturn 0;",
+      "lang": "c",
+      "options": {
+        "A": "A then B",
+        "B": "B then A",
+        "C": "Only B",
+        "D": "Only A"
+      },
+      "answer": "C",
+      "explanation": "Going to a file, printf keeps \"A\\n\" in a user-space buffer instead of writing it at once. execl() replaces the whole program image, buffer included, so A is lost without ever reaching the kernel. echo then prints B. On a terminal A would show, because the newline flushes it first. Fix: fflush(stdout) before exec.",
+      "why": {
+        "A": "A then B is the terminal result, where the newline flushes A before exec.",
+        "B": "Even if A survived it could not come after B; exec never returns.",
+        "C": "Correct: exec throws away the unflushed buffer holding A.",
+        "D": "echo is a normal program and writes B to the same file."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "How many x characters does this C program print? Assume every fork() succeeds. Assume <stdio.h>, <unistd.h>, <sys/wait.h> and <fcntl.h> are included and the code is the body of main().",
+      "code": "for (int i = 0; i < 3; i++) {\n    if (fork() == 0)\n        break;\n}\nwrite(1, \"x\", 1);",
+      "lang": "c",
+      "options": {
+        "A": "8",
+        "B": "3",
+        "C": "7",
+        "D": "4"
+      },
+      "answer": "D",
+      "explanation": "Each child gets 0 from fork() and breaks out of the loop at once, so children never fork. Only the original parent goes round the loop 3 times, creating 3 children. Total processes = 1 parent + 3 children = 4, and each writes one x.",
+      "why": {
+        "A": "8 is 2^3, which would be right only without the break.",
+        "B": "3 counts the children but forgets the parent also prints.",
+        "C": "7 counts the processes created without break (2^3 - 1).",
+        "D": "Correct: the parent makes 3 children, and the break stops them forking."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "How many y characters does this C program print? Assume every fork() succeeds. Assume <stdio.h>, <unistd.h>, <sys/wait.h> and <fcntl.h> are included and the code is the body of main().",
+      "code": "fork() && fork() || fork();\nwrite(1, \"y\", 1);",
+      "lang": "c",
+      "options": {
+        "A": "5",
+        "B": "8",
+        "C": "6",
+        "D": "4"
+      },
+      "answer": "A",
+      "explanation": "The expression groups as (fork() && fork()) || fork(), with short-circuiting. The parent's first fork() is non-zero, so it runs the second fork(): the parent gets non-zero, so && is true and || skips the third fork. The second fork's child gets 0, so && is false and it runs the third fork (2 processes). The first fork's child gets 0, skips the second fork and runs the third (2 processes). Total 1 + 2 + 2 = 5.",
+      "why": {
+        "A": "Correct: short-circuiting means not every process runs every fork().",
+        "B": "8 assumes all three forks run in every process.",
+        "C": "6 forgets that the original parent skips the third fork().",
+        "D": "4 forgets that the first child also runs the third fork()."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "How many x characters does this C program print? Assume every fork() succeeds. Assume <stdio.h>, <unistd.h>, <sys/wait.h> and <fcntl.h> are included and the code is the body of main().",
+      "code": "for (int i = 0; i < 2; i++) {\n    fork();\n    write(1, \"x\", 1);\n}",
+      "lang": "c",
+      "options": {
+        "A": "4",
+        "B": "6",
+        "C": "8",
+        "D": "3"
+      },
+      "answer": "B",
+      "explanation": "Trace by rounds. i = 0: one process forks into 2, and both write: 2 x's. i = 1: each of the 2 processes forks, giving 4, and all 4 write: 4 x's. Total 2 + 4 = 6. The write is inside the loop, so it runs after every fork, not just at the end.",
+      "why": {
+        "A": "4 counts only the final processes, as if the write were after the loop.",
+        "B": "Correct: 2 in the first round plus 4 in the second.",
+        "C": "8 would need a third round of forking.",
+        "D": "3 adds one process per round instead of doubling."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A student writes this C fragment to give work to the child process. What is wrong with it?",
+      "code": "pid_t pid = fork();\nif (pid) {\n    /* meant to run only in the child */\n    run_child_task();\n}",
+      "lang": "c",
+      "options": {
+        "A": "fork() returns the parent's PID in the child, so the block runs in both",
+        "B": "fork() returns -1 in the child, so the block never runs in either one",
+        "C": "fork() returns 0 in the child, so this block runs in the parent instead",
+        "D": "Nothing; fork() returns 1 in the child and 0 in the parent, as tested"
+      },
+      "answer": "C",
+      "explanation": "fork() returns 0 in the child, the child's PID (a positive number) in the parent, and -1 only if the fork failed. if (pid) is true for any non-zero value, so the block runs in the parent (and even on failure). The child test should be if (pid == 0).",
+      "why": {
+        "A": "The child receives 0, not the parent's PID; it can call getppid() for that.",
+        "B": "-1 means fork failed and there is no child at all.",
+        "C": "Correct: non-zero pid means parent (or error); the child gets 0.",
+        "D": "fork() returns 0 in the child and the child's PID in the parent, not 1 and 0."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Why does a user program enter the kernel through a trap instruction instead of simply calling (jumping to) the address of a kernel function?",
+      "options": {
+        "A": "A trap runs faster than a normal function call because it does not use the stack",
+        "B": "Kernel functions live on disk, and only a trap instruction can load them into RAM",
+        "C": "A normal call would work just as well; traps are only needed for error handling",
+        "D": "The trap raises the CPU to kernel mode and always enters at an OS-chosen entry point"
+      },
+      "answer": "D",
+      "explanation": "A plain call keeps the CPU in user mode, so the kernel code could not do privileged work; and if a program could jump anywhere in the kernel with privilege, it could skip the checks. The trap does both safely: it switches the mode bit to kernel and jumps only to the entry point set by the OS, which then checks the request.",
+      "why": {
+        "A": "A trap is slower than a normal call; it is used for safety, not speed.",
+        "B": "The kernel stays in memory all the time; nothing is loaded from disk.",
+        "C": "A normal call cannot raise privilege, so system calls need the trap.",
+        "D": "Correct: a controlled mode change at a fixed, trusted entry point."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "secure engineering",
+      "difficulty": "medium",
+      "stem": "Suppose a CPU design flaw lets user programs set the hardware timer. Which protection guarantee does the OS lose?",
+      "options": {
+        "A": "It can no longer be sure of regaining the CPU when a time slice ends",
+        "B": "It can no longer stop a program from reading another program's memory",
+        "C": "It can no longer let any program make a system call to read a file",
+        "D": "It can no longer use DMA, so every disk transfer now goes byte by byte"
+      },
+      "answer": "A",
+      "explanation": "The timer is the mechanism that guarantees the OS gets the CPU back at regular intervals. If a program can set it, it can push the timer far into the future and run without being pre-empted, hogging the CPU. Memory protection, system calls and DMA depend on other hardware and are not affected.",
+      "why": {
+        "A": "Correct: the timer is what guarantees the OS regains control.",
+        "B": "Memory isolation comes from memory-protection hardware, not the timer.",
+        "C": "System calls use the trap instruction, which works with or without the timer.",
+        "D": "DMA is a separate device feature that has nothing to do with the timer."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Which design goal matters most for the OS inside a car's airbag controller?",
+      "options": {
+        "A": "The best average throughput over a large mix of jobs",
+        "B": "A guaranteed worst-case response time for each event",
+        "C": "Fair sharing of the CPU among many interactive users",
+        "D": "Running many apps downloaded from an app store at once"
+      },
+      "answer": "B",
+      "explanation": "An airbag controller is a hard real-time embedded system: a crash event must be handled within a fixed deadline every single time. What matters is the worst case, not the average. Throughput is a batch goal, fairness is a time-sharing goal, and app stores belong to mobile OSs.",
+      "why": {
+        "A": "A good average still allows one very late response, which is a failure here.",
+        "B": "Correct: hard real time needs a bounded worst-case response.",
+        "C": "There are no interactive users to share with; fairness is a time-sharing goal.",
+        "D": "An embedded controller runs one fixed job, not downloaded apps."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A server handles each request with 6.8 microseconds of user-mode work plus 4 system calls. Each system call costs 0.3 microseconds to switch in and out plus 1.0 microsecond of kernel work. About how many requests per second can one CPU core handle at most?",
+      "options": {
+        "A": "About 147,100",
+        "B": "About 92,600",
+        "C": "About 83,300",
+        "D": "About 75,800"
+      },
+      "answer": "C",
+      "explanation": "Time per request = 6.8 + 4 x (0.3 + 1.0) = 6.8 + 5.2 = 12.0 microseconds. Requests per second = 1,000,000 / 12.0 = about 83,333. Cutting the number of system calls per request is one of the main ways to speed up such servers.",
+      "why": {
+        "A": "147,100 = 1,000,000 / 6.8, which ignores the system calls completely.",
+        "B": "92,600 = 1,000,000 / 10.8, which forgets the 0.3 microsecond switch cost.",
+        "C": "Correct: 1,000,000 / (6.8 + 4 x 1.3) = 1,000,000 / 12.0.",
+        "D": "75,800 = 1,000,000 / 13.2, which counts the switch cost twice per call."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "On a monolithic kernel, reading a file takes one system call: 2 user/kernel crossings (in and out). On a microkernel, the app sends a request message to a user-space file server and gets a reply, and every message passes through the kernel. If each crossing costs 1 microsecond, what is the crossing cost per read on each design?",
+      "options": {
+        "A": "2 and 2 microseconds",
+        "B": "1 and 2 microseconds",
+        "C": "2 and 8 microseconds",
+        "D": "2 and 4 microseconds"
+      },
+      "answer": "D",
+      "explanation": "Monolithic: app to kernel and back = 2 crossings = 2 microseconds. Microkernel: request goes app -> kernel -> file server (2 crossings) and the reply goes file server -> kernel -> app (2 more) = 4 crossings = 4 microseconds. This doubled crossing cost is why microkernels are slower.",
+      "why": {
+        "A": "This ignores the extra trip through the kernel to reach the file server.",
+        "B": "A system call has two crossings (in and out), not one.",
+        "C": "8 counts a disk-driver server too, but only a file server is involved here.",
+        "D": "Correct: 2 crossings versus 4 crossings at 1 microsecond each."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-13",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A sensor produces a new reading about 10 times per second. Option 1 polls it 1,000 times per second at 5 microseconds per poll. Option 2 lets it raise one interrupt per reading at 10 microseconds per interrupt. What CPU share does each use, and which is better here?",
+      "options": {
+        "A": "0.5% vs 0.01%; interrupts are better",
+        "B": "0.5% vs 0.01%; polling is better",
+        "C": "0.05% vs 0.1%; polling is better",
+        "D": "5% vs 0.1%; interrupts are better"
+      },
+      "answer": "A",
+      "explanation": "Polling: 1,000 x 5 microseconds = 5,000 microseconds = 5 ms per second = 0.5%. Interrupts: 10 x 10 microseconds = 100 microseconds per second = 0.01%. Each interrupt costs more than a poll, but polling wastes 990 checks per second that find nothing, so interrupts win for rare events.",
+      "why": {
+        "A": "Correct: 0.5% versus 0.01%, so interrupts are 50 times cheaper here.",
+        "B": "A cheaper single poll does not help when 99% of the polls find nothing new.",
+        "C": "These numbers come from slipping a factor of 10 in each calculation.",
+        "D": "5% is ten times too high: 5 ms out of 1,000 ms is 0.5%."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A C program on Linux x86-64 calls write by its raw system-call number, syscall(1, fd, buf, n), instead of the library function write(). It works there but writes nothing when the same source is built for Linux on ARM64. What is the best explanation?",
+      "options": {
+        "A": "ARM64 CPUs have no kernel mode, so programs there cannot make system calls at all",
+        "B": "System-call numbers are not part of the portable API and differ between architectures",
+        "C": "On ARM64 write() is a pure library function, so there is no system call behind it",
+        "D": "Every system call on ARM64 needs root rights, so a normal user's call is refused"
+      },
+      "answer": "B",
+      "explanation": "Programmers are told to use the API (POSIX, the C library) rather than raw system calls because the API stays the same while the numbers behind it change. On Linux, write is number 1 on x86-64 but number 64 on ARM64, so syscall(1, ...) asks for a different service there. The library's write() uses the right number on each platform.",
+      "why": {
+        "A": "ARM64 has privilege levels like any modern CPU, so system calls work.",
+        "B": "Correct: the numbering is architecture-specific; the API hides it.",
+        "C": "write() is a system call on every Linux platform.",
+        "D": "Ordinary programs make system calls all the time without root."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Apple's XNU kernel combines the Mach microkernel with BSD UNIX code and runs both inside kernel space for speed. How is this structure classified?",
+      "options": {
+        "A": "Pure microkernel",
+        "B": "Simple monolithic",
+        "C": "Hybrid",
+        "D": "Layered"
+      },
+      "answer": "C",
+      "explanation": "XNU borrows microkernel ideas from Mach (messages, tasks) but puts the BSD layer and drivers in kernel space too, trading some isolation for speed. A mix of microkernel and monolithic ideas is a hybrid kernel, like Windows NT and macOS.",
+      "why": {
+        "A": "A pure microkernel would run BSD services in user space, not in the kernel.",
+        "B": "It still keeps the Mach microkernel parts, so it is not simply monolithic.",
+        "C": "Correct: microkernel ideas plus kernel-space services make a hybrid.",
+        "D": "Layered means strict layers using only the layer below; XNU is not built that way."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-16",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "secure engineering",
+      "difficulty": "hard",
+      "stem": "This C fragment reads up to 10 bytes from standard input and prints them. What is the bug, and what is the best fix?",
+      "code": "char buf[10];\nint n = read(0, buf, 10);\nprintf(\"%s\\n\", buf);",
+      "lang": "c",
+      "options": {
+        "A": "read() returns the bytes in reverse order; reverse buf before printing it",
+        "B": "Standard input is not open yet; call open() on descriptor 0 before read()",
+        "C": "printf() cannot print bytes from read(); copy them with strcpy() first",
+        "D": "read() adds no '\\0'; use buf[11], read 10 bytes, and set buf[n] = '\\0' if n >= 0"
+      },
+      "answer": "D",
+      "explanation": "read() is a system call that copies raw bytes and returns how many it got; it never adds a string terminator. printf(\"%s\") keeps reading until it finds '\\0', so it may print garbage or read past the array. The fix keeps one extra byte for '\\0' and places it at buf[n] after checking that read() did not fail (-1). Descriptor 0 is already open when a program starts.",
+      "why": {
+        "A": "read() copies bytes in their original order.",
+        "B": "Descriptors 0, 1 and 2 are opened for every process before main() runs.",
+        "C": "strcpy() also needs a '\\0' to stop, so it has the same problem.",
+        "D": "Correct: make room for '\\0' and add it at buf[n] after a successful read."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-17",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "A call write(fd, buf, 10) returns 3. What does this mean, and what should a careful program do?",
+      "options": {
+        "A": "Only 3 bytes were written; call write() again for the remaining 7",
+        "B": "An error happened, and 3 is the error code to look up in a table",
+        "C": "All 10 bytes were written, spread over 3 separate disk blocks",
+        "D": "The kernel will write the other 7 bytes later on its own"
+      },
+      "answer": "A",
+      "explanation": "write() returns the number of bytes actually written, which may be less than asked (a short write), for example on a pipe, socket or full disk. Errors are reported as -1 with errno set. A careful program loops: it advances buf by 3 and calls write() again for the remaining 10 - 3 = 7 bytes.",
+      "why": {
+        "A": "Correct: a short write; the caller must send the remaining 7 bytes.",
+        "B": "Errors are reported as -1 with errno, not as a positive number.",
+        "C": "The return value counts bytes written, not disk blocks.",
+        "D": "The kernel does nothing more with the 7 bytes; the program must retry."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-18",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A running program reads an address whose page is not in RAM. The CPU stops that instruction and enters the kernel. Which kind of event is this?",
+      "options": {
+        "A": "A hardware interrupt raised by the disk controller",
+        "B": "A trap (exception) caused by the running instruction",
+        "C": "A system call that the program made on purpose",
+        "D": "A timer interrupt ending the program's time slice"
+      },
+      "answer": "B",
+      "explanation": "The event is caused by the instruction the CPU is executing right now, so it is a trap (an exception, here a page fault). The kernel will later ask the disk for the page, and the disk's completion signal will be a hardware interrupt, but that comes after. The program did not ask for this on purpose, so it is not a system call.",
+      "why": {
+        "A": "The disk interrupt comes later, when the page has been read in.",
+        "B": "Correct: the current instruction caused it, so it is a trap/exception.",
+        "C": "A system call is a deliberate request; the program did not ask for this.",
+        "D": "The timer was not involved; the fault came from the memory access."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "This C fragment has no wait() call. Which statement about its output is correct?",
+      "code": "if (fork() == 0) {\n    write(1, \"child \", 6);\n    return 0;\n}\nwrite(1, \"parent \", 7);",
+      "lang": "c",
+      "options": {
+        "A": "child always comes first, because a new process runs before its parent continues",
+        "B": "parent always comes first, because the child must be loaded from disk before it runs",
+        "C": "The order depends on the scheduler; wait(NULL) before the parent's write puts child first",
+        "D": "Only parent appears, because a child's output goes to a different terminal window"
+      },
+      "answer": "C",
+      "explanation": "After fork() both processes are ready, and the scheduler decides which runs first; it can differ from run to run and between systems. To force an order, the parent calls wait(NULL) before its write, so it cannot continue until the child has finished. The child shares the same standard output, so both words appear.",
+      "why": {
+        "A": "No rule says the child runs first; Linux has varied on this.",
+        "B": "The child is a copy of the parent already in memory; nothing is loaded from disk.",
+        "C": "Correct: without synchronisation the order is not fixed; wait() fixes it.",
+        "D": "The child inherits the parent's open descriptors, including stdout."
+      },
+      "topic": "OS basics and system calls"
+    },
+    {
+      "id": "s02-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "A process opens a file, then forks. The child writes AB and exits; the parent waits for it, then writes CD on the same inherited descriptor. What does out.txt contain afterwards? Assume <stdio.h>, <unistd.h>, <sys/wait.h> and <fcntl.h> are included and the code is the body of main().",
+      "code": "int fd = open(\"out.txt\", O_WRONLY | O_CREAT | O_TRUNC, 0644);\nif (fork() == 0) {\n    write(fd, \"AB\", 2);\n    return 0;\n}\nwait(NULL);\nwrite(fd, \"CD\", 2);\nclose(fd);",
+      "lang": "c",
+      "options": {
+        "A": "CD",
+        "B": "AB",
+        "C": "CDAB",
+        "D": "ABCD"
+      },
+      "answer": "D",
+      "explanation": "A descriptor inherited through fork() points to the same open-file entry in the kernel, so parent and child share one file offset. The child writes AB at offset 0, moving the shared offset to 2. The parent (after wait) writes CD at offset 2. The file holds ABCD. Memory is copied by fork, but the open file is shared.",
+      "why": {
+        "A": "CD assumes each process has its own offset starting at 0, so CD overwrites AB.",
+        "B": "The parent's write also succeeds, after the child's.",
+        "C": "wait() makes the child write first, so AB comes before CD.",
+        "D": "Correct: the shared offset makes the parent continue after AB."
+      },
+      "topic": "OS basics and system calls"
+    }
+  ]
+}

@@ -1,0 +1,1476 @@
+{
+  "course": "OS",
+  "pool": "practice",
+  "questions": [
+    {
+      "id": "s04-pt1-01",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A mobile banking app keeps scrolling smoothly while a background thread downloads a long account statement. Which benefit of multithreading does this show?",
+      "options": {
+        "A": "Responsiveness",
+        "B": "Scalability",
+        "C": "Economy",
+        "D": "Resource sharing"
+      },
+      "answer": "A",
+      "explanation": "The point of the scenario is that the user interface does not freeze while slow work happens. One thread handles the screen, another does the download, so the app keeps responding. That is responsiveness. Scalability would need extra cores to make work finish faster, which the scenario does not mention.",
+      "why": {
+        "A": "Correct: the UI thread keeps answering the user while another thread does the slow download.",
+        "B": "Scalability is about finishing faster on more cores; here the gain is a screen that does not freeze.",
+        "C": "Economy is about threads being cheap to create and switch, not about the app staying usable.",
+        "D": "Resource sharing is about threads using the same memory; the scenario is about not blocking the user."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "easy",
+      "stem": "What does this C (Pthreads) program print?",
+      "code": "#include <pthread.h>\n#include <stdio.h>\nint total = 0;\n\nvoid *worker(void *arg) {\n    total = 7;\n    return NULL;\n}\n\nint main(void) {\n    pthread_t t;\n    pthread_create(&t, NULL, worker, NULL);\n    pthread_join(t, NULL);\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+      "lang": "c",
+      "options": {
+        "A": "0",
+        "B": "7",
+        "C": "A garbage value",
+        "D": "Compilation error"
+      },
+      "answer": "B",
+      "explanation": "total is a global variable, so it lives in the data section, which all threads of the process share. The worker writes 7 into that one copy. Main calls pthread_join, so it waits until the worker has finished before printing. Main therefore reads the updated shared value: 7.",
+      "why": {
+        "A": "0 assumes each thread has its own copy of globals; only stacks are private.",
+        "B": "Correct: there is one shared total, and main reads it only after the join.",
+        "C": "total was initialised to 0 and then set to 7, so nothing is uninitialised.",
+        "D": "The program is valid Pthreads code; void * functions and NULL arguments are correct."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-03",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "Thread T1 calls a C function that declares int count = 0; inside its body. At the same time, thread T2 of the same process calls the same function. How many copies of count exist while both calls are running?",
+      "options": {
+        "A": "One, shared because both threads run the same code",
+        "B": "One, stored in the shared data section of the process",
+        "C": "Two, one on each thread's own stack",
+        "D": "None until a thread first writes a value into it"
+      },
+      "answer": "C",
+      "explanation": "An ordinary local variable lives in the stack frame of the call that created it. Each thread has its own private stack, so T1's call and T2's call each get their own count. Sharing the code section does not mean sharing local variables; only globals, static variables and heap memory are shared.",
+      "why": {
+        "A": "The code is shared, but local variables live on the stack, which is private per thread.",
+        "B": "The data section holds globals and static locals, not ordinary local variables.",
+        "C": "Correct: each call gets its own stack frame, and each thread has its own stack.",
+        "D": "The variable is created when the call starts, with the value 0, not on its first write."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-04",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "A single-core laptop runs a music player thread, a download thread and an editor thread. The OS switches between them every few milliseconds. Which description fits?",
+      "options": {
+        "A": "Parallelism without concurrency",
+        "B": "Both concurrency and parallelism",
+        "C": "Neither, because only one thread can ever exist per core",
+        "D": "Concurrency without parallelism"
+      },
+      "answer": "D",
+      "explanation": "All three threads make progress over time by taking turns, which is concurrency. Parallelism means running at the same instant, which needs more than one core. With a single core only one thread runs at any instant, so there is concurrency but no parallelism.",
+      "why": {
+        "A": "Parallelism needs several cores; and parallel tasks are always concurrent too.",
+        "B": "Only one core exists, so two threads can never run at the same instant.",
+        "C": "A core can host many threads; the OS simply switches between them.",
+        "D": "Correct: the threads take turns on one core, so they progress together but never run at the same instant."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "An image editor splits a photo into four quarters and starts four threads. Each thread applies the same blur filter to its own quarter. Which type of parallelism is this?",
+      "options": {
+        "A": "Data parallelism",
+        "B": "Task parallelism",
+        "C": "Pipeline parallelism through IPC",
+        "D": "Many-to-one parallelism"
+      },
+      "answer": "A",
+      "explanation": "The four threads perform the same operation (blur) on different pieces of the data (the quarters). That is the definition of data parallelism. Task parallelism would mean the threads do different operations, for example one blurs while another resizes.",
+      "why": {
+        "A": "Correct: the same operation runs on different parts of the data.",
+        "B": "Task parallelism needs different operations; here every thread does the same blur.",
+        "C": "The threads share the image in memory; no IPC pipeline between stages is involved.",
+        "D": "Many-to-one is a thread mapping model, and it gives no parallelism at all."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "A media player uses one thread to decode video frames, another to decode the audio track and a third to draw subtitles. Which type of parallelism is this?",
+      "options": {
+        "A": "Data parallelism",
+        "B": "Task parallelism",
+        "C": "Serial execution",
+        "D": "Amdahl parallelism"
+      },
+      "answer": "B",
+      "explanation": "Each thread does a different job: video decoding, audio decoding and subtitle drawing. Different operations running at the same time is task parallelism. Data parallelism would be the same operation split over parts of the data, such as four threads each decoding a quarter of the frames.",
+      "why": {
+        "A": "Data parallelism needs the same operation on different data chunks; these jobs differ.",
+        "B": "Correct: each thread performs a different operation.",
+        "C": "The three jobs run at the same time on separate threads, so it is not serial.",
+        "D": "Amdahl's law measures the limit on speed-up; it is not a kind of parallelism."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-07",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "One thread of a five-thread process dereferences a NULL pointer and gets a segmentation fault. With default signal handling, what happens?",
+      "options": {
+        "A": "Only the faulting thread ends and the other four carry on",
+        "B": "The OS restarts the faulting thread from its last checkpoint",
+        "C": "The whole process, with all five threads, is terminated",
+        "D": "The other four threads pause until the faulting one is fixed"
+      },
+      "answer": "C",
+      "explanation": "The default action for SIGSEGV is to terminate the process. All the threads live inside that one process and share its address space, so they all end together. This is one key difference from separate processes, where one crash does not affect the others.",
+      "why": {
+        "A": "That is how separate processes behave; threads share one process and its fate.",
+        "B": "Operating systems do not checkpoint and restart threads automatically.",
+        "C": "Correct: the default action for SIGSEGV ends the whole process, and threads cannot outlive it.",
+        "D": "Nothing pauses and waits; the default action ends the process at once."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-08",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "A process uses a pure user-level thread library (no kernel support) and creates 5 threads. How many schedulable entities does the kernel see for this process?",
+      "options": {
+        "A": "Five",
+        "B": "Six, the five threads plus the process",
+        "C": "As many as there are CPU cores",
+        "D": "One"
+      },
+      "answer": "D",
+      "explanation": "User-level threads are managed entirely by a library in user space. The kernel is not aware of them, so it sees and schedules only the process itself as a single unit. That is why one blocking call by any of the 5 threads blocks all of them.",
+      "why": {
+        "A": "Five would need kernel-level threads; the kernel cannot see library-managed threads.",
+        "B": "The kernel does not see the threads at all, so it cannot count them in addition to the process.",
+        "C": "The number of cores does not change what the kernel knows about; it sees one process.",
+        "D": "Correct: the kernel is unaware of user-level threads and sees only the process."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-09",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "In a one-to-one threading model, one thread of a process calls a blocking read() on a slow network socket. What happens to the other threads of that process?",
+      "options": {
+        "A": "They keep running; only the reading thread blocks",
+        "B": "They all block until the read() call returns",
+        "C": "They are terminated so that the read() can finish",
+        "D": "They block only if they share the same thread ID"
+      },
+      "answer": "A",
+      "explanation": "In the one-to-one model each user thread has its own kernel thread. The kernel knows about every thread, so it blocks only the kernel thread that made the call and keeps scheduling the others. Blocking everything is the problem of the many-to-one model, not one-to-one.",
+      "why": {
+        "A": "Correct: each thread has its own kernel thread, so the kernel blocks only the caller.",
+        "B": "That is the many-to-one problem; here each thread is known to the kernel separately.",
+        "C": "A blocking call never kills other threads; it only puts the caller to sleep.",
+        "D": "Every thread has its own unique thread ID, so this condition makes no sense."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-10",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "easy",
+      "stem": "Which multithreading model do Linux (with NPTL) and Windows use for ordinary threads?",
+      "options": {
+        "A": "Many-to-One",
+        "B": "One-to-One",
+        "C": "Many-to-Many",
+        "D": "Two-level"
+      },
+      "answer": "B",
+      "explanation": "On Linux and Windows every thread a program creates is backed by its own kernel thread, which the kernel schedules directly. That is the one-to-one model. It allows true parallelism and non-blocking behaviour for other threads, at the cost of each thread using kernel resources.",
+      "why": {
+        "A": "Many-to-one is used by green-thread libraries, not by the Linux or Windows thread APIs.",
+        "B": "Correct: each user thread is backed by its own kernel-scheduled thread.",
+        "C": "Many-to-many was used by some older systems such as Solaris before version 9, not by Linux or Windows.",
+        "D": "Two-level is a many-to-many variant with binding; Linux and Windows do not multiplex this way."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "An OS multiplexes many user threads onto a smaller number of kernel threads, but also lets a real-time audio thread be permanently bound to its own kernel thread. Which model is this?",
+      "options": {
+        "A": "One-to-One",
+        "B": "Many-to-One",
+        "C": "Two-level",
+        "D": "Pure user-level threading"
+      },
+      "answer": "C",
+      "explanation": "Multiplexing many user threads onto fewer kernel threads is many-to-many. Allowing a chosen user thread to be bound to its own kernel thread on top of that is exactly what the two-level model adds. One-to-one has no multiplexing, and many-to-one has only one kernel thread.",
+      "why": {
+        "A": "One-to-one gives every thread its own kernel thread, so nothing is multiplexed.",
+        "B": "Many-to-one uses a single kernel thread, so there are not several to bind to.",
+        "C": "Correct: it is many-to-many plus the option to bind one user thread to a kernel thread.",
+        "D": "With pure user-level threads the kernel has no threads of the process to bind to."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-12",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C (Pthreads) program print? (Assume a 64-bit system where long can hold a pointer.)",
+      "code": "#include <pthread.h>\n#include <stdio.h>\n\nvoid *square(void *arg) {\n    long n = (long)arg;\n    return (void *)(n * n);\n}\n\nint main(void) {\n    pthread_t t;\n    void *res;\n    pthread_create(&t, NULL, square, (void *)7L);\n    pthread_join(t, &res);\n    printf(\"%ld\\n\", (long)res);\n    return 0;\n}",
+      "lang": "c",
+      "options": {
+        "A": "7",
+        "B": "0",
+        "C": "A memory address such as 0x31",
+        "D": "49"
+      },
+      "answer": "D",
+      "explanation": "The thread receives 7 cast to void *, converts it back to long, and returns 7 * 7 = 49 cast to void *. pthread_join waits for the thread and stores that return value in res. Main casts res back to long and prints 49.",
+      "why": {
+        "A": "7 is the argument; the thread returns its square, not the original value.",
+        "B": "pthread_join does not return the value; it stores it in res, which holds 49.",
+        "C": "%ld with (long)res prints the number, not a hex address.",
+        "D": "Correct: the thread returns 49 and pthread_join hands it to main through res."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-13",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "The OS switches the CPU from thread A to thread B, and both threads belong to the same process. What must the OS save for A and restore for B?",
+      "options": {
+        "A": "The register set, including the program counter and stack pointer",
+        "B": "The page tables that map the process's address space",
+        "C": "The table of files the process has opened",
+        "D": "The code section, since each thread runs different instructions"
+      },
+      "answer": "A",
+      "explanation": "Each thread has its own registers, program counter and stack, so these must be saved and restored on every thread switch. The page tables, open files and code are shared by both threads of the same process, so they stay the same. Not having to switch page tables is why a thread switch is cheaper than a process switch.",
+      "why": {
+        "A": "Correct: the registers, PC and stack pointer are the per-thread execution state.",
+        "B": "Both threads share one address space, so the page tables stay as they are.",
+        "C": "Open files are shared by all threads of a process, so nothing needs swapping.",
+        "D": "The code section is shared; each thread just has its own program counter into it."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "By Amdahl's law, what is the maximum speed-up of a program that is 20% serial when it runs on 4 cores?",
+      "options": {
+        "A": "3.2x",
+        "B": "2.5x",
+        "C": "5x",
+        "D": "4x"
+      },
+      "answer": "B",
+      "explanation": "Speed-up = 1 / (S + (1 - S)/N) with S = 0.2 and N = 4. (1 - 0.2)/4 = 0.8/4 = 0.2. S + 0.2 = 0.4. 1 / 0.4 = 2.5. The serial 20% runs at the same speed whatever the core count, which keeps the speed-up well below 4.",
+      "why": {
+        "A": "3.2 is 0.8 x 4, which wrongly multiplies the parallel fraction by the cores.",
+        "B": "Correct: 1 / (0.2 + 0.8/4) = 1 / 0.4 = 2.5.",
+        "C": "5 is 1/S, the limit with unlimited cores, not the value on 4 cores.",
+        "D": "4x would need the whole program to be parallel; the serial 20% caps it."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-15",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "In a multithreaded C program on Linux, two threads make different system calls that fail at the same moment. Each thread then reads errno. Why does each thread see the error code of its own call?",
+      "options": {
+        "A": "errno is kept on the heap and locked automatically",
+        "B": "The kernel pauses other threads until errno is read",
+        "C": "POSIX makes errno thread-local, one copy per thread",
+        "D": "errno is one global, so this only works by luck"
+      },
+      "answer": "C",
+      "explanation": "POSIX requires errno to be thread-local storage: each thread has its own copy. A failed call sets the copy that belongs to the calling thread, so threads cannot overwrite each other's error codes. This is a standard real-world use of TLS.",
+      "why": {
+        "A": "errno is not a locked heap object; it is a per-thread variable.",
+        "B": "The kernel does not freeze other threads for this; TLS removes the need.",
+        "C": "Correct: errno is thread-local, so each thread reads its own value.",
+        "D": "A single global errno was a real problem in early libraries, which is why POSIX made it per-thread."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA2",
+      "competency": "software and system design",
+      "difficulty": "easy",
+      "stem": "In a word processor, the spell-check thread reads the same document buffer that the typing thread writes into, with no pipe, socket or copying. Which benefit of threads does this show?",
+      "options": {
+        "A": "Responsiveness",
+        "B": "Scalability",
+        "C": "Isolation",
+        "D": "Resource sharing"
+      },
+      "answer": "D",
+      "explanation": "The two threads use the same memory directly because threads of one process share the heap and data section. No IPC mechanism is needed to pass the document between them. That is the resource sharing benefit.",
+      "why": {
+        "A": "Responsiveness is about the UI not freezing; the scenario is about sharing data with no IPC.",
+        "B": "Scalability is about using more cores to go faster, which the scenario does not mention.",
+        "C": "Isolation is a property of separate processes, the opposite of sharing a buffer.",
+        "D": "Correct: both threads read and write the same buffer in shared memory."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python program print?",
+      "code": "import threading\n\ndef work():\n    return 42\n\nt = threading.Thread(target=work)\nt.start()\nprint(t.join())",
+      "lang": "python",
+      "options": {
+        "A": "None",
+        "B": "42",
+        "C": "True",
+        "D": "0"
+      },
+      "answer": "A",
+      "explanation": "t.join() waits for the thread to finish, and then returns None. The Thread object throws away the value returned by its target function. To get 42 back you would store it somewhere shared, for example in a list the function appends to.",
+      "why": {
+        "A": "Correct: join() always returns None; the target's return value is discarded.",
+        "B": "42 is returned by work(), but Thread does not pass that value to join().",
+        "C": "join() does not report success as True; it returns None.",
+        "D": "join() does not return an exit code like a process would."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java program print?",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        Thread t = new Thread(() ->\n            System.out.println(Thread.currentThread().getName()));\n        t.setName(\"worker\");\n        t.run();\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "worker",
+        "B": "main",
+        "C": "Thread-0",
+        "D": "Nothing is printed"
+      },
+      "answer": "B",
+      "explanation": "t.run() is an ordinary method call: it runs the lambda in the current thread, which is the main thread. No new thread is created, because only start() does that. So Thread.currentThread().getName() returns main.",
+      "why": {
+        "A": "worker would print only if start() created the new thread named worker.",
+        "B": "Correct: run() executes in the calling thread, which is main.",
+        "C": "Thread-0 is the default name, but the code calls run(), not start(), and the name was changed anyway.",
+        "D": "run() still executes the lambda, so the name is printed."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-19",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A thread is halfway through writing a record to a shared file while holding a lock when the user presses Cancel. Which cancellation type lets the thread reach a safe point first?",
+      "options": {
+        "A": "Asynchronous cancellation",
+        "B": "Detaching the thread",
+        "C": "Deferred cancellation",
+        "D": "Joining the thread"
+      },
+      "answer": "C",
+      "explanation": "With deferred cancellation the request only sets a flag, and the thread stops when it reaches a cancellation point. The thread can finish the record and release the lock first. Asynchronous cancellation stops it at once, which can leave the lock held and the file half-written.",
+      "why": {
+        "A": "Asynchronous cancellation stops the thread at once, possibly with the lock held.",
+        "B": "Detaching only means nobody will join the thread; it does not cancel anything.",
+        "C": "Correct: the thread stops at a cancellation point, after finishing its write and unlocking.",
+        "D": "Joining waits for the thread to finish by itself; it does not cancel it."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt1-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Thread A of a process closes file descriptor 5. Shortly after, thread B of the same process calls read(5, buf, 100). What happens?",
+      "options": {
+        "A": "The read works, because every thread keeps its own private table of open files",
+        "B": "The read blocks until thread A reopens the same file",
+        "C": "The read starts again from the beginning of the file",
+        "D": "The read fails, because all threads share one descriptor table"
+      },
+      "answer": "D",
+      "explanation": "Open files belong to the process, and all its threads share one file descriptor table. When A closes descriptor 5, it is closed for B too, so B's read fails (with EBADF) unless a new open happened to reuse number 5. This is why threads must coordinate when they share files.",
+      "why": {
+        "A": "Open files are shared, not private; only the stack, registers and PC are per thread.",
+        "B": "read() does not wait for a descriptor to be reopened; it fails at once.",
+        "C": "A closed descriptor has no file position to restart from; the call simply fails.",
+        "D": "Correct: the descriptor table is shared, so A's close affects B as well."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-01",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A program is 10% serial. By Amdahl's law, what is its speed-up on 8 cores (to two decimal places)?",
+      "options": {
+        "A": "4.71x",
+        "B": "7.20x",
+        "C": "8.00x",
+        "D": "10.00x"
+      },
+      "answer": "A",
+      "explanation": "Speed-up = 1 / (S + (1 - S)/N) = 1 / (0.1 + 0.9/8). 0.9/8 = 0.1125. 0.1 + 0.1125 = 0.2125. 1 / 0.2125 = 4.71. Even with only 10% serial code, 8 cores give less than 5x.",
+      "why": {
+        "A": "Correct: 1 / (0.1 + 0.1125) = 1 / 0.2125 = 4.71.",
+        "B": "7.2 is 0.9 x 8, multiplying the parallel fraction by the cores instead of dividing the time.",
+        "C": "8x is perfect linear speed-up, which ignores the 10% serial part.",
+        "D": "10x is 1/S, the limit with unlimited cores, not the result for 8 cores."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-02",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A job takes 100 s on one core. 40 s of it is serial and the rest divides perfectly among cores. How long does it take on 4 cores?",
+      "options": {
+        "A": "25 s",
+        "B": "55 s",
+        "C": "40 s",
+        "D": "70 s"
+      },
+      "answer": "B",
+      "explanation": "The serial part still takes 40 s. The parallel part is 100 - 40 = 60 s, and 4 cores share it: 60 / 4 = 15 s. New time = 40 + 15 = 55 s, a speed-up of 100 / 55, about 1.82x.",
+      "why": {
+        "A": "25 s is 100/4, which wrongly divides the serial part among the cores too.",
+        "B": "Correct: 40 s serial + 60/4 = 15 s parallel = 55 s.",
+        "C": "40 s would need the parallel part to take no time at all.",
+        "D": "70 s divides the parallel 60 s by 2 instead of by 4 cores."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-03",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A program is 30% serial. Using Amdahl's law, roughly how many times faster does it run on 16 cores than on 4 cores?",
+      "options": {
+        "A": "About 4 times",
+        "B": "About 2.9 times",
+        "C": "About 1.4 times",
+        "D": "About 2 times"
+      },
+      "answer": "C",
+      "explanation": "On 4 cores: 1 / (0.3 + 0.7/4) = 1 / 0.475 = 2.11x. On 16 cores: 1 / (0.3 + 0.7/16) = 1 / 0.34375 = 2.91x. Ratio: 2.91 / 2.11 = 1.38, about 1.4. Four times as many cores give less than 40% more speed, because the serial 30% does not shrink.",
+      "why": {
+        "A": "4 is just 16/4; the serial part stops the speed-up growing in step with cores.",
+        "B": "2.9x is the speed-up of 16 cores over 1 core, not over 4 cores.",
+        "C": "Correct: 2.91x / 2.11x is about 1.38.",
+        "D": "2 is a guess from doubling twice; the real gain is much smaller."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-04",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A team wants a 3x speed-up on a 4-core machine. By Amdahl's law, at least what fraction of the program must be parallel?",
+      "options": {
+        "A": "75%",
+        "B": "67%",
+        "C": "100%",
+        "D": "About 89%"
+      },
+      "answer": "D",
+      "explanation": "Set 1 / (S + (1 - S)/4) = 3, so S + (1 - S)/4 = 1/3. Multiply by 4: 4S + 1 - S = 4/3, so 3S = 1/3 and S = 1/9, about 11%. The parallel fraction is 1 - 1/9 = 8/9, about 89%. Check: 1 / (0.111 + 0.889/4) = 1 / 0.333 = 3.",
+      "why": {
+        "A": "75% is 3/4, which assumes speed-up grows linearly with the parallel share.",
+        "B": "67% gives 1 / (0.333 + 0.667/4) = 2x, not 3x.",
+        "C": "100% parallel would give 4x; 3x needs less than that.",
+        "D": "Correct: S = 1/9, so the parallel part is 8/9, about 89%."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-05",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A web server uses a pool of 16 worker threads. Each request keeps a worker busy for 40 ms. What is the maximum number of requests per second the pool can complete?",
+      "options": {
+        "A": "400",
+        "B": "640",
+        "C": "25",
+        "D": "160"
+      },
+      "answer": "A",
+      "explanation": "One worker finishes 1000 ms / 40 ms = 25 requests per second. Sixteen workers in parallel finish 16 x 25 = 400 requests per second. Requests beyond that wait in the queue.",
+      "why": {
+        "A": "Correct: 16 x (1000 / 40) = 16 x 25 = 400.",
+        "B": "640 is 16 x 40, which multiplies by the time instead of by the rate.",
+        "C": "25 is the rate of one worker; there are 16 working in parallel.",
+        "D": "160 is 16 x 10, using 100 ms per request instead of 40 ms."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-06",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A pool-sizing rule says threads = cores x (1 + wait time / compute time). A server has 8 cores, and each task spends 75% of its time waiting for the database and 25% computing. How many threads does the rule suggest?",
+      "options": {
+        "A": "8",
+        "B": "32",
+        "C": "24",
+        "D": "11"
+      },
+      "answer": "B",
+      "explanation": "wait / compute = 0.75 / 0.25 = 3. Threads = 8 x (1 + 3) = 8 x 4 = 32. Extra threads are useful here because while most of them wait for the database, the others keep the 8 cores busy.",
+      "why": {
+        "A": "8 is right only for CPU-bound tasks; these tasks wait 75% of the time.",
+        "B": "Correct: 8 x (1 + 0.75/0.25) = 8 x 4 = 32.",
+        "C": "24 is 8 x 3, which forgets the 1 in (1 + wait/compute).",
+        "D": "11 is 8 / 0.75 rounded, which uses the wrong formula."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-07",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "easy",
+      "stem": "On a server, each thread is created with a 2 MB stack. The server keeps 500 threads alive. Ignoring the shared code and heap, how much memory is reserved for thread stacks?",
+      "options": {
+        "A": "2 MB, since all threads share a single stack",
+        "B": "500 MB",
+        "C": "1000 MB",
+        "D": "250 MB"
+      },
+      "answer": "C",
+      "explanation": "The stack is private to each thread, so every thread needs its own. 500 threads x 2 MB = 1000 MB, about 1 GB. This is one reason servers use a bounded thread pool instead of one thread per connection.",
+      "why": {
+        "A": "Threads share code, data and heap, but each one has a private stack.",
+        "B": "500 MB assumes 1 MB per stack instead of 2 MB.",
+        "C": "Correct: each of the 500 threads has its own 2 MB stack.",
+        "D": "250 MB divides 500 by 2 instead of multiplying."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-08",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A green-thread library maps 8 CPU-bound user threads onto one kernel thread (many-to-one) on a 4-core machine. At most how many of these threads execute at the same instant?",
+      "options": {
+        "A": "4",
+        "B": "8",
+        "C": "2",
+        "D": "1"
+      },
+      "answer": "D",
+      "explanation": "The kernel schedules kernel threads, and this process has only one. One kernel thread can run on only one core at a time, so only one user thread runs at any instant. The other three cores cannot be used by this process.",
+      "why": {
+        "A": "4 would need at least 4 kernel threads; many-to-one gives only 1.",
+        "B": "8 ignores both the single kernel thread and the 4-core limit.",
+        "C": "Nothing gives two; the single kernel thread is the limit.",
+        "D": "Correct: one kernel thread means only one user thread runs at a time."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-09",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A many-to-many model maps 10 user threads onto 4 kernel threads on an 8-core machine. All 10 threads are ready to run. At most how many execute at the same instant?",
+      "options": {
+        "A": "4",
+        "B": "8",
+        "C": "10",
+        "D": "1"
+      },
+      "answer": "A",
+      "explanation": "The number running at once is limited by the smaller of the kernel threads and the cores: min(4, 8) = 4. User threads only run when the library places them on a kernel thread, and there are only 4 of those, so 4 of the 8 cores stay idle for this process.",
+      "why": {
+        "A": "Correct: only 4 kernel threads exist, so at most 4 user threads run.",
+        "B": "8 is the core count, but this process has only 4 kernel threads to run on.",
+        "C": "10 ignores both limits; user threads need a kernel thread to run on.",
+        "D": "1 is the many-to-one limit; many-to-many has several kernel threads."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-10",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "Two cooperating tasks must read and update the same 200 MB array many times a second. Speed matters most and both tasks are trusted code. Which design fits best?",
+      "options": {
+        "A": "Two processes that send the array to each other through a pipe",
+        "B": "Two threads in one process, sharing the array on the heap",
+        "C": "Two processes that each keep a private copy of the array",
+        "D": "One process running both tasks strictly one after the other"
+      },
+      "answer": "B",
+      "explanation": "Threads of one process share the heap, so both tasks can work on the same array with no copying. Sending 200 MB through a pipe many times a second would be very slow, and private copies would quickly go out of date. Running one after the other wastes the second core. Isolation is not needed because both tasks are trusted.",
+      "why": {
+        "A": "Pushing 200 MB through a pipe many times a second costs far more than direct sharing.",
+        "B": "Correct: threads share the heap, so there is no copying and no IPC cost.",
+        "C": "Private copies diverge, so the tasks would not see each other's updates.",
+        "D": "Running the tasks strictly one after the other gives up concurrency and the second core."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-11",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Why can switching between two user-level threads be much faster than switching between two kernel-level threads?",
+      "options": {
+        "A": "User-level threads have no stack, so there is nothing to save",
+        "B": "The kernel gives user-level threads a higher scheduling priority",
+        "C": "The library swaps registers in user mode with no trap into the kernel",
+        "D": "User-level threads run on a separate, faster core of the CPU"
+      },
+      "answer": "C",
+      "explanation": "A user-level thread switch is just a library function that saves one set of registers and loads another, all in user mode. A kernel-level switch needs a system call or interrupt, a mode change into the kernel and the scheduler's work. Avoiding that mode change is what makes ULT switching cheap.",
+      "why": {
+        "A": "Every thread, user-level included, has its own stack and registers to save.",
+        "B": "The kernel cannot prioritise threads it does not even know exist.",
+        "C": "Correct: no mode switch into the kernel is needed for a user-level switch.",
+        "D": "User-level threads share the process's single kernel thread; no special core exists."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C program print on Linux? Compare it with a version that uses a thread instead of fork().",
+      "code": "#include <stdio.h>\n#include <unistd.h>\n#include <sys/wait.h>\nint total = 0;\n\nint main(void) {\n    pid_t pid = fork();\n    if (pid == 0) {          /* child */\n        total = 7;\n        return 0;\n    }\n    wait(NULL);              /* parent waits for the child */\n    printf(\"%d\\n\", total);\n    return 0;\n}",
+      "lang": "c",
+      "options": {
+        "A": "7",
+        "B": "70",
+        "C": "It depends on which process runs first",
+        "D": "0"
+      },
+      "answer": "D",
+      "explanation": "fork() creates a child process with its own copy of the address space. The child sets its copy of total to 7 and exits. The parent's total is a separate copy and is still 0. wait(NULL) makes the order fixed, so the parent always prints 0. With a thread instead of fork(), the global would be shared and 7 would print.",
+      "why": {
+        "A": "7 is what a thread would give; a child process does not share globals with its parent.",
+        "B": "Only the parent prints; the child returns without printing anything.",
+        "C": "wait(NULL) makes the parent print only after the child has finished.",
+        "D": "Correct: the child changes its own copy; the parent's total stays 0."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C (Pthreads) program print? Each thread is joined before the next one is created.",
+      "code": "#include <pthread.h>\n#include <stdio.h>\n\nvoid *work(void *arg) {\n    static int s = 0;\n    int a = 0;\n    s++;\n    a++;\n    printf(\"s=%d a=%d; \", s, a);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t t;\n    for (int i = 0; i < 3; i++) {\n        pthread_create(&t, NULL, work, NULL);\n        pthread_join(t, NULL);\n    }\n    return 0;\n}",
+      "lang": "c",
+      "options": {
+        "A": "s=1 a=1; s=2 a=1; s=3 a=1;",
+        "B": "s=1 a=1; s=1 a=1; s=1 a=1;",
+        "C": "s=1 a=1; s=2 a=2; s=3 a=3;",
+        "D": "s=3 a=1; s=3 a=1; s=3 a=1;"
+      },
+      "answer": "A",
+      "explanation": "s is a static local, so it lives in the shared data section: one copy for the whole program, keeping its value between calls. a is an ordinary local on each thread's stack, created fresh as 0 every call. The runs are one after another, so s goes 1, 2, 3 while a is 1 each time.",
+      "why": {
+        "A": "Correct: the shared static s counts up while the stack variable a restarts at 0.",
+        "B": "This treats s like a stack variable; a static local is one shared copy.",
+        "C": "This treats a like a static; an ordinary local is created fresh on every call.",
+        "D": "Each thread prints right after its own increment, before the next thread exists."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-14",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this C (Pthreads) program print?",
+      "code": "#include <pthread.h>\n#include <stdio.h>\nint a[100];\nlong part[4];\n\nvoid *sum(void *arg) {\n    long id = (long)arg;\n    for (int i = id * 25; i < (id + 1) * 25; i++)\n        part[id] += a[i];\n    return NULL;\n}\n\nint main(void) {\n    pthread_t t[4];\n    for (int i = 0; i < 100; i++) a[i] = i + 1;\n    for (long k = 0; k < 4; k++)\n        pthread_create(&t[k], NULL, sum, (void *)k);\n    for (int k = 0; k < 4; k++)\n        pthread_join(t[k], NULL);\n    printf(\"%ld %ld\\n\", part[2], part[0] + part[1] + part[2] + part[3]);\n    return 0;\n}",
+      "lang": "c",
+      "options": {
+        "A": "1550 5050",
+        "B": "1575 5050",
+        "C": "2200 5050",
+        "D": "1575 0"
+      },
+      "answer": "B",
+      "explanation": "a holds 1..100. Thread id 2 sums indices 50 to 74, which hold 51 to 75: (51 + 75) x 25 / 2 = 1575. Each thread writes only its own slot, so there is no race. After joining all four, the slots add up to 1 + 2 + ... + 100 = 5050.",
+      "why": {
+        "A": "1550 is 50 + ... + 74, forgetting that a[i] = i + 1.",
+        "B": "Correct: indices 50..74 hold 51..75, which sum to 1575, and the total is 5050.",
+        "C": "2200 is the fourth chunk (76..100); id 2 is the third chunk.",
+        "D": "part is a global, so main sees the threads' writes after joining."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-15",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python program print?",
+      "code": "import threading\n\ndata = threading.local()\ndata.x = \"main\"\n\ndef work():\n    data.x = \"worker\"\n\nt = threading.Thread(target=work)\nt.start()\nt.join()\nprint(data.x)",
+      "lang": "python",
+      "options": {
+        "A": "worker",
+        "B": "AttributeError",
+        "C": "main",
+        "D": "None"
+      },
+      "answer": "C",
+      "explanation": "threading.local() gives every thread its own separate set of attributes. The worker sets x in its own copy, which does not touch main's copy. Main set its own x to \"main\" before starting the thread, so it prints main.",
+      "why": {
+        "A": "worker would print for an ordinary shared object; threading.local keeps one copy per thread.",
+        "B": "Main set data.x itself, so its copy has the attribute.",
+        "C": "Correct: the worker changed its own thread-local copy, not main's.",
+        "D": "Main's x holds the string \"main\", not None."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Python program print?",
+      "code": "import threading\n\nt = threading.Thread(target=lambda: None)\nt.start()\nt.join()\ntry:\n    t.start()\n    print(\"restarted\")\nexcept RuntimeError:\n    print(\"error\")",
+      "lang": "python",
+      "options": {
+        "A": "restarted",
+        "B": "Nothing, the second start is silently ignored",
+        "C": "Nothing, the program waits forever",
+        "D": "error"
+      },
+      "answer": "D",
+      "explanation": "A Python Thread object can be started only once. The second t.start() raises RuntimeError (threads can only be started once), so print(\"restarted\") is skipped and the except block prints error. To run the work again, create a new Thread object.",
+      "why": {
+        "A": "A finished thread cannot be restarted; Python raises an error instead.",
+        "B": "Python does not ignore it silently; it raises RuntimeError.",
+        "C": "The first thread has finished, so nothing is left to wait for.",
+        "D": "Correct: starting the same Thread twice raises RuntimeError."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-17",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java program print?",
+      "code": "public class Main {\n    public static void main(String[] args) throws InterruptedException {\n        int[] box = {10};\n        Thread t = new Thread(() -> box[0] += 5);\n        t.start();\n        t.join();\n        box[0] *= 2;\n        System.out.println(box[0]);\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "30",
+        "B": "25",
+        "C": "20",
+        "D": "15"
+      },
+      "answer": "A",
+      "explanation": "The thread adds 5, so box[0] becomes 15. join() makes main wait until that is done. Then main doubles it: 15 x 2 = 30. The array object is on the heap, shared by both threads, so main sees the thread's change.",
+      "why": {
+        "A": "Correct: 10 + 5 = 15 in the thread, then 15 x 2 = 30 in main after the join.",
+        "B": "25 is 10 x 2 + 5, doubling before the thread's addition; join forces the addition first.",
+        "C": "20 ignores the thread's change; the array on the heap is shared.",
+        "D": "15 forgets main's doubling after the join."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-18",
+      "slot": "subtopic",
+      "level": "Understand",
+      "ga": "GA2",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "Thread T3 of a POSIX process dereferences a bad pointer, which raises SIGSEGV. Which thread is the signal delivered to?",
+      "options": {
+        "A": "The main thread, since it receives every process signal",
+        "B": "T3, the thread whose instruction caused the fault",
+        "C": "Every thread of the process, all at the same time",
+        "D": "Whichever thread the scheduler happens to run next"
+      },
+      "answer": "B",
+      "explanation": "SIGSEGV is a synchronous signal: it is caused by a specific instruction of a specific thread. Synchronous signals are delivered to the thread that caused them. Asynchronous signals such as SIGINT from Ctrl+C are the ones delivered to some thread that has not blocked them.",
+      "why": {
+        "A": "The main thread has no special right to all signals in POSIX threads.",
+        "B": "Correct: a synchronous signal goes to the thread that caused it.",
+        "C": "Signals are delivered to one thread, not broadcast to all.",
+        "D": "That rule is for asynchronous signals; SIGSEGV is tied to the faulting thread."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-19",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A multithreaded program calls fork(), and the child immediately calls exec() to run a different program. Which fork() behaviour is enough here?",
+      "options": {
+        "A": "Duplicate all threads, so exec() can run in each of them",
+        "B": "Duplicate no threads, since exec() creates its own process",
+        "C": "Duplicate only the calling thread, since exec() replaces everything",
+        "D": "Duplicate all threads but share their stacks with the parent"
+      },
+      "answer": "C",
+      "explanation": "exec() replaces the whole program image of the child, including all its threads. Copying every thread before that is wasted work, so duplicating only the calling thread is enough. Duplicating all threads only matters when the child keeps running the parent's code.",
+      "why": {
+        "A": "exec() runs once and replaces the whole process; copying all threads is wasted.",
+        "B": "exec() needs a thread to run in; it replaces the program in the existing child.",
+        "C": "Correct: exec() throws away the copied program anyway, so one thread is enough.",
+        "D": "A child process never shares stacks with its parent; it has its own address space."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt2-20",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A server creates a new thread for every task. Creating a thread takes 0.5 ms and the task itself takes 2 ms. What percentage of each task's total time is spent just creating the thread?",
+      "options": {
+        "A": "25%",
+        "B": "80%",
+        "C": "2.5%",
+        "D": "20%"
+      },
+      "answer": "D",
+      "explanation": "Total time per task = 0.5 + 2 = 2.5 ms. Creation share = 0.5 / 2.5 = 0.2 = 20%. A thread pool creates its threads once at start-up, so this 20% overhead almost disappears.",
+      "why": {
+        "A": "25% is 0.5 / 2, comparing with the work time instead of the total time.",
+        "B": "80% is the share of useful work, not the creation share.",
+        "C": "2.5% confuses the 2.5 ms total with a percentage.",
+        "D": "Correct: 0.5 / (0.5 + 2) = 0.2."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-01",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "This C (Pthreads) code is meant to print 0, 1 and 2 (in any order), but runs sometimes print 3, 3, 3 or 1, 2, 2. What is the bug?",
+      "code": "void *show(void *arg) {\n    printf(\"%d\\n\", *(int *)arg);\n    return NULL;\n}\n\n/* inside main */\npthread_t t[3];\nfor (int i = 0; i < 3; i++)\n    pthread_create(&t[i], NULL, show, &i);\nfor (int i = 0; i < 3; i++)\n    pthread_join(t[i], NULL);",
+      "lang": "c",
+      "options": {
+        "A": "Every thread gets the address of the same i, which main keeps changing",
+        "B": "printf is not allowed inside a thread, so its output is corrupted",
+        "C": "The join loop must come before the create loop to fix the order",
+        "D": "Each thread has its own copy of i, so main's changes are invisible"
+      },
+      "answer": "A",
+      "explanation": "&i passes a pointer to main's single loop variable. By the time a thread reads *arg, main may already have incremented i, even to 3 when the loop has ended. The fix is to pass each thread its own value, for example (void *)(long)i, or the address of a separate array element per thread.",
+      "why": {
+        "A": "Correct: all three threads share one i through the pointer, and it changes under them.",
+        "B": "printf is thread-safe; the wrong numbers come from reading a changing variable.",
+        "C": "Threads must be created before they can be joined; reordering cannot fix the shared pointer.",
+        "D": "The threads read main's i through a pointer, so they see main's changes, which is the problem."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-02",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "This C (Pthreads) program is expected to print 42 but often prints 0. Which change makes it always print 42?",
+      "code": "int result = 0;\n\nvoid *compute(void *arg) {\n    result = 6 * 7;\n    return NULL;\n}\n\nint main(void) {\n    pthread_t t;\n    pthread_create(&t, NULL, compute, NULL);\n    printf(\"%d\\n\", result);\n    return 0;\n}",
+      "lang": "c",
+      "options": {
+        "A": "Declare result inside compute instead of globally",
+        "B": "Call pthread_join(t, NULL) before the printf",
+        "C": "Make result a _Thread_local variable",
+        "D": "Call pthread_create a second time before printing"
+      },
+      "answer": "B",
+      "explanation": "Main prints straight after creating the thread, often before the thread has run. pthread_join makes main wait until compute has finished, so result is 42 by the time it is printed. Making result local or thread-local would hide the value from main completely.",
+      "why": {
+        "A": "A local in compute lives on the thread's stack, so main could never read it.",
+        "B": "Correct: join makes main wait until the thread has stored 42.",
+        "C": "A thread-local result gives main its own copy, which stays 0.",
+        "D": "A second thread does not make main wait; the print can still run first."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-03",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA5",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A program is 40% serial and runs on 4 cores. Option A: move it to 16 cores. Option B: keep 4 cores but rewrite code so that only 20% is serial. By Amdahl's law, which gives the bigger speed-up?",
+      "options": {
+        "A": "Option A, about 6.4x because there are four times the cores",
+        "B": "Option A, about 2.29x against about 1.82x for B",
+        "C": "Option B, about 2.5x against about 2.29x for A",
+        "D": "They tie, as both options double the parallel work"
+      },
+      "answer": "C",
+      "explanation": "Option A: 1 / (0.4 + 0.6/16) = 1 / 0.4375 = 2.29x. Option B: 1 / (0.2 + 0.8/4) = 1 / 0.4 = 2.5x. Shrinking the serial part beats adding cores here, because with 40% serial the limit is only 1/0.4 = 2.5x however many cores are used.",
+      "why": {
+        "A": "Speed-up does not scale with core count; the 40% serial part caps A near 2.5x.",
+        "B": "1.82x is today's speed-up (40% serial on 4 cores), not the speed-up after B's rewrite.",
+        "C": "Correct: B gives 1 / 0.4 = 2.5x and A gives 1 / 0.4375 = 2.29x.",
+        "D": "The results differ (2.5x vs 2.29x); the two changes affect the formula differently."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-04",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A program is 25% serial and runs on 8 cores. Efficiency is speed-up divided by the number of cores. What is the efficiency, by Amdahl's law?",
+      "options": {
+        "A": "75%",
+        "B": "About 34%",
+        "C": "100%",
+        "D": "About 36%"
+      },
+      "answer": "D",
+      "explanation": "Speed-up = 1 / (0.25 + 0.75/8) = 1 / (0.25 + 0.09375) = 1 / 0.34375 = 2.91x. Efficiency = 2.91 / 8 = 0.364, about 36%. Most of the time, most cores sit idle while the serial part runs.",
+      "why": {
+        "A": "75% is the parallel fraction, not how well the cores are used.",
+        "B": "34% is the new run time 0.34375 as a fraction of the old one, not the core efficiency.",
+        "C": "100% would need perfect linear speed-up, impossible with a serial part.",
+        "D": "Correct: 2.91 / 8 is about 0.36."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-05",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A CPU-bound job takes 40 s with one thread. It is split into 4 equal user-level threads under a many-to-one library on a 4-core machine. About how long does it take now (ignoring overheads)?",
+      "options": {
+        "A": "About 40 s, since all four share one kernel thread",
+        "B": "About 10 s, since each thread gets its own core",
+        "C": "About 20 s, since the library can use two cores",
+        "D": "About 160 s, since every thread repeats the job"
+      },
+      "answer": "A",
+      "explanation": "With many-to-one, the kernel sees one kernel thread, which runs on one core at a time. The four user threads take turns on that one core, so the total CPU work of 40 s is still done serially. The other three cores are idle for this process.",
+      "why": {
+        "A": "Correct: one kernel thread means one core, so the 40 s of work is not shortened.",
+        "B": "Using four cores needs four kernel threads, as in one-to-one.",
+        "C": "A many-to-one library has no way to use a second core.",
+        "D": "The job is split into four parts, not repeated four times."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-06",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A program measures a 2.5x speed-up on 4 cores. Assuming Amdahl's law holds exactly, what is the most speed-up it can ever reach with unlimited cores?",
+      "options": {
+        "A": "10x",
+        "B": "5x",
+        "C": "2.5x, as it is already the maximum",
+        "D": "Unlimited, it keeps growing with cores"
+      },
+      "answer": "B",
+      "explanation": "First find S: 1 / (S + (1 - S)/4) = 2.5, so S + (1 - S)/4 = 0.4. Multiply by 4: 4S + 1 - S = 1.6, so 3S = 0.6 and S = 0.2. The limit is 1/S = 1/0.2 = 5x.",
+      "why": {
+        "A": "10x assumes speed-up grows in step with cores (2.5 per 4 cores); the serial part stops that.",
+        "B": "Correct: S = 0.2, so the limit is 1 / 0.2 = 5x.",
+        "C": "More cores still shrink the parallel part a little more, up to the 5x limit.",
+        "D": "Any serial part caps the speed-up at 1/S."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-07",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A small embedded OS has no kernel support for threads, but a program needs several cheap, fast-switching threads. Its threads rarely make blocking calls. Which approach fits?",
+      "options": {
+        "A": "A one-to-one model with a kernel thread for each thread",
+        "B": "A many-to-many model that multiplexes onto kernel threads",
+        "C": "A user-level thread library with a many-to-one mapping",
+        "D": "Separate processes connected with pipes for each task"
+      },
+      "answer": "C",
+      "explanation": "Without kernel thread support, only a user-level library can provide threads, and all of them map onto the single schedulable entity: many-to-one. Its switching is very fast, and its main weakness (one blocking call stops all threads) matters little because the threads rarely block.",
+      "why": {
+        "A": "One-to-one needs kernel threads, which this OS does not have.",
+        "B": "Many-to-many also needs several kernel threads to multiplex onto.",
+        "C": "Correct: a ULT library needs no kernel support and switches very cheaply.",
+        "D": "Processes with pipes are heavier and not the cheap threads the program needs."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-08",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A browser team wants a crash in one tab's page renderer never to close the other open tabs, even if that costs some memory. Which design meets this?",
+      "options": {
+        "A": "Run every tab as a thread in one shared process",
+        "B": "Run all tabs as user-level threads in one process",
+        "C": "Run all tabs in one thread and switch between them",
+        "D": "Run each tab's renderer in a separate process"
+      },
+      "answer": "D",
+      "explanation": "Separate processes have separate address spaces, so a crash in one tab's process does not affect the others. If tabs were threads of one process, a segfault in any of them would terminate the whole process and every tab. This is why modern browsers run each tab's renderer as its own process.",
+      "why": {
+        "A": "One crashing thread ends the whole process, closing every tab.",
+        "B": "User-level threads are still inside one process, so they share its crash.",
+        "C": "One thread for all tabs means any crash closes everything.",
+        "D": "Correct: separate processes isolate crashes from each other."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-09",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A pure-Python, CPU-bound function is split across 4 threads on a 4-core machine, using the standard CPython build (with the Global Interpreter Lock). Compared with one thread, about how long does it take?",
+      "options": {
+        "A": "About the same time, since only one thread runs Python bytecode at once",
+        "B": "About a quarter of the time, since each thread runs on its own core",
+        "C": "About half the time, since CPython lets two threads run Python code at once",
+        "D": "About four times longer, since each thread repeats all the work itself"
+      },
+      "answer": "A",
+      "explanation": "The GIL lets only one thread execute Python bytecode at a time, so CPU-bound pure-Python threads take turns on the interpreter instead of running in parallel. The run time stays about the same (often a little worse from switching). For CPU-bound work, CPython programs use multiprocessing or native extensions instead; threads still help for I/O-bound work.",
+      "why": {
+        "A": "Correct: the GIL lets only one thread run Python bytecode at a time.",
+        "B": "That would hold in C or Java threads, but the GIL blocks parallel bytecode execution.",
+        "C": "The GIL allows exactly one thread at a time, not two.",
+        "D": "The work is split among the threads, not repeated by each one."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-10",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "In Java, class Sensor already extends class Device. Sensor's readLoop logic must run in its own thread. What is the correct design?",
+      "options": {
+        "A": "Make Sensor extend Thread as well as extending Device",
+        "B": "Make Sensor implement Runnable and pass it to new Thread(...)",
+        "C": "Call sensor.run() from main, which starts a new thread",
+        "D": "Mark the readLoop method static so it runs in parallel"
+      },
+      "answer": "B",
+      "explanation": "Java allows only one superclass, so Sensor cannot extend both Device and Thread. Implementing Runnable leaves the superclass free: put the loop in run(), then call new Thread(sensor).start(). Calling run() directly would not create a thread at all.",
+      "why": {
+        "A": "Java does not allow a class to extend two classes.",
+        "B": "Correct: Runnable avoids the single-inheritance limit; Thread then runs it.",
+        "C": "Calling run() directly runs it in the main thread; only start() creates a thread.",
+        "D": "static changes how a method is called, not which thread runs it."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-11",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "code reading and debugging",
+      "difficulty": "medium",
+      "stem": "What does this Java program print?",
+      "code": "public class Main {\n    public static void main(String[] args) throws InterruptedException {\n        int[] r = new int[3];\n        Thread[] ts = new Thread[3];\n        for (int i = 0; i < 3; i++) {\n            final int id = i;\n            ts[i] = new Thread(() -> r[id] = (id + 1) * 10);\n            ts[i].start();\n        }\n        for (Thread t : ts) t.join();\n        System.out.println(r[0] + r[1] + r[2]);\n    }\n}",
+      "lang": "java",
+      "options": {
+        "A": "0",
+        "B": "102030",
+        "C": "60",
+        "D": "30"
+      },
+      "answer": "C",
+      "explanation": "Thread id 0 stores 10, id 1 stores 20 and id 2 stores 30, each in its own slot of the shared array. Main joins all three before reading, so all writes are visible. r[0] + r[1] + r[2] are ints, so they are added: 10 + 20 + 30 = 60.",
+      "why": {
+        "A": "The array is on the heap and shared, and the joins make the writes visible.",
+        "B": "+ on int values adds them; it would join text only if a String came first.",
+        "C": "Correct: after the joins the slots hold 10, 20 and 30, which add to 60.",
+        "D": "30 uses id * 10 (0, 10, 20) instead of (id + 1) * 10."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-12",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "code reading and debugging",
+      "difficulty": "hard",
+      "stem": "What does this C11 (Pthreads) program print?",
+      "code": "#include <pthread.h>\n#include <stdio.h>\n_Thread_local int hits = 0;\n\nvoid *work(void *arg) {\n    for (int i = 0; i < 5; i++)\n        hits++;\n    printf(\"worker=%d \", hits);\n    return NULL;\n}\n\nint main(void) {\n    pthread_t t;\n    pthread_create(&t, NULL, work, NULL);\n    pthread_join(t, NULL);\n    printf(\"main=%d\\n\", hits);\n    return 0;\n}",
+      "lang": "c",
+      "options": {
+        "A": "worker=5 main=5",
+        "B": "worker=0 main=5",
+        "C": "worker=5 main=10",
+        "D": "worker=5 main=0"
+      },
+      "answer": "D",
+      "explanation": "_Thread_local gives every thread its own copy of hits, each starting at 0. The worker increments its copy 5 times and prints 5. Main never touched its own copy, so after the join it prints 0. A plain global would have printed main=5.",
+      "why": {
+        "A": "That is what a plain global would give; _Thread_local makes separate copies.",
+        "B": "The worker prints its own copy after incrementing it to 5.",
+        "C": "Nothing adds the copies together; each thread has its own.",
+        "D": "Correct: the worker's copy reaches 5 while main's copy stays 0."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-13",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "What does this C (Pthreads) program print?",
+      "code": "#include <pthread.h>\n#include <stdio.h>\nint count = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\n\nvoid *add(void *arg) {\n    for (int i = 0; i < 100000; i++) {\n        pthread_mutex_lock(&m);\n        count++;\n        pthread_mutex_unlock(&m);\n    }\n    return NULL;\n}\n\nint main(void) {\n    pthread_t t1, t2;\n    pthread_create(&t1, NULL, add, NULL);\n    pthread_create(&t2, NULL, add, NULL);\n    pthread_join(t1, NULL);\n    pthread_join(t2, NULL);\n    printf(\"%d\\n\", count);\n    return 0;\n}",
+      "lang": "c",
+      "options": {
+        "A": "200000",
+        "B": "100000",
+        "C": "Any value from 100000 to 200000",
+        "D": "A value below 200000 on every run"
+      },
+      "answer": "A",
+      "explanation": "Each thread adds 1 to count 100,000 times, and every count++ is done inside the mutex, so no increment is lost. Main joins both threads before printing. The result is always 100,000 + 100,000 = 200,000. Without the mutex, lost updates could make it smaller.",
+      "why": {
+        "A": "Correct: the mutex makes every increment count, and join waits for both threads.",
+        "B": "There are two threads, each adding 100,000.",
+        "C": "Varying results happen without a lock; here every count++ is protected.",
+        "D": "The lock prevents lost updates, so the full 200000 is reached every time."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-14",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "A POSIX process has threads A, B and C. Thread A has blocked SIGINT with pthread_sigmask; B and C have not. The user presses Ctrl+C, sending SIGINT to the process. Which thread handles it?",
+      "options": {
+        "A": "Thread A, because it was the first thread created",
+        "B": "One of B or C, any thread that has not blocked it",
+        "C": "All three, each runs the handler once in turn",
+        "D": "None, since one blocked thread blocks it for all"
+      },
+      "answer": "B",
+      "explanation": "SIGINT from the terminal is an asynchronous signal sent to the whole process. POSIX delivers such a signal to one thread that does not block it. A has blocked it, so it goes to either B or C. Blocking is per thread, not for the whole process.",
+      "why": {
+        "A": "A has blocked SIGINT, so it cannot receive it; creation order does not matter.",
+        "B": "Correct: a process-directed signal goes to one thread that has not blocked it.",
+        "C": "A process signal is delivered once, to one thread, not to every thread.",
+        "D": "Signal masks are per thread; A's mask does not affect B or C."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-15",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "hard",
+      "stem": "A thread runs a long pure-computation loop that makes no system calls and never calls pthread_testcancel(). Another thread calls pthread_cancel() on it while its cancel type is deferred. What happens?",
+      "options": {
+        "A": "It stops at once, exactly as with asynchronous cancellation",
+        "B": "It stops at the end of the current loop iteration by itself",
+        "C": "It keeps running, since it never reaches a cancellation point",
+        "D": "The whole process is terminated along with the thread"
+      },
+      "answer": "C",
+      "explanation": "Deferred cancellation only marks the thread as cancelled. The thread acts on it when it reaches a cancellation point, such as a blocking call or pthread_testcancel(). A loop with no cancellation points never reaches one, so the thread keeps running. The fix is to call pthread_testcancel() inside the loop.",
+      "why": {
+        "A": "Stopping at once is asynchronous cancellation; this thread uses deferred.",
+        "B": "A loop iteration end is not a cancellation point unless the code calls one there.",
+        "C": "Correct: deferred cancellation waits for a cancellation point that never comes.",
+        "D": "Cancelling one thread never terminates the whole process."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-16",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "medium",
+      "stem": "A thread is created with a 1 MB stack (1,048,576 bytes). A recursive function uses 256 bytes of stack per call. About how deep can the recursion go before this thread's stack overflows?",
+      "options": {
+        "A": "About 256 calls",
+        "B": "About 1,000,000 calls",
+        "C": "Unlimited, it grows into the shared heap",
+        "D": "About 4,096 calls"
+      },
+      "answer": "D",
+      "explanation": "Each call needs its own 256-byte frame on this thread's private stack. 1,048,576 / 256 = 4,096 frames. Past that the stack overflows, which crashes the whole process, not just this thread.",
+      "why": {
+        "A": "256 is the frame size in bytes, not the number of frames.",
+        "B": "1,000,000 is roughly the stack size in bytes, not the number of 256-byte frames.",
+        "C": "A thread's stack has a fixed limit and does not grow into the heap.",
+        "D": "Correct: 1,048,576 / 256 = 4,096."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-17",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "medium",
+      "stem": "A web server uses one thread per request. A logging library must print the current request ID on every log line without the ID being passed through every function. Which mechanism fits best?",
+      "options": {
+        "A": "Thread-local storage holding one request ID per thread",
+        "B": "One global variable for the ID, protected by a mutex",
+        "C": "A local variable declared inside the main function",
+        "D": "A heap object whose pointer every thread shares"
+      },
+      "answer": "A",
+      "explanation": "Each request runs in its own thread, so the ID naturally belongs to the thread. Thread-local storage gives each thread its own copy that looks global inside that thread, so any function can read it. A single global, even with a mutex, holds only one ID, so threads would log each other's IDs.",
+      "why": {
+        "A": "Correct: TLS gives each request thread its own ID, readable anywhere in that thread.",
+        "B": "A mutex stops simultaneous writes, but one global still holds only one ID for all threads.",
+        "C": "Main's local variable is on main's stack, out of reach of the worker threads.",
+        "D": "A shared heap object is one value for all threads, the same problem as a global."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-18",
+      "slot": "subtopic",
+      "level": "Apply",
+      "ga": "GA3",
+      "competency": "performance and capacity estimation",
+      "difficulty": "hard",
+      "stem": "A thread pool has 4 threads. 22 independent tasks of 3 s each are queued at time 0, and each thread takes the next task as soon as it is free. When does the last task finish?",
+      "options": {
+        "A": "16.5 s",
+        "B": "18 s",
+        "C": "15 s",
+        "D": "66 s"
+      },
+      "answer": "B",
+      "explanation": "The tasks run in rounds of 4. 22 / 4 = 5.5, so 5 full rounds finish 20 tasks at 15 s, and a sixth round runs the last 2 tasks from 15 s to 18 s. Rounds must be counted up, because a task cannot be split between threads.",
+      "why": {
+        "A": "16.5 s is 22 x 3 / 4, which assumes tasks can be split evenly across threads.",
+        "B": "Correct: 6 rounds x 3 s = 18 s, since 22/4 rounds up to 6.",
+        "C": "15 s rounds 5.5 rounds down and leaves 2 tasks unfinished.",
+        "D": "66 s is the time with a single thread, ignoring the pool."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-19",
+      "slot": "subtopic",
+      "level": "Evaluate",
+      "ga": "GA4",
+      "competency": "software and system design",
+      "difficulty": "hard",
+      "stem": "A system must support 50,000 threads per process. Creating that many kernel threads exhausts kernel resources, but a blocking call by one thread must not stall the others. Which model fits best?",
+      "options": {
+        "A": "One-to-One",
+        "B": "Many-to-One",
+        "C": "Many-to-Many",
+        "D": "One process per thread"
+      },
+      "answer": "C",
+      "explanation": "Many-to-many multiplexes the 50,000 user threads onto a smaller pool of kernel threads, so kernel resources stay limited. Because there are several kernel threads, a thread that blocks ties up only one of them and the others keep running. One-to-one needs 50,000 kernel threads, and many-to-one blocks everything on one call.",
+      "why": {
+        "A": "One-to-one would need 50,000 kernel threads, which the scenario rules out.",
+        "B": "With one kernel thread, a single blocking call stalls every thread.",
+        "C": "Correct: few kernel threads keep costs low, and several of them mean one block does not stop all.",
+        "D": "50,000 processes cost even more than 50,000 kernel threads."
+      },
+      "topic": "Threads"
+    },
+    {
+      "id": "s04-pt3-20",
+      "slot": "subtopic",
+      "level": "Analyze",
+      "ga": "GA4",
+      "competency": "concurrency and synchronisation",
+      "difficulty": "medium",
+      "stem": "A machine has 2 cores and a one-to-one thread library. A process has 4 threads, all ready to run and none blocked. Which statement is true?",
+      "options": {
+        "A": "All 4 threads run in parallel, since each one has a kernel thread",
+        "B": "Only 1 thread runs at a time, as cores cannot share one process",
+        "C": "The threads run in parallel only if they are in different processes",
+        "D": "Up to 2 threads run in parallel while all 4 progress concurrently"
+      },
+      "answer": "D",
+      "explanation": "At any instant at most 2 threads can run, one per core: that is the parallel part. The scheduler switches between all 4 over time, so each makes progress: that is concurrency. Threads of the same process can run on different cores at once in the one-to-one model.",
+      "why": {
+        "A": "Having a kernel thread each does not create more cores; only 2 run at an instant.",
+        "B": "With kernel threads, one process can use both cores at once.",
+        "C": "Threads of one process can run on different cores in parallel.",
+        "D": "Correct: 2 cores give 2-way parallelism, and time-slicing lets all 4 progress."
+      },
+      "topic": "Threads"
+    }
+  ]
+}
